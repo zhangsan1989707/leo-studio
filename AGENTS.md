@@ -106,6 +106,7 @@ python3 scripts/bgm_library.py
 
 ## 7. 新增一期剧集的 SOP
 
+0. 选题来源：优先从 `episodes/IDEAS.md` 选题库挑选（S 级热点尽早排期，C 级常青款填空档），或将新选题追加进选题库。
 1. 在 `episodes/<slug>/` 新建 `script.json`，复制 `episodes/deepseek-moe/script.json` 作为结构模板。
 2. 规划 6~8 个分镜，总时长控制在 45~65 秒（每镜配音 ≈ 6~10 秒）。
 3. 每个分镜选合适 `type`，填写 `narration` 与 `visual`，并为关键元素设置 `at`。

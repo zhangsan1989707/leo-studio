@@ -48,6 +48,9 @@ public/sfx/*.wav
 # 流水线生成的帧级时间轴（由 script.json 推导）
 episodes/*/timeline.json
 
+# ---------- WorkBuddy 工作区数据 ----------
+.workbuddy/
+
 # ---------- 密钥与本地环境 ----------
 .env
 .env.*

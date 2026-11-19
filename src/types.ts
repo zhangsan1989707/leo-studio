@@ -1,0 +1,101 @@
+/**
+ * 分镜数据协议 v2 —— 「黑底黄字」爆款知识区风格
+ * 所有带 `at` 字段的元素：当配音念到该关键词时才出现（音画逐字同步）。
+ */
+export type SceneType =
+  | 'hook' // 黄金3秒：大字砸屏 + 数字冲击 + 表情贴纸
+  | 'versus' // 对比 PK：上下对撞 + VS 爆闪
+  | 'flow' // 原理流程：SVG 连线生长 + 光点流动
+  | 'bignumber' // 巨型数字：环形仪表盘 + 计数滚动
+  | 'bars' // 数据柱状对比：计数滚动 + 柱子生长
+  | 'analogy' // 人话翻译：A → B 比喻变形
+  | 'code' // 极客终端：逐字打字机
+  | 'outro'; // 总结清单 + 关注引导 + 评论区提问
+
+export type Tone = 'yellow' | 'red' | 'white' | 'cyan' | 'green';
+
+export interface WordTiming {
+  text: string;
+  startMs: number;
+  endMs: number;
+}
+
+export interface CueText {
+  text: string;
+  tone?: Tone;
+  at?: string;
+}
+
+export interface SceneVisual {
+  kicker?: string; // 角标，如「第1招」「真相」
+  title?: string;
+  titleAt?: string;
+  emphasis?: string[]; // 字幕中需要黄色高亮的关键词
+  redWords?: string[]; // 字幕中需要红色警示的关键词
+  sticker?: { emoji: string; at?: string; text?: string };
+
+  // hook
+  lines?: CueText[];
+  stat?: { value: number; decimals?: number; prefix?: string; suffix?: string; label: string; at?: string };
+
+  // versus
+  left?: { name: string; tag?: string; badge?: string; points: CueText[]; at?: string };
+  right?: { name: string; tag?: string; badge?: string; points: CueText[]; at?: string };
+  verdict?: CueText;
+
+  // flow
+  nodes?: { icon: string; title: string; desc?: string; at?: string }[];
+
+  // bignumber
+  number?: { value: number; decimals?: number; prefix?: string; suffix?: string; label: string; ring?: number; at?: string };
+  caption?: CueText;
+
+  // bars
+  bars?: { label: string; value: number; display?: string; decimals?: number; suffix?: string; tone?: Tone; at?: string }[];
+
+  // analogy
+  from?: { emoji: string; label: string; at?: string };
+  to?: { emoji: string; label: string; at?: string };
+  explain?: CueText;
+
+  // code
+  file?: string;
+  code?: string[];
+
+  // outro
+  checklist?: CueText[];
+  question?: string;
+  cta?: string;
+}
+
+export interface SceneItem {
+  id: string;
+  type: SceneType;
+  narration: string;
+  visual: SceneVisual;
+  // pipeline 自动填充
+  audioFile?: string;
+  durationInFrames?: number;
+  startFrame?: number;
+  words?: WordTiming[];
+}
+
+export interface EpisodeScript {
+  slug: string;
+  title: string;
+  coverTitle?: string[]; // 封面大字（2~3 行）
+  topic: string;
+  accountName?: string;
+  accountTag?: string;
+  voice?: string;
+  rate?: string;
+  fps?: number;
+  width?: number;
+  height?: number;
+  totalDurationInFrames?: number;
+  bgm?: string; // public/bgm/ 下的曲目名，如 "tech_pulse" | "suspense_reveal" | "cyber_drive" | "future_minimal" | "epic_breakthrough"
+  bgmFile?: string;
+  bgmVolume?: number;
+  sfx?: { whoosh?: string; hit?: string; pop?: string; ding?: string };
+  scenes: SceneItem[];
+}

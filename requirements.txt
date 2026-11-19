@@ -1,0 +1,8 @@
+# kepu-video 流水线 Python 依赖
+# 安装：python3 -m pip install -r requirements.txt
+# 注意：ffmpeg / ffprobe 属于系统级依赖，需另行安装（macOS: brew install ffmpeg）
+
+edge-tts>=6.1.0        # 在线 TTS 与逐词边界（WordBoundary），失败时回退 macOS say
+numpy>=1.26.0          # 程序化音频合成（BGM / 音效）
+scipy>=1.11.0          # BGM 滤波器组（butter / sosfilt）
+soundfile>=0.12.1      # WAV 读写

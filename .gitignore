@@ -1,0 +1,56 @@
+# ============================================================
+# kepu-video — 版本控制忽略规则
+# 原则：仅纳入「源码 + 源数据 + 配置 + 文档」，排除一切可再生成产物
+# ============================================================
+
+# ---------- Node.js ----------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# ---------- 操作系统 / 编辑器 ----------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ---------- 渲染产物（均可由脚本再生成，详见 AGENTS.md §3） ----------
+# 成片、封面、props、抖音发布文案
+out/
+# TTS 配音、字幕(VTT)、逐词时间戳
+public/episodes/*/*.mp3
+public/episodes/*/*.wav
+public/episodes/*/*.aiff
+public/episodes/*/*.vtt
+public/episodes/*/*.words.json
+# BGM 音乐库（bgm_library.py 以固定 seed 确定性生成）与 SFX（audio_synth.py 生成）
+public/bgm/*.mp3
+public/bgm/*.wav
+public/bgm/catalog.json
+public/sfx/*.wav
+# 流水线生成的帧级时间轴（由 script.json 推导）
+episodes/*/timeline.json
+
+# ---------- 密钥与本地环境 ----------
+.env
+.env.*
+!.env.example
+*.key
+*.pem

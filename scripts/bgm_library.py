@@ -1,0 +1,608 @@
+#!/usr/bin/env python3
+"""
+「AI风向标」专属免版权 BGM 音乐库生成器
+使用减法合成 + 立体声延迟/混响 + 完整鼓组(Kick/Snare/Clap/HiHat) + 琶音(Arp) + 氛围铺底(Pad)
+在 public/bgm/ 目录下生成 5 首不同情绪的高品质、可循环、100% 无版权背景音乐，供所有视频重复使用。
+"""
+
+import json
+import subprocess
+from pathlib import Path
+
+import numpy as np
+from scipy.signal import butter, lfilter, sosfilt
+import soundfile as sf
+
+SR = 44100
+ROOT_DIR = Path(__file__).resolve().parent.parent
+BGM_DIR = ROOT_DIR / "public" / "bgm"
+
+
+def midi_to_hz(m: float) -> float:
+    return 440.0 * (2.0 ** ((m - 69.0) / 12.0))
+
+
+def lowpass(x: np.ndarray, cutoff: float, order: int = 3) -> np.ndarray:
+    nyq = 0.5 * SR
+    norm_cut = min(0.95, max(0.002, cutoff / nyq))
+    sos = butter(order, norm_cut, btype="low", output="sos")
+    return sosfilt(sos, x)
+
+
+def highpass(x: np.ndarray, cutoff: float, order: int = 2) -> np.ndarray:
+    nyq = 0.5 * SR
+    norm_cut = min(0.95, max(0.002, cutoff / nyq))
+    sos = butter(order, norm_cut, btype="high", output="sos")
+    return sosfilt(sos, x)
+
+
+def bandpass(x: np.ndarray, low: float, high: float, order: int = 2) -> np.ndarray:
+    nyq = 0.5 * SR
+    lo = min(0.92, max(0.002, low / nyq))
+    hi = min(0.96, max(lo + 0.01, high / nyq))
+    sos = butter(order, [lo, hi], btype="band", output="sos")
+    return sosfilt(sos, x)
+
+
+def saw_wave(freq: float, t: np.ndarray) -> np.ndarray:
+    return 2.0 * ((freq * t) % 1.0) - 1.0
+
+
+def tri_wave(freq: float, t: np.ndarray) -> np.ndarray:
+    return 2.0 * np.abs(2.0 * ((freq * t) % 1.0) - 1.0) - 1.0
+
+
+def add_stereo_delay(stereo: np.ndarray, delay_sec: float, feedback: float = 0.35, mix: float = 0.28) -> np.ndarray:
+    """Ping-pong stereo delay for lush electronic space."""
+    d_l = int(delay_sec * SR)
+    d_r = int(delay_sec * 1.5 * SR)
+    out = stereo.copy()
+    n = len(stereo)
+    buf_l = np.zeros(n)
+    buf_r = np.zeros(n)
+    # 3-tap analytical ping-pong (fast vectorized)
+    for tap in range(1, 5):
+        gain = (feedback ** tap) * mix
+        off_l = d_l * tap
+        off_r = d_r * tap
+        if off_l < n:
+            buf_l[off_l:] += stereo[: n - off_l, 1 if tap % 2 else 0] * gain
+        if off_r < n:
+            buf_r[off_r:] += stereo[: n - off_r, 0 if tap % 2 else 1] * gain
+    out[:, 0] += lowpass(buf_l, 3200, order=2)
+    out[:, 1] += lowpass(buf_r, 3200, order=2)
+    return out
+
+
+def add_simple_reverb(stereo: np.ndarray, mix: float = 0.22) -> np.ndarray:
+    """Vectorized multi-tap Schroeder-style stereo room reverb."""
+    taps_l = [(0.0297, 0.50), (0.0371, 0.42), (0.0533, 0.34), (0.0789, 0.25), (0.112, 0.16)]
+    taps_r = [(0.0313, 0.50), (0.0419, 0.42), (0.0591, 0.34), (0.0843, 0.25), (0.119, 0.16)]
+    n = len(stereo)
+    wet = np.zeros_like(stereo)
+    for d, g in taps_l:
+        off = int(d * SR)
+        if off < n:
+            wet[off:, 0] += stereo[: n - off, 0] * g
+    for d, g in taps_r:
+        off = int(d * SR)
+        if off < n:
+            wet[off:, 1] += stereo[: n - off, 1] * g
+    wet[:, 0] = lowpass(wet[:, 0], 4000, order=2)
+    wet[:, 1] = lowpass(wet[:, 1], 4000, order=2)
+    return stereo + wet * mix
+
+
+def synth_kick(punch: float = 1.0) -> np.ndarray:
+    n = int(0.32 * SR)
+    t = np.arange(n) / SR
+    freq = 46.0 + 135.0 * np.exp(-t * 34.0)
+    phase = 2.0 * np.pi * np.cumsum(freq) / SR
+    body = np.sin(phase) * np.exp(-t * 9.5)
+    click = np.sin(2.0 * np.pi * 1400.0 * t) * np.exp(-t * 140.0) * 0.22
+    return np.tanh((body + click) * (1.25 * punch))
+
+
+def synth_snare(rng: np.random.Generator) -> np.ndarray:
+    n = int(0.22 * SR)
+    t = np.arange(n) / SR
+    noise = bandpass(rng.standard_normal(n), 900, 7500, order=2) * np.exp(-t * 18.0)
+    tone = np.sin(2.0 * np.pi * (185.0 + 60.0 * np.exp(-t * 45.0)) * t) * np.exp(-t * 24.0) * 0.55
+    return np.tanh((noise * 0.75 + tone) * 1.1)
+
+
+def synth_clap(rng: np.random.Generator) -> np.ndarray:
+    n = int(0.24 * SR)
+    t = np.arange(n) / SR
+    env = (
+        np.exp(-((t - 0.000) / 0.004) ** 2) * 0.6
+        + np.exp(-((t - 0.011) / 0.005) ** 2) * 0.7
+        + np.exp(-((t - 0.022) / 0.006) ** 2) * 0.85
+        + np.where(t > 0.022, np.exp(-(t - 0.022) * 16.0), 0.0)
+    )
+    noise = bandpass(rng.standard_normal(n), 1100, 5800, order=2)
+    return np.tanh(noise * env * 0.65)
+
+
+def synth_hihat(rng: np.random.Generator, open_hat: bool = False) -> np.ndarray:
+    dur = 0.20 if open_hat else 0.055
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    decay = 13.0 if open_hat else 65.0
+    noise = highpass(rng.standard_normal(n), 6800, order=2)
+    return noise * np.exp(-t * decay) * (0.24 if open_hat else 0.18)
+
+
+def synth_pluck(midi_note: float, dur_sec: float, brightness: float = 2400.0) -> np.ndarray:
+    n = int(dur_sec * SR)
+    t = np.arange(n) / SR
+    f = midi_to_hz(midi_note)
+    # Detuned supersaw/tri blend
+    w = (
+        0.45 * saw_wave(f, t)
+        + 0.35 * saw_wave(f * 1.004, t)
+        + 0.20 * tri_wave(f * 2.0, t)
+    )
+    env = np.minimum(1.0, t / 0.006) * np.exp(-t / max(0.08, dur_sec * 0.42))
+    return lowpass(w * env, brightness, order=2)
+
+
+def synth_pad_chord(midi_notes: list[int], dur_sec: float, cutoff: float = 1350.0) -> np.ndarray:
+    n = int(dur_sec * SR)
+    t = np.arange(n) / SR
+    left = np.zeros(n)
+    right = np.zeros(n)
+    for idx, m in enumerate(midi_notes):
+        f = midi_to_hz(m)
+        w1 = 0.55 * saw_wave(f * 0.997, t) + 0.45 * np.sin(2.0 * np.pi * f * t)
+        w2 = 0.55 * saw_wave(f * 1.003, t) + 0.45 * np.sin(2.0 * np.pi * f * 2.0 * t) * 0.25
+        if idx % 2 == 0:
+            left += w1
+            right += w2
+        else:
+            left += w2
+            right += w1
+    fade_in = np.minimum(1.0, t / 0.35)
+    fade_out = np.minimum(1.0, (dur_sec - t) / 0.35)
+    env = fade_in * fade_out
+    left = lowpass(left * env, cutoff, order=3)
+    right = lowpass(right * env, cutoff, order=3)
+    return np.stack([left, right], axis=1) / max(1, len(midi_notes))
+
+
+def synth_bass_note(midi_note: float, dur_sec: float, cutoff: float = 520.0) -> np.ndarray:
+    n = int(dur_sec * SR)
+    t = np.arange(n) / SR
+    f = midi_to_hz(midi_note)
+    sub = np.sin(2.0 * np.pi * f * t) * 0.65
+    saw = saw_wave(f, t) * 0.35
+    env = np.minimum(1.0, t / 0.008) * np.exp(-t / max(0.12, dur_sec * 0.75))
+    return lowpass((sub + saw) * env, cutoff, order=3)
+
+
+def place_mono(mix: np.ndarray, sig: np.ndarray, start: int, gain: float = 1.0, pan: float = 0.0) -> None:
+    if start >= len(mix):
+        return
+    end = min(len(mix), start + len(sig))
+    seg = sig[: end - start] * gain
+    gl = np.cos((pan + 1.0) * np.pi / 4.0)
+    gr = np.sin((pan + 1.0) * np.pi / 4.0)
+    mix[start:end, 0] += seg * gl
+    mix[start:end, 1] += seg * gr
+
+
+def place_stereo(mix: np.ndarray, sig: np.ndarray, start: int, gain: float = 1.0) -> None:
+    if start >= len(mix):
+        return
+    end = min(len(mix), start + len(sig))
+    mix[start:end] += sig[: end - start] * gain
+
+
+def render_track(spec: dict, out_mp3: Path) -> None:
+    rng = np.random.default_rng(spec["seed"])
+    bpm = spec["bpm"]
+    beat = 60.0 / bpm
+    step16 = beat / 4.0
+    bars = spec["bars"]
+    bar_sec = 4.0 * beat
+    total_sec = bars * bar_sec
+    total_samples = int(total_sec * SR)
+
+    drums = np.zeros((total_samples, 2))
+    music = np.zeros((total_samples, 2))
+    sidechain = np.ones(total_samples)
+
+    kick = synth_kick(spec.get("kick_punch", 1.0))
+    snare = synth_snare(rng)
+    clap = synth_clap(rng)
+
+    chords = spec["chords"]
+    bass_notes = spec["bass"]
+    arp_pattern = spec["arp_pattern"]
+    kick_steps = set(spec["kick_steps"])
+    snare_steps = set(spec["snare_steps"])
+    hat_style = spec.get("hat_style", "16th")
+    use_clap = spec.get("use_clap", True)
+
+    for bar in range(bars):
+        bar_start = int(bar * bar_sec * SR)
+        chord_idx = bar % len(chords)
+        chord = chords[chord_idx]
+        bass_root = bass_notes[chord_idx]
+
+        # Arrangement dynamics:
+        # bars 0-1: clean intro (pad + arp + light hats)
+        # bars 2..bars-1: full groove with occasional bar-level drum fill
+        is_intro = bar < 2
+        is_break = (bars >= 24) and (bar in (16, 17))
+        full_drums = not is_intro and not is_break
+
+        # 1. Warm stereo Pad
+        pad_gain = spec.get("pad_gain", 0.34) * (1.15 if is_break else 1.0)
+        pad_sig = synth_pad_chord(chord, bar_sec + 0.15, cutoff=spec.get("pad_cutoff", 1300))
+        place_stereo(music, pad_sig, bar_start, gain=pad_gain)
+
+        # 2. Step sequencer (16 steps per bar)
+        for s in range(16):
+            st = int((bar * bar_sec + s * step16) * SR)
+            if st >= total_samples:
+                break
+
+            # Kick + Sidechain ducking
+            if full_drums and s in kick_steps:
+                place_mono(drums, kick, st, gain=spec.get("kick_gain", 0.85), pan=0.0)
+                duck_n = int(0.18 * SR)
+                de = min(total_samples, st + duck_n)
+                curve = 0.42 + 0.58 * (np.linspace(0.0, 1.0, de - st) ** 0.55)
+                sidechain[st:de] = np.minimum(sidechain[st:de], curve)
+
+            # Snare / Clap
+            if full_drums and s in snare_steps:
+                hit = clap if use_clap else snare
+                place_mono(drums, hit, st, gain=spec.get("snare_gain", 0.58), pan=0.05)
+
+            # Hi-hats
+            if not is_break:
+                if hat_style == "16th":
+                    is_open = (s == 14) and full_drums
+                    hat = synth_hihat(rng, open_hat=is_open)
+                    vel = 0.9 if (s % 4 == 2) else (0.55 if s % 2 == 0 else 0.35)
+                    if is_intro and s % 2 == 1:
+                        continue
+                    place_mono(drums, hat, st, gain=vel * spec.get("hat_gain", 0.55), pan=0.18 if s % 2 else -0.15)
+                elif hat_style == "8th" and s % 2 == 0:
+                    hat = synth_hihat(rng, open_hat=(s == 14 and full_drums))
+                    vel = 0.85 if (s % 4 == 2) else 0.5
+                    place_mono(drums, hat, st, gain=vel * spec.get("hat_gain", 0.45), pan=0.12)
+
+            # Rolling Bassline
+            if not is_break and s in spec["bass_steps"]:
+                oct_up = 12 if (s in (6, 14)) else 0
+                b_sig = synth_bass_note(bass_root + oct_up, step16 * 1.9, cutoff=spec.get("bass_cutoff", 520))
+                place_mono(music, b_sig, st, gain=spec.get("bass_gain", 0.58), pan=0.0)
+
+            # Melodic Synth Arpeggio Pluck
+            arp_idx = arp_pattern[s]
+            if arp_idx is not None:
+                note_m = chord[arp_idx % len(chord)] + (12 if arp_idx >= len(chord) else 0)
+                p_sig = synth_pluck(note_m, step16 * 2.2, brightness=spec.get("arp_bright", 2500))
+                pan = -0.35 if (s % 2 == 0) else 0.35
+                place_mono(music, p_sig, st, gain=spec.get("arp_gain", 0.30), pan=pan)
+
+    # Apply stereo delay & reverb to melodic/pad layer (keep drums dry & punchy!)
+    music = add_stereo_delay(music, delay_sec=beat * 0.75, feedback=0.32, mix=0.26)
+    music = add_simple_reverb(music, mix=0.22)
+
+    # Apply sidechain compression to music bus
+    music[:, 0] *= sidechain
+    music[:, 1] *= sidechain
+
+    mix = drums + music
+
+    # Smooth loop-safe fade at very edges (0.2s)
+    fade = int(0.25 * SR)
+    mix[:fade] *= np.linspace(0.0, 1.0, fade)[:, None]
+    mix[-fade:] *= np.linspace(1.0, 0.0, fade)[:, None]
+
+    # Gentle bus mastering (soft tape saturation + peak normalize to -1.2dB)
+    mix = np.tanh(mix * 1.15)
+    peak = np.max(np.abs(mix)) + 1e-9
+    mix = mix / peak * 0.88
+
+    tmp_wav = out_mp3.with_suffix(".wav")
+    sf.write(str(tmp_wav), mix, SR)
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-loglevel",
+            "error",
+            "-i",
+            str(tmp_wav),
+            "-c:a",
+            "libmp3lame",
+            "-b:a",
+            "192k",
+            str(out_mp3),
+        ],
+        check=True,
+    )
+    tmp_wav.unlink(missing_ok=True)
+    print(f"  ✓ 已生成 {out_mp3.name} ({total_sec:.1f}s | {bpm} BPM | {spec['label']})")
+
+
+TRACKS = [
+    {
+        "id": "tech_pulse",
+        "label": "科技硬核律动 (116 BPM)",
+        "best_for": "AI 架构拆解、大模型原理、芯片算力、硬核科普（默认推荐）",
+        "seed": 101,
+        "bpm": 116,
+        "bars": 44,
+        "chords": [[57, 60, 64, 67], [53, 57, 60, 64], [48, 52, 55, 60], [55, 59, 62, 67]],
+        "bass": [33, 29, 36, 31],
+        "kick_steps": [0, 4, 8, 12],
+        "snare_steps": [4, 12],
+        "bass_steps": [0, 2, 4, 6, 8, 10, 12, 14],
+        "arp_pattern": [0, None, 1, 2, None, 3, 2, 1, 0, None, 2, 3, 4, None, 2, 1],
+        "hat_style": "16th",
+        "use_clap": True,
+        "pad_cutoff": 1400,
+        "arp_bright": 2800,
+        "arp_gain": 0.32,
+        "pad_gain": 0.34,
+    },
+    {
+        "id": "suspense_reveal",
+        "label": "悬念揭秘推进 (105 BPM)",
+        "best_for": "「你敢信吗」「颠覆认知」「内幕揭秘」类强钩子爆款科普",
+        "seed": 202,
+        "bpm": 105,
+        "bars": 40,
+        "chords": [[50, 53, 57, 62], [46, 50, 53, 58], [48, 52, 55, 60], [45, 49, 52, 57]],
+        "bass": [38, 34, 36, 33],
+        "kick_steps": [0, 6, 8, 14],
+        "snare_steps": [4, 12],
+        "bass_steps": [0, 3, 6, 8, 11, 14],
+        "arp_pattern": [0, 2, None, 1, 3, None, 2, 0, 1, None, 3, 2, None, 4, 2, 1],
+        "hat_style": "16th",
+        "use_clap": False,
+        "pad_cutoff": 1100,
+        "arp_bright": 2200,
+        "arp_gain": 0.28,
+        "pad_gain": 0.40,
+    },
+    {
+        "id": "cyber_drive",
+        "label": "赛博高速动感 (124 BPM)",
+        "best_for": "快节奏方案 PK、AI 新品速递、性能跑分榜单",
+        "seed": 303,
+        "bpm": 124,
+        "bars": 48,
+        "chords": [[52, 55, 59, 64], [48, 52, 55, 60], [55, 59, 62, 67], [50, 54, 57, 62]],
+        "bass": [40, 36, 31, 38],
+        "kick_steps": [0, 4, 8, 12],
+        "snare_steps": [4, 12],
+        "bass_steps": [0, 2, 3, 6, 8, 10, 11, 14],
+        "arp_pattern": [0, 1, 2, 3, 2, 1, 0, 2, 3, 4, 3, 2, 1, 2, 3, 1],
+        "hat_style": "16th",
+        "use_clap": True,
+        "pad_cutoff": 1650,
+        "arp_bright": 3400,
+        "arp_gain": 0.34,
+        "pad_gain": 0.30,
+    },
+    {
+        "id": "future_minimal",
+        "label": "极简未来冷静 (98 BPM)",
+        "best_for": "深度行业分析、商业逻辑、趋势预判（轻柔不抢人声）",
+        "seed": 404,
+        "bpm": 98,
+        "bars": 36,
+        "chords": [[48, 52, 55, 59], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 66]],
+        "bass": [36, 33, 29, 31],
+        "kick_steps": [0, 10],
+        "snare_steps": [4, 12],
+        "bass_steps": [0, 6, 10],
+        "arp_pattern": [0, None, None, 2, None, 1, None, 3, 0, None, 2, None, 3, None, 1, None],
+        "hat_style": "8th",
+        "use_clap": True,
+        "kick_gain": 0.65,
+        "snare_gain": 0.42,
+        "pad_cutoff": 1050,
+        "arp_bright": 1900,
+        "arp_gain": 0.25,
+        "pad_gain": 0.38,
+    },
+    {
+        "id": "epic_breakthrough",
+        "label": "史诗突破燃向 (112 BPM)",
+        "best_for": "国产科技突围、历史里程碑、燃向科技逆袭",
+        "seed": 505,
+        "bpm": 112,
+        "bars": 42,
+        "chords": [[48, 51, 55, 60], [56, 60, 63, 68], [51, 55, 58, 63], [58, 62, 65, 70]],
+        "bass": [36, 32, 39, 34],
+        "kick_steps": [0, 4, 8, 12, 14],
+        "snare_steps": [4, 12],
+        "bass_steps": [0, 2, 4, 8, 10, 12],
+        "arp_pattern": [0, None, 2, None, 3, 2, 1, None, 0, 2, 3, None, 4, 3, 2, 1],
+        "hat_style": "16th",
+        "use_clap": False,
+        "kick_punch": 1.2,
+        "pad_cutoff": 1750,
+        "arp_bright": 3000,
+        "arp_gain": 0.33,
+        "pad_gain": 0.42,
+    },
+    {
+        "id": "dark_matrix",
+        "label": "暗黑矩阵黑客风 (110 BPM)",
+        "best_for": "网络安全、底层黑匣子揭秘、算法博弈",
+        "seed": 606,
+        "bpm": 110,
+        "bars": 42,
+        "chords": [[50, 53, 57, 60], [51, 55, 58, 63], [48, 52, 55, 60], [45, 49, 52, 57]],
+        "bass": [38, 39, 36, 33],
+        "kick_steps": [0, 3, 8, 11],
+        "snare_steps": [4, 12],
+        "bass_steps": [0, 2, 3, 6, 8, 10, 11, 14],
+        "arp_pattern": [0, 1, None, 2, 3, None, 1, 2, 0, 3, None, 2, 1, None, 3, 2],
+        "hat_style": "16th",
+        "use_clap": False,
+        "pad_cutoff": 1200,
+        "arp_bright": 2600,
+        "arp_gain": 0.32,
+        "pad_gain": 0.35,
+    },
+    {
+        "id": "quantum_leap",
+        "label": "量子跃迁高能电音 (120 BPM)",
+        "best_for": "量子计算、物理前沿、颠覆性技术突破",
+        "seed": 707,
+        "bpm": 120,
+        "bars": 46,
+        "chords": [[54, 57, 61, 66], [50, 54, 57, 62], [57, 61, 64, 69], [52, 56, 59, 64]],
+        "bass": [30, 38, 33, 40],
+        "kick_steps": [0, 4, 8, 12],
+        "snare_steps": [4, 12],
+        "bass_steps": [0, 2, 4, 6, 8, 10, 12, 14],
+        "arp_pattern": [0, 2, 1, 3, 4, 3, 2, 1, 0, 2, 3, 4, 3, 2, 1, 2],
+        "hat_style": "16th",
+        "use_clap": True,
+        "pad_cutoff": 1550,
+        "arp_bright": 3200,
+        "arp_gain": 0.33,
+        "pad_gain": 0.33,
+    },
+    {
+        "id": "neural_flow",
+        "label": "神经网络深度思考 (102 BPM)",
+        "best_for": "深度学习原理、思维模型、长逻辑链条拆解",
+        "seed": 808,
+        "bpm": 102,
+        "bars": 38,
+        "chords": [[55, 58, 62, 67], [51, 55, 58, 63], [53, 57, 60, 65], [50, 54, 57, 62]],
+        "bass": [31, 39, 29, 38],
+        "kick_steps": [0, 6, 10],
+        "snare_steps": [4, 12],
+        "bass_steps": [0, 4, 6, 10, 12],
+        "arp_pattern": [0, None, 1, 2, None, 3, None, 2, 0, None, 2, 3, None, 1, 2, None],
+        "hat_style": "8th",
+        "use_clap": True,
+        "pad_cutoff": 1180,
+        "arp_bright": 2100,
+        "arp_gain": 0.28,
+        "pad_gain": 0.38,
+    },
+    {
+        "id": "silicon_storm",
+        "label": "硅谷算力风暴 (128 BPM)",
+        "best_for": "科技巨头大战、算力军备竞赛、高燃数据飙升",
+        "seed": 909,
+        "bpm": 128,
+        "bars": 48,
+        "chords": [[52, 55, 59, 64], [55, 59, 62, 67], [57, 60, 64, 69], [50, 54, 57, 62]],
+        "bass": [40, 31, 33, 38],
+        "kick_steps": [0, 4, 8, 12, 15],
+        "snare_steps": [4, 12],
+        "bass_steps": [0, 1, 2, 4, 6, 8, 9, 10, 12, 14],
+        "arp_pattern": [0, 1, 2, 3, 4, 3, 2, 3, 0, 2, 1, 3, 4, 2, 3, 1],
+        "hat_style": "16th",
+        "use_clap": True,
+        "kick_punch": 1.2,
+        "pad_cutoff": 1700,
+        "arp_bright": 3500,
+        "arp_gain": 0.35,
+        "pad_gain": 0.31,
+    },
+    {
+        "id": "mystery_code",
+        "label": "神秘代码悬疑解码 (95 BPM)",
+        "best_for": "99%的人不知道的真相、冷门技术辟谣、悬疑开篇",
+        "seed": 1010,
+        "bpm": 95,
+        "bars": 36,
+        "chords": [[48, 51, 55, 59], [44, 48, 51, 56], [46, 50, 53, 58], [43, 47, 50, 55]],
+        "bass": [36, 32, 34, 31],
+        "kick_steps": [0, 7, 10],
+        "snare_steps": [4, 12],
+        "bass_steps": [0, 7, 10, 14],
+        "arp_pattern": [0, None, 2, None, 1, None, 3, None, 0, None, 3, None, 2, None, 1, None],
+        "hat_style": "8th",
+        "use_clap": False,
+        "pad_cutoff": 980,
+        "arp_bright": 1850,
+        "arp_gain": 0.27,
+        "pad_gain": 0.42,
+    },
+    {
+        "id": "neon_horizon",
+        "label": "霓虹地平线复古未来 (114 BPM)",
+        "best_for": "技术发展史、时间轴演进、未来趋势展望",
+        "seed": 1111,
+        "bpm": 114,
+        "bars": 44,
+        "chords": [[57, 60, 64, 69], [52, 55, 59, 64], [53, 57, 60, 65], [55, 59, 62, 67]],
+        "bass": [33, 40, 29, 31],
+        "kick_steps": [0, 4, 8, 12],
+        "snare_steps": [4, 12],
+        "bass_steps": [0, 2, 4, 6, 8, 10, 12, 14],
+        "arp_pattern": [0, 1, 2, None, 3, 2, 1, None, 0, 2, 3, None, 4, 3, 2, None],
+        "hat_style": "16th",
+        "use_clap": False,
+        "pad_cutoff": 1500,
+        "arp_bright": 2750,
+        "arp_gain": 0.31,
+        "pad_gain": 0.37,
+    },
+    {
+        "id": "victory_march",
+        "label": "破局逆袭高燃进行曲 (118 BPM)",
+        "best_for": "国产AI破局、开源逆袭、打破垄断高燃叙事",
+        "seed": 1212,
+        "bpm": 118,
+        "bars": 44,
+        "chords": [[48, 51, 55, 60], [51, 55, 58, 63], [53, 56, 60, 65], [55, 59, 62, 67]],
+        "bass": [36, 39, 29, 31],
+        "kick_steps": [0, 4, 8, 10, 12],
+        "snare_steps": [4, 12],
+        "bass_steps": [0, 2, 4, 6, 8, 10, 12, 14],
+        "arp_pattern": [0, 2, 3, 2, 1, 3, 4, 3, 0, 2, 3, 4, 3, 2, 1, 3],
+        "hat_style": "16th",
+        "use_clap": True,
+        "kick_punch": 1.25,
+        "pad_cutoff": 1800,
+        "arp_bright": 3100,
+        "arp_gain": 0.34,
+        "pad_gain": 0.40,
+    },
+]
+
+
+def build_library(force: bool = False) -> None:
+    BGM_DIR.mkdir(parents=True, exist_ok=True)
+    catalog = []
+    print(f"🎵 正在构建「AI风向标」可复用免版权 BGM 音乐库 -> {BGM_DIR}\n")
+    for spec in TRACKS:
+        out_mp3 = BGM_DIR / f"{spec['id']}.mp3"
+        if out_mp3.exists() and out_mp3.stat().st_size > 0 and not force:
+            print(f"  ⚡ 已存在，跳过生成: {out_mp3.name} ({spec['label']})")
+        else:
+            render_track(spec, out_mp3)
+        catalog.append(
+            {
+                "id": spec["id"],
+                "file": f"bgm/{spec['id']}.mp3",
+                "label": spec["label"],
+                "bpm": spec["bpm"],
+                "best_for": spec["best_for"],
+            }
+        )
+    catalog_path = BGM_DIR / "catalog.json"
+    catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"\n✅ 音乐库构建完成！共 {len(catalog)} 首曲目，目录索引已保存至: {catalog_path}")
+
+
+if __name__ == "__main__":
+    build_library()

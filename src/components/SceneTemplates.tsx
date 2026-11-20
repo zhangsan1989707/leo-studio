@@ -104,7 +104,8 @@ const HookScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, duration
   const { words } = useContext(SceneCtx);
   const th = useTheme();
   const lines = v.lines ?? [];
-  const starts = lines.map((l, i) => resolveCue(words, fps, l.at, 2 + i * 16));
+  // 首帧即高潮：lines[0] 强制第 0 帧立刻砸屏并触发重击音效，避免信息流前 1 秒画面冷启动
+  const starts = lines.map((l, i) => (i === 0 ? 0 : resolveCue(words, fps, l.at, 2 + i * 16)));
   const statStart = resolveCue(words, fps, v.stat?.at, 2 + lines.length * 16);
   let sx = 0;
   let sy = 0;

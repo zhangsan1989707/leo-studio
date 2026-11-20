@@ -695,7 +695,8 @@ def generate_script_via_gemini(topic: str, slug: str) -> Path:
 
 严格约束：
 1. 6~8 个分镜，使用内置 `type`：hook / versus / flow / bignumber / bars / analogy / code / timeline / quote / media / outro。
-2. 所有 `at` / `titleAt` / `emphasis` / `redWords` 的关键词必须能在对应分镜的 `narration` 中逐字匹配到。
+2. 黄金前 15 字法则：默认信息流观众未看过封面，`scene-1-hook` 口播前 15 字内必须直接抛出完整核心反常识结论或悬念（可轮换「反常识直甩 / 极端后果前置 / 认知反转 / 痛点直戳」，不要机械重复「你敢信吗」）。
+3. 所有 `at` / `titleAt` / `emphasis` / `redWords` 的关键词必须能在对应分镜的 `narration` 中逐字匹配到。
 
 严格参照以下 JSON 结构和字段规范（直接输出合法 JSON）：
 {example_json}

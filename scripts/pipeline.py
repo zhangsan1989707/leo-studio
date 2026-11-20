@@ -130,7 +130,19 @@ def fallback_words_from_text(text: str, duration_sec: float) -> list[dict]:
 
 
 VALID_THEMES = ("dark_yellow", "apple", "claude", "financial", "terminal")
-VALID_SCENE_TYPES = ("hook", "versus", "flow", "bignumber", "bars", "analogy", "code", "outro")
+VALID_SCENE_TYPES = (
+    "hook",
+    "versus",
+    "flow",
+    "bignumber",
+    "bars",
+    "analogy",
+    "code",
+    "timeline",
+    "quote",
+    "media",
+    "outro",
+)
 _NORM_RE = re.compile(r"[\s，。！？、；：,.!?;:“”\"'‘’（）()《》【】\-—…·]")
 
 
@@ -219,6 +231,16 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
             errors.append(f"[{sid}] flow 分镜缺少 visual.nodes")
         elif stype == "code" and not visual.get("code"):
             errors.append(f"[{sid}] code 分镜缺少 visual.code")
+        elif stype == "timeline" and not visual.get("events"):
+            errors.append(f"[{sid}] timeline 分镜缺少 visual.events")
+        elif stype == "quote" and not (
+            isinstance(visual.get("quote"), dict) and visual["quote"].get("text")
+        ):
+            errors.append(f"[{sid}] quote 分镜缺少 visual.quote.text")
+        elif stype == "media" and not (
+            isinstance(visual.get("media"), dict) and visual["media"].get("src")
+        ):
+            errors.append(f"[{sid}] media 分镜缺少 visual.media.src")
 
         nar_norm = _norm_text(narration)
         if nar_norm:
@@ -259,6 +281,13 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
             for i, ck in enumerate(visual.get("checklist") or []):
                 if isinstance(ck, dict) and ck.get("at"):
                     at_pairs.append((f"checklist[{i}].at", str(ck["at"])))
+            for i, ev in enumerate(visual.get("events") or []):
+                if isinstance(ev, dict) and ev.get("at"):
+                    at_pairs.append((f"events[{i}].at", str(ev["at"])))
+            for k in ("quote", "media"):
+                obj = visual.get(k)
+                if isinstance(obj, dict) and obj.get("at"):
+                    at_pairs.append((f"{k}.at", str(obj["at"])))
 
             for field, val in at_pairs:
                 if _norm_text(val) not in nar_norm:
@@ -629,7 +658,7 @@ def generate_script_via_gemini(topic: str, slug: str) -> Path:
 {bgm_guide}
 
 严格约束：
-1. 6~8 个分镜，使用 8 种内置 `type`：hook / versus / flow / bignumber / bars / analogy / code / outro。
+1. 6~8 个分镜，使用内置 `type`：hook / versus / flow / bignumber / bars / analogy / code / timeline / quote / media / outro。
 2. 所有 `at` / `titleAt` / `emphasis` / `redWords` 的关键词必须能在对应分镜的 `narration` 中逐字匹配到。
 
 严格参照以下 JSON 结构和字段规范（直接输出合法 JSON）：

@@ -10,6 +10,9 @@ export type SceneType =
   | 'bars' // 数据柱状对比：计数滚动 + 柱子生长
   | 'analogy' // 人话翻译：A → B 比喻变形
   | 'code' // 极客终端：逐字打字机
+  | 'timeline' // 技术演进：垂直发光时间轴 + 里程碑节点
+  | 'quote' // 大字金句：大佬原话 / 核心洞察引述卡片
+  | 'media' // 图文展示：截图 / AI 配图 / 图表容器 + 动态推镜
   | 'outro'; // 总结清单 + 关注引导 + 评论区提问
 
 export type ThemeId = 'dark_yellow' | 'apple' | 'claude' | 'financial' | 'terminal';
@@ -63,6 +66,22 @@ export interface SceneVisual {
   // code
   file?: string;
   code?: string[];
+
+  // timeline
+  events?: { year: string; title: string; desc?: string; highlight?: boolean; at?: string }[];
+
+  // quote
+  quote?: { text: string; author?: string; role?: string; badge?: string; at?: string };
+
+  // media
+  media?: {
+    src: string;
+    caption?: string;
+    aspect?: '16:9' | '4:3' | '1:1';
+    badge?: string;
+    zoom?: boolean;
+    at?: string;
+  };
 
   // outro
   checklist?: CueText[];

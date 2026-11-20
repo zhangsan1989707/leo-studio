@@ -921,6 +921,333 @@ const OutroScene: React.FC<{ v: SceneVisual; accountName: string; duration: numb
   );
 };
 
+/* ============ 9. TIMELINE：技术演进时间轴 ============ */
+const TimelineScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const { words } = useContext(SceneCtx);
+  const th = useTheme();
+  const events = v.events ?? [];
+  const starts = events.map((ev, i) => resolveCue(words, fps, ev.at, 10 + i * 32));
+  const lastStart = starts[starts.length - 1] ?? 10;
+  const lineEnd = Math.max(24, lastStart + 16);
+  const lineP = interpolate(frame, [6, lineEnd], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+  return (
+    <Box>
+      <Header v={v} />
+      <div style={{ position: 'relative', paddingLeft: 66, display: 'flex', flexDirection: 'column', gap: 22, marginTop: 8 }}>
+        {/* 背景虚线轨 */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 24,
+            top: 24,
+            bottom: 24,
+            width: 6,
+            background: th.line,
+            borderRadius: 4,
+          }}
+        />
+        {/* 生长主轴 */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 24,
+            top: 24,
+            bottom: 24,
+            width: 6,
+            background: th.accent,
+            borderRadius: 4,
+            transformOrigin: 'top',
+            transform: `scaleY(${lineP})`,
+            boxShadow: `0 0 18px ${th.accentGlow}`,
+          }}
+        />
+        {events.map((ev, i) => {
+          const st = starts[i];
+          const active = frame >= st;
+          const isHl = ev.highlight ?? i === events.length - 1;
+          return (
+            <div key={i} style={{ position: 'relative' }}>
+              {/* 节点圆点 */}
+              <div
+                style={{
+                  position: 'absolute',
+                  left: -53,
+                  top: 28,
+                  width: 28,
+                  height: 28,
+                  borderRadius: '50%',
+                  background: active ? (isHl ? th.accent : th.text) : th.bg2,
+                  border: `5px solid ${active ? th.accent : th.line}`,
+                  boxShadow: active && isHl ? `0 0 20px ${th.accentGlow}` : 'none',
+                }}
+              />
+              <Pop start={st} from="right">
+                <div
+                  style={{
+                    position: 'relative',
+                    background: isHl ? th.cardActive : th.card,
+                    border: `${th.isLight ? 3 : 3}px solid ${isHl ? th.accent : th.cardBorder}`,
+                    borderRadius: th.radius,
+                    padding: '20px 26px',
+                    boxShadow: isHl ? `0 14px 40px ${th.accentGlow}` : th.cardShadow,
+                    overflow: 'hidden',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+                    <span
+                      style={{
+                        background: isHl ? th.accent : th.bg2,
+                        color: isHl ? th.accentText : th.accent,
+                        fontFamily: MONO,
+                        fontSize: 28,
+                        fontWeight: 900,
+                        padding: '4px 14px',
+                        borderRadius: th.isLight ? 999 : 8,
+                        border: isHl ? 'none' : `2px solid ${th.cardBorder}`,
+                      }}
+                    >
+                      {ev.year}
+                    </span>
+                    <span style={{ color: th.text, fontSize: 38, fontWeight: 900 }}>{ev.title}</span>
+                  </div>
+                  {ev.desc && (
+                    <div style={{ color: th.muted, fontSize: 30, fontWeight: 700, marginTop: 8, lineHeight: 1.35 }}>
+                      {ev.desc}
+                    </div>
+                  )}
+                  {isHl && <LightSweep start={st + 8} every={65} />}
+                </div>
+                <Sfx kind="pop" at={st} volume={0.45} />
+              </Pop>
+            </div>
+          );
+        })}
+      </div>
+      <StickerLayer v={v} fallback={lastStart} style={{ top: 120 }} />
+    </Box>
+  );
+};
+
+/* ============ 10. QUOTE：大字金句卡片 ============ */
+const QuoteScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
+  const frame = useCurrentFrame();
+  const th = useTheme();
+  const q = v.quote;
+  const qStart = useCue(q?.at, 8);
+  const eStart = useCue(v.explain?.at, qStart + 42);
+  if (!q) return null;
+
+  return (
+    <Box>
+      <Header v={v} />
+      <Pop start={qStart} from="up" style={{ marginTop: 12 }}>
+        <div
+          style={{
+            position: 'relative',
+            background: th.cardActive,
+            border: `${th.isLight ? 3 : 4}px solid ${th.accent}`,
+            borderRadius: th.radius + 4,
+            padding: '44px 40px 38px',
+            boxShadow: `0 20px 56px ${th.accentGlow}`,
+            overflow: 'hidden',
+          }}
+        >
+          <div
+            style={{
+              position: 'absolute',
+              top: 6,
+              left: 24,
+              fontSize: 130,
+              lineHeight: 1,
+              fontFamily: SERIF_FONT,
+              color: th.accent,
+              opacity: 0.28,
+              pointerEvents: 'none',
+            }}
+          >
+            “
+          </div>
+          {q.badge && (
+            <div style={{ marginBottom: 18 }}>
+              <span
+                style={{
+                  background: th.accent,
+                  color: th.accentText,
+                  fontSize: 26,
+                  fontWeight: 900,
+                  padding: '6px 18px',
+                  borderRadius: th.isLight ? 999 : 8,
+                }}
+              >
+                {q.badge}
+              </span>
+            </div>
+          )}
+          <div
+            style={{
+              position: 'relative',
+              fontFamily: th.serifTitle ? SERIF_FONT : FONT,
+              fontSize: q.text.length > 44 ? 44 : 52,
+              fontWeight: 900,
+              lineHeight: 1.4,
+              color: th.text,
+            }}
+          >
+            {q.text}
+          </div>
+          {(q.author || q.role) && (
+            <div
+              style={{
+                marginTop: 28,
+                paddingTop: 20,
+                borderTop: `2px solid ${th.line}`,
+                display: 'flex',
+                alignItems: 'baseline',
+                justifyContent: 'space-between',
+                gap: 16,
+              }}
+            >
+              <span style={{ color: th.accent, fontSize: 36, fontWeight: 900 }}>— {q.author ?? ''}</span>
+              {q.role && <span style={{ color: th.muted, fontSize: 28, fontWeight: 700 }}>{q.role}</span>}
+            </div>
+          )}
+          <LightSweep start={qStart + 10} every={75} />
+        </div>
+        <Sfx kind="hit" at={qStart} volume={0.55} />
+      </Pop>
+      {v.explain && frame >= eStart && (
+        <Pop start={eStart} from="up" style={{ marginTop: 34 }}>
+          <div
+            style={{
+              background: th.card,
+              borderLeft: `14px solid ${th.accent}`,
+              borderRadius: th.radius,
+              padding: '24px 30px',
+              color: th.text,
+              fontSize: 40,
+              fontWeight: 900,
+              lineHeight: 1.4,
+              boxShadow: th.cardShadow,
+            }}
+          >
+            💡 {v.explain.text}
+          </div>
+          <Sfx kind="ding" at={eStart} volume={0.5} />
+        </Pop>
+      )}
+      <StickerLayer v={v} fallback={eStart} style={{ top: 120 }} />
+    </Box>
+  );
+};
+
+/* ============ 11. MEDIA：图文 / 截图 / AI配图展示 ============ */
+const MediaScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, duration }) => {
+  const frame = useCurrentFrame();
+  const th = useTheme();
+  const m = v.media;
+  const mStart = useCue(m?.at, 8);
+  const eStart = useCue(v.explain?.at, mStart + 42);
+  if (!m) return null;
+
+  const isRemote = /^https?:\/\//i.test(m.src);
+  const imgSrc = isRemote ? m.src : staticFile(m.src);
+  const heightMap = { '16:9': 540, '4:3': 660, '1:1': 760 } as const;
+  const boxHeight = heightMap[m.aspect ?? '16:9'];
+  const kenBurns = m.zoom === false ? 1 : interpolate(frame, [mStart, Math.max(mStart + 30, duration)], [1, 1.08], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  return (
+    <Box>
+      <Header v={v} />
+      <Pop start={mStart} from="up">
+        <div
+          style={{
+            position: 'relative',
+            height: boxHeight,
+            borderRadius: th.radius,
+            border: `${th.isLight ? 3 : 4}px solid ${th.accent}`,
+            background: th.card,
+            overflow: 'hidden',
+            boxShadow: `0 20px 52px ${th.accentGlow}`,
+          }}
+        >
+          <Img
+            src={imgSrc}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              transform: `scale(${kenBurns})`,
+            }}
+          />
+          {m.badge && (
+            <div
+              style={{
+                position: 'absolute',
+                top: 20,
+                left: 20,
+                background: th.accent,
+                color: th.accentText,
+                fontSize: 28,
+                fontWeight: 900,
+                padding: '6px 18px',
+                borderRadius: th.isLight ? 999 : 8,
+                boxShadow: '0 8px 24px rgba(0,0,0,0.35)',
+              }}
+            >
+              {m.badge}
+            </div>
+          )}
+          {m.caption && (
+            <div
+              style={{
+                position: 'absolute',
+                left: 0,
+                right: 0,
+                bottom: 0,
+                padding: '28px 24px 18px',
+                background: 'linear-gradient(to top, rgba(0,0,0,0.82), rgba(0,0,0,0))',
+                color: '#FFFFFF',
+                fontSize: 32,
+                fontWeight: 800,
+              }}
+            >
+              {m.caption}
+            </div>
+          )}
+        </div>
+        <Sfx kind="pop" at={mStart} volume={0.5} />
+      </Pop>
+      {v.explain && frame >= eStart && (
+        <Pop start={eStart} from="up" style={{ marginTop: 32 }}>
+          <div
+            style={{
+              background: th.cardActive,
+              borderLeft: `14px solid ${th.accent}`,
+              borderRadius: th.radius,
+              padding: '22px 28px',
+              color: th.text,
+              fontSize: 40,
+              fontWeight: 900,
+              lineHeight: 1.4,
+              boxShadow: th.cardShadow,
+            }}
+          >
+            {v.explain.text}
+          </div>
+          <Sfx kind="ding" at={eStart} volume={0.5} />
+        </Pop>
+      )}
+      <StickerLayer v={v} fallback={eStart} style={{ top: 120 }} />
+    </Box>
+  );
+};
+
 /* ============ 入口 ============ */
 export const SceneRenderer: React.FC<{ scene: SceneItem; accountName: string; duration: number }> = ({
   scene,
@@ -943,6 +1270,12 @@ export const SceneRenderer: React.FC<{ scene: SceneItem; accountName: string; du
       return <AnalogyScene v={v} />;
     case 'code':
       return <CodeScene v={v} />;
+    case 'timeline':
+      return <TimelineScene v={v} />;
+    case 'quote':
+      return <QuoteScene v={v} />;
+    case 'media':
+      return <MediaScene v={v} duration={duration} />;
     case 'outro':
       return <OutroScene v={v} accountName={accountName} duration={duration} />;
     default:

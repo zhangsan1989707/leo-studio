@@ -86,7 +86,7 @@ python3 scripts/bgm_library.py
 
 每个 `scene`：`id`（唯一，建议 `scene-N-type`）/ `type` / `narration`（配音文案）/ `visual{}`。`audioFile` / `durationInFrames` / `startFrame` / `words` 由流水线自动填充，**不要手写**。
 
-### 8 种分镜类型（`SceneType`，定义于 `src/types.ts`）
+### 11 种分镜类型（`SceneType`，定义于 `src/types.ts`）
 
 | `type` | 用途 | 关键 `visual` 字段 |
 | :--- | :--- | :--- |
@@ -97,6 +97,9 @@ python3 scripts/bgm_library.py
 | `bars` | 硬核数据柱状对比 | `bars[]`, `caption{}` |
 | `analogy` | 人话翻译 A→B 比喻 | `from{}`, `to{}`, `explain{}` |
 | `code` | 极客终端逐行打字机 | `file`, `code[]` |
+| `timeline` | 技术演进 / 事件时间轴 | `events[]`（年份/节点依次弹入） |
+| `quote` | 大字金句 / 大佬原话 | `quote{}`, `explain{}` |
+| `media` | 截图 / AI 配图展示容器 | `media{}`, `explain{}` |
 | `outro` | 总结清单 + 涨粉引导 | `checklist[]`, `question`, `cta` |
 
 ### 音画同步：`at` 字段

@@ -5,10 +5,11 @@
   "topic": "60秒扒光 DeepSeek 掀翻硅谷的 2 大架构底牌",
   "accountName": "AI风向标",
   "accountTag": "AI TRENDS",
+  "theme": "apple",
   "voice": "zh-CN-YunxiNeural",
   "rate": "+18%",
-  "bgm": "random",
-  "bgmVolume": 0.26,
+  "bgm": "victory_march",
+  "bgmVolume": 0.38,
   "fps": 30,
   "width": 1080,
   "height": 1920,
@@ -16,15 +17,16 @@
     {
       "id": "scene-1-hook",
       "type": "hook",
-      "narration": "你敢信吗？硅谷巨头烧掉几百亿美金训练大模型，而DeepSeek只花不到600万美元，用十分之一的算力就直接掀翻了牌桌！它到底做对了什么？",
+      "narration": "DeepSeek只花不到600万美元、十分之一的算力，就直接掀翻了硅谷几百亿美金的牌桌！它到底靠什么架构做到了算力狂省百分之九十？",
       "visual": {
         "kicker": "颠覆认知",
-        "emphasis": ["你敢信吗", "不到600万", "十分之一", "掀翻了牌桌"],
-        "redWords": ["几百亿美金"],
+        "bgImage": "episodes/deepseek-moe/images/ai_datacenter.jpg",
+        "emphasis": ["不到600万", "十分之一", "算力狂省百分之九十"],
+        "redWords": ["几百亿美金", "掀翻"],
         "lines": [
-          { "text": "硅谷烧几百亿", "tone": "red", "at": "几百亿" },
-          { "text": "它只花 1/10 算力", "tone": "yellow", "at": "十分之一" },
-          { "text": "直接掀翻牌桌！", "tone": "white", "at": "掀翻" }
+          { "text": "花 1/10 算力掀翻硅谷牌桌！", "tone": "yellow", "at": "十分之一" },
+          { "text": "训练成本仅不到 600 万美元", "tone": "white", "at": "600万" },
+          { "text": "凭什么狂省 90% 算力？", "tone": "red", "at": "百分之九十" }
         ],
         "stat": {
           "value": 557,
@@ -37,6 +39,30 @@
           "emoji": "🤯",
           "text": "算力暴降90%",
           "at": "掀翻"
+        }
+      }
+    },
+    {
+      "id": "scene-1b-media",
+      "type": "media",
+      "narration": "看看传统超算集群实拍：为了堆出大模型智能，硅谷动辄买上万张顶级显卡24小时烧电，而架构创新直接改写了游戏规则！",
+      "visual": {
+        "kicker": "算力现场",
+        "title": "告别「堆显卡」暴力美学",
+        "titleAt": "超算集群",
+        "emphasis": ["超算集群", "架构创新"],
+        "redWords": ["上万张顶级显卡"],
+        "media": {
+          "src": "episodes/deepseek-moe/images/ai_datacenter.jpg",
+          "aspect": "16:9",
+          "badge": "高性能计算中心实拍",
+          "caption": "动辄耗资数十亿美元的万卡超算集群，正是传统训练成本的源头",
+          "pan": "zoom-in",
+          "at": "超算集群"
+        },
+        "explain": {
+          "text": "不再靠无脑烧钱堆卡，而是从算法底层把算力榨干",
+          "at": "游戏规则"
         }
       }
     },

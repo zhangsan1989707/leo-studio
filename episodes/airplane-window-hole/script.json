@@ -21,22 +21,22 @@
     {
       "id": "scene-1-hook",
       "type": "hook",
-      "narration": "每次坐飞机靠窗，你有没有注意到玻璃最底下有个针眼大的小孔？千万别以为是做工瑕疵！在万米高空零下五十度的环境里，这个一毫米的小孔其实是救你一命的关键！",
+      "narration": "飞机窗户底下那个一毫米的小孔，在万米高空其实是救你一命的保命阀！千万别以为是做工瑕疵，在零下五十度的高空里，没有它整扇窗户都可能撑不住！",
       "visual": {
         "kicker": "航空冷知识",
         "bgImage": "episodes/airplane-window-hole/images/window_view.jpg",
-        "emphasis": ["针眼大的小孔", "万米高空", "救你一命"],
-        "redWords": ["做工瑕疵", "零下五十度"],
+        "emphasis": ["一毫米的小孔", "万米高空", "保命阀"],
+        "redWords": ["做工瑕疵", "救你一命"],
         "lines": [
-          { "text": "飞机窗底部的针眼小孔", "tone": "white", "at": "小孔" },
-          { "text": "绝不是做工瑕疵", "tone": "red", "at": "瑕疵" },
-          { "text": "是万米高空保命阀！", "tone": "yellow", "at": "救你一命" }
+          { "text": "飞机窗 1 毫米保命小孔！", "tone": "yellow", "at": "一毫米的小孔" },
+          { "text": "绝不是做工瑕疵", "tone": "red", "at": "做工瑕疵" },
+          { "text": "万米高空全靠它撑住", "tone": "white", "at": "撑不住" }
         ],
         "stat": {
           "value": 3,
           "suffix": "层玻璃",
           "label": "民航客机舷窗其实由三层特制亚克力复合而成",
-          "at": "关键"
+          "at": "保命阀"
         },
         "sticker": {
           "emoji": "✈️",

@@ -5,10 +5,11 @@
   "topic": "60秒扒光英伟达 CUDA 护城河的底层阳谋",
   "accountName": "AI风向标",
   "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
   "voice": "zh-CN-YunxiNeural",
   "rate": "+18%",
-  "bgm": "random",
-  "bgmVolume": 0.26,
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.38,
   "fps": 30,
   "width": 1080,
   "height": 1920,
@@ -16,15 +17,16 @@
     {
       "id": "scene-1-hook",
       "type": "hook",
-      "narration": "你以为英伟达靠卖显卡赚走几万亿？大错特错！AMD和国产芯片纸面算力明明能追平，为什么全世界AI巨头还是排队给老黄送钱？因为真正锁死全行业的，是一套叫CUDA的隐形枷锁！",
+      "narration": "英伟达狂赚几万亿靠的根本不是卖显卡，而是一套锁死全行业的隐形枷锁：CUDA！AMD和国产芯片纸面算力明明能追平，为什么AI巨头还是排队给老黄送钱？",
       "visual": {
         "kicker": "千亿阳谋",
-        "emphasis": ["大错特错", "排队给老黄送钱", "CUDA", "隐形枷锁"],
-        "redWords": ["卖显卡", "锁死全行业"],
+        "bgImage": "episodes/nvidia-cuda/images/gpu_chip.jpg",
+        "emphasis": ["不是卖显卡", "CUDA", "排队给老黄送钱"],
+        "redWords": ["锁死全行业", "隐形枷锁"],
         "lines": [
-          { "text": "以为它靠卖显卡？", "tone": "red", "at": "几万亿" },
-          { "text": "大错特错！", "tone": "yellow", "at": "大错特错" },
-          { "text": "CUDA 才是隐形枷锁", "tone": "white", "at": "隐形枷锁" }
+          { "text": "赚钱靠的根本不是卖显卡！", "tone": "red", "at": "卖显卡" },
+          { "text": "CUDA 才是隐形枷锁", "tone": "yellow", "at": "CUDA" },
+          { "text": "死死锁住全球 AI 巨头", "tone": "white", "at": "排队" }
         ],
         "stat": {
           "value": 90,
@@ -36,6 +38,30 @@
           "emoji": "🔒",
           "text": "生态霸权",
           "at": "隐形枷锁"
+        }
+      }
+    },
+    {
+      "id": "scene-1b-media",
+      "type": "media",
+      "narration": "剥开显卡外壳看核心，硬件参数对手早就能追上，但英伟达用二十年把全球软件代码和开发者全部绑死在自己生态里！",
+      "visual": {
+        "kicker": "硬件与生态",
+        "title": "芯片能追平，生态最难破",
+        "titleAt": "显卡外壳",
+        "emphasis": ["二十年", "绑死"],
+        "redWords": ["硬件参数"],
+        "media": {
+          "src": "episodes/nvidia-cuda/images/gpu_chip.jpg",
+          "aspect": "16:9",
+          "badge": "英伟达 GPU 实拍",
+          "caption": "NVIDIA GPU 核心硬件与背后长达近 20 年的 CUDA 软件护城河",
+          "pan": "pan-left",
+          "at": "显卡外壳"
+        },
+        "explain": {
+          "text": "买芯片只是入场券，真正让人离不开的是整套软件工具链",
+          "at": "生态里"
         }
       }
     },

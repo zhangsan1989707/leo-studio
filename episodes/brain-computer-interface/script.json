@@ -8,8 +8,8 @@
   "theme": "claude",
   "voice": "zh-CN-YunxiNeural",
   "rate": "+18%",
-  "bgm": "random",
-  "bgmVolume": 0.26,
+  "bgm": "bio_genesis",
+  "bgmVolume": 0.38,
   "fps": 30,
   "width": 1080,
   "height": 1920,
@@ -17,15 +17,16 @@
     {
       "id": "scene-1-hook",
       "type": "hook",
-      "narration": "不用手指也不用说话，只靠脑子里想一想，就能直接控制电脑打字甚至打游戏！马斯克的Neuralink和全球脑机接口已经把科幻变成现实，但这究竟是医学奇迹，还是人类失去隐私的开始？",
+      "narration": "不用手指也不用说话，只靠脑子想一想就能直接打游戏！马斯克的Neuralink和全球脑机接口已经把科幻变成现实，但这究竟是医学奇迹，还是人类失去隐私的开始？",
       "visual": {
         "kicker": "科技与人文",
+        "bgImage": "episodes/brain-computer-interface/images/brain_bci.jpg",
         "emphasis": ["想一想", "打游戏", "医学奇迹"],
         "redWords": ["失去隐私"],
         "lines": [
-          { "text": "只靠脑子想一想", "tone": "white", "at": "想一想" },
-          { "text": "就能意念打游戏！", "tone": "yellow", "at": "打游戏" },
-          { "text": "神技还是读心术？", "tone": "red", "at": "失去隐私" }
+          { "text": "只靠脑子就能意念打游戏！", "tone": "yellow", "at": "想一想" },
+          { "text": "Neuralink 把科幻变现实", "tone": "white", "at": "Neuralink" },
+          { "text": "医学奇迹还是读心噩梦？", "tone": "red", "at": "失去隐私" }
         ],
         "stat": {
           "value": 1024,
@@ -37,6 +38,30 @@
           "emoji": "🧠",
           "text": "意念控屏",
           "at": "打游戏"
+        }
+      }
+    },
+    {
+      "id": "scene-1b-media",
+      "type": "media",
+      "narration": "过去医生只能戴满电极帽从头皮外采集微弱脑电波，如今侵入式芯片已经能把比头发还细的电极直接送进大脑皮层！",
+      "visual": {
+        "kicker": "技术跃迁",
+        "title": "从头皮电极帽到植入大脑",
+        "titleAt": "电极帽",
+        "emphasis": ["电极帽", "比头发还细"],
+        "redWords": ["侵入式芯片"],
+        "media": {
+          "src": "episodes/brain-computer-interface/images/brain_bci.jpg",
+          "aspect": "4:3",
+          "badge": "脑电采集实验实拍",
+          "caption": "传统非侵入式高密度 EEG 脑电监测电极帽",
+          "pan": "pan-right",
+          "at": "电极帽"
+        },
+        "explain": {
+          "text": "信号清晰度暴涨百倍，瘫痪患者也能靠意念控制机械臂",
+          "at": "大脑皮层"
         }
       }
     },

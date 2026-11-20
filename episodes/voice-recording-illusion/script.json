@@ -21,27 +21,27 @@
     {
       "id": "scene-1-hook",
       "type": "hook",
-      "narration": "你有没有这种社死体验？每次点开自己发的微信语音，瞬间起一身鸡皮疙瘩：这又尖又怪的声音真的是我吗？其实不是录音机坏了，而是你的头骨一直在骗你！",
+      "narration": "每次听自己发的微信语音，你是不是觉得又尖又怪、尬到脚趾抠地？其实不是录音机坏了，而是你的头骨一直在给你开声卡美颜！",
       "visual": {
         "kicker": "全员社死",
         "bgImage": "episodes/voice-recording-illusion/images/studio_mic.jpg",
-        "emphasis": ["微信语音", "鸡皮疙瘩", "头骨一直在骗你"],
-        "redWords": ["社死体验", "又尖又怪"],
+        "emphasis": ["微信语音", "头骨", "声卡美颜"],
+        "redWords": ["又尖又怪", "尬到脚趾抠地"],
         "lines": [
-          { "text": "点开自己的微信语音", "tone": "white", "at": "微信语音" },
-          { "text": "瞬间尬到脚趾抠地", "tone": "red", "at": "鸡皮疙瘩" },
-          { "text": "其实是头骨骗了你！", "tone": "yellow", "at": "头骨一直在骗你" }
+          { "text": "听自己语音为何极其难听？", "tone": "red", "at": "微信语音" },
+          { "text": "又尖又怪尬到抠地", "tone": "white", "at": "又尖又怪" },
+          { "text": "其实是头骨开了美颜！", "tone": "yellow", "at": "声卡美颜" }
         ],
         "stat": {
           "value": 2,
           "suffix": "条通道",
           "label": "平时听自己说话，声音同时走两条路进耳朵",
-          "at": "骗你"
+          "at": "头骨"
         },
         "sticker": {
           "emoji": "🎙️",
           "text": "声卡美颜",
-          "at": "骗你"
+          "at": "声卡美颜"
         }
       }
     },

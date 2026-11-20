@@ -21,16 +21,16 @@
     {
       "id": "scene-1-hook",
       "type": "hook",
-      "narration": "如果把一种地球生物直接扔进太空真空，暴晒致命宇宙辐射十天，再带回地球滴一滴水，它居然活蹦乱跳醒了！这就是地球最强外挂生物：水熊虫！",
+      "narration": "有一种地球生物被扔进太空真空暴晒十天，滴一滴水居然原地复活！它就是连核辐射和沸水都杀不死的地表最强外挂：水熊虫！",
       "visual": {
         "kicker": "地表最强",
         "bgImage": "episodes/tardigrade-space/images/tardigrade_micro.jpg",
         "emphasis": ["太空真空", "滴一滴水", "水熊虫"],
-        "redWords": ["致命宇宙辐射", "活蹦乱跳"],
+        "redWords": ["核辐射", "原地复活"],
         "lines": [
-          { "text": "扔进太空真空晒 10 天", "tone": "red", "at": "太空真空" },
-          { "text": "带回地球滴一滴水", "tone": "white", "at": "滴一滴水" },
-          { "text": "居然原地满血复活！", "tone": "yellow", "at": "活蹦乱跳" }
+          { "text": "太空真空暴晒 10 天不死！", "tone": "red", "at": "太空真空" },
+          { "text": "滴一滴水就原地复活", "tone": "white", "at": "原地复活" },
+          { "text": "地表最强外挂：水熊虫", "tone": "yellow", "at": "水熊虫" }
         ],
         "stat": {
           "value": 5,

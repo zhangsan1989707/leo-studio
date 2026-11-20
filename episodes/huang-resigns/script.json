@@ -8,8 +8,8 @@
   "theme": "financial",
   "voice": "zh-CN-YunxiNeural",
   "rate": "+18%",
-  "bgm": "random",
-  "bgmVolume": 0.26,
+  "bgm": "silicon_storm",
+  "bgmVolume": 0.38,
   "fps": 30,
   "width": 1080,
   "height": 1920,
@@ -17,15 +17,16 @@
     {
       "id": "scene-1-hook",
       "type": "hook",
-      "narration": "一个人的离开，能让全球市值蒸发一万亿美元？据公开市场消息，掌舵英伟达三十三年的黄仁勋传出闪辞风波，美股盘中一度暴跌百分之十四！为什么全世界的AI巨头瞬间慌了？",
+      "narration": "黄仁勋传出闪辞风波，英伟达盘中暴跌百分之十四、全球市值蒸发一万亿美元！掌舵三十三年的灵魂人物一旦离开，为什么全世界的AI巨头瞬间慌了？",
       "visual": {
         "kicker": "华尔街地震",
-        "emphasis": ["一万亿美元", "三十三年", "闪辞风波", "瞬间慌了"],
-        "redWords": ["暴跌百分之十四", "蒸发"],
+        "bgImage": "episodes/huang-resigns/images/nvidia_hq.jpg",
+        "emphasis": ["黄仁勋", "一万亿美元", "三十三年"],
+        "redWords": ["闪辞风波", "暴跌百分之十四"],
         "lines": [
-          { "text": "掌舵 33 年闪辞？", "tone": "white", "at": "闪辞" },
-          { "text": "一周蒸发 1 万亿", "tone": "yellow", "at": "一万亿" },
-          { "text": "盘中暴跌 14%！", "tone": "red", "at": "百分之十四" }
+          { "text": "黄仁勋传出闪辞风波！", "tone": "red", "at": "黄仁勋" },
+          { "text": "全球市值蒸发 1 万亿", "tone": "yellow", "at": "一万亿" },
+          { "text": "盘中一度暴跌 14%！", "tone": "white", "at": "百分之十四" }
         ],
         "stat": {
           "value": 1.0,
@@ -39,6 +40,30 @@
           "emoji": "📉",
           "text": "盘中大跌14%",
           "at": "百分之十四"
+        }
+      }
+    },
+    {
+      "id": "scene-1b-media",
+      "type": "media",
+      "narration": "标志性的黑皮衣、三十三年掌舵英伟达从显卡小厂一路狂飙成AI算力帝国，黄仁勋早已成了算力时代的定海神针！",
+      "visual": {
+        "kicker": "人物特写",
+        "title": "一人撑起 4 万亿算力帝国",
+        "titleAt": "黑皮衣",
+        "emphasis": ["黑皮衣", "定海神针"],
+        "redWords": ["AI算力帝国"],
+        "media": {
+          "src": "episodes/huang-resigns/images/nvidia_hq.jpg",
+          "aspect": "4:3",
+          "badge": "黄仁勋现场实拍",
+          "caption": "NVIDIA 创始人黄仁勋（Jensen Huang）在 CES 发布会现场",
+          "pan": "zoom-in",
+          "at": "黑皮衣"
+        },
+        "explain": {
+          "text": "市场恐慌的背后，是全行业对英伟达下一代架构走向的焦虑",
+          "at": "定海神针"
         }
       }
     },

@@ -8,8 +8,8 @@
   "theme": "apple",
   "voice": "zh-CN-YunxiNeural",
   "rate": "+18%",
-  "bgm": "random",
-  "bgmVolume": 0.26,
+  "bgm": "epic_breakthrough",
+  "bgmVolume": 0.38,
   "fps": 30,
   "width": 1080,
   "height": 1920,
@@ -17,15 +17,16 @@
     {
       "id": "scene-1-hook",
       "type": "hook",
-      "narration": "人造太阳一次次刷新纪录，科学家预言可控核聚变一旦商用，电费将接近免费！一升海水能顶三百升汽油，听起来像神话，但它到底什么时候能照进现实？",
+      "narration": "一升海水聚变能量能顶三百升汽油，人造太阳一旦商用电费真会免费？可控核聚变一次次刷新纪录，但它到底什么时候才能照进现实？",
       "visual": {
         "kicker": "终极能源",
-        "emphasis": ["一升海水", "三百升汽油", "接近免费"],
-        "redWords": ["照进现实"],
+        "bgImage": "episodes/nuclear-fusion/images/tokamak_fusion.jpg",
+        "emphasis": ["一升海水", "三百升汽油", "人造太阳"],
+        "redWords": ["电费真会免费", "照进现实"],
         "lines": [
-          { "text": "1升海水 = 300升油", "tone": "yellow", "at": "一升海水" },
-          { "text": "电费真能免费？", "tone": "white", "at": "接近免费" },
-          { "text": "离商用还有多远", "tone": "red", "at": "照进现实" }
+          { "text": "1升海水 = 300升汽油！", "tone": "yellow", "at": "一升海水" },
+          { "text": "人造太阳让电费免费？", "tone": "white", "at": "电费真会免费" },
+          { "text": "距离商用还有多远", "tone": "red", "at": "照进现实" }
         ],
         "stat": {
           "value": 300,
@@ -37,6 +38,30 @@
           "emoji": "☀️",
           "text": "人造太阳",
           "at": "人造太阳"
+        }
+      }
+    },
+    {
+      "id": "scene-1b-media",
+      "type": "media",
+      "narration": "这就是科学家建造的磁约束核聚变装置实拍！用比地球磁场强几十万倍的超导磁体，把上亿度高温等离子体悬空锁在真空腔里！",
+      "visual": {
+        "kicker": "超级工程",
+        "title": "把「太阳」装进磁笼子里",
+        "titleAt": "磁约束",
+        "emphasis": ["磁约束", "超导磁体"],
+        "redWords": ["上亿度高温"],
+        "media": {
+          "src": "episodes/nuclear-fusion/images/tokamak_fusion.jpg",
+          "aspect": "4:3",
+          "badge": "聚变装置工程实拍",
+          "caption": "德国 Wendelstein 7-X 仿星器核聚变实验装置超导磁体结构",
+          "pan": "zoom-out",
+          "at": "核聚变装置"
+        },
+        "explain": {
+          "text": "上亿度等离子体绝不能碰到内壁，全靠强磁场死死托住",
+          "at": "真空腔"
         }
       }
     },

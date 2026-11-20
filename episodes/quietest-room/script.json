@@ -21,15 +21,16 @@
     {
       "id": "scene-1-hook",
       "type": "hook",
-      "narration": "你以为极度安静很助眠吗？错！在世界上最安静的房间里，只要关掉灯待上几分钟，你就会开始发疯，甚至产生幻觉，史上几乎没人能撑过四十五分钟！",
+      "narration": "世界最安静的房间里，人类待满四十五分钟就会发疯产生幻觉！别以为极度安静很助眠，只要关掉灯待上几分钟，你甚至能听见自己的血液在流动！",
       "visual": {
         "kicker": "细思极恐",
-        "emphasis": ["最安静的房间", "关掉灯", "产生幻觉"],
-        "redWords": ["发疯", "四十五分钟"],
+        "bgImage": "episodes/quietest-room/images/chamber_interior.jpg",
+        "emphasis": ["最安静的房间", "关掉灯", "血液"],
+        "redWords": ["发疯产生幻觉", "四十五分钟"],
         "lines": [
+          { "text": "待满 45 分钟就会产生幻觉！", "tone": "red", "at": "产生幻觉" },
           { "text": "世界最安静房间", "tone": "white", "at": "最安静的房间" },
-          { "text": "待久了直接产生幻觉", "tone": "red", "at": "产生幻觉" },
-          { "text": "极限仅 45 分钟！", "tone": "yellow", "at": "四十五分钟" }
+          { "text": "连血液流动都能听见", "tone": "yellow", "at": "血液" }
         ],
         "stat": {
           "value": 45,
@@ -40,7 +41,7 @@
         "sticker": {
           "emoji": "🔇",
           "text": "绝对寂静",
-          "at": "发疯"
+          "at": "血液"
         }
       }
     },
@@ -60,6 +61,7 @@
           "badge": "全消声室实拍",
           "caption": "六面全包裹吸音结构 + 悬空钢丝网地面",
           "zoom": true,
+          "pan": "zoom-in",
           "at": "全消声室"
         },
         "explain": {
@@ -84,6 +86,7 @@
           "badge": "尖劈微距实拍",
           "caption": "高达 1 米左右的楔形吸音结构，专杀一切回声",
           "zoom": true,
+          "pan": "pan-right",
           "at": "密密麻麻"
         },
         "explain": {

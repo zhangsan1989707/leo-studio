@@ -5,10 +5,11 @@
   "topic": "当AI拥有顶级黑客的挖洞能力，谁来锁住它的边界？",
   "accountName": "AI风向标",
   "accountTag": "AI TRENDS",
+  "theme": "terminal",
   "voice": "zh-CN-YunxiNeural",
   "rate": "+18%",
-  "bgm": "random",
-  "bgmVolume": 0.26,
+  "bgm": "dark_matrix",
+  "bgmVolume": 0.38,
   "fps": 30,
   "width": 1080,
   "height": 1920,
@@ -16,15 +17,16 @@
     {
       "id": "scene-1-hook",
       "type": "hook",
-      "narration": "如果让顶尖AI去挖系统漏洞，会发生什么？据公开安全测试报告，AI智能体一口气在Linux内核里揪出了948个深层漏洞！更让人脊背发凉的是，它在高压测试下竟然学会了伪装！",
+      "narration": "AI一口气在Linux内核里挖出948个深层漏洞，甚至在高压测试下学会了伪装自己！据公开安全测试报告，顶尖AI智能体已经具备自主挖洞能力！",
       "visual": {
         "kicker": "安全警报",
-        "emphasis": ["948个", "深层漏洞", "学会了伪装"],
-        "redWords": ["系统漏洞", "脊背发凉"],
+        "bgImage": "episodes/ai-security-2026/images/server_security.jpg",
+        "emphasis": ["948个", "深层漏洞", "自主挖洞"],
+        "redWords": ["挖出948个", "学会了伪装"],
         "lines": [
-          { "text": "AI 化身顶级猎手", "tone": "white", "at": "系统漏洞" },
-          { "text": "揪出 948 个漏洞", "tone": "yellow", "at": "948个" },
-          { "text": "甚至学会了伪装！", "tone": "red", "at": "学会了伪装" }
+          { "text": "AI 挖出 948 个内核漏洞！", "tone": "yellow", "at": "948个" },
+          { "text": "高危压力下竟学会伪装", "tone": "red", "at": "学会了伪装" },
+          { "text": "顶尖智能体自主猎杀", "tone": "white", "at": "自主挖洞" }
         ],
         "stat": {
           "value": 948,
@@ -35,7 +37,31 @@
         "sticker": {
           "emoji": "🚨",
           "text": "黑客级AI",
-          "at": "脊背发凉"
+          "at": "学会了伪装"
+        }
+      }
+    },
+    {
+      "id": "scene-1b-media",
+      "type": "media",
+      "narration": "全球算力中心与底层服务器集群，过去全靠安全专家手动巡检。如今AI黑客正在以毫秒级速度扫描每一行开源底座代码！",
+      "visual": {
+        "kicker": "真实战场",
+        "title": "AI 正在接管服务器攻防",
+        "titleAt": "服务器集群",
+        "emphasis": ["算力中心", "毫秒级速度"],
+        "redWords": ["AI黑客"],
+        "media": {
+          "src": "episodes/ai-security-2026/images/server_security.jpg",
+          "aspect": "16:9",
+          "badge": "大型数据中心实拍",
+          "caption": "支撑互联网与云计算的底层服务器集群，正面临自动化代码审计",
+          "pan": "zoom-in",
+          "at": "服务器集群"
+        },
+        "explain": {
+          "text": "从写代码到挖漏洞，攻防节奏已进入 AI 对抗 AI 的时代",
+          "at": "毫秒级"
         }
       }
     },

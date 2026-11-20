@@ -5,11 +5,11 @@
   "topic": "99%的人被科幻片骗了：60秒讲透量子计算到底能干嘛",
   "accountName": "AI风向标",
   "accountTag": "AI TRENDS",
-  "theme": "terminal",
+  "theme": "apple",
   "voice": "zh-CN-YunxiNeural",
   "rate": "+18%",
-  "bgm": "random",
-  "bgmVolume": 0.26,
+  "bgm": "quantum_leap",
+  "bgmVolume": 0.38,
   "fps": 30,
   "width": 1080,
   "height": 1920,
@@ -17,15 +17,16 @@
     {
       "id": "scene-1-hook",
       "type": "hook",
-      "narration": "量子计算机开机一秒钟，就能把全世界的银行密码全部破译？醒醒吧！百分之九十九的人都被科幻片骗了！今天六十秒讲透，量子计算到底能干嘛，又为什么根本抢不走你的存款！",
+      "narration": "量子计算机一秒破译全世界银行密码？醒醒吧，百分之九十九的人都被科幻片骗了！今天六十秒讲透，量子计算到底能干嘛，又为什么根本抢不走你的存款！",
       "visual": {
         "kicker": "硬核辟谣",
+        "bgImage": "episodes/quantum-crypto/images/quantum_computer.jpg",
         "emphasis": ["百分之九十九", "六十秒讲透", "抢不走你的存款"],
         "redWords": ["银行密码", "科幻片骗了"],
         "lines": [
-          { "text": "一秒破译银行密码？", "tone": "red", "at": "银行密码" },
-          { "text": "99% 被科幻片骗了！", "tone": "yellow", "at": "百分之九十九" },
-          { "text": "真相没那么简单", "tone": "white", "at": "讲透" }
+          { "text": "一秒破译所有银行密码？", "tone": "red", "at": "银行密码" },
+          { "text": "99% 的人被科幻片骗了！", "tone": "yellow", "at": "百分之九十九" },
+          { "text": "根本抢不走你的存款", "tone": "white", "at": "抢不走你的存款" }
         ],
         "stat": {
           "value": 99,
@@ -37,6 +38,30 @@
           "emoji": "🤯",
           "text": "硬核辟谣",
           "at": "骗了"
+        }
+      }
+    },
+    {
+      "id": "scene-1b-media",
+      "type": "media",
+      "narration": "这就是真实量子计算机内部实拍：像黄金吊灯一样的稀释制冷机，必须保持零下二百七十三度，比外太空还要冷上百倍！",
+      "visual": {
+        "kicker": "真机实拍",
+        "title": "比外太空还冷的「黄金吊灯」",
+        "titleAt": "黄金吊灯",
+        "emphasis": ["稀释制冷机", "外太空"],
+        "redWords": ["零下二百七十三度"],
+        "media": {
+          "src": "episodes/quantum-crypto/images/quantum_computer.jpg",
+          "aspect": "4:3",
+          "badge": "IBM 量子计算机实拍",
+          "caption": "极低温稀释制冷机内部核心结构，工作温度仅比绝对零度高 0.015K",
+          "pan": "zoom-in",
+          "at": "黄金吊灯"
+        },
+        "explain": {
+          "text": "这么娇贵的超级设备，根本不是用来盗刷你银行卡的",
+          "at": "外太空"
         }
       }
     },

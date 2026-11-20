@@ -21,16 +21,16 @@
     {
       "id": "scene-1-hook",
       "type": "hook",
-      "narration": "你一定刷到过这只被称为「世界最丑动物」的水滴鱼！但你知道吗，它其实被全人类冤枉了整整二十年，它平时根本不长这样，你看到的其实是它被捞出水面后，身体爆裂解体的惨状！",
+      "narration": "全网嘲笑最丑的水滴鱼，其实那是它被拖上岸后身体爆裂解体的惨状！它被人类冤枉了整整二十年，在深海里根本不长这样！",
       "visual": {
         "kicker": "深海冤案",
         "bgImage": "episodes/blobfish-deep-sea/images/blobfish_surface.jpg",
-        "emphasis": ["水滴鱼", "冤枉了整整二十年", "身体爆裂解体"],
-        "redWords": ["世界最丑动物", "惨状"],
+        "emphasis": ["水滴鱼", "冤枉", "深海里"],
+        "redWords": ["身体爆裂解体", "惨状"],
         "lines": [
-          { "text": "被称为「世界最丑鱼」", "tone": "red", "at": "世界最丑" },
-          { "text": "其实被人类冤枉20年", "tone": "white", "at": "冤枉" },
-          { "text": "那是它减压爆裂的惨状！", "tone": "yellow", "at": "解体" }
+          { "text": "最丑水滴鱼竟是爆裂惨状！", "tone": "red", "at": "水滴鱼" },
+          { "text": "被人类冤枉了 20 年", "tone": "white", "at": "冤枉" },
+          { "text": "深海里根本不长这样！", "tone": "yellow", "at": "深海里" }
         ],
         "stat": {
           "value": 120,

@@ -40,6 +40,7 @@ export interface SceneVisual {
   sticker?: { emoji: string; at?: string; text?: string };
 
   // hook
+  bgImage?: string; // 开场背景氛围实拍图（public/ 相对路径或外链）
   lines?: CueText[];
   stat?: { value: number; decimals?: number; prefix?: string; suffix?: string; label: string; at?: string };
 
@@ -80,6 +81,7 @@ export interface SceneVisual {
     aspect?: '16:9' | '4:3' | '1:1';
     badge?: string;
     zoom?: boolean;
+    pan?: 'zoom-in' | 'zoom-out' | 'pan-left' | 'pan-right';
     at?: string;
   };
 

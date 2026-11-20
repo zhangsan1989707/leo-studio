@@ -98,7 +98,7 @@ const HookLine: React.FC<{ line: CueText; start: number }> = ({ line, start }) =
   );
 };
 
-const HookScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
+const HookScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, duration }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { words } = useContext(SceneCtx);
@@ -113,8 +113,38 @@ const HookScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
     sx += k.x;
     sy += k.y;
   });
+  const bgScale = interpolate(frame, [0, Math.max(30, duration)], [1.04, 1.14], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const bgSrc = v.bgImage ? (/^https?:\/\//i.test(v.bgImage) ? v.bgImage : staticFile(v.bgImage)) : null;
   return (
-    <Box style={{ justifyContent: 'center', alignItems: 'center', transform: `translate(${sx}px, ${sy}px)` }}>
+    <>
+      {bgSrc && (
+        <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
+          <Img
+            src={bgSrc}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              transform: `scale(${bgScale})`,
+              opacity: th.isLight ? 0.22 : 0.30,
+              filter: 'saturate(1.15)',
+            }}
+          />
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background: th.isLight
+                ? `radial-gradient(circle at center, rgba(245,245,247,0.45) 0%, ${th.bg} 82%)`
+                : `radial-gradient(circle at center, rgba(10,10,11,0.35) 0%, ${th.bg} 85%)`,
+            }}
+          />
+        </div>
+      )}
+      <Box style={{ justifyContent: 'center', alignItems: 'center', transform: `translate(${sx}px, ${sy}px)` }}>
       {v.kicker && (
         <div style={{ position: 'absolute', top: 10, left: 0 }}>
           <Kicker text={v.kicker} />
@@ -155,6 +185,7 @@ const HookScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
       )}
       <StickerLayer v={v} fallback={30} style={{ top: 60 }} />
     </Box>
+    </>
   );
 };
 
@@ -1156,10 +1187,22 @@ const MediaScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, duratio
   const imgSrc = isRemote ? m.src : staticFile(m.src);
   const heightMap = { '16:9': 540, '4:3': 660, '1:1': 760 } as const;
   const boxHeight = heightMap[m.aspect ?? '16:9'];
-  const kenBurns = m.zoom === false ? 1 : interpolate(frame, [mStart, Math.max(mStart + 30, duration)], [1, 1.08], {
+  const endF = Math.max(mStart + 30, duration);
+  const prog = interpolate(frame, [mStart, endF], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
+  const panMode = m.zoom === false ? 'none' : (m.pan ?? 'zoom-in');
+  let imgTransform = 'scale(1)';
+  if (panMode === 'zoom-in') {
+    imgTransform = `scale(${1 + prog * 0.12})`;
+  } else if (panMode === 'zoom-out') {
+    imgTransform = `scale(${1.14 - prog * 0.12})`;
+  } else if (panMode === 'pan-left') {
+    imgTransform = `scale(1.12) translateX(${24 - prog * 48}px)`;
+  } else if (panMode === 'pan-right') {
+    imgTransform = `scale(1.12) translateX(${-24 + prog * 48}px)`;
+  }
 
   return (
     <Box>
@@ -1170,10 +1213,10 @@ const MediaScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, duratio
             position: 'relative',
             height: boxHeight,
             borderRadius: th.radius,
-            border: `${th.isLight ? 3 : 4}px solid ${th.accent}`,
+            border: `${th.isLight ? 4 : 4}px solid ${th.accent}`,
             background: th.card,
             overflow: 'hidden',
-            boxShadow: `0 20px 52px ${th.accentGlow}`,
+            boxShadow: `0 22px 58px ${th.accentGlow}, ${th.cardShadow}`,
           }}
         >
           <Img
@@ -1182,9 +1225,10 @@ const MediaScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, duratio
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              transform: `scale(${kenBurns})`,
+              transform: imgTransform,
             }}
           />
+          <LightSweep start={mStart + 12} every={80} />
           {m.badge && (
             <div
               style={{
@@ -1257,7 +1301,7 @@ export const SceneRenderer: React.FC<{ scene: SceneItem; accountName: string; du
   const v = scene.visual;
   switch (scene.type) {
     case 'hook':
-      return <HookScene v={v} />;
+      return <HookScene v={v} duration={duration} />;
     case 'versus':
       return <VersusScene v={v} />;
     case 'flow':

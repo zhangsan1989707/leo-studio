@@ -1,0 +1,192 @@
+{
+  "slug": "quietest-room",
+  "title": "世界最安静的房间，为何45分钟就让人崩溃？",
+  "coverTitle": [
+    "世界最安静房间",
+    "人类最多待 45 分钟",
+    "否则直接崩溃！"
+  ],
+  "topic": "负 20.6 分贝的绝对寂静有多恐怖？",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.38,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "hook",
+      "narration": "你以为极度安静很助眠吗？错！在世界上最安静的房间里，只要关掉灯待上几分钟，你就会开始发疯，甚至产生幻觉，史上几乎没人能撑过四十五分钟！",
+      "visual": {
+        "kicker": "细思极恐",
+        "emphasis": ["最安静的房间", "关掉灯", "产生幻觉"],
+        "redWords": ["发疯", "四十五分钟"],
+        "lines": [
+          { "text": "世界最安静房间", "tone": "white", "at": "最安静的房间" },
+          { "text": "待久了直接产生幻觉", "tone": "red", "at": "产生幻觉" },
+          { "text": "极限仅 45 分钟！", "tone": "yellow", "at": "四十五分钟" }
+        ],
+        "stat": {
+          "value": 45,
+          "suffix": "分钟",
+          "label": "奥菲尔德消声室曾创下的人类忍耐纪录",
+          "at": "四十五分钟"
+        },
+        "sticker": {
+          "emoji": "🔇",
+          "text": "绝对寂静",
+          "at": "发疯"
+        }
+      }
+    },
+    {
+      "id": "scene-2-media-chamber",
+      "type": "media",
+      "narration": "这就是传说中的全消声室实拍！它不是普通隔音房，而是用多层混凝土加钢板打造出的房间套房间，连脚底下都是悬空的钢丝网，能吞掉百分之九十九点九九的回声！",
+      "visual": {
+        "kicker": "实拍现场",
+        "title": "这就是「吞噬声音」的房间",
+        "titleAt": "全消声室",
+        "emphasis": ["全消声室实拍", "房间套房间", "悬空的钢丝网"],
+        "redWords": ["九十九点九九"],
+        "media": {
+          "src": "episodes/quietest-room/images/chamber_interior.jpg",
+          "aspect": "4:3",
+          "badge": "全消声室实拍",
+          "caption": "六面全包裹吸音结构 + 悬空钢丝网地面",
+          "zoom": true,
+          "at": "全消声室"
+        },
+        "explain": {
+          "text": "吸声率高达 99.99%，声音发出去就彻底消失",
+          "at": "九十九点九九"
+        }
+      }
+    },
+    {
+      "id": "scene-3-media-wedges",
+      "type": "media",
+      "narration": "放大看墙壁上这些密密麻麻的尖刺，叫做吸音尖劈。声波撞进去之后，会在缝隙里反复折射，能量瞬间被玻璃纤维榨干，一点回音都别想逃出来！",
+      "visual": {
+        "kicker": "微观细节",
+        "title": "吸音尖劈：声波的「黑洞」",
+        "titleAt": "吸音尖劈",
+        "emphasis": ["吸音尖劈", "反复折射", "榨干"],
+        "redWords": ["一点回音"],
+        "media": {
+          "src": "episodes/quietest-room/images/acoustic_wedges.jpg",
+          "aspect": "4:3",
+          "badge": "尖劈微距实拍",
+          "caption": "高达 1 米左右的楔形吸音结构，专杀一切回声",
+          "zoom": true,
+          "at": "密密麻麻"
+        },
+        "explain": {
+          "text": "声波有去无回，室内安静到连空气分子碰撞都能测出",
+          "at": "一点回音"
+        }
+      }
+    },
+    {
+      "id": "scene-4-bars",
+      "type": "bars",
+      "narration": "它到底有多安静？普通图书馆大约四十分贝，深夜卧室二十分贝，而微软打造的顶级消声室实测低至负二十点六分贝，已经突破了人类听觉的零分贝下限！",
+      "visual": {
+        "kicker": "分贝对比",
+        "title": "安静到突破「负分贝」",
+        "titleAt": "到底有多安静",
+        "emphasis": ["图书馆", "负二十点六分贝", "零分贝下限"],
+        "redWords": ["负二十点六"],
+        "bars": [
+          { "label": "普通图书馆", "value": 60, "display": "40 dBA", "tone": "white", "at": "图书馆" },
+          { "label": "深夜安静卧室", "value": 40, "display": "20 dBA", "tone": "cyan", "at": "深夜卧室" },
+          { "label": "人耳听觉下限", "value": 20, "display": "0 dBA", "tone": "yellow", "at": "零分贝" },
+          { "label": "顶级消声室纪录", "value": 5, "display": "-20.6 dBA", "tone": "red", "at": "负二十点六" }
+        ],
+        "caption": {
+          "text": "比人类能听见的极限还安静 20 分贝！",
+          "at": "零分贝下限"
+        }
+      }
+    },
+    {
+      "id": "scene-5-flow",
+      "type": "flow",
+      "narration": "当外界彻底没了声音，恐怖的事情发生了：你的大脑会疯狂调高听觉增益，于是你开始听见心脏像打鼓一样狂跳，肺部拉风箱一样呼吸，甚至能听见血液流过耳膜的声音！",
+      "visual": {
+        "kicker": "感官失控",
+        "title": "为什么待久了会崩溃？",
+        "titleAt": "恐怖的事情",
+        "emphasis": ["听觉增益", "心脏", "血液流过"],
+        "redWords": ["恐怖的事情", "打鼓"],
+        "nodes": [
+          {
+            "icon": "🔊",
+            "title": "1. 大脑疯狂拉满音量",
+            "desc": "环境失去背景音，听觉中枢自动把灵敏度调到极限",
+            "at": "听觉增益"
+          },
+          {
+            "icon": "💓",
+            "title": "2. 人体变成巨大噪声源",
+            "desc": "心跳、吞咽、呼吸、甚至血流声在脑内无限放大",
+            "at": "心脏"
+          },
+          {
+            "icon": "🌀",
+            "title": "3. 失去回声导致方向错乱",
+            "desc": "走路听不见脚步回音，失去空间感甚至必须坐着",
+            "at": "血液流过"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-quote",
+      "type": "quote",
+      "narration": "奥菲尔德实验室创始人曾说过一句扎心的话：在绝对安静的房间里，你不再是听声音的人，你自己就成了唯一的声音！",
+      "visual": {
+        "kicker": "直击灵魂",
+        "title": "绝对寂静的终极反差",
+        "titleAt": "创始人",
+        "emphasis": ["绝对安静", "唯一的声音"],
+        "redWords": ["扎心"],
+        "quote": {
+          "badge": "实验室创始人原话",
+          "text": "房间越安静，你听到的东西就越多。在绝对的寂静里，你自己就成了那台关不掉的噪声机器。",
+          "author": "Steven Orfield",
+          "role": "奥菲尔德声学实验室创始人",
+          "at": "绝对安静"
+        },
+        "explain": {
+          "text": "宇航员甚至会用它来模拟太空的极端感官剥夺",
+          "at": "唯一的声音"
+        }
+      }
+    },
+    {
+      "id": "scene-7-outro",
+      "type": "outro",
+      "narration": "原来人类天生离不开一点背景白噪音！总结一下：消声室靠尖劈吸走百分之九十九点九九的回声，把声音压到负二十点六分贝，结果放大了你身体内部的一切动静。如果给你十万块，你敢在里面关灯待满一小时吗？评论区说说！",
+      "visual": {
+        "kicker": "灵魂拷问",
+        "title": "绝对安静的 3 个冷知识",
+        "titleAt": "总结一下",
+        "emphasis": ["背景白噪音", "十万块", "评论区"],
+        "redWords": ["负二十点六分贝", "一小时"],
+        "checklist": [
+          { "text": "吸音尖劈结构：吞噬 99.99% 空间回声", "at": "尖劈" },
+          { "text": "实测 -20.6 dBA：低于人类听觉零分贝下限", "at": "负二十点六" },
+          { "text": "感官剥夺效应：听见心跳与血流，失去空间感", "at": "身体内部" }
+        ],
+        "question": "给你 10 万块，你敢在里面关灯待满 1 小时吗？",
+        "cta": "关注@AI风向标 每天解锁一个硬核猎奇科普"
+      }
+    }
+  ]
+}

@@ -12,6 +12,7 @@
 
 import argparse
 import asyncio
+import hashlib
 import json
 import math
 import os
@@ -36,32 +37,34 @@ BGM_DIR = PUBLIC_DIR / "bgm"
 
 
 def resolve_bgm_file(bgm_name: str | None) -> str:
-    """Resolve reusable BGM from public/bgm/ (auto-build library if missing or incomplete)."""
-    if not BGM_DIR.exists() or len(list(BGM_DIR.glob("*.mp3"))) < len(bgm_library.TRACKS):
-        bgm_library.build_library()
+    """Resolve reusable BGM from public/bgm/ (lazy-build single track when specified)."""
+    BGM_DIR.mkdir(parents=True, exist_ok=True)
 
+    # 1. 指定具体曲目：优先直接命中或按需懒生成单首，避免全量构建 24 首
+    if bgm_name is not None and bgm_name.strip().lower() not in ("", "random", "auto"):
+        name = bgm_name.strip()
+        if name.startswith("bgm/"):
+            name = name[4:]
+        for cand in (BGM_DIR / name, BGM_DIR / f"{name}.mp3", BGM_DIR / f"{name}.wav"):
+            if cand.exists() and cand.stat().st_size > 0:
+                return f"bgm/{cand.name}"
+        stem = Path(name).stem
+        built = bgm_library.ensure_track(stem)
+        if built is not None:
+            return f"bgm/{built.name}"
+
+    # 2. 随机 / 自动模式，或指定曲目不存在时回退：确保本地至少有可用曲目
     all_tracks = sorted(list(BGM_DIR.glob("*.mp3")) + list(BGM_DIR.glob("*.wav")))
     if not all_tracks:
-        bgm_library.build_library(force=True)
+        bgm_library.build_library()
         all_tracks = sorted(list(BGM_DIR.glob("*.mp3")) + list(BGM_DIR.glob("*.wav")))
 
+    chosen = random.choice(all_tracks)
     if bgm_name is None or bgm_name.strip().lower() in ("", "random", "auto"):
-        chosen = random.choice(all_tracks)
         print(f"  🎲 已随机抽取背景音乐: {chosen.name}")
-        return f"bgm/{chosen.name}"
-
-    name = bgm_name.strip()
-    # Allow passing "bgm/foo.mp3", "foo.mp3", or "foo"
-    if name.startswith("bgm/"):
-        name = name[4:]
-    candidates = [BGM_DIR / name, BGM_DIR / f"{name}.mp3", BGM_DIR / f"{name}.wav"]
-    for cand in candidates:
-        if cand.exists():
-            return f"bgm/{cand.name}"
-
-    fallback = random.choice(all_tracks)
-    print(f"  ⚠️ 未找到指定 BGM「{bgm_name}」，自动随机回退至 {fallback.name}")
-    return f"bgm/{fallback.name}"
+    else:
+        print(f"  ⚠️ 未找到指定 BGM「{bgm_name}」，自动随机回退至 {chosen.name}")
+    return f"bgm/{chosen.name}"
 
 
 def run_cmd(cmd: list[str], cwd: Path = ROOT_DIR) -> None:
@@ -126,9 +129,185 @@ def fallback_words_from_text(text: str, duration_sec: float) -> list[dict]:
     return out
 
 
+VALID_THEMES = ("dark_yellow", "apple", "claude", "financial", "terminal")
+VALID_SCENE_TYPES = ("hook", "versus", "flow", "bignumber", "bars", "analogy", "code", "outro")
+_NORM_RE = re.compile(r"[\s，。！？、；：,.!?;:“”\"'‘’（）()《》【】\-—…·]")
+
+
+def _norm_text(s: str) -> str:
+    return _NORM_RE.sub("", s).lower()
+
+
+def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
+    """
+    Static preflight validation for script.json:
+    returns (errors, warnings). Errors block rendering; warnings highlight sync/pacing risks.
+    """
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    if not script_path.exists():
+        return [f"脚本文件不存在: {script_path}"], warnings
+
+    try:
+        ep = json.loads(script_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return [f"JSON 解析失败: {exc}"], warnings
+
+    if not isinstance(ep, dict):
+        return ["顶层必须是 JSON 对象"], warnings
+
+    if not str(ep.get("title", "")).strip():
+        errors.append("缺少顶层字段 title")
+
+    theme = ep.get("theme")
+    if theme is not None and str(theme).strip().lower() not in ("", "auto", *VALID_THEMES):
+        errors.append(f"未知 theme={theme!r}（可选: auto / {', '.join(VALID_THEMES)}）")
+
+    bgm = ep.get("bgm")
+    if bgm and str(bgm).strip().lower() not in ("random", "auto"):
+        stem = Path(str(bgm).strip().removeprefix("bgm/")).stem
+        if stem not in bgm_library.TRACK_MAP and not (BGM_DIR / f"{stem}.mp3").exists():
+            warnings.append(f"指定 bgm={bgm!r} 不在内置 24 首曲库中，渲染时将随机回退")
+
+    scenes = ep.get("scenes")
+    if not isinstance(scenes, list) or len(scenes) == 0:
+        errors.append("缺少 scenes 数组或分镜为空")
+        return errors, warnings
+
+    if not (4 <= len(scenes) <= 10):
+        warnings.append(f"当前共 {len(scenes)} 个分镜（建议 6~8 个）")
+
+    seen_ids: set[str] = set()
+    total_chars = 0
+
+    for idx, sc in enumerate(scenes):
+        if not isinstance(sc, dict):
+            errors.append(f"scenes[{idx}] 必须是对象")
+            continue
+
+        sid = str(sc.get("id") or f"scene-{idx + 1}")
+        if sid in seen_ids:
+            errors.append(f"[{sid}] 分镜 id 重复")
+        seen_ids.add(sid)
+
+        stype = sc.get("type")
+        if stype not in VALID_SCENE_TYPES:
+            errors.append(f"[{sid}] 未知分镜类型 type={stype!r}")
+
+        narration = str(sc.get("narration", "")).strip()
+        if not narration:
+            errors.append(f"[{sid}] narration 为空")
+        else:
+            chars = len(_norm_text(narration))
+            total_chars += chars
+            if chars < 12:
+                warnings.append(f"[{sid}] 配音过短 ({chars} 字)")
+            elif chars > 95:
+                warnings.append(f"[{sid}] 配音偏长 ({chars} 字)，单镜可能超过 15 秒")
+
+        visual = sc.get("visual")
+        if not isinstance(visual, dict):
+            errors.append(f"[{sid}] 缺少 visual 对象")
+            continue
+
+        if stype == "bignumber" and not isinstance(visual.get("number"), dict):
+            errors.append(f"[{sid}] bignumber 分镜缺少 visual.number")
+        elif stype == "bars" and not visual.get("bars"):
+            errors.append(f"[{sid}] bars 分镜缺少 visual.bars")
+        elif stype == "flow" and not visual.get("nodes"):
+            errors.append(f"[{sid}] flow 分镜缺少 visual.nodes")
+        elif stype == "code" and not visual.get("code"):
+            errors.append(f"[{sid}] code 分镜缺少 visual.code")
+
+        nar_norm = _norm_text(narration)
+        if nar_norm:
+            at_pairs: list[tuple[str, str]] = []
+            if visual.get("titleAt"):
+                at_pairs.append(("titleAt", str(visual["titleAt"])))
+            if isinstance(visual.get("sticker"), dict) and visual["sticker"].get("at"):
+                at_pairs.append(("sticker.at", str(visual["sticker"]["at"])))
+            if isinstance(visual.get("stat"), dict) and visual["stat"].get("at"):
+                at_pairs.append(("stat.at", str(visual["stat"]["at"])))
+            for i, line in enumerate(visual.get("lines") or []):
+                if isinstance(line, dict) and line.get("at"):
+                    at_pairs.append((f"lines[{i}].at", str(line["at"])))
+            for side in ("left", "right"):
+                side_obj = visual.get(side)
+                if isinstance(side_obj, dict):
+                    if side_obj.get("at"):
+                        at_pairs.append((f"{side}.at", str(side_obj["at"])))
+                    for i, pt in enumerate(side_obj.get("points") or []):
+                        if isinstance(pt, dict) and pt.get("at"):
+                            at_pairs.append((f"{side}.points[{i}].at", str(pt["at"])))
+            if isinstance(visual.get("verdict"), dict) and visual["verdict"].get("at"):
+                at_pairs.append(("verdict.at", str(visual["verdict"]["at"])))
+            for i, node in enumerate(visual.get("nodes") or []):
+                if isinstance(node, dict) and node.get("at"):
+                    at_pairs.append((f"nodes[{i}].at", str(node["at"])))
+            if isinstance(visual.get("number"), dict) and visual["number"].get("at"):
+                at_pairs.append(("number.at", str(visual["number"]["at"])))
+            if isinstance(visual.get("caption"), dict) and visual["caption"].get("at"):
+                at_pairs.append(("caption.at", str(visual["caption"]["at"])))
+            for i, bar in enumerate(visual.get("bars") or []):
+                if isinstance(bar, dict) and bar.get("at"):
+                    at_pairs.append((f"bars[{i}].at", str(bar["at"])))
+            for k in ("from", "to", "explain"):
+                obj = visual.get(k)
+                if isinstance(obj, dict) and obj.get("at"):
+                    at_pairs.append((f"{k}.at", str(obj["at"])))
+            for i, ck in enumerate(visual.get("checklist") or []):
+                if isinstance(ck, dict) and ck.get("at"):
+                    at_pairs.append((f"checklist[{i}].at", str(ck["at"])))
+
+            for field, val in at_pairs:
+                if _norm_text(val) not in nar_norm:
+                    warnings.append(f"[{sid}] {field}={val!r} 未在 narration 中匹配到（将回退默认帧）")
+
+            for kw_field in ("emphasis", "redWords"):
+                for kw in visual.get(kw_field) or []:
+                    if _norm_text(str(kw)) not in nar_norm:
+                        warnings.append(f"[{sid}] {kw_field}={kw!r} 未在 narration 中匹配到（字幕不会高亮）")
+
+    if total_chars > 0:
+        est_sec = total_chars / 5.5  # +18% 语速下约 5.5 字/秒
+        if est_sec < 30 or est_sec > 110:
+            warnings.append(f"全片口播 {total_chars} 字，预估时长 {est_sec:.0f}s（建议 45~90s）")
+
+    return errors, warnings
+
+
+def resolve_theme(theme_name: str | None, episode: dict) -> str:
+    """Resolve visual theme: explicit choice or auto-detect from episode topic."""
+    t = (theme_name or episode.get("theme") or "auto").strip().lower()
+    if t in VALID_THEMES:
+        return t
+    text = f"{episode.get('title', '')} {episode.get('topic', '')}".lower()
+    if any(k in text for k in ("市值", "蒸发", "美金", "万亿", "财报", "估值", "融资", "泡沫", "闪辞", "商业", "权力")):
+        return "financial"
+    if any(k in text for k in ("苹果", "apple", "硬件", "手机", "芯片", "光刻", "发布", "设计", "机器人")):
+        return "apple"
+    if any(k in text for k in ("claude", "思考", "哲学", "伦理", "教育", "文化", "音乐", "历史", "书", "社会", "职场")):
+        return "claude"
+    if any(k in text for k in ("漏洞", "黑客", "内核", "安全", "代码", "linux", "终端", "开源", "逆向")):
+        return "terminal"
+    return "dark_yellow"
+
+
 def synthesize_episode_assets(
-    script_path: Path, force_tts: bool = False, bgm_override: str | None = None
+    script_path: Path,
+    force_tts: bool = False,
+    bgm_override: str | None = None,
+    theme_override: str | None = None,
 ) -> tuple[dict, Path]:
+    errors, warnings = validate_script(script_path)
+    for w in warnings:
+        print(f"  ⚠️ [预检告警] {w}")
+    if errors:
+        for e in errors:
+            print(f"  ❌ [预检错误] {e}")
+        sys.exit(1)
+
     with open(script_path, "r", encoding="utf-8") as f:
         episode = json.load(f)
 
@@ -172,7 +351,11 @@ def synthesize_episode_assets(
         )
         if not need_synth:
             cached = json.loads(words_path.read_text(encoding="utf-8"))
-            if cached.get("narration") != narration or cached.get("rate") != rate:
+            if (
+                cached.get("narration") != narration
+                or cached.get("rate") != rate
+                or cached.get("voice", "zh-CN-YunxiNeural") != voice
+            ):
                 need_synth = True
 
         if need_synth:
@@ -207,7 +390,7 @@ def synthesize_episode_assets(
 
             words_path.write_text(
                 json.dumps(
-                    {"narration": narration, "rate": rate, "words": words},
+                    {"narration": narration, "voice": voice, "rate": rate, "words": words},
                     ensure_ascii=False,
                     indent=2,
                 ),
@@ -233,9 +416,11 @@ def synthesize_episode_assets(
             f"  ✓ [{scene_id}] 时长: {audio_sec:.2f}s | 词数: {len(words)} | 帧数: {scene_frames}f"
         )
 
+    resolved_theme = resolve_theme(theme_override, episode)
+    episode["theme"] = resolved_theme
     bgm_choice = bgm_override or episode.get("bgm") or "random"
     bgm_rel = resolve_bgm_file(bgm_choice)
-    print(f"\n🎵 [Step 2/4] 已挂载可复用免版权音乐库曲目: {bgm_rel} (音量: {episode.get('bgmVolume', 0.26)})")
+    print(f"\n🎨 [Step 2/4] 视觉主题风格: [{resolved_theme}] | 挂载音乐库: {bgm_rel} (音量: {episode.get('bgmVolume', 0.26)})")
     episode["bgmFile"] = bgm_rel
     episode.setdefault("bgmVolume", 0.26)
     episode["totalDurationInFrames"] = total_frames
@@ -250,25 +435,93 @@ def synthesize_episode_assets(
     return episode, timeline_path
 
 
+def mix_bgm_and_master(
+    src_video: Path, bgm_abs: Path | None, out_video: Path, bgm_vol: float = 0.26
+) -> None:
+    """
+    FFmpeg 母带处理：若提供 BGM 则使用人声侧链闪避（sidechain ducking）混音，
+    并统一执行抖音 -16 LUFS 响度标准化。
+    """
+    if bgm_abs is not None and bgm_abs.exists():
+        filter_complex = (
+            f"[0:a]asplit=2[vo_main][vo_sc];"
+            f"[1:a]aloop=loop=-1:size=2e+09,volume={bgm_vol}[bgm_loop];"
+            f"[bgm_loop][vo_sc]sidechaincompress=threshold=0.03:ratio=4:attack=15:release=220[bgm_duck];"
+            f"[vo_main][bgm_duck]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,"
+            f"loudnorm=I=-16:TP=-1.5:LRA=11[aout]"
+        )
+        run_cmd(
+            [
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(src_video),
+                "-i",
+                str(bgm_abs),
+                "-filter_complex",
+                filter_complex,
+                "-map",
+                "0:v:0",
+                "-map",
+                "[aout]",
+                "-c:v",
+                "copy",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "192k",
+                "-movflags",
+                "+faststart",
+                str(out_video),
+            ]
+        )
+    else:
+        run_cmd(
+            [
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(src_video),
+                "-c:v",
+                "copy",
+                "-af",
+                "loudnorm=I=-16:TP=-1.5:LRA=11",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "192k",
+                "-movflags",
+                "+faststart",
+                str(out_video),
+            ]
+        )
+
+
 def render_video_and_cover(episode: dict) -> Path:
     slug = episode["slug"]
     ep_out_dir = OUT_DIR / slug
     ep_out_dir.mkdir(parents=True, exist_ok=True)
 
+    # 渲染成片时移除 Remotion 侧 BGM，仅输出人声+SFX 干声视频；
+    # BGM 统一在 Step 4 由 FFmpeg 侧链闪避混入，同时保留 _dry.mp4 以支持 2 秒真正无损换 BGM。
+    render_episode = {**episode, "bgmFile": None}
     props_file = ep_out_dir / "input_props.json"
     with open(props_file, "w", encoding="utf-8") as f:
-        json.dump({"episode": episode}, f, ensure_ascii=False, indent=2)
+        json.dump({"episode": render_episode}, f, ensure_ascii=False, indent=2)
 
-    raw_video_path = ep_out_dir / f"{slug}_raw.mp4"
+    dry_video_path = ep_out_dir / f"{slug}_dry.mp4"
     final_video_path = ep_out_dir / f"{slug}_final.mp4"
     cover_path = ep_out_dir / f"{slug}_cover.jpeg"
 
-    browser_exec = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    browser_exec = os.environ.get(
+        "REMOTION_BROWSER_EXECUTABLE",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    )
     browser_args = (
         [f"--browser-executable={browser_exec}"] if Path(browser_exec).exists() else []
     )
 
-    print(f"\n🖼️ [Step 3/4] 正在渲染抖音黑底黄字高点击率 9:16 封面图...")
+    print(f"\n🖼️ [Step 3/4] 正在渲染抖音 9:16 封面图 (主题: {episode.get('theme', 'dark_yellow')})...")
     run_cmd(
         [
             "npx",
@@ -283,7 +536,7 @@ def render_video_and_cover(episode: dict) -> Path:
         ]
     )
 
-    print(f"\n🎬 [Step 3.5/4] 正在通过 Remotion 渲染 9:16 竖屏高清动画视频 (1080x1920)...")
+    print(f"\n🎬 [Step 3.5/4] 正在通过 Remotion 渲染 9:16 竖屏高清动画视频（干声轨 1080x1920）...")
     run_cmd(
         [
             "npx",
@@ -291,7 +544,7 @@ def render_video_and_cover(episode: dict) -> Path:
             "render",
             "src/index.ts",
             "KepuVideo",
-            str(raw_video_path),
+            str(dry_video_path),
             f"--props={props_file}",
             "--codec=h264",
             "--crf=18",
@@ -299,29 +552,14 @@ def render_video_and_cover(episode: dict) -> Path:
         ]
     )
 
-    print(f"\n🎚️ [Step 4/4] 正在使用 FFmpeg 进行响度标准化 (Loudnorm -16 LUFS) 与成片封装...")
-    run_cmd(
-        [
-            "ffmpeg",
-            "-y",
-            "-i",
-            str(raw_video_path),
-            "-c:v",
-            "copy",
-            "-af",
-            "loudnorm=I=-16:TP=-1.5:LRA=11",
-            "-c:a",
-            "aac",
-            "-b:a",
-            "192k",
-            "-movflags",
-            "+faststart",
-            str(final_video_path),
-        ]
-    )
+    bgm_rel = episode.get("bgmFile")
+    bgm_abs = (PUBLIC_DIR / bgm_rel) if bgm_rel else None
+    bgm_vol = float(episode.get("bgmVolume", 0.26))
 
-    if raw_video_path.exists():
-        raw_video_path.unlink()
+    print(
+        f"\n🎚️ [Step 4/4] 正在使用 FFmpeg 进行侧链闪避混音 [{bgm_rel or '无BGM'}] + 响度标准化 (-16 LUFS)..."
+    )
+    mix_bgm_and_master(dry_video_path, bgm_abs, final_video_path, bgm_vol=bgm_vol)
 
     douyin_txt = ep_out_dir / "douyin_publish_info.txt"
     checklist = []
@@ -346,6 +584,7 @@ def render_video_and_cover(episode: dict) -> Path:
     print("\n" + "=" * 65)
     print("🎉 v2 成片制作完成！")
     print(f"📹 9:16 竖屏成片: {final_video_path}")
+    print(f"🎙️ 干声母版(换BGM用): {dry_video_path}")
     print(f"🖼️ 9:16 抖音封面: {cover_path}")
     print(f"📝 抖音文案标签: {douyin_txt}")
     print("=" * 65 + "\n")
@@ -366,8 +605,32 @@ def generate_script_via_gemini(topic: str, slug: str) -> Path:
         example_path.read_text(encoding="utf-8") if example_path.exists() else "{}"
     )
 
+    theme_guide = "\n".join(
+        [
+            "- dark_yellow: 经典黑底黄字高对比（通用硬核 AI / 科技爆款科普）",
+            "- apple: Apple 极简发布会白（硬件、芯片、光刻、机器人、产品设计）",
+            "- claude: Claude 暖米人文风（思维、哲学、伦理、教育、历史、职场）",
+            "- financial: 华尔街黑金财经风（市值、融资、财报、商业格局、巨头博弈）",
+            "- terminal: 极客矩阵终端绿（网络安全、黑客漏洞、内核、代码、开源）",
+        ]
+    )
+    bgm_guide = "\n".join(
+        f"- {spec['id']}: {spec['label']} — {spec['best_for']}"
+        for spec in bgm_library.TRACKS
+    )
+
     prompt = f"""你是一位百万粉抖音硬核科技科普短视频编导（账号名：AI风向标）。
-请围绕主题：「{topic}」，编写一期 45~65 秒的 9:16 竖屏科普视频分镜脚本 JSON（v2 黑底黄字爆款规范）。
+请围绕主题：「{topic}」，编写一期 45~65 秒的 9:16 竖屏科普视频分镜脚本 JSON。
+
+请根据选题气质从以下 5 套视觉主题中择一填入顶层 `theme` 字段：
+{theme_guide}
+
+请从以下 24 首免版权音乐库中择一填入顶层 `bgm` 字段：
+{bgm_guide}
+
+严格约束：
+1. 6~8 个分镜，使用 8 种内置 `type`：hook / versus / flow / bignumber / bars / analogy / code / outro。
+2. 所有 `at` / `titleAt` / `emphasis` / `redWords` 的关键词必须能在对应分镜的 `narration` 中逐字匹配到。
 
 严格参照以下 JSON 结构和字段规范（直接输出合法 JSON）：
 {example_json}
@@ -402,48 +665,29 @@ def generate_script_via_gemini(topic: str, slug: str) -> Path:
 
 def swap_bgm_fast(video_path: Path, bgm_name: str, bgm_vol: float = 0.24) -> Path:
     """
-    2-second FFmpeg audio remix: blend a reusable public/bgm/ track under an existing MP4
-    with voice-aware sidechain ducking and loudnorm mastering, without re-rendering video frames.
+    2-second FFmpeg audio remix: replace BGM from the paired *_dry.mp4 stem (avoiding double-BGM layering)
+    with voice-aware sidechain ducking and -16 LUFS loudnorm mastering, without re-rendering video frames.
     """
     bgm_rel = resolve_bgm_file(bgm_name)
     bgm_abs = PUBLIC_DIR / bgm_rel
-    out_path = video_path.with_name(f"{video_path.stem}_bgm.mp4")
 
-    # Sidechain ducking: when narrator speaks, BGM gently ducks so voice stays crystal clear
-    filter_complex = (
-        f"[0:a]asplit=2[vo_main][vo_sc];"
-        f"[1:a]aloop=loop=-1:size=2e+09,volume={bgm_vol}[bgm_loop];"
-        f"[bgm_loop][vo_sc]sidechaincompress=threshold=0.03:ratio=4:attack=15:release=220[bgm_duck];"
-        f"[vo_main][bgm_duck]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,"
-        f"loudnorm=I=-16:TP=-1.5:LRA=11[aout]"
-    )
-    run_cmd(
-        [
-            "ffmpeg",
-            "-y",
-            "-i",
-            str(video_path),
-            "-i",
-            str(bgm_abs),
-            "-filter_complex",
-            filter_complex,
-            "-map",
-            "0:v:0",
-            "-map",
-            "[aout]",
-            "-c:v",
-            "copy",
-            "-c:a",
-            "aac",
-            "-b:a",
-            "192k",
-            "-movflags",
-            "+faststart",
-            str(out_path),
-        ]
-    )
-    out_path.replace(video_path)
-    print(f"🎉 已为 {video_path.name} 极速混入背景音乐 [{bgm_rel}]（带人声侧链闪避）！")
+    # 优先使用同目录下的干声母版 (*_dry.mp4)，实现真正无损替换而非叠加两首 BGM
+    src_video = video_path
+    if video_path.stem.endswith("_final"):
+        dry_candidate = video_path.with_name(f"{video_path.stem[:-6]}_dry.mp4")
+        if dry_candidate.exists():
+            src_video = dry_candidate
+            print(f"  🎙️ 检测到干声母版 {dry_candidate.name}，将执行真正无损 BGM 替换（无旧 BGM 叠播）")
+        else:
+            print(
+                f"  ⚠️ 未找到干声母版 {dry_candidate.name}，将直接向 {video_path.name} 混入新 BGM"
+                "（若原视频已含 BGM 可能会叠播；建议重新 render 一次生成干声母版）"
+            )
+
+    tmp_out = video_path.with_name(f"{video_path.stem}_bgm_tmp.mp4")
+    mix_bgm_and_master(src_video, bgm_abs, tmp_out, bgm_vol=bgm_vol)
+    tmp_out.replace(video_path)
+    print(f"🎉 已为 {video_path.name} 极速替换/混入背景音乐 [{bgm_rel}]（带人声侧链闪避）！")
     return video_path
 
 
@@ -460,6 +704,13 @@ def main():
         default=None,
         help="指定 public/bgm/ 下的曲目名，填 random 或省略则随机抽取",
     )
+    render_p.add_argument(
+        "--theme",
+        type=str,
+        default=None,
+        choices=["auto", *VALID_THEMES],
+        help="视觉风格: dark_yellow / apple / claude / financial / terminal / auto",
+    )
 
     topic_p = sub.add_parser("topic", help="输入科普主题，调用 Gemini API 自动生成分镜并渲染成片")
     topic_p.add_argument("topic", type=str, help="科普主题名称")
@@ -469,6 +720,13 @@ def main():
         type=str,
         default=None,
         help="指定 public/bgm/ 下的曲目名，填 random 或省略则随机抽取",
+    )
+    topic_p.add_argument(
+        "--theme",
+        type=str,
+        default=None,
+        choices=["auto", *VALID_THEMES],
+        help="视觉风格: dark_yellow / apple / claude / financial / terminal / auto",
     )
 
     swap_p = sub.add_parser("swap-bgm", help="2秒极速为已有视频替换/混入 public/bgm/ 中的背景音乐")
@@ -482,19 +740,57 @@ def main():
     )
     swap_p.add_argument("--volume", type=float, default=0.24, help="BGM 混音音量 (默认 0.24)")
 
+    val_p = sub.add_parser("validate", help="静态预检分镜 script.json 的结构合法性与音画同步匹配度")
+    val_p.add_argument(
+        "scripts",
+        nargs="*",
+        help="要检查的 script.json 路径（省略则检查 episodes/*/script.json）",
+    )
+    val_p.add_argument("--strict", action="store_true", help="将告警也视为失败（非零退出码）")
+
     args = parser.parse_args()
 
-    if args.command == "render":
+    if args.command == "validate":
+        targets = (
+            [Path(p).resolve() for p in args.scripts]
+            if args.scripts
+            else sorted((ROOT_DIR / "episodes").glob("*/script.json"))
+        )
+        if not targets:
+            print("⚠️ 未找到任何 script.json")
+            sys.exit(1)
+        total_err = 0
+        total_warn = 0
+        for sp in targets:
+            errs, warns = validate_script(sp)
+            total_err += len(errs)
+            total_warn += len(warns)
+            rel = sp.relative_to(ROOT_DIR) if sp.is_relative_to(ROOT_DIR) else sp
+            status = "❌" if errs else ("⚠️" if warns else "✅")
+            print(f"{status} {rel} (errors={len(errs)}, warnings={len(warns)})")
+            for e in errs:
+                print(f"    ❌ {e}")
+            for w in warns:
+                print(f"    ⚠️ {w}")
+        if total_err > 0 or (args.strict and total_warn > 0):
+            sys.exit(1)
+    elif args.command == "render":
         script_path = Path(args.script).resolve()
         episode, _ = synthesize_episode_assets(
-            script_path, force_tts=args.force_tts, bgm_override=args.bgm
+            script_path,
+            force_tts=args.force_tts,
+            bgm_override=args.bgm,
+            theme_override=args.theme,
         )
         render_video_and_cover(episode)
     elif args.command == "topic":
-        slug = args.slug or f"ep-{abs(hash(args.topic)) % 100000}"
+        slug = args.slug or f"ep-{hashlib.sha256(args.topic.encode('utf-8')).hexdigest()[:8]}"
         script_path = generate_script_via_gemini(args.topic, slug)
         episode, _ = synthesize_episode_assets(
-            script_path, force_tts=True, bgm_override=args.bgm
+            script_path,
+            force_tts=True,
+            bgm_override=args.bgm,
+            theme_override=args.theme,
         )
         render_video_and_cover(episode)
     elif args.command == "swap-bgm":

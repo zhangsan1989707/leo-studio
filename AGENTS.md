@@ -9,7 +9,7 @@
 
 - 账号品牌：**AI风向标**（AI TRENDS）
 - 成片规格：1080×1920 / 30fps / H.264 CRF18 / **-16 LUFS**（抖音响度标准）
-- 视觉风格：黑底黄字高对比知识区风（近黑 `#0A0A0B` + 柠檬黄 `#FFE600` + 警示红 `#FF3B30`），配色定义见 `src/components/Theme.tsx`
+- 视觉风格：内置 5 套主题（`dark_yellow` 黑底黄字 / `apple` 极简白 / `claude` 暖米人文 / `financial` 华尔街黑金 / `terminal` 极客终端绿），配色与语义 token 统一定义于 `src/components/Theme.tsx`
 
 ## 2. 技术栈与运行环境
 
@@ -40,10 +40,10 @@ python3 -m pip install -r requirements.txt
 | `episodes/<slug>/script.json` | 分镜脚本（人工/AI 创作源数据） | ✅ |
 | `episodes/<slug>/timeline.json` | 流水线生成的帧级时间轴 | ❌ 生成物 |
 | `public/brand/` | 品牌源资源（Logo） | ✅ |
-| `public/bgm/` | 5 首 BGM + catalog（固定 seed 确定性生成） | ❌ 可再生成 |
-| `public/sfx/` | 转场音效（程序化生成） | ❌ 可再生成 |
-| `public/episodes/<slug>/` | 配音 MP3 / VTT / 逐词时间戳 | ❌ 生成物 |
-| `out/<slug>/` | 成片 MP4 / 封面 / props / 抖音文案 | ❌ 生成物 |
+| `public/bgm/` | 24 首 BGM + catalog（固定 seed 确定性生成，支持按需懒生成） | ❌ 可再生成 |
+| `public/sfx/` | 4 个转场/交互音效（`audio_synth.py` 程序化生成） | ❌ 可再生成 |
+| `public/episodes/<slug>/` | 配音 MP3 / 逐词时间戳 `.words.json` | ❌ 生成物 |
+| `out/<slug>/` | 干声母版 `_dry.mp4` / 成片 `_final.mp4` / 封面 / props / 抖音文案 | ❌ 生成物 |
 | `.gitignore` / `requirements.txt` / `AGENTS.md` | 版本控制、依赖、开发规范 | ✅ |
 
 BGM 与 SFX 由脚本自动再生成，无需提交二进制：`python3 scripts/bgm_library.py`、`python3 scripts/audio_synth.py sfx public/sfx`。流水线也内置了缺失时自动构建的回退逻辑。
@@ -66,15 +66,17 @@ npm run studio
 # 从已有分镜脚本渲染成片（0 成本，无需 API Key）
 npm run pipeline -- render episodes/<slug>/script.json
 npm run pipeline -- render episodes/<slug>/script.json --force-tts   # 强制重配合配音
-npm run pipeline -- render episodes/<slug>/script.json --bgm cyber_drive
+npm run pipeline -- render episodes/<slug>/script.json --bgm cyber_drive --theme terminal
 
 # 从主题一键生成分镜并渲染（需设置 GEMINI_API_KEY）
 GEMINI_API_KEY="xxx" npm run pipeline -- topic "选题标题" --slug my-episode
 
-# 2 秒极速为已有成片混入 BGM（带人声侧链闪避，不重渲染画面）
+# 2 秒极速为已有成片无损替换 BGM（自动复用 *_dry.mp4 干声母版 + 人声侧链闪避，不重渲染画面）
 npm run pipeline -- swap-bgm out/<slug>/<slug>_final.mp4 tech_pulse --volume 0.24
 
-# 重建 BGM 音乐库
+# TypeScript 类型检查 / 分镜预检 / 全量重建 24 首 BGM 音乐库
+npm run typecheck
+npm run validate
 python3 scripts/bgm_library.py
 ```
 
@@ -118,16 +120,14 @@ python3 scripts/bgm_library.py
 
 - **新分镜模板**：在 `src/types.ts` 的 `SceneType` 增加类型与 `SceneVisual` 字段 → 在 `src/components/SceneTemplates.tsx` 的 `SceneRenderer.switch` 增加 case → 复用 `fx.tsx` 的 `Slam/Pop/CountUp/Sticker/Kicker/TitleReveal` 动效原语。
 - **新 BGM**：在 `scripts/bgm_library.py` 的 `TRACKS` 增加一首的 spec（seed/bpm/chords/arp 等），重跑 `bgm_library.py`，并在 `types.ts` 的 `bgm` 注释补充曲目名。
-- **品牌换色**：统一改 `src/components/Theme.tsx` 的 `C` 常量，禁止在组件内硬编码色值。
+- **品牌换色 / 新主题**：统一改 `src/components/Theme.tsx` 的 `THEMES` 定义（含 `ThemeTokens` 语义色值），禁止在组件内硬编码色值。
 
 ## 9. 已知问题与技术债
 
 | # | 问题 | 影响 | 建议 |
 | :-- | :--- | :--- | :--- |
-| 1 | `remotion.config.ts` 与 `pipeline.py` 硬编码 macOS Chrome 路径 | 跨平台渲染失败 | 改为环境变量或自动探测 |
-| 2 | `README.md` 的「8 大模板」命名（`hook_title` 等）与实际 `SceneType`（`hook` 等）不符 | 误导协作方 | 以 `src/types.ts` 为准，择机修正 README |
-| 3 | 生成物曾散落在 `out/` 与 `public/`，体积大（成片 30MB） | 仓库膨胀 | 已通过 `.gitignore` 排除，见 §3 |
-| 4 | 离线回退依赖 macOS `say -v Tingting` | 非 Mac 环境离线不可用 | 引入跨平台离线 TTS 回退 |
+| 1 | 离线回退依赖 macOS `say -v Tingting` | 非 Mac 环境离线不可用 | 引入跨平台离线 TTS 回退（如 Piper / `pyttsx3`） |
+| 2 | 生成物曾散落在 `out/` 与 `public/`，体积大（成片 30MB） | 仓库膨胀 | 已通过 `.gitignore` 排除，见 §3 |
 
 ## 10. Git 协作规范
 

@@ -1,9 +1,22 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { evolvePath } from '@remotion/paths';
 import { SceneItem, SceneVisual, CueText } from '../types';
-import { C, FONT, MONO, STROKE, toneColor } from './Theme';
-import { CountUp, Kicker, LightSweep, Marker, Pop, Slam, Sticker, TitleReveal, useCue, usePop } from './fx';
+import { FONT, MONO, SERIF_FONT, STROKE, toneColor, useTheme } from './Theme';
+import {
+  CountUp,
+  Kicker,
+  LightSweep,
+  Marker,
+  Pop,
+  SceneCtx,
+  Slam,
+  Sticker,
+  TitleReveal,
+  resolveCue,
+  useCue,
+  usePop,
+} from './fx';
 import { Sfx } from './Sfx';
 
 const shakeOf = (frame: number, start: number, strength = 16, n = 12) => {
@@ -45,7 +58,11 @@ const Header: React.FC<{ v: SceneVisual }> = ({ v }) => {
   );
 };
 
-const StickerLayer: React.FC<{ v: SceneVisual; fallback: number; style?: React.CSSProperties }> = ({ v, fallback, style }) => {
+const StickerLayer: React.FC<{ v: SceneVisual; fallback: number; style?: React.CSSProperties }> = ({
+  v,
+  fallback,
+  style,
+}) => {
   const at = useCue(v.sticker?.at, fallback);
   if (!v.sticker) return null;
   return (
@@ -57,31 +74,38 @@ const StickerLayer: React.FC<{ v: SceneVisual; fallback: number; style?: React.C
 };
 
 /* ============ 1. HOOK：大字砸屏 ============ */
-const HookLine: React.FC<{ line: CueText; start: number }> = ({ line, start }) => (
-  <>
-    <Slam start={start} style={{ textAlign: 'center' }}>
-      <span
-        style={{
-          fontSize: line.tone === 'yellow' || line.tone === 'red' ? 118 : 96,
-          fontWeight: 900,
-          lineHeight: 1.15,
-          color: toneColor(line.tone ?? 'white'),
-          ...STROKE(10),
-          textShadow: '0 12px 30px rgba(0,0,0,0.8)',
-        }}
-      >
-        {line.text}
-      </span>
-    </Slam>
-    <Sfx kind="hit" at={start} volume={0.6} />
-  </>
-);
+const HookLine: React.FC<{ line: CueText; start: number }> = ({ line, start }) => {
+  const th = useTheme();
+  return (
+    <>
+      <Slam start={start} style={{ textAlign: 'center' }}>
+        <span
+          style={{
+            fontFamily: th.serifTitle ? SERIF_FONT : FONT,
+            fontSize: line.tone === 'yellow' || line.tone === 'red' ? 114 : 92,
+            fontWeight: 900,
+            lineHeight: 1.15,
+            color: toneColor(line.tone ?? 'white', th),
+            ...(th.isLight ? {} : STROKE(10, th.captionStroke)),
+            textShadow: th.isLight ? '0 8px 24px rgba(0,0,0,0.08)' : '0 12px 30px rgba(0,0,0,0.8)',
+          }}
+        >
+          {line.text}
+        </span>
+      </Slam>
+      <Sfx kind="hit" at={start} volume={0.6} />
+    </>
+  );
+};
 
 const HookScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const { words } = useContext(SceneCtx);
+  const th = useTheme();
   const lines = v.lines ?? [];
-  const starts = lines.map((l, i) => useCue(l.at, 2 + i * 16)); // eslint-disable-line react-hooks/rules-of-hooks
-  const statStart = useCue(v.stat?.at, 2 + lines.length * 16);
+  const starts = lines.map((l, i) => resolveCue(words, fps, l.at, 2 + i * 16));
+  const statStart = resolveCue(words, fps, v.stat?.at, 2 + lines.length * 16);
   let sx = 0;
   let sy = 0;
   [...starts, statStart].forEach((s) => {
@@ -106,12 +130,12 @@ const HookScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
           <div
             style={{
               position: 'relative',
-              background: C.yellow,
-              color: '#000',
+              background: th.accent,
+              color: th.accentText,
               padding: '18px 46px 24px',
-              borderRadius: 26,
-              transform: 'rotate(-2deg)',
-              boxShadow: '0 20px 60px rgba(255,230,0,0.35)',
+              borderRadius: th.radius,
+              transform: th.skewKicker ? 'rotate(-2deg)' : 'none',
+              boxShadow: `0 20px 60px ${th.accentGlow}`,
               overflow: 'hidden',
             }}
           >
@@ -121,9 +145,9 @@ const HookScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
               decimals={v.stat.decimals}
               prefix={v.stat.prefix}
               suffix={v.stat.suffix}
-              style={{ fontSize: 150, fontWeight: 900, lineHeight: 1 }}
+              style={{ fontSize: 146, fontWeight: 900, lineHeight: 1 }}
             />
-            <div style={{ fontSize: 40, fontWeight: 900, marginTop: 4 }}>{v.stat.label}</div>
+            <div style={{ fontSize: 38, fontWeight: 900, marginTop: 6 }}>{v.stat.label}</div>
             <LightSweep start={statStart + 10} every={60} />
           </div>
           <Sfx kind="hit" at={statStart} volume={0.7} />
@@ -143,35 +167,37 @@ const VsCard: React.FC<{
   loserStampAt?: number;
 }> = ({ side, start, tone, from, loserStampAt }) => {
   const frame = useCurrentFrame();
-  const color = tone === 'red' ? C.red : C.yellow;
-  const stamp = loserStampAt !== undefined ? usePop(loserStampAt, { damping: 9, stiffness: 240 }) : 0; // eslint-disable-line react-hooks/rules-of-hooks
+  const th = useTheme();
+  const color = tone === 'red' ? th.red : th.accent;
+  const stampPop = usePop(loserStampAt ?? 0, { damping: 9, stiffness: 240 });
+  const stamp = loserStampAt !== undefined ? stampPop : 0;
   return (
     <Pop start={start} from={from}>
       <div
         style={{
           position: 'relative',
-          background: C.card,
-          border: `4px solid ${color}`,
-          borderRadius: 28,
+          background: th.card,
+          border: `${th.isLight ? 3 : 4}px solid ${color}`,
+          borderRadius: th.radius,
           padding: '26px 32px',
-          boxShadow: tone === 'yellow' ? '0 0 50px rgba(255,230,0,0.25)' : 'none',
+          boxShadow: tone === 'yellow' ? `0 16px 48px ${th.accentGlow}` : th.cardShadow,
           overflow: 'hidden',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div>
             {side.tag && <div style={{ color, fontSize: 28, fontWeight: 900 }}>{side.tag}</div>}
-            <div style={{ color: '#fff', fontSize: 50, fontWeight: 900 }}>{side.name}</div>
+            <div style={{ color: th.text, fontSize: 48, fontWeight: 900 }}>{side.name}</div>
           </div>
           {side.badge && (
             <div
               style={{
                 background: color,
-                color: tone === 'red' ? '#fff' : '#000',
-                fontSize: 34,
+                color: tone === 'red' ? '#fff' : th.accentText,
+                fontSize: 32,
                 fontWeight: 900,
                 padding: '8px 18px',
-                borderRadius: 14,
+                borderRadius: th.isLight ? 999 : 14,
               }}
             >
               {side.badge}
@@ -192,13 +218,13 @@ const VsCard: React.FC<{
               bottom: 20,
               transform: `rotate(-14deg) scale(${interpolate(stamp, [0, 1], [2.4, 1])})`,
               opacity: stamp,
-              border: `6px solid ${C.red}`,
-              color: C.red,
-              fontSize: 56,
+              border: `6px solid ${th.red}`,
+              color: th.red,
+              fontSize: 54,
               fontWeight: 900,
               padding: '2px 18px',
               borderRadius: 12,
-              background: 'rgba(10,10,11,0.75)',
+              background: th.stampBg,
             }}
           >
             淘汰
@@ -210,11 +236,24 @@ const VsCard: React.FC<{
 };
 
 const VsPoint: React.FC<{ p: CueText; fallback: number; tone: 'red' | 'yellow' }> = ({ p, fallback, tone }) => {
+  const th = useTheme();
   const at = useCue(p.at, fallback);
   return (
     <Pop start={at} from="up">
-      <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start', color: '#E8E8EC', fontSize: 36, fontWeight: 700, lineHeight: 1.35 }}>
-        <span style={{ color: tone === 'red' ? C.red : C.yellow, fontWeight: 900 }}>{tone === 'red' ? '✗' : '✓'}</span>
+      <div
+        style={{
+          display: 'flex',
+          gap: 14,
+          alignItems: 'flex-start',
+          color: th.pointText,
+          fontSize: 35,
+          fontWeight: 700,
+          lineHeight: 1.35,
+        }}
+      >
+        <span style={{ color: tone === 'red' ? th.red : th.accent, fontWeight: 900 }}>
+          {tone === 'red' ? '✗' : '✓'}
+        </span>
         <span>{p.text}</span>
       </div>
     </Pop>
@@ -223,6 +262,7 @@ const VsPoint: React.FC<{ p: CueText; fallback: number; tone: 'red' | 'yellow' }
 
 const VersusScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
   const frame = useCurrentFrame();
+  const th = useTheme();
   const lStart = useCue(v.left?.at, 8);
   const rStart = useCue(v.right?.at, 60);
   const vStart = useCue(v.verdict?.at, rStart + 40);
@@ -236,20 +276,20 @@ const VersusScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
         {frame >= rStart - 4 && (
           <div
             style={{
-              width: 120,
-              height: 120,
+              width: 116,
+              height: 116,
               borderRadius: '50%',
-              background: C.yellow,
-              color: '#000',
-              fontSize: 60,
+              background: th.accent,
+              color: th.accentText,
+              fontSize: 56,
               fontWeight: 900,
               fontStyle: 'italic',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               transform: `scale(${interpolate(vs, [0, 1], [3, 1])}) rotate(${interpolate(vs, [0, 1], [-90, -8])}deg)`,
-              boxShadow: '0 0 40px rgba(255,230,0,0.6)',
-              border: '6px solid #000',
+              boxShadow: `0 0 36px ${th.accentGlow}`,
+              border: `6px solid ${th.bg}`,
             }}
           >
             VS
@@ -260,7 +300,7 @@ const VersusScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
       {v.right && <VsCard side={v.right} start={rStart} tone="yellow" from="right" />}
       {v.verdict && frame >= vStart && (
         <Pop start={vStart} from="up" style={{ marginTop: 30, textAlign: 'center' }}>
-          <div style={{ fontSize: 44, fontWeight: 900, color: '#fff' }}>
+          <div style={{ fontSize: 42, fontWeight: 900, color: th.text }}>
             <Marker start={vStart + 2}>{v.verdict.text}</Marker>
           </div>
           <Sfx kind="ding" at={vStart} volume={0.5} />
@@ -272,13 +312,14 @@ const VersusScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
 };
 
 /* ============ 3. FLOW：连线生长 + 光点流动 ============ */
-const FlowNode: React.FC<{ node: NonNullable<SceneVisual['nodes']>[number]; start: number; active: boolean; idx: number }> = ({
-  node,
-  start,
-  active,
-  idx,
-}) => {
+const FlowNode: React.FC<{
+  node: NonNullable<SceneVisual['nodes']>[number];
+  start: number;
+  active: boolean;
+  idx: number;
+}> = ({ node, start, active, idx }) => {
   const frame = useCurrentFrame();
+  const th = useTheme();
   const glow = active ? 0.6 + Math.sin(frame / 5) * 0.25 : 0;
   return (
     <Pop start={start} from={idx % 2 === 0 ? 'left' : 'right'}>
@@ -288,32 +329,32 @@ const FlowNode: React.FC<{ node: NonNullable<SceneVisual['nodes']>[number]; star
           display: 'flex',
           alignItems: 'center',
           gap: 26,
-          background: active ? '#1E1C10' : C.card,
-          border: `4px solid ${active ? C.yellow : 'rgba(255,255,255,0.12)'}`,
-          borderRadius: 26,
+          background: active ? th.cardActive : th.card,
+          border: `${th.isLight ? 3 : 4}px solid ${active ? th.accent : th.cardBorder}`,
+          borderRadius: th.radius,
           padding: '22px 28px',
-          boxShadow: active ? `0 0 ${40 * glow}px rgba(255,230,0,${glow * 0.6})` : 'none',
+          boxShadow: active ? `0 12px ${38 * glow}px ${th.accentGlow}` : th.cardShadow,
           overflow: 'hidden',
         }}
       >
         <div
           style={{
-            width: 104,
-            height: 104,
-            borderRadius: 22,
-            background: active ? C.yellow : '#25252A',
+            width: 100,
+            height: 100,
+            borderRadius: th.isLight ? 26 : 22,
+            background: active ? th.accent : th.bg2,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontSize: 60,
+            fontSize: 56,
             flexShrink: 0,
           }}
         >
           {node.icon}
         </div>
         <div>
-          <div style={{ color: active ? C.yellow : '#fff', fontSize: 46, fontWeight: 900 }}>{node.title}</div>
-          {node.desc && <div style={{ color: '#C9C9CF', fontSize: 32, fontWeight: 700, marginTop: 6 }}>{node.desc}</div>}
+          <div style={{ color: active ? th.accent : th.text, fontSize: 44, fontWeight: 900 }}>{node.title}</div>
+          {node.desc && <div style={{ color: th.muted, fontSize: 31, fontWeight: 700, marginTop: 6 }}>{node.desc}</div>}
         </div>
         {active && <LightSweep start={start} every={50} />}
       </div>
@@ -324,23 +365,39 @@ const FlowNode: React.FC<{ node: NonNullable<SceneVisual['nodes']>[number]; star
 
 const Connector: React.FC<{ from: number; to: number }> = ({ from, to }) => {
   const frame = useCurrentFrame();
-  const p = interpolate(frame, [from, Math.max(from + 6, to)], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const th = useTheme();
+  const p = interpolate(frame, [from, Math.max(from + 6, to)], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
   const path = 'M 60 0 L 60 70';
   const ev = evolvePath(p, path);
   const dotY = 70 * p;
   return (
     <svg width={120} height={70} style={{ marginLeft: 50, overflow: 'visible' }}>
-      <path d={path} stroke="rgba(255,255,255,0.12)" strokeWidth={8} strokeDasharray="10 10" fill="none" />
-      <path d={path} stroke={C.yellow} strokeWidth={8} strokeLinecap="round" fill="none" strokeDasharray={ev.strokeDasharray} strokeDashoffset={ev.strokeDashoffset} />
-      {p > 0 && p < 1 && <circle cx={60} cy={dotY} r={14} fill={C.yellow} style={{ filter: 'drop-shadow(0 0 12px #FFE600)' }} />}
+      <path d={path} stroke={th.line} strokeWidth={8} strokeDasharray="10 10" fill="none" />
+      <path
+        d={path}
+        stroke={th.accent}
+        strokeWidth={8}
+        strokeLinecap="round"
+        fill="none"
+        strokeDasharray={ev.strokeDasharray}
+        strokeDashoffset={ev.strokeDashoffset}
+      />
+      {p > 0 && p < 1 && (
+        <circle cx={60} cy={dotY} r={14} fill={th.accent} style={{ filter: `drop-shadow(0 0 12px ${th.accent})` }} />
+      )}
     </svg>
   );
 };
 
 const FlowScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const { words } = useContext(SceneCtx);
   const nodes = v.nodes ?? [];
-  const starts = nodes.map((n, i) => useCue(n.at, 14 + i * 40)); // eslint-disable-line react-hooks/rules-of-hooks
+  const starts = nodes.map((n, i) => resolveCue(words, fps, n.at, 14 + i * 40));
   let activeIdx = -1;
   starts.forEach((s, i) => {
     if (frame >= s) activeIdx = i;
@@ -362,14 +419,18 @@ const FlowScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
 /* ============ 4. BIG NUMBER：环形仪表 ============ */
 const BigNumberScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
   const frame = useCurrentFrame();
-  const n = v.number!;
-  const start = useCue(n.at, 10);
+  const th = useTheme();
+  const n = v.number ?? { value: 0, label: '' };
+  const start = useCue(v.number?.at, 10);
   const capStart = useCue(v.caption?.at, start + 40);
+  if (!v.number) return null;
   const R = 250;
   const circ = 2 * Math.PI * R;
   const t = interpolate(frame - start, [0, 34], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const ringP = ((n.ring ?? 100) / 100) * (1 - Math.pow(1 - t, 3));
   const sh = shakeOf(frame, start + 34, 12);
+  const fullLen = `${n.prefix ?? ''}${n.value.toLocaleString('en-US')}${n.suffix ?? ''}`.length;
+  const numSize = fullLen >= 7 ? 88 : fullLen >= 5 ? 112 : 144;
   return (
     <Box style={{ alignItems: 'center' }}>
       <div style={{ alignSelf: 'stretch' }}>
@@ -377,21 +438,30 @@ const BigNumberScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
       </div>
       <Pop start={start} style={{ position: 'relative', width: 600, height: 600, transform: `translate(${sh.x}px,${sh.y}px)` }}>
         <svg width={600} height={600} style={{ position: 'absolute', inset: 0, transform: 'rotate(-90deg)' }}>
-          <circle cx={300} cy={300} r={R} stroke="rgba(255,255,255,0.1)" strokeWidth={40} fill="none" />
+          <circle cx={300} cy={300} r={R} stroke={th.line} strokeWidth={40} fill="none" />
           <circle
             cx={300}
             cy={300}
             r={R}
-            stroke={C.yellow}
+            stroke={th.accent}
             strokeWidth={40}
             strokeLinecap="round"
             fill="none"
             strokeDasharray={circ}
             strokeDashoffset={circ * (1 - ringP)}
-            style={{ filter: 'drop-shadow(0 0 18px rgba(255,230,0,0.7))' }}
+            style={{ filter: `drop-shadow(0 0 18px ${th.accentGlow})` }}
           />
         </svg>
-        <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
           <CountUp
             start={start}
             value={n.value}
@@ -399,15 +469,23 @@ const BigNumberScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
             prefix={n.prefix}
             suffix={n.suffix}
             duration={34}
-            style={{ fontSize: 150, fontWeight: 900, color: C.yellow, ...STROKE(6) }}
+            style={{
+              fontSize: numSize,
+              fontWeight: 900,
+              whiteSpace: 'nowrap',
+              color: th.accent,
+              ...(th.isLight ? {} : STROKE(6, th.captionStroke)),
+            }}
           />
-          <div style={{ fontSize: 40, fontWeight: 900, color: '#fff', marginTop: 4, textAlign: 'center', maxWidth: 420 }}>{n.label}</div>
+          <div style={{ fontSize: 38, fontWeight: 900, color: th.text, marginTop: 4, textAlign: 'center', maxWidth: 420 }}>
+            {n.label}
+          </div>
         </div>
       </Pop>
       <Sfx kind="ding" at={start + 34} volume={0.55} />
       {v.caption && frame >= capStart && (
         <Pop start={capStart} from="up" style={{ marginTop: 40, textAlign: 'center' }}>
-          <div style={{ fontSize: 48, fontWeight: 900, color: '#fff' }}>
+          <div style={{ fontSize: 44, fontWeight: 900, color: th.text }}>
             <Marker start={capStart + 2}>{v.caption.text}</Marker>
           </div>
         </Pop>
@@ -418,31 +496,51 @@ const BigNumberScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
 };
 
 /* ============ 5. BARS：数据对比 ============ */
-const BarRow: React.FC<{ bar: NonNullable<SceneVisual['bars']>[number]; start: number; max: number }> = ({ bar, start, max }) => {
+const BarRow: React.FC<{ bar: NonNullable<SceneVisual['bars']>[number]; start: number; max: number }> = ({
+  bar,
+  start,
+  max,
+}) => {
   const frame = useCurrentFrame();
+  const th = useTheme();
   const p = interpolate(frame - start, [0, 26], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const eased = 1 - Math.pow(1 - p, 3);
-  const color = toneColor(bar.tone ?? 'yellow');
+  const color = toneColor(bar.tone ?? 'yellow', th);
   const w = Math.max(3, (bar.value / max) * 100 * eased);
   return (
     <Pop start={start} from="left">
       <div style={{ marginBottom: 34 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12 }}>
-          <span style={{ color: '#fff', fontSize: 40, fontWeight: 900 }}>{bar.label}</span>
+          <span style={{ color: th.text, fontSize: 38, fontWeight: 900 }}>{bar.label}</span>
           {bar.display ? (
-            <span style={{ color, fontSize: 64, fontWeight: 900, opacity: eased }}>{bar.display}</span>
+            <span style={{ color, fontSize: 60, fontWeight: 900, opacity: eased }}>{bar.display}</span>
           ) : (
-            <CountUp start={start} value={bar.value} decimals={bar.decimals} suffix={bar.suffix} duration={26} style={{ color, fontSize: 64, fontWeight: 900 }} />
+            <CountUp
+              start={start}
+              value={bar.value}
+              decimals={bar.decimals}
+              suffix={bar.suffix}
+              duration={26}
+              style={{ color, fontSize: 60, fontWeight: 900 }}
+            />
           )}
         </div>
-        <div style={{ height: 56, borderRadius: 14, background: 'rgba(255,255,255,0.08)', overflow: 'hidden', position: 'relative' }}>
+        <div
+          style={{
+            height: 54,
+            borderRadius: th.isLight ? 999 : 14,
+            background: th.line,
+            overflow: 'hidden',
+            position: 'relative',
+          }}
+        >
           <div
             style={{
               width: `${w}%`,
               height: '100%',
               background: color,
-              borderRadius: 14,
-              boxShadow: `0 0 26px ${color}`,
+              borderRadius: th.isLight ? 999 : 14,
+              boxShadow: th.isLight ? 'none' : `0 0 24px ${color}`,
               position: 'relative',
               overflow: 'hidden',
             }}
@@ -451,7 +549,7 @@ const BarRow: React.FC<{ bar: NonNullable<SceneVisual['bars']>[number]; start: n
               style={{
                 position: 'absolute',
                 inset: 0,
-                backgroundImage: 'repeating-linear-gradient(-45deg, rgba(0,0,0,0.12) 0 14px, transparent 14px 28px)',
+                backgroundImage: 'repeating-linear-gradient(-45deg, rgba(255,255,255,0.16) 0 14px, transparent 14px 28px)',
                 backgroundPosition: `${frame * 2}px 0`,
               }}
             />
@@ -465,10 +563,13 @@ const BarRow: React.FC<{ bar: NonNullable<SceneVisual['bars']>[number]; start: n
 
 const BarsScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const { words } = useContext(SceneCtx);
+  const th = useTheme();
   const bars = v.bars ?? [];
   const max = Math.max(...bars.map((b) => b.value), 1);
-  const starts = bars.map((b, i) => useCue(b.at, 12 + i * 22)); // eslint-disable-line react-hooks/rules-of-hooks
-  const capStart = useCue(v.caption?.at, (starts[starts.length - 1] ?? 30) + 36);
+  const starts = bars.map((b, i) => resolveCue(words, fps, b.at, 12 + i * 22));
+  const capStart = resolveCue(words, fps, v.caption?.at, (starts[starts.length - 1] ?? 30) + 36);
   return (
     <Box>
       <Header v={v} />
@@ -479,7 +580,7 @@ const BarsScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
       </div>
       {v.caption && frame >= capStart && (
         <Pop start={capStart} from="up" style={{ marginTop: 10, textAlign: 'center' }}>
-          <div style={{ fontSize: 46, fontWeight: 900, color: '#fff' }}>
+          <div style={{ fontSize: 44, fontWeight: 900, color: th.text }}>
             <Marker start={capStart + 2}>{v.caption.text}</Marker>
           </div>
           <Sfx kind="ding" at={capStart} volume={0.5} />
@@ -493,19 +594,23 @@ const BarsScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
 /* ============ 6. ANALOGY：人话翻译 ============ */
 const AnalogyScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
   const frame = useCurrentFrame();
+  const th = useTheme();
   const fStart = useCue(v.from?.at, 10);
   const tStart = useCue(v.to?.at, fStart + 40);
   const eStart = useCue(v.explain?.at, tStart + 30);
-  const arrowP = interpolate(frame, [fStart + 8, tStart], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const arrowP = interpolate(frame, [fStart + 8, Math.max(fStart + 14, tStart)], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
   const bob = Math.sin(frame / 8) * 10;
   const card = (emoji: string, label: string, color: string, extra: React.CSSProperties = {}) => (
     <div
       style={{
         width: 380,
         height: 400,
-        borderRadius: 34,
-        background: C.card,
-        border: `5px solid ${color}`,
+        borderRadius: th.radius + 6,
+        background: th.card,
+        border: `${th.isLight ? 3 : 5}px solid ${color}`,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -513,22 +618,23 @@ const AnalogyScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
         gap: 18,
         position: 'relative',
         overflow: 'hidden',
+        boxShadow: th.cardShadow,
         ...extra,
       }}
     >
-      <div style={{ fontSize: 180, lineHeight: 1, transform: `translateY(${bob}px)` }}>{emoji}</div>
-      <div style={{ color, fontSize: 42, fontWeight: 900, textAlign: 'center', padding: '0 16px' }}>{label}</div>
+      <div style={{ fontSize: 170, lineHeight: 1, transform: `translateY(${bob}px)` }}>{emoji}</div>
+      <div style={{ color, fontSize: 40, fontWeight: 900, textAlign: 'center', padding: '0 16px' }}>{label}</div>
     </div>
   );
   return (
     <Box>
       <Header v={v} />
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 10 }}>
-        {v.from && <Pop start={fStart} from="left">{card(v.from.emoji, v.from.label, '#BDBDC4')}</Pop>}
+        {v.from && <Pop start={fStart} from="left">{card(v.from.emoji, v.from.label, th.muted)}</Pop>}
         <svg width={110} height={80} style={{ overflow: 'visible' }}>
           <path
             d="M 5 40 L 90 40 M 65 15 L 95 40 L 65 65"
-            stroke={C.yellow}
+            stroke={th.accent}
             strokeWidth={12}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -539,7 +645,7 @@ const AnalogyScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
         </svg>
         {v.to && (
           <Slam start={tStart}>
-            {card(v.to.emoji, v.to.label, C.yellow, { boxShadow: '0 0 60px rgba(255,230,0,0.35)' })}
+            {card(v.to.emoji, v.to.label, th.accent, { boxShadow: `0 16px 50px ${th.accentGlow}` })}
           </Slam>
         )}
       </div>
@@ -549,14 +655,15 @@ const AnalogyScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
         <Pop start={eStart} from="up" style={{ marginTop: 44 }}>
           <div
             style={{
-              background: '#1A1906',
-              borderLeft: `14px solid ${C.yellow}`,
-              borderRadius: 20,
+              background: th.cardActive,
+              borderLeft: `14px solid ${th.accent}`,
+              borderRadius: th.radius,
               padding: '26px 30px',
-              color: '#fff',
-              fontSize: 44,
+              color: th.text,
+              fontSize: 42,
               fontWeight: 900,
               lineHeight: 1.4,
+              boxShadow: th.cardShadow,
             }}
           >
             {v.explain.text}
@@ -571,6 +678,7 @@ const AnalogyScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
 /* ============ 7. CODE：打字机终端 ============ */
 const CodeScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
   const frame = useCurrentFrame();
+  const th = useTheme();
   const lines = v.code ?? [];
   const start = 10;
   const typed = Math.max(0, (frame - start) * 1.6);
@@ -580,8 +688,16 @@ const CodeScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
     <Box>
       <Header v={v} />
       <Pop start={4} from="up">
-        <div style={{ background: '#0F0F11', border: '3px solid rgba(255,255,255,0.14)', borderRadius: 24, overflow: 'hidden' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '16px 22px', background: '#1B1B1F' }}>
+        <div
+          style={{
+            background: '#0F1117',
+            border: `3px solid ${th.isLight ? 'rgba(0,0,0,0.12)' : th.cardBorder}`,
+            borderRadius: th.radius,
+            overflow: 'hidden',
+            boxShadow: th.cardShadow,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '16px 22px', background: '#1B1E28' }}>
             {['#FF5F57', '#FEBC2E', '#28C840'].map((c) => (
               <div key={c} style={{ width: 18, height: 18, borderRadius: '50%', background: c }} />
             ))}
@@ -594,9 +710,18 @@ const CodeScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
               remain -= ln.length + 4;
               const isComment = ln.trim().startsWith('#') || ln.trim().startsWith('//');
               return (
-                <div key={i} style={{ color: isComment ? '#7A7A85' : ln.includes('=') ? C.yellow : '#fff', whiteSpace: 'pre-wrap', minHeight: 50 }}>
+                <div
+                  key={i}
+                  style={{
+                    color: isComment ? '#7A869A' : ln.includes('=') ? th.accent : '#F1F5F9',
+                    whiteSpace: 'pre-wrap',
+                    minHeight: 50,
+                  }}
+                >
                   {ln.slice(0, show)}
-                  {isTyping && Math.floor(frame / 8) % 2 === 0 && <span style={{ background: C.yellow, color: '#000' }}> </span>}
+                  {isTyping && Math.floor(frame / 8) % 2 === 0 && (
+                    <span style={{ background: th.accent, color: th.accentText }}> </span>
+                  )}
                 </div>
               );
             })}
@@ -605,7 +730,20 @@ const CodeScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
       </Pop>
       {v.explain && frame >= eStart && (
         <Pop start={eStart} from="up" style={{ marginTop: 34 }}>
-          <div style={{ background: C.yellow, color: '#000', borderRadius: 22, padding: '24px 30px', fontSize: 44, fontWeight: 900, lineHeight: 1.4, position: 'relative', overflow: 'hidden' }}>
+          <div
+            style={{
+              background: th.accent,
+              color: th.accentText,
+              borderRadius: th.radius,
+              padding: '24px 30px',
+              fontSize: 42,
+              fontWeight: 900,
+              lineHeight: 1.4,
+              position: 'relative',
+              overflow: 'hidden',
+              boxShadow: `0 16px 40px ${th.accentGlow}`,
+            }}
+          >
             💡 {v.explain.text}
             <LightSweep start={eStart + 6} every={70} />
           </div>
@@ -620,17 +758,47 @@ const CodeScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
 /* ============ 8. OUTRO：清单 + 关注 ============ */
 const CheckItem: React.FC<{ item: CueText; fallback: number; idx: number }> = ({ item, fallback, idx }) => {
   const frame = useCurrentFrame();
+  const th = useTheme();
   const at = useCue(item.at, fallback);
   const p = interpolate(frame - at, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
     <Pop start={at} from="left">
-      <div style={{ display: 'flex', alignItems: 'center', gap: 22, background: C.card, borderRadius: 22, padding: '22px 26px', border: '2px solid rgba(255,255,255,0.1)' }}>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 22,
+          background: th.card,
+          borderRadius: th.radius,
+          padding: '22px 26px',
+          border: `2px solid ${th.cardBorder}`,
+          boxShadow: th.cardShadow,
+        }}
+      >
         <svg width={64} height={64}>
-          <rect x={3} y={3} width={58} height={58} rx={14} fill={p > 0.2 ? C.yellow : 'transparent'} stroke={C.yellow} strokeWidth={5} />
-          <path d="M 16 33 L 28 45 L 49 20" stroke="#000" strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={60} strokeDashoffset={60 * (1 - p)} />
+          <rect
+            x={3}
+            y={3}
+            width={58}
+            height={58}
+            rx={14}
+            fill={p > 0.2 ? th.accent : 'transparent'}
+            stroke={th.accent}
+            strokeWidth={5}
+          />
+          <path
+            d="M 16 33 L 28 45 L 49 20"
+            stroke={th.accentText}
+            strokeWidth={8}
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeDasharray={60}
+            strokeDashoffset={60 * (1 - p)}
+          />
         </svg>
-        <span style={{ color: '#fff', fontSize: 40, fontWeight: 900 }}>
-          <span style={{ color: C.yellow }}>{idx + 1}.</span> {item.text}
+        <span style={{ color: th.text, fontSize: 38, fontWeight: 900 }}>
+          <span style={{ color: th.accent }}>{idx + 1}.</span> {item.text}
         </span>
       </div>
       <Sfx kind="pop" at={at} volume={0.45} />
@@ -638,14 +806,21 @@ const CheckItem: React.FC<{ item: CueText; fallback: number; idx: number }> = ({
   );
 };
 
-const OutroScene: React.FC<{ v: SceneVisual; accountName: string; duration: number }> = ({ v, accountName, duration }) => {
+const OutroScene: React.FC<{ v: SceneVisual; accountName: string; duration: number }> = ({
+  v,
+  accountName,
+  duration,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const th = useTheme();
   const items = v.checklist ?? [];
   const qStart = useCue(v.question, Math.max(40, duration - 150));
   const ctaStart = Math.max(qStart + 20, duration - 110);
-  const pulse = 1 + Math.sin(frame / 4) * 0.05;
+  const pulse = 1 + Math.sin(frame / 4) * 0.04;
   const tap = spring({ frame: (frame - ctaStart) % 30, fps, config: { damping: 10 } });
+  const bubbleBg = th.isLight ? th.text : '#FFFFFF';
+  const bubbleFg = th.isLight ? th.bg : '#000000';
   return (
     <Box>
       <Header v={v} />
@@ -656,21 +831,88 @@ const OutroScene: React.FC<{ v: SceneVisual; accountName: string; duration: numb
       </div>
       {v.question && frame >= qStart && (
         <Pop start={qStart} from="up" style={{ marginTop: 34 }}>
-          <div style={{ position: 'relative', background: '#fff', color: '#000', borderRadius: 28, padding: '22px 30px', fontSize: 42, fontWeight: 900, lineHeight: 1.35 }}>
+          <div
+            style={{
+              position: 'relative',
+              background: bubbleBg,
+              color: bubbleFg,
+              borderRadius: th.radius,
+              padding: '22px 30px',
+              fontSize: 40,
+              fontWeight: 900,
+              lineHeight: 1.35,
+              boxShadow: th.cardShadow,
+            }}
+          >
             💬 {v.question}
-            <div style={{ position: 'absolute', left: 60, bottom: -24, width: 0, height: 0, borderLeft: '22px solid transparent', borderRight: '22px solid transparent', borderTop: '26px solid #fff' }} />
+            <div
+              style={{
+                position: 'absolute',
+                left: 60,
+                bottom: -24,
+                width: 0,
+                height: 0,
+                borderLeft: '22px solid transparent',
+                borderRight: '22px solid transparent',
+                borderTop: `26px solid ${bubbleBg}`,
+              }}
+            />
           </div>
         </Pop>
       )}
       {frame >= ctaStart && (
         <Pop start={ctaStart} from="up" style={{ marginTop: 50 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 22, background: C.yellow, borderRadius: 999, padding: '16px 18px 16px 18px', transform: `scale(${pulse})`, position: 'relative' }}>
-            <div style={{ width: 92, height: 92, borderRadius: '50%', overflow: 'hidden', border: '4px solid #000', flexShrink: 0 }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 22,
+              background: th.accent,
+              borderRadius: 999,
+              padding: '16px 18px',
+              transform: `scale(${pulse})`,
+              position: 'relative',
+              boxShadow: `0 16px 40px ${th.accentGlow}`,
+            }}
+          >
+            <div
+              style={{
+                width: 92,
+                height: 92,
+                borderRadius: '50%',
+                overflow: 'hidden',
+                border: `4px solid ${th.accentText}`,
+                flexShrink: 0,
+              }}
+            >
               <Img src={staticFile('brand/logo.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
-            <div style={{ flex: 1, color: '#000', fontSize: 40, fontWeight: 900 }}>{v.cta ?? `关注@${accountName} 每天看懂一个AI真相`}</div>
-            <div style={{ background: C.red, color: '#fff', fontSize: 40, fontWeight: 900, padding: '14px 28px', borderRadius: 999 }}>+关注</div>
-            <div style={{ position: 'absolute', right: 30, bottom: -70, fontSize: 90, transform: `translateY(${interpolate(tap, [0, 1], [24, 0])}px) rotate(-15deg)` }}>👆</div>
+            <div style={{ flex: 1, color: th.accentText, fontSize: 38, fontWeight: 900 }}>
+              {v.cta ?? `关注@${accountName} 每天看懂一个AI真相`}
+            </div>
+            <div
+              style={{
+                background: th.red,
+                color: '#fff',
+                fontSize: 38,
+                fontWeight: 900,
+                padding: '14px 28px',
+                borderRadius: 999,
+              }}
+            >
+              +关注
+            </div>
+            <div
+              style={{
+                position: 'absolute',
+                right: 30,
+                bottom: -70,
+                fontSize: 90,
+                transform: `translateY(${interpolate(tap, [0, 1], [24, 0])}px) rotate(-15deg)`,
+              }}
+            >
+              👆
+            </div>
           </div>
           <Sfx kind="ding" at={ctaStart} volume={0.55} />
         </Pop>
@@ -680,7 +922,11 @@ const OutroScene: React.FC<{ v: SceneVisual; accountName: string; duration: numb
 };
 
 /* ============ 入口 ============ */
-export const SceneRenderer: React.FC<{ scene: SceneItem; accountName: string; duration: number }> = ({ scene, accountName, duration }) => {
+export const SceneRenderer: React.FC<{ scene: SceneItem; accountName: string; duration: number }> = ({
+  scene,
+  accountName,
+  duration,
+}) => {
   const v = scene.visual;
   switch (scene.type) {
     case 'hook':

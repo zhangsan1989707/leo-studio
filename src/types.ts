@@ -12,6 +12,8 @@ export type SceneType =
   | 'code' // 极客终端：逐字打字机
   | 'outro'; // 总结清单 + 关注引导 + 评论区提问
 
+export type ThemeId = 'dark_yellow' | 'apple' | 'claude' | 'financial' | 'terminal';
+
 export type Tone = 'yellow' | 'red' | 'white' | 'cyan' | 'green';
 
 export interface WordTiming {
@@ -87,6 +89,7 @@ export interface EpisodeScript {
   topic: string;
   accountName?: string;
   accountTag?: string;
+  theme?: ThemeId; // 视觉风格：dark_yellow(黑底黄字) | apple(苹果极简白) | claude(暖米人文风) | financial(华尔街黑金) | terminal(极客黑客绿)
   voice?: string;
   rate?: string;
   fps?: number;

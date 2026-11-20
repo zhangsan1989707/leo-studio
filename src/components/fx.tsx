@@ -1,7 +1,7 @@
 import React, { createContext, useContext } from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { WordTiming } from '../types';
-import { C, FONT, MONO, STROKE } from './Theme';
+import { FONT, MONO, SERIF_FONT, STROKE, useTheme } from './Theme';
 
 /* ---------------- 音画同步：关键词 → 帧 ---------------- */
 
@@ -12,12 +12,16 @@ export const SceneCtx = createContext<{ words: WordTiming[]; duration: number }>
 
 const norm = (s: string) => s.replace(/[\s，。！？、；：,.!?;:“”"'‘’（）()《》【】\-—…·]/g, '').toLowerCase();
 
-/** 返回配音念到 keyword 时的帧号（提前 3 帧出现，视觉略领先于声音更"跟手"）。 */
-export const useCue = (at: string | undefined, fallback: number): number => {
-  const { words } = useContext(SceneCtx);
-  const { fps } = useVideoConfig();
+/** 纯函数：根据逐词时间戳将 keyword 映射到帧号（提前 3 帧出现，可在循环中安全调用）。 */
+export const resolveCue = (
+  words: WordTiming[],
+  fps: number,
+  at: string | undefined,
+  fallback: number
+): number => {
   if (!at || words.length === 0) return fallback;
   const key = norm(at);
+  if (!key) return fallback;
   let joined = '';
   const owner: number[] = [];
   words.forEach((w, i) => {
@@ -30,6 +34,13 @@ export const useCue = (at: string | undefined, fallback: number): number => {
   return Math.max(0, Math.round((words[owner[idx]].startMs / 1000) * fps) - 3);
 };
 
+/** 返回配音念到 keyword 时的帧号（提前 3 帧出现，视觉略领先于声音更"跟手"）。 */
+export const useCue = (at: string | undefined, fallback: number): number => {
+  const { words } = useContext(SceneCtx);
+  const { fps } = useVideoConfig();
+  return resolveCue(words, fps, at, fallback);
+};
+
 /* ---------------- 基础动效 ---------------- */
 
 export const usePop = (start: number, opts: { damping?: number; stiffness?: number; mass?: number } = {}) => {
@@ -40,18 +51,6 @@ export const usePop = (start: number, opts: { damping?: number; stiffness?: numb
     fps,
     config: { damping: opts.damping ?? 11, stiffness: opts.stiffness ?? 180, mass: opts.mass ?? 0.7 },
   });
-};
-
-/** 冲击抖动：在 start 帧触发，持续 n 帧衰减 */
-export const useShake = (start: number, strength = 14, n = 12) => {
-  const frame = useCurrentFrame();
-  const t = frame - start;
-  if (t < 0 || t > n) return { x: 0, y: 0 };
-  const decay = 1 - t / n;
-  return {
-    x: Math.sin(t * 2.7) * strength * decay,
-    y: Math.cos(t * 3.3) * strength * 0.7 * decay,
-  };
 };
 
 /** 大字砸屏：从 2.6 倍缩放 + 模糊砸下来 */
@@ -151,30 +150,33 @@ export const LightSweep: React.FC<{ start: number; every?: number }> = ({ start,
   );
 };
 
-/** 荧光笔划重点：黄色色块从左往右刷出来 */
+/** 荧光笔划重点：主题强调色块从左往右刷出来 */
 export const Marker: React.FC<{ start: number; children: React.ReactNode; color?: string; textColor?: string }> = ({
   start,
   children,
-  color = C.yellow,
-  textColor = '#000',
+  color,
+  textColor,
 }) => {
   const frame = useCurrentFrame();
+  const th = useTheme();
+  const bg = color ?? th.accent;
+  const fg = textColor ?? th.accentText;
   const w = interpolate(frame - start, [0, 10], [0, 100], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
-    <span style={{ position: 'relative', display: 'inline-block', padding: '0 12px' }}>
+    <span style={{ position: 'relative', display: 'inline-block', padding: '4px 16px' }}>
       <span
         style={{
           position: 'absolute',
           left: 0,
-          top: '8%',
-          height: '84%',
+          top: '6%',
+          height: '88%',
           width: `${w}%`,
-          background: color,
-          transform: 'skewX(-8deg)',
-          borderRadius: 6,
+          background: bg,
+          transform: th.skewKicker ? 'skewX(-8deg)' : 'none',
+          borderRadius: th.isLight ? 14 : 6,
         }}
       />
-      <span style={{ position: 'relative', color: w > 40 ? textColor : 'inherit' }}>{children}</span>
+      <span style={{ position: 'relative', color: w > 40 ? fg : 'inherit' }}>{children}</span>
     </span>
   );
 };
@@ -187,6 +189,7 @@ export const Sticker: React.FC<{ start: number; emoji: string; text?: string; st
   style,
 }) => {
   const frame = useCurrentFrame();
+  const th = useTheme();
   const p = usePop(start, { damping: 8, stiffness: 200 });
   if (frame < start) return null;
   const rot = Math.sin((frame - start) / 6) * 8;
@@ -198,7 +201,7 @@ export const Sticker: React.FC<{ start: number; emoji: string; text?: string; st
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        filter: 'drop-shadow(0 10px 18px rgba(0,0,0,0.6))',
+        filter: th.isLight ? 'drop-shadow(0 12px 20px rgba(0,0,0,0.16))' : 'drop-shadow(0 10px 18px rgba(0,0,0,0.6))',
         ...style,
       }}
     >
@@ -207,13 +210,13 @@ export const Sticker: React.FC<{ start: number; emoji: string; text?: string; st
         <div
           style={{
             marginTop: 6,
-            background: C.red,
+            background: th.red,
             color: '#fff',
             fontFamily: FONT,
             fontWeight: 900,
             fontSize: 34,
             padding: '4px 16px',
-            borderRadius: 10,
+            borderRadius: th.isLight ? 999 : 10,
             transform: 'rotate(4deg)',
           }}
         >
@@ -227,6 +230,7 @@ export const Sticker: React.FC<{ start: number; emoji: string; text?: string; st
 /** 角标：「第1招」「真相」 */
 export const Kicker: React.FC<{ text: string; start?: number }> = ({ text, start = 0 }) => {
   const frame = useCurrentFrame();
+  const th = useTheme();
   const p = usePop(start);
   const w = interpolate(frame - start, [0, 8], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
@@ -239,20 +243,24 @@ export const Kicker: React.FC<{ text: string; start?: number }> = ({ text, start
         opacity: w,
       }}
     >
-      <div style={{ width: 14, height: 54, background: C.yellow, transform: 'skewX(-12deg)' }} />
+      {th.skewKicker && (
+        <div style={{ width: 14, height: 54, background: th.accent, transform: 'skewX(-12deg)' }} />
+      )}
       <div
         style={{
-          background: C.yellow,
-          color: '#000',
+          background: th.accent,
+          color: th.accentText,
           fontFamily: FONT,
           fontWeight: 900,
-          fontSize: 40,
-          padding: '6px 22px',
-          transform: 'skewX(-12deg)',
+          fontSize: 38,
+          padding: th.skewKicker ? '6px 22px' : '8px 26px',
+          borderRadius: th.skewKicker ? 4 : 999,
+          transform: th.skewKicker ? 'skewX(-12deg)' : 'none',
           letterSpacing: 2,
+          boxShadow: th.isLight ? `0 8px 20px ${th.accentGlow}` : 'none',
         }}
       >
-        <span style={{ display: 'inline-block', transform: 'skewX(12deg)' }}>{text}</span>
+        <span style={{ display: 'inline-block', transform: th.skewKicker ? 'skewX(12deg)' : 'none' }}>{text}</span>
       </div>
     </div>
   );
@@ -263,13 +271,24 @@ export const TitleReveal: React.FC<{ text: string; start: number; size?: number;
   text,
   start,
   size = 76,
-  color = C.white,
+  color,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const th = useTheme();
   const chars = Array.from(text);
+  const fg = color ?? th.text;
   return (
-    <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.22, color, letterSpacing: 1 }}>
+    <div
+      style={{
+        fontFamily: th.serifTitle ? SERIF_FONT : FONT,
+        fontWeight: 900,
+        fontSize: size,
+        lineHeight: 1.22,
+        color: fg,
+        letterSpacing: th.serifTitle ? 2 : 1,
+      }}
+    >
       {chars.map((ch, i) => {
         const s = spring({ frame: frame - start - i * 1.2, fps, config: { damping: 12, stiffness: 220, mass: 0.5 } });
         return (
@@ -280,7 +299,7 @@ export const TitleReveal: React.FC<{ text: string; start: number; size?: number;
               transform: `translateY(${interpolate(s, [0, 1], [50, 0])}px) scale(${interpolate(s, [0, 1], [0.6, 1])})`,
               opacity: s,
               whiteSpace: 'pre',
-              ...STROKE(4),
+              ...(th.isLight ? {} : STROKE(4, th.captionStroke)),
             }}
           >
             {ch}
@@ -291,4 +310,4 @@ export const TitleReveal: React.FC<{ text: string; start: number; size?: number;
   );
 };
 
-export { C, FONT, MONO };
+export { FONT, MONO };

@@ -630,6 +630,7 @@ def render_video_and_cover(episode: dict) -> Path:
             f"--props={props_file}",
             "--codec=h264",
             "--crf=18",
+            "--timeout=60000",
             *browser_args,
         ]
     )

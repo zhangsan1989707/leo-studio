@@ -1,0 +1,173 @@
+{
+  "slug": "kola-superdeep-borehole",
+  "title": "人类为何不敢挖穿地球？苏联12262米钻井听到了什么？",
+  "coverTitle": [
+    "挖到地下 12262 米",
+    "苏联为何突然停工",
+    "永久焊死井口？"
+  ],
+  "topic": "揭开「地狱之声」谣言背后的真实地质极限！",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "claude",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "mystery_code",
+  "bgmVolume": 0.38,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "hook",
+      "narration": "上世纪苏联曾发起一项疯狂计划：把地球挖穿！他们整整钻了二十年，挖到地下一万两千两百六十二米后却突然停工，还用重型钢盖永久焊死了井口！网上疯传他们挖到了地狱，真相到底是什么？",
+      "visual": {
+        "kicker": "地球禁区",
+        "bgImage": "episodes/kola-superdeep-borehole/images/kola_site.jpg",
+        "emphasis": ["把地球挖穿", "永久焊死", "真相到底是什么"],
+        "redWords": ["一万两千两百六十二米", "挖到了地狱"],
+        "lines": [
+          { "text": "狂挖地球整整 20 年", "tone": "white", "at": "二十年" },
+          { "text": "深达 12262 米突然停工", "tone": "red", "at": "一万两千两百六十二" },
+          { "text": "井口被铁盖永久焊死！", "tone": "yellow", "at": "永久焊死" }
+        ],
+        "stat": {
+          "value": 12262,
+          "suffix": "米",
+          "label": "科拉超深钻孔创下的人类垂直钻探最深纪录",
+          "at": "一万两千两百六十二"
+        },
+        "sticker": {
+          "emoji": "🕳️",
+          "text": "地球最深洞",
+          "at": "永久焊死"
+        }
+      }
+    },
+    {
+      "id": "scene-2-media-cap",
+      "type": "media",
+      "narration": "这就是科拉超深钻孔如今的实拍画面！别以为它是个巨大的深渊，其实井口直径只有二十三厘米，像一只生锈的井盖，被十二颗大螺丝死死焊封在北极圈的荒原里！",
+      "visual": {
+        "kicker": "遗址实拍",
+        "title": "传说中的「地球最深井口」",
+        "titleAt": "实拍画面",
+        "emphasis": ["科拉超深钻孔", "二十三厘米", "北极圈"],
+        "redWords": ["死死焊封"],
+        "media": {
+          "src": "episodes/kola-superdeep-borehole/images/kola_cap.jpg",
+          "aspect": "4:3",
+          "badge": "井口遗址实拍",
+          "caption": "2012年实拍：仅23厘米宽的科拉超深井口已被彻底焊死",
+          "pan": "zoom-in",
+          "at": "实拍画面"
+        },
+        "explain": {
+          "text": "掉进去一只手机，得自由落体将近 50 秒才能到底",
+          "at": "死死焊封"
+        }
+      }
+    },
+    {
+      "id": "scene-3-media-site",
+      "type": "media",
+      "narration": "看看当年庞大的钻探基地遗址，如今早已荒废。当年为了跟美国竞赛，苏联调集了顶尖地质学家，可挖到一万两千米时，遇到的根本不是鬼怪，而是物理法则的绝杀！",
+      "visual": {
+        "kicker": "冷战奇观",
+        "title": "当年耗资巨亿的科研基地",
+        "titleAt": "基地遗址",
+        "emphasis": ["钻探基地", "物理法则的绝杀"],
+        "redWords": ["根本不是鬼怪"],
+        "media": {
+          "src": "episodes/kola-superdeep-borehole/images/kola_site.jpg",
+          "aspect": "16:9",
+          "badge": "2020年遗址实拍",
+          "caption": "位于俄罗斯摩尔曼斯克州的科拉超深钻孔废弃建筑群",
+          "pan": "pan-left",
+          "at": "基地遗址"
+        },
+        "explain": {
+          "text": "传遍全球的「地狱惨叫录音」，其实是1972年老电影音效恶搞",
+          "at": "根本不是鬼怪"
+        }
+      }
+    },
+    {
+      "id": "scene-4-timeline",
+      "type": "timeline",
+      "narration": "回顾二十年钻探史，越往下越绝望：一九七零年开工时一切顺利；挖到九千米发现富含黄金的岩层；但到了一万两千米，地底温度飙到一百八十度，岩石软得像塑料，钻头刚钻完洞口就自己融化合拢了！",
+      "visual": {
+        "kicker": "钻探时间轴",
+        "title": "20 年如何败给地底高温？",
+        "titleAt": "钻探史",
+        "emphasis": ["一九七零年", "富含黄金", "软得像塑料"],
+        "redWords": ["一百八十度", "融化合拢"],
+        "events": [
+          {
+            "year": "1970",
+            "title": "冷战科研竞赛正式开钻",
+            "desc": "目标直指 15000 米，试图钻透地壳直达地幔",
+            "at": "一九七零年"
+          },
+          {
+            "year": "1979",
+            "title": "9583 米打破世界纪录",
+            "desc": "意外发现高品位黄金岩层与远古微生物化石",
+            "at": "富含黄金"
+          },
+          {
+            "year": "1989",
+            "title": "12262 米遭遇 180°C 高温极限",
+            "desc": "岩石变成半流体塑料状，钻头不断卡死被迫终止",
+            "highlight": true,
+            "at": "一百八十度"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-bignumber",
+      "type": "bignumber",
+      "narration": "最扎心的数据来了：人类拼尽全力挖了二十年的一万两千米，其实连地球半径的百分之零点二都不到！把地球比作一个苹果，我们甚至连苹果皮都没啃穿！",
+      "visual": {
+        "kicker": "人类渺小感",
+        "title": "我们到底挖了地球多少？",
+        "titleAt": "扎心的数据",
+        "emphasis": ["苹果皮"],
+        "redWords": ["百分之零点二"],
+        "number": {
+          "value": 0.19,
+          "decimals": 2,
+          "suffix": "%",
+          "label": "12262 米仅占地球半径（6371 公里）的千分之二",
+          "ring": 5,
+          "at": "百分之零点二"
+        },
+        "caption": {
+          "text": "比喻成苹果：人类连表皮的蜡都没刮破！",
+          "at": "苹果皮"
+        }
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "真相往往比都市传说更震撼：不是苏联听到了地狱惨叫，而是地底一百八十度高温让岩石融化合拢，加上苏联解体经费断绝才焊死封井。你觉得未来人类有技术挖穿地球吗？评论区预测一下！",
+      "visual": {
+        "kicker": "破除谣言",
+        "title": "科拉超深井的 3 个硬核真相",
+        "titleAt": "真相",
+        "emphasis": ["高温", "经费断绝", "评论区"],
+        "redWords": ["地狱惨叫"],
+        "checklist": [
+          { "text": "所谓「地狱之声」纯属电影配音拼凑的都市谣言", "at": "地狱惨叫" },
+          { "text": "真正死因：180°C 高温让岩石如塑料般合拢，外加缺钱", "at": "高温" },
+          { "text": "人类目前只探索了地球厚度的 0.19%，地底仍是未知世界", "at": "挖穿地球" }
+        ],
+        "question": "你觉得未来人类有可能造出抗住上千度高温的钻头、挖穿地球吗？",
+        "cta": "关注@AI风向标 每天用科学撕开离奇传说"
+      }
+    }
+  ]
+}

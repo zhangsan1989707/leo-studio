@@ -526,6 +526,59 @@ def mix_bgm_and_master(
         )
 
 
+def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
+    """生成带 A/B 备选标题、垂类标签与置顶互动话术的抖音发布信息文件。"""
+    slug = episode["slug"]
+    title = str(episode.get("title", "")).strip()
+    topic = str(episode.get("topic", title)).strip()
+    theme = str(episode.get("theme", "dark_yellow"))
+    cover_line = " ".join(str(x) for x in (episode.get("coverTitle") or [])).strip()
+
+    checklist: list[str] = []
+    questions: list[str] = []
+    for s in episode.get("scenes", []):
+        vis = s.get("visual", {})
+        for item in vis.get("checklist", []):
+            if item.get("text"):
+                checklist.append(str(item["text"]))
+        if vis.get("question"):
+            questions.append(str(vis["question"]))
+
+    theme_tags = {
+        "financial": "#科技商业 #产业观察 #算力经济",
+        "apple": "#硬核科技 #芯片 #数码前沿",
+        "claude": "#AI思考 #科技人文 #深度科普",
+        "terminal": "#网络安全 #极客 #开源技术",
+        "dark_yellow": "#科技前沿 #涨知识 #底层逻辑",
+    }.get(theme, "#科技前沿 #涨知识")
+
+    alt_title_1 = f"{title}｜{topic}" if topic and topic != title else title
+    alt_title_2 = f"【{cover_line}】{topic or title}" if cover_line else f"60秒看懂：{title}"
+    alt_title_3 = f"为什么说「{title}」？一分钟讲透底层原理！"
+
+    pin_question = questions[-1] if questions else f"关于「{topic or title}」，你怎么看？"
+
+    copy_text = f"""【抖音发布备选标题（A/B 测试）】
+A（直击钩子）：{alt_title_1}
+B（封面反差）：{alt_title_2}
+C（悬念提问）：{alt_title_3}
+
+【推荐抖音话题标签】
+#AI风向标 #硬核科普 #AI #人工智能 #{slug.replace('-', '')} {theme_tags}
+
+【视频简介】
+{topic}
+核心要点：
+{chr(10).join('• ' + t for t in checklist) if checklist else '• 60秒看懂底层科技真相'}
+
+【置顶首评互动话术】
+💬 {pin_question} 评论区聊聊你的看法！
+"""
+    douyin_txt = ep_out_dir / "douyin_publish_info.txt"
+    douyin_txt.write_text(copy_text, encoding="utf-8")
+    return douyin_txt
+
+
 def render_video_and_cover(episode: dict) -> Path:
     slug = episode["slug"]
     ep_out_dir = OUT_DIR / slug
@@ -590,25 +643,7 @@ def render_video_and_cover(episode: dict) -> Path:
     )
     mix_bgm_and_master(dry_video_path, bgm_abs, final_video_path, bgm_vol=bgm_vol)
 
-    douyin_txt = ep_out_dir / "douyin_publish_info.txt"
-    checklist = []
-    for s in episode.get("scenes", []):
-        for item in s.get("visual", {}).get("checklist", []):
-            checklist.append(item.get("text", ""))
-
-    copy_text = f"""【抖音发布标题】
-{episode.get('title')} {episode.get('topic', '')}
-
-【推荐抖音话题标签】
-#AI风向标 #硬核科普 #AI #人工智能 #{slug.replace('-', '')} #科技前沿 #涨知识
-
-【视频简介 / 置顶评论引导】
-{episode.get('topic', episode.get('title'))}
-核心要点：
-{chr(10).join('• ' + t for t in checklist) if checklist else '• 60秒看懂底层科技真相'}
-👇 评论区聊聊你的看法！
-"""
-    douyin_txt.write_text(copy_text, encoding="utf-8")
+    douyin_txt = write_douyin_publish_info(episode, ep_out_dir)
 
     print("\n" + "=" * 65)
     print("🎉 v2 成片制作完成！")
@@ -720,6 +755,76 @@ def swap_bgm_fast(video_path: Path, bgm_name: str, bgm_vol: float = 0.24) -> Pat
     return video_path
 
 
+def batch_render_episodes(
+    script_paths: list[Path],
+    force: bool = False,
+    force_tts: bool = False,
+    bgm_override: str | None = None,
+    theme_override: str | None = None,
+) -> None:
+    """批量增量渲染多期剧集：自动跳过成片与封面均已最新且未过期的剧集。"""
+    rendered, skipped, failed = 0, 0, 0
+    for sp in script_paths:
+        rel = sp.relative_to(ROOT_DIR) if sp.is_relative_to(ROOT_DIR) else sp
+        try:
+            ep_meta = json.loads(sp.read_text(encoding="utf-8"))
+            slug = ep_meta.get("slug") or sp.parent.name
+        except Exception as exc:
+            print(f"❌ [{rel}] 读取失败，跳过: {exc}")
+            failed += 1
+            continue
+
+        ep_out_dir = OUT_DIR / slug
+        final_mp4 = ep_out_dir / f"{slug}_final.mp4"
+        cover_jpeg = ep_out_dir / f"{slug}_cover.jpeg"
+        script_mtime = sp.stat().st_mtime
+
+        up_to_date = (
+            not force
+            and not force_tts
+            and bgm_override is None
+            and theme_override is None
+            and final_mp4.exists()
+            and final_mp4.stat().st_size > 0
+            and cover_jpeg.exists()
+            and cover_jpeg.stat().st_size > 0
+            and final_mp4.stat().st_mtime >= script_mtime
+            and cover_jpeg.stat().st_mtime >= script_mtime
+        )
+        if up_to_date:
+            print(f"⚡ 跳过已最新剧集: {rel} -> {final_mp4.name}")
+            skipped += 1
+            continue
+
+        errs, warns = validate_script(sp)
+        for w in warns:
+            print(f"  ⚠️ [{slug}] {w}")
+        if errs:
+            for e in errs:
+                print(f"  ❌ [{slug}] {e}")
+            failed += 1
+            continue
+
+        try:
+            episode, _ = synthesize_episode_assets(
+                sp,
+                force_tts=force_tts,
+                bgm_override=bgm_override,
+                theme_override=theme_override,
+            )
+            render_video_and_cover(episode)
+            rendered += 1
+        except Exception as exc:
+            print(f"❌ [{slug}] 渲染失败: {exc}")
+            failed += 1
+
+    print(
+        f"\n📦 批量出片汇总：成功渲染 {rendered} 期 | 增量跳过 {skipped} 期 | 失败 {failed} 期"
+    )
+    if failed > 0:
+        sys.exit(1)
+
+
 def main():
     parser = argparse.ArgumentParser(description="AI 科技科普短视频自动化流水线 v2")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -777,6 +882,23 @@ def main():
     )
     val_p.add_argument("--strict", action="store_true", help="将告警也视为失败（非零退出码）")
 
+    batch_p = sub.add_parser("batch-render", help="批量增量渲染多期剧集（自动跳过已是最新产物的剧集）")
+    batch_p.add_argument(
+        "scripts",
+        nargs="*",
+        help="要渲染的 script.json 路径（省略则扫描 episodes/*/script.json）",
+    )
+    batch_p.add_argument("--force", action="store_true", help="忽略增量时间戳，强制全部重渲染画面")
+    batch_p.add_argument("--force-tts", action="store_true", help="强制重新合成配音并重渲染")
+    batch_p.add_argument("--bgm", type=str, default=None, help="统一覆盖指定 BGM 曲目名")
+    batch_p.add_argument(
+        "--theme",
+        type=str,
+        default=None,
+        choices=["auto", *VALID_THEMES],
+        help="统一覆盖视觉风格: dark_yellow / apple / claude / financial / terminal / auto",
+    )
+
     args = parser.parse_args()
 
     if args.command == "validate":
@@ -824,6 +946,22 @@ def main():
         render_video_and_cover(episode)
     elif args.command == "swap-bgm":
         swap_bgm_fast(Path(args.video).resolve(), args.bgm, bgm_vol=args.volume)
+    elif args.command == "batch-render":
+        targets = (
+            [Path(p).resolve() for p in args.scripts]
+            if args.scripts
+            else sorted((ROOT_DIR / "episodes").glob("*/script.json"))
+        )
+        if not targets:
+            print("⚠️ 未找到任何 script.json")
+            sys.exit(1)
+        batch_render_episodes(
+            targets,
+            force=args.force,
+            force_tts=args.force_tts,
+            bgm_override=args.bgm,
+            theme_override=args.theme,
+        )
 
 
 if __name__ == "__main__":

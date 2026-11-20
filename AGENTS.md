@@ -68,6 +68,9 @@ npm run pipeline -- render episodes/<slug>/script.json
 npm run pipeline -- render episodes/<slug>/script.json --force-tts   # 强制重配合配音
 npm run pipeline -- render episodes/<slug>/script.json --bgm cyber_drive --theme terminal
 
+# 批量增量渲染全部剧集（自动跳过已最新成片；加 --force 强制全量重渲染）
+npm run pipeline -- batch-render
+
 # 从主题一键生成分镜并渲染（需设置 GEMINI_API_KEY）
 GEMINI_API_KEY="xxx" npm run pipeline -- topic "选题标题" --slug my-episode
 

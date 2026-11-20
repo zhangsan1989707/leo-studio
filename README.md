@@ -60,6 +60,9 @@
 npm run pipeline -- render episodes/deepseek-moe/script.json
 npm run pipeline -- render episodes/deepseek-moe/script.json --theme apple --bgm tech_pulse
 
+# 批量增量渲染全部剧集（自动跳过已是最新产物的剧集）
+npm run pipeline -- batch-render
+
 # 终端独立一键从选题生成分镜并渲染（需 GEMINI_API_KEY）
 GEMINI_API_KEY="你的API_Key" npm run pipeline -- topic "为什么量子计算机能瞬间破解传统密码？" --slug quantum-crypto
 

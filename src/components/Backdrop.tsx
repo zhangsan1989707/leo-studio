@@ -185,8 +185,11 @@ export const BrandHud: React.FC<{
   chapters: string[];
   activeIndex: number;
   progress: number;
-}> = ({ accountName, accountTag, chapters, activeIndex, progress }) => {
+  onDarkBg?: boolean;
+}> = ({ accountName, accountTag, chapters, activeIndex, progress, onDarkBg = false }) => {
   const th = useTheme();
+  const nameColor = onDarkBg ? '#FFFFFF' : th.text;
+  const tagColor = onDarkBg ? th.accent : th.isLight ? th.accent : th.cyan;
   return (
     <div style={{ position: 'absolute', top: 96, left: 48, right: 48, zIndex: 50, fontFamily: FONT }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -204,10 +207,18 @@ export const BrandHud: React.FC<{
             <Img src={staticFile('brand/logo.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
           <div>
-            <div style={{ color: th.text, fontSize: 32, fontWeight: 900, lineHeight: 1.1 }}>{accountName}</div>
-            <div style={{ color: th.isLight ? th.accent : th.cyan, fontSize: 18, fontWeight: 800, letterSpacing: 3 }}>
-              {accountTag}
+            <div
+              style={{
+                color: nameColor,
+                fontSize: 32,
+                fontWeight: 900,
+                lineHeight: 1.1,
+                textShadow: onDarkBg ? '0 2px 10px rgba(0,0,0,0.65)' : 'none',
+              }}
+            >
+              {accountName}
             </div>
+            <div style={{ color: tagColor, fontSize: 18, fontWeight: 800, letterSpacing: 3 }}>{accountTag}</div>
           </div>
         </div>
         <div

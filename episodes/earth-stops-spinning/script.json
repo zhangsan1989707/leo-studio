@@ -1,0 +1,172 @@
+{
+  "slug": "earth-stops-spinning",
+  "title": "如果地球突然停止自转 1 秒，会发生什么？",
+  "coverTitle": [
+    "地球突然停转",
+    "哪怕只有1秒",
+    "人类会怎样？"
+  ],
+  "topic": "惯性灾难模拟：每秒 465 米的末日甩飞！",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "epic_breakthrough",
+  "bgmVolume": 0.3,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "如果地球突然刹车停转哪怕一秒钟，你以为只是停电一秒吗？大错特错！所有没焊死在地上的东西，都会以超音速瞬间起飞！",
+      "visual": {
+        "kicker": "末日物理模拟",
+        "emphasis": ["停转哪怕一秒钟", "超音速瞬间起飞"],
+        "redWords": ["大错特错", "没焊死"],
+        "video": {
+          "src": "episodes/earth-stops-spinning/clips/clip1_earth_stop.mp4",
+          "placeholderPrompt": "Veo 3 Fast 9:16 镜头 #1：太空俯瞰高速旋转的蔚蓝地球突然剧烈震颤急停，大气云层被惯性撕扯成狂暴漩涡，金色阳光掠过地平线",
+          "layout": "fullscreen",
+          "badge": "🌍 地球急刹车 1 秒",
+          "muted": true
+        },
+        "lines": [
+          { "text": "地球急停 1 秒钟！", "tone": "yellow", "at": "停转哪怕一秒钟" },
+          { "text": "万物超音速横飞！", "tone": "red", "at": "超音速瞬间起飞" }
+        ],
+        "explain": {
+          "text": "赤道自转线速度高达 1670 公里每小时",
+          "at": "瞬间起飞"
+        }
+      }
+    },
+    {
+      "id": "scene-2-stickman-inertia",
+      "type": "stickman",
+      "narration": "为什么会飞？想想你在公交车上突然急刹车！地球平时带着你以每秒四百六十五米狂奔，它停了，但你的惯性可没停！",
+      "visual": {
+        "kicker": "火柴人剧场",
+        "title": "比战斗机还快的“急刹车”",
+        "titleAt": "急刹车",
+        "emphasis": ["公交车", "每秒四百六十五米", "惯性"],
+        "redWords": ["没停"],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "倒霉路人",
+          "stageTag": "物理灾难",
+          "beats": [
+            {
+              "at": "公交车",
+              "speaker": "guest",
+              "pose": "shrug",
+              "face": "deadpan",
+              "bubble": "地球停一秒而已，我站稳不就行了吗？",
+              "prop": "card",
+              "propEmoji": "🚌",
+              "propTitle": "地球牌超级大巴",
+              "propText": "你正跟着地球以 465 米/秒的速度向东狂飙"
+            },
+            {
+              "at": "没停",
+              "speaker": "host",
+              "pose": "panic",
+              "face": "shock",
+              "bubble": "车刹住了人飞出去！你直接以 1.3 倍音速撞墙！",
+              "prop": "warning",
+              "propEmoji": "💨",
+              "propTitle": "1670 km/h 贴地飞行",
+              "propText": "比客机还快两倍，人类和建筑会瞬间向右甩飞"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-3-video-wind",
+      "type": "video",
+      "narration": "更恐怖的是大气层和海水也没刹车！超音速飓风会把摩天大楼连根拔起，几百米高的超级海啸将直接淹没沿海城市！",
+      "visual": {
+        "kicker": "连锁毁灭",
+        "title": "超音速飓风 + 百米海啸同时来袭",
+        "titleAt": "超级海啸",
+        "emphasis": ["大气层和海水", "超音速飓风", "超级海啸"],
+        "redWords": ["连根拔起", "淹没"],
+        "video": {
+          "src": "episodes/earth-stops-spinning/clips/clip2_tsunami_wind.mp4",
+          "placeholderPrompt": "Veo 3 Fast 9:16 镜头 #2：末日级超级海啸如高墙般涌向海岸线，狂暴飓风卷起尘埃与云墙，电影级灾难航拍视角",
+          "layout": "framed",
+          "badge": "🌊 惯性海啸模拟",
+          "caption": "海水继续向东狂涌，陆地几乎瞬间被洗刷一遍",
+          "muted": true
+        },
+        "explain": {
+          "text": "1 秒后地球重新启动，所有东西还会再往反方向甩一次",
+          "at": "淹没"
+        }
+      }
+    },
+    {
+      "id": "scene-4-stickman-safezone",
+      "type": "stickman",
+      "narration": "那全世界还有活口吗？还真有！如果你当时正好站在南极或北极点上，因为自转速度几乎为零，你只会原地懵逼一下！",
+      "visual": {
+        "kicker": "唯一安全区",
+        "title": "全地球唯一不受影响的地方",
+        "titleAt": "北极点",
+        "emphasis": ["南极或北极点", "几乎为零", "原地懵逼"],
+        "redWords": ["还有活口"],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "北极企鹅人",
+          "stageTag": "幸运儿",
+          "beats": [
+            {
+              "at": "北极点",
+              "speaker": "guest",
+              "pose": "idle",
+              "face": "happy",
+              "bubble": "咦？刚才好像晃了一下？发生啥事了？",
+              "prop": "lightbulb",
+              "propEmoji": "🧭",
+              "propTitle": "两极自转线速度 ≈ 0",
+              "propText": "越靠近赤道飞得越快，两极几乎只是在原地转圈"
+            },
+            {
+              "at": "原地懵逼",
+              "speaker": "host",
+              "pose": "celebrate",
+              "face": "smug",
+              "bubble": "恭喜你，你是全地球最稳的仔，连杯水都不会洒！",
+              "prop": "card",
+              "propEmoji": "☕",
+              "propTitle": "短暂的宁静",
+              "propText": "不过几分钟后全球巨型风暴也会波及极地"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "原来地球平稳旋转才是人类最大的保护伞！记住两点：停转一秒全靠惯性甩飞，只有两极暂时安全。如果现在立刻发预警，你会往哪跑？评论区见！",
+      "visual": {
+        "kicker": "涨知识了",
+        "title": "地球急停 1 秒的 3 个冷知识",
+        "titleAt": "记住两点",
+        "emphasis": ["惯性甩飞", "两极暂时安全", "评论区"],
+        "redWords": ["保护伞"],
+        "checklist": [
+          { "text": "赤道线速度 1670 km/h，急停等于超音速撞墙", "at": "惯性甩飞" },
+          { "text": "海水与大气同步惯性狂飙，引发超级海啸与飓风", "at": "惯性甩飞" },
+          { "text": "南北极点线速度接近 0，短时间内几乎毫无感觉", "at": "两极暂时安全" }
+        ],
+        "question": "如果提前 10 分钟通知地球要急停 1 秒，你第一反应干嘛？",
+        "cta": "关注@AI风向标 火柴人带你脑洞大开"
+      }
+    }
+  ]
+}

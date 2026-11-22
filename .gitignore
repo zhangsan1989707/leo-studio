@@ -34,12 +34,14 @@ Thumbs.db
 # ---------- 渲染产物（均可由脚本再生成，详见 AGENTS.md §3） ----------
 # 成片、封面、props、抖音发布文案
 out/
-# TTS 配音、字幕(VTT)、逐词时间戳
+# TTS 配音、字幕(VTT)、逐词时间戳、视频混剪片段
 public/episodes/*/*.mp3
 public/episodes/*/*.wav
 public/episodes/*/*.aiff
 public/episodes/*/*.vtt
 public/episodes/*/*.words.json
+public/episodes/*/*.mp4
+public/episodes/*/clips/
 # BGM 音乐库（bgm_library.py 以固定 seed 确定性生成）与 SFX（audio_synth.py 生成）
 public/bgm/*.mp3
 public/bgm/*.wav

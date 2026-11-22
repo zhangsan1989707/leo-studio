@@ -13,7 +13,58 @@ export type SceneType =
   | 'timeline' // 技术演进：垂直发光时间轴 + 里程碑节点
   | 'quote' // 大字金句：大佬原话 / 核心洞察引述卡片
   | 'media' // 图文展示：截图 / AI 配图 / 图表容器 + 动态推镜
+  | 'video' // 全屏/画中画动态视频（Google Flow / Veo 奇观片段 + 字幕动效叠层）
+  | 'stickman' // 火柴人小剧场：声画同步角色表演 + 道具 + 对话气泡
   | 'outro'; // 总结清单 + 关注引导 + 评论区提问
+
+export type StickmanPose =
+  | 'idle'
+  | 'point'
+  | 'shock'
+  | 'think'
+  | 'shrug'
+  | 'facepalm'
+  | 'typing'
+  | 'celebrate'
+  | 'panic';
+
+export type StickmanFace = 'happy' | 'shock' | 'think' | 'smug' | 'sweat' | 'angry' | 'deadpan';
+
+export type StickmanProp = 'none' | 'blackboard' | 'warning' | 'lightbulb' | 'card' | 'chart';
+
+export interface StickmanBeat {
+  at?: string; // 念到该关键词时切换表情、动作、气泡与道具
+  pose: StickmanPose;
+  face?: StickmanFace;
+  speaker?: 'host' | 'guest'; // 双人小剧场时指定发言角色
+  bubble?: string; // 头顶手绘漫画气泡文案
+  prop?: StickmanProp;
+  propEmoji?: string;
+  propTitle?: string;
+  propText?: string;
+  tone?: Tone;
+}
+
+export interface StickmanConfig {
+  hostLabel?: string; // 主角标签，如 "科普君"
+  guestLabel?: string; // 配角标签（填写后自动启用双人小剧场），如 "好奇路人"
+  guestPose?: StickmanPose;
+  stageTag?: string; // 右上角手绘舞台标签
+  beats: StickmanBeat[];
+}
+
+export interface VideoClipConfig {
+  src?: string; // public/ 相对路径，如 "episodes/xxx/clips/hook.mp4"；未生成时可留空或写 "TODO:..."
+  fallbackImage?: string; // 视频未就位时的兜底静图（带动态推镜）
+  placeholderPrompt?: string; // 占位卡片上显示的镜头提示摘要
+  layout?: 'fullscreen' | 'framed'; // fullscreen: 9:16 满屏沉浸；framed: 卡片画框
+  badge?: string; // 左上角角标，如 "微观视角" / "Veo 奇观还原"
+  caption?: string;
+  playbackRate?: number;
+  muted?: boolean;
+  loop?: boolean;
+  startFromSec?: number;
+}
 
 export type ThemeId = 'dark_yellow' | 'apple' | 'claude' | 'financial' | 'terminal';
 
@@ -84,6 +135,12 @@ export interface SceneVisual {
     pan?: 'zoom-in' | 'zoom-out' | 'pan-left' | 'pan-right';
     at?: string;
   };
+
+  // video (Google Flow / Veo 动态镜头)
+  video?: VideoClipConfig;
+
+  // stickman (火柴人小剧场)
+  stickman?: StickmanConfig;
 
   // outro
   checklist?: CueText[];

@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from 'remotion';
 import { TransitionSeries, linearTiming } from '@remotion/transitions';
 import { slide } from '@remotion/transitions/slide';
 import '@fontsource/noto-sans-sc/900.css';
@@ -89,6 +89,7 @@ export const KepuVideo: React.FC<{ episode: EpisodeScript }> = ({ episode }) => 
             chapters={scenes.map((s) => s.id)}
             activeIndex={activeIdx}
             progress={progress}
+            onDarkBg={scenes[activeIdx]?.type === 'video' && scenes[activeIdx]?.visual?.video?.layout !== 'framed'}
           />
 
           {scenes.map((scene, i) => (
@@ -108,14 +109,53 @@ export const KepuVideo: React.FC<{ episode: EpisodeScript }> = ({ episode }) => 
   );
 };
 
-/** 抖音封面：自适应 5 大视觉风格 */
+/** 抖音封面：自适应 5 大视觉风格 + 自动提取首段奇观视频帧作为吸睛底图 */
 export const KepuCover: React.FC<{ episode: EpisodeScript }> = ({ episode }) => {
   const lines = episode.coverTitle ?? [episode.title];
   const theme = getTheme(episode.theme);
+
+  // 优先从首个就绪的 video 分镜提取高冲击画面帧，其次回退到 fallbackImage / hook.bgImage
+  const firstVideoScene = episode.scenes?.find(
+    (s) => s.type === 'video' && s.visual?.video?.src && !s.visual.video.src.trim().toUpperCase().startsWith('TODO:')
+  );
+  const coverVideoSrc = firstVideoScene?.visual?.video?.src;
+  const coverImgSrc =
+    episode.scenes?.find((s) => s.visual?.video?.fallbackImage)?.visual?.video?.fallbackImage ??
+    episode.scenes?.find((s) => s.type === 'hook' && s.visual?.bgImage)?.visual?.bgImage;
+  const hasRichBg = Boolean(coverVideoSrc || coverImgSrc);
+  const resolveSrc = (s: string) => (/^https?:\/\//.test(s) ? s : staticFile(s));
+
   return (
     <ThemeCtx.Provider value={theme}>
       <AbsoluteFill style={{ backgroundColor: theme.bg, fontFamily: theme.serifTitle ? SERIF_FONT : FONT }}>
-        <Backdrop seed="cover" />
+        {coverVideoSrc ? (
+          <AbsoluteFill>
+            <OffthreadVideo
+              src={resolveSrc(coverVideoSrc)}
+              startFrom={75}
+              muted
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            />
+            <AbsoluteFill
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.34) 48%, rgba(0,0,0,0.78) 100%)',
+              }}
+            />
+          </AbsoluteFill>
+        ) : coverImgSrc ? (
+          <AbsoluteFill>
+            <Img src={resolveSrc(coverImgSrc)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <AbsoluteFill
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.34) 48%, rgba(0,0,0,0.78) 100%)',
+              }}
+            />
+          </AbsoluteFill>
+        ) : (
+          <Backdrop seed="cover" />
+        )}
         <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: 60, gap: 14 }}>
           {lines.map((l, i) => (
             <div
@@ -124,11 +164,12 @@ export const KepuCover: React.FC<{ episode: EpisodeScript }> = ({ episode }) => 
                 fontSize: i === 1 ? 158 : 114,
                 fontWeight: 900,
                 lineHeight: 1.12,
-                color: i === 1 ? theme.accent : theme.text,
+                color: i === 1 ? theme.accent : hasRichBg ? '#FFFFFF' : theme.text,
                 textAlign: 'center',
                 transform: theme.skewKicker && i === 1 ? 'rotate(-3deg)' : 'none',
-                ...(theme.isLight ? {} : STROKE(12, theme.captionStroke)),
-                textShadow: theme.isLight ? '0 10px 30px rgba(0,0,0,0.08)' : '0 14px 40px rgba(0,0,0,0.9)',
+                ...(theme.isLight && !hasRichBg ? {} : STROKE(12, '#000000')),
+                textShadow:
+                  theme.isLight && !hasRichBg ? '0 10px 30px rgba(0,0,0,0.08)' : '0 14px 40px rgba(0,0,0,0.9)',
               }}
             >
               {l}
@@ -159,7 +200,15 @@ export const KepuCover: React.FC<{ episode: EpisodeScript }> = ({ episode }) => 
           >
             <Img src={staticFile('brand/logo.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
-          <div style={{ color: theme.text, fontSize: 52, fontWeight: 900, fontFamily: FONT }}>
+          <div
+            style={{
+              color: hasRichBg ? '#FFFFFF' : theme.text,
+              fontSize: 52,
+              fontWeight: 900,
+              fontFamily: FONT,
+              textShadow: hasRichBg ? '0 4px 16px rgba(0,0,0,0.8)' : 'none',
+            }}
+          >
             {episode.accountName ?? 'AI风向标'}
           </div>
         </div>

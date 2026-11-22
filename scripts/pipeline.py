@@ -141,6 +141,8 @@ VALID_SCENE_TYPES = (
     "timeline",
     "quote",
     "media",
+    "video",
+    "stickman",
     "outro",
 )
 _NORM_RE = re.compile(r"[\s，。！？、；：,.!?;:“”\"'‘’（）()《》【】\-—…·]")
@@ -241,6 +243,12 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
             isinstance(visual.get("media"), dict) and visual["media"].get("src")
         ):
             errors.append(f"[{sid}] media 分镜缺少 visual.media.src")
+        elif stype == "video" and not isinstance(visual.get("video"), dict):
+            errors.append(f"[{sid}] video 分镜缺少 visual.video 对象")
+        elif stype == "stickman" and not (
+            isinstance(visual.get("stickman"), dict) and visual["stickman"].get("beats")
+        ):
+            errors.append(f"[{sid}] stickman 分镜缺少 visual.stickman.beats")
 
         nar_norm = _norm_text(narration)
         if nar_norm:
@@ -288,6 +296,10 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
                 obj = visual.get(k)
                 if isinstance(obj, dict) and obj.get("at"):
                     at_pairs.append((f"{k}.at", str(obj["at"])))
+            if isinstance(visual.get("stickman"), dict):
+                for i, bt in enumerate(visual["stickman"].get("beats") or []):
+                    if isinstance(bt, dict) and bt.get("at"):
+                        at_pairs.append((f"stickman.beats[{i}].at", str(bt["at"])))
 
             for field, val in at_pairs:
                 if _norm_text(val) not in nar_norm:

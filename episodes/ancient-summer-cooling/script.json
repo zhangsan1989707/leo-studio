@@ -40,7 +40,7 @@
           { "text": "古人怎么做到的？", "tone": "white", "at": "空调房" }
         ],
         "video": {
-          "src": "TODO:episodes/ancient-summer-cooling/clips/clip1_bingjian_hook.mp4",
+          "src": "episodes/ancient-summer-cooling/clips/clip1_bingjian_hook.mp4",
           "fallbackImage": "episodes/ancient-summer-cooling/images/hook_bingjian.png",
           "placeholderPrompt": "Ancient Chinese royal summer pavilion, servant opening an ornate Warring States bronze ice-chiller (Tong Bingjian) releasing swirling cold white mist, lifting a frosted wine goblet beside fresh melons and blooming lotus pond outside, cinematic 9:16",
           "layout": "fullscreen",
@@ -66,7 +66,7 @@
           { "text": "腊月采冰「三其凌」", "tone": "red", "at": "三倍用量" }
         ],
         "video": {
-          "src": "TODO:episodes/ancient-summer-cooling/clips/clip2_ice_harvest.mp4",
+          "src": "episodes/ancient-summer-cooling/clips/clip2_ice_harvest.mp4",
           "fallbackImage": "episodes/ancient-summer-cooling/images/ice_harvest.png",
           "placeholderPrompt": "Ancient Chinese winter workers in thick hemp coats chiseling and pulling huge translucent crystalline ice blocks from a frozen northern river at snowy dawn, steam rising from breath, cinematic historical documentary, 9:16",
           "layout": "fullscreen",

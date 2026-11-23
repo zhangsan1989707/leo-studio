@@ -64,7 +64,7 @@ const SceneView: React.FC<{ scene: SceneItem; idx: number; accountName: string; 
                 height: '100%',
                 objectFit: 'cover',
                 transform: `scale(${bgZoom})`,
-                opacity: th.isLight ? 0.24 : 0.32,
+                opacity: th.isLight ? 0.3 : 0.34,
                 filter: 'saturate(1.08) contrast(1.04)',
               }}
             />

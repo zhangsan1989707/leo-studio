@@ -9,33 +9,50 @@ const resolveMediaSrc = (src: string) => (/^https?:\/\//.test(src) ? src : stati
 
 const isReadyVideoSrc = (src?: string) => Boolean(src && src.trim() && !src.trim().toUpperCase().startsWith('TODO:'));
 
+const overlayTextColor = (tone: CueText['tone']): string => {
+  switch (tone) {
+    case 'yellow':
+      return '#FFD84D';
+    case 'red':
+      return '#FFFFFF';
+    case 'cyan':
+      return '#67E8F9';
+    case 'green':
+      return '#4ADE80';
+    default:
+      return '#FFFFFF';
+  }
+};
+
 const OverlayLine: React.FC<{ line: CueText; start: number; idx: number }> = ({ line, start, idx }) => {
   const th = useTheme();
   const isRed = line.tone === 'red';
   const isYellow = line.tone === 'yellow';
   const isPrimaryHook = isYellow || isRed || idx === 0;
+  const charLen = line.text.length;
 
   if (isRed) {
+    const redSize = charLen >= 11 ? 68 : charLen >= 9 ? 78 : 86;
     return (
       <>
         <Slam start={start} style={{ textAlign: 'center' }}>
           <div
             style={{
               display: 'inline-block',
-              padding: '12px 34px',
+              padding: '12px 32px',
               borderRadius: 20,
               background: 'linear-gradient(135deg, #DC2626 0%, #991B1B 100%)',
-              border: '3px solid rgba(254, 226, 226, 0.72)',
+              border: '3px solid rgba(254, 226, 226, 0.78)',
               boxShadow: '0 16px 40px rgba(220, 38, 38, 0.55)',
             }}
           >
             <span
               style={{
                 fontFamily: th.serifTitle ? SERIF_FONT : FONT,
-                fontSize: 88,
+                fontSize: redSize,
                 fontWeight: 900,
                 lineHeight: 1.15,
-                letterSpacing: 2,
+                letterSpacing: 1.5,
                 color: '#FFFFFF',
                 textShadow: '0 4px 14px rgba(0,0,0,0.6)',
               }}
@@ -49,30 +66,45 @@ const OverlayLine: React.FC<{ line: CueText; start: number; idx: number }> = ({ 
     );
   }
 
+  const fontSize = isYellow
+    ? charLen >= 10
+      ? 80
+      : charLen >= 9
+        ? 88
+        : charLen >= 8
+          ? 96
+          : 106
+    : charLen >= 11
+      ? 66
+      : isPrimaryHook
+        ? 80
+        : 72;
+
   return (
     <>
       <Slam start={start} style={{ textAlign: 'center' }}>
         <div
           style={{
             display: 'inline-block',
-            padding: isYellow ? '4px 16px' : '8px 26px',
-            borderRadius: isYellow ? 0 : 16,
-            background: isYellow ? 'transparent' : 'rgba(10, 12, 18, 0.58)',
-            backdropFilter: isYellow ? undefined : 'blur(6px)',
+            padding: isYellow ? '4px 14px' : '10px 28px',
+            borderRadius: isYellow ? 0 : 18,
+            background: isYellow ? 'transparent' : 'rgba(10, 12, 18, 0.72)',
+            border: isYellow ? undefined : '2px solid rgba(255, 255, 255, 0.24)',
+            boxShadow: isYellow ? undefined : '0 10px 28px rgba(0, 0, 0, 0.55)',
           }}
         >
           <span
             style={{
               fontFamily: th.serifTitle ? SERIF_FONT : FONT,
-              fontSize: isYellow ? 108 : isPrimaryHook ? 86 : 74,
+              fontSize,
               fontWeight: 900,
-              lineHeight: 1.14,
-              letterSpacing: isYellow ? 3 : 1,
-              color: isYellow ? '#FFD84D' : toneColor(line.tone ?? 'white', th),
-              ...STROKE(isYellow ? 12 : 9, '#000000'),
+              lineHeight: 1.15,
+              letterSpacing: isYellow ? 2 : 1,
+              color: overlayTextColor(line.tone),
+              ...STROKE(isYellow ? 11 : 7, '#000000'),
               textShadow: isYellow
                 ? '0 10px 36px rgba(255, 200, 40, 0.45), 0 14px 30px rgba(0,0,0,0.9)'
-                : '0 10px 26px rgba(0,0,0,0.85)',
+                : '0 6px 20px rgba(0,0,0,0.9)',
             }}
           >
             {line.text}

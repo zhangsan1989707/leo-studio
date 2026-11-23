@@ -174,8 +174,10 @@ export interface SceneItem {
 export interface EpisodeScript {
   slug: string;
   title: string;
+  shortTitle?: string; // 微信视频号短标题（严格 6~16 字）
   coverTitle?: string[]; // 封面大字（2~3 行）
   topic: string;
+  tags?: string[]; // 精准垂直话题标签（不含 #，优先用于抖音/视频号发布文档）
   accountName?: string;
   accountTag?: string;
   theme?: ThemeId; // 视觉风格：dark_yellow(黑底黄字) | apple(苹果极简白) | claude(暖米人文风) | financial(华尔街黑金) | terminal(极客黑客绿)

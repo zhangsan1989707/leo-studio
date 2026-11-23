@@ -545,16 +545,56 @@ def mix_bgm_and_master(
         )
 
 
+def _truncate_text(text: str, limit: int) -> str:
+    text = text.strip()
+    if len(text) <= limit:
+        return text
+    return text[:limit].rstrip("，。！？、；：|｜ ")
+
+
+def _infer_tags(episode: dict) -> list[str]:
+    """优先使用 script.json 中的 tags；否则按主题语义自动匹配垂直标签，避免跨垂类污染。"""
+    custom_tags = [str(t).lstrip("#").strip() for t in (episode.get("tags") or []) if str(t).strip()]
+    if custom_tags:
+        return custom_tags
+
+    blob = " ".join(
+        [
+            str(episode.get("title", "")),
+            str(episode.get("topic", "")),
+            str(episode.get("accountTag", "")),
+        ]
+    )
+    if any(k in blob for k in ("历史", "战役", "史记", "秦", "汉", "唐", "宋", "明", "清", "二战", "抗美援朝", "古代")):
+        return ["历史科普", "中国历史", "古代战役", "硬核历史", "涨知识"]
+    if any(k in blob for k in ("AI", "人工智能", "算力", "芯片", "模型", "GPU", "CUDA", "量子")):
+        return ["硬核科普", "人工智能", "科技前沿", "涨知识", "底层逻辑"]
+    return ["硬核科普", "涨知识", "冷知识", "科普一下", "万物皆可科普"]
+
+
 def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
-    """生成带 A/B 备选标题、垂类标签与置顶互动话术的抖音发布信息文件。"""
-    slug = episode["slug"]
+    """生成同时适配「抖音创作者中心」与「微信视频号」的发布文案、字数校验标题、精准标签与视频章节。"""
     title = str(episode.get("title", "")).strip()
     topic = str(episode.get("topic", title)).strip()
-    theme = str(episode.get("theme", "dark_yellow"))
-    cover_line = " ".join(str(x) for x in (episode.get("coverTitle") or [])).strip()
+    fps = int(episode.get("fps") or 30)
+
+    # 微信视频号短标题严格限制 6~16 字
+    raw_short = str(episode.get("shortTitle") or title).strip()
+    wechat_short = _truncate_text(raw_short, 16)
+
+    # 抖音作品标题严格限制 ≤30 字
+    douyin_title_a = _truncate_text(f"{title}：{topic.split('：')[-1]}" if "：" in topic else title, 30)
+    if len(douyin_title_a) < 16 and topic != title:
+        douyin_title_a = _truncate_text(f"{title}｜{topic}", 30)
+    douyin_title_b = _truncate_text(f"{title}，翻开正史才看懂真相！", 30)
+
+    tags = _infer_tags(episode)
+    douyin_tags_str = " ".join(f"#{t}" for t in tags[:6])
+    wechat_tags_str = " ".join(f"#{t}" for t in tags[:5])
 
     checklist: list[str] = []
     questions: list[str] = []
+    chapters: list[str] = []
     for s in episode.get("scenes", []):
         vis = s.get("visual", {})
         for item in vis.get("checklist", []):
@@ -562,35 +602,67 @@ def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
                 checklist.append(str(item["text"]))
         if vis.get("question"):
             questions.append(str(vis["question"]))
+        if "startFrame" in s:
+            sec = int(round(s["startFrame"] / max(1, fps)))
+            m, r = divmod(sec, 60)
+            label = str(vis.get("title") or vis.get("kicker") or s.get("id", "")).strip()
+            if label:
+                chapters.append(f"{m:02d}:{r:02d} {label}")
 
-    theme_tags = {
-        "financial": "#科技商业 #产业观察 #算力经济",
-        "apple": "#硬核科技 #芯片 #数码前沿",
-        "claude": "#AI思考 #科技人文 #深度科普",
-        "terminal": "#网络安全 #极客 #开源技术",
-        "dark_yellow": "#科技前沿 #涨知识 #底层逻辑",
-    }.get(theme, "#科技前沿 #涨知识")
+    pin_question = questions[-1] if questions else f"关于「{title}」，你怎么看？"
+    bullets = "\n".join(f"• {t}" for t in checklist) if checklist else f"• {topic}"
+    chapters_block = "\n".join(chapters) if chapters else "（渲染生成 timeline.json 后自动提取精确时间戳）"
 
-    alt_title_1 = f"{title}｜{topic}" if topic and topic != title else title
-    alt_title_2 = f"【{cover_line}】{topic or title}" if cover_line else f"60秒看懂：{title}"
-    alt_title_3 = f"为什么说「{title}」？一分钟讲透底层原理！"
+    copy_text = f"""============================================================
+一、抖音创作者中心（Douyin）发布配置
+============================================================
 
-    pin_question = questions[-1] if questions else f"关于「{topic or title}」，你怎么看？"
+【1. 作品标题（严格 ≤30 字，直接填第一栏）】
+方案A（推荐，{len(douyin_title_a)}字）：{douyin_title_a}
+方案B（悬念，{len(douyin_title_b)}字）：{douyin_title_b}
 
-    copy_text = f"""【抖音发布备选标题（A/B 测试）】
-A（直击钩子）：{alt_title_1}
-B（封面反差）：{alt_title_2}
-C（悬念提问）：{alt_title_3}
-
-【推荐抖音话题标签】
-#AI风向标 #硬核科普 #AI #人工智能 #{slug.replace('-', '')} {theme_tags}
-
-【视频简介】
+【2. 作品简介 + 话题标签（直接整段复制到「添加作品简介」）】
 {topic}
-核心要点：
-{chr(10).join('• ' + t for t in checklist) if checklist else '• 60秒看懂底层科技真相'}
 
-【置顶首评互动话术】
+核心看点：
+{bullets}
+
+{douyin_tags_str}
+
+【3. 扩展信息 → 视频章节（按时间戳逐条填入，提升中视频搜索与完播）】
+{chapters_block}
+
+【4. 发布页避坑勾选】
+• 设置封面：上传 out/{episode.get('slug', '')}/{episode.get('slug', '')}_cover.jpeg（居中裁切 3:4 竖封面，不要用系统自动截帧）
+• 官方活动：优先勾选知识/科普类活动（如「Vibe知识大赏」等）蹭流量池
+• 自主声明：若含 AI 插画或 Veo/Flow 生成镜头，建议勾选「AI辅助生成/内容由AI生成」避免误判限流
+
+============================================================
+二、微信视频号（WeChat Channels）发布配置
+============================================================
+
+【1. 短标题（严格 6~16 字，直接填「短标题」栏，绝不报错）】
+{wechat_short}（共{len(wechat_short)}字）
+
+【2. 视频描述 + #话题（直接整段复制到「视频描述」）】
+{title}
+{topic}
+
+核心要点：
+{bullets}
+
+💬 {pin_question}
+
+{wechat_tags_str}
+
+【3. 发布页避坑勾选】
+• 声明原创：务必勾选底部「声明原创」，开启原创标记与广告分成
+• 位置：建议清空具体城市（跨地域历史/科普内容不局限同城池）
+• 添加到合集：建议新建/归入「硬核历史科普」合集，提升连看率
+
+============================================================
+三、双平台通用置顶首评互动话术
+============================================================
 💬 {pin_question} 评论区聊聊你的看法！
 """
     douyin_txt = ep_out_dir / "douyin_publish_info.txt"

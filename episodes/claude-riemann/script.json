@@ -1,0 +1,263 @@
+{
+  "slug": "claude-riemann",
+  "title": "Claude证明黎曼猜想！全人类却看不懂？",
+  "shortTitle": "Claude证明黎曼猜想",
+  "coverTitle": [
+    "Claude证明",
+    "黎曼猜想?!",
+    "1740万行代码"
+  ],
+  "topic": "11月20日Anthropic数学家×Claude宣布攻克167年黎曼猜想，机器核验通过却无人能看懂！",
+  "tags": [
+    "Claude",
+    "黎曼猜想",
+    "人工智能",
+    "硬核科普",
+    "数学",
+    "Anthropic",
+    "AI风向标"
+  ],
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS · 热点硬核速递",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+20%",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bgm": "epic_breakthrough",
+  "bgmVolume": 0.22,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "media",
+      "narration": "AI刚刚干了一件吓坏数学界的事：Claude居然证明了困扰人类167年的黎曼猜想！",
+      "visual": {
+        "kicker": "突发核爆 · 全网热议",
+        "title": "Claude 居然证明了黎曼猜想？！",
+        "titleAt": "AI",
+        "emphasis": ["AI", "Claude", "黎曼猜想"],
+        "redWords": ["吓坏数学界", "167年"],
+        "media": {
+          "src": "episodes/claude-riemann/media/news_xinhua_clean.png",
+          "badge": "新华网实时报道 · 149.9万阅读",
+          "caption": "2026年11月22日 · 困扰数学界 167 年的终极难题震动全球",
+          "aspect": "4:3",
+          "pan": "zoom-in",
+          "at": "AI"
+        },
+        "explain": {
+          "text": "167 年无人攻克的数学皇冠明珠，真被 AI 拿下了？",
+          "at": "167年"
+        },
+        "sfxCues": [
+          { "kind": "drum", "at": "吓坏", "volume": 0.7, "shake": true },
+          { "kind": "hit", "at": "黎曼猜想", "volume": 0.75 }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-news",
+      "type": "media",
+      "narration": "11月20日，Anthropic数学家阿尔波格公开宣布，他和Claude联手攻克了这座悬赏一百万美元的数学圣杯。他甚至坦言：冲刺阶段，Claude直接甩开了我。",
+      "visual": {
+        "kicker": "当事数学家本尊",
+        "title": "Anthropic 数论学家官宣突破",
+        "titleAt": "11月20日",
+        "emphasis": ["11月20日", "Anthropic", "Claude", "一百万美元"],
+        "redWords": ["直接甩开了我"],
+        "media": {
+          "src": "episodes/claude-riemann/media/alpoge_portrait.jpg",
+          "badge": "实拍人物 · Levent Alpöge",
+          "caption": "Anthropic 数论学家 Levent Alpöge（哈佛学会研究员）",
+          "aspect": "4:3",
+          "pan": "zoom-in",
+          "at": "11月20日"
+        },
+        "explain": {
+          "text": "本人原话：「在终点线前，Claude 远远甩开了我」",
+          "at": "冲刺阶段"
+        }
+      }
+    },
+    {
+      "id": "scene-3-code-waterfall",
+      "type": "media",
+      "narration": "但最魔幻的不是它证出来了，而是全世界没有一个人类能看懂！如果印成论文超过25万页，他们直接丢出了1740万行Lean代码，结果机器独立核验居然全部通过！",
+      "visual": {
+        "kicker": "第一个神反转",
+        "title": "25万页！1740万行代码无人看懂",
+        "titleAt": "最魔幻",
+        "emphasis": ["25万页", "1740万行", "Lean代码", "全部通过"],
+        "redWords": ["没有一个人类能看懂"],
+        "media": {
+          "src": "episodes/claude-riemann/media/news_36kr_clean.png",
+          "badge": "36氪 × 果壳 · 2026.11.21 报道",
+          "caption": "「25万页证明，黎曼猜想被AI解决了吗？然而人类数学家看不懂」",
+          "aspect": "4:3",
+          "pan": "zoom-in",
+          "at": "看不懂"
+        },
+        "explain": {
+          "text": "Lean & Mathlib 社区独立编译核验：逻辑零漏洞 PASS ✓",
+          "at": "通过"
+        },
+        "sfxCues": [
+          { "kind": "hit", "at": "1740万行", "volume": 0.7, "shake": true },
+          { "kind": "ding", "at": "通过", "volume": 0.65 }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-primes-intro",
+      "type": "media",
+      "narration": "先用十秒钟看懂，黎曼猜想到底是什么？我们手机里的银行密码和网购加密，底层全靠素数撑着。素数就像数字世界的原子，表面看完全杂乱无章。",
+      "visual": {
+        "kicker": "10秒硬核秒懂",
+        "title": "黎曼猜想 = 银行密码的底层命门",
+        "titleAt": "十秒钟",
+        "emphasis": ["十秒钟", "黎曼猜想", "银行密码", "素数"],
+        "redWords": ["杂乱无章"],
+        "media": {
+          "src": "episodes/claude-riemann/media/riemann_1859_paper.jpg",
+          "badge": "1859年 · 黎曼原版论文真迹",
+          "caption": "《论小于给定数值的素数个数》—— 首次提出 ζ(s) 猜想",
+          "aspect": "4:3",
+          "pan": "zoom-in",
+          "at": "十秒钟"
+        },
+        "explain": {
+          "text": "素数（2, 3, 5, 7, 11…）= 数字世界的「原子」与加密基石",
+          "at": "原子"
+        }
+      }
+    },
+    {
+      "id": "scene-5-riemann-demo",
+      "type": "riemann",
+      "narration": "1859年，黎曼把杂乱的素数变成了一道数学波浪，惊奇地发现：波浪所有归零的神秘零点，竟像被磁铁吸住一样，全部精准排在二分之一这条直线上！人类用超算验算了十万亿个零点，居然没有一个跑偏！",
+      "visual": {
+        "kicker": "动效拆解 · 黎曼猜想",
+        "title": "所有零点，全锁死在 1/2 直线上",
+        "titleAt": "1859年",
+        "emphasis": ["素数", "波浪", "零点", "二分之一", "十万亿"],
+        "redWords": ["没有一个跑偏"],
+        "riemann": {
+          "primesAt": "素数",
+          "waveAt": "波浪",
+          "lineAt": "磁铁",
+          "zerosAt": "精准",
+          "counterAt": "十万亿",
+          "counterLabel": "10 万亿+ 零点 · 全部精准落线！"
+        }
+      }
+    },
+    {
+      "id": "scene-6-human-12years",
+      "type": "video",
+      "narration": "更戏剧的是，就在Claude官宣的同一天，人类数学家马苏洛也公开了自己苦算十二年的纯手工证明草稿。一边是孤灯下十二年的人生，",
+      "visual": {
+        "kicker": "神级戏剧撞车",
+        "title": "同日撞车：人类 12 年纯手工稿",
+        "titleAt": "同一天",
+        "emphasis": ["同一天", "马苏洛", "十二年"],
+        "redWords": ["纯手工", "十二年的人生"],
+        "video": {
+          "src": "episodes/claude-riemann/clips/clip5_human_12years.mp4",
+          "layout": "framed",
+          "badge": "2026.11.20 同日撞车",
+          "caption": "人类数学家 Alessandro Masullo 历时 12 年独立推导草稿",
+          "playbackRate": 0.65,
+          "loop": true
+        },
+        "explain": {
+          "text": "整整 12 年青春，只为独自攀登一座百年数学巅峰",
+          "at": "十二年"
+        }
+      }
+    },
+    {
+      "id": "scene-7-ai-lightning",
+      "type": "versus",
+      "narration": "另一边是AI几个月就掀翻百年高峰的算力闪电战。同一道千古难题，碳基大脑与硅基智能，在这一天迎头相撞！",
+      "visual": {
+        "kicker": "碳基 VS 硅基",
+        "title": "同一天，两种文明迎头相撞",
+        "emphasis": ["AI", "算力闪电战", "碳基大脑", "硅基智能"],
+        "redWords": ["迎头相撞"],
+        "left": {
+          "name": "人类纯手工苦修",
+          "tag": "Masullo · 碳基大脑",
+          "badge": "12 年",
+          "points": [
+            { "text": "孤灯下 12 年逐行手推", "at": "AI" },
+            { "text": "人类可读、追求直觉理解", "at": "碳基" }
+          ],
+          "at": "AI"
+        },
+        "right": {
+          "name": "Claude 算力闪电战",
+          "tag": "Anthropic · 硅基智能",
+          "badge": "数周",
+          "points": [
+            { "text": "1740 万行 Lean 形式化代码", "at": "闪电战" },
+            { "text": "机器核验通过，但无人能读完", "at": "硅基" }
+          ],
+          "at": "闪电战"
+        },
+        "verdict": {
+          "text": "百年数学史，从此进入「人机分水岭」",
+          "at": "相撞"
+        }
+      }
+    },
+    {
+      "id": "scene-8-fields-quote",
+      "type": "quote",
+      "narration": "菲尔兹奖得主詹姆斯梅纳德泼了一盆冷水：理解一个定理为什么成立，远比仅仅证明它成立更重要。",
+      "visual": {
+        "kicker": "数学界的灵魂拷问",
+        "title": "大佬浇下的一盆冷水",
+        "emphasis": ["菲尔兹奖", "理解", "为什么成立"],
+        "redWords": ["泼了一盆冷水", "更重要"],
+        "quote": {
+          "text": "理解一个定理为什么成立，远比仅仅证明它成立更重要。",
+          "author": "James Maynard（詹姆斯·梅纳德）",
+          "role": "2022 年菲尔兹奖得主 · 素数领域泰斗",
+          "badge": "数学界警钟",
+          "at": "理解"
+        },
+        "explain": {
+          "text": "如果真理全变成千万行人类看不懂的代码，人类还是科学的主角吗？",
+          "at": "重要"
+        }
+      }
+    },
+    {
+      "id": "scene-9-outro",
+      "type": "video",
+      "narration": "最后问你一个扎心的问题：如果一个证明，机器验证百分之百正确，但全人类都看不懂，你觉得这算不算真正的证明？评论区告诉我，关注AI风向标，紧盯每一次颠覆时刻！",
+      "visual": {
+        "kicker": "评论区大讨论",
+        "emphasis": ["百分之百正确", "评论区", "AI风向标"],
+        "redWords": ["全人类都看不懂", "算不算"],
+        "video": {
+          "src": "episodes/claude-riemann/clips/clip7_outro_gate.mp4",
+          "layout": "fullscreen",
+          "badge": "AI风向标 · 每日硬核前沿",
+          "playbackRate": 0.6,
+          "loop": true
+        },
+        "lines": [
+          { "text": "机器验证 100% 正确", "tone": "yellow", "at": "百分之百" },
+          { "text": "但全人类都看不懂", "tone": "red", "at": "看不懂" },
+          { "text": "这算不算真正的证明？", "tone": "white", "at": "算不算" }
+        ],
+        "explain": {
+          "text": "💬 评论区投票：算 or 不算？点个关注不迷路！",
+          "at": "评论区"
+        }
+      }
+    }
+  ]
+}

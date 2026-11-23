@@ -300,6 +300,9 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
                 for i, bt in enumerate(visual["stickman"].get("beats") or []):
                     if isinstance(bt, dict) and bt.get("at"):
                         at_pairs.append((f"stickman.beats[{i}].at", str(bt["at"])))
+            for i, sc in enumerate(visual.get("sfxCues") or []):
+                if isinstance(sc, dict) and sc.get("at"):
+                    at_pairs.append((f"sfxCues[{i}].at", str(sc["at"])))
 
             for field, val in at_pairs:
                 if _norm_text(val) not in nar_norm:
@@ -312,8 +315,8 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
 
     if total_chars > 0:
         est_sec = total_chars / 5.5  # +18% 语速下约 5.5 字/秒
-        if est_sec < 30 or est_sec > 110:
-            warnings.append(f"全片口播 {total_chars} 字，预估时长 {est_sec:.0f}s（建议 45~90s）")
+        if est_sec < 30 or est_sec > 240:
+            warnings.append(f"全片口播 {total_chars} 字，预估时长 {est_sec:.0f}s（建议 45~240s）")
 
     return errors, warnings
 
@@ -361,7 +364,7 @@ def synthesize_episode_assets(
     public_ep_dir = PUBLIC_DIR / "episodes" / slug
     public_ep_dir.mkdir(parents=True, exist_ok=True)
 
-    # Ensure procedural sound effects (whoosh, hit, pop, ding)
+    # Ensure procedural sound effects (whoosh, hit, pop, ding, cannon, explosion, drum, sword)
     sfx_dir = PUBLIC_DIR / "sfx"
     audio_synth.ensure_sfx(sfx_dir)
     episode["sfx"] = {
@@ -369,6 +372,10 @@ def synthesize_episode_assets(
         "hit": "sfx/hit.wav",
         "pop": "sfx/pop.wav",
         "ding": "sfx/ding.wav",
+        "cannon": "sfx/cannon.wav",
+        "explosion": "sfx/explosion.wav",
+        "drum": "sfx/drum.wav",
+        "sword": "sfx/sword.wav",
     }
 
     total_frames = 0

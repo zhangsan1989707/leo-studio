@@ -82,6 +82,14 @@ export interface CueText {
   at?: string;
 }
 
+export interface SfxCue {
+  kind: 'whoosh' | 'hit' | 'pop' | 'ding' | 'cannon' | 'explosion' | 'drum' | 'sword';
+  at?: string; // 念到该关键词时触发音效与震动/闪光动效
+  volume?: number; // 默认 0.65
+  shake?: boolean; // 是否触发镜头震动（适合炮火、爆炸、战鼓）
+  flash?: boolean; // 是否触发瞬间强光闪屏（适合炮火、爆炸）
+}
+
 export interface SceneVisual {
   kicker?: string; // 角标，如「第1招」「真相」
   title?: string;
@@ -142,6 +150,9 @@ export interface SceneVisual {
   // stickman (火柴人小剧场)
   stickman?: StickmanConfig;
 
+  // 场景级音画同步音效（炮火、爆炸、战鼓、刀剑等）
+  sfxCues?: SfxCue[];
+
   // outro
   checklist?: CueText[];
   question?: string;
@@ -177,6 +188,15 @@ export interface EpisodeScript {
   bgm?: string; // public/bgm/ 下的曲目名，如 "tech_pulse" | "suspense_reveal" | "cyber_drive" | "future_minimal" | "epic_breakthrough"
   bgmFile?: string;
   bgmVolume?: number;
-  sfx?: { whoosh?: string; hit?: string; pop?: string; ding?: string };
+  sfx?: {
+    whoosh?: string;
+    hit?: string;
+    pop?: string;
+    ding?: string;
+    cannon?: string;
+    explosion?: string;
+    drum?: string;
+    sword?: string;
+  };
   scenes: SceneItem[];
 }

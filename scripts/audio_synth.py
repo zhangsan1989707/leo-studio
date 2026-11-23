@@ -67,9 +67,90 @@ def ding(out: str) -> None:
     sf.write(out, np.stack([y, y], axis=1), SR)
 
 
+def cannon(out: str) -> None:
+    """重炮轰击/火炮轰鸣音效：初瞬态冲击 + 炮口冲击波 + 超低频隆隆地表共振。"""
+    rng = np.random.default_rng(101)
+    n = int(1.5 * SR)
+    t = np.arange(n) / SR
+    # 超低频下潜音调包络 (150Hz -> 25Hz)
+    f = 24 + 126 * np.exp(-t * 14)
+    boom = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 2.6)
+    # 火药破片高频初爆
+    noise = rng.standard_normal(n) * np.exp(-t * 25) * 0.8
+    # 远山/战场回荡低频气浪
+    rumble = rng.standard_normal(n) * np.exp(-t * 2.2) * 0.35
+    low_sos = butter(2, 240 / (SR / 2), btype="low", output="sos")
+    rumble_filt = sosfilt(low_sos, rumble)
+    y = np.tanh((boom * 1.6 + noise * 0.85 + rumble_filt * 1.3) * 1.8)
+    y = y / (np.max(np.abs(y)) + 1e-9) * 0.95
+    sf.write(out, np.stack([y, y], axis=1), SR)
+
+
+def explosion(out: str) -> None:
+    """剧烈爆炸音效：猛烈破片冲击 + 饱和冲击波衰减。"""
+    rng = np.random.default_rng(102)
+    n = int(1.6 * SR)
+    t = np.arange(n) / SR
+    f = 30 + 180 * np.exp(-t * 16)
+    sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 3.2)
+    blast = rng.standard_normal(n) * np.exp(-t * 8)
+    blast_sos = butter(2, 450 / (SR / 2), btype="low", output="sos")
+    blast_filt = sosfilt(blast_sos, blast)
+    y = np.tanh((sub * 1.4 + blast_filt * 1.8) * 1.7)
+    y = y / (np.max(np.abs(y)) + 1e-9) * 0.92
+    sf.write(out, np.stack([y, y], axis=1), SR)
+
+
+def drum(out: str) -> None:
+    """古代战鼓/行军擂鼓：厚重牛皮鼓面共鸣与低频振荡。"""
+    n = int(1.2 * SR)
+    t = np.arange(n) / SR
+    # 鼓膜基频与谐波
+    f0 = 58
+    y = (
+        1.0 * np.sin(2 * np.pi * f0 * t) * np.exp(-t * 3.5)
+        + 0.5 * np.sin(2 * np.pi * f0 * 2.1 * t) * np.exp(-t * 5.0)
+        + 0.25 * np.sin(2 * np.pi * f0 * 3.2 * t) * np.exp(-t * 7.0)
+    )
+    # 击槌敲击瞬态
+    rng = np.random.default_rng(103)
+    strike = rng.standard_normal(n) * np.exp(-t * 80) * 0.3
+    y = np.tanh((y + strike) * 1.6)
+    y = y / (np.max(np.abs(y)) + 1e-9) * 0.88
+    sf.write(out, np.stack([y, y], axis=1), SR)
+
+
+def sword(out: str) -> None:
+    """兵刃相交/金属清脆鸣响：刀剑拼杀的高频金铁交击。"""
+    n = int(0.8 * SR)
+    t = np.arange(n) / SR
+    # 金属高频谐波集群
+    y = (
+        1.0 * np.sin(2 * np.pi * 2780 * t) * np.exp(-t * 6)
+        + 0.7 * np.sin(2 * np.pi * 3420 * t) * np.exp(-t * 8)
+        + 0.4 * np.sin(2 * np.pi * 4850 * t) * np.exp(-t * 12)
+        + 0.2 * np.sin(2 * np.pi * 1220 * t) * np.exp(-t * 4)
+    )
+    # 刮擦击打瞬态
+    rng = np.random.default_rng(104)
+    scrape = rng.standard_normal(n) * np.exp(-t * 120) * 0.4
+    y = np.tanh((y * 0.8 + scrape) * 1.5)
+    y = y / (np.max(np.abs(y)) + 1e-9) * 0.8
+    sf.write(out, np.stack([y, y], axis=1), SR)
+
+
 def ensure_sfx(sfx_dir: Path, force: bool = False) -> None:
     sfx_dir.mkdir(parents=True, exist_ok=True)
-    for name, fn in [("whoosh", whoosh), ("hit", hit), ("pop", pop), ("ding", ding)]:
+    for name, fn in [
+        ("whoosh", whoosh),
+        ("hit", hit),
+        ("pop", pop),
+        ("ding", ding),
+        ("cannon", cannon),
+        ("explosion", explosion),
+        ("drum", drum),
+        ("sword", sword),
+    ]:
         p = sfx_dir / f"{name}.wav"
         if force or not p.exists():
             fn(str(p))

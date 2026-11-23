@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { TransitionSeries, linearTiming } from '@remotion/transitions';
 import { slide } from '@remotion/transitions/slide';
 import '@fontsource/noto-sans-sc/900.css';
@@ -8,7 +8,7 @@ import { EpisodeScript, SceneItem } from './types';
 import { Backdrop, BrandHud, Flash } from './components/Backdrop';
 import { SceneRenderer } from './components/SceneTemplates';
 import { KaraokeCaptions } from './components/Captions';
-import { SceneCtx } from './components/fx';
+import { SceneCtx, resolveCue } from './components/fx';
 import { SfxCtx, Sfx } from './components/Sfx';
 import { glitch, whip, zoomPunch } from './components/Transitions';
 import { FONT, SERIF_FONT, STROKE, ThemeCtx, getTheme } from './components/Theme';
@@ -24,15 +24,42 @@ const SceneView: React.FC<{ scene: SceneItem; idx: number; accountName: string; 
   duration,
 }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const zoom = 1 + 0.045 * Math.min(1, frame / Math.max(1, duration));
+
+  const sfxCues = scene.visual.sfxCues ?? [];
+  const resolvedCues = sfxCues.map((c, i) => ({
+    ...c,
+    frame: resolveCue(scene.words ?? [], fps, c.at, 6 + i * 24),
+  }));
+
+  let shakeX = 0;
+  let shakeY = 0;
+  for (const c of resolvedCues) {
+    if (!c.shake) continue;
+    const t = frame - c.frame;
+    if (t >= 0 && t < 14) {
+      const decay = (1 - t / 14) ** 2;
+      const strength = c.kind === 'explosion' || c.kind === 'cannon' ? 22 : 12;
+      shakeX += Math.sin(t * 2.9) * strength * decay;
+      shakeY += Math.cos(t * 3.7) * strength * 0.7 * decay;
+    }
+  }
+
   return (
     <SceneCtx.Provider value={{ words: scene.words ?? [], duration }}>
       <AbsoluteFill>
         <Backdrop seed={`s${idx}`} />
-        <AbsoluteFill style={{ transform: `scale(${zoom})` }}>
+        <AbsoluteFill style={{ transform: `translate(${shakeX}px, ${shakeY}px) scale(${zoom})` }}>
           <SceneRenderer scene={scene} accountName={accountName} duration={duration} />
         </AbsoluteFill>
         {idx === 0 && <Flash at={0} len={8} />}
+        {resolvedCues.map((c, i) => (
+          <React.Fragment key={i}>
+            <Sfx kind={c.kind} at={c.frame} volume={c.volume ?? 0.65} />
+            {c.flash && <Flash at={c.frame} len={8} />}
+          </React.Fragment>
+        ))}
       </AbsoluteFill>
     </SceneCtx.Provider>
   );

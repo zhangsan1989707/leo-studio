@@ -15,6 +15,7 @@ export type SceneType =
   | 'media' // 图文展示：截图 / AI 配图 / 图表容器 + 动态推镜
   | 'video' // 全屏/画中画动态视频（Google Flow / Veo 奇观片段 + 字幕动效叠层）
   | 'stickman' // 火柴人小剧场：声画同步角色表演 + 道具 + 对话气泡
+  | 'riemann' // 黎曼猜想专属数学可视化动效：素数星点 → 波浪 → 1/2 临界线 → 零点吸附
   | 'outro'; // 总结清单 + 关注引导 + 评论区提问
 
 export type StickmanPose =
@@ -144,8 +145,27 @@ export interface SceneVisual {
     at?: string;
   };
 
-  // video (Google Flow / Veo 动态镜头)
+  // video (Google Flow / Veo / 抖音随变 动态镜头)
   video?: VideoClipConfig;
+
+  // 新闻速报卡片叠层（可叠加在 video 分镜上）
+  newsCard?: {
+    source: string; // 如 "BREAKING NEWS · 2026.11.20"
+    headline: string; // 新闻主标题
+    subline?: string; // 副标题/人物
+    status?: string; // 状态徽章，如 "Lean & Mathlib 核验 PASS ✓"
+    at?: string;
+  };
+
+  // 黎曼猜想专属动效关键词触发点
+  riemann?: {
+    primesAt?: string; // 素数星点出现
+    waveAt?: string; // 黎曼波浪展开
+    lineAt?: string; // 1/2 临界线劈开
+    zerosAt?: string; // 零点逐个吸附到 1/2 直线
+    counterAt?: string; // 10 万亿零点计数器出现
+    counterLabel?: string;
+  };
 
   // stickman (火柴人小剧场)
   stickman?: StickmanConfig;
@@ -177,7 +197,10 @@ export interface EpisodeScript {
   shortTitle?: string; // 微信视频号短标题（严格 6~16 字）
   coverTitle?: string[]; // 封面大字（2~3 行）
   topic: string;
-  tags?: string[]; // 精准垂直话题标签（不含 #，优先用于抖音/视频号发布文档）
+  tags?: string[]; // 精准垂直中文话题标签（不含 #，严禁英文 slug 与跨垂类标签）
+  pinQuestion?: string; // 双平台置顶首评高互动提问（二选一/反常识讨论）
+  contentTrack?: 'extreme_science' | 'ai_frontier' | 'history_deep'; // 内容赛道（自动匹配合集、标签与标题风格）
+  contentFormat?: 'short' | 'deep'; // short: 48~62s 爆款短片（默认）；deep: 90~180s 深度中视频
   accountName?: string;
   accountTag?: string;
   theme?: ThemeId; // 视觉风格：dark_yellow(黑底黄字) | apple(苹果极简白) | claude(暖米人文风) | financial(华尔街黑金) | terminal(极客黑客绿)

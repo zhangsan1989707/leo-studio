@@ -1,7 +1,7 @@
 # kepu-video 项目规范（AGENTS.md）
 
 > 面向人类开发者与 AI 协作者的执行手册。任何改动须遵循本文件约定。
-> 最后更新：2026-11-19
+> 最后更新：2026-11-23
 
 ## 1. 项目定位
 
@@ -77,22 +77,25 @@ GEMINI_API_KEY="xxx" npm run pipeline -- topic "选题标题" --slug my-episode
 # 2 秒极速为已有成片无损替换 BGM（自动复用 *_dry.mp4 干声母版 + 人声侧链闪避，不重渲染画面）
 npm run pipeline -- swap-bgm out/<slug>/<slug>_final.mp4 tech_pulse --volume 0.24
 
-# TypeScript 类型检查 / 分镜预检 / 全量重建 24 首 BGM 音乐库
+# TypeScript 类型检查 / 分镜预检 / 极速重建双平台发布文案 / 全量重建 24 首 BGM 音乐库
 npm run typecheck
 npm run validate
+npm run pipeline -- publish-info episodes/<slug>/script.json
 python3 scripts/bgm_library.py
 ```
 
 ## 6. 分镜数据协议（`script.json`）
 
-顶层字段：`slug` / `title`（≤20 字，钩子标题）/ `coverTitle`（封面 2~3 行大字）/ `topic` / `accountName` / `accountTag` / `voice`（默认 `zh-CN-YunxiNeural`）/ `rate`（默认 `+18%`）/ `fps` / `width` / `height` / `bgm` / `bgmVolume` / `scenes[]`。
+顶层字段：`slug` / `title`（≤20 字，钩子标题）/ `shortTitle`（**微信视频号必填，严格 6~16 字**）/ `coverTitle`（封面 2~3 行大字）/ `topic` / `tags`（**4~5 个精准中文垂直标签，严禁英文 slug 与跨垂类标签**）/ `pinQuestion`（**高互动置顶首评问题**）/ `contentTrack`（`extreme_science` / `ai_frontier` / `history_deep`）/ `contentFormat`（默认 `short`，深度长片填 `deep`）/ `accountName` / `accountTag` / `voice`（默认 `zh-CN-YunxiNeural`）/ `rate`（默认 `+20%`，短爆款建议 `+20%~+22%`）/ `fps` / `width` / `height` / `bgm` / `bgmVolume` / `scenes[]`。
 
 每个 `scene`：`id`（唯一，建议 `scene-N-type`）/ `type` / `narration`（配音文案）/ `visual{}`。`audioFile` / `durationInFrames` / `startFrame` / `words` 由流水线自动填充，**不要手写**。
 
-### 11 种分镜类型（`SceneType`，定义于 `src/types.ts`）
+### 14 种分镜类型（`SceneType`，定义于 `src/types.ts`）
 
 | `type` | 用途 | 关键 `visual` 字段 |
 | :--- | :--- | :--- |
+| `video` | **高留存主力**：全屏/画中画动态视频（Veo/Flow 奇观镜头） | `video{}`, `newsCard{}` |
+| `stickman` | **高留存主力**：火柴人小剧场（声画同步动作+气泡+道具） | `stickman{ beats[] }` |
 | `hook` | 黄金 3 秒钩子 | `lines[]`, `stat`, `sticker`, `emphasis[]`, `redWords[]` |
 | `versus` | 新旧方案 / 双雄对比 | `left{}`, `right{}`, `verdict{}` |
 | `flow` | 原理 / 架构流程拆解 | `nodes[]`（依次点亮） |
@@ -103,7 +106,8 @@ python3 scripts/bgm_library.py
 | `timeline` | 技术演进 / 事件时间轴 | `events[]`（年份/节点依次弹入） |
 | `quote` | 大字金句 / 大佬原话 | `quote{}`, `explain{}` |
 | `media` | 截图 / AI 配图展示容器 | `media{}`, `explain{}` |
-| `outro` | 总结清单 + 涨粉引导 | `checklist[]`, `question`, `cta` |
+| `riemann` | 数学可视化专属动效 | `riemann{}` |
+| `outro` | 极短收尾 + 互动提问（**≤35 字 / 4~6 秒**） | `checklist[]`, `question`, `cta` |
 
 ### 音画同步：`at` 字段
 
@@ -112,31 +116,45 @@ python3 scripts/bgm_library.py
 - ⚠️ `at` 的字符串必须能在 `narration` 中匹配到（忽略标点/空格/大小写），匹配失败会回退到默认帧，破坏同步感。
 - `emphasis[]` / `redWords[]` 用于 Karaoke 字幕高亮，同样需与文案用词一致。
 
-## 7. 新增一期剧集的 SOP
+## 7. 双平台（抖音 + 微信视频号）爆款创作与发布规范（所有分支对话必遵）
+
+> 基于 2026-11 双平台实测数据沉淀，确保所有分支对话产出的剧集都对齐同一套高完播、高互动标准：
+
+1. **两档时长与形态分层（绝不混用）**：
+   - **主力短爆款（`contentFormat: "short"`，占比 70%+）**：死守 **48~60 秒**（口播 270~340 字）、语速 `+20%~+22%`，优先采用 **`video + stickman` 混合视觉**（实测微信完播率 26%~42%、抖音 5s 完播率 45%~52%，是 80s+ 纯文字动效的 3~4 倍）。
+   - **深度热点/历史中视频（`contentFormat: "deep"`，占比 ≤30%）**：90~180 秒，仅用于强新闻热点或大历史叙事，必须提供完整「视频章节」时间戳以吃搜索与视频号长停留流量。
+2. **黄金前 15 字 + 首镜 ≤55 字**：默认信息流观众未看过封面，前 15 字直接甩出反常识结论/极端后果，第 0 帧立刻出视觉高潮，将抖音 2s 跳出率压到 30% 以下。
+3. **片尾 5 秒铁律（完播率核心杠杆）**：`outro` 分镜口播**严格 ≤35 字（4~6 秒）**！禁止 12~18 秒的冗长复读总结（观众听到“总结”即划走，直接杀死抖音完播率）；用一句强二选一反问或“转给朋友测测”收尾。
+4. **双平台差异化与发布红线**：
+   - **必填字段**：`shortTitle`（视频号 6~16 字）、`tags`（4~5 个精准中文标签）、`pinQuestion`（发布后 1 分钟内发置顶首评）。
+   - **严禁标签污染**：禁止英文 slug（如 `#spacewithoutsuit`）、禁止非 AI 科普混入 `#AI`/`#人工智能`、禁止在正文/话题打 `#作品由ai生成` `#ai生成视频`（实测 2s 跳出率 >60%；如需声明请仅在平台「自主声明」勾选）。
+   - **禁止空标题/错字**：复制 `out/<slug>/douyin_publish_info.txt` 前务必按顶部「发布前 5 秒自检」核对。
+   - **微信视频号加权动作**：在选题和文案中主动设计**可亲自验证/可考朋友的社交货币**，引导转发聊天与朋友圈。
+
+## 8. 新增一期剧集的 SOP
 
 0. 选题来源：优先从 `episodes/IDEAS.md` 选题库挑选（S 级热点尽早排期，C 级常青款填空档），或将新选题追加进选题库。
-1. 在 `episodes/<slug>/` 新建 `script.json`，复制 `episodes/deepseek-moe/script.json` 作为结构模板。
-2. 规划 6~8 个分镜，总时长控制在 45~65 秒（每镜配音 ≈ 6~10 秒）。
-   - **黄金前 15 字法则**：信息流观众刷到视频时看不到封面，`scene-1-hook` 口播前 15 字内必须直接抛出完整核心反常识/悬念（轮换「反常识直甩 / 极端后果前置 / 认知反转 / 痛点直戳」），且 `HookScene` 首行 `lines[0]` 会在第 0 帧立刻砸屏防止冷启动。
-3. 每个分镜选合适 `type`，填写 `narration` 与 `visual`，并为关键元素设置 `at`。
-4. 运行 `npm run pipeline -- render episodes/<slug>/script.json`，检查日志里的每镜时长与词数。
+1. 在 `episodes/<slug>/` 新建 `script.json`（短爆款推荐参考 `episodes/space-without-suit/script.json`）。
+2. 按 §7 规划分镜（短爆款 5~6 镜 / 48~60s，片尾 ≤35 字），填全 `shortTitle` / `tags` / `pinQuestion` / `contentTrack`。
+3. 运行 `npm run validate` 确认零错误且无节奏/标签污染告警。
+4. 运行 `npm run pipeline -- render episodes/<slug>/script.json`，检查日志里的每镜时长与总时长。
 5. 用 `npm run studio` 预览，必要时微调 `visual` 或 `rate`，再 `--force-tts` 重渲染。
-6. 产物在 `out/<slug>/`，按 `douyin_publish_info.txt` 发布。
+6. 产物在 `out/<slug>/`，按 `douyin_publish_info.txt` 分别发布至抖音与微信视频号，并立即发布置顶首评。
 
-## 8. 扩展指南
+## 9. 扩展指南
 
 - **新分镜模板**：在 `src/types.ts` 的 `SceneType` 增加类型与 `SceneVisual` 字段 → 在 `src/components/SceneTemplates.tsx` 的 `SceneRenderer.switch` 增加 case → 复用 `fx.tsx` 的 `Slam/Pop/CountUp/Sticker/Kicker/TitleReveal` 动效原语。
 - **新 BGM**：在 `scripts/bgm_library.py` 的 `TRACKS` 增加一首的 spec（seed/bpm/chords/arp 等），重跑 `bgm_library.py`，并在 `types.ts` 的 `bgm` 注释补充曲目名。
 - **品牌换色 / 新主题**：统一改 `src/components/Theme.tsx` 的 `THEMES` 定义（含 `ThemeTokens` 语义色值），禁止在组件内硬编码色值。
 
-## 9. 已知问题与技术债
+## 10. 已知问题与技术债
 
 | # | 问题 | 影响 | 建议 |
 | :-- | :--- | :--- | :--- |
 | 1 | 离线回退依赖 macOS `say -v Tingting` | 非 Mac 环境离线不可用 | 引入跨平台离线 TTS 回退（如 Piper / `pyttsx3`） |
 | 2 | 生成物曾散落在 `out/` 与 `public/`，体积大（成片 30MB） | 仓库膨胀 | 已通过 `.gitignore` 排除，见 §3 |
 
-## 10. Git 协作规范
+## 11. Git 协作规范
 
 - 提交信息采用 Conventional Commits：`feat:` / `fix:` / `chore:` / `docs:` / `refactor:`。
 - 源数据（分镜脚本）与渲染代码分开提交，便于追溯创作变更。

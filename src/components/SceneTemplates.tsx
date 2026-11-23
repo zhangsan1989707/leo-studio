@@ -19,6 +19,7 @@ import {
 } from './fx';
 import { Sfx } from './Sfx';
 import { StickmanScene } from './StickmanScene';
+import { RiemannScene } from './RiemannScene';
 import { VideoScene } from './VideoScene';
 
 const shakeOf = (frame: number, start: number, strength = 16, n = 12) => {
@@ -1327,6 +1328,8 @@ export const SceneRenderer: React.FC<{ scene: SceneItem; accountName: string; du
       return <VideoScene v={v} duration={duration} />;
     case 'stickman':
       return <StickmanScene v={v} />;
+    case 'riemann':
+      return <RiemannScene v={v} />;
     case 'outro':
       return <OutroScene v={v} accountName={accountName} duration={duration} />;
     default:

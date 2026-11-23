@@ -1,0 +1,180 @@
+export interface ValidationResult {
+  errors: string[];
+  warnings: string[];
+  status: 'ok' | 'warn' | 'error';
+}
+
+export interface ClipAsset {
+  sceneId: string;
+  sceneIndex: number;
+  kind: 'video' | 'media';
+  src: string;
+  exists: boolean;
+  isTodo: boolean;
+  sizeMb: number;
+  prompt: string;
+  badge: string;
+  layout: string;
+  url: string | null;
+}
+
+export interface AssetsSummary {
+  totalClips: number;
+  missingClips: number;
+  clips: ClipAsset[];
+}
+
+export interface RenderInfo {
+  status: 'none' | 'stale' | 'ready';
+  outDirName: string;
+  hasFinal: boolean;
+  hasDry: boolean;
+  hasCover: boolean;
+  hasPublishInfo: boolean;
+  finalSizeMb: number;
+  finalMtime: number | null;
+  scriptMtime: number | null;
+  actualDurationSec: number | null;
+  isLegacyPublishedDir: boolean;
+  hasDuplicateOutDirs: boolean;
+  finalUrl: string | null;
+  coverUrl: string | null;
+}
+
+export interface PlatformPublish {
+  published: boolean;
+  publishedAt: string;
+  url: string;
+}
+
+export interface PlatformMetrics {
+  views: number | null;
+  completionRate: number | null;
+  fiveSecRate: number | null;
+  twoSecBounce: number | null;
+  likes: number | null;
+  shares: number | null;
+  comments: number | null;
+}
+
+export interface EpisodeMeta {
+  platforms: {
+    douyin: PlatformPublish;
+    wechat: PlatformPublish;
+  };
+  checklist: {
+    titleChecked: boolean;
+    shortTitleChecked: boolean;
+    tagsClean: boolean;
+    aiDeclareChecked: boolean;
+    pinCommentReady: boolean;
+  };
+  notes: string;
+  metrics: {
+    douyin: PlatformMetrics;
+    wechat: PlatformMetrics;
+  };
+  legacyDetected?: boolean;
+}
+
+export interface EpisodeSummary {
+  slug: string;
+  dirSlug: string;
+  title: string;
+  shortTitle: string;
+  topic: string;
+  theme: string;
+  bgm: string;
+  bgmVolume: number;
+  voice: string;
+  rate: string;
+  contentTrack: string;
+  contentFormat: 'short' | 'deep' | string;
+  tags: string[];
+  pinQuestion: string;
+  sceneCount: number;
+  totalChars: number;
+  estDurationSec: number;
+  validation: ValidationResult;
+  assets: AssetsSummary;
+  render: RenderInfo;
+  meta: EpisodeMeta;
+}
+
+export interface IdeaItem {
+  id: string;
+  slug: string;
+  title: string;
+  mainType: string;
+  timeliness: string;
+  potential: string;
+  priority: 'S' | 'C' | string;
+  topic: string;
+  numbers: string;
+  scenesHint: string;
+  logic: string;
+  coverHint: string;
+  hasEpisode: boolean;
+  source: 'IDEAS.md' | 'custom';
+}
+
+export interface BgmTrack {
+  id: string;
+  file: string;
+  label: string;
+  bpm: number;
+  best_for: string;
+  exists: boolean;
+  url: string;
+}
+
+export interface ThemeInfo {
+  id: string;
+  name: string;
+  bg: string;
+  accent: string;
+  text: string;
+  isLight: boolean;
+}
+
+export interface VoiceInfo {
+  id: string;
+  name: string;
+}
+
+export interface SceneTypeInfo {
+  id: string;
+  label: string;
+  desc: string;
+}
+
+export interface TaskRecord {
+  id: string;
+  kind: 'render' | 'swap-bgm' | 'batch-render' | 'studio';
+  slug: string;
+  label: string;
+  status: 'running' | 'done' | 'error' | 'cancelled';
+  startedAt: number;
+  finishedAt: number | null;
+  exitCode: number | null;
+  totalLogs: number;
+  logs: string[];
+}
+
+export interface OverviewResponse {
+  episodes: EpisodeSummary[];
+  ideas: IdeaItem[];
+  bgmCatalog: BgmTrack[];
+  themes: ThemeInfo[];
+  voices: VoiceInfo[];
+  sceneTypes: SceneTypeInfo[];
+  tasks: TaskRecord[];
+  workspaceRoot: string;
+}
+
+export interface EpisodeDetailResponse {
+  summary: EpisodeSummary;
+  script: Record<string, any>;
+  publishInfoText: string;
+  sceneTimings: Record<string, number>;
+}

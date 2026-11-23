@@ -8,7 +8,9 @@
     "render": "remotion render src/index.ts KepuVideo out/video.mp4",
     "pipeline": "python3 scripts/pipeline.py",
     "typecheck": "tsc --noEmit",
-    "validate": "python3 scripts/pipeline.py validate"
+    "validate": "python3 scripts/pipeline.py validate",
+    "workbench": "node workbench/start.mjs",
+    "workbench:build": "node workbench/start.mjs --build-only"
   },
   "dependencies": {
     "@fontsource/noto-sans-sc": "^5.3.1",

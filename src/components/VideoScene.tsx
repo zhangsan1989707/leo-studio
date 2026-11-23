@@ -1,8 +1,8 @@
 import React, { useContext } from 'react';
-import { AbsoluteFill, Img, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Img, Loop, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { CueText, SceneVisual } from '../types';
-import { FONT, SERIF_FONT, STROKE, toneColor, useTheme } from './Theme';
-import { Kicker, Pop, SceneCtx, Slam, TitleReveal, resolveCue, useCue } from './fx';
+import { FONT, MONO, SERIF_FONT, STROKE, toneColor, useTheme } from './Theme';
+import { CountUp, Kicker, LightSweep, Pop, SceneCtx, Slam, TitleReveal, resolveCue, useCue } from './fx';
 import { Sfx } from './Sfx';
 
 const resolveMediaSrc = (src: string) => (/^https?:\/\//.test(src) ? src : staticFile(src));
@@ -53,6 +53,8 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
   const lineStarts = lines.map((l, i) => (i === 0 ? 0 : resolveCue(words, fps, l.at, 6 + i * 18)));
   const eStart = useCue(v.explain?.at, 18);
   const titleStart = useCue(v.titleAt, 2);
+  const newsStart = useCue(v.newsCard?.at, 6);
+  const statStart = useCue(v.stat?.at, 16);
 
   const fallbackScale = interpolate(frame, [0, Math.max(30, duration)], [1.03, 1.15], {
     extrapolateLeft: 'clamp',
@@ -61,15 +63,20 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
 
   const renderMediaLayer = () => {
     if (hasVideo && cfg.src) {
-      return (
+      const rate = cfg.playbackRate ?? 1;
+      const vid = (
         <OffthreadVideo
           src={resolveMediaSrc(cfg.src)}
           muted={cfg.muted ?? true}
-          playbackRate={cfg.playbackRate ?? 1}
+          playbackRate={rate}
           startFrom={Math.round((cfg.startFromSec ?? 0) * fps)}
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
       );
+      if (cfg.loop) {
+        return <Loop durationInFrames={Math.max(90, Math.round((5 / rate) * fps))}>{vid}</Loop>;
+      }
+      return vid;
     }
     if (cfg.fallbackImage) {
       return (
@@ -266,14 +273,99 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
           )}
         </div>
 
-        {/* 中部砸屏大字 */}
-        {lines.length > 0 && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'center' }}>
-            {lines.map((l, i) => (
-              <OverlayLine key={i} line={l} start={lineStarts[i]} />
-            ))}
-          </div>
-        )}
+        {/* 中部砸屏大字 / 新闻速报卡 / 巨型数字 */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 22, alignItems: 'center', width: '100%' }}>
+          {lines.length > 0 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'center' }}>
+              {lines.map((l, i) => (
+                <OverlayLine key={i} line={l} start={lineStarts[i]} />
+              ))}
+            </div>
+          )}
+
+          {v.newsCard && frame >= newsStart && (
+            <Pop start={newsStart} from="up" style={{ width: '100%' }}>
+              <div
+                style={{
+                  background: 'rgba(10, 14, 24, 0.86)',
+                  border: `3px solid ${th.accent}`,
+                  borderRadius: 26,
+                  padding: '26px 32px',
+                  boxShadow: '0 24px 60px rgba(0,0,0,0.75)',
+                  backdropFilter: 'blur(12px)',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <div
+                      style={{
+                        width: 14,
+                        height: 14,
+                        borderRadius: '50%',
+                        background: '#EF4444',
+                        boxShadow: '0 0 12px #EF4444',
+                      }}
+                    />
+                    <span style={{ color: th.accent, fontSize: 26, fontWeight: 900, fontFamily: MONO }}>
+                      {v.newsCard.source}
+                    </span>
+                  </div>
+                  {v.newsCard.status && (
+                    <div
+                      style={{
+                        background: '#10B981',
+                        color: '#052E16',
+                        padding: '6px 16px',
+                        borderRadius: 999,
+                        fontSize: 24,
+                        fontWeight: 900,
+                      }}
+                    >
+                      {v.newsCard.status}
+                    </div>
+                  )}
+                </div>
+                <div style={{ color: '#FFFFFF', fontSize: 44, fontWeight: 900, lineHeight: 1.3 }}>
+                  {v.newsCard.headline}
+                </div>
+                {v.newsCard.subline && (
+                  <div style={{ color: '#CBD5E1', fontSize: 30, fontWeight: 700, marginTop: 12, lineHeight: 1.4 }}>
+                    {v.newsCard.subline}
+                  </div>
+                )}
+              </div>
+              <Sfx kind="pop" at={newsStart} volume={0.5} />
+            </Pop>
+          )}
+
+          {v.stat && frame >= statStart && (
+            <Pop start={statStart} style={{ textAlign: 'center' }}>
+              <div
+                style={{
+                  position: 'relative',
+                  background: th.accent,
+                  color: th.accentText,
+                  padding: '18px 46px 24px',
+                  borderRadius: th.radius,
+                  boxShadow: `0 20px 60px ${th.accentGlow}`,
+                  overflow: 'hidden',
+                }}
+              >
+                <CountUp
+                  start={statStart}
+                  value={v.stat.value}
+                  decimals={v.stat.decimals}
+                  prefix={v.stat.prefix}
+                  suffix={v.stat.suffix}
+                  style={{ fontSize: 128, fontWeight: 900, lineHeight: 1 }}
+                />
+                <div style={{ fontSize: 36, fontWeight: 900, marginTop: 8 }}>{v.stat.label}</div>
+                <LightSweep start={statStart + 8} every={55} />
+              </div>
+              <Sfx kind="hit" at={statStart} volume={0.65} />
+            </Pop>
+          )}
+        </div>
 
         {/* 底部补充说明条 */}
         {v.explain && frame >= eStart ? (

@@ -143,13 +143,86 @@ VALID_SCENE_TYPES = (
     "media",
     "video",
     "stickman",
+    "riemann",
     "outro",
 )
 _NORM_RE = re.compile(r"[\s，。！？、；：,.!?;:“”\"'‘’（）()《》【】\-—…·]")
+_BAD_TAG_KEYWORDS = ("作品由ai生成", "ai生成视频", "ai视频生成实测")
+_AI_KEYWORDS = (
+    "ai",
+    "人工智能",
+    "大模型",
+    "算力",
+    "芯片",
+    "gpu",
+    "cuda",
+    "deepseek",
+    "claude",
+    "openai",
+    "gemini",
+    "gpt",
+    "llm",
+    "moe",
+    "量子",
+    "脑机",
+    "内核",
+    "英伟达",
+    "黄仁勋",
+    "anthropic",
+)
+_HISTORY_KEYWORDS = (
+    "历史",
+    "战役",
+    "史记",
+    "秦军",
+    "项羽",
+    "巨鹿",
+    "三国",
+    "汉朝",
+    "唐朝",
+    "宋朝",
+    "明朝",
+    "清朝",
+    "二战",
+    "抗美援朝",
+    "古代",
+    "正史",
+)
 
 
 def _norm_text(s: str) -> str:
     return _NORM_RE.sub("", s).lower()
+
+
+def _detect_content_track(episode: dict) -> str:
+    """识别剧集内容赛道：ai_frontier / history_deep / extreme_science。"""
+    explicit = str(episode.get("contentTrack", "")).strip().lower()
+    if explicit in ("ai_frontier", "history_deep", "extreme_science"):
+        return explicit
+
+    blob = " ".join(
+        [
+            str(episode.get("slug", "")),
+            str(episode.get("title", "")),
+            str(episode.get("topic", "")),
+        ]
+    ).lower()
+    if any(k in blob for k in _HISTORY_KEYWORDS):
+        return "history_deep"
+    if any(k in blob for k in _AI_KEYWORDS):
+        return "ai_frontier"
+    return "extreme_science"
+
+
+def _is_slug_like_tag(tag: str, slug: str = "") -> bool:
+    """检测纯英文无空格的 slug 拼贴标签（如 #spacewithoutsuit），防止污染推荐标签。"""
+    t = tag.lstrip("#").strip().lower()
+    if not t:
+        return True
+    if slug and t == slug.replace("-", "").lower():
+        return True
+    # 纯小写字母且长度 >= 10（正常品牌词如 DeepSeek / Claude / OpenAI 较短或含大写）
+    return bool(re.fullmatch(r"[a-z]{10,}", t))
 
 
 def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
@@ -174,6 +247,29 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
     if not str(ep.get("title", "")).strip():
         errors.append("缺少顶层字段 title")
 
+    track = _detect_content_track(ep)
+    slug_val = str(ep.get("slug") or script_path.parent.name)
+
+    short_title = str(ep.get("shortTitle") or "").strip()
+    if not short_title:
+        warnings.append("缺少 shortTitle（微信视频号必填 6~16 字短标题，未填将自动截断 title）")
+    elif not (6 <= len(short_title) <= 16):
+        warnings.append(f"shortTitle 长度为 {len(short_title)} 字（微信视频号严格要求 6~16 字）")
+
+    raw_tags = ep.get("tags") or []
+    if not raw_tags:
+        warnings.append("未显式设置 tags（建议填 4~5 个精准中文垂直标签，避免跨垂类推流污染）")
+    else:
+        for t in raw_tags:
+            ts = str(t).lstrip("#").strip()
+            tl = ts.lower()
+            if _is_slug_like_tag(ts, slug_val):
+                warnings.append(f"tags 含英文 slug 污染标签 #{ts}（请删除，会扰乱平台人群建模）")
+            if any(bad in tl for bad in _BAD_TAG_KEYWORDS):
+                warnings.append(f"tags 含劝退型标签 #{ts}（历史数据表明此类标签 2s 跳出率 >60%，请移至平台自主声明勾选）")
+            if track != "ai_frontier" and tl in ("ai", "人工智能"):
+                warnings.append(f"非 AI 赛道（{track}）混入跨垂类标签 #{ts}，会导致抖音/视频号推流人群错配")
+
     theme = ep.get("theme")
     if theme is not None and str(theme).strip().lower() not in ("", "auto", *VALID_THEMES):
         errors.append(f"未知 theme={theme!r}（可选: auto / {', '.join(VALID_THEMES)}）")
@@ -194,6 +290,7 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
 
     seen_ids: set[str] = set()
     total_chars = 0
+    has_question = bool(str(ep.get("pinQuestion") or "").strip())
 
     for idx, sc in enumerate(scenes):
         if not isinstance(sc, dict):
@@ -217,6 +314,12 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
             total_chars += chars
             if chars < 12:
                 warnings.append(f"[{sid}] 配音过短 ({chars} 字)")
+            elif stype == "outro" and chars > 45:
+                warnings.append(
+                    f"[{sid}] 片尾 outro 配音偏长 ({chars} 字，约 {chars / 5.8:.1f}s)；数据表明片尾 >7s 会大幅拉低抖音完播率，建议压缩至 25~40 字（4~6s）"
+                )
+            elif idx == 0 and chars > 68:
+                warnings.append(f"[{sid}] 首镜配音偏长 ({chars} 字)，建议 ≤60 字以加快进入正片节奏")
             elif chars > 95:
                 warnings.append(f"[{sid}] 配音偏长 ({chars} 字)，单镜可能超过 15 秒")
 
@@ -224,6 +327,9 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
         if not isinstance(visual, dict):
             errors.append(f"[{sid}] 缺少 visual 对象")
             continue
+
+        if str(visual.get("question") or "").strip():
+            has_question = True
 
         if stype == "bignumber" and not isinstance(visual.get("number"), dict):
             errors.append(f"[{sid}] bignumber 分镜缺少 visual.number")
@@ -313,10 +419,26 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
                     if _norm_text(str(kw)) not in nar_norm:
                         warnings.append(f"[{sid}] {kw_field}={kw!r} 未在 narration 中匹配到（字幕不会高亮）")
 
+    if not has_question:
+        warnings.append("未设置 pinQuestion 或 outro.question（缺少评论区互动钩子，建议补充高争议/二选一提问）")
+
     if total_chars > 0:
-        est_sec = total_chars / 5.5  # +18% 语速下约 5.5 字/秒
-        if est_sec < 30 or est_sec > 240:
-            warnings.append(f"全片口播 {total_chars} 字，预估时长 {est_sec:.0f}s（建议 45~240s）")
+        rate_str = str(ep.get("rate") or "+18%")
+        rate_match = re.search(r"([+-]?\d+)", rate_str)
+        rate_pct = int(rate_match.group(1)) if rate_match else 18
+        cps = 4.65 * (1.0 + rate_pct / 100.0)
+        est_sec = total_chars / max(3.5, cps)
+        is_deep = str(ep.get("contentFormat") or "").strip().lower() == "deep" or track == "history_deep"
+        if is_deep:
+            if est_sec < 60 or est_sec > 210:
+                warnings.append(f"深度中视频口播 {total_chars} 字，预估 {est_sec:.0f}s（建议 80~190s）")
+        else:
+            if est_sec < 35:
+                warnings.append(f"全片口播 {total_chars} 字，预估 {est_sec:.0f}s（偏短，建议 48~62s）")
+            elif est_sec > 68:
+                warnings.append(
+                    f"全片口播 {total_chars} 字，预估 {est_sec:.0f}s（超过 65s 爆款黄金区；历史数据 50~60s 完播率是 80s+ 的 3~4 倍；若确需做深度长片可设 contentFormat=\"deep\"）"
+                )
 
     return errors, warnings
 
@@ -449,7 +571,9 @@ def synthesize_episode_assets(
             print(f"  ⚡ [{scene_id}] 复用已缓存逐词配音 ({len(words)} words)")
 
         audio_sec = probe_duration(mp3_path)
-        scene_sec = audio_sec + 0.32
+        # 紧缩分镜尾音留白：首镜 0.18s 快速切入正片，中段 0.22s 保持高密度节奏，片尾 0.25s 干净收束
+        tail_pad = 0.18 if idx == 0 else (0.25 if scene.get("type") == "outro" else 0.22)
+        scene_sec = audio_sec + tail_pad
         scene_frames = max(45, int(math.ceil(scene_sec * fps)))
 
         scene["audioFile"] = f"episodes/{slug}/{mp3_path.name}"
@@ -553,48 +677,95 @@ def _truncate_text(text: str, limit: int) -> str:
 
 
 def _infer_tags(episode: dict) -> list[str]:
-    """优先使用 script.json 中的 tags；否则按主题语义自动匹配垂直标签，避免跨垂类污染。"""
-    custom_tags = [str(t).lstrip("#").strip() for t in (episode.get("tags") or []) if str(t).strip()]
-    if custom_tags:
-        return custom_tags
+    """优先使用 script.json 中的 tags（自动清洗英文 slug / 劝退标签 / 跨垂类污染）；否则按赛道自动匹配精准中文标签。"""
+    track = _detect_content_track(episode)
+    slug_val = str(episode.get("slug", ""))
 
-    blob = " ".join(
-        [
-            str(episode.get("title", "")),
-            str(episode.get("topic", "")),
-            str(episode.get("accountTag", "")),
-        ]
-    )
-    if any(k in blob for k in ("历史", "战役", "史记", "秦", "汉", "唐", "宋", "明", "清", "二战", "抗美援朝", "古代")):
+    cleaned: list[str] = []
+    seen: set[str] = set()
+    for raw in episode.get("tags") or []:
+        t = str(raw).lstrip("#").strip()
+        tl = t.lower()
+        if not t or tl in seen:
+            continue
+        if _is_slug_like_tag(t, slug_val):
+            continue
+        if any(bad in tl for bad in _BAD_TAG_KEYWORDS):
+            continue
+        if track != "ai_frontier" and tl in ("ai", "人工智能"):
+            continue
+        seen.add(tl)
+        cleaned.append(t)
+
+    if cleaned:
+        return cleaned
+
+    if track == "history_deep":
         return ["历史科普", "中国历史", "古代战役", "硬核历史", "涨知识"]
-    if any(k in blob for k in ("AI", "人工智能", "算力", "芯片", "模型", "GPU", "CUDA", "量子")):
-        return ["硬核科普", "人工智能", "科技前沿", "涨知识", "底层逻辑"]
-    return ["硬核科普", "涨知识", "冷知识", "科普一下", "万物皆可科普"]
+    if track == "ai_frontier":
+        return ["硬核科普", "人工智能", "科技前沿", "大模型", "涨知识"]
+    return ["硬核科普", "冷知识", "涨知识", "万物皆可科普", "科普一下"]
 
 
 def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
-    """生成同时适配「抖音创作者中心」与「微信视频号」的发布文案、字数校验标题、精准标签与视频章节。"""
+    """生成同时适配「抖音创作者中心」与「微信视频号」的差异化发布配置、合规标题、净化标签与视频章节。"""
     title = str(episode.get("title", "")).strip()
     topic = str(episode.get("topic", title)).strip()
     fps = int(episode.get("fps") or 30)
+    track = _detect_content_track(episode)
 
     # 微信视频号短标题严格限制 6~16 字
     raw_short = str(episode.get("shortTitle") or title).strip()
     wechat_short = _truncate_text(raw_short, 16)
 
-    # 抖音作品标题严格限制 ≤30 字
+    # 抖音作品标题严格限制 ≤30 字（按赛道生成差异化 B 方案，绝不串台）
     douyin_title_a = _truncate_text(f"{title}：{topic.split('：')[-1]}" if "：" in topic else title, 30)
     if len(douyin_title_a) < 16 and topic != title:
         douyin_title_a = _truncate_text(f"{title}｜{topic}", 30)
-    douyin_title_b = _truncate_text(f"{title}，翻开正史才看懂真相！", 30)
+
+    b_suffix_map = {
+        "history_deep": "翻开正史才看懂真相！",
+        "ai_frontier": "一分钟看懂底层真相！",
+        "extreme_science": "真相彻底颠覆你的常识！",
+    }
+    b_suffix = b_suffix_map[track]
+    max_base = max(8, 30 - len(b_suffix) - 1)
+    # 优先取标点前的完整主句或 shortTitle，避免在词语/引号中间硬截断
+    first_clause = re.split(r"[，。！？｜|：:]", title)[0].strip()
+    if len(title) <= max_base:
+        base_for_b = title
+    elif 6 <= len(raw_short) <= max_base:
+        base_for_b = raw_short
+    elif 6 <= len(first_clause) <= max_base:
+        base_for_b = first_clause
+    else:
+        base_for_b = _truncate_text(title, max_base).rstrip("「『（(“\"")
+    douyin_title_b = _truncate_text(f"{base_for_b}，{b_suffix}", 30)
 
     tags = _infer_tags(episode)
-    douyin_tags_str = " ".join(f"#{t}" for t in tags[:6])
+    douyin_tags_str = " ".join(f"#{t}" for t in tags[:5])
     wechat_tags_str = " ".join(f"#{t}" for t in tags[:5])
+
+    collection_map = {
+        "history_deep": "硬核历史复盘",
+        "ai_frontier": "AI前沿硬核拆解",
+        "extreme_science": "极端物理与冷知识奇观",
+    }
+    share_hook_map = {
+        "history_deep": "转给喜欢读历史的朋友，看看这场仗有多反常识！",
+        "ai_frontier": "转发给关心 AI 趋势的朋友，1分钟跟上最新进展！",
+        "extreme_science": "转给身边好奇心爆棚的朋友，考考他知不知道这个冷知识！",
+    }
+    default_question_map = {
+        "history_deep": f"如果换作你是指挥官，面对「{wechat_short}」这一局你会怎么打？",
+        "ai_frontier": f"关于「{wechat_short}」，你觉得是里程碑还是新风险？选一边聊聊！",
+        "extreme_science": f"你以前是不是也被电影骗了？关于「{wechat_short}」你最意外哪一点？",
+    }
 
     checklist: list[str] = []
     questions: list[str] = []
     chapters: list[str] = []
+    scene_highlights: list[str] = []
     for s in episode.get("scenes", []):
         vis = s.get("visual", {})
         for item in vis.get("checklist", []):
@@ -602,24 +773,38 @@ def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
                 checklist.append(str(item["text"]))
         if vis.get("question"):
             questions.append(str(vis["question"]))
+        label = str(vis.get("title") or vis.get("kicker") or "").strip()
+        if label and s.get("type") != "outro":
+            scene_highlights.append(label)
         if "startFrame" in s:
             sec = int(round(s["startFrame"] / max(1, fps)))
             m, r = divmod(sec, 60)
-            label = str(vis.get("title") or vis.get("kicker") or s.get("id", "")).strip()
-            if label:
-                chapters.append(f"{m:02d}:{r:02d} {label}")
+            ch_label = label or str(s.get("id", "")).strip()
+            if ch_label:
+                chapters.append(f"{m:02d}:{r:02d} {ch_label}")
 
-    pin_question = questions[-1] if questions else f"关于「{title}」，你怎么看？"
-    bullets = "\n".join(f"• {t}" for t in checklist) if checklist else f"• {topic}"
+    explicit_pin = str(episode.get("pinQuestion") or "").strip()
+    pin_question = explicit_pin or (questions[-1] if questions else default_question_map[track])
+
+    bullet_items = checklist[:4] if checklist else scene_highlights[:3]
+    bullets = "\n".join(f"• {t}" for t in bullet_items) if bullet_items else f"• {title}"
     chapters_block = "\n".join(chapters) if chapters else "（渲染生成 timeline.json 后自动提取精确时间戳）"
 
     copy_text = f"""============================================================
-一、抖音创作者中心（Douyin）发布配置
+零、发布前 5 秒防呆自检（数据复盘红线）
+============================================================
+[ ] 标题已粘贴完整且无漏字/错字（严禁只贴 #标签 不写正文！）
+[ ] 话题标签纯净：无英文 slug、无跨垂类 #AI（非 AI 题）、无 #作品由ai生成
+[ ] 封面已手动上传 out/{episode.get('slug', '')}/{episode.get('slug', '')}_cover.jpeg
+[ ] 发布后 1 分钟内，把文末「置顶首评」发到评论区并置顶
+
+============================================================
+一、抖音创作者中心（Douyin）发布配置  [赛道: {track}]
 ============================================================
 
-【1. 作品标题（严格 ≤30 字，直接填第一栏）】
-方案A（推荐，{len(douyin_title_a)}字）：{douyin_title_a}
-方案B（悬念，{len(douyin_title_b)}字）：{douyin_title_b}
+【1. 作品标题（严格 ≤30 字，直接填第一栏，重前 3 秒钩子与搜索词）】
+方案A（直击，{len(douyin_title_a)}字）：{douyin_title_a}
+方案B（反转，{len(douyin_title_b)}字）：{douyin_title_b}
 
 【2. 作品简介 + 话题标签（直接整段复制到「添加作品简介」）】
 {topic}
@@ -629,39 +814,40 @@ def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
 
 {douyin_tags_str}
 
-【3. 扩展信息 → 视频章节（按时间戳逐条填入，提升中视频搜索与完播）】
+【3. 扩展信息 → 视频章节（>60s 视频务必填入，提升搜索流量与完播）】
 {chapters_block}
 
-【4. 发布页避坑勾选】
-• 设置封面：上传 out/{episode.get('slug', '')}/{episode.get('slug', '')}_cover.jpeg（居中裁切 3:4 竖封面，不要用系统自动截帧）
-• 官方活动：优先勾选知识/科普类活动（如「Vibe知识大赏」等）蹭流量池
-• 自主声明：若含 AI 插画或 Veo/Flow 生成镜头，建议勾选「AI辅助生成/内容由AI生成」避免误判限流
+【4. 抖音发布页避坑勾选】
+• 设置封面：上传 out/{episode.get('slug', '')}/{episode.get('slug', '')}_cover.jpeg（居中裁切 3:4 竖封面，绝不用系统自动截帧）
+• 官方活动：优先勾选垂直知识/科普活动蹭流量池
+• 自主声明：若含 AI 生成镜头，在平台「自主声明」处按规勾选即可；切勿在正文/话题里打 #作品由ai生成 #ai生成视频（实测 2s 跳出率 >60%）
 
 ============================================================
-二、微信视频号（WeChat Channels）发布配置
+二、微信视频号（WeChat Channels）发布配置  [重停留 + 社交转发]
 ============================================================
 
 【1. 短标题（严格 6~16 字，直接填「短标题」栏，绝不报错）】
 {wechat_short}（共{len(wechat_short)}字）
 
-【2. 视频描述 + #话题（直接整段复制到「视频描述」）】
+【2. 视频描述 + #话题（直接整段复制到「视频描述」，含社交转发钩子）】
 {title}
 {topic}
 
 核心要点：
 {bullets}
 
+👉 {share_hook_map[track]}
 💬 {pin_question}
 
 {wechat_tags_str}
 
-【3. 发布页避坑勾选】
-• 声明原创：务必勾选底部「声明原创」，开启原创标记与广告分成
-• 位置：建议清空具体城市（跨地域历史/科普内容不局限同城池）
-• 添加到合集：建议新建/归入「硬核历史科普」合集，提升连看率
+【3. 微信视频号发布页避坑勾选】
+• 声明原创：务必勾选底部「声明原创」，开启原创标记与分成
+• 位置：建议清空具体城市（跨地域科普不局限同城池）
+• 添加到合集：归入「{collection_map[track]}」合集，提升连看率
 
 ============================================================
-三、双平台通用置顶首评互动话术
+三、双平台通用置顶首评互动话术（发布后立即自评并置顶）
 ============================================================
 💬 {pin_question} 评论区聊聊你的看法！
 """
@@ -775,8 +961,8 @@ def generate_script_via_gemini(topic: str, slug: str) -> Path:
         for spec in bgm_library.TRACKS
     )
 
-    prompt = f"""你是一位百万粉抖音硬核科技科普短视频编导（账号名：AI风向标）。
-请围绕主题：「{topic}」，编写一期 45~65 秒的 9:16 竖屏科普视频分镜脚本 JSON。
+    prompt = f"""你是一位同时运营抖音 + 微信视频号的百万粉硬核科普短视频编导（账号名：AI风向标）。
+请围绕主题：「{topic}」，编写一期 **48~60 秒** 的 9:16 竖屏科普视频分镜脚本 JSON（全片口播严格控制在 270~340 字，语速默认 `+20%`）。
 
 请根据选题气质从以下 5 套视觉主题中择一填入顶层 `theme` 字段：
 {theme_guide}
@@ -784,10 +970,15 @@ def generate_script_via_gemini(topic: str, slug: str) -> Path:
 请从以下 24 首免版权音乐库中择一填入顶层 `bgm` 字段：
 {bgm_guide}
 
-严格约束：
-1. 6~8 个分镜，使用内置 `type`：hook / versus / flow / bignumber / bars / analogy / code / timeline / quote / media / outro。
-2. 黄金前 15 字法则：默认信息流观众未看过封面，`scene-1-hook` 口播前 15 字内必须直接抛出完整核心反常识结论或悬念（可轮换「反常识直甩 / 极端后果前置 / 认知反转 / 痛点直戳」，不要机械重复「你敢信吗」）。
-3. 所有 `at` / `titleAt` / `emphasis` / `redWords` 的关键词必须能在对应分镜的 `narration` 中逐字匹配到。
+严格约束（基于双平台真实完播与互动数据沉淀）：
+1. 5~7 个分镜，优先使用高留存可视化分镜：`video` / `stickman` / `hook` / `versus` / `flow` / `bignumber` / `bars` / `analogy` / `timeline` / `media` / `outro`。
+2. 黄金前 15 字法则：默认信息流观众未看过封面，第 1 镜口播前 15 字内必须直接抛出完整核心反常识结论或极端后果，首镜总字数 ≤55 字。
+3. 极短片尾铁律：`outro` 分镜配音严格 ≤35 字（4~6 秒），一句反问或社交转发钩子干脆收尾，绝不写 10 秒以上的冗长复读总结！
+4. 双平台运营字段必填：
+   - `shortTitle`: 微信视频号短标题（严格 6~16 字）
+   - `tags`: 4~5 个精准中文垂直标签（严禁英文 slug、严禁非 AI 题混入 `#AI`、严禁 `#作品由ai生成`）
+   - `pinQuestion`: 高争议/二选一置顶首评提问
+5. 所有 `at` / `titleAt` / `emphasis` / `redWords` 的关键词必须能在对应分镜的 `narration` 中逐字匹配到。
 
 严格参照以下 JSON 结构和字段规范（直接输出合法 JSON）：
 {example_json}
@@ -975,6 +1166,9 @@ def main():
     )
     val_p.add_argument("--strict", action="store_true", help="将告警也视为失败（非零退出码）")
 
+    pub_p = sub.add_parser("publish-info", help="0.1秒重新生成双平台（抖音+微信视频号）发布文案，无需重渲染视频")
+    pub_p.add_argument("script", type=str, help="分镜 script.json 或 timeline.json 路径")
+
     batch_p = sub.add_parser("batch-render", help="批量增量渲染多期剧集（自动跳过已是最新产物的剧集）")
     batch_p.add_argument(
         "scripts",
@@ -1039,6 +1233,16 @@ def main():
         render_video_and_cover(episode)
     elif args.command == "swap-bgm":
         swap_bgm_fast(Path(args.video).resolve(), args.bgm, bgm_vol=args.volume)
+    elif args.command == "publish-info":
+        sp = Path(args.script).resolve()
+        tl = sp.parent / "timeline.json"
+        ep_data = json.loads((tl if tl.exists() else sp).read_text(encoding="utf-8"))
+        slug = ep_data.get("slug") or sp.parent.name
+        ep_data["slug"] = slug
+        ep_out_dir = OUT_DIR / slug
+        ep_out_dir.mkdir(parents=True, exist_ok=True)
+        out_txt = write_douyin_publish_info(ep_data, ep_out_dir)
+        print(f"📝 已重新生成双平台发布文案: {out_txt}")
     elif args.command == "batch-render":
         targets = (
             [Path(p).resolve() for p in args.scripts]

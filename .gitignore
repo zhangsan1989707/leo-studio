@@ -53,6 +53,9 @@ episodes/*/timeline.json
 # ---------- WorkBuddy 工作区数据 ----------
 .workbuddy/
 
+# ---------- 创作工作台打包产物 ----------
+workbench/dist/
+
 # ---------- 密钥与本地环境 ----------
 .env
 .env.*

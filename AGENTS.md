@@ -39,6 +39,8 @@ python3 -m pip install -r requirements.txt
 | `scripts/` | Python 流水线（TTS、时间轴、BGM、音效） | ✅ |
 | `episodes/<slug>/script.json` | 分镜脚本（人工/AI 创作源数据） | ✅ |
 | `episodes/<slug>/timeline.json` | 流水线生成的帧级时间轴 | ❌ 生成物 |
+| `episodes/.trends_cache.json` | 热点雷达本地抓取缓存（`pipeline.py scout` 生成） | ❌ 生成物 |
+| `.agents/skills/` | 项目专属 Agent 技能（含 `topic-scout` 热点选题规范） | ✅ |
 | `public/brand/` | 品牌源资源（Logo） | ✅ |
 | `public/bgm/` | 24 首 BGM + catalog（固定 seed 确定性生成，支持按需懒生成） | ❌ 可再生成 |
 | `public/sfx/` | 4 个转场/交互音效（`audio_synth.py` 程序化生成） | ❌ 可再生成 |
@@ -48,9 +50,10 @@ python3 -m pip install -r requirements.txt
 
 BGM 与 SFX 由脚本自动再生成，无需提交二进制：`python3 scripts/bgm_library.py`、`python3 scripts/audio_synth.py sfx public/sfx`。流水线也内置了缺失时自动构建的回退逻辑。
 
-## 4. 四步工作流
+## 4. 五步工作流
 
 ```text
+0️⃣ 热点雷达选题：实时全网热点（优先）→ 国内外热门平台偏好题材 → IDEAS.md / 候选单
 ① 选题 → script.json（对话内 AI 生成 0 成本，或 Gemini API）
 ② pipeline 合成：Edge-TTS 逐词配音 + 字幕 + FFprobe 帧级对齐 → timeline.json
 ③ Remotion 渲染：9:16 动效 + 封面 Still（1080×1920 @30fps）
@@ -76,6 +79,10 @@ GEMINI_API_KEY="xxx" npm run pipeline -- topic "选题标题" --slug my-episode
 
 # 2 秒极速为已有成片无损替换 BGM（自动复用 *_dry.mp4 干声母版 + 人声侧链闪避，不重渲染画面）
 npm run pipeline -- swap-bgm out/<slug>/<slug>_final.mp4 tech_pulse --volume 0.24
+
+# 热点雷达：抓取全网实时热点 + 国内外平台科普爆款源（结果缓存至 episodes/.trends_cache.json）
+npm run pipeline -- scout
+npm run pipeline -- scout --track ai --limit 15
 
 # TypeScript 类型检查 / 分镜预检 / 极速重建双平台发布文案 / 全量重建 24 首 BGM 音乐库
 npm run typecheck
@@ -123,9 +130,12 @@ python3 scripts/bgm_library.py
 1. **两档时长与形态分层（绝不混用）**：
    - **主力短爆款（`contentFormat: "short"`，占比 70%+）**：死守 **48~60 秒**（口播 270~340 字）、语速 `+20%~+22%`，优先采用 **`video + stickman` 混合视觉**（实测微信完播率 26%~42%、抖音 5s 完播率 45%~52%，是 80s+ 纯文字动效的 3~4 倍）。
    - **深度热点/历史中视频（`contentFormat: "deep"`，占比 ≤30%）**：90~180 秒，仅用于强新闻热点或大历史叙事，必须提供完整「视频章节」时间戳以吃搜索与视频号长停留流量。
-2. **黄金前 15 字 + 首镜 ≤55 字**：默认信息流观众未看过封面，前 15 字直接甩出反常识结论/极端后果，第 0 帧立刻出视觉高潮，将抖音 2s 跳出率压到 30% 以下。
-3. **片尾 5 秒铁律（完播率核心杠杆）**：`outro` 分镜口播**严格 ≤35 字（4~6 秒）**！禁止 12~18 秒的冗长复读总结（观众听到“总结”即划走，直接杀死抖音完播率）；用一句强二选一反问或“转给朋友测测”收尾。
-4. **双平台差异化与发布红线**：
+2. **黄金前 15 秒强钩子 + 首镜 ≤55 字**：默认信息流观众未看过封面，前 15 字直接甩出反常识结论/极端后果，第 0 帧立刻出视觉高潮（优先 `video` 动态实景 + 强对比大字）；前 10~15 秒的标题排版必须形成**强字号与色彩分级**（白底半透明胶囊铺垫 → 108px 金黄发光主钩子 → 红底白字悬念冲击条），一眼锁住观众好奇心，将抖音 2s 跳出率压到 30% 以下。
+3. **高视觉密度 + Google Flow 视频融合（严禁中后段大面积留白）**：
+   - **Google Flow (Veo) 必配**：每期历史/奇观科普至少规划 **2 段 9:16 Google Flow 动态视频片段**（首镜强钩子 + 中后段高潮转折），并同步输出 `episodes/<slug>/FLOW_PROMPTS.md`；每段 `video` 分镜必须配高清 9:16 `fallbackImage` 兜底，遇到风控拦截时直接给用户提示词在浏览器一键生成后再秒接入重渲。
+   - **全片 ≥75% 视觉覆盖率**：严禁中后段连续出现纯文字/纯卡片留白页！所有非 `video` / `media` / `stickman` 的结构化分镜（如 `timeline`、`versus`、`quote`、`flow`、`bignumber`、`bars`）**必须优先配置 `visual.bgImage`**（引擎在 `SceneView` 全局自动渲染动态推镜氛围底图 + 主题自适应遮罩），确保从头到尾每一镜都有紧贴内容的史实画面留住观众。
+4. **片尾 5 秒铁律（完播率核心杠杆）**：`outro` 分镜口播**严格 ≤35 字（4~6 秒）**！禁止 12~18 秒的冗长复读总结（观众听到“总结”即划走，直接杀死抖音完播率）；用一句强二选一反问或“转给朋友测测”收尾。
+5. **双平台差异化与发布红线**：
    - **必填字段**：`shortTitle`（视频号 6~16 字）、`tags`（4~5 个精准中文标签）、`pinQuestion`（发布后 1 分钟内发置顶首评）。
    - **严禁标签污染**：禁止英文 slug（如 `#spacewithoutsuit`）、禁止非 AI 科普混入 `#AI`/`#人工智能`、禁止在正文/话题打 `#作品由ai生成` `#ai生成视频`（实测 2s 跳出率 >60%；如需声明请仅在平台「自主声明」勾选）。
    - **禁止空标题/错字**：复制 `out/<slug>/douyin_publish_info.txt` 前务必按顶部「发布前 5 秒自检」核对。
@@ -133,7 +143,10 @@ python3 scripts/bgm_library.py
 
 ## 8. 新增一期剧集的 SOP
 
-0. 选题来源：优先从 `episodes/IDEAS.md` 选题库挑选（S 级热点尽早排期，C 级常青款填空档），或将新选题追加进选题库。
+0. **选题雷达（两级优先策略，所有选题请求必遵）**：
+   - **第一优先级 · 互联网实时热点（48h–7 天内）**：每次用户要求选题时，必须先联网搜索并/或运行 `npm run pipeline -- scout`，优先挖掘科技/AI/科学突发新闻与国内全网热搜（微博/百度/知乎/抖音热点、Hacker News、Nature/Science、ArXiv、主流 AI 厂商发布）中具备科普转化价值的 S 级题材。
+   - **第二优先级 · 国内外热门平台高偏好题材**：再结合抖音科普热榜、微信视频号/搜一搜高转发社交货币、B站/知乎高赞问题，以及 YouTube（Veritasium/Kurzgesagt/Vsauce/Two Minute Papers/Fireship 等）与 Reddit（`r/science`/`r/todayilearned`/`r/explainlikeimfive`/`r/LocalLLaMA`）的爆款题材做补位与本土化迁移（详见 `.agents/skills/topic-scout/SKILL.md`）。
+   - 已有备选池位于 `episodes/IDEAS.md`，选题时需先与 `episodes/` 现有剧集及 `IDEAS.md` 自动去重，确认后入库或直接立项。
 1. 在 `episodes/<slug>/` 新建 `script.json`（短爆款推荐参考 `episodes/space-without-suit/script.json`）。
 2. 按 §7 规划分镜（短爆款 5~6 镜 / 48~60s，片尾 ≤35 字），填全 `shortTitle` / `tags` / `pinQuestion` / `contentTrack`。
 3. 运行 `npm run validate` 确认零错误且无节奏/标签污染告警。

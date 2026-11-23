@@ -30,28 +30,28 @@
   "bgmVolume": 0.16,
   "scenes": [
     {
-      "id": "scene-1-hook",
-      "type": "hook",
+      "id": "scene-1-video-hook",
+      "type": "video",
       "narration": "一个被放逐到蛮荒驿站的人，后来竟影响了几百年！1508年的王阳明在龙场绝境中，到底悟出了什么？",
       "visual": {
         "kicker": "明史正史 · 龙场悟道",
-        "bgImage": "episodes/wang-yangming-longchang/images/hook_longchang_cave.png",
         "emphasis": ["蛮荒驿站", "影响了几百年", "王阳明"],
         "redWords": ["龙场绝境", "悟出了什么"],
         "lines": [
           { "text": "被放逐到蛮荒驿站", "tone": "white" },
-          { "text": "后来竟影响了几百年！", "tone": "yellow", "at": "影响了几百年" },
-          { "text": "他在绝境到底悟出了什么？", "tone": "red", "at": "悟出了什么" }
+          { "text": "竟影响中国500年！", "tone": "yellow", "at": "影响了几百年" },
+          { "text": "王阳明到底悟了什么？", "tone": "red", "at": "悟出了什么" }
         ],
-        "stat": {
-          "value": 1508,
-          "decimals": 0,
-          "suffix": "年",
-          "label": "明正德三年 · 贵州修文龙场驿",
-          "at": "1508年"
+        "video": {
+          "src": "TODO:episodes/wang-yangming-longchang/clips/clip1_longchang_cave.mp4",
+          "fallbackImage": "episodes/wang-yangming-longchang/images/hook_longchang_cave.png",
+          "placeholderPrompt": "Ming Dynasty scholar Wang Yangming in misty Guizhou limestone cave at midnight beside flickering oil lamp and stone coffin, 9:16",
+          "layout": "fullscreen",
+          "playbackRate": 0.8,
+          "badge": "1508年 · 贵州修文龙场驿"
         },
         "sfxCues": [
-          { "kind": "drum", "at": "影响了几百年", "volume": 0.55, "shake": true }
+          { "kind": "drum", "at": "影响了几百年", "volume": 0.6, "shake": true }
         ]
       }
     },
@@ -63,6 +63,7 @@
         "kicker": "贬谪始末 · 从京官到驿丞",
         "title": "1506至1508年：一场九死一生的放逐",
         "titleAt": "1506年",
+        "bgImage": "episodes/wang-yangming-longchang/images/exile_road.png",
         "emphasis": ["1506年", "戴铣", "贵州龙场", "修文县"],
         "redWords": ["刘瑾", "廷杖四十", "九品驿丞"],
         "events": [
@@ -83,6 +84,7 @@
         "kicker": "真实处境 · 生死边缘",
         "title": "无书无援无退路，靠什么撑下去？",
         "titleAt": "龙场",
+        "bgImage": "episodes/wang-yangming-longchang/images/longchang_exile_hut.png",
         "emphasis": ["《明史》", "石洞", "开荒种地", "静坐反思"],
         "redWords": ["万山丛薄", "瘴疠横行", "石棺"],
         "media": {
@@ -101,13 +103,14 @@
       }
     },
     {
-      "id": "scene-4-versus-ge物",
+      "id": "scene-4-versus-gezhu",
       "type": "versus",
       "narration": "为什么传统学问失灵了？王阳明早年笃信朱熹的“格物致知”，认为真理藏在外界的一草一木里，他曾盯着竹子格了七天七夜，结果悟不出道理反而大病一场。到了龙场，他没有书也没有老师，彻底走投无路，才发现以前的方向全反了。",
       "visual": {
         "kicker": "思想转折 · 打破旧框架",
         "title": "向外求理 vs 向内求心",
         "titleAt": "朱熹",
+        "bgImage": "episodes/wang-yangming-longchang/images/ge_bamboo.png",
         "emphasis": ["朱熹", "格物致知", "竹子", "大病一场"],
         "redWords": ["失灵了", "走投无路", "全反了"],
         "left": {
@@ -138,27 +141,33 @@
       }
     },
     {
-      "id": "scene-5-quote-awakening",
-      "type": "quote",
+      "id": "scene-5-video-awakening",
+      "type": "video",
       "narration": "1508年一个深夜，王阳明突然大呼跃起，悟出心学基石：“圣人之道，吾性自足，向之求理于事物者误也”。大白话就是：是非准则和行动底气不在外境，而在你自己的良知里。",
       "visual": {
         "kicker": "核心命题一 · 心即理",
         "emphasis": ["1508年", "心学", "行动底气"],
         "redWords": ["吾性自足", "大呼跃起"],
-        "quote": {
-          "text": "圣人之道，吾性自足，向之求理于事物者误也。",
-          "author": "王守仁（王阳明）",
-          "role": "《王阳明年谱》正德三年载",
-          "badge": "龙场悟道原典",
-          "at": "圣人之道"
-        },
+        "lines": [
+          { "text": "1508年深夜 大呼跃起！", "tone": "white" },
+          { "text": "圣人之道，吾性自足", "tone": "yellow", "at": "圣人之道" },
+          { "text": "是非底气就在自己心中", "tone": "red", "at": "行动底气" }
+        ],
         "explain": {
-          "text": "去玄学化翻译：判断是非的主动权不在外境顺逆，而在自己的「良知」",
+          "text": "去玄学化翻译：外境顺逆决定不了你，判断是非的主动权在「本心良知」",
           "tone": "yellow",
-          "at": "行动底气"
+          "at": "良知"
+        },
+        "video": {
+          "src": "TODO:episodes/wang-yangming-longchang/clips/clip2_midnight_awakening.mp4",
+          "fallbackImage": "episodes/wang-yangming-longchang/images/midnight_awakening.png",
+          "placeholderPrompt": "Wang Yangming leaping up in sudden enlightenment inside a dark stone cavern at night as warm golden lantern light illuminates the walls, 9:16",
+          "layout": "fullscreen",
+          "playbackRate": 0.58,
+          "badge": "《王阳明年谱》· 龙场悟道"
         },
         "sfxCues": [
-          { "kind": "ding", "at": "大呼跃起", "volume": 0.65, "flash": true }
+          { "kind": "ding", "at": "大呼跃起", "volume": 0.7, "flash": true }
         ]
       }
     },
@@ -170,6 +179,7 @@
         "kicker": "核心命题二 · 知行合一",
         "title": "思想与现实的闭环：知是行之始，行是知之成",
         "titleAt": "知行合一",
+        "bgImage": "episodes/wang-yangming-longchang/images/longchang_exile_hut.png",
         "emphasis": ["知行合一", "烧砖盖房", "1509年"],
         "redWords": ["空想没用", "等于不知道"],
         "nodes": [
@@ -190,6 +200,7 @@
         "kicker": "历史回响 · 影响数百年",
         "title": "为什么绝境悟出的心学能跨越五百年？",
         "titleAt": "几百年",
+        "bgImage": "episodes/wang-yangming-longchang/images/yangming_legacy.png",
         "emphasis": ["《传习录》", "思想解放", "行动破局"],
         "redWords": ["平定叛乱", "挺直脊梁"],
         "media": {
@@ -213,6 +224,7 @@
       "narration": "你觉得“知行合一”最难做到哪一步？评论区聊聊你的经历！",
       "visual": {
         "kicker": "下期继续 · 硬核读史",
+        "bgImage": "episodes/wang-yangming-longchang/images/yangming_legacy.png",
         "emphasis": ["知行合一"],
         "checklist": [
           { "text": "心即理：外境归零时，向内找回是非锚点", "at": "知行合一" },

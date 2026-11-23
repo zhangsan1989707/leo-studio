@@ -422,6 +422,22 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
     if not has_question:
         warnings.append("未设置 pinQuestion 或 outro.question（缺少评论区互动钩子，建议补充高争议/二选一提问）")
 
+    # 视觉覆盖率与留白预检：非 outro 分镜至少 75% 应包含 video / media / stickman / bgImage
+    body_scenes = [s for s in scenes if s.get("type") != "outro"]
+    if body_scenes:
+        rich_visual_count = sum(
+            1
+            for s in body_scenes
+            if s.get("type") in ("video", "media", "stickman")
+            or bool((s.get("visual") or {}).get("bgImage"))
+        )
+        coverage = rich_visual_count / len(body_scenes)
+        if coverage < 0.75:
+            warnings.append(
+                f"视觉密度偏低：{rich_visual_count}/{len(body_scenes)} 个正片分镜有图片/视频/底图"
+                "（建议 ≥75%，为 timeline/versus/quote/flow 等分镜补充 visual.bgImage 消除留白感）"
+            )
+
     if total_chars > 0:
         rate_str = str(ep.get("rate") or "+18%")
         rate_match = re.search(r"([+-]?\d+)", rate_str)
@@ -1186,6 +1202,19 @@ def main():
         help="统一覆盖视觉风格: dark_yellow / apple / claude / financial / terminal / auto",
     )
 
+    scout_p = sub.add_parser("scout", help="热点雷达：优先抓取互联网实时热点 + 国内外热门平台科普题材")
+    scout_p.add_argument("--tier", choices=["all", "realtime", "platform"], default="all", help="按优先级分层过滤")
+    scout_p.add_argument(
+        "--track",
+        choices=["all", "ai", "science", "history", "ai_frontier", "extreme_science", "history_deep"],
+        default="all",
+        help="按赛道过滤",
+    )
+    scout_p.add_argument("--region", choices=["all", "cn", "global"], default="all", help="按国内外区域过滤")
+    scout_p.add_argument("--limit", type=int, default=20, help="终端展示条数上限（默认 20）")
+    scout_p.add_argument("--no-cache", action="store_true", help="忽略本地缓存强制刷新")
+    scout_p.add_argument("--json", action="store_true", help="以 JSON 格式输出")
+
     args = parser.parse_args()
 
     if args.command == "validate":
@@ -1259,6 +1288,19 @@ def main():
             bgm_override=args.bgm,
             theme_override=args.theme,
         )
+    elif args.command == "scout":
+        import trend_scout
+
+        result = trend_scout.scout_trends(
+            tier_filter=args.tier,
+            track_filter=args.track,
+            region_filter=args.region,
+            use_cache=not args.no_cache,
+        )
+        if args.json:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+        else:
+            trend_scout.print_pretty_report(result, limit=args.limit)
 
 
 if __name__ == "__main__":

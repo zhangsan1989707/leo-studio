@@ -11,11 +11,13 @@ import { KaraokeCaptions } from './components/Captions';
 import { SceneCtx, resolveCue } from './components/fx';
 import { SfxCtx, Sfx } from './components/Sfx';
 import { glitch, whip, zoomPunch } from './components/Transitions';
-import { FONT, SERIF_FONT, STROKE, ThemeCtx, getTheme } from './components/Theme';
+import { FONT, SERIF_FONT, STROKE, ThemeCtx, getTheme, useTheme } from './components/Theme';
 
 export const TRANSITION_FRAMES = 12;
 
 const presentations = [zoomPunch(), whip(), glitch(), slide({ direction: 'from-bottom' })] as const;
+
+const resolveBgSrc = (s: string) => (/^https?:\/\//.test(s) ? s : staticFile(s));
 
 const SceneView: React.FC<{ scene: SceneItem; idx: number; accountName: string; duration: number }> = ({
   scene,
@@ -25,7 +27,10 @@ const SceneView: React.FC<{ scene: SceneItem; idx: number; accountName: string; 
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const th = useTheme();
   const zoom = 1 + 0.045 * Math.min(1, frame / Math.max(1, duration));
+  const bgZoom = 1.04 + 0.08 * Math.min(1, frame / Math.max(1, duration));
+  const showGlobalBg = Boolean(scene.visual.bgImage && scene.type !== 'hook' && scene.type !== 'video');
 
   const sfxCues = scene.visual.sfxCues ?? [];
   const resolvedCues = sfxCues.map((c, i) => ({
@@ -50,6 +55,28 @@ const SceneView: React.FC<{ scene: SceneItem; idx: number; accountName: string; 
     <SceneCtx.Provider value={{ words: scene.words ?? [], duration }}>
       <AbsoluteFill>
         <Backdrop seed={`s${idx}`} />
+        {showGlobalBg && scene.visual.bgImage && (
+          <AbsoluteFill style={{ overflow: 'hidden', pointerEvents: 'none' }}>
+            <Img
+              src={resolveBgSrc(scene.visual.bgImage)}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                transform: `scale(${bgZoom})`,
+                opacity: th.isLight ? 0.24 : 0.32,
+                filter: 'saturate(1.08) contrast(1.04)',
+              }}
+            />
+            <AbsoluteFill
+              style={{
+                background: th.isLight
+                  ? `linear-gradient(180deg, ${th.bg}CC 0%, ${th.bg}88 38%, ${th.bg}AA 76%, ${th.bg}EE 100%)`
+                  : 'linear-gradient(180deg, rgba(8,10,16,0.72) 0%, rgba(8,10,16,0.46) 44%, rgba(8,10,16,0.82) 100%)',
+              }}
+            />
+          </AbsoluteFill>
+        )}
         <AbsoluteFill style={{ transform: `translate(${shakeX}px, ${shakeY}px) scale(${zoom})` }}>
           <SceneRenderer scene={scene} accountName={accountName} duration={duration} />
         </AbsoluteFill>

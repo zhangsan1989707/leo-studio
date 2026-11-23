@@ -9,24 +9,75 @@ const resolveMediaSrc = (src: string) => (/^https?:\/\//.test(src) ? src : stati
 
 const isReadyVideoSrc = (src?: string) => Boolean(src && src.trim() && !src.trim().toUpperCase().startsWith('TODO:'));
 
-const OverlayLine: React.FC<{ line: CueText; start: number }> = ({ line, start }) => {
+const OverlayLine: React.FC<{ line: CueText; start: number; idx: number }> = ({ line, start, idx }) => {
   const th = useTheme();
+  const isRed = line.tone === 'red';
+  const isYellow = line.tone === 'yellow';
+  const isPrimaryHook = isYellow || isRed || idx === 0;
+
+  if (isRed) {
+    return (
+      <>
+        <Slam start={start} style={{ textAlign: 'center' }}>
+          <div
+            style={{
+              display: 'inline-block',
+              padding: '12px 34px',
+              borderRadius: 20,
+              background: 'linear-gradient(135deg, #DC2626 0%, #991B1B 100%)',
+              border: '3px solid rgba(254, 226, 226, 0.72)',
+              boxShadow: '0 16px 40px rgba(220, 38, 38, 0.55)',
+            }}
+          >
+            <span
+              style={{
+                fontFamily: th.serifTitle ? SERIF_FONT : FONT,
+                fontSize: 88,
+                fontWeight: 900,
+                lineHeight: 1.15,
+                letterSpacing: 2,
+                color: '#FFFFFF',
+                textShadow: '0 4px 14px rgba(0,0,0,0.6)',
+              }}
+            >
+              {line.text}
+            </span>
+          </div>
+        </Slam>
+        <Sfx kind="hit" at={start} volume={0.55} />
+      </>
+    );
+  }
+
   return (
     <>
       <Slam start={start} style={{ textAlign: 'center' }}>
-        <span
+        <div
           style={{
-            fontFamily: th.serifTitle ? SERIF_FONT : FONT,
-            fontSize: line.tone === 'yellow' || line.tone === 'red' ? 98 : 82,
-            fontWeight: 900,
-            lineHeight: 1.16,
-            color: toneColor(line.tone ?? 'white', th),
-            ...STROKE(10, '#000000'),
-            textShadow: '0 12px 32px rgba(0,0,0,0.85)',
+            display: 'inline-block',
+            padding: isYellow ? '4px 16px' : '8px 26px',
+            borderRadius: isYellow ? 0 : 16,
+            background: isYellow ? 'transparent' : 'rgba(10, 12, 18, 0.58)',
+            backdropFilter: isYellow ? undefined : 'blur(6px)',
           }}
         >
-          {line.text}
-        </span>
+          <span
+            style={{
+              fontFamily: th.serifTitle ? SERIF_FONT : FONT,
+              fontSize: isYellow ? 108 : isPrimaryHook ? 86 : 74,
+              fontWeight: 900,
+              lineHeight: 1.14,
+              letterSpacing: isYellow ? 3 : 1,
+              color: isYellow ? '#FFD84D' : toneColor(line.tone ?? 'white', th),
+              ...STROKE(isYellow ? 12 : 9, '#000000'),
+              textShadow: isYellow
+                ? '0 10px 36px rgba(255, 200, 40, 0.45), 0 14px 30px rgba(0,0,0,0.9)'
+                : '0 10px 26px rgba(0,0,0,0.85)',
+            }}
+          >
+            {line.text}
+          </span>
+        </div>
       </Slam>
       <Sfx kind="hit" at={start} volume={0.55} />
     </>
@@ -278,7 +329,7 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
           {lines.length > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'center' }}>
               {lines.map((l, i) => (
-                <OverlayLine key={i} line={l} start={lineStarts[i]} />
+                <OverlayLine key={i} line={l} start={lineStarts[i]} idx={i} />
               ))}
             </div>
           )}

@@ -43,7 +43,7 @@
           { "text": "王阳明到底悟了什么？", "tone": "red", "at": "悟出了什么" }
         ],
         "video": {
-          "src": "TODO:episodes/wang-yangming-longchang/clips/clip1_longchang_cave.mp4",
+          "src": "episodes/wang-yangming-longchang/clips/clip1_longchang_cave.mp4",
           "fallbackImage": "episodes/wang-yangming-longchang/images/hook_longchang_cave.png",
           "placeholderPrompt": "Ming Dynasty scholar Wang Yangming in misty Guizhou limestone cave at midnight beside flickering oil lamp and stone coffin, 9:16",
           "layout": "fullscreen",
@@ -159,7 +159,7 @@
           "at": "良知"
         },
         "video": {
-          "src": "TODO:episodes/wang-yangming-longchang/clips/clip2_midnight_awakening.mp4",
+          "src": "episodes/wang-yangming-longchang/clips/clip2_midnight_awakening.mp4",
           "fallbackImage": "episodes/wang-yangming-longchang/images/midnight_awakening.png",
           "placeholderPrompt": "Wang Yangming leaping up in sudden enlightenment inside a dark stone cavern at night as warm golden lantern light illuminates the walls, 9:16",
           "layout": "fullscreen",

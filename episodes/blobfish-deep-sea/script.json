@@ -2,9 +2,8 @@
   "slug": "blobfish-deep-sea",
   "title": "深海11000米的鱼，捞上来为何「原地解体」？",
   "coverTitle": [
-    "全网最丑水滴鱼",
-    "其实在深海里",
-    "根本不长这样！"
+    "全网最丑鱼",
+    "竟是爆裂惨状"
   ],
   "topic": "被人类冤枉了 20 年的深海减压惨案！",
   "accountName": "AI风向标",
@@ -25,12 +24,31 @@
       "visual": {
         "kicker": "深海冤案",
         "bgImage": "episodes/blobfish-deep-sea/images/blobfish_surface.jpg",
-        "emphasis": ["水滴鱼", "冤枉", "深海里"],
-        "redWords": ["身体爆裂解体", "惨状"],
+        "emphasis": [
+          "水滴鱼",
+          "冤枉",
+          "深海里"
+        ],
+        "redWords": [
+          "身体爆裂解体",
+          "惨状"
+        ],
         "lines": [
-          { "text": "最丑水滴鱼竟是爆裂惨状！", "tone": "red", "at": "水滴鱼" },
-          { "text": "被人类冤枉了 20 年", "tone": "white", "at": "冤枉" },
-          { "text": "深海里根本不长这样！", "tone": "yellow", "at": "深海里" }
+          {
+            "text": "最丑水滴鱼竟是爆裂惨状！",
+            "tone": "red",
+            "at": "水滴鱼"
+          },
+          {
+            "text": "被人类冤枉了 20 年",
+            "tone": "white",
+            "at": "冤枉"
+          },
+          {
+            "text": "深海里根本不长这样！",
+            "tone": "yellow",
+            "at": "深海里"
+          }
         ],
         "stat": {
           "value": 120,
@@ -53,8 +71,14 @@
         "kicker": "误解来源",
         "title": "全网疯传的「丑照」真相",
         "titleAt": "实拍图",
-        "emphasis": ["一滩烂泥", "强行拖上岸", "组织肿胀崩坏"],
-        "redWords": ["剧烈减压"],
+        "emphasis": [
+          "一滩烂泥",
+          "强行拖上岸",
+          "组织肿胀崩坏"
+        ],
+        "redWords": [
+          "剧烈减压"
+        ],
         "media": {
           "src": "episodes/blobfish-deep-sea/images/blobfish_surface.jpg",
           "aspect": "16:9",
@@ -77,8 +101,14 @@
         "kicker": "真容还原",
         "title": "深海高压下的正常「颜值」",
         "titleAt": "真实长相",
-        "emphasis": ["深海高压", "线条流畅", "正常的深海鱼"],
-        "redWords": ["真实长相"],
+        "emphasis": [
+          "深海高压",
+          "线条流畅",
+          "正常的深海鱼"
+        ],
+        "redWords": [
+          "真实长相"
+        ],
         "media": {
           "src": "episodes/blobfish-deep-sea/images/blobfish_deep.jpg",
           "aspect": "16:9",
@@ -101,8 +131,14 @@
         "kicker": "极端物理",
         "title": "马里亚纳海沟的恐怖水压",
         "titleAt": "马里亚纳",
-        "emphasis": ["一万一千米", "一吨重物"],
-        "redWords": ["一千一百个大气压", "压成铁饼"],
+        "emphasis": [
+          "一万一千米",
+          "一吨重物"
+        ],
+        "redWords": [
+          "一千一百个大气压",
+          "压成铁饼"
+        ],
         "number": {
           "value": 1100,
           "suffix": "倍",
@@ -124,8 +160,14 @@
         "kicker": "演化外挂",
         "title": "深海鱼不被压扁的 3 大秘密",
         "titleAt": "没被压扁",
-        "emphasis": ["鱼鳔", "凝胶状软组织", "稳定分子"],
-        "redWords": ["压变形"],
+        "emphasis": [
+          "鱼鳔",
+          "凝胶状软组织",
+          "稳定分子"
+        ],
+        "redWords": [
+          "压变形"
+        ],
         "nodes": [
           {
             "icon": "🎈",
@@ -156,12 +198,27 @@
         "kicker": "替它平反",
         "title": "深海生物的 3 个反直觉真相",
         "titleAt": "总结一下",
-        "emphasis": ["减压惨案", "特殊分子", "评论区"],
-        "redWords": ["扛不住浅海"],
+        "emphasis": [
+          "减压惨案",
+          "特殊分子",
+          "评论区"
+        ],
+        "redWords": [
+          "扛不住浅海"
+        ],
         "checklist": [
-          { "text": "水滴鱼网图其实是强行拖上岸后的减压惨状", "at": "减压惨案" },
-          { "text": "深海鱼无鱼鳔 + 凝胶躯体，靠高压维持形态", "at": "凝胶躯体" },
-          { "text": "细胞内 TMAO 分子是抵抗 1100 倍水压的关键", "at": "特殊分子" }
+          {
+            "text": "水滴鱼网图其实是强行拖上岸后的减压惨状",
+            "at": "减压惨案"
+          },
+          {
+            "text": "深海鱼无鱼鳔 + 凝胶躯体，靠高压维持形态",
+            "at": "凝胶躯体"
+          },
+          {
+            "text": "细胞内 TMAO 分子是抵抗 1100 倍水压的关键",
+            "at": "特殊分子"
+          }
         ],
         "question": "知道真相后，你是不是也觉得水滴鱼被冤枉惨了？",
         "cta": "关注@AI风向标 每天揭秘一个自然界硬核真相"

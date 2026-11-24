@@ -117,6 +117,7 @@ python3 scripts/bgm_library.py
 0. 选题来源：优先从 `episodes/IDEAS.md` 选题库挑选（S 级热点尽早排期，C 级常青款填空档），或将新选题追加进选题库。
 1. 在 `episodes/<slug>/` 新建 `script.json`，复制 `episodes/deepseek-moe/script.json` 作为结构模板。
 2. 规划 6~8 个分镜，总时长控制在 45~65 秒（每镜配音 ≈ 6~10 秒）。
+   - **极简高对比标题党封面**：`coverTitle` 严格 2 行、每行 4~7 字（总计 ≤12 字），采用强悬念/震惊体标题党；封面强制使用暗底/暗角实景 + 纯白/暴烈明黄大字 + 粗黑描边 + 极短红底白字角标，取消底部冗长 `topic` 胶囊。
    - **黄金前 15 字法则**：信息流观众刷到视频时看不到封面，`scene-1-hook` 口播前 15 字内必须直接抛出完整核心反常识/悬念（轮换「反常识直甩 / 极端后果前置 / 认知反转 / 痛点直戳」），且 `HookScene` 首行 `lines[0]` 会在第 0 帧立刻砸屏防止冷启动。
 3. 每个分镜选合适 `type`，填写 `narration` 与 `visual`，并为关键元素设置 `at`。
 4. 运行 `npm run pipeline -- render episodes/<slug>/script.json`，检查日志里的每镜时长与词数。

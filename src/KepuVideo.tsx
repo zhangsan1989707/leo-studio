@@ -108,78 +108,163 @@ export const KepuVideo: React.FC<{ episode: EpisodeScript }> = ({ episode }) => 
   );
 };
 
-/** 抖音封面：自适应 5 大视觉风格 */
+const coverVisualLen = (s: string) =>
+  Array.from(s.trim()).reduce((sum, ch) => sum + (/[\u4e00-\u9fa5\u3000-\u303f\uff00-\uffef]/.test(ch) ? 1 : 0.58), 0);
+
+/** 抖音/视频号高点击率封面：极简少字（最多 2 行）+ 暴烈黄/白高对比 + 粗黑描边 + 暗角实景底 */
 export const KepuCover: React.FC<{ episode: EpisodeScript }> = ({ episode }) => {
-  const lines = episode.coverTitle ?? [episode.title];
+  const rawLines = (episode.coverTitle?.length ? episode.coverTitle : [episode.title])
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .slice(0, 2);
+  const lines = rawLines.length > 0 ? rawLines : [episode.title];
   const theme = getTheme(episode.theme);
+
+  const coverImgSrc =
+    episode.scenes?.find((s) => s.type === 'hook' && s.visual?.bgImage)?.visual?.bgImage ??
+    episode.scenes?.find((s) => s.type === 'media' && s.visual?.media?.src)?.visual?.media?.src;
+  const resolveSrc = (s: string) => (/^https?:\/\//.test(s) ? s : staticFile(s));
+
+  const rawKicker = episode.scenes?.[0]?.visual?.kicker?.trim() ?? '';
+  const shortKicker = rawKicker.length > 0 && rawKicker.length <= 6 ? rawKicker : '';
+
   return (
     <ThemeCtx.Provider value={theme}>
-      <AbsoluteFill style={{ backgroundColor: theme.bg, fontFamily: theme.serifTitle ? SERIF_FONT : FONT }}>
-        <Backdrop seed="cover" />
-        <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: 60, gap: 14 }}>
-          {lines.map((l, i) => (
-            <div
-              key={i}
+      <AbsoluteFill style={{ backgroundColor: '#090A0E', fontFamily: FONT }}>
+        {coverImgSrc ? (
+          <AbsoluteFill>
+            <Img
+              src={resolveSrc(coverImgSrc)}
               style={{
-                fontSize: i === 1 ? 158 : 114,
-                fontWeight: 900,
-                lineHeight: 1.12,
-                color: i === 1 ? theme.accent : theme.text,
-                textAlign: 'center',
-                transform: theme.skewKicker && i === 1 ? 'rotate(-3deg)' : 'none',
-                ...(theme.isLight ? {} : STROKE(12, theme.captionStroke)),
-                textShadow: theme.isLight ? '0 10px 30px rgba(0,0,0,0.08)' : '0 14px 40px rgba(0,0,0,0.9)',
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                filter: 'contrast(1.14) saturate(1.2) brightness(0.88)',
               }}
-            >
-              {l}
-            </div>
-          ))}
-        </AbsoluteFill>
+            />
+            <AbsoluteFill
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.28) 44%, rgba(0,0,0,0.88) 100%)',
+              }}
+            />
+          </AbsoluteFill>
+        ) : (
+          <AbsoluteFill
+            style={{
+              background:
+                'radial-gradient(circle at 50% 44%, rgba(255,230,0,0.22) 0%, rgba(255,36,66,0.12) 34%, #090A0E 78%)',
+            }}
+          />
+        )}
+
         <div
           style={{
             position: 'absolute',
-            top: 120,
+            top: 96,
             left: 0,
             right: 0,
             display: 'flex',
             justifyContent: 'center',
-            alignItems: 'center',
-            gap: 18,
           }}
         >
           <div
             style={{
-              width: 96,
-              height: 96,
-              borderRadius: '50%',
-              overflow: 'hidden',
-              border: `4px solid ${theme.isLight ? theme.accent : theme.cyan}`,
-              boxShadow: theme.isLight ? `0 8px 24px ${theme.accentGlow}` : 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 12,
+              padding: '8px 22px 8px 10px',
+              borderRadius: 999,
+              background: 'rgba(0,0,0,0.58)',
+              border: '2px solid rgba(255,230,0,0.55)',
             }}
           >
-            <Img src={staticFile('brand/logo.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-          </div>
-          <div style={{ color: theme.text, fontSize: 52, fontWeight: 900, fontFamily: FONT }}>
-            {episode.accountName ?? 'AI风向标'}
+            <div
+              style={{
+                width: 48,
+                height: 48,
+                borderRadius: '50%',
+                overflow: 'hidden',
+                border: '2px solid #FFE600',
+              }}
+            >
+              <Img src={staticFile('brand/logo.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            </div>
+            <div style={{ color: '#FFFFFF', fontSize: 30, fontWeight: 900, letterSpacing: 1 }}>
+              {episode.accountName ?? 'AI风向标'}
+            </div>
           </div>
         </div>
-        <div style={{ position: 'absolute', bottom: 380, left: 48, right: 48, textAlign: 'center' }}>
-          <span
-            style={{
-              display: 'inline-block',
-              background: theme.red,
-              color: '#fff',
-              fontFamily: FONT,
-              fontSize: 44,
-              fontWeight: 900,
-              padding: '12px 32px',
-              borderRadius: theme.isLight ? 999 : 14,
-              boxShadow: '0 12px 30px rgba(0,0,0,0.22)',
-            }}
-          >
-            {episode.topic}
-          </span>
-        </div>
+
+        <AbsoluteFill
+          style={{
+            justifyContent: 'center',
+            alignItems: 'center',
+            padding: '0 44px',
+            gap: 20,
+            paddingTop: 120,
+          }}
+        >
+          {shortKicker && (
+            <div
+              style={{
+                background: '#FF2442',
+                color: '#FFFFFF',
+                fontSize: 44,
+                fontWeight: 900,
+                padding: '8px 30px',
+                borderRadius: 12,
+                transform: 'skewX(-8deg)',
+                letterSpacing: 3,
+                boxShadow: '0 10px 28px rgba(255,36,66,0.55)',
+                border: '3px solid #FFFFFF',
+                marginBottom: 8,
+              }}
+            >
+              <span style={{ display: 'inline-block', transform: 'skewX(8deg)' }}>{shortKicker}</span>
+            </div>
+          )}
+
+          {lines.map((l, i) => {
+            const isHero = lines.length === 1 || i === 1;
+            const vlen = coverVisualLen(l);
+            const fontSize = isHero
+              ? vlen <= 4.5
+                ? 188
+                : vlen <= 6.2
+                  ? 162
+                  : vlen <= 8
+                    ? 136
+                    : 112
+              : vlen <= 4.5
+                ? 156
+                : vlen <= 6.2
+                  ? 138
+                  : vlen <= 8
+                    ? 116
+                    : 96;
+            return (
+              <div
+                key={i}
+                style={{
+                  fontSize,
+                  fontWeight: 900,
+                  lineHeight: 1.08,
+                  color: isHero ? '#FFE600' : '#FFFFFF',
+                  textAlign: 'center',
+                  letterSpacing: 2,
+                  transform: isHero ? 'rotate(-2.5deg)' : 'none',
+                  ...STROKE(isHero ? 18 : 16, '#000000'),
+                  textShadow: isHero
+                    ? '0 16px 42px rgba(0,0,0,0.96), 0 0 46px rgba(255,230,0,0.45)'
+                    : '0 14px 36px rgba(0,0,0,0.96)',
+                }}
+              >
+                {l}
+              </div>
+            );
+          })}
+        </AbsoluteFill>
       </AbsoluteFill>
     </ThemeCtx.Provider>
   );

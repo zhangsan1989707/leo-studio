@@ -172,6 +172,18 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
     if not str(ep.get("title", "")).strip():
         errors.append("缺少顶层字段 title")
 
+    cover_lines = [str(x).strip() for x in (ep.get("coverTitle") or []) if str(x).strip()]
+    if cover_lines:
+        if len(cover_lines) > 2:
+            warnings.append(
+                f"coverTitle 当前有 {len(cover_lines)} 行（封面仅展示前 2 行，建议精简为 2 行极简标题党，总字数 ≤12 字）"
+            )
+        cover_chars = sum(len(x.replace(" ", "")) for x in cover_lines[:2])
+        if cover_chars > 14:
+            warnings.append(
+                f"coverTitle 前两行共 {cover_chars} 字偏长（高点击率封面建议 2 行总计 ≤12 字、单行 ≤7 字，强悬念/震惊体）"
+            )
+
     theme = ep.get("theme")
     if theme is not None and str(theme).strip().lower() not in ("", "auto", *VALID_THEMES):
         errors.append(f"未知 theme={theme!r}（可选: auto / {', '.join(VALID_THEMES)}）")
@@ -696,7 +708,8 @@ def generate_script_via_gemini(topic: str, slug: str) -> Path:
 严格约束：
 1. 6~8 个分镜，使用内置 `type`：hook / versus / flow / bignumber / bars / analogy / code / timeline / quote / media / outro。
 2. 黄金前 15 字法则：默认信息流观众未看过封面，`scene-1-hook` 口播前 15 字内必须直接抛出完整核心反常识结论或悬念（可轮换「反常识直甩 / 极端后果前置 / 认知反转 / 痛点直戳」，不要机械重复「你敢信吗」）。
-3. 所有 `at` / `titleAt` / `emphasis` / `redWords` 的关键词必须能在对应分镜的 `narration` 中逐字匹配到。
+3. 极简标题党封面：`coverTitle` 严格 2 行、每行 4~7 字、总字数 ≤12 字，采用强悬念/震惊体（第 1 行白字场景，第 2 行黄字爆点）。
+4. 所有 `at` / `titleAt` / `emphasis` / `redWords` 的关键词必须能在对应分镜的 `narration` 中逐字匹配到。
 
 严格参照以下 JSON 结构和字段规范（直接输出合法 JSON）：
 {example_json}

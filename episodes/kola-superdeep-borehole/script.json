@@ -2,9 +2,8 @@
   "slug": "kola-superdeep-borehole",
   "title": "人类为何不敢挖穿地球？苏联12262米钻井听到了什么？",
   "coverTitle": [
-    "挖到地下 12262 米",
-    "苏联为何突然停工",
-    "永久焊死井口？"
+    "挖到12262米",
+    "突然焊死井口"
   ],
   "topic": "揭开「地狱之声」谣言背后的真实地质极限！",
   "accountName": "AI风向标",
@@ -25,12 +24,31 @@
       "visual": {
         "kicker": "地球禁区",
         "bgImage": "episodes/kola-superdeep-borehole/images/kola_site.jpg",
-        "emphasis": ["狂挖地球", "永久焊死", "真相到底是什么"],
-        "redWords": ["一万两千两百六十二米", "地狱惨叫"],
+        "emphasis": [
+          "狂挖地球",
+          "永久焊死",
+          "真相到底是什么"
+        ],
+        "redWords": [
+          "一万两千两百六十二米",
+          "地狱惨叫"
+        ],
         "lines": [
-          { "text": "地下 12262 米突然封井！", "tone": "red", "at": "一万两千两百六十二" },
-          { "text": "网传听到地狱惨叫？", "tone": "white", "at": "地狱惨叫" },
-          { "text": "铁盖焊死背后的真相", "tone": "yellow", "at": "永久焊死" }
+          {
+            "text": "地下 12262 米突然封井！",
+            "tone": "red",
+            "at": "一万两千两百六十二"
+          },
+          {
+            "text": "网传听到地狱惨叫？",
+            "tone": "white",
+            "at": "地狱惨叫"
+          },
+          {
+            "text": "铁盖焊死背后的真相",
+            "tone": "yellow",
+            "at": "永久焊死"
+          }
         ],
         "stat": {
           "value": 12262,
@@ -53,8 +71,14 @@
         "kicker": "遗址实拍",
         "title": "传说中的「地球最深井口」",
         "titleAt": "实拍画面",
-        "emphasis": ["科拉超深钻孔", "二十三厘米", "北极圈"],
-        "redWords": ["死死焊封"],
+        "emphasis": [
+          "科拉超深钻孔",
+          "二十三厘米",
+          "北极圈"
+        ],
+        "redWords": [
+          "死死焊封"
+        ],
         "media": {
           "src": "episodes/kola-superdeep-borehole/images/kola_cap.jpg",
           "aspect": "4:3",
@@ -77,8 +101,13 @@
         "kicker": "冷战奇观",
         "title": "当年耗资巨亿的科研基地",
         "titleAt": "基地遗址",
-        "emphasis": ["钻探基地", "物理法则的绝杀"],
-        "redWords": ["根本不是鬼怪"],
+        "emphasis": [
+          "钻探基地",
+          "物理法则的绝杀"
+        ],
+        "redWords": [
+          "根本不是鬼怪"
+        ],
         "media": {
           "src": "episodes/kola-superdeep-borehole/images/kola_site.jpg",
           "aspect": "16:9",
@@ -101,8 +130,15 @@
         "kicker": "钻探时间轴",
         "title": "20 年如何败给地底高温？",
         "titleAt": "钻探史",
-        "emphasis": ["一九七零年", "富含黄金", "软得像塑料"],
-        "redWords": ["一百八十度", "融化合拢"],
+        "emphasis": [
+          "一九七零年",
+          "富含黄金",
+          "软得像塑料"
+        ],
+        "redWords": [
+          "一百八十度",
+          "融化合拢"
+        ],
         "events": [
           {
             "year": "1970",
@@ -134,8 +170,12 @@
         "kicker": "人类渺小感",
         "title": "我们到底挖了地球多少？",
         "titleAt": "扎心的数据",
-        "emphasis": ["苹果皮"],
-        "redWords": ["百分之零点二"],
+        "emphasis": [
+          "苹果皮"
+        ],
+        "redWords": [
+          "百分之零点二"
+        ],
         "number": {
           "value": 0.19,
           "decimals": 2,
@@ -158,12 +198,27 @@
         "kicker": "破除谣言",
         "title": "科拉超深井的 3 个硬核真相",
         "titleAt": "真相",
-        "emphasis": ["高温", "经费断绝", "评论区"],
-        "redWords": ["地狱惨叫"],
+        "emphasis": [
+          "高温",
+          "经费断绝",
+          "评论区"
+        ],
+        "redWords": [
+          "地狱惨叫"
+        ],
         "checklist": [
-          { "text": "所谓「地狱之声」纯属电影配音拼凑的都市谣言", "at": "地狱惨叫" },
-          { "text": "真正死因：180°C 高温让岩石如塑料般合拢，外加缺钱", "at": "高温" },
-          { "text": "人类目前只探索了地球厚度的 0.19%，地底仍是未知世界", "at": "挖穿地球" }
+          {
+            "text": "所谓「地狱之声」纯属电影配音拼凑的都市谣言",
+            "at": "地狱惨叫"
+          },
+          {
+            "text": "真正死因：180°C 高温让岩石如塑料般合拢，外加缺钱",
+            "at": "高温"
+          },
+          {
+            "text": "人类目前只探索了地球厚度的 0.19%，地底仍是未知世界",
+            "at": "挖穿地球"
+          }
         ],
         "question": "你觉得未来人类有可能造出抗住上千度高温的钻头、挖穿地球吗？",
         "cta": "关注@AI风向标 每天用科学撕开离奇传说"

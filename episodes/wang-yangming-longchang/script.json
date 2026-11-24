@@ -3,9 +3,8 @@
   "title": "被贬蛮荒绝境，王阳明在龙场悟出了什么？",
   "shortTitle": "王阳明龙场到底悟出了什么？",
   "coverTitle": [
-    "被放逐到蛮荒驿站",
-    "王阳明在龙场",
-    "到底悟出了什么？"
+    "绝境蛮荒",
+    "一夜悟道封神"
   ],
   "topic": "从明武宗正德元年廷杖贬谪到贵州修文龙场驿绝境破局，去玄学化讲透「心即理」与「知行合一」的真实形成脉络",
   "tags": [
@@ -35,12 +34,30 @@
       "narration": "一个被放逐到蛮荒驿站的人，后来竟影响了几百年！1508年的王阳明在龙场绝境中，到底悟出了什么？",
       "visual": {
         "kicker": "明史正史 · 龙场悟道",
-        "emphasis": ["蛮荒驿站", "影响了几百年", "王阳明"],
-        "redWords": ["龙场绝境", "悟出了什么"],
+        "emphasis": [
+          "蛮荒驿站",
+          "影响了几百年",
+          "王阳明"
+        ],
+        "redWords": [
+          "龙场绝境",
+          "悟出了什么"
+        ],
         "lines": [
-          { "text": "被放逐到蛮荒驿站", "tone": "white" },
-          { "text": "竟影响中国500年！", "tone": "yellow", "at": "影响了几百年" },
-          { "text": "王阳明到底悟了什么？", "tone": "red", "at": "悟出了什么" }
+          {
+            "text": "被放逐到蛮荒驿站",
+            "tone": "white"
+          },
+          {
+            "text": "竟影响中国500年！",
+            "tone": "yellow",
+            "at": "影响了几百年"
+          },
+          {
+            "text": "王阳明到底悟了什么？",
+            "tone": "red",
+            "at": "悟出了什么"
+          }
         ],
         "video": {
           "src": "episodes/wang-yangming-longchang/clips/clip1_longchang_cave.mp4",
@@ -51,7 +68,12 @@
           "badge": "1508年 · 贵州修文龙场驿"
         },
         "sfxCues": [
-          { "kind": "drum", "at": "影响了几百年", "volume": 0.6, "shake": true }
+          {
+            "kind": "drum",
+            "at": "影响了几百年",
+            "volume": 0.6,
+            "shake": true
+          }
         ]
       }
     },
@@ -64,15 +86,45 @@
         "title": "1506至1508年：一场九死一生的放逐",
         "titleAt": "1506年",
         "bgImage": "episodes/wang-yangming-longchang/images/exile_road.png",
-        "emphasis": ["1506年", "戴铣", "贵州龙场", "修文县"],
-        "redWords": ["刘瑾", "廷杖四十", "九品驿丞"],
+        "emphasis": [
+          "1506年",
+          "戴铣",
+          "贵州龙场",
+          "修文县"
+        ],
+        "redWords": [
+          "刘瑾",
+          "廷杖四十",
+          "九品驿丞"
+        ],
         "events": [
-          { "year": "1506年冬", "title": "上疏救戴铣，触怒刘瑾", "desc": "被下诏狱并施以廷杖四十，险些丧命", "at": "刘瑾" },
-          { "year": "1507年", "title": "贬谪贵州龙场驿丞", "desc": "远赴西南边陲九品小驿，沿途险遭刺杀", "at": "廷杖四十" },
-          { "year": "1508年春", "title": "抵达龙场（今贵州修文）", "desc": "万山丛薄、无屋可居，正式陷入生存绝境", "highlight": true, "at": "贵州龙场" }
+          {
+            "year": "1506年冬",
+            "title": "上疏救戴铣，触怒刘瑾",
+            "desc": "被下诏狱并施以廷杖四十，险些丧命",
+            "at": "刘瑾"
+          },
+          {
+            "year": "1507年",
+            "title": "贬谪贵州龙场驿丞",
+            "desc": "远赴西南边陲九品小驿，沿途险遭刺杀",
+            "at": "廷杖四十"
+          },
+          {
+            "year": "1508年春",
+            "title": "抵达龙场（今贵州修文）",
+            "desc": "万山丛薄、无屋可居，正式陷入生存绝境",
+            "highlight": true,
+            "at": "贵州龙场"
+          }
         ],
         "sfxCues": [
-          { "kind": "hit", "at": "廷杖四十", "volume": 0.6, "shake": true }
+          {
+            "kind": "hit",
+            "at": "廷杖四十",
+            "volume": 0.6,
+            "shake": true
+          }
         ]
       }
     },
@@ -85,8 +137,17 @@
         "title": "无书无援无退路，靠什么撑下去？",
         "titleAt": "龙场",
         "bgImage": "episodes/wang-yangming-longchang/images/longchang_exile_hut.png",
-        "emphasis": ["《明史》", "石洞", "开荒种地", "静坐反思"],
-        "redWords": ["万山丛薄", "瘴疠横行", "石棺"],
+        "emphasis": [
+          "《明史》",
+          "石洞",
+          "开荒种地",
+          "静坐反思"
+        ],
+        "redWords": [
+          "万山丛薄",
+          "瘴疠横行",
+          "石棺"
+        ],
         "media": {
           "src": "episodes/wang-yangming-longchang/images/longchang_exile_hut.png",
           "aspect": "16:9",
@@ -111,15 +172,32 @@
         "title": "向外求理 vs 向内求心",
         "titleAt": "朱熹",
         "bgImage": "episodes/wang-yangming-longchang/images/ge_bamboo.png",
-        "emphasis": ["朱熹", "格物致知", "竹子", "大病一场"],
-        "redWords": ["失灵了", "走投无路", "全反了"],
+        "emphasis": [
+          "朱熹",
+          "格物致知",
+          "竹子",
+          "大病一场"
+        ],
+        "redWords": [
+          "失灵了",
+          "走投无路",
+          "全反了"
+        ],
         "left": {
           "name": "早年「格竹」困局",
           "tag": "向外穷究事物之理",
           "badge": "依赖外物",
           "points": [
-            { "text": "认为真理在竹子、书本等外物上", "tone": "white", "at": "格物致知" },
-            { "text": "格竹七天七夜一无所获反致重病", "tone": "red", "at": "大病一场" }
+            {
+              "text": "认为真理在竹子、书本等外物上",
+              "tone": "white",
+              "at": "格物致知"
+            },
+            {
+              "text": "格竹七天七夜一无所获反致重病",
+              "tone": "red",
+              "at": "大病一场"
+            }
           ],
           "at": "格物致知"
         },
@@ -128,8 +206,16 @@
           "tag": "外在一切条件归零",
           "badge": "破局契机",
           "points": [
-            { "text": "蛮荒之地无书可读、无人可问", "tone": "white", "at": "没有书" },
-            { "text": "如果真理靠外物，绝境中人就没救了", "tone": "yellow", "at": "全反了" }
+            {
+              "text": "蛮荒之地无书可读、无人可问",
+              "tone": "white",
+              "at": "没有书"
+            },
+            {
+              "text": "如果真理靠外物，绝境中人就没救了",
+              "tone": "yellow",
+              "at": "全反了"
+            }
           ],
           "at": "龙场"
         },
@@ -146,12 +232,30 @@
       "narration": "1508年一个深夜，王阳明突然大呼跃起，悟出心学基石：“圣人之道，吾性自足，向之求理于事物者误也”。大白话就是：是非准则和行动底气不在外境，而在你自己的良知里。",
       "visual": {
         "kicker": "核心命题一 · 心即理",
-        "emphasis": ["1508年", "心学", "行动底气"],
-        "redWords": ["吾性自足", "大呼跃起"],
+        "emphasis": [
+          "1508年",
+          "心学",
+          "行动底气"
+        ],
+        "redWords": [
+          "吾性自足",
+          "大呼跃起"
+        ],
         "lines": [
-          { "text": "1508年深夜 大呼跃起！", "tone": "white" },
-          { "text": "圣人之道，吾性自足", "tone": "yellow", "at": "圣人之道" },
-          { "text": "是非底气就在自己心中", "tone": "red", "at": "行动底气" }
+          {
+            "text": "1508年深夜 大呼跃起！",
+            "tone": "white"
+          },
+          {
+            "text": "圣人之道，吾性自足",
+            "tone": "yellow",
+            "at": "圣人之道"
+          },
+          {
+            "text": "是非底气就在自己心中",
+            "tone": "red",
+            "at": "行动底气"
+          }
         ],
         "explain": {
           "text": "去玄学化翻译：外境顺逆决定不了你，判断是非的主动权在「本心良知」",
@@ -167,7 +271,12 @@
           "badge": "《王阳明年谱》· 龙场悟道"
         },
         "sfxCues": [
-          { "kind": "ding", "at": "大呼跃起", "volume": 0.7, "flash": true }
+          {
+            "kind": "ding",
+            "at": "大呼跃起",
+            "volume": 0.7,
+            "flash": true
+          }
         ]
       }
     },
@@ -180,15 +289,41 @@
         "title": "思想与现实的闭环：知是行之始，行是知之成",
         "titleAt": "知行合一",
         "bgImage": "episodes/wang-yangming-longchang/images/longchang_exile_hut.png",
-        "emphasis": ["知行合一", "烧砖盖房", "1509年"],
-        "redWords": ["空想没用", "等于不知道"],
+        "emphasis": [
+          "知行合一",
+          "烧砖盖房",
+          "1509年"
+        ],
+        "redWords": [
+          "空想没用",
+          "等于不知道"
+        ],
         "nodes": [
-          { "icon": "🧭", "title": "1. 破除空谈", "desc": "只读圣贤书不做事，遇事照样慌乱崩溃", "at": "空想没用" },
-          { "icon": "🛠️", "title": "2. 龙场实干", "desc": "教当地人烧砖筑屋、开荒求生，在事上磨炼", "at": "烧砖盖房" },
-          { "icon": "⚡", "title": "3. 知行合一", "desc": "知而不行，只是未知；行动才是检验真知的唯一标准", "at": "等于不知道" }
+          {
+            "icon": "🧭",
+            "title": "1. 破除空谈",
+            "desc": "只读圣贤书不做事，遇事照样慌乱崩溃",
+            "at": "空想没用"
+          },
+          {
+            "icon": "🛠️",
+            "title": "2. 龙场实干",
+            "desc": "教当地人烧砖筑屋、开荒求生，在事上磨炼",
+            "at": "烧砖盖房"
+          },
+          {
+            "icon": "⚡",
+            "title": "3. 知行合一",
+            "desc": "知而不行，只是未知；行动才是检验真知的唯一标准",
+            "at": "等于不知道"
+          }
         ],
         "sfxCues": [
-          { "kind": "pop", "at": "知行合一", "volume": 0.6 }
+          {
+            "kind": "pop",
+            "at": "知行合一",
+            "volume": 0.6
+          }
         ]
       }
     },
@@ -201,8 +336,15 @@
         "title": "为什么绝境悟出的心学能跨越五百年？",
         "titleAt": "几百年",
         "bgImage": "episodes/wang-yangming-longchang/images/yangming_legacy.png",
-        "emphasis": ["《传习录》", "思想解放", "行动破局"],
-        "redWords": ["平定叛乱", "挺直脊梁"],
+        "emphasis": [
+          "《传习录》",
+          "思想解放",
+          "行动破局"
+        ],
+        "redWords": [
+          "平定叛乱",
+          "挺直脊梁"
+        ],
         "media": {
           "src": "episodes/wang-yangming-longchang/images/yangming_legacy.png",
           "aspect": "16:9",
@@ -225,10 +367,18 @@
       "visual": {
         "kicker": "下期继续 · 硬核读史",
         "bgImage": "episodes/wang-yangming-longchang/images/yangming_legacy.png",
-        "emphasis": ["知行合一"],
+        "emphasis": [
+          "知行合一"
+        ],
         "checklist": [
-          { "text": "心即理：外境归零时，向内找回是非锚点", "at": "知行合一" },
-          { "text": "知行合一：不在事上磨炼，就等于没真懂", "at": "经历" }
+          {
+            "text": "心即理：外境归零时，向内找回是非锚点",
+            "at": "知行合一"
+          },
+          {
+            "text": "知行合一：不在事上磨炼，就等于没真懂",
+            "at": "经历"
+          }
         ],
         "question": "你觉得「心即理」和「知行合一」，哪一句对现代人最难也最有用？",
         "cta": "关注「AI风向标」· 用正史讲清硬核思想脉络"

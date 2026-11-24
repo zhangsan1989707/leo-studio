@@ -247,6 +247,18 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
     if not str(ep.get("title", "")).strip():
         errors.append("缺少顶层字段 title")
 
+    cover_lines = [str(x).strip() for x in (ep.get("coverTitle") or []) if str(x).strip()]
+    if cover_lines:
+        if len(cover_lines) > 2:
+            warnings.append(
+                f"coverTitle 当前有 {len(cover_lines)} 行（封面仅展示前 2 行，建议精简为 2 行极简标题党，总字数 ≤12 字）"
+            )
+        cover_chars = sum(len(x.replace(" ", "")) for x in cover_lines[:2])
+        if cover_chars > 14:
+            warnings.append(
+                f"coverTitle 前两行共 {cover_chars} 字偏长（高点击率封面建议 2 行总计 ≤12 字、单行 ≤7 字，强悬念/震惊体）"
+            )
+
     track = _detect_content_track(ep)
     slug_val = str(ep.get("slug") or script_path.parent.name)
 
@@ -990,7 +1002,8 @@ def generate_script_via_gemini(topic: str, slug: str) -> Path:
 1. 5~7 个分镜，优先使用高留存可视化分镜：`video` / `stickman` / `hook` / `versus` / `flow` / `bignumber` / `bars` / `analogy` / `timeline` / `media` / `outro`。
 2. 黄金前 15 字法则：默认信息流观众未看过封面，第 1 镜口播前 15 字内必须直接抛出完整核心反常识结论或极端后果，首镜总字数 ≤55 字。
 3. 极短片尾铁律：`outro` 分镜配音严格 ≤35 字（4~6 秒），一句反问或社交转发钩子干脆收尾，绝不写 10 秒以上的冗长复读总结！
-4. 双平台运营字段必填：
+4. 双平台运营与高点击率封面字段必填：
+   - `coverTitle`: **严格 2 行极简震惊体/标题党大字**（每行 4~7 字、两行总计 ≤12 字！第 1 行纯白抛出反常场景，第 2 行明黄砸出震惊结果/强悬念，例：`["不穿宇航服", "15秒就晕死！"]`、`["待满45分钟", "直接疯掉？！"]`）
    - `shortTitle`: 微信视频号短标题（严格 6~16 字）
    - `tags`: 4~5 个精准中文垂直标签（严禁英文 slug、严禁非 AI 题混入 `#AI`、严禁 `#作品由ai生成`）
    - `pinQuestion`: 高争议/二选一置顶首评提问

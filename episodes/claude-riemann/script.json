@@ -3,9 +3,8 @@
   "title": "Claude证明黎曼猜想！全人类却看不懂？",
   "shortTitle": "Claude证明黎曼猜想",
   "coverTitle": [
-    "Claude证明",
-    "黎曼猜想?!",
-    "1740万行代码"
+    "AI攻破",
+    "黎曼猜想？！"
   ],
   "topic": "11月20日Anthropic数学家×Claude宣布攻克167年黎曼猜想，机器核验通过却无人能看懂！",
   "tags": [
@@ -36,8 +35,15 @@
         "kicker": "突发核爆 · 全网热议",
         "title": "Claude 居然证明了黎曼猜想？！",
         "titleAt": "AI",
-        "emphasis": ["AI", "Claude", "黎曼猜想"],
-        "redWords": ["吓坏数学界", "167年"],
+        "emphasis": [
+          "AI",
+          "Claude",
+          "黎曼猜想"
+        ],
+        "redWords": [
+          "吓坏数学界",
+          "167年"
+        ],
         "media": {
           "src": "episodes/claude-riemann/media/news_xinhua_clean.png",
           "badge": "新华网实时报道 · 149.9万阅读",
@@ -51,8 +57,17 @@
           "at": "167年"
         },
         "sfxCues": [
-          { "kind": "drum", "at": "吓坏", "volume": 0.7, "shake": true },
-          { "kind": "hit", "at": "黎曼猜想", "volume": 0.75 }
+          {
+            "kind": "drum",
+            "at": "吓坏",
+            "volume": 0.7,
+            "shake": true
+          },
+          {
+            "kind": "hit",
+            "at": "黎曼猜想",
+            "volume": 0.75
+          }
         ]
       }
     },
@@ -64,8 +79,15 @@
         "kicker": "当事数学家本尊",
         "title": "Anthropic 数论学家官宣突破",
         "titleAt": "11月20日",
-        "emphasis": ["11月20日", "Anthropic", "Claude", "一百万美元"],
-        "redWords": ["直接甩开了我"],
+        "emphasis": [
+          "11月20日",
+          "Anthropic",
+          "Claude",
+          "一百万美元"
+        ],
+        "redWords": [
+          "直接甩开了我"
+        ],
         "media": {
           "src": "episodes/claude-riemann/media/alpoge_portrait.jpg",
           "badge": "实拍人物 · Levent Alpöge",
@@ -88,8 +110,15 @@
         "kicker": "第一个神反转",
         "title": "25万页！1740万行代码无人看懂",
         "titleAt": "最魔幻",
-        "emphasis": ["25万页", "1740万行", "Lean代码", "全部通过"],
-        "redWords": ["没有一个人类能看懂"],
+        "emphasis": [
+          "25万页",
+          "1740万行",
+          "Lean代码",
+          "全部通过"
+        ],
+        "redWords": [
+          "没有一个人类能看懂"
+        ],
         "media": {
           "src": "episodes/claude-riemann/media/news_36kr_clean.png",
           "badge": "36氪 × 果壳 · 2026.11.21 报道",
@@ -103,8 +132,17 @@
           "at": "通过"
         },
         "sfxCues": [
-          { "kind": "hit", "at": "1740万行", "volume": 0.7, "shake": true },
-          { "kind": "ding", "at": "通过", "volume": 0.65 }
+          {
+            "kind": "hit",
+            "at": "1740万行",
+            "volume": 0.7,
+            "shake": true
+          },
+          {
+            "kind": "ding",
+            "at": "通过",
+            "volume": 0.65
+          }
         ]
       }
     },
@@ -116,8 +154,15 @@
         "kicker": "10秒硬核秒懂",
         "title": "黎曼猜想 = 银行密码的底层命门",
         "titleAt": "十秒钟",
-        "emphasis": ["十秒钟", "黎曼猜想", "银行密码", "素数"],
-        "redWords": ["杂乱无章"],
+        "emphasis": [
+          "十秒钟",
+          "黎曼猜想",
+          "银行密码",
+          "素数"
+        ],
+        "redWords": [
+          "杂乱无章"
+        ],
         "media": {
           "src": "episodes/claude-riemann/media/riemann_1859_paper.jpg",
           "badge": "1859年 · 黎曼原版论文真迹",
@@ -140,8 +185,16 @@
         "kicker": "动效拆解 · 黎曼猜想",
         "title": "所有零点，全锁死在 1/2 直线上",
         "titleAt": "1859年",
-        "emphasis": ["素数", "波浪", "零点", "二分之一", "十万亿"],
-        "redWords": ["没有一个跑偏"],
+        "emphasis": [
+          "素数",
+          "波浪",
+          "零点",
+          "二分之一",
+          "十万亿"
+        ],
+        "redWords": [
+          "没有一个跑偏"
+        ],
         "riemann": {
           "primesAt": "素数",
           "waveAt": "波浪",
@@ -160,8 +213,15 @@
         "kicker": "神级戏剧撞车",
         "title": "同日撞车：人类 12 年纯手工稿",
         "titleAt": "同一天",
-        "emphasis": ["同一天", "马苏洛", "十二年"],
-        "redWords": ["纯手工", "十二年的人生"],
+        "emphasis": [
+          "同一天",
+          "马苏洛",
+          "十二年"
+        ],
+        "redWords": [
+          "纯手工",
+          "十二年的人生"
+        ],
         "video": {
           "src": "episodes/claude-riemann/clips/clip5_human_12years.mp4",
           "layout": "framed",
@@ -183,15 +243,28 @@
       "visual": {
         "kicker": "碳基 VS 硅基",
         "title": "同一天，两种文明迎头相撞",
-        "emphasis": ["AI", "算力闪电战", "碳基大脑", "硅基智能"],
-        "redWords": ["迎头相撞"],
+        "emphasis": [
+          "AI",
+          "算力闪电战",
+          "碳基大脑",
+          "硅基智能"
+        ],
+        "redWords": [
+          "迎头相撞"
+        ],
         "left": {
           "name": "人类纯手工苦修",
           "tag": "Masullo · 碳基大脑",
           "badge": "12 年",
           "points": [
-            { "text": "孤灯下 12 年逐行手推", "at": "AI" },
-            { "text": "人类可读、追求直觉理解", "at": "碳基" }
+            {
+              "text": "孤灯下 12 年逐行手推",
+              "at": "AI"
+            },
+            {
+              "text": "人类可读、追求直觉理解",
+              "at": "碳基"
+            }
           ],
           "at": "AI"
         },
@@ -200,8 +273,14 @@
           "tag": "Anthropic · 硅基智能",
           "badge": "数周",
           "points": [
-            { "text": "1740 万行 Lean 形式化代码", "at": "闪电战" },
-            { "text": "机器核验通过，但无人能读完", "at": "硅基" }
+            {
+              "text": "1740 万行 Lean 形式化代码",
+              "at": "闪电战"
+            },
+            {
+              "text": "机器核验通过，但无人能读完",
+              "at": "硅基"
+            }
           ],
           "at": "闪电战"
         },
@@ -218,8 +297,15 @@
       "visual": {
         "kicker": "数学界的灵魂拷问",
         "title": "大佬浇下的一盆冷水",
-        "emphasis": ["菲尔兹奖", "理解", "为什么成立"],
-        "redWords": ["泼了一盆冷水", "更重要"],
+        "emphasis": [
+          "菲尔兹奖",
+          "理解",
+          "为什么成立"
+        ],
+        "redWords": [
+          "泼了一盆冷水",
+          "更重要"
+        ],
         "quote": {
           "text": "理解一个定理为什么成立，远比仅仅证明它成立更重要。",
           "author": "James Maynard（詹姆斯·梅纳德）",
@@ -239,8 +325,15 @@
       "narration": "最后问你一个扎心的问题：如果一个证明，机器验证百分之百正确，但全人类都看不懂，你觉得这算不算真正的证明？评论区告诉我，关注AI风向标，紧盯每一次颠覆时刻！",
       "visual": {
         "kicker": "评论区大讨论",
-        "emphasis": ["百分之百正确", "评论区", "AI风向标"],
-        "redWords": ["全人类都看不懂", "算不算"],
+        "emphasis": [
+          "百分之百正确",
+          "评论区",
+          "AI风向标"
+        ],
+        "redWords": [
+          "全人类都看不懂",
+          "算不算"
+        ],
         "video": {
           "src": "episodes/claude-riemann/clips/clip7_outro_gate.mp4",
           "layout": "fullscreen",
@@ -249,9 +342,21 @@
           "loop": true
         },
         "lines": [
-          { "text": "机器验证 100% 正确", "tone": "yellow", "at": "百分之百" },
-          { "text": "但全人类都看不懂", "tone": "red", "at": "看不懂" },
-          { "text": "这算不算真正的证明？", "tone": "white", "at": "算不算" }
+          {
+            "text": "机器验证 100% 正确",
+            "tone": "yellow",
+            "at": "百分之百"
+          },
+          {
+            "text": "但全人类都看不懂",
+            "tone": "red",
+            "at": "看不懂"
+          },
+          {
+            "text": "这算不算真正的证明？",
+            "tone": "white",
+            "at": "算不算"
+          }
         ],
         "explain": {
           "text": "💬 评论区投票：算 or 不算？点个关注不迷路！",

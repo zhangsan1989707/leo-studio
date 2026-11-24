@@ -2,9 +2,8 @@
   "slug": "tardigrade-space",
   "title": "水熊虫凭什么在太空真空里死不了？",
   "coverTitle": [
-    "扔进太空真空",
-    "十天居然死不了",
-    "地球最强生物！"
+    "扔进太空10天",
+    "滴水竟复活！"
   ],
   "topic": "连核辐射和沸水都杀不死的 0.5 毫米「小怪兽」",
   "accountName": "AI风向标",
@@ -25,12 +24,31 @@
       "visual": {
         "kicker": "地表最强",
         "bgImage": "episodes/tardigrade-space/images/tardigrade_micro.jpg",
-        "emphasis": ["太空真空", "滴一滴水", "水熊虫"],
-        "redWords": ["核辐射", "原地复活"],
+        "emphasis": [
+          "太空真空",
+          "滴一滴水",
+          "水熊虫"
+        ],
+        "redWords": [
+          "核辐射",
+          "原地复活"
+        ],
         "lines": [
-          { "text": "太空真空暴晒 10 天不死！", "tone": "red", "at": "太空真空" },
-          { "text": "滴一滴水就原地复活", "tone": "white", "at": "原地复活" },
-          { "text": "地表最强外挂：水熊虫", "tone": "yellow", "at": "水熊虫" }
+          {
+            "text": "太空真空暴晒 10 天不死！",
+            "tone": "red",
+            "at": "太空真空"
+          },
+          {
+            "text": "滴一滴水就原地复活",
+            "tone": "white",
+            "at": "原地复活"
+          },
+          {
+            "text": "地表最强外挂：水熊虫",
+            "tone": "yellow",
+            "at": "水熊虫"
+          }
         ],
         "stat": {
           "value": 5,
@@ -53,8 +71,14 @@
         "kicker": "电镜实拍",
         "title": "0.5 毫米的「八脚小怪兽」",
         "titleAt": "电子显微镜",
-        "emphasis": ["电子显微镜", "八条胖乎乎", "不到半毫米"],
-        "redWords": ["青苔里"],
+        "emphasis": [
+          "电子显微镜",
+          "八条胖乎乎",
+          "不到半毫米"
+        ],
+        "redWords": [
+          "青苔里"
+        ],
         "media": {
           "src": "episodes/tardigrade-space/images/tardigrade_sem.jpg",
           "aspect": "4:3",
@@ -77,13 +101,44 @@
         "kicker": "逆天属性",
         "title": "水熊虫的极限生存面板",
         "titleAt": "多离谱",
-        "emphasis": ["超低温", "一百五十度", "上千倍"],
-        "redWords": ["冻不死", "煮不熟"],
+        "emphasis": [
+          "超低温",
+          "一百五十度",
+          "上千倍"
+        ],
+        "redWords": [
+          "冻不死",
+          "煮不熟"
+        ],
         "bars": [
-          { "label": "超低温耐受（接近绝对零度）", "value": 98, "display": "-272 °C", "tone": "cyan", "at": "两百七十二" },
-          { "label": "高温耐受（远超沸水）", "value": 85, "display": "+150 °C", "tone": "red", "at": "一百五十度" },
-          { "label": "深海高压耐受（马里亚纳6倍）", "value": 95, "display": "600 MPa", "tone": "yellow", "at": "物理外挂" },
-          { "label": "辐射耐受（人类致死量倍数）", "value": 100, "display": "1000x", "tone": "green", "at": "上千倍" }
+          {
+            "label": "超低温耐受（接近绝对零度）",
+            "value": 98,
+            "display": "-272 °C",
+            "tone": "cyan",
+            "at": "两百七十二"
+          },
+          {
+            "label": "高温耐受（远超沸水）",
+            "value": 85,
+            "display": "+150 °C",
+            "tone": "red",
+            "at": "一百五十度"
+          },
+          {
+            "label": "深海高压耐受（马里亚纳6倍）",
+            "value": 95,
+            "display": "600 MPa",
+            "tone": "yellow",
+            "at": "物理外挂"
+          },
+          {
+            "label": "辐射耐受（人类致死量倍数）",
+            "value": 100,
+            "display": "1000x",
+            "tone": "green",
+            "at": "上千倍"
+          }
         ],
         "caption": {
           "text": "2007年欧洲太空实验：真空暴露10天依然产卵繁殖",
@@ -99,8 +154,14 @@
         "kicker": "保命绝技",
         "title": "主动脱水 99%：生命「暂停键」",
         "titleAt": "隐生状态",
-        "emphasis": ["隐生状态", "百分之九十九", "生命暂停键"],
-        "redWords": ["主动排干"],
+        "emphasis": [
+          "隐生状态",
+          "百分之九十九",
+          "生命暂停键"
+        ],
+        "redWords": [
+          "主动排干"
+        ],
         "media": {
           "src": "episodes/tardigrade-space/images/tardigrade_micro.jpg",
           "aspect": "4:3",
@@ -123,8 +184,14 @@
         "kicker": "核心黑科技",
         "title": "水熊虫「不死身」的 3 大底牌",
         "titleAt": "防辐射",
-        "emphasis": ["护盾蛋白", "防弹衣", "抗辐射"],
-        "redWords": ["宇宙射线"],
+        "emphasis": [
+          "护盾蛋白",
+          "防弹衣",
+          "抗辐射"
+        ],
+        "redWords": [
+          "宇宙射线"
+        ],
         "nodes": [
           {
             "icon": "🧊",
@@ -155,12 +222,27 @@
         "kicker": "反差冷知识",
         "title": "水熊虫的 3 个硬核真相",
         "titleAt": "反差萌",
-        "emphasis": ["太空真空", "超能力", "评论区"],
-        "redWords": ["一戳就扁"],
+        "emphasis": [
+          "太空真空",
+          "超能力",
+          "评论区"
+        ],
+        "redWords": [
+          "一戳就扁"
+        ],
         "checklist": [
-          { "text": "耐极端：扛得住 -272°C、+150°C 与太空真空", "at": "太空真空" },
-          { "text": "会隐生：脱水 99% 玻璃化休眠，遇水复活", "at": "超能力" },
-          { "text": "真弱点：不耐物理碾压，日常会被蜗牛当点心", "at": "一戳就扁" }
+          {
+            "text": "耐极端：扛得住 -272°C、+150°C 与太空真空",
+            "at": "太空真空"
+          },
+          {
+            "text": "会隐生：脱水 99% 玻璃化休眠，遇水复活",
+            "at": "超能力"
+          },
+          {
+            "text": "真弱点：不耐物理碾压，日常会被蜗牛当点心",
+            "at": "一戳就扁"
+          }
         ],
         "question": "如果能拥有水熊虫的一项超能力，你最想要哪一个？",
         "cta": "关注@AI风向标 每天看懂一个硬核生物奇观"

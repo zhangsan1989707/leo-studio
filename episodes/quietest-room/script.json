@@ -2,9 +2,8 @@
   "slug": "quietest-room",
   "title": "世界最安静的房间，为何45分钟就让人崩溃？",
   "coverTitle": [
-    "世界最安静房间",
-    "人类最多待 45 分钟",
-    "否则直接崩溃！"
+    "待满45分钟",
+    "人直接疯掉！"
   ],
   "topic": "负 20.6 分贝的绝对寂静有多恐怖？",
   "accountName": "AI风向标",
@@ -25,12 +24,31 @@
       "visual": {
         "kicker": "细思极恐",
         "bgImage": "episodes/quietest-room/images/chamber_interior.jpg",
-        "emphasis": ["最安静的房间", "关掉灯", "血液"],
-        "redWords": ["发疯产生幻觉", "四十五分钟"],
+        "emphasis": [
+          "最安静的房间",
+          "关掉灯",
+          "血液"
+        ],
+        "redWords": [
+          "发疯产生幻觉",
+          "四十五分钟"
+        ],
         "lines": [
-          { "text": "待满 45 分钟就会产生幻觉！", "tone": "red", "at": "产生幻觉" },
-          { "text": "世界最安静房间", "tone": "white", "at": "最安静的房间" },
-          { "text": "连血液流动都能听见", "tone": "yellow", "at": "血液" }
+          {
+            "text": "待满 45 分钟就会产生幻觉！",
+            "tone": "red",
+            "at": "产生幻觉"
+          },
+          {
+            "text": "世界最安静房间",
+            "tone": "white",
+            "at": "最安静的房间"
+          },
+          {
+            "text": "连血液流动都能听见",
+            "tone": "yellow",
+            "at": "血液"
+          }
         ],
         "stat": {
           "value": 45,
@@ -53,8 +71,14 @@
         "kicker": "实拍现场",
         "title": "这就是「吞噬声音」的房间",
         "titleAt": "全消声室",
-        "emphasis": ["全消声室实拍", "房间套房间", "悬空的钢丝网"],
-        "redWords": ["九十九点九九"],
+        "emphasis": [
+          "全消声室实拍",
+          "房间套房间",
+          "悬空的钢丝网"
+        ],
+        "redWords": [
+          "九十九点九九"
+        ],
         "media": {
           "src": "episodes/quietest-room/images/chamber_interior.jpg",
           "aspect": "4:3",
@@ -78,8 +102,14 @@
         "kicker": "微观细节",
         "title": "吸音尖劈：声波的「黑洞」",
         "titleAt": "吸音尖劈",
-        "emphasis": ["吸音尖劈", "反复折射", "榨干"],
-        "redWords": ["一点回音"],
+        "emphasis": [
+          "吸音尖劈",
+          "反复折射",
+          "榨干"
+        ],
+        "redWords": [
+          "一点回音"
+        ],
         "media": {
           "src": "episodes/quietest-room/images/acoustic_wedges.jpg",
           "aspect": "4:3",
@@ -103,13 +133,43 @@
         "kicker": "分贝对比",
         "title": "安静到突破「负分贝」",
         "titleAt": "到底有多安静",
-        "emphasis": ["图书馆", "负二十点六分贝", "零分贝下限"],
-        "redWords": ["负二十点六"],
+        "emphasis": [
+          "图书馆",
+          "负二十点六分贝",
+          "零分贝下限"
+        ],
+        "redWords": [
+          "负二十点六"
+        ],
         "bars": [
-          { "label": "普通图书馆", "value": 60, "display": "40 dBA", "tone": "white", "at": "图书馆" },
-          { "label": "深夜安静卧室", "value": 40, "display": "20 dBA", "tone": "cyan", "at": "深夜卧室" },
-          { "label": "人耳听觉下限", "value": 20, "display": "0 dBA", "tone": "yellow", "at": "零分贝" },
-          { "label": "顶级消声室纪录", "value": 5, "display": "-20.6 dBA", "tone": "red", "at": "负二十点六" }
+          {
+            "label": "普通图书馆",
+            "value": 60,
+            "display": "40 dBA",
+            "tone": "white",
+            "at": "图书馆"
+          },
+          {
+            "label": "深夜安静卧室",
+            "value": 40,
+            "display": "20 dBA",
+            "tone": "cyan",
+            "at": "深夜卧室"
+          },
+          {
+            "label": "人耳听觉下限",
+            "value": 20,
+            "display": "0 dBA",
+            "tone": "yellow",
+            "at": "零分贝"
+          },
+          {
+            "label": "顶级消声室纪录",
+            "value": 5,
+            "display": "-20.6 dBA",
+            "tone": "red",
+            "at": "负二十点六"
+          }
         ],
         "caption": {
           "text": "比人类能听见的极限还安静 20 分贝！",
@@ -125,8 +185,15 @@
         "kicker": "感官失控",
         "title": "为什么待久了会崩溃？",
         "titleAt": "恐怖的事情",
-        "emphasis": ["听觉增益", "心脏", "血液流过"],
-        "redWords": ["恐怖的事情", "打鼓"],
+        "emphasis": [
+          "听觉增益",
+          "心脏",
+          "血液流过"
+        ],
+        "redWords": [
+          "恐怖的事情",
+          "打鼓"
+        ],
         "nodes": [
           {
             "icon": "🔊",
@@ -157,8 +224,13 @@
         "kicker": "直击灵魂",
         "title": "绝对寂静的终极反差",
         "titleAt": "创始人",
-        "emphasis": ["绝对安静", "唯一的声音"],
-        "redWords": ["扎心"],
+        "emphasis": [
+          "绝对安静",
+          "唯一的声音"
+        ],
+        "redWords": [
+          "扎心"
+        ],
         "quote": {
           "badge": "实验室创始人原话",
           "text": "房间越安静，你听到的东西就越多。在绝对的寂静里，你自己就成了那台关不掉的噪声机器。",
@@ -180,12 +252,28 @@
         "kicker": "灵魂拷问",
         "title": "绝对安静的 3 个冷知识",
         "titleAt": "总结一下",
-        "emphasis": ["背景白噪音", "十万块", "评论区"],
-        "redWords": ["负二十点六分贝", "一小时"],
+        "emphasis": [
+          "背景白噪音",
+          "十万块",
+          "评论区"
+        ],
+        "redWords": [
+          "负二十点六分贝",
+          "一小时"
+        ],
         "checklist": [
-          { "text": "吸音尖劈结构：吞噬 99.99% 空间回声", "at": "尖劈" },
-          { "text": "实测 -20.6 dBA：低于人类听觉零分贝下限", "at": "负二十点六" },
-          { "text": "感官剥夺效应：听见心跳与血流，失去空间感", "at": "身体内部" }
+          {
+            "text": "吸音尖劈结构：吞噬 99.99% 空间回声",
+            "at": "尖劈"
+          },
+          {
+            "text": "实测 -20.6 dBA：低于人类听觉零分贝下限",
+            "at": "负二十点六"
+          },
+          {
+            "text": "感官剥夺效应：听见心跳与血流，失去空间感",
+            "at": "身体内部"
+          }
         ],
         "question": "给你 10 万块，你敢在里面关灯待满 1 小时吗？",
         "cta": "关注@AI风向标 每天解锁一个硬核猎奇科普"

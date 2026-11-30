@@ -15,6 +15,7 @@ export type SceneType =
   | 'media' // 图文展示：截图 / AI 配图 / 图表容器 + 动态推镜
   | 'video' // 全屏/画中画动态视频（Google Flow / Veo 奇观片段 + 字幕动效叠层）
   | 'stickman' // 火柴人小剧场：声画同步角色表演 + 道具 + 对话气泡
+  | 'diagram' // Motion Canvas 风格高级 MG 动态架构/光流对比（取代火柴人）
   | 'riemann' // 黎曼猜想专属数学可视化动效：素数星点 → 波浪 → 1/2 临界线 → 零点吸附
   | 'outro'; // 总结清单 + 关注引导 + 评论区提问
 
@@ -54,9 +55,33 @@ export interface StickmanConfig {
   beats: StickmanBeat[];
 }
 
+export interface DiagramNode {
+  icon: string;
+  label: string;
+  sub?: string;
+}
+
+export interface DiagramLane {
+  label: string;
+  status?: string;
+  tone?: Tone;
+  at?: string;
+  nodes: DiagramNode[];
+  metrics?: string[];
+  blocked?: boolean;
+}
+
+export interface DiagramConfig {
+  stageTag?: string;
+  lanes: DiagramLane[];
+  summary?: CueText;
+}
+
 export interface VideoClipConfig {
   src?: string; // public/ 相对路径，如 "episodes/xxx/clips/hook.mp4"；未生成时可留空或写 "TODO:..."
-  fallbackImage?: string; // 视频未就位时的兜底静图（带动态推镜）
+  fallbackImage?: string; // 视频未就位时的兜底静图（带电影级动态推镜与缓动漂移）
+  fallbackImages?: string[]; // 多张 9:16 静图自动交叉淡入切换（0 额度模拟多机位动态镜头）
+  motion?: 'zoom-in' | 'zoom-out' | 'pan-up' | 'pan-down' | 'cinematic'; // 静图运镜模式，默认 cinematic
   placeholderPrompt?: string; // 占位卡片上显示的镜头提示摘要
   layout?: 'fullscreen' | 'framed'; // fullscreen: 9:16 满屏沉浸；framed: 卡片画框
   badge?: string; // 左上角角标，如 "微观视角" / "Veo 奇观还原"
@@ -170,8 +195,19 @@ export interface SceneVisual {
   // stickman (火柴人小剧场)
   stickman?: StickmanConfig;
 
+  // diagram (Motion Canvas 风格高级 MG 动态架构/光流对比)
+  diagram?: DiagramConfig;
+
   // 场景级音画同步音效（炮火、爆炸、战鼓、刀剑等）
   sfxCues?: SfxCue[];
+
+  // 互动弹幕 / 站队投票胶囊（中段或片尾触发，直接拉升抖音评论率与视频号推荐/转发率）
+  engagePrompt?: {
+    text: string; // 如 "你猜对了吗？评论区扣 1 或 2 👇"
+    at?: string; // 念到该关键词时弹出（不填则场景第 12 帧弹出）
+    icon?: string; // 默认 "💬"
+    tone?: 'yellow' | 'red' | 'cyan'; // 默认 'yellow'
+  };
 
   // outro
   checklist?: CueText[];
@@ -199,7 +235,7 @@ export interface EpisodeScript {
   topic: string;
   tags?: string[]; // 精准垂直中文话题标签（不含 #，严禁英文 slug 与跨垂类标签）
   pinQuestion?: string; // 双平台置顶首评高互动提问（二选一/反常识讨论）
-  contentTrack?: 'extreme_science' | 'ai_frontier' | 'history_deep'; // 内容赛道（自动匹配合集、标签与标题风格）
+  contentTrack?: 'extreme_science' | 'ai_frontier' | 'ai_tools' | 'history_deep'; // 内容赛道（自动匹配合集、标签与标题风格）
   contentFormat?: 'short' | 'deep'; // short: 48~62s 爆款短片（默认）；deep: 90~180s 深度中视频
   accountName?: string;
   accountTag?: string;

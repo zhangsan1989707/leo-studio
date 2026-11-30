@@ -4,6 +4,7 @@ import type {
   EpisodeSummary,
   OverviewResponse,
   TaskRecord,
+  TrendsResponse,
   ValidationResult,
 } from './types';
 
@@ -155,5 +156,13 @@ export const api = {
     requestJson<{ ok: boolean }>(`/api/tasks/${encodeURIComponent(id)}/cancel`, {
       method: 'POST',
       body: '{}',
+    }),
+
+  getTrends: () => requestJson<TrendsResponse>('/api/trends'),
+
+  refreshTrends: (payload?: { tier?: string; track?: string; region?: string }) =>
+    requestJson<TrendsResponse>('/api/trends/refresh', {
+      method: 'POST',
+      body: JSON.stringify(payload || {}),
     }),
 };

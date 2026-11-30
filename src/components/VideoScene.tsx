@@ -139,10 +139,36 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
   const newsStart = useCue(v.newsCard?.at, 6);
   const statStart = useCue(v.stat?.at, 16);
 
-  const fallbackScale = interpolate(frame, [0, Math.max(30, duration)], [1.03, 1.15], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const safeDuration = Math.max(30, duration);
+  const motionMode = cfg.motion ?? 'cinematic';
+
+  const getKenBurnsTransform = (localProgress: number, variant = 0) => {
+    const swayX = Math.sin(frame * 0.035 + variant * 1.7) * 10;
+    const swayY = Math.cos(frame * 0.028 + variant * 1.3) * 8;
+    const microRot = Math.sin(frame * 0.022 + variant) * 0.65;
+    if (motionMode === 'zoom-out') {
+      const s = interpolate(localProgress, [0, 1], [1.18, 1.04]);
+      return `scale(${s.toFixed(4)}) translate(${swayX.toFixed(1)}px, ${swayY.toFixed(1)}px)`;
+    }
+    if (motionMode === 'pan-up') {
+      const s = interpolate(localProgress, [0, 1], [1.12, 1.18]);
+      const y = interpolate(localProgress, [0, 1], [28, -28]);
+      return `scale(${s.toFixed(4)}) translate(${(swayX * 0.6).toFixed(1)}px, ${y.toFixed(1)}px)`;
+    }
+    if (motionMode === 'pan-down') {
+      const s = interpolate(localProgress, [0, 1], [1.12, 1.18]);
+      const y = interpolate(localProgress, [0, 1], [-28, 28]);
+      return `scale(${s.toFixed(4)}) translate(${(swayX * 0.6).toFixed(1)}px, ${y.toFixed(1)}px)`;
+    }
+    if (motionMode === 'zoom-in') {
+      const s = interpolate(localProgress, [0, 1], [1.03, 1.17]);
+      return `scale(${s.toFixed(4)})`;
+    }
+    const s = interpolate(localProgress, [0, 1], variant % 2 === 0 ? [1.04, 1.18] : [1.16, 1.05]);
+    const driftX = interpolate(localProgress, [0, 1], variant % 2 === 0 ? [-14, 14] : [14, -14]);
+    const driftY = interpolate(localProgress, [0, 1], variant % 2 === 0 ? [12, -12] : [-10, 10]);
+    return `scale(${s.toFixed(4)}) translate(${(driftX + swayX * 0.5).toFixed(1)}px, ${(driftY + swayY * 0.5).toFixed(1)}px) rotate(${microRot.toFixed(2)}deg)`;
+  };
 
   const renderMediaLayer = () => {
     if (hasVideo && cfg.src) {
@@ -161,17 +187,64 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
       }
       return vid;
     }
-    if (cfg.fallbackImage) {
+
+    const imageList =
+      cfg.fallbackImages && cfg.fallbackImages.length > 0
+        ? cfg.fallbackImages
+        : cfg.fallbackImage
+          ? [cfg.fallbackImage]
+          : [];
+
+    if (imageList.length > 0) {
+      const glowOpacity = 0.14 + 0.08 * Math.sin(frame * 0.07);
+      const segLen = safeDuration / imageList.length;
+      const fadeFrames = Math.min(18, Math.floor(segLen * 0.25));
       return (
-        <Img
-          src={resolveMediaSrc(cfg.fallbackImage)}
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            transform: `scale(${fallbackScale})`,
-          }}
-        />
+        <AbsoluteFill style={{ overflow: 'hidden' }}>
+          {imageList.map((imgSrc, idx) => {
+            const segStart = idx * segLen;
+            const segEnd = (idx + 1) * segLen;
+            const localP = interpolate(frame, [segStart, segEnd], [0, 1], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            });
+            const opacity =
+              imageList.length === 1
+                ? 1
+                : idx === 0
+                  ? 1
+                  : interpolate(frame, [segStart - fadeFrames, segStart + fadeFrames], [0, 1], {
+                      extrapolateLeft: 'clamp',
+                      extrapolateRight: 'clamp',
+                    });
+            return (
+              <Img
+                key={`${imgSrc}-${idx}`}
+                src={resolveMediaSrc(imgSrc)}
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  opacity,
+                  transform: getKenBurnsTransform(localP, idx),
+                }}
+              />
+            );
+          })}
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              pointerEvents: 'none',
+              background: `radial-gradient(circle at ${50 + Math.sin(frame * 0.04) * 18}% ${38 + Math.cos(frame * 0.03) * 12}%, ${th.accentGlow}, transparent 58%)`,
+              opacity: glowOpacity,
+              mixBlendMode: 'screen',
+            }}
+          />
+          <LightSweep start={10} every={75} />
+        </AbsoluteFill>
       );
     }
     return (

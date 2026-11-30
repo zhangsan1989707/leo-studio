@@ -40,9 +40,10 @@ BGM_DIR = PUBLIC_DIR / "bgm"
 IDEAS_FILE = EPISODES_DIR / "IDEAS.md"
 META_FILE = EPISODES_DIR / "workspace_meta.json"
 
-# 让 scripts/pipeline.py 可直接导入复用
+# 让 scripts/pipeline.py 与 trend_scout.py 可直接导入复用
 sys.path.insert(0, str(ROOT_DIR / "scripts"))
 import pipeline as kp  # noqa: E402
+import trend_scout  # noqa: E402
 
 THEMES_INFO = [
     {"id": "dark_yellow", "name": "经典黑底黄字", "bg": "#0A0A0B", "accent": "#FFE600", "text": "#FFFFFF", "isLight": False},
@@ -63,6 +64,7 @@ VOICES_INFO = [
 SCENE_TYPES = [
     {"id": "video", "label": "动态视频 (video)", "desc": "全屏/画中画动态奇观镜头（高留存主力）"},
     {"id": "stickman", "label": "火柴人小剧场 (stickman)", "desc": "声画同步动作+气泡+道具（高留存主力）"},
+    {"id": "diagram", "label": "高级 MG 架构对比 (diagram)", "desc": "Motion Canvas 风格毛玻璃节点+SVG能量光流（取代火柴人）"},
     {"id": "hook", "label": "黄金3秒钩子 (hook)", "desc": "大字砸屏 + 数字冲击 + 贴纸"},
     {"id": "versus", "label": "双雄对比 (versus)", "desc": "新旧方案 / 左右 PK 对撞"},
     {"id": "flow", "label": "架构流程 (flow)", "desc": "原理节点依次点亮与连线生长"},
@@ -904,6 +906,27 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             self._send_json({"tasks": tasks})
             return
 
+        if path == "/api/trends":
+            cache_file = trend_scout.CACHE_PATH
+            if cache_file.is_file():
+                try:
+                    cached = json.loads(cache_file.read_text(encoding="utf-8"))
+                    cached["fromCache"] = True
+                    self._send_json(cached)
+                    return
+                except Exception:
+                    pass
+            self._send_json({
+                "fetchedAt": "",
+                "fetchedAtLocal": "",
+                "fetchedAtTs": 0,
+                "fromCache": True,
+                "totalCount": 0,
+                "sources": [],
+                "items": [],
+            })
+            return
+
         m_task = re.fullmatch(r"/api/tasks/([a-zA-Z0-9_-]+)", path)
         if m_task:
             tid = m_task.group(1)
@@ -1015,6 +1038,24 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 self._send_json({"ok": True, "slug": slug, "summary": summary}, status=201)
             except Exception as exc:
                 self._send_error_json(f"创建剧集失败: {exc}", 400)
+            return
+
+        # 热点雷达：强制实时抓取全网热点 + 国内外平台科普题材
+        if path == "/api/trends/refresh":
+            try:
+                body = self._read_json_body() if int(self.headers.get("Content-Length") or "0") > 0 else {}
+                tier = str(body.get("tier") or "all")
+                track = str(body.get("track") or "all")
+                region = str(body.get("region") or "all")
+                result = trend_scout.scout_trends(
+                    tier_filter=tier,
+                    track_filter=track,
+                    region_filter=region,
+                    use_cache=False,
+                )
+                self._send_json(result)
+            except Exception as exc:
+                self._send_error_json(f"抓取热点失败: {exc}", 500)
             return
 
         # 新建自定义选题

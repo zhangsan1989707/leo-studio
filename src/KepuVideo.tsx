@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { TransitionSeries, linearTiming } from '@remotion/transitions';
 import { slide } from '@remotion/transitions/slide';
 import '@fontsource/noto-sans-sc/900.css';
@@ -51,6 +51,17 @@ const SceneView: React.FC<{ scene: SceneItem; idx: number; accountName: string; 
     }
   }
 
+  const engage = scene.visual.engagePrompt;
+  const engageStart = engage ? resolveCue(scene.words ?? [], fps, engage.at, 12) : -1;
+  const engagePop =
+    engage && frame >= engageStart
+      ? spring({ frame: frame - engageStart, fps, config: { damping: 12, stiffness: 220, mass: 0.6 } })
+      : 0;
+  const engageTone = engage?.tone ?? 'yellow';
+  const engageBg =
+    engageTone === 'red' ? th.red : engageTone === 'cyan' ? th.cyan : '#FFE600';
+  const engageColor = engageTone === 'red' ? '#FFFFFF' : '#111111';
+
   return (
     <SceneCtx.Provider value={{ words: scene.words ?? [], duration }}>
       <AbsoluteFill>
@@ -80,6 +91,44 @@ const SceneView: React.FC<{ scene: SceneItem; idx: number; accountName: string; 
         <AbsoluteFill style={{ transform: `translate(${shakeX}px, ${shakeY}px) scale(${zoom})` }}>
           <SceneRenderer scene={scene} accountName={accountName} duration={duration} />
         </AbsoluteFill>
+        {engage && frame >= engageStart && (
+          <div
+            style={{
+              position: 'absolute',
+              top: 1472,
+              left: 48,
+              right: 120,
+              display: 'flex',
+              justifyContent: 'center',
+              zIndex: 65,
+              pointerEvents: 'none',
+              transform: `translateY(${(1 - engagePop) * 28}px) scale(${0.86 + engagePop * 0.14})`,
+              opacity: Math.min(1, engagePop * 1.4),
+            }}
+          >
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 12,
+                background: engageBg,
+                color: engageColor,
+                fontFamily: FONT,
+                fontSize: 34,
+                fontWeight: 900,
+                padding: '12px 28px',
+                borderRadius: 999,
+                border: '3px solid rgba(0,0,0,0.85)',
+                boxShadow: '0 10px 28px rgba(0,0,0,0.45)',
+                letterSpacing: 0.5,
+              }}
+            >
+              <span>{engage.icon ?? '💬'}</span>
+              <span>{engage.text}</span>
+            </div>
+          </div>
+        )}
+        {engage && <Sfx kind="pop" at={engageStart} volume={0.48} />}
         {idx === 0 && <Flash at={0} len={8} />}
         {resolvedCues.map((c, i) => (
           <React.Fragment key={i}>

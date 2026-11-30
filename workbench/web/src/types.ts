@@ -178,3 +178,44 @@ export interface EpisodeDetailResponse {
   publishInfoText: string;
   sceneTimings: Record<string, number>;
 }
+
+export interface TrendItem {
+  id: string;
+  tier: 'realtime' | 'platform' | string;
+  region: 'cn' | 'global' | string;
+  sourceId: string;
+  sourceName: string;
+  title: string;
+  summary: string;
+  url: string;
+  publishedAt: string;
+  heat: string;
+  track: 'ai_frontier' | 'extreme_science' | 'history_deep' | string;
+  format: 'short' | 'deep' | string;
+  keywords: string[];
+  relevance: number;
+  score: number;
+  suggestedSlug: string;
+  alreadyCovered: boolean;
+}
+
+export interface TrendSourceStat {
+  id: string;
+  name: string;
+  tier: string;
+  region: string;
+  ok: boolean;
+  count: number;
+  ms: number;
+  error: string;
+}
+
+export interface TrendsResponse {
+  fetchedAt: string;
+  fetchedAtLocal: string;
+  fetchedAtTs: number;
+  fromCache: boolean;
+  totalCount: number;
+  sources: TrendSourceStat[];
+  items: TrendItem[];
+}

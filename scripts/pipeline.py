@@ -143,6 +143,7 @@ VALID_SCENE_TYPES = (
     "media",
     "video",
     "stickman",
+    "diagram",
     "riemann",
     "outro",
 )
@@ -190,14 +191,31 @@ _HISTORY_KEYWORDS = (
 )
 
 
+_AI_TOOLS_KEYWORDS = (
+    "github",
+    "开源",
+    "神器",
+    "star",
+    "cli",
+    "mcp",
+    "skill",
+    "skills",
+    "插件",
+    "工具",
+    "部署",
+    "本地运行",
+    "效率",
+)
+
+
 def _norm_text(s: str) -> str:
     return _NORM_RE.sub("", s).lower()
 
 
 def _detect_content_track(episode: dict) -> str:
-    """识别剧集内容赛道：ai_frontier / history_deep / extreme_science。"""
+    """识别剧集内容赛道：ai_tools / ai_frontier / history_deep / extreme_science。"""
     explicit = str(episode.get("contentTrack", "")).strip().lower()
-    if explicit in ("ai_frontier", "history_deep", "extreme_science"):
+    if explicit in ("ai_tools", "ai_frontier", "history_deep", "extreme_science"):
         return explicit
 
     blob = " ".join(
@@ -209,6 +227,8 @@ def _detect_content_track(episode: dict) -> str:
     ).lower()
     if any(k in blob for k in _HISTORY_KEYWORDS):
         return "history_deep"
+    if any(k in blob for k in _AI_TOOLS_KEYWORDS):
+        return "ai_tools"
     if any(k in blob for k in _AI_KEYWORDS):
         return "ai_frontier"
     return "extreme_science"
@@ -279,7 +299,7 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
                 warnings.append(f"tags 含英文 slug 污染标签 #{ts}（请删除，会扰乱平台人群建模）")
             if any(bad in tl for bad in _BAD_TAG_KEYWORDS):
                 warnings.append(f"tags 含劝退型标签 #{ts}（历史数据表明此类标签 2s 跳出率 >60%，请移至平台自主声明勾选）")
-            if track != "ai_frontier" and tl in ("ai", "人工智能"):
+            if track not in ("ai_frontier", "ai_tools") and tl in ("ai", "人工智能"):
                 warnings.append(f"非 AI 赛道（{track}）混入跨垂类标签 #{ts}，会导致抖音/视频号推流人群错配")
 
     theme = ep.get("theme")
@@ -335,6 +355,12 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
             elif chars > 95:
                 warnings.append(f"[{sid}] 配音偏长 ({chars} 字)，单镜可能超过 15 秒")
 
+            # 留存曲线铁律（实测 00:14–00:16 集体低谷）：前 2 镜（前 20 秒）严禁插「先点赞收藏/关注我」打断干货节奏
+            if idx in (0, 1) and any(cta in narration for cta in ("先点赞", "点赞收藏", "关注我", "点个关注")):
+                warnings.append(
+                    f"[{sid}] 前 20 秒内出现「先点赞收藏/关注」引导：抖音留存曲线实测 00:14–16 极易因此出现流失低谷，建议移至后半段或 outro，第 2 镜直接展示真实界面/实证结果"
+                )
+
         visual = sc.get("visual")
         if not isinstance(visual, dict):
             errors.append(f"[{sid}] 缺少 visual 对象")
@@ -367,6 +393,10 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
             isinstance(visual.get("stickman"), dict) and visual["stickman"].get("beats")
         ):
             errors.append(f"[{sid}] stickman 分镜缺少 visual.stickman.beats")
+        elif stype == "diagram" and not (
+            isinstance(visual.get("diagram"), dict) and visual["diagram"].get("lanes")
+        ):
+            errors.append(f"[{sid}] diagram 分镜缺少 visual.diagram.lanes")
 
         nar_norm = _norm_text(narration)
         if nar_norm:
@@ -418,9 +448,17 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
                 for i, bt in enumerate(visual["stickman"].get("beats") or []):
                     if isinstance(bt, dict) and bt.get("at"):
                         at_pairs.append((f"stickman.beats[{i}].at", str(bt["at"])))
+            if isinstance(visual.get("diagram"), dict):
+                for i, ln in enumerate(visual["diagram"].get("lanes") or []):
+                    if isinstance(ln, dict) and ln.get("at"):
+                        at_pairs.append((f"diagram.lanes[{i}].at", str(ln["at"])))
+                if isinstance(visual["diagram"].get("summary"), dict) and visual["diagram"]["summary"].get("at"):
+                    at_pairs.append(("diagram.summary.at", str(visual["diagram"]["summary"]["at"])))
             for i, sc in enumerate(visual.get("sfxCues") or []):
                 if isinstance(sc, dict) and sc.get("at"):
                     at_pairs.append((f"sfxCues[{i}].at", str(sc["at"])))
+            if isinstance(visual.get("engagePrompt"), dict) and visual["engagePrompt"].get("at"):
+                at_pairs.append(("engagePrompt.at", str(visual["engagePrompt"]["at"])))
 
             for field, val in at_pairs:
                 if _norm_text(val) not in nar_norm:
@@ -431,8 +469,28 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
                     if _norm_text(str(kw)) not in nar_norm:
                         warnings.append(f"[{sid}] {kw_field}={kw!r} 未在 narration 中匹配到（字幕不会高亮）")
 
+    # 互动破流质检：拦截弱互动提问 & 鼓励在正片/片尾配置 visual.engagePrompt 弹幕胶囊
+    pin_q = str(ep.get("pinQuestion") or "").strip()
+    outro_q = next(
+        (str((s.get("visual") or {}).get("question") or "").strip() for s in reversed(scenes) if (s.get("visual") or {}).get("question")),
+        "",
+    )
+    eff_q = pin_q or outro_q
     if not has_question:
-        warnings.append("未设置 pinQuestion 或 outro.question（缺少评论区互动钩子，建议补充高争议/二选一提问）")
+        warnings.append("未设置 pinQuestion 或 outro.question（当前赞/评率是破万流最大短板，务必设计二选一/扣1扣2提问）")
+    elif any(weak in eff_q for weak in ("你怎么看", "你觉得呢", "聊聊你的看法")):
+        warnings.append(
+            f"互动提问偏弱（{eff_q!r}）：开放式提问转化极低（实测评论率 <0.05%），建议改为「A还是B二选一 / 干过扣1没干过扣2 / 考考朋友」句式"
+        )
+
+    has_engage_prompt = any(isinstance((s.get("visual") or {}).get("engagePrompt"), dict) for s in scenes)
+    if not has_engage_prompt:
+        warnings.append("全片未配置 visual.engagePrompt 视觉互动胶囊（建议在中段或片尾叠加站队/扣1提示，直接拉升评论与推荐率）")
+
+    if track == "history_deep":
+        warnings.append(
+            "当前赛道为 history_deep：冷启期主号混发古代历史与科技/物理会打散算法人群标签（导致 5s 完播回落），建议聚焦「极端物理+顶流AI」，历史长片单独起号或低频投放"
+        )
 
     # 视觉覆盖率与留白预检：非 outro 分镜至少 75% 应包含 video / media / stickman / bgImage
     body_scenes = [s for s in scenes if s.get("type") != "outro"]
@@ -440,7 +498,7 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
         rich_visual_count = sum(
             1
             for s in body_scenes
-            if s.get("type") in ("video", "media", "stickman")
+            if s.get("type") in ("video", "media", "stickman", "diagram")
             or bool((s.get("visual") or {}).get("bgImage"))
         )
         coverage = rich_visual_count / len(body_scenes)
@@ -720,7 +778,7 @@ def _infer_tags(episode: dict) -> list[str]:
             continue
         if any(bad in tl for bad in _BAD_TAG_KEYWORDS):
             continue
-        if track != "ai_frontier" and tl in ("ai", "人工智能"):
+        if track not in ("ai_frontier", "ai_tools") and tl in ("ai", "人工智能"):
             continue
         seen.add(tl)
         cleaned.append(t)
@@ -730,6 +788,8 @@ def _infer_tags(episode: dict) -> list[str]:
 
     if track == "history_deep":
         return ["历史科普", "中国历史", "古代战役", "硬核历史", "涨知识"]
+    if track == "ai_tools":
+        return ["GitHub", "开源项目", "AI工具", "效率神器", "人工智能"]
     if track == "ai_frontier":
         return ["硬核科普", "人工智能", "科技前沿", "大模型", "涨知识"]
     return ["硬核科普", "冷知识", "涨知识", "万物皆可科普", "科普一下"]
@@ -746,13 +806,17 @@ def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
     raw_short = str(episode.get("shortTitle") or title).strip()
     wechat_short = _truncate_text(raw_short, 16)
 
-    # 抖音作品标题严格限制 ≤30 字（按赛道生成差异化 B 方案，绝不串台）
-    douyin_title_a = _truncate_text(f"{title}：{topic.split('：')[-1]}" if "：" in topic else title, 30)
-    if len(douyin_title_a) < 16 and topic != title:
-        douyin_title_a = _truncate_text(f"{title}｜{topic}", 30)
+    # 抖音作品标题严格限制 ≤30 字（若 title 本身已 ≥16 字则直接使用完整主标题，避免拼接后在半句话处硬截断）
+    if len(title) >= 16:
+        douyin_title_a = _truncate_text(title, 30)
+    else:
+        douyin_title_a = _truncate_text(f"{title}：{topic.split('：')[-1]}" if "：" in topic else title, 30)
+        if len(douyin_title_a) < 16 and topic != title:
+            douyin_title_a = _truncate_text(f"{title}｜{topic}", 30)
 
     b_suffix_map = {
         "history_deep": "翻开正史才看懂真相！",
+        "ai_tools": "实测太香，开源免费直接用！",
         "ai_frontier": "一分钟看懂底层真相！",
         "extreme_science": "真相彻底颠覆你的常识！",
     }
@@ -776,16 +840,19 @@ def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
 
     collection_map = {
         "history_deep": "硬核历史复盘",
+        "ai_tools": "GitHub开源AI神器",
         "ai_frontier": "AI前沿硬核拆解",
         "extreme_science": "极端物理与冷知识奇观",
     }
     share_hook_map = {
         "history_deep": "转给喜欢读历史的朋友，看看这场仗有多反常识！",
+        "ai_tools": "先点赞收藏防走丢，转给天天加班的同事用上这个免费开源神器！",
         "ai_frontier": "转发给关心 AI 趋势的朋友，1分钟跟上最新进展！",
         "extreme_science": "转给身边好奇心爆棚的朋友，考考他知不知道这个冷知识！",
     }
     default_question_map = {
         "history_deep": f"如果换作你是指挥官，面对「{wechat_short}」这一局你会怎么打？",
+        "ai_tools": f"这个开源神器你最想拿来自动化什么软件？需要 GitHub 项目名的评论区扣 1！",
         "ai_frontier": f"关于「{wechat_short}」，你觉得是里程碑还是新风险？选一边聊聊！",
         "extreme_science": f"你以前是不是也被电影骗了？关于「{wechat_short}」你最意外哪一点？",
     }
@@ -818,21 +885,31 @@ def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
     bullets = "\n".join(f"• {t}" for t in bullet_items) if bullet_items else f"• {title}"
     chapters_block = "\n".join(chapters) if chapters else "（渲染生成 timeline.json 后自动提取精确时间戳）"
 
+    platform_advice_map = {
+        "ai_tools": "📱 抖音主力（近1~3个月GitHub新星，高收藏/涨粉）；微信视频号仅大众通用款可同步，纯极客小工具勿发视频号",
+        "extreme_science": "💬 微信视频号主力（30–50岁高完播/高转发）；抖音仅强奇观短爆款可发",
+        "ai_frontier": "📱💬 双平台通吃（顶流AI大事件，抖音重前3秒、视频号重反转传播）",
+        "history_deep": "⚠️ 仅限独立历史号或视频号长片（严禁发往抖音科技主号）",
+    }
+
     copy_text = f"""============================================================
-零、发布前 5 秒防呆自检（数据复盘红线）
+零、发布前 5 秒防呆自检（双平台后台复盘红线）
 ============================================================
-[ ] 标题已粘贴完整且无漏字/错字（严禁只贴 #标签 不写正文！）
+[ ] 平台匹配：{platform_advice_map[track]}
+[ ] 发布时间护栏：抖音主攻 12:30–13:30（避开早 7 点！）；视频号严禁短时间连发，同平台每日最多 1~2 条且间隔 ≥8 小时
+[ ] 标题直接用【方案A】（避免连续多条套用雷同后缀导致审美疲劳，且确保无漏字/错字）
 [ ] 话题标签纯净：无英文 slug、无跨垂类 #AI（非 AI 题）、无 #作品由ai生成
 [ ] 封面已手动上传 out/{episode.get('slug', '')}/{episode.get('slug', '')}_cover.jpeg
-[ ] 发布后 1 分钟内，把文末「置顶首评」发到评论区并置顶
+[ ] 抖音务必填入「视频章节」（实测安装/开源地址章节占 55%+ 点击，助推搜索流量）
+[ ] 发布后 1 分钟内发置顶首评（扣1/二选一），视频号立刻自点「推荐(👍)」并转 1~2 个活跃群撬动「朋友♡」池
 
 ============================================================
 一、抖音创作者中心（Douyin）发布配置  [赛道: {track}]
 ============================================================
 
-【1. 作品标题（严格 ≤30 字，直接填第一栏，重前 3 秒钩子与搜索词）】
-方案A（直击，{len(douyin_title_a)}字）：{douyin_title_a}
-方案B（反转，{len(douyin_title_b)}字）：{douyin_title_b}
+【1. 作品标题（强烈推荐直接用方案A，≤30 字，含具体痛点与搜索关键词）】
+方案A（强烈推荐，{len(douyin_title_a)}字）：{douyin_title_a}
+方案B（备用，{len(douyin_title_b)}字）：{douyin_title_b}
 
 【2. 作品简介 + 话题标签（直接整段复制到「添加作品简介」）】
 {topic}
@@ -851,19 +928,20 @@ def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
 • 自主声明：若含 AI 生成镜头，在平台「自主声明」处按规勾选即可；切勿在正文/话题里打 #作品由ai生成 #ai生成视频（实测 2s 跳出率 >60%）
 
 ============================================================
-二、微信视频号（WeChat Channels）发布配置  [重停留 + 社交转发]
+二、微信视频号（WeChat Channels）发布配置  [重推荐(赞) + 社交转发]
 ============================================================
 
 【1. 短标题（严格 6~16 字，直接填「短标题」栏，绝不报错）】
 {wechat_short}（共{len(wechat_short)}字）
 
-【2. 视频描述 + #话题（直接整段复制到「视频描述」，含社交转发钩子）】
+【2. 视频描述 + #话题（直接整段复制到「视频描述」，含推荐与社交转发钩子）】
 {title}
 {topic}
 
 核心要点：
 {bullets}
 
+👍 涨知识了点个「推荐」，让更多朋友看到！
 👉 {share_hook_map[track]}
 💬 {pin_question}
 
@@ -873,18 +951,23 @@ def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
 • 声明原创：务必勾选底部「声明原创」，开启原创标记与分成
 • 位置：建议清空具体城市（跨地域科普不局限同城池）
 • 添加到合集：归入「{collection_map[track]}」合集，提升连看率
+• 冷启动破冰：发布后第一时间分享至 1~2 个活跃微信群或朋友圈并自点「推荐」，撬动“朋友在看”二阶流量
 
 ============================================================
-三、双平台通用置顶首评互动话术（发布后立即自评并置顶）
+三、双平台破零互动组合拳（解决 0.03% 评论率死穴）
 ============================================================
-💬 {pin_question} 评论区聊聊你的看法！
+1️⃣ 置顶首评（发布 1 分钟内发并置顶）：
+💬 {pin_question}（选边/扣数字，看看评论区哪派人最多！）
+
+2️⃣ 补刀神评（发布 5 分钟后发第二条，激发路人反驳或共鸣）：
+💡 补充一个更离谱的细节：其实很多人第一反应都猜反了，你刚才第 3 秒猜对了吗？
 """
     douyin_txt = ep_out_dir / "douyin_publish_info.txt"
     douyin_txt.write_text(copy_text, encoding="utf-8")
     return douyin_txt
 
 
-def render_video_and_cover(episode: dict) -> Path:
+def render_video_and_cover(episode: dict, aspect: str = "vertical") -> Path:
     slug = episode["slug"]
     ep_out_dir = OUT_DIR / slug
     ep_out_dir.mkdir(parents=True, exist_ok=True)
@@ -896,10 +979,6 @@ def render_video_and_cover(episode: dict) -> Path:
     with open(props_file, "w", encoding="utf-8") as f:
         json.dump({"episode": render_episode}, f, ensure_ascii=False, indent=2)
 
-    dry_video_path = ep_out_dir / f"{slug}_dry.mp4"
-    final_video_path = ep_out_dir / f"{slug}_final.mp4"
-    cover_path = ep_out_dir / f"{slug}_cover.jpeg"
-
     browser_exec = os.environ.get(
         "REMOTION_BROWSER_EXECUTABLE",
         "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -908,57 +987,81 @@ def render_video_and_cover(episode: dict) -> Path:
         [f"--browser-executable={browser_exec}"] if Path(browser_exec).exists() else []
     )
 
-    print(f"\n🖼️ [Step 3/4] 正在渲染抖音 9:16 封面图 (主题: {episode.get('theme', 'dark_yellow')})...")
-    run_cmd(
-        [
-            "npx",
-            "remotion",
-            "still",
-            "src/index.ts",
-            "KepuCover",
-            str(cover_path),
-            f"--props={props_file}",
-            "--image-format=jpeg",
-            *browser_args,
-        ]
-    )
-
-    print(f"\n🎬 [Step 3.5/4] 正在通过 Remotion 渲染 9:16 竖屏高清动画视频（干声轨 1080x1920）...")
-    run_cmd(
-        [
-            "npx",
-            "remotion",
-            "render",
-            "src/index.ts",
-            "KepuVideo",
-            str(dry_video_path),
-            f"--props={props_file}",
-            "--codec=h264",
-            "--crf=18",
-            "--timeout=60000",
-            *browser_args,
-        ]
-    )
-
     bgm_rel = episode.get("bgmFile")
     bgm_abs = (PUBLIC_DIR / bgm_rel) if bgm_rel else None
     bgm_vol = float(episode.get("bgmVolume", 0.26))
 
-    print(
-        f"\n🎚️ [Step 4/4] 正在使用 FFmpeg 进行侧链闪避混音 [{bgm_rel or '无BGM'}] + 响度标准化 (-16 LUFS)..."
-    )
-    mix_bgm_and_master(dry_video_path, bgm_abs, final_video_path, bgm_vol=bgm_vol)
+    targets: list[tuple[str, str, str, str, str]] = []
+    if aspect in ("vertical", "both"):
+        targets.append(("9:16 竖屏 (1080x1920)", "KepuCover", "KepuVideo", "", "_cover.jpeg"))
+    if aspect in ("landscape", "both"):
+        targets.append(
+            (
+                "16:9 横屏 (1920x1080)",
+                "KepuCoverLandscape",
+                "KepuVideoLandscape",
+                "_landscape",
+                "_cover_landscape.jpeg",
+            )
+        )
+
+    last_final = ep_out_dir / f"{slug}_final.mp4"
+    outputs_summary: list[str] = []
+
+    for label, cover_comp, video_comp, suffix, cover_suffix in targets:
+        dry_video_path = ep_out_dir / f"{slug}{suffix}_dry.mp4"
+        final_video_path = ep_out_dir / f"{slug}{suffix}_final.mp4"
+        cover_path = ep_out_dir / f"{slug}{cover_suffix}"
+
+        print(f"\n🖼️ [Step 3/4] 正在渲染 {label} 封面图 (主题: {episode.get('theme', 'dark_yellow')})...")
+        run_cmd(
+            [
+                "npx",
+                "remotion",
+                "still",
+                "src/index.ts",
+                cover_comp,
+                str(cover_path),
+                f"--props={props_file}",
+                "--image-format=jpeg",
+                *browser_args,
+            ]
+        )
+
+        print(f"\n🎬 [Step 3.5/4] 正在通过 Remotion 渲染 {label} 高清动画视频...")
+        run_cmd(
+            [
+                "npx",
+                "remotion",
+                "render",
+                "src/index.ts",
+                video_comp,
+                str(dry_video_path),
+                f"--props={props_file}",
+                "--codec=h264",
+                "--crf=18",
+                "--timeout=60000",
+                *browser_args,
+            ]
+        )
+
+        print(
+            f"\n🎚️ [Step 4/4] 正在使用 FFmpeg 对 {label} 执行侧链闪避混音 [{bgm_rel or '无BGM'}] + 响度标准化 (-16 LUFS)..."
+        )
+        mix_bgm_and_master(dry_video_path, bgm_abs, final_video_path, bgm_vol=bgm_vol)
+        last_final = final_video_path
+        outputs_summary.append(f"📹 {label} 成片: {final_video_path}")
+        outputs_summary.append(f"🖼️ {label} 封面: {cover_path}")
 
     douyin_txt = write_douyin_publish_info(episode, ep_out_dir)
 
     print("\n" + "=" * 65)
     print("🎉 v2 成片制作完成！")
-    print(f"📹 9:16 竖屏成片: {final_video_path}")
-    print(f"🎙️ 干声母版(换BGM用): {dry_video_path}")
-    print(f"🖼️ 9:16 抖音封面: {cover_path}")
+    for line in outputs_summary:
+        print(line)
     print(f"📝 抖音文案标签: {douyin_txt}")
     print("=" * 65 + "\n")
-    return final_video_path
+    return last_final
 
 
 def generate_script_via_gemini(topic: str, slug: str) -> Path:
@@ -1158,6 +1261,13 @@ def main():
         choices=["auto", *VALID_THEMES],
         help="视觉风格: dark_yellow / apple / claude / financial / terminal / auto",
     )
+    render_p.add_argument(
+        "--aspect",
+        type=str,
+        default="vertical",
+        choices=["vertical", "landscape", "both"],
+        help="输出画幅: vertical (9:16) / landscape (16:9) / both (横竖屏双出)",
+    )
 
     topic_p = sub.add_parser("topic", help="输入科普主题，调用 Gemini API 自动生成分镜并渲染成片")
     topic_p.add_argument("topic", type=str, help="科普主题名称")
@@ -1262,7 +1372,7 @@ def main():
             bgm_override=args.bgm,
             theme_override=args.theme,
         )
-        render_video_and_cover(episode)
+        render_video_and_cover(episode, aspect=args.aspect)
     elif args.command == "topic":
         slug = args.slug or f"ep-{hashlib.sha256(args.topic.encode('utf-8')).hexdigest()[:8]}"
         script_path = generate_script_via_gemini(args.topic, slug)

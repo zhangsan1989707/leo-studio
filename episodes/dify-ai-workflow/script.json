@@ -1,0 +1,272 @@
+{
+  "slug": "dify-ai-workflow",
+  "title": "16.2万星封神！拖拽搭AI工作流，不懂代码也能做",
+  "shortTitle": "16万星神器拖拽搭AI工作流",
+  "coverTitle": [
+    "16万星神器",
+    "拖出AI应用！"
+  ],
+  "topic": "GitHub 爆火 16.2 万星开源神作 langgenius/dify！可视化画布拖拽编排多 Agent、企业级知识库 RAG 与全模型接入，Docker 一键私有部署免费商用！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "AI工作流",
+    "效率神器"
+  ],
+  "pinQuestion": "如果不用写一行代码就能拖出专属 AI 应用，你最想先搭一个企业知识库（扣 1），还是全自动办公助手（扣 2）？要项目名扣 1！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "GitHub 狂飙十六万两千星！不用写一行代码，在画布上拖几根连线，普通人五分钟就能搭出企业级 AI 工作流！",
+      "visual": {
+        "kicker": "GitHub 16.2万星神作",
+        "emphasis": [
+          "十六万两千星",
+          "不用写一行代码",
+          "企业级 AI 工作流"
+        ],
+        "redWords": [
+          "五分钟"
+        ],
+        "video": {
+          "src": "episodes/dify-ai-workflow/clips/clip1_dify_canvas.mp4",
+          "fallbackImage": "episodes/dify-ai-workflow/images/dify_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑未来感全息画布，多个发光AI功能节点自动吸附连接，瞬间化作流畅运转的青金色智能应用流",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 162K+ Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 狂飙 16.2 万星！",
+            "tone": "white",
+            "at": "十六万两千星"
+          },
+          {
+            "text": "不用写一行代码！",
+            "tone": "yellow",
+            "at": "不用写一行代码"
+          },
+          {
+            "text": "5 分钟拖出 AI 工作流！",
+            "tone": "red",
+            "at": "五分钟"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "十六万两千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "五分钟",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-stickman-pain",
+      "type": "stickman",
+      "narration": "以前做个 AI 应用有多劝退？写接口、调提示词、搭向量库，没半个月根本跑不起来！先点赞收藏，今天这个神器彻底把门槛打穿！",
+      "visual": {
+        "kicker": "告别手写胶水代码",
+        "title": "写接口 + 搭知识库？以前动辄半个月！",
+        "titleAt": "多劝退",
+        "emphasis": [
+          "写接口",
+          "搭向量库",
+          "点赞收藏"
+        ],
+        "redWords": [
+          "半个月"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先点赞收藏，需要项目名扣 1 👇",
+          "at": "点赞收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "开发者",
+          "stageTag": "痛点拆穿",
+          "beats": [
+            {
+              "at": "写接口",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "光接大模型、拆 PDF 和写知识库检索就秃头了！",
+              "prop": "warning",
+              "propEmoji": "🤯",
+              "propTitle": "传统开发死穴",
+              "propText": "从零手写后端、切分文档、盯 Token 账单太折磨",
+              "tone": "red"
+            },
+            {
+              "at": "点赞收藏",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "Dify 直接把整套 AI 工程打包成可视化积木！",
+              "prop": "lightbulb",
+              "propEmoji": "🧩",
+              "propTitle": "生产级开源底座",
+              "propText": "Apache 2.0 开源可私有部署，全球超 16 万星验证",
+              "tone": "yellow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-3-media-real",
+      "type": "media",
+      "narration": "直接看官方真实界面！这就是 Dify 可视化编排画布，分支判断、循环执行、知识库检索和几十款主流大模型全都像搭乐高一样一拖就通！",
+      "visual": {
+        "kicker": "官方真实界面实拍",
+        "title": "GitHub 官方界面：像搭乐高一样编排 AI",
+        "titleAt": "官方真实界面",
+        "emphasis": [
+          "官方真实界面",
+          "Dify",
+          "知识库检索",
+          "主流大模型"
+        ],
+        "redWords": [
+          "一拖就通"
+        ],
+        "media": {
+          "src": "episodes/dify-ai-workflow/images/dify_workflow_real.png",
+          "badge": "📸 GitHub 官方界面",
+          "caption": "langgenius/dify · 162,000+ Stars 真实可视化画布",
+          "aspect": "16:9",
+          "pan": "zoom-in",
+          "at": "官方真实界面"
+        },
+        "explain": {
+          "text": "内置完整 RAG 知识库 + DeepSeek / Claude / 本地 Ollama 全模型无缝切换",
+          "at": "主流大模型"
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-rag",
+      "type": "video",
+      "narration": "把公司文档和表格直接拖进知识库，自动清洗切片建索引，还自带日志监控和 MCP 工具生态，搭完一键就能发布成网页或 API！",
+      "visual": {
+        "kicker": "开箱即用 · 生产级",
+        "title": "文档秒变知识库 · 一键发布网页或 API",
+        "titleAt": "知识库",
+        "emphasis": [
+          "公司文档",
+          "清洗切片",
+          "MCP 工具生态",
+          "一键就能发布"
+        ],
+        "redWords": [
+          "一键就能发布"
+        ],
+        "video": {
+          "src": "episodes/dify-ai-workflow/clips/clip2_rag_engine.mp4",
+          "fallbackImage": "episodes/dify-ai-workflow/images/dify_rag_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：海量立体发光文档飞入中央透明知识库矩阵，自动切分并点亮精准检索光线，输出闪耀的成品应用界面",
+          "layout": "framed",
+          "badge": "🚀 RAG + MCP 全家桶",
+          "caption": "文档清洗切片 + 混合检索 + 全链路日志追踪",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "一键就能发布",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-deploy",
+      "type": "code",
+      "narration": "更狠的是支持 Docker 一行命令私有化部署在自己电脑或服务器，数据完全不出内网！",
+      "visual": {
+        "kicker": "私有化部署 · 数据安全",
+        "title": "GitHub 搜 langgenius/dify",
+        "titleAt": "一行命令",
+        "bgImage": "episodes/dify-ai-workflow/images/dify_github_card.png",
+        "emphasis": [
+          "Docker",
+          "一行命令",
+          "数据完全不出内网"
+        ],
+        "redWords": [
+          "数据完全不出内网"
+        ],
+        "file": "terminal — langgenius/dify (162K+ ★)",
+        "code": [
+          "# 1. 克隆 16.2 万星开源仓库",
+          "git clone https://github.com/langgenius/dify",
+          "",
+          "# 2. Docker 一键拉起本地可视化画布",
+          "cd dify/docker && docker compose up -d",
+          "",
+          "✓ 零代码拖拽编排 | ✓ 自带 RAG + MCP | ✓ 免费开源"
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你最想先搭知识库扣一，还是办公助手扣二？要项目名扣一！",
+      "visual": {
+        "kicker": "AI风向标 · 开源神器",
+        "emphasis": [
+          "知识库扣一",
+          "办公助手扣二",
+          "项目名扣一"
+        ],
+        "engagePrompt": {
+          "text": "需要 GitHub 项目名的评论区扣 1 👇",
+          "at": "项目名",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 16.2 万星：langgenius/dify（开源免费）",
+            "tone": "yellow"
+          },
+          {
+            "text": "零代码可视化拖拽编排，自带 RAG 知识库与 MCP",
+            "tone": "cyan"
+          },
+          {
+            "text": "Docker 一键私有化部署，主流大模型全兼容",
+            "tone": "green"
+          }
+        ],
+        "question": "想用它搭企业知识库（扣 1）还是全自动办公助手（扣 2）？要项目名评论区扣 1！",
+        "cta": "点赞收藏 · 关注不迷路"
+      }
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "slug": "concat-capcut-alt",
+  "title": "还在每月给剪映充会员？2.2万星开源免费平替终于来了！",
+  "shortTitle": "剪映开源免费平替2.2万星",
+  "coverTitle": [
+    "剪映免费平替",
+    "2.2万星开源"
+  ],
+  "topic": "GitHub 三个月狂飙 2.2 万星的跨平台免费开源视频剪辑神器 jub0t/Concat！号称开源版剪映平替，无 VIP 会员墙、无弹窗广告、全平台本地流畅剪辑！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "视频剪辑",
+    "效率神器",
+    "免费软件"
+  ],
+  "pinQuestion": "你现在剪视频最烦剪映的哪一点？会员越来越贵扣 1，导出水印/限制多扣 2！要这个 2.2 万星开源项目名扣 1！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "还在每个月给剪映充昂贵的超级会员？GitHub 三个月狂飙两万两千星的开源剪辑平替来了，完全免费，还不弹广告！",
+      "visual": {
+        "kicker": "3个月 · 2.2万星爆火平替",
+        "emphasis": [
+          "超级会员",
+          "两万两千星",
+          "完全免费"
+        ],
+        "redWords": [
+          "超级会员",
+          "完全免费"
+        ],
+        "video": {
+          "src": "episodes/concat-capcut-alt/clips/clip1_timeline_free.mp4",
+          "fallbackImage": "episodes/concat-capcut-alt/images/hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑电影级剪辑工作台，悬浮发光的多轨道视频时间轴在空中流畅切割拼接，一把象征会员付费墙的金色锁链被光刃瞬间斩断，画面绽放璀璨蓝金流光",
+          "layout": "fullscreen",
+          "badge": "✂️ 3个月狂飙 22.7K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "告别剪映昂贵 VIP 会员墙！",
+            "tone": "white",
+            "at": "超级会员"
+          },
+          {
+            "text": "GitHub 狂飙 2.2 万星平替！",
+            "tone": "yellow",
+            "at": "两万两千星"
+          },
+          {
+            "text": "全开源免费 · 零广告！",
+            "tone": "red",
+            "at": "完全免费"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "超级会员",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "完全免费",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-real",
+      "type": "media",
+      "narration": "直接看官方真实剪辑界面！它叫 Concat，界面清爽得像原生旗舰软件，多轨时间轴、素材库、实时预览一应俱全，打开就能零门槛直接上手！",
+      "visual": {
+        "kicker": "GitHub 官方真实界面",
+        "title": "极简多轨剪辑台：无广告、无会员弹窗！",
+        "titleAt": "官方真实剪辑界面",
+        "emphasis": [
+          "官方真实剪辑界面",
+          "Concat",
+          "多轨时间轴",
+          "零门槛直接上手"
+        ],
+        "redWords": [
+          "零门槛直接上手"
+        ],
+        "media": {
+          "src": "episodes/concat-capcut-alt/images/ui_real.png",
+          "badge": "📸 GitHub 官方实拍",
+          "caption": "jub0t/Concat · 跨平台开源视频剪辑工作台",
+          "aspect": "16:9",
+          "pan": "zoom-in",
+          "at": "官方真实剪辑界面"
+        },
+        "explain": {
+          "text": "所见即所得 · 没有诱导充会员的角标，导出干净无水印",
+          "at": "零门槛直接上手"
+        }
+      }
+    },
+    {
+      "id": "scene-3-stickman-pain",
+      "type": "stickman",
+      "narration": "现在很多剪辑软件越来越离谱，加个字幕要开会员，调个变速要开会员，甚至导出高清还要二次收费！而 Concat 走纯开源路线，所有核心剪辑能力直接白给，素材全在本地处理绝不上传云端！",
+      "visual": {
+        "kicker": "为什么全网疯传",
+        "title": "告别步步 VIP：本地免费导出无水印！",
+        "titleAt": "直接白给",
+        "emphasis": [
+          "加个字幕要开会员",
+          "二次收费",
+          "直接白给",
+          "绝不上传云端"
+        ],
+        "redWords": [
+          "二次收费",
+          "直接白给"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "创作者",
+          "stageTag": "痛点对比",
+          "beats": [
+            {
+              "at": "二次收费",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "辛苦剪了一小时，点导出突然提示用了 VIP 字体不让导！",
+              "prop": "warning",
+              "propEmoji": "💸",
+              "propTitle": "商业软件套路",
+              "propText": "处处都是付费锁，续费价格一年比一年贵",
+              "tone": "red"
+            },
+            {
+              "at": "绝不上传云端",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "开源本地运行，隐私安全又省钱，社区还在高速迭代！",
+              "prop": "lightbulb",
+              "propEmoji": "🎬",
+              "propTitle": "AGPLv3 纯开源",
+              "propText": "跨平台安装包直接用，零广告零强制登录",
+              "tone": "yellow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-export",
+      "type": "video",
+      "narration": "不管是日常剪口播、做自媒体短视频，还是给团队快速拼片，装上它就能摆脱年费捆绑，轻装上阵！",
+      "visual": {
+        "kicker": "自媒体人福音",
+        "title": "口播 · 短视频 · 拼片轻装上阵",
+        "titleAt": "轻装上阵",
+        "emphasis": [
+          "剪口播",
+          "自媒体短视频",
+          "摆脱年费捆绑",
+          "轻装上阵"
+        ],
+        "redWords": [
+          "摆脱年费捆绑"
+        ],
+        "video": {
+          "src": "episodes/concat-capcut-alt/clips/clip2_fast_render.mp4",
+          "fallbackImage": "episodes/concat-capcut-alt/images/demo_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：暗黑未来感电影渲染进度条飞速推进至100%，一束耀眼青蓝色全息胶片光柱冲出屏幕，呈现出4K极清质感画面",
+          "layout": "framed",
+          "badge": "🚀 本地高清导出",
+          "caption": "跨平台支持 · 持续高频更新的开源剪辑新星",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "轻装上阵",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目在 GitHub 完全开源免费下载，直接搜仓库名进 Releases 页面就能找到对应系统的安装包！",
+      "visual": {
+        "kicker": "开源地址与下载",
+        "title": "GitHub 搜 jub0t/Concat",
+        "titleAt": "安装包",
+        "bgImage": "episodes/concat-capcut-alt/images/github_card.png",
+        "emphasis": [
+          "完全开源免费",
+          "Releases",
+          "安装包"
+        ],
+        "redWords": [
+          "完全开源免费"
+        ],
+        "file": "GitHub — jub0t/Concat (22.7K+ ★)",
+        "code": [
+          "# 3个月狂飙 2.2 万星 · 开源剪映平替",
+          "github.com/jub0t/Concat",
+          "",
+          "# 核心亮点（AGPL-3.0 完全开源免费）",
+          "✓ 清爽现代多轨时间轴，零广告、无 VIP 会员墙",
+          "✓ 纯本地剪辑处理，隐私安全不强绑云端",
+          "✓ 前往 Releases 页面一键下载跨平台客户端"
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你受够剪映涨价了吗？点赞收藏防走丢，要项目名评论区扣一！",
+      "visual": {
+        "kicker": "AI风向标 · 免费平替",
+        "emphasis": [
+          "剪映涨价",
+          "点赞收藏",
+          "项目名评论区扣一"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 点赞收藏 · 需要项目名评论区扣 1 👇",
+          "at": "点赞收藏",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "3 个月 2.2 万星：jub0t/Concat（开源剪映平替）",
+            "tone": "yellow"
+          },
+          {
+            "text": "无广告、无 VIP 会员墙、无导出套路",
+            "tone": "cyan"
+          },
+          {
+            "text": "跨平台本地运行，GitHub Releases 免费下载",
+            "tone": "green"
+          }
+        ],
+        "question": "你最烦剪映哪一点？会员太贵扣 1，导出限制多扣 2！要项目名扣 1！",
+        "cta": "点赞收藏 · 转发收藏"
+      }
+    }
+  ]
+}

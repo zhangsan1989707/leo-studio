@@ -1,0 +1,269 @@
+{
+  "slug": "voyager-pale-blue-dot",
+  "title": "60亿公里外回望地球，人类竟只是0.12个像素！",
+  "shortTitle": "60亿公里外地球仅0.12像素",
+  "coverTitle": [
+    "60亿公里外",
+    "地球仅1点！"
+  ],
+  "topic": "NASA 1990年旅行者1号真实档案《暗淡蓝点》：在太阳光束里悬浮的微小尘埃，装着全人类所有的爱恨与历史，看完瞬间治愈一切焦虑！",
+  "tags": [
+    "宇宙科普",
+    "旅行者1号",
+    "暗淡蓝点",
+    "NASA实拍",
+    "涨知识"
+  ],
+  "pinQuestion": "看到 60 亿公里外只有 0.12 个像素的地球，你第一感觉是宇宙太震撼（扣 1），还是眼前烦恼突然变小了（扣 2）？",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+20%",
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "人类拍过最震撼的一张照片，竟然是在六十亿公里之外拍下的！在那张照片里，整个地球连一个像素点都占不满，只有零点一二个像素！",
+      "visual": {
+        "kicker": "NASA 传世档案",
+        "emphasis": [
+          "六十亿公里",
+          "连一个像素点都占不满",
+          "零点一二个像素"
+        ],
+        "redWords": [
+          "零点一二个像素"
+        ],
+        "video": {
+          "src": "episodes/voyager-pale-blue-dot/clips/clip1_voyager_turn.mp4",
+          "fallbackImage": "episodes/voyager-pale-blue-dot/images/voyager_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：深邃漆黑的星际深空，孤独的金属探测器缓缓调转镜头回望远处微弱如尘埃的淡蓝光点与斜射太阳光束",
+          "layout": "fullscreen",
+          "badge": "🛰️ 60 亿公里回眸",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "60 亿公里外回望地球！",
+            "tone": "white",
+            "at": "六十亿公里"
+          },
+          {
+            "text": "整颗地球仅 0.12 个像素！",
+            "tone": "yellow",
+            "at": "零点一二个像素"
+          },
+          {
+            "text": "人类拍过最震撼的照片！",
+            "tone": "red",
+            "at": "最震撼的一张照片"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "六十亿公里",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "零点一二个像素",
+            "volume": 0.65,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-dot",
+      "type": "media",
+      "narration": "就是这张 1990 年 NASA 真实传回的原图——《暗淡蓝点》！看到那道太阳光束里微弱的小蓝点了吗？那就是我们唯一的家园！",
+      "visual": {
+        "kicker": "NASA 1990 真实原图",
+        "title": "《暗淡蓝点》：悬浮在阳光里的一粒微尘",
+        "titleAt": "暗淡蓝点",
+        "emphasis": [
+          "1990 年",
+          "暗淡蓝点",
+          "唯一的家园"
+        ],
+        "redWords": [
+          "微弱的小蓝点"
+        ],
+        "engagePrompt": {
+          "text": "第一眼看到这个蓝点，你有被震撼到吗？扣 1 👇",
+          "at": "唯一的家园",
+          "icon": "🌍",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/voyager-pale-blue-dot/images/nasa_pale_blue_dot.png",
+          "badge": "📸 NASA 1990 实拍原图",
+          "caption": "Voyager 1 距地球 60 亿公里回眸拍摄 · 仅占 0.12 像素",
+          "aspect": "1:1",
+          "pan": "zoom-in",
+          "at": "暗淡蓝点"
+        },
+        "explain": {
+          "text": "你爱过的每个人、人类全部的历史，都挤在这粒悬浮的蓝尘之上",
+          "at": "唯一的家园"
+        }
+      }
+    },
+    {
+      "id": "scene-3-stickman-story",
+      "type": "stickman",
+      "narration": "当年天文学家卡尔萨根苦苦请求 NASA，让即将飞出太阳系的旅行者一号回头看最后一眼！拍完这张照片，相机就被永久关闭以节省电力！",
+      "visual": {
+        "kicker": "跨越 36 年的告别",
+        "title": "拍完最后一张全家福 · 永久关闭相机",
+        "titleAt": "卡尔萨根",
+        "emphasis": [
+          "卡尔萨根",
+          "旅行者一号",
+          "永久关闭"
+        ],
+        "redWords": [
+          "永久关闭"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "天文迷",
+          "stageTag": "背后故事",
+          "beats": [
+            {
+              "at": "卡尔萨根",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "NASA 最初担心回望太阳会烧毁镜头，萨根足足争取了九年！",
+              "prop": "lightbulb",
+              "propEmoji": "🔭",
+              "propTitle": "最后的回眸",
+              "propText": "1990 年情人节，旅行者 1 号在 60 亿公里外缓缓转身",
+              "tone": "yellow"
+            },
+            {
+              "at": "永久关闭",
+              "speaker": "guest",
+              "pose": "shock",
+              "face": "shock",
+              "bubble": "拍完后立刻断电休眠，从此再也没有回头看过地球一眼！",
+              "prop": "card",
+              "propEmoji": "✨",
+              "propTitle": "如今已飞出 250 亿公里",
+              "propText": "它至今仍在漆黑星际空间孤独远行，永不返航",
+              "tone": "cyan"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-4-media-record",
+      "type": "media",
+      "narration": "它身上还带着这张真实的镀金铜唱片！里面刻着五十五种人类语言问候、流水声和中国古琴曲《流水》，准备送给亿万年后的宇宙！",
+      "visual": {
+        "kicker": "NASA 镀金唱片原物",
+        "title": "带着中国古琴《流水》飞向永恒星海",
+        "titleAt": "镀金铜唱片",
+        "emphasis": [
+          "镀金铜唱片",
+          "五十五种",
+          "古琴曲"
+        ],
+        "redWords": [
+          "亿万年后的宇宙"
+        ],
+        "media": {
+          "src": "episodes/voyager-pale-blue-dot/images/nasa_golden_record.jpg",
+          "badge": "📸 NASA 旅行者金唱片实拍",
+          "caption": "刻录 55 种语言问候、巴赫、贝多芬与中国古琴《流水》",
+          "aspect": "1:1",
+          "pan": "zoom-out",
+          "at": "镀金铜唱片"
+        },
+        "explain": {
+          "text": "就算人类有一天消失，这张金唱片仍将在银河系漂流数十亿年",
+          "at": "古琴曲"
+        }
+      }
+    },
+    {
+      "id": "scene-5-video-cosmic",
+      "type": "video",
+      "narration": "所以每次觉得生活压力大到喘不过气时，就想想这粒零点一二像素的小蓝点，眼前的焦虑好像瞬间就被宇宙治愈了！",
+      "visual": {
+        "kicker": "顶级宇宙级治愈",
+        "title": "在宇宙尺度里，一切焦虑都小如微尘",
+        "titleAt": "宇宙治愈",
+        "emphasis": [
+          "压力大",
+          "小蓝点",
+          "宇宙治愈"
+        ],
+        "redWords": [
+          "瞬间就被宇宙治愈"
+        ],
+        "video": {
+          "src": "episodes/voyager-pale-blue-dot/clips/clip2_cosmic_drift.mp4",
+          "fallbackImage": "episodes/voyager-pale-blue-dot/images/voyager_drift_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：浩瀚壮美的深空星河中，一道温柔金色太阳光束斜穿过黑暗，其中静静悬浮着一颗散发微弱柔光的湛蓝微尘",
+          "layout": "framed",
+          "badge": "🌌 宇宙级浪漫",
+          "caption": "珍惜这颗渺小却承载一切的淡蓝色星球",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "宇宙治愈",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "被震撼到了吧？点个推荐，把这份宇宙级治愈转给身边的朋友！",
+      "visual": {
+        "kicker": "硬核宇宙科普",
+        "emphasis": [
+          "点个推荐",
+          "宇宙级治愈"
+        ],
+        "engagePrompt": {
+          "text": "👍 点个推荐 · 转给最近焦虑的朋友！",
+          "at": "点个推荐",
+          "icon": "❤️",
+          "tone": "red"
+        },
+        "checklist": [
+          {
+            "text": "1990 年旅行者 1 号在 60 亿公里外拍下《暗淡蓝点》",
+            "tone": "yellow"
+          },
+          {
+            "text": "整颗地球仅占 0.12 个像素，拍完即永久关闭相机",
+            "tone": "cyan"
+          },
+          {
+            "text": "机身携镀金唱片与中国古琴《流水》，飞向永恒星海",
+            "tone": "green"
+          }
+        ],
+        "question": "看到 0.12 像素的地球，你是觉得宇宙太震撼（扣 1），还是眼前烦恼突然变小了（扣 2）？",
+        "cta": "点个推荐 · 转给朋友"
+      }
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "slug": "sleep-brain-eating",
+  "title": "连续熬夜3天，大脑居然开始「自己吃自己」？",
+  "shortTitle": "熬夜大脑竟会自己吃自己",
+  "coverTitle": [
+    "连续熬夜3天",
+    "大脑吃自己！"
+  ],
+  "topic": "顶级神经科学实锤：长期睡眠不足会让大脑里的星形胶质细胞失控，从清理垃圾变成吞噬健康神经突触！而且周末狂补觉根本立刻救不回来！",
+  "tags": [
+    "脑科学",
+    "熬夜危害",
+    "健康科普",
+    "冷知识",
+    "涨知识"
+  ],
+  "pinQuestion": "老实说，你昨晚是几点睡的？12点前睡的扣 1，凌晨还在刷手机的扣 2！转给爱熬夜的家人朋友看看！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "你知道吗？只要连续熬夜不睡，你的大脑就会彻底失控，居然开始一口一口「自己吃自己」！这不是吓唬你，而是神经科学实锤！",
+      "visual": {
+        "kicker": "细思极恐 · 脑科学真相",
+        "emphasis": [
+          "连续熬夜",
+          "自己吃自己",
+          "神经科学实锤"
+        ],
+        "redWords": [
+          "彻底失控",
+          "自己吃自己"
+        ],
+        "video": {
+          "src": "episodes/sleep-brain-eating/clips/clip1_brain_synapse.mp4",
+          "fallbackImage": "episodes/sleep-brain-eating/images/brain_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：微观视角发光神经元网络，原本温和清扫的胶质细胞突然泛起警告红光，开始吞噬发光的神经突触连接",
+          "layout": "fullscreen",
+          "badge": "🧠 神经科学实锤",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "连续熬夜不睡？",
+            "tone": "white",
+            "at": "连续熬夜"
+          },
+          {
+            "text": "大脑开始「自己吃自己」！",
+            "tone": "yellow",
+            "at": "自己吃自己"
+          },
+          {
+            "text": "顶级期刊真实发现！",
+            "tone": "red",
+            "at": "神经科学实锤"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "连续熬夜",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "自己吃自己",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-stickman-clean",
+      "type": "stickman",
+      "narration": "先自查：昨晚超过十二点才睡的扣二！正常睡觉时，大脑里的星形胶质细胞就像夜班清洁工，专门把白天的老化碎片扫干净。",
+      "visual": {
+        "kicker": "大脑夜班清洁工",
+        "title": "正常睡眠：温柔清扫脑内垃圾",
+        "titleAt": "星形胶质细胞",
+        "emphasis": [
+          "超过十二点",
+          "星形胶质细胞",
+          "夜班清洁工"
+        ],
+        "redWords": [
+          "扣二"
+        ],
+        "engagePrompt": {
+          "text": "昨晚 12 点后才睡的评论区扣 2 👇",
+          "at": "超过十二点",
+          "icon": "🌙",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "熬夜党",
+          "stageTag": "夜班机制",
+          "beats": [
+            {
+              "at": "超过十二点",
+              "speaker": "guest",
+              "pose": "typing",
+              "face": "smug",
+              "bubble": "才凌晨两点，再刷最后一条视频就睡！",
+              "prop": "card",
+              "propEmoji": "📱",
+              "propTitle": "当代熬夜实录",
+              "propText": "以为少睡几小时，明天喝杯咖啡就补回来了"
+            },
+            {
+              "at": "夜班清洁工",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "大脑有专属清洁队：星形胶质细胞！",
+              "prop": "lightbulb",
+              "propEmoji": "🧹",
+              "propTitle": "正常睡眠模式",
+              "propText": "只清理磨损的老旧碎片，保护记忆与神经连接",
+              "tone": "cyan"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-3-stickman-eat",
+      "type": "stickman",
+      "narration": "但意大利神经科学团队发现：一旦长期熬夜缺觉，这群清洁工就会直接暴走，连负责记忆和思考的健康神经突触都一起吞掉！",
+      "visual": {
+        "kicker": "高能反转 · 清洁工暴走",
+        "title": "熬夜缺觉 → 误吞健康神经突触！",
+        "titleAt": "直接暴走",
+        "emphasis": [
+          "神经科学团队",
+          "长期熬夜缺觉",
+          "健康神经突触"
+        ],
+        "redWords": [
+          "直接暴走",
+          "一起吞掉"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "熬夜党",
+          "stageTag": "实验实锤",
+          "beats": [
+            {
+              "at": "直接暴走",
+              "speaker": "host",
+              "pose": "shock",
+              "face": "shock",
+              "bubble": "发表于《神经科学杂志》：缺觉让吞噬活性暴增！",
+              "prop": "warning",
+              "propEmoji": "⚠️",
+              "propTitle": "清理变「拆家」",
+              "propText": "星形胶质细胞过度活跃，开始修剪原本健康的突触",
+              "tone": "red"
+            },
+            {
+              "at": "一起吞掉",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "难怪熬完夜脑子像浆糊，转头就忘刚想干啥！",
+              "prop": "warning",
+              "propEmoji": "🧠",
+              "propTitle": "长期隐患",
+              "propText": "小胶质细胞同时被激活，还会拉高神经退行风险",
+              "tone": "red"
+            }
+          ]
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "直接暴走",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-video-recover",
+      "type": "video",
+      "narration": "更扎心的是，很多人指望周末睡到中午补觉！可实验证明，一次周末狂睡根本追不回被吞噬的神经连接，规律作息才是唯一解药！",
+      "visual": {
+        "kicker": "打破补觉幻想",
+        "title": "周末狂补觉 ≠ 立刻修好大脑",
+        "titleAt": "周末狂睡",
+        "emphasis": [
+          "周末睡到中午",
+          "追不回",
+          "规律作息"
+        ],
+        "redWords": [
+          "根本追不回",
+          "唯一解药"
+        ],
+        "video": {
+          "src": "episodes/sleep-brain-eating/clips/clip2_brain_heal.mp4",
+          "fallbackImage": "episodes/sleep-brain-eating/images/brain_heal_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：深度睡眠中温和的蓝金色脑脊液波浪缓缓冲刷发光神经元网络，受损暗淡的突触逐渐恢复平静而稳定的金色电脉冲",
+          "layout": "framed",
+          "badge": "💤 深度睡眠修复",
+          "caption": "只有稳定规律的 7~8 小时睡眠才能让脑内清洁回归正常",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "唯一解药",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "今晚别再拿大脑当夜宵了！点个推荐，立刻转给那个总熬夜的人！",
+      "visual": {
+        "kicker": "硬核健康科普",
+        "emphasis": [
+          "别再拿大脑当夜宵",
+          "点个推荐",
+          "总熬夜的人"
+        ],
+        "engagePrompt": {
+          "text": "👍 点个推荐 · 转给总熬夜的 TA！",
+          "at": "点个推荐",
+          "icon": "❤️",
+          "tone": "red"
+        },
+        "checklist": [
+          {
+            "text": "熬夜缺觉会让星形胶质细胞暴走，吞噬健康神经突触",
+            "tone": "red"
+          },
+          {
+            "text": "周末狂补觉无法立刻逆转被过度修剪的神经连接",
+            "tone": "yellow"
+          },
+          {
+            "text": "每天固定时间睡够 7~8 小时，才是大脑唯一解药",
+            "tone": "green"
+          }
+        ],
+        "question": "老实说，你昨晚几点睡的？12点前扣 1，凌晨还在刷手机扣 2！转给爱熬夜的朋友看看！",
+        "cta": "点个推荐 · 转给关心的人"
+      }
+    }
+  ]
+}

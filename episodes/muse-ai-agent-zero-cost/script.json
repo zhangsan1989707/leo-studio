@@ -1,0 +1,244 @@
+{
+  "slug": "muse-ai-agent-zero-cost",
+  "title": "手机AI太离谱！躺着白嫖200刀服务器建站",
+  "shortTitle": "手机AI躺着白嫖服务器和免费域名",
+  "coverTitle": [
+    "手机AI疯了！",
+    "0元白嫖建站！"
+  ],
+  "topic": "实测手机端 AI Agent（Muse）：免绑卡白嫖 AWS 200 美元赠金开服务器、睡醒一句指令全自动部署网站、拍张照自己操控浏览器申请 eu.org 免费域名！",
+  "contentTrack": "ai_frontier",
+  "contentFormat": "short",
+  "theme": "dark_yellow",
+  "tags": [
+    "人工智能",
+    "AI智能体",
+    "硬核科普",
+    "程序员",
+    "科技前沿"
+  ],
+  "pinQuestion": "你现在还自己花钱买服务器写代码吗？想白嫖试玩这个手机AI的扣1，还在观望的扣2！",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+20%",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.24,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "video",
+      "narration": "花钱买服务器写代码建站？彻底过时了！我昨晚躺床上跟手机里的AI聊了会儿天，它居然直接帮我全套白嫖了！",
+      "visual": {
+        "kicker": "全网实测",
+        "emphasis": [
+          "彻底过时",
+          "手机里的AI",
+          "全套白嫖"
+        ],
+        "redWords": [
+          "花钱买服务器"
+        ],
+        "video": {
+          "src": "episodes/muse-ai-agent-zero-cost/assets/clip_aws_chat.mp4",
+          "fallbackImage": "episodes/muse-ai-agent-zero-cost/assets/aws_free.png",
+          "layout": "fullscreen",
+          "badge": "实机录屏 · 全程0代码",
+          "loop": true
+        },
+        "lines": [
+          {
+            "text": "手机AI太离谱！",
+            "tone": "yellow",
+            "at": "花钱"
+          },
+          {
+            "text": "躺着聊天全套白嫖建站",
+            "tone": "red",
+            "at": "全套白嫖"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "彻底过时",
+            "shake": true,
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-aws-free",
+      "type": "video",
+      "narration": "先看第一步有多离谱：它自己查完海外云厂商规则，发现不用绑信用卡就能白嫖两百美元赠金，顺手就在悉尼给我开了台两核服务器。",
+      "visual": {
+        "kicker": "第1步 · 白嫖云主机",
+        "emphasis": [
+          "不用绑信用卡",
+          "两百美元",
+          "两核服务器"
+        ],
+        "redWords": [
+          "离谱"
+        ],
+        "video": {
+          "fallbackImage": "episodes/muse-ai-agent-zero-cost/assets/aws_free.png",
+          "layout": "fullscreen",
+          "badge": "聊天实录 · 免绑卡"
+        },
+        "stat": {
+          "value": 200,
+          "prefix": "$",
+          "suffix": "",
+          "label": "免绑卡白嫖 AWS 赠金",
+          "at": "两百美元"
+        },
+        "newsCard": {
+          "source": "实测记录 · AWS 悉尼节点",
+          "headline": "2核 1G Ubuntu 服务器自动开通",
+          "subline": "100美元注册赠金 + 100美元任务金，0元白嫖",
+          "status": "免绑卡 ✓",
+          "at": "悉尼"
+        }
+      }
+    },
+    {
+      "id": "scene-3-auto-deploy",
+      "type": "video",
+      "narration": "但接下来这步，九成程序员看完都坐不住了！睡前我让它写完导航网站先关机省钱，第二天早上一句开始部署，它自己登控制台敲脚本直接上线！",
+      "visual": {
+        "kicker": "第2步 · 睡后自动部署",
+        "emphasis": [
+          "坐不住了",
+          "先关机省钱",
+          "开始部署",
+          "直接上线"
+        ],
+        "redWords": [
+          "九成程序员"
+        ],
+        "video": {
+          "src": "episodes/muse-ai-agent-zero-cost/assets/clip_auto_deploy.mp4",
+          "fallbackImage": "episodes/muse-ai-agent-zero-cost/assets/deploy_masked.jpg",
+          "layout": "fullscreen",
+          "badge": "实机录屏 · 定时任务上线",
+          "loop": true
+        },
+        "lines": [
+          {
+            "text": "睡前写代码+关机省钱",
+            "tone": "white",
+            "at": "睡前"
+          },
+          {
+            "text": "睡醒1句话全自动上线！",
+            "tone": "yellow",
+            "at": "开始部署"
+          }
+        ],
+        "engagePrompt": {
+          "text": "敢把服务器交给AI管吗？扣1敢 扣2不敢 👇",
+          "at": "坐不住了",
+          "icon": "🔥",
+          "tone": "yellow"
+        }
+      }
+    },
+    {
+      "id": "scene-4-free-domain",
+      "type": "video",
+      "narration": "更离谱的是连域名都没花钱！我拍张后台照片发过去，它自己打开浏览器填表、配解析、过验证，直接帮我把永久免费顶级域名申请通过了！",
+      "visual": {
+        "kicker": "第3步 · 自动接管浏览器",
+        "emphasis": [
+          "没花钱",
+          "打开浏览器",
+          "永久免费顶级域名",
+          "申请通过"
+        ],
+        "redWords": [
+          "更离谱"
+        ],
+        "video": {
+          "fallbackImage": "episodes/muse-ai-agent-zero-cost/assets/euorg_done_masked.png",
+          "layout": "fullscreen",
+          "badge": "AI 接管浏览器实录"
+        },
+        "newsCard": {
+          "source": "EU.ORG 免费域名 · 自动提交",
+          "headline": "永久免费顶级域名申请受理成功！",
+          "subline": "拍张照发给AI → 自动配 DNS 解析 → 一次通过验证",
+          "status": "NO ERROR ✓",
+          "at": "永久免费"
+        }
+      }
+    },
+    {
+      "id": "scene-5-muse-reveal",
+      "type": "media",
+      "narration": "这个能自己操作电脑干活的手机AI叫Muse，现在用屏幕这个邀请码注册，双方还能白领十亿词元额度，零成本直接玩起来！",
+      "visual": {
+        "kicker": "工具揭晓 · 福利彩蛋",
+        "title": "Muse 手机端 AI 智能体",
+        "titleAt": "Muse",
+        "emphasis": [
+          "操作电脑干活",
+          "Muse",
+          "邀请码",
+          "十亿词元",
+          "零成本"
+        ],
+        "redWords": [
+          "白领"
+        ],
+        "bgImage": "episodes/muse-ai-agent-zero-cost/assets/invite.png",
+        "media": {
+          "src": "episodes/muse-ai-agent-zero-cost/assets/invite.png",
+          "aspect": "1:1",
+          "badge": "邀请码：20CMHZ",
+          "caption": "48小时内兑换 · 双方各领 10 亿个 Muse 词元",
+          "pan": "zoom-in",
+          "at": "Muse"
+        },
+        "explain": {
+          "text": "🎁 邀请码 20CMHZ → 免费领 10 亿词元，躺着让 AI 替你干活！",
+          "at": "十亿词元"
+        }
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "全自动干活的AI真的来了！你想让它帮你干啥？评论区扣1聊聊！",
+      "visual": {
+        "kicker": "太炸裂了",
+        "title": "0元白嫖全套建站实测",
+        "emphasis": [
+          "全自动干活",
+          "评论区扣1"
+        ],
+        "bgImage": "episodes/muse-ai-agent-zero-cost/assets/euorg_done_masked.png",
+        "checklist": [
+          {
+            "text": "免绑卡白嫖 AWS 200 美元云主机",
+            "at": "全自动"
+          },
+          {
+            "text": "一句语音定时部署网站 + 免费域名",
+            "at": "干活"
+          },
+          {
+            "text": "Muse 邀请码 20CMHZ 白领 10 亿词元",
+            "at": "帮你"
+          }
+        ],
+        "question": "想白嫖试玩这个手机AI的扣1，想让它帮你干啥写评论区！",
+        "cta": "关注@AI风向标 每天挖一个炸裂AI工具"
+      }
+    }
+  ]
+}

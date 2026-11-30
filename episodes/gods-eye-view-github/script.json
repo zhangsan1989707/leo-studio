@@ -1,0 +1,270 @@
+{
+  "slug": "gods-eye-view-github",
+  "title": "6.7万星开源「上帝之眼」！浏览器里看全球实时卫星和航班",
+  "shortTitle": "浏览器打开开源上帝之眼",
+  "coverTitle": [
+    "6.7万星神器",
+    "浏览器上帝眼"
+  ],
+  "topic": "GitHub 趋势榜第 1、狂飙 6.7 万星开源项目 bilawalsidhu/gods-eye-view！在浏览器本地打开 3D 实时地球，追踪全球真实卫星、航班、轮船与公开摄像头，还能切红外热成像视角！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "黑科技",
+    "AI工具",
+    "科技前沿"
+  ],
+  "pinQuestion": "如果在电脑浏览器里打开这个开源「上帝之眼」，你最想先放大看全球实时航班（扣 1），还是切红外视角看轨道卫星（扣 2）？要项目名扣 1！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "在自己电脑浏览器里打开「上帝之眼」是什么体验？GitHub 刚刚登顶趋势榜第一、狂飙六万七千星的开源神器，能让你实时看遍全球卫星和航班！",
+      "visual": {
+        "kicker": "GitHub 趋势榜第 1 · 6.7万星",
+        "emphasis": [
+          "上帝之眼",
+          "趋势榜第一",
+          "六万七千星",
+          "全球卫星和航班"
+        ],
+        "redWords": [
+          "上帝之眼",
+          "六万七千星"
+        ],
+        "video": {
+          "src": "episodes/gods-eye-view-github/clips/clip1_godseye_globe.mp4",
+          "fallbackImage": "episodes/gods-eye-view-github/images/godseye_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：深邃太空中的全息暗黑3D地球，密密麻麻的金色航班轨迹、青色轨道卫星环与红外战术扫描框同步实时运转",
+          "layout": "fullscreen",
+          "badge": "🛰️ GitHub #1 Trending",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 登顶趋势榜第 1！",
+            "tone": "white",
+            "at": "趋势榜第一"
+          },
+          {
+            "text": "浏览器里的「上帝之眼」！",
+            "tone": "yellow",
+            "at": "上帝之眼"
+          },
+          {
+            "text": "实时追踪全球卫星与航班！",
+            "tone": "red",
+            "at": "全球卫星和航班"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "上帝之眼",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "全球卫星和航班",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-real",
+      "type": "media",
+      "narration": "直接看官方真实画面！这不是科幻电影特效，而是把全球公开的航班应答器、船舶信标、卫星轨道和地震仪全部实时融合到一颗 3D 地球上！",
+      "visual": {
+        "kicker": "GitHub 官方真实画面",
+        "title": "不是特效！全球真实公开信号实时融合",
+        "titleAt": "官方真实画面",
+        "emphasis": [
+          "官方真实画面",
+          "航班应答器",
+          "卫星轨道",
+          "3D 地球"
+        ],
+        "redWords": [
+          "不是科幻电影特效"
+        ],
+        "media": {
+          "src": "episodes/gods-eye-view-github/images/godseye_ui_real.png",
+          "badge": "📸 GitHub 官方实拍",
+          "caption": "bilawalsidhu/gods-eye-view · 67,200+ Stars 实时3D地球",
+          "aspect": "16:9",
+          "pan": "zoom-in",
+          "at": "官方真实画面"
+        },
+        "explain": {
+          "text": "点中任意卫星、飞机、货轮或公开街道摄像头，立刻追踪实时状态",
+          "at": "3D 地球"
+        }
+      }
+    },
+    {
+      "id": "scene-3-stickman-flir",
+      "type": "stickman",
+      "narration": "最炸裂的是它还内置了军用级 FLIR 红外热成像滤镜！一键切进战术驾驶舱视角，你甚至可以直接用自然语言和地球对话，让 AI 帮你查全球动态！",
+      "visual": {
+        "kicker": "战术驾驶舱体验",
+        "title": "FLIR 红外滤镜 + 对话式 AI 查全球！",
+        "titleAt": "红外热成像",
+        "emphasis": [
+          "FLIR",
+          "红外热成像",
+          "自然语言",
+          "查全球动态"
+        ],
+        "redWords": [
+          "最炸裂的是"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "科幻迷",
+          "stageTag": "硬核实测",
+          "beats": [
+            {
+              "at": "红外热成像",
+              "speaker": "guest",
+              "pose": "shock",
+              "face": "shock",
+              "bubble": "切开 FLIR 红外模式，瞬间感觉自己在演谍战大片！",
+              "prop": "card",
+              "propEmoji": "🛰️",
+              "propTitle": "全网爆火 2500 万播放",
+              "propText": "连 JavaScript 之父都亲自点赞太酷了",
+              "tone": "yellow"
+            },
+            {
+              "at": "查全球动态",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "每个数据源都是独立模块，还能直接接入你的 AI Agent！",
+              "prop": "lightbulb",
+              "propEmoji": "🌍",
+              "propTitle": "100% 开源可审计",
+              "propText": "本地浏览器就能跑，零黑盒全透明",
+              "tone": "cyan"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-flir",
+      "type": "video",
+      "narration": "从头顶飞过的空间站，到海峡里的巨型货轮，再到全球实时气象和地震波，平时分散在全网的公开信号，第一次被装进了同一个窗口！",
+      "visual": {
+        "kicker": "多图层实时融合",
+        "title": "空间站 · 航班 · 货轮 · 地震波一屏看穿",
+        "titleAt": "同一个窗口",
+        "emphasis": [
+          "空间站",
+          "巨型货轮",
+          "地震波",
+          "同一个窗口"
+        ],
+        "redWords": [
+          "同一个窗口"
+        ],
+        "video": {
+          "src": "episodes/gods-eye-view-github/clips/clip2_flir_zoom.mp4",
+          "fallbackImage": "episodes/gods-eye-view-github/images/godseye_flir_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：从轨道高速俯冲切入红外热成像视角的海岸与海峡，发光舰船航迹与飞机轨迹在暗绿与琥珀热感网格中清晰锁定",
+          "layout": "framed",
+          "badge": "🔥 FLIR 红外视角",
+          "caption": "卫星轨道 + 航空应答 + 航运信标实时叠加",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "同一个窗口",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目采用 MIT 协议完全开源免费，支持 Pinokio 一键安装或终端本地启动，普通电脑浏览器就能畅玩！",
+      "visual": {
+        "kicker": "开源地址与安装",
+        "title": "GitHub 搜 bilawalsidhu/gods-eye-view",
+        "titleAt": "一键安装",
+        "bgImage": "episodes/gods-eye-view-github/images/godseye_github_card.png",
+        "emphasis": [
+          "MIT 协议",
+          "完全开源免费",
+          "一键安装",
+          "浏览器就能畅玩"
+        ],
+        "redWords": [
+          "完全开源免费"
+        ],
+        "file": "GitHub — bilawalsidhu/gods-eye-view (67K+ ★)",
+        "code": [
+          "# GitHub 趋势榜第 1 · 6.7 万星开源神作",
+          "github.com/bilawalsidhu/gods-eye-view",
+          "",
+          "# 两种极简启动方式（MIT 免费开源）",
+          "1. Pinokio 桌面端搜索 gods-eye-view 一键安装",
+          "2. 本地克隆启动，直接打开浏览器 3D 实时地球",
+          "✓ 航班/卫星/货轮/气象实时追踪 | ✓ 内置 FLIR 滤镜"
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你最想先看航班扣一，还是看卫星扣二？点赞收藏，要项目名扣一！",
+      "visual": {
+        "kicker": "AI风向标 · 黑科技",
+        "emphasis": [
+          "看航班扣一",
+          "看卫星扣二",
+          "点赞收藏"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 点赞收藏 · 需要项目名评论区扣 1 👇",
+          "at": "点赞收藏",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 6.7 万星：bilawalsidhu/gods-eye-view",
+            "tone": "yellow"
+          },
+          {
+            "text": "浏览器本地运行实时 3D 地球，追踪卫星/航班/货轮",
+            "tone": "cyan"
+          },
+          {
+            "text": "内置 FLIR 红外视角 + AI 对话，MIT 免费开源",
+            "tone": "green"
+          }
+        ],
+        "question": "打开这个开源「上帝之眼」，你最想先看全球实时航班（扣 1）还是轨道卫星（扣 2）？要项目名扣 1！",
+        "cta": "点赞收藏 · 转给朋友"
+      }
+    }
+  ]
+}

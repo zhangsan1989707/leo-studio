@@ -1,0 +1,327 @@
+{
+  "slug": "voicestudio-local-ai",
+  "title": "12万星免费神器！电脑断网也能克隆声音配音",
+  "shortTitle": "12万星开源离线AI配音神器",
+  "coverTitle": [
+    "12万星神器",
+    "断网克隆声音"
+  ],
+  "topic": "GitHub 爆火 12 万星的开源离线配音神器 debpalash/VoiceStudio：完全本地运行的 ElevenLabs 平替，支持 646 种语言声音克隆、视频自动译配与有声书制作，零月费零上传！",
+  "tags": [
+    "开源项目",
+    "AI工具",
+    "AI配音",
+    "效率神器",
+    "人工智能"
+  ],
+  "pinQuestion": "你会拿这个离线声音克隆神器来给视频配音（选 A），还是批量做有声书（选 B）？需要 GitHub 开源地址的评论区扣 1！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "不用花一分钱！GitHub 刚刚爆火十二万星的神器，直接把顶级配音棚装进电脑，断网也能克隆声音！",
+      "visual": {
+        "kicker": "GitHub 12万星爆款",
+        "emphasis": [
+          "不用花一分钱",
+          "十二万星",
+          "顶级配音棚",
+          "断网也能克隆声音"
+        ],
+        "redWords": [
+          "断网也能克隆声音"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/voicestudio-local-ai/images/overview.png",
+            "episodes/voicestudio-local-ai/images/voice_cloning.png"
+          ],
+          "fallbackImage": "episodes/voicestudio-local-ai/images/overview.png",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 120K+ Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 暴涨 12 万星！",
+            "tone": "white",
+            "at": "十二万星"
+          },
+          {
+            "text": "免费配音棚装进电脑！",
+            "tone": "yellow",
+            "at": "顶级配音棚"
+          },
+          {
+            "text": "断网也能克隆声音！",
+            "tone": "red",
+            "at": "断网也能克隆声音"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "十二万星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "断网也能克隆声音",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "看这就是它的真实桌面界面，叫 VoiceStudio，开源完全免费，直接把动辄几百块的云端配音按在地上摩擦！",
+      "visual": {
+        "kicker": "真实界面实拍",
+        "title": "VoiceStudio：开源离线版 ElevenLabs",
+        "titleAt": "VoiceStudio",
+        "bgImage": "episodes/voicestudio-local-ai/images/overview.png",
+        "emphasis": [
+          "真实桌面界面",
+          "VoiceStudio",
+          "开源完全免费"
+        ],
+        "redWords": [
+          "按在地上摩擦"
+        ],
+        "media": {
+          "src": "episodes/voicestudio-local-ai/images/voice_cloning.png",
+          "aspect": "16:9",
+          "badge": "🎙️ 官方实景 · 声音克隆工作台",
+          "caption": "上传一段干净参考录音，本地直接克隆高自然度音色",
+          "pan": "zoom-in",
+          "at": "真实桌面界面"
+        },
+        "explain": {
+          "text": "AGPL-3.0 开源免费 · 无需注册账号 · 零订阅月费",
+          "at": "开源完全免费"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "VoiceStudio",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-diagram-compare",
+      "type": "diagram",
+      "narration": "以前用云端工具克隆声音有多坑？不仅按字数疯狂扣费，还要把你的原声传到国外服务器！而它百分百在你自己电脑里离线运行！",
+      "visual": {
+        "kicker": "底层架构对比",
+        "title": "告别按字扣费与隐私泄露 · 100% 本地闭环",
+        "titleAt": "疯狂扣费",
+        "emphasis": [
+          "疯狂扣费",
+          "国外服务器",
+          "离线运行"
+        ],
+        "redWords": [
+          "疯狂扣费",
+          "离线运行"
+        ],
+        "diagram": {
+          "stageTag": "CLOUD vs LOCAL",
+          "lanes": [
+            {
+              "label": "传统云端配音方案",
+              "status": "高危 · 按字扣费",
+              "tone": "red",
+              "at": "疯狂扣费",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🎙️",
+                  "label": "你的原声",
+                  "sub": "上传公网"
+                },
+                {
+                  "icon": "☁️",
+                  "label": "国外服务器",
+                  "sub": "声纹留存"
+                },
+                {
+                  "icon": "💸",
+                  "label": "高额月费",
+                  "sub": "按字扣费"
+                }
+              ],
+              "metrics": [
+                "💸 按字疯狂扣费",
+                "⚠️ 声纹隐私外泄风险"
+              ]
+            },
+            {
+              "label": "VoiceStudio 本地引擎",
+              "status": "安全 · 100% 离线",
+              "tone": "green",
+              "at": "离线运行",
+              "nodes": [
+                {
+                  "icon": "🎙️",
+                  "label": "你的原声",
+                  "sub": "留在硬盘"
+                },
+                {
+                  "icon": "💻",
+                  "label": "本地算力",
+                  "sub": "OmniVoice"
+                },
+                {
+                  "icon": "🔒",
+                  "label": "断网出片",
+                  "sub": "零元无限用"
+                }
+              ],
+              "metrics": [
+                "🔒 断网可用 · 永不上传",
+                "⚡ 零月费 · 开源免费"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "声纹永不出本地电脑 · 彻底告别云端订阅费",
+            "tone": "green",
+            "at": "离线运行"
+          }
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-features",
+      "type": "video",
+      "narration": "不管你是克隆音色、给外语视频自动配音翻译，还是批量做有声书，它一口气支持六百四十六种语言，连旧电脑没显卡也能跑！",
+      "visual": {
+        "kicker": "全能音频工作站",
+        "title": "646 种语言通吃 · 没独显 CPU 也能跑",
+        "titleAt": "六百四十六种语言",
+        "emphasis": [
+          "克隆音色",
+          "自动配音翻译",
+          "六百四十六种语言",
+          "没显卡也能跑"
+        ],
+        "redWords": [
+          "六百四十六种语言"
+        ],
+        "video": {
+          "src": "episodes/voicestudio-local-ai/clips/voicestudio_demo.mp4",
+          "fallbackImages": [
+            "episodes/voicestudio-local-ai/images/dubbing.png",
+            "episodes/voicestudio-local-ai/images/voice_design.png"
+          ],
+          "fallbackImage": "episodes/voicestudio-local-ai/images/dubbing.png",
+          "motion": "pan-up",
+          "layout": "framed",
+          "badge": "🌍 646 种语言全覆盖",
+          "caption": "声音克隆 · 视频自动译配 · 音色设计 · 听写转录 · 有声书",
+          "muted": true,
+          "loop": true
+        },
+        "explain": {
+          "text": "支持苹果 Metal / 英伟达 CUDA / AMD Vulkan 及纯 CPU 运行",
+          "at": "没显卡也能跑"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "六百四十六种语言",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "Mac、Windows、Linux 甚至手机端全支持，下载安装包一键启动，数据彻底留本地，再也不用交月费！",
+      "visual": {
+        "kicker": "开箱即用 · 全平台支持",
+        "title": "下载即用 · 全平台零月费",
+        "titleAt": "一键启动",
+        "bgImage": "episodes/voicestudio-local-ai/images/models.png",
+        "emphasis": [
+          "Mac",
+          "Windows",
+          "一键启动",
+          "再也不用交月费"
+        ],
+        "redWords": [
+          "再也不用交月费"
+        ],
+        "engagePrompt": {
+          "text": "需要 GitHub 项目名的评论区扣 1 👇",
+          "at": "一键启动",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "VoiceStudio · debpalash/VoiceStudio",
+        "code": [
+          "# 支持平台：macOS / Windows / Linux / Android / iOS",
+          "# 加速引擎：Apple Metal / NVIDIA CUDA / Vulkan / CPU",
+          "",
+          "▶ 声音克隆：上传 10 秒干净原声 -> 本地合成",
+          "▶ 视频译配：自动对齐原视频口型节奏翻译配音",
+          "▶ 隐私保障：断网可用 · 零云端上传 · AGPL-3.0 开源"
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你想拿它配音还是做有声书？评论区扣一，我把开源地址发你！",
+      "visual": {
+        "kicker": "AI风向标 · 开源神器",
+        "emphasis": [
+          "配音",
+          "有声书",
+          "评论区扣一"
+        ],
+        "engagePrompt": {
+          "text": "选 A 配音 / 选 B 有声书 · 要地址扣 1 👇",
+          "at": "评论区扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 12 万星：debpalash/VoiceStudio（开源免费）",
+            "tone": "yellow"
+          },
+          {
+            "text": "100% 离线运行，支持 646 种语言克隆与视频译配",
+            "tone": "cyan"
+          },
+          {
+            "text": "Mac / Win / Linux / 手机全支持，没独显也能跑",
+            "tone": "green"
+          }
+        ],
+        "question": "你会拿它给视频配音（选 A），还是做有声书（选 B）？要开源地址的扣 1！",
+        "cta": "点赞收藏 · 关注 AI风向标"
+      }
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "slug": "craft-anything-github",
+  "title": "不到1个月狂飙4.5万星！给AI看一眼软件，直接帮你复刻一套",
+  "shortTitle": "1个月4.5万星AI复刻任何软件",
+  "coverTitle": [
+    "1月4.5万星",
+    "AI复刻全软件"
+  ],
+  "topic": "2026年10月底刚开源就狂飙 4.5 万星的纯 Rust 神器 storytold/craft-anything！指向任何网站、App 或小游戏，AI 自动研究原理并从零复刻出你的专属开源版！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "AI编程",
+    "效率神器"
+  ],
+  "pinQuestion": "如果给 AI 看一眼软件就能帮你复刻一套免费专属版，你最想先复刻哪款软件？评论区打出名字，要 GitHub 项目名扣 1！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "给 AI 看一眼任何网站或软件，它直接从零帮你复刻一套自己的专属版！上个月底刚开源，不到三十天就在 GitHub 狂飙四万五千星！",
+      "visual": {
+        "kicker": "不到1个月 · 4.5万星新王",
+        "emphasis": [
+          "复刻一套自己的专属版",
+          "不到三十天",
+          "四万五千星"
+        ],
+        "redWords": [
+          "复刻一套自己的专属版",
+          "四万五千星"
+        ],
+        "video": {
+          "src": "episodes/craft-anything-github/clips/clip1_craft_clone.mp4",
+          "fallbackImage": "episodes/craft-anything-github/images/craft_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑未来感科技桌面，一只悬浮应用窗口被金色扫描光束透视拆解，瞬间在旁边重构出一套一模一样且闪耀翠绿光晕的全新独立软件界面",
+          "layout": "fullscreen",
+          "badge": "⭐ 30天狂飙 45K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "不到 1 个月狂飙 4.5 万星！",
+            "tone": "white",
+            "at": "四万五千星"
+          },
+          {
+            "text": "给 AI 看一眼任何软件！",
+            "tone": "yellow",
+            "at": "网站或软件"
+          },
+          {
+            "text": "直接从零帮你复刻一套！",
+            "tone": "red",
+            "at": "复刻一套自己的专属版"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "网站或软件",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "四万五千星",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-real",
+      "type": "media",
+      "narration": "直接看官方真实界面！你只要把目标网址或软件指给 Craft Anything，它先用真实工具拆解交互细节，再一步步对照原版打分验收！",
+      "visual": {
+        "kicker": "GitHub 官方真实界面",
+        "title": "自动拆解原版 → 逐页比对打分验收！",
+        "titleAt": "官方真实界面",
+        "emphasis": [
+          "官方真实界面",
+          "Craft Anything",
+          "拆解交互细节",
+          "对照原版打分"
+        ],
+        "redWords": [
+          "对照原版打分"
+        ],
+        "media": {
+          "src": "episodes/craft-anything-github/images/craft_ui_real.png",
+          "badge": "📸 GitHub 官方界面",
+          "caption": "storytold/craft-anything · 实时比对还原度与执行计划",
+          "aspect": "16:9",
+          "pan": "zoom-in",
+          "at": "官方真实界面"
+        },
+        "explain": {
+          "text": "100% 纯 Rust 引擎打造 · 自动列出哪里还没对齐，边测边修",
+          "at": "对照原版打分"
+        }
+      }
+    },
+    {
+      "id": "scene-3-stickman-how",
+      "type": "stickman",
+      "narration": "以前让 AI 仿写软件，基本都是照着截图瞎糊弄，按钮点下去全是假货！它采用干净间工程思路，不抄原码，而是看懂行为逻辑后彻底从零重写！",
+      "visual": {
+        "kicker": "核心黑科技",
+        "title": "告别假壳子：看懂逻辑后干净间重写！",
+        "titleAt": "干净间工程思路",
+        "emphasis": [
+          "照着截图瞎糊弄",
+          "干净间工程思路",
+          "彻底从零重写"
+        ],
+        "redWords": [
+          "全是假货",
+          "彻底从零重写"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "开发者",
+          "stageTag": "原理对比",
+          "beats": [
+            {
+              "at": "照着截图瞎糊弄",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "普通 AI 仿的页面看着挺像，一点击全报错！",
+              "prop": "warning",
+              "propEmoji": "🎭",
+              "propTitle": "旧方案痛点",
+              "propText": "只抄表皮 UI，没有真实逻辑校验",
+              "tone": "red"
+            },
+            {
+              "at": "彻底从零重写",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "先探测真实行为，再派编程 Agent 边写边对齐测试！",
+              "prop": "lightbulb",
+              "propEmoji": "🦀",
+              "propTitle": "Clean-Room 重构",
+              "propText": "MIT/Apache 双开源，跨平台原生跑在 Mac/Win/Linux",
+              "tone": "yellow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-build",
+      "type": "video",
+      "narration": "每一步涉及高风险命令还会弹窗等你亲自点批准，不管是网站、桌面工具还是小游戏，都能看着它像流水线一样自动打磨成型！",
+      "visual": {
+        "kicker": "安全可控 · 边测边修",
+        "title": "网站 · 桌面软件 · 小游戏全自动打磨",
+        "titleAt": "自动打磨成型",
+        "emphasis": [
+          "亲自点批准",
+          "桌面工具",
+          "小游戏",
+          "自动打磨成型"
+        ],
+        "redWords": [
+          "亲自点批准"
+        ],
+        "video": {
+          "src": "episodes/craft-anything-github/clips/clip2_craft_engine.mp4",
+          "fallbackImage": "episodes/craft-anything-github/images/craft_demo_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：精密透明机械臂与金色数字蓝图逐层拼装出一个发光的现代软件窗口，并逐一亮起翠绿校验对勾",
+          "layout": "framed",
+          "badge": "⚙️ 纯 Rust 构建引擎",
+          "caption": "每步高亮还原进度 · 危险操作需人工审批",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "自动打磨成型",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "开源完全免费，支持 Mac、Windows 和 Linux，去 GitHub 搜仓库名就能直接下载体验！",
+      "visual": {
+        "kicker": "开源地址与安装",
+        "title": "GitHub 搜 storytold/craft-anything",
+        "titleAt": "直接下载体验",
+        "bgImage": "episodes/craft-anything-github/images/craft_github_card.png",
+        "emphasis": [
+          "开源完全免费",
+          "Mac",
+          "Windows",
+          "直接下载体验"
+        ],
+        "redWords": [
+          "开源完全免费"
+        ],
+        "file": "GitHub — storytold/craft-anything (45K+ ★)",
+        "code": [
+          "# 2026年10月底新开源 · 不到1个月暴涨 4.5 万星",
+          "github.com/storytold/craft-anything",
+          "",
+          "# 核心亮点",
+          "✓ 100% 纯 Rust 引擎，全平台客户端直接下载",
+          "✓ 自动探测目标软件行为 + 实时还原度验收",
+          "✓ MIT / Apache-2.0 双开源，免费上手"
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你最想先复刻哪款软件？点赞收藏防走丢，要项目名评论区扣一！",
+      "visual": {
+        "kicker": "AI风向标 · 新星雷达",
+        "emphasis": [
+          "复刻哪款软件",
+          "点赞收藏",
+          "项目名评论区扣一"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 点赞收藏 · 需要项目名评论区扣 1 👇",
+          "at": "点赞收藏",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "不到 1 个月 4.5 万星：storytold/craft-anything",
+            "tone": "yellow"
+          },
+          {
+            "text": "纯 Rust 干净间引擎：分析原理 → 自动构建 → 逐页验收",
+            "tone": "cyan"
+          },
+          {
+            "text": "支持 Mac/Win/Linux 免费开源下载",
+            "tone": "green"
+          }
+        ],
+        "question": "如果能用 AI 免费复刻一款软件，你最想先复刻谁？评论区打出名字，要项目名扣 1！",
+        "cta": "点赞收藏 · 关注不迷路"
+      }
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "slug": "gpu-unlock-rtx",
+  "title": "RTX显卡跑AI被锁了一半性能？2.1万星神器一键解锁翻倍！",
+  "shortTitle": "RTX显卡跑AI算力一键翻倍",
+  "coverTitle": [
+    "RTX显卡解锁",
+    "AI算力翻倍!"
+  ],
+  "topic": "2026年10月中刚开源就狂飙 2.1 万星的硬核神器 Zagitta/gpu-unlock！解决老黄给 RTX 20/30/40 系游戏卡强行锁死一半 FP16/BF16 张量算力的限制，不刷 BIOS 不改驱动，Linux 开机前释放最高 2 倍 AI 算力！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "显卡",
+    "AI工具",
+    "硬核科技"
+  ],
+  "pinQuestion": "你现在电脑用的是 RTX 哪一代显卡？30 系扣 1，40 系扣 2，其他显卡扣 3！要这个 2.1 万星开源项目名扣 1！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "你的 RTX 显卡跑本地 AI，其实出厂就被锁死了一半性能！一个月前刚开源狂飙两万一千星的硬核神器，一键帮你把算力直接拉满翻倍！",
+      "visual": {
+        "kicker": "1个月 · 2.1万星硬核爆款",
+        "emphasis": [
+          "锁死了一半性能",
+          "两万一千星",
+          "拉满翻倍"
+        ],
+        "redWords": [
+          "锁死了一半性能",
+          "拉满翻倍"
+        ],
+        "video": {
+          "src": "episodes/gpu-unlock-rtx/clips/clip1_gpu_chain.mp4",
+          "fallbackImage": "episodes/gpu-unlock-rtx/images/hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑微距特写一块高端黑色 GPU 显卡核心，缠绕在芯片上的发光红色数字枷锁轰然碎裂，瞬间爆发出耀眼的翠绿与金色超频算力光流",
+          "layout": "fullscreen",
+          "badge": "⚡ 1个月狂飙 21.3K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "RTX 显卡出厂被锁一半算力！",
+            "tone": "white",
+            "at": "锁死了一半性能"
+          },
+          {
+            "text": "1 个月狂飙 2.1 万星神器！",
+            "tone": "yellow",
+            "at": "两万一千星"
+          },
+          {
+            "text": "AI 张量算力直接翻倍！",
+            "tone": "red",
+            "at": "拉满翻倍"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "锁死了一半性能",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "拉满翻倍",
+            "volume": 0.75,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-bars-bench",
+      "type": "bars",
+      "narration": "直接看官方实测数据！解锁后 RTX 3060 暴涨百分之八十七，RTX 4080 直接从一百零四飙到一百九十三，而 RTX 4090 更是直接翻倍飙到三百二十九！",
+      "visual": {
+        "kicker": "官方实测 BF16 算力（TFLOPS）",
+        "title": "同一块显卡，解锁前后算力直接翻倍！",
+        "titleAt": "官方实测数据",
+        "bgImage": "episodes/gpu-unlock-rtx/images/github_card.png",
+        "emphasis": [
+          "官方实测数据",
+          "RTX 3060",
+          "RTX 4080",
+          "RTX 4090"
+        ],
+        "redWords": [
+          "直接翻倍"
+        ],
+        "bars": [
+          {
+            "label": "RTX 3060 12G（原 27 → 51）",
+            "value": 51,
+            "display": "+87% (51 TF)",
+            "tone": "cyan",
+            "at": "RTX 3060"
+          },
+          {
+            "label": "RTX 3090（原 75 → 125）",
+            "value": 125,
+            "display": "+65% (125 TF)",
+            "tone": "cyan",
+            "at": "RTX 4080"
+          },
+          {
+            "label": "RTX 4080（原 104 → 193）",
+            "value": 193,
+            "display": "+87% (193 TF)",
+            "tone": "yellow",
+            "at": "RTX 4080"
+          },
+          {
+            "label": "RTX 4090（原 165 → 329）",
+            "value": 329,
+            "display": "+99% 翻倍!",
+            "tone": "red",
+            "at": "RTX 4090"
+          }
+        ],
+        "caption": {
+          "text": "实测大模型预填充提速 25%~55% · 生图提速 30%~55%",
+          "at": "RTX 4090"
+        }
+      }
+    },
+    {
+      "id": "scene-3-stickman-why",
+      "type": "stickman",
+      "narration": "为什么会被锁？其实你的消费级显卡和几万块的专业卡用的是同一颗芯片，只是被精准刀法限成了半速！这个神器不用刷 BIOS 也不用魔改驱动，在系统加载驱动前就自动解除封印！",
+      "visual": {
+        "kicker": "硬核原理解密",
+        "title": "同一颗芯片被精准刀法限速，开机前无损解锁！",
+        "titleAt": "同一颗芯片",
+        "emphasis": [
+          "同一颗芯片",
+          "精准刀法",
+          "不用刷 BIOS",
+          "解除封印"
+        ],
+        "redWords": [
+          "精准刀法",
+          "解除封印"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "显卡玩家",
+          "stageTag": "真相揭秘",
+          "beats": [
+            {
+              "at": "精准刀法",
+              "speaker": "guest",
+              "pose": "shock",
+              "face": "shock",
+              "bubble": "花一万多买的 4090，跑 AI 竟然一直只开了一半马力？",
+              "prop": "warning",
+              "propEmoji": "🔪",
+              "propTitle": "消费卡算力封印",
+              "propText": "FP16 / BF16 / TF32 矩阵乘法出厂被限半速",
+              "tone": "red"
+            },
+            {
+              "at": "解除封印",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "不刷 VBIOS、不改官方驱动，更新驱动也不怕失效！",
+              "prop": "lightbulb",
+              "propEmoji": "🚀",
+              "propTitle": "无损内核模块解锁",
+              "propText": "支持 RTX 20 / 30 / 40 全系（Linux 环境）",
+              "tone": "yellow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-speed",
+      "type": "video",
+      "narration": "无论是本地微调大模型、跑生图还是高负载推理，都能实打实白嫖百分之三十到五十以上的提速，老卡直接再战三年！",
+      "visual": {
+        "kicker": "本地 AI 全面提速",
+        "title": "大模型推理 · 微调 · 生图白嫖 +30%~55% 提速",
+        "titleAt": "再战三年",
+        "emphasis": [
+          "微调大模型",
+          "跑生图",
+          "白嫖",
+          "再战三年"
+        ],
+        "redWords": [
+          "再战三年"
+        ],
+        "video": {
+          "src": "episodes/gpu-unlock-rtx/clips/clip2_tensor_surge.mp4",
+          "fallbackImage": "episodes/gpu-unlock-rtx/images/demo_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：俯拍极具科技感的黑色微芯片矩阵阵列，原本只亮起一半的矩阵核心瞬间全部点亮，金色与翠绿光线以两倍速度奔涌推进",
+          "layout": "framed",
+          "badge": "🔥 Tensor Core 全速释放",
+          "caption": "支持 RTX 20 / 30 / 40 系 · 无需魔改驱动",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "再战三年",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "目前支持 Linux 系统下的 RTX 20、30 和 40 系显卡，GPL 协议开源免费，去 GitHub 搜仓库名就能看完整教程！",
+      "visual": {
+        "kicker": "开源地址与支持范围",
+        "title": "GitHub 搜 Zagitta/gpu-unlock",
+        "titleAt": "完整教程",
+        "bgImage": "episodes/gpu-unlock-rtx/images/github_card.png",
+        "emphasis": [
+          "Linux 系统",
+          "开源免费",
+          "完整教程"
+        ],
+        "redWords": [
+          "开源免费"
+        ],
+        "file": "GitHub — Zagitta/gpu-unlock (21.3K+ ★)",
+        "code": [
+          "# 2026年10月刚开源 · 1个月狂飙 2.1 万星",
+          "github.com/Zagitta/gpu-unlock",
+          "",
+          "# 支持与特性（GPL-2.0 免费开源）",
+          "✓ RTX 30系（稳定） / RTX 40系 & 20系（实验支持）",
+          "✓ 最高 2× FP16 / BF16 / TF32 张量算力释放",
+          "✓ 仅需 Linux，不刷 VBIOS、不改官方驱动"
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你用的是 RTX 哪代显卡？点赞收藏，要项目名评论区扣一！",
+      "visual": {
+        "kicker": "AI风向标 · 硬核解锁",
+        "emphasis": [
+          "哪代显卡",
+          "点赞收藏",
+          "项目名评论区扣一"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 点赞收藏 · 需要项目名评论区扣 1 👇",
+          "at": "点赞收藏",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "1 个月 2.1 万星：Zagitta/gpu-unlock",
+            "tone": "yellow"
+          },
+          {
+            "text": "RTX 20/30/40 系解除半速封印，4090 算力直翻 2 倍",
+            "tone": "cyan"
+          },
+          {
+            "text": "Linux 免刷 BIOS 免改驱动，免费开源",
+            "tone": "green"
+          }
+        ],
+        "question": "你现在用的是 RTX 30 系（扣 1）还是 40 系（扣 2）？要项目名扣 1！",
+        "cta": "点赞收藏 · 转给显卡党"
+      }
+    }
+  ]
+}

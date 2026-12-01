@@ -1,0 +1,356 @@
+{
+  "slug": "opendesign-ai-studio",
+  "title": "11万星神器！本地AI全能设计工作台",
+  "shortTitle": "11万星AI全能设计工作台",
+  "coverTitle": [
+    "11万星神器",
+    "AI全能设计台"
+  ],
+  "topic": "GitHub 飙破 11 万星的 Apache-2.0 开源本地 AI 设计工作台 nexu-io/open-design：网页原型、幻灯片、生图、动效视频一条龙生成，自带 151 套品牌规范与 93 套模板，原生接入 DeepSeek/Kimi/本地模型！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI设计",
+    "AI工具",
+    "效率神器"
+  ],
+  "pinQuestion": "你最想用它一键做网页原型（扣 1），还是生成演示动画和幻灯片（扣 2）？需要 GitHub 开源地址的评论区直接打【开源】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破十一万星！画原型、做幻灯片、出图剪动效视频，现在被一个开源本地工作台全包圆了！",
+      "visual": {
+        "kicker": "GitHub 11 万星现象级神器",
+        "emphasis": [
+          "十一万星",
+          "开源本地工作台",
+          "全包圆"
+        ],
+        "redWords": [
+          "全包圆"
+        ],
+        "video": {
+          "src": "episodes/opendesign-ai-studio/clips/opendesign_demo.mp4",
+          "fallbackImages": [
+            "episodes/opendesign-ai-studio/images/hero.png",
+            "episodes/opendesign-ai-studio/images/prototype.png"
+          ],
+          "fallbackImage": "episodes/opendesign-ai-studio/images/hero.png",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 110K Stars",
+          "muted": true,
+          "loop": true
+        },
+        "lines": [
+          {
+            "text": "狂飙 11 万星开源新王！",
+            "tone": "white",
+            "at": "十一万星"
+          },
+          {
+            "text": "网页 / PPT / 视频全能工作台！",
+            "tone": "yellow",
+            "at": "开源本地工作台"
+          },
+          {
+            "text": "本地开源全包圆！",
+            "tone": "red",
+            "at": "全包圆"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "十一万星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "全包圆",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "看这就是它的真实桌面界面，叫 OpenDesign！写一句需求，立刻帮你把整套界面和规范直接落盘，还能随时用自然语言微调！",
+      "visual": {
+        "kicker": "官方真实工作台界面",
+        "title": "OpenDesign：开源本地 AI 设计室",
+        "titleAt": "OpenDesign",
+        "bgImage": "episodes/opendesign-ai-studio/images/hero.png",
+        "emphasis": [
+          "真实桌面界面",
+          "OpenDesign",
+          "直接落盘",
+          "自然语言微调"
+        ],
+        "redWords": [
+          "直接落盘"
+        ],
+        "media": {
+          "src": "episodes/opendesign-ai-studio/images/workspace.png",
+          "aspect": "16:9",
+          "badge": "🎨 官方实景 · 苹果/微软双端原生",
+          "caption": "自带 151 套品牌视觉规范与 93 套出图模板，改完直接本地导出",
+          "pan": "zoom-in",
+          "at": "真实桌面界面"
+        },
+        "explain": {
+          "text": "Apache-2.0 开源免费 · 原型 / PPT / 图像 / 动效一屏搞定",
+          "at": "自然语言微调"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "OpenDesign",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-diagram-compare",
+      "type": "diagram",
+      "narration": "以前做套设计有多烧钱？原型软件、会员模板、生图和视频工具每月交好几份钱！而它一套开源免费，全格式直接本地导！",
+      "visual": {
+        "kicker": "成本与工作流对比",
+        "title": "告别四五份会员收割 · 本地一套全搞定",
+        "titleAt": "开源免费",
+        "emphasis": [
+          "每月交好几份钱",
+          "开源免费",
+          "本地导"
+        ],
+        "redWords": [
+          "开源免费"
+        ],
+        "diagram": {
+          "stageTag": "SAAS STACK vs OPENDESIGN",
+          "lanes": [
+            {
+              "label": "传统多平台付费订阅流",
+              "status": "多份月费 · 工程割裂",
+              "tone": "red",
+              "at": "每月交好几份钱",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🎨",
+                  "label": "原型工具",
+                  "sub": "按席位付费"
+                },
+                {
+                  "icon": "📊",
+                  "label": "PPT 会员",
+                  "sub": "模板单独买"
+                },
+                {
+                  "icon": "🎬",
+                  "label": "动效视频",
+                  "sub": "导出版权贵"
+                }
+              ],
+              "metrics": [
+                "💸 每年多平台订阅轻松破数千元",
+                "😫 文件来回导入导出风格全乱"
+              ]
+            },
+            {
+              "label": "OpenDesign 开源本地引擎",
+              "status": "Apache-2.0 免费 · 本地优先",
+              "tone": "green",
+              "at": "开源免费",
+              "nodes": [
+                {
+                  "icon": "🖥️",
+                  "label": "网页原型",
+                  "sub": "实时预览可改"
+                },
+                {
+                  "icon": "📑",
+                  "label": "15套PPT模板",
+                  "sub": "导PDF/PPTX"
+                },
+                {
+                  "icon": "⚡",
+                  "label": "动效导出",
+                  "sub": "直出高清MP4"
+                }
+              ],
+              "metrics": [
+                "⚡ 内置 151 套品牌规范 + 11 套动效模板",
+                "🔒 本地优先运行 · 彻底告别 SaaS 锁定"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "一套免费开源客户端，打通原型、PPT、图像与动效视频全链路",
+            "tone": "green",
+            "at": "本地导"
+          }
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-demo",
+      "type": "video",
+      "narration": "不仅能一句话生成整套网页和仪表盘原型，还能套用三十六套幻灯片主题，甚至直接用代码渲染出高清产品宣传视频！",
+      "visual": {
+        "kicker": "官方多品类成果实景",
+        "title": "网页原型 · 杂志级 PPT · 动效视频一网打尽",
+        "titleAt": "仪表盘原型",
+        "emphasis": [
+          "仪表盘原型",
+          "幻灯片主题",
+          "高清产品宣传视频"
+        ],
+        "redWords": [
+          "高清产品宣传视频"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/opendesign-ai-studio/images/prototype.png",
+            "episodes/opendesign-ai-studio/images/slides.png",
+            "episodes/opendesign-ai-studio/images/image_gen.png"
+          ],
+          "fallbackImage": "episodes/opendesign-ai-studio/images/prototype.png",
+          "motion": "cinematic",
+          "layout": "framed",
+          "badge": "🔥 官方实景 · 36 套主题 + 动效引擎",
+          "caption": "原型直出 HTML/React · 幻灯片支持演讲者备注与 PPTX/PDF 导出",
+          "muted": true
+        },
+        "explain": {
+          "text": "内置 11 套 HyperFrames 动效模板 · 自动导出 1080p MP4",
+          "at": "高清产品宣传视频"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "幻灯片主题",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "采用开源协议完全免费，原生支持苹果和微软桌面客户端，还能直接填深度求索或本地模型密钥，数据全程留自己电脑！",
+      "visual": {
+        "kicker": "开箱即用 · 自带模型密钥",
+        "title": "GitHub 搜 nexu-io/open-design",
+        "titleAt": "开源协议",
+        "bgImage": "episodes/opendesign-ai-studio/images/slides.png",
+        "emphasis": [
+          "开源协议",
+          "完全免费",
+          "深度求索",
+          "数据全程留自己电脑"
+        ],
+        "redWords": [
+          "数据全程留自己电脑"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "开源协议",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — nexu-io/open-design (Apache-2.0)",
+        "code": [
+          "# 原生桌面端：macOS (Apple Silicon/Intel) + Windows",
+          "# 模型自由：支持 DeepSeek / Kimi / Claude / Gemini / Ollama",
+          "",
+          "▶ 四大引擎：网页原型 · 幻灯片 · 生图 · MP4 动效",
+          "▶ 内置资产：151 套品牌规范 · 93 套生图提示词模板",
+          "▶ 开源协议：Apache-2.0 · 本地优先 · 零订阅捆绑"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "数据全程留自己电脑",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你想先拿它做网页原型扣一，还是做幻灯片扣二？要地址打开源！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "网页原型扣一",
+          "幻灯片扣二",
+          "打开源"
+        ],
+        "engagePrompt": {
+          "text": "做原型扣 1 / 做 PPT 扣 2 · 要地址打【开源】👇",
+          "at": "网页原型扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 11 万星：nexu-io/open-design（开源免费）",
+            "tone": "yellow"
+          },
+          {
+            "text": "原型、PPT、生图、MP4 动效视频一屏全搞定",
+            "tone": "cyan"
+          },
+          {
+            "text": "151 套品牌规范 + 支持 DeepSeek 与本地模型",
+            "tone": "green"
+          }
+        ],
+        "question": "你最想用它一键做网页原型（扣 1），还是生成演示动画和幻灯片（扣 2）？要项目地址评论区打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ],
+  "coverImage": "episodes/opendesign-ai-studio/images/hero.png",
+  "coverChips": [
+    {
+      "icon": "🖥️",
+      "label": "网页原型",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "📑",
+      "label": "AI做PPT",
+      "color": "#A855F7"
+    },
+    {
+      "icon": "🎨",
+      "label": "高清生图",
+      "color": "#F472B6"
+    },
+    {
+      "icon": "🎬",
+      "label": "动效MP4",
+      "color": "#FBBF24"
+    }
+  ]
+}

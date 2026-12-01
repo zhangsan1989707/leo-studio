@@ -1,10 +1,33 @@
 {
   "slug": "pdfcraft-rust-pdf",
-  "title": "改个PDF还要开年费VIP？2.2万星纯Rust开源神器彻底免费！",
-  "shortTitle": "纯Rust开源PDF免费神器",
+  "title": "2.2万星神器！免费开源PDF无VIP不卡顿",
+  "shortTitle": "2.2万星免费开源PDF神器",
   "coverTitle": [
-    "PDF免费神器",
-    "无VIP不卡顿"
+    "2.2万星神器",
+    "PDF全免费！"
+  ],
+  "coverImage": "episodes/pdfcraft-rust-pdf/images/ui_real.png",
+  "coverChips": [
+    {
+      "icon": "📄",
+      "label": "阅读编辑",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "✂️",
+      "label": "合并拆分",
+      "color": "#A855F7"
+    },
+    {
+      "icon": "🔍",
+      "label": "OCR校对",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🔓",
+      "label": "无VIP免费",
+      "color": "#FBBF24"
+    }
   ],
   "topic": "2026年9月底刚开源就狂飙 2.2 万星的纯 Rust PDF 阅读与编辑神器 storytold/pdfcraft！不强制登录、零广告追踪，支持阅读、合并、拆分、加密、表单与 OCR 校对，全平台原生秒开！",
   "tags": [

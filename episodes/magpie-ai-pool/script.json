@@ -14,7 +14,7 @@
     "AI编程",
     "效率神器"
   ],
-  "pinQuestion": "你现在手里同时买了几个 AI 会员？1 个扣 1，2 个以上扣 2！要这个 4.2 万星项目名的评论区扣 1！",
+  "pinQuestion": "你手里同时买了几个 AI 会员？1 个扣 1，2 个以上扣 2！需要这个 4.2 万星聚合神器地址的评论区直接打【开源】！",
   "contentTrack": "ai_tools",
   "contentFormat": "short",
   "accountName": "AI风向标",
@@ -31,7 +31,7 @@
     {
       "id": "scene-1-video-hook",
       "type": "video",
-      "narration": "你花钱买的 Claude、ChatGPT 和 Kimi 会员总有额度浪费？两个月狂飙四万两千星的开源神器，把你所有 AI 套餐合成一个超级池！",
+      "narration": "买的 Claude、ChatGPT 和 Kimi 会员总有额度浪费？四万两千星开源神器，把所有 AI 套餐合成一个超级池！",
       "visual": {
         "kicker": "2个月 · 4.2万星新爆款",
         "emphasis": [
@@ -87,7 +87,7 @@
     {
       "id": "scene-2-media-real",
       "type": "media",
-      "narration": "直接看官方真实界面！只要把你已有的会员账号接进 Magpie，就能用 ChatGPT 额度跑 Claude Code，也能拿 Claude 额度喂给 Codex，彻底打破平台锁定！",
+      "narration": "看官方真实界面！把已有会员接进 Magpie，就能用 ChatGPT 额度跑 Claude Code，也能拿 Claude 喂给 Codex，彻底打破锁定！",
       "visual": {
         "kicker": "GitHub 官方真实界面",
         "title": "任何会员额度 → 任意 AI 客户端随便混用！",
@@ -95,12 +95,9 @@
         "emphasis": [
           "官方真实界面",
           "Magpie",
-          "Claude Code",
-          "打破平台锁定"
+          "Claude Code"
         ],
-        "redWords": [
-          "打破平台锁定"
-        ],
+        "redWords": [],
         "media": {
           "src": "episodes/magpie-ai-pool/images/ui_real.png",
           "badge": "📸 GitHub 官方界面",
@@ -110,58 +107,96 @@
           "at": "官方真实界面"
         },
         "explain": {
-          "text": "一次登录接入所有订阅 · 所有客户端共享同一个统一池",
-          "at": "打破平台锁定"
-        }
+          "text": "一次登录接入所有订阅 · 所有客户端共享同一个统一池"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "Magpie",
+            "volume": 0.5
+          }
+        ]
       }
     },
     {
       "id": "scene-3-stickman-failover",
-      "type": "stickman",
-      "narration": "以前写代码写到最顺手时，突然弹窗提示额度用完，只能干瞪眼等刷新！现在只要其中一个套餐触发限流，它毫秒级自动切到你池子里的下一个会员，全程零中断！",
+      "type": "diagram",
+      "narration": "以前写代码正顺手突然限流，只能干瞪眼等刷新！现在触发限流，它毫秒级自动切到池子里下个会员，全程零中断！",
       "visual": {
         "kicker": "核心痛点解决",
         "title": "额度用光自动接力，干活全程零中断！",
         "titleAt": "自动切到",
         "emphasis": [
-          "额度用完",
           "触发限流",
           "全程零中断"
         ],
         "redWords": [
-          "额度用完",
           "全程零中断"
         ],
-        "stickman": {
-          "hostLabel": "科普君",
-          "guestLabel": "打工人",
-          "stageTag": "自动切换",
-          "beats": [
+        "diagram": {
+          "stageTag": "SINGLE vs SUPER POOL",
+          "lanes": [
             {
-              "at": "额度用完",
-              "speaker": "guest",
-              "pose": "panic",
-              "face": "sweat",
-              "bubble": "正改核心 Bug 呢，Claude 突然限流要等 4 小时！",
-              "prop": "warning",
-              "propEmoji": "🚫",
-              "propTitle": "旧痛点：单平台卡死",
-              "propText": "明明另买了好几个会员，却没法自动顶上",
-              "tone": "red"
+              "label": "单平台死绑模式",
+              "status": "限流卡死 · 额度浪费",
+              "tone": "red",
+              "at": "限流",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "💻",
+                  "label": "高频写代码",
+                  "sub": "正到关键处"
+                },
+                {
+                  "icon": "🚫",
+                  "label": "触发限流",
+                  "sub": "额度用完"
+                },
+                {
+                  "icon": "⏳",
+                  "label": "干等 4 小时",
+                  "sub": "被迫停工"
+                }
+              ],
+              "metrics": [
+                "🚫 单账号一满就卡死",
+                "💸 别的会员闲置浪费"
+              ]
             },
             {
-              "at": "全程零中断",
-              "speaker": "host",
-              "pose": "point",
-              "face": "happy",
-              "bubble": "Magpie 自动把请求无缝转给下一个有额度的套餐！",
-              "prop": "lightbulb",
-              "propEmoji": "⚡",
-              "propTitle": "智能故障接力",
-              "propText": "写代码不打断，每一分会员费都榨干用满",
-              "tone": "yellow"
+              "label": "Magpie 超级额度池",
+              "status": "毫秒接力 · 全程不断",
+              "tone": "green",
+              "at": "毫秒级",
+              "nodes": [
+                {
+                  "icon": "📡",
+                  "label": "实时监测",
+                  "sub": "识别限流"
+                },
+                {
+                  "icon": "⚡",
+                  "label": "毫秒级路由",
+                  "sub": "自动无缝切换"
+                },
+                {
+                  "icon": "💎",
+                  "label": "下个会员顶上",
+                  "sub": "全程零中断"
+                }
+              ],
+              "metrics": [
+                "⚡ Claude / GPT / Kimi 混用",
+                "💎 每一分会员费榨干"
+              ]
             }
-          ]
+          ],
+          "summary": {
+            "text": "智能故障接力 · 所有 AI 会员额度彻底榨干用满",
+            "tone": "green",
+            "at": "全程零中断"
+          }
         }
       }
     },
@@ -226,23 +261,34 @@
           "✓ 聚合 Claude / ChatGPT / Copilot / Kimi / GLM 订阅",
           "✓ 任意额度耗尽自动切换下一个，开发零中断",
           "✓ 支持 macOS / Windows / Linux / Docker 本地运行"
-        ]
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "GitHub",
+            "volume": 0.55
+          }
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "GitHub",
+          "icon": "⭐",
+          "tone": "yellow"
+        }
       }
     },
     {
       "id": "scene-6-outro",
       "type": "outro",
-      "narration": "你手里买了几个 AI 会员？点赞收藏，要项目名评论区扣一！",
+      "narration": "你买了几个 AI 会员？一个扣一，多个扣二，要地址打开源！",
       "visual": {
         "kicker": "AI风向标 · 效率神器",
         "emphasis": [
-          "几个 AI 会员",
-          "点赞收藏",
-          "项目名评论区扣一"
+          "几个 AI 会员"
         ],
         "engagePrompt": {
-          "text": "⭐ 点赞收藏 · 需要项目名评论区扣 1 👇",
-          "at": "点赞收藏",
+          "text": "1个扣 1 / 多个扣 2 · 要地址打【开源】👇",
+          "at": "扣一",
           "icon": "💬",
           "tone": "yellow"
         },
@@ -260,8 +306,8 @@
             "tone": "green"
           }
         ],
-        "question": "你现在同时买了几个 AI 会员？1 个扣 1，2 个以上扣 2！要项目名扣 1！",
-        "cta": "点赞收藏 · 关注不迷路"
+        "question": "你手里买了几个 AI 会员？1 个扣 1，2 个以上扣 2；要地址打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
       }
     }
   ]

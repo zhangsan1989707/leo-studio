@@ -14,7 +14,7 @@
     "效率神器",
     "免费软件"
   ],
-  "pinQuestion": "你现在剪视频最烦剪映的哪一点？会员越来越贵扣 1，导出水印/限制多扣 2！要这个 2.2 万星开源项目名扣 1！",
+  "pinQuestion": "你剪视频最烦剪映的哪一点？会员越来越贵扣 1，导出水印/限制多扣 2！需要这个 2.2 万星开源地址的评论区直接打【开源】！",
   "contentTrack": "ai_tools",
   "contentFormat": "short",
   "accountName": "AI风向标",
@@ -112,57 +112,94 @@
         "explain": {
           "text": "所见即所得 · 没有诱导充会员的角标，导出干净无水印",
           "at": "零门槛直接上手"
-        }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "Concat",
+            "volume": 0.5
+          }
+        ]
       }
     },
     {
       "id": "scene-3-stickman-pain",
-      "type": "stickman",
-      "narration": "现在很多剪辑软件越来越离谱，加个字幕要开会员，调个变速要开会员，甚至导出高清还要二次收费！而 Concat 走纯开源路线，所有核心剪辑能力直接白给，素材全在本地处理绝不上传云端！",
+      "type": "diagram",
+      "narration": "很多剪辑软件越来越离谱，加字幕要会员、导出高清还要二次收费！而 Concat 走纯开源路线，核心功能全白给，素材本地处理绝不上传云端！",
       "visual": {
         "kicker": "为什么全网疯传",
         "title": "告别步步 VIP：本地免费导出无水印！",
-        "titleAt": "直接白给",
         "emphasis": [
-          "加个字幕要开会员",
           "二次收费",
-          "直接白给",
           "绝不上传云端"
         ],
         "redWords": [
-          "二次收费",
-          "直接白给"
+          "二次收费"
         ],
-        "stickman": {
-          "hostLabel": "科普君",
-          "guestLabel": "创作者",
-          "stageTag": "痛点对比",
-          "beats": [
+        "diagram": {
+          "stageTag": "VIP vs OPEN SOURCE",
+          "lanes": [
             {
+              "label": "商业剪辑软件",
+              "status": "处处 VIP · 二次收费",
+              "tone": "red",
               "at": "二次收费",
-              "speaker": "guest",
-              "pose": "panic",
-              "face": "sweat",
-              "bubble": "辛苦剪了一小时，点导出突然提示用了 VIP 字体不让导！",
-              "prop": "warning",
-              "propEmoji": "💸",
-              "propTitle": "商业软件套路",
-              "propText": "处处都是付费锁，续费价格一年比一年贵",
-              "tone": "red"
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🔤",
+                  "label": "加字幕",
+                  "sub": "开会员"
+                },
+                {
+                  "icon": "⏩",
+                  "label": "调变速",
+                  "sub": "开会员"
+                },
+                {
+                  "icon": "💸",
+                  "label": "导高清",
+                  "sub": "二次收费"
+                }
+              ],
+              "metrics": [
+                "💸 续费越来越贵",
+                "🔒 处处付费锁"
+              ]
             },
             {
-              "at": "绝不上传云端",
-              "speaker": "host",
-              "pose": "point",
-              "face": "happy",
-              "bubble": "开源本地运行，隐私安全又省钱，社区还在高速迭代！",
-              "prop": "lightbulb",
-              "propEmoji": "🎬",
-              "propTitle": "AGPLv3 纯开源",
-              "propText": "跨平台安装包直接用，零广告零强制登录",
-              "tone": "yellow"
+              "label": "Concat 纯开源平替",
+              "status": "AGPLv3 · 永久免费",
+              "tone": "green",
+              "at": "纯开源",
+              "nodes": [
+                {
+                  "icon": "🎬",
+                  "label": "多轨剪辑",
+                  "sub": "全功能白给"
+                },
+                {
+                  "icon": "💻",
+                  "label": "本地处理",
+                  "sub": "绝不上传"
+                },
+                {
+                  "icon": "✅",
+                  "label": "无水印导出",
+                  "sub": "零广告免费"
+                }
+              ],
+              "metrics": [
+                "🎬 零广告零强制登录",
+                "🔒 本地隐私安全"
+              ]
             }
-          ]
+          ],
+          "summary": {
+            "text": "核心剪辑全免费 · 彻底告别年费捆绑",
+            "tone": "green",
+            "at": "绝不上传云端"
+          }
         }
       }
     },
@@ -227,23 +264,34 @@
           "✓ 清爽现代多轨时间轴，零广告、无 VIP 会员墙",
           "✓ 纯本地剪辑处理，隐私安全不强绑云端",
           "✓ 前往 Releases 页面一键下载跨平台客户端"
-        ]
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "GitHub",
+            "volume": 0.55
+          }
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "GitHub",
+          "icon": "⭐",
+          "tone": "yellow"
+        }
       }
     },
     {
       "id": "scene-6-outro",
       "type": "outro",
-      "narration": "你受够剪映涨价了吗？点赞收藏防走丢，要项目名评论区扣一！",
+      "narration": "受够剪映涨价的扣一！需要开源地址评论区打开源，关注我每天省会员费！",
       "visual": {
         "kicker": "AI风向标 · 免费平替",
         "emphasis": [
-          "剪映涨价",
-          "点赞收藏",
-          "项目名评论区扣一"
+          "剪映涨价"
         ],
         "engagePrompt": {
-          "text": "⭐ 点赞收藏 · 需要项目名评论区扣 1 👇",
-          "at": "点赞收藏",
+          "text": "受够涨价扣 1 · 要地址打【开源】👇",
+          "at": "扣一",
           "icon": "💬",
           "tone": "yellow"
         },
@@ -261,8 +309,8 @@
             "tone": "green"
           }
         ],
-        "question": "你最烦剪映哪一点？会员太贵扣 1，导出限制多扣 2！要项目名扣 1！",
-        "cta": "点赞收藏 · 转发收藏"
+        "question": "受够剪映涨价扣 1，觉得无所谓扣 2；要项目地址评论区打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
       }
     }
   ]

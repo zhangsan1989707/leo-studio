@@ -1,0 +1,358 @@
+{
+  "slug": "ghost-downloader-3",
+  "title": "2.1万星神器！免费开源平替迅雷IDM",
+  "shortTitle": "2.1万星免费全能下载神器",
+  "coverTitle": [
+    "2.1万星神器",
+    "免费不限速！"
+  ],
+  "topic": "GitHub 今日暴涨至 2.14 万星的国产开源下载神器 XiaoYouChR/Ghost-Downloader-3（v4.6.2）：1 款顶 5 款，智能动态分片免合并跑满宽带，全通吃 HTTP/磁力BT/FTP/M3U8/B站/YouTube 选集字幕与浏览器嗅探，Windows/macOS/Linux/Android 四端开源免费零广告！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "效率神器",
+    "电脑技巧",
+    "软件推荐"
+  ],
+  "pinQuestion": "你平时下载大文件/磁力多（扣 1），还是抓 B 站/网页视频多（扣 2）？需要 GitHub 开源地址和四端安装包的评论区直接打【开源】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙到两万一千星！电脑手机所有下载软件被一款开源神器全顶替，免费不限速还没一条广告！",
+      "visual": {
+        "kicker": "GitHub 今日热榜 +614 星",
+        "emphasis": [
+          "两万一千星",
+          "所有下载软件",
+          "免费不限速",
+          "没一条广告"
+        ],
+        "redWords": [
+          "免费不限速"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/ghost-downloader-3/images/banner.png",
+            "episodes/ghost-downloader-3/images/android_tasks_dark.png"
+          ],
+          "fallbackImage": "episodes/ghost-downloader-3/images/banner.png",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 21.4K Stars",
+          "muted": true,
+          "src": "episodes/ghost-downloader-3/clips/browser_sniff_demo.mp4",
+          "loop": true
+        },
+        "lines": [
+          {
+            "text": "狂飙 2.1 万星开源神器！",
+            "tone": "white",
+            "at": "两万一千星"
+          },
+          {
+            "text": "1 款顶替所有下载软件！",
+            "tone": "yellow",
+            "at": "所有下载软件"
+          },
+          {
+            "text": "免费不限速零广告！",
+            "tone": "red",
+            "at": "免费不限速"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "两万一千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "免费不限速",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "看这就是它的真实暗黑界面，叫 Ghost Downloader！不用开会员，支持智能动态分片免合并，弱网也能跑满宽带！",
+      "visual": {
+        "kicker": "官方原生暗黑界面",
+        "title": "Ghost Downloader 3：下载器的集大成者",
+        "titleAt": "Ghost Downloader",
+        "bgImage": "episodes/ghost-downloader-3/images/banner.png",
+        "emphasis": [
+          "真实暗黑界面",
+          "Ghost Downloader",
+          "智能动态分片免合并",
+          "跑满宽带"
+        ],
+        "redWords": [
+          "智能动态分片免合并"
+        ],
+        "media": {
+          "src": "episodes/ghost-downloader-3/images/android_tasks_dark.png",
+          "aspect": "9:16",
+          "badge": "⚡ v4.6.2 实景 · 真实浏览器指纹防拦截",
+          "caption": "自动探测带宽动态分片，下载完成免二次合并，断点续传不丢进度",
+          "pan": "zoom-in",
+          "at": "真实暗黑界面"
+        },
+        "explain": {
+          "text": "GPL-3.0 开源免费 · 零广告弹窗 · 跨平台原生高颜值 UI",
+          "at": "跑满宽带"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "Ghost Downloader",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-diagram-compare",
+      "type": "diagram",
+      "narration": "以前下点东西有多折腾？下资源开会员、下磁力换工具、抓网页视频还得找插件！而它一个软件顶五个，六大协议全通吃！",
+      "visual": {
+        "kicker": "1 款顶 5 款架构对比",
+        "title": "告别装一堆下载器 · 6 大协议全打通",
+        "titleAt": "一个软件顶五个",
+        "emphasis": [
+          "下资源开会员",
+          "抓网页视频",
+          "一个软件顶五个",
+          "六大协议全通吃"
+        ],
+        "redWords": [
+          "一个软件顶五个"
+        ],
+        "diagram": {
+          "stageTag": "5 TOOLS vs GHOST DOWNLOADER",
+          "lanes": [
+            {
+              "label": "传统下载器拼凑方案",
+              "status": "限速收费 · 广告满屏",
+              "tone": "red",
+              "at": "下资源开会员",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🐢",
+                  "label": "常规下载器",
+                  "sub": "限速开会员"
+                },
+                {
+                  "icon": "🧲",
+                  "label": "磁力 / BT",
+                  "sub": "另装专用端"
+                },
+                {
+                  "icon": "📺",
+                  "label": "网页视频流",
+                  "sub": "到处找脚本"
+                }
+              ],
+              "metrics": [
+                "💸 会员续费 + 弹窗广告轰炸",
+                "😫 电脑装四五个工具互相冲突"
+              ]
+            },
+            {
+              "label": "Ghost Downloader 3 开源引擎",
+              "status": "GPL 免费 · 1 款顶 5 款",
+              "tone": "green",
+              "at": "一个软件顶五个",
+              "nodes": [
+                {
+                  "icon": "⚡",
+                  "label": "智能分片",
+                  "sub": "免合并满速"
+                },
+                {
+                  "icon": "🌐",
+                  "label": "全协议通吃",
+                  "sub": "HTTP/BT/M3U8"
+                },
+                {
+                  "icon": "🎯",
+                  "label": "浏览器接管",
+                  "sub": "视频一键嗅探"
+                }
+              ],
+              "metrics": [
+                "⚡ HTTP / 磁力 BT / FTP / M3U8 / DASH / eD2k",
+                "🔒 兼容 aria2 RPC · 随时换代理不丢进度"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "一套免费开源引擎，同时替代 IDM、磁力客户端与网页视频嗅探器",
+            "tone": "green",
+            "at": "六大协议全通吃"
+          }
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-demo",
+      "type": "video",
+      "narration": "装上配套浏览器插件，网页视频自动嗅探一键接管，连 B 站、油管选集字幕和手机后台录直播流都能直接下！",
+      "visual": {
+        "kicker": "官方插件演示 · 看到就能下",
+        "title": "浏览器一键嗅探 · 手机后台录直播流",
+        "titleAt": "自动嗅探一键接管",
+        "emphasis": [
+          "浏览器插件",
+          "自动嗅探一键接管",
+          "选集字幕",
+          "后台录直播流"
+        ],
+        "redWords": [
+          "自动嗅探一键接管"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/ghost-downloader-3/images/android_recording_dark.png",
+            "episodes/ghost-downloader-3/images/android_notification_dark.png"
+          ],
+          "fallbackImage": "episodes/ghost-downloader-3/images/android_recording_dark.png",
+          "motion": "cinematic",
+          "layout": "framed",
+          "badge": "🔥 官方实景 · 手机后台录 M3U8 直播流",
+          "caption": "自动带登录态接管下载 · 支持 B 站/油管任意画质与字幕 · 安卓后台录 M3U8",
+          "muted": true
+        },
+        "explain": {
+          "text": "无需手动复制链接 · 自动继承浏览器登录态防 403 拦截",
+          "at": "后台录直播流"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "自动嗅探一键接管",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "采用 GPL 开源协议完全免费，微软、苹果、Linux 和安卓四端原生通吃，还自带 GitHub 和抱抱脸镜像加速！",
+      "visual": {
+        "kicker": "开箱即用 · 四端原生开源免费",
+        "title": "GitHub 搜 Ghost-Downloader-3",
+        "titleAt": "开源协议",
+        "bgImage": "episodes/ghost-downloader-3/images/android_recording_dark.png",
+        "emphasis": [
+          "开源协议",
+          "完全免费",
+          "四端原生通吃",
+          "镜像加速"
+        ],
+        "redWords": [
+          "镜像加速"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "开源协议",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — XiaoYouChR/Ghost-Downloader-3 (GPL-3.0)",
+        "code": [
+          "# 四端原生：Windows 10+ / macOS 13+ / Linux / Android 9+",
+          "# 内置加速：GitHub & HuggingFace 下载自动走镜像加速",
+          "",
+          "▶ 核心协议：HTTP · 磁力 BT · FTP · M3U8 · DASH · eD2k",
+          "▶ 特色能力：B站/YouTube 选集字幕 · 浏览器嗅探 · 录直播",
+          "▶ 开源协议：GPL-3.0 · 原生简体中文 · 零广告零订阅"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "镜像加速",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你平时下大文件多还是下网页视频多？大文件扣一，网页视频扣二，要地址打开源！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "大文件扣一",
+          "网页视频扣二",
+          "打开源"
+        ],
+        "engagePrompt": {
+          "text": "大文件扣 1 / 网页视频扣 2 · 要地址打【开源】👇",
+          "at": "大文件扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 2.14 万星：Ghost-Downloader-3（免费零广告）",
+            "tone": "yellow"
+          },
+          {
+            "text": "智能动态分片免合并，1 款顶 5 款通吃 6 大下载协议",
+            "tone": "cyan"
+          },
+          {
+            "text": "Windows/Mac/Linux/安卓四端原生 + 浏览器一键嗅探",
+            "tone": "green"
+          }
+        ],
+        "question": "你平时下载大文件/磁力多（扣 1），还是抓 B 站/网页视频多（扣 2）？要项目地址评论区打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ],
+  "coverImage": "episodes/ghost-downloader-3/images/banner.png",
+  "coverChips": [
+    {
+      "icon": "⚡",
+      "label": "满速下载",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🧲",
+      "label": "磁力BT",
+      "color": "#A855F7"
+    },
+    {
+      "icon": "🎯",
+      "label": "网页嗅探",
+      "color": "#34D399"
+    },
+    {
+      "icon": "📱",
+      "label": "四端免费",
+      "color": "#FBBF24"
+    }
+  ]
+}

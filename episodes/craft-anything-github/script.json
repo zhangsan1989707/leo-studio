@@ -14,7 +14,7 @@
     "AI编程",
     "效率神器"
   ],
-  "pinQuestion": "如果给 AI 看一眼软件就能帮你复刻一套免费专属版，你最想先复刻哪款软件？评论区打出名字，要 GitHub 项目名扣 1！",
+  "pinQuestion": "如果给 AI 看一眼软件就能复刻一套免费专属版，你最想先复刻哪款？评论区打出软件名，要 GitHub 地址的直接打【开源】！",
   "contentTrack": "ai_tools",
   "contentFormat": "short",
   "accountName": "AI风向标",
@@ -31,16 +31,14 @@
     {
       "id": "scene-1-video-hook",
       "type": "video",
-      "narration": "给 AI 看一眼任何网站或软件，它直接从零帮你复刻一套自己的专属版！上个月底刚开源，不到三十天就在 GitHub 狂飙四万五千星！",
+      "narration": "给 AI 看一眼任何网站或软件，直接从零帮你复刻一套专属版！刚开源不到三十天，GitHub 狂飙四万五千星！",
       "visual": {
         "kicker": "不到1个月 · 4.5万星新王",
         "emphasis": [
-          "复刻一套自己的专属版",
           "不到三十天",
           "四万五千星"
         ],
         "redWords": [
-          "复刻一套自己的专属版",
           "四万五千星"
         ],
         "video": {
@@ -64,8 +62,7 @@
           },
           {
             "text": "直接从零帮你复刻一套！",
-            "tone": "red",
-            "at": "复刻一套自己的专属版"
+            "tone": "red"
           }
         ],
         "sfxCues": [
@@ -112,12 +109,19 @@
         "explain": {
           "text": "100% 纯 Rust 引擎打造 · 自动列出哪里还没对齐，边测边修",
           "at": "对照原版打分"
-        }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "Craft Anything",
+            "volume": 0.5
+          }
+        ]
       }
     },
     {
       "id": "scene-3-stickman-how",
-      "type": "stickman",
+      "type": "diagram",
       "narration": "以前让 AI 仿写软件，基本都是照着截图瞎糊弄，按钮点下去全是假货！它采用干净间工程思路，不抄原码，而是看懂行为逻辑后彻底从零重写！",
       "visual": {
         "kicker": "核心黑科技",
@@ -132,36 +136,70 @@
           "全是假货",
           "彻底从零重写"
         ],
-        "stickman": {
-          "hostLabel": "科普君",
-          "guestLabel": "开发者",
-          "stageTag": "原理对比",
-          "beats": [
+        "diagram": {
+          "stageTag": "MOCKUP vs CLEAN-ROOM",
+          "lanes": [
             {
-              "at": "照着截图瞎糊弄",
-              "speaker": "guest",
-              "pose": "panic",
-              "face": "sweat",
-              "bubble": "普通 AI 仿的页面看着挺像，一点击全报错！",
-              "prop": "warning",
-              "propEmoji": "🎭",
-              "propTitle": "旧方案痛点",
-              "propText": "只抄表皮 UI，没有真实逻辑校验",
-              "tone": "red"
+              "label": "普通 AI 截图仿写",
+              "status": "假壳子 · 一点就崩",
+              "tone": "red",
+              "at": "瞎糊弄",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🖼️",
+                  "label": "照图抄表皮",
+                  "sub": "只看静态 UI"
+                },
+                {
+                  "icon": "🎭",
+                  "label": "缺乏逻辑",
+                  "sub": "没有交互校验"
+                },
+                {
+                  "icon": "💥",
+                  "label": "按钮全假货",
+                  "sub": "一点击就报错"
+                }
+              ],
+              "metrics": [
+                "🎭 只能看不能用",
+                "💥 复杂交互全翻车"
+              ]
             },
             {
+              "label": "Craft Anything 工程重构",
+              "status": "干净间 · 边写边测",
+              "tone": "green",
               "at": "彻底从零重写",
-              "speaker": "host",
-              "pose": "point",
-              "face": "happy",
-              "bubble": "先探测真实行为，再派编程 Agent 边写边对齐测试！",
-              "prop": "lightbulb",
-              "propEmoji": "🦀",
-              "propTitle": "Clean-Room 重构",
-              "propText": "MIT/Apache 双开源，跨平台原生跑在 Mac/Win/Linux",
-              "tone": "yellow"
+              "nodes": [
+                {
+                  "icon": "🔍",
+                  "label": "行为探测",
+                  "sub": "拆解真实逻辑"
+                },
+                {
+                  "icon": "🦀",
+                  "label": "Agent 重写",
+                  "sub": "不抄原码从零写"
+                },
+                {
+                  "icon": "✅",
+                  "label": "逐页打分",
+                  "sub": "对照原版验收"
+                }
+              ],
+              "metrics": [
+                "🦀 MIT/Apache 双开源",
+                "✅ 跨平台真可用软件"
+              ]
             }
-          ]
+          ],
+          "summary": {
+            "text": "看懂逻辑后干净间重写 · 边写边比对打分验收",
+            "tone": "green",
+            "at": "彻底从零重写"
+          }
         }
       }
     },
@@ -227,24 +265,35 @@
           "✓ 100% 纯 Rust 引擎，全平台客户端直接下载",
           "✓ 自动探测目标软件行为 + 实时还原度验收",
           "✓ MIT / Apache-2.0 双开源，免费上手"
-        ]
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "GitHub",
+            "volume": 0.55
+          }
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "GitHub",
+          "icon": "⭐",
+          "tone": "yellow"
+        }
       }
     },
     {
       "id": "scene-6-outro",
       "type": "outro",
-      "narration": "你最想先复刻哪款软件？点赞收藏防走丢，要项目名评论区扣一！",
+      "narration": "你最想复刻哪款软件？打在评论区，要地址打开源，关注省会员费！",
       "visual": {
         "kicker": "AI风向标 · 新星雷达",
         "emphasis": [
-          "复刻哪款软件",
-          "点赞收藏",
-          "项目名评论区扣一"
+          "复刻哪款软件"
         ],
         "engagePrompt": {
-          "text": "⭐ 点赞收藏 · 需要项目名评论区扣 1 👇",
-          "at": "点赞收藏",
-          "icon": "💬",
+          "text": "打出想复刻的软件 · 要地址打【开源】👇",
+          "at": "打开源",
+          "icon": "🦀",
           "tone": "yellow"
         },
         "checklist": [
@@ -261,8 +310,8 @@
             "tone": "green"
           }
         ],
-        "question": "如果能用 AI 免费复刻一款软件，你最想先复刻谁？评论区打出名字，要项目名扣 1！",
-        "cta": "点赞收藏 · 关注不迷路"
+        "question": "你最想让 AI 帮你复刻哪款软件？评论区打出名字，要地址打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
       }
     }
   ]

@@ -14,7 +14,7 @@
     "AI工具",
     "硬核科技"
   ],
-  "pinQuestion": "你现在电脑用的是 RTX 哪一代显卡？30 系扣 1，40 系扣 2，其他显卡扣 3！要这个 2.1 万星开源项目名扣 1！",
+  "pinQuestion": "你现在用的是 RTX 哪一代显卡？30 系扣 1，40 系扣 2，其他显卡扣 3！要这个 2.1 万星开源地址的评论区直接打【开源】！",
   "contentTrack": "ai_tools",
   "contentFormat": "short",
   "accountName": "AI风向标",
@@ -31,7 +31,7 @@
     {
       "id": "scene-1-video-hook",
       "type": "video",
-      "narration": "你的 RTX 显卡跑本地 AI，其实出厂就被锁死了一半性能！一个月前刚开源狂飙两万一千星的硬核神器，一键帮你把算力直接拉满翻倍！",
+      "narration": "你的 RTX 显卡跑本地 AI，出厂就被锁死了一半性能！刚开源狂飙两万一千星的神器，一键把算力直接拉满翻倍！",
       "visual": {
         "kicker": "1个月 · 2.1万星硬核爆款",
         "emphasis": [
@@ -87,7 +87,7 @@
     {
       "id": "scene-2-bars-bench",
       "type": "bars",
-      "narration": "直接看官方实测数据！解锁后 RTX 3060 暴涨百分之八十七，RTX 4080 直接从一百零四飙到一百九十三，而 RTX 4090 更是直接翻倍飙到三百二十九！",
+      "narration": "看官方实测数据！解锁后 RTX 3060 暴涨百分之八十七，4080 飙到一百九十三，4090 直接翻倍飙到三百二十九！",
       "visual": {
         "kicker": "官方实测 BF16 算力（TFLOPS）",
         "title": "同一块显卡，解锁前后算力直接翻倍！",
@@ -95,9 +95,7 @@
         "bgImage": "episodes/gpu-unlock-rtx/images/github_card.png",
         "emphasis": [
           "官方实测数据",
-          "RTX 3060",
-          "RTX 4080",
-          "RTX 4090"
+          "RTX 3060"
         ],
         "redWords": [
           "直接翻倍"
@@ -114,34 +112,37 @@
             "label": "RTX 3090（原 75 → 125）",
             "value": 125,
             "display": "+65% (125 TF)",
-            "tone": "cyan",
-            "at": "RTX 4080"
+            "tone": "cyan"
           },
           {
             "label": "RTX 4080（原 104 → 193）",
             "value": 193,
             "display": "+87% (193 TF)",
-            "tone": "yellow",
-            "at": "RTX 4080"
+            "tone": "yellow"
           },
           {
             "label": "RTX 4090（原 165 → 329）",
             "value": 329,
             "display": "+99% 翻倍!",
-            "tone": "red",
-            "at": "RTX 4090"
+            "tone": "red"
           }
         ],
         "caption": {
-          "text": "实测大模型预填充提速 25%~55% · 生图提速 30%~55%",
-          "at": "RTX 4090"
-        }
+          "text": "实测大模型预填充提速 25%~55% · 生图提速 30%~55%"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "4090",
+            "volume": 0.55
+          }
+        ]
       }
     },
     {
       "id": "scene-3-stickman-why",
-      "type": "stickman",
-      "narration": "为什么会被锁？其实你的消费级显卡和几万块的专业卡用的是同一颗芯片，只是被精准刀法限成了半速！这个神器不用刷 BIOS 也不用魔改驱动，在系统加载驱动前就自动解除封印！",
+      "type": "diagram",
+      "narration": "消费卡和几万块专业卡本是同一颗芯片，只是被精准刀法限成半速！它不刷 BIOS 不改驱动，开机加载前自动解除封印！",
       "visual": {
         "kicker": "硬核原理解密",
         "title": "同一颗芯片被精准刀法限速，开机前无损解锁！",
@@ -149,43 +150,76 @@
         "emphasis": [
           "同一颗芯片",
           "精准刀法",
-          "不用刷 BIOS",
           "解除封印"
         ],
         "redWords": [
           "精准刀法",
           "解除封印"
         ],
-        "stickman": {
-          "hostLabel": "科普君",
-          "guestLabel": "显卡玩家",
-          "stageTag": "真相揭秘",
-          "beats": [
+        "diagram": {
+          "stageTag": "LOCKED vs UNLOCKED",
+          "lanes": [
             {
+              "label": "出厂默认驱动状态",
+              "status": "精准刀法 · 仅开半速",
+              "tone": "red",
               "at": "精准刀法",
-              "speaker": "guest",
-              "pose": "shock",
-              "face": "shock",
-              "bubble": "花一万多买的 4090，跑 AI 竟然一直只开了一半马力？",
-              "prop": "warning",
-              "propEmoji": "🔪",
-              "propTitle": "消费卡算力封印",
-              "propText": "FP16 / BF16 / TF32 矩阵乘法出厂被限半速",
-              "tone": "red"
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🧩",
+                  "label": "同款核心",
+                  "sub": "RTX 20/30/40"
+                },
+                {
+                  "icon": "🔪",
+                  "label": "驱动限速",
+                  "sub": "FP16/BF16半速"
+                },
+                {
+                  "icon": "🐌",
+                  "label": "AI 算力",
+                  "sub": "白白浪费一半"
+                }
+              ],
+              "metrics": [
+                "🔪 消费卡算力封印",
+                "⚠️ 高价买卡只跑半速"
+              ]
             },
             {
+              "label": "gpu-unlock 无损解锁",
+              "status": "不刷 BIOS · 算力翻倍",
+              "tone": "green",
               "at": "解除封印",
-              "speaker": "host",
-              "pose": "point",
-              "face": "happy",
-              "bubble": "不刷 VBIOS、不改官方驱动，更新驱动也不怕失效！",
-              "prop": "lightbulb",
-              "propEmoji": "🚀",
-              "propTitle": "无损内核模块解锁",
-              "propText": "支持 RTX 20 / 30 / 40 全系（Linux 环境）",
-              "tone": "yellow"
+              "nodes": [
+                {
+                  "icon": "⚙️",
+                  "label": "内核模块",
+                  "sub": "加载前介入"
+                },
+                {
+                  "icon": "🛡️",
+                  "label": "原版驱动",
+                  "sub": "免魔改不失效"
+                },
+                {
+                  "icon": "🚀",
+                  "label": "满血算力",
+                  "sub": "最高直接翻倍"
+                }
+              ],
+              "metrics": [
+                "🚀 更新驱动不怕失效",
+                "🐧 支持 Linux 全系 RTX"
+              ]
             }
-          ]
+          ],
+          "summary": {
+            "text": "不刷 VBIOS · 不改官方驱动 · 无损释放满血算力",
+            "tone": "green",
+            "at": "解除封印"
+          }
         }
       }
     },
@@ -227,14 +261,13 @@
     {
       "id": "scene-5-code-install",
       "type": "code",
-      "narration": "目前支持 Linux 系统下的 RTX 20、30 和 40 系显卡，GPL 协议开源免费，去 GitHub 搜仓库名就能看完整教程！",
+      "narration": "支持 Linux 下的 RTX 20、30 和 40 系显卡，开源免费，去 GitHub 搜仓库名就能看完整教程！",
       "visual": {
         "kicker": "开源地址与支持范围",
         "title": "GitHub 搜 Zagitta/gpu-unlock",
         "titleAt": "完整教程",
         "bgImage": "episodes/gpu-unlock-rtx/images/github_card.png",
         "emphasis": [
-          "Linux 系统",
           "开源免费",
           "完整教程"
         ],
@@ -250,24 +283,35 @@
           "✓ RTX 30系（稳定） / RTX 40系 & 20系（实验支持）",
           "✓ 最高 2× FP16 / BF16 / TF32 张量算力释放",
           "✓ 仅需 Linux，不刷 VBIOS、不改官方驱动"
-        ]
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "GitHub",
+            "volume": 0.55
+          }
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "GitHub",
+          "icon": "⭐",
+          "tone": "yellow"
+        }
       }
     },
     {
       "id": "scene-6-outro",
       "type": "outro",
-      "narration": "你用的是 RTX 哪代显卡？点赞收藏，要项目名评论区扣一！",
+      "narration": "你用 RTX 哪代显卡？30系扣一，40系扣二，要地址打开源！",
       "visual": {
         "kicker": "AI风向标 · 硬核解锁",
         "emphasis": [
-          "哪代显卡",
-          "点赞收藏",
-          "项目名评论区扣一"
+          "哪代显卡"
         ],
         "engagePrompt": {
-          "text": "⭐ 点赞收藏 · 需要项目名评论区扣 1 👇",
-          "at": "点赞收藏",
-          "icon": "💬",
+          "text": "30系扣 1 / 40系扣 2 · 要地址打【开源】👇",
+          "at": "扣一",
+          "icon": "🚀",
           "tone": "yellow"
         },
         "checklist": [
@@ -284,8 +328,8 @@
             "tone": "green"
           }
         ],
-        "question": "你现在用的是 RTX 30 系（扣 1）还是 40 系（扣 2）？要项目名扣 1！",
-        "cta": "点赞收藏 · 转给显卡党"
+        "question": "你用 RTX 哪代显卡？30 系扣 1，40 系扣 2；要项目地址打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
       }
     }
   ]

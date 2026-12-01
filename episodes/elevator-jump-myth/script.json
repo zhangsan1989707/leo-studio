@@ -1,0 +1,320 @@
+{
+  "slug": "elevator-jump-myth",
+  "title": "电梯断缆坠落，落地前一秒起跳能保命吗？",
+  "shortTitle": "电梯坠落起跳能保命吗",
+  "coverTitle": [
+    "电梯断缆坠落",
+    "起跳反死更惨！"
+  ],
+  "topic": "极端物理反常识：时速80公里下坠时起跳只能抵消8公里，还会撞碎轿厢顶！揭秘真正保命姿势与电梯安全钳黑科技",
+  "tags": [
+    "物理科普",
+    "电梯安全",
+    "生活冷知识",
+    "涨知识",
+    "反常识"
+  ],
+  "pinQuestion": "老实交代！你小时候幻想过“电梯坠落落地前一秒起跳保命”吗？想过扣 1，没想过扣 2！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.25,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "电梯钢索全断了，在落地前一秒拼命起跳，真能保命吗？大错特错！你不仅活不了，甚至还会死得更惨！",
+      "visual": {
+        "kicker": "极端物理反常识",
+        "emphasis": [
+          "电梯钢索全断",
+          "落地前一秒",
+          "拼命起跳"
+        ],
+        "redWords": [
+          "大错特错",
+          "死得更惨"
+        ],
+        "video": {
+          "src": "episodes/elevator-jump-myth/clips/clip1_elevator_drop.mp4",
+          "fallbackImage": "episodes/elevator-jump-myth/images/elevator_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：摩天大楼电梯钢索崩断、应急红灯闪烁、楼层数字狂跌、失重火花飞溅",
+          "layout": "fullscreen",
+          "badge": "⚠️ 极限物理模拟",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "电梯断缆坠落？",
+            "tone": "white",
+            "at": "电梯钢索全断"
+          },
+          {
+            "text": "落地前起跳能保命？",
+            "tone": "yellow",
+            "at": "拼命起跳"
+          },
+          {
+            "text": "反而死得更惨！",
+            "tone": "red",
+            "at": "死得更惨"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "电梯钢索全断",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "死得更惨",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-stickman-math",
+      "type": "stickman",
+      "narration": "老实说，小时候幻想过落地前起跳保命的扣一！但算笔账你就懵了：坠落时速飙到八十公里，你全力起跳最多抵消八公里！",
+      "visual": {
+        "kicker": "硬核速度账",
+        "title": "80 km/h 下坠 vs 8 km/h 起跳",
+        "titleAt": "八十公里",
+        "emphasis": [
+          "幻想过",
+          "八十公里",
+          "八公里"
+        ],
+        "redWords": [
+          "算笔账你就懵了"
+        ],
+        "engagePrompt": {
+          "text": "小时候幻想过的评论区扣 1 👇",
+          "at": "幻想过",
+          "icon": "🙋",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "脑洞路人",
+          "stageTag": "物理算账",
+          "beats": [
+            {
+              "at": "幻想过",
+              "speaker": "guest",
+              "pose": "celebrate",
+              "face": "smug",
+              "bubble": "落地前 0.1 秒纵身一跃，直接无伤着陆！",
+              "prop": "lightbulb",
+              "propEmoji": "💡",
+              "propTitle": "童年共同脑洞",
+              "propText": "以为起跳瞬间就能把下坠速度清零"
+            },
+            {
+              "at": "八十公里",
+              "speaker": "host",
+              "pose": "point",
+              "face": "shock",
+              "bubble": "轿厢下坠时速飙到 80 km/h！",
+              "prop": "chart",
+              "propEmoji": "📉",
+              "propTitle": "残酷速度差",
+              "propText": "坠落 80 km/h − 起跳 8 km/h = 仍剩 72 km/h！",
+              "tone": "red"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-3-stickman-ceiling",
+      "type": "stickman",
+      "narration": "这相当于你依然以七十二公里时速狠狠拍在地上！更致命的是，在封闭轿厢里根本看不见何时落地，起跳反而一头撞碎天花板！",
+      "visual": {
+        "kicker": "双重暴击",
+        "title": "看不见落地 + 一头撞碎轿厢顶！",
+        "titleAt": "撞碎天花板",
+        "emphasis": [
+          "七十二公里",
+          "封闭轿厢",
+          "撞碎天花板"
+        ],
+        "redWords": [
+          "更致命的是",
+          "狠狠拍在地上"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "脑洞路人",
+          "stageTag": "惨案现场",
+          "beats": [
+            {
+              "at": "七十二公里",
+              "speaker": "host",
+              "pose": "shock",
+              "face": "sweat",
+              "bubble": "72 km/h 撞地 ≈ 从 6 层楼直接摔下！",
+              "prop": "warning",
+              "propEmoji": "💥",
+              "propTitle": "根本抵消不了",
+              "propText": "双腿起跳速度杯水车薪，撞击能量几乎没少",
+              "tone": "red"
+            },
+            {
+              "at": "撞碎天花板",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "shock",
+              "bubble": "完了！跳早了直接爆头撞穿顶棚！",
+              "prop": "warning",
+              "propEmoji": "🤕",
+              "propTitle": "盲跳更致命",
+              "propText": "失重下用力起跳，头颈先撞钢板再重重砸地",
+              "tone": "red"
+            }
+          ]
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "撞碎天花板",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-video-clamp",
+      "type": "video",
+      "narration": "不过先别慌！现实里电梯想自由落体几乎不可能！它有四到八根钢索，就算全断，限速器也会瞬间触发安全钳，死死咬住导轨刹停！",
+      "visual": {
+        "kicker": "硬核反转 · 工程黑科技",
+        "title": "限速器 + 安全钳：全断也能瞬间锁死",
+        "titleAt": "安全钳",
+        "emphasis": [
+          "四到八根钢索",
+          "限速器",
+          "安全钳",
+          "死死咬住"
+        ],
+        "redWords": [
+          "几乎不可能"
+        ],
+        "video": {
+          "src": "episodes/elevator-jump-myth/clips/clip2_safety_clamp.mp4",
+          "fallbackImage": "episodes/elevator-jump-myth/images/safety_clamp_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：电梯井道机械剖面，超速限速器甩开，重型钢制楔形安全钳猛咬垂直导轨火花四溅刹停",
+          "layout": "framed",
+          "badge": "⚙️ 机械保命锁",
+          "caption": "纯机械触发 · 断电也能死死咬住导轨",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "死死咬住",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-stickman-pose",
+      "type": "stickman",
+      "narration": "万一真遇到极端故障，记住唯一保命姿势：背部紧贴轿厢壁、膝盖微屈当弹簧、双手抱头护颈椎，把冲击力分散掉！",
+      "visual": {
+        "kicker": "唯一正确保命姿势",
+        "title": "靠墙 · 屈膝 · 抱头护颈！",
+        "titleAt": "唯一保命姿势",
+        "emphasis": [
+          "背部紧贴",
+          "膝盖微屈",
+          "双手抱头"
+        ],
+        "redWords": [
+          "唯一保命姿势"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "stageTag": "救命三步",
+          "beats": [
+            {
+              "at": "背部紧贴",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "① 背贴厢壁保护脊椎！",
+              "prop": "blackboard",
+              "propEmoji": "✅",
+              "propTitle": "保命三动作",
+              "propText": "1. 背贴轿厢壁护脊椎\n2. 膝盖微屈当减震弹簧\n3. 双手抱头护住颈椎",
+              "tone": "green"
+            },
+            {
+              "at": "双手抱头",
+              "speaker": "host",
+              "pose": "celebrate",
+              "face": "happy",
+              "bubble": "千万别起跳！也别直挺挺站着！",
+              "prop": "card",
+              "propEmoji": "🛡️",
+              "propTitle": "科学缓冲原理",
+              "propText": "用韧带与骨骼分摊冲击力，大幅降低重伤率",
+              "tone": "cyan"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "这下学会了吧！点个赞存好保命姿势，转给常坐电梯的家人看看！",
+      "visual": {
+        "kicker": "硬核科普",
+        "emphasis": [
+          "点个赞",
+          "保命姿势",
+          "家人看看"
+        ],
+        "engagePrompt": {
+          "text": "小时候想过起跳扣 1 / 没想过扣 2 👇",
+          "at": "点个赞",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "80 km/h 下坠起跳仅抵消 8 km/h，还会撞顶棚",
+            "tone": "red"
+          },
+          {
+            "text": "现代电梯有 4~8 根钢索 + 断电也能锁死的安全钳",
+            "tone": "yellow"
+          },
+          {
+            "text": "真遇故障：背贴墙 + 膝盖微屈 + 双手抱头护颈",
+            "tone": "green"
+          }
+        ],
+        "question": "老实交代！你小时候幻想过“落地前一秒起跳保命”吗？想过扣 1，没想过扣 2！",
+        "cta": "点赞收藏 · 转给家人"
+      }
+    }
+  ]
+}

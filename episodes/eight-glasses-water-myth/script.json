@@ -1,0 +1,271 @@
+{
+  "slug": "eight-glasses-water-myth",
+  "title": "每天必须喝8杯水？流传80年的健康大骗局！",
+  "shortTitle": "每天8杯水竟是80年误读",
+  "coverTitle": [
+    "每天喝8杯水",
+    "竟然是骗局！"
+  ],
+  "topic": "医学史反常识真相：1945年营养报告原文早就写明大部分水分来自食物！盲目硬灌8杯水不仅不养生，还可能稀释电解质加重肾脏负担！",
+  "tags": [
+    "健康科普",
+    "喝水误区",
+    "反常识科普",
+    "冷知识",
+    "涨知识"
+  ],
+  "pinQuestion": "你平时是口渴才喝水（扣 1），还是每天掐表硬灌满 8 杯水（扣 2）？快转给爱催你多喝水的爸妈看看！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "每天必须喝够八杯水，不然就会伤肾长皱纹？醒醒吧！这个流传了整整八十年的养生铁律，从头到尾竟然是一场离谱的断章取义！",
+      "visual": {
+        "kicker": "80年健康大误读",
+        "emphasis": [
+          "每天必须喝够八杯水",
+          "整整八十年",
+          "断章取义"
+        ],
+        "redWords": [
+          "醒醒吧",
+          "断章取义"
+        ],
+        "video": {
+          "src": "episodes/eight-glasses-water-myth/clips/clip1_water_myth.mp4",
+          "fallbackImage": "episodes/eight-glasses-water-myth/images/water_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗调高级摄影，八只透明玻璃杯排成一排被慢动作注满晶莹清水，随后镜头推近水面剧烈震荡泛起金色警示涟漪",
+          "layout": "fullscreen",
+          "badge": "💧 健康反常识",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "每天必须喝 8 杯水？",
+            "tone": "white",
+            "at": "每天必须喝够八杯水"
+          },
+          {
+            "text": "流传 80 年的养生铁律！",
+            "tone": "yellow",
+            "at": "整整八十年"
+          },
+          {
+            "text": "竟然是断章取义！",
+            "tone": "red",
+            "at": "断章取义"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "每天必须喝够八杯水",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "断章取义",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-stickman-origin",
+      "type": "stickman",
+      "narration": "先站队：你平时口渴才喝扣一，掐表硬灌八杯水扣二！真相出自一九四五年美国营养报告，原文说成年人每天总共需要约两升半水分。",
+      "visual": {
+        "kicker": "溯源 1945 年",
+        "title": "原文被截掉的最关键一句话！",
+        "titleAt": "一九四五年",
+        "emphasis": [
+          "口渴才喝",
+          "硬灌八杯水",
+          "一九四五年",
+          "两升半水分"
+        ],
+        "redWords": [
+          "硬灌八杯水"
+        ],
+        "engagePrompt": {
+          "text": "口渴才喝扣 1 / 硬灌8杯水扣 2 👇",
+          "at": "口渴才喝",
+          "icon": "💧",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "养生达人",
+          "stageTag": "史料打假",
+          "beats": [
+            {
+              "at": "口渴才喝",
+              "speaker": "guest",
+              "pose": "celebrate",
+              "face": "smug",
+              "bubble": "不喝够 8 杯水会缺水老得快，不渴我也得硬灌！",
+              "prop": "card",
+              "propEmoji": "🥤",
+              "propTitle": "全民打卡执念",
+              "propText": "每天定闹钟硬喝 2 升白开水，喝到胃胀"
+            },
+            {
+              "at": "两升半水分",
+              "speaker": "host",
+              "pose": "point",
+              "face": "shock",
+              "bubble": "1945 年原文紧跟着下一句，全被大家自动忽略了！",
+              "prop": "blackboard",
+              "propEmoji": "📜",
+              "propTitle": "1945 营养委员会原话",
+              "propText": "“每日需水约 2.5 升——但其中绝大部分都包含在日常食物里！”",
+              "tone": "yellow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-3-stickman-food",
+      "type": "stickman",
+      "narration": "你每天吃的米饭、蔬果、汤粥、咖啡牛奶里全都是水！如果再不顾身体信号硬灌八大杯，反而会稀释血液里的钠离子，引发低钠水中毒！",
+      "visual": {
+        "kicker": "硬灌反而伤身",
+        "title": "饭菜自带大量水 · 过量猛灌反伤肾！",
+        "titleAt": "低钠水中毒",
+        "emphasis": [
+          "米饭",
+          "蔬果",
+          "稀释血液",
+          "低钠水中毒"
+        ],
+        "redWords": [
+          "硬灌八大杯",
+          "低钠水中毒"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "养生达人",
+          "stageTag": "医学真相",
+          "beats": [
+            {
+              "at": "米饭",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "蔬果含水 80%~95%，一顿汤饭就能补回近一半水！",
+              "prop": "lightbulb",
+              "propEmoji": "🍉",
+              "propTitle": "隐形补水大户",
+              "propText": "粥、汤、牛奶、茶、果蔬全算进每日总水分",
+              "tone": "cyan"
+            },
+            {
+              "at": "低钠水中毒",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "短时间猛灌水，细胞居然会吸水肿胀、头晕恶心！",
+              "prop": "warning",
+              "propEmoji": "⚠️",
+              "propTitle": "过量饮水风险",
+              "propText": "稀释血液电解质 + 加重肾脏排水负担",
+              "tone": "red"
+            }
+          ]
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "低钠水中毒",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-video-body",
+      "type": "video",
+      "narration": "那到底该喝多少？其实你的大脑进化了上百万年，早就自带最精准的传感器：看尿液呈淡柠檬黄、感觉口渴就小口慢饮，完全不用死磕数字！",
+      "visual": {
+        "kicker": "最科学判断法",
+        "title": "淡柠檬黄 + 听身体信号，小口慢饮！",
+        "titleAt": "淡柠檬黄",
+        "emphasis": [
+          "最精准的传感器",
+          "淡柠檬黄",
+          "小口慢饮"
+        ],
+        "redWords": [
+          "不用死磕数字"
+        ],
+        "video": {
+          "src": "episodes/eight-glasses-water-myth/clips/clip2_hydration_balance.mp4",
+          "fallbackImage": "episodes/eight-glasses-water-myth/images/water_balance_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：晶莹清澈的慢动作水流轻轻落入发光人体水循环光影剪影中，呈现温和平衡的青蓝色水波与和谐光晕",
+          "layout": "framed",
+          "badge": "✅ 科学补水法",
+          "caption": "口渴即饮 · 小口慢喝 · 尿液淡柠檬黄就是完美状态",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "小口慢饮",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "这下彻底明白了吧！点个推荐，转给天天催你喝八杯水的家人看看！",
+      "visual": {
+        "kicker": "硬核健康科普",
+        "emphasis": [
+          "点个推荐",
+          "催你喝八杯水",
+          "家人看看"
+        ],
+        "engagePrompt": {
+          "text": "👍 点个推荐 · 转给爱催喝水的家人！",
+          "at": "点个推荐",
+          "icon": "❤️",
+          "tone": "red"
+        },
+        "checklist": [
+          {
+            "text": "1945 原文说的是总需水量，饭菜果蔬已占大头",
+            "tone": "yellow"
+          },
+          {
+            "text": "不渴硬灌反而稀释血钠、加重肾脏排水负担",
+            "tone": "red"
+          },
+          {
+            "text": "记住黄金标准：感觉渴就小口喝，尿液淡柠檬黄即可",
+            "tone": "green"
+          }
+        ],
+        "question": "你平时是口渴才喝（扣 1），还是每天硬灌满 8 杯水（扣 2）？快转给家人看看！",
+        "cta": "点个推荐 · 转给家人"
+      }
+    }
+  ]
+}

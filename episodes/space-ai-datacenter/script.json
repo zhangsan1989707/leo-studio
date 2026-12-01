@@ -1,0 +1,324 @@
+{
+  "slug": "space-ai-datacenter",
+  "title": "谷歌把 AI 机房发射上太空！不怕烧毁吗？",
+  "shortTitle": "把AI机房送上太空不怕烧吗",
+  "coverTitle": [
+    "AI机房上太空",
+    "不怕烧成灰？"
+  ],
+  "topic": "谷歌 Project Suncatcher 实测在轨跑通大模型，签约新格伦火箭 2029 批量发射！揭秘太空真空散热反常识与红外辐射板黑科技",
+  "tags": [
+    "硬核科普",
+    "人工智能",
+    "太空科技",
+    "物理反常识",
+    "科技前沿"
+  ],
+  "pinQuestion": "谷歌要把 AI 机房成批发射上太空！你觉得这是解决算力能耗的天才解法（扣 1），还是制造太空垃圾（扣 2）？",
+  "contentTrack": "ai_frontier",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.25,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "地球电不够用了，谷歌刚把AI芯片直接发射上了太空！还成功跑通了大模型！可太空真空，芯片不怕烧毁吗？",
+      "visual": {
+        "kicker": "AI × 太空奇观",
+        "emphasis": [
+          "AI芯片",
+          "发射上了太空",
+          "跑通了大模型"
+        ],
+        "redWords": [
+          "不怕烧毁吗"
+        ],
+        "video": {
+          "src": "episodes/space-ai-datacenter/clips/clip1_space_ai_launch.mp4",
+          "fallbackImage": "episodes/space-ai-datacenter/images/space_ai_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：地球轨道上展开巨大金色太阳能翼的谷歌 AI 算力卫星，核心芯片泛着蓝紫算力脉冲光",
+          "layout": "fullscreen",
+          "badge": "🛰️ 太空 AI 机房",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "地球电不够用了！",
+            "tone": "white",
+            "at": "地球电不够用"
+          },
+          {
+            "text": "谷歌把AI机房送上太空！",
+            "tone": "yellow",
+            "at": "发射上了太空"
+          },
+          {
+            "text": "真空不怕烧毁吗？",
+            "tone": "red",
+            "at": "不怕烧毁吗"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "发射上了太空",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "不怕烧毁吗",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-stickman-why",
+      "type": "stickman",
+      "narration": "先站队：把机房搬上太空是天才扣一，还是烧钱扣二？谷歌盯上的是轨道二十四小时无限太阳能，不抢地球电网也不费一滴水！",
+      "visual": {
+        "kicker": "为何上天",
+        "title": "24 小时免费太阳能 · 零耗水",
+        "titleAt": "无限太阳能",
+        "emphasis": [
+          "天才扣一",
+          "烧钱扣二",
+          "无限太阳能",
+          "不费一滴水"
+        ],
+        "redWords": [
+          "不抢地球电网"
+        ],
+        "engagePrompt": {
+          "text": "天才解法扣 1 / 纯烧钱扣 2 👇",
+          "at": "天才扣一",
+          "icon": "🚀",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "算力焦虑男",
+          "stageTag": "能源破局",
+          "beats": [
+            {
+              "at": "天才扣一",
+              "speaker": "guest",
+              "pose": "think",
+              "face": "sweat",
+              "bubble": "地球建机房电费爆表，还要狂喝百万吨冷却水！",
+              "prop": "warning",
+              "propEmoji": "⚡",
+              "propTitle": "地面算力瓶颈",
+              "propText": "电网告急 + 巨量散热用水，AI 扩张撞上能源墙",
+              "tone": "red"
+            },
+            {
+              "at": "无限太阳能",
+              "speaker": "host",
+              "pose": "celebrate",
+              "face": "happy",
+              "bubble": "太阳同步轨道：24 小时无云直晒，无限白嫖阳光！",
+              "prop": "lightbulb",
+              "propEmoji": "☀️",
+              "propTitle": "轨道能源降维打击",
+              "propText": "无大气层遮挡、全天候发电，彻底解放地球电网",
+              "tone": "yellow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-3-stickman-heat",
+      "type": "stickman",
+      "narration": "你以为太空零下两百七十度天然大冰箱？大错特错！真空没有空气散热，芯片就像裹进顶级保温杯，热量憋在里面分分钟烧毁！",
+      "visual": {
+        "kicker": "反常识物理暴击",
+        "title": "太空不是大冰箱，而是顶级保温杯！",
+        "titleAt": "大错特错",
+        "emphasis": [
+          "零下两百七十度",
+          "没有空气散热",
+          "顶级保温杯"
+        ],
+        "redWords": [
+          "大错特错",
+          "分分钟烧毁"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "直觉路人",
+          "stageTag": "热力学反转",
+          "beats": [
+            {
+              "at": "零下两百七十度",
+              "speaker": "guest",
+              "pose": "celebrate",
+              "face": "smug",
+              "bubble": "太空零下 270°C，芯片放外面岂不是免费液氮制冷？",
+              "prop": "card",
+              "propEmoji": "❄️",
+              "propTitle": "99% 人的直觉误区",
+              "propText": "以为宇宙极寒就能瞬间把芯片吹凉"
+            },
+            {
+              "at": "顶级保温杯",
+              "speaker": "host",
+              "pose": "panic",
+              "face": "shock",
+              "bubble": "错了！真空没有空气对流，风扇转冒烟也没用！",
+              "prop": "warning",
+              "propEmoji": "🔥",
+              "propTitle": "真空 = 绝热保温杯",
+              "propText": "没有空气带走热量，高功耗 AI 芯片瞬间过热融毁",
+              "tone": "red"
+            }
+          ]
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "大错特错",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-video-radiator",
+      "type": "video",
+      "narration": "谷歌用特制热管把热量导进巨型辐射板，直接变成红外光甩进深空！再用太比特级激光把多颗卫星连成太空超级机房！",
+      "visual": {
+        "kicker": "工程黑科技",
+        "title": "红外辐射散热板 + 星间激光互联",
+        "titleAt": "巨型辐射板",
+        "emphasis": [
+          "特制热管",
+          "巨型辐射板",
+          "红外光",
+          "太空超级机房"
+        ],
+        "redWords": [
+          "太比特级激光"
+        ],
+        "video": {
+          "src": "episodes/space-ai-datacenter/clips/clip2_orbital_radiator.mp4",
+          "fallbackImage": "episodes/space-ai-datacenter/images/orbital_radiator_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：太空算力卫星群展开炽热橙红红外辐射散热翼向深空散射热量，同时卫星间射出耀眼青色激光束组成星链超算网络",
+          "layout": "framed",
+          "badge": "⚡ 真空散热黑科技",
+          "caption": "热量化作红外辐射排向深空 · 激光连成轨道超算",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "红外光",
+            "volume": 0.6
+          },
+          {
+            "kind": "hit",
+            "at": "太比特级激光",
+            "volume": 0.65,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-stickman-future",
+      "type": "stickman",
+      "narration": "这可不是画饼！原型机刚在太空跑通大模型写了首诗传回地球，谷歌已签下新格伦重型火箭，二零二九年批量上天！",
+      "visual": {
+        "kicker": "2026 最新进展",
+        "title": "原型机已在轨跑通 · 2029 批量发射",
+        "titleAt": "二零二九年",
+        "emphasis": [
+          "写了首诗",
+          "新格伦重型火箭",
+          "二零二九年"
+        ],
+        "redWords": [
+          "不是画饼"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "stageTag": "科幻落地",
+          "beats": [
+            {
+              "at": "写了首诗",
+              "speaker": "host",
+              "pose": "typing",
+              "face": "happy",
+              "bubble": "2026年10月：搭载 TPU 的卫星已在轨跑通 Gemma 4！",
+              "prop": "card",
+              "propEmoji": "🤖",
+              "propTitle": "Project Suncatcher",
+              "propText": "成功在太空生成俳句传回地球，算力上天迈出第一步",
+              "tone": "cyan"
+            },
+            {
+              "at": "二零二九年",
+              "speaker": "host",
+              "pose": "point",
+              "face": "shock",
+              "bubble": "签约蓝色起源新格伦火箭，单星算力=一整台机柜！",
+              "prop": "chart",
+              "propEmoji": "🚀",
+              "propTitle": "2029 Q1 批量部署",
+              "propText": "从地面抢电到太空采能，AI 算力竞赛正式冲出地球",
+              "tone": "yellow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "点个赞见证科幻成真，转给爱看AI和航天的朋友开开眼！",
+      "visual": {
+        "kicker": "AI风向标",
+        "emphasis": [
+          "点个赞",
+          "科幻成真",
+          "开开眼"
+        ],
+        "engagePrompt": {
+          "text": "看好太空机房扣 1 / 不看好扣 2 👇",
+          "at": "点个赞",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "太阳同步轨道 24 小时无限太阳能，破解 AI 耗电难题",
+            "tone": "yellow"
+          },
+          {
+            "text": "太空真空像保温杯，全靠热管 + 巨型红外辐射板散热",
+            "tone": "red"
+          },
+          {
+            "text": "原型机已在轨跑通大模型，2029 年新格伦火箭批量发射",
+            "tone": "cyan"
+          }
+        ],
+        "question": "谷歌把 AI 机房发射上太空！你觉得是天才解法（扣 1）还是制造太空垃圾（扣 2）？",
+        "cta": "点赞推荐 · 转给朋友"
+      }
+    }
+  ]
+}

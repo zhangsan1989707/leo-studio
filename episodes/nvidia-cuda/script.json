@@ -10,7 +10,7 @@
   "accountTag": "AI TRENDS",
   "theme": "dark_yellow",
   "voice": "zh-CN-YunxiNeural",
-  "rate": "+18%",
+  "rate": "+21%",
   "bgm": "tech_pulse",
   "bgmVolume": 0.38,
   "fps": 30,
@@ -20,14 +20,13 @@
     {
       "id": "scene-1-hook",
       "type": "hook",
-      "narration": "英伟达狂赚几万亿靠的根本不是卖显卡，而是一套锁死全行业的隐形枷锁：CUDA！AMD和国产芯片纸面算力明明能追平，为什么AI巨头还是排队给老黄送钱？",
+      "narration": "英伟达狂赚几万亿靠的根本不是卖显卡，而是锁死全行业的隐形枷锁：CUDA！对手算力追平，为何巨头还排队送钱？",
       "visual": {
         "kicker": "千亿阳谋",
         "bgImage": "episodes/nvidia-cuda/images/gpu_chip.jpg",
         "emphasis": [
           "不是卖显卡",
-          "CUDA",
-          "排队给老黄送钱"
+          "CUDA"
         ],
         "redWords": [
           "锁死全行业",
@@ -66,11 +65,10 @@
     {
       "id": "scene-1b-media",
       "type": "media",
-      "narration": "剥开显卡外壳看核心，硬件参数对手早就能追上，但英伟达用二十年把全球软件代码和开发者全部绑死在自己生态里！",
+      "narration": "剥开显卡看核心，硬件参数对手早能追上，但英伟达用二十年把全球代码和开发者全绑死在自己生态里！",
       "visual": {
         "kicker": "硬件与生态",
         "title": "芯片能追平，生态最难破",
-        "titleAt": "显卡外壳",
         "emphasis": [
           "二十年",
           "绑死"
@@ -83,8 +81,7 @@
           "aspect": "16:9",
           "badge": "英伟达 GPU 实拍",
           "caption": "NVIDIA GPU 核心硬件与背后长达近 20 年的 CUDA 软件护城河",
-          "pan": "pan-left",
-          "at": "显卡外壳"
+          "pan": "pan-left"
         },
         "explain": {
           "text": "买芯片只是入场券，真正让人离不开的是整套软件工具链",
@@ -95,24 +92,19 @@
     {
       "id": "scene-2-analogy",
       "type": "analogy",
-      "narration": "先用人话讲透，为什么AI非要用GPU？如果把CPU比作一名精通微积分的大学教授，那GPU就是一万名小学生同时算加减法。大模型训练本质就是百亿次矩阵乘法，靠的就是人海战术暴力破局！",
+      "narration": "AI为何非用GPU？CPU像一名微积分教授，GPU像一万名小学生同时算加减法，大模型训练靠的就是人海战术暴力破局！",
       "visual": {
         "kicker": "第1层真相 // 算力人海战术",
         "title": "1名大学教授 vs 1万名小学生",
-        "titleAt": "为什么",
         "emphasis": [
           "一万名小学生",
-          "矩阵乘法",
           "人海战术",
           "暴力破局"
         ],
-        "redWords": [
-          "大学教授"
-        ],
+        "redWords": [],
         "from": {
           "emoji": "👨‍🏫",
-          "label": "CPU：1 名大学教授，算难题强但分身乏术",
-          "at": "大学教授"
+          "label": "CPU：1 名大学教授，算难题强但分身乏术"
         },
         "to": {
           "emoji": "⚡",
@@ -120,42 +112,36 @@
           "at": "小学生"
         },
         "explain": {
-          "text": "核心真相：AI 大模型底层是百亿次枯燥的矩阵乘法，不需要微积分大师，只需要上万个核心同时并行暴力计算！",
-          "at": "矩阵乘法"
+          "text": "核心真相：AI 大模型底层是百亿次枯燥的矩阵乘法，不需要微积分大师，只需要上万个核心同时并行暴力计算！"
         },
         "sticker": {
           "emoji": "💥",
           "text": "人海战术",
           "at": "人海战术"
-        }
+        },
+        "bgImage": "episodes/nvidia-cuda/images/gpu_chip.jpg"
       }
     },
     {
       "id": "scene-3-versus",
       "type": "versus",
-      "narration": "但光造出一万名小学生根本没用！没有CUDA之前，指挥显卡干活必须用底层图形指令，犹如天书；而老黄早在一千八百多万名开发者脑子里种下了CUDA，用几行C语言就能瞬间调动上万核心！",
+      "narration": "光有一万小学生没用！没有CUDA前指挥显卡犹如天书；老黄在一千八百多万开发者脑里种下CUDA，几行代码瞬间调动万核！",
       "visual": {
         "kicker": "第2层真相 // 降维指挥官",
         "title": "图形天书 vs CUDA 一键指挥",
-        "titleAt": "光造出",
         "emphasis": [
-          "CUDA",
-          "上万核心",
-          "C语言"
+          "CUDA"
         ],
         "redWords": [
-          "根本没用",
           "犹如天书"
         ],
         "left": {
           "name": "无 CUDA 的裸显卡",
           "tag": "硬件再强也白搭",
           "badge": "开发地狱",
-          "at": "底层图形",
           "points": [
             {
-              "text": "必须把数学题伪装成 3D 像素渲染指令",
-              "at": "底层图形"
+              "text": "必须把数学题伪装成 3D 像素渲染指令"
             },
             {
               "text": "代码犹如天书，99% 算法工程师寸步难行",
@@ -174,35 +160,31 @@
               "at": "开发者"
             },
             {
-              "text": "几行代码瞬间唤醒上万核心，效率暴涨百倍",
-              "at": "上万核心"
+              "text": "几行代码瞬间唤醒上万核心，效率暴涨百倍"
             }
           ]
         },
         "verdict": {
-          "text": "别的芯片输的不是算力，而是没人会写它的代码！",
-          "at": "上万核心"
+          "text": "别的芯片输的不是算力，而是没人会写它的代码！"
         },
         "sticker": {
           "emoji": "🧠",
           "text": "400万开发者",
           "at": "开发者"
-        }
+        },
+        "bgImage": "episodes/nvidia-cuda/images/gpu_chip.jpg"
       }
     },
     {
       "id": "scene-4-flow",
       "type": "flow",
-      "narration": "更可怕的是它用二十年织成的三层生态铁幕：底层是显卡硬件，中间是CUDA加上cuDNN等三百多个加速库，顶层直接焊死了PyTorch等所有主流AI框架，环环相扣！",
+      "narration": "更狠的是二十年织成的三层生态铁幕：底层显卡，中间CUDA和三百多加速库，顶层焊死PyTorch等主流AI框架！",
       "visual": {
         "kicker": "20年护城河",
         "title": "英伟达的「三层生态铁幕」",
         "titleAt": "生态铁幕",
         "emphasis": [
-          "三层生态铁幕",
-          "三百多个加速库",
-          "直接焊死",
-          "环环相扣"
+          "三层生态铁幕"
         ],
         "redWords": [
           "焊死"
@@ -211,14 +193,12 @@
           {
             "icon": "🔲",
             "title": "01. 底层：GPU 算力底座",
-            "desc": "每一代架构都与自家软件指令集深度咬合",
-            "at": "显卡硬件"
+            "desc": "每一代架构都与自家软件指令集深度咬合"
           },
           {
             "icon": "⚙️",
             "title": "02. 中层：CUDA + 300+ 加速库",
-            "desc": "cuDNN / TensorRT 把所有行业算法封装成黑盒",
-            "at": "三百多个"
+            "desc": "cuDNN / TensorRT 把所有行业算法封装成黑盒"
           },
           {
             "icon": "🔗",
@@ -229,23 +209,21 @@
         ],
         "sticker": {
           "emoji": "🏰",
-          "text": "铁桶江山",
-          "at": "环环相扣"
-        }
+          "text": "铁桶江山"
+        },
+        "bgImage": "episodes/nvidia-cuda/images/gpu_chip.jpg"
       }
     },
     {
       "id": "scene-5-bignumber",
       "type": "bignumber",
-      "narration": "结果有多恐怖？全球超过百分之九十的AI底层代码都深度绑定CUDA。你想换别的显卡？哪怕硬件白送，重写代码和停机调试的时间成本，足以让任何一家AI公司当场掉队！",
+      "narration": "全球超百分之九十的AI代码深度绑定CUDA。换别的显卡？哪怕硬件白送，重写代码和停机成本足以让公司当场掉队！",
       "visual": {
         "kicker": "致命转换成本",
         "title": "为什么硬件白送也没人敢换？",
-        "titleAt": "多恐怖",
         "emphasis": [
           "百分之九十",
-          "深度绑定",
-          "时间成本"
+          "深度绑定"
         ],
         "redWords": [
           "当场掉队"
@@ -265,43 +243,51 @@
           "emoji": "💸",
           "text": "换卡=掉队",
           "at": "当场掉队"
-        }
+        },
+        "bgImage": "episodes/nvidia-cuda/images/gpu_chip.jpg"
       }
     },
     {
       "id": "scene-6-outro",
       "type": "outro",
-      "narration": "所以记住：三流企业卖硬件，顶级巨头收生态税。不过随着DeepSeek绕过CUDA直写底层PTX，这道铁幕正在裂开第一道缝！你觉得国产芯片能彻底打破CUDA垄断吗？评论区聊聊，关注AI风向标！",
+      "narration": "国产芯片能打破CUDA垄断吗？能扣一，很难扣二，评论区见！",
       "visual": {
         "kicker": "3秒划重点",
         "title": "看懂英伟达的真正底牌",
-        "titleAt": "所以记住",
-        "emphasis": [
-          "收生态税",
-          "绕过CUDA",
-          "第一道缝",
-          "AI风向标"
-        ],
+        "emphasis": [],
         "redWords": [
           "CUDA垄断"
         ],
         "checklist": [
           {
-            "text": "GPU 人海战术：上万核心并行秒杀矩阵乘法",
-            "at": "卖硬件"
+            "text": "GPU 人海战术：上万核心并行秒杀矩阵乘法"
           },
           {
-            "text": "CUDA 生态税：20 年绑定全球主流 AI 框架",
-            "at": "生态税"
+            "text": "CUDA 生态税：20 年绑定全球主流 AI 框架"
           },
           {
-            "text": "破局信号：DeepSeek 直写底层 PTX 撕开裂缝",
-            "at": "第一道缝"
+            "text": "破局信号：DeepSeek 直写底层 PTX 撕开裂缝"
           }
         ],
-        "question": "你觉得国产芯片与开源社区，几年内能打破 CUDA 垄断？",
-        "cta": "关注 @AI风向标 · 每天60秒看懂一个AI真相"
+        "question": "你觉得国产芯片能彻底打破 CUDA 垄断吗？能扣 1，很难扣 2！",
+        "cta": "关注 @AI风向标 · 每天60秒看懂一个AI真相",
+        "engagePrompt": {
+          "text": "能打破垄断扣 1 / 很难扣 2 👇",
+          "at": "能扣一",
+          "icon": "💻",
+          "tone": "yellow"
+        }
       }
     }
-  ]
+  ],
+  "shortTitle": "英伟达靠CUDA躺赚万亿真相",
+  "tags": [
+    "英伟达",
+    "算力芯片",
+    "人工智能",
+    "科技前沿",
+    "硬核科普"
+  ],
+  "pinQuestion": "你觉得国产芯片五年内能打破英伟达 CUDA 生态垄断吗？能扣 1，很难扣 2！",
+  "contentFormat": "short"
 }

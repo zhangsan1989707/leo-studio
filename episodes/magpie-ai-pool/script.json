@@ -1,0 +1,314 @@
+{
+  "slug": "magpie-ai-pool",
+  "title": "4.2万星神器！把你买的Claude和ChatGPT会员合进一个池",
+  "shortTitle": "4.2万星神器打通所有AI会员",
+  "coverTitle": [
+    "4.2万星神器",
+    "AI会员全打通"
+  ],
+  "topic": "2026年9月底刚开源就狂飙 4.2 万星的 Go 语言神器 yetone/magpie！把你花钱买的 Claude、ChatGPT、Copilot、Kimi、GLM 套餐全部装进同一个共享池，一个额度用光自动无缝切下一个！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "AI编程",
+    "效率神器"
+  ],
+  "pinQuestion": "你手里同时买了几个 AI 会员？1 个扣 1，2 个以上扣 2！需要这个 4.2 万星聚合神器地址的评论区直接打【开源】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "买的 Claude、ChatGPT 和 Kimi 会员总有额度浪费？四万两千星开源神器，把所有 AI 套餐合成一个超级池！",
+      "visual": {
+        "kicker": "2个月 · 4.2万星新爆款",
+        "emphasis": [
+          "额度浪费",
+          "四万两千星",
+          "合成一个超级池"
+        ],
+        "redWords": [
+          "额度浪费",
+          "合成一个超级池"
+        ],
+        "video": {
+          "src": "episodes/magpie-ai-pool/clips/clip1_pool_merge.mp4",
+          "fallbackImage": "episodes/magpie-ai-pool/images/hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑科幻能量核心，多道不同颜色（金、青、紫、白）的 AI 算力光流从四周汇入中央一颗发光水晶球，瞬间汇聚成稳定澎湃的金色能量束",
+          "layout": "fullscreen",
+          "badge": "⭐ 2个月狂飙 42.7K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "2 个月狂飙 4.2 万星！",
+            "tone": "white",
+            "at": "四万两千星"
+          },
+          {
+            "text": "买的 AI 会员不再浪费额度！",
+            "tone": "yellow",
+            "at": "额度浪费"
+          },
+          {
+            "text": "所有套餐合进一个超级池！",
+            "tone": "red",
+            "at": "合成一个超级池"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "额度浪费",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "合成一个超级池",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-real",
+      "type": "media",
+      "narration": "看官方真实界面！把已有会员接进 Magpie，就能用 ChatGPT 额度跑 Claude Code，也能拿 Claude 喂给 Codex，彻底打破锁定！",
+      "visual": {
+        "kicker": "GitHub 官方真实界面",
+        "title": "任何会员额度 → 任意 AI 客户端随便混用！",
+        "titleAt": "官方真实界面",
+        "emphasis": [
+          "官方真实界面",
+          "Magpie",
+          "Claude Code"
+        ],
+        "redWords": [],
+        "media": {
+          "src": "episodes/magpie-ai-pool/images/ui_real.png",
+          "badge": "📸 GitHub 官方界面",
+          "caption": "yetone/magpie · 统一聚合 Claude / ChatGPT / Copilot / Kimi / GLM",
+          "aspect": "16:9",
+          "pan": "zoom-in",
+          "at": "官方真实界面"
+        },
+        "explain": {
+          "text": "一次登录接入所有订阅 · 所有客户端共享同一个统一池"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "Magpie",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-stickman-failover",
+      "type": "diagram",
+      "narration": "以前写代码正顺手突然限流，只能干瞪眼等刷新！现在触发限流，它毫秒级自动切到池子里下个会员，全程零中断！",
+      "visual": {
+        "kicker": "核心痛点解决",
+        "title": "额度用光自动接力，干活全程零中断！",
+        "titleAt": "自动切到",
+        "emphasis": [
+          "触发限流",
+          "全程零中断"
+        ],
+        "redWords": [
+          "全程零中断"
+        ],
+        "diagram": {
+          "stageTag": "SINGLE vs SUPER POOL",
+          "lanes": [
+            {
+              "label": "单平台死绑模式",
+              "status": "限流卡死 · 额度浪费",
+              "tone": "red",
+              "at": "限流",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "💻",
+                  "label": "高频写代码",
+                  "sub": "正到关键处"
+                },
+                {
+                  "icon": "🚫",
+                  "label": "触发限流",
+                  "sub": "额度用完"
+                },
+                {
+                  "icon": "⏳",
+                  "label": "干等 4 小时",
+                  "sub": "被迫停工"
+                }
+              ],
+              "metrics": [
+                "🚫 单账号一满就卡死",
+                "💸 别的会员闲置浪费"
+              ]
+            },
+            {
+              "label": "Magpie 超级额度池",
+              "status": "毫秒接力 · 全程不断",
+              "tone": "green",
+              "at": "毫秒级",
+              "nodes": [
+                {
+                  "icon": "📡",
+                  "label": "实时监测",
+                  "sub": "识别限流"
+                },
+                {
+                  "icon": "⚡",
+                  "label": "毫秒级路由",
+                  "sub": "自动无缝切换"
+                },
+                {
+                  "icon": "💎",
+                  "label": "下个会员顶上",
+                  "sub": "全程零中断"
+                }
+              ],
+              "metrics": [
+                "⚡ Claude / GPT / Kimi 混用",
+                "💎 每一分会员费榨干"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "智能故障接力 · 所有 AI 会员额度彻底榨干用满",
+            "tone": "green",
+            "at": "全程零中断"
+          }
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-flow",
+      "type": "video",
+      "narration": "不管你是用 Mac、Windows、Linux 还是 Docker，甚至安卓手机都能跑，本地运行数据完全留在你自己手里！",
+      "visual": {
+        "kicker": "全平台本地运行",
+        "title": "Mac · Win · Linux · Docker 全支持",
+        "titleAt": "本地运行",
+        "emphasis": [
+          "Mac",
+          "Windows",
+          "Docker",
+          "留在你自己手里"
+        ],
+        "redWords": [
+          "留在你自己手里"
+        ],
+        "video": {
+          "src": "episodes/magpie-ai-pool/clips/clip2_router_switch.mp4",
+          "fallbackImage": "episodes/magpie-ai-pool/images/demo_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：精密暗黑光纤路由器芯片特写，红色过载通道瞬间熄灭，金色备用通道毫秒级亮起并高速传输全息数据流",
+          "layout": "framed",
+          "badge": "🛡️ 纯 Go 本地网关",
+          "caption": "MIT 开源 · 跨平台桌面端与命令行开箱即用",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "留在你自己手里",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目采用 MIT 协议完全开源免费，去 GitHub 搜仓库名就能直接下载客户端！",
+      "visual": {
+        "kicker": "开源地址与下载",
+        "title": "GitHub 搜 yetone/magpie",
+        "titleAt": "直接下载",
+        "bgImage": "episodes/magpie-ai-pool/images/github_card.png",
+        "emphasis": [
+          "MIT 协议",
+          "完全开源免费",
+          "直接下载"
+        ],
+        "redWords": [
+          "完全开源免费"
+        ],
+        "file": "GitHub — yetone/magpie (42.7K+ ★)",
+        "code": [
+          "# 2026年9月底开源 · 2个月狂飙 4.2 万星",
+          "github.com/yetone/magpie",
+          "",
+          "# 核心能力（MIT 完全开源免费）",
+          "✓ 聚合 Claude / ChatGPT / Copilot / Kimi / GLM 订阅",
+          "✓ 任意额度耗尽自动切换下一个，开发零中断",
+          "✓ 支持 macOS / Windows / Linux / Docker 本地运行"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "GitHub",
+            "volume": 0.55
+          }
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "GitHub",
+          "icon": "⭐",
+          "tone": "yellow"
+        }
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你买了几个 AI 会员？一个扣一，多个扣二，要地址打开源！",
+      "visual": {
+        "kicker": "AI风向标 · 效率神器",
+        "emphasis": [
+          "几个 AI 会员"
+        ],
+        "engagePrompt": {
+          "text": "1个扣 1 / 多个扣 2 · 要地址打【开源】👇",
+          "at": "扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "2 个月 4.2 万星：yetone/magpie（MIT 开源）",
+            "tone": "yellow"
+          },
+          {
+            "text": "把所有付费 AI 会员合成一个池，跨客户端混用",
+            "tone": "cyan"
+          },
+          {
+            "text": "限流自动接力切换，全平台本地安全运行",
+            "tone": "green"
+          }
+        ],
+        "question": "你手里买了几个 AI 会员？1 个扣 1，2 个以上扣 2；要地址打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

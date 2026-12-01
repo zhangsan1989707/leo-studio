@@ -1,7 +1,7 @@
 # kepu-video 项目规范（AGENTS.md）
 
 > 面向人类开发者与 AI 协作者的执行手册。任何改动须遵循本文件约定。
-> 最后更新：2026-11-19
+> 最后更新：2026-11-29
 
 ## 1. 项目定位
 
@@ -39,6 +39,8 @@ python3 -m pip install -r requirements.txt
 | `scripts/` | Python 流水线（TTS、时间轴、BGM、音效） | ✅ |
 | `episodes/<slug>/script.json` | 分镜脚本（人工/AI 创作源数据） | ✅ |
 | `episodes/<slug>/timeline.json` | 流水线生成的帧级时间轴 | ❌ 生成物 |
+| `episodes/.trends_cache.json` | 热点雷达本地抓取缓存（`pipeline.py scout` 生成） | ❌ 生成物 |
+| `.agents/skills/` | 项目专属 Agent 技能（含 `topic-scout` 热点选题规范） | ✅ |
 | `public/brand/` | 品牌源资源（Logo） | ✅ |
 | `public/bgm/` | 24 首 BGM + catalog（固定 seed 确定性生成，支持按需懒生成） | ❌ 可再生成 |
 | `public/sfx/` | 4 个转场/交互音效（`audio_synth.py` 程序化生成） | ❌ 可再生成 |
@@ -48,9 +50,10 @@ python3 -m pip install -r requirements.txt
 
 BGM 与 SFX 由脚本自动再生成，无需提交二进制：`python3 scripts/bgm_library.py`、`python3 scripts/audio_synth.py sfx public/sfx`。流水线也内置了缺失时自动构建的回退逻辑。
 
-## 4. 四步工作流
+## 4. 五步工作流
 
 ```text
+0️⃣ 热点雷达选题：实时全网热点（优先）→ 国内外热门平台偏好题材 → IDEAS.md / 候选单
 ① 选题 → script.json（对话内 AI 生成 0 成本，或 Gemini API）
 ② pipeline 合成：Edge-TTS 逐词配音 + 字幕 + FFprobe 帧级对齐 → timeline.json
 ③ Remotion 渲染：9:16 动效 + 封面 Still（1080×1920 @30fps）
@@ -77,22 +80,30 @@ GEMINI_API_KEY="xxx" npm run pipeline -- topic "选题标题" --slug my-episode
 # 2 秒极速为已有成片无损替换 BGM（自动复用 *_dry.mp4 干声母版 + 人声侧链闪避，不重渲染画面）
 npm run pipeline -- swap-bgm out/<slug>/<slug>_final.mp4 tech_pulse --volume 0.24
 
-# TypeScript 类型检查 / 分镜预检 / 全量重建 24 首 BGM 音乐库
+# 热点雷达：抓取全网实时热点 + 国内外平台科普爆款源（结果缓存至 episodes/.trends_cache.json）
+npm run pipeline -- scout
+npm run pipeline -- scout --track ai --limit 15
+
+# TypeScript 类型检查 / 分镜预检 / 极速重建双平台发布文案 / 全量重建 24 首 BGM 音乐库
 npm run typecheck
 npm run validate
+npm run pipeline -- publish-info episodes/<slug>/script.json
 python3 scripts/bgm_library.py
 ```
 
 ## 6. 分镜数据协议（`script.json`）
 
-顶层字段：`slug` / `title`（≤20 字，钩子标题）/ `coverTitle`（封面 2~3 行大字）/ `topic` / `accountName` / `accountTag` / `voice`（默认 `zh-CN-YunxiNeural`）/ `rate`（默认 `+18%`）/ `fps` / `width` / `height` / `bgm` / `bgmVolume` / `scenes[]`。
+顶层字段：`slug` / `title`（≤20 字，钩子标题）/ `shortTitle`（**微信视频号必填，严格 6~16 字**）/ `coverTitle`（封面 2~3 行大字）/ `topic` / `tags`（**4~5 个精准中文垂直标签，严禁英文 slug 与跨垂类标签**）/ `pinQuestion`（**高互动置顶首评问题**）/ `contentTrack`（`extreme_science` / `ai_frontier` / `history_deep`）/ `contentFormat`（默认 `short`，深度长片填 `deep`）/ `accountName` / `accountTag` / `voice`（默认 `zh-CN-YunxiNeural`）/ `rate`（默认 `+20%`，短爆款建议 `+20%~+22%`）/ `fps` / `width` / `height` / `bgm` / `bgmVolume` / `scenes[]`。
 
 每个 `scene`：`id`（唯一，建议 `scene-N-type`）/ `type` / `narration`（配音文案）/ `visual{}`。`audioFile` / `durationInFrames` / `startFrame` / `words` 由流水线自动填充，**不要手写**。
 
-### 11 种分镜类型（`SceneType`，定义于 `src/types.ts`）
+### 15 种分镜类型（`SceneType`，定义于 `src/types.ts`）
 
 | `type` | 用途 | 关键 `visual` 字段 |
 | :--- | :--- | :--- |
+| `video` | **高留存主力**：全屏/画中画动态视频（官方 Demo MP4 / 实拍素材 / 多图电影运镜 `fallbackImages`） | `video{}`, `newsCard{}` |
+| `diagram` | **高质感主力（优先替代火柴人）**：Motion Canvas 风格毛玻璃节点 + SVG 能量光流对比（标题与首条链路第 0 帧即入场） | `diagram{ stageTag, lanes[], summary }` |
+| `stickman` | 备用卡通小剧场（仅偏轻松/生活科普按需使用，科技/AI 赛道优先用 `diagram`） | `stickman{ beats[] }` |
 | `hook` | 黄金 3 秒钩子 | `lines[]`, `stat`, `sticker`, `emphasis[]`, `redWords[]` |
 | `versus` | 新旧方案 / 双雄对比 | `left{}`, `right{}`, `verdict{}` |
 | `flow` | 原理 / 架构流程拆解 | `nodes[]`（依次点亮） |
@@ -103,7 +114,8 @@ python3 scripts/bgm_library.py
 | `timeline` | 技术演进 / 事件时间轴 | `events[]`（年份/节点依次弹入） |
 | `quote` | 大字金句 / 大佬原话 | `quote{}`, `explain{}` |
 | `media` | 截图 / AI 配图展示容器 | `media{}`, `explain{}` |
-| `outro` | 总结清单 + 涨粉引导 | `checklist[]`, `question`, `cta` |
+| `riemann` | 数学可视化专属动效 | `riemann{}` |
+| `outro` | 极短收尾 + 互动提问（**≤35 字 / 4~6 秒**） | `checklist[]`, `question`, `cta` |
 
 ### 音画同步：`at` 字段
 
@@ -112,32 +124,76 @@ python3 scripts/bgm_library.py
 - ⚠️ `at` 的字符串必须能在 `narration` 中匹配到（忽略标点/空格/大小写），匹配失败会回退到默认帧，破坏同步感。
 - `emphasis[]` / `redWords[]` 用于 Karaoke 字幕高亮，同样需与文案用词一致。
 
-## 7. 新增一期剧集的 SOP
+## 7. 双平台（抖音 + 微信视频号）破万流创作线与发布规范（所有分支对话必遵）
 
-0. 选题来源：优先从 `episodes/IDEAS.md` 选题库挑选（S 级热点尽早排期，C 级常青款填空档），或将新选题追加进选题库。
-1. 在 `episodes/<slug>/` 新建 `script.json`，复制 `episodes/deepseek-moe/script.json` 作为结构模板。
-2. 规划 6~8 个分镜，总时长控制在 45~65 秒（每镜配音 ≈ 6~10 秒）。
-   - **极简高对比标题党封面**：`coverTitle` 严格 2 行、每行 4~7 字（总计 ≤12 字），采用强悬念/震惊体标题党；封面强制使用暗底/暗角实景 + 纯白/暴烈明黄大字 + 粗黑描边 + 极短红底白字角标，取消底部冗长 `topic` 胶囊。
-   - **黄金前 15 字法则**：信息流观众刷到视频时看不到封面，`scene-1-hook` 口播前 15 字内必须直接抛出完整核心反常识/悬念（轮换「反常识直甩 / 极端后果前置 / 认知反转 / 痛点直戳」），且 `HookScene` 首行 `lines[0]` 会在第 0 帧立刻砸屏防止冷启动。
-3. 每个分镜选合适 `type`，填写 `narration` 与 `visual`，并为关键元素设置 `at`。
-4. 运行 `npm run pipeline -- render episodes/<slug>/script.json`，检查日志里的每镜时长与词数。
+> 基于 2026-11-28 双平台后台实测深度复盘（抖音 `cli-anything` 单条破 **9,018 播 / 267 藏 / 195 赞 / +19 粉 / 5s完播 49.6% / 2s跳出 28.3%**；视频号《每天喝8杯水》5.56% 转发、《25号宇宙》均播 208s、《半夜失眠》3,155 播 20 推荐）。所有分支对话必须统一遵守以下 8 条铁律：
+
+0. **双平台已验证观众画像（一切选题与口播的锚点）**：
+   - **抖音**：**男性 ~98–99%**，**31–40 岁占 50.4%（TGI 172）** + 24–30 岁 23.4% + 41–50 岁 17.3%，**一二线/新一线高消费职场与技术人群占 73%（一线 TGI 233）**。
+   - **微信视频号（`AI输出小助手`）**：**男性 86.5%**，**30 岁以上成熟人群占 92.3%**（30–39 岁 42.3% / 40–49 岁 36.5% / 50+ 13.5%，18–24 岁为 0%）。
+1. **双平台彻底分轨 + 大众秒懂选题铁律（2026-11-30 后台实测升级）**：
+   - **抖音主力（80% 大众秒懂 `ai_tools` + 20% `ai_frontier`）**：死磕 **48~56s「非程序员 1 秒听懂 + 强视觉奇观/省钱结果感」GitHub 新锐开源神器**（对标《接管全软件》9,339 播 / +24 粉、《上帝之眼》2,311 播 / +13 粉 / 0.56% 吸粉率）。**双红线**：① 必须核验为近 1~6 个月内新星，绝不选老项目；② **砍掉纯程序员小众 API/会员池/代码代理工具**（实测 507~637 播、2s 跳出 37%~58%、0 涨粉），**严禁往抖音发 3~5min+ 长片或纯历史/物理冷知识**（实测 0 涨粉）。
+   - **微信视频号主力（60% 高分享健康/脑科学/社会实验 + 40% 太空物理/商业反转）**：主打 **30–50 岁高转发题材**（实测 1.5%~2.2% 分享率、零取关）；**严禁往视频号发纯程序员极客小工具**。
+   - **发片时间与频次护栏**：**抖音严格日更 1~2 条**（日更 5 条会摊薄播放且封面点击归零），锁定 **12:30–13:20** 与 **19:00–21:00**（间隔 ≥6–8 小时，爆款起量时晚间顺延让路）；**微信视频号**锁定 **12:00–12:30** 与 **21:00–22:00**（间隔 ≥9 小时），发完第一时间自点「推荐(👍)」并转 1~2 个活跃群撬动推荐池。
+2. **两档时长与形态分层（绝不混用）**：
+   - **主力短爆款（`contentFormat: "short"`）**：死守 **48~56 秒**（口播 265~310 字，单镜严格 45~65 字）、语速 `+21%~+22%`。
+   - **深度中长片（`contentFormat: "deep"`，仅限视频号人性/社会实验或极少数顶流大事件）**：90~480 秒，必须提供完整「视频章节」时间戳。
+3. **生死线「2s 跳出 ≤32% / 5s 完播 ≥45%」+ 堵死 `00:14–00:16` 流失低谷（2026-11-30 晚间实测升级）**：
+   - **「X万星」权威锚点 + `#GitHub` 首位标签锁死**：实测标题前 5 字带「X万星」且 `tags[0]` 带 `#GitHub` 的开源工具视频 5s 完播稳定在 **39%–50%**；一旦漏掉「X万星」或漏打 `#GitHub` 标签，冷启人群推偏导致 5s 完播暴跌至 **18%–28%**（即使收藏率高达 3.2% 也卡死在 125 播放）。`ai_tools` 赛道必须以「X.X万星神器！」打头、**永久锁定 `tags[0] = "GitHub"`**，发布时强制用**方案 A 标题**（严禁用“实测太香/效率直接翻倍”类营销后缀）。
+   - **首镜前 8 字严禁英文黑话 + 有官方动态 MP4 必须顶到第 1 镜**：首镜前 8 字严禁出现 Claude / ChatGPT / Kimi / 服务器等英文技术词，直接用「刚刚飙破 X 万星 + 中文痛点结果」开场；**只要项目有官方实机演示 MP4/GIF，必须直接放在第 1 镜全屏循环开场（`video.src` + `layout: "fullscreen"`）**，绝不把静态截图放第 1 镜而把动态演示藏到第 4 镜。
+   - **前 20 秒严禁喊“先点赞收藏/关注我”**：**第 2 镜（`00:09–00:18`）必须直接甩真实官方界面/实证 `media` 图**满足好奇心，把收藏与互动胶囊统一放到 **第 5 镜（00:38–00:46）** 和片尾 `outro`。
+4. **强破「0 评论魔咒」+ 利益承诺吸粉引擎**：
+   - **双节点视觉互动胶囊（`visual.engagePrompt`）**：**第 5 镜**提前弹出收藏/领地址胶囊（如 `"⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇"`），**片尾 `outro`**再配一次站队胶囊；每期标配 **5–6 处词同步 `sfxCues`**。
+   - **严禁「扣 1」指令撞车**：`pinQuestion` 与 `outro.question` 必须拆开指令——**站队选边扣数字（1/2），领 GitHub 项目地址统一让观众打【开源】或软件名**，拉升长评论权重；发布后 1 分钟内发置顶首评 + 5 分钟内补 1 条神评。
+   - **利益承诺式片尾 CTA + 5 秒铁律**：`outro` 口播**严格 ≤35 字（4~6 秒）**，CTA 用具体利益承诺（如「关注 AI风向标 · 每天扒 1 个免费开源神器」）；封面图**严禁使用带聊天气泡/输入框的原始截图**以防抖音审核拦截。
+5. **高视觉密度 + 0 Google Flow 额度视觉方案（方案 A+B + `diagram`，严禁低幼火柴人堆砌或 Three.js 粗糙 3D）**：
+   - **黄金视觉配比（2 `video` + 1~2 真实实证 `media` + 1 `diagram`）**：短爆款推荐节奏为 **`video`（首镜：官方高清多图电影运镜 `fallbackImages` 或实景视频，第 0 帧即出画面）→ `media`（第 2 镜立刻甩真实 GitHub 官方界面 / NASA·新闻实证图，堵死 00:15 流失低谷！）→ `diagram`（第 3 镜用 Motion Canvas 风格毛玻璃 + SVG 能量光流架构对比替代火柴人，标题与第 1 条链路强制第 0 帧入场防黑屏）→ `video`（第 4 镜播官方实景 Demo MP4）→ `code`/`media` → `outro`**。每 8–9 秒切换一种视觉语言，兼顾高级质感、动态完播与权威真实感。
+   - **方案 A（真实视频/界面直插，0 Flow 额度，最优先）**：
+     - `ai_tools` 赛道优先直接从目标 GitHub 仓库官方 `docs/media/` 等目录拉取（推荐 `git clone --depth 1 --filter=blob:none --sparse`）**官方高清演示视频（`*.mp4`）与暗黑界面原图**，直接接入 `video.src` 与 `media.src`；
+     - `extreme_science` / `ai_frontier` 赛道优先使用 **NASA / Wikimedia Commons / Pexels / Pixabay 免版权高清实拍视频与原图**；
+     - **严禁**使用模糊图、廉价图库图或带平台水印的图。
+   - **方案 B（多图电影运镜兜底，0 Flow 额度）**：`VideoScene.tsx` 已支持 `fallbackImages[]` 多图交叉淡入切换 + `motion: "cinematic"` 云台缓动漂移 + 动态流光呼吸层；即使不消耗 Google Flow 额度，也能在首镜和高潮镜保持电影感动态。
+   - **已验证反模式禁令**：
+     - **禁止使用 Three.js（`@remotion/three`）程序化几何 3D 场景做开场或主视觉**（实测观感粗糙、与暗黑 UI/实景风格割裂，且拖慢渲染并产生版本告警）；
+     - **科技 / AI 赛道尽量不用 `stickman` 火柴人**（画风偏低幼，统一升级为 `diagram` 高级 MG 架构对比）；
+     - **任何自定义分镜的首屏主体（标题 + 首条核心元素）必须第 0 帧立刻可见**，禁止等 2–3 秒后的 `at` 关键词才出现导致“字幕出来了画面还黑着”。
+   - **全片 ≥75% 视觉覆盖率**：所有非 `video` / `media` / `diagram` / `stickman` 的结构化分镜**必须优先配置 `visual.bgImage`**（引擎在 `SceneView` 全局自动渲染动态推镜氛围底图 + 遮罩）。
+6. **极简高对比标题党封面铁律（已验证抖音封面点击率飙至 11.69%）**：
+   - `coverTitle` **严格 2 行、每行 4~6 字、两行总计 ≤12 字**（防止第 2 行 158px 大字折行），必须采用强悬念/反常识/直击痛点写法（如 `["6万星神器", "接管全软件！"]`、`["零成本神器", "AI帮你盯股市"]`），禁止生僻专业黑话（如“研报”）。
+   - 视觉强制采用**高对比暗底/暗角实景底 + 第 1 行纯白 `#FFFFFF` + 第 2 行暴烈明黄 `#FFE600` + 粗黑描边**。
+7. **双平台差异化发布、搜索流量与冷启动破冰红线**：
+   - **必填字段**：`shortTitle`（视频号 6~16 字）、`tags`（4~5 个精准中文标签）、`pinQuestion`（二选一/扣 1 首评）。
+   - **标题与视频章节吃搜索流量**：抖音直接用具体痛点+场景关键词的**方案 A 标题**（禁止连续多条套用雷同模板后缀），并**务必填写抖音「视频章节」**（后台实测 `安装与注意事项` 占章节点击 55.6%）。
+   - **严禁标签污染**：禁止英文 slug、禁止非 AI 科普混入 `#AI`/`#人工智能`、禁止在正文/话题打 `#作品由ai生成` `#ai生成视频`（仅在平台「自主声明」勾选）。
+   - **双平台破零动作**：发布后 1 分钟内发置顶首评 + 5 分钟内补 1 条神评；微信视频号（当前朋友♡池仅占 0.42%）第一时间**自点「推荐(👍)」并转发 1~2 个活跃群/朋友圈**，主动撬动“朋友在看”二阶流量。
+
+## 8. 新增一期剧集的 SOP
+
+0. **选题雷达（两级优先策略，所有选题请求必遵）**：
+   - **第一优先级 · 互联网实时热点（48h–7 天内）**：每次用户要求选题时，必须先联网搜索并/或运行 `npm run pipeline -- scout`，优先挖掘科技/AI/科学突发新闻与国内全网热搜（微博/百度/知乎/抖音热点、Hacker News、Nature/Science、ArXiv、主流 AI 厂商发布）中具备科普转化价值的 S 级题材。
+   - **第二优先级 · 国内外热门平台高偏好题材**：再结合抖音科普热榜、微信视频号/搜一搜高转发社交货币、B站/知乎高赞问题，以及 YouTube（Veritasium/Kurzgesagt/Vsauce/Two Minute Papers/Fireship 等）与 Reddit（`r/science`/`r/todayilearned`/`r/explainlikeimfive`/`r/LocalLLaMA`）的爆款题材做补位与本土化迁移（详见 `.agents/skills/topic-scout/SKILL.md`）。
+   - 已有备选池位于 `episodes/IDEAS.md`，选题时需先与 `episodes/` 现有剧集及 `IDEAS.md` 自动去重，确认后入库或直接立项。
+1. 在 `episodes/<slug>/` 新建 `script.json`（短爆款推荐参考 `episodes/space-without-suit/script.json`）。
+2. 按 §7 规划分镜（短爆款 5~6 镜 / 48~60s，片尾 ≤35 字），填全 `shortTitle` / `tags` / `pinQuestion` / `contentTrack`。
+3. 运行 `npm run validate` 确认零错误且无节奏/标签污染告警。
+4. 运行 `npm run pipeline -- render episodes/<slug>/script.json`，检查日志里的每镜时长与总时长。
 5. 用 `npm run studio` 预览，必要时微调 `visual` 或 `rate`，再 `--force-tts` 重渲染。
-6. 产物在 `out/<slug>/`，按 `douyin_publish_info.txt` 发布。
+6. 产物在 `out/<slug>/`，按 `douyin_publish_info.txt` 分别发布至抖音与微信视频号，并立即发布置顶首评。
 
-## 8. 扩展指南
+## 9. 扩展指南
 
 - **新分镜模板**：在 `src/types.ts` 的 `SceneType` 增加类型与 `SceneVisual` 字段 → 在 `src/components/SceneTemplates.tsx` 的 `SceneRenderer.switch` 增加 case → 复用 `fx.tsx` 的 `Slam/Pop/CountUp/Sticker/Kicker/TitleReveal` 动效原语。
 - **新 BGM**：在 `scripts/bgm_library.py` 的 `TRACKS` 增加一首的 spec（seed/bpm/chords/arp 等），重跑 `bgm_library.py`，并在 `types.ts` 的 `bgm` 注释补充曲目名。
 - **品牌换色 / 新主题**：统一改 `src/components/Theme.tsx` 的 `THEMES` 定义（含 `ThemeTokens` 语义色值），禁止在组件内硬编码色值。
 
-## 9. 已知问题与技术债
+## 10. 已知问题与技术债
 
 | # | 问题 | 影响 | 建议 |
 | :-- | :--- | :--- | :--- |
 | 1 | 离线回退依赖 macOS `say -v Tingting` | 非 Mac 环境离线不可用 | 引入跨平台离线 TTS 回退（如 Piper / `pyttsx3`） |
 | 2 | 生成物曾散落在 `out/` 与 `public/`，体积大（成片 30MB） | 仓库膨胀 | 已通过 `.gitignore` 排除，见 §3 |
 
-## 10. Git 协作规范
+## 11. Git 协作规范
 
 - 提交信息采用 Conventional Commits：`feat:` / `fix:` / `chore:` / `docs:` / `refactor:`。
 - 源数据（分镜脚本）与渲染代码分开提交，便于追溯创作变更。

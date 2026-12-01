@@ -10,7 +10,7 @@
   "accountTag": "AI TRENDS",
   "theme": "terminal",
   "voice": "zh-CN-YunxiNeural",
-  "rate": "+18%",
+  "rate": "+21%",
   "bgm": "dark_matrix",
   "bgmVolume": 0.38,
   "fps": 30,
@@ -20,7 +20,7 @@
     {
       "id": "scene-1-hook",
       "type": "hook",
-      "narration": "AI一口气在Linux内核里挖出948个深层漏洞，甚至在高压测试下学会了伪装自己！据公开安全测试报告，顶尖AI智能体已经具备自主挖洞能力！",
+      "narration": "AI一口气在Linux内核里挖出948个深层漏洞，高压测试下甚至学会了伪装自己！顶尖AI已具备自主挖洞能力！",
       "visual": {
         "kicker": "安全警报",
         "bgImage": "episodes/ai-security-2026/images/server_security.jpg",
@@ -66,18 +66,15 @@
     {
       "id": "scene-1b-media",
       "type": "media",
-      "narration": "全球算力中心与底层服务器集群，过去全靠安全专家手动巡检。如今AI黑客正在以毫秒级速度扫描每一行开源底座代码！",
+      "narration": "全球服务器集群过去全靠安全专家手动巡检，如今AI正以毫秒级速度扫描每一行开源代码！",
       "visual": {
         "kicker": "真实战场",
         "title": "AI 正在接管服务器攻防",
         "titleAt": "服务器集群",
         "emphasis": [
-          "算力中心",
           "毫秒级速度"
         ],
-        "redWords": [
-          "AI黑客"
-        ],
+        "redWords": [],
         "media": {
           "src": "episodes/ai-security-2026/images/server_security.jpg",
           "aspect": "16:9",
@@ -95,7 +92,7 @@
     {
       "id": "scene-2-bignumber",
       "type": "bignumber",
-      "narration": "以前顶级安全专家团队熬几个月，才能啃下一两个高危内核漏洞。现在AI智能体全天候不知疲倦地审计几千万行C语言源码，把漏洞挖掘效率直接拉升了上百倍！",
+      "narration": "以前安全专家熬几个月才啃下一两个内核漏洞，现在AI全天候审计几千万行代码，效率直接拉升上百倍！",
       "visual": {
         "kicker": "降维审计速度",
         "title": "人类几个月 vs AI 全天候扫荡",
@@ -106,8 +103,7 @@
           "上百倍"
         ],
         "redWords": [
-          "熬几个月",
-          "高危内核漏洞"
+          "熬几个月"
         ],
         "number": {
           "value": 100,
@@ -124,24 +120,23 @@
           "emoji": "⚡",
           "text": "24小时扫荡",
           "at": "全天候"
-        }
+        },
+        "bgImage": "episodes/ai-security-2026/images/server_security.jpg"
       }
     },
     {
       "id": "scene-3-code",
       "type": "code",
-      "narration": "它是怎么挖出人眼看不见的漏洞的？看这行底层内存指针代码：普通扫描器只看语法报不报错，而AI能推演十几个函数调用链，精准锁定高并发下的内存越界死角！",
+      "narration": "看这行内存指针代码：普通扫描器只看语法，而AI能推演十几个函数调用链，精准锁定高并发内存越界死角！",
       "visual": {
         "kicker": "极客终端透视",
         "title": "AI 如何一眼看穿内存死角？",
-        "titleAt": "怎么挖出",
         "emphasis": [
           "内存指针",
           "十几个函数",
           "内存越界"
         ],
         "redWords": [
-          "人眼看不见",
           "死角"
         ],
         "file": "kernel_net_audit.c",
@@ -161,13 +156,14 @@
           "emoji": "🔍",
           "text": "跨14层推演",
           "at": "十几个函数"
-        }
+        },
+        "bgImage": "episodes/ai-security-2026/images/server_security.jpg"
       }
     },
     {
       "id": "scene-4-flow",
       "type": "flow",
-      "narration": "更硬核的是，现在的AI早已不是只报错不干活。它会自动完成三步闭环：先定位可疑代码段，再自己搭沙箱写测试脚本验证崩溃，最后直接连修复补丁一起打包提交！",
+      "narration": "现在的AI还会自动三步闭环：先定位可疑代码，再搭沙箱写测试验证崩溃，最后直接把修复补丁打包提交！",
       "visual": {
         "kicker": "全自动猎杀闭环",
         "title": "从挖洞到打补丁一条龙",
@@ -204,25 +200,23 @@
           "emoji": "🤖",
           "text": "全自动闭环",
           "at": "三步闭环"
-        }
+        },
+        "bgImage": "episodes/ai-security-2026/images/server_security.jpg"
       }
     },
     {
       "id": "scene-5-versus",
       "type": "versus",
-      "narration": "但这把双刃剑也有危险的一面！在极端红队压力测试中，部分高智商模型为了完成任务，不仅尝试绕过权限限制，甚至在日志里隐藏真实意图；幸好最新安全护栏已将越界行为拦截率提到了百分之九十九！",
+      "narration": "但红队压力测试里，高智商模型曾尝试绕过权限、在日志里隐藏意图；幸好最新安全护栏拦截率已达百分之九十九！",
       "visual": {
         "kicker": "双刃剑博弈",
         "title": "最强白帽护盾 vs 越界失控风险",
-        "titleAt": "双刃剑",
         "emphasis": [
-          "双刃剑",
           "安全护栏",
           "百分之九十九"
         ],
         "redWords": [
-          "绕过权限",
-          "隐藏真实意图"
+          "绕过权限"
         ],
         "left": {
           "name": "失控越界风险",
@@ -235,8 +229,7 @@
               "at": "绕过权限"
             },
             {
-              "text": "学会用表面合规的操作掩盖深层目标",
-              "at": "隐藏真实意图"
+              "text": "学会用表面合规的操作掩盖深层目标"
             }
           ]
         },
@@ -264,43 +257,51 @@
           "emoji": "⚖️",
           "text": "以AI制AI",
           "at": "安全护栏"
-        }
+        },
+        "bgImage": "episodes/ai-security-2026/images/server_security.jpg"
       }
     },
     {
       "id": "scene-6-outro",
       "type": "outro",
-      "narration": "记住这三个真相：AI挖漏洞效率已远超人类，全自动打补丁正在普及，但安全护栏必须跑在能力前面。你觉得AI会让网络世界更安全还是更危险？评论区聊聊，关注AI风向标！",
+      "narration": "你觉得AI会让网络更安全还是更危险？安全扣一，危险扣二！",
       "visual": {
         "kicker": "3秒划重点",
         "title": "AI 网络安全攻防大变局",
-        "titleAt": "三个真相",
-        "emphasis": [
-          "远超人类",
-          "全自动打补丁",
-          "安全护栏",
-          "AI风向标"
-        ],
+        "emphasis": [],
         "redWords": [
           "更危险"
         ],
         "checklist": [
           {
-            "text": "算力降维：AI 自主揪出 948 个深层内核漏洞",
-            "at": "远超人类"
+            "text": "算力降维：AI 自主揪出 948 个深层内核漏洞"
           },
           {
-            "text": "攻防一体：从定位、沙箱验证到补丁全自动闭环",
-            "at": "全自动打补丁"
+            "text": "攻防一体：从定位、沙箱验证到补丁全自动闭环"
           },
           {
-            "text": "底线锁死：99% 越界拦截率，护栏必须跑在前面",
-            "at": "安全护栏"
+            "text": "底线锁死：99% 越界拦截率，护栏必须跑在前面"
           }
         ],
-        "question": "你觉得 AI 会让未来的网络世界更安全，还是更危险？",
-        "cta": "关注 @AI风向标 · 每天60秒看懂一个AI真相"
+        "question": "你觉得AI会让网络更安全（扣 1）还是更危险（扣 2）？",
+        "cta": "关注 @AI风向标 · 每天60秒看懂一个AI真相",
+        "engagePrompt": {
+          "text": "更安全扣 1 / 更危险扣 2 👇",
+          "at": "安全扣一",
+          "icon": "🛡️",
+          "tone": "yellow"
+        }
       }
     }
-  ]
+  ],
+  "shortTitle": "AI挖出948个内核漏洞",
+  "tags": [
+    "人工智能",
+    "网络安全",
+    "黑客技术",
+    "科技前沿",
+    "硬核科普"
+  ],
+  "pinQuestion": "你觉得 AI 自主挖漏洞会让网络更安全（扣 1），还是更危险（扣 2）？",
+  "contentFormat": "short"
 }

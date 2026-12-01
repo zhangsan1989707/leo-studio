@@ -18,6 +18,10 @@ import {
   usePop,
 } from './fx';
 import { Sfx } from './Sfx';
+import { StickmanScene } from './StickmanScene';
+import { DiagramScene } from './DiagramScene';
+import { RiemannScene } from './RiemannScene';
+import { VideoScene } from './VideoScene';
 
 const shakeOf = (frame: number, start: number, strength = 16, n = 12) => {
   const t = frame - start;
@@ -1321,6 +1325,14 @@ export const SceneRenderer: React.FC<{ scene: SceneItem; accountName: string; du
       return <QuoteScene v={v} />;
     case 'media':
       return <MediaScene v={v} duration={duration} />;
+    case 'video':
+      return <VideoScene v={v} duration={duration} />;
+    case 'stickman':
+      return <StickmanScene v={v} />;
+    case 'diagram':
+      return <DiagramScene v={v} duration={duration} />;
+    case 'riemann':
+      return <RiemannScene v={v} />;
     case 'outro':
       return <OutroScene v={v} accountName={accountName} duration={duration} />;
     default:

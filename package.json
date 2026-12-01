@@ -8,7 +8,14 @@
     "render": "remotion render src/index.ts KepuVideo out/video.mp4",
     "pipeline": "python3 scripts/pipeline.py",
     "typecheck": "tsc --noEmit",
-    "validate": "python3 scripts/pipeline.py validate"
+    "validate": "python3 scripts/pipeline.py validate",
+    "workbench": "node workbench/start.mjs",
+    "workbench:build": "node workbench/start.mjs --build-only",
+    "workbench:start": "bash scripts/workbench.sh start",
+    "workbench:stop": "bash scripts/workbench.sh stop",
+    "workbench:restart": "bash scripts/workbench.sh restart",
+    "workbench:status": "bash scripts/workbench.sh status",
+    "workbench:logs": "bash scripts/workbench.sh logs"
   },
   "dependencies": {
     "@fontsource/noto-sans-sc": "^5.3.1",

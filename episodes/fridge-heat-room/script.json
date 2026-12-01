@@ -1,0 +1,294 @@
+{
+  "slug": "fridge-heat-room",
+  "title": "开冰箱门降温，房间为啥越吹越热？",
+  "shortTitle": "开冰箱门为啥房间越吹越热",
+  "coverTitle": [
+    "开冰箱降温",
+    "屋里更热？！"
+  ],
+  "topic": "热力学反常识：冰箱不是冷气制造机，敞开门等于在客厅开了一台电暖器！",
+  "tags": [
+    "物理科普",
+    "生活冷知识",
+    "热力学",
+    "涨知识",
+    "反常识"
+  ],
+  "pinQuestion": "说实话，你小时候有没有干过“大热天打开冰箱门吹冷风”的事？转给爱开冰箱门的朋友测测他懂不懂！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.26,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "大热天空调坏了，把冰箱门敞开当空调吹？千万别这么干！整个房间不仅不会变凉，反而会越来越热，变成一个大蒸笼！",
+      "visual": {
+        "kicker": "生活反常识",
+        "emphasis": [
+          "冰箱门敞开",
+          "不会变凉",
+          "越来越热"
+        ],
+        "redWords": [
+          "千万别这么干",
+          "大蒸笼"
+        ],
+        "video": {
+          "src": "episodes/fridge-heat-room/clips/clip1_fridge_heat.mp4",
+          "fallbackImage": "episodes/fridge-heat-room/images/fridge_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：夏日客厅敞开的冰箱先飘出蓝白冷雾，紧接着背面炽热橙红热浪狂涌吞没整个房间",
+          "layout": "fullscreen",
+          "badge": "🔥 热力学实验",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "开冰箱门降温？",
+            "tone": "white",
+            "at": "冰箱门敞开"
+          },
+          {
+            "text": "房间反而越来越热！",
+            "tone": "yellow",
+            "at": "越来越热"
+          },
+          {
+            "text": "直接变身大蒸笼！",
+            "tone": "red",
+            "at": "大蒸笼"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "冰箱门敞开",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "越来越热",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-stickman-myth",
+      "type": "stickman",
+      "narration": "你可能觉得不对啊，我站在冰箱门口明明凉飕飕的！没错，但冰箱根本不是冷气制造机，它只是一个辛勤的“热量搬运工”！",
+      "visual": {
+        "kicker": "打破直觉",
+        "title": "冰箱根本不会制造冷气！",
+        "titleAt": "冷气制造机",
+        "emphasis": [
+          "凉飕飕的",
+          "热量搬运工"
+        ],
+        "redWords": [
+          "不是冷气制造机"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "怕热小王",
+          "stageTag": "物理拆穿",
+          "beats": [
+            {
+              "at": "凉飕飕的",
+              "speaker": "guest",
+              "pose": "celebrate",
+              "face": "happy",
+              "bubble": "瞎说！我脸贴冰箱门明明超凉快！",
+              "prop": "card",
+              "propEmoji": "❄️",
+              "propTitle": "人类直觉陷阱",
+              "propText": "只感受到了门前的局部冷风，忽略了背后的滚烫热浪"
+            },
+            {
+              "at": "热量搬运工",
+              "speaker": "host",
+              "pose": "point",
+              "face": "smug",
+              "bubble": "冷气不是凭空变出来的，热量只能搬家不会消失！",
+              "prop": "lightbulb",
+              "propEmoji": "📦",
+              "propTitle": "热力学第一定律",
+              "propText": "冰箱 = 热量搬运工，把箱内的热搬到箱外"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-3-video-thermal",
+      "type": "video",
+      "narration": "冰箱靠里面的制冷剂把食物的热量吸走，再通过背面滚烫的散热管全排回客厅。关着门里冷外热，可门一开，全混一起了！",
+      "visual": {
+        "kicker": "红外热成像视角",
+        "title": "吸走多少热，背后就吐多少热",
+        "titleAt": "散热管",
+        "emphasis": [
+          "制冷剂",
+          "散热管",
+          "全混一起"
+        ],
+        "redWords": [
+          "滚烫",
+          "全排回客厅"
+        ],
+        "video": {
+          "src": "episodes/fridge-heat-room/clips/clip2_thermal_loop.mp4",
+          "fallbackImage": "episodes/fridge-heat-room/images/thermal_loop_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：科学热成像透视冰箱，蓝色冷气与背面炽红盘管热浪在室内对流混成一片红热",
+          "layout": "framed",
+          "badge": "🌡️ 热成像透视",
+          "caption": "箱内吸热 = 箱外放热，敞开门等于左手倒右手",
+          "muted": true
+        },
+        "explain": {
+          "text": "吸走的热量全排回了同一间屋子，一进一出直接抵消！",
+          "at": "全混一起"
+        }
+      }
+    },
+    {
+      "id": "scene-4-stickman-compressor",
+      "type": "stickman",
+      "narration": "更绝的是，只要插着电，冰箱底部的压缩机就得拼命干活。它会把源源不断的电能变成额外热量，全排进你这间密闭屋子里！",
+      "visual": {
+        "kicker": "越吹越热的元凶",
+        "title": "压缩机 = 藏在屋里的电暖器",
+        "titleAt": "压缩机",
+        "emphasis": [
+          "压缩机",
+          "拼命干活",
+          "额外热量"
+        ],
+        "redWords": [
+          "源源不断",
+          "密闭屋子"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "stageTag": "能量算总账",
+          "beats": [
+            {
+              "at": "压缩机",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "门一直开着，压缩机以为不够冷，直接满载狂转！",
+              "prop": "warning",
+              "propEmoji": "⚡",
+              "propTitle": "额外产热 = 消耗的电能",
+              "propText": "制冷搬运一进一出抵消，但压缩机发热是纯增量！"
+            },
+            {
+              "at": "额外热量",
+              "pose": "point",
+              "face": "shock",
+              "bubble": "总排热量 > 总吸热量，房间温度一路飙升！",
+              "prop": "chart",
+              "propEmoji": "📈",
+              "propTitle": "热力学第二定律暴击",
+              "propText": "开冰箱门 = 白花电费给客厅开了一台低效电暖器"
+            }
+          ]
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "压缩机",
+            "volume": 0.55
+          },
+          {
+            "kind": "ding",
+            "at": "额外热量",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-versus",
+      "type": "versus",
+      "narration": "那为什么空调能降温呢？秘密就在墙外那台外机！空调把热量和压缩机废热全扔到了室外，而冰箱把外机直接焊在了你客厅里！",
+      "visual": {
+        "kicker": "一图秒懂",
+        "title": "冰箱 vs 空调：差就差在一堵墙",
+        "titleAt": "墙外那台外机",
+        "bgImage": "episodes/fridge-heat-room/images/ac_vs_fridge_bg.jpg",
+        "emphasis": [
+          "墙外那台外机",
+          "扔到了室外"
+        ],
+        "redWords": [
+          "焊在了你客厅里"
+        ],
+        "left": {
+          "name": "敞开的冰箱",
+          "tag": "吸热+放热全在室内",
+          "badge": "越吹越热",
+          "at": "冰箱",
+          "points": [
+            {
+              "text": "散热管和压缩机全在客厅里疯狂吐热",
+              "at": "焊在了你客厅里"
+            },
+            {
+              "text": "多花电费，屋里净增热量持续升温",
+              "at": "焊在了你客厅里"
+            }
+          ]
+        },
+        "right": {
+          "name": "分体式空调",
+          "tag": "内机吸热 · 外机排热",
+          "badge": "真正降温",
+          "at": "空调",
+          "points": [
+            {
+              "text": "把室内热量和机器废热统统甩出墙外",
+              "at": "扔到了室外"
+            },
+            {
+              "text": "房间净热量减少，整个客厅凉下来",
+              "at": "扔到了室外"
+            }
+          ]
+        },
+        "verdict": {
+          "text": "只要把冰箱屁股凿洞塞到墙外，它也能当空调使！",
+          "at": "焊在了你客厅里"
+        }
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "这下懂了吧！你小时候干过开冰箱吹风的蠢事吗？转给朋友考考他！",
+      "visual": {
+        "kicker": "考考你的朋友",
+        "bgImage": "episodes/fridge-heat-room/images/fridge_hook_9x16.jpg",
+        "emphasis": [
+          "开冰箱吹风",
+          "转给朋友考考他"
+        ],
+        "redWords": [
+          "蠢事"
+        ],
+        "question": "你小时候干过开冰箱门吹冷风的事吗？",
+        "cta": "转给朋友考考他 · 关注 AI风向标"
+      }
+    }
+  ]
+}

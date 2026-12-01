@@ -1,0 +1,363 @@
+{
+  "slug": "ancient-summer-cooling",
+  "title": "3000年前古人竟在喝冰饮！古代冰箱真相",
+  "shortTitle": "3000年前古人竟在喝冰饮！",
+  "coverTitle": [
+    "3000年前",
+    "就有真冰箱？"
+  ],
+  "topic": "没有电没有冰箱，从秦雍城冰窖、曾侯乙铜冰鉴到唐代含凉殿与宋代冷饮，看古人硬核避暑智慧",
+  "tags": [
+    "历史科普",
+    "古代黑科技",
+    "铜冰鉴",
+    "中国古代智慧",
+    "传统文化"
+  ],
+  "theme": "claude",
+  "accountName": "AI风向标",
+  "accountTag": "硬核历史科普",
+  "voice": "zh-CN-YunjianNeural",
+  "rate": "+16%",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.18,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "三千年前的人，夏天竟然就在喝冰镇饮料了！没有电、没有冰箱，古人是怎么把寒冬的冰块存到三伏天，甚至造出古代空调房的？",
+      "visual": {
+        "kicker": "古代制冷黑科技 · 正史考证",
+        "emphasis": [
+          "三千年前",
+          "冰镇饮料",
+          "空调房"
+        ],
+        "redWords": [
+          "没有电",
+          "没有冰箱"
+        ],
+        "lines": [
+          {
+            "text": "3000年前就在喝冰饮？",
+            "tone": "yellow"
+          },
+          {
+            "text": "没电没冰箱",
+            "tone": "red",
+            "at": "没有电"
+          },
+          {
+            "text": "古人怎么做到的？",
+            "tone": "white",
+            "at": "空调房"
+          }
+        ],
+        "video": {
+          "src": "episodes/ancient-summer-cooling/clips/clip1_bingjian_hook.mp4",
+          "fallbackImage": "episodes/ancient-summer-cooling/images/hook_bingjian.png",
+          "placeholderPrompt": "Ancient Chinese royal summer pavilion, servant opening an ornate Warring States bronze ice-chiller (Tong Bingjian) releasing swirling cold white mist, lifting a frosted wine goblet beside fresh melons and blooming lotus pond outside, cinematic 9:16",
+          "layout": "fullscreen",
+          "playbackRate": 0.72,
+          "badge": "3000年前 · 夏日冰饮"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "冰镇饮料",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-video-harvest",
+      "type": "video",
+      "narration": "古人夏天用冰，第一招叫“冬冰夏用”。近三千年前的《诗经·七月》就写过：“二之日凿冰冲冲，三之日纳于凌阴”。《周礼》更记载，周王室专设“凌人”官职，腊月专门采集三倍用量的厚冰，抵消春夏融化。",
+      "visual": {
+        "kicker": "第一招 · 冬季采冰制度",
+        "emphasis": [
+          "冬冰夏用",
+          "《诗经·七月》",
+          "《周礼》",
+          "凌人"
+        ],
+        "redWords": [
+          "凿冰冲冲",
+          "三倍用量"
+        ],
+        "lines": [
+          {
+            "text": "第一招：冬冰夏用",
+            "tone": "yellow"
+          },
+          {
+            "text": "《周礼》专设「凌人」官",
+            "tone": "white",
+            "at": "凌人"
+          },
+          {
+            "text": "腊月采冰「三其凌」",
+            "tone": "red",
+            "at": "三倍用量"
+          }
+        ],
+        "video": {
+          "src": "episodes/ancient-summer-cooling/clips/clip2_ice_harvest.mp4",
+          "fallbackImage": "episodes/ancient-summer-cooling/images/ice_harvest.png",
+          "placeholderPrompt": "Ancient Chinese winter workers in thick hemp coats chiseling and pulling huge translucent crystalline ice blocks from a frozen northern river at snowy dawn, steam rising from breath, cinematic historical documentary, 9:16",
+          "layout": "fullscreen",
+          "playbackRate": 0.55,
+          "badge": "《诗经》· 二之日凿冰冲冲"
+        },
+        "sfxCues": [
+          {
+            "kind": "drum",
+            "at": "凿冰冲冲",
+            "volume": 0.55,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-media-cellar",
+      "type": "media",
+      "narration": "冰采好了，怎么撑过半年不化？靠的就是地下冰窖“凌阴”。考古学家在陕西宝鸡凤翔发掘的春秋战国秦雍城凌阴遗址，单座储冰容积高达一百九十立方米！深挖地下配厚夯土墙、稻草芦席隔热，底部还修排水井防积水溶冰。",
+      "visual": {
+        "kicker": "考古实证 · 地下冰窖剖面",
+        "title": "秦雍城凌阴：能藏冰半年的地下冷库",
+        "titleAt": "凌阴",
+        "emphasis": [
+          "陕西宝鸡凤翔",
+          "秦雍城凌阴遗址",
+          "稻草芦席",
+          "排水井"
+        ],
+        "redWords": [
+          "一百九十立方米",
+          "厚夯土墙"
+        ],
+        "media": {
+          "src": "episodes/ancient-summer-cooling/images/ice_cellar_cutaway.png",
+          "aspect": "16:9",
+          "badge": "秦雍城凌阴遗址 · 190m³",
+          "caption": "深挖地下 + 厚夯土隔热 + 稻草芦席包裹 + 底部渗水排水井",
+          "pan": "zoom-in",
+          "at": "凌阴"
+        },
+        "explain": {
+          "text": "隔绝地热与积水，天然冰块能稳稳撑到次年三伏天",
+          "tone": "yellow",
+          "at": "排水井"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "一百九十立方米",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-media-bingjian",
+      "type": "media",
+      "narration": "到了夏天，冰块放进什么里最绝？看这件国宝——1978年湖北随州出土的战国曾侯乙铜冰鉴，距今两千四百多年，重达一百七十公斤！外层方鉴装碎冰，内层方缶冰镇美酒；冬天换热水还能温酒，堪称世界最早的冷暖双用冰箱。",
+      "visual": {
+        "kicker": "国宝实物 · 曾侯乙铜冰鉴",
+        "title": "2400年前的「冷暖双用青铜冰箱」",
+        "titleAt": "曾侯乙铜冰鉴",
+        "emphasis": [
+          "1978年",
+          "湖北随州",
+          "曾侯乙铜冰鉴",
+          "方鉴",
+          "方缶"
+        ],
+        "redWords": [
+          "一百七十公斤",
+          "冷暖双用冰箱"
+        ],
+        "media": {
+          "src": "episodes/ancient-summer-cooling/images/bingjian_diagram.png",
+          "aspect": "16:9",
+          "badge": "中国国家博物馆 · 战国国宝",
+          "caption": "双层套合结构：外鉴夹层置冰（或热水），内缶盛酒冰镇保鲜",
+          "pan": "pan-right",
+          "at": "曾侯乙铜冰鉴"
+        },
+        "explain": {
+          "text": "夏装冰块冰镇美酒，冬注热水温酒，冷气外溢还能顺便降室温",
+          "tone": "yellow",
+          "at": "冷暖双用冰箱"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "冷暖双用冰箱",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-flow-saltpeter",
+      "type": "flow",
+      "narration": "可天然藏冰太贵，普通老百姓怎么吃上冰？转折出现在唐末！古人在炼丹与火药实验中意外发现，硝石溶于水会剧烈吸热，能把周边清水直接冻成冰块。人类从此打破自然垄断，第一次掌握人工制冰。",
+      "visual": {
+        "kicker": "技术飞跃 · 化学制冰",
+        "title": "唐末硝石制冰：人类最早人工制冷",
+        "titleAt": "唐末",
+        "emphasis": [
+          "唐末",
+          "硝石溶于水",
+          "人工制冰"
+        ],
+        "redWords": [
+          "剧烈吸热",
+          "冻成冰块"
+        ],
+        "nodes": [
+          {
+            "icon": "🧪",
+            "title": "硝石（硝酸钾）溶于水",
+            "desc": "炼丹与火药工艺中发现强吸热反应",
+            "at": "硝石溶于水"
+          },
+          {
+            "icon": "❄️",
+            "title": "盆中清水骤降结冰",
+            "desc": "大盆置硝石水，小盆盛清水直接结冰",
+            "at": "冻成冰块"
+          },
+          {
+            "icon": "🍧",
+            "title": "打破王室藏冰垄断",
+            "desc": "冰块走向民间，彻底引爆宋代冷饮经济",
+            "at": "人工制冰"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "冻成冰块",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-media-palace",
+      "type": "media",
+      "narration": "不止吃冰，古人还把建筑做成了天然空调。据《唐语林》记载，唐代皇宫的“含凉殿”用水车把冰凉井水抽上屋顶，顺着屋檐倾泻成水帘，再用水力带动机械扇轮送风；民间老宅则靠深挑檐遮阳、天井拔风，把热空气自然抽走。",
+      "visual": {
+        "kicker": "建筑智慧 · 水冷与拔风",
+        "title": "唐代「含凉殿」：水力循环空调房",
+        "titleAt": "含凉殿",
+        "emphasis": [
+          "《唐语林》",
+          "含凉殿",
+          "机械扇轮",
+          "深挑檐",
+          "天井拔风"
+        ],
+        "redWords": [
+          "倾泻成水帘",
+          "天然空调"
+        ],
+        "media": {
+          "src": "episodes/ancient-summer-cooling/images/hanliang_palace.png",
+          "aspect": "16:9",
+          "badge": "《唐语林》· 唐代含凉殿",
+          "caption": "水车提井水沿檐垂下水帘 + 水力扇轮送风，盛夏座中寒意袭人",
+          "pan": "zoom-out",
+          "at": "含凉殿"
+        },
+        "explain": {
+          "text": "蒸发吸热 + 机械送风 + 穿堂拔风，零耗电打造古建筑微气候",
+          "tone": "yellow",
+          "at": "天井拔风"
+        }
+      }
+    },
+    {
+      "id": "scene-7-timeline-drinks",
+      "type": "timeline",
+      "narration": "到了宋代，夏日冷饮直接卷出新高度！北宋孟元老在《东京梦华录》里写到，开封夜市随处可见“冰雪冷元子”、“冰雪甘草汤”，还有加了奶酪与果酱的冰激凌鼻祖“酥山”，普通人花几文钱就能实现冰饮自由。",
+      "visual": {
+        "kicker": "冷饮进化史 · 烟火大宋",
+        "title": "从王室专享到宋代街头冰饮自由",
+        "titleAt": "宋代",
+        "emphasis": [
+          "《东京梦华录》",
+          "冰雪冷元子",
+          "酥山"
+        ],
+        "redWords": [
+          "冰激凌鼻祖",
+          "冰饮自由"
+        ],
+        "events": [
+          {
+            "year": "周 · 秦",
+            "title": "凌阴藏冰 + 曾侯乙铜冰鉴",
+            "desc": "《诗经》《周礼》冰政，贵族夏享冰镇美酒",
+            "at": "宋代"
+          },
+          {
+            "year": "唐代",
+            "title": "含凉殿水冷 + 硝石人工制冰",
+            "desc": "水帘扇轮消暑，化学制冰打破季节限制",
+            "at": "东京梦华录"
+          },
+          {
+            "year": "北宋汴京",
+            "title": "冰雪冷元子 · 酥山夜市",
+            "desc": "《东京梦华录》记载，百姓数文钱畅吃冷饮",
+            "highlight": true,
+            "at": "酥山"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "酥山",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-8-outro",
+      "type": "outro",
+      "narration": "三千年前的古人防暑智慧是不是彻底颠覆认知？评论区说说你最想尝哪款古代冷饮！",
+      "visual": {
+        "kicker": "古人降温三绝",
+        "emphasis": [
+          "防暑智慧",
+          "古代冷饮"
+        ],
+        "checklist": [
+          {
+            "text": "冬冰夏用：190m³地下凌阴 + 三倍采冰制",
+            "at": "三千年前"
+          },
+          {
+            "text": "青铜冰箱：曾侯乙铜冰鉴冷暖双用",
+            "at": "防暑智慧"
+          },
+          {
+            "text": "建筑与冷饮：含凉殿水帘空调 + 宋代酥山",
+            "at": "古代冷饮"
+          }
+        ],
+        "question": "如果穿越回宋代夏天，你最想尝「冰雪冷元子」还是「酥山」？",
+        "cta": "关注「AI风向标」· 用文物与正史解锁硬核历史"
+      }
+    }
+  ]
+}

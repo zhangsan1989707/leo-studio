@@ -1,0 +1,293 @@
+{
+  "slug": "minimind-train-llm",
+  "title": "6.8万星国产神器！2小时3块钱从零手搓大模型",
+  "shortTitle": "3块钱2小时从零手搓大模型",
+  "coverTitle": [
+    "6.8万星神器",
+    "3元搓大模型！"
+  ],
+  "topic": "GitHub 爆火 6.8 万星国产开源项目 jingyaogong/minimind！纯 PyTorch 从零手写，单张消费级显卡 2 小时、仅花约 3 块钱算力费，跑通预训练到对齐全流程！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "大模型",
+    "人工智能"
+  ],
+  "pinQuestion": "只花 3 块钱就能从零手搓一个自己的大模型！你是想拿它学底层原理（扣 1），还是微调专属私人助手（扣 2）？要项目名扣 1！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "训练一个大模型要花几千万美金？GitHub 上一个狂飙六万八千星的国产开源神器告诉你：只要两小时、三块钱就能从零手搓出来！",
+      "visual": {
+        "kicker": "GitHub 6.8万星国产神作",
+        "emphasis": [
+          "六万八千星",
+          "两小时",
+          "三块钱",
+          "从零手搓"
+        ],
+        "redWords": [
+          "几千万美金",
+          "三块钱"
+        ],
+        "video": {
+          "src": "episodes/minimind-train-llm/clips/clip1_minimind_hook.mp4",
+          "fallbackImage": "episodes/minimind-train-llm/images/minimind_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑科技桌面，单张发光消费级显卡高速运转，无数金色神经网络光点从芯片中涌出并汇聚成一颗精致发光的迷你大脑晶体",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 68K+ Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "训练大模型要几千万？",
+            "tone": "white",
+            "at": "几千万美金"
+          },
+          {
+            "text": "6.8万星国产开源神器！",
+            "tone": "yellow",
+            "at": "六万八千星"
+          },
+          {
+            "text": "2小时3块钱从零手搓！",
+            "tone": "red",
+            "at": "三块钱"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "六万八千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "三块钱",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-stickman-pain",
+      "type": "stickman",
+      "narration": "以前普通人想学大模型有多难？动辄几百张顶级算力卡，代码还被大框架层层黑盒包死！先点赞收藏，这个项目直接掀翻高墙！",
+      "visual": {
+        "kicker": "打破算力垄断",
+        "title": "告别百卡集群 · 彻底拆开黑盒！",
+        "titleAt": "层层黑盒",
+        "emphasis": [
+          "顶级算力卡",
+          "层层黑盒",
+          "点赞收藏"
+        ],
+        "redWords": [
+          "掀翻高墙"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先点赞收藏，需要项目名扣 1 👇",
+          "at": "点赞收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "AI初学者",
+          "stageTag": "门槛粉碎",
+          "beats": [
+            {
+              "at": "顶级算力卡",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "动不动就要千卡集群，普通人连训练门都摸不着！",
+              "prop": "warning",
+              "propEmoji": "🧱",
+              "propTitle": "传统学习死穴",
+              "propText": "买不起算力 + 调包看不懂底层 + 教程全是纸上谈兵",
+              "tone": "red"
+            },
+            {
+              "at": "点赞收藏",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "MiniMind 用纯 PyTorch 从零手写，拒绝任何黑盒封装！",
+              "prop": "lightbulb",
+              "propEmoji": "🔥",
+              "propTitle": "单卡消费级可跑",
+              "propText": "RTX 3090 租两小时仅约 3 块钱，亲手跑完整个训练",
+              "tone": "yellow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-3-stickman-how",
+      "type": "stickman",
+      "narration": "别看它体积小巧、只有几千万参数，五脏却全到离谱：从分词器、预训练、指令微调到强化对齐甚至多模态，现代大模型全套工艺一步不落！",
+      "visual": {
+        "kicker": "麻雀虽小 · 五脏俱全",
+        "title": "预训练 → 微调 → 强化对齐全打通！",
+        "titleAt": "五脏却全",
+        "emphasis": [
+          "几千万参数",
+          "预训练",
+          "指令微调",
+          "强化对齐",
+          "多模态"
+        ],
+        "redWords": [
+          "一步不落"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "stageTag": "全链路揭秘",
+          "beats": [
+            {
+              "at": "预训练",
+              "speaker": "host",
+              "pose": "typing",
+              "face": "smug",
+              "bubble": "Tokenizer → 预训练 → SFT 微调 → LoRA 全套源码！",
+              "prop": "blackboard",
+              "propEmoji": "🧬",
+              "propTitle": "完整 LLM 生命周期",
+              "propText": "连 MoE 混合专家架构和知识蒸馏都给你写透了",
+              "tone": "cyan"
+            },
+            {
+              "at": "强化对齐",
+              "speaker": "host",
+              "pose": "celebrate",
+              "face": "happy",
+              "bubble": "DPO / PPO / GRPO 对齐算法 + 视觉多模态全开源！",
+              "prop": "card",
+              "propEmoji": "🎓",
+              "propTitle": "全网最强实战教材",
+              "propText": "跑完一遍，大厂面试问大模型原理直接降维打击",
+              "tone": "green"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-demo",
+      "type": "video",
+      "narration": "最爽的是每一行代码都极简透明，连刚入门的大学生也能看懂注意力机制怎么算、权重怎么一步步学会说人话！",
+      "visual": {
+        "kicker": "零黑盒 · 极简透明",
+        "title": "亲眼看 AI 从乱码一步步学会说人话",
+        "titleAt": "学会说人话",
+        "emphasis": [
+          "极简透明",
+          "注意力机制",
+          "学会说人话"
+        ],
+        "redWords": [
+          "极简透明"
+        ],
+        "video": {
+          "src": "episodes/minimind-train-llm/clips/clip2_llm_training.mp4",
+          "fallbackImage": "episodes/minimind-train-llm/images/minimind_demo_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：发光多层神经网络层层点亮，原本混乱散落的粒子脉冲在训练迭代中迅速对齐成清晰明亮的金色能量波束",
+          "layout": "framed",
+          "badge": "🧠 从零训练可视化",
+          "caption": "纯 PyTorch 极简源码 · 零第三方黑盒依赖",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "学会说人话",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "代码完全开源免费，拉下仓库跑两行命令，今晚就能在自己电脑上养出第一个专属大模型！",
+      "visual": {
+        "kicker": "今晚就上手",
+        "title": "GitHub 搜 jingyaogong/minimind",
+        "titleAt": "两行命令",
+        "bgImage": "episodes/minimind-train-llm/images/minimind_demo_9x16.jpg",
+        "emphasis": [
+          "开源免费",
+          "两行命令",
+          "专属大模型"
+        ],
+        "redWords": [
+          "今晚就能"
+        ],
+        "file": "terminal — jingyaogong/minimind (68K+ ★)",
+        "code": [
+          "# 1. 克隆国产 6.8 万星开源项目",
+          "git clone https://github.com/jingyaogong/minimind",
+          "",
+          "# 2. 单卡从零启动预训练 & 指令微调",
+          "python train_pretrain.py",
+          "python train_full_sft.py",
+          "",
+          "✓ 纯 PyTorch 零黑盒 | ✓ 约 2 小时 3 块钱跑通"
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "想拿它学底层原理扣一，微调私人助手扣二！要项目名扣一！",
+      "visual": {
+        "kicker": "AI风向标 · 开源神器",
+        "emphasis": [
+          "底层原理扣一",
+          "私人助手扣二",
+          "项目名扣一"
+        ],
+        "engagePrompt": {
+          "text": "需要 GitHub 项目名的评论区扣 1 👇",
+          "at": "项目名",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 6.8 万星：jingyaogong/minimind（纯开源）",
+            "tone": "yellow"
+          },
+          {
+            "text": "单张消费级显卡约 2 小时 3 块钱，亲手搓出大模型",
+            "tone": "cyan"
+          },
+          {
+            "text": "覆盖预训练、SFT、LoRA、DPO/GRPO 与多模态",
+            "tone": "green"
+          }
+        ],
+        "question": "只花 3 块钱就能从零手搓大模型！学底层原理扣 1，微调私人助手扣 2！要项目名扣 1！",
+        "cta": "点赞收藏 · 关注不迷路"
+      }
+    }
+  ]
+}

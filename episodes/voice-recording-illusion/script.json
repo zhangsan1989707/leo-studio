@@ -10,7 +10,7 @@
   "accountTag": "AI TRENDS",
   "theme": "claude",
   "voice": "zh-CN-YunxiNeural",
-  "rate": "+18%",
+  "rate": "+21%",
   "bgm": "neural_flow",
   "bgmVolume": 0.38,
   "fps": 30,
@@ -20,7 +20,7 @@
     {
       "id": "scene-1-hook",
       "type": "hook",
-      "narration": "每次听自己发的微信语音，你是不是觉得又尖又怪、尬到脚趾抠地？其实不是录音机坏了，而是你的头骨一直在给你开声卡美颜！",
+      "narration": "每次听自己发的微信语音，是不是觉得又尖又怪、尬到脚趾抠地？不是录音机坏了，是你的头骨一直在给你开声卡美颜！",
       "visual": {
         "kicker": "全员社死",
         "bgImage": "episodes/voice-recording-illusion/images/studio_mic.jpg",
@@ -66,19 +66,16 @@
     {
       "id": "scene-2-media-mic",
       "type": "media",
-      "narration": "当别人听你说话，或者麦克风录音时，声音只通过空气传播。空气是个糟糕的低音导体，会滤掉很多低频浑厚感，所以录音里的声音听起来更单薄、更尖细！",
+      "narration": "别人听你说话或麦克风录音时，声音只走空气传播。空气是糟糕的低音导体，会滤掉低频浑厚感，听起来就单薄尖细！",
       "visual": {
         "kicker": "第一条路",
         "title": "空气传导：最真实的「素颜声」",
         "titleAt": "空气传播",
         "emphasis": [
           "麦克风录音",
-          "空气传播",
-          "更单薄"
+          "空气传播"
         ],
-        "redWords": [
-          "滤掉很多低频"
-        ],
+        "redWords": [],
         "media": {
           "src": "episodes/voice-recording-illusion/images/studio_mic.jpg",
           "aspect": "4:3",
@@ -88,15 +85,14 @@
           "at": "麦克风"
         },
         "explain": {
-          "text": "残酷真相：录音里的声音，才是别人每天听到的你",
-          "at": "更尖细"
+          "text": "残酷真相：录音里的声音，才是别人每天听到的你"
         }
       }
     },
     {
       "id": "scene-3-media-ear",
       "type": "media",
-      "narration": "但你自己说话时，声带震动会直接穿过你的下巴和颅骨，直达内耳耳蜗！固体骨骼超级擅长传导低频，等于免费给你叠加了一层低音炮混响！",
+      "narration": "但你自己说话时，声带震动直接穿过下巴和颅骨传到内耳耳蜗！骨骼超级擅长传低频，等于免费叠加了一层低音炮混响！",
       "visual": {
         "kicker": "第二条路",
         "title": "骨传导：自带「百万低音炮」",
@@ -106,9 +102,7 @@
           "内耳耳蜗",
           "低音炮混响"
         ],
-        "redWords": [
-          "免费给你叠加"
-        ],
+        "redWords": [],
         "media": {
           "src": "episodes/voice-recording-illusion/images/ear_cochlea.jpg",
           "aspect": "4:3",
@@ -126,11 +120,10 @@
     {
       "id": "scene-4-versus",
       "type": "versus",
-      "narration": "对比一下就知道差距有多大：你脑海里的自己是空气加骨传导双重美颜，浑厚有磁性；而录音机只录空气声，瞬间卸掉低音滤镜，大脑自然接受不了！",
+      "narration": "对比一下差距多大：脑海里的自己是空气加骨传导双重美颜；录音机只录空气声，瞬间卸掉低音滤镜，大脑自然接受不了！",
       "visual": {
         "kicker": "真相对比",
         "title": "你以为的自己 vs 真实录音",
-        "titleAt": "差距有多大",
         "emphasis": [
           "双重美颜",
           "低音滤镜"
@@ -161,8 +154,7 @@
           "at": "双重美颜",
           "points": [
             {
-              "text": "颅骨震动疯狂补足低音厚度",
-              "at": "浑厚有磁性"
+              "text": "颅骨震动疯狂补足低音厚度"
             },
             {
               "text": "从小听到大，早已习惯美颜版",
@@ -173,13 +165,14 @@
         "verdict": {
           "text": "其实并不难听，只是大脑触发了「陌生警报」",
           "at": "接受不了"
-        }
+        },
+        "bgImage": "episodes/voice-recording-illusion/images/studio_mic.jpg"
       }
     },
     {
       "id": "scene-5-quote",
       "type": "quote",
-      "narration": "心理学家把这种尴尬叫做声音对抗效应。其实别人听你的声音早就习惯了，根本不觉得难听，嫌弃你的只有被低音滤镜宠坏的你自己！",
+      "narration": "心理学把这叫声音对抗效应。其实别人早就听习惯了，根本不觉得难听，嫌弃你的只有被低音滤镜宠坏的你自己！",
       "visual": {
         "kicker": "心理学解释",
         "title": "其实别人根本不觉得难听",
@@ -201,42 +194,49 @@
         "explain": {
           "text": "多听几次自己的录音，大脑适应后尴尬感就会消失",
           "at": "宠坏"
-        }
+        },
+        "bgImage": "episodes/voice-recording-illusion/images/studio_mic.jpg"
       }
     },
     {
       "id": "scene-6-outro",
       "type": "outro",
-      "narration": "记住三点告别语音社死：第一，录音是纯空气传导的素颜声；第二，平时听自己有头骨骨传导低音美颜；第三，别人其实觉得你声音挺正常！你平时敢点开自己发的微信语音吗？评论区举个手！",
+      "narration": "你敢点开听自己的微信语音吗？敢听扣一，社死扣二，转给朋友测！",
       "visual": {
         "kicker": "互动一下",
         "title": "3 句话看懂「语音社死」",
-        "titleAt": "记住三点",
-        "emphasis": [
-          "空气传导",
-          "骨传导",
-          "评论区"
-        ],
-        "redWords": [
-          "语音社死"
-        ],
+        "emphasis": [],
+        "redWords": [],
         "checklist": [
           {
-            "text": "录音 = 纯空气传导（真实素颜版）",
-            "at": "空气传导"
+            "text": "录音 = 纯空气传导（真实素颜版）"
           },
           {
-            "text": "自听 = 空气 + 颅骨共振（低音美颜版）",
-            "at": "骨传导"
+            "text": "自听 = 空气 + 颅骨共振（低音美颜版）"
           },
           {
-            "text": "别人早就习惯你的原声，不必焦虑",
-            "at": "挺正常"
+            "text": "别人早就习惯你的原声，不必焦虑"
           }
         ],
-        "question": "老实交代：你敢点开自己刚发的微信语音听一遍吗？",
-        "cta": "关注@AI风向标 每天解锁一个反直觉冷知识"
+        "question": "你敢点开听自己的微信语音吗？敢听扣 1，一听就社死扣 2！",
+        "cta": "关注@AI风向标 每天解锁一个反直觉冷知识",
+        "engagePrompt": {
+          "text": "敢听扣 1 / 一听就社死扣 2 👇",
+          "at": "敢听扣一",
+          "icon": "🎤",
+          "tone": "yellow"
+        }
       }
     }
-  ]
+  ],
+  "shortTitle": "为何听自己微信语音极其难听",
+  "tags": [
+    "人体冷知识",
+    "心理科普",
+    "硬核科普",
+    "反常识科普",
+    "涨知识"
+  ],
+  "pinQuestion": "老实交代，你敢不敢点开听自己刚发的微信语音？敢听扣 1，听一秒就社死扣 2！",
+  "contentFormat": "short"
 }

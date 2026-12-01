@@ -1,0 +1,292 @@
+{
+  "slug": "pdfcraft-rust-pdf",
+  "title": "2.2万星神器！免费开源PDF无VIP不卡顿",
+  "shortTitle": "2.2万星免费开源PDF神器",
+  "coverTitle": [
+    "2.2万星神器",
+    "PDF全免费！"
+  ],
+  "coverImage": "episodes/pdfcraft-rust-pdf/images/ui_real.png",
+  "coverChips": [
+    {
+      "icon": "📄",
+      "label": "阅读编辑",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "✂️",
+      "label": "合并拆分",
+      "color": "#A855F7"
+    },
+    {
+      "icon": "🔍",
+      "label": "OCR校对",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🔓",
+      "label": "无VIP免费",
+      "color": "#FBBF24"
+    }
+  ],
+  "topic": "2026年9月底刚开源就狂飙 2.2 万星的纯 Rust PDF 阅读与编辑神器 storytold/pdfcraft！不强制登录、零广告追踪，支持阅读、合并、拆分、加密、表单与 OCR 校对，全平台原生秒开！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "PDF工具",
+    "效率神器",
+    "办公软件"
+  ],
+  "pinQuestion": "你平时处理 PDF 最常被卡 VIP 的功能是哪个？合并/拆分扣 1，编辑/转格式扣 2！要这个 2.2 万星纯 Rust 项目名扣 1！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "合并几页 PDF、改几个字还要让你开几百块的年费会员？两个月狂飙两万两千星的纯 Rust 开源 PDF 神器，完全免费，超大文件照样秒开！",
+      "visual": {
+        "kicker": "2个月 · 2.2万星办公新星",
+        "emphasis": [
+          "年费会员",
+          "两万两千星",
+          "超大文件照样秒开"
+        ],
+        "redWords": [
+          "年费会员",
+          "超大文件照样秒开"
+        ],
+        "video": {
+          "src": "episodes/pdfcraft-rust-pdf/clips/clip1_pdf_shatter.mp4",
+          "fallbackImage": "episodes/pdfcraft-rust-pdf/images/hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑极简办公空间中，一摞厚重发光的红色加密PDF文档页面瞬间凌空展开，红色VIP付费锁轰然粉碎，页面如丝滑金光卡片极速重组对齐",
+          "layout": "fullscreen",
+          "badge": "📄 2个月狂飙 22K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "告别 PDF 软件天价 VIP！",
+            "tone": "white",
+            "at": "年费会员"
+          },
+          {
+            "text": "2 个月狂飙 2.2 万星神器！",
+            "tone": "yellow",
+            "at": "两万两千星"
+          },
+          {
+            "text": "纯 Rust 打造 · 秒开不卡顿！",
+            "tone": "red",
+            "at": "超大文件照样秒开"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "年费会员",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "超大文件照样秒开",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-real",
+      "type": "media",
+      "narration": "直接看官方真实暗黑界面！它叫 PdfCraft，阅读、合并、拆分、重排页面、加密签表单甚至 OCR 核对全都能一站搞定，最关键的是零账号登录、零广告追踪！",
+      "visual": {
+        "kicker": "GitHub 官方真实界面",
+        "title": "阅读 · 合并 · 拆分 · 表单 · 加密一站全免！",
+        "titleAt": "官方真实暗黑界面",
+        "emphasis": [
+          "官方真实暗黑界面",
+          "PdfCraft",
+          "一站搞定",
+          "零广告追踪"
+        ],
+        "redWords": [
+          "零广告追踪"
+        ],
+        "media": {
+          "src": "episodes/pdfcraft-rust-pdf/images/ui_real.png",
+          "badge": "📸 GitHub 官方界面",
+          "caption": "storytold/pdfcraft · 纯 Rust 原生现代 PDF 工作台",
+          "aspect": "16:9",
+          "pan": "zoom-in",
+          "at": "官方真实暗黑界面"
+        },
+        "explain": {
+          "text": "无需注册账号 · 无后台数据上传 · 机密合同也能放心本地处理",
+          "at": "零广告追踪"
+        }
+      }
+    },
+    {
+      "id": "scene-3-stickman-pain",
+      "type": "stickman",
+      "narration": "以前打开几百兆的标书或论文 PDF，传统软件动不动卡死转圈，想删掉一页还要弹窗逼你充年费！它用纯 Rust 从零重写底层渲染引擎，内存占用极低，翻页丝滑到离谱！",
+      "visual": {
+        "kicker": "为什么全网疯抢",
+        "title": "告别臃肿卡顿：纯 Rust 引擎极速渲染！",
+        "titleAt": "从零重写",
+        "emphasis": [
+          "卡死转圈",
+          "逼你充年费",
+          "纯 Rust",
+          "翻页丝滑"
+        ],
+        "redWords": [
+          "逼你充年费",
+          "翻页丝滑"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "职场人",
+          "stageTag": "体验对比",
+          "beats": [
+            {
+              "at": "逼你充年费",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "只是想把两份合同合并成一个 PDF，弹窗非要我充 198 年费！",
+              "prop": "warning",
+              "propEmoji": "🔒",
+              "propTitle": "办公软件痛点",
+              "propText": "打开慢、广告多、基础合并拆分全锁 VIP",
+              "tone": "red"
+            },
+            {
+              "at": "翻页丝滑",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "纯 Rust 原生编译，轻如羽毛还支持全平台和网页版！",
+              "prop": "lightbulb",
+              "propEmoji": "🦀",
+              "propTitle": "极速原生体验",
+              "propText": "MIT / Apache-2.0 双协议，永久免费开源",
+              "tone": "yellow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-flow",
+      "type": "video",
+      "narration": "无论是 Mac、Windows、Linux 还是浏览器网页版都能无缝运行，装完它，电脑里那些臃肿收费的 PDF 软件直接可以卸载了！",
+      "visual": {
+        "kicker": "全平台无缝覆盖",
+        "title": "Mac · Win · Linux · 网页版全支持",
+        "titleAt": "直接可以卸载",
+        "emphasis": [
+          "Mac",
+          "Windows",
+          "浏览器网页版",
+          "直接可以卸载"
+        ],
+        "redWords": [
+          "直接可以卸载"
+        ],
+        "video": {
+          "src": "episodes/pdfcraft-rust-pdf/clips/clip2_rust_pages.mp4",
+          "fallbackImage": "episodes/pdfcraft-rust-pdf/images/demo_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：暗黑极简金属质感机械书页在深空蓝光中极速精准翻阅、拆分并自动装订成散发琥珀金光的完美数字档案，科技感十足",
+          "layout": "framed",
+          "badge": "⚡ 纯 Rust 原生极速",
+          "caption": "无登录 · 无广告 · 支持合同/论文/标书离线处理",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "直接可以卸载",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "采用 MIT 与 Apache 双协议完全开源免费，去 GitHub 搜仓库名就能直接下载客户端！",
+      "visual": {
+        "kicker": "开源地址与下载",
+        "title": "GitHub 搜 storytold/pdfcraft",
+        "titleAt": "直接下载",
+        "bgImage": "episodes/pdfcraft-rust-pdf/images/github_card.png",
+        "emphasis": [
+          "双协议",
+          "完全开源免费",
+          "直接下载"
+        ],
+        "redWords": [
+          "完全开源免费"
+        ],
+        "file": "GitHub — storytold/pdfcraft (22K+ ★)",
+        "code": [
+          "# 2026年9月底新开源 · 2个月狂飙 2.2 万星",
+          "github.com/storytold/pdfcraft",
+          "",
+          "# 核心亮点（MIT / Apache-2.0 永久免费）",
+          "✓ 纯 Rust 从零打造，超大 PDF 秒开不卡顿",
+          "✓ 阅读 / 合并 / 拆分 / 加密 / 表单 / OCR 校对",
+          "✓ 无需注册登录、零遥测，全平台 + 网页版可用"
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你最常被 PDF 卡 VIP 的是哪招？点赞收藏，要项目名扣一！",
+      "visual": {
+        "kicker": "AI风向标 · 办公神器",
+        "emphasis": [
+          "卡 VIP",
+          "点赞收藏",
+          "项目名扣一"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 点赞收藏 · 需要项目名评论区扣 1 👇",
+          "at": "点赞收藏",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "2 个月 2.2 万星：storytold/pdfcraft（纯 Rust）",
+            "tone": "yellow"
+          },
+          {
+            "text": "合并/拆分/加密/表单/OCR 全免费，零广告无登录",
+            "tone": "cyan"
+          },
+          {
+            "text": "支持 Mac / Win / Linux / 网页版直接用",
+            "tone": "green"
+          }
+        ],
+        "question": "处理 PDF 最常被卡 VIP 的是合并拆分（扣 1）还是编辑转格式（扣 2）？要项目名扣 1！",
+        "cta": "点赞收藏 · 办公必备"
+      }
+    }
+  ]
+}

@@ -1,0 +1,569 @@
+{
+  "slug": "battle-of-julu",
+  "title": "5万吃掉40万秦军！巨鹿之战真相",
+  "shortTitle": "5万吃掉40万秦军！巨鹿之战真相",
+  "coverTitle": [
+    "5万生吞40万",
+    "项羽杀疯了！"
+  ],
+  "topic": "巨鹿之战：公元前207年项羽破釜沉舟以少胜多的真实战术与史实复盘",
+  "tags": [
+    "历史科普",
+    "巨鹿之战",
+    "项羽",
+    "破釜沉舟",
+    "中国古代战役",
+    "史记"
+  ],
+  "theme": "financial",
+  "accountName": "AI风向标",
+  "accountTag": "硬核历史科普",
+  "voice": "zh-CN-YunjianNeural",
+  "rate": "+10%",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bgm": "epic_breakthrough",
+  "bgmVolume": 0.18,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "五万楚军，竟然生吞了四十万秦军主力！很多人以为项羽靠的是蛮力拼命，其实翻开《史记》才发现，破釜沉舟背后，藏着一场算计到骨子里的绝命阳谋。",
+      "visual": {
+        "kicker": "正史复盘 · 巨鹿之战",
+        "emphasis": [
+          "五万楚军",
+          "《史记》",
+          "绝命阳谋"
+        ],
+        "redWords": [
+          "四十万秦军",
+          "破釜沉舟"
+        ],
+        "lines": [
+          {
+            "text": "5万生吞40万秦军！",
+            "tone": "yellow"
+          },
+          {
+            "text": "破釜沉舟不是蛮干",
+            "tone": "white",
+            "at": "蛮力拼命"
+          },
+          {
+            "text": "《史记》里的绝命阳谋",
+            "tone": "red",
+            "at": "绝命阳谋"
+          }
+        ],
+        "video": {
+          "src": "episodes/battle-of-julu/clips/clip1_crossing.mp4",
+          "fallbackImage": "episodes/battle-of-julu/images/hook_crossing.png",
+          "placeholderPrompt": "Ancient Chinese Chu army crossing misty Zhang River at dawn, soldiers smashing cooking cauldrons and sinking wooden boats in dramatic firelight, cinematic epic historical war documentary, 9:16 vertical",
+          "layout": "fullscreen",
+          "playbackRate": 0.65,
+          "badge": "公元前207年 · 渡漳水"
+        },
+        "sfxCues": [
+          {
+            "kind": "drum",
+            "at": "五万楚军",
+            "volume": 0.7,
+            "shake": true
+          },
+          {
+            "kind": "sword",
+            "at": "破釜沉舟",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-siege",
+      "type": "media",
+      "narration": "时间回到秦二世三年，也就是公元前207年前后。地点在古巨鹿城，今天河北邢台平乡县西南一带。秦朝名将王离率领二十万北方长城精锐，把赵王歇和张耳死死围困在孤城之中。",
+      "visual": {
+        "kicker": "史实坐标 · 时间与地点",
+        "title": "秦军铁桶合围古巨鹿城",
+        "titleAt": "古巨鹿城",
+        "emphasis": [
+          "秦二世三年",
+          "公元前207年",
+          "河北邢台平乡县"
+        ],
+        "redWords": [
+          "王离",
+          "二十万",
+          "死死围困"
+        ],
+        "media": {
+          "src": "episodes/battle-of-julu/images/julu_siege.png",
+          "aspect": "16:9",
+          "badge": "古巨鹿城 · 今河北平乡西南",
+          "caption": "秦将王离（王翦之孙）率20万北方长城边防军围攻巨鹿",
+          "pan": "zoom-in",
+          "at": "古巨鹿城"
+        },
+        "explain": {
+          "text": "赵国危在旦夕，天下反秦大势一触即溃",
+          "tone": "yellow",
+          "at": "孤城之中"
+        },
+        "sfxCues": [
+          {
+            "kind": "drum",
+            "at": "二十万",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-bars-forces",
+      "type": "bars",
+      "narration": "看看当时双方悬殊到令人绝望的兵力账本。城外除了王离的二十万边防铁军，秦将章邯还带着二十万主力驻扎在南边的棘原，总计四十万秦军；而北上救赵的楚军，满打满算只有五万人。",
+      "visual": {
+        "kicker": "兵力对比 · 8比1绝境",
+        "title": "巨鹿战场双方主力规模",
+        "titleAt": "兵力账本",
+        "emphasis": [
+          "章邯",
+          "棘原",
+          "五万人"
+        ],
+        "redWords": [
+          "四十万秦军",
+          "二十万"
+        ],
+        "bars": [
+          {
+            "label": "王离围城军（长城精锐）",
+            "value": 20,
+            "suffix": "万",
+            "tone": "red",
+            "at": "王离"
+          },
+          {
+            "label": "章邯棘原主力（筑道输粮）",
+            "value": 20,
+            "suffix": "万",
+            "tone": "red",
+            "at": "章邯"
+          },
+          {
+            "label": "项羽北上救赵楚军",
+            "value": 5,
+            "suffix": "万",
+            "tone": "yellow",
+            "at": "五万人"
+          }
+        ],
+        "caption": {
+          "text": "秦军坐拥40万重兵，其余十余路诸侯援军吓得不敢出兵",
+          "tone": "yellow",
+          "at": "五万人"
+        }
+      }
+    },
+    {
+      "id": "scene-4-media-songyi",
+      "type": "media",
+      "narration": "更致命的是楚军内部先卡死了。楚怀王任命的上将军宋义，带着大军走到安阳就按兵不动，一停就是整整四十六天。当时天寒大雨，士卒冻得吃不上饭，宋义却在帐里大摆酒宴。",
+      "visual": {
+        "kicker": "危机爆发 · 停滞安阳",
+        "title": "大军停滞四十六日不前",
+        "titleAt": "按兵不动",
+        "emphasis": [
+          "楚怀王",
+          "宋义",
+          "安阳"
+        ],
+        "redWords": [
+          "四十六天",
+          "大摆酒宴"
+        ],
+        "media": {
+          "src": "episodes/battle-of-julu/images/anyang_camp.png",
+          "aspect": "16:9",
+          "badge": "《史记·项羽本纪》记载",
+          "caption": "天寒大雨，士卒冻饥，上将军宋义却屯兵安阳饮酒高会",
+          "pan": "pan-right",
+          "at": "安阳"
+        },
+        "explain": {
+          "text": "拖延46天，既消耗楚军士气，又坐视巨鹿危城陷落",
+          "tone": "red",
+          "at": "吃不上饭"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "四十六天",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-timeline-coup",
+      "type": "timeline",
+      "narration": "项羽看透了宋义坐山观虎斗的算盘：等秦军灭了赵国，士气更盛，楚军必败。于是他清晨入帐，当机立断斩杀宋义，以雷霆手段夺回兵权。楚怀王随即正式册封项羽为上将军，楚军终于有了主心骨。",
+      "visual": {
+        "kicker": "第一步 · 夺回战机",
+        "title": "安阳帐中雷霆夺帅",
+        "titleAt": "坐山观虎斗",
+        "emphasis": [
+          "项羽",
+          "夺回兵权",
+          "上将军"
+        ],
+        "redWords": [
+          "斩杀宋义",
+          "必败"
+        ],
+        "events": [
+          {
+            "year": "滞留46日",
+            "title": "宋义坐山观虎斗",
+            "desc": "妄想等秦赵两败俱伤，坐失救赵良机",
+            "at": "坐山观虎斗"
+          },
+          {
+            "year": "清晨入帐",
+            "title": "项羽果断斩杀宋义",
+            "desc": "以雷霆手段稳住军心，夺回全军指挥权",
+            "highlight": true,
+            "at": "斩杀宋义"
+          },
+          {
+            "year": "即拜上将",
+            "title": "楚怀王正式授印",
+            "desc": "全军统一号令，星夜兼程北上救巨鹿",
+            "at": "上将军"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "sword",
+            "at": "斩杀宋义",
+            "volume": 0.72,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-flow-tactics",
+      "type": "flow",
+      "narration": "很多人以为项羽接下来就是一股脑往前冲，大错特错！《史记》明确记载，项羽先派出英布和蒲将军，率领两万精兵抢先渡过漳水，直扑章邯修筑的运粮通道——“甬道”。这一招，直接掐断了王离二十万大军的命门。",
+      "visual": {
+        "kicker": "第二步 · 先断粮道",
+        "title": "教科书级的后勤斩首战",
+        "titleAt": "大错特错",
+        "emphasis": [
+          "英布",
+          "蒲将军",
+          "两万精兵",
+          "漳水"
+        ],
+        "redWords": [
+          "甬道",
+          "掐断",
+          "命门"
+        ],
+        "nodes": [
+          {
+            "icon": "⚔️",
+            "title": "先遣两万精兵渡河",
+            "desc": "英布、蒲将军抢渡漳水，直插秦军侧背",
+            "at": "两万精兵"
+          },
+          {
+            "icon": "🧱",
+            "title": "突袭章邯运粮「甬道」",
+            "desc": "章邯从棘原修筑两侧筑墙的补给生命线",
+            "at": "甬道"
+          },
+          {
+            "icon": "🔥",
+            "title": "王离20万大军断粮",
+            "desc": "围城秦军补给受阻，瞬间陷入被动与慌乱",
+            "at": "命门"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "drum",
+            "at": "渡过漳水",
+            "volume": 0.6
+          },
+          {
+            "kind": "explosion",
+            "at": "掐断",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-7-video-charge",
+      "type": "video",
+      "narration": "等王离断了粮、军心开始动摇，项羽才打出真正的杀招。他率领主力全部渡过漳水，下令沉船、砸碎做饭的锅釜、烧毁营帐，只带三天干粮。这不是盲目送死，而是趁敌缺粮，逼出死战速度，三天内必须打崩王离！",
+      "visual": {
+        "kicker": "第三步 · 绝命速战",
+        "emphasis": [
+          "渡过漳水",
+          "三天干粮",
+          "死战速度"
+        ],
+        "redWords": [
+          "沉船",
+          "锅釜",
+          "烧毁营帐",
+          "打崩王离"
+        ],
+        "lines": [
+          {
+            "text": "沉船 · 破釜 · 烧庐舍",
+            "tone": "yellow"
+          },
+          {
+            "text": "只带三天干粮！",
+            "tone": "red",
+            "at": "三天干粮"
+          },
+          {
+            "text": "趁敌断粮 72小时绝杀",
+            "tone": "white",
+            "at": "打崩王离"
+          }
+        ],
+        "video": {
+          "src": "episodes/battle-of-julu/clips/clip2_battle.mp4",
+          "fallbackImage": "episodes/battle-of-julu/images/julu_charge.png",
+          "placeholderPrompt": "Epic ancient Chinese battlefield charge at Julu, Chu cavalry and infantry charging fiercely through swirling dust and smoke toward heavily armored Qin army formations, dramatic bronze spears and crimson banners, cinematic 9:16 vertical",
+          "layout": "fullscreen",
+          "playbackRate": 0.55,
+          "badge": "破釜沉舟 · 决战巨鹿"
+        },
+        "sfxCues": [
+          {
+            "kind": "drum",
+            "at": "渡过漳水",
+            "volume": 0.72,
+            "shake": true
+          },
+          {
+            "kind": "explosion",
+            "at": "烧毁营帐",
+            "volume": 0.68,
+            "shake": true,
+            "flash": true
+          },
+          {
+            "kind": "sword",
+            "at": "打崩王离",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-8-versus-morale",
+      "type": "versus",
+      "narration": "一场极致的心理战和速度战就此爆发。王离军后路被断、饥疲交加，章邯又被牢牢牵制在南边来不及合围；而楚军无路可退，人人都以一当十，呼声震天。结果九战九捷，斩杀秦将苏角，活捉主帅王离，副将涉间不降自焚。",
+      "visual": {
+        "kicker": "决战拆解 · 九战九捷",
+        "title": "为什么40万秦军瞬间崩盘？",
+        "titleAt": "心理战",
+        "emphasis": [
+          "以一当十",
+          "呼声震天",
+          "九战九捷"
+        ],
+        "redWords": [
+          "苏角",
+          "王离",
+          "涉间"
+        ],
+        "left": {
+          "name": "王离围城秦军",
+          "tag": "20万长城精锐",
+          "badge": "粮断心溃",
+          "points": [
+            {
+              "text": "运粮甬道被绝，士卒饥疲",
+              "tone": "white",
+              "at": "后路被断"
+            },
+            {
+              "text": "章邯被牵制，来不及合围",
+              "tone": "white",
+              "at": "来不及合围"
+            },
+            {
+              "text": "苏角战死 · 王离被俘 · 涉间自焚",
+              "tone": "red",
+              "at": "苏角"
+            }
+          ],
+          "at": "王离军"
+        },
+        "right": {
+          "name": "项羽死战楚军",
+          "tag": "5万主力突击",
+          "badge": "一以当十",
+          "points": [
+            {
+              "text": "持三日粮，有进无退",
+              "tone": "yellow",
+              "at": "无路可退"
+            },
+            {
+              "text": "楚兵呼声动天，士气压顶",
+              "tone": "yellow",
+              "at": "呼声震天"
+            },
+            {
+              "text": "九战绝其甬道，大破秦军",
+              "tone": "green",
+              "at": "九战九捷"
+            }
+          ],
+          "at": "楚军"
+        },
+        "verdict": {
+          "text": "以局部绝对速度和死志，打垮兵力分散、后勤断裂的庞大秦军",
+          "tone": "yellow",
+          "at": "九战九捷"
+        },
+        "sfxCues": [
+          {
+            "kind": "sword",
+            "at": "以一当十",
+            "volume": 0.65,
+            "shake": true
+          },
+          {
+            "kind": "cannon",
+            "at": "九战九捷",
+            "volume": 0.6,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-9-quote-kneel",
+      "type": "quote",
+      "narration": "最震撼的一幕发生了。此前齐、燕、赵等十余路诸侯援军，全都躲在壁垒里“作壁上观”，不敢出兵。等项羽大破秦军后，他召见诸侯将领，所有将军进辕门时竟然全部“膝行而前，莫敢仰视”。",
+      "visual": {
+        "kicker": "名场面 · 威震天下",
+        "emphasis": [
+          "作壁上观",
+          "膝行而前",
+          "莫敢仰视"
+        ],
+        "redWords": [
+          "大破秦军"
+        ],
+        "quote": {
+          "text": "诸侯军救巨鹿下者十余壁，莫敢纵兵……诸侯将入辕门，无不膝行而前，莫敢仰视。",
+          "author": "司马迁",
+          "role": "《史记·项羽本纪》",
+          "badge": "权威正史原典",
+          "at": "作壁上观"
+        },
+        "explain": {
+          "text": "此战之后，项羽正式成为反秦诸侯联军最高统帅",
+          "tone": "yellow",
+          "at": "膝行而前"
+        },
+        "sfxCues": [
+          {
+            "kind": "drum",
+            "at": "最震撼",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-10-bignumber-surrender",
+      "type": "bignumber",
+      "narration": "巨鹿大败只是开始。项羽在漳水沿岸持续压迫章邯，而朝中赵高又不断猜忌排挤。公元前207年七月，章邯在洹水南殷墟率二十万秦军投降，大秦主力就此灰飞烟灭。",
+      "visual": {
+        "kicker": "帝国落幕 · 历史定局",
+        "title": "章邯殷墟降楚，秦军彻底覆灭",
+        "titleAt": "殷墟",
+        "emphasis": [
+          "公元前207年七月",
+          "殷墟",
+          "章邯"
+        ],
+        "redWords": [
+          "赵高",
+          "二十万秦军",
+          "灰飞烟灭"
+        ],
+        "number": {
+          "value": 20,
+          "decimals": 0,
+          "suffix": "万",
+          "label": "公元前207年七月 · 洹水南殷墟降楚秦军",
+          "ring": 100,
+          "at": "二十万秦军"
+        },
+        "caption": {
+          "text": "大秦帝国最后的军事脊梁折断，三个月后秦朝正式灭亡",
+          "tone": "red",
+          "at": "灰飞烟灭"
+        },
+        "sfxCues": [
+          {
+            "kind": "cannon",
+            "at": "灰飞烟灭",
+            "volume": 0.6,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-11-outro",
+      "type": "outro",
+      "narration": "回看巨鹿之战，破釜沉舟从来不是鲁莽赌命，而是“先断粮道、再抢战机、以死志破强敌”的顶级军事智慧。你觉得中国古代历史上，还有哪一场以少胜多的战役最让你震撼？评论区聊聊，点个关注，下期继续硬核读史。",
+      "visual": {
+        "kicker": "一分钟总结 · 巨鹿之战真相",
+        "emphasis": [
+          "先断粮道",
+          "再抢战机",
+          "以死志破强敌"
+        ],
+        "checklist": [
+          {
+            "text": "斩宋义夺兵权，抢回转瞬即逝的战机",
+            "at": "先断粮道"
+          },
+          {
+            "text": "先遣两万精兵，精准掐断秦军运粮甬道",
+            "at": "再抢战机"
+          },
+          {
+            "text": "持三日粮破釜沉舟，九战彻底击垮秦军主力",
+            "at": "以死志破强敌"
+          }
+        ],
+        "question": "中国古代历史上，还有哪场以少胜多战役最让你震撼？",
+        "cta": "关注「AI风向标」· 用正史还原硬核历史真相"
+      }
+    }
+  ]
+}

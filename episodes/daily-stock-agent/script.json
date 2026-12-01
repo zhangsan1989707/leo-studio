@@ -1,0 +1,292 @@
+{
+  "slug": "daily-stock-agent",
+  "title": "零成本！开源AI每天免费帮你盯股市！",
+  "shortTitle": "开源AI每天免费帮你盯股市",
+  "coverTitle": [
+    "零成本神器",
+    "AI帮你盯股市"
+  ],
+  "topic": "GitHub 爆火开源 AI 盯盘助手 ZhuLinsen/daily_stock_analysis！支持 A股/港股/美股，白嫖 GitHub Actions 每天定时帮你盯股市行情+新闻，分析结果直推手机！（仅供学习参考）",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "效率神器",
+    "人工智能"
+  ],
+  "pinQuestion": "你平时盯盘最累的是翻财报新闻（扣 1），还是看技术指标画线（扣 2）？需要这个零服务器开源项目名的评论区扣 1！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "不用买一台服务器！GitHub 上爆火了一个开源 AI 工具，每天定时帮你扫完 A 股、港股、美股新闻行情，直接把研报推到你手机！",
+      "visual": {
+        "kicker": "GitHub 开源效率神器",
+        "emphasis": [
+          "不用买一台服务器",
+          "A 股",
+          "港股",
+          "美股",
+          "研报推到你手机"
+        ],
+        "redWords": [
+          "不用买一台服务器"
+        ],
+        "video": {
+          "src": "episodes/daily-stock-agent/clips/clip1_stock_dashboard.mp4",
+          "fallbackImage": "episodes/daily-stock-agent/images/stock_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑华尔街风数字大厅，全息全球行情曲线与新闻光束自动汇聚进中央金色 AI 决策核心，化作清晰明亮的发光研报卡片飞向前景",
+          "layout": "fullscreen",
+          "badge": "📊 开源 AI 研报助手",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "不用买一台服务器！",
+            "tone": "white",
+            "at": "不用买一台服务器"
+          },
+          {
+            "text": "GitHub 开源 AI 盯盘神器！",
+            "tone": "yellow",
+            "at": "开源 AI 工具"
+          },
+          {
+            "text": "每天自动写研报推手机！",
+            "tone": "red",
+            "at": "研报推到你手机"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "不用买一台服务器",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "研报推到你手机",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-stickman-pain",
+      "type": "stickman",
+      "narration": "平时下班哪有精力翻几百条公告和新闻？先点赞收藏，这个开源项目直接把多路行情、实时舆情和大模型分析串成一条全自动流水线！",
+      "visual": {
+        "kicker": "告别熬夜翻新闻",
+        "title": "行情 + 实时舆情 + AI 总结全自动！",
+        "titleAt": "全自动流水线",
+        "emphasis": [
+          "几百条公告",
+          "点赞收藏",
+          "全自动流水线"
+        ],
+        "redWords": [
+          "全自动流水线"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先点赞收藏，需要项目名扣 1 👇",
+          "at": "点赞收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "盯盘打工人",
+          "stageTag": "痛点终结",
+          "beats": [
+            {
+              "at": "几百条公告",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "白天上班晚上翻财报，新闻多到根本看不完！",
+              "prop": "warning",
+              "propEmoji": "📰",
+              "propTitle": "信息过载痛点",
+              "propText": "行情分散、公告冗长、情绪噪音全混在一起",
+              "tone": "red"
+            },
+            {
+              "at": "全自动流水线",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "拉取行情 + 抓取新闻舆情 + 大模型汇总，全自动跑完！",
+              "prop": "lightbulb",
+              "propEmoji": "⚡",
+              "propTitle": "多模型自由接入",
+              "propText": "DeepSeek / Claude / 千问 / 本地模型随便填",
+              "tone": "yellow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-3-stickman-how",
+      "type": "stickman",
+      "narration": "最绝的是它支持白嫖 GitHub Actions！你连云服务器都不用租，点一下 Fork 填好自选列表，每天到点自动云端跑完，准时推到飞书、企微或邮箱！",
+      "visual": {
+        "kicker": "零服务器黑科技",
+        "title": "白嫖云端定时跑 · 准时推送到手机",
+        "titleAt": "白嫖",
+        "emphasis": [
+          "GitHub Actions",
+          "云服务器都不用租",
+          "飞书",
+          "企微"
+        ],
+        "redWords": [
+          "白嫖"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "stageTag": "零成本部署",
+          "beats": [
+            {
+              "at": "GitHub Actions",
+              "speaker": "host",
+              "pose": "typing",
+              "face": "smug",
+              "bubble": "点 Fork 配好自选清单，每天自动云端定时执行！",
+              "prop": "blackboard",
+              "propEmoji": "☁️",
+              "propTitle": "零服务器成本",
+              "propText": "支持 A 股 / 港股 / 美股 / ETF，也带本地桌面 Web 界面",
+              "tone": "cyan"
+            },
+            {
+              "at": "飞书",
+              "speaker": "host",
+              "pose": "celebrate",
+              "face": "happy",
+              "bubble": "飞书 / 企微 / 邮箱 / Telegram 全渠道自动推送简报！",
+              "prop": "card",
+              "propEmoji": "📲",
+              "propTitle": "风险提示",
+              "propText": "开源分析工具仅供学习研究，不构成任何投资建议",
+              "tone": "green"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-demo",
+      "type": "video",
+      "narration": "打开简报直接是结构化决策仪表盘，均线指标、事件催化和风险提示一目了然！提醒一句，工具只做信息整理学习，不构成投资建议！",
+      "visual": {
+        "kicker": "结构化决策简报",
+        "title": "指标 + 舆情催化 + 风险提示一眼看清",
+        "titleAt": "决策仪表盘",
+        "emphasis": [
+          "决策仪表盘",
+          "事件催化",
+          "风险提示"
+        ],
+        "redWords": [
+          "不构成投资建议"
+        ],
+        "video": {
+          "src": "episodes/daily-stock-agent/clips/clip2_brief_push.mp4",
+          "fallbackImage": "episodes/daily-stock-agent/images/stock_demo_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：暗黑极简金融数据可视化面板，多个发光图表与风险预警模块自动整理成一张整洁的青金色摘要卡片并滑入智能手机屏幕",
+          "layout": "framed",
+          "badge": "🛡️ 仅供学习参考",
+          "caption": "自动汇总技术面与舆情风险 · 工具不构成投资建议",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "决策仪表盘",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "开源代码完全免费，去 GitHub 搜项目名直接 Fork 就能搭起自己的每日信息雷达！",
+      "visual": {
+        "kicker": "三步零成本搭建",
+        "title": "GitHub 搜 daily_stock_analysis",
+        "titleAt": "直接 Fork",
+        "bgImage": "episodes/daily-stock-agent/images/stock_demo_9x16.jpg",
+        "emphasis": [
+          "完全免费",
+          "直接 Fork",
+          "信息雷达"
+        ],
+        "redWords": [
+          "完全免费"
+        ],
+        "file": "GitHub Actions — ZhuLinsen/daily_stock_analysis",
+        "code": [
+          "# 1. 打开 GitHub 仓库并点击 Fork",
+          "github.com/ZhuLinsen/daily_stock_analysis",
+          "",
+          "# 2. 在 Secrets 填入自选代码 + 模型 Key + 推送渠道",
+          "STOCK_LIST = [A股 / 港股 / 美股 / ETF]",
+          "PUSH_TO    = 企微 / 飞书 / 邮箱 / Telegram",
+          "",
+          "✓ 零服务器定时运行 | ⚠️ 仅供学习研究，非投资建议"
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你平时最烦翻新闻扣一，还是看指标扣二？要开源项目名扣一！",
+      "visual": {
+        "kicker": "AI风向标 · 开源神器",
+        "emphasis": [
+          "翻新闻扣一",
+          "看指标扣二",
+          "项目名扣一"
+        ],
+        "engagePrompt": {
+          "text": "需要 GitHub 项目名的评论区扣 1 👇",
+          "at": "项目名",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 开源：ZhuLinsen/daily_stock_analysis",
+            "tone": "yellow"
+          },
+          {
+            "text": "零服务器白嫖定时跑，A/港/美股新闻行情自动汇总",
+            "tone": "cyan"
+          },
+          {
+            "text": "自动推送企微/飞书/邮箱（仅供学习，非投资建议）",
+            "tone": "green"
+          }
+        ],
+        "question": "平时最累的是翻新闻公告（扣 1）还是看技术指标（扣 2）？要项目名评论区扣 1！",
+        "cta": "点赞收藏 · 关注不迷路"
+      }
+    }
+  ]
+}

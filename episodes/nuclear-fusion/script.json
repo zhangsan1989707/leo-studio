@@ -2,7 +2,7 @@
   "slug": "nuclear-fusion",
   "title": "人造太阳成功，电费真会免费？",
   "coverTitle": [
-    "1升海水顶300升",
+    "人造太阳点亮",
     "电费要免费？"
   ],
   "topic": "60秒看懂可控核聚变：人类离能源自由还有多远",
@@ -10,7 +10,7 @@
   "accountTag": "AI TRENDS",
   "theme": "apple",
   "voice": "zh-CN-YunxiNeural",
-  "rate": "+18%",
+  "rate": "+21%",
   "bgm": "epic_breakthrough",
   "bgmVolume": 0.38,
   "fps": 30,
@@ -20,7 +20,7 @@
     {
       "id": "scene-1-hook",
       "type": "hook",
-      "narration": "一升海水聚变能量能顶三百升汽油，人造太阳一旦商用电费真会免费？可控核聚变一次次刷新纪录，但它到底什么时候才能照进现实？",
+      "narration": "一升海水聚变能量顶三百升汽油，人造太阳一旦商用，电费真会免费？可控核聚变屡破纪录，它离现实还有多远？",
       "visual": {
         "kicker": "终极能源",
         "bgImage": "episodes/nuclear-fusion/images/tokamak_fusion.jpg",
@@ -30,8 +30,7 @@
           "人造太阳"
         ],
         "redWords": [
-          "电费真会免费",
-          "照进现实"
+          "电费真会免费"
         ],
         "lines": [
           {
@@ -46,8 +45,7 @@
           },
           {
             "text": "距离商用还有多远",
-            "tone": "red",
-            "at": "照进现实"
+            "tone": "red"
           }
         ],
         "stat": {
@@ -66,7 +64,7 @@
     {
       "id": "scene-1b-media",
       "type": "media",
-      "narration": "这就是科学家建造的磁约束核聚变装置实拍！用比地球磁场强几十万倍的超导磁体，把上亿度高温等离子体悬空锁在真空腔里！",
+      "narration": "这就是磁约束核聚变装置实拍：用比地球强几十万倍的超导磁体，把上亿度等离子体悬空锁在真空腔里！",
       "visual": {
         "kicker": "超级工程",
         "title": "把「太阳」装进磁笼子里",
@@ -75,9 +73,7 @@
           "磁约束",
           "超导磁体"
         ],
-        "redWords": [
-          "上亿度高温"
-        ],
+        "redWords": [],
         "media": {
           "src": "episodes/nuclear-fusion/images/tokamak_fusion.jpg",
           "aspect": "4:3",
@@ -95,14 +91,13 @@
     {
       "id": "scene-2-versus",
       "type": "versus",
-      "narration": "先分清核裂变和核聚变！现在的核电站是核裂变，像把大石头砸碎，会有长寿命核废料；而人造太阳学的是太阳发光的原理，把两个轻原子核挤在一起聚变，干净且几乎没有核泄漏风险！",
+      "narration": "现在的核电站是核裂变，像砸碎大石头，有核废料；人造太阳学太阳发光，把轻原子核聚变，干净且几乎无核泄漏！",
       "visual": {
         "kicker": "第1层原理 // 裂变 vs 聚变",
         "title": "传统核电站 vs 人造太阳",
         "titleAt": "核裂变",
         "emphasis": [
-          "聚变",
-          "几乎没有核泄漏"
+          "聚变"
         ],
         "redWords": [
           "核裂变",
@@ -135,33 +130,31 @@
               "at": "聚变"
             },
             {
-              "text": "原料取自海水，停止供料瞬间自动熄火",
-              "at": "没有核泄漏"
+              "text": "原料取自海水，停止供料瞬间自动熄火"
             }
           ]
         },
         "verdict": {
-          "text": "同样叫核能，安全性和储量完全不是一个量级！",
-          "at": "没有核泄漏"
+          "text": "同样叫核能，安全性和储量完全不是一个量级！"
         },
         "sticker": {
           "emoji": "🌊",
           "text": "海水当燃料",
           "at": "聚变"
-        }
+        },
+        "bgImage": "episodes/nuclear-fusion/images/tokamak_fusion.jpg"
       }
     },
     {
       "id": "scene-3-analogy",
       "type": "analogy",
-      "narration": "原理这么完美，为什么卡了七十年？因为要在地球上把气体加热到一亿度以上，比太阳中心还热！没有任何金属锅能装得住，只能靠超强磁场织成无形笼子把等离子体凌空托起！",
+      "narration": "为什么卡了七十年？在地球把气体烧到一亿度比太阳核心还热，没有金属锅装得住，只能靠超强磁场织成无形笼子托起！",
       "visual": {
         "kicker": "第2层难点 // 磁约束黑科技",
         "title": "地球上怎么装住一亿度火球？",
         "titleAt": "七十年",
         "emphasis": [
-          "超强磁场",
-          "凌空托起"
+          "超强磁场"
         ],
         "redWords": [
           "一亿度"
@@ -177,20 +170,20 @@
           "at": "超强磁场"
         },
         "explain": {
-          "text": "核心瓶颈：不仅要烧到一亿度，还得稳稳悬空锁住足够长时间，让输出能量大于总耗电量！",
-          "at": "凌空托起"
+          "text": "核心瓶颈：不仅要烧到一亿度，还得稳稳悬空锁住足够长时间，让输出能量大于总耗电量！"
         },
         "sticker": {
           "emoji": "🌡️",
           "text": "1.5亿度",
           "at": "一亿度"
-        }
+        },
+        "bgImage": "episodes/nuclear-fusion/images/tokamak_fusion.jpg"
       }
     },
     {
       "id": "scene-4-bignumber",
       "type": "bignumber",
-      "narration": "好消息是，AI正在帮人类加速破局！现在用大模型实时预测等离子体边界抖动，控制精度达到毫秒级，全球聚变装置也正在不断逼近工程商用门槛！",
+      "narration": "好消息是AI正加速破局！大模型实时预测等离子体边界抖动，控制精度达毫秒级，正不断逼近工程商用门槛！",
       "visual": {
         "kicker": "AI 加速破局",
         "title": "大模型如何帮人类驯服人造太阳？",
@@ -217,21 +210,18 @@
           "emoji": "🤖",
           "text": "AI控火球",
           "at": "毫秒级"
-        }
+        },
+        "bgImage": "episodes/nuclear-fusion/images/tokamak_fusion.jpg"
       }
     },
     {
       "id": "scene-5-bars",
       "type": "bars",
-      "narration": "那电费真会降到零吗？别忽略现实账本！燃料几乎不要钱，但前期超导磁体、抗中子材料和电站造价依然极高，所以电价会大幅下降，但绝不是零元购！",
+      "narration": "电费真会归零吗？燃料虽几乎免费，但超导磁体、抗中子材料和建造成本极高，所以电价会大降，但绝非零元购！",
       "visual": {
         "kicker": "电价账本",
         "title": "聚变发电后，电费真能免费吗？",
-        "titleAt": "现实账本",
-        "emphasis": [
-          "不要钱",
-          "大幅下降"
-        ],
+        "emphasis": [],
         "redWords": [
           "极高",
           "零元购"
@@ -241,8 +231,7 @@
             "label": "海水氘氚燃料成本占比",
             "value": 5,
             "suffix": "%",
-            "tone": "green",
-            "at": "不要钱"
+            "tone": "green"
           },
           {
             "label": "超导磁体与抗辐照造价",
@@ -255,8 +244,7 @@
             "label": "未来综合用电成本预期",
             "value": 30,
             "display": "大幅下降",
-            "tone": "yellow",
-            "at": "大幅下降"
+            "tone": "yellow"
           }
         ],
         "caption": {
@@ -265,44 +253,50 @@
         },
         "sticker": {
           "emoji": "💡",
-          "text": "理性看电价",
-          "at": "大幅下降"
-        }
+          "text": "理性看电价"
+        },
+        "bgImage": "episodes/nuclear-fusion/images/tokamak_fusion.jpg"
       }
     },
     {
       "id": "scene-6-outro",
       "type": "outro",
-      "narration": "记住这三个结论：核聚变干净安全取自海水，AI正帮人类驯服一亿度火球，电价会大幅下降但不会零元购。你觉得有生之年能用上聚变发电吗？评论区聊聊，关注AI风向标！",
+      "narration": "你觉得有生之年能用上聚变发电吗？能扣一，还早扣二！",
       "visual": {
         "kicker": "3秒划重点",
         "title": "人造太阳的 3 个硬核真相",
-        "titleAt": "三个结论",
-        "emphasis": [
-          "取自海水",
-          "一亿度",
-          "AI风向标"
-        ],
-        "redWords": [
-          "零元购"
-        ],
+        "emphasis": [],
+        "redWords": [],
         "checklist": [
           {
-            "text": "终极燃料：1升海水顶300升油，无长寿命核废料",
-            "at": "取自海水"
+            "text": "终极燃料：1升海水顶300升油，无长寿命核废料"
           },
           {
-            "text": "AI 驯服：毫秒级控住一亿度等离子体加速商用",
-            "at": "一亿度"
+            "text": "AI 驯服：毫秒级控住一亿度等离子体加速商用"
           },
           {
-            "text": "电价真相：燃料近乎免费，但基建折旧不会零元购",
-            "at": "零元购"
+            "text": "电价真相：燃料近乎免费，但基建折旧不会零元购"
           }
         ],
-        "question": "你觉得人类还需要多少年，才能用上可控核聚变发的电？",
-        "cta": "关注 @AI风向标 · 每天60秒看懂前沿科技"
+        "question": "你觉得有生之年能用上聚变发电吗？能扣 1，还早扣 2！",
+        "cta": "关注 @AI风向标 · 每天60秒看懂前沿科技",
+        "engagePrompt": {
+          "text": "有生之年能用上扣 1 / 还早扣 2 👇",
+          "at": "能扣一",
+          "icon": "☀️",
+          "tone": "yellow"
+        }
       }
     }
-  ]
+  ],
+  "shortTitle": "人造太阳成功电费会免费吗",
+  "tags": [
+    "可控核聚变",
+    "人造太阳",
+    "硬核科普",
+    "前沿物理",
+    "涨知识"
+  ],
+  "pinQuestion": "你觉得有生之年能用上核聚变发的电吗？能扣 1，还早扣 2！",
+  "contentFormat": "short"
 }

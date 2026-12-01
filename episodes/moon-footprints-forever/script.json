@@ -1,0 +1,271 @@
+{
+  "slug": "moon-footprints-forever",
+  "title": "登月57年了，月球上的脚印为何至今没消失？",
+  "shortTitle": "月球脚印57年为何不消失",
+  "coverTitle": [
+    "登月57年了",
+    "脚印竟还在！"
+  ],
+  "topic": "NASA 1969年阿波罗11号真实实拍揭秘：月球没有大气、没有风雨也没有水流，宇航员留下的脚印能完整保存上百万年！",
+  "tags": [
+    "航天科普",
+    "宇宙冷知识",
+    "NASA实拍",
+    "反常识科普",
+    "涨知识"
+  ],
+  "pinQuestion": "你觉得人类下一次重返月球时，最先去打卡 1969 年脚印（扣 1），还是直接建月球基地（扣 2）？转给航天迷朋友看看！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "五十七年前阿波罗宇航员在月球踩下的那串脚印，直到今天居然还清晰得像刚踩上去一样！而且它们还能原封不动保留上百万年！",
+      "visual": {
+        "kicker": "宇宙级时间胶囊",
+        "emphasis": [
+          "五十七年前",
+          "刚踩上去一样",
+          "上百万年"
+        ],
+        "redWords": [
+          "上百万年"
+        ],
+        "video": {
+          "src": "episodes/moon-footprints-forever/clips/clip1_moon_step.mp4",
+          "fallbackImage": "episodes/moon-footprints-forever/images/moon_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：深邃漆黑星空下的月球表面，宇航靴慢动作踩进细腻银灰月尘，留下极其清晰锐利的鞋纹印记，背景升起湛蓝地球",
+          "layout": "fullscreen",
+          "badge": "🌕 月球奇观",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "登月已经 57 年了！",
+            "tone": "white",
+            "at": "五十七年前"
+          },
+          {
+            "text": "月球脚印竟清晰如初！",
+            "tone": "yellow",
+            "at": "刚踩上去一样"
+          },
+          {
+            "text": "还能保存上百万年！",
+            "tone": "red",
+            "at": "上百万年"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "五十七年前",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "上百万年",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-nasa",
+      "type": "media",
+      "narration": "看这张 1969 年 NASA 真实实拍原图！巴兹奥尔德林踩在月壤上的每一道鞋底纹路都锐利如刀刻，仿佛时间在那一刻彻底静止了！",
+      "visual": {
+        "kicker": "NASA 1969 真实原图",
+        "title": "阿波罗 11 号实拍：锐利如刀刻的脚印",
+        "titleAt": "真实实拍原图",
+        "emphasis": [
+          "1969 年",
+          "真实实拍原图",
+          "锐利如刀刻",
+          "彻底静止"
+        ],
+        "redWords": [
+          "彻底静止"
+        ],
+        "engagePrompt": {
+          "text": "你以前知道月球脚印不会消失吗？知道扣 1 / 不知道扣 2 👇",
+          "at": "彻底静止",
+          "icon": "🌕",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/moon-footprints-forever/images/nasa_bootprint_real.jpg",
+          "badge": "📸 NASA 1969 实拍原图",
+          "caption": "Apollo 11 · Buzz Aldrin 月球脚印原始档案照片",
+          "aspect": "1:1",
+          "pan": "zoom-in",
+          "at": "真实实拍原图"
+        },
+        "explain": {
+          "text": "没有任何水流、狂风或板块运动去抹平这串人类印记",
+          "at": "锐利如刀刻"
+        }
+      }
+    },
+    {
+      "id": "scene-3-stickman-why",
+      "type": "stickman",
+      "narration": "为什么在地球海滩走两步脚印几秒就没了，月球却能定格百万年？因为月球几乎是纯真空，没有风、没有雨，而且月尘颗粒全是锋利锯齿，踩实就会死死咬合！",
+      "visual": {
+        "kicker": "两大物理真相",
+        "title": "无风无雨 + 锯齿状月尘死死咬合！",
+        "titleAt": "几乎是纯真空",
+        "emphasis": [
+          "几乎是纯真空",
+          "没有风",
+          "锋利锯齿",
+          "死死咬合"
+        ],
+        "redWords": [
+          "死死咬合"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "好奇路人",
+          "stageTag": "物理拆解",
+          "beats": [
+            {
+              "at": "几乎是纯真空",
+              "speaker": "guest",
+              "pose": "think",
+              "face": "think",
+              "bubble": "地球沙漠风一吹脚印就没了，月球居然没风？",
+              "prop": "card",
+              "propEmoji": "🌬️",
+              "propTitle": "地球 vs 月球",
+              "propText": "月球无大气层、无液态水、无地质板块侵蚀"
+            },
+            {
+              "at": "锋利锯齿",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "月尘没被风磨圆，像微观玻璃碎渣一样互锁成型！",
+              "prop": "lightbulb",
+              "propEmoji": "🔬",
+              "propTitle": "自带“定型胶”效果",
+              "propText": "宇航靴一踩下去，颗粒尖角彼此卡死，纹丝不动",
+              "tone": "yellow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-meteor",
+      "type": "video",
+      "narration": "唯一能慢慢抹掉它们的，是宇宙深处以每秒几十公里砸下来的微陨石！科学家估算，要彻底磨平这些脚印，至少需要一百万到一千万年！",
+      "visual": {
+        "kicker": "宇宙级慢动作抹除",
+        "title": "唯一对手：高速微陨石轰击（耗时百万年）",
+        "titleAt": "微陨石",
+        "emphasis": [
+          "每秒几十公里",
+          "微陨石",
+          "一百万到一千万年"
+        ],
+        "redWords": [
+          "一百万到一千万年"
+        ],
+        "video": {
+          "src": "episodes/moon-footprints-forever/clips/clip2_micrometeorites.mp4",
+          "fallbackImage": "episodes/moon-footprints-forever/images/moon_meteor_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：月球寂静荒原上空，极细微的发光宇宙微陨石尘埃在漫长星轨流转中偶尔撞击月面激起微小尘雾",
+          "layout": "framed",
+          "badge": "☄️ 微陨石侵蚀",
+          "caption": "太阳风 + 微陨石缓慢风化，需数百万年才能抹平",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "一百万到一千万年",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-media-aldrin",
+      "type": "media",
+      "narration": "换句话说，哪怕人类文明再过十万年回头看，1969 年那个夏天留下的足迹，依然静静躺在宁静海等待我们重逢！",
+      "visual": {
+        "kicker": "人类浪漫足迹",
+        "title": "跨越百万年的「宁静海」时间胶囊",
+        "titleAt": "宁静海",
+        "emphasis": [
+          "十万年",
+          "1969 年",
+          "宁静海"
+        ],
+        "redWords": [
+          "静静躺在"
+        ],
+        "media": {
+          "src": "episodes/moon-footprints-forever/images/nasa_aldrin_real.jpg",
+          "badge": "📸 NASA 阿波罗 11 号实拍",
+          "caption": "面罩中清晰倒映着阿姆斯特朗与登月舱",
+          "aspect": "1:1",
+          "pan": "zoom-out",
+          "at": "1969 年"
+        },
+        "explain": {
+          "text": "这或许是人类在宇宙中留下最持久的一封时间情书",
+          "at": "宁静海"
+        }
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "太浪漫了吧！点个推荐，转给喜欢星辰大海的朋友一起看看！",
+      "visual": {
+        "kicker": "硬核航天科普",
+        "emphasis": [
+          "点个推荐",
+          "星辰大海"
+        ],
+        "engagePrompt": {
+          "text": "👍 点个推荐 · 转给爱看宇宙的朋友！",
+          "at": "点个推荐",
+          "icon": "❤️",
+          "tone": "red"
+        },
+        "checklist": [
+          {
+            "text": "月球无风无雨无水流，没有任何天气抹平脚印",
+            "tone": "yellow"
+          },
+          {
+            "text": "月尘微观呈锋利锯齿状，踩实后会牢牢互锁定型",
+            "tone": "cyan"
+          },
+          {
+            "text": "仅靠微陨石极慢风化，脚印能保存 100万~1000万年",
+            "tone": "green"
+          }
+        ],
+        "question": "重返月球时，你最想先去打卡 1969 年老脚印（扣 1）还是直接建基地（扣 2）？",
+        "cta": "点个推荐 · 转给朋友"
+      }
+    }
+  ]
+}

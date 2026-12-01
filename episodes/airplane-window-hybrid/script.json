@@ -1,0 +1,304 @@
+{
+  "slug": "airplane-window-hybrid",
+  "title": "飞机窗户上的1毫米小孔，堵住会怎样？",
+  "coverTitle": [
+    "飞机窗小孔",
+    "千万别乱堵！"
+  ],
+  "topic": "火柴人剧场 × AI奇观：万米高空的救命设计",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "claude",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+20%",
+  "bgm": "future_minimal",
+  "bgmVolume": 0.32,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "飞机窗户底下这个一毫米的小孔，在万米高空其实是救你一命的保命阀！千万别以为是做工瑕疵，没有它，零下五十度的高空里整扇窗户都可能撑不住！",
+      "visual": {
+        "kicker": "高空奇观",
+        "emphasis": [
+          "一毫米的小孔",
+          "万米高空",
+          "保命阀"
+        ],
+        "redWords": [
+          "做工瑕疵",
+          "撑不住"
+        ],
+        "video": {
+          "src": "episodes/airplane-window-hybrid/clips/clip1_hook.mp4",
+          "fallbackImage": "episodes/airplane-window-hole/images/window_view.jpg",
+          "placeholderPrompt": "Veo 3 Fast 9:16 镜头 #1：客机舷窗微距推镜至底部 1mm 呼吸孔，窗外万米云海阳光穿透冰晶",
+          "layout": "fullscreen",
+          "badge": "✈️ 1mm 救命小孔",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "飞机窗 1 毫米小孔！",
+            "tone": "yellow",
+            "at": "一毫米的小孔"
+          },
+          {
+            "text": "绝不是做工瑕疵",
+            "tone": "red",
+            "at": "做工瑕疵"
+          },
+          {
+            "text": "万米高空全靠它保命",
+            "tone": "white",
+            "at": "撑不住"
+          }
+        ],
+        "explain": {
+          "text": "学名「呼吸孔 / 泄压孔」—— 少它一毫米都不行",
+          "at": "保命阀"
+        }
+      }
+    },
+    {
+      "id": "scene-2-stickman-skit",
+      "type": "stickman",
+      "narration": "你可能坐飞机时嘀咕过：好几亿的大飞机，窗户咋还漏个眼呢？其实它根本不是普通玻璃，而是外、中、内三层高强度亚克力，小孔就藏在最神秘的中间层！",
+      "visual": {
+        "kicker": "火柴人小剧场",
+        "title": "大飞机窗户为啥“漏个眼”？",
+        "titleAt": "漏个眼",
+        "emphasis": [
+          "三层高强度亚克力",
+          "中间层"
+        ],
+        "redWords": [
+          "不是普通玻璃"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "好奇乘客",
+          "stageTag": "EP.01 剧场版",
+          "beats": [
+            {
+              "at": "嘀咕过",
+              "speaker": "guest",
+              "pose": "shrug",
+              "face": "deadpan",
+              "bubble": "好几亿的大飞机，咋还漏个眼？",
+              "prop": "card",
+              "propEmoji": "🤔",
+              "propTitle": "乘客日常误解",
+              "propText": "是不是装配没拧紧留的瑕疵孔？"
+            },
+            {
+              "at": "不是普通玻璃",
+              "speaker": "host",
+              "pose": "shock",
+              "face": "shock",
+              "bubble": "可别冤枉工程师！它足足有三层！",
+              "prop": "warning",
+              "propEmoji": "🪟",
+              "propTitle": "三层特种亚克力复合结构",
+              "propText": "外层抗压 + 中层热备 + 内层防刮花"
+            },
+            {
+              "at": "中间层",
+              "speaker": "host",
+              "pose": "point",
+              "face": "smug",
+              "bubble": "你摸到的只是防刮壳，小孔藏在中间层！",
+              "prop": "lightbulb",
+              "propEmoji": "🎯",
+              "propTitle": "真身：中层泄压呼吸孔",
+              "propText": "专门负责在万米高空平衡气压"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-3-stickman-pressure",
+      "type": "stickman",
+      "narration": "飞到一万米高空时，每扇窗户都要硬扛好几吨的气压差！小孔把客舱空气引进夹层，让最厚的外层板独自扛下所有压力，中间层平时零负担躺平，万一外层碎了立刻顶上！",
+      "visual": {
+        "kicker": "硬核原理",
+        "title": "1 毫米小孔怎么扛住几吨气压？",
+        "titleAt": "几吨的气压差",
+        "emphasis": [
+          "一万米高空",
+          "外层板",
+          "零负担躺平",
+          "立刻顶上"
+        ],
+        "redWords": [
+          "好几吨"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "stageTag": "物理拆解",
+          "beats": [
+            {
+              "at": "好几吨",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "一扇小窗要扛好几吨气压，顶不住啊！",
+              "prop": "warning",
+              "propEmoji": "💥",
+              "propTitle": "万米高空内外压差 ≈ 几吨重物",
+              "propText": "机舱内加压，机外空气极度稀薄"
+            },
+            {
+              "at": "外层板",
+              "pose": "point",
+              "face": "smug",
+              "bubble": "呼吸孔平衡中层气压，把压力全推给外层！",
+              "prop": "blackboard",
+              "propEmoji": "🛡️",
+              "propTitle": "外层板：主力抗压盾",
+              "propText": "最厚最结实，专职硬扛高空气压差"
+            },
+            {
+              "at": "立刻顶上",
+              "pose": "celebrate",
+              "face": "happy",
+              "bubble": "中层平时零损耗待命，关键时刻双保险救命！",
+              "prop": "lightbulb",
+              "propEmoji": "🛟",
+              "propTitle": "中层板：满血复活的备胎防线",
+              "propText": "平时不受力，外层一旦破裂立刻接管"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-frost",
+      "type": "video",
+      "narration": "除了保命泄压，它还是高空除湿神器！机外动辄零下五十多度，小孔持续排走夹层里的湿气，才没让窗户结满厚厚冰霜，你才能拍出清晰的云海大片！",
+      "visual": {
+        "kicker": "第二神技",
+        "title": "零下 55°C 依然高清不结霜",
+        "titleAt": "除湿神器",
+        "emphasis": [
+          "除湿神器",
+          "排走夹层里的湿气",
+          "云海大片"
+        ],
+        "redWords": [
+          "零下五十多度",
+          "冰霜"
+        ],
+        "video": {
+          "src": "episodes/airplane-window-hybrid/clips/clip2_frost.mp4",
+          "fallbackImage": "episodes/airplane-window-hole/images/window_cabin.jpg",
+          "placeholderPrompt": "Veo 3 Fast 9:16 镜头 #2：零下 55 度高空舷窗边缘结晶延时，小孔周围微弱霜花消散，露出金色云海",
+          "layout": "framed",
+          "badge": "❄️ 高空除湿实景",
+          "caption": "呼吸孔持续排出夹层湿气，防止窗户起雾结冰",
+          "muted": true
+        },
+        "explain": {
+          "text": "下次看见小孔旁结出小冰花，正是它在努力工作",
+          "at": "云海大片"
+        }
+      }
+    },
+    {
+      "id": "scene-5-stickman-plug",
+      "type": "stickman",
+      "narration": "那如果真有人手贱，想拿口香糖把它堵住会怎样？首先你根本抠不到，内层防刮板把它挡得死死的；真要强行堵住，夹层会疯狂起雾结冰，还会毁掉双保险备份！",
+      "visual": {
+        "kicker": "作死实验",
+        "title": "拿口香糖堵住小孔会怎样？",
+        "titleAt": "堵住会怎样",
+        "emphasis": [
+          "根本抠不到",
+          "疯狂起雾结冰",
+          "双保险备份"
+        ],
+        "redWords": [
+          "手贱",
+          "毁掉"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "手贱路人",
+          "stageTag": "安全红线",
+          "beats": [
+            {
+              "at": "口香糖",
+              "speaker": "guest",
+              "pose": "think",
+              "face": "smug",
+              "bubble": "我拿口香糖把小孔糊上，飞机不会掉吧？",
+              "prop": "card",
+              "propEmoji": "🍬",
+              "propTitle": "危险念头",
+              "propText": "试图堵住飞机窗户底部的呼吸孔"
+            },
+            {
+              "at": "根本抠不到",
+              "speaker": "host",
+              "pose": "facepalm",
+              "face": "sweat",
+              "bubble": "工程师早防着你了，最内层挡板直接隔开！",
+              "prop": "card",
+              "propEmoji": "😂",
+              "propTitle": "防手贱保护层",
+              "propText": "普通乘客根本摸不到带孔的中间层"
+            },
+            {
+              "at": "起雾结冰",
+              "speaker": "host",
+              "pose": "shock",
+              "face": "angry",
+              "bubble": "真堵住会疯狂结霜，更会废掉保命双保险！",
+              "prop": "warning",
+              "propEmoji": "🚫",
+              "propTitle": "严重危及飞行安全",
+              "propText": "气压失衡 + 夹层结冰 + 失去应急备份"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "原来一毫米小孔背后藏着这么硬核的保命逻辑！记住三点：三层亚克力、中层呼吸孔留出双保险、还能高空除湿看云海。你坐飞机必选靠窗还是靠过道？评论区投票！",
+      "visual": {
+        "kicker": "涨知识了",
+        "title": "飞机舷窗的 3 个保命设计",
+        "titleAt": "记住三点",
+        "emphasis": [
+          "三层亚克力",
+          "双保险",
+          "评论区"
+        ],
+        "redWords": [
+          "保命逻辑"
+        ],
+        "checklist": [
+          {
+            "text": "外中内三层特种亚克力，圆角防开裂",
+            "at": "三层亚克力"
+          },
+          {
+            "text": "中层呼吸孔平衡气压，保留满血双保险",
+            "at": "双保险"
+          },
+          {
+            "text": "持续排出夹层湿气，零下 55°C 清晰看云海",
+            "at": "看云海"
+          }
+        ],
+        "question": "坐飞机你必选靠窗拍大片，还是必选靠过道方便起身？",
+        "cta": "关注@AI风向标 火柴人带你秒懂硬核黑科技"
+      }
+    }
+  ]
+}

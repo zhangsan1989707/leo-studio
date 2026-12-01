@@ -1,0 +1,290 @@
+{
+  "slug": "cli-anything-github",
+  "title": "6.1万星神器！让AI直接接管电脑所有软件",
+  "shortTitle": "6万星神器让AI接管所有软件",
+  "coverTitle": [
+    "6万星神器",
+    "接管全软件！"
+  ],
+  "topic": "港大开源 HKUDS/CLI-Anything 暴涨 6.1 万星！把 Blender、CAD、Office 等传统软件一键翻译成 AI 原生命令行，Claude/Codex 告别截图盲点直接干活！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "效率神器",
+    "人工智能"
+  ],
+  "pinQuestion": "如果 AI 能直接命令行接管你电脑里的软件，你最想让它帮你干掉哪一个？评论区打出软件名，需要 GitHub 项目名的扣 1！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "GitHub 刚刚爆火六万一千星！港大开源了一个逆天神工具，不用点一下鼠标，直接让 AI 接管你电脑里所有软件！",
+      "visual": {
+        "kicker": "GitHub 6.1万星爆款",
+        "emphasis": [
+          "六万一千星",
+          "不用点一下鼠标",
+          "接管你电脑里所有软件"
+        ],
+        "redWords": [
+          "逆天神工具"
+        ],
+        "video": {
+          "src": "episodes/cli-anything-github/clips/clip1_cli_anything_hook.mp4",
+          "fallbackImage": "episodes/cli-anything-github/images/cli_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑极客桌面，AI 终端光流自动接管悬浮的 3D 建模、文档与剪辑软件界面，无鼠标自动高速运作",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 61K+ Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 暴涨 6.1 万星！",
+            "tone": "white",
+            "at": "六万一千星"
+          },
+          {
+            "text": "不用点一下鼠标！",
+            "tone": "yellow",
+            "at": "不用点一下鼠标"
+          },
+          {
+            "text": "AI 直接接管全电脑软件！",
+            "tone": "red",
+            "at": "接管你电脑里所有软件"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "六万一千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "接管你电脑里所有软件",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-stickman-pain",
+      "type": "stickman",
+      "narration": "以前让 AI 操作电脑有多离谱？全靠截图猜按钮位置，弹窗一挡就报错死机！先点赞收藏，今天这个神器彻底换了玩法！",
+      "visual": {
+        "kicker": "痛点暴击",
+        "title": "告别截图盲点 · 彻底告别报错死机",
+        "titleAt": "截图猜按钮",
+        "emphasis": [
+          "截图猜按钮",
+          "弹窗一挡",
+          "点赞收藏"
+        ],
+        "redWords": [
+          "报错死机"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先点赞收藏，需要项目名扣 1 👇",
+          "at": "点赞收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "打工人",
+          "stageTag": "旧方案翻车",
+          "beats": [
+            {
+              "at": "截图猜按钮",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "AI 靠截图找按钮，弹窗一出来直接点歪死机！",
+              "prop": "warning",
+              "propEmoji": "💥",
+              "propTitle": "GUI 视觉操作痛点",
+              "propText": "慢、费 Token、分辨率一变就失灵",
+              "tone": "red"
+            },
+            {
+              "at": "点赞收藏",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "港大 HKUDS 换了个降维思路：直接去掉图形界面！",
+              "prop": "lightbulb",
+              "propEmoji": "⚡",
+              "propTitle": "降维打击",
+              "propText": "让所有传统软件原生支持纯文字命令行",
+              "tone": "yellow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-3-stickman-how",
+      "type": "stickman",
+      "narration": "它叫 CLI-Anything，直接把传统软件翻译成 AI 最爱的纯文字命令行！不用看屏幕、不怕点歪，直连软件底层内核！",
+      "visual": {
+        "kicker": "核心原理",
+        "title": "HKUDS / CLI-Anything：万物皆可命令行",
+        "titleAt": "CLI-Anything",
+        "emphasis": [
+          "CLI-Anything",
+          "纯文字命令行",
+          "直连软件底层内核"
+        ],
+        "redWords": [
+          "不怕点歪"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "stageTag": "底层拆解",
+          "beats": [
+            {
+              "at": "纯文字命令行",
+              "speaker": "host",
+              "pose": "typing",
+              "face": "smug",
+              "bubble": "7 步流水线自动读源码，一键生成专属 CLI！",
+              "prop": "blackboard",
+              "propEmoji": "🧠",
+              "propTitle": "AI 原生三件套",
+              "propText": "1. 自动映射软件全部功能\n2. 统一 --json 结构化返回\n3. 内置状态追踪与撤销重做",
+              "tone": "cyan"
+            },
+            {
+              "at": "直连软件底层内核",
+              "speaker": "host",
+              "pose": "celebrate",
+              "face": "happy",
+              "bubble": "不是玩具壳子，调的就是电脑里的真实软件引擎！",
+              "prop": "card",
+              "propEmoji": "⚙️",
+              "propTitle": "速度暴涨 10 倍",
+              "propText": "零视觉误差，Token 成本暴跌",
+              "tone": "green"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-demo",
+      "type": "video",
+      "narration": "不管是三维建模 Blender、修图、CAD 还是办公全家桶，一行命令直接调用真实软件干活，自带撤销记录和结构化输出！",
+      "visual": {
+        "kicker": "全软件通吃",
+        "title": "Blender · GIMP · CAD · 办公全家桶全接管",
+        "titleAt": "Blender",
+        "emphasis": [
+          "Blender",
+          "CAD",
+          "办公全家桶",
+          "真实软件干活"
+        ],
+        "redWords": [
+          "一行命令"
+        ],
+        "video": {
+          "src": "episodes/cli-anything-github/clips/clip2_agent_control_apps.mp4",
+          "fallbackImage": "episodes/cli-anything-github/images/cli_demo_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：发光命令行代码流同步驱动 3D 机械模型自动装配、图像滤镜渲染与表格文档批量生成",
+          "layout": "framed",
+          "badge": "🚀 全栈软件自动化",
+          "caption": "真实后台引擎渲染 · 自带 REPL 状态与撤销重做",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "一行命令",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-hub",
+      "type": "code",
+      "narration": "更爽的是，社区已经打包好一百多款现成软件接口，自动生成技能说明书，Claude 和 Codex 装上就能直接开干！",
+      "visual": {
+        "kicker": "开箱即用 · CLI-Hub",
+        "title": "100+ 现成软件接口 · 装上就用",
+        "titleAt": "一百多款",
+        "bgImage": "episodes/cli-anything-github/images/cli_demo_9x16.jpg",
+        "emphasis": [
+          "一百多款",
+          "技能说明书",
+          "Claude",
+          "Codex"
+        ],
+        "redWords": [
+          "装上就能直接开干"
+        ],
+        "file": "terminal — HKUDS/CLI-Anything",
+        "code": [
+          "# 1. 一键安装 CLI-Hub（100+ 现成软件接口）",
+          "pip install cli-anything-hub",
+          "",
+          "# 2. 装上 Blender / LibreOffice / FreeCAD 接口",
+          "cli-hub install blender libreoffice freecad",
+          "",
+          "# 3. 自动生成 SKILL.md -> 接入 Claude / Codex",
+          "✓ JSON 输出就绪 | ✓ 支持撤销重做 | ✓ 开源免费"
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你最想让 AI 接管哪个软件？评论区打出来，需要项目名扣一！",
+      "visual": {
+        "kicker": "AI风向标 · 开源神器",
+        "emphasis": [
+          "接管哪个软件",
+          "项目名扣一"
+        ],
+        "engagePrompt": {
+          "text": "需要 GitHub 项目名的评论区扣 1 👇",
+          "at": "项目名",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 6.1 万星：HKUDS/CLI-Anything（开源免费）",
+            "tone": "yellow"
+          },
+          {
+            "text": "把桌面软件变成纯文字 CLI，告别截图盲点与死机",
+            "tone": "cyan"
+          },
+          {
+            "text": "自带 100+ 软件接口，Claude / Codex / Cursor 直连",
+            "tone": "green"
+          }
+        ],
+        "question": "你最想让 AI 接管你电脑里的哪个软件？评论区打出名字，需要开源地址的扣 1！",
+        "cta": "点赞收藏 · 关注不迷路"
+      }
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "slug": "space-without-suit",
+  "title": "不穿宇航服掉进太空，15秒内会发生什么？",
+  "coverTitle": [
+    "不穿宇航服",
+    "15秒就晕死！"
+  ],
+  "topic": "太空极限物理：既不会爆炸，也不会瞬间冻成冰雕！",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.32,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "科幻电影全骗了你！如果不穿宇航服掉进太空，你的身体根本不会当场爆炸，也不会瞬间冻成冰雕！真实死因比这离奇十倍！",
+      "visual": {
+        "kicker": "宇宙反常识",
+        "emphasis": [
+          "不会当场爆炸",
+          "冻成冰雕",
+          "真实死因"
+        ],
+        "redWords": [
+          "科幻电影全骗了你",
+          "离奇十倍"
+        ],
+        "video": {
+          "src": "episodes/space-without-suit/clips/clip1_space_hook.mp4",
+          "placeholderPrompt": "Veo 3 Fast 9:16 镜头 #1：深邃宇宙中宇航员漂浮在蔚蓝地球边缘，阳光刺破黑暗，微弱冰晶与失压气流从头盔边缘散开",
+          "layout": "fullscreen",
+          "badge": "🚀 极限太空实验",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "掉进太空不会爆炸！",
+            "tone": "yellow",
+            "at": "不会当场爆炸"
+          },
+          {
+            "text": "也不会瞬间冻成冰！",
+            "tone": "red",
+            "at": "冻成冰雕"
+          }
+        ],
+        "explain": {
+          "text": "NASA 真实真空舱事故，揭开了惊人真相",
+          "at": "真实死因"
+        }
+      }
+    },
+    {
+      "id": "scene-2-stickman-myth",
+      "type": "stickman",
+      "narration": "很多人以为太空零下两百七十度，人一出去就会秒变冰棍。但真空里没有空气帮你散热，你降温比在冰水里慢多了！",
+      "visual": {
+        "kicker": "打脸谣言",
+        "title": "零下 270°C 为啥冻不死你？",
+        "titleAt": "秒变冰棍",
+        "emphasis": [
+          "零下两百七十度",
+          "没有空气",
+          "慢多了"
+        ],
+        "redWords": [
+          "秒变冰棍"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "影迷小王",
+          "stageTag": "谣言粉碎机",
+          "beats": [
+            {
+              "at": "很多人以为",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "shock",
+              "bubble": "太空零下270度，一秒就变冰雕了吧？",
+              "prop": "card",
+              "propEmoji": "🧊",
+              "propTitle": "影视剧经典误区",
+              "propText": "摘下头盔 3 秒全身结冰碎裂？假的！"
+            },
+            {
+              "at": "没有空气",
+              "speaker": "host",
+              "pose": "point",
+              "face": "smug",
+              "bubble": "真空就像保温杯！没有空气帮你传导热量！",
+              "prop": "lightbulb",
+              "propEmoji": "🌡️",
+              "propTitle": "真空是最强绝热体",
+              "propText": "你只能靠极慢的热辐射散热，几小时才会彻底冻僵"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-3-video-boil",
+      "type": "video",
+      "narration": "第 1 秒真正发生的恐怖一幕是：失压沸腾！没了大气压，你舌头上的口水和眼泪会在常温下直接开锅冒泡！",
+      "visual": {
+        "kicker": "第 1 秒真相",
+        "title": "不热，但口水直接“煮沸”了",
+        "titleAt": "失压沸腾",
+        "emphasis": [
+          "失压沸腾",
+          "口水和眼泪",
+          "开锅冒泡"
+        ],
+        "redWords": [
+          "第 1 秒",
+          "恐怖一幕"
+        ],
+        "video": {
+          "src": "episodes/space-without-suit/clips/clip2_vacuum_boil.mp4",
+          "placeholderPrompt": "Veo 3 Fast 9:16 镜头 #2：实验室透明真空玻璃罩内，常温纯净水在抽真空瞬间剧烈翻滚沸腾起泡，水雾瞬间凝结成细小冰晶",
+          "layout": "framed",
+          "badge": "🫧 真空沸腾奇观",
+          "caption": "气压归零，液体沸点直接暴跌到人体体温以下",
+          "muted": true
+        },
+        "explain": {
+          "text": "皮肤足够结实，血管里的血不会沸腾，更不会炸开",
+          "at": "开锅冒泡"
+        }
+      }
+    },
+    {
+      "id": "scene-4-stickman-balloon",
+      "type": "stickman",
+      "narration": "紧接着皮下气体疯狂膨胀，你会在 10 秒内肿成两倍大的气球人！更要命的是千万别憋气，否则肺泡会直接被撑爆！",
+      "visual": {
+        "kicker": "第 10 秒危机",
+        "title": "千万别憋气！否则直接肺炸",
+        "titleAt": "气球人",
+        "emphasis": [
+          "10 秒内",
+          "两倍大",
+          "千万别憋气"
+        ],
+        "redWords": [
+          "肿成",
+          "撑爆"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "stageTag": "保命细节",
+          "beats": [
+            {
+              "at": "皮下气体",
+              "pose": "shock",
+              "face": "sweat",
+              "bubble": "身体肿成两倍大，但皮肤弹力会死死兜住你！",
+              "prop": "card",
+              "propEmoji": "🎈",
+              "propTitle": "10 秒变成“气球人”",
+              "propText": "皮下水分汽化膨胀，但不会像电影里血肉横飞"
+            },
+            {
+              "at": "千万别憋气",
+              "pose": "panic",
+              "face": "angry",
+              "bubble": "死前保命第一条：张嘴吐光肺里的气！",
+              "prop": "warning",
+              "propEmoji": "🫁",
+              "propTitle": "憋气 = 肺部高压气球直接炸裂",
+              "propText": "肺内残余空气会瞬间把肺泡撕裂，必须吐空！"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-5-stickman-rescue",
+      "type": "stickman",
+      "narration": "到了第 15 秒，缺氧的血液流进大脑，你会瞬间失去意识。但好消息是，只要 90 秒内被拉回加压舱，你还能活下来！",
+      "visual": {
+        "kicker": "生死倒计时",
+        "title": "15 秒昏迷，90 秒内还有救！",
+        "titleAt": "失去意识",
+        "emphasis": [
+          "第 15 秒",
+          "失去意识",
+          "90 秒内"
+        ],
+        "redWords": [
+          "缺氧",
+          "还能活下来"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "宇航员",
+          "stageTag": "黄金抢救期",
+          "beats": [
+            {
+              "at": "失去意识",
+              "speaker": "guest",
+              "pose": "facepalm",
+              "face": "deadpan",
+              "bubble": "撑到第 15 秒，大脑直接断电黑屏了……",
+              "prop": "warning",
+              "propEmoji": "⏱️",
+              "propTitle": "真正死因：急性缺氧窒息",
+              "propText": "1965 年 NASA 工程师真空泄漏意外昏迷，实测仅 14 秒"
+            },
+            {
+              "at": "还能活下来",
+              "speaker": "host",
+              "pose": "celebrate",
+              "face": "happy",
+              "bubble": "90 秒内拉回加压，水肿消退几乎不留后遗症！",
+              "prop": "lightbulb",
+              "propEmoji": "🛟",
+              "propTitle": "黄金 90 秒生还窗口",
+              "propText": "那位 NASA 工程师苏醒后只觉得舌头上的口水像在沸腾"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "原来太空夺命靠的不是冰冻和爆炸，而是失压与缺氧！如果给你一次免费上太空的机会，但要冒千分之一的风险，你敢去吗？评论区聊聊！",
+      "visual": {
+        "kicker": "宇宙冷知识",
+        "title": "太空求生的 3 个反常识真相",
+        "titleAt": "失压与缺氧",
+        "emphasis": [
+          "失压与缺氧",
+          "免费上太空",
+          "评论区"
+        ],
+        "redWords": [
+          "冰冻和爆炸"
+        ],
+        "checklist": [
+          {
+            "text": "不会爆炸也不会秒冻：真空隔热，皮肤能兜住血压",
+            "at": "冰冻和爆炸"
+          },
+          {
+            "text": "保命要吐气：第 1 秒口水沸腾，15 秒内缺氧昏迷",
+            "at": "失压与缺氧"
+          },
+          {
+            "text": "90 秒黄金窗口：及时拉回加压舱大概率能救活",
+            "at": "免费上太空"
+          }
+        ],
+        "question": "给你一张免费太空船票，但有千分之一的风险，你敢不敢上？",
+        "cta": "关注@AI风向标 火柴人带你拆解宇宙硬核真相"
+      }
+    }
+  ]
+}

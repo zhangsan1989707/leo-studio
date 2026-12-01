@@ -1,0 +1,273 @@
+{
+  "slug": "ragflow-deep-rag",
+  "title": "9.5万星开源神器！把复杂PDF表格精准喂给AI",
+  "shortTitle": "9.5万星神器精准解析PDF",
+  "coverTitle": [
+    "9万星神器",
+    "吃透PDF表！"
+  ],
+  "topic": "GitHub 爆火 9.5 万星开源知识库引擎 infiniflow/ragflow！深度文档理解引擎 DeepDoc 专治多栏排版、合并表格与扫描件，AI 每次回答都能点击定位原文档页码！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "知识库",
+    "效率神器"
+  ],
+  "pinQuestion": "把复杂 PDF 财报或合同丢给 AI 时，你最怕它胡说八道（扣 1）还是漏掉表格数据（扣 2）？需要这个 9.5 万星开源项目名的扣 1！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "GitHub 狂飙九万五千星！把几百页带复杂表格的 PDF 丢给 AI，它再也不会胡说八道，甚至每句话都能直接标出原文第几页！",
+      "visual": {
+        "kicker": "GitHub 9.5万星神作",
+        "emphasis": [
+          "九万五千星",
+          "复杂表格",
+          "胡说八道",
+          "标出原文第几页"
+        ],
+        "redWords": [
+          "再也不会胡说八道"
+        ],
+        "video": {
+          "src": "episodes/ragflow-deep-rag/clips/clip1_deepdoc_scan.mp4",
+          "fallbackImage": "episodes/ragflow-deep-rag/images/ragflow_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑科技桌面，厚重多栏PDF文档页面浮起，一道翠绿与金色精准激光扫描网格瞬间精准框选表格与段落并化作清晰知识节点",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 95K+ Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 狂飙 9.5 万星！",
+            "tone": "white",
+            "at": "九万五千星"
+          },
+          {
+            "text": "专治 AI 读不懂复杂 PDF！",
+            "tone": "yellow",
+            "at": "复杂表格"
+          },
+          {
+            "text": "每句都能精准溯源原文！",
+            "tone": "red",
+            "at": "标出原文第几页"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "九万五千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "标出原文第几页",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-stickman-pain",
+      "type": "stickman",
+      "narration": "以前搭 AI 知识库有多坑？普通工具只会把文章按字数一刀切碎，表格切稀碎、图表全丢光，AI 问啥都瞎编！先点赞收藏！",
+      "visual": {
+        "kicker": "普通 RAG 致命坑",
+        "title": "按字数硬切文档 → 表格全碎、AI 狂瞎编！",
+        "titleAt": "一刀切碎",
+        "emphasis": [
+          "一刀切碎",
+          "表格切稀碎",
+          "点赞收藏"
+        ],
+        "redWords": [
+          "问啥都瞎编"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先点赞收藏，需要项目名扣 1 👇",
+          "at": "点赞收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "办公打工人",
+          "stageTag": "痛点拆穿",
+          "beats": [
+            {
+              "at": "一刀切碎",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "丢进一份财报 PDF，AI 把表头和数字全张冠李戴了！",
+              "prop": "warning",
+              "propEmoji": "📄",
+              "propTitle": "传统切片死穴",
+              "propText": "不看版面结构硬切文本，垃圾进必然垃圾出",
+              "tone": "red"
+            },
+            {
+              "at": "点赞收藏",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "RAGFlow 内置深度视觉解析引擎 DeepDoc，先看懂版面再切片！",
+              "prop": "lightbulb",
+              "propEmoji": "🔍",
+              "propTitle": "深度文档理解",
+              "propText": "精准识别多栏排版、跨页合并表格和扫描图片",
+              "tone": "yellow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-3-media-arch",
+      "type": "media",
+      "narration": "直接看官方真实架构图！RAGFlow 把深度文档理解、多路混合检索和可追溯引用融为一体，每条答案都能点开高亮原文对应段落！",
+      "visual": {
+        "kicker": "GitHub 官方真实架构",
+        "title": "DeepDoc 深度解析 + 原文高亮溯源",
+        "titleAt": "官方真实架构图",
+        "emphasis": [
+          "官方真实架构图",
+          "RAGFlow",
+          "混合检索",
+          "高亮原文"
+        ],
+        "redWords": [
+          "可追溯引用"
+        ],
+        "media": {
+          "src": "episodes/ragflow-deep-rag/images/ragflow_arch_real.jpg",
+          "badge": "📸 GitHub 官方架构图",
+          "caption": "infiniflow/ragflow · 94,800+ Stars 深度文档理解引擎",
+          "aspect": "16:9",
+          "pan": "zoom-in",
+          "at": "官方真实架构图"
+        },
+        "explain": {
+          "text": "支持 Word / Excel / PPT / 扫描 PDF，切片过程全程可视化可微调",
+          "at": "高亮原文"
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-cite",
+      "type": "video",
+      "narration": "不管是法律合同、学术论文还是几百页企业手册，丢进去几秒建好知识库，AI 回答每个数字都附带精准引用锚点，彻底根治幻觉！",
+      "visual": {
+        "kicker": "有据可查 · 零幻觉",
+        "title": "每个回答自带原文定位框 · 告别 AI 瞎编",
+        "titleAt": "精准引用锚点",
+        "emphasis": [
+          "法律合同",
+          "学术论文",
+          "精准引用锚点",
+          "根治幻觉"
+        ],
+        "redWords": [
+          "彻底根治幻觉"
+        ],
+        "video": {
+          "src": "episodes/ragflow-deep-rag/clips/clip2_citation_link.mp4",
+          "fallbackImage": "episodes/ragflow-deep-rag/images/ragflow_cite_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：发光回答卡片发出一道耀眼金色射线，精准连向悬浮长文档中的某一行并亮起翠绿高亮定位框",
+          "layout": "framed",
+          "badge": "🎯 可视化原文溯源",
+          "caption": "点击引用角标直接定位原 PDF 精确坐标框",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "彻底根治幻觉",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-deploy",
+      "type": "code",
+      "narration": "完全开源免费，Docker 一键私有部署在本地服务器，支持对接 DeepSeek、千问和本地 Ollama，公司机密绝不外泄！",
+      "visual": {
+        "kicker": "本地私有部署",
+        "title": "GitHub 搜 infiniflow/ragflow",
+        "titleAt": "一键私有部署",
+        "bgImage": "episodes/ragflow-deep-rag/images/ragflow_github_card.png",
+        "emphasis": [
+          "开源免费",
+          "Docker",
+          "一键私有部署",
+          "绝不外泄"
+        ],
+        "redWords": [
+          "绝不外泄"
+        ],
+        "file": "terminal — infiniflow/ragflow (95K+ ★)",
+        "code": [
+          "# 1. 克隆 9.5 万星开源知识库引擎",
+          "git clone https://github.com/infiniflow/ragflow",
+          "",
+          "# 2. Docker 一键本地启动",
+          "cd ragflow/docker && docker compose up -d",
+          "",
+          "✓ DeepDoc 精准识表 | ✓ 原文高亮溯源 | ✓ 开源免费"
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你平时最想喂给 AI 哪类文档？要开源项目名评论区扣一！",
+      "visual": {
+        "kicker": "AI风向标 · 开源神器",
+        "emphasis": [
+          "哪类文档",
+          "项目名评论区扣一"
+        ],
+        "engagePrompt": {
+          "text": "需要 GitHub 项目名的评论区扣 1 👇",
+          "at": "项目名",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 9.5 万星：infiniflow/ragflow（开源免费）",
+            "tone": "yellow"
+          },
+          {
+            "text": "DeepDoc 深度识版面/表格，彻底告别粗暴切碎",
+            "tone": "cyan"
+          },
+          {
+            "text": "每句回答精准高亮溯源原文，支持 Docker 私有部署",
+            "tone": "green"
+          }
+        ],
+        "question": "把复杂 PDF 丢给 AI 时，你最怕它胡说八道（扣 1）还是漏表格数据（扣 2）？要项目名扣 1！",
+        "cta": "点赞收藏 · 关注不迷路"
+      }
+    }
+  ]
+}

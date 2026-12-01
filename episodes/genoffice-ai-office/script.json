@@ -1,0 +1,358 @@
+{
+  "slug": "genoffice-ai-office",
+  "title": "1.3万星神器！免费替代微软办公全家桶",
+  "shortTitle": "1.3万星免费AI办公全家桶",
+  "coverTitle": [
+    "1.3万星神器",
+    "平替微软办公"
+  ],
+  "topic": "GitHub 爆火 1.32 万星的 Apache-2.0 免费开源 AI 办公全家桶 genspark-ai/genoffice：原生读写 Word/Excel/PPT/PDF/Markdown/HTML，内置 AI 代理直接审阅改原文件、写活公式、一键生成十页 PPT、本地离线 PDF 转 Word，支持 DeepSeek/Kimi/千问/本地模型！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI办公",
+    "AI工具",
+    "效率神器"
+  ],
+  "pinQuestion": "你平时最烦写表格公式（扣 1），还是熬夜做 PPT（扣 2）？需要 GitHub 开源地址和安装包链接的评论区直接打【开源】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破一万三千星！微软办公全家桶被开源掀桌，让AI直接帮你改文档、写表格、做幻灯片！",
+      "visual": {
+        "kicker": "GitHub 1.32 万星开源新王",
+        "emphasis": [
+          "一万三千星",
+          "微软办公全家桶",
+          "直接帮你改文档",
+          "做幻灯片"
+        ],
+        "redWords": [
+          "直接帮你改文档"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/genoffice-ai-office/images/hero_dark.png",
+            "episodes/genoffice-ai-office/images/sheets_ai.png"
+          ],
+          "fallbackImage": "episodes/genoffice-ai-office/images/hero_dark.png",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 13.2K Stars",
+          "muted": true,
+          "src": "episodes/genoffice-ai-office/clips/genoffice_slides_demo.mp4",
+          "loop": true
+        },
+        "lines": [
+          {
+            "text": "狂飙 1.3 万星开源神器！",
+            "tone": "white",
+            "at": "一万三千星"
+          },
+          {
+            "text": "免费平替微软办公全家桶！",
+            "tone": "yellow",
+            "at": "微软办公全家桶"
+          },
+          {
+            "text": "AI 直接改文档写表格！",
+            "tone": "red",
+            "at": "直接帮你改文档"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "一万三千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "直接帮你改文档",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "看这就是它的真实桌面界面，叫 GenOffice！一句话让AI写活公式、画图表，改完直接存成原生表格，还能一键撤销！",
+      "visual": {
+        "kicker": "官方真实桌面界面",
+        "title": "GenOffice：开源本地 AI 办公全家桶",
+        "titleAt": "GenOffice",
+        "bgImage": "episodes/genoffice-ai-office/images/hero_dark.png",
+        "emphasis": [
+          "真实桌面界面",
+          "GenOffice",
+          "写活公式",
+          "一键撤销"
+        ],
+        "redWords": [
+          "写活公式"
+        ],
+        "media": {
+          "src": "episodes/genoffice-ai-office/images/sheets_ai.png",
+          "aspect": "16:9",
+          "badge": "📊 官方实景 · 内置 Rust 表格引擎",
+          "caption": "一句话生成汇总表与真实 SUMIF 公式，所有修改留痕可一键回滚",
+          "pan": "zoom-in",
+          "at": "真实桌面界面"
+        },
+        "explain": {
+          "text": "原生读写 .docx / .xlsx / .pptx · 微软 Office 打开零错位",
+          "at": "一键撤销"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "GenOffice",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-diagram-compare",
+      "type": "diagram",
+      "narration": "以前办公有多费钱？正版套件每年交几百块，想把PDF转文档还得单开会员！而它本地离线免费转，六大格式全打通！",
+      "visual": {
+        "kicker": "成本与效率对比",
+        "title": "告别双重会员收割 · 6 大办公格式全打通",
+        "titleAt": "本地离线免费转",
+        "emphasis": [
+          "正版套件每年交几百块",
+          "单开会员",
+          "本地离线免费转",
+          "六大格式全打通"
+        ],
+        "redWords": [
+          "本地离线免费转"
+        ],
+        "diagram": {
+          "stageTag": "PAID SUITE vs GENOFFICE",
+          "lanes": [
+            {
+              "label": "传统付费办公 + 转换会员",
+              "status": "按年续费 · 割裂折腾",
+              "tone": "red",
+              "at": "正版套件每年交几百块",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "💳",
+                  "label": "正版办公订阅",
+                  "sub": "每年交几百块"
+                },
+                {
+                  "icon": "📄",
+                  "label": "PDF 转文档",
+                  "sub": "另开转换会员"
+                },
+                {
+                  "icon": "📋",
+                  "label": "拷进聊天框",
+                  "sub": "排版全乱套"
+                }
+              ],
+              "metrics": [
+                "💸 套件 + PDF 转换双重付费",
+                "😫 聊天框粘贴反复调格式"
+              ]
+            },
+            {
+              "label": "GenOffice 开源本地套件",
+              "status": "Apache-2.0 免费 · 离线转换",
+              "tone": "green",
+              "at": "本地离线免费转",
+              "nodes": [
+                {
+                  "icon": "🤖",
+                  "label": "AI 改原文件",
+                  "sub": "修订留痕可撤销"
+                },
+                {
+                  "icon": "⚡",
+                  "label": "离线转 PDF",
+                  "sub": "自带系统 OCR"
+                },
+                {
+                  "icon": "🗂️",
+                  "label": "六大格式全通",
+                  "sub": "Word/表/PPT/PDF"
+                }
+              ],
+              "metrics": [
+                "⚡ Word/Excel/PPT/PDF/MD/HTML 一套搞定",
+                "🔒 文件全程留本地 · 零订阅月费"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "一套免费开源软件，直接顶替微软办公套件 + PDF 转换会员",
+            "tone": "green",
+            "at": "六大格式全打通"
+          }
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-demo",
+      "type": "video",
+      "narration": "更离谱的是演示文稿和PDF！一句话自动规划大纲画完十页幻灯片，连PDF里的字都能原字体直接改，离线秒转文档！",
+      "visual": {
+        "kicker": "官方实机演示 · 一句话出整套 PPT",
+        "title": "自动出 10 页可编辑 PPT · PDF 原位改字",
+        "titleAt": "十页幻灯片",
+        "emphasis": [
+          "自动规划大纲",
+          "十页幻灯片",
+          "原字体直接改",
+          "离线秒转文档"
+        ],
+        "redWords": [
+          "十页幻灯片"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/genoffice-ai-office/images/slides_cover.png",
+            "episodes/genoffice-ai-office/images/pdf_convert.png"
+          ],
+          "fallbackImage": "episodes/genoffice-ai-office/images/slides_cover.png",
+          "motion": "cinematic",
+          "layout": "framed",
+          "badge": "🔥 官方实景 · PPT 生成 + PDF 离线转 Word",
+          "caption": "一句提示词生成全套可编辑 .pptx · 支持 PDF 原位改字与本地转 Word",
+          "muted": true
+        },
+        "explain": {
+          "text": "本地 PDF 转 Word / Excel / PPT · 扫描件自动走系统 OCR",
+          "at": "离线秒转文档"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "十页幻灯片",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "采用 Apache 开源协议完全免费，苹果、微软和 Linux 装包即用，原生支持深度求索、Kimi、千问和本地模型！",
+      "visual": {
+        "kicker": "开箱即用 · 全平台开源免费",
+        "title": "GitHub 搜 genspark-ai/genoffice",
+        "titleAt": "开源协议",
+        "bgImage": "episodes/genoffice-ai-office/images/pdf_convert.png",
+        "emphasis": [
+          "开源协议",
+          "完全免费",
+          "装包即用",
+          "本地模型"
+        ],
+        "redWords": [
+          "本地模型"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "开源协议",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — genspark-ai/genoffice (Apache-2.0)",
+        "code": [
+          "# 原生桌面安装包：macOS / Windows / Linux（含简体中文）",
+          "# 模型自由：支持 DeepSeek / Kimi / 千问 / 豆包 / 本地模型",
+          "",
+          "▶ 6 大引擎：Word · Excel · PPT · PDF · Markdown · HTML",
+          "▶ 离线转换：PDF → Word/Excel/PPT 全程本机完成",
+          "▶ 开源协议：Apache-2.0 · 零订阅 · 零月费"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "本地模型",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你平时最烦改表格还是做幻灯片？改表格扣一，做幻灯片扣二，要地址打开源！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "改表格扣一",
+          "做幻灯片扣二",
+          "打开源"
+        ],
+        "engagePrompt": {
+          "text": "改表格扣 1 / 做幻灯片扣 2 · 要地址打【开源】👇",
+          "at": "改表格扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 1.32 万星：genspark-ai/genoffice（开源免费）",
+            "tone": "yellow"
+          },
+          {
+            "text": "Word / Excel / PPT / PDF 六大格式原生本地读写",
+            "tone": "cyan"
+          },
+          {
+            "text": "AI 写活公式 + 一句话做 PPT + 本地离线 PDF 转 Word",
+            "tone": "green"
+          }
+        ],
+        "question": "你平时最烦写表格公式（扣 1），还是熬夜做 PPT（扣 2）？要项目地址评论区打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ],
+  "coverImage": "episodes/genoffice-ai-office/images/hero_dark.png",
+  "coverChips": [
+    {
+      "icon": "📝",
+      "label": "Word",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "📊",
+      "label": "Excel",
+      "color": "#34D399"
+    },
+    {
+      "icon": "📽️",
+      "label": "PPT",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "📄",
+      "label": "转PDF",
+      "color": "#F472B6"
+    }
+  ]
+}

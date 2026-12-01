@@ -1,0 +1,245 @@
+{
+  "slug": "imperial-exam-1300y",
+  "title": "古代状元考的题，和你想象的完全不一样！",
+  "shortTitle": "古代状元考什么？一千年试卷演变",
+  "coverTitle": [
+    "古代状元",
+    "竟考这些题！"
+  ],
+  "topic": "从605年隋炀帝设进士科到1905年废科举，拆解帖经、诗赋、策论、经义到明清八股的试卷演变与贡院四级考场流程",
+  "tags": [
+    "历史科普",
+    "科举制度",
+    "古代状元",
+    "中国古代史",
+    "涨知识"
+  ],
+  "pinQuestion": "如果穿越回古代考科举，你更敢挑战唐朝「写诗赋」、宋朝「写策论」，还是明清「写八股」？评论区扣 1 / 2 / 3！",
+  "contentTrack": "history_deep",
+  "contentFormat": "deep",
+  "theme": "claude",
+  "accountName": "AI风向标",
+  "accountTag": "硬核历史科普",
+  "voice": "zh-CN-YunjianNeural",
+  "rate": "+16%",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.16,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "古代状元考的内容，可能和你想象的完全不一样！很多人以为科举一千年都在考死板的八股文，其实前八百年根本不考八股！",
+      "visual": {
+        "kicker": "正史复盘 · 科举1300年",
+        "emphasis": ["古代状元", "完全不一样", "前八百年"],
+        "redWords": ["根本不考八股"],
+        "lines": [
+          { "text": "古代状元考什么？", "tone": "white" },
+          { "text": "前800年根本不考八股！", "tone": "yellow", "at": "根本不考八股" },
+          { "text": "一千年试卷全揭秘", "tone": "red", "at": "完全不一样" }
+        ],
+        "video": {
+          "src": "episodes/imperial-exam-1300y/clips/clip1_exam_hall.mp4",
+          "fallbackImage": "episodes/imperial-exam-1300y/images/hook_exam_hall.png",
+          "placeholderPrompt": "Ancient Chinese imperial examination hall (Gongyuan) at dawn, scholar brushing calligraphy on exam scroll by candlelight, 9:16",
+          "layout": "fullscreen",
+          "playbackRate": 0.78,
+          "badge": "605年—1905年 · 科举真相"
+        },
+        "sfxCues": [
+          { "kind": "drum", "at": "完全不一样", "volume": 0.55, "shake": true }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-timeline-1300y",
+      "type": "timeline",
+      "narration": "先看时间轴。公元605年隋炀帝大业元年正式设立进士科，打破魏晋门阀垄断；直到1905年清廷下诏废除，科举整整运行了一千三百年。但每个朝代缺什么官，试卷就立刻改考什么题！",
+      "visual": {
+        "kicker": "千年脉络 · 选官即治国",
+        "title": "科举1300年：试卷跟着帝国需求变",
+        "titleAt": "605年",
+        "bgImage": "episodes/imperial-exam-1300y/images/exam_papers_compare.png",
+        "emphasis": ["605年", "隋炀帝", "进士科", "1905年"],
+        "redWords": ["一千三百年", "立刻改考"],
+        "events": [
+          { "year": "605年 · 隋唐", "title": "设进士科：帖经 + 诗赋 + 策论", "desc": "打破九品中正制门阀垄断，重才华与时政视野", "at": "605年" },
+          { "year": "1071年 · 北宋", "title": "熙宁变法：废诗赋，改考经义策论", "desc": "王安石力推务实文官，配套糊名誊录防作弊", "highlight": true, "at": "一千三百年" },
+          { "year": "明清至1905年", "title": "四书五经 + 八股文定型", "desc": "标准化阅卷与思想统一，最终于1905年废除", "at": "1905年" }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-media-tang-song",
+      "type": "media",
+      "narration": "先看唐朝试卷长啥样。明经科考“帖经”，就像今天的古文默写填空，把经书遮住一行让你背；最难的进士科却考“诗赋”和“时务策论”，既要写得一手惊艳诗文，又要能当场给朝廷写治国方案！",
+      "visual": {
+        "kicker": "第一阶段 · 盛唐试卷面",
+        "title": "唐朝：默写「帖经」+ 诗赋与治国策论",
+        "titleAt": "唐朝试卷",
+        "bgImage": "episodes/imperial-exam-1300y/images/exam_papers_compare.png",
+        "emphasis": ["帖经", "默写填空", "诗赋", "时务策论"],
+        "redWords": ["最难的进士科", "治国方案"],
+        "media": {
+          "src": "episodes/imperial-exam-1300y/images/exam_papers_compare.png",
+          "aspect": "16:9",
+          "badge": "唐代进士科 · 诗赋策论",
+          "caption": "唐人称「三十老明经，五十少进士」，考进士拼的是文学才华与政论眼光",
+          "pan": "zoom-in",
+          "at": "唐朝试卷"
+        },
+        "explain": {
+          "text": "盛唐气象开放，朝廷要的是才思敏捷、有大局观的通才",
+          "tone": "yellow",
+          "at": "治国方案"
+        }
+      }
+    },
+    {
+      "id": "scene-4-versus-song-ming",
+      "type": "versus",
+      "narration": "但到了北宋，画风突变！王安石在熙宁变法中直接喊停诗赋，认为写诗救不了财政和边防，改考“经义”与“策论”选拔实干文官。可到了明清，朝廷又锁死《四书五经》，发明了严格对偶、分八段作答的“八股文”。",
+      "visual": {
+        "kicker": "试卷大对比 · 宋代 vs 明清",
+        "title": "为什么从「务实策论」变成了「八股文」？",
+        "titleAt": "画风突变",
+        "bgImage": "episodes/imperial-exam-1300y/images/song_grading_hall.png",
+        "emphasis": ["王安石", "熙宁变法", "经义", "四书五经"],
+        "redWords": ["喊停诗赋", "八股文"],
+        "left": {
+          "name": "北宋 · 经义与策论",
+          "tag": "王安石熙宁变法",
+          "badge": "务实治国",
+          "points": [
+            { "text": "废诗赋，专考财政、边防等时务策论", "tone": "white", "at": "熙宁变法" },
+            { "text": "推行糊名、誊录制度，大幅提升寒门公平", "tone": "green", "at": "实干文官" }
+          ],
+          "at": "王安石"
+        },
+        "right": {
+          "name": "明清 · 四书八股文",
+          "tag": "朱熹注本为唯一标准",
+          "badge": "高度标准化",
+          "points": [
+            { "text": "破题承题到束股，严守八段对偶格式", "tone": "white", "at": "四书五经" },
+            { "text": "百万考生流水线客观阅卷，却越考越僵化", "tone": "red", "at": "八股文" }
+          ],
+          "at": "明清"
+        },
+        "verdict": {
+          "text": "八股文最初是为了「百万考生统一标准防舞弊」，后期才沦为思想牢笼",
+          "tone": "yellow",
+          "at": "八股文"
+        },
+        "engagePrompt": {
+          "text": "唐诗赋 / 宋策论 / 明清八股，你敢考哪种？评论区选！",
+          "at": "八股文",
+          "tone": "yellow"
+        }
+      }
+    },
+    {
+      "id": "scene-5-media-gongyuan",
+      "type": "media",
+      "narration": "不仅题型变，考场本身也是一场极限生存赛。明清乡试和会试都在戒备森严的“贡院”举行，考生独自关在巴掌大的“号舍”单间里，连考三场整整九天！白天在木板上答题，晚上把木板拼起来当床睡。",
+      "visual": {
+        "kicker": "考场实景 · 贡院号舍剖面",
+        "title": "关在单间连考九天：古代高考有多狠？",
+        "titleAt": "贡院",
+        "bgImage": "episodes/imperial-exam-1300y/images/gongyuan_booths.png",
+        "emphasis": ["贡院", "号舍", "连考三场"],
+        "redWords": ["整整九天", "极限生存赛"],
+        "media": {
+          "src": "episodes/imperial-exam-1300y/images/gongyuan_booths.png",
+          "aspect": "16:9",
+          "badge": "江南贡院 · 号舍剖面示意",
+          "caption": "一人一间号舍，吃喝拉撒睡全在里面，拼的不仅是才学更是体魄",
+          "pan": "pan-right",
+          "at": "贡院"
+        },
+        "explain": {
+          "text": "三场九天七夜，从经义到策论全靠手写毛笔完成",
+          "tone": "yellow",
+          "at": "整整九天"
+        },
+        "sfxCues": [
+          { "kind": "hit", "at": "整整九天", "volume": 0.55 }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-video-palace",
+      "type": "video",
+      "narration": "撑过九天号舍，才算拿到最高舞台的入场券。明清科举要连闯四关：先考院试中秀才，再过乡试中举人，接着进京会试中贡士，最后走进皇宫参加皇帝亲自主持的“殿试”，一甲前三名就是状元、榜眼、探花！",
+      "visual": {
+        "kicker": "终极晋升 · 皇宫殿试",
+        "emphasis": ["院试", "乡试", "会试", "殿试"],
+        "redWords": ["皇帝亲自主持", "状元、榜眼、探花"],
+        "lines": [
+          { "text": "院试 → 乡试 → 会试", "tone": "white" },
+          { "text": "皇帝亲自主持殿试！", "tone": "yellow", "at": "皇帝亲自主持" },
+          { "text": "一甲状元 · 榜眼 · 探花", "tone": "red", "at": "状元、榜眼、探花" }
+        ],
+        "explain": {
+          "text": "殿试只排三甲名次不淘汰人，考题依然是皇帝亲出的「时务策问」",
+          "tone": "yellow",
+          "at": "殿试"
+        },
+        "video": {
+          "src": "episodes/imperial-exam-1300y/clips/clip2_palace_exam.mp4",
+          "fallbackImage": "episodes/imperial-exam-1300y/images/palace_exam.png",
+          "placeholderPrompt": "Ming Dynasty Palace Examination inside grand imperial courtyard, scholars writing calligraphy scrolls in morning sunbeams, 9:16",
+          "layout": "fullscreen",
+          "playbackRate": 0.58,
+          "badge": "皇宫殿试 · 一甲及第"
+        },
+        "sfxCues": [
+          { "kind": "drum", "at": "皇帝亲自主持", "volume": 0.65, "shake": true },
+          { "kind": "ding", "at": "状元、榜眼、探花", "volume": 0.65, "flash": true }
+        ]
+      }
+    },
+    {
+      "id": "scene-7-flow-ladder",
+      "type": "flow",
+      "narration": "回头看科举一千三百年，它从来不是一成不变的死记硬背。从唐朝重文采、宋朝重实干到明清重标准，每一张试卷背后，都是古代帝国在「公平防弊」与「选拔治国人才」之间反复权衡的真实缩影。",
+      "visual": {
+        "kicker": "底层逻辑 · 试卷即国策",
+        "title": "四级考场流程图解：寒门跃迁的唯一阶梯",
+        "titleAt": "一千三百年",
+        "bgImage": "episodes/imperial-exam-1300y/images/palace_exam.png",
+        "emphasis": ["唐朝重文采", "宋朝重实干", "明清重标准"],
+        "redWords": ["公平防弊", "治国人才"],
+        "nodes": [
+          { "icon": "📜", "title": "院试 → 秀才 / 乡试 → 举人", "desc": "地方县府起步，三年一次省城秋闱过关才算踏入仕途", "at": "唐朝重文采" },
+          { "icon": "🏛️", "title": "会试 → 贡士 / 殿试 → 进士", "desc": "京城春闱层层筛选，最终皇宫策问定状元榜眼探花", "at": "宋朝重实干" },
+          { "icon": "⚖️", "title": "核心权衡：公平 vs 活力", "desc": "糊名誊录守住了公平，过度八股却锁死了近代转型", "at": "公平防弊" }
+        ]
+      }
+    },
+    {
+      "id": "scene-8-outro",
+      "type": "outro",
+      "narration": "穿越回去考科举，你选唐朝写诗还是宋朝写策论？评论区扣 1 或 2！",
+      "visual": {
+        "kicker": "互动站队 · 古代科举",
+        "bgImage": "episodes/imperial-exam-1300y/images/hook_exam_hall.png",
+        "emphasis": ["唐朝写诗", "宋朝写策论"],
+        "checklist": [
+          { "text": "唐考诗赋策论，宋改经义实干，明清定型八股", "at": "唐朝写诗" },
+          { "text": "院试→乡试→会试→殿试，九天号舍闯四关", "at": "宋朝写策论" }
+        ],
+        "question": "穿越考科举：扣 1 选唐朝写诗赋，扣 2 选宋朝写策论，扣 3 挑战明清八股！",
+        "cta": "关注「AI风向标」· 用正史拆解硬核中国史",
+        "engagePrompt": {
+          "text": "扣 1 唐朝写诗 ｜ 扣 2 宋朝策论 👇",
+          "at": "扣 1 或 2",
+          "tone": "yellow"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "slug": "caveman-token-saver",
+  "title": "12万星神器！逼AI学原始人，账单省70%",
+  "shortTitle": "12万星神器让AI账单省70%",
+  "coverTitle": [
+    "12万星神器",
+    "AI账单省70%"
+  ],
+  "topic": "GitHub 爆火 12 万星开源神器 JuliusBrussee/caveman！砍掉 AI 客套废话＋本地压缩上下文，甚至内置文言文压缩模式，支持 Claude Code / Cursor / Codex，代码零失真、Token 账单暴降！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "省钱神器",
+    "人工智能"
+  ],
+  "pinQuestion": "你平时用 AI 最烦它废话连篇（扣 1），还是最心疼 Token 账单飙升（扣 2）？想试文言文压缩模式或要项目名的评论区扣 1！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "GitHub 狂飙十二万星！老外开源了一个奇葩神器，只要逼 AI 像原始人一样说话，你的算力账单就能暴降百分之七十！",
+      "visual": {
+        "kicker": "GitHub 12万星神工具",
+        "emphasis": [
+          "十二万星",
+          "像原始人一样说话",
+          "百分之七十"
+        ],
+        "redWords": [
+          "奇葩神器",
+          "暴降百分之七十"
+        ],
+        "video": {
+          "src": "episodes/caveman-token-saver/clips/clip1_caveman_hook.mp4",
+          "fallbackImage": "episodes/caveman-token-saver/images/caveman_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑科技感场景，无数发光文字数据流被巨型金色石质压缩引擎瞬间压成极简炽热晶体，红色费用光条断崖式暴跌",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 120K+ Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 狂飙 12 万星！",
+            "tone": "white",
+            "at": "十二万星"
+          },
+          {
+            "text": "逼 AI 像原始人说话！",
+            "tone": "yellow",
+            "at": "像原始人一样说话"
+          },
+          {
+            "text": "算力账单暴降 70%！",
+            "tone": "red",
+            "at": "百分之七十"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "十二万星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "百分之七十",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-stickman-pain",
+      "type": "stickman",
+      "narration": "平时用 AI 写代码有多费钱？它张口就是“好的非常乐意为您效劳”，满屏客套废话全在烧你的钱包！先点赞收藏防走丢！",
+      "visual": {
+        "kicker": "钱包刺客",
+        "title": "满屏客套废话，全在烧你的 Token！",
+        "titleAt": "客套废话",
+        "emphasis": [
+          "非常乐意为您效劳",
+          "客套废话",
+          "点赞收藏"
+        ],
+        "redWords": [
+          "烧你的钱包"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先点赞收藏，被AI废话坑过的扣 1 👇",
+          "at": "点赞收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "氪金码农",
+          "stageTag": "账单刺客",
+          "beats": [
+            {
+              "at": "非常乐意为您效劳",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "改一行 Bug，AI 先夸我三段再总结五点，账单直接炸了！",
+              "prop": "warning",
+              "propEmoji": "💸",
+              "propTitle": "Token 隐形黑洞",
+              "propText": "65 个 Token 里，45 个都是毫无营养的礼貌废话",
+              "tone": "red"
+            },
+            {
+              "at": "点赞收藏",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "核心口号就一句：少词能办事，绝不多吐一字！",
+              "prop": "lightbulb",
+              "propEmoji": "🪨",
+              "propTitle": "原始人省流法",
+              "propText": "去水留干，代码和命令一个字节不改",
+              "tone": "yellow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-3-stickman-how",
+      "type": "stickman",
+      "narration": "这个神器叫 Caveman，直接把客套废话全砍掉，只吐最干的词组和精准代码！更离谱的是，它还内置了中国文言文极限压缩模式！",
+      "visual": {
+        "kicker": "高能反转",
+        "title": "原始人模式 + 中国文言文极限压缩！",
+        "titleAt": "文言文",
+        "emphasis": [
+          "Caveman",
+          "精准代码",
+          "中国文言文"
+        ],
+        "redWords": [
+          "极限压缩模式"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "stageTag": "四档压缩",
+          "beats": [
+            {
+              "at": "Caveman",
+              "speaker": "host",
+              "pose": "typing",
+              "face": "smug",
+              "bubble": "Lite 省30% / Full 省65% / Ultra 狂省75%！",
+              "prop": "blackboard",
+              "propEmoji": "⚡",
+              "propTitle": "输出直接瘦身",
+              "propText": "原话：65 Token 客套长文\n原始人：20 Token 直给根因+代码",
+              "tone": "cyan"
+            },
+            {
+              "at": "中国文言文",
+              "speaker": "host",
+              "pose": "celebrate",
+              "face": "shock",
+              "bubble": "/caveman wenyan：直接用文言文榨干汉字信息密度！",
+              "prop": "card",
+              "propEmoji": "📜",
+              "propTitle": "东方神秘力量",
+              "propText": "老外发现文言文才是人类终极 Token 压缩算法",
+              "tone": "yellow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-demo",
+      "type": "video",
+      "narration": "不只管输出，它的本地代理还会先帮你把冗长日志和文档挤干水分再发给大模型，输入输出双向省流，代码一个字节都不丢！",
+      "visual": {
+        "kicker": "双向压缩引擎",
+        "title": "输入日志预压缩 + 输出去废话，代码零失真",
+        "titleAt": "本地代理",
+        "emphasis": [
+          "本地代理",
+          "挤干水分",
+          "双向省流"
+        ],
+        "redWords": [
+          "一个字节都不丢"
+        ],
+        "video": {
+          "src": "episodes/caveman-token-saver/clips/clip2_token_compressor.mp4",
+          "fallbackImage": "episodes/caveman-token-saver/images/caveman_demo_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：海量杂乱 JSON 日志和冗余代码流经过中央发光棱镜压缩器，过滤掉灰色噪音碎片，输出极简纯粹的青金色核心代码束",
+          "layout": "framed",
+          "badge": "🗜️ 双向 Token 压榨机",
+          "caption": "压缩输入 JSON/日志 + 精简输出 · 代码路径字节级精准",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "双向省流",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "支持 Claude Code、Codex、Cursor 三十多款工具，一行命令全局装上，立刻开启省钱狂飙模式！",
+      "visual": {
+        "kicker": "一行命令开干",
+        "title": "支持 30+ 编程 AI · 全局一键安装",
+        "titleAt": "一行命令",
+        "bgImage": "episodes/caveman-token-saver/images/caveman_demo_9x16.jpg",
+        "emphasis": [
+          "Claude Code",
+          "Codex",
+          "Cursor",
+          "一行命令"
+        ],
+        "redWords": [
+          "省钱狂飙模式"
+        ],
+        "file": "terminal — JuliusBrussee/caveman",
+        "code": [
+          "# 1. 极简安装 Skill（免代理，立省输出废话）",
+          "npx skills add JuliusBrussee/caveman -g",
+          "",
+          "# 2. 完整 CLI + 本地双向代理（自动识别 30+ AI）",
+          "npx @caveman-ai/cli@latest",
+          "",
+          "# 3. 对话里随时切换档位 / 文言文压缩模式",
+          "/caveman ultra    # 极限省流 75%",
+          "/caveman wenyan   # 东方文言文压缩模式"
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "最想试原始人模式还是文言文模式？要开源项目名评论区扣一！",
+      "visual": {
+        "kicker": "AI风向标 · 开源神器",
+        "emphasis": [
+          "原始人模式",
+          "文言文模式",
+          "扣一"
+        ],
+        "engagePrompt": {
+          "text": "需要 GitHub 项目名的评论区扣 1 👇",
+          "at": "项目名",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 12 万星：JuliusBrussee/caveman（开源免费）",
+            "tone": "yellow"
+          },
+          {
+            "text": "原始人 / 文言文多档压缩，代码零失真、账单直降",
+            "tone": "cyan"
+          },
+          {
+            "text": "一行 npx 安装，通吃 Claude Code / Cursor / Codex",
+            "tone": "green"
+          }
+        ],
+        "question": "你最想试原始人模式还是文言文模式？需要 GitHub 项目名的评论区扣 1！",
+        "cta": "点赞收藏 · 省钱不迷路"
+      }
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "slug": "coffee-nap-science",
+  "title": "喝完咖啡马上睡20分钟，醒来比睡2小时还精神？",
+  "shortTitle": "喝完咖啡马上睡竟更提神",
+  "coverTitle": [
+    "喝咖啡立刻睡",
+    "醒来精神翻倍"
+  ],
+  "topic": "神经科学实测神技「咖啡盹 Coffee Nap」：咖啡因需 20 分钟才到达大脑，先喝咖啡再小睡 20 分钟清光疲劳分子，醒来刚好无缝衔接双倍提神！",
+  "tags": [
+    "脑科学",
+    "咖啡科普",
+    "提神技巧",
+    "生活冷知识",
+    "涨知识"
+  ],
+  "pinQuestion": "你试过“喝完咖啡立刻睡 20 分钟”这个反常识提神法吗？试过扣 1，没试过准备明天试试扣 2！转给天天犯困的同事！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "下午困到睁不开眼，喝完咖啡千万别硬撑！立刻趴下睡二十分钟，醒来居然比单纯睡两小时还要清醒一倍！这背后藏着一个绝妙的时间差！",
+      "visual": {
+        "kicker": "神经科学提神神技",
+        "emphasis": [
+          "喝完咖啡",
+          "睡二十分钟",
+          "清醒一倍",
+          "绝妙的时间差"
+        ],
+        "redWords": [
+          "千万别硬撑",
+          "清醒一倍"
+        ],
+        "video": {
+          "src": "episodes/coffee-nap-science/clips/clip1_coffee_nap.mp4",
+          "fallbackImage": "episodes/coffee-nap-science/images/coffee_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗调高级慢动作，滚烫浓郁的琥珀色浓缩咖啡倾注入玻璃杯泛起金色油脂，随后化作闪耀的金色分子星流向上涌入发光大脑轮廓",
+          "layout": "fullscreen",
+          "badge": "☕ 咖啡盹黑科技",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "喝完咖啡立刻睡 20 分钟？",
+            "tone": "white",
+            "at": "睡二十分钟"
+          },
+          {
+            "text": "醒来比睡 2 小时还精神！",
+            "tone": "yellow",
+            "at": "清醒一倍"
+          },
+          {
+            "text": "竟藏着绝妙时间差！",
+            "tone": "red",
+            "at": "绝妙的时间差"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "喝完咖啡",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "清醒一倍",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-stickman-adenosine",
+      "type": "stickman",
+      "narration": "你试过喝完咖啡直接睡吗？试过扣一，没试过扣二！人之所以犯困，是因为大脑里堆满了叫「腺苷」的疲劳分子，死死占住了清醒座位！",
+      "visual": {
+        "kicker": "为什么你会犯困",
+        "title": "「腺苷」占满大脑座位 → 疯狂犯困",
+        "titleAt": "腺苷",
+        "emphasis": [
+          "试过扣一",
+          "没试过扣二",
+          "腺苷",
+          "疲劳分子"
+        ],
+        "redWords": [
+          "死死占住"
+        ],
+        "engagePrompt": {
+          "text": "试过咖啡盹扣 1 / 没试过扣 2 👇",
+          "at": "试过扣一",
+          "icon": "☕",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "犯困打工人",
+          "stageTag": "犯困真相",
+          "beats": [
+            {
+              "at": "试过扣一",
+              "speaker": "guest",
+              "pose": "facepalm",
+              "face": "sweat",
+              "bubble": "喝完咖啡还睡觉，这不是白喝了吗？",
+              "prop": "card",
+              "propEmoji": "😴",
+              "propTitle": "直觉反差",
+              "propText": "99% 的人都以为咖啡和午睡互相冲突"
+            },
+            {
+              "at": "腺苷",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "腺苷就像占座的疲劳分子，咖啡因其实是在跟它抢座位！",
+              "prop": "blackboard",
+              "propEmoji": "🧬",
+              "propTitle": "大脑受体抢座战",
+              "propText": "只喝咖啡不睡觉，咖啡因得硬挤，效果大打折扣",
+              "tone": "yellow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-3-stickman-timing",
+      "type": "stickman",
+      "narration": "绝妙的地方来了：咖啡喝下去要经过胃肠吸收，整整二十分钟后才能到达大脑！趁这二十分钟打个盹，睡眠刚好把旧腺苷全部清空让出空位！",
+      "visual": {
+        "kicker": "卡准 20 分钟时间差",
+        "title": "先清场再占座 · 双倍提神闭环！",
+        "titleAt": "整整二十分钟",
+        "emphasis": [
+          "整整二十分钟",
+          "打个盹",
+          "全部清空",
+          "让出空位"
+        ],
+        "redWords": [
+          "全部清空"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "stageTag": "黄金配合",
+          "beats": [
+            {
+              "at": "整整二十分钟",
+              "speaker": "host",
+              "pose": "point",
+              "face": "shock",
+              "bubble": "0~20 分钟：咖啡因还在路上，小睡先把腺苷清场！",
+              "prop": "lightbulb",
+              "propEmoji": "⏱️",
+              "propTitle": "精准卡点",
+              "propText": "浅睡 20 分钟既能清掉疲劳，又不会掉进深睡起床气",
+              "tone": "cyan"
+            },
+            {
+              "at": "让出空位",
+              "speaker": "host",
+              "pose": "celebrate",
+              "face": "happy",
+              "bubble": "第 20 分钟闹钟响：咖啡因准时抵达，直接锁死全部空位！",
+              "prop": "card",
+              "propEmoji": "⚡",
+              "propTitle": "实测效果翻倍",
+              "propText": "英国拉夫堡与日本广岛大学实验均证实反应力暴涨",
+              "tone": "green"
+            }
+          ]
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "让出空位",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-video-rules",
+      "type": "video",
+      "narration": "记住两个秘诀：一口快速喝完冰美式或浓缩，立刻定好二十分钟闹钟，千万别超半小时，不然进入深睡反而越睡越晕！",
+      "visual": {
+        "kicker": "实操两大秘诀",
+        "title": "速喝咖啡 + 定 20 分钟闹钟（绝不超 30 分）",
+        "titleAt": "定好二十分钟闹钟",
+        "emphasis": [
+          "快速喝完",
+          "定好二十分钟闹钟",
+          "千万别超半小时"
+        ],
+        "redWords": [
+          "越睡越晕"
+        ],
+        "video": {
+          "src": "episodes/coffee-nap-science/clips/clip2_receptor_lock.mp4",
+          "fallbackImage": "episodes/coffee-nap-science/images/coffee_lock_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：微观神经科学动画，暗淡的蓝色疲劳微粒迅速退散清空发光受体槽位，紧接着璀璨的金色咖啡因光粒精准落入并点亮整片清醒电脉冲",
+          "layout": "framed",
+          "badge": "⚡ 双倍清醒机制",
+          "caption": "睡前速饮 + 20 分钟浅睡清场 = 醒来瞬间满血复活",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "定好二十分钟闹钟",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "明天午休就亲测一下吧！点个推荐，转给天天下午打瞌睡的同事！",
+      "visual": {
+        "kicker": "硬核生活科普",
+        "emphasis": [
+          "明天午休",
+          "点个推荐",
+          "打瞌睡的同事"
+        ],
+        "engagePrompt": {
+          "text": "👍 点个推荐 · 转给爱打瞌睡的同事！",
+          "at": "点个推荐",
+          "icon": "❤️",
+          "tone": "red"
+        },
+        "checklist": [
+          {
+            "text": "咖啡因需约 20 分钟才到达大脑，先喝后睡不冲突",
+            "tone": "yellow"
+          },
+          {
+            "text": "20 分钟浅睡清光疲劳腺苷，咖啡因准时锁死空位",
+            "tone": "cyan"
+          },
+          {
+            "text": "秘诀：速饮美式 + 定 20 分钟闹钟（别超 30 分）",
+            "tone": "green"
+          }
+        ],
+        "question": "你试过喝完咖啡马上睡 20 分钟吗？试过扣 1，准备明天亲测扣 2！转给爱犯困的同事！",
+        "cta": "点个推荐 · 转给同事"
+      }
+    }
+  ]
+}

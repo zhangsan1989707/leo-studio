@@ -1,0 +1,351 @@
+{
+  "slug": "autoclip-ai-video",
+  "title": "1.9万星神器！贴链接自动剪10条爆款",
+  "shortTitle": "1.9万星自动剪10条爆款神器",
+  "coverTitle": [
+    "1.9万星神器",
+    "2毛剪10条！"
+  ],
+  "coverImage": "episodes/autoclip-ai-video/images/dark_cards.png",
+  "coverChips": [
+    {
+      "icon": "🔗",
+      "label": "贴链接剪",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🎬",
+      "label": "34套模板",
+      "color": "#A855F7"
+    },
+    {
+      "icon": "✨",
+      "label": "3D景深字",
+      "color": "#34D399"
+    },
+    {
+      "icon": "💰",
+      "label": "2毛出10条",
+      "color": "#FBBF24"
+    }
+  ],
+  "topic": "GitHub 爆火 1.88 万星的开源 AI 自动剪辑神器 zhouxiaoka/autoclip：贴一个长视频或直播回放链接，本地全自动抓高光、加字幕、出封面和发布文案，实测 2 小时 52 分长访谈出 10 条抖音切片仅需 2 毛钱！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "AI剪辑",
+    "效率神器"
+  ],
+  "pinQuestion": "你会拿这个自动切片神器剪播客访谈（扣 1），还是剪直播回放（扣 2）？需要 GitHub 开源地址的评论区直接打【开源】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "贴一个长视频链接，自动帮你剪出十条爆款短视频！刚刚爆火一万九千星的开源神器，连字幕封面全包圆！",
+      "visual": {
+        "kicker": "GitHub 周涨 5.7K 新星",
+        "emphasis": [
+          "贴一个长视频链接",
+          "十条爆款短视频",
+          "一万九千星",
+          "字幕封面全包圆"
+        ],
+        "redWords": [
+          "十条爆款短视频"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/autoclip-ai-video/images/dark_cards.png",
+            "episodes/autoclip-ai-video/images/zh_result.jpg"
+          ],
+          "fallbackImage": "episodes/autoclip-ai-video/images/dark_cards.png",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 18.8K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "贴一个长视频链接！",
+            "tone": "white",
+            "at": "贴一个长视频链接"
+          },
+          {
+            "text": "自动剪出 10 条爆款！",
+            "tone": "yellow",
+            "at": "十条爆款短视频"
+          },
+          {
+            "text": "字幕封面全包圆！",
+            "tone": "red",
+            "at": "字幕封面全包圆"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "贴一个长视频链接",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "十条爆款短视频",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "看这就是它的真实中文桌面界面，叫 AutoClip！不管播客、访谈还是直播回放，丢进去直接全自动切片！",
+      "visual": {
+        "kicker": "官方中文实景界面",
+        "title": "AutoClip：开源本地版 OpusClip",
+        "titleAt": "AutoClip",
+        "bgImage": "episodes/autoclip-ai-video/images/dark_cards.png",
+        "emphasis": [
+          "真实中文桌面界面",
+          "AutoClip",
+          "全自动切片"
+        ],
+        "redWords": [
+          "全自动切片"
+        ],
+        "media": {
+          "src": "episodes/autoclip-ai-video/images/zh_home.jpg",
+          "aspect": "16:9",
+          "badge": "🎬 官方实景 · 支持 6 大直播回放源",
+          "caption": "贴链接 / 拖本地视频 / 接 OBS 直播回放，一键自动出片",
+          "pan": "zoom-in",
+          "at": "真实中文桌面界面"
+        },
+        "explain": {
+          "text": "MIT 开源免费 · 零订阅月费 · 本地直接剪辑渲染",
+          "at": "全自动切片"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "AutoClip",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-diagram-compare",
+      "type": "diagram",
+      "narration": "以前剪三小时长访谈有多折磨？人工扒素材熬半天，用国外工具每月还要交几百块！而它实测剪十条爆款只要两毛钱！",
+      "visual": {
+        "kicker": "效率与成本对比",
+        "title": "告别熬夜扒素材 · 实测 10 条仅需 2 毛钱",
+        "titleAt": "两毛钱",
+        "emphasis": [
+          "人工扒素材",
+          "每月还要交几百块",
+          "只要两毛钱"
+        ],
+        "redWords": [
+          "只要两毛钱"
+        ],
+        "diagram": {
+          "stageTag": "MANUAL vs AUTOCLIP",
+          "lanes": [
+            {
+              "label": "传统人工 / 国外付费云端",
+              "status": "耗时半天 · 按月收割",
+              "tone": "red",
+              "at": "人工扒素材",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🎞️",
+                  "label": "3小时长视频",
+                  "sub": "逐帧找高光"
+                },
+                {
+                  "icon": "😫",
+                  "label": "熬夜加字幕",
+                  "sub": "排版做封面"
+                },
+                {
+                  "icon": "💸",
+                  "label": "按月扣年费",
+                  "sub": "上传排队慢"
+                }
+              ],
+              "metrics": [
+                "⏳ 耗时数小时",
+                "💸 国外订阅每月几百元"
+              ]
+            },
+            {
+              "label": "AutoClip 本地开源引擎",
+              "status": "MIT 免费 · 实测 ¥0.20",
+              "tone": "green",
+              "at": "两毛钱",
+              "nodes": [
+                {
+                  "icon": "🔗",
+                  "label": "贴一个链接",
+                  "sub": "或本地视频"
+                },
+                {
+                  "icon": "🤖",
+                  "label": "AI 抓高光",
+                  "sub": "自动追踪人像"
+                },
+                {
+                  "icon": "🚀",
+                  "label": "直出 10 条",
+                  "sub": "仅需 2 毛钱"
+                }
+              ],
+              "metrics": [
+                "⚡ 1h43m 访谈 7.5 分钟出 10 条（¥0.09）",
+                "🔒 可接本地模型彻底零费用"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "2 小时 52 分长访谈自动剪 10 条抖音切片，实测仅花 ¥0.20",
+            "tone": "green",
+            "at": "两毛钱"
+          }
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-demo",
+      "type": "video",
+      "narration": "内置三十四套爆款模板，甚至带本地三维景深文字穿人特效，字幕、封面和抖音发布文案一条龙全给你生成好！",
+      "visual": {
+        "kicker": "官方实机流程演示",
+        "title": "34 套爆款模板 · 3D 景深文字穿人",
+        "titleAt": "三十四套爆款模板",
+        "emphasis": [
+          "三十四套爆款模板",
+          "三维景深文字穿人",
+          "一条龙全给你生成好"
+        ],
+        "redWords": [
+          "三维景深文字穿人"
+        ],
+        "video": {
+          "src": "episodes/autoclip-ai-video/clips/autoclip_demo.mp4",
+          "fallbackImage": "episodes/autoclip-ai-video/images/zh_result.jpg",
+          "motion": "pan-up",
+          "layout": "framed",
+          "badge": "🔥 v1.6 官方实机演示",
+          "caption": "智能竖屏构图 · 3D 景深大字 · 字幕封面文案全自动",
+          "muted": true,
+          "loop": true
+        },
+        "explain": {
+          "text": "本地 ONNX 3 层景深引擎 · CPU 也能流畅跑出 119 FPS",
+          "at": "一条龙全给你生成好"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "三维景深文字穿人",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "采用 MIT 协议完全开源免费，苹果和微软电脑装包即用，还能接本地大模型彻底断网零费用运行！",
+      "visual": {
+        "kicker": "开箱即用 · 全平台开源",
+        "title": "GitHub 搜 zhouxiaoka/autoclip",
+        "titleAt": "开源免费",
+        "bgImage": "episodes/autoclip-ai-video/images/clips_overview.png",
+        "emphasis": [
+          "MIT 协议",
+          "开源免费",
+          "装包即用",
+          "彻底断网零费用"
+        ],
+        "redWords": [
+          "彻底断网零费用"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "开源免费",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — zhouxiaoka/autoclip (MIT)",
+        "code": [
+          "# 桌面安装包：macOS (.dmg) / Windows (.exe) 内置 FFmpeg",
+          "# 离线模式：支持 Ollama / LM Studio + 本地 Whisper",
+          "",
+          "▶ 适配平台：抖音 / 小红书 / B站 / TikTok / Shorts",
+          "▶ 实测成本：10 条爆款切片仅需 ¥0.09 ~ ¥0.20",
+          "▶ 开源协议：MIT License · 零订阅 · 零月费"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "彻底断网零费用",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你会拿它剪播客还是剪直播？播客扣一，直播扣二，要地址打开源！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "播客扣一",
+          "直播扣二",
+          "打开源"
+        ],
+        "engagePrompt": {
+          "text": "播客扣 1 / 直播扣 2 · 要地址打【开源】👇",
+          "at": "播客扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 1.88 万星：zhouxiaoka/autoclip（MIT 免费）",
+            "tone": "yellow"
+          },
+          {
+            "text": "贴链接自动剪 10 条爆款，实测仅需 2 毛钱",
+            "tone": "cyan"
+          },
+          {
+            "text": "内置 34 套模板与 3D 景深文字，字幕封面一条龙",
+            "tone": "green"
+          }
+        ],
+        "question": "你会拿它剪播客访谈（扣 1），还是剪直播回放（扣 2）？要项目地址评论区打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

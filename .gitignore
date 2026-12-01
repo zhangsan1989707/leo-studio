@@ -34,12 +34,18 @@ Thumbs.db
 # ---------- 渲染产物（均可由脚本再生成，详见 AGENTS.md §3） ----------
 # 成片、封面、props、抖音发布文案
 out/
-# TTS 配音、字幕(VTT)、逐词时间戳
+# TTS 配音、字幕(VTT)、逐词时间戳、视频混剪片段
 public/episodes/*/*.mp3
 public/episodes/*/*.wav
 public/episodes/*/*.aiff
 public/episodes/*/*.vtt
 public/episodes/*/*.words.json
+public/episodes/*/*.mp4
+public/episodes/*/clips/
+# 临时素材暂存区（手机照片/录屏原片，体积可达数百 MB，严禁入库）
+public/tmp/
+# 个人自媒体平台后台导出数据（严禁入库）
+public/自媒体账号数据/
 # BGM 音乐库（bgm_library.py 以固定 seed 确定性生成）与 SFX（audio_synth.py 生成）
 public/bgm/*.mp3
 public/bgm/*.wav
@@ -47,9 +53,14 @@ public/bgm/catalog.json
 public/sfx/*.wav
 # 流水线生成的帧级时间轴（由 script.json 推导）
 episodes/*/timeline.json
+# 热点雷达本地抓取缓存（由 trend_scout.py / pipeline.py scout 生成）
+episodes/.trends_cache.json
 
 # ---------- WorkBuddy 工作区数据 ----------
 .workbuddy/
+
+# ---------- 创作工作台打包产物 ----------
+workbench/dist/
 
 # ---------- 密钥与本地环境 ----------
 .env
@@ -57,3 +68,5 @@ episodes/*/timeline.json
 !.env.example
 *.key
 *.pem
+# 工作台运行时数据（PID/日志）
+workbench/.run/

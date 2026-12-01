@@ -13,7 +13,84 @@ export type SceneType =
   | 'timeline' // 技术演进：垂直发光时间轴 + 里程碑节点
   | 'quote' // 大字金句：大佬原话 / 核心洞察引述卡片
   | 'media' // 图文展示：截图 / AI 配图 / 图表容器 + 动态推镜
+  | 'video' // 全屏/画中画动态视频（Google Flow / Veo 奇观片段 + 字幕动效叠层）
+  | 'stickman' // 火柴人小剧场：声画同步角色表演 + 道具 + 对话气泡
+  | 'diagram' // Motion Canvas 风格高级 MG 动态架构/光流对比（取代火柴人）
+  | 'riemann' // 黎曼猜想专属数学可视化动效：素数星点 → 波浪 → 1/2 临界线 → 零点吸附
   | 'outro'; // 总结清单 + 关注引导 + 评论区提问
+
+export type StickmanPose =
+  | 'idle'
+  | 'point'
+  | 'shock'
+  | 'think'
+  | 'shrug'
+  | 'facepalm'
+  | 'typing'
+  | 'celebrate'
+  | 'panic';
+
+export type StickmanFace = 'happy' | 'shock' | 'think' | 'smug' | 'sweat' | 'angry' | 'deadpan';
+
+export type StickmanProp = 'none' | 'blackboard' | 'warning' | 'lightbulb' | 'card' | 'chart';
+
+export interface StickmanBeat {
+  at?: string; // 念到该关键词时切换表情、动作、气泡与道具
+  pose: StickmanPose;
+  face?: StickmanFace;
+  speaker?: 'host' | 'guest'; // 双人小剧场时指定发言角色
+  bubble?: string; // 头顶手绘漫画气泡文案
+  prop?: StickmanProp;
+  propEmoji?: string;
+  propTitle?: string;
+  propText?: string;
+  tone?: Tone;
+}
+
+export interface StickmanConfig {
+  hostLabel?: string; // 主角标签，如 "科普君"
+  guestLabel?: string; // 配角标签（填写后自动启用双人小剧场），如 "好奇路人"
+  guestPose?: StickmanPose;
+  stageTag?: string; // 右上角手绘舞台标签
+  beats: StickmanBeat[];
+}
+
+export interface DiagramNode {
+  icon: string;
+  label: string;
+  sub?: string;
+}
+
+export interface DiagramLane {
+  label: string;
+  status?: string;
+  tone?: Tone;
+  at?: string;
+  nodes: DiagramNode[];
+  metrics?: string[];
+  blocked?: boolean;
+}
+
+export interface DiagramConfig {
+  stageTag?: string;
+  lanes: DiagramLane[];
+  summary?: CueText;
+}
+
+export interface VideoClipConfig {
+  src?: string; // public/ 相对路径，如 "episodes/xxx/clips/hook.mp4"；未生成时可留空或写 "TODO:..."
+  fallbackImage?: string; // 视频未就位时的兜底静图（带电影级动态推镜与缓动漂移）
+  fallbackImages?: string[]; // 多张 9:16 静图自动交叉淡入切换（0 额度模拟多机位动态镜头）
+  motion?: 'zoom-in' | 'zoom-out' | 'pan-up' | 'pan-down' | 'cinematic'; // 静图运镜模式，默认 cinematic
+  placeholderPrompt?: string; // 占位卡片上显示的镜头提示摘要
+  layout?: 'fullscreen' | 'framed'; // fullscreen: 9:16 满屏沉浸；framed: 卡片画框
+  badge?: string; // 左上角角标，如 "微观视角" / "Veo 奇观还原"
+  caption?: string;
+  playbackRate?: number;
+  muted?: boolean;
+  loop?: boolean;
+  startFromSec?: number;
+}
 
 export type ThemeId = 'dark_yellow' | 'apple' | 'claude' | 'financial' | 'terminal';
 
@@ -29,6 +106,14 @@ export interface CueText {
   text: string;
   tone?: Tone;
   at?: string;
+}
+
+export interface SfxCue {
+  kind: 'whoosh' | 'hit' | 'pop' | 'ding' | 'cannon' | 'explosion' | 'drum' | 'sword';
+  at?: string; // 念到该关键词时触发音效与震动/闪光动效
+  volume?: number; // 默认 0.65
+  shake?: boolean; // 是否触发镜头震动（适合炮火、爆炸、战鼓）
+  flash?: boolean; // 是否触发瞬间强光闪屏（适合炮火、爆炸）
 }
 
 export interface SceneVisual {
@@ -85,6 +170,45 @@ export interface SceneVisual {
     at?: string;
   };
 
+  // video (Google Flow / Veo / 抖音随变 动态镜头)
+  video?: VideoClipConfig;
+
+  // 新闻速报卡片叠层（可叠加在 video 分镜上）
+  newsCard?: {
+    source: string; // 如 "BREAKING NEWS · 2026.11.20"
+    headline: string; // 新闻主标题
+    subline?: string; // 副标题/人物
+    status?: string; // 状态徽章，如 "Lean & Mathlib 核验 PASS ✓"
+    at?: string;
+  };
+
+  // 黎曼猜想专属动效关键词触发点
+  riemann?: {
+    primesAt?: string; // 素数星点出现
+    waveAt?: string; // 黎曼波浪展开
+    lineAt?: string; // 1/2 临界线劈开
+    zerosAt?: string; // 零点逐个吸附到 1/2 直线
+    counterAt?: string; // 10 万亿零点计数器出现
+    counterLabel?: string;
+  };
+
+  // stickman (火柴人小剧场)
+  stickman?: StickmanConfig;
+
+  // diagram (Motion Canvas 风格高级 MG 动态架构/光流对比)
+  diagram?: DiagramConfig;
+
+  // 场景级音画同步音效（炮火、爆炸、战鼓、刀剑等）
+  sfxCues?: SfxCue[];
+
+  // 互动弹幕 / 站队投票胶囊（中段或片尾触发，直接拉升抖音评论率与视频号推荐/转发率）
+  engagePrompt?: {
+    text: string; // 如 "你猜对了吗？评论区扣 1 或 2 👇"
+    at?: string; // 念到该关键词时弹出（不填则场景第 12 帧弹出）
+    icon?: string; // 默认 "💬"
+    tone?: 'yellow' | 'red' | 'cyan'; // 默认 'yellow'
+  };
+
   // outro
   checklist?: CueText[];
   question?: string;
@@ -106,8 +230,15 @@ export interface SceneItem {
 export interface EpisodeScript {
   slug: string;
   title: string;
+  shortTitle?: string; // 微信视频号短标题（严格 6~16 字）
   coverTitle?: string[]; // 封面大字（2~3 行）
+  coverImage?: string; // 封面专属主视觉图（public/ 相对路径，展示在 3D 发光展示框内，避免直接裁切 16:9 录屏）
+  coverChips?: { icon: string; label: string; color?: string }[]; // 封面底部 4~5 个霓虹玻璃能力徽章
   topic: string;
+  tags?: string[]; // 精准垂直中文话题标签（不含 #，严禁英文 slug 与跨垂类标签）
+  pinQuestion?: string; // 双平台置顶首评高互动提问（二选一/反常识讨论）
+  contentTrack?: 'extreme_science' | 'ai_frontier' | 'ai_tools' | 'history_deep'; // 内容赛道（自动匹配合集、标签与标题风格）
+  contentFormat?: 'short' | 'deep'; // short: 48~62s 爆款短片（默认）；deep: 90~180s 深度中视频
   accountName?: string;
   accountTag?: string;
   theme?: ThemeId; // 视觉风格：dark_yellow(黑底黄字) | apple(苹果极简白) | claude(暖米人文风) | financial(华尔街黑金) | terminal(极客黑客绿)
@@ -120,6 +251,15 @@ export interface EpisodeScript {
   bgm?: string; // public/bgm/ 下的曲目名，如 "tech_pulse" | "suspense_reveal" | "cyber_drive" | "future_minimal" | "epic_breakthrough"
   bgmFile?: string;
   bgmVolume?: number;
-  sfx?: { whoosh?: string; hit?: string; pop?: string; ding?: string };
+  sfx?: {
+    whoosh?: string;
+    hit?: string;
+    pop?: string;
+    ding?: string;
+    cannon?: string;
+    explosion?: string;
+    drum?: string;
+    sword?: string;
+  };
   scenes: SceneItem[];
 }

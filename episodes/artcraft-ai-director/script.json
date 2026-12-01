@@ -1,0 +1,350 @@
+{
+  "slug": "artcraft-ai-director",
+  "title": "4.3万星神器！像摆人偶一样拍AI电影，彻底告别抽卡",
+  "shortTitle": "4.3万星开源AI导演工作台",
+  "coverTitle": [
+    "4.3万星神器",
+    "摆人偶拍大片！"
+  ],
+  "coverImage": "episodes/artcraft-ai-director/images/frame_04s.png",
+  "coverChips": [
+    {
+      "icon": "🎭",
+      "label": "3D摆拍",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🎬",
+      "label": "62款模型",
+      "color": "#A855F7"
+    },
+    {
+      "icon": "🧊",
+      "label": "图转3D",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🔓",
+      "label": "开源免费",
+      "color": "#FBBF24"
+    }
+  ],
+  "topic": "GitHub 狂飙 4.28 万星的 MIT/Apache-2.0 开源 AI 导演工作台 storytold/artcraft！把 3D 人物摆拍、机位控制、2D/3D 场景合成与 62 款顶流图文/视频/3D/音乐模型装进同一个桌面软件，所见即所得彻底告别抽卡废片！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI视频",
+    "AI工具",
+    "效率神器"
+  ],
+  "pinQuestion": "你最想拿这个开源 AI 导演工作台拍 AI 短剧（扣 1），还是做商业海报/分镜（扣 2）？需要 GitHub 项目地址的评论区直接打【开源】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破四万三千星！这个开源免费神器，让你像摆三维人偶一样拍电影，彻底告别抽卡废片！",
+      "visual": {
+        "kicker": "GitHub 4.3万星开源新星",
+        "emphasis": [
+          "四万三千星",
+          "摆三维人偶",
+          "彻底告别抽卡废片"
+        ],
+        "redWords": [
+          "彻底告别抽卡废片"
+        ],
+        "video": {
+          "src": "episodes/artcraft-ai-director/clips/artcraft_hook.mp4",
+          "fallbackImage": "episodes/artcraft-ai-director/images/frame_04s.png",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 42.8K Stars · 实机演示",
+          "muted": true,
+          "loop": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 飙破 4.3 万星！",
+            "tone": "white",
+            "at": "四万三千星"
+          },
+          {
+            "text": "像摆 3D 人偶一样拍大片！",
+            "tone": "yellow",
+            "at": "摆三维人偶"
+          },
+          {
+            "text": "彻底告别抽卡废片！",
+            "tone": "red",
+            "at": "彻底告别抽卡废片"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "四万三千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "彻底告别抽卡废片",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "看这就是它的真实桌面界面，叫 ArtCraft！把角色、道具和机位在三维空间摆好，一键直接渲染成电影级成片！",
+      "visual": {
+        "kicker": "官方真实暗黑工作台",
+        "title": "ArtCraft：3D 摆拍 + AI 导演引擎",
+        "titleAt": "ArtCraft",
+        "bgImage": "episodes/artcraft-ai-director/images/frame_16s.png",
+        "emphasis": [
+          "真实桌面界面",
+          "ArtCraft",
+          "三维空间摆好",
+          "电影级成片"
+        ],
+        "redWords": [
+          "电影级成片"
+        ],
+        "media": {
+          "src": "episodes/artcraft-ai-director/images/frame_35s.png",
+          "aspect": "16:9",
+          "badge": "🎬 官方实景 · 3D 道具与机位精控",
+          "caption": "先在 3D 场景摆好人物动作、道具与机位，再一键生成电影画面",
+          "pan": "zoom-in",
+          "at": "真实桌面界面"
+        },
+        "explain": {
+          "text": "MIT / Apache-2.0 双协议开源 · Mac / Win / Linux 原生运行",
+          "at": "电影级成片"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "ArtCraft",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-diagram-compare",
+      "type": "diagram",
+      "narration": "以前做视频全靠写提示词盲目抽卡，人物动不动换脸，机位全靠蒙！它直接把三维建模和生成引擎打通，先摆好姿势和镜头再出片！",
+      "visual": {
+        "kicker": "工作流降维打击",
+        "title": "告别盲目抽卡 · 所见即所得精准控图",
+        "titleAt": "盲目抽卡",
+        "emphasis": [
+          "盲目抽卡",
+          "人物动不动换脸",
+          "先摆好姿势和镜头"
+        ],
+        "redWords": [
+          "盲目抽卡",
+          "先摆好姿势和镜头"
+        ],
+        "diagram": {
+          "stageTag": "GACHA vs ARTCRAFT",
+          "lanes": [
+            {
+              "label": "传统纯文字抽卡",
+              "status": "废片多 · 机位失控",
+              "tone": "red",
+              "at": "盲目抽卡",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "⌨️",
+                  "label": "狂写提示词",
+                  "sub": "全靠玄学"
+                },
+                {
+                  "icon": "😵",
+                  "label": "人物乱换脸",
+                  "sub": "动作崩坏"
+                },
+                {
+                  "icon": "💸",
+                  "label": "反复烧额度",
+                  "sub": "十抽九废"
+                }
+              ],
+              "metrics": [
+                "🎲 构图机位完全不可控",
+                "💸 多镜头一致性极难维持"
+              ]
+            },
+            {
+              "label": "ArtCraft 3D 导演工作台",
+              "status": "所见即所得 · 精准可控",
+              "tone": "green",
+              "at": "先摆好姿势和镜头",
+              "nodes": [
+                {
+                  "icon": "🎭",
+                  "label": "摆人偶姿势",
+                  "sub": "定好机位"
+                },
+                {
+                  "icon": "🧊",
+                  "label": "搭3D场景",
+                  "sub": "图转3D道具"
+                },
+                {
+                  "icon": "🎬",
+                  "label": "一键出大片",
+                  "sub": "精准复现"
+                }
+              ],
+              "metrics": [
+                "🎯 角色姿势、景深、机位像素级锁定",
+                "⚡ 同一场景连续拍多机位不穿帮"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "从「盲目抽卡」进化为「3D 搭景导演」，一次成片省时省钱",
+            "tone": "green",
+            "at": "先摆好姿势和镜头"
+          }
+        }
+      }
+    },
+    {
+      "id": "scene-4-video-demo",
+      "type": "video",
+      "narration": "更离谱的是，它一口气整合了六十二款顶流图像、视频、三维和音乐模型，抠图换景、图转三维模型和动态运镜全在一个软件里搞定！",
+      "visual": {
+        "kicker": "62 款顶流模型一站聚合",
+        "title": "画图 · 视频 · 3D · 音乐全打通",
+        "titleAt": "六十二款",
+        "emphasis": [
+          "六十二款",
+          "抠图换景",
+          "图转三维模型",
+          "全在一个软件里搞定"
+        ],
+        "redWords": [
+          "六十二款"
+        ],
+        "video": {
+          "src": "episodes/artcraft-ai-director/clips/ship_editing.mp4",
+          "fallbackImage": "episodes/artcraft-ai-director/images/frame_35s.png",
+          "motion": "pan-up",
+          "layout": "framed",
+          "badge": "🔥 官方实机 · 画布实时编辑合成",
+          "caption": "集成 FLUX / GPT Image / Kling / Veo / Sora / Suno / 混元3D 等 62 款模型",
+          "muted": true,
+          "loop": true
+        },
+        "explain": {
+          "text": "支持 2D/3D 混合合成 · 一键抠图 · 图片秒转可旋转 3D 网格",
+          "at": "全在一个软件里搞定"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "六十二款",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "采用 MIT 与 Apache 双协议完全开源免费，苹果、微软和 Linux 电脑都能直接装，再也不用切十几个网页来回倒腾！",
+      "visual": {
+        "kicker": "开箱即用 · 全平台开源",
+        "title": "GitHub 搜 storytold/artcraft",
+        "titleAt": "开源免费",
+        "bgImage": "episodes/artcraft-ai-director/images/frame_60s.png",
+        "emphasis": [
+          "双协议",
+          "开源免费",
+          "直接装",
+          "不用切十几个网页"
+        ],
+        "redWords": [
+          "开源免费"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "开源免费",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — storytold/artcraft (42.8K ★)",
+        "code": [
+          "# 纯 Rust + TypeScript 桌面端 · Mac / Win / Linux 原生安装包",
+          "# 图像(16) + 视频(25) + 3D网格(11) + 音乐(5) + 世界生成(5)",
+          "",
+          "▶ 角色摆拍：3D 人偶骨骼控姿 + 多机位镜头锁定",
+          "▶ 混合合成：一键抠图 + 图片转 3D 资产 + 蒙版精修",
+          "▶ 开源协议：MIT / Apache-2.0 双协议免费开源"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "直接装",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你最想拿它做短剧还是做海报？短剧扣一，海报扣二，要地址打开源！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "短剧扣一",
+          "海报扣二",
+          "打开源"
+        ],
+        "engagePrompt": {
+          "text": "短剧扣 1 / 海报扣 2 · 要地址打【开源】👇",
+          "at": "短剧扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 4.3 万星：storytold/artcraft（MIT/Apache）",
+            "tone": "yellow"
+          },
+          {
+            "text": "3D 摆人偶定机位再出片，彻底告别抽卡废片",
+            "tone": "cyan"
+          },
+          {
+            "text": "一站整合 62 款图像/视频/3D/音乐顶流模型",
+            "tone": "green"
+          }
+        ],
+        "question": "你最想拿它拍 AI 短剧（扣 1），还是做商业海报（扣 2）？要项目地址评论区打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

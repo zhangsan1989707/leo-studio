@@ -44,6 +44,8 @@ public/episodes/*/*.mp4
 public/episodes/*/clips/
 # 临时素材暂存区（手机照片/录屏原片，体积可达数百 MB，严禁入库）
 public/tmp/
+# 个人自媒体平台后台导出数据（严禁入库）
+public/自媒体账号数据/
 # BGM 音乐库（bgm_library.py 以固定 seed 确定性生成）与 SFX（audio_synth.py 生成）
 public/bgm/*.mp3
 public/bgm/*.wav

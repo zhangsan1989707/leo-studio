@@ -1308,6 +1308,10 @@ def main():
     pub_p = sub.add_parser("publish-info", help="0.1秒重新生成双平台（抖音+微信视频号）发布文案，无需重渲染视频")
     pub_p.add_argument("script", type=str, help="分镜 script.json 或 timeline.json 路径")
 
+    cov_p = sub.add_parser("cover", help="3秒极速单独重渲染 9:16 封面图，不重渲染视频正片")
+    cov_p.add_argument("scripts", nargs="+", help="一个或多个 script.json 路径")
+    cov_p.add_argument("--out", type=str, default=None, help="可选自定义输出目录（若改了 out/<slug> 目录名，会自动识别 out/<slug>-已发布）")
+
     batch_p = sub.add_parser("batch-render", help="批量增量渲染多期剧集（自动跳过已是最新产物的剧集）")
     batch_p.add_argument(
         "scripts",
@@ -1395,6 +1399,32 @@ def main():
         ep_out_dir.mkdir(parents=True, exist_ok=True)
         out_txt = write_douyin_publish_info(ep_data, ep_out_dir)
         print(f"📝 已重新生成双平台发布文案: {out_txt}")
+    elif args.command == "cover":
+        browser_exec = os.environ.get(
+            "REMOTION_BROWSER_EXECUTABLE",
+            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        )
+        browser_args = [f"--browser-executable={browser_exec}"] if Path(browser_exec).exists() else []
+        for raw_sp in args.scripts:
+            sp = Path(raw_sp).resolve()
+            ep_data = json.loads(sp.read_text(encoding="utf-8"))
+            slug = ep_data.get("slug") or sp.parent.name
+            ep_data["slug"] = slug
+            if args.out:
+                ep_out_dir = Path(args.out).resolve()
+            elif not (OUT_DIR / slug).exists() and (OUT_DIR / f"{slug}-已发布").exists():
+                ep_out_dir = OUT_DIR / f"{slug}-已发布"
+            else:
+                ep_out_dir = OUT_DIR / slug
+            ep_out_dir.mkdir(parents=True, exist_ok=True)
+            props_file = ep_out_dir / "input_props.json"
+            props_file.write_text(json.dumps({"episode": ep_data}, ensure_ascii=False, indent=2), encoding="utf-8")
+            cover_path = ep_out_dir / f"{slug}_cover.jpeg"
+            print(f"🖼️ 正在极速渲染封面: {slug} -> {cover_path}")
+            run_cmd([
+                "npx", "remotion", "still", "src/index.ts", "KepuCover",
+                str(cover_path), f"--props={props_file}", "--image-format=jpeg", *browser_args,
+            ])
     elif args.command == "batch-render":
         targets = (
             [Path(p).resolve() for p in args.scripts]

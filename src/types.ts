@@ -232,6 +232,8 @@ export interface EpisodeScript {
   title: string;
   shortTitle?: string; // 微信视频号短标题（严格 6~16 字）
   coverTitle?: string[]; // 封面大字（2~3 行）
+  coverImage?: string; // 封面专属主视觉图（public/ 相对路径，展示在 3D 发光展示框内，避免直接裁切 16:9 录屏）
+  coverChips?: { icon: string; label: string; color?: string }[]; // 封面底部 4~5 个霓虹玻璃能力徽章
   topic: string;
   tags?: string[]; // 精准垂直中文话题标签（不含 #，严禁英文 slug 与跨垂类标签）
   pinQuestion?: string; // 双平台置顶首评高互动提问（二选一/反常识讨论）

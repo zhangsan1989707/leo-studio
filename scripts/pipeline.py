@@ -934,33 +934,13 @@ def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
     raw_short = str(episode.get("shortTitle") or title).strip()
     wechat_short = _truncate_text(raw_short, 16)
 
-    # 抖音作品标题严格限制 ≤30 字（若 title 本身已 ≥16 字则直接使用完整主标题，避免拼接后在半句话处硬截断）
+    # 抖音作品标题严格限制 ≤30 字（仅生成唯一主标题，彻底移除容易误选的方案 B 营销后缀标题）
     if len(title) >= 16:
-        douyin_title_a = _truncate_text(title, 30)
+        douyin_title = _truncate_text(title, 30)
     else:
-        douyin_title_a = _truncate_text(f"{title}：{topic.split('：')[-1]}" if "：" in topic else title, 30)
-        if len(douyin_title_a) < 16 and topic != title:
-            douyin_title_a = _truncate_text(f"{title}｜{topic}", 30)
-
-    b_suffix_map = {
-        "history_deep": "翻开正史才看懂真相！",
-        "ai_tools": "实测太香，开源免费直接用！",
-        "ai_frontier": "一分钟看懂底层真相！",
-        "extreme_science": "真相彻底颠覆你的常识！",
-    }
-    b_suffix = b_suffix_map[track]
-    max_base = max(8, 30 - len(b_suffix) - 1)
-    # 优先取标点前的完整主句或 shortTitle，避免在词语/引号中间硬截断
-    first_clause = re.split(r"[，。！？｜|：:]", title)[0].strip()
-    if len(title) <= max_base:
-        base_for_b = title
-    elif 6 <= len(raw_short) <= max_base:
-        base_for_b = raw_short
-    elif 6 <= len(first_clause) <= max_base:
-        base_for_b = first_clause
-    else:
-        base_for_b = _truncate_text(title, max_base).rstrip("「『（(“\"")
-    douyin_title_b = _truncate_text(f"{base_for_b}，{b_suffix}", 30)
+        douyin_title = _truncate_text(f"{title}：{topic.split('：')[-1]}" if "：" in topic else title, 30)
+        if len(douyin_title) < 16 and topic != title:
+            douyin_title = _truncate_text(f"{title}｜{topic}", 30)
 
     tags = _infer_tags(episode)
     douyin_tags_str = " ".join(f"#{t}" for t in tags[:5])
@@ -1025,8 +1005,8 @@ def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
 ============================================================
 [ ] 平台匹配：{platform_advice_map[track]}
 [ ] 发布时间护栏：抖音主攻 12:30–13:30（避开早 7 点！）；视频号严禁短时间连发，同平台每日最多 1~2 条且间隔 ≥8 小时
-[ ] 标题直接用【方案A】（避免连续多条套用雷同后缀导致审美疲劳，且确保无漏字/错字）
-[ ] 话题标签纯净：无英文 slug、无跨垂类 #AI（非 AI 题）、无 #作品由ai生成
+[ ] 标题直接复制下方唯一主标题（前 5 字带「X万星」锚点，确保无漏字/错字）
+[ ] 话题标签纯净：#GitHub 放首位、无英文 slug、无跨垂类 #AI（非 AI 题）、无 #作品由ai生成
 [ ] 封面已手动上传 out/{episode.get('slug', '')}/{episode.get('slug', '')}_cover.jpeg
 [ ] 抖音务必填入「视频章节」（实测安装/开源地址章节占 55%+ 点击，助推搜索流量）
 [ ] 发布后 1 分钟内发置顶首评（扣1/二选一），视频号立刻自点「推荐(👍)」并转 1~2 个活跃群撬动「朋友♡」池
@@ -1035,9 +1015,8 @@ def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
 一、抖音创作者中心（Douyin）发布配置  [赛道: {track}]
 ============================================================
 
-【1. 作品标题（强烈推荐直接用方案A，≤30 字，含具体痛点与搜索关键词）】
-方案A（强烈推荐，{len(douyin_title_a)}字）：{douyin_title_a}
-方案B（备用，{len(douyin_title_b)}字）：{douyin_title_b}
+【1. 作品标题（≤30 字，直接复制使用）】
+{douyin_title}（{len(douyin_title)}字）
 
 【2. 作品简介 + 话题标签（直接整段复制到「添加作品简介」）】
 {topic}

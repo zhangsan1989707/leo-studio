@@ -219,6 +219,7 @@ export interface SceneItem {
   id: string;
   type: SceneType;
   narration: string;
+  ttsOverrides?: Record<string, string>; // 可选：单镜中文多音字发音覆写（如 { "一行": "一航" }），字幕自动还原原字
   visual: SceneVisual;
   // pipeline 自动填充
   audioFile?: string;
@@ -244,6 +245,7 @@ export interface EpisodeScript {
   theme?: ThemeId; // 视觉风格：dark_yellow(黑底黄字) | apple(苹果极简白) | claude(暖米人文风) | financial(华尔街黑金) | terminal(极客黑客绿)
   voice?: string;
   rate?: string;
+  ttsOverrides?: Record<string, string>; // 可选：全片中文多音字发音覆写，字幕自动还原原字
   fps?: number;
   width?: number;
   height?: number;

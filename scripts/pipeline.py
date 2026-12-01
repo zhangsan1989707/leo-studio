@@ -87,6 +87,116 @@ def probe_duration(audio_path: Path) -> float:
     return float(out)
 
 
+# 中文配音多音字自动纠音映射表（Edge-TTS 会转义 SSML 标签，故采用“同音等长汉字替读 + 字幕还原原字”方案）
+# 规则按最长词优先匹配；同字映射（如 "一行人": "一行人"）用于保护特定语境下的正确读音，防止误伤。
+POLYPHONE_TTS_MAP: dict[str, str] = {
+    # —— 例外保护（保持原读音）——
+    "一行人": "一行人",
+    "重装步兵": "重装步兵",
+    "重装骑兵": "重装骑兵",
+    # —— 行 (háng vs xíng) ——
+    "一行": "一航",
+    "两行": "两航",
+    "三行": "三航",
+    "几行": "几航",
+    "多行": "多航",
+    "单行": "单航",
+    "每行": "每航",
+    "首行": "首航",
+    "末行": "末航",
+    "换行": "换航",
+    "命令行": "命令航",
+    "代码行": "代码航",
+    # —— 重 (chóng vs zhòng) ——
+    "重跑": "崇跑",
+    "重渲": "崇渲",
+    "重绘": "崇绘",
+    "重载": "崇载",
+    "重来": "崇来",
+    "重试": "崇试",
+    "重写": "崇写",
+    "重做": "崇做",
+    "重连": "崇连",
+    "重训": "崇训",
+    "重排": "崇排",
+    "重装系统": "崇装系统",
+    # —— 调 (tiáo vs diào) ——
+    "调教": "条教",
+    "调参": "条参",
+    "调优": "条优",
+    "调完": "条完",
+    "调好": "条好",
+}
+
+
+def prepare_tts_text(
+    narration: str, overrides: dict[str, str] | None = None
+) -> tuple[str, list[tuple[str, str]]]:
+    """
+    将口播原文中的高频多音字替换为同音同调汉字用于 TTS 合成，同时返回实际生效的替换列表。
+    支持通过 script.json 顶层或单镜 ttsOverrides 字段追加/覆盖自定义纠音词典。
+    """
+    merged = dict(POLYPHONE_TTS_MAP)
+    if isinstance(overrides, dict):
+        for k, v in overrides.items():
+            ks = str(k).strip()
+            vs = str(v).strip()
+            if ks and vs:
+                merged[ks] = vs
+
+    if not merged:
+        return narration, []
+
+    keys = sorted(merged.keys(), key=len, reverse=True)
+    pattern = re.compile("|".join(re.escape(k) for k in keys))
+    applied: list[tuple[str, str]] = []
+    seen_pairs: set[tuple[str, str]] = set()
+
+    def _repl(match: re.Match[str]) -> str:
+        src = match.group(0)
+        dst = merged[src]
+        if dst != src and (src, dst) not in seen_pairs:
+            seen_pairs.add((src, dst))
+            applied.append((src, dst))
+        return dst
+
+    tts_text = pattern.sub(_repl, narration)
+    return tts_text, applied
+
+
+def restore_display_words(
+    words: list[dict], narration: str, tts_text: str
+) -> list[dict]:
+    """
+    将 Edge-TTS 返回的逐词 WordBoundary 文本无损还原为口播原文（确保字幕与 at 关键词仍显示「一行」而非「一航」）。
+    当替换均为等长汉字时，即使 Edge-TTS 把「一航」拆成两个独立 token（「一」「航」），也能按字符索引精确还原。
+    """
+    if not words or narration == tts_text:
+        return words
+
+    if len(narration) == len(tts_text):
+        tts_lower = tts_text.lower()
+        pos = 0
+        restored: list[dict] = []
+        for w in words:
+            tok = str(w.get("text", ""))
+            if not tok:
+                restored.append(w)
+                continue
+            idx = tts_text.find(tok, pos)
+            if idx == -1:
+                idx = tts_lower.find(tok.lower(), pos)
+            if idx != -1 and idx - pos <= 32:
+                orig_tok = narration[idx : idx + len(tok)]
+                pos = idx + len(tok)
+                restored.append({**w, "text": orig_tok})
+            else:
+                restored.append(w)
+        return restored
+
+    return words
+
+
 async def tts_with_word_boundaries(
     text: str, voice: str, rate: str, mp3_path: Path
 ) -> list[dict]:
@@ -591,10 +701,16 @@ def synthesize_episode_assets(
 
     print(f"\n🎙️ [Step 1/4] 正在为剧集《{episode.get('title')}》合成逐词时间轴配音...")
 
+    ep_tts_overrides = episode.get("ttsOverrides") if isinstance(episode.get("ttsOverrides"), dict) else {}
+
     for idx, scene in enumerate(episode.get("scenes", [])):
         scene_id = scene.get("id") or f"scene-{idx + 1}"
         scene["id"] = scene_id
         narration = scene["narration"].strip()
+        scene_overrides = dict(ep_tts_overrides)
+        if isinstance(scene.get("ttsOverrides"), dict):
+            scene_overrides.update(scene["ttsOverrides"])
+        tts_text, applied_polyphones = prepare_tts_text(narration, scene_overrides)
 
         mp3_path = public_ep_dir / f"{scene_id}.mp3"
         words_path = public_ep_dir / f"{scene_id}.words.json"
@@ -609,20 +725,24 @@ def synthesize_episode_assets(
             cached = json.loads(words_path.read_text(encoding="utf-8"))
             if (
                 cached.get("narration") != narration
+                or cached.get("ttsText", cached.get("narration")) != tts_text
                 or cached.get("rate") != rate
                 or cached.get("voice", "zh-CN-YunxiNeural") != voice
             ):
                 need_synth = True
 
         if need_synth:
+            if applied_polyphones:
+                pairs_str = " / ".join(f"{src}→{dst}" for src, dst in applied_polyphones)
+                print(f"  🔤 [{scene_id}] 多音字纠音: {pairs_str}（字幕自动还原原字）")
             try:
                 words = asyncio.run(
-                    tts_with_word_boundaries(narration, voice, rate, mp3_path)
+                    tts_with_word_boundaries(tts_text, voice, rate, mp3_path)
                 )
             except Exception as e:
                 print(f"  ⚠️ edge-tts 在线合成异常 ({e})，切换至 macOS 本机离线语音引擎...")
                 aiff_path = public_ep_dir / f"{scene_id}.aiff"
-                run_cmd(["say", "-v", "Tingting", "-r", "225", "-o", str(aiff_path), narration])
+                run_cmd(["say", "-v", "Tingting", "-r", "225", "-o", str(aiff_path), tts_text])
                 run_cmd(
                     [
                         "ffmpeg",
@@ -643,10 +763,18 @@ def synthesize_episode_assets(
             audio_sec = probe_duration(mp3_path)
             if not words:
                 words = fallback_words_from_text(narration, audio_sec)
+            else:
+                words = restore_display_words(words, narration, tts_text)
 
             words_path.write_text(
                 json.dumps(
-                    {"narration": narration, "voice": voice, "rate": rate, "words": words},
+                    {
+                        "narration": narration,
+                        "ttsText": tts_text,
+                        "voice": voice,
+                        "rate": rate,
+                        "words": words,
+                    },
                     ensure_ascii=False,
                     indent=2,
                 ),

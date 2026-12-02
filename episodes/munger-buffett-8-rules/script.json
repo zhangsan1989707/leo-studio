@@ -1,0 +1,359 @@
+{
+  "slug": "munger-buffett-8-rules",
+  "title": "巴菲特与芒格：60年搭档留下的8句大实话",
+  "shortTitle": "巴菲特与芒格：8句大实话",
+  "coverTitle": [
+    "60年搭档",
+    "8句大实话！"
+  ],
+  "coverImage": "episodes/munger-buffett-8-rules/images/munger_portrait_2.jpg",
+  "coverChips": [
+    {
+      "icon": "🧭",
+      "label": "逆向思维",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🎯",
+      "label": "守能力圈",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "⏳",
+      "label": "长期主义",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⭐",
+      "label": "值得反复藏",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "96 岁的巴菲特与 99 岁的芒格先后谢幕，这对相伴 60 年、从未红过脸的华尔街传奇搭档，留给普通人的 8 句逆向思考、能力圈与人生修行大实话，越老越值钱！",
+  "tags": [
+    "巴菲特",
+    "查理芒格",
+    "商业思维",
+    "认知提升",
+    "人生智慧"
+  ],
+  "pinQuestion": "巴菲特与芒格留下的这 8 句大实话里，哪一句最戳中现在的你？评论区打下序号 1 到 8，收藏起来慢慢读！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "capital_game",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-tribute",
+      "type": "video",
+      "narration": "九十六岁的巴菲特与九十九岁的芒格先后落幕！这对相伴六十年的传奇搭档，留给普通人的八句大实话，越老越值钱！",
+      "visual": {
+        "kicker": "60 年黄金搭档 · 致敬传奇",
+        "emphasis": [
+          "相伴六十年",
+          "八句大实话",
+          "越老越值钱"
+        ],
+        "redWords": [
+          "先后落幕"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/munger-buffett-8-rules/images/munger_portrait_2.jpg",
+            "episodes/munger-buffett-8-rules/images/buffett_portrait.jpg",
+            "episodes/munger-buffett-8-rules/images/berkshire_meeting.jpg"
+          ],
+          "fallbackImage": "episodes/munger-buffett-8-rules/images/munger_portrait_2.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🏛️ 巴菲特 × 查理·芒格 · 60 年搭档",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "60 年黄金搭档先后谢幕",
+            "tone": "white",
+            "at": "先后落幕"
+          },
+          {
+            "text": "留给普通人的 8 句大实话",
+            "tone": "yellow",
+            "at": "八句大实话"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "相伴六十年",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-collage-invert",
+      "type": "collage",
+      "narration": "第一句，反过来想，总是反过来想。第二句，只要知道我会死在哪里，我就永远不去那个地方。第三句，宏观是我们必须接受的，微观才是我们可以有所作为的。",
+      "visual": {
+        "kicker": "逆向思维 · 第 1—3 句",
+        "bgImage": "episodes/munger-buffett-8-rules/images/nyse_hall.jpg",
+        "emphasis": [
+          "反过来想",
+          "永远不去那个地方",
+          "宏观是我们必须接受的",
+          "微观才是我们可以有所作为的"
+        ],
+        "redWords": [
+          "永远不去那个地方"
+        ],
+        "collage": {
+          "masthead": "华尔街纪念特刊 · 思维篇",
+          "issue": "RULES 01 — 03",
+          "headline": "避开愚蠢，比追求聪明更难",
+          "subhead": "芒格一生最推崇的三把逆向尺子",
+          "palette": "dark",
+          "stamp": {
+            "text": "逆向破局",
+            "at": "永远不去那个地方"
+          },
+          "items": [
+            {
+              "tag": "NO.01 · 逆向思考",
+              "title": "反过来想，总是反过来想。",
+              "stat": "01",
+              "src": "episodes/munger-buffett-8-rules/images/munger_portrait_1.jpg",
+              "at": "反过来想"
+            },
+            {
+              "tag": "NO.02 · 远离绝境",
+              "title": "知道自己会死在哪里，就永远不去那个地方。",
+              "stat": "02",
+              "src": "episodes/munger-buffett-8-rules/images/nyse_hall.jpg",
+              "at": "永远不去那个地方"
+            },
+            {
+              "tag": "NO.03 · 专注可控",
+              "title": "接受宏观，只在自己能掌控的微观下功夫。",
+              "stat": "03",
+              "src": "episodes/munger-buffett-8-rules/images/berkshire_hq.jpg",
+              "at": "微观才是我们可以有所作为的"
+            }
+          ],
+          "summary": {
+            "text": "先避开致命大坑，普通人就已经赢过大多数人",
+            "at": "微观才是我们可以有所作为的"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "反过来想",
+            "volume": 0.4
+          },
+          {
+            "kind": "ding",
+            "at": "微观才是我们可以有所作为的",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-video-circle",
+      "type": "video",
+      "narration": "第四句，能力圈的大小并不重要，清楚自己的边界才重要。第五句，赚大钱不是靠买进卖出，而是靠等待。",
+      "visual": {
+        "kicker": "定力与边界 · 第 4—5 句",
+        "emphasis": [
+          "清楚自己的边界",
+          "不是靠买进卖出",
+          "而是靠等待"
+        ],
+        "redWords": [
+          "而是靠等待"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/munger-buffett-8-rules/images/buffett_oval.jpg",
+            "episodes/munger-buffett-8-rules/images/berkshire_hq.jpg"
+          ],
+          "fallbackImage": "episodes/munger-buffett-8-rules/images/buffett_oval.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🎯 奥马哈长期主义铁律",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "04 清楚能力圈边界，比圈子大小更重要",
+            "tone": "white",
+            "at": "清楚自己的边界"
+          },
+          {
+            "text": "05 赚大钱不是靠买卖，而是靠等待",
+            "tone": "yellow",
+            "at": "而是靠等待"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "清楚自己的边界",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-collage-life",
+      "type": "collage",
+      "narration": "第六句，要得到你想要的东西，最可靠的办法是让自己配得上它。第七句，嫉妒是唯一一种不会给你带来任何乐趣的愚蠢。第八句，每天起床时，争取比醒来时聪明一点点。",
+      "visual": {
+        "kicker": "修行与格局 · 第 6—8 句",
+        "bgImage": "episodes/munger-buffett-8-rules/images/buffett_medal.jpg",
+        "emphasis": [
+          "让自己配得上它",
+          "不会给你带来任何乐趣的愚蠢",
+          "聪明一点点"
+        ],
+        "redWords": [
+          "让自己配得上它"
+        ],
+        "collage": {
+          "masthead": "华尔街纪念特刊 · 修行篇",
+          "issue": "RULES 06 — 08",
+          "headline": "比赚钱更稳的，是修好自己",
+          "subhead": "一生受用的三条人生复利",
+          "palette": "cream",
+          "stamp": {
+            "text": "终身复利",
+            "at": "聪明一点点"
+          },
+          "items": [
+            {
+              "tag": "NO.06 · 自我配得感",
+              "title": "得到想要的东西，最可靠的是让自己配得上它。",
+              "stat": "06",
+              "src": "episodes/munger-buffett-8-rules/images/munger_portrait_2.jpg",
+              "at": "让自己配得上它"
+            },
+            {
+              "tag": "NO.07 · 情绪清醒",
+              "title": "嫉妒是唯一一种毫无乐趣的愚蠢。",
+              "stat": "07",
+              "src": "episodes/munger-buffett-8-rules/images/buffett_portrait.jpg",
+              "at": "不会给你带来任何乐趣的愚蠢"
+            },
+            {
+              "tag": "NO.08 · 每日进化",
+              "title": "每天起床，争取比昨天聪明一点点。",
+              "stat": "08",
+              "src": "episodes/munger-buffett-8-rules/images/buffett_medal.jpg",
+              "at": "聪明一点点"
+            }
+          ],
+          "summary": {
+            "text": "不内耗、不嫉妒、日日精进，时间自然会奖励你",
+            "at": "聪明一点点"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "让自己配得上它",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-media-friendship",
+      "type": "media",
+      "narration": "相伴六十年，他们从未红过脸，因为最好的搭档，从来都是价值观一致、彼此成就，只做能睡得着觉的事！",
+      "visual": {
+        "kicker": "60 年同行 · 终极启示",
+        "title": "和靠谱的人同行，做睡得着觉的事",
+        "titleAt": "从未红过脸",
+        "bgImage": "episodes/munger-buffett-8-rules/images/munger_portrait_1.jpg",
+        "emphasis": [
+          "相伴六十年",
+          "从未红过脸",
+          "彼此成就",
+          "睡得着觉的事"
+        ],
+        "redWords": [
+          "睡得着觉的事"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 收藏这 8 句大实话 · 评论区打下最戳你的序号 👇",
+          "at": "睡得着觉的事",
+          "icon": "🏛️",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/munger-buffett-8-rules/images/berkshire_meeting.jpg",
+          "aspect": "16:9",
+          "badge": "🏛️ 伯克希尔股东大会真实档案",
+          "caption": "最好的合伙关系：信任、坦诚、长期共赢",
+          "pan": "zoom-in",
+          "at": "从未红过脸"
+        },
+        "explain": {
+          "text": "巴菲特曾说：如果没有芒格，我今天不会有这样的成就",
+          "at": "彼此成就"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "睡得着觉的事",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "这八句大实话里，哪一句最戳中现在的你？评论区打下序号一到八，收藏起来慢慢读。",
+      "visual": {
+        "kicker": "致敬 60 年传奇搭档",
+        "bgImage": "episodes/munger-buffett-8-rules/images/munger_portrait_2.jpg",
+        "emphasis": [
+          "哪一句最戳中现在的你",
+          "序号一到八",
+          "收藏起来慢慢读"
+        ],
+        "engagePrompt": {
+          "text": "评论区打下序号 1—8 · 分享给靠谱的同行者 🏛️",
+          "at": "序号一到八",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "1—3 句：反过来想，先避开致命大坑，专注可控微观",
+            "tone": "yellow"
+          },
+          {
+            "text": "4—5 句：守住能力圈边界，赚大钱靠的是耐心等待",
+            "tone": "cyan"
+          },
+          {
+            "text": "6—8 句：让自己配得上所求，不嫉妒，每天聪明一点点",
+            "tone": "green"
+          }
+        ],
+        "question": "这 8 句大实话里哪一句最戳中现在的你？评论区打下序号 1—8，转给身边的靠谱伙伴！",
+        "cta": "点个「推荐」👍 · 关注 AI风向标"
+      }
+    }
+  ]
+}

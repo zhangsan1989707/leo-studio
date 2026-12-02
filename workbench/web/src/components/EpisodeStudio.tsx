@@ -23,6 +23,7 @@ interface Props {
   onBack: () => void;
   onToast: (msg: string) => void;
   onStartRender: (slug: string, opts: { forceTts?: boolean }) => void;
+  onStartCoverRender: (slug: string) => void;
   onStartSwapBgm: (slug: string, bgm: string, volume: number) => void;
   onOpenStudio: () => void;
   onOverviewDirty: () => void;
@@ -39,6 +40,7 @@ export const EpisodeStudio: React.FC<Props> = ({
   onBack,
   onToast,
   onStartRender,
+  onStartCoverRender,
   onStartSwapBgm,
   onOpenStudio,
   onOverviewDirty,
@@ -533,18 +535,20 @@ export const EpisodeStudio: React.FC<Props> = ({
                       >
                         <option value="short">short · 短爆款 (48~60s)</option>
                         <option value="deep">deep · 深度长片 (90~180s)</option>
+                        <option value="tutorial">tutorial · 16:9 保姆级教程</option>
                       </select>
                     </label>
                     <label className="field">
                       <span className="field-label">内容赛道 (contentTrack)</span>
                       <select
                         className="select"
-                        value={draft.contentTrack || 'extreme_science'}
+                        value={draft.contentTrack || 'ai_tools'}
                         onChange={(e) => updateDraft((p) => ({ ...p, contentTrack: e.target.value }))}
                       >
-                        <option value="extreme_science">extreme_science · 极限科学/冷知识</option>
-                        <option value="ai_frontier">ai_frontier · AI/芯片前沿</option>
-                        <option value="history_deep">history_deep · 硬核历史深度</option>
+                        <option value="ai_tools">ai_tools · 开源神器 → 抖音</option>
+                        <option value="extreme_science">extreme_science · 硬核科普 → 视频号</option>
+                        <option value="ai_frontier">ai_frontier · AI前沿 → 双平台</option>
+                        <option value="history_deep">history_deep · 硬核历史 → 视频号</option>
                       </select>
                     </label>
                     <label className="field">
@@ -1323,14 +1327,8 @@ export const EpisodeStudio: React.FC<Props> = ({
                   className="btn btn-sm"
                   style={{ flex: 1 }}
                   onClick={async () => {
-                    try {
-                      if (dirty) await handleSaveScript();
-                      await api.startCoverRender(slug);
-                      onToast(`🖼️ 已触发 3 秒重渲封面：${slug}`);
-                      setTimeout(() => { loadEpisode(true); onOverviewDirty(); }, 3800);
-                    } catch (err: any) {
-                      onToast(`❌ ${err.message}`);
-                    }
+                    if (dirty) await handleSaveScript();
+                    onStartCoverRender(slug);
                   }}
                 >
                   🖼️ 3秒重渲封面

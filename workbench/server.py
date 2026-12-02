@@ -831,8 +831,8 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
     def log_message(self, format: str, *args: Any) -> None:
-        # 仅在需要时打印精简日志，避免轮询刷屏
-        if "/api/tasks" in (args[0] if args else ""):
+        # 仅在需要时打印精简日志，避免轮询刷屏；兼容 log_error 传入 HTTPStatus 枚举参数
+        if args and isinstance(args[0], str) and "/api/tasks" in args[0]:
             return
         sys.stderr.write(f"[workbench] {self.address_string()} - {format % args}\n")
 

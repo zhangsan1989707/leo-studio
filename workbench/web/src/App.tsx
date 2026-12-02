@@ -484,6 +484,7 @@ export const App: React.FC = () => {
                   onBack={() => setPage('overview')}
                   onToast={showToast}
                   onStartRender={handleStartRender}
+                  onStartCoverRender={handleStartCoverRender}
                   onStartSwapBgm={handleStartSwapBgm}
                   onOpenStudio={handleOpenStudio}
                   onOverviewDirty={loadOverview}

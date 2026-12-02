@@ -10,6 +10,7 @@
   --text: #f3f5f8;
   --text-soft: #c5ccd8;
   --muted: #8490a3;
+  --muted-2: #647084;
 
   /* Platform Signal Colors */
   --accent: #f5c518;       /* AI风向标品牌电光金 */
@@ -1005,8 +1006,9 @@ body {
   transform: translateY(-1px);
 }
 
-/* Task Drawer */
-.task-drawer {
+/* Task Drawer / Dock */
+.task-drawer,
+.task-dock {
   position: fixed;
   right: 22px;
   bottom: 18px;
@@ -1021,7 +1023,8 @@ body {
   overflow: hidden;
 }
 
-.task-drawer-head {
+.task-drawer-head,
+.task-dock-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1031,7 +1034,8 @@ body {
   cursor: pointer;
 }
 
-.task-logs {
+.task-logs,
+.task-terminal {
   max-height: 240px;
   overflow-y: auto;
   padding: 10px 14px;
@@ -1042,6 +1046,21 @@ body {
   background: #07090d;
   white-space: pre-wrap;
   word-break: break-all;
+}
+
+/* Analytics Progress Bars */
+.bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
 }
 
 /* Modal */

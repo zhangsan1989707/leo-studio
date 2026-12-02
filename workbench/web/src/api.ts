@@ -3,6 +3,7 @@ import type {
   EpisodeMeta,
   EpisodeSummary,
   OverviewResponse,
+  PublishCopy,
   TaskRecord,
   TrendsResponse,
   ValidationResult,
@@ -110,10 +111,46 @@ export const api = {
   },
 
   rebuildPublishInfo: (slug: string) =>
-    requestJson<{ ok: boolean; publishInfoText: string; outDirName: string }>(
+    requestJson<{ ok: boolean; publishInfoText: string; publishCopy?: PublishCopy; outDirName: string }>(
       `/api/episodes/${encodeURIComponent(slug)}/publish-info`,
       { method: 'POST', body: '{}' }
     ),
+
+  organizeOut: () =>
+    requestJson<{ ok: boolean; moved: { from: string; to: string }[]; skipped: string[]; movedCount: number }>(
+      '/api/workspace/organize',
+      { method: 'POST', body: '{}' }
+    ),
+
+  openFolder: (slug: string) =>
+    requestJson<{ ok: boolean; path: string }>(
+      `/api/episodes/${encodeURIComponent(slug)}/open-folder`,
+      { method: 'POST', body: '{}' }
+    ),
+
+  markPublished: (slug: string, payload?: { platform?: 'douyin' | 'wechat' | 'all'; moveDir?: boolean }) =>
+    requestJson<{ ok: boolean; movedTo: string | null; summary: EpisodeSummary }>(
+      `/api/episodes/${encodeURIComponent(slug)}/publish`,
+      { method: 'POST', body: JSON.stringify(payload || {}) }
+    ),
+
+  unpublish: (slug: string) =>
+    requestJson<{ ok: boolean; movedTo: string | null; summary: EpisodeSummary }>(
+      `/api/episodes/${encodeURIComponent(slug)}/unpublish`,
+      { method: 'POST', body: '{}' }
+    ),
+
+  archiveEpisode: (slug: string) =>
+    requestJson<{ ok: boolean; movedTo: string | null; summary: EpisodeSummary }>(
+      `/api/episodes/${encodeURIComponent(slug)}/archive`,
+      { method: 'POST', body: '{}' }
+    ),
+
+  startCoverRender: (slug: string) =>
+    requestJson<{ ok: boolean; task: TaskRecord }>('/api/tasks/cover', {
+      method: 'POST',
+      body: JSON.stringify({ slug }),
+    }),
 
   startRender: (payload: {
     slug: string;

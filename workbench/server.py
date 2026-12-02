@@ -120,11 +120,31 @@ def _save_workspace_meta(data: dict[str, Any]) -> None:
         _atomic_write_json(META_FILE, data)
 
 
-def _default_episode_meta(legacy_published: bool = False) -> dict[str, Any]:
+PUBLISHED_ROOT = OUT_DIR / "已发布"
+ARCHIVED_ROOT = OUT_DIR / "归档"
+
+
+def _infer_platform_routing(track: str) -> tuple[str, list[str]]:
+    """
+    按视频赛道自动分流目标发布平台：
+    - ai_tools（开源项目）→ 抖音
+    - extreme_science / history_deep（科普/历史）→ 微信视频号
+    - ai_frontier（AI 前沿大事件）→ 抖音为主，双平台可选
+    """
+    t = (track or "").strip().lower()
+    if t == "ai_tools":
+        return "douyin", ["douyin"]
+    if t in ("extreme_science", "history_deep"):
+        return "wechat", ["wechat"]
+    return "douyin", ["douyin", "wechat"]
+
+
+def _default_episode_meta(legacy_published: bool = False, target_platforms: list[str] | None = None) -> dict[str, Any]:
+    targets = target_platforms or ["douyin", "wechat"]
     return {
         "platforms": {
-            "douyin": {"published": legacy_published, "publishedAt": "", "url": ""},
-            "wechat": {"published": legacy_published, "publishedAt": "", "url": ""},
+            "douyin": {"published": bool(legacy_published and "douyin" in targets), "publishedAt": "", "url": ""},
+            "wechat": {"published": bool(legacy_published and "wechat" in targets), "publishedAt": "", "url": ""},
         },
         "checklist": {
             "titleChecked": False,
@@ -158,11 +178,14 @@ def _default_episode_meta(legacy_published: bool = False) -> dict[str, Any]:
     }
 
 
-def _merge_episode_meta(stored: dict[str, Any] | None, legacy_published: bool) -> dict[str, Any]:
-    base = _default_episode_meta(legacy_published)
+def _merge_episode_meta(
+    stored: dict[str, Any] | None,
+    legacy_published: bool,
+    target_platforms: list[str] | None = None,
+) -> dict[str, Any]:
+    base = _default_episode_meta(legacy_published, target_platforms)
     if not isinstance(stored, dict):
         return base
-    # 深度合并，保留已有字段
     for plat in ("douyin", "wechat"):
         if isinstance(stored.get("platforms", {}).get(plat), dict):
             base["platforms"][plat].update(stored["platforms"][plat])
@@ -176,28 +199,117 @@ def _merge_episode_meta(stored: dict[str, Any] | None, legacy_published: bool) -
     return base
 
 
-def _resolve_out_dir(slug: str) -> tuple[Path, bool, bool]:
+def _resolve_out_dir(slug: str) -> tuple[Path, bool, bool, str]:
     """
-    兼容解析剧集输出目录：
-    - 优先检查 out/<slug> 和 out/<slug>-已发布
-    - 返回 (resolved_dir, is_legacy_published_dir, has_duplicate_dirs)
+    统一解析剧集输出目录，兼容 4 种状态：
+    1. out/<slug>（待发布活跃目录）
+    2. out/已发布/<slug>-已发布（标准已发布归档目录）
+    3. out/<slug>-已发布（外层散落旧目录）
+    4. out/归档/<slug>*（废弃/撞题归档目录）
+    返回 (resolved_dir, is_published_dir, has_duplicate_dirs, bucket)
+    bucket: 'pending' | 'published' | 'archived'
     """
     std_dir = OUT_DIR / slug
-    pub_dir = OUT_DIR / f"{slug}-已发布"
-    std_exists = std_dir.is_dir()
-    pub_exists = pub_dir.is_dir()
+    nested_pub_dir = PUBLISHED_ROOT / f"{slug}-已发布"
+    nested_pub_plain = PUBLISHED_ROOT / slug
+    flat_pub_dir = OUT_DIR / f"{slug}-已发布"
 
-    if std_exists and pub_exists:
+    arch_match: Path | None = None
+    if ARCHIVED_ROOT.is_dir():
+        for cand in sorted(ARCHIVED_ROOT.iterdir()):
+            if cand.is_dir() and (cand.name == slug or cand.name.startswith(f"{slug}-")):
+                arch_match = cand
+                break
+
+    pub_candidates = [d for d in (nested_pub_dir, nested_pub_plain, flat_pub_dir) if d.is_dir()]
+    std_exists = std_dir.is_dir()
+
+    if std_exists and pub_candidates:
+        pub_dir = pub_candidates[0]
         std_final = std_dir / f"{slug}_final.mp4"
         pub_final = pub_dir / f"{slug}_final.mp4"
         std_m = std_final.stat().st_mtime if std_final.exists() else std_dir.stat().st_mtime
         pub_m = pub_final.stat().st_mtime if pub_final.exists() else pub_dir.stat().st_mtime
         if std_m >= pub_m:
-            return std_dir, True, True
-        return pub_dir, True, True
-    if pub_exists:
-        return pub_dir, True, False
-    return std_dir, False, False
+            return std_dir, True, True, "published"
+        return pub_dir, True, True, "published"
+    if pub_candidates:
+        return pub_candidates[0], True, len(pub_candidates) > 1, "published"
+    if arch_match is not None:
+        return arch_match, False, False, "archived"
+    return std_dir, False, False, "pending"
+
+
+def _build_structured_publish_copy(ep: dict[str, Any]) -> dict[str, Any]:
+    """构造前端一键复制所需的单平台结构化标题、正文、标签与置顶首评（严格无方案 B）。"""
+    title = str(ep.get("title") or "").strip()
+    topic = str(ep.get("topic") or title).strip()
+    short_title = kp._truncate_text(str(ep.get("shortTitle") or title).strip(), 16)
+    douyin_title = kp._truncate_text(title, 30)
+    tags = kp._infer_tags(ep)[:5]
+    tags_line = " ".join(f"#{t}" for t in tags)
+    pin_question = str(ep.get("pinQuestion") or "").strip()
+    if not pin_question:
+        for sc in reversed(ep.get("scenes") or []):
+            q = str((sc.get("visual") or {}).get("question") or "").strip()
+            if q:
+                pin_question = q
+                break
+    track = ep.get("contentTrack") or kp._detect_content_track(ep)
+    primary_platform, target_platforms = _infer_platform_routing(track)
+    douyin_desc = f"{topic}\n\n{tags_line}".strip()
+    wechat_desc = f"{title}\n{topic}\n\n👍 涨知识了点个「推荐」，让更多朋友看到！\n💬 {pin_question}\n\n{tags_line}".strip()
+    return {
+        "primaryPlatform": primary_platform,
+        "targetPlatforms": target_platforms,
+        "douyinTitle": douyin_title,
+        "douyinDesc": douyin_desc,
+        "wechatShortTitle": short_title,
+        "wechatDesc": wechat_desc,
+        "tags": tags,
+        "tagsLine": tags_line,
+        "pinQuestion": pin_question,
+    }
+
+
+def _organize_out_directories() -> dict[str, Any]:
+    """一键整理 out/ 目录：将散落在外层的 *-已发布 移入 out/已发布/，误放的 *-待发布 移回 out/<slug>。"""
+    PUBLISHED_ROOT.mkdir(parents=True, exist_ok=True)
+    ARCHIVED_ROOT.mkdir(parents=True, exist_ok=True)
+    moved: list[dict[str, str]] = []
+    skipped: list[str] = []
+
+    for d in sorted(OUT_DIR.iterdir()):
+        if not d.is_dir() or d.name in ("已发布", "归档"):
+            continue
+        if d.name.endswith("-已发布"):
+            target = PUBLISHED_ROOT / d.name
+            if not target.exists():
+                shutil.move(str(d), str(target))
+                moved.append({"from": f"out/{d.name}", "to": f"out/已发布/{target.name}"})
+            else:
+                skipped.append(f"out/{d.name}（目标已存在）")
+        elif d.name.endswith("-归档") or d.name.endswith("-撞题归档"):
+            target = ARCHIVED_ROOT / d.name
+            if not target.exists():
+                shutil.move(str(d), str(target))
+                moved.append({"from": f"out/{d.name}", "to": f"out/归档/{target.name}"})
+            else:
+                skipped.append(f"out/{d.name}（目标已存在）")
+
+    for d in sorted(PUBLISHED_ROOT.iterdir()):
+        if not d.is_dir():
+            continue
+        if d.name.endswith("-待发布"):
+            clean_slug = d.name[:-4]
+            target = OUT_DIR / clean_slug
+            if not target.exists():
+                shutil.move(str(d), str(target))
+                moved.append({"from": f"out/已发布/{d.name}", "to": f"out/{target.name}"})
+            else:
+                skipped.append(f"out/已发布/{d.name}（目标已存在）")
+
+    return {"moved": moved, "skipped": skipped, "movedCount": len(moved)}
 
 
 def _estimate_duration_sec(ep: dict[str, Any]) -> tuple[int, float]:
@@ -276,8 +388,8 @@ def _scan_episode_assets(slug: str, ep: dict[str, Any]) -> dict[str, Any]:
     return {"totalClips": len(clips), "missingClips": missing, "clips": clips}
 
 
-def _get_render_info(slug: str, script_path: Path) -> tuple[dict[str, Any], bool]:
-    out_dir, is_legacy_pub, has_dup = _resolve_out_dir(slug)
+def _get_render_info(slug: str, script_path: Path) -> tuple[dict[str, Any], bool, str]:
+    out_dir, is_legacy_pub, has_dup, out_bucket = _resolve_out_dir(slug)
     final_mp4 = out_dir / f"{slug}_final.mp4"
     dry_mp4 = out_dir / f"{slug}_dry.mp4"
     cover_jpg = out_dir / f"{slug}_cover.jpeg"
@@ -307,9 +419,12 @@ def _get_render_info(slug: str, script_path: Path) -> tuple[dict[str, Any], bool
     else:
         status = "ready"
 
+    rel_out = str(out_dir.relative_to(ROOT_DIR)) if out_dir.is_relative_to(ROOT_DIR) else out_dir.name
     info = {
         "status": status,
         "outDirName": out_dir.name,
+        "outRelPath": rel_out,
+        "outBucket": out_bucket,
         "hasFinal": has_final,
         "hasDry": dry_mp4.is_file(),
         "hasCover": cover_jpg.is_file(),
@@ -323,7 +438,7 @@ def _get_render_info(slug: str, script_path: Path) -> tuple[dict[str, Any], bool
         "finalUrl": f"/media/out/{urllib.parse.quote(slug)}/{urllib.parse.quote(final_mp4.name)}?v={int(final_mtime)}" if has_final else None,
         "coverUrl": f"/media/out/{urllib.parse.quote(slug)}/{urllib.parse.quote(cover_jpg.name)}?v={int(cover_jpg.stat().st_mtime)}" if cover_jpg.is_file() else None,
     }
-    return info, is_legacy_pub
+    return info, is_legacy_pub, out_bucket
 
 
 def _summarize_episode(script_path: Path, ws_meta: dict[str, Any]) -> dict[str, Any]:
@@ -333,6 +448,7 @@ def _summarize_episode(script_path: Path, ws_meta: dict[str, Any]) -> dict[str, 
     except Exception as exc:
         return {
             "slug": slug,
+            "dirSlug": slug,
             "title": f"[JSON 解析失败] {slug}",
             "shortTitle": "",
             "topic": str(exc),
@@ -343,6 +459,8 @@ def _summarize_episode(script_path: Path, ws_meta: dict[str, Any]) -> dict[str, 
             "rate": "+20%",
             "contentTrack": "ai_frontier",
             "contentFormat": "short",
+            "primaryPlatform": "douyin",
+            "targetPlatforms": ["douyin", "wechat"],
             "tags": [],
             "pinQuestion": "",
             "sceneCount": 0,
@@ -350,7 +468,7 @@ def _summarize_episode(script_path: Path, ws_meta: dict[str, Any]) -> dict[str, 
             "estDurationSec": 0.0,
             "validation": {"errors": [str(exc)], "warnings": [], "status": "error"},
             "assets": {"totalClips": 0, "missingClips": 0, "clips": []},
-            "render": {"status": "none", "hasFinal": False, "hasDry": False, "hasCover": False},
+            "render": {"status": "none", "outBucket": "pending", "hasFinal": False, "hasDry": False, "hasCover": False},
             "meta": _default_episode_meta(False),
         }
 
@@ -358,9 +476,10 @@ def _summarize_episode(script_path: Path, ws_meta: dict[str, Any]) -> dict[str, 
     val_status = "error" if errs else ("warn" if warns else "ok")
     total_chars, est_sec = _estimate_duration_sec(ep)
     assets = _scan_episode_assets(slug, ep)
-    render_info, is_legacy_pub = _get_render_info(slug, script_path)
-    meta = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), is_legacy_pub)
     track = ep.get("contentTrack") or kp._detect_content_track(ep)
+    primary_platform, target_platforms = _infer_platform_routing(track)
+    render_info, is_legacy_pub, _ = _get_render_info(slug, script_path)
+    meta = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), is_legacy_pub, target_platforms)
 
     return {
         "slug": ep.get("slug") or slug,
@@ -375,6 +494,8 @@ def _summarize_episode(script_path: Path, ws_meta: dict[str, Any]) -> dict[str, 
         "rate": ep.get("rate") or "+20%",
         "contentTrack": track,
         "contentFormat": ep.get("contentFormat") or "short",
+        "primaryPlatform": primary_platform,
+        "targetPlatforms": target_platforms,
         "tags": ep.get("tags") or [],
         "pinQuestion": ep.get("pinQuestion") or "",
         "sceneCount": len(ep.get("scenes") or []),
@@ -837,7 +958,7 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 self.send_error(HTTPStatus.BAD_REQUEST)
                 return
             slug, fname = parts
-            out_dir, _, _ = _resolve_out_dir(slug)
+            out_dir, _, _, _ = _resolve_out_dir(slug)
             target = self._safe_under(out_dir, fname)
             if not target:
                 self.send_error(HTTPStatus.FORBIDDEN)
@@ -876,7 +997,7 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             ws_meta = _load_workspace_meta()
             summary = _summarize_episode(sp, ws_meta)
             script_data = json.loads(sp.read_text(encoding="utf-8"))
-            out_dir, _, _ = _resolve_out_dir(slug)
+            out_dir, _, _, _ = _resolve_out_dir(slug)
             pub_file = out_dir / "douyin_publish_info.txt"
             pub_text = pub_file.read_text(encoding="utf-8") if pub_file.is_file() else ""
 
@@ -896,6 +1017,7 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 "summary": summary,
                 "script": script_data,
                 "publishInfoText": pub_text,
+                "publishCopy": _build_structured_publish_copy(script_data),
                 "sceneTimings": scene_timings,
             })
             return
@@ -984,8 +1106,17 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             try:
                 patch = self._read_json_body()
                 ws_meta = _load_workspace_meta()
-                _, is_legacy_pub, _ = _resolve_out_dir(slug)
-                current = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), is_legacy_pub)
+                sp_meta = EPISODES_DIR / slug / "script.json"
+                ep_track = "ai_frontier"
+                if sp_meta.is_file():
+                    try:
+                        ep_obj = json.loads(sp_meta.read_text(encoding="utf-8"))
+                        ep_track = ep_obj.get("contentTrack") or kp._detect_content_track(ep_obj)
+                    except Exception:
+                        pass
+                _, target_platforms = _infer_platform_routing(ep_track)
+                _, is_legacy_pub, _, _ = _resolve_out_dir(slug)
+                current = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), is_legacy_pub, target_platforms)
                 if isinstance(patch.get("platforms"), dict):
                     for plat in ("douyin", "wechat"):
                         if isinstance(patch["platforms"].get(plat), dict):
@@ -1198,6 +1329,132 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 self._send_error_json(f"上传失败: {exc}", 500)
             return
 
+        # 一键整理 out/ 杂乱目录
+        if path == "/api/workspace/organize":
+            try:
+                result = _organize_out_directories()
+                self._send_json({"ok": True, **result})
+            except Exception as exc:
+                self._send_error_json(f"整理目录失败: {exc}", 500)
+            return
+
+        # 一键打开成片所在 Finder 目录
+        m_open = re.fullmatch(r"/api/episodes/([a-zA-Z0-9_-]+)/open-folder", path)
+        if m_open:
+            slug = m_open.group(1)
+            out_dir, _, _, _ = _resolve_out_dir(slug)
+            target = out_dir if out_dir.is_dir() else OUT_DIR
+            try:
+                subprocess.Popen(["open", str(target)])
+                self._send_json({"ok": True, "path": str(target)})
+            except Exception as exc:
+                self._send_error_json(f"打开目录失败: {exc}", 500)
+            return
+
+        # 一键标记已发布并归档进 out/已发布/<slug>-已发布
+        m_mark_pub = re.fullmatch(r"/api/episodes/([a-zA-Z0-9_-]+)/publish", path)
+        if m_mark_pub:
+            slug = m_mark_pub.group(1)
+            sp = EPISODES_DIR / slug / "script.json"
+            if not sp.is_file():
+                self._send_error_json("剧集不存在", 404)
+                return
+            try:
+                body = self._read_json_body()
+                ep = json.loads(sp.read_text(encoding="utf-8"))
+                track = ep.get("contentTrack") or kp._detect_content_track(ep)
+                primary_platform, target_platforms = _infer_platform_routing(track)
+                platform = str(body.get("platform") or primary_platform).strip().lower()
+                move_dir = bool(body.get("moveDir", True))
+
+                out_dir, _, _, _ = _resolve_out_dir(slug)
+                moved_to: str | None = None
+                if move_dir and out_dir.is_dir():
+                    PUBLISHED_ROOT.mkdir(parents=True, exist_ok=True)
+                    dest = PUBLISHED_ROOT / f"{slug}-已发布"
+                    if out_dir.resolve() != dest.resolve():
+                        if dest.exists():
+                            for item in out_dir.iterdir():
+                                dst_item = dest / item.name
+                                if dst_item.exists():
+                                    if dst_item.is_dir():
+                                        shutil.rmtree(dst_item)
+                                    else:
+                                        dst_item.unlink()
+                                shutil.move(str(item), str(dst_item))
+                            shutil.rmtree(out_dir)
+                        else:
+                            shutil.move(str(out_dir), str(dest))
+                        moved_to = f"out/已发布/{dest.name}"
+
+                ws_meta = _load_workspace_meta()
+                current = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), True, target_platforms)
+                now_str = datetime.now().strftime("%Y-%m-%d %H:%M")
+                plats_to_mark = ["douyin", "wechat"] if platform == "all" else ([platform] if platform in ("douyin", "wechat") else [primary_platform])
+                for p in plats_to_mark:
+                    current["platforms"][p]["published"] = True
+                    if not current["platforms"][p].get("publishedAt"):
+                        current["platforms"][p]["publishedAt"] = now_str
+                ws_meta.setdefault("episodes", {})[slug] = current
+                _save_workspace_meta(ws_meta)
+                summary = _summarize_episode(sp, ws_meta)
+                self._send_json({"ok": True, "movedTo": moved_to, "summary": summary})
+            except Exception as exc:
+                self._send_error_json(f"标记已发布失败: {exc}", 500)
+            return
+
+        # 撤销已发布并移回 out/<slug>
+        m_unpub = re.fullmatch(r"/api/episodes/([a-zA-Z0-9_-]+)/unpublish", path)
+        if m_unpub:
+            slug = m_unpub.group(1)
+            sp = EPISODES_DIR / slug / "script.json"
+            if not sp.is_file():
+                self._send_error_json("剧集不存在", 404)
+                return
+            try:
+                out_dir, _, _, _ = _resolve_out_dir(slug)
+                moved_to: str | None = None
+                dest = OUT_DIR / slug
+                if out_dir.is_dir() and out_dir.resolve() != dest.resolve() and not dest.exists():
+                    shutil.move(str(out_dir), str(dest))
+                    moved_to = f"out/{slug}"
+
+                ws_meta = _load_workspace_meta()
+                current = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), False)
+                for p in ("douyin", "wechat"):
+                    current["platforms"][p]["published"] = False
+                ws_meta.setdefault("episodes", {})[slug] = current
+                _save_workspace_meta(ws_meta)
+                summary = _summarize_episode(sp, ws_meta)
+                self._send_json({"ok": True, "movedTo": moved_to, "summary": summary})
+            except Exception as exc:
+                self._send_error_json(f"撤销发布失败: {exc}", 500)
+            return
+
+        # 移入 out/归档/<slug>-归档
+        m_arch = re.fullmatch(r"/api/episodes/([a-zA-Z0-9_-]+)/archive", path)
+        if m_arch:
+            slug = m_arch.group(1)
+            sp = EPISODES_DIR / slug / "script.json"
+            if not sp.is_file():
+                self._send_error_json("剧集不存在", 404)
+                return
+            try:
+                out_dir, _, _, _ = _resolve_out_dir(slug)
+                moved_to: str | None = None
+                if out_dir.is_dir():
+                    ARCHIVED_ROOT.mkdir(parents=True, exist_ok=True)
+                    dest = ARCHIVED_ROOT / f"{slug}-归档"
+                    if out_dir.resolve() != dest.resolve() and not dest.exists():
+                        shutil.move(str(out_dir), str(dest))
+                        moved_to = f"out/归档/{dest.name}"
+                ws_meta = _load_workspace_meta()
+                summary = _summarize_episode(sp, ws_meta)
+                self._send_json({"ok": True, "movedTo": moved_to, "summary": summary})
+            except Exception as exc:
+                self._send_error_json(f"归档失败: {exc}", 500)
+            return
+
         # 0.1秒重建发布文案
         m_pub = re.fullmatch(r"/api/episodes/([a-zA-Z0-9_-]+)/publish-info", path)
         if m_pub:
@@ -1208,11 +1465,16 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 return
             try:
                 ep = json.loads(sp.read_text(encoding="utf-8"))
-                out_dir, _, _ = _resolve_out_dir(slug)
+                out_dir, _, _, _ = _resolve_out_dir(slug)
                 out_dir.mkdir(parents=True, exist_ok=True)
                 pub_path = kp.write_douyin_publish_info(ep, out_dir)
                 text = pub_path.read_text(encoding="utf-8")
-                self._send_json({"ok": True, "publishInfoText": text, "outDirName": out_dir.name})
+                self._send_json({
+                    "ok": True,
+                    "publishInfoText": text,
+                    "publishCopy": _build_structured_publish_copy(ep),
+                    "outDirName": out_dir.name,
+                })
             except Exception as exc:
                 self._send_error_json(f"生成发布文案失败: {exc}", 500)
             return
@@ -1241,6 +1503,24 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 self._send_error_json(f"启动渲染失败: {exc}", 500)
             return
 
+        # 3秒极速单独重渲封面
+        if path == "/api/tasks/cover":
+            try:
+                body = self._read_json_body()
+                slug = str(body.get("slug") or "").strip()
+                sp = EPISODES_DIR / slug / "script.json"
+                if not sp.is_file():
+                    self._send_error_json(f"找不到剧集 {slug}", 404)
+                    return
+                out_dir, _, _, _ = _resolve_out_dir(slug)
+                out_dir.mkdir(parents=True, exist_ok=True)
+                cmd = [sys.executable, str(ROOT_DIR / "scripts" / "pipeline.py"), "cover", str(sp), "--out", str(out_dir)]
+                rec = _start_task("cover", slug, f"极速重渲封面 · {slug}", cmd)
+                self._send_json({"ok": True, "task": rec.to_dict()})
+            except Exception as exc:
+                self._send_error_json(f"启动封面渲染失败: {exc}", 500)
+            return
+
         # 2秒无损替换 BGM
         if path == "/api/tasks/swap-bgm":
             try:
@@ -1250,7 +1530,7 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 volume = float(body.get("volume") if body.get("volume") is not None else 0.24)
                 sync_script = bool(body.get("syncScript", True))
 
-                out_dir, _, _ = _resolve_out_dir(slug)
+                out_dir, _, _, _ = _resolve_out_dir(slug)
                 final_mp4 = out_dir / f"{slug}_final.mp4"
                 if not final_mp4.is_file():
                     self._send_error_json(f"未找到成片 {final_mp4.name}，请先渲染一次视频", 404)

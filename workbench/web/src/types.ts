@@ -27,6 +27,8 @@ export interface AssetsSummary {
 export interface RenderInfo {
   status: 'none' | 'stale' | 'ready';
   outDirName: string;
+  outRelPath?: string;
+  outBucket?: 'pending' | 'published' | 'archived';
   hasFinal: boolean;
   hasDry: boolean;
   hasCover: boolean;
@@ -89,7 +91,9 @@ export interface EpisodeSummary {
   voice: string;
   rate: string;
   contentTrack: string;
-  contentFormat: 'short' | 'deep' | string;
+  contentFormat: 'short' | 'deep' | 'tutorial' | string;
+  primaryPlatform: 'douyin' | 'wechat';
+  targetPlatforms: ('douyin' | 'wechat')[];
   tags: string[];
   pinQuestion: string;
   sceneCount: number;
@@ -150,7 +154,7 @@ export interface SceneTypeInfo {
 
 export interface TaskRecord {
   id: string;
-  kind: 'render' | 'swap-bgm' | 'batch-render' | 'studio';
+  kind: 'render' | 'swap-bgm' | 'batch-render' | 'studio' | 'cover';
   slug: string;
   label: string;
   status: 'running' | 'done' | 'error' | 'cancelled';
@@ -159,6 +163,18 @@ export interface TaskRecord {
   exitCode: number | null;
   totalLogs: number;
   logs: string[];
+}
+
+export interface PublishCopy {
+  primaryPlatform: 'douyin' | 'wechat';
+  targetPlatforms: ('douyin' | 'wechat')[];
+  douyinTitle: string;
+  douyinDesc: string;
+  wechatShortTitle: string;
+  wechatDesc: string;
+  tags: string[];
+  tagsLine: string;
+  pinQuestion: string;
 }
 
 export interface OverviewResponse {
@@ -176,6 +192,7 @@ export interface EpisodeDetailResponse {
   summary: EpisodeSummary;
   script: Record<string, any>;
   publishInfoText: string;
+  publishCopy?: PublishCopy;
   sceneTimings: Record<string, number>;
 }
 

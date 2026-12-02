@@ -358,8 +358,21 @@ export const EpisodeStudio: React.FC<Props> = ({
         </div>
 
         <div className="header-actions">
+          <button
+            className="btn btn-sm"
+            onClick={async () => {
+              try {
+                await api.openFolder(slug);
+                onToast(`📂 已在 Finder 打开 ${summary.render.outRelPath || slug}`);
+              } catch (err: any) {
+                onToast(`❌ ${err.message}`);
+              }
+            }}
+          >
+            📂 打开目录
+          </button>
           <button className="btn btn-sm" onClick={onOpenStudio}>
-            🎬 Remotion Studio
+            🎬 Studio
           </button>
           <button
             className={`btn btn-sm ${dirty ? 'btn-primary' : ''}`}
@@ -375,7 +388,7 @@ export const EpisodeStudio: React.FC<Props> = ({
               onStartRender(slug, { forceTts });
             }}
           >
-            🚀 一键渲染成片
+            🚀 渲染成片
           </button>
         </div>
       </div>
@@ -1291,16 +1304,106 @@ export const EpisodeStudio: React.FC<Props> = ({
               >
                 🎬 {summary.render.hasFinal ? '重新渲染成片与封面' : '首次渲染成片与封面'}
               </button>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <button
+                  className="btn btn-sm"
+                  style={{ flex: 1 }}
+                  onClick={async () => {
+                    try {
+                      await api.openFolder(slug);
+                      onToast(`📂 已在 Finder 打开 ${summary.render.outRelPath || slug}`);
+                    } catch (err: any) {
+                      onToast(`❌ ${err.message}`);
+                    }
+                  }}
+                >
+                  📂 Finder 打开目录
+                </button>
+                <button
+                  className="btn btn-sm"
+                  style={{ flex: 1 }}
+                  onClick={async () => {
+                    try {
+                      if (dirty) await handleSaveScript();
+                      await api.startCoverRender(slug);
+                      onToast(`🖼️ 已触发 3 秒重渲封面：${slug}`);
+                      setTimeout(() => { loadEpisode(true); onOverviewDirty(); }, 3800);
+                    } catch (err: any) {
+                      onToast(`❌ ${err.message}`);
+                    }
+                  }}
+                >
+                  🖼️ 3秒重渲封面
+                </button>
+              </div>
               {summary.render.hasDuplicateOutDirs && (
                 <div style={{ fontSize: 11.5, color: 'var(--amber)' }}>
-                  ⚠️ 检测到 out/{slug} 与 out/{slug}-已发布 同时存在，当前已自动展示较新的输出目录（{summary.render.outDirName}）。
+                  ⚠️ 检测到重复输出目录，建议点击左侧「一键整理 out/ 目录」自动合并归位。
                 </div>
               )}
             </div>
           </div>
 
-          {/* 右侧：双平台打卡 + 5秒自检 + 一键复制发布文案 */}
+          {/* 右侧：一键发完归档 + 双平台打卡 + 5秒自检 + 一键复制发布文案 */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div
+              className={`publish-platform-card ${
+                summary.primaryPlatform === 'douyin' ? 'is-primary-douyin' : 'is-primary-wechat'
+              }`}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <span className={`badge ${summary.primaryPlatform === 'douyin' ? 'badge-douyin' : 'badge-wechat'}`}>
+                      {summary.primaryPlatform === 'douyin' ? '📡 主发平台：抖音（开源项目）' : '💬 主发平台：微信视频号（科普）'}
+                    </span>
+                    <span className="ep-slug">📁 {summary.render.outRelPath || `out/${slug}`}</span>
+                  </div>
+                  <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4 }}>
+                    手工上传完平台后，点右侧按钮自动标记已发布并将文件夹移入 out/已发布/{slug}-已发布
+                  </div>
+                </div>
+                <div style={{ display: 'flex', gap: 8 }}>
+                  {(summary.render.outBucket || 'pending') === 'pending' ? (
+                    <button
+                      className={`btn btn-sm ${summary.primaryPlatform === 'douyin' ? 'btn-douyin' : 'btn-wechat'}`}
+                      onClick={async () => {
+                        try {
+                          const res = await api.markPublished(slug, {
+                            platform: summary.primaryPlatform,
+                            moveDir: true,
+                          });
+                          await loadEpisode(true);
+                          onOverviewDirty();
+                          onToast(res.movedTo ? `✅ 已标记发布并归档至 ${res.movedTo}` : '✅ 已标记发布');
+                        } catch (err: any) {
+                          onToast(`❌ ${err.message}`);
+                        }
+                      }}
+                    >
+                      ✅ 标记已发并归档目录
+                    </button>
+                  ) : (
+                    <button
+                      className="btn btn-sm"
+                      onClick={async () => {
+                        try {
+                          const res = await api.unpublish(slug);
+                          await loadEpisode(true);
+                          onOverviewDirty();
+                          onToast(res.movedTo ? `↩️ 已移回 ${res.movedTo}` : '↩️ 已移回待发');
+                        } catch (err: any) {
+                          onToast(`❌ ${err.message}`);
+                        }
+                      }}
+                    >
+                      ↩️ 撤销归档并移回待发
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+
             {/* 双平台发布打卡 */}
             <div className="card">
               <h3 style={{ margin: '0 0 12px', fontSize: 15.5 }}>📱 双平台发布状态打卡</h3>

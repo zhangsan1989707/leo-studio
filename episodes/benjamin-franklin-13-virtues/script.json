@@ -6,7 +6,7 @@
     "300年自律表",
     "治好内耗！"
   ],
-  "coverImage": "episodes/benjamin-franklin-13-virtues/images/portrait_1.jpg",
+  "coverImage": "episodes/benjamin-franklin-13-virtues/images/franklin_duplessis_1778.jpg",
   "coverChips": [
     {
       "icon": "📜",
@@ -37,7 +37,7 @@
     "时间管理",
     "人物智慧"
   ],
-  "pinQuestion": "富兰克林留下的习惯里，你现在最想先攻克哪一项？节制扣 1，秩序扣 2，专注扣 3，评论区立个小目标！",
+  "pinQuestion": "富兰克林这几条习惯里，你本周最想先攻克哪一项？在评论区写下习惯名称，给自己立个小目标！",
   "contentTrack": "extreme_science",
   "contentFormat": "short",
   "accountName": "AI风向标",
@@ -67,11 +67,12 @@
         ],
         "video": {
           "fallbackImages": [
-            "episodes/benjamin-franklin-13-virtues/images/portrait_1.jpg",
-            "episodes/benjamin-franklin-13-virtues/images/portrait_2.jpg",
-            "episodes/benjamin-franklin-13-virtues/images/scene_3.jpg"
+            "episodes/benjamin-franklin-13-virtues/images/franklin_duplessis_1778.jpg",
+            "episodes/benjamin-franklin-13-virtues/images/franklin_martin_1767.jpg",
+            "episodes/benjamin-franklin-13-virtues/images/franklin_wilson_1759.jpg",
+            "episodes/benjamin-franklin-13-virtues/images/franklin_met_portrait.jpg"
           ],
-          "fallbackImage": "episodes/benjamin-franklin-13-virtues/images/portrait_1.jpg",
+          "fallbackImage": "episodes/benjamin-franklin-13-virtues/images/franklin_duplessis_1778.jpg",
           "motion": "cinematic",
           "layout": "fullscreen",
           "badge": "📜 本杰明·富兰克林 · 13 美德打卡表",
@@ -101,15 +102,15 @@
     {
       "id": "scene-2-collage-method",
       "type": "collage",
-      "narration": "普通人立计划总想一夜脱胎换骨，结果三天就放弃。富兰克林聪明得多：他列了十三条习惯，但每周只盯一条，做不到就画个黑点，十三周刚好一轮，一年复盘四轮！",
+      "narration": "普通人立计划总想一夜脱胎换骨，结果三天就放弃。富兰克林聪明得多：他列了十三条习惯，每周只盯一条，做不到就画黑点，一年正好复盘四轮！",
       "visual": {
         "kicker": "反人性微习惯打法",
-        "bgImage": "episodes/benjamin-franklin-13-virtues/images/portrait_2.jpg",
+        "bgImage": "episodes/benjamin-franklin-13-virtues/images/franklin_martin_1767.jpg",
         "emphasis": [
           "三天就放弃",
           "每周只盯一条",
-          "画个黑点",
-          "一年复盘四轮"
+          "画黑点",
+          "一年正好复盘四轮"
         ],
         "redWords": [
           "每周只盯一条"
@@ -127,29 +128,22 @@
           "items": [
             {
               "tag": "第一招 · 拒绝贪多",
-              "title": "十三条习惯排好队，每周只专攻第一项。",
+              "title": "13 条习惯排好队，每周只专攻 1 项。",
               "stat": "1/周",
-              "src": "episodes/benjamin-franklin-13-virtues/images/portrait_1.jpg",
+              "src": "episodes/benjamin-franklin-13-virtues/images/franklin_duplessis_1778.jpg",
               "at": "每周只盯一条"
             },
             {
               "tag": "第二招 · 黑点复盘",
               "title": "睡前自查，破戒就在小本子上点黑点。",
-              "stat": "打卡",
-              "src": "episodes/benjamin-franklin-13-virtues/images/portrait_2.jpg",
-              "at": "画个黑点"
-            },
-            {
-              "tag": "第三招 · 季度循环",
-              "title": "十三周滚完一轮，一年稳定升级四次。",
               "stat": "4轮/年",
-              "src": "episodes/benjamin-franklin-13-virtues/images/scene_3.jpg",
-              "at": "一年复盘四轮"
+              "src": "episodes/benjamin-franklin-13-virtues/images/franklin_martin_1767.jpg",
+              "at": "画黑点"
             }
           ],
           "summary": {
-            "text": "一次只啃一块硬骨头，普通人也能坚持一整年",
-            "at": "一年复盘四轮"
+            "text": "13 周滚完一轮，一年稳定升级四次，普通人也能坚持",
+            "at": "一年正好复盘四轮"
           }
         },
         "sfxCues": [
@@ -162,57 +156,49 @@
       }
     },
     {
-      "id": "scene-3-collage-core",
+      "id": "scene-3-collage-core-1",
       "type": "collage",
-      "narration": "其中最值得现代人直接抄作业的三条：第一，节制，食不过饱，欲不过度；第二，缄默，只说对人对己有益的话，戒掉闲聊内耗；第三，秩序，每件物品放回原位，每件事留出专属时间！",
+      "narration": "其中最值得现代人直接抄作业的四条：第一，节制，食不过饱，欲不过度；第二，缄默，只说对人对己有益的话，彻底戒掉闲聊内耗！",
       "visual": {
-        "kicker": "最适合现代人的 3 条核心",
-        "bgImage": "episodes/benjamin-franklin-13-virtues/images/scene_3.jpg",
+        "kicker": "核心精华 · 第 1—2 项",
+        "bgImage": "episodes/benjamin-franklin-13-virtues/images/franklin_wilson_1759.jpg",
         "emphasis": [
           "节制",
           "缄默",
-          "戒掉闲聊内耗",
-          "秩序"
+          "戒掉闲聊内耗"
         ],
         "redWords": [
           "戒掉闲聊内耗"
         ],
         "collage": {
-          "masthead": "人物自律档案 · 精华篇",
-          "issue": "TOP 3 VIRTUES",
-          "headline": "先拿下这三条，人生立刻清爽一半",
-          "subhead": "三百年前写下，专治今天的焦虑和拖延",
+          "masthead": "人物自律档案 · 精华上篇",
+          "issue": "VIRTUES 01 — 02",
+          "headline": "先收住欲望与嘴，精力立刻翻倍",
+          "subhead": "三百年前写下，专治今天的焦虑和浮躁",
           "palette": "cream",
           "stamp": {
             "text": "直接抄作业",
-            "at": "秩序"
+            "at": "戒掉闲聊内耗"
           },
           "items": [
             {
               "tag": "01 · 节制",
               "title": "饮食与欲望留三分余地，头脑才清醒。",
-              "stat": "节制",
-              "src": "episodes/benjamin-franklin-13-virtues/images/portrait_1.jpg",
+              "stat": "01",
+              "src": "episodes/benjamin-franklin-13-virtues/images/franklin_wilson_1759.jpg",
               "at": "节制"
             },
             {
               "tag": "02 · 缄默",
               "title": "少说无意义闲话，省下精力做正事。",
-              "stat": "缄默",
-              "src": "episodes/benjamin-franklin-13-virtues/images/portrait_2.jpg",
+              "stat": "02",
+              "src": "episodes/benjamin-franklin-13-virtues/images/franklin_met_portrait.jpg",
               "at": "戒掉闲聊内耗"
-            },
-            {
-              "tag": "03 · 秩序",
-              "title": "物归原处、事有定时，告别手忙脚乱。",
-              "stat": "秩序",
-              "src": "episodes/benjamin-franklin-13-virtues/images/scene_3.jpg",
-              "at": "秩序"
             }
           ],
           "summary": {
-            "text": "早起问“今天我要做什么好事”，睡前问“今天我做好了什么”",
-            "at": "秩序"
+            "text": "管住嘴、留余地，先砍掉消耗你注意力的杂音",
+            "at": "戒掉闲聊内耗"
           }
         },
         "sfxCues": [
@@ -225,44 +211,61 @@
       }
     },
     {
-      "id": "scene-4-media-legacy",
-      "type": "media",
-      "narration": "晚年富兰克林坦言，他一辈子也没把黑点清零，但正是每天坚持自我审视，让他成了比昨天更好、也更幸福的人！",
+      "id": "scene-4-collage-core-2",
+      "type": "collage",
+      "narration": "第三，秩序，每件物品放回原位，每件事留出专属时间。第四，早晚两问：早起问今天要做什么好事，睡前问今天做好了什么！",
       "visual": {
-        "kicker": "终极真相",
-        "title": "自律不是追求完美，而是每天进步一点",
-        "titleAt": "没把黑点清零",
-        "bgImage": "episodes/benjamin-franklin-13-virtues/images/portrait_1.jpg",
+        "kicker": "核心精华 · 第 3—4 项",
+        "bgImage": "episodes/benjamin-franklin-13-virtues/images/franklin_met_portrait.jpg",
         "emphasis": [
-          "没把黑点清零",
-          "自我审视",
-          "更幸福的人"
+          "秩序",
+          "早晚两问",
+          "今天做好了什么"
         ],
         "redWords": [
-          "更幸福的人"
+          "早晚两问"
         ],
         "engagePrompt": {
           "text": "⭐ 收藏这张清单 · 评论区选出你本周要攻克的第 1 项 👇",
-          "at": "更幸福的人",
+          "at": "早晚两问",
           "icon": "📜",
           "tone": "yellow"
         },
-        "media": {
-          "src": "episodes/benjamin-franklin-13-virtues/images/portrait_1.jpg",
-          "aspect": "16:9",
-          "badge": "📜 富兰克林自传真实记录",
-          "caption": "不需要一夜完美，每周只专注改好一个习惯就足够惊人",
-          "pan": "zoom-in",
-          "at": "没把黑点清零"
-        },
-        "explain": {
-          "text": "早起一问定方向，睡前一问清杂念，坚持一周就能感到变化",
-          "at": "更幸福的人"
+        "collage": {
+          "masthead": "人物自律档案 · 精华下篇",
+          "issue": "VIRTUES 03 — 04",
+          "headline": "秩序治混乱，早晚两问清杂念",
+          "subhead": "自律不是追求完美，而是每天进步一点",
+          "palette": "dark",
+          "stamp": {
+            "text": "受益终身",
+            "at": "今天做好了什么"
+          },
+          "items": [
+            {
+              "tag": "03 · 秩序",
+              "title": "物归原处、事有定时，告别手忙脚乱。",
+              "stat": "03",
+              "src": "episodes/benjamin-franklin-13-virtues/images/franklin_duplessis_1778.jpg",
+              "at": "秩序"
+            },
+            {
+              "tag": "04 · 早晚两问",
+              "title": "早定当日要事，睡前复盘今日得失。",
+              "stat": "04",
+              "src": "episodes/benjamin-franklin-13-virtues/images/franklin_martin_1767.jpg",
+              "at": "早晚两问"
+            }
+          ],
+          "summary": {
+            "text": "富兰克林晚年坦言黑点从未清零，但每天自省让他更幸福",
+            "at": "今天做好了什么"
+          }
         },
         "sfxCues": [
           {
             "kind": "ding",
-            "at": "更幸福的人",
+            "at": "早晚两问",
             "volume": 0.5
           }
         ]
@@ -271,15 +274,15 @@
     {
       "id": "scene-5-outro",
       "type": "outro",
-      "narration": "如果本周只挑一条先练，你选节制扣一，缄默扣二，还是秩序扣三？评论区打下数字，给自己立个小目标！",
+      "narration": "本周只挑一条先练，节制扣一、缄默扣二、秩序扣三，评论区立个目标！",
       "visual": {
         "kicker": "AI风向标 · 每日认知升级",
-        "bgImage": "episodes/benjamin-franklin-13-virtues/images/portrait_1.jpg",
+        "bgImage": "episodes/benjamin-franklin-13-virtues/images/franklin_duplessis_1778.jpg",
         "emphasis": [
           "节制扣一",
           "缄默扣二",
           "秩序扣三",
-          "立个小目标"
+          "立个目标"
         ],
         "engagePrompt": {
           "text": "节制扣 1 / 缄默扣 2 / 秩序扣 3 · 立下本周目标 📜",

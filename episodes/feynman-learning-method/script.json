@@ -6,7 +6,7 @@
     "费曼学习法",
     "4步告别假努力！"
   ],
-  "coverImage": "episodes/feynman-learning-method/images/portrait_1.jpg",
+  "coverImage": "episodes/feynman-learning-method/images/feynman_los_alamos_badge.jpg",
   "coverChips": [
     {
       "icon": "🧠",
@@ -37,7 +37,7 @@
     "亲子教育",
     "底层逻辑"
   ],
-  "pinQuestion": "你平时学新东西，是习惯反复看书划线（扣 1），还是试着讲给别人听（扣 2）？收藏转给家里正在读书的人！",
+  "pinQuestion": "你准备先拿哪门课或哪本书试一遍费曼学习法？评论区写下来，收藏转给家里正在读书的人！",
   "contentTrack": "extreme_science",
   "contentFormat": "short",
   "accountName": "AI风向标",
@@ -67,11 +67,12 @@
         ],
         "video": {
           "fallbackImages": [
-            "episodes/feynman-learning-method/images/portrait_1.jpg",
-            "episodes/feynman-learning-method/images/portrait_2.jpg",
-            "episodes/feynman-learning-method/images/scene_3.jpg"
+            "episodes/feynman-learning-method/images/feynman_los_alamos_badge.jpg",
+            "episodes/feynman-learning-method/images/feynman_1984_portrait.jpg",
+            "episodes/feynman-learning-method/images/feynman_1960_caltech.jpg",
+            "episodes/feynman-learning-method/images/feynman_oppenheimer_1946.jpg"
           ],
-          "fallbackImage": "episodes/feynman-learning-method/images/portrait_1.jpg",
+          "fallbackImage": "episodes/feynman-learning-method/images/feynman_los_alamos_badge.jpg",
           "motion": "cinematic",
           "layout": "fullscreen",
           "badge": "🧠 理查德·费曼 · 诺贝尔物理学奖",
@@ -104,7 +105,7 @@
       "narration": "费曼把真正学会任何知识拆成四步！第一步，选定一个概念写在白纸最上面。第二步，假装对面坐着一个十岁孩子，用最直白的大白话把它讲清楚。",
       "visual": {
         "kicker": "费曼学习法 · 第 1—2 步",
-        "bgImage": "episodes/feynman-learning-method/images/portrait_2.jpg",
+        "bgImage": "episodes/feynman-learning-method/images/feynman_1984_portrait.jpg",
         "emphasis": [
           "拆成四步",
           "十岁孩子",
@@ -126,28 +127,21 @@
           "items": [
             {
               "tag": "STEP 01 · 锁定目标",
-              "title": "在白纸顶部写下你要搞懂的核心概念。",
+              "title": "白纸顶部写下你要搞懂的核心概念。",
               "stat": "01",
-              "src": "episodes/feynman-learning-method/images/portrait_1.jpg",
+              "src": "episodes/feynman-learning-method/images/feynman_los_alamos_badge.jpg",
               "at": "拆成四步"
             },
             {
               "tag": "STEP 02 · 大白话复述",
               "title": "假装讲给 10 岁孩子听，禁用专业黑话。",
               "stat": "02",
-              "src": "episodes/feynman-learning-method/images/portrait_2.jpg",
-              "at": "最直白的大白话"
-            },
-            {
-              "tag": "核心真相",
-              "title": "反复划线只是眼熟，脱稿讲通才是真懂。",
-              "stat": "KEY",
-              "src": "episodes/feynman-learning-method/images/scene_3.jpg",
+              "src": "episodes/feynman-learning-method/images/feynman_1984_portrait.jpg",
               "at": "最直白的大白话"
             }
           ],
           "summary": {
-            "text": "不准照抄书本原话，用自己的语言重新讲一遍",
+            "text": "反复划线只是眼熟，脱稿讲通才是真懂",
             "at": "最直白的大白话"
           }
         },
@@ -166,7 +160,7 @@
       "narration": "第三步最关键，讲到哪儿卡壳了、结巴了，立刻标出来回去翻书死磕！第四步，把卡壳补齐后再讲一遍，直到用生活类比也能一口气讲透！",
       "visual": {
         "kicker": "费曼学习法 · 第 3—4 步",
-        "bgImage": "episodes/feynman-learning-method/images/scene_3.jpg",
+        "bgImage": "episodes/feynman-learning-method/images/feynman_oppenheimer_1946.jpg",
         "emphasis": [
           "讲到哪儿卡壳了",
           "回去翻书死磕",
@@ -179,7 +173,7 @@
         "collage": {
           "masthead": "认知方法论特刊 · 下篇",
           "issue": "STEPS 03 — 04",
-          "headline": "卡壳的地方，就是你提分最快的金矿",
+          "headline": "卡壳的地方，就是提分最快的金矿",
           "subhead": "精准定位知识盲区，拒绝无效刷时间",
           "palette": "cream",
           "stamp": {
@@ -191,26 +185,19 @@
               "tag": "STEP 03 · 暴露盲区",
               "title": "一卡壳就停下，立刻回查原始资料。",
               "stat": "03",
-              "src": "episodes/feynman-learning-method/images/portrait_2.jpg",
+              "src": "episodes/feynman-learning-method/images/feynman_1960_caltech.jpg",
               "at": "讲到哪儿卡壳了"
             },
             {
               "tag": "STEP 04 · 简化类比",
               "title": "提炼生活比喻，删繁就简一口气讲顺。",
               "stat": "04",
-              "src": "episodes/feynman-learning-method/images/portrait_1.jpg",
-              "at": "一口气讲透"
-            },
-            {
-              "tag": "记忆留存",
-              "title": "被动听讲忘得快，主动教人记得最牢。",
-              "stat": "90%",
-              "src": "episodes/feynman-learning-method/images/scene_3.jpg",
+              "src": "episodes/feynman-learning-method/images/feynman_oppenheimer_1946.jpg",
               "at": "一口气讲透"
             }
           ],
           "summary": {
-            "text": "学习金字塔顶端的秘密：教别人，是最快的自我吸收",
+            "text": "被动听讲忘得快，主动教人记得最牢（留存高达 90%）",
             "at": "一口气讲透"
           }
         },
@@ -231,7 +218,7 @@
         "kicker": "名言点醒",
         "title": "记住名字 ≠ 真正理解底层逻辑",
         "titleAt": "真正了解",
-        "bgImage": "episodes/feynman-learning-method/images/portrait_1.jpg",
+        "bgImage": "episodes/feynman-learning-method/images/feynman_1960_caltech.jpg",
         "emphasis": [
           "知道一只鸟的名字",
           "真正了解",
@@ -247,9 +234,9 @@
           "tone": "yellow"
         },
         "media": {
-          "src": "episodes/feynman-learning-method/images/portrait_1.jpg",
+          "src": "episodes/feynman-learning-method/images/feynman_1960_caltech.jpg",
           "aspect": "16:9",
-          "badge": "🏛️ 费曼经典洞见",
+          "badge": "🏛️ 理查德·费曼 · Caltech 档案",
           "caption": "能把复杂道理讲给外行听懂，才算真正放进了自己脑子",
           "pan": "zoom-in",
           "at": "真正了解"
@@ -270,18 +257,18 @@
     {
       "id": "scene-5-outro",
       "type": "outro",
-      "narration": "你平时学习习惯划线记笔记扣一，还是讲给别人听扣二？收藏起来，转给正在拼命读书的家人朋友！",
+      "narration": "你平时习惯划线扣一，还是讲出来扣二？收藏转给家里正在读书的人！",
       "visual": {
         "kicker": "AI风向标 · 顶级学习心法",
-        "bgImage": "episodes/feynman-learning-method/images/portrait_1.jpg",
+        "bgImage": "episodes/feynman-learning-method/images/feynman_los_alamos_badge.jpg",
         "emphasis": [
-          "划线记笔记扣一",
-          "讲给别人听扣二",
-          "转给正在拼命读书的家人朋友"
+          "划线扣一",
+          "讲出来扣二",
+          "正在读书的人"
         ],
         "engagePrompt": {
           "text": "划线扣 1 / 讲出来扣 2 · 收藏转发给读书人 🧠",
-          "at": "划线记笔记扣一",
+          "at": "划线扣一",
           "icon": "💬",
           "tone": "yellow"
         },

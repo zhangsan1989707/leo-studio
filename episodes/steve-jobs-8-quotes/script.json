@@ -6,7 +6,7 @@
     "乔布斯8句",
     "清醒大实话！"
   ],
-  "coverImage": "episodes/steve-jobs-8-quotes/images/portrait_1.jpg",
+  "coverImage": "episodes/steve-jobs-8-quotes/images/jobs_headshot_2010.jpg",
   "coverChips": [
     {
       "icon": "🎯",
@@ -67,11 +67,11 @@
         ],
         "video": {
           "fallbackImages": [
-            "episodes/steve-jobs-8-quotes/images/portrait_1.jpg",
-            "episodes/steve-jobs-8-quotes/images/portrait_2.jpg",
-            "episodes/steve-jobs-8-quotes/images/scene_3.jpg"
+            "episodes/steve-jobs-8-quotes/images/jobs_headshot_2010.jpg",
+            "episodes/steve-jobs-8-quotes/images/jobs_macbook_air.jpg",
+            "episodes/steve-jobs-8-quotes/images/jobs_macworld_2007.jpg"
           ],
-          "fallbackImage": "episodes/steve-jobs-8-quotes/images/portrait_1.jpg",
+          "fallbackImage": "episodes/steve-jobs-8-quotes/images/jobs_headshot_2010.jpg",
           "motion": "cinematic",
           "layout": "fullscreen",
           "badge": "🏛️ 史蒂夫·乔布斯 · 8 句大实话",
@@ -99,25 +99,24 @@
       }
     },
     {
-      "id": "scene-2-collage-focus",
+      "id": "scene-2-collage-12",
       "type": "collage",
-      "narration": "第一句，专注不是对你要做的事说好，而是对另外一百个好点子说不。第二句，简单比复杂更难，你必须把思路理得极清才能做到简单。第三句，别让别人的噪音淹没你内心的声音。",
+      "narration": "第一句，专注不是对要做的事说好，而是对另外一百个好点子说不。第二句，简单比复杂更难，你必须把思路理得极清才能做到简单。",
       "visual": {
-        "kicker": "专注与取舍 · 第 1—3 句",
-        "bgImage": "episodes/steve-jobs-8-quotes/images/scene_3.jpg",
+        "kicker": "专注与极简 · 第 1—2 句",
+        "bgImage": "episodes/steve-jobs-8-quotes/images/jobs_macbook_air.jpg",
         "emphasis": [
           "说不",
           "简单比复杂更难",
-          "内心的声音"
+          "思路理得极清"
         ],
         "redWords": [
           "说不"
         ],
         "collage": {
-          "masthead": "传奇人物特刊 · 专注篇",
-          "issue": "RULES 01 — 03",
-          "headline": "真正的专注，是敢对一百个诱惑说不",
-          "subhead": "乔布斯从低谷重回巅峰的三把剪刀",
+          "masthead": "乔布斯金句特刊 · 01—02",
+          "issue": "RULES 01 — 02",
+          "headline": "真正的专注，是敢果断说不",
           "palette": "dark",
           "stamp": {
             "text": "极简取舍",
@@ -126,39 +125,81 @@
           "items": [
             {
               "tag": "NO.01 · 真正专注",
-              "title": "对另外一百个好点子果断说不。",
+              "title": "对另外一百个好点子，果断说不。",
               "stat": "01",
-              "src": "episodes/steve-jobs-8-quotes/images/portrait_1.jpg",
+              "src": "episodes/steve-jobs-8-quotes/images/jobs_portrait_2010.jpg",
               "at": "说不"
             },
             {
               "tag": "NO.02 · 化繁为简",
-              "title": "简单比复杂更难，理清思路才见真章。",
+              "title": "简单比复杂更难，想透才能极简。",
               "stat": "02",
-              "src": "episodes/steve-jobs-8-quotes/images/portrait_2.jpg",
+              "src": "episodes/steve-jobs-8-quotes/images/jobs_macbook_air.jpg",
               "at": "简单比复杂更难"
-            },
-            {
-              "tag": "NO.03 · 听从内心",
-              "title": "别让外界噪音淹没你自己的声音。",
-              "stat": "03",
-              "src": "episodes/steve-jobs-8-quotes/images/scene_3.jpg",
-              "at": "内心的声音"
             }
           ],
           "summary": {
-            "text": "砍掉九成不重要的事，普通人才能把一件事做到极致",
-            "at": "内心的声音"
+            "text": "砍掉九成杂事，才能把一件事做到极致",
+            "at": "思路理得极清"
           }
         },
         "sfxCues": [
           {
             "kind": "pop",
             "at": "说不",
-            "volume": 0.4
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-34",
+      "type": "collage",
+      "narration": "第三句，别让别人的噪音淹没你内心的声音。第四句，你无法预先把点滴串起来，只有在回头看时才会发现它们早有联系。",
+      "visual": {
+        "kicker": "内心与远见 · 第 3—4 句",
+        "bgImage": "episodes/steve-jobs-8-quotes/images/jobs_macworld_2007.jpg",
+        "emphasis": [
+          "内心的声音",
+          "回头看时",
+          "早有联系"
+        ],
+        "redWords": [
+          "内心的声音"
+        ],
+        "collage": {
+          "masthead": "乔布斯金句特刊 · 03—04",
+          "issue": "RULES 03 — 04",
+          "headline": "走过的每一步，回头都会连成线",
+          "palette": "cream",
+          "stamp": {
+            "text": "相信自己",
+            "at": "早有联系"
           },
+          "items": [
+            {
+              "tag": "NO.03 · 听从内心",
+              "title": "别让外界噪音，淹没你内心的声音。",
+              "stat": "03",
+              "src": "episodes/steve-jobs-8-quotes/images/jobs_macworld_2007.jpg",
+              "at": "内心的声音"
+            },
+            {
+              "tag": "NO.04 · 长期信念",
+              "title": "回头看时，人生的点滴早有联系。",
+              "stat": "04",
+              "src": "episodes/steve-jobs-8-quotes/images/jobs_apple_keynote.jpg",
+              "at": "早有联系"
+            }
+          ],
+          "summary": {
+            "text": "当下看似绕远的路，未来都会成为底气",
+            "at": "早有联系"
+          }
+        },
+        "sfxCues": [
           {
-            "kind": "ding",
+            "kind": "pop",
             "at": "内心的声音",
             "volume": 0.45
           }
@@ -166,71 +207,83 @@
       }
     },
     {
-      "id": "scene-3-video-connect",
-      "type": "video",
-      "narration": "第四句，你无法预先把点点滴滴串起来，只有在回头看时才会发现它们早有联系。第五句，把今天当成人生最后一天去活，总有一天你会是对的。",
+      "id": "scene-4-collage-56",
+      "type": "collage",
+      "narration": "第五句，把今天当成人生最后一天去活，总有一天你会是对的。第六句，成就伟大工作的唯一方法，就是热爱你所做的事。",
       "visual": {
-        "kicker": "信念与清醒 · 第 4—5 句",
+        "kicker": "清醒与热爱 · 第 5—6 句",
+        "bgImage": "episodes/steve-jobs-8-quotes/images/jobs_ipad_2010.jpg",
         "emphasis": [
-          "回头看时",
-          "早有联系",
-          "人生最后一天"
+          "人生最后一天",
+          "热爱你所做的事"
         ],
         "redWords": [
           "人生最后一天"
         ],
-        "video": {
-          "fallbackImages": [
-            "episodes/steve-jobs-8-quotes/images/portrait_2.jpg",
-            "episodes/steve-jobs-8-quotes/images/scene_3.jpg"
-          ],
-          "fallbackImage": "episodes/steve-jobs-8-quotes/images/portrait_2.jpg",
-          "motion": "cinematic",
-          "layout": "fullscreen",
-          "badge": "⏳ 斯坦福演讲经典金句",
-          "muted": true
-        },
-        "lines": [
-          {
-            "text": "04 走过的每一步，回头看都会连成线",
-            "tone": "white",
-            "at": "早有联系"
+        "collage": {
+          "masthead": "乔布斯金句特刊 · 05—06",
+          "issue": "RULES 05 — 06",
+          "headline": "向死而生，只做真心热爱的事",
+          "palette": "dark",
+          "stamp": {
+            "text": "极致热爱",
+            "at": "热爱你所做的事"
           },
-          {
-            "text": "05 把今天当成最后一天去活",
-            "tone": "yellow",
-            "at": "人生最后一天"
+          "items": [
+            {
+              "tag": "NO.05 · 向死而生",
+              "title": "把今天当成最后一天去活。",
+              "stat": "05",
+              "src": "episodes/steve-jobs-8-quotes/images/jobs_ipad_2010.jpg",
+              "at": "人生最后一天"
+            },
+            {
+              "tag": "NO.06 · 热爱驱动",
+              "title": "成就伟大工作，前提是真心热爱。",
+              "stat": "06",
+              "src": "episodes/steve-jobs-8-quotes/images/jobs_headshot_2010.jpg",
+              "at": "热爱你所做的事"
+            }
+          ],
+          "summary": {
+            "text": "别凑合、别敷衍，把热情留给值得的作品",
+            "at": "热爱你所做的事"
           }
-        ],
+        },
         "sfxCues": [
           {
-            "kind": "pop",
-            "at": "早有联系",
-            "volume": 0.45
+            "kind": "hit",
+            "at": "人生最后一天",
+            "volume": 0.55
           }
         ]
       }
     },
     {
-      "id": "scene-4-collage-craft",
+      "id": "scene-5-collage-78",
       "type": "collage",
-      "narration": "第六句，成就伟大工作的唯一方法，就是热爱你所做的事。第七句，你的时间有限，不要浪费在重复别人的生活里。第八句，保持饥饿，保持愚蠢。",
+      "narration": "第七句，你的时间有限，不要浪费在重复别人的生活里。第八句，保持饥饿，保持愚蠢！",
       "visual": {
-        "kicker": "热爱与初心 · 第 6—8 句",
-        "bgImage": "episodes/steve-jobs-8-quotes/images/portrait_1.jpg",
+        "kicker": "初心与格局 · 第 7—8 句",
+        "bgImage": "episodes/steve-jobs-8-quotes/images/jobs_portrait_2010.jpg",
         "emphasis": [
-          "热爱你所做的事",
           "不要浪费",
-          "保持饥饿"
+          "保持饥饿",
+          "保持愚蠢"
         ],
         "redWords": [
           "保持饥饿"
         ],
+        "engagePrompt": {
+          "text": "⭐ 收藏这 8 句大实话 · 评论区打下最戳你的序号 👇",
+          "at": "保持饥饿",
+          "icon": "🏛️",
+          "tone": "yellow"
+        },
         "collage": {
-          "masthead": "传奇人物特刊 · 初心篇",
-          "issue": "RULES 06 — 08",
-          "headline": "时间有限，别活在别人的剧本里",
-          "subhead": "受益终身的最后三条人生准则",
+          "masthead": "乔布斯金句特刊 · 07—08",
+          "issue": "RULES 07 — 08",
+          "headline": "别活在别人的剧本里",
           "palette": "cream",
           "stamp": {
             "text": "保持饥饿",
@@ -238,80 +291,30 @@
           },
           "items": [
             {
-              "tag": "NO.06 · 极致热爱",
-              "title": "成就伟大工作的前提，是真心热爱。",
-              "stat": "06",
-              "src": "episodes/steve-jobs-8-quotes/images/portrait_1.jpg",
-              "at": "热爱你所做的事"
-            },
-            {
               "tag": "NO.07 · 活出自己",
-              "title": "时间有限，别浪费在重复别人的人生。",
+              "title": "时间有限，别重复别人的生活。",
               "stat": "07",
-              "src": "episodes/steve-jobs-8-quotes/images/portrait_2.jpg",
+              "src": "episodes/steve-jobs-8-quotes/images/jobs_apple_keynote.jpg",
               "at": "不要浪费"
             },
             {
               "tag": "NO.08 · 终身空杯",
               "title": "保持饥饿，保持愚蠢，永远求知。",
               "stat": "08",
-              "src": "episodes/steve-jobs-8-quotes/images/scene_3.jpg",
+              "src": "episodes/steve-jobs-8-quotes/images/jobs_portrait_2010.jpg",
               "at": "保持饥饿"
             }
           ],
           "summary": {
-            "text": "不盲从、不敷衍、永远保留一份少年般的好奇心",
-            "at": "保持饥饿"
+            "text": "永远保留一份少年般的好奇心与锋芒",
+            "at": "保持愚蠢"
           }
-        },
-        "sfxCues": [
-          {
-            "kind": "hit",
-            "at": "保持饥饿",
-            "volume": 0.55
-          }
-        ]
-      }
-    },
-    {
-      "id": "scene-5-media-legacy",
-      "type": "media",
-      "narration": "很多人羡慕他的天赋，却忘了他最狠的本事，是把一辈子只用来打磨极少数真正重要的事！",
-      "visual": {
-        "kicker": "终极启示",
-        "title": "少做一点，但把每一件做到极致",
-        "titleAt": "最狠的本事",
-        "bgImage": "episodes/steve-jobs-8-quotes/images/portrait_2.jpg",
-        "emphasis": [
-          "最狠的本事",
-          "极少数真正重要的事"
-        ],
-        "redWords": [
-          "极少数真正重要的事"
-        ],
-        "engagePrompt": {
-          "text": "⭐ 收藏这 8 句大实话 · 评论区打下最戳你的序号 👇",
-          "at": "极少数真正重要的事",
-          "icon": "🏛️",
-          "tone": "yellow"
-        },
-        "media": {
-          "src": "episodes/steve-jobs-8-quotes/images/portrait_1.jpg",
-          "aspect": "16:9",
-          "badge": "🏛️ 极简主义者的终极心法",
-          "caption": "做减法很难，但那是普通人拉开差距的捷径",
-          "pan": "zoom-in",
-          "at": "最狠的本事"
-        },
-        "explain": {
-          "text": "砍掉消耗你的杂事，把全部心力留给真正热爱的作品",
-          "at": "极少数真正重要的事"
         },
         "sfxCues": [
           {
             "kind": "ding",
-            "at": "极少数真正重要的事",
-            "volume": 0.5
+            "at": "保持饥饿",
+            "volume": 0.55
           }
         ]
       }
@@ -322,7 +325,7 @@
       "narration": "这八句大实话里，哪一句最戳中现在的你？评论区打下序号一到八，收藏起来慢慢读。",
       "visual": {
         "kicker": "致敬极简传奇",
-        "bgImage": "episodes/steve-jobs-8-quotes/images/portrait_1.jpg",
+        "bgImage": "episodes/steve-jobs-8-quotes/images/jobs_headshot_2010.jpg",
         "emphasis": [
           "哪一句最戳中现在的你",
           "序号一到八",
@@ -336,15 +339,15 @@
         },
         "checklist": [
           {
-            "text": "1—3 句：学会说不，化繁为简，听从内心声音",
+            "text": "1—4 句：学会说不，化繁为简，相信每一步都算数",
             "tone": "yellow"
           },
           {
-            "text": "4—5 句：相信每一步都算数，把今天当最后一天",
+            "text": "5—6 句：向死而生，只做真心热爱的工作",
             "tone": "cyan"
           },
           {
-            "text": "6—8 句：热爱所做，不活别人剧本，保持饥饿愚蠢",
+            "text": "7—8 句：别活别人剧本，永远保持饥饿与愚蠢",
             "tone": "green"
           }
         ],

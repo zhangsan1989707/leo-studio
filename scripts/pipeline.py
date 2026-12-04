@@ -356,6 +356,56 @@ def _is_slug_like_tag(tag: str, slug: str = "") -> bool:
     return bool(re.fullmatch(r"[a-z]{10,}", t))
 
 
+_COMPLIANCE_RULES_CACHE: dict | None = None
+_DEFAULT_WX_ALLOWED_SYMBOLS = "《》“”‘’\"\"''：:+＋？?%％℃ "
+
+
+def _load_shared_compliance_rules() -> dict:
+    """复用 config/y2d/compliance_rules.json，让 Remotion 与 y2d 共享高危红线词与视频号短标题符号规则。"""
+    global _COMPLIANCE_RULES_CACHE
+    if _COMPLIANCE_RULES_CACHE is not None:
+        return _COMPLIANCE_RULES_CACHE
+    rules_path = ROOT_DIR / "config" / "y2d" / "compliance_rules.json"
+    if rules_path.is_file():
+        try:
+            _COMPLIANCE_RULES_CACHE = json.loads(rules_path.read_text(encoding="utf-8"))
+            return _COMPLIANCE_RULES_CACHE
+        except Exception:
+            pass
+    _COMPLIANCE_RULES_CACHE = {}
+    return _COMPLIANCE_RULES_CACHE
+
+
+def _find_invalid_wechat_short_title_chars(text: str) -> list[str]:
+    rules = _load_shared_compliance_rules()
+    allowed = set(
+        rules.get("limits", {}).get("wechat_short_title_allowed_symbols", _DEFAULT_WX_ALLOWED_SYMBOLS)
+    )
+    bad: list[str] = []
+    for ch in text:
+        if ("\u4e00" <= ch <= "\u9fff") or (ch.isascii() and ch.isalnum()) or ch in allowed:
+            continue
+        if ch not in bad:
+            bad.append(ch)
+    return bad
+
+
+def _scan_compliance_block_words(text: str) -> list[str]:
+    if not text:
+        return []
+    rules = _load_shared_compliance_rules()
+    hits: list[str] = []
+    for pair in rules.get("block") or []:
+        if isinstance(pair, list) and pair:
+            bad = str(pair[0])
+            # 忽略短英文代词 TA，避免误报常见英文单词（如 DATA / START / STAGE）
+            if bad == "TA":
+                continue
+            if bad and bad in text and bad not in hits:
+                hits.append(bad)
+    return hits
+
+
 def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
     """
     Static preflight validation for script.json:
@@ -393,16 +443,35 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
     track = _detect_content_track(ep)
     slug_val = str(ep.get("slug") or script_path.parent.name)
 
+    title_str = str(ep.get("title", "")).strip()
+    if track == "ai_tools" and title_str:
+        head_title = title_str[:8].lower()
+        if "万星" not in head_title and "k星" not in head_title and "千星" not in head_title:
+            warnings.append(
+                "[ai_tools 锚点] 标题前 5~8 字建议带「X万星」权威锚点（实测可稳定 5s 完播率在 39%~50%）"
+            )
+
     short_title = str(ep.get("shortTitle") or "").strip()
     if not short_title:
         warnings.append("缺少 shortTitle（微信视频号必填 6~16 字短标题，未填将自动截断 title）")
-    elif not (6 <= len(short_title) <= 16):
-        warnings.append(f"shortTitle 长度为 {len(short_title)} 字（微信视频号严格要求 6~16 字）")
+    else:
+        if not (6 <= len(short_title) <= 16):
+            warnings.append(f"shortTitle 长度为 {len(short_title)} 字（微信视频号严格要求 6~16 字）")
+        bad_wx_chars = _find_invalid_wechat_short_title_chars(short_title)
+        if bad_wx_chars:
+            warnings.append(
+                f"[视频号符号红线] shortTitle 含不支持符号 {''.join(bad_wx_chars)}（逗号/感叹号请用空格代替，避免发布页报错）"
+            )
 
     raw_tags = ep.get("tags") or []
     if not raw_tags:
         warnings.append("未显式设置 tags（建议填 4~5 个精准中文垂直标签，避免跨垂类推流污染）")
     else:
+        first_tag = str(raw_tags[0]).lstrip("#").strip().lower()
+        if track == "ai_tools" and first_tag != "github":
+            warnings.append(
+                f"[ai_tools 标签锁] tags[0] 当前为 #{raw_tags[0]}，开源神器赛道建议将 #GitHub 锁定为首位标签"
+            )
         for t in raw_tags:
             ts = str(t).lstrip("#").strip()
             tl = ts.lower()
@@ -412,6 +481,16 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
                 warnings.append(f"tags 含劝退型标签 #{ts}（历史数据表明此类标签 2s 跳出率 >60%，请移至平台自主声明勾选）")
             if track not in ("ai_frontier", "ai_tools") and tl in ("ai", "人工智能"):
                 warnings.append(f"非 AI 赛道（{track}）混入跨垂类标签 #{ts}，会导致抖音/视频号推流人群错配")
+
+    # 共享合规红线词检查（标题 + 封面大字 + 短标题）
+    for loc_label, text_val in [
+        ("title", title_str),
+        ("shortTitle", short_title),
+        ("coverTitle", " ".join(cover_lines)),
+    ]:
+        hits = _scan_compliance_block_words(text_val)
+        if hits:
+            warnings.append(f"[合规红线] {loc_label} 命中高危词: {', '.join(hits)}（建议脱敏替换防机审限流）")
 
     theme = ep.get("theme")
     if theme is not None and str(theme).strip().lower() not in ("", "auto", *VALID_THEMES):
@@ -608,9 +687,38 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
             f"互动提问偏弱（{eff_q!r}）：开放式提问转化极低（实测评论率 <0.05%），建议改为「A还是B二选一 / 干过扣1没干过扣2 / 考考朋友」句式"
         )
 
+    # 首镜前 8 字禁英文黑话 + 口播红线词扫描 + 互动指令撞车 + sfxCues 节奏检查
+    if scenes and isinstance(scenes[0], dict):
+        first_nar = str(scenes[0].get("narration") or "").strip()
+        if track == "ai_tools" and first_nar:
+            head_8 = _norm_text(first_nar)[:8]
+            en_jargon = [w for w in re.findall(r"[a-z]{3,}", head_8) if w not in ("app",)]
+            if en_jargon:
+                warnings.append(
+                    f"[2s跳出红线] 首镜前 8 字含英文技术词 {', '.join(en_jargon)}（建议用「刚刚飙破X万星+中文痛点结果」开场）"
+                )
+
+    for idx, sc in enumerate(scenes):
+        if not isinstance(sc, dict):
+            continue
+        sid = str(sc.get("id") or f"scene-{idx + 1}")
+        nar_hits = _scan_compliance_block_words(str(sc.get("narration") or ""))
+        if nar_hits:
+            warnings.append(f"[合规红线][{sid}] 口播命中高危词: {', '.join(nar_hits)}（建议脱敏替换）")
+
+    if pin_q and outro_q and ("扣1" in pin_q.replace(" ", "") and "扣1" in outro_q.replace(" ", "")):
+        warnings.append(
+            "[互动撞车] pinQuestion 与 outro.question 同时要求「扣1」，建议拆分（站队扣1/2 vs 领地址打【开源】或软件名）"
+        )
+
     has_engage_prompt = any(isinstance((s.get("visual") or {}).get("engagePrompt"), dict) for s in scenes)
     if not has_engage_prompt:
-        warnings.append("全片未配置 visual.engagePrompt 视觉互动胶囊（建议在中段或片尾叠加站队/扣1提示，直接拉升评论与推荐率）")
+        warnings.append("全片未配置 visual.engagePrompt 视觉互动胶囊（建议在第 5 镜或片尾叠加站队/领地址提示，拉升收藏与评论率）")
+
+    total_sfx_cues = sum(len((s.get("visual") or {}).get("sfxCues") or []) for s in scenes if isinstance(s, dict))
+    is_deep_fmt = str(ep.get("contentFormat") or "").strip().lower() == "deep" or track == "history_deep"
+    if not is_deep_fmt and total_sfx_cues < 3:
+        warnings.append(f"全片仅配置 {total_sfx_cues} 处 sfxCues 词同步音效（短爆款建议 5~6 处以增强视听节奏）")
 
     if track == "history_deep":
         warnings.append(
@@ -639,8 +747,7 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
         rate_pct = int(rate_match.group(1)) if rate_match else 18
         cps = 4.65 * (1.0 + rate_pct / 100.0)
         est_sec = total_chars / max(3.5, cps)
-        is_deep = str(ep.get("contentFormat") or "").strip().lower() == "deep" or track == "history_deep"
-        if is_deep:
+        if is_deep_fmt:
             if est_sec < 60 or est_sec > 210:
                 warnings.append(f"深度中视频口播 {total_chars} 字，预估 {est_sec:.0f}s（建议 80~190s）")
         else:
@@ -958,8 +1065,8 @@ def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
             douyin_title = _truncate_text(f"{title}｜{topic}", 30)
 
     tags = _infer_tags(episode)
-    douyin_tags_str = " ".join(f"#{t}" for t in tags[:5])
-    wechat_tags_str = " ".join(f"#{t}" for t in tags[:5])
+    douyin_tags_str = "".join(f"#{t} " for t in tags[:5])
+    wechat_tags_str = "".join(f"#{t} " for t in tags[:5])
 
     collection_map = {
         "history_deep": "硬核历史复盘",
@@ -1456,7 +1563,7 @@ def main():
     scout_p.add_argument("--tier", choices=["all", "realtime", "platform"], default="all", help="按优先级分层过滤")
     scout_p.add_argument(
         "--track",
-        choices=["all", "ai", "science", "history", "ai_frontier", "extreme_science", "history_deep"],
+        choices=["all", "tools", "github", "ai", "science", "history", "ai_tools", "ai_frontier", "extreme_science", "history_deep"],
         default="all",
         help="按赛道过滤",
     )

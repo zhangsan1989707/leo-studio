@@ -43,6 +43,12 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 
+  importY2dFromUrl: (payload: { slug: string; url: string; title?: string }) =>
+    requestJson<{ ok: boolean; slug: string; task: TaskRecord }>('/api/y2d/import', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
   createIdea: (payload: {
     slug: string;
     title: string;
@@ -202,4 +208,117 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(payload || {}),
     }),
+
+  fetchGithubAssets: (slug: string, repoUrl: string) =>
+    requestJson<{ ok: boolean; task: TaskRecord }>(
+      `/api/episodes/${encodeURIComponent(slug)}/fetch-github-assets`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ repoUrl }),
+      }
+    ),
+
+  batchImportMetrics: (
+    platform: 'douyin' | 'wechat',
+    rows: Array<{
+      slug: string;
+      views?: number | null;
+      completionRate?: number | null;
+      fiveSecRate?: number | null;
+      twoSecBounce?: number | null;
+      likes?: number | null;
+      shares?: number | null;
+      comments?: number | null;
+    }>
+  ) =>
+    requestJson<{ ok: boolean; updatedCount: number; updatedSlugs: string[] }>('/api/metrics/batch', {
+      method: 'POST',
+      body: JSON.stringify({ platform, rows }),
+    }),
+
+  startY2dClip: (payload: {
+    slug: string;
+    start: number;
+    end: number;
+    line1: string;
+    line2: string;
+    tag?: string;
+    cta?: string;
+  }) =>
+    requestJson<{ ok: boolean; task: TaskRecord }>('/api/tasks/y2d-clip', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  cleanY2dTemp: (slug: string) =>
+    requestJson<{ ok: boolean; task: TaskRecord }>(
+      `/api/episodes/${encodeURIComponent(slug)}/clean-temp`,
+      { method: 'POST', body: '{}' }
+    ),
+
+  getDouyinAuthStatus: () =>
+    requestJson<{
+      installed: boolean;
+      cliPath: string | null;
+      ok?: boolean;
+      loggedIn: boolean;
+      canPublish?: boolean;
+      credentialStatus: string;
+      openId?: string;
+      expiresAt?: string;
+      missingScopes?: string[];
+      reauthorizationRequired?: boolean;
+      error?: string;
+    }>('/api/douyin/auth/status'),
+
+  beginDouyinLogin: (force = false) =>
+    requestJson<{
+      ok: boolean;
+      status: string;
+      hasQr: boolean;
+      qrUrl: string | null;
+      expiresAt: string;
+      verificationUrl: string;
+      retryAfterSeconds: number;
+      error?: string;
+    }>('/api/douyin/auth/login-begin', {
+      method: 'POST',
+      body: JSON.stringify({ force }),
+    }),
+
+  completeDouyinLogin: () =>
+    requestJson<{
+      ok: boolean;
+      status: string;
+      loggedIn: boolean;
+      error?: string;
+    }>('/api/douyin/auth/login-complete', {
+      method: 'POST',
+      body: '{}',
+    }),
+
+  logoutDouyin: () =>
+    requestJson<{ ok: boolean; error?: string }>('/api/douyin/auth/logout', {
+      method: 'POST',
+      body: '{}',
+    }),
+
+  publishDouyinCli: (
+    slug: string,
+    payload: {
+      text: string;
+      useCover: boolean;
+      privateStatus: 0 | 1 | 2;
+      comment?: string;
+      autoArchive?: boolean;
+      dryRun?: boolean;
+    }
+  ) =>
+    requestJson<{ ok: boolean; task: TaskRecord }>(
+      `/api/episodes/${encodeURIComponent(slug)}/douyin-publish`,
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }
+    ),
 };

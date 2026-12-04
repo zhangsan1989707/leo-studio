@@ -1,10 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../api';
+import { DouyinCliPublishPanel } from './studio/DouyinCliPublishPanel';
+import { MetricsTab } from './studio/MetricsTab';
+import { Y2dToolsPanel } from './studio/Y2dToolsPanel';
 import type {
   BgmTrack,
   EpisodeDetailResponse,
   EpisodeMeta,
   SceneTypeInfo,
+  TaskRecord,
   ThemeInfo,
   ValidationResult,
   VoiceInfo,
@@ -25,8 +29,12 @@ interface Props {
   onStartRender: (slug: string, opts: { forceTts?: boolean }) => void;
   onStartCoverRender: (slug: string) => void;
   onStartSwapBgm: (slug: string, bgm: string, volume: number) => void;
+  onFetchGithubAssets: (slug: string, repoUrl: string) => void;
+  onStartY2dClip: (payload: { slug: string; start: number; end: number; line1: string; line2: string; tag?: string }) => void;
+  onCleanY2dTemp: (slug: string) => void;
   onOpenStudio: () => void;
   onOverviewDirty: () => void;
+  onTaskStarted?: (task: TaskRecord) => void;
 }
 
 export const EpisodeStudio: React.FC<Props> = ({
@@ -42,8 +50,12 @@ export const EpisodeStudio: React.FC<Props> = ({
   onStartRender,
   onStartCoverRender,
   onStartSwapBgm,
+  onFetchGithubAssets,
+  onStartY2dClip,
+  onCleanY2dTemp,
   onOpenStudio,
   onOverviewDirty,
+  onTaskStarted,
 }) => {
   const [tab, setTab] = useState<StudioTab>(initialTab);
   const [detail, setDetail] = useState<EpisodeDetailResponse | null>(null);
@@ -68,9 +80,11 @@ export const EpisodeStudio: React.FC<Props> = ({
   const [swapBgmVol, setSwapBgmVol] = useState<number>(0.24);
   const bgmAudioRef = useRef<HTMLAudioElement | null>(null);
   const [previewPlayingBgm, setPreviewPlayingBgm] = useState<string | null>(null);
+  const [ghRepoUrl, setGhRepoUrl] = useState<string>('');
 
   // Publish & Render state
   const [previewMode, setPreviewMode] = useState<'video' | 'cover'>('video');
+  const [selectedCoverIdx, setSelectedCoverIdx] = useState(0);
   const [forceTts, setForceTts] = useState(false);
   const [metaDraft, setMetaDraft] = useState<EpisodeMeta | null>(null);
   const [rebuildingPub, setRebuildingPub] = useState(false);
@@ -91,6 +105,8 @@ export const EpisodeStudio: React.FC<Props> = ({
         setDraft(res.script);
         setRawJsonText(JSON.stringify(res.script, null, 2));
         setRawJsonErr(null);
+        setRawJsonMode(res.summary.pipeline === 'y2d');
+        setSelectedCoverIdx(0);
         setDirty(false);
         setLiveVal(res.summary.validation);
         setLiveChars(res.summary.totalChars);
@@ -227,7 +243,15 @@ export const EpisodeStudio: React.FC<Props> = ({
         setDirty(false);
       }
       const res = await api.rebuildPublishInfo(slug);
-      setDetail((prev) => (prev ? { ...prev, publishInfoText: res.publishInfoText } : prev));
+      setDetail((prev) =>
+        prev
+          ? {
+              ...prev,
+              publishInfoText: res.publishInfoText,
+              publishCopy: res.publishCopy ?? prev.publishCopy,
+            }
+          : prev
+      );
       onToast('✅ 已重新生成双平台发布文案');
     } catch (err: any) {
       onToast(`❌ 生成失败：${err.message}`);
@@ -254,17 +278,31 @@ export const EpisodeStudio: React.FC<Props> = ({
 
   if (!detail || !draft || !metaDraft) {
     return (
-      <div className="card" style={{ padding: 40, textAlign: 'center', color: 'var(--muted)' }}>
+      <div className="card p-40 text-center text-muted">
         正在加载剧集 {slug} ...
       </div>
     );
   }
 
   const { summary } = detail;
+  const isY2d = summary.pipeline === 'y2d';
   const val = liveVal || summary.validation;
-  const shortTitleLen = String(draft.shortTitle || '').trim().length;
+  const copyData = detail.publishCopy;
+  const effectiveDouyinTitle = copyData?.douyinTitle || String(draft.title || '');
+  const effectiveShortTitle = copyData?.wechatShortTitle || String(draft.shortTitle || '');
+  const effectiveTagsLine =
+    copyData?.tagsLine ||
+    (draft.tags || []).map((t: string) => `#${String(t).replace(/^#/, '')} `).join('');
+  const effectivePinQuestion = copyData?.pinQuestion || String(draft.pinQuestion || '');
+  const shortTitleLen = effectiveShortTitle.trim().length;
   const shortTitleOk = shortTitleLen >= 6 && shortTitleLen <= 16;
   const isShortFormat = (draft.contentFormat || 'short') !== 'deep';
+  const extraCovers = summary.render.extraCovers || [];
+  const activeCover = extraCovers[selectedCoverIdx] || null;
+  const activeCoverUrl = activeCover?.url || summary.render.coverUrl;
+  const isLandscapePreview =
+    (previewMode === 'video' && isY2d) ||
+    (previewMode === 'cover' && !!activeCover && (activeCover.label.includes('16:9') || activeCover.label.includes('4:3')));
 
   const moveScene = (idx: number, dir: -1 | 1) => {
     const target = idx + dir;
@@ -288,7 +326,7 @@ export const EpisodeStudio: React.FC<Props> = ({
     }));
   };
 
-  const addScene = (type = 'stickman') => {
+  const addScene = (type = 'diagram') => {
     const n = scenes.length + 1;
     const newScene = {
       id: `scene-${n}-${type}`,
@@ -297,16 +335,39 @@ export const EpisodeStudio: React.FC<Props> = ({
       visual:
         type === 'video'
           ? {
-              kicker: '视觉奇观',
+              kicker: '实机演示',
               video: {
                 src: `episodes/${slug}/clips/clip${n}.mp4`,
-                placeholderPrompt: 'Veo 3 Fast 9:16 镜头提示词...',
+                fallbackImages: [],
+                motion: 'cinematic',
+                placeholderPrompt: '方案A：官方演示 MP4；方案B：fallbackImages[] 官方截图',
                 layout: 'fullscreen',
                 muted: true,
               },
             }
+          : type === 'diagram'
+          ? {
+              kicker: '架构对比',
+              diagram: {
+                stageTag: '新旧方案对比',
+                lanes: [
+                  { label: '传统方案', nodes: ['步骤一', '步骤二'], tone: 'muted' },
+                  { label: '新方案', nodes: ['一步到位', '本地免费'], tone: 'accent' },
+                ],
+              },
+            }
+          : type === 'collage'
+          ? {
+              kicker: '杂志实证',
+              collage: {
+                masthead: 'AI TRENDS REPORT',
+                headline: '核心实证标题',
+                items: [{ text: '关键事实 1' }, { text: '关键事实 2' }],
+                stamp: '实测有效',
+              },
+            }
           : type === 'outro'
-          ? { kicker: '互动提问', question: '', cta: '转给朋友测测 · 关注 AI风向标' }
+          ? { kicker: '互动提问', question: '', cta: '关注 AI风向标 · 每天扒 1 个免费开源神器' }
           : { kicker: `第${n}镜`, title: '' },
     };
     updateDraft((prev) => ({ ...prev, scenes: [...(prev.scenes || []), newScene] }));
@@ -334,14 +395,14 @@ export const EpisodeStudio: React.FC<Props> = ({
   return (
     <div>
       {/* 顶部栏 */}
-      <div className="page-header" style={{ marginBottom: 14 }}>
-        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+      <div className="page-header mb-14">
+        <div className="flex items-start gap-12">
           <button className="btn btn-sm" onClick={onBack}>
             ← 返回看板
           </button>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-              <h1 className="page-title" style={{ fontSize: 19 }}>
+            <div className="flex items-center gap-8 flex-wrap">
+              <h1 className="page-title text-lg">
                 {draft.title || slug}
               </h1>
               <span className="ep-slug">{slug}</span>
@@ -408,7 +469,7 @@ export const EpisodeStudio: React.FC<Props> = ({
           )}
         </button>
         <button className={`tab-btn ${tab === 'media' ? 'active' : ''}`} onClick={() => setTab('media')}>
-          🎞 Veo 素材 & 2秒换BGM
+          🎞 素材槽位 & 2秒换BGM
           {summary.assets.missingClips > 0 && (
             <span className="badge badge-warn">缺 {summary.assets.missingClips}</span>
           )}
@@ -425,25 +486,29 @@ export const EpisodeStudio: React.FC<Props> = ({
       {/* ================= TAB 1: 分镜脚本 & 预检 ================= */}
       {tab === 'script' && (
         <div className="split-2">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontWeight: 700, fontSize: 15 }}>基础配置与发布元数据</span>
-              <button
-                className="btn btn-sm"
-                onClick={() => {
-                  setRawJsonMode((v) => !v);
-                  setRawJsonText(JSON.stringify(draft, null, 2));
-                  setRawJsonErr(null);
-                }}
-              >
-                {rawJsonMode ? '📋 切回混合表单模式' : '{ } 切换整篇原始 JSON'}
-              </button>
+          <div className="flex-col gap-16">
+            <div className="flex justify-between items-center">
+              <span className="fw-strong text-md">
+                {isY2d ? '海外复刻脚本 (dub_script.json · 16:9 y2d 产线)' : '基础配置与发布元数据'}
+              </span>
+              {!isY2d && (
+                <button
+                  className="btn btn-sm"
+                  onClick={() => {
+                    setRawJsonMode((v) => !v);
+                    setRawJsonText(JSON.stringify(draft, null, 2));
+                    setRawJsonErr(null);
+                  }}
+                >
+                  {rawJsonMode ? '📋 切回混合表单模式' : '{ } 切换整篇原始 JSON'}
+                </button>
+              )}
             </div>
 
             {rawJsonMode ? (
               <div className="card">
                 {rawJsonErr && (
-                  <div className="alert-item alert-err" style={{ marginBottom: 10 }}>
+                  <div className="alert-item alert-err mb-10">
                     JSON 语法错误：{rawJsonErr}
                   </div>
                 )}
@@ -468,7 +533,7 @@ export const EpisodeStudio: React.FC<Props> = ({
             ) : (
               <>
                 {/* 顶层元数据卡片 */}
-                <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <div className="card flex-col gap-12">
                   <div className="form-grid-2">
                     <label className="field">
                       <span className="field-label">
@@ -508,15 +573,18 @@ export const EpisodeStudio: React.FC<Props> = ({
                     />
                   </label>
 
-                  <div className="form-grid-3">
-                    {[0, 1, 2].map((i) => (
+                  <div className="form-grid-2">
+                    {[0, 1].map((i) => (
                       <label className="field" key={i}>
-                        <span className="field-label">封面大字 第{i + 1}行</span>
+                        <span className="field-label">
+                          <span>封面大字 第{i + 1}行（{i === 0 ? '纯白' : '明黄'} · 两行总计 ≤12 字）</span>
+                          <span>{String((draft.coverTitle || [])[i] || '').length} 字</span>
+                        </span>
                         <input
                           className="input"
                           value={(draft.coverTitle || [])[i] || ''}
                           onChange={(e) => {
-                            const arr = [...(draft.coverTitle || ['', '', ''])];
+                            const arr = [((draft.coverTitle || [])[0] || ''), ((draft.coverTitle || [])[1] || '')];
                             arr[i] = e.target.value;
                             updateDraft((p) => ({ ...p, coverTitle: arr }));
                           }}
@@ -626,7 +694,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                               background: th.accent,
                             }}
                           />
-                          <div style={{ fontSize: 11.5, fontWeight: 700 }}>{th.name}</div>
+                          <div className="text-xs fw-strong">{th.name}</div>
                         </button>
                       ))}
                     </div>
@@ -638,7 +706,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                       <span>垂直话题标签 (tags · 建议 4~5 个精准中文标签，严禁英文 slug)</span>
                       <span>{(draft.tags || []).length} 个</span>
                     </span>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 4 }}>
+                    <div className="flex flex-wrap gap-6 mb-4">
                       {(draft.tags || []).map((t: string) => (
                         <span className="badge badge-accent" key={t} style={{ padding: '4px 9px' }}>
                           #{String(t).replace(/^#/, '')}
@@ -660,7 +728,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                         </span>
                       ))}
                     </div>
-                    <div style={{ display: 'flex', gap: 8 }}>
+                    <div className="flex gap-8">
                       <input
                         className="input"
                         placeholder="输入中文标签后回车添加，如 宇宙科普"
@@ -691,14 +759,17 @@ export const EpisodeStudio: React.FC<Props> = ({
                 </div>
 
                 {/* 分镜列表 */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontWeight: 700, fontSize: 15 }}>分镜时间轴 ({scenes.length} 镜)</span>
-                  <div style={{ display: 'flex', gap: 6 }}>
+                <div className="flex justify-between items-center">
+                  <span className="fw-strong text-md">分镜时间轴 ({scenes.length} 镜)</span>
+                  <div className="flex gap-6 flex-wrap">
                     <button className="btn btn-sm" onClick={() => addScene('video')}>
-                      + 视频镜
+                      + 视频/运镜
                     </button>
-                    <button className="btn btn-sm" onClick={() => addScene('stickman')}>
-                      + 火柴人镜
+                    <button className="btn btn-sm" onClick={() => addScene('diagram')}>
+                      + 架构对比
+                    </button>
+                    <button className="btn btn-sm" onClick={() => addScene('collage')}>
+                      + 杂志拼贴
                     </button>
                     <button className="btn btn-sm" onClick={() => addScene('bignumber')}>
                       + 数据镜
@@ -732,7 +803,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                   return (
                     <div className="scene-card" key={`${sid}-${idx}`}>
                       <div className="scene-card-header">
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                        <div className="flex items-center gap-8 flex-wrap">
                           <span className="badge badge-accent">#{idx + 1}</span>
                           <select
                             className="select"
@@ -757,7 +828,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                           )}
                         </div>
 
-                        <div style={{ display: 'flex', gap: 4 }}>
+                        <div className="flex gap-4">
                           <button className="btn btn-sm btn-ghost" onClick={() => moveScene(idx, -1)} disabled={idx === 0}>
                             ↑
                           </button>
@@ -840,7 +911,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                       </div>
 
                       {sc.type === 'video' && (
-                        <div className="card-subtle" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                        <div className="card-subtle flex-col gap-8">
                           <div className="form-grid-2">
                             <label className="field">
                               <span className="field-label">视频相对路径 (public/ 下)</span>
@@ -907,7 +978,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                           <span className="field-label">
                             <span>分镜 visual JSON（完整字段自由编辑）</span>
                             {visualJsonErrs[sid] && (
-                              <span style={{ color: 'var(--red)' }}>{visualJsonErrs[sid]}</span>
+                              <span className="text-red">{visualJsonErrs[sid]}</span>
                             )}
                           </span>
                           <textarea
@@ -941,19 +1012,19 @@ export const EpisodeStudio: React.FC<Props> = ({
           {/* 右侧：实时预检与节奏仪表盘 */}
           <div style={{ position: 'sticky', top: 0, display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div className="card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                <span style={{ fontWeight: 700 }}>节奏与爆款红线仪表盘</span>
+              <div className="flex justify-between items-center mb-10">
+                <span className="fw-strong">节奏与爆款红线仪表盘</span>
                 <span className={`badge ${isShortFormat ? 'badge-accent' : 'badge-info'}`}>
                   {isShortFormat ? '短爆款 48~60s' : '深度长片 90~180s'}
                 </span>
               </div>
-              <div className="form-grid-2" style={{ marginBottom: 10 }}>
+              <div className="form-grid-2 mb-10">
                 <div className="card-subtle">
-                  <div style={{ fontSize: 11.5, color: 'var(--muted)' }}>口播总字数</div>
+                  <div className="text-xs text-muted">口播总字数</div>
                   <div
                     style={{
                       fontSize: 22,
-                      fontWeight: 800,
+                      fontWeight: 500,
                       color:
                         isShortFormat && (liveChars < 250 || liveChars > 360)
                           ? 'var(--amber)'
@@ -962,16 +1033,16 @@ export const EpisodeStudio: React.FC<Props> = ({
                   >
                     {liveChars} 字
                   </div>
-                  <div style={{ fontSize: 11, color: 'var(--muted-2)' }}>
+                  <div className="text-xs text-faint">
                     {isShortFormat ? '建议 270~340 字' : '深度长片不限'}
                   </div>
                 </div>
                 <div className="card-subtle">
-                  <div style={{ fontSize: 11.5, color: 'var(--muted)' }}>预估成片时长</div>
+                  <div className="text-xs text-muted">预估成片时长</div>
                   <div
                     style={{
                       fontSize: 22,
-                      fontWeight: 800,
+                      fontWeight: 500,
                       color:
                         isShortFormat && liveEstSec >= 46 && liveEstSec <= 63
                           ? 'var(--green)'
@@ -982,7 +1053,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                   >
                     {liveEstSec}s
                   </div>
-                  <div style={{ fontSize: 11, color: 'var(--muted-2)' }}>
+                  <div className="text-xs text-faint">
                     {summary.render.actualDurationSec
                       ? `上次实测 ${summary.render.actualDurationSec}s`
                       : '按当前语速估算'}
@@ -992,8 +1063,8 @@ export const EpisodeStudio: React.FC<Props> = ({
             </div>
 
             <div className="card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                <span style={{ fontWeight: 700 }}>实时分镜预检（复用 pipeline.py）</span>
+              <div className="flex justify-between items-center mb-10">
+                <span className="fw-strong">实时分镜预检（复用 pipeline.py）</span>
                 {val.status === 'ok' && <span className="badge badge-ok">✅ 零错误零告警</span>}
                 {val.status === 'warn' && <span className="badge badge-warn">⚠️ {val.warnings.length} 条告警</span>}
                 {val.status === 'error' && <span className="badge badge-err">❌ {val.errors.length} 条错误</span>}
@@ -1023,20 +1094,48 @@ export const EpisodeStudio: React.FC<Props> = ({
 
       {/* ================= TAB 2: Veo 素材 & 2秒换BGM ================= */}
       {tab === 'media' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+        <div className="flex-col gap-20">
           <audio
             ref={bgmAudioRef}
             onEnded={() => setPreviewPlayingBgm(null)}
-            style={{ display: 'none' }}
+            className="hidden"
           />
 
-          {/* Veo/Flow 素材管理 */}
+          {/* 0-Flow 方案 A：GitHub 仓库官方 Demo & 截图一键拉取 */}
           <div className="card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+            <div className="flex justify-between items-center flex-wrap gap-10 mb-10">
               <div>
-                <h3 style={{ margin: 0, fontSize: 16 }}>🎞 Veo / Flow 视频片段与图文素材位</h3>
+                <h3 className="m-0 text-md">⚡ 一键稀疏拉取 GitHub 官方 Demo 与 UI 截图（0 Flow 额度）</h3>
                 <p className="page-subtitle">
-                  支持一键复制镜头提示词去 Google Flow / Veo 生成，再直接拖拽 .mp4 到对应槽位自动归位
+                  自动执行 shallow sparse-clone 提取高清 MP4（GIF 自动转 30fps MP4）与截图至 public/episodes/{slug}/
+                </p>
+              </div>
+            </div>
+            <div className="flex gap-8 flex-wrap">
+              <input
+                className="input flex-1"
+                style={{ minWidth: 260 }}
+                placeholder="粘贴 GitHub 仓库地址，例如 https://github.com/owner/repo"
+                value={ghRepoUrl}
+                onChange={(e) => setGhRepoUrl(e.target.value)}
+              />
+              <button
+                className="btn btn-primary"
+                disabled={!ghRepoUrl.trim()}
+                onClick={() => onFetchGithubAssets(slug, ghRepoUrl.trim())}
+              >
+                📦 一键拉取仓库素材
+              </button>
+            </div>
+          </div>
+
+          {/* 0-Flow 素材管理 */}
+          <div className="card">
+            <div className="flex justify-between items-center mb-14">
+              <div>
+                <h3 className="m-0 text-md">🎞 实机演示视频、电影运镜图与图文素材位</h3>
+                <p className="page-subtitle">
+                  支持拖拽 GitHub 官方演示 .mp4、暗黑 UI 截图或 0-Flow 多图运镜素材到对应槽位自动归位
                 </p>
               </div>
               <span className={`badge ${summary.assets.missingClips ? 'badge-warn' : 'badge-ok'}`}>
@@ -1045,7 +1144,7 @@ export const EpisodeStudio: React.FC<Props> = ({
             </div>
 
             {summary.assets.clips.length === 0 ? (
-              <div className="card-subtle" style={{ color: 'var(--muted)', textAlign: 'center', padding: 24 }}>
+              <div className="card-subtle text-muted text-center p-24">
                 当前剧集不包含 video 或 media 分镜（纯动效/火柴人剧集无需额外视频素材）。
               </div>
             ) : (
@@ -1054,9 +1153,9 @@ export const EpisodeStudio: React.FC<Props> = ({
                   const isUp = uploadingKey === c.sceneId;
                   const isDrag = dragKey === c.sceneId;
                   return (
-                    <div className="card-subtle" key={c.sceneId} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span style={{ fontWeight: 700, fontSize: 13.5 }}>
+                    <div className="card-subtle flex-col gap-10" key={c.sceneId}>
+                      <div className="flex justify-between items-center">
+                        <span className="fw-strong text-base">
                           #{c.sceneIndex + 1} · {c.sceneId}
                         </span>
                         <span className={`badge ${c.exists ? 'badge-ok' : 'badge-err'}`}>
@@ -1064,7 +1163,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                         </span>
                       </div>
 
-                      <div className="ep-slug" style={{ wordBreak: 'break-all' }}>
+                      <div className="ep-slug break-all">
                         public/{c.src || '(未设置路径)'}
                       </div>
 
@@ -1079,7 +1178,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                             border: '1px solid var(--border)',
                           }}
                         >
-                          <div style={{ marginBottom: 6 }}>{c.prompt}</div>
+                          <div className="mb-6">{c.prompt}</div>
                           <button
                             className="btn btn-sm"
                             onClick={() => copyText(c.prompt, `${c.sceneId} 提示词`)}
@@ -1131,7 +1230,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                         <input
                           type="file"
                           accept={c.kind === 'video' ? 'video/*' : 'image/*'}
-                          style={{ display: 'none' }}
+                          className="hidden"
                           onChange={(e) => {
                             const f = e.target.files?.[0];
                             if (f) {
@@ -1143,7 +1242,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                             }
                           }}
                         />
-                        <div style={{ fontSize: 12.5, fontWeight: 600 }}>
+                        <div className="text-sm fw-medium">
                           {isUp
                             ? '⏳ 正在上传归位...'
                             : c.exists
@@ -1160,9 +1259,9 @@ export const EpisodeStudio: React.FC<Props> = ({
 
           {/* 2秒极速换 BGM 对比区 */}
           <div className="split-2">
-            <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div className="card flex-col gap-12">
               <div>
-                <h3 style={{ margin: 0, fontSize: 16 }}>🎵 2 秒无损换 BGM（自动复用干声母版）</h3>
+                <h3 className="m-0 text-md">🎵 2 秒无损换 BGM（自动复用干声母版）</h3>
                 <p className="page-subtitle">
                   不重渲染视频画面，直接用 _dry.mp4 + 人声侧链闪避 + -16 LUFS 母带重混
                 </p>
@@ -1211,12 +1310,12 @@ export const EpisodeStudio: React.FC<Props> = ({
               </div>
 
               {bgmCatalog.find((b) => b.id === swapBgmId) && (
-                <div className="card-subtle" style={{ fontSize: 12.5, color: 'var(--muted)' }}>
+                <div className="card-subtle text-sm text-muted">
                   适用风格：{bgmCatalog.find((b) => b.id === swapBgmId)?.best_for}
                 </div>
               )}
 
-              <div style={{ display: 'flex', gap: 8 }}>
+              <div className="flex gap-8">
                 <button
                   className="btn"
                   onClick={() => toggleBgmPreview(swapBgmId)}
@@ -1233,14 +1332,14 @@ export const EpisodeStudio: React.FC<Props> = ({
               </div>
             </div>
 
-            <div className="card" style={{ textAlign: 'center' }}>
-              <div style={{ fontWeight: 700, marginBottom: 10 }}>成片即时回听对比</div>
+            <div className="card text-center">
+              <div className="fw-strong mb-10">成片即时回听对比</div>
               {summary.render.finalUrl ? (
                 <div className="phone-frame" style={{ maxWidth: 260 }}>
                   <video key={summary.render.finalUrl} src={summary.render.finalUrl} controls playsInline />
                 </div>
               ) : (
-                <div style={{ padding: 48, color: 'var(--muted)' }}>暂无成片可预览</div>
+                <div className="p-48 text-muted">暂无成片可预览</div>
               )}
             </div>
           </div>
@@ -1251,8 +1350,8 @@ export const EpisodeStudio: React.FC<Props> = ({
       {tab === 'publish' && (
         <div className="split-publish">
           {/* 左侧：9:16 手机预览框 */}
-          <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div className="card flex-col gap-12">
+            <div className="flex justify-between items-center">
               <div className="pill-group">
                 <button
                   className={`filter-pill ${previewMode === 'video' ? 'active' : ''}`}
@@ -1272,26 +1371,40 @@ export const EpisodeStudio: React.FC<Props> = ({
               )}
             </div>
 
-            <div className="phone-frame">
+            {previewMode === 'cover' && extraCovers.length > 1 && (
+              <div className="pill-group flex-wrap">
+                {extraCovers.map((cov, idx) => (
+                  <button
+                    key={cov.name}
+                    className={`filter-pill ${selectedCoverIdx === idx ? 'active' : ''}`}
+                    onClick={() => setSelectedCoverIdx(idx)}
+                  >
+                    {cov.label}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div className={`phone-frame ${isLandscapePreview ? 'landscape' : ''}`}>
               {previewMode === 'video' ? (
                 summary.render.finalUrl ? (
                   <video key={summary.render.finalUrl} src={summary.render.finalUrl} controls playsInline />
                 ) : (
-                  <div style={{ color: 'var(--muted)', padding: 20, textAlign: 'center' }}>
+                  <div className="text-muted p-20 text-center">
                     尚未渲染成片
                   </div>
                 )
-              ) : summary.render.coverUrl ? (
-                <img src={summary.render.coverUrl} alt="封面" />
+              ) : activeCoverUrl ? (
+                <img src={activeCoverUrl} alt={activeCover?.label || '封面'} />
               ) : (
-                <div style={{ color: 'var(--muted)', padding: 20, textAlign: 'center' }}>
+                <div className="text-muted p-20 text-center">
                   尚未生成封面图
                 </div>
               )}
             </div>
 
-            <div className="card-subtle" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, cursor: 'pointer' }}>
+            <div className="card-subtle flex-col gap-8">
+              <label className="flex items-center gap-8 text-sm cursor-pointer">
                 <input
                   type="checkbox"
                   checked={forceTts}
@@ -1308,10 +1421,9 @@ export const EpisodeStudio: React.FC<Props> = ({
               >
                 🎬 {summary.render.hasFinal ? '重新渲染成片与封面' : '首次渲染成片与封面'}
               </button>
-              <div style={{ display: 'flex', gap: 8 }}>
+              <div className="flex gap-8">
                 <button
-                  className="btn btn-sm"
-                  style={{ flex: 1 }}
+                  className="btn btn-sm flex-1"
                   onClick={async () => {
                     try {
                       await api.openFolder(slug);
@@ -1324,8 +1436,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                   📂 Finder 打开目录
                 </button>
                 <button
-                  className="btn btn-sm"
-                  style={{ flex: 1 }}
+                  className="btn btn-sm flex-1"
                   onClick={async () => {
                     if (dirty) await handleSaveScript();
                     onStartCoverRender(slug);
@@ -1335,7 +1446,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                 </button>
               </div>
               {summary.render.hasDuplicateOutDirs && (
-                <div style={{ fontSize: 11.5, color: 'var(--amber)' }}>
+                <div className="text-xs text-amber">
                   ⚠️ 检测到重复输出目录，建议点击左侧「一键整理 out/ 目录」自动合并归位。
                 </div>
               )}
@@ -1343,25 +1454,25 @@ export const EpisodeStudio: React.FC<Props> = ({
           </div>
 
           {/* 右侧：一键发完归档 + 双平台打卡 + 5秒自检 + 一键复制发布文案 */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div className="flex-col gap-16">
             <div
               className={`publish-platform-card ${
                 summary.primaryPlatform === 'douyin' ? 'is-primary-douyin' : 'is-primary-wechat'
               }`}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+              <div className="flex justify-between items-center flex-wrap gap-10">
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <div className="flex items-center gap-8">
                     <span className={`badge ${summary.primaryPlatform === 'douyin' ? 'badge-douyin' : 'badge-wechat'}`}>
                       {summary.primaryPlatform === 'douyin' ? '📡 主发平台：抖音（开源项目）' : '💬 主发平台：微信视频号（科普）'}
                     </span>
                     <span className="ep-slug">📁 {summary.render.outRelPath || `out/${slug}`}</span>
                   </div>
-                  <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4 }}>
+                  <div className="text-sm text-muted mt-4">
                     手工上传完平台后，点右侧按钮自动标记已发布并将文件夹移入 out/已发布/{slug}-已发布
                   </div>
                 </div>
-                <div style={{ display: 'flex', gap: 8 }}>
+                <div className="flex gap-8">
                   {(summary.render.outBucket || 'pending') === 'pending' ? (
                     <button
                       className={`btn btn-sm ${summary.primaryPlatform === 'douyin' ? 'btn-douyin' : 'btn-wechat'}`}
@@ -1402,9 +1513,25 @@ export const EpisodeStudio: React.FC<Props> = ({
               </div>
             </div>
 
+            {/* 抖音官方 CLI 一键自动预填与发布台 */}
+            <DouyinCliPublishPanel
+              slug={slug}
+              douyinTitle={effectiveDouyinTitle}
+              topic={String(draft.topic || '')}
+              tags={copyData?.tags || (Array.isArray(draft.tags) ? draft.tags : [])}
+              pinQuestion={effectivePinQuestion}
+              hasFinal={summary.render.hasFinal}
+              finalSizeMb={summary.render.finalSizeMb}
+              actualDurationSec={summary.render.actualDurationSec}
+              hasCover={summary.render.hasCover}
+              outRelPath={summary.render.outRelPath || `out/${slug}`}
+              onToast={onToast}
+              onTaskStarted={onTaskStarted}
+            />
+
             {/* 双平台发布打卡 */}
             <div className="card">
-              <h3 style={{ margin: '0 0 12px', fontSize: 15.5 }}>📱 双平台发布状态打卡</h3>
+              <h3 className="card-title">📱 双平台发布状态打卡</h3>
               <div className="form-grid-2">
                 {(
                   [
@@ -1414,8 +1541,8 @@ export const EpisodeStudio: React.FC<Props> = ({
                 ).map(([plat, label]) => {
                   const p = metaDraft.platforms[plat];
                   return (
-                    <div className="card-subtle" key={plat} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div className="card-subtle flex-col gap-8" key={plat}>
+                      <div className="flex justify-between items-center">
                         <strong>{label}</strong>
                         <button
                           className={`btn btn-sm ${p.published ? 'btn-green' : ''}`}
@@ -1482,7 +1609,7 @@ export const EpisodeStudio: React.FC<Props> = ({
 
             {/* 发布前 5 秒自检清单 */}
             <div className="card">
-              <h3 style={{ margin: '0 0 10px', fontSize: 15.5 }}>✅ 发布前 5 秒红线自检</h3>
+              <h3 className="card-title">✅ 发布前 5 秒红线自检</h3>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 8 }}>
                 {(
                   [
@@ -1495,8 +1622,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                 ).map(([key, text]) => (
                   <label
                     key={key}
-                    className="card-subtle"
-                    style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 12.5 }}
+                    className="card-subtle flex items-center gap-8 cursor-pointer text-sm"
                   >
                     <input
                       type="checkbox"
@@ -1518,9 +1644,9 @@ export const EpisodeStudio: React.FC<Props> = ({
             </div>
 
             {/* 一键复制核心字段 */}
-            <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <h3 style={{ margin: 0, fontSize: 15.5 }}>📋 双平台一键复制台</h3>
+            <div className="card flex-col gap-10">
+              <div className="flex justify-between items-center">
+                <h3 className="m-0 text-md">📋 双平台一键复制台</h3>
                 <button className="btn btn-sm" disabled={rebuildingPub} onClick={handleRebuildPublishInfo}>
                   {rebuildingPub ? '生成中...' : '🔄 0.1秒重建发布文案'}
                 </button>
@@ -1528,10 +1654,10 @@ export const EpisodeStudio: React.FC<Props> = ({
 
               <div className="copy-row">
                 <div>
-                  <div style={{ fontSize: 11.5, color: 'var(--muted)' }}>抖音主标题</div>
-                  <div style={{ fontWeight: 600 }}>{draft.title || '(未填)'}</div>
+                  <div className="text-xs text-muted">抖音主标题</div>
+                  <div className="fw-medium">{effectiveDouyinTitle || '(未填)'}</div>
                 </div>
-                <button className="btn btn-sm" onClick={() => copyText(draft.title || '', '抖音主标题')}>
+                <button className="btn btn-sm" onClick={() => copyText(effectiveDouyinTitle, '抖音主标题')}>
                   复制
                 </button>
               </div>
@@ -1541,12 +1667,12 @@ export const EpisodeStudio: React.FC<Props> = ({
                   <div style={{ fontSize: 11.5, color: shortTitleOk ? 'var(--green)' : 'var(--red)' }}>
                     微信视频号短标题（{shortTitleLen} 字 · 要求 6~16 字）
                   </div>
-                  <div style={{ fontWeight: 600 }}>{draft.shortTitle || '(未填，请在脚本页补充)'}</div>
+                  <div className="fw-medium">{effectiveShortTitle || '(未填，请在脚本页补充)'}</div>
                 </div>
                 <button
                   className="btn btn-sm"
-                  disabled={!draft.shortTitle}
-                  onClick={() => copyText(draft.shortTitle || '', '视频号短标题')}
+                  disabled={!effectiveShortTitle}
+                  onClick={() => copyText(effectiveShortTitle, '视频号短标题')}
                 >
                   复制
                 </button>
@@ -1554,13 +1680,13 @@ export const EpisodeStudio: React.FC<Props> = ({
 
               <div className="copy-row">
                 <div>
-                  <div style={{ fontSize: 11.5, color: 'var(--muted)' }}>精准话题标签</div>
-                  <div style={{ color: 'var(--accent)', fontWeight: 600 }}>{tagsHashtagString || '(未设置)'}</div>
+                  <div className="text-xs text-muted">精准话题标签</div>
+                  <div className="text-accent fw-medium">{effectiveTagsLine || '(未设置)'}</div>
                 </div>
                 <button
                   className="btn btn-sm"
-                  disabled={!tagsHashtagString}
-                  onClick={() => copyText(tagsHashtagString, '话题标签')}
+                  disabled={!effectiveTagsLine}
+                  onClick={() => copyText(effectiveTagsLine, '话题标签')}
                 >
                   复制
                 </button>
@@ -1568,20 +1694,20 @@ export const EpisodeStudio: React.FC<Props> = ({
 
               <div className="copy-row">
                 <div>
-                  <div style={{ fontSize: 11.5, color: 'var(--muted)' }}>置顶首评话术（发布后 1 分钟内发）</div>
-                  <div>{draft.pinQuestion || '(未设置)'}</div>
+                  <div className="text-xs text-muted">置顶首评话术（发布后 1 分钟内发）</div>
+                  <div>{effectivePinQuestion || '(未设置)'}</div>
                 </div>
                 <button
                   className="btn btn-sm"
-                  disabled={!draft.pinQuestion}
-                  onClick={() => copyText(draft.pinQuestion || '', '置顶首评')}
+                  disabled={!effectivePinQuestion}
+                  onClick={() => copyText(effectivePinQuestion, '置顶首评')}
                 >
                   复制
                 </button>
               </div>
 
               {detail.publishInfoText && (
-                <div className="field" style={{ marginTop: 4 }}>
+                <div className="field mt-4">
                   <div className="field-label">
                     <span>完整发布文案（douyin_publish_info.txt）</span>
                     <button
@@ -1600,120 +1726,26 @@ export const EpisodeStudio: React.FC<Props> = ({
                 </div>
               )}
             </div>
+
+            {isY2d && (
+              <Y2dToolsPanel
+                slug={slug}
+                hasFinal={summary.render.hasFinal}
+                onStartClip={onStartY2dClip}
+                onCleanTemp={onCleanY2dTemp}
+              />
+            )}
           </div>
         </div>
       )}
 
       {/* ================= TAB 4: 数据复盘 ================= */}
       {tab === 'metrics' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <div className="form-grid-2">
-            {(
-              [
-                ['douyin', '🎵 抖音实测数据'],
-                ['wechat', '💚 微信视频号实测数据'],
-              ] as const
-            ).map(([plat, title]) => {
-              const m = metaDraft.metrics[plat];
-              const setField = (k: keyof typeof m, raw: string) => {
-                const valNum = raw.trim() === '' ? null : Number(raw);
-                setMetaDraft({
-                  ...metaDraft,
-                  metrics: {
-                    ...metaDraft.metrics,
-                    [plat]: { ...m, [k]: Number.isNaN(valNum) ? null : valNum },
-                  },
-                });
-              };
-              return (
-                <div className="card" key={plat} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                  <h3 style={{ margin: 0, fontSize: 15.5 }}>{title}</h3>
-                  <div className="form-grid-2">
-                    <label className="field">
-                      <span className="field-label">播放量</span>
-                      <input
-                        type="number"
-                        className="input"
-                        placeholder="如 15800"
-                        value={m.views ?? ''}
-                        onChange={(e) => setField('views', e.target.value)}
-                      />
-                    </label>
-                    <label className="field">
-                      <span className="field-label">完播率 (%)</span>
-                      <input
-                        type="number"
-                        step="0.1"
-                        className="input"
-                        placeholder="如 34.5"
-                        value={m.completionRate ?? ''}
-                        onChange={(e) => setField('completionRate', e.target.value)}
-                      />
-                    </label>
-                    <label className="field">
-                      <span className="field-label">5s 完播率 (%)</span>
-                      <input
-                        type="number"
-                        step="0.1"
-                        className="input"
-                        placeholder="目标 45~52"
-                        value={m.fiveSecRate ?? ''}
-                        onChange={(e) => setField('fiveSecRate', e.target.value)}
-                      />
-                    </label>
-                    <label className="field">
-                      <span className="field-label">2s 跳出率 (%)</span>
-                      <input
-                        type="number"
-                        step="0.1"
-                        className="input"
-                        placeholder="红线 ≤30"
-                        value={m.twoSecBounce ?? ''}
-                        onChange={(e) => setField('twoSecBounce', e.target.value)}
-                      />
-                    </label>
-                    <label className="field">
-                      <span className="field-label">点赞数</span>
-                      <input
-                        type="number"
-                        className="input"
-                        value={m.likes ?? ''}
-                        onChange={(e) => setField('likes', e.target.value)}
-                      />
-                    </label>
-                    <label className="field">
-                      <span className="field-label">转发数</span>
-                      <input
-                        type="number"
-                        className="input"
-                        value={m.shares ?? ''}
-                        onChange={(e) => setField('shares', e.target.value)}
-                      />
-                    </label>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <label className="field">
-              <span className="field-label">本期复盘笔记（为什么爆了 / 哪里掉了完播 / 下期如何改）</span>
-              <textarea
-                className="textarea"
-                style={{ minHeight: 110 }}
-                placeholder="例如：前 3 秒太空沸腾镜头拉高了 5s 完播率，片尾 4 秒反问让评论率提升..."
-                value={metaDraft.notes || ''}
-                onChange={(e) => setMetaDraft({ ...metaDraft, notes: e.target.value })}
-              />
-            </label>
-            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-              <button className="btn btn-primary" onClick={() => handleSaveMeta(metaDraft)}>
-                💾 保存复盘数据
-              </button>
-            </div>
-          </div>
-        </div>
+        <MetricsTab
+          metaDraft={metaDraft}
+          onChange={setMetaDraft}
+          onSave={(next) => handleSaveMeta(next)}
+        />
       )}
     </div>
   );

@@ -10,6 +10,7 @@ kepu-video 创作工作台本地后端服务
 
 from __future__ import annotations
 
+import atexit
 import json
 import mimetypes
 import os
@@ -28,7 +29,7 @@ from datetime import datetime
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 WORKBENCH_DIR = Path(__file__).resolve().parent
@@ -40,10 +41,55 @@ BGM_DIR = PUBLIC_DIR / "bgm"
 IDEAS_FILE = EPISODES_DIR / "IDEAS.md"
 META_FILE = EPISODES_DIR / "workspace_meta.json"
 
-# 让 scripts/pipeline.py 与 trend_scout.py 可直接导入复用
+# 让 workbench/services、scripts/pipeline.py 与 trend_scout.py 可直接导入复用
+if str(WORKBENCH_DIR) not in sys.path:
+    sys.path.insert(0, str(WORKBENCH_DIR))
 sys.path.insert(0, str(ROOT_DIR / "scripts"))
 import pipeline as kp  # noqa: E402
 import trend_scout  # noqa: E402
+from services.storage import (  # noqa: E402
+    ARCHIVED_ROOT,
+    PUBLISHED_ROOT,
+    _META_LOCK,
+    atomic_write_json as _atomic_write_json,
+    load_workspace_meta as _load_workspace_meta,
+    organize_out_directories as _organize_out_directories,
+    resolve_out_dir as _resolve_out_dir,
+    save_workspace_meta as _save_workspace_meta,
+    update_workspace_meta as _update_workspace_meta,
+)
+from services.tasks import (  # noqa: E402
+    HEAVY_QUEUE,
+    TASK_ORDER,
+    TASKS,
+    TaskRecord,
+    _TASK_LOCK,
+    cancel_task as _cancel_task,
+    cleanup_running_tasks as _cleanup_running_tasks,
+    start_task as _start_task,
+)
+
+# 让 scripts/y2d 合规质检模块可直接导入复用
+Y2D_DIR = ROOT_DIR / "scripts" / "y2d"
+if str(Y2D_DIR) not in sys.path:
+    sys.path.insert(0, str(Y2D_DIR))
+try:
+    import douyin_compliance as y2d_compliance  # noqa: E402
+except Exception:
+    y2d_compliance = None
+
+Y2D_PYTHON = "/opt/homebrew/bin/python3.13" if Path("/opt/homebrew/bin/python3.13").exists() else sys.executable
+
+
+def _find_episode_script(slug: str) -> tuple[Path | None, str]:
+    """定位剧集源脚本并识别产线类型：remotion (script.json) | y2d (dub_script.json)。"""
+    sp = EPISODES_DIR / slug / "script.json"
+    if sp.is_file():
+        return sp, "remotion"
+    dp = EPISODES_DIR / slug / "dub_script.json"
+    if dp.is_file():
+        return dp, "y2d"
+    return None, ""
 
 THEMES_INFO = [
     {"id": "dark_yellow", "name": "经典黑底黄字", "bg": "#0A0A0B", "accent": "#FFE600", "text": "#FFFFFF", "isLight": False},
@@ -62,9 +108,10 @@ VOICES_INFO = [
 ]
 
 SCENE_TYPES = [
-    {"id": "video", "label": "动态视频 (video)", "desc": "全屏/画中画动态奇观镜头（高留存主力）"},
-    {"id": "stickman", "label": "火柴人小剧场 (stickman)", "desc": "声画同步动作+气泡+道具（高留存主力）"},
-    {"id": "diagram", "label": "高级 MG 架构对比 (diagram)", "desc": "Motion Canvas 风格毛玻璃节点+SVG能量光流（取代火柴人）"},
+    {"id": "video", "label": "动态视频 (video)", "desc": "全屏/画中画动态演示或电影运镜多图（高留存主力）"},
+    {"id": "diagram", "label": "高级 MG 架构对比 (diagram)", "desc": "Motion Canvas 风格毛玻璃节点+SVG能量光流（科技/AI 优先）"},
+    {"id": "collage", "label": "杂志拼贴 B-roll (collage)", "desc": "商业杂志风剪报拼贴+荧光笔划重点+红印章"},
+    {"id": "stickman", "label": "火柴人小剧场 (stickman)", "desc": "声画同步动作+气泡+道具（生活科普备用）"},
     {"id": "hook", "label": "黄金3秒钩子 (hook)", "desc": "大字砸屏 + 数字冲击 + 贴纸"},
     {"id": "versus", "label": "双雄对比 (versus)", "desc": "新旧方案 / 左右 PK 对撞"},
     {"id": "flow", "label": "架构流程 (flow)", "desc": "原理节点依次点亮与连线生长"},
@@ -81,47 +128,7 @@ SCENE_TYPES = [
 
 ALLOWED_UPLOAD_EXTS = {".mp4", ".mov", ".webm", ".m4v", ".png", ".jpg", ".jpeg", ".webp", ".gif"}
 
-_META_LOCK = threading.Lock()
-_TASK_LOCK = threading.Lock()
-
-
-def _atomic_write_json(path: Path, data: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
-            f.write("\n")
-        os.replace(tmp_name, path)
-    except Exception:
-        if os.path.exists(tmp_name):
-            os.unlink(tmp_name)
-        raise
-
-
-def _load_workspace_meta() -> dict[str, Any]:
-    with _META_LOCK:
-        if not META_FILE.exists():
-            return {"version": 1, "episodes": {}, "customIdeas": []}
-        try:
-            data = json.loads(META_FILE.read_text(encoding="utf-8"))
-            if not isinstance(data, dict):
-                return {"version": 1, "episodes": {}, "customIdeas": []}
-            data.setdefault("version", 1)
-            data.setdefault("episodes", {})
-            data.setdefault("customIdeas", [])
-            return data
-        except Exception:
-            return {"version": 1, "episodes": {}, "customIdeas": []}
-
-
-def _save_workspace_meta(data: dict[str, Any]) -> None:
-    with _META_LOCK:
-        _atomic_write_json(META_FILE, data)
-
-
-PUBLISHED_ROOT = OUT_DIR / "已发布"
-ARCHIVED_ROOT = OUT_DIR / "归档"
+# 元数据持久化、out/ 目录管理与后台任务队列已拆至 workbench/services/{storage,tasks}.py
 
 
 def _infer_platform_routing(track: str) -> tuple[str, list[str]]:
@@ -199,55 +206,39 @@ def _merge_episode_meta(
     return base
 
 
-def _resolve_out_dir(slug: str) -> tuple[Path, bool, bool, str]:
-    """
-    统一解析剧集输出目录，兼容 4 种状态：
-    1. out/<slug>（待发布活跃目录）
-    2. out/已发布/<slug>-已发布（标准已发布归档目录）
-    3. out/<slug>-已发布（外层散落旧目录）
-    4. out/归档/<slug>*（废弃/撞题归档目录）
-    返回 (resolved_dir, is_published_dir, has_duplicate_dirs, bucket)
-    bucket: 'pending' | 'published' | 'archived'
-    """
-    std_dir = OUT_DIR / slug
-    nested_pub_dir = PUBLISHED_ROOT / f"{slug}-已发布"
-    nested_pub_plain = PUBLISHED_ROOT / slug
-    flat_pub_dir = OUT_DIR / f"{slug}-已发布"
-
-    arch_match: Path | None = None
-    if ARCHIVED_ROOT.is_dir():
-        for cand in sorted(ARCHIVED_ROOT.iterdir()):
-            if cand.is_dir() and (cand.name == slug or cand.name.startswith(f"{slug}-")):
-                arch_match = cand
-                break
-
-    pub_candidates = [d for d in (nested_pub_dir, nested_pub_plain, flat_pub_dir) if d.is_dir()]
-    std_exists = std_dir.is_dir()
-
-    if std_exists and pub_candidates:
-        pub_dir = pub_candidates[0]
-        std_final = std_dir / f"{slug}_final.mp4"
-        pub_final = pub_dir / f"{slug}_final.mp4"
-        std_m = std_final.stat().st_mtime if std_final.exists() else std_dir.stat().st_mtime
-        pub_m = pub_final.stat().st_mtime if pub_final.exists() else pub_dir.stat().st_mtime
-        if std_m >= pub_m:
-            return std_dir, True, True, "published"
-        return pub_dir, True, True, "published"
-    if pub_candidates:
-        return pub_candidates[0], True, len(pub_candidates) > 1, "published"
-    if arch_match is not None:
-        return arch_match, False, False, "archived"
-    return std_dir, False, False, "pending"
+# _resolve_out_dir 由 services.storage 导入
 
 
-def _build_structured_publish_copy(ep: dict[str, Any]) -> dict[str, Any]:
+def _build_structured_publish_copy(ep: dict[str, Any], pipeline: str = "remotion") -> dict[str, Any]:
     """构造前端一键复制所需的单平台结构化标题、正文、标签与置顶首评（严格无方案 B）。"""
+    if pipeline == "y2d":
+        pkg = ep.get("package") or {}
+        title = str(ep.get("title") or "").strip()
+        short_title = kp._truncate_text(str(pkg.get("short_title") or pkg.get("wechat_short_title") or title).strip(), 16)
+        douyin_title = kp._truncate_text(str(pkg.get("douyin_title") or title).strip(), 30)
+        raw_tags = pkg.get("tags") or ["硬核科普", "冷知识", "海外科普"]
+        tags = [str(t).lstrip("#").strip() for t in raw_tags if str(t).strip()][:5]
+        tags_line = "".join(f"#{t} " for t in tags)
+        pin_question = str(pkg.get("pin_comment") or (ep.get("outro") or {}).get("text") or "").strip()
+        desc = str(pkg.get("description") or (ep.get("cold_open") or {}).get("text") or title).strip()
+        return {
+            "primaryPlatform": "wechat",
+            "targetPlatforms": ["douyin", "wechat"],
+            "douyinTitle": douyin_title,
+            "douyinDesc": f"{desc}\n\n{tags_line}" if tags_line else desc,
+            "wechatShortTitle": short_title,
+            "wechatDesc": f"{title}\n{desc}\n\n👍 涨知识了点个「推荐」，让更多朋友看到！\n💬 {pin_question}\n\n{tags_line}",
+            "tags": tags,
+            "tagsLine": tags_line,
+            "pinQuestion": pin_question,
+        }
+
     title = str(ep.get("title") or "").strip()
     topic = str(ep.get("topic") or title).strip()
     short_title = kp._truncate_text(str(ep.get("shortTitle") or title).strip(), 16)
     douyin_title = kp._truncate_text(title, 30)
     tags = kp._infer_tags(ep)[:5]
-    tags_line = " ".join(f"#{t}" for t in tags)
+    tags_line = "".join(f"#{t} " for t in tags)
     pin_question = str(ep.get("pinQuestion") or "").strip()
     if not pin_question:
         for sc in reversed(ep.get("scenes") or []):
@@ -257,8 +248,8 @@ def _build_structured_publish_copy(ep: dict[str, Any]) -> dict[str, Any]:
                 break
     track = ep.get("contentTrack") or kp._detect_content_track(ep)
     primary_platform, target_platforms = _infer_platform_routing(track)
-    douyin_desc = f"{topic}\n\n{tags_line}".strip()
-    wechat_desc = f"{title}\n{topic}\n\n👍 涨知识了点个「推荐」，让更多朋友看到！\n💬 {pin_question}\n\n{tags_line}".strip()
+    douyin_desc = f"{topic}\n\n{tags_line}" if tags_line else topic
+    wechat_desc = f"{title}\n{topic}\n\n👍 涨知识了点个「推荐」，让更多朋友看到！\n💬 {pin_question}\n\n{tags_line}"
     return {
         "primaryPlatform": primary_platform,
         "targetPlatforms": target_platforms,
@@ -272,44 +263,43 @@ def _build_structured_publish_copy(ep: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _organize_out_directories() -> dict[str, Any]:
-    """一键整理 out/ 目录：将散落在外层的 *-已发布 移入 out/已发布/，误放的 *-待发布 移回 out/<slug>。"""
-    PUBLISHED_ROOT.mkdir(parents=True, exist_ok=True)
-    ARCHIVED_ROOT.mkdir(parents=True, exist_ok=True)
-    moved: list[dict[str, str]] = []
-    skipped: list[str] = []
+_DOUYIN_QR_LOCK = threading.Lock()
+_DOUYIN_QR_PATH: Path | None = None
 
-    for d in sorted(OUT_DIR.iterdir()):
-        if not d.is_dir() or d.name in ("已发布", "归档"):
-            continue
-        if d.name.endswith("-已发布"):
-            target = PUBLISHED_ROOT / d.name
-            if not target.exists():
-                shutil.move(str(d), str(target))
-                moved.append({"from": f"out/{d.name}", "to": f"out/已发布/{target.name}"})
-            else:
-                skipped.append(f"out/{d.name}（目标已存在）")
-        elif d.name.endswith("-归档") or d.name.endswith("-撞题归档"):
-            target = ARCHIVED_ROOT / d.name
-            if not target.exists():
-                shutil.move(str(d), str(target))
-                moved.append({"from": f"out/{d.name}", "to": f"out/归档/{target.name}"})
-            else:
-                skipped.append(f"out/{d.name}（目标已存在）")
 
-    for d in sorted(PUBLISHED_ROOT.iterdir()):
-        if not d.is_dir():
-            continue
-        if d.name.endswith("-待发布"):
-            clean_slug = d.name[:-4]
-            target = OUT_DIR / clean_slug
-            if not target.exists():
-                shutil.move(str(d), str(target))
-                moved.append({"from": f"out/已发布/{d.name}", "to": f"out/{target.name}"})
-            else:
-                skipped.append(f"out/已发布/{d.name}（目标已存在）")
+def _resolve_douyin_cli() -> str | None:
+    env_bin = os.environ.get("DOUYIN_OPEN_CLI_BIN", "").strip()
+    if env_bin and Path(env_bin).is_file():
+        return env_bin
+    home_bin = Path.home() / ".local" / "bin" / "douyin-open-cli"
+    if home_bin.is_file():
+        return str(home_bin)
+    return shutil.which("douyin-open-cli")
 
-    return {"moved": moved, "skipped": skipped, "movedCount": len(moved)}
+
+def _run_douyin_cli_json(args: list[str], timeout: int = 30) -> tuple[int, dict[str, Any], str]:
+    cli_bin = _resolve_douyin_cli()
+    if not cli_bin:
+        return 127, {}, "未安装 douyin-open-cli（请先运行官方安装脚本至 ~/.local/bin/douyin-open-cli）"
+    proc = subprocess.run([cli_bin, *args], capture_output=True, text=True, timeout=timeout)
+    raw = (proc.stdout or "").strip()
+    parsed: dict[str, Any] = {}
+    if raw:
+        try:
+            parsed = json.loads(raw)
+        except json.JSONDecodeError:
+            for line in reversed(raw.splitlines()):
+                line = line.strip()
+                if line.startswith("{") and line.endswith("}"):
+                    try:
+                        parsed = json.loads(line)
+                        break
+                    except Exception:
+                        pass
+    return proc.returncode, parsed, (proc.stderr or "").strip()
+
+
+# _organize_out_directories 由 services.storage 导入
 
 
 def _estimate_duration_sec(ep: dict[str, Any]) -> tuple[int, float]:
@@ -345,24 +335,44 @@ def _scan_episode_assets(slug: str, ep: dict[str, Any]) -> dict[str, Any]:
         if stype == "video":
             vc = vis.get("video") or {}
             src = str(vc.get("src") or "").strip()
+            fallback_imgs = [str(x).strip() for x in (vc.get("fallbackImages") or []) if str(x).strip()]
             prompt = str(vc.get("placeholderPrompt") or "").strip()
-            is_todo = (not src) or src.upper().startswith("TODO")
-            abs_path = (PUBLIC_DIR / src) if not is_todo else None
-            exists = bool(abs_path and abs_path.is_file())
-            size_mb = round(abs_path.stat().st_size / (1024 * 1024), 2) if exists and abs_path else 0.0
-            clips.append({
-                "sceneId": sid,
-                "sceneIndex": idx,
-                "kind": "video",
-                "src": src,
-                "exists": exists,
-                "isTodo": is_todo,
-                "sizeMb": size_mb,
-                "prompt": prompt,
-                "badge": str(vc.get("badge") or ""),
-                "layout": str(vc.get("layout") or "fullscreen"),
-                "url": f"/media/public/{urllib.parse.quote(src)}" if exists else None,
-            })
+            if src or not fallback_imgs:
+                is_todo = (not src) or src.upper().startswith("TODO")
+                abs_path = (PUBLIC_DIR / src) if not is_todo else None
+                exists = bool(abs_path and abs_path.is_file())
+                size_mb = round(abs_path.stat().st_size / (1024 * 1024), 2) if exists and abs_path else 0.0
+                clips.append({
+                    "sceneId": sid,
+                    "sceneIndex": idx,
+                    "kind": "video",
+                    "src": src,
+                    "exists": exists,
+                    "isTodo": is_todo,
+                    "sizeMb": size_mb,
+                    "prompt": prompt,
+                    "badge": str(vc.get("badge") or ""),
+                    "layout": str(vc.get("layout") or "fullscreen"),
+                    "url": f"/media/public/{urllib.parse.quote(src)}" if exists else None,
+                })
+            for fidx, fsrc in enumerate(fallback_imgs):
+                f_todo = fsrc.upper().startswith("TODO")
+                f_abs = (PUBLIC_DIR / fsrc) if not f_todo else None
+                f_exists = bool(f_abs and f_abs.is_file())
+                f_size = round(f_abs.stat().st_size / (1024 * 1024), 2) if f_exists and f_abs else 0.0
+                clips.append({
+                    "sceneId": f"{sid}#img{fidx + 1}",
+                    "sceneIndex": idx,
+                    "kind": "media",
+                    "src": fsrc,
+                    "exists": f_exists,
+                    "isTodo": f_todo,
+                    "sizeMb": f_size,
+                    "prompt": f"0-Flow 电影运镜图 #{fidx + 1}",
+                    "badge": str(vc.get("badge") or ""),
+                    "layout": str(vc.get("layout") or "fullscreen"),
+                    "url": f"/media/public/{urllib.parse.quote(fsrc)}" if f_exists else None,
+                })
         elif stype == "media":
             mc = vis.get("media") or {}
             src = str(mc.get("src") or "").strip()
@@ -388,11 +398,47 @@ def _scan_episode_assets(slug: str, ep: dict[str, Any]) -> dict[str, Any]:
     return {"totalClips": len(clips), "missingClips": missing, "clips": clips}
 
 
-def _get_render_info(slug: str, script_path: Path) -> tuple[dict[str, Any], bool, str]:
+def _resolve_y2d_covers(out_dir: Path, slug: str) -> tuple[Path | None, list[dict[str, str]]]:
+    """扫描 y2d 产线的四尺寸封面（9:16、3:4、16:9、4:3），返回主封面与全部封面列表。"""
+    specs = [
+        ("9:16 抖音", [f"{slug}_cover_9x16.jpeg", f"{slug}_cover_9x16.jpg", "cover_9x16.jpeg", "cover_9x16.jpg"]),
+        ("3:4 视频号", [f"{slug}_cover_3x4.jpeg", f"{slug}_cover_3x4.jpg", "cover_3x4.jpeg", "cover_3x4.jpg"]),
+        ("16:9 B站横屏", [f"{slug}_bilibili_16x9.jpeg", f"{slug}_cover_16x9.jpeg", "cover_16x9.jpeg", "cover_16x9.jpg"]),
+        ("4:3 B站方图", [f"{slug}_bilibili_4x3.jpeg", f"{slug}_cover_4x3.jpeg", "cover_4x3.jpeg", "cover_4x3.jpg"]),
+    ]
+    found: list[dict[str, str]] = []
+    primary: Path | None = None
+    if out_dir.is_dir():
+        for label, names in specs:
+            for nm in names:
+                p = out_dir / nm
+                if p.is_file():
+                    if primary is None:
+                        primary = p
+                    found.append({
+                        "label": label,
+                        "name": p.name,
+                        "url": f"/media/out/{urllib.parse.quote(slug)}/{urllib.parse.quote(p.name)}?v={int(p.stat().st_mtime)}",
+                    })
+                    break
+    return primary, found
+
+
+def _get_render_info(slug: str, script_path: Path, pipeline: str = "remotion") -> tuple[dict[str, Any], bool, str]:
     out_dir, is_legacy_pub, has_dup, out_bucket = _resolve_out_dir(slug)
     final_mp4 = out_dir / f"{slug}_final.mp4"
+    if not final_mp4.is_file() and pipeline == "y2d" and out_dir.is_dir():
+        cands = sorted(out_dir.glob("*_final.mp4")) or sorted(out_dir.glob("*.mp4"))
+        if cands:
+            final_mp4 = cands[0]
     dry_mp4 = out_dir / f"{slug}_dry.mp4"
-    cover_jpg = out_dir / f"{slug}_cover.jpeg"
+    extra_covers: list[dict[str, str]] = []
+    if pipeline == "y2d":
+        cover_jpg, extra_covers = _resolve_y2d_covers(out_dir, slug)
+        if cover_jpg is None:
+            cover_jpg = out_dir / f"{slug}_cover.jpeg"
+    else:
+        cover_jpg = out_dir / f"{slug}_cover.jpeg"
     pub_txt = out_dir / "douyin_publish_info.txt"
     timeline_json = EPISODES_DIR / slug / "timeline.json"
 
@@ -437,18 +483,59 @@ def _get_render_info(slug: str, script_path: Path) -> tuple[dict[str, Any], bool
         "hasDuplicateOutDirs": has_dup,
         "finalUrl": f"/media/out/{urllib.parse.quote(slug)}/{urllib.parse.quote(final_mp4.name)}?v={int(final_mtime)}" if has_final else None,
         "coverUrl": f"/media/out/{urllib.parse.quote(slug)}/{urllib.parse.quote(cover_jpg.name)}?v={int(cover_jpg.stat().st_mtime)}" if cover_jpg.is_file() else None,
+        "extraCovers": extra_covers,
     }
     return info, is_legacy_pub, out_bucket
 
 
+_SUMMARY_CACHE_LOCK = threading.Lock()
+_SUMMARY_CACHE: dict[str, tuple[tuple[Any, ...], dict[str, Any]]] = {}
+
+
+def _episode_cache_key(script_path: Path, ws_meta: dict[str, Any]) -> tuple[Any, ...]:
+    slug = script_path.parent.name
+    try:
+        sp_mtime = script_path.stat().st_mtime_ns
+    except OSError:
+        sp_mtime = 0
+    tl_path = EPISODES_DIR / slug / "timeline.json"
+    try:
+        tl_mtime = tl_path.stat().st_mtime_ns if tl_path.is_file() else 0
+    except OSError:
+        tl_mtime = 0
+    out_dir, is_pub, has_dup, bucket = _resolve_out_dir(slug)
+    try:
+        out_mtime = out_dir.stat().st_mtime_ns if out_dir.is_dir() else 0
+    except OSError:
+        out_mtime = 0
+    meta_json = json.dumps(ws_meta.get("episodes", {}).get(slug) or {}, sort_keys=True, ensure_ascii=False)
+    return (str(script_path), sp_mtime, tl_mtime, str(out_dir), out_mtime, is_pub, has_dup, bucket, meta_json)
+
+
+def _summarize_episode_cached(script_path: Path, ws_meta: dict[str, Any]) -> dict[str, Any]:
+    """带 mtime 增量缓存的剧集摘要计算，避免 100+ 剧集每次刷新重复全量解析与校验。"""
+    key = _episode_cache_key(script_path, ws_meta)
+    cache_id = str(script_path)
+    with _SUMMARY_CACHE_LOCK:
+        hit = _SUMMARY_CACHE.get(cache_id)
+        if hit is not None and hit[0] == key:
+            return hit[1]
+    summary = _summarize_episode(script_path, ws_meta)
+    with _SUMMARY_CACHE_LOCK:
+        _SUMMARY_CACHE[cache_id] = (key, summary)
+    return summary
+
+
 def _summarize_episode(script_path: Path, ws_meta: dict[str, Any]) -> dict[str, Any]:
     slug = script_path.parent.name
+    pipeline = "y2d" if script_path.name == "dub_script.json" else "remotion"
     try:
         ep = json.loads(script_path.read_text(encoding="utf-8"))
     except Exception as exc:
         return {
             "slug": slug,
             "dirSlug": slug,
+            "pipeline": pipeline,
             "title": f"[JSON 解析失败] {slug}",
             "shortTitle": "",
             "topic": str(exc),
@@ -457,9 +544,9 @@ def _summarize_episode(script_path: Path, ws_meta: dict[str, Any]) -> dict[str, 
             "bgmVolume": 0.24,
             "voice": "zh-CN-YunxiNeural",
             "rate": "+20%",
-            "contentTrack": "ai_frontier",
-            "contentFormat": "short",
-            "primaryPlatform": "douyin",
+            "contentTrack": "overseas_dub" if pipeline == "y2d" else "ai_frontier",
+            "contentFormat": "deep" if pipeline == "y2d" else "short",
+            "primaryPlatform": "wechat" if pipeline == "y2d" else "douyin",
             "targetPlatforms": ["douyin", "wechat"],
             "tags": [],
             "pinQuestion": "",
@@ -472,18 +559,77 @@ def _summarize_episode(script_path: Path, ws_meta: dict[str, Any]) -> dict[str, 
             "meta": _default_episode_meta(False),
         }
 
+    if pipeline == "y2d":
+        errs: list[str] = []
+        warns: list[str] = []
+        if y2d_compliance is not None:
+            try:
+                findings = y2d_compliance.check_json_detailed(script_path)
+                for f in findings:
+                    loc = getattr(f, "location", None) or getattr(f, "field", "unknown")
+                    detail = getattr(f, "message", None) or getattr(f, "match", "")
+                    lvl = getattr(f, "level", None) or getattr(f, "severity", "warn")
+                    msg = f"[{loc}] {detail}"
+                    if lvl == "block":
+                        errs.append(msg)
+                    else:
+                        warns.append(msg)
+            except Exception as exc:
+                warns.append(f"[y2d合规质检异常] {exc}")
+        val_status = "error" if errs else ("warn" if warns else "ok")
+        segs = ep.get("segments") or []
+        total_chars = sum(len(re.sub(r"\s+", "", str(s.get("text") or ""))) for s in segs if isinstance(s, dict))
+        est_sec = round(float(segs[-1].get("end") or 0.0), 1) if segs and isinstance(segs[-1], dict) else 0.0
+        pkg = ep.get("package") or {}
+        src_vid = ep.get("source_video") or {}
+        src_author = str(src_vid.get("author") or "").strip()
+        src_title = str(src_vid.get("title") or "").strip()
+        topic_str = f"海外复刻 · {src_author}《{src_title}》" if src_title else str((ep.get("cold_open") or {}).get("text") or "")
+        render_info, is_legacy_pub, _ = _get_render_info(slug, script_path, pipeline="y2d")
+        if render_info.get("actualDurationSec") is None and est_sec > 0:
+            render_info["actualDurationSec"] = est_sec
+        target_platforms = ["douyin", "wechat"]
+        meta = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), is_legacy_pub, target_platforms)
+        return {
+            "slug": ep.get("episode_id") or slug,
+            "dirSlug": slug,
+            "pipeline": "y2d",
+            "title": ep.get("title") or slug,
+            "shortTitle": str(pkg.get("short_title") or pkg.get("wechat_short_title") or ""),
+            "topic": topic_str,
+            "theme": "y2d_16x9",
+            "bgm": str(pkg.get("bgm") or "suspense_reveal"),
+            "bgmVolume": 0.14,
+            "voice": str((ep.get("tts") or {}).get("voice") or "40f46a34"),
+            "rate": "1.0x",
+            "contentTrack": "overseas_dub",
+            "contentFormat": "deep",
+            "primaryPlatform": "wechat",
+            "targetPlatforms": target_platforms,
+            "tags": [str(t).lstrip("#") for t in (pkg.get("tags") or [])],
+            "pinQuestion": str(pkg.get("pin_comment") or (ep.get("outro") or {}).get("text") or ""),
+            "sceneCount": len(segs),
+            "totalChars": total_chars,
+            "estDurationSec": est_sec,
+            "validation": {"errors": errs, "warnings": warns, "status": val_status},
+            "assets": {"totalClips": 1 if ep.get("raw_video") else 0, "missingClips": 0, "clips": []},
+            "render": render_info,
+            "meta": meta,
+        }
+
     errs, warns = kp.validate_script(script_path)
     val_status = "error" if errs else ("warn" if warns else "ok")
     total_chars, est_sec = _estimate_duration_sec(ep)
     assets = _scan_episode_assets(slug, ep)
     track = ep.get("contentTrack") or kp._detect_content_track(ep)
     primary_platform, target_platforms = _infer_platform_routing(track)
-    render_info, is_legacy_pub, _ = _get_render_info(slug, script_path)
+    render_info, is_legacy_pub, _ = _get_render_info(slug, script_path, pipeline="remotion")
     meta = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), is_legacy_pub, target_platforms)
 
     return {
         "slug": ep.get("slug") or slug,
         "dirSlug": slug,
+        "pipeline": "remotion",
         "title": ep.get("title") or slug,
         "shortTitle": ep.get("shortTitle") or "",
         "topic": ep.get("topic") or "",
@@ -599,138 +745,34 @@ def _load_bgm_catalog() -> list[dict[str, Any]]:
 # 后台任务管理器（渲染 / 换 BGM / 批量渲染 / Remotion Studio）
 # ============================================================
 
-@dataclass
-class TaskRecord:
-    id: str
-    kind: str  # render | swap-bgm | batch-render | studio
-    slug: str
-    label: str
-    cmd: list[str]
-    status: str = "running"  # running | done | error | cancelled
-    startedAt: int = field(default_factory=lambda: int(time.time() * 1000))
-    finishedAt: int | None = None
-    exitCode: int | None = None
-    logs: list[str] = field(default_factory=list)
-    proc: subprocess.Popen | None = field(default=None, repr=False)
-
-    def to_dict(self, since: int = 0) -> dict[str, Any]:
-        return {
-            "id": self.id,
-            "kind": self.kind,
-            "slug": self.slug,
-            "label": self.label,
-            "status": self.status,
-            "startedAt": self.startedAt,
-            "finishedAt": self.finishedAt,
-            "exitCode": self.exitCode,
-            "totalLogs": len(self.logs),
-            "logs": self.logs[since:],
-        }
-
-
-TASKS: dict[str, TaskRecord] = {}
-TASK_ORDER: list[str] = []
-
-
-def _has_running_heavy_task() -> TaskRecord | None:
-    with _TASK_LOCK:
-        for tid in reversed(TASK_ORDER):
-            t = TASKS[tid]
-            if t.status == "running" and t.kind in ("render", "batch-render"):
-                return t
-    return None
-
-
-def _start_task(kind: str, slug: str, label: str, cmd: list[str]) -> TaskRecord:
-    if kind in ("render", "batch-render"):
-        running = _has_running_heavy_task()
-        if running:
-            raise RuntimeError(f"当前已有渲染任务正在执行：{running.label}，请等待完成或先取消。")
-
-    tid = uuid.uuid4().hex[:10]
-    rec = TaskRecord(id=tid, kind=kind, slug=slug, label=label, cmd=cmd)
-    with _TASK_LOCK:
-        TASKS[tid] = rec
-        TASK_ORDER.append(tid)
-        if len(TASK_ORDER) > 30:
-            old = TASK_ORDER.pop(0)
-            if TASKS[old].status != "running":
-                TASKS.pop(old, None)
-
-    def _runner() -> None:
-        env = os.environ.copy()
-        env["PYTHONUNBUFFERED"] = "1"
-        try:
-            rec.logs.append(f"$ {' '.join(cmd)}")
-            proc = subprocess.Popen(
-                cmd,
-                cwd=str(ROOT_DIR),
-                stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT,
-                text=True,
-                bufsize=1,
-                env=env,
-                start_new_session=True,
-            )
-            rec.proc = proc
-            assert proc.stdout is not None
-            for line in proc.stdout:
-                rec.logs.append(line.rstrip("\n"))
-                if len(rec.logs) > 2000:
-                    rec.logs = rec.logs[-1500:]
-            rc = proc.wait()
-            rec.exitCode = rc
-            if rec.status == "running":
-                rec.status = "done" if rc == 0 else "error"
-        except Exception as exc:
-            rec.logs.append(f"❌ 执行异常: {exc}")
-            rec.status = "error"
-            rec.exitCode = -1
-        finally:
-            rec.finishedAt = int(time.time() * 1000)
-
-    threading.Thread(target=_runner, daemon=True).start()
-    return rec
-
-
-def _cancel_task(tid: str) -> bool:
-    with _TASK_LOCK:
-        rec = TASKS.get(tid)
-        if not rec or rec.status != "running":
-            return False
-        rec.status = "cancelled"
-        rec.logs.append("🛑 用户已手动取消任务")
-        proc = rec.proc
-    if proc and proc.poll() is None:
-        try:
-            os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
-        except Exception:
-            try:
-                proc.terminate()
-            except Exception:
-                pass
-    return True
+# TaskRecord / TASKS / HEAVY_QUEUE / _start_task / _cancel_task 已拆至 services/tasks.py
 
 
 def _build_starter_script(slug: str, title: str, topic: str, content_track: str, content_format: str, short_title: str) -> dict[str, Any]:
-    st = short_title.strip() if short_title else title[:14]
+    track = (content_track or "ai_tools").strip().lower()
+    is_ai_tools = track == "ai_tools"
+    st = re.sub(r"[，,！!。.]", " ", (short_title.strip() if short_title else title[:14])).strip()[:16]
+    if len(st) < 6:
+        st = (st + " 硬核深度解析")[:14]
+    cover_line1 = (title[:5] or ("X万星神器" if is_ai_tools else "核心悬念")).strip()
+    cover_line2 = (title[5:11] or ("免费平替！" if is_ai_tools else "反常识真相")).strip()
     return {
         "slug": slug,
         "title": title,
         "shortTitle": st,
-        "coverTitle": [title[:6] or "核心悬念", title[6:13] or "反常识真相", "99%的人想错了"],
-        "topic": topic or f"一分钟讲透 {title} 的底层原理",
-        "tags": ["硬核科普", "涨知识", "科学原理", "冷知识"],
-        "pinQuestion": f"如果是你遇到「{st}」，你会怎么选？评论区聊聊！",
-        "contentTrack": content_track or "extreme_science",
+        "coverTitle": [cover_line1, cover_line2],
+        "topic": topic or (f"免费开源神器，直接替代高价付费软件" if is_ai_tools else f"一分钟讲透 {title} 的底层原理"),
+        "tags": ["GitHub", "开源项目", "AI工具", "效率神器", "免费软件"] if is_ai_tools else ["硬核科普", "涨知识", "科学原理", "冷知识"],
+        "pinQuestion": "你最想用它替代哪款付费软件？直接打软件名或【开源】领地址！" if is_ai_tools else f"关于「{st}」，你选 A 还是 B？评论区扣 1 或 2！",
+        "contentTrack": track,
         "contentFormat": content_format or "short",
         "accountName": "AI风向标",
         "accountTag": "AI TRENDS",
         "theme": "dark_yellow",
         "voice": "zh-CN-YunxiNeural",
         "rate": "+21%",
-        "bgm": "suspense_reveal",
-        "bgmVolume": 0.28,
+        "bgm": "tech_pulse" if is_ai_tools else "suspense_reveal",
+        "bgmVolume": 0.24,
         "fps": 30,
         "width": 1080,
         "height": 1920,
@@ -738,85 +780,88 @@ def _build_starter_script(slug: str, title: str, topic: str, content_track: str,
             {
                 "id": "scene-1-video-hook",
                 "type": "video",
-                "narration": f"你绝对想不到！关于{st}，其实99%的人都被常识骗了，真实结果比你想象的离奇十倍！",
+                "narration": (
+                    f"刚刚飙破万星！这款完全免费的开源神器，直接把几百块一年的付费软件按在地上摩擦！"
+                    if is_ai_tools
+                    else f"你绝对想不到！关于{st}，其实九成人都被直觉骗了，真实结果完全反着来！"
+                ),
                 "visual": {
-                    "kicker": "反常识真相",
-                    "emphasis": ["99%的人", "真实结果"],
-                    "redWords": ["被常识骗了", "离奇十倍"],
+                    "kicker": "GitHub 爆火新星" if is_ai_tools else "反常识真相",
+                    "emphasis": ["完全免费", "开源神器"] if is_ai_tools else ["九成人", "真实结果"],
+                    "redWords": ["几百块一年"] if is_ai_tools else ["直觉骗了"],
                     "video": {
-                        "src": f"episodes/{slug}/clips/clip1_hook.mp4",
-                        "placeholderPrompt": f"Veo 3 Fast 9:16 镜头 #1：围绕「{title}」的高冲击开场奇观画面，电影级光影，竖屏构图",
+                        "src": f"episodes/{slug}/clips/demo_hook.mp4",
+                        "fallbackImages": [],
+                        "motion": "cinematic",
+                        "placeholderPrompt": "方案A优先：放 GitHub 官方实机演示 MP4；方案B兜底：填入 fallbackImages[] 官方暗黑截图",
                         "layout": "fullscreen",
-                        "badge": "⚡ 高能开场",
+                        "badge": "⚡ 实机演示",
                         "muted": True,
                     },
-                    "lines": [
-                        {"text": "99%的人都想错了！", "tone": "yellow", "at": "99%的人"},
-                        {"text": "真实结果离奇十倍", "tone": "red", "at": "离奇十倍"},
-                    ],
+                    "sfxCues": [{"at": "刚刚" if is_ai_tools else "想不到", "sfx": "hit"}],
                 },
             },
             {
-                "id": "scene-2-stickman-myth",
-                "type": "stickman",
-                "narration": "很多人第一反应以为结果很简单，但真正决定走向的，其实是藏在背后的物理机制。",
+                "id": "scene-2-media-proof",
+                "type": "media",
+                "narration": "直接看官方真实界面，不用折腾复杂环境，本地一键就能跑起来，数据全程留在自己电脑里。",
                 "visual": {
-                    "kicker": "打脸误区",
-                    "title": "为什么直觉会骗你？",
-                    "titleAt": "第一反应",
-                    "emphasis": ["物理机制"],
-                    "redWords": ["第一反应"],
-                    "stickman": {
-                        "hostLabel": "科普君",
-                        "guestLabel": "好奇路人",
-                        "stageTag": "真相拆解",
-                        "beats": [
-                            {
-                                "at": "很多人",
-                                "speaker": "guest",
-                                "pose": "think",
-                                "face": "think",
-                                "bubble": "这事不是一眼就能猜到结果吗？",
-                                "prop": "card",
-                                "propEmoji": "🤔",
-                                "propTitle": "常见直觉误区",
-                                "propText": "把日常经验直接套用到极端条件",
-                            },
-                            {
-                                "at": "物理机制",
-                                "speaker": "host",
-                                "pose": "point",
-                                "face": "smug",
-                                "bubble": "错！极端条件下的底层规律完全反着来！",
-                                "prop": "lightbulb",
-                                "propEmoji": "💡",
-                                "propTitle": "核心底层原理",
-                                "propText": "在这里补充最硬核的一句话解释",
-                            },
-                        ],
+                    "kicker": "官方实测界面",
+                    "emphasis": ["真实界面", "本地一键"],
+                    "media": {
+                        "src": f"episodes/{slug}/media/ui_main.png",
+                        "caption": "替换为项目官方高清暗黑 UI 截图或权威实证图",
                     },
+                    "sfxCues": [{"at": "一键", "sfx": "pop"}],
                 },
             },
             {
-                "id": "scene-3-bignumber",
-                "type": "bignumber",
-                "narration": "真实数据一出来更吓人，差距直接拉开了整整 100 倍，完全超出人类感官极限。",
+                "id": "scene-3-diagram-arch",
+                "type": "diagram",
+                "narration": "它最狠的地方在于底层逻辑完全换了赛道，以前要花钱排队等云端，现在本地秒出结果。",
                 "visual": {
-                    "kicker": "硬核数据",
-                    "emphasis": ["100 倍"],
-                    "redWords": ["感官极限"],
-                    "number": {"value": 100, "suffix": "x", "label": "核心量化指标对比", "at": "100 倍"},
-                    "caption": {"text": "请替换为本选题的真实爆点数据", "at": "感官极限"},
+                    "kicker": "底层对比",
+                    "emphasis": ["底层逻辑", "本地秒出"],
+                    "diagram": {
+                        "stageTag": "新旧方案对比",
+                        "lanes": [
+                            {"label": "传统付费方案", "nodes": ["按月付费", "云端排队"], "tone": "muted"},
+                            {"label": "开源新方案", "nodes": ["本地免费", "一键秒出"], "tone": "accent", "at": "本地秒出"},
+                        ],
+                        "summary": {"text": "零月费 · 本地隐私安全", "at": "本地秒出"},
+                    },
+                    "sfxCues": [{"at": "本地秒出", "sfx": "ding"}],
                 },
             },
             {
-                "id": "scene-4-outro",
+                "id": "scene-4-bignumber",
+                "type": "bignumber",
+                "narration": "核心实测差距直接拉开十倍以上，而且代码完全开源免费，先收藏防走丢。",
+                "visual": {
+                    "kicker": "硬核实测",
+                    "emphasis": ["十倍以上", "开源免费"],
+                    "number": {"value": 10, "suffix": "x", "label": "核心效率 / 成本优势", "at": "十倍以上"},
+                    "caption": {"text": "请替换为本选题真实量化数据", "at": "开源免费"},
+                    "engagePrompt": {
+                        "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇" if is_ai_tools else "⭐ 先收藏防走丢 · 转发给朋友测测 👇",
+                        "at": "先收藏",
+                    },
+                    "sfxCues": [{"at": "十倍以上", "sfx": "hit"}, {"at": "先收藏", "sfx": "pop"}],
+                },
+            },
+            {
+                "id": "scene-5-outro",
                 "type": "outro",
-                "narration": "如果给你一次亲身体验的机会，你敢不敢试？转给胆子最大的朋友测测！",
+                "narration": (
+                    "你想拿它替代哪款付费工具？打【开源】领地址，关注 AI风向标，每天扒一个免费神器！"
+                    if is_ai_tools
+                    else "如果让你选，你选一还是二？关注 AI风向标，每天看透一个反常识真相！"
+                ),
                 "visual": {
                     "kicker": "互动投票",
-                    "question": "给你一次亲身体验的机会，你敢不敢试？",
-                    "cta": "转给朋友测测 · 关注 AI风向标",
+                    "question": "你想用它替代哪款软件？评论区打【开源】领地址" if is_ai_tools else "你会选 1 还是 2？评论区聊聊",
+                    "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器" if is_ai_tools else "关注 AI风向标 · 每天一个硬核科普",
+                    "sfxCues": [{"at": "关注", "sfx": "ding"}],
                 },
             },
         ],
@@ -969,12 +1014,15 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
         # API 路由
         if path == "/api/overview":
             ws_meta = _load_workspace_meta()
-            script_paths = sorted(EPISODES_DIR.glob("*/script.json"))
-            episodes = [_summarize_episode(sp, ws_meta) for sp in script_paths]
+            script_paths = sorted(
+                list(EPISODES_DIR.glob("*/script.json")) + list(EPISODES_DIR.glob("*/dub_script.json")),
+                key=lambda p: p.parent.name,
+            )
+            episodes = [_summarize_episode_cached(sp, ws_meta) for sp in script_paths]
             existing_slugs = {e["dirSlug"] for e in episodes}
             ideas = _parse_ideas(existing_slugs, ws_meta)
             with _TASK_LOCK:
-                tasks = [TASKS[tid].to_dict(since=max(0, len(TASKS[tid].logs) - 5)) for tid in reversed(TASK_ORDER)]
+                tasks = [TASKS[tid].to_dict(since=max(0, TASKS[tid].total_logs - 5)) for tid in reversed(TASK_ORDER)]
             self._send_json({
                 "episodes": episodes,
                 "ideas": ideas,
@@ -990,8 +1038,8 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
         m_ep = re.fullmatch(r"/api/episodes/([a-zA-Z0-9_-]+)", path)
         if m_ep:
             slug = m_ep.group(1)
-            sp = EPISODES_DIR / slug / "script.json"
-            if not sp.is_file():
+            sp, pipeline = _find_episode_script(slug)
+            if not sp:
                 self._send_error_json(f"找不到剧集 {slug}", 404)
                 return
             ws_meta = _load_workspace_meta()
@@ -1002,30 +1050,75 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             pub_text = pub_file.read_text(encoding="utf-8") if pub_file.is_file() else ""
 
             scene_timings: dict[str, float] = {}
-            tl_file = EPISODES_DIR / slug / "timeline.json"
-            if tl_file.is_file():
-                try:
-                    tl = json.loads(tl_file.read_text(encoding="utf-8"))
-                    fps = tl.get("fps") or 30
-                    for sc in tl.get("scenes") or []:
-                        if sc.get("id") and sc.get("durationInFrames"):
-                            scene_timings[sc["id"]] = round(sc["durationInFrames"] / fps, 1)
-                except Exception:
-                    pass
+            if pipeline == "remotion":
+                tl_file = EPISODES_DIR / slug / "timeline.json"
+                if tl_file.is_file():
+                    try:
+                        tl = json.loads(tl_file.read_text(encoding="utf-8"))
+                        fps = tl.get("fps") or 30
+                        for sc in tl.get("scenes") or []:
+                            if sc.get("id") and sc.get("durationInFrames"):
+                                scene_timings[sc["id"]] = round(sc["durationInFrames"] / fps, 1)
+                    except Exception:
+                        pass
 
             self._send_json({
                 "summary": summary,
                 "script": script_data,
                 "publishInfoText": pub_text,
-                "publishCopy": _build_structured_publish_copy(script_data),
+                "publishCopy": _build_structured_publish_copy(script_data, pipeline=pipeline),
                 "sceneTimings": scene_timings,
             })
             return
 
         if path == "/api/tasks":
             with _TASK_LOCK:
-                tasks = [TASKS[tid].to_dict(since=max(0, len(TASKS[tid].logs) - 20)) for tid in reversed(TASK_ORDER)]
+                tasks = [TASKS[tid].to_dict(since=max(0, TASKS[tid].total_logs - 20)) for tid in reversed(TASK_ORDER)]
             self._send_json({"tasks": tasks})
+            return
+
+        if path == "/api/douyin/auth/status":
+            cli_bin = _resolve_douyin_cli()
+            if not cli_bin:
+                self._send_json({
+                    "installed": False,
+                    "cliPath": None,
+                    "loggedIn": False,
+                    "canPublish": False,
+                    "credentialStatus": "not_installed",
+                    "reauthorizationRequired": True,
+                    "error": "未检测到 douyin-open-cli，请先安装",
+                })
+                return
+            try:
+                rc, parsed, stderr = _run_douyin_cli_json(["auth", "status"], timeout=20)
+                data = parsed.get("data") if isinstance(parsed.get("data"), dict) else {}
+                missing = data.get("missing_scopes") or []
+                can_publish = bool(data.get("logged_in")) and ("video.create" not in missing)
+                self._send_json({
+                    "installed": True,
+                    "cliPath": cli_bin,
+                    "ok": bool(rc == 0 and parsed.get("ok")),
+                    "loggedIn": bool(data.get("logged_in")),
+                    "canPublish": can_publish,
+                    "credentialStatus": str(data.get("credential_status") or "unknown"),
+                    "openId": str(data.get("open_id") or ""),
+                    "expiresAt": str(data.get("expires_at") or ""),
+                    "missingScopes": missing,
+                    "reauthorizationRequired": bool(data.get("reauthorization_required", not data.get("logged_in"))),
+                    "error": stderr if rc != 0 else "",
+                })
+            except Exception as exc:
+                self._send_error_json(f"查询抖音登录状态失败: {exc}", 500)
+            return
+
+        if path == "/api/douyin/auth/qr":
+            with _DOUYIN_QR_LOCK:
+                qr_path = _DOUYIN_QR_PATH
+            if not qr_path or not qr_path.is_file():
+                self.send_error(HTTPStatus.NOT_FOUND, "QR image not available")
+                return
+            self._serve_file_with_range(qr_path, no_cache=True)
             return
 
         if path == "/api/trends":
@@ -1082,8 +1175,8 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
         m_script = re.fullmatch(r"/api/episodes/([a-zA-Z0-9_-]+)/script", path)
         if m_script:
             slug = m_script.group(1)
-            sp = EPISODES_DIR / slug / "script.json"
-            if not sp.is_file():
+            sp, _ = _find_episode_script(slug)
+            if not sp:
                 self._send_error_json("剧集不存在", 404)
                 return
             try:
@@ -1105,32 +1198,38 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             slug = m_meta.group(1)
             try:
                 patch = self._read_json_body()
-                ws_meta = _load_workspace_meta()
-                sp_meta = EPISODES_DIR / slug / "script.json"
-                ep_track = "ai_frontier"
-                if sp_meta.is_file():
-                    try:
-                        ep_obj = json.loads(sp_meta.read_text(encoding="utf-8"))
-                        ep_track = ep_obj.get("contentTrack") or kp._detect_content_track(ep_obj)
-                    except Exception:
-                        pass
-                _, target_platforms = _infer_platform_routing(ep_track)
+                sp_meta, pipeline_meta = _find_episode_script(slug)
+                if pipeline_meta == "y2d":
+                    target_platforms = ["douyin", "wechat"]
+                else:
+                    ep_track = "ai_frontier"
+                    if sp_meta and sp_meta.is_file():
+                        try:
+                            ep_obj = json.loads(sp_meta.read_text(encoding="utf-8"))
+                            ep_track = ep_obj.get("contentTrack") or kp._detect_content_track(ep_obj)
+                        except Exception:
+                            pass
+                    _, target_platforms = _infer_platform_routing(ep_track)
                 _, is_legacy_pub, _, _ = _resolve_out_dir(slug)
-                current = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), is_legacy_pub, target_platforms)
-                if isinstance(patch.get("platforms"), dict):
-                    for plat in ("douyin", "wechat"):
-                        if isinstance(patch["platforms"].get(plat), dict):
-                            current["platforms"][plat].update(patch["platforms"][plat])
-                if isinstance(patch.get("metrics"), dict):
-                    for plat in ("douyin", "wechat"):
-                        if isinstance(patch["metrics"].get(plat), dict):
-                            current["metrics"][plat].update(patch["metrics"][plat])
-                if isinstance(patch.get("checklist"), dict):
-                    current["checklist"].update(patch["checklist"])
-                if isinstance(patch.get("notes"), str):
-                    current["notes"] = patch["notes"]
-                ws_meta.setdefault("episodes", {})[slug] = current
-                _save_workspace_meta(ws_meta)
+
+                def _mutate_meta(ws_meta: dict[str, Any]) -> dict[str, Any]:
+                    current = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), is_legacy_pub, target_platforms)
+                    if isinstance(patch.get("platforms"), dict):
+                        for plat in ("douyin", "wechat"):
+                            if isinstance(patch["platforms"].get(plat), dict):
+                                current["platforms"][plat].update(patch["platforms"][plat])
+                    if isinstance(patch.get("metrics"), dict):
+                        for plat in ("douyin", "wechat"):
+                            if isinstance(patch["metrics"].get(plat), dict):
+                                current["metrics"][plat].update(patch["metrics"][plat])
+                    if isinstance(patch.get("checklist"), dict):
+                        current["checklist"].update(patch["checklist"])
+                    if isinstance(patch.get("notes"), str):
+                        current["notes"] = patch["notes"]
+                    ws_meta.setdefault("episodes", {})[slug] = current
+                    return current
+
+                _, current = _update_workspace_meta(_mutate_meta)
                 self._send_json({"ok": True, "meta": current})
             except Exception as exc:
                 self._send_error_json(f"更新状态失败: {exc}", 400)
@@ -1169,6 +1268,39 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 self._send_json({"ok": True, "slug": slug, "summary": summary}, status=201)
             except Exception as exc:
                 self._send_error_json(f"创建剧集失败: {exc}", 400)
+            return
+
+        # 从 YouTube 链接导入海外复刻剧集 (y2d)
+        if path == "/api/y2d/import":
+            try:
+                body = self._read_json_body()
+                slug = re.sub(r"[^a-z0-9_-]", "_", str(body.get("slug") or "").strip().lower()).strip("_-")
+                url = str(body.get("url") or "").strip()
+                title = str(body.get("title") or "").strip()
+                if not slug or len(slug) < 2:
+                    self._send_error_json("slug 需为至少 2 位的字母/数字/下划线/连字符", 400)
+                    return
+                if not url.startswith(("http://", "https://")):
+                    self._send_error_json("请输入有效的 YouTube 视频链接（以 http:// 或 https:// 开头）", 400)
+                    return
+                existing_sp, _ = _find_episode_script(slug)
+                if existing_sp is not None:
+                    self._send_error_json(f"剧集 {slug} 已存在", 409)
+                    return
+                cmd = [
+                    Y2D_PYTHON,
+                    str(ROOT_DIR / "scripts" / "y2d" / "import_youtube.py"),
+                    "--url", url,
+                    "--ep", slug,
+                ]
+                if title:
+                    cmd.extend(["--title", title])
+                rec = _start_task("import", slug, f"导入 YouTube 视频(y2d) · {slug}", cmd)
+                self._send_json({"ok": True, "slug": slug, "task": rec.to_dict()}, status=202)
+            except RuntimeError as exc:
+                self._send_error_json(str(exc), 409)
+            except Exception as exc:
+                self._send_error_json(f"启动导入失败: {exc}", 400)
             return
 
         # 热点雷达：强制实时抓取全网热点 + 国内外平台科普题材
@@ -1218,21 +1350,40 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 self._send_error_json(f"添加选题失败: {exc}", 400)
             return
 
-        # 实时预检草稿 script.json（无需先保存）
+        # 实时预检草稿 script.json / dub_script.json（无需先保存）
         m_val = re.fullmatch(r"/api/episodes/([a-zA-Z0-9_-]+)/validate", path)
         if m_val:
             slug = m_val.group(1)
             try:
                 body = self._read_json_body()
                 script_data = body.get("script") if isinstance(body, dict) and "script" in body else body
+                _, detected_pipeline = _find_episode_script(slug)
+                is_y2d = detected_pipeline == "y2d" or (isinstance(script_data, dict) and "segments" in script_data and "scenes" not in script_data)
+                errs: list[str] = []
+                warns: list[str] = []
                 with tempfile.TemporaryDirectory() as td:
                     tmp_ep_dir = Path(td) / slug
                     tmp_ep_dir.mkdir(parents=True, exist_ok=True)
-                    tmp_sp = tmp_ep_dir / "script.json"
+                    tmp_name = "dub_script.json" if is_y2d else "script.json"
+                    tmp_sp = tmp_ep_dir / tmp_name
                     tmp_sp.write_text(json.dumps(script_data, ensure_ascii=False, indent=2), encoding="utf-8")
-                    errs, warns = kp.validate_script(tmp_sp)
+                    if is_y2d:
+                        if y2d_compliance is not None:
+                            for f in y2d_compliance.check_json_detailed(tmp_sp):
+                                msg = f"[{f.location}] {f.message}"
+                                if f.level == "block":
+                                    errs.append(msg)
+                                else:
+                                    warns.append(msg)
+                    else:
+                        errs, warns = kp.validate_script(tmp_sp)
                 status = "error" if errs else ("warn" if warns else "ok")
-                total_chars, est_sec = _estimate_duration_sec(script_data)
+                if is_y2d:
+                    segs = (script_data.get("segments") or []) if isinstance(script_data, dict) else []
+                    total_chars = sum(len(re.sub(r"\s+", "", str(s.get("text") or ""))) for s in segs if isinstance(s, dict))
+                    est_sec = round(float(segs[-1].get("end") or 0.0), 1) if segs and isinstance(segs[-1], dict) else 0.0
+                else:
+                    total_chars, est_sec = _estimate_duration_sec(script_data)
                 self._send_json({
                     "validation": {"errors": errs, "warnings": warns, "status": status},
                     "totalChars": total_chars,
@@ -1355,15 +1506,18 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
         m_mark_pub = re.fullmatch(r"/api/episodes/([a-zA-Z0-9_-]+)/publish", path)
         if m_mark_pub:
             slug = m_mark_pub.group(1)
-            sp = EPISODES_DIR / slug / "script.json"
-            if not sp.is_file():
+            sp, pipeline = _find_episode_script(slug)
+            if not sp:
                 self._send_error_json("剧集不存在", 404)
                 return
             try:
                 body = self._read_json_body()
                 ep = json.loads(sp.read_text(encoding="utf-8"))
-                track = ep.get("contentTrack") or kp._detect_content_track(ep)
-                primary_platform, target_platforms = _infer_platform_routing(track)
+                if pipeline == "y2d":
+                    primary_platform, target_platforms = "wechat", ["douyin", "wechat"]
+                else:
+                    track = ep.get("contentTrack") or kp._detect_content_track(ep)
+                    primary_platform, target_platforms = _infer_platform_routing(track)
                 platform = str(body.get("platform") or primary_platform).strip().lower()
                 move_dir = bool(body.get("moveDir", True))
 
@@ -1407,8 +1561,8 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
         m_unpub = re.fullmatch(r"/api/episodes/([a-zA-Z0-9_-]+)/unpublish", path)
         if m_unpub:
             slug = m_unpub.group(1)
-            sp = EPISODES_DIR / slug / "script.json"
-            if not sp.is_file():
+            sp, _ = _find_episode_script(slug)
+            if not sp:
                 self._send_error_json("剧集不存在", 404)
                 return
             try:
@@ -1435,8 +1589,8 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
         m_arch = re.fullmatch(r"/api/episodes/([a-zA-Z0-9_-]+)/archive", path)
         if m_arch:
             slug = m_arch.group(1)
-            sp = EPISODES_DIR / slug / "script.json"
-            if not sp.is_file():
+            sp, _ = _find_episode_script(slug)
+            if not sp:
                 self._send_error_json("剧集不存在", 404)
                 return
             try:
@@ -1459,43 +1613,65 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
         m_pub = re.fullmatch(r"/api/episodes/([a-zA-Z0-9_-]+)/publish-info", path)
         if m_pub:
             slug = m_pub.group(1)
-            sp = EPISODES_DIR / slug / "script.json"
-            if not sp.is_file():
+            sp, pipeline = _find_episode_script(slug)
+            if not sp:
                 self._send_error_json("剧集不存在", 404)
                 return
             try:
                 ep = json.loads(sp.read_text(encoding="utf-8"))
                 out_dir, _, _, _ = _resolve_out_dir(slug)
                 out_dir.mkdir(parents=True, exist_ok=True)
-                pub_path = kp.write_douyin_publish_info(ep, out_dir)
-                text = pub_path.read_text(encoding="utf-8")
+                if pipeline == "y2d":
+                    subprocess.run(
+                        [Y2D_PYTHON, str(ROOT_DIR / "scripts" / "y2d" / "pipeline.py"), "package", "--script", str(sp), "--publish-only"],
+                        check=True,
+                        cwd=str(ROOT_DIR),
+                    )
+                    pub_path = out_dir / "douyin_publish_info.txt"
+                    text = pub_path.read_text(encoding="utf-8") if pub_path.is_file() else ""
+                else:
+                    pub_path = kp.write_douyin_publish_info(ep, out_dir)
+                    text = pub_path.read_text(encoding="utf-8")
                 self._send_json({
                     "ok": True,
                     "publishInfoText": text,
-                    "publishCopy": _build_structured_publish_copy(ep),
+                    "publishCopy": _build_structured_publish_copy(ep, pipeline=pipeline),
                     "outDirName": out_dir.name,
                 })
             except Exception as exc:
                 self._send_error_json(f"生成发布文案失败: {exc}", 500)
             return
 
-        # 启动单期渲染任务
+        # 启动单期渲染任务（自动路由 remotion 与 y2d 两条产线）
         if path == "/api/tasks/render":
             try:
                 body = self._read_json_body()
                 slug = str(body.get("slug") or "").strip()
-                sp = EPISODES_DIR / slug / "script.json"
-                if not sp.is_file():
+                sp, pipeline = _find_episode_script(slug)
+                if not sp:
                     self._send_error_json(f"找不到剧集 {slug}", 404)
                     return
-                cmd = [sys.executable, str(ROOT_DIR / "scripts" / "pipeline.py"), "render", str(sp)]
-                if body.get("forceTts"):
-                    cmd.append("--force-tts")
-                if body.get("bgm"):
-                    cmd.extend(["--bgm", str(body["bgm"])])
-                if body.get("theme"):
-                    cmd.extend(["--theme", str(body["theme"])])
-                rec = _start_task("render", slug, f"渲染成片 · {slug}", cmd)
+                if pipeline == "y2d":
+                    y2d_entry = str(ROOT_DIR / "scripts" / "y2d" / "pipeline.py")
+                    if body.get("checkOnly"):
+                        cmd = [Y2D_PYTHON, y2d_entry, "check", "--script", str(sp)]
+                        label = f"合规质检(y2d) · {slug}"
+                    elif body.get("coversOnly"):
+                        cmd = [Y2D_PYTHON, y2d_entry, "package", "--script", str(sp), "--covers-only"]
+                        label = f"重出四尺寸封面(y2d) · {slug}"
+                    else:
+                        cmd = [Y2D_PYTHON, y2d_entry, "run", "--script", str(sp), "--clean-temp"]
+                        label = f"海外复刻全流程(y2d) · {slug}"
+                    rec = _start_task("render", slug, label, cmd)
+                else:
+                    cmd = [sys.executable, str(ROOT_DIR / "scripts" / "pipeline.py"), "render", str(sp)]
+                    if body.get("forceTts"):
+                        cmd.append("--force-tts")
+                    if body.get("bgm"):
+                        cmd.extend(["--bgm", str(body["bgm"])])
+                    if body.get("theme"):
+                        cmd.extend(["--theme", str(body["theme"])])
+                    rec = _start_task("render", slug, f"渲染成片 · {slug}", cmd)
                 self._send_json({"ok": True, "task": rec.to_dict()})
             except RuntimeError as exc:
                 self._send_error_json(str(exc), 409)
@@ -1503,19 +1679,23 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 self._send_error_json(f"启动渲染失败: {exc}", 500)
             return
 
-        # 3秒极速单独重渲封面
+        # 3秒极速单独重渲封面（支持 remotion 单封面 与 y2d 四尺寸封面）
         if path == "/api/tasks/cover":
             try:
                 body = self._read_json_body()
                 slug = str(body.get("slug") or "").strip()
-                sp = EPISODES_DIR / slug / "script.json"
-                if not sp.is_file():
+                sp, pipeline = _find_episode_script(slug)
+                if not sp:
                     self._send_error_json(f"找不到剧集 {slug}", 404)
                     return
                 out_dir, _, _, _ = _resolve_out_dir(slug)
                 out_dir.mkdir(parents=True, exist_ok=True)
-                cmd = [sys.executable, str(ROOT_DIR / "scripts" / "pipeline.py"), "cover", str(sp), "--out", str(out_dir)]
-                rec = _start_task("cover", slug, f"极速重渲封面 · {slug}", cmd)
+                if pipeline == "y2d":
+                    cmd = [Y2D_PYTHON, str(ROOT_DIR / "scripts" / "y2d" / "pipeline.py"), "package", "--script", str(sp), "--covers-only"]
+                    rec = _start_task("cover", slug, f"重出四尺寸封面(y2d) · {slug}", cmd)
+                else:
+                    cmd = [sys.executable, str(ROOT_DIR / "scripts" / "pipeline.py"), "cover", str(sp), "--out", str(out_dir)]
+                    rec = _start_task("cover", slug, f"极速重渲封面 · {slug}", cmd)
                 self._send_json({"ok": True, "task": rec.to_dict()})
             except Exception as exc:
                 self._send_error_json(f"启动封面渲染失败: {exc}", 500)
@@ -1594,6 +1774,289 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 self._send_json({"ok": True, "task": rec.to_dict(), "url": "http://localhost:3000"})
             except Exception as exc:
                 self._send_error_json(f"启动 Remotion Studio 失败: {exc}", 500)
+            return
+
+        # 一键稀疏克隆拉取 GitHub 仓库官方 Demo 视频与高清截图
+        m_gh = re.fullmatch(r"/api/episodes/([a-zA-Z0-9_-]+)/fetch-github-assets", path)
+        if m_gh:
+            slug = m_gh.group(1)
+            sp, _ = _find_episode_script(slug)
+            if not sp:
+                self._send_error_json(f"找不到剧集 {slug}", 404)
+                return
+            try:
+                body = self._read_json_body()
+                repo_url = str(body.get("repoUrl") or "").strip()
+                if not re.match(r"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:\.git)?/?$", repo_url):
+                    self._send_error_json("请输入标准 GitHub 仓库地址，例如 https://github.com/owner/repo", 400)
+                    return
+                cmd = [
+                    sys.executable,
+                    str(ROOT_DIR / "scripts" / "fetch_github_assets.py"),
+                    "--repo",
+                    repo_url,
+                    "--slug",
+                    slug,
+                ]
+                rec = _start_task("fetch-assets", slug, f"拉取 GitHub 素材 · {slug}", cmd)
+                self._send_json({"ok": True, "task": rec.to_dict()}, status=202)
+            except Exception as exc:
+                self._send_error_json(f"启动素材拉取失败: {exc}", 500)
+            return
+
+        # 批量导入复盘指标（供双平台复盘页粘贴表格/CSV 一键回填）
+        if path == "/api/metrics/batch":
+            try:
+                body = self._read_json_body()
+                platform = str(body.get("platform") or "douyin").strip().lower()
+                if platform not in ("douyin", "wechat"):
+                    self._send_error_json("platform 必须是 douyin 或 wechat", 400)
+                    return
+                rows = body.get("rows") or []
+                if not isinstance(rows, list) or not rows:
+                    self._send_error_json("rows 不能为空", 400)
+                    return
+                metric_fields = ("views", "completionRate", "fiveSecRate", "twoSecBounce", "likes", "shares", "comments")
+
+                def _mutate_batch(ws_meta: dict[str, Any]) -> list[str]:
+                    updated: list[str] = []
+                    for row in rows:
+                        if not isinstance(row, dict):
+                            continue
+                        slug = str(row.get("slug") or "").strip()
+                        if not slug:
+                            continue
+                        sp, pipeline = _find_episode_script(slug)
+                        if not sp:
+                            continue
+                        _, is_pub, _, _ = _resolve_out_dir(slug)
+                        target_plats = ["douyin", "wechat"] if pipeline == "y2d" else [platform]
+                        cur = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), is_pub, target_plats)
+                        changed = False
+                        for field_name in metric_fields:
+                            val = row.get(field_name)
+                            if val is not None and val != "":
+                                try:
+                                    cur["metrics"][platform][field_name] = float(val) if field_name in ("completionRate", "fiveSecRate", "twoSecBounce") else int(float(val))
+                                    changed = True
+                                except (TypeError, ValueError):
+                                    pass
+                        if changed:
+                            ws_meta.setdefault("episodes", {})[slug] = cur
+                            updated.append(slug)
+                    return updated
+
+                _, updated_slugs = _update_workspace_meta(_mutate_batch)
+                self._send_json({"ok": True, "updatedCount": len(updated_slugs), "updatedSlugs": updated_slugs})
+            except Exception as exc:
+                self._send_error_json(f"批量导入复盘数据失败: {exc}", 400)
+            return
+
+        # y2d 一鱼两吃：从 16:9 终版截取 9:16 抖音高潮引流短切
+        if path == "/api/tasks/y2d-clip":
+            try:
+                body = self._read_json_body()
+                slug = str(body.get("slug") or "").strip()
+                sp, pipeline = _find_episode_script(slug)
+                if not sp or pipeline != "y2d":
+                    self._send_error_json(f"剧集 {slug} 不是 y2d 海外复刻产线", 400)
+                    return
+                out_dir, _, _, _ = _resolve_out_dir(slug)
+                final_mp4 = out_dir / f"{slug}_final.mp4"
+                if not final_mp4.is_file() and out_dir.is_dir():
+                    cands = sorted(out_dir.glob("*_final.mp4"))
+                    if cands:
+                        final_mp4 = cands[0]
+                if not final_mp4.is_file():
+                    self._send_error_json("未找到 16:9 终版成片，请先完成全流程渲染", 404)
+                    return
+                start_s = float(body.get("start"))
+                end_s = float(body.get("end"))
+                line1 = str(body.get("line1") or "").strip()
+                line2 = str(body.get("line2") or "").strip()
+                if end_s <= start_s or not line1 or not line2:
+                    self._send_error_json("请填写有效的起止秒数（end > start）及两行竖屏钩子标题", 400)
+                    return
+                cmd = [
+                    Y2D_PYTHON,
+                    str(ROOT_DIR / "scripts" / "y2d" / "pipeline.py"),
+                    "clip",
+                    "--video", str(final_mp4),
+                    "--start", str(start_s),
+                    "--end", str(end_s),
+                    "--line1", line1,
+                    "--line2", line2,
+                ]
+                if body.get("tag"):
+                    cmd.extend(["--tag", str(body["tag"]).strip()])
+                if body.get("cta"):
+                    cmd.extend(["--cta", str(body["cta"]).strip()])
+                rec = _start_task("y2d-clip", slug, f"9:16 高潮短切(y2d) · {slug}", cmd)
+                self._send_json({"ok": True, "task": rec.to_dict()}, status=202)
+            except Exception as exc:
+                self._send_error_json(f"启动 9:16 短切失败: {exc}", 400)
+            return
+
+        # 清理 y2d 中间大文件（保留成片、封面、字幕与发布文案）
+        m_clean = re.fullmatch(r"/api/episodes/([a-zA-Z0-9_-]+)/clean-temp", path)
+        if m_clean:
+            slug = m_clean.group(1)
+            sp, pipeline = _find_episode_script(slug)
+            if not sp or pipeline != "y2d":
+                self._send_error_json("当前清理入口仅用于 y2d 海外复刻剧集（Remotion 干声母版用于 2 秒换 BGM）", 400)
+                return
+            try:
+                cmd = [Y2D_PYTHON, str(ROOT_DIR / "scripts" / "y2d" / "pipeline.py"), "clean", "--ep", slug]
+                rec = _start_task("clean", slug, f"清理中间产物(y2d) · {slug}", cmd)
+                self._send_json({"ok": True, "task": rec.to_dict()}, status=202)
+            except Exception as exc:
+                self._send_error_json(f"清理失败: {exc}", 500)
+            return
+
+        # 抖音 CLI 扫码登录：发起 / 完成 / 退出
+        if path == "/api/douyin/auth/login-begin":
+            try:
+                body = self._read_json_body() if int(self.headers.get("Content-Length") or "0") > 0 else {}
+                cli_args = ["auth", "login", "--begin"]
+                if body.get("force"):
+                    cli_args.append("--force")
+                rc, parsed, stderr = _run_douyin_cli_json(cli_args, timeout=45)
+                data = parsed.get("data") if isinstance(parsed.get("data"), dict) else {}
+                qr_raw = str(data.get("qr_image_path") or "").strip()
+                has_qr = False
+                if qr_raw and Path(qr_raw).is_file():
+                    with _DOUYIN_QR_LOCK:
+                        global _DOUYIN_QR_PATH
+                        _DOUYIN_QR_PATH = Path(qr_raw).resolve()
+                    has_qr = True
+                status_str = str(data.get("status") or ("success" if parsed.get("ok") else "error"))
+                err_msg = ""
+                if not parsed.get("ok"):
+                    err_obj = parsed.get("error")
+                    err_msg = err_obj.get("message", "") if isinstance(err_obj, dict) else (stderr or "发起扫码失败")
+                self._send_json({
+                    "ok": bool(rc == 0 and parsed.get("ok")),
+                    "status": status_str,
+                    "hasQr": has_qr,
+                    "qrUrl": f"/api/douyin/auth/qr?v={int(time.time() * 1000)}" if has_qr else None,
+                    "expiresAt": str(data.get("expires_at") or ""),
+                    "verificationUrl": str(data.get("verification_url") or ""),
+                    "retryAfterSeconds": int(data.get("retry_after_seconds") or 3),
+                    "error": err_msg,
+                })
+            except Exception as exc:
+                self._send_error_json(f"发起抖音扫码登录失败: {exc}", 500)
+            return
+
+        if path == "/api/douyin/auth/login-complete":
+            try:
+                rc, parsed, stderr = _run_douyin_cli_json(["auth", "login", "--complete"], timeout=45)
+                data = parsed.get("data") if isinstance(parsed.get("data"), dict) else {}
+                status_str = str(data.get("status") or ("success" if parsed.get("ok") else "error"))
+                if status_str == "success":
+                    with _DOUYIN_QR_LOCK:
+                        _DOUYIN_QR_PATH = None
+                err_obj = parsed.get("error")
+                err_msg = err_obj.get("message", "") if isinstance(err_obj, dict) else (stderr if rc != 0 else "")
+                self._send_json({
+                    "ok": bool(rc == 0 and parsed.get("ok")),
+                    "status": status_str,
+                    "loggedIn": status_str == "success",
+                    "error": err_msg,
+                })
+            except Exception as exc:
+                self._send_error_json(f"核对抖音登录状态失败: {exc}", 500)
+            return
+
+        if path == "/api/douyin/auth/logout":
+            try:
+                rc, parsed, stderr = _run_douyin_cli_json(["auth", "logout"], timeout=20)
+                with _DOUYIN_QR_LOCK:
+                    _DOUYIN_QR_PATH = None
+                self._send_json({"ok": bool(rc == 0 and parsed.get("ok")), "error": stderr if rc != 0 else ""})
+            except Exception as exc:
+                self._send_error_json(f"退出抖音登录失败: {exc}", 500)
+            return
+
+        # 通过 douyin-open-cli 上传并投稿当前剧集到抖音
+        m_dy_pub = re.fullmatch(r"/api/episodes/([a-zA-Z0-9_-]+)/douyin-publish", path)
+        if m_dy_pub:
+            slug = m_dy_pub.group(1)
+            sp, pipeline = _find_episode_script(slug)
+            if not sp:
+                self._send_error_json(f"找不到剧集 {slug}", 404)
+                return
+            try:
+                body = self._read_json_body()
+                out_dir, _, _, _ = _resolve_out_dir(slug)
+                final_mp4 = out_dir / f"{slug}_final.mp4"
+                if not final_mp4.is_file() and pipeline == "y2d" and out_dir.is_dir():
+                    cands = sorted(out_dir.glob("*_final.mp4")) or sorted(out_dir.glob("*.mp4"))
+                    if cands:
+                        final_mp4 = cands[0]
+                if not final_mp4.is_file():
+                    self._send_error_json("未找到已渲染成片 _final.mp4，请先渲染成片", 404)
+                    return
+
+                text = str(body.get("text") or "")
+                if not text.strip():
+                    self._send_error_json("投稿文案不能为空", 400)
+                    return
+                if len(text) > 1000:
+                    self._send_error_json(f"投稿文案共 {len(text)} 字，超出抖音 1000 字上限", 400)
+                    return
+
+                use_cover = bool(body.get("useCover", True))
+                cover_path: Path | None = None
+                if use_cover:
+                    if pipeline == "y2d":
+                        c_primary, _ = _resolve_y2d_covers(out_dir, slug)
+                        cover_path = c_primary
+                    else:
+                        cand_cov = out_dir / f"{slug}_cover.jpeg"
+                        if cand_cov.is_file():
+                            cover_path = cand_cov
+
+                private_status = int(body.get("privateStatus", 0))
+                if private_status not in (0, 1, 2):
+                    private_status = 0
+                comment_text = str(body.get("comment") or "").strip()
+                auto_archive = bool(body.get("autoArchive", True))
+                dry_run = bool(body.get("dryRun", False))
+
+                # 写入 UTF-8 临时文件避免命令行参数转义问题（保留 #标签 末尾空格）
+                tmp_dir = Path(tempfile.gettempdir()) / "kepu_douyin_publish"
+                tmp_dir.mkdir(parents=True, exist_ok=True)
+                stamp = uuid.uuid4().hex[:8]
+                text_file = tmp_dir / f"{slug}_{stamp}_text.txt"
+                text_file.write_text(text, encoding="utf-8")
+
+                cmd = [
+                    Y2D_PYTHON,
+                    str(ROOT_DIR / "scripts" / "douyin_cli_publish.py"),
+                    "--slug", slug,
+                    "--video", str(final_mp4),
+                    "--text-file", str(text_file),
+                    "--private-status", str(private_status),
+                ]
+                if cover_path and cover_path.is_file():
+                    cmd.extend(["--cover", str(cover_path)])
+                if comment_text:
+                    comment_file = tmp_dir / f"{slug}_{stamp}_comment.txt"
+                    comment_file.write_text(comment_text, encoding="utf-8")
+                    cmd.extend(["--comment-file", str(comment_file)])
+                if auto_archive:
+                    cmd.append("--auto-archive")
+                if dry_run:
+                    cmd.append("--dry-run")
+
+                label = f"{'抖音CLI预演' if dry_run else '抖音CLI投稿'} · {slug}"
+                rec = _start_task("douyin-publish", slug, label, cmd)
+                self._send_json({"ok": True, "task": rec.to_dict()}, status=202)
+            except RuntimeError as exc:
+                self._send_error_json(str(exc), 409)
+            except Exception as exc:
+                self._send_error_json(f"启动抖音 CLI 投稿失败: {exc}", 500)
             return
 
         # 取消任务

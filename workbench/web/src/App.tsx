@@ -9,8 +9,14 @@ import { TaskDrawer } from './components/TaskDrawer';
 import type { IdeaItem, OverviewResponse, TaskRecord } from './types';
 
 type NavPage = 'overview' | 'ideas' | 'bgm' | 'analytics' | 'episode';
+type UiTheme = 'dark' | 'light';
 
 export const App: React.FC = () => {
+  const [uiTheme, setUiTheme] = useState<UiTheme>(() =>
+    typeof window !== 'undefined' && localStorage.getItem('workbench_theme') === 'light'
+      ? 'light'
+      : 'dark',
+  );
   const [data, setData] = useState<OverviewResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -27,6 +33,8 @@ export const App: React.FC = () => {
 
   const [newEpOpen, setNewEpOpen] = useState(false);
   const [newEpForm, setNewEpForm] = useState({
+    pipeline: 'remotion' as 'remotion' | 'y2d',
+    youtubeUrl: '',
     slug: '',
     title: '',
     shortTitle: '',
@@ -39,6 +47,11 @@ export const App: React.FC = () => {
   const showToast = useCallback((msg: string) => {
     setToast(msg);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = uiTheme;
+    localStorage.setItem('workbench_theme', uiTheme);
+  }, [uiTheme]);
 
   useEffect(() => {
     if (!toast) return;
@@ -63,7 +76,7 @@ export const App: React.FC = () => {
   }, [loadOverview]);
 
   useEffect(() => {
-    if (!activeTask || activeTask.status !== 'running') return;
+    if (!activeTask || (activeTask.status !== 'running' && activeTask.status !== 'queued')) return;
     let cancelled = false;
     const timer = setInterval(async () => {
       try {
@@ -76,7 +89,7 @@ export const App: React.FC = () => {
             logs: [...prev.logs, ...next.logs],
           };
         });
-        if (next.status !== 'running') {
+        if (next.status !== 'running' && next.status !== 'queued') {
           clearInterval(timer);
           loadOverview();
           setEpisodeRefreshSignal((n) => n + 1);
@@ -112,7 +125,47 @@ export const App: React.FC = () => {
       const res = await api.startRender({ slug, forceTts: opts.forceTts });
       setActiveTask(res.task);
       setDrawerExpanded(true);
-      showToast(`🚀 已开始渲染：${slug}`);
+      showToast(res.task.status === 'queued' ? `🕒 已加入渲染队列：${slug}（前序完成后自动启动）` : `🚀 已开始渲染：${slug}`);
+    } catch (err: any) {
+      showToast(`❌ ${err.message}`);
+    }
+  };
+
+  const handleFetchGithubAssets = async (slug: string, repoUrl: string) => {
+    try {
+      const res = await api.fetchGithubAssets(slug, repoUrl);
+      setActiveTask(res.task);
+      setDrawerExpanded(true);
+      showToast(`📦 正在稀疏拉取 GitHub 仓库素材：${slug}`);
+    } catch (err: any) {
+      showToast(`❌ ${err.message}`);
+    }
+  };
+
+  const handleStartY2dClip = async (payload: {
+    slug: string;
+    start: number;
+    end: number;
+    line1: string;
+    line2: string;
+    tag?: string;
+  }) => {
+    try {
+      const res = await api.startY2dClip(payload);
+      setActiveTask(res.task);
+      setDrawerExpanded(true);
+      showToast(`✂️ 正在生成 9:16 高潮引流短切：${payload.slug}`);
+    } catch (err: any) {
+      showToast(`❌ ${err.message}`);
+    }
+  };
+
+  const handleCleanY2dTemp = async (slug: string) => {
+    try {
+      const res = await api.cleanY2dTemp(slug);
+      setActiveTask(res.task);
+      setDrawerExpanded(true);
+      showToast(`🧹 正在清理中间大文件：${slug}`);
     } catch (err: any) {
       showToast(`❌ ${err.message}`);
     }
@@ -241,6 +294,8 @@ export const App: React.FC = () => {
 
   const openNewEpisodeFromIdea = (idea: IdeaItem) => {
     setNewEpForm({
+      pipeline: 'remotion',
+      youtubeUrl: '',
       slug: idea.slug,
       title: idea.title,
       shortTitle: idea.title.slice(0, 14),
@@ -255,19 +310,43 @@ export const App: React.FC = () => {
     e.preventDefault();
     setCreatingEp(true);
     try {
-      const res = await api.createEpisode(newEpForm);
-      setNewEpOpen(false);
-      setNewEpForm({
-        slug: '',
-        title: '',
-        shortTitle: '',
-        topic: '',
-        contentTrack: 'ai_tools',
-        contentFormat: 'short',
-      });
-      await loadOverview();
-      openEpisode(res.slug, 'script');
-      showToast(`✅ 已创建剧集脚手架：${res.slug}`);
+      if (newEpForm.pipeline === 'y2d') {
+        const res = await api.importY2dFromUrl({
+          slug: newEpForm.slug,
+          url: newEpForm.youtubeUrl,
+          title: newEpForm.title,
+        });
+        setNewEpOpen(false);
+        setNewEpForm({
+          pipeline: 'remotion',
+          youtubeUrl: '',
+          slug: '',
+          title: '',
+          shortTitle: '',
+          topic: '',
+          contentTrack: 'ai_tools',
+          contentFormat: 'short',
+        });
+        setActiveTask(res.task);
+        setDrawerExpanded(true);
+        showToast(`📥 正在后台下载 YouTube 视频并生成脚本：${res.slug}`);
+      } else {
+        const res = await api.createEpisode(newEpForm);
+        setNewEpOpen(false);
+        setNewEpForm({
+          pipeline: 'remotion',
+          youtubeUrl: '',
+          slug: '',
+          title: '',
+          shortTitle: '',
+          topic: '',
+          contentTrack: 'ai_tools',
+          contentFormat: 'short',
+        });
+        await loadOverview();
+        openEpisode(res.slug, 'script');
+        showToast(`✅ 已创建剧集脚手架：${res.slug}`);
+      }
     } catch (err: any) {
       showToast(`❌ ${err.message}`);
     } finally {
@@ -318,10 +397,28 @@ export const App: React.FC = () => {
       <aside className="sidebar">
         <div className="brand">
           <div className="brand-mark">AI</div>
-          <div>
+          <div className="flex-1">
             <div className="brand-title">AI风向标</div>
             <div className="brand-sub">BROADCAST CONSOLE</div>
           </div>
+          <button
+            type="button"
+            className="btn btn-sm theme-toggle"
+            onClick={() => setUiTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+            title={uiTheme === 'dark' ? '切换到日间模式' : '切换到夜间模式'}
+            aria-label={uiTheme === 'dark' ? '切换到日间模式' : '切换到夜间模式'}
+          >
+            {uiTheme === 'dark' ? (
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            ) : (
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            )}
+          </button>
         </div>
 
         <div className="nav-group">
@@ -395,18 +492,17 @@ export const App: React.FC = () => {
         )}
 
         <div className="sidebar-footer">
-          <button className="btn btn-primary" style={{ width: '100%' }} onClick={() => setNewEpOpen(true)}>
+          <button className="btn btn-primary w-full" onClick={() => setNewEpOpen(true)}>
             + 新建剧集
           </button>
           <button
-            className="btn btn-sm"
-            style={{ width: '100%' }}
+            className="btn btn-sm w-full"
             onClick={handleOrganizeOut}
             disabled={organizing}
           >
             {organizing ? '整理中...' : '🧹 一键整理 out/ 目录'}
           </button>
-          <button className="btn btn-sm btn-ghost" style={{ width: '100%' }} onClick={loadOverview}>
+          <button className="btn btn-sm btn-ghost w-full" onClick={loadOverview}>
             🔄 刷新工作区
           </button>
         </div>
@@ -415,12 +511,12 @@ export const App: React.FC = () => {
       <main className="main-area">
         <div className="main-scroll">
           {loading ? (
-            <div className="card" style={{ textAlign: 'center', padding: 48, color: 'var(--muted)' }}>
+            <div className="card text-center p-48 text-muted">
               正在扫描剧集、out/ 归档目录与成片状态...
             </div>
           ) : error ? (
-            <div className="card" style={{ borderColor: 'var(--red)', padding: 24 }}>
-              <h3 style={{ marginTop: 0, color: 'var(--red)' }}>连接工作台服务失败</h3>
+            <div className="card border-red p-24">
+              <h3 className="mt-0 text-red">连接工作台服务失败</h3>
               <p>{error}</p>
               <button className="btn btn-primary" onClick={loadOverview}>
                 重试
@@ -469,6 +565,8 @@ export const App: React.FC = () => {
                 <AnalyticsView
                   episodes={episodes}
                   onOpenEpisode={(s, t) => openEpisode(s, t)}
+                  onBatchImported={loadOverview}
+                  onToast={showToast}
                 />
               )}
 
@@ -486,8 +584,15 @@ export const App: React.FC = () => {
                   onStartRender={handleStartRender}
                   onStartCoverRender={handleStartCoverRender}
                   onStartSwapBgm={handleStartSwapBgm}
+                  onFetchGithubAssets={handleFetchGithubAssets}
+                  onStartY2dClip={handleStartY2dClip}
+                  onCleanY2dTemp={handleCleanY2dTemp}
                   onOpenStudio={handleOpenStudio}
                   onOverviewDirty={loadOverview}
+                  onTaskStarted={(t) => {
+                    setActiveTask(t);
+                    setDrawerExpanded(true);
+                  }}
                 />
               )}
             </>
@@ -498,87 +603,150 @@ export const App: React.FC = () => {
       {newEpOpen && (
         <div className="modal-backdrop" onClick={() => setNewEpOpen(false)}>
           <form className="modal-card" onClick={(e) => e.stopPropagation()} onSubmit={handleCreateEpisode}>
-            <h3 style={{ margin: 0 }}>新建剧集脚手架</h3>
+            <h3 className="m-0">新建剧集脚手架</h3>
             <p className="page-subtitle" style={{ marginTop: -8 }}>
-              按赛道自动绑定分发平台：开源项目 → 抖音，科普/历史 → 微信视频号
+              {newEpForm.pipeline === 'y2d'
+                ? '粘贴 YouTube 链接自动下载原片、提取英文字幕并生成海外复刻脚本'
+                : '按赛道自动绑定分发平台：开源项目 → 抖音，科普/历史 → 微信视频号'}
             </p>
 
-            <div className="form-grid-2">
-              <label className="field">
-                <span className="field-label">英文 Slug（目录名）</span>
-                <input
-                  className="input"
-                  required
-                  placeholder="如 artcraft-ai-director"
-                  value={newEpForm.slug}
-                  onChange={(e) => setNewEpForm({ ...newEpForm, slug: e.target.value })}
-                />
-              </label>
-              <label className="field">
-                <span className="field-label">内容形态</span>
-                <select
-                  className="select"
-                  value={newEpForm.contentFormat}
-                  onChange={(e) => setNewEpForm({ ...newEpForm, contentFormat: e.target.value })}
-                >
-                  <option value="short">short · 主力短爆款 (48~58s)</option>
-                  <option value="deep">deep · 深度长片 (90~180s)</option>
-                </select>
-              </label>
+            <div className="pill-group" style={{ marginBottom: 4 }}>
+              <button
+                type="button"
+                className={`filter-pill ${newEpForm.pipeline === 'remotion' ? 'active' : ''}`}
+                onClick={() => setNewEpForm({ ...newEpForm, pipeline: 'remotion' })}
+              >
+                原创动效 (Remotion)
+              </button>
+              <button
+                type="button"
+                className={`filter-pill ${newEpForm.pipeline === 'y2d' ? 'active' : ''}`}
+                onClick={() => setNewEpForm({ ...newEpForm, pipeline: 'y2d' })}
+              >
+                海外复刻 (YouTube → y2d)
+              </button>
             </div>
 
-            <label className="field">
-              <span className="field-label">唯一主标题（≤30字，开源项目以「X万星」开头）</span>
-              <input
-                className="input"
-                required
-                placeholder="如 4.3万星神器！像摆人偶一样拍AI电影"
-                value={newEpForm.title}
-                onChange={(e) => setNewEpForm({ ...newEpForm, title: e.target.value })}
-              />
-            </label>
+            {newEpForm.pipeline === 'y2d' ? (
+              <>
+                <label className="field">
+                  <span className="field-label">YouTube 视频链接</span>
+                  <input
+                    className="input"
+                    required
+                    type="url"
+                    placeholder="https://www.youtube.com/watch?v=..."
+                    value={newEpForm.youtubeUrl}
+                    onChange={(e) => setNewEpForm({ ...newEpForm, youtubeUrl: e.target.value })}
+                  />
+                </label>
 
-            <div className="form-grid-2">
-              <label className="field">
-                <span className="field-label">微信视频号短标题（6~16字）</span>
-                <input
-                  className="input"
-                  placeholder="留空默认截取前14字"
-                  value={newEpForm.shortTitle}
-                  onChange={(e) => setNewEpForm({ ...newEpForm, shortTitle: e.target.value })}
-                />
-              </label>
-              <label className="field">
-                <span className="field-label">垂直赛道（自动匹配平台）</span>
-                <select
-                  className="select"
-                  value={newEpForm.contentTrack}
-                  onChange={(e) => setNewEpForm({ ...newEpForm, contentTrack: e.target.value })}
-                >
-                  <option value="ai_tools">开源神器 → 抖音</option>
-                  <option value="extreme_science">硬核科普 → 微信视频号</option>
-                  <option value="ai_frontier">AI 前沿大事件 → 双平台</option>
-                  <option value="history_deep">硬核历史 → 微信视频号</option>
-                </select>
-              </label>
-            </div>
+                <div className="form-grid-2">
+                  <label className="field">
+                    <span className="field-label">英文 Slug（目录名）</span>
+                    <input
+                      className="input"
+                      required
+                      placeholder="如 sleep_myth_full_zh"
+                      value={newEpForm.slug}
+                      onChange={(e) => setNewEpForm({ ...newEpForm, slug: e.target.value })}
+                    />
+                  </label>
+                  <label className="field">
+                    <span className="field-label">中文拟定标题（可选）</span>
+                    <input
+                      className="input"
+                      placeholder="留空先用原视频标题"
+                      value={newEpForm.title}
+                      onChange={(e) => setNewEpForm({ ...newEpForm, title: e.target.value })}
+                    />
+                  </label>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="form-grid-2">
+                  <label className="field">
+                    <span className="field-label">英文 Slug（目录名）</span>
+                    <input
+                      className="input"
+                      required
+                      placeholder="如 artcraft-ai-director"
+                      value={newEpForm.slug}
+                      onChange={(e) => setNewEpForm({ ...newEpForm, slug: e.target.value })}
+                    />
+                  </label>
+                  <label className="field">
+                    <span className="field-label">内容形态</span>
+                    <select
+                      className="select"
+                      value={newEpForm.contentFormat}
+                      onChange={(e) => setNewEpForm({ ...newEpForm, contentFormat: e.target.value })}
+                    >
+                      <option value="short">short · 主力短爆款 (48~58s)</option>
+                      <option value="deep">deep · 深度长片 (90~180s)</option>
+                    </select>
+                  </label>
+                </div>
 
-            <label className="field">
-              <span className="field-label">核心主题简介 (topic)</span>
-              <input
-                className="input"
-                placeholder="一句话概括核心看点"
-                value={newEpForm.topic}
-                onChange={(e) => setNewEpForm({ ...newEpForm, topic: e.target.value })}
-              />
-            </label>
+                <label className="field">
+                  <span className="field-label">唯一主标题（≤30字，开源项目以「X万星」开头）</span>
+                  <input
+                    className="input"
+                    required
+                    placeholder="如 4.3万星神器！像摆人偶一样拍AI电影"
+                    value={newEpForm.title}
+                    onChange={(e) => setNewEpForm({ ...newEpForm, title: e.target.value })}
+                  />
+                </label>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+                <div className="form-grid-2">
+                  <label className="field">
+                    <span className="field-label">微信视频号短标题（6~16字）</span>
+                    <input
+                      className="input"
+                      placeholder="留空默认截取前14字"
+                      value={newEpForm.shortTitle}
+                      onChange={(e) => setNewEpForm({ ...newEpForm, shortTitle: e.target.value })}
+                    />
+                  </label>
+                  <label className="field">
+                    <span className="field-label">垂直赛道（自动匹配平台）</span>
+                    <select
+                      className="select"
+                      value={newEpForm.contentTrack}
+                      onChange={(e) => setNewEpForm({ ...newEpForm, contentTrack: e.target.value })}
+                    >
+                      <option value="ai_tools">开源神器 → 抖音</option>
+                      <option value="extreme_science">硬核科普 → 微信视频号</option>
+                      <option value="ai_frontier">AI 前沿大事件 → 双平台</option>
+                      <option value="history_deep">硬核历史 → 微信视频号</option>
+                    </select>
+                  </label>
+                </div>
+
+                <label className="field">
+                  <span className="field-label">核心主题简介 (topic)</span>
+                  <input
+                    className="input"
+                    placeholder="一句话概括核心看点"
+                    value={newEpForm.topic}
+                    onChange={(e) => setNewEpForm({ ...newEpForm, topic: e.target.value })}
+                  />
+                </label>
+              </>
+            )}
+
+            <div className="flex justify-end gap-8">
               <button type="button" className="btn" onClick={() => setNewEpOpen(false)}>
                 取消
               </button>
               <button type="submit" className="btn btn-primary" disabled={creatingEp}>
-                {creatingEp ? '创建中...' : '立即创建并编辑'}
+                {creatingEp
+                  ? '提交中...'
+                  : newEpForm.pipeline === 'y2d'
+                    ? '开始下载并生成脚本'
+                    : '立即创建并编辑'}
               </button>
             </div>
           </form>

@@ -1,0 +1,387 @@
+{
+  "slug": "openwork-cowork-alt",
+  "title": "2.5万星神器！开源免费平替AI办公助手",
+  "shortTitle": "2.5万星开源AI桌面办公助手",
+  "coverTitle": [
+    "2.5万星神器",
+    "开源AI助手"
+  ],
+  "coverImage": "episodes/openwork-cowork-alt/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "🤖",
+      "label": "自动操作文件",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🔌",
+      "label": "任意模型可换",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🏠",
+      "label": "支持本地模型",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "桌面端免费",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 飙破 2.5 万星的开源桌面 AI 协作助手：直接平替昂贵的闭源 AI 桌面办公工具，能帮你整理文件夹、改报告、跑自动化流程，最关键的是支持自由接入任意大模型接口或本地 Ollama，彻底摆脱高价月费锁定！项目名放视频结尾，要地址评论区打【助手】。",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI办公",
+    "智能体",
+    "效率工具"
+  ],
+  "pinQuestion": "你平时让 AI 帮你处理本地文件和报表吗？每天都在用扣 1，正想找免费平替扣 2，要开源地址打【助手】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "agent_swarm",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚冲破两万五千星！火遍海外的 AI 桌面办公助手终于有了开源平替，不仅免费装进电脑，还能随便切换任意大模型！",
+      "visual": {
+        "kicker": "GitHub 飙破 2.5 万星 · 开源平替",
+        "emphasis": [
+          "两万五千星",
+          "AI 桌面办公助手",
+          "开源平替",
+          "随便切换任意大模型"
+        ],
+        "redWords": [
+          "两万五千星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/openwork-cowork-alt/images/hero.jpg",
+            "episodes/openwork-cowork-alt/images/ui_demo.jpg"
+          ],
+          "fallbackImage": "episodes/openwork-cowork-alt/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 24.7K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 飙破 2.5 万星！",
+            "tone": "yellow",
+            "at": "两万五千星"
+          },
+          {
+            "text": "开源平替 AI 桌面办公助手！",
+            "tone": "white",
+            "at": "开源平替"
+          },
+          {
+            "text": "任意大模型 + 本地都能接！",
+            "tone": "red",
+            "at": "随便切换任意大模型"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "两万五千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "随便切换任意大模型",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "它不是普通的网页聊天框，而是直接住在你桌面上的执行搭子！整理杂乱文件、批量汇总表格、自动写报告，一句话帮你干完！",
+      "visual": {
+        "kicker": "桌面级执行智能体",
+        "title": "不止能聊天，更能直接动手干活",
+        "titleAt": "执行搭子",
+        "bgImage": "episodes/openwork-cowork-alt/images/arch_bg.jpg",
+        "emphasis": [
+          "执行搭子",
+          "整理杂乱文件",
+          "批量汇总表格",
+          "一句话帮你干完"
+        ],
+        "redWords": [
+          "执行搭子"
+        ],
+        "media": {
+          "src": "episodes/openwork-cowork-alt/images/ui_demo.jpg",
+          "aspect": "16:9",
+          "badge": "🤖 Open-Source Alternative to Claude Cowork",
+          "caption": "授权指定文件夹即可自动读写整理，把重复琐事交给 AI 跑",
+          "pan": "zoom-in",
+          "at": "执行搭子",
+          "spotlight": {
+            "x": 58,
+            "y": 46,
+            "size": 210,
+            "label": "直接操作本地工作目录",
+            "at": "整理杂乱文件"
+          }
+        },
+        "explain": {
+          "text": "每一步文件改动清晰可见，可控可回退，打工人省心利器",
+          "at": "一句话帮你干完"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "执行搭子",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "闭源官方桌面助手不仅每月收费上百美金，还把你死死绑在单一模型生态里！这款开源平替直接解锁模型自由，成本打一折！",
+      "visual": {
+        "kicker": "告别高价闭源绑定",
+        "emphasis": [
+          "上百美金",
+          "单一模型生态",
+          "模型自由",
+          "成本打一折"
+        ],
+        "redWords": [
+          "上百美金"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 开源特刊",
+          "issue": "GITHUB REPORT 2026",
+          "headline": "用个桌面 AI 助手，还要月交上百美金？",
+          "subhead": "闭源订阅桌面助手 vs 2.5 万星开源平替",
+          "palette": "yellow",
+          "stamp": {
+            "text": "模型自由",
+            "at": "模型自由"
+          },
+          "items": [
+            {
+              "tag": "天价月费",
+              "title": "官方高级版动辄百刀起步",
+              "text": "不续费整个工作流直接停摆，普通人用不起",
+              "stat": "$100/月",
+              "at": "上百美金"
+            },
+            {
+              "tag": "生态锁死",
+              "title": "只能用官方一家模型，没得选",
+              "text": "想换国产高性价比接口或本地模型根本不支持",
+              "stat": "强行绑定",
+              "at": "单一模型生态"
+            },
+            {
+              "tag": "开源破局",
+              "title": "自由接任意接口或本地 Ollama",
+              "text": "按需选最便宜好用的模型，隐私文档可纯本地跑",
+              "stat": "成本打一折",
+              "src": "episodes/openwork-cowork-alt/images/hero.jpg",
+              "at": "成本打一折"
+            }
+          ],
+          "summary": {
+            "text": "不锁厂商 · 不交天价月费 · 桌面自动化人人用得起",
+            "at": "成本打一折"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "模型自由",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-engine",
+      "type": "diagram",
+      "narration": "底层基于开源智能体引擎打造，对外兼容主流大模型接口，对内直连本地 Ollama，机密财务和个人资料完全不用离开本机！",
+      "visual": {
+        "kicker": "云端接口 + 本地模型双通",
+        "title": "开源引擎驱动，机密文件可纯本地处理",
+        "titleAt": "开源智能体引擎",
+        "emphasis": [
+          "开源智能体引擎",
+          "本地 Ollama",
+          "不用离开本机"
+        ],
+        "redWords": [
+          "不用离开本机"
+        ],
+        "diagram": {
+          "stageTag": "OPEN AGENT WORKSPACE",
+          "lanes": [
+            {
+              "label": "闭源商业 AI 桌面助手",
+              "status": "月费高昂 · 模型锁定",
+              "tone": "red",
+              "at": "开源智能体引擎",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "💳",
+                  "label": "高额月费",
+                  "sub": "按席位收美元"
+                },
+                {
+                  "icon": "🔒",
+                  "label": "单模型锁定",
+                  "sub": "无法自由切换"
+                },
+                {
+                  "icon": "☁️",
+                  "label": "必须联网",
+                  "sub": "依赖官方云端"
+                }
+              ],
+              "metrics": [
+                "❌ 门槛高，敏感工作文件不敢上传"
+              ]
+            },
+            {
+              "label": "OpenWork 开源工作台",
+              "status": "任意模型 · 支持离线",
+              "tone": "green",
+              "at": "不用离开本机",
+              "nodes": [
+                {
+                  "icon": "🔌",
+                  "label": "任意 API",
+                  "sub": "国产/海外随便切"
+                },
+                {
+                  "icon": "🏠",
+                  "label": "本地 Ollama",
+                  "sub": "机密数据不出门"
+                },
+                {
+                  "icon": "⚡",
+                  "label": "桌面自动化",
+                  "sub": "整理文件写报表"
+                }
+              ],
+              "metrics": [
+                "✅ 2.5 万星认证的开源桌面协作平替"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "把高阶 AI 桌面自动化变成人人免费的效率外挂",
+            "tone": "green",
+            "at": "不用离开本机"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "不用离开本机",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 OpenWork，已经在 GitHub 斩获两万五千星，支持桌面端开箱安装，想提效的赶紧先收藏！",
+      "visual": {
+        "kicker": "开源仓库 · 开箱即用",
+        "title": "GitHub 搜 different-ai/openwork",
+        "titleAt": "OpenWork",
+        "bgImage": "episodes/openwork-cowork-alt/images/arch_bg.jpg",
+        "emphasis": [
+          "OpenWork",
+          "两万五千星",
+          "赶紧先收藏"
+        ],
+        "redWords": [
+          "OpenWork"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【助手】领地址 👇",
+          "at": "赶紧先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — different-ai/openwork",
+        "code": [
+          "# 项目仓库：different-ai/openwork (24.7K Stars)",
+          "# 核心定位：Claude Cowork 开源桌面平替",
+          "",
+          "▶ 驱动引擎：基于 opencode 开源智能体底座",
+          "▶ 模型兼容：支持任意 API Key 或本地 Ollama 离线跑",
+          "▶ 核心场景：本地文件整理 / 报表汇总 / 文档自动化"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "赶紧先收藏",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你每天用 AI 处理工作扣一，正找免费平替扣二，要地址打助手！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "处理工作扣一",
+          "免费平替扣二",
+          "打助手"
+        ],
+        "engagePrompt": {
+          "text": "天天用扣 1 / 找平替扣 2 · 要地址打【助手】👇",
+          "at": "处理工作扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 2.5 万星：different-ai/openwork",
+            "tone": "yellow"
+          },
+          {
+            "text": "开源平替 AI 桌面办公助手，直接帮改文件写报表",
+            "tone": "cyan"
+          },
+          {
+            "text": "自由接入任意大模型接口或本地 Ollama 跑隐私任务",
+            "tone": "green"
+          }
+        ],
+        "question": "你现在每天用 AI 处理本地文件吗？天天用扣 1，正找免费平替扣 2，要地址打【助手】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

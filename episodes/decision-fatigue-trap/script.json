@@ -1,0 +1,308 @@
+{
+  "slug": "decision-fatigue-trap",
+  "title": "为什么晚上特别容易冲动花钱和吵架？大脑早就没电了",
+  "shortTitle": "晚上总冲动花钱的科学真相",
+  "coverTitle": [
+    "晚上冲动花钱",
+    "大脑没电了！"
+  ],
+  "coverImage": "episodes/decision-fatigue-trap/images/brain_hero.jpg",
+  "coverChips": [
+    {
+      "icon": "🔋",
+      "label": "决策疲劳",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🧠",
+      "label": "前额叶罢工",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🛡️",
+      "label": "3招防踩坑",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⭐",
+      "label": "实用必藏",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "为什么白天冷静理智，一到晚上十点就忍不住狂下单、点夜宵，甚至为鸡毛蒜皮和家人吵架？心理学称之为“决策疲劳”：你负责理性刹车的大脑前额叶，经过一天上百次选择早就电量见底！",
+  "tags": [
+    "心理学",
+    "认知提升",
+    "决策疲劳",
+    "情绪管理",
+    "生活智慧"
+  ],
+  "pinQuestion": "你是不是也经常晚上冲动下单、第二天醒来就后悔？中招扣 1，非常冷静扣 2，转给爱熬夜逛购物车的家人！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "daily_hack",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "为什么白天冷静克制，一到晚上十点就管不住手狂下单、点夜宵，还特别容易跟家人拌嘴？不是你意志力差，是你大脑的理性电池早就耗光了！",
+      "visual": {
+        "kicker": "行为心理学 · 决策疲劳",
+        "emphasis": [
+          "一到晚上十点",
+          "不是你意志力差",
+          "理性电池早就耗光了"
+        ],
+        "redWords": [
+          "理性电池早就耗光了"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/decision-fatigue-trap/images/brain_hero.jpg",
+            "episodes/decision-fatigue-trap/images/fatigue_lock.jpg",
+            "episodes/decision-fatigue-trap/images/calm_mind.jpg"
+          ],
+          "fallbackImage": "episodes/decision-fatigue-trap/images/brain_hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🔋 为什么重要决定千万别在晚上做",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "晚上总忍不住乱花钱、发脾气？",
+            "tone": "white",
+            "at": "一到晚上十点"
+          },
+          {
+            "text": "不是意志力差，是大脑前额叶没电了！",
+            "tone": "yellow",
+            "at": "理性电池早就耗光了"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "理性电池早就耗光了",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-collage-science",
+      "type": "collage",
+      "narration": "心理学有个残酷发现叫决策疲劳！从早上穿什么、吃什么、回哪条消息，你每做一次选择都在消耗前额叶能量。到了深夜，理性刹车失灵，大脑就会选最省力的冲动！",
+      "visual": {
+        "kicker": "前额叶电量告急",
+        "bgImage": "episodes/decision-fatigue-trap/images/fatigue_lock.jpg",
+        "emphasis": [
+          "决策疲劳",
+          "消耗前额叶能量",
+          "理性刹车失灵",
+          "最省力的冲动"
+        ],
+        "redWords": [
+          "理性刹车失灵"
+        ],
+        "collage": {
+          "masthead": "行为心理学特刊 · 原理篇",
+          "issue": "DECISION LAB 01",
+          "headline": "意志力不是无限的，它会像手机一样掉电",
+          "subhead": "拆解晚上疯狂踩坑的 3 个大脑瞬间",
+          "palette": "dark",
+          "stamp": {
+            "text": "电量见底",
+            "at": "理性刹车失灵"
+          },
+          "items": [
+            {
+              "tag": "耗电 01 · 琐碎选择",
+              "title": "一天上百个微小决定，悄悄抽干前额叶电量。",
+              "stat": "掉电",
+              "src": "episodes/decision-fatigue-trap/images/brain_hero.jpg",
+              "at": "消耗前额叶能量"
+            },
+            {
+              "tag": "后果 02 · 刹车失灵",
+              "title": "深夜前额叶罢工，直播间一喊倒计时立刻付款。",
+              "stat": "冲动买",
+              "src": "episodes/decision-fatigue-trap/images/fatigue_lock.jpg",
+              "at": "理性刹车失灵"
+            },
+            {
+              "tag": "后果 03 · 情绪炸裂",
+              "title": "没力气换位思考，一句小事就能点燃家庭吵架。",
+              "stat": "易发火",
+              "src": "episodes/decision-fatigue-trap/images/calm_mind.jpg",
+              "at": "最省力的冲动"
+            }
+          ],
+          "summary": {
+            "text": "这也是为什么顶级大佬总穿固定衣服：把电量留给大事",
+            "at": "最省力的冲动"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "理性刹车失灵",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-tips",
+      "type": "collage",
+      "narration": "普通人怎么防踩坑？记住三条反制铁律！第一，大额消费和重大决定，绝不在晚上九点后拍板，放进购物车睡一觉再看；第二，把早饭和穿搭做成固定模板；第三，吵架放到明早聊！",
+      "visual": {
+        "kicker": "3 招保护大脑电量",
+        "bgImage": "episodes/decision-fatigue-trap/images/calm_mind.jpg",
+        "emphasis": [
+          "绝不在晚上九点后拍板",
+          "睡一觉再看",
+          "固定模板",
+          "吵架放到明早聊"
+        ],
+        "redWords": [
+          "睡一觉再看"
+        ],
+        "collage": {
+          "masthead": "行为心理学特刊 · 实战篇",
+          "issue": "DECISION LAB 02",
+          "headline": "学会这三招，省钱又省心",
+          "subhead": "把最清醒的脑力，留给真正值钱的决定",
+          "palette": "cream",
+          "stamp": {
+            "text": "睡一觉再定",
+            "at": "睡一觉再看"
+          },
+          "items": [
+            {
+              "tag": "第一招 · 24小时冷静",
+              "title": "晚上看中的东西先加购物车，明早 80% 都不想买了。",
+              "stat": "省大钱",
+              "src": "episodes/decision-fatigue-trap/images/fatigue_lock.jpg",
+              "at": "睡一觉再看"
+            },
+            {
+              "tag": "第二招 · 琐事模板化",
+              "title": "早餐穿搭流程固定下来，别在小事上浪费脑电。",
+              "stat": "省电量",
+              "src": "episodes/decision-fatigue-trap/images/brain_hero.jpg",
+              "at": "固定模板"
+            },
+            {
+              "tag": "第三招 · 情绪过夜",
+              "title": "晚上情绪上头绝不发长微信、不跟伴侣翻旧账。",
+              "stat": "少吵架",
+              "src": "episodes/decision-fatigue-trap/images/calm_mind.jpg",
+              "at": "吵架放到明早聊"
+            }
+          ],
+          "summary": {
+            "text": "真正成熟的人，从不在大脑电量低于 10% 时做决定",
+            "at": "吵架放到明早聊"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "吵架放到明早聊",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-media-summary",
+      "type": "media",
+      "narration": "很多让你后悔半年的话和花掉的冤枉钱，其实只要忍到第二天早上吃顿早饭，就全都不会发生！",
+      "visual": {
+        "kicker": "清醒忠告",
+        "title": "睡一觉，能过滤掉人生八成烂决定",
+        "titleAt": "忍到第二天早上",
+        "bgImage": "episodes/decision-fatigue-trap/images/calm_mind.jpg",
+        "emphasis": [
+          "后悔半年的话",
+          "冤枉钱",
+          "忍到第二天早上"
+        ],
+        "redWords": [
+          "忍到第二天早上"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 收藏这条护脑铁律 · 转给总在半夜下单的家人 👇",
+          "at": "忍到第二天早上",
+          "icon": "🔋",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/decision-fatigue-trap/images/calm_mind.jpg",
+          "aspect": "16:9",
+          "badge": "🔋 保护前额叶 · 拒绝深夜冲动",
+          "caption": "早上大脑满电做大事，晚上大脑没电只管早点睡觉",
+          "pan": "zoom-in",
+          "at": "忍到第二天早上"
+        },
+        "explain": {
+          "text": "给冲动加一道“过夜锁”，钱包和感情都会稳很多",
+          "at": "忍到第二天早上"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "忍到第二天早上",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你晚上冲动下单后悔过吗？中招扣一，超冷静扣二，转给爱熬夜下单的家人！",
+      "visual": {
+        "kicker": "AI风向标 · 实用心理学",
+        "bgImage": "episodes/decision-fatigue-trap/images/brain_hero.jpg",
+        "emphasis": [
+          "中招扣一",
+          "超冷静扣二",
+          "爱熬夜下单的家人"
+        ],
+        "engagePrompt": {
+          "text": "中招扣 1 / 超冷静扣 2 · 转给爱熬夜下单的家人 🔋",
+          "at": "中招扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "决策疲劳：一天琐碎选择耗光大脑前额叶电量",
+            "tone": "yellow"
+          },
+          {
+            "text": "晚上 9 点后理性刹车失灵，最易冲动花钱吵架",
+            "tone": "cyan"
+          },
+          {
+            "text": "反制铁律：大事与大额消费一律睡一觉再决定",
+            "tone": "green"
+          }
+        ],
+        "question": "你有没有晚上冲动下单第二天就后悔的经历？中招扣 1，超冷静扣 2，转给家人提醒一下！",
+        "cta": "点个「推荐」👍 · 关注 AI风向标"
+      }
+    }
+  ]
+}

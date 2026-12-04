@@ -1,0 +1,287 @@
+{
+  "slug": "blood-test-50-cancers-2026",
+  "title": "自然杂志聚焦：一管血提前筛查50种癌症有多近？",
+  "shortTitle": "一管血筛查50种癌最新进展",
+  "coverTitle": [
+    "一管血查50癌",
+    "临床大突破！"
+  ],
+  "coverImage": "episodes/blood-test-50-cancers-2026/images/lab_hero.jpg",
+  "coverChips": [
+    {
+      "icon": "🩸",
+      "label": "一管血早筛",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🧬",
+      "label": "捕捉肿瘤DNA",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🏥",
+      "label": "14万人试验",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⭐",
+      "label": "家人必看",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "《自然》杂志重点关注的 2026 全球医学大事件：英国超过 14 万人参与的超大规模临床试验迎来关键结果！只需抽一管血，通过捕捉血液里极微量的循环肿瘤 DNA，就能在症状出现前同时筛查约 50 种癌症并定位起源器官！",
+  "tags": [
+    "医学前沿",
+    "健康科普",
+    "癌症早筛",
+    "自然杂志",
+    "生命科学"
+  ],
+  "pinQuestion": "如果未来体检抽一管血就能同时筛查几十种早期癌症，你最关心准确率（扣 1）还是价格能否进医保（扣 2）？转给家里长辈看看！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "apple",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "bio_genesis",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "自然杂志重点关注的医学大突破！超十四万人参与的临床试验迎来关键节点：未来体检抽一管血，或许就能在没症状前同时筛查五十种癌症！",
+      "visual": {
+        "kicker": "2026 全球医学前沿进展",
+        "emphasis": [
+          "超十四万人",
+          "抽一管血",
+          "同时筛查五十种癌症"
+        ],
+        "redWords": [
+          "同时筛查五十种癌症"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/blood-test-50-cancers-2026/images/lab_hero.jpg",
+            "episodes/blood-test-50-cancers-2026/images/dna_scan.jpg",
+            "episodes/blood-test-50-cancers-2026/images/medical_bg.jpg"
+          ],
+          "fallbackImage": "episodes/blood-test-50-cancers-2026/images/lab_hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🩸 Nature 聚焦 · 14 万人多癌早筛试验",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "14 万人超大规模临床试验！",
+            "tone": "white",
+            "at": "超十四万人"
+          },
+          {
+            "text": "一管血提前筛查约 50 种癌症！",
+            "tone": "yellow",
+            "at": "同时筛查五十种癌症"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "超十四万人",
+            "volume": 0.45
+          },
+          {
+            "kind": "hit",
+            "at": "同时筛查五十种癌症",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-how",
+      "type": "media",
+      "narration": "原理其实很巧妙！早期癌细胞在体内悄悄分裂时，会把极微量的基因碎片脱落进血液里。这项技术就像高精度雷达，在血液里直接捞出这些异常信号！",
+      "visual": {
+        "kicker": "液体活检核心原理",
+        "title": "捕捉血液里的极微量肿瘤 DNA 碎片",
+        "titleAt": "基因碎片",
+        "bgImage": "episodes/blood-test-50-cancers-2026/images/medical_bg.jpg",
+        "emphasis": [
+          "基因碎片",
+          "高精度雷达",
+          "异常信号"
+        ],
+        "redWords": [
+          "异常信号"
+        ],
+        "media": {
+          "src": "episodes/blood-test-50-cancers-2026/images/dna_scan.jpg",
+          "aspect": "16:9",
+          "badge": "🧬 ctDNA 循环肿瘤 DNA 检测",
+          "caption": "不仅能发现异常，还能通过甲基化特征提示可能来自哪个器官",
+          "pan": "zoom-in",
+          "at": "基因碎片"
+        },
+        "explain": {
+          "text": "传统体检很多内脏肿瘤难以早期发现，液体活检正在补上这块短板",
+          "at": "异常信号"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "高精度雷达",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-facts",
+      "type": "collage",
+      "narration": "为什么全世界的医生都在盯这项试验？第一，很多凶险癌症早期根本没症状，发现时已是中晚期；第二，常规体检不可能全身做遍影像；第三，早发现一步，治愈率天差地别！",
+      "visual": {
+        "kicker": "为什么早筛如此重要",
+        "bgImage": "episodes/blood-test-50-cancers-2026/images/lab_hero.jpg",
+        "emphasis": [
+          "早期根本没症状",
+          "不可能全身做遍",
+          "治愈率天差地别"
+        ],
+        "redWords": [
+          "治愈率天差地别"
+        ],
+        "collage": {
+          "masthead": "前沿医学快报 · 早筛篇",
+          "issue": "CLINICAL REPORT 2026",
+          "headline": "对抗恶性肿瘤，抢时间就是抢生命",
+          "subhead": "英国 14 万人大样本临床试验为何牵动全球",
+          "palette": "dark",
+          "stamp": {
+            "text": "抢占先机",
+            "at": "治愈率天差地别"
+          },
+          "items": [
+            {
+              "tag": "痛点 01 · 隐匿性强",
+              "title": "多数消化与内脏肿瘤早期几乎毫无痛感。",
+              "stat": "难察觉",
+              "src": "episodes/blood-test-50-cancers-2026/images/lab_hero.jpg",
+              "at": "早期根本没症状"
+            },
+            {
+              "tag": "痛点 02 · 筛查覆盖少",
+              "title": "目前只有少数癌种有成熟常规体检方案。",
+              "stat": "盲区大",
+              "src": "episodes/blood-test-50-cancers-2026/images/dna_scan.jpg",
+              "at": "不可能全身做遍"
+            },
+            {
+              "tag": "突破 03 · 一次筛多癌",
+              "title": "一管血锁定信号，再针对性精准复查确诊。",
+              "stat": "~50种",
+              "src": "episodes/blood-test-50-cancers-2026/images/medical_bg.jpg",
+              "at": "治愈率天差地别"
+            }
+          ],
+          "summary": {
+            "text": "需要理性看待：它是高价值初筛，确诊仍需医院标准检查",
+            "at": "治愈率天差地别"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "治愈率天差地别",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-media-caution",
+      "type": "media",
+      "narration": "当然科学家也提醒，目前它还不能替代胃肠镜和低剂量 CT 等常规体检，但随着大样本数据落地，普惠化早筛时代真的越来越近了！",
+      "visual": {
+        "kicker": "理性科普提醒",
+        "title": "常规体检别偷懒，新科技正在加速普惠",
+        "titleAt": "不能替代",
+        "bgImage": "episodes/blood-test-50-cancers-2026/images/medical_bg.jpg",
+        "emphasis": [
+          "不能替代",
+          "常规体检",
+          "越来越近了"
+        ],
+        "redWords": [
+          "不能替代"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 转发给关心健康的家人 · 别忘了按时做常规体检 👇",
+          "at": "越来越近了",
+          "icon": "🏥",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/blood-test-50-cancers-2026/images/lab_hero.jpg",
+          "aspect": "16:9",
+          "badge": "🏥 科学理性看待前沿医疗",
+          "caption": "医学进步令人振奋，日常规律体检依然是最稳的防线",
+          "pan": "zoom-in",
+          "at": "不能替代"
+        },
+        "explain": {
+          "text": "保持好作息、定期做针对性体检，把健康主动权握在手里",
+          "at": "越来越近了"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "越来越近了",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "如果这项一管血早筛普及，你最关心准确率扣一，还是能否进医保扣二？转发给家里长辈一起看看！",
+      "visual": {
+        "kicker": "AI风向标 · 前沿健康科普",
+        "bgImage": "episodes/blood-test-50-cancers-2026/images/lab_hero.jpg",
+        "emphasis": [
+          "准确率扣一",
+          "能否进医保扣二",
+          "转发给家里长辈"
+        ],
+        "engagePrompt": {
+          "text": "关心准确率扣 1 / 关心进医保扣 2 · 转给家人 🩸",
+          "at": "准确率扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "2026 焦点：英国超 14 万人多癌血液早筛临床试验",
+            "tone": "yellow"
+          },
+          {
+            "text": "核心技术：检测血液微量肿瘤 DNA，覆盖约 50 种癌",
+            "tone": "cyan"
+          },
+          {
+            "text": "理性提醒：前景可期，但现阶段不能替代常规体检",
+            "tone": "green"
+          }
+        ],
+        "question": "如果一管血早筛未来普及，你最关心准确率（扣 1）还是进医保价格（扣 2）？转给家里人！",
+        "cta": "点个「推荐」👍 · 关注 AI风向标"
+      }
+    }
+  ]
+}

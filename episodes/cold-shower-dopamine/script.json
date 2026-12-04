@@ -1,0 +1,284 @@
+{
+  "slug": "cold-shower-dopamine",
+  "title": "为什么刷完手机更空虚，而冷水洗脸能清醒半天？",
+  "shortTitle": "刷手机空虚的真正多巴胺真相",
+  "coverTitle": [
+    "刷屏越刷越空",
+    "多巴胺真相！"
+  ],
+  "coverImage": "episodes/cold-shower-dopamine/images/dopamine_hero.jpg",
+  "coverChips": [
+    {
+      "icon": "🧠",
+      "label": "多巴胺基线",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "📉",
+      "label": "廉价爽感反噬",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "💧",
+      "label": "良性持久提神",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⭐",
+      "label": "找回专注力",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "为什么刷两小时手机，放下后反而更累、更烦躁、什么都不想干？神经科学研究发现：短视频带来的是“过山车式”廉价多巴胺，涨得快摔得更惨；而适度冷水洗脸或快走运动，才能稳稳托高清醒与专注的基线！",
+  "tags": [
+    "神经科学",
+    "多巴胺",
+    "认知提升",
+    "戒手机",
+    "健康科普"
+  ],
+  "pinQuestion": "你有没有刷完一小时手机后反而觉得浑身发空、更累的体验？有同感扣 1，正准备戒手机扣 2！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "neural_flow",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "为什么刷两小时手机，放下后不但没休息好，反而空虚烦躁得啥都不想干？而用冷水洗把脸或者快走十分钟，却能清醒一整个上午？",
+      "visual": {
+        "kicker": "神经科学 · 多巴胺真相",
+        "emphasis": [
+          "刷两小时手机",
+          "空虚烦躁",
+          "清醒一整个上午"
+        ],
+        "redWords": [
+          "空虚烦躁"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/cold-shower-dopamine/images/dopamine_hero.jpg",
+            "episodes/cold-shower-dopamine/images/water_cold.jpg",
+            "episodes/cold-shower-dopamine/images/calm_focus.jpg"
+          ],
+          "fallbackImage": "episodes/cold-shower-dopamine/images/dopamine_hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🧠 同样是分泌多巴胺，结局天差地别",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "刷完手机浑身发空、更累更烦？",
+            "tone": "white",
+            "at": "空虚烦躁"
+          },
+          {
+            "text": "冷水洗脸/快走却能清醒半天！",
+            "tone": "yellow",
+            "at": "清醒一整个上午"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "空虚烦躁",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-collage-compare",
+      "type": "collage",
+      "narration": "秘密全在大脑的快乐跷跷板上！刷手机是零成本强刺激，多巴胺瞬间飙顶，可一旦停下，大脑为了平衡就会把你的基线狠狠砸到谷底，让你越刷越没劲！",
+      "visual": {
+        "kicker": "廉价多巴胺的反噬",
+        "bgImage": "episodes/cold-shower-dopamine/images/dopamine_hero.jpg",
+        "emphasis": [
+          "快乐跷跷板",
+          "零成本强刺激",
+          "狠狠砸到谷底"
+        ],
+        "redWords": [
+          "狠狠砸到谷底"
+        ],
+        "collage": {
+          "masthead": "大脑科学特刊 · 对比篇",
+          "issue": "DOPAMINE 2026",
+          "headline": "高刺激零付出的爽，全在透支明天的精力",
+          "subhead": "为什么“躺着玩手机”其实根本不解压",
+          "palette": "dark",
+          "stamp": {
+            "text": "基线崩塌",
+            "at": "狠狠砸到谷底"
+          },
+          "items": [
+            {
+              "tag": "廉价多巴胺",
+              "title": "短视频/甜食：瞬间飙升，随后断崖式暴跌。",
+              "stat": "过山车",
+              "src": "episodes/cold-shower-dopamine/images/dopamine_hero.jpg",
+              "at": "零成本强刺激"
+            },
+            {
+              "tag": "后遗症爆发",
+              "title": "基线跌破正常值，看书工作立刻觉得无聊透顶。",
+              "stat": "越刷越空",
+              "src": "episodes/cold-shower-dopamine/images/calm_focus.jpg",
+              "at": "狠狠砸到谷底"
+            },
+            {
+              "tag": "良性多巴胺",
+              "title": "适度冷水刺激或运动：先微苦，后平稳持续攀升。",
+              "stat": "续航久",
+              "src": "episodes/cold-shower-dopamine/images/water_cold.jpg",
+              "at": "狠狠砸到谷底"
+            }
+          ],
+          "summary": {
+            "text": "没有付出换来的快感，账单总在放下手机那一刻结清",
+            "at": "狠狠砸到谷底"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "狠狠砸到谷底",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-media-science",
+      "type": "media",
+      "narration": "而神经科学实验发现，适度冷水洗脸、冷水冲手腕或户外快走，会温和触发去甲肾上腺素与多巴胺缓慢上升，不剧烈暴跌，专注力能稳稳撑上两三个小时！",
+      "visual": {
+        "kicker": "高质量多巴胺开关",
+        "title": "先苦后甜的良性刺激，才真正养精神",
+        "titleAt": "缓慢上升",
+        "bgImage": "episodes/cold-shower-dopamine/images/water_cold.jpg",
+        "emphasis": [
+          "冷水洗脸",
+          "户外快走",
+          "缓慢上升",
+          "稳稳撑上两三个小时"
+        ],
+        "redWords": [
+          "稳稳撑上两三个小时"
+        ],
+        "media": {
+          "src": "episodes/cold-shower-dopamine/images/water_cold.jpg",
+          "aspect": "16:9",
+          "badge": "💧 温和唤醒神经系统（有心脑血管病慎用冷水澡）",
+          "caption": "不需要硬扛冰水，早起冷水洗把脸或下楼快走 10 分钟就有效",
+          "pan": "zoom-in",
+          "at": "冷水洗脸"
+        },
+        "explain": {
+          "text": "安全提醒：冷水洗脸或快走最温和普适，切忌盲目猛冲冷水澡",
+          "at": "稳稳撑上两三个小时"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "缓慢上升",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-media-action",
+      "type": "media",
+      "narration": "下次感觉脑子发木、提不起劲时，别再靠狂刷手机续命了！放下屏幕，去洗把冷水脸或者出门晒十分钟太阳，精气神立马回来！",
+      "visual": {
+        "kicker": "立刻能用的重启法",
+        "title": "别用刷手机休息，用“轻度行动”重启大脑",
+        "titleAt": "别再靠狂刷手机",
+        "bgImage": "episodes/cold-shower-dopamine/images/calm_focus.jpg",
+        "emphasis": [
+          "别再靠狂刷手机",
+          "洗把冷水脸",
+          "晒十分钟太阳",
+          "精气神立马回来"
+        ],
+        "redWords": [
+          "精气神立马回来"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 收藏这条大脑重启指南 · 转给总喊累的家人朋友 👇",
+          "at": "精气神立马回来",
+          "icon": "🧠",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/cold-shower-dopamine/images/calm_focus.jpg",
+          "aspect": "16:9",
+          "badge": "☀️ 10 分钟找回专注力",
+          "caption": "早起第一小时先不碰短视频，一整天效率都会完全不一样",
+          "pan": "zoom-in",
+          "at": "别再靠狂刷手机"
+        },
+        "explain": {
+          "text": "戒掉廉价透支，把多巴胺留给真正滋养你的生活",
+          "at": "精气神立马回来"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "精气神立马回来",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你有没有刷完手机反而更累更空的同感？有同感扣一，准备开始重启专注力扣二，转给身边爱熬夜刷手机的人！",
+      "visual": {
+        "kicker": "AI风向标 · 实用脑科学",
+        "bgImage": "episodes/cold-shower-dopamine/images/calm_focus.jpg",
+        "emphasis": [
+          "有同感扣一",
+          "重启专注力扣二",
+          "爱熬夜刷手机的人"
+        ],
+        "engagePrompt": {
+          "text": "有同感扣 1 / 准备重启扣 2 · 转给身边人 🧠",
+          "at": "有同感扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "刷手机是廉价过山车多巴胺，涨得快摔得更惨",
+            "tone": "yellow"
+          },
+          {
+            "text": "冷水洗脸 / 户外快走能平稳托高专注力基线",
+            "tone": "cyan"
+          },
+          {
+            "text": "累的时候别刷屏，出门晒 10 分钟太阳更解乏",
+            "tone": "green"
+          }
+        ],
+        "question": "你有没有越刷手机越空虚的体验？有同感扣 1，准备明天试试冷水洗脸+快走扣 2！",
+        "cta": "点个「推荐」👍 · 关注 AI风向标"
+      }
+    }
+  ]
+}

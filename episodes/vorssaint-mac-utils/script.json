@@ -1,0 +1,387 @@
+{
+  "slug": "vorssaint-mac-utils",
+  "title": "3.7万星神器！苹果电脑菜单栏百宝箱",
+  "shortTitle": "3.7万星苹果菜单栏免费百宝箱",
+  "coverTitle": [
+    "3.7万星神器",
+    "Mac菜单神装"
+  ],
+  "coverImage": "episodes/vorssaint-mac-utils/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "🍎",
+      "label": "原生菜单栏",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🧰",
+      "label": "多合一效率",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "⚡",
+      "label": "轻量不吃内存",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "GPL纯免费",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 飙破 3.7 万星的 macOS 免费开源菜单栏工具箱：把平时要花钱买的七八个付费小工具塞进一个轻量菜单栏图标里，原生顺滑、零订阅零广告，苹果电脑用户必装！项目名放视频结尾，要地址评论区打【苹果】。",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "Mac神器",
+    "苹果电脑",
+    "效率工具"
+  ],
+  "pinQuestion": "你的苹果电脑菜单栏装了一堆付费小软件（扣 1），还是喜欢一个轻量全能工具箱（扣 2）？要地址评论区打【苹果】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "future_minimal",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "苹果电脑用户别再乱花钱了！GitHub 狂飙三万七千星的开源菜单栏百宝箱，一个轻量软件直接顶替五六个付费小工具！",
+      "visual": {
+        "kicker": "GitHub 狂飙 3.7 万星 · Mac 必装",
+        "emphasis": [
+          "三万七千星",
+          "开源菜单栏百宝箱",
+          "顶替五六个付费小工具"
+        ],
+        "redWords": [
+          "三万七千星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/vorssaint-mac-utils/images/hero.jpg",
+            "episodes/vorssaint-mac-utils/images/ui_demo.jpg"
+          ],
+          "fallbackImage": "episodes/vorssaint-mac-utils/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 37.4K Stars · GPL-3.0",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 狂飙 3.7 万星！",
+            "tone": "yellow",
+            "at": "三万七千星"
+          },
+          {
+            "text": "Mac 菜单栏全能百宝箱！",
+            "tone": "white",
+            "at": "开源菜单栏百宝箱"
+          },
+          {
+            "text": "1 个免费顶替 6 个付费！",
+            "tone": "red",
+            "at": "顶替五六个付费小工具"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "三万七千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "顶替五六个付费小工具",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "平时在苹果电脑上，系统监控、快捷清理、剪贴板、窗口管理样样都要单独买软件，而它全收进顶部菜单栏，一点即用！",
+      "visual": {
+        "kicker": "macOS 顶部菜单栏集成",
+        "title": "常用效率功能合体，清爽不杂乱",
+        "titleAt": "顶部菜单栏",
+        "bgImage": "episodes/vorssaint-mac-utils/images/arch_bg.jpg",
+        "emphasis": [
+          "样样都要单独买软件",
+          "顶部菜单栏",
+          "一点即用"
+        ],
+        "redWords": [
+          "一点即用"
+        ],
+        "media": {
+          "src": "episodes/vorssaint-mac-utils/images/ui_demo.jpg",
+          "aspect": "16:9",
+          "badge": "🍎 Free & Open-Source macOS Toolkit",
+          "caption": "告别菜单栏挤满十几个图标，常用工具一个入口搞定",
+          "pan": "zoom-in",
+          "at": "样样都要单独买软件",
+          "spotlight": {
+            "x": 58,
+            "y": 46,
+            "size": 210,
+            "label": "顶部菜单栏一键唤起",
+            "at": "顶部菜单栏"
+          }
+        },
+        "explain": {
+          "text": "纯开源免费无内购，省下几百块软件开销",
+          "at": "一点即用"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "顶部菜单栏",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "用苹果电脑最扎心的就是买完硬件还要交软件税，单个小工具动辄几十上百，装多了内存还爆表！这款开源百宝箱直接清零！",
+      "visual": {
+        "kicker": "告别苹果软件税",
+        "emphasis": [
+          "软件税",
+          "几十上百",
+          "内存还爆表",
+          "直接清零"
+        ],
+        "redWords": [
+          "软件税"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 开源特刊",
+          "issue": "GITHUB REPORT 2026",
+          "headline": "买完 Mac 还要交几百块小工具税？",
+          "subhead": "零散付费工具 vs 3.7 万星开源百宝箱",
+          "palette": "yellow",
+          "stamp": {
+            "text": "0元开源",
+            "at": "直接清零"
+          },
+          "items": [
+            {
+              "tag": "软件税贵",
+              "title": "每个小工具都要单独买断或订阅",
+              "text": "凑齐一套顺手的菜单栏工具轻松花掉三五百",
+              "stat": "¥400+",
+              "at": "几十上百"
+            },
+            {
+              "tag": "后台臃肿",
+              "title": "装七八个常驻进程，开机风扇转",
+              "text": "顶部菜单栏图标挤到被刘海挡住，内存吃紧",
+              "stat": "占内存",
+              "at": "内存还爆表"
+            },
+            {
+              "tag": "开源合体",
+              "title": "一个轻量开源工具箱全部打包",
+              "text": "GPL-3.0 开源代码透明，零弹窗零后台追踪",
+              "stat": "¥0 开源",
+              "src": "episodes/vorssaint-mac-utils/images/hero.jpg",
+              "at": "直接清零"
+            }
+          ],
+          "summary": {
+            "text": "少装 5 个付费软件 · 释放内存 · 菜单栏瞬间清爽",
+            "at": "直接清零"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "直接清零",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-engine",
+      "type": "diagram",
+      "narration": "以前七八个小软件各自常驻后台抢内存，现在统一收编进一个原生轻量进程，按需开关模块，老款苹果本也丝滑省电！",
+      "visual": {
+        "kicker": "模块化轻量架构",
+        "title": "单进程按需启用，省电又省内存",
+        "titleAt": "原生轻量进程",
+        "emphasis": [
+          "各自常驻后台",
+          "原生轻量进程",
+          "按需开关模块",
+          "丝滑省电"
+        ],
+        "redWords": [
+          "按需开关模块"
+        ],
+        "diagram": {
+          "stageTag": "MACOS MENU BAR",
+          "lanes": [
+            {
+              "label": "零散安装多个付费工具",
+              "status": "进程杂乱 · 费钱费电",
+              "tone": "red",
+              "at": "各自常驻后台",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "💸",
+                  "label": "重复付费",
+                  "sub": "按个买断/订阅"
+                },
+                {
+                  "icon": "🔋",
+                  "label": "后台耗电",
+                  "sub": "多进程常驻"
+                },
+                {
+                  "icon": "🧩",
+                  "label": "图标挤爆",
+                  "sub": "顶部栏塞不下"
+                }
+              ],
+              "metrics": [
+                "❌ 花钱买罪受，电脑越装越卡"
+              ]
+            },
+            {
+              "label": "vorssaint-utils 开源百宝箱",
+              "status": "单入口 · 模块按需开",
+              "tone": "green",
+              "at": "丝滑省电",
+              "nodes": [
+                {
+                  "icon": "🧰",
+                  "label": "合体收纳",
+                  "sub": "菜单栏极简清爽"
+                },
+                {
+                  "icon": "⚡",
+                  "label": "原生轻量",
+                  "sub": "低占用更省电"
+                },
+                {
+                  "icon": "🔓",
+                  "label": "GPL 开源",
+                  "sub": "完全免费无内购"
+                }
+              ],
+              "metrics": [
+                "✅ 苹果电脑装机第一顺位免费神器"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "零订阅、低占用、源码公开，Mac 党闭眼收藏",
+            "tone": "green",
+            "at": "丝滑省电"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "丝滑省电",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 vorssaint-utils，已经在 GitHub 斩获三万七千多星，GPL 协议完全免费，苹果用户赶紧先收藏！",
+      "visual": {
+        "kicker": "开源仓库 · 开箱即用",
+        "title": "GitHub 搜 vorssaint/vorssaint-utils",
+        "titleAt": "vorssaint-utils",
+        "bgImage": "episodes/vorssaint-mac-utils/images/arch_bg.jpg",
+        "emphasis": [
+          "vorssaint-utils",
+          "三万七千多星",
+          "完全免费",
+          "赶紧先收藏"
+        ],
+        "redWords": [
+          "vorssaint-utils"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【苹果】领地址 👇",
+          "at": "赶紧先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — vorssaint/vorssaint-utils",
+        "code": [
+          "# 项目仓库：vorssaint/vorssaint-utils (37.4K Stars)",
+          "# 开源协议：GPL-3.0 · 免费无内购无订阅",
+          "",
+          "▶ 适配系统：macOS 菜单栏原生轻量工具箱",
+          "▶ 核心价值：一个开源入口替代多个零散付费小工具",
+          "▶ 隐私安全：源码完全公开，零后台追踪与广告"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "赶紧先收藏",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你苹果电脑装付费软件多扣一，爱用免费开源扣二，要地址打苹果！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "付费软件多扣一",
+          "免费开源扣二",
+          "打苹果"
+        ],
+        "engagePrompt": {
+          "text": "付费多扣 1 / 爱开源扣 2 · 要地址打【苹果】👇",
+          "at": "付费软件多扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 3.7 万星：vorssaint/vorssaint-utils",
+            "tone": "yellow"
+          },
+          {
+            "text": "macOS 菜单栏轻量百宝箱，模块化按需开关",
+            "tone": "cyan"
+          },
+          {
+            "text": "GPL-3.0 开源免费，省下几百块软件税",
+            "tone": "green"
+          }
+        ],
+        "question": "你的 Mac 装付费小工具多（扣 1），还是偏爱免费开源（扣 2）？要地址评论区打【苹果】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

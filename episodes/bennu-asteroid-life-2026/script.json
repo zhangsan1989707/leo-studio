@@ -1,0 +1,288 @@
+{
+  "slug": "bennu-asteroid-life-2026",
+  "title": "自然杂志突发：小行星贝努竟带回生命核心零件",
+  "shortTitle": "小行星贝努查出生命关键磷",
+  "coverTitle": [
+    "小行星贝努",
+    "查出生命磷！"
+  ],
+  "coverImage": "episodes/bennu-asteroid-life-2026/images/bennu_hero.jpg",
+  "coverChips": [
+    {
+      "icon": "☄️",
+      "label": "贝努小行星",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🧬",
+      "label": "查出有机磷",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "📰",
+      "label": "自然杂志实锤",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🌌",
+      "label": "生命起源线索",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "2026 年 12 月 3 日《自然》杂志重磅发布：日本海洋研究开发机构团队在 NASA 探测器从小行星“贝努”带回的珍贵样本中，首次发现有机磷化合物（磷酸酯）——它是构建 DNA 和细胞能量货币 ATP 的关键拼图！地球生命的第一批“积木”，真的可能来自外太空！",
+  "tags": [
+    "硬核科普",
+    "天文探索",
+    "生命起源",
+    "小行星",
+    "自然杂志"
+  ],
+  "pinQuestion": "你觉得地球生命的最初原材料，是地球自己诞生的（扣 1），还是小行星从宇宙快递过来的（扣 2）？评论区聊聊！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "cosmic_voyage",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "自然杂志刚刚引爆科学界！人类从外太空小行星带回的尘土里，竟然直接查出了组成生命基因和细胞能量的关键核心零件！",
+      "visual": {
+        "kicker": "2026 年 12 月《自然》重磅突破",
+        "emphasis": [
+          "自然杂志",
+          "小行星带回的尘土",
+          "关键核心零件"
+        ],
+        "redWords": [
+          "关键核心零件"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/bennu-asteroid-life-2026/images/bennu_hero.jpg",
+            "episodes/bennu-asteroid-life-2026/images/bennu_sample.jpg",
+            "episodes/bennu-asteroid-life-2026/images/deep_space.jpg"
+          ],
+          "fallbackImage": "episodes/bennu-asteroid-life-2026/images/bennu_hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "☄️ NASA 贝努样本 · Nature 2026.12",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "《自然》杂志 2026 年 12 月突发！",
+            "tone": "white",
+            "at": "自然杂志"
+          },
+          {
+            "text": "小行星尘土查出生命核心零件！",
+            "tone": "yellow",
+            "at": "关键核心零件"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "自然杂志",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "关键核心零件",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-discovery",
+      "type": "media",
+      "narration": "科研团队在 NASA 探测器从小行星贝努采回的原始样本中，首次检出了有机磷化合物！要知道，没有它，地球上所有生物的 DNA 和能量核心都拼不起来！",
+      "visual": {
+        "kicker": "生命拼图补齐关键一块",
+        "title": "贝努样本首次检出有机磷化合物",
+        "titleAt": "有机磷化合物",
+        "bgImage": "episodes/bennu-asteroid-life-2026/images/deep_space.jpg",
+        "emphasis": [
+          "小行星贝努",
+          "有机磷化合物",
+          "DNA 和能量核心"
+        ],
+        "redWords": [
+          "有机磷化合物"
+        ],
+        "media": {
+          "src": "episodes/bennu-asteroid-life-2026/images/bennu_sample.jpg",
+          "aspect": "16:9",
+          "badge": "🔬 日本海洋研究开发机构 × Nature",
+          "caption": "此前样本已发现氨基酸与核碱基，如今补齐最稀缺的有机磷",
+          "pan": "zoom-in",
+          "at": "小行星贝努"
+        },
+        "explain": {
+          "text": "磷酸酯是细胞膜、DNA 骨架与能量货币 ATP 的必备积木",
+          "at": "DNA 和能量核心"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "有机磷化合物",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-puzzle",
+      "type": "collage",
+      "narration": "更颠覆认知的是，这些有机磷并不是生物造出来的！科学家证实，四十多亿年前贝努母体内部的水与矿物反应，再经过水分蒸发，就自动合成了生命积木！",
+      "visual": {
+        "kicker": "非生物自然合成",
+        "bgImage": "episodes/bennu-asteroid-life-2026/images/bennu_hero.jpg",
+        "emphasis": [
+          "不是生物造出来的",
+          "水与矿物反应",
+          "自动合成了生命积木"
+        ],
+        "redWords": [
+          "自动合成了生命积木"
+        ],
+        "collage": {
+          "masthead": "前沿科学快报 · 宇宙篇",
+          "issue": "NATURE DEC 2026",
+          "headline": "没有生命的小行星，竟自带生命化学工厂",
+          "subhead": "贝努样本揭开 45 亿年前的太空快递秘密",
+          "palette": "dark",
+          "stamp": {
+            "text": "宇宙快递",
+            "at": "自动合成了生命积木"
+          },
+          "items": [
+            {
+              "tag": "发现 01 · 无污染样本",
+              "title": "太空原封采回，彻底排除地球污染可能。",
+              "stat": "纯净",
+              "src": "episodes/bennu-asteroid-life-2026/images/bennu_hero.jpg",
+              "at": "不是生物造出来的"
+            },
+            {
+              "tag": "发现 02 · 水矿化学反应",
+              "title": "早期液态水与矿物交互蒸发，自然产出磷酸酯。",
+              "stat": "非生物",
+              "src": "episodes/bennu-asteroid-life-2026/images/bennu_sample.jpg",
+              "at": "水与矿物反应"
+            },
+            {
+              "tag": "发现 03 · 撒向原始地球",
+              "title": "小行星撞击可能直接给地球送来生命启动包。",
+              "stat": "起源",
+              "src": "episodes/bennu-asteroid-life-2026/images/deep_space.jpg",
+              "at": "自动合成了生命积木"
+            }
+          ],
+          "summary": {
+            "text": "这意味着宇宙深处，生命原材料的诞生比我们想象的更普遍",
+            "at": "自动合成了生命积木"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "自动合成了生命积木",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-media-meaning",
+      "type": "media",
+      "narration": "换句话说，组成你我身体的最底层分子，几十亿年前可能就乘着小行星划过黑暗宇宙，降落在了刚刚冷却的地球上！",
+      "visual": {
+        "kicker": "宇宙级浪漫真相",
+        "title": "我们体内或许藏着外太空小行星的印记",
+        "titleAt": "乘着小行星",
+        "bgImage": "episodes/bennu-asteroid-life-2026/images/deep_space.jpg",
+        "emphasis": [
+          "组成你我身体",
+          "乘着小行星",
+          "降落在了刚刚冷却的地球"
+        ],
+        "redWords": [
+          "乘着小行星"
+        ],
+        "engagePrompt": {
+          "text": "☄️ 宇宙级硬核新知 · 转发给爱看天文科幻的朋友 👇",
+          "at": "降落在了刚刚冷却的地球",
+          "icon": "🌌",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/bennu-asteroid-life-2026/images/bennu_hero.jpg",
+          "aspect": "16:9",
+          "badge": "🌌 地球生命起源新拼图",
+          "caption": "太阳系早期的小行星撞击，或许不只是毁灭，更是播种",
+          "pan": "zoom-in",
+          "at": "乘着小行星"
+        },
+        "explain": {
+          "text": "这也大幅提高了木卫二、土卫二等冰卫星孕育生命的可能性",
+          "at": "降落在了刚刚冷却的地球"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "降落在了刚刚冷却的地球",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你相信地球生命原料是本土诞生扣一，还是宇宙小行星快递来的扣二？评论区说出你的看法！",
+      "visual": {
+        "kicker": "AI风向标 · 前沿科学快报",
+        "bgImage": "episodes/bennu-asteroid-life-2026/images/deep_space.jpg",
+        "emphasis": [
+          "本土诞生扣一",
+          "小行星快递来的扣二",
+          "说出你的看法"
+        ],
+        "engagePrompt": {
+          "text": "本土诞生扣 1 / 宇宙快递扣 2 · 评论区聊聊 ☄️",
+          "at": "本土诞生扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "2026 年 12 月《自然》：贝努样本首次检出有机磷",
+            "tone": "yellow"
+          },
+          {
+            "text": "有机磷是 DNA 与细胞能量 ATP 的核心构件",
+            "tone": "cyan"
+          },
+          {
+            "text": "证实无生命太空环境也能自然合成生命积木",
+            "tone": "green"
+          }
+        ],
+        "question": "你觉得地球生命最初的原材料，是本土诞生（扣 1）还是小行星快递来的（扣 2）？",
+        "cta": "点个「推荐」👍 · 关注 AI风向标"
+      }
+    }
+  ]
+}

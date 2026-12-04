@@ -1,0 +1,387 @@
+{
+  "slug": "crossdesk-remote",
+  "title": "1.1万星神器！开源免费平替远控",
+  "shortTitle": "1.1万星开源免费远控神器",
+  "coverTitle": [
+    "1.1万星神器",
+    "网页直连远控！"
+  ],
+  "coverImage": "episodes/crossdesk-remote/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "🖥️",
+      "label": "网页直连",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "⚡",
+      "label": "高清低延迟",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🔐",
+      "label": "支持自建",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "免费无会员",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 狂飙 1.1 万星的轻量跨平台开源远控工具：打开浏览器就能远程操控家里或公司电脑，不限速不弹会员广告，还能自己部署中继节点！项目名放视频结尾，需要地址评论区打【远控】。",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "远程桌面",
+    "效率工具",
+    "免费软件"
+  ],
+  "pinQuestion": "你平时远程控电脑用向日葵扣 1，ToDesk 扣 2？想换免费开源平替的评论区打【远控】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚突破一万一千星！一款轻量跨平台开源远控工具火了，不用装客户端，打开浏览器就能直接操控你的电脑！",
+      "visual": {
+        "kicker": "GitHub 狂飙 1.1 万星",
+        "emphasis": [
+          "一万一千星",
+          "开源远控工具",
+          "打开浏览器",
+          "直接操控"
+        ],
+        "redWords": [
+          "一万一千星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/crossdesk-remote/images/hero.jpg",
+            "episodes/crossdesk-remote/images/ui_demo.jpg"
+          ],
+          "fallbackImage": "episodes/crossdesk-remote/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 11.5K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 飙破 1.1 万星！",
+            "tone": "yellow",
+            "at": "一万一千星"
+          },
+          {
+            "text": "免费开源平替远控软件！",
+            "tone": "white",
+            "at": "开源远控工具"
+          },
+          {
+            "text": "打开网页就能直接控电脑！",
+            "tone": "red",
+            "at": "打开浏览器"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "一万一千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "打开浏览器",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "它主打极简轻巧和超低延迟，不仅支持微软、苹果和 Linux 桌面端互连，更爽的是借别人电脑时，网页打开就能连！",
+      "visual": {
+        "kicker": "跨平台 + 网页端直连",
+        "title": "免装客户端，浏览器秒连桌面",
+        "titleAt": "超低延迟",
+        "bgImage": "episodes/crossdesk-remote/images/arch_bg.jpg",
+        "emphasis": [
+          "极简轻巧",
+          "超低延迟",
+          "网页打开就能连"
+        ],
+        "redWords": [
+          "网页打开就能连"
+        ],
+        "media": {
+          "src": "episodes/crossdesk-remote/images/ui_demo.jpg",
+          "aspect": "16:9",
+          "badge": "🌐 Web Client + 全桌面端",
+          "caption": "支持浏览器直接接入，临时远程救急不用到处装软件",
+          "pan": "zoom-in",
+          "at": "极简轻巧",
+          "spotlight": {
+            "x": 58,
+            "y": 46,
+            "size": 210,
+            "label": "Web 客户端免安装直连",
+            "at": "网页打开就能连"
+          }
+        },
+        "explain": {
+          "text": "Windows / macOS / Linux / Web 全打通，出差救急超省心",
+          "at": "网页打开就能连"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "超低延迟",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "传统商业远控动不动限制画质、限速断连，开个高帧率会员一年大几百！这款开源方案完全免费，零广告弹窗！",
+      "visual": {
+        "kicker": "远控账单对比",
+        "emphasis": [
+          "限制画质",
+          "一年大几百",
+          "完全免费",
+          "零广告弹窗"
+        ],
+        "redWords": [
+          "一年大几百"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 开源特刊",
+          "issue": "GITHUB REPORT 2026",
+          "headline": "远程控自己电脑，还要交年费？",
+          "subhead": "商业远控会员限速 vs 轻量开源远控",
+          "palette": "yellow",
+          "stamp": {
+            "text": "开源免费",
+            "at": "完全免费"
+          },
+          "items": [
+            {
+              "tag": "画质限速",
+              "title": "免费版糊成马赛克，卡顿断线",
+              "text": "商业远控把高帧率与清晰度全锁进付费套餐",
+              "stat": "限速锁画质",
+              "at": "限制画质"
+            },
+            {
+              "tag": "按年续费",
+              "title": "一年会员大几百，还经常弹广告",
+              "text": "偶尔远程传个文件都要被劝买 VIP",
+              "stat": "¥300+/年",
+              "at": "一年大几百"
+            },
+            {
+              "tag": "开源破局",
+              "title": "轻量直连不限速，零广告干扰",
+              "text": "完全开源透明，支持私有服务器中继部署",
+              "stat": "¥0 开源",
+              "src": "episodes/crossdesk-remote/images/hero.jpg",
+              "at": "完全免费"
+            }
+          ],
+          "summary": {
+            "text": "告别商业限速与会员弹窗，自己的电脑自己做主",
+            "at": "零广告弹窗"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "完全免费",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-engine",
+      "type": "diagram",
+      "narration": "它底层采用点对点直连加硬件编解码，网络通畅时画面丝滑跟手，敏感工作数据还可以自建私有中继，隐私自己掌握！",
+      "visual": {
+        "kicker": "P2P 直连 + 私有中继",
+        "title": "硬件加速低延迟，数据不经过第三方",
+        "titleAt": "点对点直连",
+        "emphasis": [
+          "点对点直连",
+          "硬件编解码",
+          "自建私有中继",
+          "隐私自己掌握"
+        ],
+        "redWords": [
+          "自建私有中继"
+        ],
+        "diagram": {
+          "stageTag": "P2P + WEB CLIENT",
+          "lanes": [
+            {
+              "label": "商业远控默认链路",
+              "status": "排队限速 · 强制会员",
+              "tone": "red",
+              "at": "点对点直连",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🐢",
+                  "label": "公共服务器",
+                  "sub": "高峰期限速"
+                },
+                {
+                  "icon": "💰",
+                  "label": "画质收费",
+                  "sub": "高清要开会员"
+                },
+                {
+                  "icon": "📢",
+                  "label": "弹窗打扰",
+                  "sub": "后台常驻占用"
+                }
+              ],
+              "metrics": [
+                "❌ 带宽受限 · 免费版体验缩水"
+              ]
+            },
+            {
+              "label": "CrossDesk 开源架构",
+              "status": "P2P 直连 · 支持自建",
+              "tone": "green",
+              "at": "隐私自己掌握",
+              "nodes": [
+                {
+                  "icon": "⚡",
+                  "label": "P2P 硬件加速",
+                  "sub": "低延迟高清"
+                },
+                {
+                  "icon": "🌐",
+                  "label": "Web 客户端",
+                  "sub": "浏览器即连"
+                },
+                {
+                  "icon": "🔐",
+                  "label": "私有中继",
+                  "sub": "内网数据可控"
+                }
+              ],
+              "metrics": [
+                "✅ 轻量跨平台 · 个人与团队都能免费用"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "支持浏览器直连 + 私有节点自建，远程办公安全又流畅",
+            "tone": "green",
+            "at": "隐私自己掌握"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "隐私自己掌握",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 CrossDesk，全套源码已在 GitHub 开源，支持全平台一键下载，赶紧先收藏起来备用！",
+      "visual": {
+        "kicker": "开源仓库 · 开箱即用",
+        "title": "GitHub 搜 kunkundi/crossdesk",
+        "titleAt": "CrossDesk",
+        "bgImage": "episodes/crossdesk-remote/images/arch_bg.jpg",
+        "emphasis": [
+          "CrossDesk",
+          "GitHub 开源",
+          "先收藏起来备用"
+        ],
+        "redWords": [
+          "CrossDesk"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【远控】领地址 👇",
+          "at": "先收藏起来备用",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — kunkundi/crossdesk",
+        "code": [
+          "# 项目仓库：kunkundi/crossdesk (11.5K Stars)",
+          "# 核心亮点：轻量跨平台 + Web 客户端浏览器直连",
+          "",
+          "▶ 支持系统：Windows / macOS / Linux / Web",
+          "▶ 传输架构：P2P 直连 + 可选私有中继部署",
+          "▶ 费用政策：完全免费 · 零会员限速弹窗"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "先收藏起来备用",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你平时远控用向日葵扣一，其他软件扣二，要地址评论区打远控！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "用向日葵扣一",
+          "其他软件扣二",
+          "打远控"
+        ],
+        "engagePrompt": {
+          "text": "用向日葵扣 1 / 其他扣 2 · 要地址打【远控】👇",
+          "at": "用向日葵扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 1.1 万星：kunkundi/crossdesk",
+            "tone": "yellow"
+          },
+          {
+            "text": "支持浏览器免装直连，跨平台低延迟控电脑",
+            "tone": "cyan"
+          },
+          {
+            "text": "支持自建私有中继，零广告零会员限速",
+            "tone": "green"
+          }
+        ],
+        "question": "你平时远控用向日葵（扣 1）还是其他工具（扣 2）？要开源地址评论区打【远控】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

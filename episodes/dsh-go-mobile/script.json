@@ -1,0 +1,387 @@
+{
+  "slug": "dsh-go-mobile",
+  "title": "3.8万星神器！把AI智能体装进口袋",
+  "shortTitle": "3.8万星手机本地跑AI智能体",
+  "coverTitle": [
+    "3.8万星神器",
+    "手机跑智能体"
+  ],
+  "coverImage": "episodes/dsh-go-mobile/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "📱",
+      "label": "免Root直装",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🐧",
+      "label": "内置Linux环境",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🖥️",
+      "label": "远程控电脑",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "AGPL纯开源",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 狂飙 3.8 万星的口袋级 AI 智能体工具：安卓手机免 Root、免折腾终端，直接内置完整开发运行环境，躺着就能本地跑 AI 智能体，还能随时遥控家里的电脑干活！项目名放视频结尾，要地址评论区打【口袋】。",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI智能体",
+    "手机神器",
+    "DeepSeek"
+  ],
+  "pinQuestion": "你出门在外想用手机遥控电脑跑 AI 任务吗？刚需扣 1，想尝鲜扣 2，要开源地址评论区打【口袋】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "silicon_storm",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "直接炸破三万七千星！一款把 AI 智能体装进口袋的开源神器火了，安卓手机免 Root 直接开跑，还能随时遥控电脑干活！",
+      "visual": {
+        "kicker": "GitHub 狂飙 3.8 万星 · 口袋智能体",
+        "emphasis": [
+          "三万七千星",
+          "装进口袋",
+          "免 Root 直接开跑",
+          "遥控电脑干活"
+        ],
+        "redWords": [
+          "三万七千星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/dsh-go-mobile/images/hero.jpg",
+            "episodes/dsh-go-mobile/images/ui_demo.jpg"
+          ],
+          "fallbackImage": "episodes/dsh-go-mobile/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 37.8K Stars · AGPL-3.0",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 飙破 3.8 万星！",
+            "tone": "yellow",
+            "at": "三万七千星"
+          },
+          {
+            "text": "把 AI 智能体装进口袋！",
+            "tone": "white",
+            "at": "装进口袋"
+          },
+          {
+            "text": "手机直跑 + 遥控电脑干活！",
+            "tone": "red",
+            "at": "遥控电脑干活"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "三万七千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "遥控电脑干活",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "以前想在手机上折腾开源智能体，光配置环境就能劝退九成人！它把完整运行环境打包进安装包，装完点开就能对话执行！",
+      "visual": {
+        "kicker": "开箱即用 · 告别繁琐配置",
+        "title": "内置完整运行环境，手机秒变随身工作站",
+        "titleAt": "打包进安装包",
+        "bgImage": "episodes/dsh-go-mobile/images/arch_bg.jpg",
+        "emphasis": [
+          "劝退九成人",
+          "打包进安装包",
+          "点开就能对话执行"
+        ],
+        "redWords": [
+          "打包进安装包"
+        ],
+        "media": {
+          "src": "episodes/dsh-go-mobile/images/ui_demo.jpg",
+          "aspect": "16:9",
+          "badge": "📱 Pocket AI Harness · 本地 + 遥控双模式",
+          "caption": "不用折腾 Termux 或 Root 权限，装好即可随时派发任务",
+          "pan": "zoom-in",
+          "at": "劝退九成人",
+          "spotlight": {
+            "x": 58,
+            "y": 46,
+            "size": 210,
+            "label": "内置运行环境免配置",
+            "at": "打包进安装包"
+          }
+        },
+        "explain": {
+          "text": "支持手机本机独立执行，也能一键连接家里电脑远程干活",
+          "at": "点开就能对话执行"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "打包进安装包",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "出门坐地铁突然要改代码、查日志、跑脚本，没带笔记本只能干瞪眼！现在掏出手机发一句话，家里电脑自动帮你干完！",
+      "visual": {
+        "kicker": "移动办公痛点破局",
+        "emphasis": [
+          "没带笔记本",
+          "干瞪眼",
+          "发一句话",
+          "自动帮你干完"
+        ],
+        "redWords": [
+          "自动帮你干完"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 开源特刊",
+          "issue": "GITHUB REPORT 2026",
+          "headline": "出门没带电脑，怎么远程让 AI 替你干活？",
+          "subhead": "传统折腾方案 vs 3.8 万星口袋开源神器",
+          "palette": "yellow",
+          "stamp": {
+            "text": "免Root直装",
+            "at": "自动帮你干完"
+          },
+          "items": [
+            {
+              "tag": "环境劝退",
+              "title": "手机配终端和依赖报错一整晚",
+              "text": "动不动要 Root 或手敲几十行命令，普通人根本玩不转",
+              "stat": "门槛太高",
+              "at": "没带笔记本"
+            },
+            {
+              "tag": "远程受限",
+              "title": "手机小屏戳远程桌面太反人类",
+              "text": "在地铁上双指放大点按钮，改一行字能急出一身汗",
+              "stat": "操作崩溃",
+              "at": "干瞪眼"
+            },
+            {
+              "tag": "口袋接管",
+              "title": "发句自然语言，手机或电脑直接跑",
+              "text": "本地自带运行环境，同时支持无缝遥控桌面端任务",
+              "stat": "一句搞定",
+              "src": "episodes/dsh-go-mobile/images/hero.jpg",
+              "at": "自动帮你干完"
+            }
+          ],
+          "summary": {
+            "text": "免 Root 免折腾 · 本地运行 + 遥控桌面双模式合一",
+            "at": "自动帮你干完"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "自动帮你干完",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-engine",
+      "type": "diagram",
+      "narration": "它的双引擎设计非常聪明：轻任务直接在手机内置沙盒里本地消化，重计算和大项目直接下发给家里电脑，进度实时回传！",
+      "visual": {
+        "kicker": "本地运行 + 远程桌面双引擎",
+        "title": "轻任务手机跑，重任务遥控电脑跑",
+        "titleAt": "双引擎设计",
+        "emphasis": [
+          "双引擎设计",
+          "内置沙盒",
+          "下发给家里电脑",
+          "进度实时回传"
+        ],
+        "redWords": [
+          "进度实时回传"
+        ],
+        "diagram": {
+          "stageTag": "LOCAL + REMOTE AGENT",
+          "lanes": [
+            {
+              "label": "传统手机远程操作",
+              "status": "配置复杂 · 小屏难操作",
+              "tone": "red",
+              "at": "双引擎设计",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🔧",
+                  "label": "手配终端",
+                  "sub": "依赖疯狂报错"
+                },
+                {
+                  "icon": "🔍",
+                  "label": "小屏戳按钮",
+                  "sub": "打字改码痛苦"
+                },
+                {
+                  "icon": "📶",
+                  "label": "断网即停",
+                  "sub": "无本地能力"
+                }
+              ],
+              "metrics": [
+                "❌ 折腾半天，出门依然干不了活"
+              ]
+            },
+            {
+              "label": "dsh-Go 口袋双模式",
+              "status": "免配置 · 语音对话驱动",
+              "tone": "green",
+              "at": "进度实时回传",
+              "nodes": [
+                {
+                  "icon": "📱",
+                  "label": "手机本地跑",
+                  "sub": "内置沙盒免 Root"
+                },
+                {
+                  "icon": "🖥️",
+                  "label": "遥控桌面端",
+                  "sub": "调用电脑全算力"
+                },
+                {
+                  "icon": "⚡",
+                  "label": "实时回传",
+                  "sub": "地铁上验收成果"
+                }
+              ],
+              "metrics": [
+                "✅ 真正把 24 小时 AI 助手装进口袋"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "随时随地一句指令调度本地与桌面算力，效率直接翻倍",
+            "tone": "green",
+            "at": "进度实时回传"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "进度实时回传",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 dsh-Go，AGPL 开源协议已在 GitHub 狂飙三万七千多星，开发者和极客赶紧先收藏备用！",
+      "visual": {
+        "kicker": "开源仓库 · 开箱即用",
+        "title": "GitHub 搜 ccch1mneyyy/dsh-Go",
+        "titleAt": "dsh-Go",
+        "bgImage": "episodes/dsh-go-mobile/images/arch_bg.jpg",
+        "emphasis": [
+          "dsh-Go",
+          "三万七千多星",
+          "先收藏备用"
+        ],
+        "redWords": [
+          "dsh-Go"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【口袋】领地址 👇",
+          "at": "先收藏备用",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — ccch1mneyyy/dsh-Go",
+        "code": [
+          "# 项目仓库：ccch1mneyyy/dsh-Go (37.8K Stars)",
+          "# 开源协议：AGPL-3.0 · DeepSeek Harness 装进口袋",
+          "",
+          "▶ 手机本地：免 Root / 免 Termux，内置完整运行环境",
+          "▶ 遥控电脑：随时连接桌面端跑重型开发与自动化任务",
+          "▶ 适用人群：开发者 / 极客 / 移动办公效率党"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "先收藏备用",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你觉得手机遥控电脑跑 AI 刚需扣一，想尝鲜扣二，要地址打口袋！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "刚需扣一",
+          "想尝鲜扣二",
+          "打口袋"
+        ],
+        "engagePrompt": {
+          "text": "刚需扣 1 / 尝鲜扣 2 · 要地址打【口袋】👇",
+          "at": "刚需扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 3.8 万星：ccch1mneyyy/dsh-Go",
+            "tone": "yellow"
+          },
+          {
+            "text": "手机免 Root 内置运行环境，开箱直跑 AI 智能体",
+            "tone": "cyan"
+          },
+          {
+            "text": "支持远程遥控电脑干活，通勤也能随时调度任务",
+            "tone": "green"
+          }
+        ],
+        "question": "手机遥控电脑跑 AI 对你是刚需（扣 1）还是尝鲜（扣 2）？要开源地址评论区打【口袋】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

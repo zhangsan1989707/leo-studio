@@ -254,6 +254,7 @@ VALID_SCENE_TYPES = (
     "video",
     "stickman",
     "diagram",
+    "collage",
     "riemann",
     "outro",
 )
@@ -507,6 +508,12 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
             isinstance(visual.get("diagram"), dict) and visual["diagram"].get("lanes")
         ):
             errors.append(f"[{sid}] diagram 分镜缺少 visual.diagram.lanes")
+        elif stype == "collage" and not (
+            isinstance(visual.get("collage"), dict)
+            and visual["collage"].get("headline")
+            and visual["collage"].get("items")
+        ):
+            errors.append(f"[{sid}] collage 分镜缺少 visual.collage.headline 或 items")
 
         nar_norm = _norm_text(narration)
         if nar_norm:
@@ -564,6 +571,14 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
                         at_pairs.append((f"diagram.lanes[{i}].at", str(ln["at"])))
                 if isinstance(visual["diagram"].get("summary"), dict) and visual["diagram"]["summary"].get("at"):
                     at_pairs.append(("diagram.summary.at", str(visual["diagram"]["summary"]["at"])))
+            if isinstance(visual.get("collage"), dict):
+                for i, it in enumerate(visual["collage"].get("items") or []):
+                    if isinstance(it, dict) and it.get("at"):
+                        at_pairs.append((f"collage.items[{i}].at", str(it["at"])))
+                if isinstance(visual["collage"].get("stamp"), dict) and visual["collage"]["stamp"].get("at"):
+                    at_pairs.append(("collage.stamp.at", str(visual["collage"]["stamp"]["at"])))
+                if isinstance(visual["collage"].get("summary"), dict) and visual["collage"]["summary"].get("at"):
+                    at_pairs.append(("collage.summary.at", str(visual["collage"]["summary"]["at"])))
             for i, sc in enumerate(visual.get("sfxCues") or []):
                 if isinstance(sc, dict) and sc.get("at"):
                     at_pairs.append((f"sfxCues[{i}].at", str(sc["at"])))
@@ -608,7 +623,7 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
         rich_visual_count = sum(
             1
             for s in body_scenes
-            if s.get("type") in ("video", "media", "stickman", "diagram")
+            if s.get("type") in ("video", "media", "stickman", "diagram", "collage")
             or bool((s.get("visual") or {}).get("bgImage"))
         )
         coverage = rich_visual_count / len(body_scenes)
@@ -1147,7 +1162,8 @@ def render_video_and_cover(episode: dict, aspect: str = "vertical") -> Path:
                 f"--props={props_file}",
                 "--codec=h264",
                 "--crf=18",
-                "--timeout=60000",
+                "--concurrency=3",
+                "--timeout=120000",
                 *browser_args,
             ]
         )

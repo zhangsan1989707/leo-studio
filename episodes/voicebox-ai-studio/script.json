@@ -1,0 +1,389 @@
+{
+  "slug": "voicebox-ai-studio",
+  "title": "6.2万星神器！本地免费克隆声音配音",
+  "shortTitle": "6.2万星开源本地声音克隆",
+  "coverTitle": [
+    "6.2万星神器",
+    "本地克隆配音！"
+  ],
+  "coverImage": "episodes/voicebox-ai-studio/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "🎙️",
+      "label": "秒级声音克隆",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🌍",
+      "label": "23种语言8引擎",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "⌨️",
+      "label": "全局语音听写",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "MIT本地免费",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 狂飙 6.2 万星的本地优先开源 AI 语音工作站：集合 8 大顶级语音引擎、支持 23 种语言声音克隆与全局快捷键听写，一套软件免费平替 ElevenLabs 加 WisprFlow，MIT 协议零按字收费！项目名放视频结尾，要地址评论区打【配音】。",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI配音",
+    "声音克隆",
+    "自媒体工具"
+  ],
+  "pinQuestion": "你平时做视频配音是用免费合成（扣 1），还是在找能本地克隆自己声音的工具（扣 2）？要开源地址评论区打【配音】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "neon_horizon",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "直接杀疯到六万两千星！全网最火的本地开源 AI 语音工作站，克隆声音、二十三种语言配音加语音听写，全部免费无限用！",
+      "visual": {
+        "kicker": "GitHub 狂飙 6.2 万星 · MIT 开源",
+        "emphasis": [
+          "六万两千星",
+          "本地开源",
+          "克隆声音",
+          "全部免费无限用"
+        ],
+        "redWords": [
+          "六万两千星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/voicebox-ai-studio/images/hero.jpg",
+            "episodes/voicebox-ai-studio/images/ui_demo.jpg"
+          ],
+          "fallbackImage": "episodes/voicebox-ai-studio/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 61.8K Stars · MIT",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 狂飙 6.2 万星！",
+            "tone": "yellow",
+            "at": "六万两千星"
+          },
+          {
+            "text": "本地开源 AI 声音工作站！",
+            "tone": "white",
+            "at": "本地开源"
+          },
+          {
+            "text": "声音克隆+配音免费无限用！",
+            "tone": "red",
+            "at": "全部免费无限用"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "六万两千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "全部免费无限用",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "它一口气集成八大顶级开源语音引擎，不仅能用几秒样本克隆你的专属音色，还自带全局快捷键听写，说话直接转干净文字！",
+      "visual": {
+        "kicker": "配音 + 克隆 + 听写三合一",
+        "title": "8 大语音引擎集成，一套顶两套付费软件",
+        "titleAt": "八大顶级开源语音引擎",
+        "bgImage": "episodes/voicebox-ai-studio/images/arch_bg.jpg",
+        "emphasis": [
+          "八大顶级开源语音引擎",
+          "专属音色",
+          "全局快捷键听写",
+          "转干净文字"
+        ],
+        "redWords": [
+          "专属音色"
+        ],
+        "media": {
+          "src": "episodes/voicebox-ai-studio/images/ui_demo.jpg",
+          "aspect": "16:9",
+          "badge": "🎙️ 23 Languages · 8 TTS Engines · Local-First",
+          "caption": "免费平替 ElevenLabs + WisprFlow，剪辑配音与日常打字全包圆",
+          "pan": "zoom-in",
+          "at": "八大顶级开源语音引擎",
+          "spotlight": {
+            "x": 58,
+            "y": 46,
+            "size": 210,
+            "label": "多引擎一键切换 + 音色克隆",
+            "at": "专属音色"
+          }
+        },
+        "explain": {
+          "text": "支持本地大模型自动润色口语，听写输出直接能发文档",
+          "at": "转干净文字"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "八大顶级开源语音引擎",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "国外顶级配音平台按字数收美金，做几条视频额度就见底；语音输入软件每月还要收订阅费！这款本地开源神器直接零元破局！",
+      "visual": {
+        "kicker": "自媒体配音账单",
+        "emphasis": [
+          "按字数收美金",
+          "额度就见底",
+          "收订阅费",
+          "零元破局"
+        ],
+        "redWords": [
+          "按字数收美金"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 开源特刊",
+          "issue": "GITHUB REPORT 2026",
+          "headline": "给视频配个音，还要按字交美金？",
+          "subhead": "海外按字计费平台 vs 6.2 万星本地开源站",
+          "palette": "yellow",
+          "stamp": {
+            "text": "本地无限用",
+            "at": "零元破局"
+          },
+          "items": [
+            {
+              "tag": "按字扣费",
+              "title": "海外配音按字符收美金，极贵",
+              "text": "改两句台词重新生成又要重新扣额度，做长视频肉疼",
+              "stat": "$22+/月",
+              "at": "按字数收美金"
+            },
+            {
+              "tag": "声纹上云",
+              "title": "录音样本必须上传第三方服务器",
+              "text": "个人声音特征留在云端，隐私与版权隐患极大",
+              "stat": "声纹外泄",
+              "at": "额度就见底"
+            },
+            {
+              "tag": "本地开源",
+              "title": "MIT 开源本地显卡/芯片直跑",
+              "text": "23 种语言、8 大引擎免费切，声音不出自己电脑",
+              "stat": "¥0 无限用",
+              "src": "episodes/voicebox-ai-studio/images/hero.jpg",
+              "at": "零元破局"
+            }
+          ],
+          "summary": {
+            "text": "自媒体配音、播客制作、日常语音听写一站全免费",
+            "at": "零元破局"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "零元破局",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-engine",
+      "type": "diagram",
+      "narration": "最狠的是全链路本地优先架构：音色克隆、多语言合成、语音转文字全在自己电脑完成，不传云端、不限字数、断网也能出片！",
+      "visual": {
+        "kicker": "全链路本地优先架构",
+        "title": "声纹不出本机，断网也能无限生成",
+        "titleAt": "本地优先架构",
+        "emphasis": [
+          "本地优先架构",
+          "不传云端",
+          "不限字数",
+          "断网也能出片"
+        ],
+        "redWords": [
+          "断网也能出片"
+        ],
+        "diagram": {
+          "stageTag": "LOCAL VOICE STUDIO",
+          "lanes": [
+            {
+              "label": "云端付费语音平台",
+              "status": "按字扣费 · 声纹上云",
+              "tone": "red",
+              "at": "本地优先架构",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "💵",
+                  "label": "按字符计费",
+                  "sub": "重配就扣钱"
+                },
+                {
+                  "icon": "☁️",
+                  "label": "声纹上传",
+                  "sub": "隐私不可控"
+                },
+                {
+                  "icon": "🌐",
+                  "label": "依赖网络",
+                  "sub": "排队卡顿"
+                }
+              ],
+              "metrics": [
+                "❌ 长期做内容，订阅账单越滚越大"
+              ]
+            },
+            {
+              "label": "Voicebox 本地工作站",
+              "status": "MIT 开源 · 23 语种直出",
+              "tone": "green",
+              "at": "断网也能出片",
+              "nodes": [
+                {
+                  "icon": "🎙️",
+                  "label": "声音克隆",
+                  "sub": "8 大引擎随心换"
+                },
+                {
+                  "icon": "⌨️",
+                  "label": "全局听写",
+                  "sub": "本地模型润色"
+                },
+                {
+                  "icon": "🔒",
+                  "label": "100% 本地",
+                  "sub": "无限字数零收费"
+                }
+              ],
+              "metrics": [
+                "✅ 免费平替 ElevenLabs + WisprFlow"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "6.2 万星现象级开源项目，做视频写稿闭眼收藏",
+            "tone": "green",
+            "at": "断网也能出片"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "断网也能出片",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 Voicebox，MIT 协议已在 GitHub 狂揽六万两千星，免费可商用，自媒体创作者赶紧先收藏！",
+      "visual": {
+        "kicker": "开源仓库 · 开箱即用",
+        "title": "GitHub 搜 jamiepine/voicebox",
+        "titleAt": "Voicebox",
+        "bgImage": "episodes/voicebox-ai-studio/images/arch_bg.jpg",
+        "emphasis": [
+          "Voicebox",
+          "六万两千星",
+          "免费可商用",
+          "赶紧先收藏"
+        ],
+        "redWords": [
+          "Voicebox"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【配音】领地址 👇",
+          "at": "赶紧先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — jamiepine/voicebox",
+        "code": [
+          "# 项目仓库：jamiepine/voicebox (61.8K Stars)",
+          "# 开源协议：MIT License · 本地优先零字数限制",
+          "",
+          "▶ 语音合成：内置 8 大开源引擎 · 支持 23 种语言",
+          "▶ 声音克隆：几秒样本本地克隆，声纹不上传云端",
+          "▶ 全局听写：热键随时语音输入 + 本地大模型润色"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "赶紧先收藏",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你做视频用免费配音扣一，想克隆自己声音扣二，要地址打配音！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "免费配音扣一",
+          "克隆自己声音扣二",
+          "打配音"
+        ],
+        "engagePrompt": {
+          "text": "免费配音扣 1 / 克隆声音扣 2 · 要地址打【配音】👇",
+          "at": "免费配音扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 6.2 万星：jamiepine/voicebox",
+            "tone": "yellow"
+          },
+          {
+            "text": "8 大引擎 + 23 语种声音克隆 + 全局热键听写",
+            "tone": "cyan"
+          },
+          {
+            "text": "MIT 协议 100% 本地免费，彻底告别按字收费",
+            "tone": "green"
+          }
+        ],
+        "question": "做视频你平时用默认配音（扣 1）还是想本地克隆专属声音（扣 2）？要地址评论区打【配音】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

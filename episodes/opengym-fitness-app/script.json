@@ -1,0 +1,389 @@
+{
+  "slug": "opengym-fitness-app",
+  "title": "2.5万星神器！零订阅开源健身记录",
+  "shortTitle": "2.5万星开源零订阅健身软件",
+  "coverTitle": [
+    "2.5万星神器",
+    "零订阅健身"
+  ],
+  "coverImage": "episodes/opengym-fitness-app/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "🏋️",
+      "label": "肌群热力图",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "⌚",
+      "label": "双端+手表",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "📥",
+      "label": "一键迁旧数据",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "0元无订阅",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 暴涨 2.5 万星的开源健身与体重追踪 App：已上架苹果商店、支持苹果手表和安卓安装包，自带肌群热力图，还能一键导入 Strong、Hevy、FitNotes 历史记录，彻底告别年费订阅！项目名放视频结尾，要地址评论区打【健身】。",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "健身软件",
+    "自律打卡",
+    "免费软件"
+  ],
+  "pinQuestion": "你平时撸铁用手机 App 记录（扣 1），还是全凭脑子记（扣 2）？需要这款免费开源健身 App 的评论区打【健身】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "hyper_growth",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "健身党直接狂喜！GitHub 飙破两万五千星的开源健身记录软件，苹果安卓加手表全支持，一分钱订阅费都不用交！",
+      "visual": {
+        "kicker": "GitHub 2.5 万星 · 健身党神器",
+        "emphasis": [
+          "两万五千星",
+          "开源健身记录软件",
+          "手表全支持",
+          "一分钱订阅费都不用交"
+        ],
+        "redWords": [
+          "两万五千星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/opengym-fitness-app/images/hero.jpg",
+            "episodes/opengym-fitness-app/images/ui_demo.jpg"
+          ],
+          "fallbackImage": "episodes/opengym-fitness-app/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 25.4K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 狂飙 2.5 万星！",
+            "tone": "yellow",
+            "at": "两万五千星"
+          },
+          {
+            "text": "开源健身记录平替神器！",
+            "tone": "white",
+            "at": "开源健身记录软件"
+          },
+          {
+            "text": "苹果安卓手表全免费！",
+            "tone": "red",
+            "at": "手表全支持"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "两万五千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "一分钱订阅费都不用交",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "编排训练计划、记录每组重量次数、自动生成人体肌群热力图，哪块肌肉练透了一目了然，还能顺手追踪体重变化！",
+      "visual": {
+        "kicker": "专业撸铁记录 + 肌群热力图",
+        "title": "动作组数 + 肌群分布，一屏看清",
+        "titleAt": "人体肌群热力图",
+        "bgImage": "episodes/opengym-fitness-app/images/arch_bg.jpg",
+        "emphasis": [
+          "编排训练计划",
+          "人体肌群热力图",
+          "一目了然",
+          "追踪体重变化"
+        ],
+        "redWords": [
+          "人体肌群热力图"
+        ],
+        "media": {
+          "src": "episodes/opengym-fitness-app/images/ui_demo.jpg",
+          "aspect": "16:9",
+          "badge": "🏋️ iPhone + Apple Watch + Android",
+          "caption": "直观查看已练肌群与负荷曲线，彻底摆脱表格手记",
+          "pan": "zoom-in",
+          "at": "编排训练计划",
+          "spotlight": {
+            "x": 58,
+            "y": 46,
+            "size": 210,
+            "label": "自动统计目标肌群覆盖",
+            "at": "人体肌群热力图"
+          }
+        },
+        "explain": {
+          "text": "支持单机离线直接用，也支持自建服务器多端同步",
+          "at": "追踪体重变化"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "人体肌群热力图",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "市面上的专业健身软件，免费版只让你建三个计划，想解锁历史统计每年收费两三百！现在开源平替直接把功能全放开！",
+      "visual": {
+        "kicker": "健身软件年费刺客",
+        "emphasis": [
+          "只让你建三个计划",
+          "每年收费两三百",
+          "开源平替",
+          "功能全放开"
+        ],
+        "redWords": [
+          "每年收费两三百"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 开源特刊",
+          "issue": "GITHUB REPORT 2026",
+          "headline": "记个深蹲卧推，还要年年交订阅费？",
+          "subhead": "付费健身订阅 App vs 2.5 万星开源平替",
+          "palette": "yellow",
+          "stamp": {
+            "text": "0元无订阅",
+            "at": "功能全放开"
+          },
+          "items": [
+            {
+              "tag": "计划锁死",
+              "title": "免费版限建 3 套训练模板",
+              "text": "想多加个分化训练日就弹窗逼你升级 Pro",
+              "stat": "处处设限",
+              "at": "只让你建三个计划"
+            },
+            {
+              "tag": "年费收割",
+              "title": "一年订阅两三百，停费就看不了图",
+              "text": "自己的训练数据被锁在云端账号里",
+              "stat": "¥260+/年",
+              "at": "每年收费两三百"
+            },
+            {
+              "tag": "开源平替",
+              "title": "计划无限建，肌群热力图全免费",
+              "text": "还能直接把旧软件历史数据一键迁过来",
+              "stat": "¥0 永久",
+              "src": "episodes/opengym-fitness-app/images/hero.jpg",
+              "at": "功能全放开"
+            }
+          ],
+          "summary": {
+            "text": "零广告 · 无订阅墙 · 训练数据完全掌握在自己手里",
+            "at": "功能全放开"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "功能全放开",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-engine",
+      "type": "diagram",
+      "narration": "最贴心的是它支持一键导入 Strong、Hevy 和 FitNotes 的老数据，老用户无痛搬家，既能纯手机本地跑，也能自建同步！",
+      "visual": {
+        "kicker": "无痛迁移 · 数据自由",
+        "title": "一键导入主流健身 App 历史记录",
+        "titleAt": "一键导入",
+        "emphasis": [
+          "一键导入",
+          "无痛搬家",
+          "纯手机本地跑",
+          "自建同步"
+        ],
+        "redWords": [
+          "无痛搬家"
+        ],
+        "diagram": {
+          "stageTag": "ZERO SUBSCRIPTION",
+          "lanes": [
+            {
+              "label": "传统商业健身 App",
+              "status": "订阅锁定 · 迁移困难",
+              "tone": "red",
+              "at": "一键导入",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🔒",
+                  "label": "模板上限",
+                  "sub": "免费限建 3 个"
+                },
+                {
+                  "icon": "💳",
+                  "label": "自动续费",
+                  "sub": "按年扣订阅费"
+                },
+                {
+                  "icon": "☁️",
+                  "label": "数据绑架",
+                  "sub": "导出受限"
+                }
+              ],
+              "metrics": [
+                "❌ 记自己的汗水还要按年交租金"
+              ]
+            },
+            {
+              "label": "openGym 开源方案",
+              "status": "双端+手表 · 数据自有",
+              "tone": "green",
+              "at": "自建同步",
+              "nodes": [
+                {
+                  "icon": "📥",
+                  "label": "一键迁移",
+                  "sub": "兼容主流旧记录"
+                },
+                {
+                  "icon": "⌚",
+                  "label": "全端覆盖",
+                  "sub": "苹果手表+安卓"
+                },
+                {
+                  "icon": "🏠",
+                  "label": "本地/自建",
+                  "sub": "完全免费开源"
+                }
+              ],
+              "metrics": [
+                "✅ 开源透明 · 健身记录从此零成本"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "已上线苹果商店并提供安卓 APK，零门槛开箱即用",
+            "tone": "green",
+            "at": "自建同步"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "自建同步",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 openGym，开源地址就在这里，苹果商店直接能搜，安卓安装包也在仓库里，先收藏防走丢！",
+      "visual": {
+        "kicker": "开源仓库 · 开箱即用",
+        "title": "GitHub 搜 DuarteSantos8/openGym",
+        "titleAt": "openGym",
+        "bgImage": "episodes/opengym-fitness-app/images/arch_bg.jpg",
+        "emphasis": [
+          "openGym",
+          "苹果商店",
+          "安卓安装包",
+          "先收藏防走丢"
+        ],
+        "redWords": [
+          "openGym"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【健身】领地址 👇",
+          "at": "先收藏防走丢",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — DuarteSantos8/openGym",
+        "code": [
+          "# 项目仓库：DuarteSantos8/openGym (25.4K Stars)",
+          "# 开源协议：AGPL-3.0 · 永久零订阅",
+          "",
+          "▶ 覆盖平台：App Store (iPhone + Watch) / Android APK",
+          "▶ 数据迁移：一键导入 Strong / Hevy / FitNotes",
+          "▶ 部署方式：纯手机单机使用，或自建私有同步"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "先收藏防走丢",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你健身用软件记扣一，全凭脑子记扣二，要地址评论区打健身！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "用软件记扣一",
+          "凭脑子记扣二",
+          "打健身"
+        ],
+        "engagePrompt": {
+          "text": "软件记扣 1 / 脑子记扣 2 · 要地址打【健身】👇",
+          "at": "用软件记扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 2.5 万星：DuarteSantos8/openGym",
+            "tone": "yellow"
+          },
+          {
+            "text": "支持 iPhone / Apple Watch / Android，自带肌群热力图",
+            "tone": "cyan"
+          },
+          {
+            "text": "一键导入 Strong / Hevy 旧数据，零订阅费",
+            "tone": "green"
+          }
+        ],
+        "question": "你健身用 App 记录（扣 1）还是全凭脑子记（扣 2）？要开源地址评论区打【健身】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

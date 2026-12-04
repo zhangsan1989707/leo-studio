@@ -1,0 +1,307 @@
+{
+  "slug": "midnight-wakeup-trap",
+  "title": "为什么总在凌晨3点准时醒来？越看手机越难睡",
+  "shortTitle": "凌晨3点总醒的科学真相",
+  "coverTitle": [
+    "凌晨3点总醒",
+    "别干这1事！"
+  ],
+  "coverImage": "episodes/midnight-wakeup-trap/images/sleep_hero.jpg",
+  "coverChips": [
+    {
+      "icon": "🌙",
+      "label": "睡眠周期",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "⚡",
+      "label": "皮质醇升高",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "📵",
+      "label": "别看时间",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⭐",
+      "label": "失眠必藏",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "明明很累，为什么一到凌晨三四点就准时睁眼，之后翻来覆去到天亮？睡眠医学揭示：这其实是深睡切换浅睡的正常节点，真正毁掉下半夜睡眠的，是你睁眼后顺手做的那件事！",
+  "tags": [
+    "健康科普",
+    "睡眠科学",
+    "凌晨醒来",
+    "失眠自救",
+    "生活常识"
+  ],
+  "pinQuestion": "你最近有没有经常在凌晨三四点突然醒来？经常醒扣 1，一觉到天亮扣 2，转给总失眠的家人朋友！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "claude",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "mystery_code",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "你有没有发现，很多人一到凌晨三四点就准时醒来，而且越想睡越精神？睡眠科学告诉你，醒来本身很正常，真正让你彻底失眠的是睁眼后的那个动作！",
+      "visual": {
+        "kicker": "睡眠医学 · 凌晨 3 点之谜",
+        "emphasis": [
+          "凌晨三四点就准时醒来",
+          "醒来本身很正常",
+          "睁眼后的那个动作"
+        ],
+        "redWords": [
+          "睁眼后的那个动作"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/midnight-wakeup-trap/images/sleep_hero.jpg",
+            "episodes/midnight-wakeup-trap/images/brain_calm.jpg",
+            "episodes/midnight-wakeup-trap/images/room_quiet.jpg"
+          ],
+          "fallbackImage": "episodes/midnight-wakeup-trap/images/sleep_hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🌙 凌晨 3 点准时醒来的生理真相",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "总在凌晨 3—4 点准时睁眼？",
+            "tone": "white",
+            "at": "凌晨三四点就准时醒来"
+          },
+          {
+            "text": "真正毁掉睡眠的是睁眼后那一步！",
+            "tone": "yellow",
+            "at": "睁眼后的那个动作"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "睁眼后的那个动作",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-collage-why",
+      "type": "collage",
+      "narration": "人的睡眠每九十分钟一个周期，后半夜深睡减少、浅睡变多，同时身体会提前分泌少量皮质醇准备天亮，所以凌晨三四点短暂微醒，几乎人人都会发生！",
+      "visual": {
+        "kicker": "生理节律真相",
+        "bgImage": "episodes/midnight-wakeup-trap/images/room_quiet.jpg",
+        "emphasis": [
+          "九十分钟一个周期",
+          "提前分泌少量皮质醇",
+          "短暂微醒"
+        ],
+        "redWords": [
+          "提前分泌少量皮质醇"
+        ],
+        "collage": {
+          "masthead": "睡眠科学特刊 · 节律篇",
+          "issue": "SLEEP LAB 01",
+          "headline": "凌晨短暂醒来，其实是大脑在换挡",
+          "subhead": "理解 3 个生理信号，立刻少一半焦虑",
+          "palette": "dark",
+          "stamp": {
+            "text": "正常现象",
+            "at": "短暂微醒"
+          },
+          "items": [
+            {
+              "tag": "机制 01 · 周期换挡",
+              "title": "每 90 分钟切换一次周期，后半夜浅睡增多。",
+              "stat": "90分",
+              "src": "episodes/midnight-wakeup-trap/images/sleep_hero.jpg",
+              "at": "九十分钟一个周期"
+            },
+            {
+              "tag": "机制 02 · 激素爬坡",
+              "title": "凌晨 3 点前后皮质醇开始缓慢上升准备唤醒。",
+              "stat": "皮质醇",
+              "src": "episodes/midnight-wakeup-trap/images/brain_calm.jpg",
+              "at": "提前分泌少量皮质醇"
+            },
+            {
+              "tag": "机制 03 · 压力放大",
+              "title": "白天焦虑压力大时，微醒会直接变成彻底清醒。",
+              "stat": "警觉",
+              "src": "episodes/midnight-wakeup-trap/images/room_quiet.jpg",
+              "at": "短暂微醒"
+            }
+          ],
+          "summary": {
+            "text": "正常人一晚本来就会微醒几次，翻个身其实就能继续睡",
+            "at": "短暂微醒"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "提前分泌少量皮质醇",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-trap",
+      "type": "collage",
+      "narration": "可你一旦顺手摸手机看时间，惨了！第一，屏幕蓝光瞬间压掉褪黑素；第二，看到三点半大脑立刻开始算还剩几小时起床，焦虑一飙升，彻底睡不着了！",
+      "visual": {
+        "kicker": "最致命的失眠陷阱",
+        "bgImage": "episodes/midnight-wakeup-trap/images/sleep_hero.jpg",
+        "emphasis": [
+          "摸手机看时间",
+          "压掉褪黑素",
+          "还剩几小时起床",
+          "彻底睡不着了"
+        ],
+        "redWords": [
+          "摸手机看时间"
+        ],
+        "collage": {
+          "masthead": "睡眠科学特刊 · 避坑篇",
+          "issue": "SLEEP LAB 02",
+          "headline": "半夜睁眼千万别做这两件事",
+          "subhead": "一秒把短暂微醒变成通宵失眠的元凶",
+          "palette": "cream",
+          "stamp": {
+            "text": "绝对别看表",
+            "at": "还剩几小时起床"
+          },
+          "items": [
+            {
+              "tag": "大忌 01 · 亮屏看手机",
+              "title": "刺眼蓝光给大脑发假信号：天亮了别睡了！",
+              "stat": "毁褪黑素",
+              "src": "episodes/midnight-wakeup-trap/images/sleep_hero.jpg",
+              "at": "压掉褪黑素"
+            },
+            {
+              "tag": "大忌 02 · 盯表算时间",
+              "title": "“再不睡明天完蛋”瞬间拉高心率与皮质醇。",
+              "stat": "越算越慌",
+              "src": "episodes/midnight-wakeup-trap/images/room_quiet.jpg",
+              "at": "还剩几小时起床"
+            },
+            {
+              "tag": "自救 03 · 慢呼气放松",
+              "title": "不看表，吸气 4 秒、缓慢呼气 8 秒降心率。",
+              "stat": "4-8呼吸",
+              "src": "episodes/midnight-wakeup-trap/images/brain_calm.jpg",
+              "at": "彻底睡不着了"
+            }
+          ],
+          "summary": {
+            "text": "把手机扣在床头远一点，半夜醒来闭眼慢呼气，很快就能接上觉",
+            "at": "彻底睡不着了"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "摸手机看时间",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-media-tip",
+      "type": "media",
+      "narration": "记住一条黄金铁律：半夜醒来绝对不看表、不刷手机！实在超过二十分钟睡不着，就起身在昏暗灯光下看几页纸质书，困了再回床！",
+      "visual": {
+        "kicker": "睡眠医生亲测管用",
+        "title": "不看表 + 慢呼气，让大脑重新关机",
+        "titleAt": "绝对不看表",
+        "bgImage": "episodes/midnight-wakeup-trap/images/brain_calm.jpg",
+        "emphasis": [
+          "绝对不看表",
+          "不刷手机",
+          "困了再回床"
+        ],
+        "redWords": [
+          "绝对不看表"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 收藏这条睡眠自救法 · 转给总在半夜醒来的家人 👇",
+          "at": "困了再回床",
+          "icon": "🌙",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/midnight-wakeup-trap/images/brain_calm.jpg",
+          "aspect": "16:9",
+          "badge": "🧠 打破“床 = 焦虑”的条件反射",
+          "caption": "今晚就把手机放远半米，别让屏幕光偷走你的后半夜",
+          "pan": "zoom-in",
+          "at": "绝对不看表"
+        },
+        "explain": {
+          "text": "放过自己，不强迫秒睡，困意反而来得更快",
+          "at": "困了再回床"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "困了再回床",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你最近经常凌晨三四点醒扣一，一觉到天亮扣二？转发给身边睡不好的朋友，今晚试试别看表！",
+      "visual": {
+        "kicker": "AI风向标 · 实用健康科普",
+        "bgImage": "episodes/midnight-wakeup-trap/images/sleep_hero.jpg",
+        "emphasis": [
+          "凌晨三四点醒扣一",
+          "一觉到天亮扣二",
+          "今晚试试别看表"
+        ],
+        "engagePrompt": {
+          "text": "常醒扣 1 / 一觉到天亮扣 2 · 转给失眠朋友 🌙",
+          "at": "凌晨三四点醒扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "凌晨微醒多是 90 分钟周期切换，不必恐慌",
+            "tone": "yellow"
+          },
+          {
+            "text": "千万别摸手机看时间，蓝光+算时间最毁睡眠",
+            "tone": "cyan"
+          },
+          {
+            "text": "自救法：闭眼 4 秒吸气 8 秒慢呼，把手机放远",
+            "tone": "green"
+          }
+        ],
+        "question": "你最近总在凌晨三四点醒（扣 1），还是一觉到天亮（扣 2）？转发给睡不好的家人！",
+        "cta": "点个「推荐」👍 · 关注 AI风向标"
+      }
+    }
+  ]
+}

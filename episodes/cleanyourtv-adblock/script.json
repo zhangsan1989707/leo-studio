@@ -1,0 +1,386 @@
+{
+  "slug": "cleanyourtv-adblock",
+  "title": "6.2万星神器！一键清空电视开机广告",
+  "shortTitle": "6.2万星一键清空电视广告",
+  "coverTitle": [
+    "6.2万星神器",
+    "清空电视广告！"
+  ],
+  "coverImage": "episodes/cleanyourtv-adblock/images/stock-vs-new-side.jpg",
+  "coverChips": [
+    {
+      "icon": "📺",
+      "label": "清空广告",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "📶",
+      "label": "WiFi免拆线",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🍎",
+      "label": "极简桌面",
+      "color": "#A855F7"
+    },
+    {
+      "icon": "🔄",
+      "label": "一行还原",
+      "color": "#FBBF24"
+    }
+  ],
+  "topic": "GitHub 上线一个半月飙破 6.2 万星的开源电视净化神器 Gathin23/cleanyourtv：同一 Wi-Fi 下无线连接安卓/Google TV，免 Root 免数据线停用预装广告与后台追踪，换成 Apple TV 风格极简桌面，还支持一行命令无损恢复。",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "智能电视",
+    "去广告",
+    "实用神器"
+  ],
+  "pinQuestion": "你家智能电视最让你抓狂的是开机广告（扣 1），还是桌面卡成 PPT（扣 2）？要开源项目地址评论区打【开源】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破六万两千星！连个无线网，几秒清空家里智能电视满屏广告，直接换成极简丝滑高级桌面！",
+      "visual": {
+        "kicker": "GitHub 45 天狂飙 6.2 万星",
+        "emphasis": [
+          "六万两千星",
+          "清空家里智能电视满屏广告",
+          "极简丝滑高级桌面"
+        ],
+        "redWords": [
+          "清空家里智能电视满屏广告"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/cleanyourtv-adblock/images/stock-vs-new-side.jpg",
+            "episodes/cleanyourtv-adblock/images/focus-2-up-netflix.png"
+          ],
+          "fallbackImage": "episodes/cleanyourtv-adblock/images/stock-vs-new-side.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 62.4K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "45天飙破 6.2 万星！",
+            "tone": "yellow",
+            "at": "六万两千星"
+          },
+          {
+            "text": "Wi-Fi 一键清空电视广告！",
+            "tone": "red",
+            "at": "清空家里智能电视满屏广告"
+          },
+          {
+            "text": "秒变极简丝滑桌面！",
+            "tone": "white",
+            "at": "极简丝滑高级桌面"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "六万两千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "清空家里智能电视满屏广告",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "看这张官方实拍前后对比图！左边密密麻麻全是广告推荐，右边用 CleanYourTV 清理完，干净得像换了台新电视！",
+      "visual": {
+        "kicker": "官方前后实拍对比",
+        "title": "CleanYourTV：把广告桌面彻底洗干净",
+        "titleAt": "CleanYourTV",
+        "bgImage": "episodes/cleanyourtv-adblock/images/banner.png",
+        "emphasis": [
+          "官方实拍前后对比图",
+          "全是广告推荐",
+          "CleanYourTV",
+          "换了台新电视"
+        ],
+        "redWords": [
+          "换了台新电视"
+        ],
+        "media": {
+          "src": "episodes/cleanyourtv-adblock/images/stock-vs-new-side.jpg",
+          "aspect": "16:9",
+          "badge": "📺 左：原生广告满屏 ｜ 右：极简丝滑桌面",
+          "caption": "同款电视清理前后实拍，遥控器响应瞬间提速",
+          "pan": "pan-right",
+          "at": "官方实拍前后对比图",
+          "spotlight": {
+            "x": 74,
+            "y": 50,
+            "size": 220,
+            "label": "Apple TV 风格极简桌面",
+            "at": "换了台新电视"
+          }
+        },
+        "explain": {
+          "text": "只留你常用的大图标应用 · 广告瀑布流彻底消失",
+          "at": "换了台新电视"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "CleanYourTV",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-pain",
+      "type": "collage",
+      "narration": "花几千块买的智能电视，为什么越用越卡？后台偷偷跑满厂商广告和遥测服务！而这个开源工具免刷机免数据线，安全停用还能一键恢复！",
+      "visual": {
+        "kicker": "智能电视真相特刊",
+        "emphasis": [
+          "越用越卡",
+          "厂商广告和遥测服务",
+          "免刷机免数据线",
+          "一键恢复"
+        ],
+        "redWords": [
+          "厂商广告和遥测服务"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 家电避坑特刊",
+          "issue": "TV REPORT 2026",
+          "headline": "几千块买的电视，怎么变广告牌了？",
+          "subhead": "无线局域网安全净化，不伤系统随时可还原",
+          "palette": "yellow",
+          "stamp": {
+            "text": "免刷机无损",
+            "at": "免刷机免数据线"
+          },
+          "items": [
+            {
+              "tag": "卡顿元凶",
+              "title": "后台暗跑数十个广告与遥测进程",
+              "text": "开机先看广告，桌面塞满付费弹窗，老电视内存直接被吃干",
+              "stat": "卡成PPT",
+              "at": "厂商广告和遥测服务"
+            },
+            {
+              "tag": "零风险方案",
+              "title": "免 Root 免拆机，不插 USB 线",
+              "text": "电脑与电视连同一个 Wi-Fi，用官方网络调试安全停用多余组件",
+              "stat": "纯Wi-Fi",
+              "at": "免刷机免数据线"
+            },
+            {
+              "tag": "随时反悔",
+              "title": "不卸载系统文件，自动留存恢复快照",
+              "text": "全程采用停用机制，官方提供一行命令还原脚本，不怕变砖",
+              "stat": "1行恢复",
+              "src": "episodes/cleanyourtv-adblock/images/focus-2-up-netflix.png",
+              "at": "一键恢复"
+            }
+          ],
+          "summary": {
+            "text": "先备份快照再按需停用 · 不满意随时一键恢复原厂桌面",
+            "at": "一键恢复"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "免刷机免数据线",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-flow",
+      "type": "diagram",
+      "narration": "操作只需三步：电视打开网络调试，电脑先自动备份应用列表，接着停用广告并换上简洁桌面，老电视瞬间起死回生！",
+      "visual": {
+        "kicker": "无线三步净化原理",
+        "title": "局域网 3 步安全提速，老电视焕然一新",
+        "titleAt": "三步",
+        "emphasis": [
+          "网络调试",
+          "自动备份应用列表",
+          "换上简洁桌面",
+          "起死回生"
+        ],
+        "redWords": [
+          "起死回生"
+        ],
+        "diagram": {
+          "stageTag": "WIFI ADB CLEANER",
+          "lanes": [
+            {
+              "label": "第 1 阶段：局域网安全连接与备份",
+              "status": "免 USB 线",
+              "tone": "cyan",
+              "at": "自动备份应用列表",
+              "nodes": [
+                {
+                  "icon": "📶",
+                  "label": "连同个 Wi-Fi",
+                  "sub": "开启网络调试"
+                },
+                {
+                  "icon": "💾",
+                  "label": "自动备份",
+                  "sub": "保存原厂快照"
+                },
+                {
+                  "icon": "🔍",
+                  "label": "扫描预装",
+                  "sub": "识别广告组件"
+                }
+              ],
+              "metrics": [
+                "🛡️ 先检查机型清单，保护必留系统服务"
+              ]
+            },
+            {
+              "label": "第 2 阶段：停用广告与替换极简桌面",
+              "status": "丝滑重生",
+              "tone": "green",
+              "at": "换上简洁桌面",
+              "nodes": [
+                {
+                  "icon": "🚫",
+                  "label": "停用广告",
+                  "sub": "pm disable-user"
+                },
+                {
+                  "icon": "🍎",
+                  "label": "简洁桌面",
+                  "sub": "设为默认 HOME"
+                },
+                {
+                  "icon": "🚀",
+                  "label": "丝滑秒开",
+                  "sub": "一行随时恢复"
+                }
+              ],
+              "metrics": [
+                "✅ 适配 Android TV / Google TV 电视与盒子"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "支持中文使用指南 · 家里长辈用遥控器也更省心",
+            "tone": "green",
+            "at": "起死回生"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "起死回生",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "开源仓库自带简体中文教程和各大品牌机型避坑清单，先收藏回家给电视来次大扫除！",
+      "visual": {
+        "kicker": "自带中文文档 · 安全避坑",
+        "title": "GitHub 搜 Gathin23/cleanyourtv",
+        "titleAt": "简体中文教程",
+        "bgImage": "episodes/cleanyourtv-adblock/images/banner.png",
+        "emphasis": [
+          "简体中文教程",
+          "品牌机型避坑清单",
+          "先收藏回家"
+        ],
+        "redWords": [
+          "先收藏回家"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "先收藏回家",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — Gathin23/cleanyourtv",
+        "code": [
+          "# 项目仓库：Gathin23/cleanyourtv (62.4K Stars)",
+          "# 适用设备：Android TV / Google TV 智能电视与电视盒",
+          "",
+          "▶ 核心亮点：Wi-Fi 无线连接 · 免 Root · 免数据线",
+          "▶ 安全机制：仅停用不卸载 · 内置一行恢复脚本",
+          "▶ 贴心文档：仓库自带 README.zh-CN 简体中文指南"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "先收藏回家",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你最烦电视开机广告扣一，桌面卡顿扣二，要地址评论区打开源！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "开机广告扣一",
+          "桌面卡顿扣二",
+          "打开源"
+        ],
+        "engagePrompt": {
+          "text": "烦广告扣 1 / 烦卡顿扣 2 · 要地址打【开源】👇",
+          "at": "开机广告扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 6.2 万星：Gathin23/cleanyourtv",
+            "tone": "yellow"
+          },
+          {
+            "text": "Wi-Fi 无线免 Root 停用广告，换极简丝滑桌面",
+            "tone": "cyan"
+          },
+          {
+            "text": "自带简体中文教程，一行命令随时恢复原厂",
+            "tone": "green"
+          }
+        ],
+        "question": "家里电视最让你崩溃的是开机广告（扣 1），还是桌面卡顿（扣 2）？要地址打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

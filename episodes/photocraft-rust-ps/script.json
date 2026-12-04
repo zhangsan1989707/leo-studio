@@ -1,0 +1,388 @@
+{
+  "slug": "photocraft-rust-ps",
+  "title": "8.2万星神器！纯免费开源平替PS",
+  "shortTitle": "8.2万星开源免费平替PS神器",
+  "coverTitle": [
+    "8.2万星神器",
+    "免费平替PS！"
+  ],
+  "coverImage": "episodes/photocraft-rust-ps/images/photocraft-demo.jpg",
+  "coverChips": [
+    {
+      "icon": "🎨",
+      "label": "原生PSD",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "⚡",
+      "label": "纯Rust极速",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🖥️",
+      "label": "全平台离线",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "0元无订阅",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 两个月飙破 8.2 万星的纯 Rust 开源修图神器 storytold/photocraft：原生支持 PSD 文件、图层蒙版、调色曲线与画笔，GPU 加速秒开零卡顿，彻底告别按月付费订阅。",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "修图软件",
+    "设计神器",
+    "效率工具"
+  ],
+  "pinQuestion": "你平时修图还在用正版付费 PS（扣 1），还是在找免费轻量替代品（扣 2）？需要 GitHub 开源地址的评论区打【开源】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破八万两千星！全网疯抢的开源修图神器，零订阅费完全离线，直接原生打开专业设计源文件！",
+      "visual": {
+        "kicker": "GitHub 2 个月狂飙 8.2 万星",
+        "emphasis": [
+          "八万两千星",
+          "开源修图神器",
+          "零订阅费完全离线",
+          "专业设计源文件"
+        ],
+        "redWords": [
+          "八万两千星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/photocraft-rust-ps/images/photocraft-demo.jpg",
+            "episodes/photocraft-rust-ps/images/photocraft-adjustments.jpg"
+          ],
+          "fallbackImage": "episodes/photocraft-rust-ps/images/photocraft-demo.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 82.5K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "2个月飙破 8.2 万星！",
+            "tone": "yellow",
+            "at": "八万两千星"
+          },
+          {
+            "text": "免费离线开源平替 PS！",
+            "tone": "white",
+            "at": "开源修图神器"
+          },
+          {
+            "text": "直接原生打开 PSD！",
+            "tone": "red",
+            "at": "专业设计源文件"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "八万两千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "开源修图神器",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "看这就是它的真实桌面界面，叫 PhotoCraft！图层、蒙版、曲线调色、矢量钢笔和快捷键，和老牌修图软件几乎一模一样！",
+      "visual": {
+        "kicker": "官方原生暗黑界面",
+        "title": "PhotoCraft：零学习成本直接上手",
+        "titleAt": "PhotoCraft",
+        "bgImage": "episodes/photocraft-rust-ps/images/photocraft-layer-styles.jpg",
+        "emphasis": [
+          "真实桌面界面",
+          "PhotoCraft",
+          "曲线调色",
+          "几乎一模一样"
+        ],
+        "redWords": [
+          "几乎一模一样"
+        ],
+        "media": {
+          "src": "episodes/photocraft-rust-ps/images/photocraft-demo.jpg",
+          "aspect": "16:9",
+          "badge": "🎨 官方实景 · 图层/蒙版/曲线全齐",
+          "caption": "熟悉的工具栏与快捷键布局，老手打开就能直接干活",
+          "pan": "zoom-in",
+          "at": "真实桌面界面",
+          "spotlight": {
+            "x": 62,
+            "y": 48,
+            "size": 210,
+            "label": "实时曲线与图层蒙版",
+            "at": "曲线调色"
+          }
+        },
+        "explain": {
+          "text": "兼容原生 PSD 文件 · 快捷键肌肉记忆无缝迁移",
+          "at": "几乎一模一样"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "PhotoCraft",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "为什么全网设计师都在换它？传统修图软件不仅安装包臃肿卡顿，每年还要交上千元订阅费！而它纯开源免费，断网也能秒开！",
+      "visual": {
+        "kicker": "修图账单特刊",
+        "emphasis": [
+          "臃肿卡顿",
+          "上千元订阅费",
+          "纯开源免费",
+          "断网也能秒开"
+        ],
+        "redWords": [
+          "上千元订阅费"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 效率特刊",
+          "issue": "DESIGN REPORT 2026",
+          "headline": "告别年费收割，开源平替杀疯了？",
+          "subhead": "传统商业订阅软件 vs 纯 Rust 开源本地引擎",
+          "palette": "yellow",
+          "stamp": {
+            "text": "0元开源",
+            "at": "纯开源免费"
+          },
+          "items": [
+            {
+              "tag": "传统痛点",
+              "title": "动辄几个 G 体积，开图卡半天",
+              "text": "后台常驻一堆云同步与弹窗进程，低配笔记本开大图风扇狂转",
+              "stat": "臃肿卡顿",
+              "at": "臃肿卡顿"
+            },
+            {
+              "tag": "年费收割",
+              "title": "正版按月按年扣费，停续费就锁死",
+              "text": "普通人偶尔改个图做个封面，每年也要为全套全家桶买单",
+              "stat": "¥1000+/年",
+              "at": "上千元订阅费"
+            },
+            {
+              "tag": "开源破局",
+              "title": "PhotoCraft 纯原生离线秒开",
+              "text": "MIT 与 Apache 双协议开源，无套壳浏览器，零云端强制登录",
+              "stat": "¥0 永久",
+              "src": "episodes/photocraft-rust-ps/images/photocraft-masks.jpg",
+              "at": "纯开源免费"
+            }
+          ],
+          "summary": {
+            "text": "安装包极轻 · 完全本地离线 · 彻底告别月费订阅",
+            "at": "断网也能秒开"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "纯开源免费",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-engine",
+      "type": "diagram",
+      "narration": "底层完全用高性能 Rust 语言从零重写，直接调用显卡硬件渲染，不套网页壳，大画布多图层缩放照样丝滑！",
+      "visual": {
+        "kicker": "硬核原生引擎架构",
+        "title": "纯 Rust + GPU 渲染，拒绝卡顿",
+        "titleAt": "Rust",
+        "emphasis": [
+          "Rust",
+          "显卡硬件渲染",
+          "不套网页壳",
+          "照样丝滑"
+        ],
+        "redWords": [
+          "显卡硬件渲染"
+        ],
+        "diagram": {
+          "stageTag": "PURE RUST + WGPU",
+          "lanes": [
+            {
+              "label": "传统套壳 / 网页修图工具",
+              "status": "吃内存 · 依赖网络",
+              "tone": "red",
+              "at": "不套网页壳",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🌐",
+                  "label": "浏览器套壳",
+                  "sub": "内存占用高"
+                },
+                {
+                  "icon": "⏳",
+                  "label": "大文件卡顿",
+                  "sub": "滤镜转圈圈"
+                },
+                {
+                  "icon": "☁️",
+                  "label": "上传云端",
+                  "sub": "断网不能用"
+                }
+              ],
+              "metrics": [
+                "❌ Electron 套壳拖慢启动"
+              ]
+            },
+            {
+              "label": "PhotoCraft 原生 GPU 引擎",
+              "status": "100% Rust · 秒级响应",
+              "tone": "green",
+              "at": "照样丝滑",
+              "nodes": [
+                {
+                  "icon": "🦀",
+                  "label": "纯 Rust 核心",
+                  "sub": "零额外包袱"
+                },
+                {
+                  "icon": "⚡",
+                  "label": "WGPU 硬件加速",
+                  "sub": "直连显卡算力"
+                },
+                {
+                  "icon": "🗂️",
+                  "label": "原生 PSD",
+                  "sub": "多图层丝滑缩放"
+                }
+              ],
+              "metrics": [
+                "✅ 支持 Metal / Vulkan / DX12 / WebGPU"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "无 Electron 套壳 · 多线程滤镜 + 显卡直出，老电脑也能流畅修图",
+            "tone": "green",
+            "at": "照样丝滑"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "显卡硬件渲染",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "微软、苹果、Linux 和网页端全平台通吃，双开源协议商用也安心，赶紧先收藏起来备用！",
+      "visual": {
+        "kicker": "全平台开源 · 开箱即用",
+        "title": "GitHub 搜 storytold/photocraft",
+        "titleAt": "全平台通吃",
+        "bgImage": "episodes/photocraft-rust-ps/images/photocraft-adjustments.jpg",
+        "emphasis": [
+          "全平台通吃",
+          "双开源协议",
+          "先收藏起来备用"
+        ],
+        "redWords": [
+          "双开源协议"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "先收藏起来备用",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — storytold/photocraft",
+        "code": [
+          "# 项目仓库：storytold/photocraft (82.5K Stars)",
+          "# 开源协议：MIT / Apache-2.0 双许可 · 免费离线",
+          "",
+          "▶ 支持系统：Windows / macOS / Linux / Web",
+          "▶ 核心能力：PSD 原生读写 · 图层蒙版 · 调色曲线",
+          "▶ 渲染架构：100% Rust + wgpu 显卡硬件加速"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "先收藏起来备用",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你平时修图用正版扣一，找平替扣二，要开源地址评论区打开源！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "用正版扣一",
+          "找平替扣二",
+          "打开源"
+        ],
+        "engagePrompt": {
+          "text": "用正版扣 1 / 找平替扣 2 · 要地址打【开源】👇",
+          "at": "用正版扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 8.2 万星：storytold/photocraft",
+            "tone": "yellow"
+          },
+          {
+            "text": "100% Rust + GPU 加速，支持原生 PSD 与蒙版曲线",
+            "tone": "cyan"
+          },
+          {
+            "text": "Windows / macOS / Linux 全平台离线免费",
+            "tone": "green"
+          }
+        ],
+        "question": "修图你在用付费正版（扣 1），还是准备换这款开源平替（扣 2）？要地址打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

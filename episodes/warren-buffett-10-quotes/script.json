@@ -1,0 +1,361 @@
+{
+  "slug": "warren-buffett-10-quotes",
+  "title": "96岁股神巴菲特离世！留给世界的10句金言",
+  "shortTitle": "96岁巴菲特离世！10句金言",
+  "coverTitle": [
+    "96岁巴菲特",
+    "留世10金言"
+  ],
+  "coverImage": "episodes/warren-buffett-10-quotes/images/real/01_selectusa_portrait.jpg",
+  "coverChips": [
+    {
+      "icon": "🕯️",
+      "label": "1930-2026",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "📈",
+      "label": "价值投资",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "❄️",
+      "label": "人生滚雪球",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⭐",
+      "label": "值得反复藏",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "美国当地时间 2026 年 12 月 1 日，96 岁的传奇投资人、伯克希尔·哈撒韦名誉董事长沃伦·巴菲特安详离世。全片精选 10 张无版权巴菲特真实历史与近照，重温他留给世界的 10 句投资、风险、声誉、识人与人生复利金玉良言。",
+  "tags": [
+    "巴菲特",
+    "巴菲特去世",
+    "商业思维",
+    "认知提升",
+    "人生智慧"
+  ],
+  "pinQuestion": "巴菲特留给世界的这 10 句话里，哪一句最戳中现在的你？评论区打下序号 1 到 10，也送这位 96 岁传奇老人最后一程。",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "capital_game",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-tribute",
+      "type": "video",
+      "narration": "九十六岁的股神巴菲特安详离世，一个投资时代正式落幕！他留给世界的这十句金玉良言，每一句都值得反复重读！",
+      "visual": {
+        "kicker": "1930 — 2026 · 致敬传奇",
+        "emphasis": [
+          "九十六岁",
+          "巴菲特安详离世",
+          "十句金玉良言"
+        ],
+        "redWords": [
+          "巴菲特安详离世"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/warren-buffett-10-quotes/images/real/01_selectusa_portrait.jpg",
+            "episodes/warren-buffett-10-quotes/images/real/10_wallstreet_premiere2.jpg",
+            "episodes/warren-buffett-10-quotes/images/real/08_medal_freedom.jpg"
+          ],
+          "fallbackImage": "episodes/warren-buffett-10-quotes/images/real/01_selectusa_portrait.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🕯️ 1930.08.30 — 2026.12.01",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "96 岁股神巴菲特安详离世",
+            "tone": "white",
+            "at": "巴菲特安详离世"
+          },
+          {
+            "text": "留给世界的 10 句金玉良言",
+            "tone": "yellow",
+            "at": "十句金玉良言"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "九十六岁",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-collage-market",
+      "type": "collage",
+      "narration": "第一句，别人贪婪时恐惧，别人恐惧时贪婪。第二句，只有当潮水退去的时候，你才知道谁在裸泳。第三句，价格是你付出的，价值是你得到的。",
+      "visual": {
+        "kicker": "投资周期 · 第 1—3 句",
+        "bgImage": "episodes/warren-buffett-10-quotes/images/real/06_oval_office_pd.jpg",
+        "emphasis": [
+          "别人贪婪时恐惧",
+          "潮水退去",
+          "价格是你付出的",
+          "价值是你得到的"
+        ],
+        "redWords": [
+          "谁在裸泳"
+        ],
+        "collage": {
+          "masthead": "华尔街纪念特刊 · 投资篇",
+          "issue": "QUOTES 01 — 03",
+          "headline": "看透人性周期的三把尺子",
+          "subhead": "喧嚣市场里最难守住的常识",
+          "palette": "dark",
+          "stamp": {
+            "text": "穿越周期",
+            "at": "潮水退去"
+          },
+          "items": [
+            {
+              "tag": "NO.01 · 逆向思维",
+              "title": "别人贪婪时恐惧，别人恐惧时贪婪。",
+              "stat": "01",
+              "src": "episodes/warren-buffett-10-quotes/images/real/09_wallstreet_premiere1.jpg",
+              "at": "别人贪婪时恐惧"
+            },
+            {
+              "tag": "NO.02 · 泡沫照妖镜",
+              "title": "只有当潮水退去的时候，你才知道谁在裸泳。",
+              "stat": "02",
+              "src": "episodes/warren-buffett-10-quotes/images/photo_3_new_york_stock_exchange.jpg",
+              "at": "潮水退去"
+            },
+            {
+              "tag": "NO.03 · 价值本质",
+              "title": "价格是你付出的，价值是你得到的。",
+              "stat": "03",
+              "src": "episodes/warren-buffett-10-quotes/images/real/05_berkshire_gates_2015.jpg",
+              "at": "价格是你付出的"
+            }
+          ],
+          "summary": {
+            "text": "克制情绪、盯紧价值，是普通人最稳的护城河",
+            "at": "价值是你得到的"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "别人贪婪时恐惧",
+            "volume": 0.4
+          },
+          {
+            "kind": "ding",
+            "at": "价值是你得到的",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-video-longterm",
+      "type": "video",
+      "narration": "第四句，风险来自于你不知道自己在做什么。第五句，只买那些就算股市关闭十年，你也乐意持有的东西。",
+      "visual": {
+        "kicker": "风险与定力 · 第 4—5 句",
+        "emphasis": [
+          "不知道自己在做什么",
+          "股市关闭十年",
+          "乐意持有的东西"
+        ],
+        "redWords": [
+          "不知道自己在做什么"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/warren-buffett-10-quotes/images/real/06_oval_office_pd.jpg",
+            "episodes/warren-buffett-10-quotes/images/photo_2_berkshire_hathaway.jpg"
+          ],
+          "fallbackImage": "episodes/warren-buffett-10-quotes/images/real/06_oval_office_pd.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🏛️ 奥马哈 60 年长期主义",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "04 风险来自不知道自己在做什么",
+            "tone": "white",
+            "at": "不知道自己在做什么"
+          },
+          {
+            "text": "05 只买股市关十年也愿持有的",
+            "tone": "yellow",
+            "at": "股市关闭十年"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "不知道自己在做什么",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-collage-character",
+      "type": "collage",
+      "narration": "第六句，建立一份好声誉需要二十年，毁掉它只需要五分钟。第七句，你永远无法和一个坏人做成一笔好交易。第八句，挑人看三条：正直、聪明、精力充沛，如果没有正直，后两条会毁了你。",
+      "visual": {
+        "kicker": "声誉与识人 · 第 6—8 句",
+        "bgImage": "episodes/warren-buffett-10-quotes/images/real/07_whitehouse_pd.jpg",
+        "emphasis": [
+          "二十年",
+          "只需要五分钟",
+          "无法和一个坏人做成一笔好交易",
+          "如果没有正直"
+        ],
+        "redWords": [
+          "后两条会毁了你"
+        ],
+        "collage": {
+          "masthead": "华尔街纪念特刊 · 处世篇",
+          "issue": "QUOTES 06 — 08",
+          "headline": "比赚钱更贵的，是声誉与正直",
+          "subhead": "做人与合伙的终极底线",
+          "palette": "cream",
+          "stamp": {
+            "text": "底线铁律",
+            "at": "如果没有正直"
+          },
+          "items": [
+            {
+              "tag": "NO.06 · 声誉复利",
+              "title": "建立好声誉要20年，毁掉只要5分钟。",
+              "stat": "20年/5分",
+              "src": "episodes/warren-buffett-10-quotes/images/real/07_whitehouse_pd.jpg",
+              "at": "二十年"
+            },
+            {
+              "tag": "NO.07 · 合伙红线",
+              "title": "你永远无法和坏人做成一笔好交易。",
+              "stat": "07",
+              "src": "episodes/warren-buffett-10-quotes/images/real/03_portrait_2021.jpg",
+              "at": "坏人"
+            },
+            {
+              "tag": "NO.08 · 识人三条",
+              "title": "正直、聪明、精力充沛；无正直必毁。",
+              "stat": "08",
+              "src": "episodes/warren-buffett-10-quotes/images/real/08_medal_freedom.jpg",
+              "at": "如果没有正直"
+            }
+          ],
+          "summary": {
+            "text": "选对同行的人，守住做人的底线，一生受益",
+            "at": "后两条会毁了你"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "后两条会毁了你",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-media-snowball",
+      "type": "media",
+      "narration": "第九句，人生就像滚雪球，最重要的是找到足够湿的雪，和一条足够长的坡。第十句，这辈子你只需要把极少数几件事做对，前提是别把太多事情做错。",
+      "visual": {
+        "kicker": "人生复利 · 第 9—10 句",
+        "title": "人生就像滚雪球，找湿雪与长坡",
+        "titleAt": "滚雪球",
+        "bgImage": "episodes/warren-buffett-10-quotes/images/real/10_wallstreet_premiere2.jpg",
+        "emphasis": [
+          "人生就像滚雪球",
+          "足够湿的雪",
+          "足够长的坡",
+          "把极少数几件事做对",
+          "别把太多事情做错"
+        ],
+        "redWords": [
+          "别把太多事情做错"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 收藏这 10 句话 · 评论区打下最戳你的序号 👇",
+          "at": "别把太多事情做错",
+          "icon": "🕯️",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/warren-buffett-10-quotes/images/real/05_berkshire_gates_2015.jpg",
+          "aspect": "16:9",
+          "badge": "❄️ NO.09 · 伯克希尔股东大会实拍",
+          "caption": "找到足够湿的雪，和一条足够长的坡",
+          "pan": "zoom-in",
+          "at": "人生就像滚雪球"
+        },
+        "explain": {
+          "text": "NO.10：这辈子你只需要把极少数几件事做对，前提是别把太多事情做错。",
+          "at": "把极少数几件事做对"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "把极少数几件事做对",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "这十句话里哪一句最戳中你？评论区打下序号，送股神最后一程。",
+      "visual": {
+        "kicker": "1930 — 2026 · 一路走好",
+        "bgImage": "episodes/warren-buffett-10-quotes/images/real/01_selectusa_portrait.jpg",
+        "emphasis": [
+          "哪一句最戳中你",
+          "打下序号",
+          "最后一程"
+        ],
+        "engagePrompt": {
+          "text": "评论区打下序号 1—10 · 致敬传奇股神 🕯️",
+          "at": "打下序号",
+          "icon": "🕯️",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "1—5 句：守住逆向思维、价值本质与长期能力圈",
+            "tone": "yellow"
+          },
+          {
+            "text": "6—8 句：用 20 年修声誉，绝不与坏人做交易",
+            "tone": "cyan"
+          },
+          {
+            "text": "9—10 句：找湿雪长坡，少犯大错，静待复利",
+            "tone": "green"
+          }
+        ],
+        "question": "这 10 句话里哪一句最戳中现在的你？评论区打下序号 1—10，致敬巴菲特！",
+        "cta": "关注 AI风向标 · 每天读懂改变世界的大事件"
+      }
+    }
+  ]
+}

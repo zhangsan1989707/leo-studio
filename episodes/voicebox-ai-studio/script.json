@@ -1,7 +1,7 @@
 {
   "slug": "voicebox-ai-studio",
   "title": "6.2万星神器！本地免费克隆声音配音",
-  "shortTitle": "6.2万星开源本地声音克隆",
+  "shortTitle": "6万星开源本地声音克隆",
   "coverTitle": [
     "6.2万星神器",
     "本地克隆配音！"
@@ -37,7 +37,7 @@
     "声音克隆",
     "自媒体工具"
   ],
-  "pinQuestion": "你平时做视频配音是用免费合成（扣 1），还是在找能本地克隆自己声音的工具（扣 2）？要开源地址评论区打【配音】！",
+  "pinQuestion": "想要这个 GitHub 开源项目地址和部署指南的，评论区直接打【开源】或软件名，我发给你！顺便说说你最想免费平替哪款付费软件？",
   "contentTrack": "ai_tools",
   "contentFormat": "short",
   "accountName": "AI风向标",

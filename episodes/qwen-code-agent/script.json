@@ -1,7 +1,7 @@
 {
   "slug": "qwen-code-agent",
   "title": "3.1万星神器！阿里开源全能AI编程助手",
-  "shortTitle": "3.1万星阿里开源AI编程神器",
+  "shortTitle": "3万星阿里开源AI编程神器",
   "coverTitle": [
     "3.1万星神器",
     "阿里开源编程"
@@ -37,7 +37,7 @@
     "开发者工具",
     "效率工具"
   ],
-  "pinQuestion": "你平时写代码是用付费订阅 AI 编辑器（扣 1），还是已经换上开源免费编程智能体（扣 2）？要开源地址评论区打【编程】！",
+  "pinQuestion": "想要这个 GitHub 开源项目地址和部署指南的，评论区直接打【开源】或软件名，我发给你！顺便说说你最想免费平替哪款付费软件？",
   "contentTrack": "ai_tools",
   "contentFormat": "short",
   "accountName": "AI风向标",

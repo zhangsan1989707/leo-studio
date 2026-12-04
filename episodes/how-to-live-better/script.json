@@ -1,0 +1,387 @@
+{
+  "slug": "how-to-live-better",
+  "title": "7.8万星神库！普通人高性价比人生指南",
+  "shortTitle": "7.8万星高性价比人生指南",
+  "coverTitle": [
+    "7.8万星神库",
+    "人生避坑指南"
+  ],
+  "coverImage": "episodes/how-to-live-better/images/og.png",
+  "coverChips": [
+    {
+      "icon": "📚",
+      "label": "785条建议",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🔬",
+      "label": "2678篇文献",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🛡️",
+      "label": "防病防骗",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🆓",
+      "label": "全格式免费",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 不到三个月狂飙 7.8 万星的现象级开源中文神库 eternity4719/HowToLiveBetter：汇总 785 条覆盖长寿防病、急救、省钱理财、法律红线、失业工伤、医保社保的硬核建议，每条标明成本、收益与 A/B/C 证据等级，2678 条来源只引期刊论文与官方文件，支持免费网页检索、PDF/EPUB 下载和 AI 助手接入。",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "人生指南",
+    "认知提升",
+    "实用神器"
+  ],
+  "pinQuestion": "这本 7.8 万星开源人生指南里，你最想先查长寿防病和急救（扣 1），还是省钱理财和法律防坑（扣 2）？要开源地址和免费 PDF 评论区打【开源】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "不到三个月狂飙七万八千星！全网疯存的开源中文神库，用两千六百篇权威文献写透普通人防病、省钱和防坑！",
+      "visual": {
+        "kicker": "GitHub 3 个月狂飙 7.8 万星",
+        "emphasis": [
+          "七万八千星",
+          "开源中文神库",
+          "两千六百篇权威文献",
+          "防病、省钱和防坑"
+        ],
+        "redWords": [
+          "七万八千星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/how-to-live-better/images/og.png",
+            "episodes/how-to-live-better/images/web_home.png"
+          ],
+          "fallbackImage": "episodes/how-to-live-better/images/og.png",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 78.2K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "3个月飙破 7.8 万星！",
+            "tone": "yellow",
+            "at": "七万八千星"
+          },
+          {
+            "text": "2678 篇权威文献实证！",
+            "tone": "white",
+            "at": "两千六百篇权威文献"
+          },
+          {
+            "text": "写透防病省钱防坑！",
+            "tone": "red",
+            "at": "防病、省钱和防坑"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "七万八千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "防病、省钱和防坑",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "看这就是它的官方免费在线检索页，叫高性价比人生指南！左侧按年龄、花不花钱和证据等级直接筛选，一秒找到最适合你的条目！",
+      "visual": {
+        "kicker": "官方中文交互检索页",
+        "title": "高性价比人生指南：按需筛选直出答案",
+        "titleAt": "高性价比人生指南",
+        "bgImage": "episodes/how-to-live-better/images/og.png",
+        "emphasis": [
+          "官方免费在线检索页",
+          "高性价比人生指南",
+          "证据等级直接筛选",
+          "最适合你的条目"
+        ],
+        "redWords": [
+          "证据等级直接筛选"
+        ],
+        "media": {
+          "src": "episodes/how-to-live-better/images/web_home.png",
+          "aspect": "16:9",
+          "badge": "🔍 官方实景 · 785 条硬核建议免费查",
+          "caption": "支持按「35岁以上」「不花钱」「A级证据」精准过滤",
+          "pan": "zoom-in",
+          "at": "官方免费在线检索页",
+          "spotlight": {
+            "x": 14,
+            "y": 62,
+            "size": 210,
+            "label": "按性价比与证据等级筛选",
+            "at": "证据等级直接筛选"
+          }
+        },
+        "explain": {
+          "text": "不是鸡汤任务清单 · 挑走一两条立竿见影就算赚到",
+          "at": "最适合你的条目"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "高性价比人生指南",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-proof",
+      "type": "collage",
+      "narration": "为什么全网都在疯转它？网上干货大多是张口就来的营销号，而它把七百八十五条建议全做证据分级，只引顶刊论文和官方红头文件！",
+      "visual": {
+        "kicker": "证据分级特刊",
+        "emphasis": [
+          "营销号",
+          "七百八十五条建议",
+          "证据分级",
+          "顶刊论文和官方红头文件"
+        ],
+        "redWords": [
+          "证据分级"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 实证特刊",
+          "issue": "LIFE GUIDE 2026",
+          "headline": "拒绝伪科普，每条人生建议都附出处",
+          "subhead": "按中国大陆现行法规与医学证据写透日常难题",
+          "palette": "yellow",
+          "stamp": {
+            "text": "2678条文献",
+            "at": "顶刊论文和官方红头文件"
+          },
+          "items": [
+            {
+              "tag": "全网痛点",
+              "title": "养生防骗指南满天飞，真假根本分不清",
+              "text": "焦虑营销号编故事带货，真遇到看病、被裁或签合同时全靠踩坑",
+              "stat": "全是套路",
+              "at": "营销号"
+            },
+            {
+              "tag": "硬核实证",
+              "title": "785 条建议全部标注成本、收益与证据等级",
+              "text": "A 级硬证据 498 条、B 级 232 条，逐条写明花掉什么、换回什么",
+              "stat": "A级 498条",
+              "at": "证据分级"
+            },
+            {
+              "tag": "权威溯源",
+              "title": "2678 条原始文献，只引期刊论文与官方文件",
+              "text": "涵盖被裁先做什么、医保社保、法律红线与家庭应急清单",
+              "stat": "100%溯源",
+              "src": "episodes/how-to-live-better/images/og.png",
+              "at": "顶刊论文和官方红头文件"
+            }
+          ],
+          "summary": {
+            "text": "每一条都能点开原始核实记录 · 真正经得起推敲的人生百科",
+            "at": "顶刊论文和官方红头文件"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "证据分级",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-scope",
+      "type": "diagram",
+      "narration": "从长寿防病、急救清单，到失业维权、法律红线和省钱理财全覆盖，甚至能装成 AI 助手技能，遇到替朋友担保直接让它照书帮你把关！",
+      "visual": {
+        "kicker": "全场景覆盖 + AI 联动",
+        "title": "既能当人生百科，也能接 AI 实时避坑",
+        "titleAt": "长寿防病",
+        "emphasis": [
+          "长寿防病",
+          "失业维权",
+          "AI 助手技能",
+          "照书帮你把关"
+        ],
+        "redWords": [
+          "照书帮你把关"
+        ],
+        "diagram": {
+          "stageTag": "785 ITEMS + AI SKILL",
+          "lanes": [
+            {
+              "label": "四大人生核心板块（中国大陆现行规定）",
+              "status": "785 条硬核建议",
+              "tone": "cyan",
+              "at": "失业维权",
+              "nodes": [
+                {
+                  "icon": "❤️",
+                  "label": "长寿防病",
+                  "sub": "体检与家庭急救"
+                },
+                {
+                  "icon": "💰",
+                  "label": "省钱兜底",
+                  "sub": "理财医保与社保"
+                },
+                {
+                  "icon": "⚖️",
+                  "label": "法律红线",
+                  "sub": "防骗被裁与合同"
+                }
+              ],
+              "metrics": [
+                "📋 内置几十道生活自查题，测测漏了哪几件"
+              ]
+            },
+            {
+              "label": "支持直接接入 AI 助手（Skill 技能）",
+              "status": "照书引证回答",
+              "tone": "green",
+              "at": "照书帮你把关",
+              "nodes": [
+                {
+                  "icon": "❓",
+                  "label": "遇事提问",
+                  "sub": "替朋友担保签不签"
+                },
+                {
+                  "icon": "🤖",
+                  "label": "AI 查书",
+                  "sub": "定位第几节第几条"
+                },
+                {
+                  "icon": "✅",
+                  "label": "附出处答",
+                  "sub": "不胡编零幻觉"
+                }
+              ],
+              "metrics": [
+                "🚀 网页版 / PDF / EPUB / 离线 HTML 全免费"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "手机电脑随时查阅 · 还能让 AI 照着权威文献替你决策把关",
+            "tone": "green",
+            "at": "照书帮你把关"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "照书帮你把关",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-download",
+      "type": "code",
+      "narration": "开源协议完全免费，网页版、PDF、电子书和离线单文件全都能直接下，强烈建议先收藏起来随时查！",
+      "visual": {
+        "kicker": "全格式免费下载 · CC BY 4.0",
+        "title": "GitHub 搜 HowToLiveBetter",
+        "titleAt": "完全免费",
+        "bgImage": "episodes/how-to-live-better/images/web_home.png",
+        "emphasis": [
+          "完全免费",
+          "离线单文件",
+          "先收藏起来随时查"
+        ],
+        "redWords": [
+          "先收藏起来随时查"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "先收藏起来随时查",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — eternity4719/HowToLiveBetter",
+        "code": [
+          "# 项目仓库：eternity4719/HowToLiveBetter (78.2K Stars)",
+          "# 开源协议：CC BY 4.0 · 网页/PDF/EPUB/离线HTML 全免费",
+          "",
+          "▶ 证据统计：785 条建议 · A级 498 条 · 2678 篇原始文献",
+          "▶ 特色功能：在线检索 + 生活自查表 + AI 决策助手 Skill",
+          "▶ 适用人群：30~50 岁职场、家庭与防坑刚需人群"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "先收藏起来随时查",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你最想先查防病急救扣一，省钱防坑扣二，要免费电子书打开源！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "防病急救扣一",
+          "省钱防坑扣二",
+          "打开源"
+        ],
+        "engagePrompt": {
+          "text": "防病扣 1 / 省钱扣 2 · 领地址打【开源】👇",
+          "at": "防病急救扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 7.8 万星：eternity4719/HowToLiveBetter",
+            "tone": "yellow"
+          },
+          {
+            "text": "785 条实证建议 + 2678 篇期刊与官方文献溯源",
+            "tone": "cyan"
+          },
+          {
+            "text": "网页版 / PDF / 离线 HTML / AI 技能全部免费",
+            "tone": "green"
+          }
+        ],
+        "question": "这本 7.8 万星人生指南，你最想先查防病急救（扣 1），还是省钱防坑（扣 2）？要地址打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

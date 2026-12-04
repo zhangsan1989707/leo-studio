@@ -1,7 +1,7 @@
 {
   "slug": "opengym-fitness-app",
   "title": "2.5万星神器！零订阅开源健身记录",
-  "shortTitle": "2.5万星开源零订阅健身软件",
+  "shortTitle": "2万星开源零订阅健身软件",
   "coverTitle": [
     "2.5万星神器",
     "零订阅健身"
@@ -37,7 +37,7 @@
     "自律打卡",
     "免费软件"
   ],
-  "pinQuestion": "你平时撸铁用手机 App 记录（扣 1），还是全凭脑子记（扣 2）？需要这款免费开源健身 App 的评论区打【健身】！",
+  "pinQuestion": "想要这个 GitHub 开源项目地址和部署指南的，评论区直接打【开源】或软件名，我发给你！顺便说说你最想免费平替哪款付费软件？",
   "contentTrack": "ai_tools",
   "contentFormat": "short",
   "accountName": "AI风向标",

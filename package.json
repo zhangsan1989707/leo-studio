@@ -6,9 +6,9 @@
   "scripts": {
     "studio": "remotion studio",
     "render": "remotion render src/index.ts KepuVideo out/video.mp4",
-    "pipeline": "python3 scripts/pipeline.py",
+    "pipeline": "/opt/homebrew/bin/python3.13 scripts/pipeline.py",
     "typecheck": "tsc --noEmit",
-    "validate": "python3 scripts/pipeline.py validate",
+    "validate": "/opt/homebrew/bin/python3.13 scripts/pipeline.py validate",
     "workbench": "node workbench/start.mjs",
     "workbench:build": "node workbench/start.mjs --build-only",
     "workbench:start": "bash scripts/workbench.sh start",

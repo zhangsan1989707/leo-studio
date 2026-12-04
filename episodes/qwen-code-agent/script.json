@@ -1,0 +1,387 @@
+{
+  "slug": "qwen-code-agent",
+  "title": "3.1万星神器！阿里开源全能AI编程助手",
+  "shortTitle": "3.1万星阿里开源AI编程神器",
+  "coverTitle": [
+    "3.1万星神器",
+    "阿里开源编程"
+  ],
+  "coverImage": "episodes/qwen-code-agent/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "💻",
+      "label": "终端+桌面全端",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "💬",
+      "label": "直连微信钉钉",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🔌",
+      "label": "任意模型可切",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "Apache开源",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 狂飙 3.1 万星的阿里通义开源 AI 编程智能体：终端、IDE、桌面端、网页壳全部打通，还能直连微信、钉钉、飞书随时派活，支持自由切换任意大模型接口或本地 Ollama，彻底告别昂贵闭源月费！项目名放视频结尾，需要地址评论区打【编程】。",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI编程",
+    "开发者工具",
+    "效率工具"
+  ],
+  "pinQuestion": "你平时写代码是用付费订阅 AI 编辑器（扣 1），还是已经换上开源免费编程智能体（扣 2）？要开源地址评论区打【编程】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "直接冲破三万一千星！阿里开源的全能 AI 编程智能体杀疯了，终端桌面网页全打通，甚至连微信钉钉飞书都能直接给它派活！",
+      "visual": {
+        "kicker": "GitHub 狂飙 3.1 万星 · Apache-2.0",
+        "emphasis": [
+          "三万一千星",
+          "阿里开源",
+          "全能 AI 编程智能体",
+          "微信钉钉飞书"
+        ],
+        "redWords": [
+          "三万一千星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/qwen-code-agent/images/hero.jpg",
+            "episodes/qwen-code-agent/images/ui_demo.jpg"
+          ],
+          "fallbackImage": "episodes/qwen-code-agent/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 31.1K Stars · Apache-2.0",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 飙破 3.1 万星！",
+            "tone": "yellow",
+            "at": "三万一千星"
+          },
+          {
+            "text": "阿里开源全能 AI 编程助手！",
+            "tone": "white",
+            "at": "全能 AI 编程智能体"
+          },
+          {
+            "text": "微信钉钉飞书都能直接派活！",
+            "tone": "red",
+            "at": "微信钉钉飞书"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "三万一千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "微信钉钉飞书",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "开箱自带持久记忆、子智能体分工和沙盒隔离，不仅能在终端和编辑器里写代码改漏洞，还能一键拉起网页工作台随时远程接管！",
+      "visual": {
+        "kicker": "全栈智能体架构 · 开箱即用",
+        "title": "记忆 + 多智能体 + 沙盒隔离全内置",
+        "titleAt": "持久记忆",
+        "bgImage": "episodes/qwen-code-agent/images/arch_bg.jpg",
+        "emphasis": [
+          "持久记忆",
+          "子智能体分工",
+          "沙盒隔离",
+          "网页工作台"
+        ],
+        "redWords": [
+          "网页工作台"
+        ],
+        "media": {
+          "src": "episodes/qwen-code-agent/images/ui_demo.jpg",
+          "aspect": "16:9",
+          "badge": "💻 Terminal + IDE + Desktop + Web Shell",
+          "caption": "自带自动记忆、MCP 工具与多智能体协作，改大项目不乱套",
+          "pan": "zoom-in",
+          "at": "持久记忆",
+          "spotlight": {
+            "x": 58,
+            "y": 46,
+            "size": 210,
+            "label": "内置 Web Shell 远程接管",
+            "at": "网页工作台"
+          }
+        },
+        "explain": {
+          "text": "支持规划模式先审后改 + 临时分支隔离，动核心代码更安心",
+          "at": "沙盒隔离"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "持久记忆",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "海外闭源编程助手每月动辄两百美金，还锁死自家接口随时限流！现在开源框架彻底打破垄断，想接哪家大模型甚至本地模型随便你切！",
+      "visual": {
+        "kicker": "告别闭源高价锁死",
+        "emphasis": [
+          "两百美金",
+          "随时限流",
+          "打破垄断",
+          "随便你切"
+        ],
+        "redWords": [
+          "两百美金"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 开源特刊",
+          "issue": "DEV REPORT 2026",
+          "headline": "写代码还要月交两百刀闭源税？",
+          "subhead": "海外闭源编程订阅 vs 3.1 万星开源全能体",
+          "palette": "yellow",
+          "stamp": {
+            "text": "模型自由",
+            "at": "随便你切"
+          },
+          "items": [
+            {
+              "tag": "月费昂贵",
+              "title": "海外重度套餐月费飙到 200 美金",
+              "text": "额度一用完立刻降智限速，个人开发者肉疼",
+              "stat": "$200/月",
+              "at": "两百美金"
+            },
+            {
+              "tag": "生态绑架",
+              "title": "只能用单一闭源接口，没法切本地",
+              "text": "公司内网代码不敢传海外云端，合规全卡死",
+              "stat": "锁死厂商",
+              "at": "随时限流"
+            },
+            {
+              "tag": "开源破局",
+              "title": "Apache-2.0 全栈开源，多协议通吃",
+              "text": "支持千问、主流云端接口与本地 Ollama 随时热切",
+              "stat": "¥0 框架",
+              "src": "episodes/qwen-code-agent/images/hero.jpg",
+              "at": "随便你切"
+            }
+          ],
+          "summary": {
+            "text": "框架与模型全开源 · 不锁厂商 · 内网也能安全离线跑",
+            "at": "随便你切"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "随便你切",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-engine",
+      "type": "diagram",
+      "narration": "最惊艳的是它的多端协同：电脑上敲命令、浏览器里开语音、出门直接用微信钉钉或飞书发指令，后台自动跑测试提代码！",
+      "visual": {
+        "kicker": "全渠道协同编程工作流",
+        "title": "终端 / 网页 / 聊天软件全打通",
+        "titleAt": "多端协同",
+        "emphasis": [
+          "多端协同",
+          "微信钉钉或飞书",
+          "自动跑测试提代码"
+        ],
+        "redWords": [
+          "自动跑测试提代码"
+        ],
+        "diagram": {
+          "stageTag": "MULTI-PROTOCOL AGENT",
+          "lanes": [
+            {
+              "label": "传统单一终端工具",
+              "status": "离桌停工 · 单一接口",
+              "tone": "red",
+              "at": "多端协同",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "⛓️",
+                  "label": "绑定单模型",
+                  "sub": "贵且限流"
+                },
+                {
+                  "icon": "🖥️",
+                  "label": "仅限本机",
+                  "sub": "离开电脑断联"
+                },
+                {
+                  "icon": "⚠️",
+                  "label": "缺少隔离",
+                  "sub": "误改风险高"
+                }
+              ],
+              "metrics": [
+                "❌ 封闭受限，团队协作难落地"
+              ]
+            },
+            {
+              "label": "Qwen Code 开源生态",
+              "status": "全端协同 · 任意模型",
+              "tone": "green",
+              "at": "自动跑测试提代码",
+              "nodes": [
+                {
+                  "icon": "🔌",
+                  "label": "多协议热切",
+                  "sub": "云端/Ollama"
+                },
+                {
+                  "icon": "💬",
+                  "label": "聊天直连",
+                  "sub": "微信钉钉飞书"
+                },
+                {
+                  "icon": "🛡️",
+                  "label": "沙盒分支",
+                  "sub": "自动测试审查"
+                }
+              ],
+              "metrics": [
+                "✅ Apache-2.0 协议，个人与企业免费用"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "一套开源底座打通编程全流程，真正实现随时随地派活",
+            "tone": "green",
+            "at": "自动跑测试提代码"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "自动跑测试提代码",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 Qwen Code，已在 GitHub 飙破三万一千星，Apache 协议开源免费，程序员赶紧先收藏！",
+      "visual": {
+        "kicker": "开源仓库 · 开箱即用",
+        "title": "GitHub 搜 QwenLM/qwen-code",
+        "titleAt": "Qwen Code",
+        "bgImage": "episodes/qwen-code-agent/images/arch_bg.jpg",
+        "emphasis": [
+          "Qwen Code",
+          "三万一千星",
+          "赶紧先收藏"
+        ],
+        "redWords": [
+          "Qwen Code"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【编程】领地址 👇",
+          "at": "赶紧先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — QwenLM/qwen-code",
+        "code": [
+          "# 项目仓库：QwenLM/qwen-code (31.1K Stars)",
+          "# 开源协议：Apache-2.0 · 框架与模型全开源",
+          "",
+          "▶ 支持入口：终端 / IDE / 桌面端 / Web Shell / 微信钉钉飞书",
+          "▶ 模型兼容：OpenAI / Anthropic / Gemini / Qwen / Ollama",
+          "▶ 核心能力：自动记忆 · SubAgents · MCP · 沙盒隔离"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "赶紧先收藏",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你写代码用付费编辑器扣一，换开源智能体扣二，要地址评论区打编程！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "付费编辑器扣一",
+          "开源智能体扣二",
+          "打编程"
+        ],
+        "engagePrompt": {
+          "text": "付费扣 1 / 开源扣 2 · 要地址打【编程】👇",
+          "at": "付费编辑器扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 3.1 万星：QwenLM/qwen-code",
+            "tone": "yellow"
+          },
+          {
+            "text": "终端+网页+微信钉钉飞书全打通，自带记忆与沙盒",
+            "tone": "cyan"
+          },
+          {
+            "text": "支持任意云端接口或本地 Ollama，Apache 免费开源",
+            "tone": "green"
+          }
+        ],
+        "question": "你写代码还在交高价订阅（扣 1），还是换上了免费开源编程助手（扣 2）？要地址打【编程】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

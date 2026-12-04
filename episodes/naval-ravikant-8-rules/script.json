@@ -1,0 +1,313 @@
+{
+  "slug": "naval-ravikant-8-rules",
+  "title": "硅谷哲人纳瓦尔：写给普通人的8句清醒财富真话",
+  "shortTitle": "纳瓦尔8句清醒财富大实话",
+  "coverTitle": [
+    "纳瓦尔8句",
+    "清醒财富真话"
+  ],
+  "coverImage": "episodes/naval-ravikant-8-rules/images/portrait_1.jpg",
+  "coverChips": [
+    {
+      "icon": "💎",
+      "label": "不靠卖时间",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🧭",
+      "label": "杠杆与复利",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🧘",
+      "label": "内心平静",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⭐",
+      "label": "值得反复藏",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "为什么很多人拼命加班却依然存不下钱？硅谷传奇投资人纳瓦尔在《纳瓦尔宝典》里留下的 8 句关于财富、杠杆、时间与幸福的大实话，越早读懂越少走十年弯路！",
+  "tags": [
+    "纳瓦尔宝典",
+    "商业思维",
+    "认知提升",
+    "财富智慧",
+    "人生清醒"
+  ],
+  "pinQuestion": "纳瓦尔留下的这 8 句大实话里，哪一句最戳中现在的你？评论区打下序号 1 到 8，收藏起来慢慢读！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "capital_game",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-tribute",
+      "type": "video",
+      "narration": "为什么很多人起早贪黑拼命加班，却依然越忙越穷？硅谷传奇投资人纳瓦尔留给普通人的八句清醒真话，越早看懂越少走十年弯路！",
+      "visual": {
+        "kicker": "硅谷思想档案 · 纳瓦尔宝典",
+        "emphasis": [
+          "越忙越穷",
+          "八句清醒真话",
+          "少走十年弯路"
+        ],
+        "redWords": [
+          "越忙越穷"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/naval-ravikant-8-rules/images/portrait_1.jpg",
+            "episodes/naval-ravikant-8-rules/images/portrait_2.jpg",
+            "episodes/naval-ravikant-8-rules/images/scene_3.jpg"
+          ],
+          "fallbackImage": "episodes/naval-ravikant-8-rules/images/portrait_1.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "💎 《纳瓦尔宝典》· 8 句清醒大实话",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "拼命加班为什么还是越忙越穷？",
+            "tone": "white",
+            "at": "越忙越穷"
+          },
+          {
+            "text": "纳瓦尔留下的 8 句清醒真话！",
+            "tone": "yellow",
+            "at": "八句清醒真话"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "八句清醒真话",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-collage-wealth",
+      "type": "collage",
+      "narration": "第一句，靠出租自己的时间，永远不可能真正富有。第二句，去打造睡着觉也能替你赚钱的资产。第三句，把你自己产品化，利用代码和媒体这两种零边际成本的杠杆。",
+      "visual": {
+        "kicker": "财富与杠杆 · 第 1—3 句",
+        "bgImage": "episodes/naval-ravikant-8-rules/images/portrait_2.jpg",
+        "emphasis": [
+          "出租自己的时间",
+          "睡着觉也能替你赚钱",
+          "零边际成本的杠杆"
+        ],
+        "redWords": [
+          "出租自己的时间"
+        ],
+        "collage": {
+          "masthead": "硅谷思维特刊 · 财富篇",
+          "issue": "NAVAL 01 — 03",
+          "headline": "脱贫靠勤奋，致富靠杠杆与复利",
+          "subhead": "打破线性收入天花板的三条底层铁律",
+          "palette": "dark",
+          "stamp": {
+            "text": "拒绝死卖时间",
+            "at": "出租自己的时间"
+          },
+          "items": [
+            {
+              "tag": "NO.01 · 跳出时薪",
+              "title": "靠出租时间换钱，上限永远被 24 小时锁死。",
+              "stat": "01",
+              "src": "episodes/naval-ravikant-8-rules/images/portrait_1.jpg",
+              "at": "出租自己的时间"
+            },
+            {
+              "tag": "NO.02 · 拥有资产",
+              "title": "去积累睡觉时也在为你运转的睡后资产。",
+              "stat": "02",
+              "src": "episodes/naval-ravikant-8-rules/images/portrait_2.jpg",
+              "at": "睡着觉也能替你赚钱"
+            },
+            {
+              "tag": "NO.03 · 新型杠杆",
+              "title": "代码与自媒体内容，复制一万份几乎零成本。",
+              "stat": "03",
+              "src": "episodes/naval-ravikant-8-rules/images/scene_3.jpg",
+              "at": "零边际成本的杠杆"
+            }
+          ],
+          "summary": {
+            "text": "普通人没有巨额资本，但可以用内容、技能与工具撬动复利",
+            "at": "零边际成本的杠杆"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "出租自己的时间",
+            "volume": 0.4
+          },
+          {
+            "kind": "ding",
+            "at": "零边际成本的杠杆",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-video-compound",
+      "type": "video",
+      "narration": "第四句，人生所有的回报，无论财富、关系还是知识，都来自复利。第五句，和长期主义者一起玩长期游戏。",
+      "visual": {
+        "kicker": "长期主义 · 第 4—5 句",
+        "emphasis": [
+          "都来自复利",
+          "长期主义者",
+          "长期游戏"
+        ],
+        "redWords": [
+          "都来自复利"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/naval-ravikant-8-rules/images/portrait_2.jpg",
+            "episodes/naval-ravikant-8-rules/images/scene_3.jpg"
+          ],
+          "fallbackImage": "episodes/naval-ravikant-8-rules/images/portrait_2.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⏳ 复利与长期主义铁律",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "04 财富、关系、知识，一切回报来自复利",
+            "tone": "white",
+            "at": "都来自复利"
+          },
+          {
+            "text": "05 和长期主义者，一起玩长期游戏",
+            "tone": "yellow",
+            "at": "长期游戏"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "都来自复利",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-collage-peace",
+      "type": "collage",
+      "narration": "第六句，方向比速度重要得多，选错路跑得越快越惨。第七句，欲望是你和自己签的合约，在得到它之前你都不会快乐。第八句，真正的幸福，就是内心彻底的平静。",
+      "visual": {
+        "kicker": "选择与幸福 · 第 6—8 句",
+        "bgImage": "episodes/naval-ravikant-8-rules/images/scene_3.jpg",
+        "emphasis": [
+          "方向比速度重要得多",
+          "欲望",
+          "内心彻底的平静"
+        ],
+        "redWords": [
+          "内心彻底的平静"
+        ],
+        "collage": {
+          "masthead": "硅谷思维特刊 · 幸福篇",
+          "issue": "NAVAL 06 — 08",
+          "headline": "赚钱是为了自由，而不是换来更多焦虑",
+          "subhead": "越早悟透越松弛的三条人生心法",
+          "palette": "cream",
+          "stamp": {
+            "text": "内心平静",
+            "at": "内心彻底的平静"
+          },
+          "items": [
+            {
+              "tag": "NO.06 · 选对方向",
+              "title": "方向比速度更重要，别在烂牌桌上死磕。",
+              "stat": "06",
+              "src": "episodes/naval-ravikant-8-rules/images/portrait_1.jpg",
+              "at": "方向比速度重要得多"
+            },
+            {
+              "tag": "NO.07 · 管理欲望",
+              "title": "克制多余的欲望，就能瞬间卸掉一半痛苦。",
+              "stat": "07",
+              "src": "episodes/naval-ravikant-8-rules/images/portrait_2.jpg",
+              "at": "欲望"
+            },
+            {
+              "tag": "NO.08 · 终极幸福",
+              "title": "幸福不是狂喜，而是内心长久的平静。",
+              "stat": "08",
+              "src": "episodes/naval-ravikant-8-rules/images/scene_3.jpg",
+              "at": "内心彻底的平静"
+            }
+          ],
+          "summary": {
+            "text": "少和烂人纠缠，少为虚荣买单，把精力留给长期复利",
+            "at": "内心彻底的平静"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "内心彻底的平静",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "这八句大实话里，哪一句最戳中现在的你？评论区打下序号一到八，收藏起来慢慢读。",
+      "visual": {
+        "kicker": "AI风向标 · 每日清醒智慧",
+        "bgImage": "episodes/naval-ravikant-8-rules/images/portrait_1.jpg",
+        "emphasis": [
+          "哪一句最戳中现在的你",
+          "序号一到八",
+          "收藏起来慢慢读"
+        ],
+        "engagePrompt": {
+          "text": "评论区打下序号 1—8 · 转发给并肩同行的朋友 💎",
+          "at": "序号一到八",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "1—3 句：跳出纯卖时间，用内容与工具杠杆积累资产",
+            "tone": "yellow"
+          },
+          {
+            "text": "4—5 句：相信复利，和靠谱的人一起玩长期游戏",
+            "tone": "cyan"
+          },
+          {
+            "text": "6—8 句：方向大于速度，管好欲望，守住内心平静",
+            "tone": "green"
+          }
+        ],
+        "question": "纳瓦尔这 8 句大实话里，哪一句最戳中现在的你？评论区打下序号 1—8！",
+        "cta": "点个「推荐」👍 · 关注 AI风向标"
+      }
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "slug": "post-lunch-food-coma",
+  "title": "为什么吃完午饭眼皮就打架？3招让你下午不犯困",
+  "shortTitle": "吃完午饭就犯困的科学真相",
+  "coverTitle": [
+    "吃完午饭就犯困",
+    "3招瞬间清醒"
+  ],
+  "coverImage": "episodes/post-lunch-food-coma/images/lunch_hero.jpg",
+  "coverChips": [
+    {
+      "icon": "🍚",
+      "label": "血糖过山车",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🧠",
+      "label": "食欲素下降",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🥗",
+      "label": "改变进餐顺序",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⭐",
+      "label": "打工人必藏",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "为什么每天一吃完午饭，大脑瞬间关机、眼皮狂打架？很多人以为是血液全跑去胃里了，其实科学真相藏在你的血糖曲线和大脑“清醒开关”里！换个吃饭顺序，下午精神翻倍！",
+  "tags": [
+    "健康科普",
+    "生活常识",
+    "饭后犯困",
+    "控糖饮食",
+    "打工人自救"
+  ],
+  "pinQuestion": "你每天吃完午饭是不是眼皮狂打架？一吃就困扣 1，下午照样精神扣 2，转给天天喊困的家人同事！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "claude",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "daily_hack",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "为什么每天吃完午饭，眼皮就像灌了铅一样疯狂打架？别再信“血液全跑去胃里”的老说法了，大脑血流量其实非常稳定，真正让你秒困的是另外两件事！",
+      "visual": {
+        "kicker": "生理科普 · 戳破饭困误区",
+        "emphasis": [
+          "眼皮就像灌了铅",
+          "血液全跑去胃里",
+          "另外两件事"
+        ],
+        "redWords": [
+          "另外两件事"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/post-lunch-food-coma/images/lunch_hero.jpg",
+            "episodes/post-lunch-food-coma/images/sleep_wave.jpg",
+            "episodes/post-lunch-food-coma/images/calm_awake.jpg"
+          ],
+          "fallbackImage": "episodes/post-lunch-food-coma/images/lunch_hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🍚 饭后“晕碳”的真正生理机制",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "吃完午饭眼皮狂打架？",
+            "tone": "white",
+            "at": "眼皮就像灌了铅"
+          },
+          {
+            "text": "不是脑供血不足，而是这 2 个真相！",
+            "tone": "yellow",
+            "at": "另外两件事"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "另外两件事",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-collage-why",
+      "type": "collage",
+      "narration": "第一，一大碗精米白面下肚，血糖坐过山车猛飙，胰岛素疯狂分泌，直接压低大脑里负责保持清醒的食欲素！第二，下午一点到三点本来就是人体昼夜节律的天然低谷期！",
+      "visual": {
+        "kicker": "为什么一吃就困",
+        "bgImage": "episodes/post-lunch-food-coma/images/sleep_wave.jpg",
+        "emphasis": [
+          "血糖坐过山车",
+          "压低大脑里负责保持清醒的食欲素",
+          "天然低谷期"
+        ],
+        "redWords": [
+          "血糖坐过山车"
+        ],
+        "collage": {
+          "masthead": "健康科学特刊 · 原理篇",
+          "issue": "BODY LAB 01",
+          "headline": "高精碳水 + 午后节律，双重夹击让你秒睡",
+          "subhead": "拆解“饭气攻心”背后的真实信号",
+          "palette": "dark",
+          "stamp": {
+            "text": "双重夹击",
+            "at": "天然低谷期"
+          },
+          "items": [
+            {
+              "tag": "元凶 01 · 血糖飙升",
+              "title": "空腹猛吃精米面，餐后血糖暴涨再急跌。",
+              "stat": "晕碳",
+              "src": "episodes/post-lunch-food-coma/images/lunch_hero.jpg",
+              "at": "血糖坐过山车"
+            },
+            {
+              "tag": "元凶 02 · 清醒素关停",
+              "title": "高血糖抑制食欲素分泌，大脑直接切入省电模式。",
+              "stat": "省电",
+              "src": "episodes/post-lunch-food-coma/images/sleep_wave.jpg",
+              "at": "压低大脑里负责保持清醒的食欲素"
+            },
+            {
+              "tag": "元凶 03 · 午后低谷",
+              "title": "13 点至 15 点本就是人体生物钟自然犯困波谷。",
+              "stat": "节律",
+              "src": "episodes/post-lunch-food-coma/images/calm_awake.jpg",
+              "at": "天然低谷期"
+            }
+          ],
+          "summary": {
+            "text": "所以吃得越快、精制主食比例越高，下午就越像被下了安眠药",
+            "at": "天然低谷期"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "血糖坐过山车",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-fix",
+      "type": "collage",
+      "narration": "怎么破解？记住超简单的三招！第一，调整吃饭顺序，先吃几口青菜，再吃肉蛋，最后吃米饭面条，血糖立刻稳一半；第二，吃七八分饱；第三，饭后慢走十分钟或者闭眼小眯十五分钟！",
+      "visual": {
+        "kicker": "明天午饭就能用的 3 招",
+        "bgImage": "episodes/post-lunch-food-coma/images/calm_awake.jpg",
+        "emphasis": [
+          "先吃几口青菜",
+          "最后吃米饭面条",
+          "七八分饱",
+          "小眯十五分钟"
+        ],
+        "redWords": [
+          "先吃几口青菜"
+        ],
+        "collage": {
+          "masthead": "健康科学特刊 · 实战篇",
+          "issue": "BODY LAB 02",
+          "headline": "不靠狂灌冰美式，三招稳住整个下午",
+          "subhead": "顺着生理规律吃饭，精神直接翻倍",
+          "palette": "cream",
+          "stamp": {
+            "text": "明天就试",
+            "at": "先吃几口青菜"
+          },
+          "items": [
+            {
+              "tag": "第一招 · 蔬菜打底",
+              "title": "先菜→再肉蛋→最后主食，给血糖垫一层缓冲垫。",
+              "stat": "稳血糖",
+              "src": "episodes/post-lunch-food-coma/images/calm_awake.jpg",
+              "at": "先吃几口青菜"
+            },
+            {
+              "tag": "第二招 · 七分饱控量",
+              "title": "把三分之一白米换成杂粮或减少一两口精碳水。",
+              "stat": "不晕碳",
+              "src": "episodes/post-lunch-food-coma/images/lunch_hero.jpg",
+              "at": "七八分饱"
+            },
+            {
+              "tag": "第三招 · 15分钟快充",
+              "title": "饭后散步 10 分钟或短睡 15 分钟，别超半小时。",
+              "stat": "满血",
+              "src": "episodes/post-lunch-food-coma/images/sleep_wave.jpg",
+              "at": "小眯十五分钟"
+            }
+          ],
+          "summary": {
+            "text": "午睡超过 30 分钟进入深睡，醒来反而头昏脑胀更难受",
+            "at": "小眯十五分钟"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "小眯十五分钟",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-media-tip",
+      "type": "media",
+      "narration": "别小看“先吃菜后吃饭”这个小习惯，不仅下午不犯困，长期坚持还能帮你稳住餐后血糖、减少腰腹囤肉！",
+      "visual": {
+        "kicker": "零成本健康习惯",
+        "title": "换个进餐顺序，提神控糖一举两得",
+        "titleAt": "先吃菜后吃饭",
+        "bgImage": "episodes/post-lunch-food-coma/images/calm_awake.jpg",
+        "emphasis": [
+          "先吃菜后吃饭",
+          "下午不犯困",
+          "稳住餐后血糖"
+        ],
+        "redWords": [
+          "先吃菜后吃饭"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 收藏这条控糖防困法 · 转给天天下午犯困的家人同事 👇",
+          "at": "稳住餐后血糖",
+          "icon": "🥗",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/post-lunch-food-coma/images/calm_awake.jpg",
+          "aspect": "16:9",
+          "badge": "🥗 明天中午第一口先夹青菜试试看",
+          "caption": "不用花一分钱买补品，改一下筷子顺序就能明显感觉不同",
+          "pan": "zoom-in",
+          "at": "先吃菜后吃饭"
+        },
+        "explain": {
+          "text": "膳食纤维先铺底，能明显减缓碳水吸收速度，大脑全天更清醒",
+          "at": "稳住餐后血糖"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "稳住餐后血糖",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你吃完午饭容易犯困扣一，下午照样精神扣二？明天中午试试先吃青菜，转给身边同事家人！",
+      "visual": {
+        "kicker": "AI风向标 · 实用健康科普",
+        "bgImage": "episodes/post-lunch-food-coma/images/lunch_hero.jpg",
+        "emphasis": [
+          "容易犯困扣一",
+          "照样精神扣二",
+          "先吃青菜"
+        ],
+        "engagePrompt": {
+          "text": "爱犯困扣 1 / 超精神扣 2 · 转给同事家人 🥗",
+          "at": "容易犯困扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "饭困真相：精碳水血糖骤升压低清醒素 + 午后节律",
+            "tone": "yellow"
+          },
+          {
+            "text": "黄金顺序：先吃青菜 → 再吃肉蛋 → 最后吃主食",
+            "tone": "cyan"
+          },
+          {
+            "text": "提神铁律：七八分饱 + 饭后慢走或短睡 15 分钟",
+            "tone": "green"
+          }
+        ],
+        "question": "你吃完午饭是不是眼皮狂打架？一吃就困扣 1，下午超精神扣 2，转给家人提醒！",
+        "cta": "点个「推荐」👍 · 关注 AI风向标"
+      }
+    }
+  ]
+}

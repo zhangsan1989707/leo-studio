@@ -138,17 +138,10 @@
               "stat": "冲动买",
               "src": "episodes/decision-fatigue-trap/images/fatigue_lock.jpg",
               "at": "理性刹车失灵"
-            },
-            {
-              "tag": "后果 03 · 情绪炸裂",
-              "title": "没力气换位思考，一句小事就能点燃家庭吵架。",
-              "stat": "易发火",
-              "src": "episodes/decision-fatigue-trap/images/calm_mind.jpg",
-              "at": "最省力的冲动"
             }
           ],
           "summary": {
-            "text": "这也是为什么顶级大佬总穿固定衣服：把电量留给大事",
+            "text": "没力气换位思考，一句小事就能点燃家庭吵架",
             "at": "最省力的冲动"
           }
         },
@@ -201,17 +194,10 @@
               "stat": "省电量",
               "src": "episodes/decision-fatigue-trap/images/brain_hero.jpg",
               "at": "固定模板"
-            },
-            {
-              "tag": "第三招 · 情绪过夜",
-              "title": "晚上情绪上头绝不发长微信、不跟伴侣翻旧账。",
-              "stat": "少吵架",
-              "src": "episodes/decision-fatigue-trap/images/calm_mind.jpg",
-              "at": "吵架放到明早聊"
             }
           ],
           "summary": {
-            "text": "真正成熟的人，从不在大脑电量低于 10% 时做决定",
+            "text": "晚上情绪上头绝不发长微信、不跟伴侣翻旧账",
             "at": "吵架放到明早聊"
           }
         },

@@ -180,17 +180,10 @@
               "stat": "盲区大",
               "src": "episodes/blood-test-50-cancers-2026/images/dna_scan.jpg",
               "at": "不可能全身做遍"
-            },
-            {
-              "tag": "突破 03 · 一次筛多癌",
-              "title": "一管血锁定信号，再针对性精准复查确诊。",
-              "stat": "~50种",
-              "src": "episodes/blood-test-50-cancers-2026/images/medical_bg.jpg",
-              "at": "治愈率天差地别"
             }
           ],
           "summary": {
-            "text": "需要理性看待：它是高价值初筛，确诊仍需医院标准检查",
+            "text": "一管血锁定信号，再针对性精准复查确诊",
             "at": "治愈率天差地别"
           }
         },

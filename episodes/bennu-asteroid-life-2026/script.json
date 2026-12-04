@@ -181,17 +181,10 @@
               "stat": "非生物",
               "src": "episodes/bennu-asteroid-life-2026/images/bennu_sample.jpg",
               "at": "水与矿物反应"
-            },
-            {
-              "tag": "发现 03 · 撒向原始地球",
-              "title": "小行星撞击可能直接给地球送来生命启动包。",
-              "stat": "起源",
-              "src": "episodes/bennu-asteroid-life-2026/images/deep_space.jpg",
-              "at": "自动合成了生命积木"
             }
           ],
           "summary": {
-            "text": "这意味着宇宙深处，生命原材料的诞生比我们想象的更普遍",
+            "text": "小行星撞击可能直接给地球送来生命启动包",
             "at": "自动合成了生命积木"
           }
         },

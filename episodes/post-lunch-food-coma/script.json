@@ -44,7 +44,7 @@
   "accountTag": "AI TRENDS",
   "theme": "claude",
   "voice": "zh-CN-YunxiNeural",
-  "rate": "+18%",
+  "rate": "+20%",
   "bgm": "daily_hack",
   "bgmVolume": 0.22,
   "fps": 30,
@@ -137,17 +137,10 @@
               "stat": "省电",
               "src": "episodes/post-lunch-food-coma/images/sleep_wave.jpg",
               "at": "压低大脑里负责保持清醒的食欲素"
-            },
-            {
-              "tag": "元凶 03 · 午后低谷",
-              "title": "13 点至 15 点本就是人体生物钟自然犯困波谷。",
-              "stat": "节律",
-              "src": "episodes/post-lunch-food-coma/images/calm_awake.jpg",
-              "at": "天然低谷期"
             }
           ],
           "summary": {
-            "text": "所以吃得越快、精制主食比例越高，下午就越像被下了安眠药",
+            "text": "13 点至 15 点本就是人体生物钟自然犯困波谷",
             "at": "天然低谷期"
           }
         },
@@ -200,17 +193,10 @@
               "stat": "不晕碳",
               "src": "episodes/post-lunch-food-coma/images/lunch_hero.jpg",
               "at": "七八分饱"
-            },
-            {
-              "tag": "第三招 · 15分钟快充",
-              "title": "饭后散步 10 分钟或短睡 15 分钟，别超半小时。",
-              "stat": "满血",
-              "src": "episodes/post-lunch-food-coma/images/sleep_wave.jpg",
-              "at": "小眯十五分钟"
             }
           ],
           "summary": {
-            "text": "午睡超过 30 分钟进入深睡，醒来反而头昏脑胀更难受",
+            "text": "饭后散步 10 分钟或短睡 15 分钟，别超半小时",
             "at": "小眯十五分钟"
           }
         },

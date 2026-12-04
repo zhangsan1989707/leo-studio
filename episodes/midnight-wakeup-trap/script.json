@@ -137,17 +137,10 @@
               "stat": "皮质醇",
               "src": "episodes/midnight-wakeup-trap/images/brain_calm.jpg",
               "at": "提前分泌少量皮质醇"
-            },
-            {
-              "tag": "机制 03 · 压力放大",
-              "title": "白天焦虑压力大时，微醒会直接变成彻底清醒。",
-              "stat": "警觉",
-              "src": "episodes/midnight-wakeup-trap/images/room_quiet.jpg",
-              "at": "短暂微醒"
             }
           ],
           "summary": {
-            "text": "正常人一晚本来就会微醒几次，翻个身其实就能继续睡",
+            "text": "白天焦虑压力大时，微醒会直接变成彻底清醒",
             "at": "短暂微醒"
           }
         },
@@ -200,17 +193,10 @@
               "stat": "越算越慌",
               "src": "episodes/midnight-wakeup-trap/images/room_quiet.jpg",
               "at": "还剩几小时起床"
-            },
-            {
-              "tag": "自救 03 · 慢呼气放松",
-              "title": "不看表，吸气 4 秒、缓慢呼气 8 秒降心率。",
-              "stat": "4-8呼吸",
-              "src": "episodes/midnight-wakeup-trap/images/brain_calm.jpg",
-              "at": "彻底睡不着了"
             }
           ],
           "summary": {
-            "text": "把手机扣在床头远一点，半夜醒来闭眼慢呼气，很快就能接上觉",
+            "text": "不看表，吸气 4 秒、缓慢呼气 8 秒降心率",
             "at": "彻底睡不着了"
           }
         },

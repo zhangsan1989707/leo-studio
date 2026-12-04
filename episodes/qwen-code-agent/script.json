@@ -195,18 +195,10 @@
               "text": "公司内网代码不敢传海外云端，合规全卡死",
               "stat": "锁死厂商",
               "at": "随时限流"
-            },
-            {
-              "tag": "开源破局",
-              "title": "Apache-2.0 全栈开源，多协议通吃",
-              "text": "支持千问、主流云端接口与本地 Ollama 随时热切",
-              "stat": "¥0 框架",
-              "src": "episodes/qwen-code-agent/images/hero.jpg",
-              "at": "随便你切"
             }
           ],
           "summary": {
-            "text": "框架与模型全开源 · 不锁厂商 · 内网也能安全离线跑",
+            "text": "Apache-2.0 全栈开源，多协议通吃",
             "at": "随便你切"
           }
         },

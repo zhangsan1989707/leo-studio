@@ -1,7 +1,7 @@
 # kepu-video 项目规范（AGENTS.md）
 
 > 面向人类开发者与 AI 协作者的执行手册。任何改动须遵循本文件约定。
-> 最后更新：2026-11-29
+> 最后更新：2026-12-04
 
 ## 1. 项目定位
 
@@ -97,12 +97,13 @@ python3 scripts/bgm_library.py
 
 每个 `scene`：`id`（唯一，建议 `scene-N-type`）/ `type` / `narration`（配音文案）/ `visual{}`。`audioFile` / `durationInFrames` / `startFrame` / `words` 由流水线自动填充，**不要手写**。
 
-### 15 种分镜类型（`SceneType`，定义于 `src/types.ts`）
+### 16 种分镜类型（`SceneType`，定义于 `src/types.ts`）
 
 | `type` | 用途 | 关键 `visual` 字段 |
 | :--- | :--- | :--- |
 | `video` | **高留存主力**：全屏/画中画动态视频（官方 Demo MP4 / 实拍素材 / 多图电影运镜 `fallbackImages`） | `video{}`, `newsCard{}` |
-| `diagram` | **高质感主力（优先替代火柴人）**：Motion Canvas 风格毛玻璃节点 + SVG 能量光流对比（标题与首条链路第 0 帧即入场） | `diagram{ stageTag, lanes[], summary }` |
+| `diagram` | **高质感主力（优先替代火柴人）**：Motion Canvas + Magic UI 流光边框毛玻璃节点 + SVG 能量光流对比（标题与首条链路第 0 帧即入场） | `diagram{ stageTag, lanes[], summary }` |
+| `collage` | **高网感杂志拼贴 B-roll**：商业杂志风黄底报纸拼贴 + 胶带剪报 + 荧光笔划重点 + 红色倾斜印章（适合视频号商业/健康/社会实验与抖音新闻实证） | `collage{ masthead, headline, items[], stamp, summary }` |
 | `stickman` | 备用卡通小剧场（仅偏轻松/生活科普按需使用，科技/AI 赛道优先用 `diagram`） | `stickman{ beats[] }` |
 | `hook` | 黄金 3 秒钩子 | `lines[]`, `stat`, `sticker`, `emphasis[]`, `redWords[]` |
 | `versus` | 新旧方案 / 双雄对比 | `left{}`, `right{}`, `verdict{}` |
@@ -110,10 +111,10 @@ python3 scripts/bgm_library.py
 | `bignumber` | 巨型数字仪表盘 | `number{}`, `caption{}` |
 | `bars` | 硬核数据柱状对比 | `bars[]`, `caption{}` |
 | `analogy` | 人话翻译 A→B 比喻 | `from{}`, `to{}`, `explain{}` |
-| `code` | 极客终端逐行打字机 | `file`, `code[]` |
+| `code` | Magic UI 流光极客终端逐行打字机（含行号与当前行高亮） | `file`, `code[]` |
 | `timeline` | 技术演进 / 事件时间轴 | `events[]`（年份/节点依次弹入） |
 | `quote` | 大字金句 / 大佬原话 | `quote{}`, `explain{}` |
-| `media` | 截图 / AI 配图展示容器 | `media{}`, `explain{}` |
+| `media` | 截图 / AI 配图展示容器（支持 `spotlight` 局部聚光灯聚焦） | `media{ src, spotlight }`, `explain{}` |
 | `riemann` | 数学可视化专属动效 | `riemann{}` |
 | `outro` | 极短收尾 + 互动提问（**≤35 字 / 4~6 秒**） | `checklist[]`, `question`, `cta` |
 
@@ -199,3 +200,39 @@ python3 scripts/bgm_library.py
 - 提交信息采用 Conventional Commits：`feat:` / `fix:` / `chore:` / `docs:` / `refactor:`。
 - 源数据（分镜脚本）与渲染代码分开提交，便于追溯创作变更。
 - 提交前确认 `git status` 无生成产物（§3 中标记 ❌ 的路径）混入。
+
+## 12. 海外科普中文复刻管线（y2d，原 youtube2douyin）
+
+本仓库已融合原 `youtube2douyin` 16:9 海外科普长视频整片中文复刻与多平台打包管线，与 Remotion 原创线共用 `episodes/`、`out/` 与 `workbench/` 创作工作台：
+
+- **代码与配置**：`scripts/y2d/`（主入口 `scripts/y2d/pipeline.py`）、`config/y2d/`（`settings.json`、`compliance_rules.json`，`cookies.txt` 严禁入库）、`public/y2d/`（字体与角色素材）、`.cache/y2d/`（`downloads/` 与 `input_audio/`，不进 Git）。
+- **剧集标识**：`episodes/<ep>/dub_script.json`（与 Remotion 的 `script.json` 按文件名自动区分）。
+- **常用命令**：
+  - 合规红线质检：`python3 scripts/y2d/pipeline.py check --script episodes/<ep>/dub_script.json`
+  - 一键全流程（质检 → VoiceStudio 配音 → 1080p 合成 → 四尺寸封面与文案）：`python3 scripts/y2d/pipeline.py run --script episodes/<ep>/dub_script.json --clean-temp`
+  - 仅重出四尺寸封面或发布文案：`python3 scripts/y2d/pipeline.py package --script episodes/<ep>/dub_script.json --covers-only`
+- **详细规范**：见 `config/y2d/PROJECT_RULES.md`。
+
+## 13. 实战踩坑复盘与防呆红线（2026-12 新增）
+
+以下为 2026-12 批量生产、工作台接入与重制返工中沉淀的 6 条硬性防呆规则，后续创作与改代码必须遵守：
+
+1. **人物 / 金句剧集严禁「张冠李戴」兜底图**：
+   - 踩坑：制作《乔布斯8句大实话》等人物类剧集时，误用其他人物的本地图片（如黄仁勋）做占位兜底，导致成片人物与文案完全不符。
+   - 规范：人物传记 / 名人金句类剧集**必须使用该人物本人的多张高清真实照片**（如 Wikimedia Commons），严禁用他人照片占位；人像容器统一设置 `objectPosition: 'center 20%'` 防止切头顶/额头；所有素材入库前统一 `sips -Z 1280` 压至 `≤1280px`。
+2. **`collage` 手机端字号与卡片密度红线**：
+   - 踩坑：1080×1920 竖屏单镜塞 3 张金句卡片且字号仅 `34px`，在手机端折合 ~12px，观众根本看不清。
+   - 规范：`src/components/CollageScene.tsx` 已升级为 2 卡大字排版（2 卡主文 `50px` 加粗 / 3 卡 `42px`，标签 `28px`，数字 `52px`，底栏总结 `38px`，缩略图 `280×236`）。金句 / 清单类剧集统一采用 **每镜 2 卡**（如 8 句话拆 4 镜），严禁单镜硬塞 3~4 句长文。
+3. **抖音 `#标签 ` 末尾空格强制保留**：
+   - 踩坑：`" ".join(f"#{t}" for t in tags)` 搭配 `.strip()` 会裁掉最后一个标签后的空格，导致抖音发布页 / CLI 无法触发最后一个话题标签。
+   - 规范：所有 `#标签`（含最后一个）后面**必须保留一个半角空格**（`"".join(f"#{t} " for t in tags)` 且禁止对标签串做 `.strip()`）。已在 `scripts/pipeline.py`、`scripts/douyin_cli_publish.py`（`ensure_hashtag_spaces`）、`workbench/server.py` 与 `DouyinCliPublishPanel.tsx` 统一固化。
+4. **macOS Python 解释器漂移（`No module named 'edge_tts'`）**：
+   - 踩坑：新开终端默认 `python3` 与安装了 `edge_tts` 的 Homebrew Python 不一致，导致 `npm run pipeline` 批量渲染全线报错。
+   - 规范：`package.json` 的 `pipeline` / `validate` 已锁定 `/opt/homebrew/bin/python3.13`；后续新增 npm 脚本或本地定时任务也须显式调用该解释器路径。
+5. **`validate --strict` 契约与流水线 API 易错点**：
+   - `theme` 仅接受 5 个内置枚举（`dark_yellow` / `apple` / `claude` / `financial` / `terminal`），不可自造主题名。
+   - `coverTitle` 前 2 行总计 `≤12` 字（每行 `≤7` 字）；`shortTitle` 严格 `6~16` 字且禁逗号、感叹号等禁用符号；`outro` 口播控制在 `25~40` 字（4~6 秒）。
+   - Python 调用 `pipeline.write_douyin_publish_info(ep_data, ep_out_dir)` 时，`ep_out_dir` 必须传 `pathlib.Path` 对象（传 `str` 会触发 `TypeError`）。
+6. **Remotion 并发稳定性与 `douyin-open-cli` 生产红线**：
+   - Remotion 渲染已统一使用 `--concurrency=3 --timeout=120000`（配合 `≤1280px` 图片）避免并发内存抖动与超时。
+   - `douyin-open-cli`（v1.0.8，本机路径 `~/.local/bin/douyin-open-cli`）已接入 `scripts/douyin_cli_publish.py` 与工作台：仅支持**个人号**且扫码授权每 **24 小时**过期（无法无人值守跨周定时发，需每日复授）；自定义封面必须先 `video upload-image --file <path> --yes` 拿到 `image_id` 再传给 `video publish` 的 `custom_cover_image_url`（不可直接传本地路径或普通 URL）；写操作须预览确认后再加 `--yes`，遇到超时或 `WRITE_OUTCOME_UNKNOWN` 严禁自动盲目重试。

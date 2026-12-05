@@ -4,13 +4,16 @@ import { evolvePath } from '@remotion/paths';
 import { SceneItem, SceneVisual, CueText } from '../types';
 import { FONT, MONO, SERIF_FONT, STROKE, toneColor, useTheme } from './Theme';
 import {
+  BorderBeam,
   CountUp,
+  FocusSpotlight,
   Kicker,
   LightSweep,
   Marker,
   Pop,
   SceneCtx,
   Slam,
+  SpotlightOverlay,
   Sticker,
   TitleReveal,
   resolveCue,
@@ -20,6 +23,7 @@ import {
 import { Sfx } from './Sfx';
 import { StickmanScene } from './StickmanScene';
 import { DiagramScene } from './DiagramScene';
+import { CollageScene } from './CollageScene';
 import { RiemannScene } from './RiemannScene';
 import { VideoScene } from './VideoScene';
 
@@ -711,13 +715,13 @@ const AnalogyScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
   );
 };
 
-/* ============ 7. CODE：打字机终端 ============ */
+/* ============ 7. CODE：Magic UI 极客流光终端 ============ */
 const CodeScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
   const frame = useCurrentFrame();
   const th = useTheme();
   const lines = v.code ?? [];
-  const start = 10;
-  const typed = Math.max(0, (frame - start) * 1.6);
+  const start = 8;
+  const typed = Math.max(0, (frame - start) * 1.65);
   let remain = typed;
   const eStart = useCue(v.explain?.at, 90);
   return (
@@ -726,42 +730,123 @@ const CodeScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
       <Pop start={4} from="up">
         <div
           style={{
-            background: '#0F1117',
-            border: `3px solid ${th.isLight ? 'rgba(0,0,0,0.12)' : th.cardBorder}`,
+            position: 'relative',
+            background: 'linear-gradient(155deg, rgba(16, 20, 32, 0.96) 0%, rgba(9, 11, 18, 0.98) 100%)',
+            border: `2.5px solid ${th.isLight ? 'rgba(0,0,0,0.16)' : 'rgba(255,255,255,0.14)'}`,
             borderRadius: th.radius,
             overflow: 'hidden',
-            boxShadow: th.cardShadow,
+            boxShadow: `0 24px 60px rgba(0,0,0,0.62), 0 0 36px ${th.accentGlow}`,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '16px 22px', background: '#1B1E28' }}>
-            {['#FF5F57', '#FEBC2E', '#28C840'].map((c) => (
-              <div key={c} style={{ width: 18, height: 18, borderRadius: '50%', background: c }} />
-            ))}
-            <span style={{ marginLeft: 16, color: '#9A9AA2', fontFamily: MONO, fontSize: 26 }}>{v.file ?? 'main.py'}</span>
+          {/* 顶部微发光光条 */}
+          <div
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 36,
+              right: 36,
+              height: 2.5,
+              background: `linear-gradient(90deg, transparent, ${th.accent}, transparent)`,
+              opacity: 0.9,
+              zIndex: 2,
+            }}
+          />
+          {/* 终端标题栏 */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '16px 24px',
+              background: 'rgba(255, 255, 255, 0.04)',
+              borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              {['#FF5F57', '#FEBC2E', '#28C840'].map((c) => (
+                <div key={c} style={{ width: 17, height: 17, borderRadius: '50%', background: c, boxShadow: `0 0 8px ${c}88` }} />
+              ))}
+              <span style={{ marginLeft: 14, color: '#CBD5E1', fontFamily: MONO, fontSize: 25, fontWeight: 700 }}>
+                {v.file ?? 'terminal'}
+              </span>
+            </div>
+            <div
+              style={{
+                padding: '4px 14px',
+                borderRadius: 999,
+                background: 'rgba(74, 222, 128, 0.14)',
+                border: '1.5px solid rgba(74, 222, 128, 0.5)',
+                color: '#4ADE80',
+                fontFamily: MONO,
+                fontSize: 20,
+                fontWeight: 900,
+              }}
+            >
+              ● LIVE
+            </div>
           </div>
-          <div style={{ padding: '24px 28px', fontFamily: MONO, fontSize: 32, lineHeight: 1.6, minHeight: 300 }}>
+          {/* 代码区（带行号 + 当前行聚光高亮条） */}
+          <div style={{ position: 'relative', padding: '22px 24px 26px', fontFamily: MONO, fontSize: 31, lineHeight: 1.62, minHeight: 310 }}>
             {lines.map((ln, i) => {
               const show = Math.max(0, Math.min(ln.length, Math.floor(remain)));
               const isTyping = remain > 0 && remain < ln.length;
+              const hasStarted = remain > 0;
               remain -= ln.length + 4;
-              const isComment = ln.trim().startsWith('#') || ln.trim().startsWith('//');
+              const trimmed = ln.trim();
+              const isComment = trimmed.startsWith('#') || trimmed.startsWith('//');
+              const isCmd = trimmed.startsWith('$') || trimmed.startsWith('git ') || trimmed.startsWith('npx ') || trimmed.startsWith('npm ') || trimmed.startsWith('pip ') || trimmed.startsWith('curl ') || trimmed.startsWith('docker ');
+              const lineColor = isComment ? '#64748B' : isCmd ? '#38BDF8' : ln.includes('=') ? th.accent : '#F1F5F9';
               return (
                 <div
                   key={i}
                   style={{
-                    color: isComment ? '#7A869A' : ln.includes('=') ? th.accent : '#F1F5F9',
-                    whiteSpace: 'pre-wrap',
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: 18,
+                    padding: '4px 12px',
+                    borderRadius: 10,
+                    background: isTyping ? 'rgba(255, 255, 255, 0.06)' : 'transparent',
+                    borderLeft: isTyping ? `4px solid ${th.accent}` : '4px solid transparent',
                     minHeight: 50,
+                    opacity: hasStarted ? 1 : 0.18,
                   }}
                 >
-                  {ln.slice(0, show)}
-                  {isTyping && Math.floor(frame / 8) % 2 === 0 && (
-                    <span style={{ background: th.accent, color: th.accentText }}> </span>
-                  )}
+                  <span
+                    style={{
+                      color: isTyping ? th.accent : '#475569',
+                      fontSize: 24,
+                      fontWeight: 700,
+                      width: 34,
+                      textAlign: 'right',
+                      flexShrink: 0,
+                      userSelect: 'none',
+                      paddingTop: 4,
+                    }}
+                  >
+                    {i + 1}
+                  </span>
+                  <div style={{ color: lineColor, whiteSpace: 'pre-wrap', flex: 1, wordBreak: 'break-word' }}>
+                    {ln.slice(0, show)}
+                    {isTyping && Math.floor(frame / 7) % 2 === 0 && (
+                      <span
+                        style={{
+                          display: 'inline-block',
+                          width: 14,
+                          height: 34,
+                          verticalAlign: 'middle',
+                          marginLeft: 3,
+                          background: th.accent,
+                          boxShadow: `0 0 12px ${th.accent}`,
+                        }}
+                      />
+                    )}
+                  </div>
                 </div>
               );
             })}
           </div>
+          <SpotlightOverlay color={th.accent} opacity={0.14} radius={440} />
+          <BorderBeam color={th.accent} borderRadius={th.radius} strokeWidth={3.5} durationFrames={90} />
         </div>
       </Pop>
       {v.explain && frame >= eStart && (
@@ -791,53 +876,52 @@ const CodeScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
   );
 };
 
-/* ============ 8. OUTRO：清单 + 关注 ============ */
+/* ============ 8. OUTRO：2 秒极速高完播收口 ============ */
 const CheckItem: React.FC<{ item: CueText; fallback: number; idx: number }> = ({ item, fallback, idx }) => {
   const frame = useCurrentFrame();
   const th = useTheme();
   const at = useCue(item.at, fallback);
-  const p = interpolate(frame - at, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const p = interpolate(frame - at, [0, 8], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
     <Pop start={at} from="left">
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
-          gap: 22,
+          gap: 18,
           background: th.card,
           borderRadius: th.radius,
-          padding: '22px 26px',
+          padding: '15px 22px',
           border: `2px solid ${th.cardBorder}`,
           boxShadow: th.cardShadow,
         }}
       >
-        <svg width={64} height={64}>
+        <svg width={44} height={44} style={{ flexShrink: 0 }}>
           <rect
-            x={3}
-            y={3}
-            width={58}
-            height={58}
-            rx={14}
+            x={2}
+            y={2}
+            width={40}
+            height={40}
+            rx={11}
             fill={p > 0.2 ? th.accent : 'transparent'}
             stroke={th.accent}
-            strokeWidth={5}
+            strokeWidth={4}
           />
           <path
-            d="M 16 33 L 28 45 L 49 20"
+            d="M 11 23 L 19 31 L 34 14"
             stroke={th.accentText}
-            strokeWidth={8}
+            strokeWidth={6}
             fill="none"
             strokeLinecap="round"
             strokeLinejoin="round"
-            strokeDasharray={60}
-            strokeDashoffset={60 * (1 - p)}
+            strokeDasharray={48}
+            strokeDashoffset={48 * (1 - p)}
           />
         </svg>
-        <span style={{ color: th.text, fontSize: 38, fontWeight: 900 }}>
+        <span style={{ color: th.text, fontSize: 34, fontWeight: 900, lineHeight: 1.3 }}>
           <span style={{ color: th.accent }}>{idx + 1}.</span> {item.text}
         </span>
       </div>
-      <Sfx kind="pop" at={at} volume={0.45} />
     </Pop>
   );
 };
@@ -850,109 +934,118 @@ const OutroScene: React.FC<{ v: SceneVisual; accountName: string; duration: numb
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const th = useTheme();
-  const items = v.checklist ?? [];
-  const qStart = useCue(v.question, Math.max(40, duration - 150));
-  const ctaStart = Math.max(qStart + 20, duration - 110);
-  const pulse = 1 + Math.sin(frame / 4) * 0.04;
-  const tap = spring({ frame: (frame - ctaStart) % 30, fps, config: { damping: 10 } });
+  const items = (v.checklist ?? []).slice(0, 3);
+  // 2 秒极速收口：提问卡片第 2 帧立刻弹出，清单 0.2s 极速连弹，关注条第 14 帧到位，彻底消除片尾拖沓
+  const qStart = 2;
+  const ctaStart = 14;
+  const pulse = 1 + Math.sin(frame / 4) * 0.035;
+  const tap = spring({ frame: Math.max(0, (frame - ctaStart) % 24), fps, config: { damping: 10 } });
   const bubbleBg = th.isLight ? th.text : '#FFFFFF';
   const bubbleFg = th.isLight ? th.bg : '#000000';
+  const remainRatio = interpolate(frame, [0, Math.max(15, duration)], [1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
   return (
-    <Box>
+    <Box style={{ right: 86, justifyContent: 'flex-start' }}>
       <Header v={v} />
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-        {items.map((it, i) => (
-          <CheckItem key={i} item={it} fallback={14 + i * 24} idx={i} />
-        ))}
-      </div>
-      {v.question && frame >= qStart && (
-        <Pop start={qStart} from="up" style={{ marginTop: 34 }}>
+      {v.question && (
+        <Pop start={qStart} from="up" style={{ marginBottom: 22 }}>
           <div
             style={{
               position: 'relative',
               background: bubbleBg,
               color: bubbleFg,
               borderRadius: th.radius,
-              padding: '22px 30px',
-              fontSize: 40,
+              padding: '22px 28px',
+              fontSize: 42,
               fontWeight: 900,
-              lineHeight: 1.35,
-              boxShadow: th.cardShadow,
+              lineHeight: 1.32,
+              boxShadow: `0 16px 44px ${th.accentGlow}, ${th.cardShadow}`,
+              border: `4px solid ${th.accent}`,
+              overflow: 'hidden',
             }}
           >
             💬 {v.question}
-            <div
-              style={{
-                position: 'absolute',
-                left: 60,
-                bottom: -24,
-                width: 0,
-                height: 0,
-                borderLeft: '22px solid transparent',
-                borderRight: '22px solid transparent',
-                borderTop: `26px solid ${bubbleBg}`,
-              }}
-            />
+            <LightSweep start={qStart + 6} every={50} />
           </div>
+          <Sfx kind="pop" at={qStart} volume={0.45} />
         </Pop>
       )}
-      {frame >= ctaStart && (
-        <Pop start={ctaStart} from="up" style={{ marginTop: 50 }}>
+      {items.length > 0 && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {items.map((it, i) => (
+            <CheckItem key={i} item={it} fallback={6 + i * 5} idx={i} />
+          ))}
+        </div>
+      )}
+      <Pop start={ctaStart} from="up" style={{ marginTop: 26 }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 18,
+            background: th.accent,
+            borderRadius: 999,
+            padding: '14px 18px',
+            transform: `scale(${pulse})`,
+            position: 'relative',
+            boxShadow: `0 14px 36px ${th.accentGlow}`,
+            overflow: 'hidden',
+          }}
+        >
           <div
             style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 22,
-              background: th.accent,
-              borderRadius: 999,
-              padding: '16px 18px',
-              transform: `scale(${pulse})`,
-              position: 'relative',
-              boxShadow: `0 16px 40px ${th.accentGlow}`,
+              width: 78,
+              height: 78,
+              borderRadius: '50%',
+              overflow: 'hidden',
+              border: `4px solid ${th.accentText}`,
+              flexShrink: 0,
             }}
           >
-            <div
-              style={{
-                width: 92,
-                height: 92,
-                borderRadius: '50%',
-                overflow: 'hidden',
-                border: `4px solid ${th.accentText}`,
-                flexShrink: 0,
-              }}
-            >
-              <Img src={staticFile('brand/logo.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-            </div>
-            <div style={{ flex: 1, color: th.accentText, fontSize: 38, fontWeight: 900 }}>
-              {v.cta ?? `关注@${accountName} 每天看懂一个AI真相`}
-            </div>
-            <div
-              style={{
-                background: th.red,
-                color: '#fff',
-                fontSize: 38,
-                fontWeight: 900,
-                padding: '14px 28px',
-                borderRadius: 999,
-              }}
-            >
-              +关注
-            </div>
-            <div
-              style={{
-                position: 'absolute',
-                right: 30,
-                bottom: -70,
-                fontSize: 90,
-                transform: `translateY(${interpolate(tap, [0, 1], [24, 0])}px) rotate(-15deg)`,
-              }}
-            >
-              👆
-            </div>
+            <Img src={staticFile('brand/logo.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
-          <Sfx kind="ding" at={ctaStart} volume={0.55} />
-        </Pop>
-      )}
+          <div style={{ flex: 1, color: th.accentText, fontSize: 34, fontWeight: 900, lineHeight: 1.2 }}>
+            {v.cta ?? `关注@${accountName} 每天扒 1 个免费开源神器`}
+          </div>
+          <div
+            style={{
+              background: th.red,
+              color: '#fff',
+              fontSize: 34,
+              fontWeight: 900,
+              padding: '12px 24px',
+              borderRadius: 999,
+              flexShrink: 0,
+              transform: `scale(${interpolate(tap, [0, 1], [1.08, 1])})`,
+            }}
+          >
+            +关注
+          </div>
+          <LightSweep start={ctaStart + 4} every={45} />
+        </div>
+        {/* 极速收口倒计时进度条 */}
+        <div
+          style={{
+            marginTop: 14,
+            height: 6,
+            borderRadius: 999,
+            background: 'rgba(255,255,255,0.16)',
+            overflow: 'hidden',
+          }}
+        >
+          <div
+            style={{
+              width: `${remainRatio * 100}%`,
+              height: '100%',
+              background: th.accent,
+              borderRadius: 999,
+            }}
+          />
+        </div>
+        <Sfx kind="ding" at={ctaStart} volume={0.5} />
+      </Pop>
     </Box>
   );
 };
@@ -1179,38 +1272,58 @@ const QuoteScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
   );
 };
 
-/* ============ 11. MEDIA：图文 / 截图 / AI配图展示 ============ */
+/* ============ 11. MEDIA：实拍聚焦放大镜 + 荧光笔高亮 ============ */
 const MediaScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, duration }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const th = useTheme();
   const m = v.media;
-  const mStart = useCue(m?.at, 8);
-  const eStart = useCue(v.explain?.at, mStart + 42);
+  // 首帧即现（mStart=0），彻底避免前 1-2 秒空屏等待
+  const mStart = 0;
+  const focusStart = useCue(m?.spotlight?.at, Math.max(24, Math.round(duration * 0.34)));
+  const eStart = useCue(v.explain?.at, Math.max(36, Math.round(duration * 0.48)));
   if (!m) return null;
 
   const isRemote = /^https?:\/\//i.test(m.src);
   const imgSrc = isRemote ? m.src : staticFile(m.src);
-  const heightMap = { '16:9': 540, '4:3': 660, '1:1': 760 } as const;
+  const heightMap = { '16:9': 560, '4:3': 660, '1:1': 740 } as const;
   const boxHeight = heightMap[m.aspect ?? '16:9'];
-  const endF = Math.max(mStart + 30, duration);
-  const prog = interpolate(frame, [mStart, endF], [0, 1], {
+  const endF = Math.max(45, duration);
+  const prog = interpolate(frame, [0, endF], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
+  // 两段式镜头语言：前半段舒缓建立视角，中段（~34%处）顺滑推进至局部聚焦点（消除中段 5 秒静止感）
+  const focusSpring = spring({
+    frame: Math.max(0, frame - focusStart),
+    fps,
+    config: { damping: 18, stiffness: 90 },
+  });
+  const focusX = m.spotlight?.x ?? 52;
+  const focusY = m.spotlight?.y ?? 44;
   const panMode = m.zoom === false ? 'none' : (m.pan ?? 'zoom-in');
   let imgTransform = 'scale(1)';
   if (panMode === 'zoom-in') {
-    imgTransform = `scale(${1 + prog * 0.12})`;
+    const baseScale = 1 + prog * 0.08 + focusSpring * 0.14;
+    imgTransform = `scale(${baseScale})`;
   } else if (panMode === 'zoom-out') {
-    imgTransform = `scale(${1.14 - prog * 0.12})`;
+    imgTransform = `scale(${1.18 - prog * 0.14})`;
   } else if (panMode === 'pan-left') {
-    imgTransform = `scale(1.12) translateX(${24 - prog * 48}px)`;
+    imgTransform = `scale(${1.14 + focusSpring * 0.08}) translateX(${24 - prog * 48}px)`;
   } else if (panMode === 'pan-right') {
-    imgTransform = `scale(1.12) translateX(${-24 + prog * 48}px)`;
+    imgTransform = `scale(${1.14 + focusSpring * 0.08}) translateX(${-24 + prog * 48}px)`;
   }
+  // 自动取景框聚焦动效（未显式配置 spotlight 时自动在中段弹出半透明聚焦取景角标）
+  const showAutoReticle = !m.spotlight && m.zoom !== false && frame >= focusStart;
+  const reticleScale = interpolate(focusSpring, [0, 1], [1.22, 1]);
+  const reticleOpacity = interpolate(focusSpring, [0, 0.3, 1], [0, 1, 0.92]);
+  const scanY = interpolate((frame - focusStart) % 48, [0, 48], [8, 92], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
 
   return (
-    <Box>
+    <Box style={{ right: 86 }}>
       <Header v={v} />
       <Pop start={mStart} from="up">
         <div
@@ -1218,7 +1331,7 @@ const MediaScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, duratio
             position: 'relative',
             height: boxHeight,
             borderRadius: th.radius,
-            border: `${th.isLight ? 4 : 4}px solid ${th.accent}`,
+            border: `4px solid ${th.accent}`,
             background: th.card,
             overflow: 'hidden',
             boxShadow: `0 22px 58px ${th.accentGlow}, ${th.cardShadow}`,
@@ -1230,16 +1343,90 @@ const MediaScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, duratio
               width: '100%',
               height: '100%',
               objectFit: 'cover',
+              transformOrigin: `${focusX}% ${focusY}%`,
               transform: imgTransform,
             }}
           />
-          <LightSweep start={mStart + 12} every={80} />
+          <LightSweep start={12} every={72} />
+          <BorderBeam color={th.accent} borderRadius={th.radius} strokeWidth={3.5} durationFrames={90} delay={0} />
+          {m.spotlight && (
+            <FocusSpotlight
+              x={m.spotlight.x}
+              y={m.spotlight.y}
+              size={m.spotlight.size}
+              label={m.spotlight.label}
+              start={focusStart}
+              color={th.accent}
+            />
+          )}
+          {showAutoReticle && (
+            <div
+              style={{
+                position: 'absolute',
+                left: '14%',
+                top: '16%',
+                width: '72%',
+                height: '58%',
+                transform: `scale(${reticleScale})`,
+                opacity: reticleOpacity,
+                pointerEvents: 'none',
+              }}
+            >
+              {/* 四角发光取景框 */}
+              {([
+                { top: 0, left: 0, borderTop: `5px solid ${th.accent}`, borderLeft: `5px solid ${th.accent}` },
+                { top: 0, right: 0, borderTop: `5px solid ${th.accent}`, borderRight: `5px solid ${th.accent}` },
+                { bottom: 0, left: 0, borderBottom: `5px solid ${th.accent}`, borderLeft: `5px solid ${th.accent}` },
+                { bottom: 0, right: 0, borderBottom: `5px solid ${th.accent}`, borderRight: `5px solid ${th.accent}` },
+              ] as React.CSSProperties[]).map((corner, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    position: 'absolute',
+                    width: 34,
+                    height: 34,
+                    borderRadius: 4,
+                    filter: `drop-shadow(0 0 10px ${th.accent})`,
+                    ...corner,
+                  }}
+                />
+              ))}
+              {/* 扫描高光线 */}
+              <div
+                style={{
+                  position: 'absolute',
+                  left: 12,
+                  right: 12,
+                  top: `${scanY}%`,
+                  height: 3,
+                  background: `linear-gradient(90deg, transparent, ${th.accent}, transparent)`,
+                  opacity: 0.72,
+                }}
+              />
+              <div
+                style={{
+                  position: 'absolute',
+                  top: -36,
+                  right: 0,
+                  background: 'rgba(10, 12, 18, 0.86)',
+                  border: `2px solid ${th.accent}`,
+                  color: th.accent,
+                  fontSize: 22,
+                  fontWeight: 900,
+                  padding: '3px 12px',
+                  borderRadius: 8,
+                }}
+              >
+                🔍 实拍特写
+              </div>
+            </div>
+          )}
           {m.badge && (
             <div
               style={{
                 position: 'absolute',
-                top: 20,
-                left: 20,
+                top: 18,
+                left: 18,
                 background: th.accent,
                 color: th.accentText,
                 fontSize: 28,
@@ -1259,35 +1446,37 @@ const MediaScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, duratio
                 left: 0,
                 right: 0,
                 bottom: 0,
-                padding: '28px 24px 18px',
-                background: 'linear-gradient(to top, rgba(0,0,0,0.82), rgba(0,0,0,0))',
+                padding: '28px 24px 16px',
+                background: 'linear-gradient(to top, rgba(0,0,0,0.88), rgba(0,0,0,0))',
                 color: '#FFFFFF',
                 fontSize: 32,
                 fontWeight: 800,
+                lineHeight: 1.35,
               }}
             >
               {m.caption}
             </div>
           )}
         </div>
-        <Sfx kind="pop" at={mStart} volume={0.5} />
       </Pop>
       {v.explain && frame >= eStart && (
-        <Pop start={eStart} from="up" style={{ marginTop: 32 }}>
+        <Pop start={eStart} from="up" style={{ marginTop: 26 }}>
           <div
             style={{
+              position: 'relative',
               background: th.cardActive,
               borderLeft: `14px solid ${th.accent}`,
               borderRadius: th.radius,
-              padding: '22px 28px',
+              padding: '20px 26px',
               color: th.text,
-              fontSize: 40,
+              fontSize: 39,
               fontWeight: 900,
-              lineHeight: 1.4,
+              lineHeight: 1.42,
               boxShadow: th.cardShadow,
+              overflow: 'hidden',
             }}
           >
-            {v.explain.text}
+            <Marker start={eStart + 3}>{v.explain.text}</Marker>
           </div>
           <Sfx kind="ding" at={eStart} volume={0.5} />
         </Pop>
@@ -1331,6 +1520,8 @@ export const SceneRenderer: React.FC<{ scene: SceneItem; accountName: string; du
       return <StickmanScene v={v} />;
     case 'diagram':
       return <DiagramScene v={v} duration={duration} />;
+    case 'collage':
+      return <CollageScene v={v} duration={duration} />;
     case 'riemann':
       return <RiemannScene v={v} />;
     case 'outro':

@@ -538,7 +538,7 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
                 warnings.append(f"[{sid}] 配音过短 ({chars} 字)")
             elif stype == "outro" and chars > 45:
                 warnings.append(
-                    f"[{sid}] 片尾 outro 配音偏长 ({chars} 字，约 {chars / 5.8:.1f}s)；数据表明片尾 >7s 会大幅拉低抖音完播率，建议压缩至 25~40 字（4~6s）"
+                    f"[{sid}] 片尾 outro 配音偏长 ({chars} 字，约 {chars / 5.8:.1f}s)；数据表明片尾过长会大幅拉低抖音完播率，建议压缩至 15~35 字（2~5s 极速收口）"
                 )
             elif idx == 0 and chars > 68:
                 warnings.append(f"[{sid}] 首镜配音偏长 ({chars} 字)，建议 ≤60 字以加快进入正片节奏")
@@ -579,6 +579,39 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
             errors.append(f"[{sid}] media 分镜缺少 visual.media.src")
         elif stype == "video" and not isinstance(visual.get("video"), dict):
             errors.append(f"[{sid}] video 分镜缺少 visual.video 对象")
+
+        # 素材图片分辨率预检：标记最大边 < 1080px 的低清图，避免 1080p 渲染发糊
+        img_srcs: list[str] = []
+        if isinstance(visual.get("media"), dict) and visual["media"].get("src"):
+            img_srcs.append(str(visual["media"]["src"]))
+        if isinstance(visual.get("video"), dict):
+            if visual["video"].get("fallbackImage"):
+                img_srcs.append(str(visual["video"]["fallbackImage"]))
+            for fi in visual["video"].get("fallbackImages") or []:
+                if fi:
+                    img_srcs.append(str(fi))
+        if visual.get("bgImage"):
+            img_srcs.append(str(visual["bgImage"]))
+        if img_srcs:
+            try:
+                from PIL import Image as _PILImage
+            except Exception:
+                _PILImage = None
+            if _PILImage is not None:
+                for rel_img in img_srcs:
+                    if rel_img.startswith(("http://", "https://", "TODO")):
+                        continue
+                    abs_img = PUBLIC_DIR / rel_img
+                    if abs_img.is_file() and abs_img.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
+                        try:
+                            with _PILImage.open(abs_img) as _im:
+                                iw, ih = _im.size
+                            if max(iw, ih) < 1080:
+                                warnings.append(
+                                    f"[{sid}] 图片分辨率偏低 ({iw}x{ih}): {rel_img}（建议 ≥1080px，避免抖音压缩后发糊）"
+                                )
+                        except Exception:
+                            pass
         elif stype == "stickman" and not (
             isinstance(visual.get("stickman"), dict) and visual["stickman"].get("beats")
         ):
@@ -908,7 +941,7 @@ def synthesize_episode_assets(
 
         audio_sec = probe_duration(mp3_path)
         # 紧缩分镜尾音留白：首镜 0.18s 快速切入正片，中段 0.22s 保持高密度节奏，片尾 0.25s 干净收束
-        tail_pad = 0.18 if idx == 0 else (0.25 if scene.get("type") == "outro" else 0.22)
+        tail_pad = 0.18 if idx == 0 else (0.12 if scene.get("type") == "outro" else 0.22)
         scene_sec = audio_sec + tail_pad
         scene_frames = max(45, int(math.ceil(scene_sec * fps)))
 
@@ -1253,11 +1286,12 @@ def render_video_and_cover(episode: dict, aspect: str = "vertical") -> Path:
                 str(cover_path),
                 f"--props={props_file}",
                 "--image-format=jpeg",
+                "--jpeg-quality=95",
                 *browser_args,
             ]
         )
 
-        print(f"\n🎬 [Step 3.5/4] 正在通过 Remotion 渲染 {label} 高清动画视频...")
+        print(f"\n🎬 [Step 3.5/4] 正在通过 Remotion 渲染 {label} 高清动画视频 (PNG无损帧 + BT.709 yuv420p + CRF16)...")
         run_cmd(
             [
                 "npx",
@@ -1268,7 +1302,10 @@ def render_video_and_cover(episode: dict, aspect: str = "vertical") -> Path:
                 str(dry_video_path),
                 f"--props={props_file}",
                 "--codec=h264",
-                "--crf=18",
+                "--image-format=png",
+                "--pixel-format=yuv420p",
+                "--color-space=bt709",
+                "--crf=16",
                 "--concurrency=3",
                 "--timeout=120000",
                 *browser_args,
@@ -1653,7 +1690,7 @@ def main():
             print(f"🖼️ 正在极速渲染封面: {slug} -> {cover_path}")
             run_cmd([
                 "npx", "remotion", "still", "src/index.ts", "KepuCover",
-                str(cover_path), f"--props={props_file}", "--image-format=jpeg", *browser_args,
+                str(cover_path), f"--props={props_file}", "--image-format=jpeg", "--jpeg-quality=95", *browser_args,
             ])
     elif args.command == "batch-render":
         targets = (

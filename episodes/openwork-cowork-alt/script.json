@@ -6,7 +6,7 @@
     "2.5万星神器",
     "开源AI助手"
   ],
-  "coverImage": "episodes/openwork-cowork-alt/images/hero.jpg",
+  "coverImage": "episodes/openwork-cowork-alt/media/enterprise-showcase-bg_2.png",
   "coverChips": [
     {
       "icon": "🤖",
@@ -75,7 +75,9 @@
           "motion": "cinematic",
           "layout": "fullscreen",
           "badge": "⭐ GitHub 24.7K Stars",
-          "muted": true
+          "muted": true,
+          "src": "episodes/openwork-cowork-alt/clips/app-demo_2.mp4",
+          "loop": true
         },
         "lines": [
           {
@@ -129,7 +131,7 @@
           "执行搭子"
         ],
         "media": {
-          "src": "episodes/openwork-cowork-alt/images/ui_demo.jpg",
+          "src": "episodes/openwork-cowork-alt/media/enterprise-showcase-bg_2.jpg",
           "aspect": "16:9",
           "badge": "🤖 Open-Source Alternative to Claude Cowork",
           "caption": "授权指定文件夹即可自动读写整理，把重复琐事交给 AI 跑",

@@ -224,34 +224,39 @@
               "label": "两种装法",
               "nodes": [
                 {
-                  "title": "电脑一行命令",
                   "sub": "同局域网自动配置桌面守护",
-                  "tone": "cyan"
+                  "label": "电脑一行命令",
+                  "icon": "⚡"
                 },
                 {
-                  "title": "U 盘直装 APK",
                   "sub": "无电脑也能直接装进电视",
-                  "tone": "yellow"
+                  "label": "U 盘直装 APK",
+                  "icon": "🚀"
                 }
-              ]
+              ],
+              "tone": "cyan"
             },
             {
               "label": "焕新效果",
               "nodes": [
                 {
-                  "title": "主页键自动接管",
                   "sub": "待机唤醒不回跳广告桌面",
-                  "tone": "green"
+                  "label": "主页键自动接管",
+                  "icon": "🔧"
                 },
                 {
-                  "title": "114 段 4K 航拍",
                   "sub": "客厅瞬间变身苹果级大屏",
-                  "tone": "yellow"
+                  "label": "114 段 4K 航拍",
+                  "icon": "✨"
                 }
-              ]
+              ],
+              "tone": "green"
             }
           ],
-          "summary": "项目主页附带小米/TCL/海信/创维/索尼分品牌详细图文教程"
+          "summary": {
+            "text": "项目主页附带小米/TCL/海信/创维/索尼分品牌详细图文教程",
+            "tone": "yellow"
+          }
         },
         "sfxCues": [
           {

@@ -1,0 +1,354 @@
+{
+  "slug": "screenpipe-pc-memory",
+  "title": "2.2万星神器！给电脑装上24小时全息记忆",
+  "shortTitle": "给电脑装上24小时全息记忆",
+  "coverTitle": [
+    "2.2万星",
+    "电脑全息记忆"
+  ],
+  "coverImage": "episodes/screenpipe-pc-memory/images/workflow.png",
+  "coverChips": [
+    {
+      "icon": "⏪",
+      "label": "时间轴回放",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🎙️",
+      "label": "会议录音转字",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🔒",
+      "label": "数据纯本地存",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⚡",
+      "label": "自动发现流程",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 狂飙 2.2 万星的 YC 孵化开源神器 screenpipe/screenpipe！纯本地 24 小时低耗记录你的电脑画面与会议音频，支持像录像机一样拖动时间轴回溯，用自然语言一秒搜出几天前看过的任何页面和对话，还能自动发现重复工作交给 AI 接管！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "效率神器",
+    "办公提效"
+  ],
+  "pinQuestion": "想要这个 2.2 万星电脑全息记忆神器的直达地址和桌面安装包，评论区直接打【记忆】我发你！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破两点二万星！你在电脑上看过什么、开过什么会，全能像倒带一样一秒搜出来，而且数据纯本地保存！",
+      "visual": {
+        "kicker": "GitHub 飙破 2.2 万星 · 电脑全息记忆",
+        "emphasis": [
+          "两点二万星",
+          "像倒带一样一秒搜出来",
+          "纯本地保存"
+        ],
+        "redWords": [
+          "两点二万星",
+          "纯本地保存"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/screenpipe-pc-memory/images/workflow.png",
+            "episodes/screenpipe-pc-memory/images/hero_dark.png"
+          ],
+          "fallbackImage": "episodes/screenpipe-pc-memory/images/workflow.png",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⏪ GitHub 22.6K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 飙破 2.2 万星！",
+            "tone": "yellow",
+            "at": "两点二万星"
+          },
+          {
+            "text": "屏幕与会议像倒带一样秒搜！",
+            "tone": "white",
+            "at": "像倒带一样一秒搜出来"
+          },
+          {
+            "text": "默认纯本地存 · 不传云端！",
+            "tone": "red",
+            "at": "纯本地保存"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "两点二万星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "纯本地保存",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-workflow",
+      "type": "media",
+      "narration": "直接看官方界面！它用事件驱动只在画面变化时轻量抓取，还能自动发现你每天重复干的琐事，直接打包成自动化流程！",
+      "visual": {
+        "kicker": "自动发现可替代的重复工作",
+        "title": "不仅记得住画面，还能把重复活交给 AI",
+        "titleAt": "官方界面",
+        "bgImage": "episodes/screenpipe-pc-memory/images/hero_dark.png",
+        "emphasis": [
+          "官方界面",
+          "轻量抓取",
+          "自动化流程"
+        ],
+        "redWords": [
+          "自动化流程"
+        ],
+        "media": {
+          "src": "episodes/screenpipe-pc-memory/images/workflow.png",
+          "aspect": "16:9",
+          "badge": "⚡ Screenpipe 实机界面",
+          "caption": "screenpipe/screenpipe · 自动沉淀工作流并移交给任意 AI 智能体",
+          "pan": "zoom-in",
+          "at": "官方界面"
+        },
+        "explain": {
+          "text": "支持导出给本地大模型或主流智能体，把每天重复点击彻底解放",
+          "at": "自动化流程"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "官方界面",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-media-search",
+      "type": "media",
+      "narration": "上周开会老板说过哪句话、前天关掉的网页写了啥数字，用大白话一问就能直达当时截图和原声转文字！",
+      "visual": {
+        "kicker": "自然语言秒搜全天记忆",
+        "title": "屏幕文字 + 会议语音，大白话一秒直达",
+        "titleAt": "上周开会",
+        "bgImage": "episodes/screenpipe-pc-memory/images/workflow.png",
+        "emphasis": [
+          "上周开会",
+          "大白话一问",
+          "原声转文字"
+        ],
+        "redWords": [
+          "大白话一问"
+        ],
+        "media": {
+          "src": "episodes/screenpipe-pc-memory/images/hero_dark.png",
+          "aspect": "16:9",
+          "badge": "🔍 AI 全息检索",
+          "caption": "内置本地语音转写与全文检索，支持按应用、时间段精准过滤",
+          "pan": "zoom-in",
+          "at": "上周开会"
+        },
+        "explain": {
+          "text": "可设置隐私黑名单自动排除指定软件，安全感拉满",
+          "at": "原声转文字"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "大白话一问",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-local",
+      "type": "diagram",
+      "narration": "全套底层用 Rust 写成，不卡电脑、不挑系统，默认所有录屏和录音都锁在自己硬盘里，还能零门槛接本地模型！",
+      "visual": {
+        "kicker": "Rust 打造 · 隐私优先",
+        "title": "本地硬盘全掌控，告别遗忘与云端泄密",
+        "titleAt": "不卡电脑",
+        "emphasis": [
+          "不卡电脑",
+          "锁在自己硬盘里",
+          "本地模型"
+        ],
+        "redWords": [
+          "锁在自己硬盘里"
+        ],
+        "diagram": {
+          "stageTag": "LOCAL-FIRST MEMORY",
+          "lanes": [
+            {
+              "label": "传统人工翻记录",
+              "status": "翻半小时找不到 · 隐私存云端",
+              "tone": "red",
+              "at": "不卡电脑",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🧠",
+                  "label": "全靠脑子记",
+                  "sub": "关掉网页就忘"
+                },
+                {
+                  "icon": "📂",
+                  "label": "到处翻聊天",
+                  "sub": "会议重点漏记"
+                },
+                {
+                  "icon": "☁️",
+                  "label": "云端工具贵",
+                  "sub": "屏幕上传不放心"
+                }
+              ],
+              "metrics": [
+                "❌ 找一条旧资料比重新做还费时间"
+              ]
+            },
+            {
+              "label": "Screenpipe 全息记忆",
+              "status": "纯本地存 · 时间轴秒搜",
+              "tone": "green",
+              "at": "锁在自己硬盘里",
+              "nodes": [
+                {
+                  "icon": "🦀",
+                  "label": "Rust 轻量引擎",
+                  "sub": "仅画面变化抓取"
+                },
+                {
+                  "icon": "🔒",
+                  "label": "默认纯本地",
+                  "sub": "敏感应用可排除"
+                },
+                {
+                  "icon": "🤖",
+                  "label": "直连本地 AI",
+                  "sub": "自动提炼工作流"
+                }
+              ],
+              "metrics": [
+                "✅ 2.2 万星认证，Mac/Win/Linux 全端开源"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "24 小时屏幕与会议记忆 · 全部锁在自己硬盘",
+            "tone": "green",
+            "at": "本地模型"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "本地模型",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 Screenpipe，直接下载桌面安装包就能用，怕刷走找不到赶紧先收藏！",
+      "visual": {
+        "kicker": "开源地址 · 三端桌面版",
+        "title": "GitHub 搜 screenpipe/screenpipe",
+        "titleAt": "Screenpipe",
+        "bgImage": "episodes/screenpipe-pc-memory/images/workflow.png",
+        "emphasis": [
+          "Screenpipe",
+          "桌面安装包",
+          "赶紧先收藏"
+        ],
+        "redWords": [
+          "Screenpipe"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【记忆】领地址 👇",
+          "at": "赶紧先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — screenpipe/screenpipe (22.6K ★)",
+        "code": [
+          "# 项目仓库：github.com/screenpipe/screenpipe",
+          "# 桌面客户端：支持 macOS / Windows / Linux",
+          "",
+          "▶ 核心能力：时间轴屏幕回溯 + 本地会议语音转写",
+          "▶ 隐私保护：默认纯本地存储 + 支持指定软件排除",
+          "✓ 接 Ollama 本地搜 | ✓ 自动发现重复流程交给 AI"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "赶紧先收藏",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "想秒找历史资料扣一，想自动记会议扣二，要地址打记忆！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "历史资料扣一",
+          "记会议扣二",
+          "打记忆"
+        ],
+        "engagePrompt": {
+          "text": "找资料扣 1 / 记会议扣 2 · 要地址打【记忆】👇",
+          "at": "历史资料扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 2.2 万星：screenpipe/screenpipe",
+            "tone": "yellow"
+          },
+          {
+            "text": "24 小时本地记录屏幕与会议音频，大白话一秒回溯",
+            "tone": "cyan"
+          },
+          {
+            "text": "Rust 轻量引擎，支持自动发现重复工作流并交给 AI",
+            "tone": "green"
+          }
+        ],
+        "question": "给电脑装上 24 小时记忆，你最想一秒找回看过的资料（扣 1），还是自动整理会议纪要（扣 2）？要地址打【记忆】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

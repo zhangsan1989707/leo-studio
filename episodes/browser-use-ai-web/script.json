@@ -1,0 +1,355 @@
+{
+  "slug": "browser-use-ai-web",
+  "title": "12.3万星神器！让AI自己打开网页替你干活",
+  "shortTitle": "让AI自己打开网页替你干活",
+  "coverTitle": [
+    "12万星神器",
+    "AI自动刷网页"
+  ],
+  "coverImage": "episodes/browser-use-ai-web/images/benchmark_dark.png",
+  "coverChips": [
+    {
+      "icon": "🌐",
+      "label": "自动点网页",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "📝",
+      "label": "填表查资料",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🔌",
+      "label": "多模型兼容",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "MIT免费开源",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 狂飙 12.3 万星的现象级开源浏览器智能体 browser-use/browser-use！你只需用中文说一句话，AI 就能自己打开浏览器、自动点击、填表、跨站比价并汇总结果，MIT 协议完全开源免费，还能自由接入你自己的大模型接口！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "效率神器",
+    "自动化"
+  ],
+  "pinQuestion": "想要这个 12.3 万星浏览器智能体的项目直达地址和中文上手清单，评论区直接打【浏览器】我发你！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "agent_swarm",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破十二点三万星！你只需要说一句话，AI自己打开浏览器帮你把活全干完，而且完全免费开源！",
+      "visual": {
+        "kicker": "GitHub 飙破 12.3 万星 · 浏览器接管",
+        "emphasis": [
+          "十二点三万星",
+          "自己打开浏览器",
+          "完全免费开源"
+        ],
+        "redWords": [
+          "十二点三万星",
+          "完全免费开源"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/browser-use-ai-web/images/hero_dark.png",
+            "episodes/browser-use-ai-web/images/benchmark_dark.png"
+          ],
+          "fallbackImage": "episodes/browser-use-ai-web/images/hero_dark.png",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🌐 GitHub 123K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 飙破 12.3 万星！",
+            "tone": "yellow",
+            "at": "十二点三万星"
+          },
+          {
+            "text": "AI 自己打开浏览器干活！",
+            "tone": "white",
+            "at": "自己打开浏览器"
+          },
+          {
+            "text": "MIT 协议 · 完全免费开源！",
+            "tone": "red",
+            "at": "完全免费开源"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "十二点三万星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "完全免费开源",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-bench",
+      "type": "media",
+      "narration": "直接看官方实测数据！不管查资料、填复杂表单还是跨网页比价，它都能像真人一样看懂按钮坐标并连续操作！",
+      "visual": {
+        "kicker": "官方多模型实测成绩",
+        "title": "看懂网页按钮，像真人一样连续点完任务",
+        "titleAt": "官方实测数据",
+        "bgImage": "episodes/browser-use-ai-web/images/hero_dark.png",
+        "emphasis": [
+          "官方实测数据",
+          "填复杂表单",
+          "跨网页比价",
+          "连续操作"
+        ],
+        "redWords": [
+          "官方实测数据"
+        ],
+        "media": {
+          "src": "episodes/browser-use-ai-web/images/benchmark_dark.png",
+          "aspect": "16:9",
+          "badge": "📊 Browser Use 官方实测",
+          "caption": "browser-use/browser-use · 123K Stars 跨模型网页任务表现",
+          "pan": "zoom-in",
+          "at": "官方实测数据"
+        },
+        "explain": {
+          "text": "自动识别网页结构与视觉元素，不再怕页面改版脚本失效",
+          "at": "连续操作"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "官方实测数据",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-media-hard",
+      "type": "media",
+      "narration": "哪怕是翻页登录、多标签切换这种高难度网页流程，它也能自己拆解步骤并把结果直接整理成表格交给你！",
+      "visual": {
+        "kicker": "高难度网页实战",
+        "title": "翻页 · 切换标签 · 结果自动汇总",
+        "titleAt": "高难度网页流程",
+        "bgImage": "episodes/browser-use-ai-web/images/hero_dark.png",
+        "emphasis": [
+          "高难度网页流程",
+          "拆解步骤",
+          "整理成表格"
+        ],
+        "redWords": [
+          "整理成表格"
+        ],
+        "media": {
+          "src": "episodes/browser-use-ai-web/images/hard_bench.jpg",
+          "aspect": "16:9",
+          "badge": "⚡ 复杂任务实战评测",
+          "caption": "支持自定义大模型接口，云端与本地浏览器均可接管",
+          "pan": "zoom-in",
+          "at": "高难度网页流程"
+        },
+        "explain": {
+          "text": "写几行代码就能接入常用大模型，把重复网页操作彻底自动化",
+          "at": "整理成表格"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "整理成表格",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-flow",
+      "type": "diagram",
+      "narration": "以前重复查价填表全靠手工熬夜，现在把任务丢给开源浏览器智能体，后台自动跑完直接出报告！",
+      "visual": {
+        "kicker": "告别手工机械点鼠标",
+        "title": "从人工熬夜填表，升级为 AI 全自动接管",
+        "titleAt": "手工熬夜",
+        "emphasis": [
+          "手工熬夜",
+          "浏览器智能体",
+          "自动跑完"
+        ],
+        "redWords": [
+          "自动跑完"
+        ],
+        "diagram": {
+          "stageTag": "AI BROWSER AUTOMATION",
+          "lanes": [
+            {
+              "label": "传统人工操作浏览器",
+              "status": "耗时费力 · 极易出错",
+              "tone": "red",
+              "at": "手工熬夜",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🖱️",
+                  "label": "手动开几十页",
+                  "sub": "反复复制粘贴"
+                },
+                {
+                  "icon": "📝",
+                  "label": "逐条填表单",
+                  "sub": "机械枯燥易漏"
+                },
+                {
+                  "icon": "😫",
+                  "label": "加班整理",
+                  "sub": "效率难以放大"
+                }
+              ],
+              "metrics": [
+                "❌ 每天大量时间耗在机械网页操作上"
+              ]
+            },
+            {
+              "label": "Browser Use 开源接管",
+              "status": "一句话触发 · 自动交付",
+              "tone": "green",
+              "at": "浏览器智能体",
+              "nodes": [
+                {
+                  "icon": "💬",
+                  "label": "自然语言下令",
+                  "sub": "说清目标即可"
+                },
+                {
+                  "icon": "🤖",
+                  "label": "自动点击填表",
+                  "sub": "实时看懂页面"
+                },
+                {
+                  "icon": "📊",
+                  "label": "输出结构化结果",
+                  "sub": "MIT 免费开源"
+                }
+              ],
+              "metrics": [
+                "✅ 12.3 万星全网第一开源浏览器智能体"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "MIT 协议免费开源 · 支持任意大模型接口",
+            "tone": "green",
+            "at": "自动跑完"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "自动跑完",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 Browser Use，用一行命令就能装进电脑跑起来，怕刷走找不到赶紧先收藏！",
+      "visual": {
+        "kicker": "开源地址 · 一行安装",
+        "title": "GitHub 搜 browser-use/browser-use",
+        "titleAt": "Browser Use",
+        "bgImage": "episodes/browser-use-ai-web/images/hero_dark.png",
+        "emphasis": [
+          "Browser Use",
+          "一行命令",
+          "赶紧先收藏"
+        ],
+        "redWords": [
+          "Browser Use"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【浏览器】领地址 👇",
+          "at": "赶紧先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — browser-use/browser-use (123K ★)",
+        "code": [
+          "# 项目仓库：github.com/browser-use/browser-use",
+          "# 开源协议：MIT（个人与商用均友好）",
+          "",
+          "# 一行命令快速安装",
+          "pip install browser-use",
+          "✓ 自动操作网页/填表/比价 | ✓ 自由接入大模型"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "赶紧先收藏",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "想自动查资料扣一，想自动填表比价扣二，要地址打浏览器！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "查资料扣一",
+          "填表比价扣二",
+          "打浏览器"
+        ],
+        "engagePrompt": {
+          "text": "查资料扣 1 / 填表扣 2 · 要地址打【浏览器】👇",
+          "at": "查资料扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 12.3 万星：browser-use/browser-use",
+            "tone": "yellow"
+          },
+          {
+            "text": "一句话驱动浏览器自动点击、填表与跨站汇总",
+            "tone": "cyan"
+          },
+          {
+            "text": "MIT 协议完全开源免费，支持任意大模型接口",
+            "tone": "green"
+          }
+        ],
+        "question": "你最想让 AI 接管浏览器帮你自动查资料（扣 1），还是自动填表比价（扣 2）？要地址打【浏览器】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

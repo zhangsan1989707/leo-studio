@@ -1,0 +1,354 @@
+{
+  "slug": "fish-speech-voice-clone",
+  "title": "3.4万星神器！10秒录音免费克隆任何声音",
+  "shortTitle": "10秒录音免费克隆任何声音",
+  "coverTitle": [
+    "3.4万星",
+    "10秒克隆声音"
+  ],
+  "coverImage": "episodes/fish-speech-voice-clone/images/totalability.png",
+  "coverChips": [
+    {
+      "icon": "🎙️",
+      "label": "10秒克隆音色",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "😂",
+      "label": "大笑耳语可控",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🌍",
+      "label": "跨语种零口音",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "本地开源部署",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 狂飙 3.4 万星的顶级开源语音大模型 fishaudio/fish-speech！只需 10 秒参考音频就能高保真克隆音色，支持多角色长对话和跨语种无缝朗读，还能直接用标签精准控制大笑、耳语、愤怒等真实情绪，本地免费可部署！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI配音",
+    "黑科技",
+    "自媒体神器"
+  ],
+  "pinQuestion": "想要这个 3.4 万星开源语音克隆神器的项目地址和部署清单，评论区直接打【声音】我发你！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破三点四万星！只要十秒钟录音，开源免费就能复刻声音，还能精准控制大笑、耳语和多角色演戏！",
+      "visual": {
+        "kicker": "GitHub 飙破 3.4 万星 · 语音克隆",
+        "emphasis": [
+          "三点四万星",
+          "十秒钟录音",
+          "大笑、耳语"
+        ],
+        "redWords": [
+          "三点四万星",
+          "十秒钟录音"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/fish-speech-voice-clone/images/totalability.png",
+            "episodes/fish-speech-voice-clone/images/chattemplate.png"
+          ],
+          "fallbackImage": "episodes/fish-speech-voice-clone/images/totalability.png",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🎙️ GitHub 34K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 飙破 3.4 万星！",
+            "tone": "yellow",
+            "at": "三点四万星"
+          },
+          {
+            "text": "10 秒录音复刻高保真音色！",
+            "tone": "white",
+            "at": "十秒钟录音"
+          },
+          {
+            "text": "大笑 · 耳语 · 多角色全拿捏！",
+            "tone": "red",
+            "at": "大笑、耳语"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "三点四万星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "大笑、耳语",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ability",
+      "type": "media",
+      "narration": "直接看官方全能架构！它不仅把中文错字率压到惊人的零点五四个百分点，还支持二十多种语言无缝跨语种克隆！",
+      "visual": {
+        "kicker": "开源语音榜顶流实力",
+        "title": "0.54% 超低错字率 · 跨语种无缝克隆",
+        "titleAt": "官方全能架构",
+        "bgImage": "episodes/fish-speech-voice-clone/images/chattemplate.png",
+        "emphasis": [
+          "官方全能架构",
+          "零点五四个百分点",
+          "无缝跨语种克隆"
+        ],
+        "redWords": [
+          "零点五四个百分点"
+        ],
+        "media": {
+          "src": "episodes/fish-speech-voice-clone/images/totalability.png",
+          "aspect": "16:9",
+          "badge": "🔥 Fish Speech 官方能力图",
+          "caption": "fishaudio/fish-speech · 34K Stars 开源 SOTA 语音合成与克隆",
+          "pan": "zoom-in",
+          "at": "官方全能架构"
+        },
+        "explain": {
+          "text": "中文英文日文自由混读不卡壳，听感几乎分不出真人还是 AI",
+          "at": "无缝跨语种克隆"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "官方全能架构",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-media-emotion",
+      "type": "media",
+      "narration": "最绝的是情绪指令控制！只要在文案里插个标签，就能让声音瞬间切换成窃窃私语、爆笑甚至带哭腔，彻底告别机械腔！",
+      "visual": {
+        "kicker": "自然语言情绪控制",
+        "title": "插个标签就能大笑、耳语、多角色飙戏",
+        "titleAt": "情绪指令控制",
+        "bgImage": "episodes/fish-speech-voice-clone/images/totalability.png",
+        "emphasis": [
+          "情绪指令控制",
+          "窃窃私语",
+          "告别机械腔"
+        ],
+        "redWords": [
+          "告别机械腔"
+        ],
+        "media": {
+          "src": "episodes/fish-speech-voice-clone/images/chattemplate.png",
+          "aspect": "16:9",
+          "badge": "🎭 情绪与多角色控制",
+          "caption": "支持内联情绪标签与长文本流式输出，播客和短剧直接拉满",
+          "pan": "zoom-in",
+          "at": "情绪指令控制"
+        },
+        "explain": {
+          "text": "首字延迟低至百毫秒级，长对话、有声书和短视频配音一步到位",
+          "at": "告别机械腔"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "告别机械腔",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-voice",
+      "type": "diagram",
+      "narration": "以前买商业配音会员按字扣费还一股机器人味，现在本地部署开源语音模型，自媒体配音和做播客直接省下大笔预算！",
+      "visual": {
+        "kicker": "商业配音 vs 开源语音大模型",
+        "title": "告别按字收费机械腔，本地自由出大片",
+        "titleAt": "商业配音会员",
+        "emphasis": [
+          "商业配音会员",
+          "本地部署",
+          "省下大笔预算"
+        ],
+        "redWords": [
+          "省下大笔预算"
+        ],
+        "diagram": {
+          "stageTag": "SOTA OPEN VOICE ENGINE",
+          "lanes": [
+            {
+              "label": "传统商业配音平台",
+              "status": "按字扣费 · 情绪死板",
+              "tone": "red",
+              "at": "商业配音会员",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "💳",
+                  "label": "高价充会员",
+                  "sub": "克隆音色另加钱"
+                },
+                {
+                  "icon": "🤖",
+                  "label": "播音机械腔",
+                  "sub": "演不出笑声耳语"
+                },
+                {
+                  "icon": "🔒",
+                  "label": "字数受限制",
+                  "sub": "长播客成本暴涨"
+                }
+              ],
+              "metrics": [
+                "❌ 贵且假，一听就是流水线配音"
+              ]
+            },
+            {
+              "label": "Fish Speech 开源部署",
+              "status": "10秒克隆 · 情绪拉满",
+              "tone": "green",
+              "at": "本地部署",
+              "nodes": [
+                {
+                  "icon": "🎙️",
+                  "label": "10-30秒克隆",
+                  "sub": "快速复刻专属音色"
+                },
+                {
+                  "icon": "🎭",
+                  "label": "标签控情绪",
+                  "sub": "大笑/耳语/多角色"
+                },
+                {
+                  "icon": "💻",
+                  "label": "本地 WebUI",
+                  "sub": "长文本流式生成"
+                }
+              ],
+              "metrics": [
+                "✅ 3.4 万星认证，开源配音界天花板"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "本地免费跑出真人级情绪配音 · 播客短剧通吃",
+            "tone": "green",
+            "at": "省下大笔预算"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "省下大笔预算",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 Fish Speech，自带网页界面和接口，支持一键容器部署，怕刷走找不到赶紧先收藏！",
+      "visual": {
+        "kicker": "开源地址 · 本地开箱",
+        "title": "GitHub 搜 fishaudio/fish-speech",
+        "titleAt": "Fish Speech",
+        "bgImage": "episodes/fish-speech-voice-clone/images/totalability.png",
+        "emphasis": [
+          "Fish Speech",
+          "网页界面",
+          "赶紧先收藏"
+        ],
+        "redWords": [
+          "Fish Speech"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【声音】领地址 👇",
+          "at": "赶紧先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — fishaudio/fish-speech (34K ★)",
+        "code": [
+          "# 项目仓库：github.com/fishaudio/fish-speech",
+          "# 最新旗舰：Fish Audio Drama 3 / S2-Pro",
+          "",
+          "▶ 极速克隆：10~30 秒参考音频即可复刻高保真音色",
+          "▶ 情绪控制：支持 [laughing] / [whisper] 等自然标签",
+          "✓ WebUI + API 一体化 | ✓ Docker 本地免费部署"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "赶紧先收藏",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "想拿来剪短视频扣一，想做有声播客扣二，要地址评论区打声音！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "短视频扣一",
+          "有声播客扣二",
+          "打声音"
+        ],
+        "engagePrompt": {
+          "text": "配视频扣 1 / 做播客扣 2 · 要地址打【声音】👇",
+          "at": "短视频扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 3.4 万星：fishaudio/fish-speech",
+            "tone": "yellow"
+          },
+          {
+            "text": "10 秒参考音频克隆音色，跨语种低错字率",
+            "tone": "cyan"
+          },
+          {
+            "text": "支持大笑/耳语情绪标签与多角色长对话本地部署",
+            "tone": "green"
+          }
+        ],
+        "question": "你最想拿它给短视频配音（扣 1），还是做双人有声播客（扣 2）？要地址打【声音】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

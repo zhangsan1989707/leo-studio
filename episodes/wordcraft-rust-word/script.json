@@ -224,34 +224,39 @@
               "label": "兼容格式",
               "nodes": [
                 {
-                  "title": ".docx / 老 .doc",
                   "sub": "原生无损读写不乱码",
-                  "tone": "cyan"
+                  "label": ".docx / 老 .doc",
+                  "icon": "⚡"
                 },
                 {
-                  "title": "PDF / Markdown",
                   "sub": "自带书签与可选文字导出",
-                  "tone": "yellow"
+                  "label": "PDF / Markdown",
+                  "icon": "🚀"
                 }
-              ]
+              ],
+              "tone": "cyan"
             },
             {
               "label": "高阶体验",
               "nodes": [
                 {
-                  "title": "学术与审阅",
                   "sub": "目录 / 批注 / 修订追踪",
-                  "tone": "green"
+                  "label": "学术与审阅",
+                  "icon": "🔧"
                 },
                 {
-                  "title": "AI 自动化接口",
                   "sub": "支持命令行与 MCP 批量排版",
-                  "tone": "yellow"
+                  "label": "AI 自动化接口",
+                  "icon": "✨"
                 }
-              ]
+              ],
+              "tone": "green"
             }
           ],
-          "summary": "目前处于高速迭代期，日常文档与轻办公已经足够丝滑"
+          "summary": {
+            "text": "目前处于高速迭代期，日常文档与轻办公已经足够丝滑",
+            "tone": "yellow"
+          }
         },
         "sfxCues": [
           {

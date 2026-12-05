@@ -224,34 +224,39 @@
               "label": "多源采集",
               "nodes": [
                 {
-                  "title": "35 个主流平台",
                   "sub": "财联社 / 华尔街见闻 / 抖音知乎",
-                  "tone": "cyan"
+                  "label": "35 个主流平台",
+                  "icon": "⚡"
                 },
                 {
-                  "title": "关键词智能降噪",
                   "sub": "只抓自选股、行业与竞品动态",
-                  "tone": "yellow"
+                  "label": "关键词智能降噪",
+                  "icon": "🚀"
                 }
-              ]
+              ],
+              "tone": "cyan"
             },
             {
               "label": "触达与分析",
               "nodes": [
                 {
-                  "title": "1 分钟直推手机",
                   "sub": "微信 / 飞书 / 钉钉 / 邮件",
-                  "tone": "green"
+                  "label": "1 分钟直推手机",
+                  "icon": "🔧"
                 },
                 {
-                  "title": "MCP 对话深挖",
                   "sub": "趋势追踪 + 情感分析一键出图",
-                  "tone": "yellow"
+                  "label": "MCP 对话深挖",
+                  "icon": "✨"
                 }
-              ]
+              ],
+              "tone": "green"
             }
           ],
-          "summary": "纯中文保姆级文档，免费开源零订阅费"
+          "summary": {
+            "text": "纯中文保姆级文档，免费开源零订阅费",
+            "tone": "yellow"
+          }
         },
         "sfxCues": [
           {

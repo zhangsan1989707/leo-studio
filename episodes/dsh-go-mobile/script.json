@@ -6,7 +6,7 @@
     "3.8万星神器",
     "手机跑智能体"
   ],
-  "coverImage": "episodes/dsh-go-mobile/images/hero.jpg",
+  "coverImage": "episodes/dsh-go-mobile/media/f-web-zh-dark_2.webp",
   "coverChips": [
     {
       "icon": "📱",
@@ -68,8 +68,8 @@
         ],
         "video": {
           "fallbackImages": [
-            "episodes/dsh-go-mobile/images/hero.jpg",
-            "episodes/dsh-go-mobile/images/ui_demo.jpg"
+            "episodes/dsh-go-mobile/media/f-web-zh-dark_2.webp",
+            "episodes/dsh-go-mobile/media/f-web-en-dark_2.webp"
           ],
           "fallbackImage": "episodes/dsh-go-mobile/images/hero.jpg",
           "motion": "cinematic",
@@ -128,7 +128,7 @@
           "打包进安装包"
         ],
         "media": {
-          "src": "episodes/dsh-go-mobile/images/ui_demo.jpg",
+          "src": "episodes/dsh-go-mobile/media/f-web-en-dark_2.webp",
           "aspect": "16:9",
           "badge": "📱 Pocket AI Harness · 本地 + 遥控双模式",
           "caption": "不用折腾 Termux 或 Root 权限，装好即可随时派发任务",

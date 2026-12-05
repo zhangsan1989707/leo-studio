@@ -192,34 +192,39 @@
               "label": "常见限速坑",
               "nodes": [
                 {
-                  "title": "老旧 Cat5 网线",
                   "sub": "物理锁死 100Mbps 白交宽带费",
-                  "tone": "cyan"
+                  "label": "老旧 Cat5 网线",
+                  "icon": "⚡"
                 },
                 {
-                  "title": "光猫硬扛拨号",
                   "sub": "双层转发导致游戏丢包跳红",
-                  "tone": "yellow"
+                  "label": "光猫硬扛拨号",
+                  "icon": "🚀"
                 }
-              ]
+              ],
+              "tone": "cyan"
             },
             {
               "label": "满速标准",
               "nodes": [
                 {
-                  "title": "超五类 / 六类线",
                   "sub": "认准线身 Cat5e 或 Cat6 字样",
-                  "tone": "green"
+                  "label": "超五类 / 六类线",
+                  "icon": "🔧"
                 },
                 {
-                  "title": "桥接 + 独立 5G",
                   "sub": "900Mbps+ 丝滑跑满零丢包",
-                  "tone": "yellow"
+                  "label": "桥接 + 独立 5G",
+                  "icon": "✨"
                 }
-              ]
+              ],
+              "tone": "green"
             }
           ],
-          "summary": "顺手把光猫自带的弱信号无线关掉，避免跟主路由器互相抢信道干扰"
+          "summary": {
+            "text": "顺手把光猫自带的弱信号无线关掉，避免跟主路由器互相抢信道干扰",
+            "tone": "yellow"
+          }
         },
         "sfxCues": [
           {

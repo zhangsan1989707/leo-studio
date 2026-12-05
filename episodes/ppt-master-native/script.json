@@ -224,34 +224,39 @@
               "label": "资料输入",
               "nodes": [
                 {
-                  "title": "PDF / Word / 网页",
                   "sub": "可选自带公司 .pptx 模板",
-                  "tone": "cyan"
+                  "label": "PDF / Word / 网页",
+                  "icon": "⚡"
                 },
                 {
-                  "title": "任意 AI 对话驱动",
                   "sub": "不锁平台不交 PPT 会员费",
-                  "tone": "yellow"
+                  "label": "任意 AI 对话驱动",
+                  "icon": "🚀"
                 }
-              ]
+              ],
+              "tone": "cyan"
             },
             {
               "label": "本地直出",
               "nodes": [
                 {
-                  "title": "逐页逻辑与视觉排版",
                   "sub": "数据图表 + 原生公式",
-                  "tone": "green"
+                  "label": "逐页逻辑与视觉排版",
+                  "icon": "🔧"
                 },
                 {
-                  "title": "标准 .pptx 文件",
                   "sub": "PowerPoint / WPS 直接精修",
-                  "tone": "yellow"
+                  "label": "标准 .pptx 文件",
+                  "icon": "✨"
                 }
-              ]
+              ],
+              "tone": "green"
             }
           ],
-          "summary": "帮你干掉 80% 排版苦力，留 20% 时间做核心润色"
+          "summary": {
+            "text": "帮你干掉 80% 排版苦力，留 20% 时间做核心润色",
+            "tone": "yellow"
+          }
         },
         "sfxCues": [
           {

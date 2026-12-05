@@ -6,7 +6,7 @@
     "2.5万星神器",
     "零订阅健身"
   ],
-  "coverImage": "episodes/opengym-fitness-app/images/hero.jpg",
+  "coverImage": "episodes/opengym-fitness-app/media/plan_2.png",
   "coverChips": [
     {
       "icon": "🏋️",
@@ -68,8 +68,8 @@
         ],
         "video": {
           "fallbackImages": [
-            "episodes/opengym-fitness-app/images/hero.jpg",
-            "episodes/opengym-fitness-app/images/ui_demo.jpg"
+            "episodes/opengym-fitness-app/media/plan_2.png",
+            "episodes/opengym-fitness-app/media/home_2.png"
           ],
           "fallbackImage": "episodes/opengym-fitness-app/images/hero.jpg",
           "motion": "cinematic",
@@ -129,7 +129,7 @@
           "人体肌群热力图"
         ],
         "media": {
-          "src": "episodes/opengym-fitness-app/images/ui_demo.jpg",
+          "src": "episodes/opengym-fitness-app/media/home_2.png",
           "aspect": "16:9",
           "badge": "🏋️ iPhone + Apple Watch + Android",
           "caption": "直观查看已练肌群与负荷曲线，彻底摆脱表格手记",

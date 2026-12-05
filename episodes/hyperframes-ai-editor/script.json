@@ -224,34 +224,39 @@
               "label": "输入素材",
               "nodes": [
                 {
-                  "title": "手机实拍 / 参考爆款",
                   "sub": "支持多机位与网址链接",
-                  "tone": "cyan"
+                  "label": "手机实拍 / 参考爆款",
+                  "icon": "⚡"
                 },
                 {
-                  "title": "自然语言指令",
                   "sub": "放大标题 / 加字幕 / 换节奏",
-                  "tone": "yellow"
+                  "label": "自然语言指令",
+                  "icon": "🚀"
                 }
-              ]
+              ],
+              "tone": "cyan"
             },
             {
               "label": "自动输出",
               "nodes": [
                 {
-                  "title": "逐帧动效工程",
                   "sub": "450+ 转场图表随时微调",
-                  "tone": "green"
+                  "label": "逐帧动效工程",
+                  "icon": "🔧"
                 },
                 {
-                  "title": "高清 MP4 成片",
                   "sub": "本地免费渲染无水印",
-                  "tone": "yellow"
+                  "label": "高清 MP4 成片",
+                  "icon": "✨"
                 }
-              ]
+              ],
+              "tone": "green"
             }
           ],
-          "summary": "不会写代码也能直接装桌面免费版，自媒体提效 10 倍"
+          "summary": {
+            "text": "不会写代码也能直接装桌面免费版，自媒体提效 10 倍",
+            "tone": "yellow"
+          }
         },
         "sfxCues": [
           {

@@ -1,0 +1,346 @@
+{
+  "slug": "liveportrait-photo-alive",
+  "title": "1.9万星神器！一张照片让人物和猫狗瞬间活过来",
+  "shortTitle": "一张照片让人物猫狗活过来",
+  "coverTitle": [
+    "1.9万星",
+    "照片秒变活人"
+  ],
+  "coverImage": "episodes/liveportrait-photo-alive/images/gradio_human.jpg",
+  "coverChips": [
+    {
+      "icon": "😄",
+      "label": "眼神嘴型同步",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🐱",
+      "label": "猫狗宠物通用",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "💻",
+      "label": "一键包本地跑",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "MIT免费开源",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 狂飙 1.9 万星的开源人像与宠物动态驱动神器 KwaiVGI/LivePortrait！随便扔一张静态照片进去，就能跟着参考视频精准眨眼、微笑、转头，连家里猫狗照片都能瞬间活过来，提供 Windows 一键整合包且支持苹果芯片本地免费运行！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI视频",
+    "黑科技",
+    "数字人"
+  ],
+  "pinQuestion": "想要这个 1.9 万星照片复活神器的项目地址和 Windows 一键整合包，评论区直接打【活照片】我发你！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破一点九万星！随便扔一张静态照片进去，人物甚至猫狗都能跟着你做表情，本地免费就能跑！",
+      "visual": {
+        "kicker": "GitHub 飙破 1.9 万星 · 照片驱动",
+        "emphasis": [
+          "一点九万星",
+          "静态照片",
+          "人物甚至猫狗",
+          "本地免费就能跑"
+        ],
+        "redWords": [
+          "一点九万星",
+          "本地免费就能跑"
+        ],
+        "video": {
+          "src": "episodes/liveportrait-photo-alive/clips/showcase_human.mp4",
+          "fallbackImage": "episodes/liveportrait-photo-alive/images/gradio_human.jpg",
+          "layout": "fullscreen",
+          "badge": "🎬 GitHub 19.4K Stars 官方实机",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 飙破 1.9 万星！",
+            "tone": "yellow",
+            "at": "一点九万星"
+          },
+          {
+            "text": "一张静态照片瞬间活过来！",
+            "tone": "white",
+            "at": "静态照片"
+          },
+          {
+            "text": "人物猫狗通用 · 本地免费跑！",
+            "tone": "red",
+            "at": "本地免费就能跑"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "一点九万星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "本地免费就能跑",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-gradio",
+      "type": "media",
+      "narration": "直接看官方操作界面！左边传照片、右边传一段表情视频，连眨眼幅度、嘴角弧度和转头角度都能拉滑块微调！",
+      "visual": {
+        "kicker": "精细表情控制 · 零僵硬感",
+        "title": "眨眼 · 微笑 · 转头角度，滑块精准微调",
+        "titleAt": "官方操作界面",
+        "bgImage": "episodes/liveportrait-photo-alive/images/editing.jpg",
+        "emphasis": [
+          "官方操作界面",
+          "眨眼幅度",
+          "拉滑块微调"
+        ],
+        "redWords": [
+          "拉滑块微调"
+        ],
+        "media": {
+          "src": "episodes/liveportrait-photo-alive/images/gradio_human.jpg",
+          "aspect": "16:9",
+          "badge": "🎛️ LivePortrait 官方界面",
+          "caption": "KwaiVGI/LivePortrait · 支持人像动画与表情姿态独立重定向",
+          "pan": "zoom-in",
+          "at": "官方操作界面"
+        },
+        "explain": {
+          "text": "丝滑度远超传统换脸工具，人物神态自然不崩坏",
+          "at": "拉滑块微调"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "官方操作界面",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-video-animals",
+      "type": "video",
+      "narration": "最离谱的是官方还专门出了宠物模型！把家里猫主子和狗狗的照片放进去，立刻跟着你挑眉微笑演大片！",
+      "visual": {
+        "kicker": "专属宠物模型 · 猫狗秒变戏精",
+        "title": "猫狗静态萌照，跟着真人表情瞬间复活",
+        "titleAt": "宠物模型",
+        "emphasis": [
+          "宠物模型",
+          "猫主子和狗狗",
+          "演大片"
+        ],
+        "redWords": [
+          "宠物模型"
+        ],
+        "video": {
+          "src": "episodes/liveportrait-photo-alive/clips/showcase_animals.mp4",
+          "fallbackImage": "episodes/liveportrait-photo-alive/images/gradio_animals.jpg",
+          "layout": "framed",
+          "badge": "🐱 官方宠物驱动实拍",
+          "caption": "Animals Model 专属模式，精准驱动猫狗五官表情",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "宠物模型",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-local",
+      "type": "diagram",
+      "narration": "外面让照片动起来的软件按次收积分还带水印，而这款开源神器支持电脑本地免费跑，画质无损还保护隐私！",
+      "visual": {
+        "kicker": "收费软件 vs 开源本地神器",
+        "title": "不充积分 · 无水印 · 照片不上传云端",
+        "titleAt": "按次收积分",
+        "emphasis": [
+          "按次收积分",
+          "本地免费跑",
+          "保护隐私"
+        ],
+        "redWords": [
+          "保护隐私"
+        ],
+        "diagram": {
+          "stageTag": "LOCAL PORTRAIT ANIMATION",
+          "lanes": [
+            {
+              "label": "收费照片复活 App",
+              "status": "按次扣费 · 水印满满",
+              "tone": "red",
+              "at": "按次收积分",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "💳",
+                  "label": "充会员买点",
+                  "sub": "生成几秒就扣钱"
+                },
+                {
+                  "icon": "🌫️",
+                  "label": "画质压缩糊",
+                  "sub": "去水印另收费"
+                },
+                {
+                  "icon": "☁️",
+                  "label": "人脸传云端",
+                  "sub": "家人照片不放心"
+                }
+              ],
+              "metrics": [
+                "❌ 贵且不安全，效果还僵硬"
+              ]
+            },
+            {
+              "label": "LivePortrait 本地开源",
+              "status": "一键包免费 · 隐私可控",
+              "tone": "green",
+              "at": "本地免费跑",
+              "nodes": [
+                {
+                  "icon": "📦",
+                  "label": "Win 一键整合包",
+                  "sub": "也支持苹果芯片"
+                },
+                {
+                  "icon": "🐾",
+                  "label": "人像+宠物双模",
+                  "sub": "表情滑块可精调"
+                },
+                {
+                  "icon": "🔒",
+                  "label": "纯本地生成",
+                  "sub": "零水印零费用"
+                }
+              ],
+              "metrics": [
+                "✅ 1.9 万星爆火开源，老照片与萌宠必备"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "本地免费无限生成 · 人像老照片与萌宠全通吃",
+            "tone": "green",
+            "at": "保护隐私"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "保护隐私",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 LivePortrait，提供一键解压整合包和网页界面，怕刷走找不到赶紧先收藏！",
+      "visual": {
+        "kicker": "开源地址 · 一键包直跑",
+        "title": "GitHub 搜 KwaiVGI/LivePortrait",
+        "titleAt": "LivePortrait",
+        "bgImage": "episodes/liveportrait-photo-alive/images/gradio_animals.jpg",
+        "emphasis": [
+          "LivePortrait",
+          "一键解压整合包",
+          "赶紧先收藏"
+        ],
+        "redWords": [
+          "LivePortrait"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【活照片】领地址 👇",
+          "at": "赶紧先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — KwaiVGI/LivePortrait (19.4K ★)",
+        "code": [
+          "# 项目仓库：github.com/KwaiVGI/LivePortrait",
+          "# 极简上手：官方提供 Windows 一键包 & macOS 支持",
+          "",
+          "▶ 人像驱动：单张静态照 + 参考视频秒出自然动画",
+          "▶ 宠物模式：Animals 模型专属支持猫狗表情同步",
+          "✓ 本地免费无水印 | ✓ 支持视频改表情与微调"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "赶紧先收藏",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "想修复老照片扣一，想让猫狗演戏扣二，要地址打活照片！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "老照片扣一",
+          "猫狗演戏扣二",
+          "打活照片"
+        ],
+        "engagePrompt": {
+          "text": "修老照扣 1 / 逗萌宠扣 2 · 要地址打【活照片】👇",
+          "at": "老照片扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 1.9 万星：KwaiVGI/LivePortrait",
+            "tone": "yellow"
+          },
+          {
+            "text": "单张照片同步真人表情，人物与猫狗宠物全支持",
+            "tone": "cyan"
+          },
+          {
+            "text": "提供 Windows 一键整合包与苹果芯片本地免费跑",
+            "tone": "green"
+          }
+        ],
+        "question": "你最想拿它修复老照片让亲人微笑（扣 1），还是让家里猫狗开口演戏（扣 2）？要地址打【活照片】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

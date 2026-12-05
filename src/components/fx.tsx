@@ -19,7 +19,7 @@ export const resolveCue = (
   at: string | undefined,
   fallback: number
 ): number => {
-  if (!at || words.length === 0) return fallback;
+  if (!at || typeof at !== 'string' || words.length === 0) return fallback;
   const key = norm(at);
   if (!key) return fallback;
   let joined = '';
@@ -227,24 +227,27 @@ export const Sticker: React.FC<{ start: number; emoji: string; text?: string; st
   );
 };
 
-/** 角标：「第1招」「真相」 */
+/** 角标：「第1招」「真相」— 强制单行防折行破相 */
 export const Kicker: React.FC<{ text: string; start?: number }> = ({ text, start = 0 }) => {
   const frame = useCurrentFrame();
   const th = useTheme();
   const p = usePop(start);
   const w = interpolate(frame - start, [0, 8], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const len = Array.from(text).length;
+  const fontSize = len >= 15 ? 28 : len >= 11 ? 32 : 36;
   return (
     <div
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: 14,
+        gap: 12,
+        maxWidth: '100%',
         transform: `translateX(${interpolate(p, [0, 1], [-60, 0])}px)`,
         opacity: w,
       }}
     >
       {th.skewKicker && (
-        <div style={{ width: 14, height: 54, background: th.accent, transform: 'skewX(-12deg)' }} />
+        <div style={{ width: 12, height: 48, background: th.accent, transform: 'skewX(-12deg)', flexShrink: 0 }} />
       )}
       <div
         style={{
@@ -252,15 +255,18 @@ export const Kicker: React.FC<{ text: string; start?: number }> = ({ text, start
           color: th.accentText,
           fontFamily: FONT,
           fontWeight: 900,
-          fontSize: 38,
-          padding: th.skewKicker ? '6px 22px' : '8px 26px',
+          fontSize,
+          padding: th.skewKicker ? '6px 20px' : '7px 22px',
           borderRadius: th.skewKicker ? 4 : 999,
           transform: th.skewKicker ? 'skewX(-12deg)' : 'none',
-          letterSpacing: 2,
+          letterSpacing: 1.5,
+          whiteSpace: 'nowrap',
           boxShadow: th.isLight ? `0 8px 20px ${th.accentGlow}` : 'none',
         }}
       >
-        <span style={{ display: 'inline-block', transform: th.skewKicker ? 'skewX(12deg)' : 'none' }}>{text}</span>
+        <span style={{ display: 'inline-block', transform: th.skewKicker ? 'skewX(12deg)' : 'none', whiteSpace: 'nowrap' }}>
+          {text}
+        </span>
       </div>
     </div>
   );
@@ -306,6 +312,148 @@ export const TitleReveal: React.FC<{ text: string; start: number; size?: number;
           </span>
         );
       })}
+    </div>
+  );
+};
+
+/** Magic UI 风格：沿圆角卡片边缘匀速巡航的霓虹流光边框（纯帧驱动 conic-gradient 蒙版，无 SVG 拉伸断节） */
+export const BorderBeam: React.FC<{
+  color?: string;
+  secondaryColor?: string;
+  borderRadius?: number;
+  strokeWidth?: number;
+  durationFrames?: number;
+  delay?: number;
+}> = ({
+  color,
+  secondaryColor = '#FFFFFF',
+  borderRadius = 28,
+  strokeWidth = 3.5,
+  durationFrames = 96,
+  delay = 0,
+}) => {
+  const frame = useCurrentFrame();
+  const th = useTheme();
+  const primary = color ?? th.accent;
+  const progress = ((((frame - delay) % durationFrames) + durationFrames) % durationFrames) / durationFrames;
+  const angle = progress * 360;
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        borderRadius,
+        padding: strokeWidth,
+        pointerEvents: 'none',
+        background: `conic-gradient(from ${angle}deg at 50% 50%, transparent 0deg, transparent 275deg, ${primary} 330deg, ${secondaryColor} 355deg, transparent 360deg)`,
+        WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+        WebkitMaskComposite: 'xor',
+        maskComposite: 'exclude',
+        filter: `drop-shadow(0 0 6px ${primary})`,
+      }}
+    />
+  );
+};
+
+/** Vibe Motion 风格：动态巡航聚光灯柔光层（提升画面景深与视觉焦点） */
+export const SpotlightOverlay: React.FC<{
+  color?: string;
+  opacity?: number;
+  xPercent?: number;
+  yPercent?: number;
+  radius?: number;
+  sweep?: boolean;
+}> = ({ color, opacity = 0.22, xPercent = 50, yPercent = 28, radius = 420, sweep = true }) => {
+  const frame = useCurrentFrame();
+  const th = useTheme();
+  const c = color ?? th.accent;
+  const cx = sweep ? xPercent + Math.sin(frame * 0.045) * 18 : xPercent;
+  const cy = sweep ? yPercent + Math.cos(frame * 0.032) * 10 : yPercent;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        pointerEvents: 'none',
+        borderRadius: 'inherit',
+        background: `radial-gradient(${radius}px circle at ${cx}% ${cy}%, ${c}, transparent 70%)`,
+        opacity,
+        mixBlendMode: th.isLight ? 'multiply' : 'screen',
+      }}
+    />
+  );
+};
+
+/** Vibe Motion 风格：截图/画面局部聚光灯聚焦框（放大镜式视线牵引） */
+export const FocusSpotlight: React.FC<{
+  x: number; // 百分比 0-100
+  y: number; // 百分比 0-100
+  size?: number; // 直径 px
+  label?: string;
+  start?: number;
+  color?: string;
+}> = ({ x, y, size = 210, label, start = 14, color }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const th = useTheme();
+  const c = color ?? th.accent;
+  if (frame < start) return null;
+  const p = spring({ frame: frame - start, fps, config: { damping: 12, stiffness: 200 } });
+  const pulse = 1 + Math.sin((frame - start) * 0.16) * 0.04;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        pointerEvents: 'none',
+      }}
+    >
+      {/* 柔和暗角压低周边，突出聚光点 */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: `radial-gradient(circle ${size * 0.62}px at ${x}% ${y}%, transparent 55%, rgba(0,0,0,0.58) 100%)`,
+          opacity: p,
+        }}
+      />
+      {/* 发光定位环 */}
+      <div
+        style={{
+          position: 'absolute',
+          left: `${x}%`,
+          top: `${y}%`,
+          width: size,
+          height: size,
+          transform: `translate(-50%, -50%) scale(${interpolate(p, [0, 1], [1.6, 1]) * pulse})`,
+          borderRadius: '50%',
+          border: `4px solid ${c}`,
+          boxShadow: `0 0 28px ${c}, inset 0 0 20px rgba(255,255,255,0.22)`,
+          opacity: p,
+        }}
+      />
+      {label && (
+        <div
+          style={{
+            position: 'absolute',
+            left: `${x}%`,
+            top: `calc(${y}% + ${size / 2 + 14}px)`,
+            transform: `translateX(-50%) scale(${p})`,
+            background: c,
+            color: th.accentText,
+            fontFamily: FONT,
+            fontWeight: 900,
+            fontSize: 26,
+            padding: '5px 16px',
+            borderRadius: 999,
+            whiteSpace: 'nowrap',
+            boxShadow: '0 8px 22px rgba(0,0,0,0.5)',
+          }}
+        >
+          {label}
+        </div>
+      )}
     </div>
   );
 };

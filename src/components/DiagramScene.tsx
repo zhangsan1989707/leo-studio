@@ -3,7 +3,7 @@ import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { evolvePath } from '@remotion/paths';
 import { DiagramLane, SceneVisual } from '../types';
 import { FONT, MONO, toneColor, useTheme } from './Theme';
-import { Kicker, LightSweep, Pop, SceneCtx, TitleReveal, resolveCue } from './fx';
+import { BorderBeam, Kicker, LightSweep, Pop, SceneCtx, SpotlightOverlay, TitleReveal, resolveCue } from './fx';
 import { Sfx } from './Sfx';
 
 const lanePalette = (tone: DiagramLane['tone'], accent: string, accentGlow: string) => {
@@ -296,7 +296,9 @@ const DiagramLaneCard: React.FC<{
         </div>
       )}
 
+      {!dimmed && <SpotlightOverlay color={pal.color} opacity={0.18} radius={460} />}
       {!dimmed && <LightSweep start={start + 12} every={70} />}
+      {!dimmed && <BorderBeam color={pal.color} borderRadius={28} strokeWidth={3.5} durationFrames={88} delay={start} />}
       <Sfx kind={idx === 0 ? 'whoosh' : 'ding'} at={start} volume={0.5} />
     </div>
   );

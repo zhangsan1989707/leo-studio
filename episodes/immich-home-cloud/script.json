@@ -224,34 +224,39 @@
               "label": "旧硬件复活",
               "nodes": [
                 {
-                  "title": "旧电脑 / 迷你主机",
                   "sub": "接一块大容量机械硬盘",
-                  "tone": "cyan"
+                  "label": "旧电脑 / 迷你主机",
+                  "icon": "⚡"
                 },
                 {
-                  "title": "Docker 一键部署",
                   "sub": "开源免费零订阅门槛",
-                  "tone": "yellow"
+                  "label": "Docker 一键部署",
+                  "icon": "🚀"
                 }
-              ]
+              ],
+              "tone": "cyan"
             },
             {
               "label": "全家体验",
               "nodes": [
                 {
-                  "title": "手机无感自动备份",
                   "sub": "原图实况视频全量保留",
-                  "tone": "green"
+                  "label": "手机无感自动备份",
+                  "icon": "🔧"
                 },
                 {
-                  "title": "本地 AI 语义搜图",
                   "sub": "隐私不出门，换机省两千",
-                  "tone": "yellow"
+                  "label": "本地 AI 语义搜图",
+                  "icon": "✨"
                 }
-              ]
+              ],
+              "tone": "green"
             }
           ],
-          "summary": "买手机直接选 256G，省下的差价够买 8TB 家庭硬盘"
+          "summary": {
+            "text": "买手机直接选 256G，省下的差价够买 8TB 家庭硬盘",
+            "tone": "yellow"
+          }
         },
         "sfxCues": [
           {

@@ -6,7 +6,7 @@
     "8.0万星神器",
     "免费平替笔记"
   ],
-  "coverImage": "episodes/appflowy-notion-alt/images/hero.jpg",
+  "coverImage": "episodes/appflowy-notion-alt/media/m_cover_image_1_2.png",
   "coverChips": [
     {
       "icon": "📝",
@@ -68,8 +68,8 @@
         ],
         "video": {
           "fallbackImages": [
-            "episodes/appflowy-notion-alt/images/hero.jpg",
-            "episodes/appflowy-notion-alt/images/ui_demo.jpg"
+            "episodes/appflowy-notion-alt/media/m_cover_image_1_2.png",
+            "episodes/appflowy-notion-alt/media/m_cover_image_4_2.png"
           ],
           "fallbackImage": "episodes/appflowy-notion-alt/images/hero.jpg",
           "motion": "cinematic",
@@ -129,7 +129,7 @@
           "零学习成本"
         ],
         "media": {
-          "src": "episodes/appflowy-notion-alt/images/ui_demo.jpg",
+          "src": "episodes/appflowy-notion-alt/media/m_cover_image_4_2.png",
           "aspect": "16:9",
           "badge": "📝 Docs + Wiki + Projects + AI",
           "caption": "兼容熟悉的块级编辑与快捷键，个人笔记和团队协作全搞定",

@@ -224,34 +224,39 @@
               "label": "阶段一 · 记忆漫游",
               "nodes": [
                 {
-                  "title": "单张输入照片",
                   "sub": "支持实拍图 / 概念画",
-                  "tone": "cyan"
+                  "label": "单张输入照片",
+                  "icon": "⚡"
                 },
                 {
-                  "title": "逐帧 3D 几何路由",
                   "sub": "回头自动检索历史画面防遗忘",
-                  "tone": "yellow"
+                  "label": "逐帧 3D 几何路由",
+                  "icon": "🚀"
                 }
-              ]
+              ],
+              "tone": "cyan"
             },
             {
               "label": "阶段二 · 实时交互",
               "nodes": [
                 {
-                  "title": "自增强抗漂移",
                   "sub": "长距离探索画质不糊不崩",
-                  "tone": "green"
+                  "label": "自增强抗漂移",
+                  "icon": "🔧"
                 },
                 {
-                  "title": "显式 3D 世界输出",
                   "sub": "支持自由漫游与机器人仿真",
-                  "tone": "yellow"
+                  "label": "显式 3D 世界输出",
+                  "icon": "✨"
                 }
-              ]
+              ],
+              "tone": "green"
             }
           ],
-          "summary": "注：代码 Apache 2.0 开源，模型权重目前供科研与开发学习使用"
+          "summary": {
+            "text": "注：代码 Apache 2.0 开源，模型权重目前供科研与开发学习使用",
+            "tone": "yellow"
+          }
         },
         "sfxCues": [
           {

@@ -6,7 +6,7 @@
     "3.1万星神器",
     "阿里开源编程"
   ],
-  "coverImage": "episodes/qwen-code-agent/images/hero.jpg",
+  "coverImage": "episodes/qwen-code-agent/media/settings-popup_2.png",
   "coverChips": [
     {
       "icon": "💻",
@@ -68,8 +68,8 @@
         ],
         "video": {
           "fallbackImages": [
-            "episodes/qwen-code-agent/images/hero.jpg",
-            "episodes/qwen-code-agent/images/ui_demo.jpg"
+            "episodes/qwen-code-agent/media/settings-popup_2.png",
+            "episodes/qwen-code-agent/media/dark_2.png"
           ],
           "fallbackImage": "episodes/qwen-code-agent/images/hero.jpg",
           "motion": "cinematic",
@@ -129,7 +129,7 @@
           "网页工作台"
         ],
         "media": {
-          "src": "episodes/qwen-code-agent/images/ui_demo.jpg",
+          "src": "episodes/qwen-code-agent/media/dark_2.png",
           "aspect": "16:9",
           "badge": "💻 Terminal + IDE + Desktop + Web Shell",
           "caption": "自带自动记忆、MCP 工具与多智能体协作，改大项目不乱套",

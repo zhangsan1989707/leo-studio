@@ -6,7 +6,7 @@
     "1.1万星神器",
     "网页直连远控！"
   ],
-  "coverImage": "episodes/crossdesk-remote/images/hero.jpg",
+  "coverImage": "episodes/crossdesk-remote/media/web-client_2.png",
   "coverChips": [
     {
       "icon": "🖥️",
@@ -75,7 +75,9 @@
           "motion": "cinematic",
           "layout": "fullscreen",
           "badge": "⭐ GitHub 11.5K Stars",
-          "muted": true
+          "muted": true,
+          "src": "episodes/crossdesk-remote/clips/mcp-minesweeper_2.mp4",
+          "loop": true
         },
         "lines": [
           {
@@ -128,7 +130,7 @@
           "网页打开就能连"
         ],
         "media": {
-          "src": "episodes/crossdesk-remote/images/ui_demo.jpg",
+          "src": "episodes/crossdesk-remote/media/desktop-main-zh_2.png",
           "aspect": "16:9",
           "badge": "🌐 Web Client + 全桌面端",
           "caption": "支持浏览器直接接入，临时远程救急不用到处装软件",

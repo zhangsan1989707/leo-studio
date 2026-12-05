@@ -6,7 +6,7 @@
     "3.7万星神器",
     "Mac菜单神装"
   ],
-  "coverImage": "episodes/vorssaint-mac-utils/images/hero.jpg",
+  "coverImage": "episodes/vorssaint-mac-utils/media/permissions_2.png",
   "coverChips": [
     {
       "icon": "🍎",
@@ -74,7 +74,9 @@
           "motion": "cinematic",
           "layout": "fullscreen",
           "badge": "⭐ GitHub 37.4K Stars · GPL-3.0",
-          "muted": true
+          "muted": true,
+          "src": "episodes/vorssaint-mac-utils/clips/demo_2.mp4",
+          "loop": true
         },
         "lines": [
           {
@@ -127,7 +129,7 @@
           "一点即用"
         ],
         "media": {
-          "src": "episodes/vorssaint-mac-utils/images/ui_demo.jpg",
+          "src": "episodes/vorssaint-mac-utils/media/panel-mixer_2.png",
           "aspect": "16:9",
           "badge": "🍎 Free & Open-Source macOS Toolkit",
           "caption": "告别菜单栏挤满十几个图标，常用工具一个入口搞定",

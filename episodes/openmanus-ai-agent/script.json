@@ -1,0 +1,354 @@
+{
+  "slug": "openmanus-ai-agent",
+  "title": "5.9万星神器！零门槛把通用AI员工搬回家",
+  "shortTitle": "零门槛把通用AI员工搬回家",
+  "coverTitle": [
+    "5.9万星",
+    "开源AI员工"
+  ],
+  "coverImage": "episodes/openmanus-ai-agent/images/case_1.png",
+  "coverChips": [
+    {
+      "icon": "🔓",
+      "label": "免邀请码直用",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🧭",
+      "label": "自主拆解任务",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🌐",
+      "label": "自动上网查数",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "MIT免费开源",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 狂飙 5.9 万星的现象级开源通用智能体 FoundationAgents/OpenManus！无需任何邀请码，输入复杂需求就能像真人一样自动规划步骤、调用浏览器搜集信息并直接交付成品报告或网页，MIT 协议完全开源免费！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "智能体",
+    "AI工具",
+    "效率神器"
+  ],
+  "pinQuestion": "想要这个 5.9 万星开源通用 AI 员工的项目直达地址和部署清单，评论区直接打【员工】我发你！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "agent_swarm",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破五点九万星！不用等邀请码，免费开源就能让AI像真人一样从头干到尾，直接给你交成品！",
+      "visual": {
+        "kicker": "GitHub 飙破 5.9 万星 · 通用智能体",
+        "emphasis": [
+          "五点九万星",
+          "不用等邀请码",
+          "直接给你交成品"
+        ],
+        "redWords": [
+          "五点九万星",
+          "不用等邀请码"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/openmanus-ai-agent/images/case_1.png",
+            "episodes/openmanus-ai-agent/images/case_2.png"
+          ],
+          "fallbackImage": "episodes/openmanus-ai-agent/images/case_1.png",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🤖 GitHub 59.1K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 飙破 5.9 万星！",
+            "tone": "yellow",
+            "at": "五点九万星"
+          },
+          {
+            "text": "不用等邀请码的通用 AI 员工！",
+            "tone": "white",
+            "at": "不用等邀请码"
+          },
+          {
+            "text": "自动上网干活 · 直接交成品！",
+            "tone": "red",
+            "at": "直接给你交成品"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "五点九万星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "直接给你交成品",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-case1",
+      "type": "media",
+      "narration": "直接看官方交付成品！丢给它一个旅行规划需求，它自己上网查路线、排日程、算预算，直接生成一整套图文网页！",
+      "visual": {
+        "kicker": "官方真实交付案例",
+        "title": "查路线 · 排日程 · 算预算，一键出成品网页",
+        "titleAt": "官方交付成品",
+        "bgImage": "episodes/openmanus-ai-agent/images/case_2.png",
+        "emphasis": [
+          "官方交付成品",
+          "自己上网查路线",
+          "一整套图文网页"
+        ],
+        "redWords": [
+          "一整套图文网页"
+        ],
+        "media": {
+          "src": "episodes/openmanus-ai-agent/images/case_1.png",
+          "aspect": "16:9",
+          "badge": "🗺️ OpenManus 实测交付",
+          "caption": "FoundationAgents/OpenManus · 自动联网调研并生成完整行程方案",
+          "pan": "zoom-in",
+          "at": "官方交付成品"
+        },
+        "explain": {
+          "text": "不再只给你吐一段文字建议，而是直接交付可打开的完整成果",
+          "at": "一整套图文网页"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "官方交付成品",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-media-case2",
+      "type": "media",
+      "narration": "更厉害的是默认内置浏览器自动化引擎！不管是做网站审计、写研报还是整理竞品数据，全程自主拆解步骤跑完！",
+      "visual": {
+        "kicker": "内置浏览器与工具调用",
+        "title": "自动拆解多步任务，全程无需你盯盘",
+        "titleAt": "浏览器自动化引擎",
+        "bgImage": "episodes/openmanus-ai-agent/images/case_1.png",
+        "emphasis": [
+          "浏览器自动化引擎",
+          "写研报",
+          "自主拆解步骤"
+        ],
+        "redWords": [
+          "自主拆解步骤"
+        ],
+        "media": {
+          "src": "episodes/openmanus-ai-agent/images/case_2.png",
+          "aspect": "16:9",
+          "badge": "⚡ 全自主执行链",
+          "caption": "默认挂载 Browser Use 浏览器能力，自动搜索、截图并生成交付文档",
+          "pan": "zoom-in",
+          "at": "浏览器自动化引擎"
+        },
+        "explain": {
+          "text": "任务拆解、上网检索、写代码、出成品全部在一个框架里打通",
+          "at": "自主拆解步骤"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "自主拆解步骤",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-agent",
+      "type": "diagram",
+      "narration": "闭源平台既要抢邀请码又限制额度，而这款开源通用智能体不仅零门槛本地部署，还能自由接入你手头的任意大模型！",
+      "visual": {
+        "kicker": "闭源排队 vs 开源自建",
+        "title": "零邀请码 · 自由换模型 · 真正归你所有",
+        "titleAt": "抢邀请码",
+        "emphasis": [
+          "抢邀请码",
+          "零门槛本地部署",
+          "任意大模型"
+        ],
+        "redWords": [
+          "零门槛本地部署"
+        ],
+        "diagram": {
+          "stageTag": "OPEN GENERAL AI AGENT",
+          "lanes": [
+            {
+              "label": "闭源通用智能体",
+              "status": "一码难求 · 高价限额",
+              "tone": "red",
+              "at": "抢邀请码",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🎫",
+                  "label": "苦等邀请码",
+                  "sub": "排队门槛极高"
+                },
+                {
+                  "icon": "💸",
+                  "label": "额度按次扣",
+                  "sub": "跑几次就见底"
+                },
+                {
+                  "icon": "🔒",
+                  "label": "黑盒不可改",
+                  "sub": "无法接本地数据"
+                }
+              ],
+              "metrics": [
+                "❌ 看得见用不上，想定制更是没门"
+              ]
+            },
+            {
+              "label": "OpenManus 开源版",
+              "status": "MIT 开源 · 随装随跑",
+              "tone": "green",
+              "at": "零门槛本地部署",
+              "nodes": [
+                {
+                  "icon": "🔓",
+                  "label": "零邀请码",
+                  "sub": "克隆代码立刻用"
+                },
+                {
+                  "icon": "🔌",
+                  "label": "任意模型接",
+                  "sub": "自由配 API 控成本"
+                },
+                {
+                  "icon": "🛠️",
+                  "label": "自带工具链",
+                  "sub": "浏览器+代码全打通"
+                }
+              ],
+              "metrics": [
+                "✅ 5.9 万星现象级项目，人人拥有专属 AI 员工"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "MIT 协议免费开源 · 把通用 AI 员工装进自己电脑",
+            "tone": "green",
+            "at": "任意大模型"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "任意大模型",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 OpenManus，克隆仓库装完依赖填上接口就能跑，怕刷走找不到赶紧先收藏！",
+      "visual": {
+        "kicker": "开源地址 · 极速启动",
+        "title": "GitHub 搜 FoundationAgents/OpenManus",
+        "titleAt": "OpenManus",
+        "bgImage": "episodes/openmanus-ai-agent/images/case_1.png",
+        "emphasis": [
+          "OpenManus",
+          "克隆仓库",
+          "赶紧先收藏"
+        ],
+        "redWords": [
+          "OpenManus"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【员工】领地址 👇",
+          "at": "赶紧先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — FoundationAgents/OpenManus (59.1K ★)",
+        "code": [
+          "# 项目仓库：github.com/FoundationAgents/OpenManus",
+          "# 开源协议：MIT（免邀请码，完全开源免费）",
+          "",
+          "git clone https://github.com/FoundationAgents/OpenManus.git",
+          "uv pip install -r requirements.txt",
+          "✓ 内置 Browser Use 自动化 | ✓ 自由接入任意大模型"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "赶紧先收藏",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "想做调研报告扣一，想规划旅行攻略扣二，要地址评论区打员工！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "调研报告扣一",
+          "旅行攻略扣二",
+          "打员工"
+        ],
+        "engagePrompt": {
+          "text": "做研报扣 1 / 规划扣 2 · 要地址打【员工】👇",
+          "at": "调研报告扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 5.9 万星：FoundationAgents/OpenManus",
+            "tone": "yellow"
+          },
+          {
+            "text": "零邀请码自主拆解任务、联网调研并交付成品",
+            "tone": "cyan"
+          },
+          {
+            "text": "内置浏览器自动化能力，MIT 协议完全免费开源",
+            "tone": "green"
+          }
+        ],
+        "question": "你最想让这位开源 AI 员工帮你做调研报告（扣 1），还是自动规划旅行攻略（扣 2）？要地址打【员工】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "slug": "open-autoglm-phone",
+  "title": "2.7万星神器！一句话让AI自动操控你的手机",
+  "shortTitle": "一句话让AI自动操控手机",
+  "coverTitle": [
+    "2.7万星",
+    "AI自动控手机"
+  ],
+  "coverImage": "episodes/open-autoglm-phone/images/demo_2.png",
+  "coverChips": [
+    {
+      "icon": "📱",
+      "label": "看屏自动点",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🗣️",
+      "label": "中文嘴炮下令",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🛡️",
+      "label": "敏感步人工接管",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "国产免费开源",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 飙破 2.7 万星的国产开源手机智能体框架 zai-org/Open-AutoGLM！只要说一句中文指令，AI 就能看懂手机屏幕内容并自动跳转应用完成操作，内置登录与验证码人工接管安全机制，Apache-2.0 完全开源免费！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI手机",
+    "效率神器",
+    "黑科技"
+  ],
+  "pinQuestion": "想要这个 2.7 万星国产开源手机智能体的项目直达地址和连接教程，评论区直接打【手机】我发你！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破两点七万星！动动嘴说句话，AI直接接管手机帮你点完所有操作，还是国产免费开源神器！",
+      "visual": {
+        "kicker": "GitHub 飙破 2.7 万星 · 手机智能体",
+        "emphasis": [
+          "两点七万星",
+          "直接接管手机",
+          "国产免费开源"
+        ],
+        "redWords": [
+          "两点七万星",
+          "直接接管手机"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/open-autoglm-phone/images/demo_1.png",
+            "episodes/open-autoglm-phone/images/demo_2.png"
+          ],
+          "fallbackImage": "episodes/open-autoglm-phone/images/demo_1.png",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "📱 GitHub 27K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 飙破 2.7 万星！",
+            "tone": "yellow",
+            "at": "两点七万星"
+          },
+          {
+            "text": "动动嘴让 AI 自动点手机！",
+            "tone": "white",
+            "at": "直接接管手机"
+          },
+          {
+            "text": "国产开源 · 免费本地部署！",
+            "tone": "red",
+            "at": "国产免费开源"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "两点七万星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "直接接管手机",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-demo1",
+      "type": "media",
+      "narration": "直接看官方真实画面！只要说一句打开小红书搜美食，它自己看懂手机屏幕，自动点击、输入、翻页一气呵成！",
+      "visual": {
+        "kicker": "视觉看屏 · 自动规划点击",
+        "title": "说句中文指令，自动打开应用跑完全程",
+        "titleAt": "官方真实画面",
+        "bgImage": "episodes/open-autoglm-phone/images/demo_3.png",
+        "emphasis": [
+          "官方真实画面",
+          "打开小红书搜美食",
+          "一气呵成"
+        ],
+        "redWords": [
+          "一气呵成"
+        ],
+        "media": {
+          "src": "episodes/open-autoglm-phone/images/demo_2.png",
+          "aspect": "16:9",
+          "badge": "📲 Open-AutoGLM 实机演示",
+          "caption": "zai-org/Open-AutoGLM · 视觉语言模型精准识别中文应用界面",
+          "pan": "zoom-in",
+          "at": "官方真实画面"
+        },
+        "explain": {
+          "text": "专门针对中文手机应用深度优化，无需繁琐脚本直接理解屏幕",
+          "at": "一气呵成"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "官方真实画面",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-media-safe",
+      "type": "media",
+      "narration": "最贴心的是内置安全防线！一旦遇到支付、登录或短信验证码，系统自动暂停交给你人工接管，绝不乱点！",
+      "visual": {
+        "kicker": "敏感操作安全确认",
+        "title": "遇支付与验证码自动暂停，绝不越权乱点",
+        "titleAt": "内置安全防线",
+        "bgImage": "episodes/open-autoglm-phone/images/demo_1.png",
+        "emphasis": [
+          "内置安全防线",
+          "短信验证码",
+          "人工接管",
+          "绝不乱点"
+        ],
+        "redWords": [
+          "人工接管"
+        ],
+        "media": {
+          "src": "episodes/open-autoglm-phone/images/demo_3.png",
+          "aspect": "16:9",
+          "badge": "🛡️ 安全确认机制",
+          "caption": "支持无线远程调试连接，安卓与主流中文应用全适配",
+          "pan": "zoom-in",
+          "at": "内置安全防线"
+        },
+        "explain": {
+          "text": "关键一步始终由你拍板，兼顾自动化爽感与账号资金安全",
+          "at": "绝不乱点"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "人工接管",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-phone",
+      "type": "diagram",
+      "narration": "不用买高价旗舰机，普通手机连上开源视觉模型框架，立刻变身能听懂人话的随身智能助理！",
+      "visual": {
+        "kicker": "普通手机秒变 AI 手机",
+        "title": "开源视觉框架，人人免费解锁手机自动化",
+        "titleAt": "普通手机",
+        "emphasis": [
+          "普通手机",
+          "视觉模型框架",
+          "随身智能助理"
+        ],
+        "redWords": [
+          "随身智能助理"
+        ],
+        "diagram": {
+          "stageTag": "OPEN PHONE AGENT",
+          "lanes": [
+            {
+              "label": "传统语音助手",
+              "status": "听不懂复杂指令 · 跨不了应用",
+              "tone": "red",
+              "at": "普通手机",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "⏰",
+                  "label": "只会定闹钟",
+                  "sub": "进不了第三方App"
+                },
+                {
+                  "icon": "🧱",
+                  "label": "生态壁垒死",
+                  "sub": "不能跨步连点"
+                },
+                {
+                  "icon": "💸",
+                  "label": "捆绑新机",
+                  "sub": "老手机用不上"
+                }
+              ],
+              "metrics": [
+                "❌ 喊完还得自己手动点十几次屏幕"
+              ]
+            },
+            {
+              "label": "Open-AutoGLM 开源框架",
+              "status": "视觉看屏 · 跨App连跑",
+              "tone": "green",
+              "at": "视觉模型框架",
+              "nodes": [
+                {
+                  "icon": "👁️",
+                  "label": "多模态看屏",
+                  "sub": "中文App精准识别"
+                },
+                {
+                  "icon": "🤖",
+                  "label": "自动规划点击",
+                  "sub": "支持WiFi远程控"
+                },
+                {
+                  "icon": "🛡️",
+                  "label": "敏感步人工确认",
+                  "sub": "安全可控不越权"
+                }
+              ],
+              "metrics": [
+                "✅ 2.7 万星开源方案，普通手机直接上车"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "模型与代码全开源 · 中文手机场景深度优化",
+            "tone": "green",
+            "at": "随身智能助理"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "随身智能助理",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 Open-AutoGLM，已经在 GitHub 狂飙两万七千星，支持无线连接手机，赶紧先收藏！",
+      "visual": {
+        "kicker": "开源地址 · 快速上手",
+        "title": "GitHub 搜 zai-org/Open-AutoGLM",
+        "titleAt": "Open-AutoGLM",
+        "bgImage": "episodes/open-autoglm-phone/images/demo_1.png",
+        "emphasis": [
+          "Open-AutoGLM",
+          "两万七千星",
+          "赶紧先收藏"
+        ],
+        "redWords": [
+          "Open-AutoGLM"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【手机】领地址 👇",
+          "at": "赶紧先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — zai-org/Open-AutoGLM (27K ★)",
+        "code": [
+          "# 项目仓库：github.com/zai-org/Open-AutoGLM",
+          "# 开源协议：Apache-2.0（模型与框架全开源）",
+          "",
+          "▶ 专属模型：AutoGLM-Phone-9B（中文应用深度优化）",
+          "▶ 连接方式：支持 USB 与 WiFi 远程调试接管",
+          "✓ 跨应用自动执行 | ✓ 登录/验证码自动人工接管"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "赶紧先收藏",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "想自动搜攻略扣一，想自动打卡领券扣二，要地址评论区打手机！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "搜攻略扣一",
+          "打卡领券扣二",
+          "打手机"
+        ],
+        "engagePrompt": {
+          "text": "搜攻略扣 1 / 领券扣 2 · 要地址打【手机】👇",
+          "at": "搜攻略扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 2.7 万星：zai-org/Open-AutoGLM",
+            "tone": "yellow"
+          },
+          {
+            "text": "自然语言驱动手机自动操作，中文应用深度优化",
+            "tone": "cyan"
+          },
+          {
+            "text": "内置敏感操作人工接管机制，Apache-2.0 免费开源",
+            "tone": "green"
+          }
+        ],
+        "question": "你最想让 AI 帮你自动搜攻略比价（扣 1），还是自动打卡领券（扣 2）？要地址打【手机】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

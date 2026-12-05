@@ -6,7 +6,7 @@
     "3.3万星神器",
     "整本PDF秒转"
   ],
-  "coverImage": "episodes/unlimited-ocr-baidu/images/hero.jpg",
+  "coverImage": "episodes/unlimited-ocr-baidu/media/unlimited-logo_2.jpg",
   "coverChips": [
     {
       "icon": "📄",
@@ -68,8 +68,7 @@
         ],
         "video": {
           "fallbackImages": [
-            "episodes/unlimited-ocr-baidu/images/hero.jpg",
-            "episodes/unlimited-ocr-baidu/images/ui_demo.jpg"
+            "episodes/unlimited-ocr-baidu/media/unlimited-logo_2.jpg"
           ],
           "fallbackImage": "episodes/unlimited-ocr-baidu/images/hero.jpg",
           "motion": "cinematic",
@@ -129,7 +128,7 @@
           "长视野解析"
         ],
         "media": {
-          "src": "episodes/unlimited-ocr-baidu/images/ui_demo.jpg",
+          "src": "episodes/unlimited-ocr-baidu/media/unlimited-logo_2.jpg",
           "aspect": "16:9",
           "badge": "📄 One-shot Long-horizon Parsing",
           "caption": "打破传统单页孤立识别局限，长文档结构完整输出",

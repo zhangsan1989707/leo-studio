@@ -1,0 +1,302 @@
+{
+  "slug": "lyra2-photo-to-3d-world",
+  "title": "英伟达开源神作！一张普通照片秒变可走进的3D世界",
+  "shortTitle": "英伟达开源照片秒变3D世界",
+  "coverTitle": [
+    "英伟达开源",
+    "照片变3D世界"
+  ],
+  "coverImage": "episodes/lyra2-photo-to-3d-world/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "🌍",
+      "label": "单图建世界",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🚶",
+      "label": "自由漫游",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🤖",
+      "label": "机器人仿真",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⚡",
+      "label": "英伟达开源",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "英伟达重磅开源 3D 世界模型 Lyra 2.0（nv-tlabs/lyra）：只要丢进去一张普通平面照片，就能生成一个能走进去自由探索、回头看风景不变形、甚至能放进机器人仿真的持久 3D 世界！",
+  "tags": [
+    "英伟达",
+    "AI黑科技",
+    "3D世界",
+    "GitHub",
+    "前沿科技"
+  ],
+  "pinQuestion": "如果能把你手机里的一张照片变成可以走进去的 3D 世界，你最想走进哪张照片？想要英伟达 Lyra 开源地址评论区打【3D】！",
+  "contentTrack": "ai_frontier",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "太科幻了！英伟达刚刚把这套三维世界模型直接开源：随便丢进去一张普通照片，你能直接迈步走进去看风景，连回头看都不会穿帮！",
+      "visual": {
+        "kicker": "AI 前沿奇观 · 英伟达开源",
+        "emphasis": [
+          "太科幻了",
+          "普通照片",
+          "迈步走进去"
+        ],
+        "redWords": [
+          "迈步走进去"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/lyra2-photo-to-3d-world/images/hero.jpg",
+            "episodes/lyra2-photo-to-3d-world/images/ui_1.jpg",
+            "episodes/lyra2-photo-to-3d-world/images/ui_2.jpg"
+          ],
+          "fallbackImage": "episodes/lyra2-photo-to-3d-world/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🌍 NVIDIA Project Lyra 2.0 · 开源代码",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "只给 AI 一张普通平面照片？",
+            "tone": "white",
+            "at": "普通照片"
+          },
+          {
+            "text": "英伟达开源：秒变可走进漫游的 3D 世界！",
+            "tone": "yellow",
+            "at": "迈步走进去"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "太科幻了",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "迈步走进去",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "这套项目叫 Lyra 二代，不仅开源了核心代码，还放出了可视化交互界面。以前视频模型镜头一转，身后的房子就变样，它却能死死记住空间几何！",
+      "visual": {
+        "kicker": "核心突破 · 告别空间遗忘",
+        "title": "走过一条街再回头，建筑和光影依然严丝合缝",
+        "titleAt": "死死记住空间几何",
+        "bgImage": "episodes/lyra2-photo-to-3d-world/images/ui_1.jpg",
+        "emphasis": [
+          "可视化交互界面",
+          "房子就变样",
+          "死死记住空间几何"
+        ],
+        "redWords": [
+          "死死记住空间几何"
+        ],
+        "media": {
+          "src": "episodes/lyra2-photo-to-3d-world/images/ui_1.jpg",
+          "aspect": "16:9",
+          "badge": "🎥 长距离空间一致 + 实时 3D 渲染",
+          "caption": "先生成全局几何一致的长程漫游视频，再一键重建为显式 3D 场景",
+          "pan": "zoom-in",
+          "at": "可视化交互界面"
+        },
+        "explain": {
+          "text": "不再是“只能看不能动”的假动画，而是真正可实时交互的三维空间",
+          "at": "死死记住空间几何"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "死死记住空间几何",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "它到底能颠覆什么？第一，游戏和影视团队以前建一座虚拟城要几周，现在一张概念图几分钟出场景；第二，还能把机器人直接放进去做低成本物理训练！",
+      "visual": {
+        "kicker": "两大落地引爆点",
+        "bgImage": "episodes/lyra2-photo-to-3d-world/images/ui_2.jpg",
+        "emphasis": [
+          "几周",
+          "几分钟出场景",
+          "机器人"
+        ],
+        "redWords": [
+          "几分钟出场景"
+        ],
+        "collage": {
+          "masthead": "三维世界模型前沿拆解",
+          "issue": "NVIDIA LYRA 2.0",
+          "headline": "从单张照片，直接长出可交互数字世界",
+          "subhead": "源码采用 Apache 2.0 协议 · 已开放交互界面",
+          "palette": "dark",
+          "stamp": {
+            "text": "次元破壁",
+            "at": "几分钟出场景"
+          },
+          "items": [
+            {
+              "tag": "应用 01 · 影视与游戏",
+              "title": "一张实景或概念图直接生成可漫游 3D 舞台，省掉数周建模。",
+              "stat": "分钟级",
+              "src": "episodes/lyra2-photo-to-3d-world/images/hero.jpg",
+              "at": "几分钟出场景"
+            },
+            {
+              "tag": "应用 02 · 具身智能仿真",
+              "title": "把实体机器人模型丢进生成的 3D 房间里提前练走路和避障。",
+              "stat": "真仿真",
+              "src": "episodes/lyra2-photo-to-3d-world/images/ui_2.jpg",
+              "at": "机器人"
+            }
+          ],
+          "summary": {
+            "text": "老照片复原故乡街景、装修样板间漫游，正在变成普通人随手能玩的事",
+            "at": "机器人"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "几分钟出场景",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-flow",
+      "type": "diagram",
+      "narration": "核心秘密在于两阶段架构：它给每一帧绑定三维坐标做记忆检索，同时用自增强训练自动纠正画面漂移，难怪走再远也不崩！",
+      "visual": {
+        "kicker": "底层黑科技原理",
+        "bgImage": "episodes/lyra2-photo-to-3d-world/images/hero.jpg",
+        "emphasis": [
+          "两阶段架构",
+          "记忆检索",
+          "走再远也不崩"
+        ],
+        "redWords": [
+          "走再远也不崩"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 收藏这条前沿突破 · 评论区打【3D】领开源地址 👇",
+          "at": "走再远也不崩",
+          "icon": "🌍",
+          "tone": "yellow"
+        },
+        "diagram": {
+          "stageTag": "Lyra 2.0 两阶段世界重建",
+          "lanes": [
+            {
+              "label": "阶段一 · 记忆漫游",
+              "nodes": [
+                {
+                  "title": "单张输入照片",
+                  "sub": "支持实拍图 / 概念画",
+                  "tone": "cyan"
+                },
+                {
+                  "title": "逐帧 3D 几何路由",
+                  "sub": "回头自动检索历史画面防遗忘",
+                  "tone": "yellow"
+                }
+              ]
+            },
+            {
+              "label": "阶段二 · 实时交互",
+              "nodes": [
+                {
+                  "title": "自增强抗漂移",
+                  "sub": "长距离探索画质不糊不崩",
+                  "tone": "green"
+                },
+                {
+                  "title": "显式 3D 世界输出",
+                  "sub": "支持自由漫游与机器人仿真",
+                  "tone": "yellow"
+                }
+              ]
+            }
+          ],
+          "summary": "注：代码 Apache 2.0 开源，模型权重目前供科研与开发学习使用"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "记忆检索",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你最想走进童年老照片扣一，还是科幻游戏世界扣二？关注看前沿科技！",
+      "visual": {
+        "kicker": "AI风向标 · 前沿科技奇观",
+        "bgImage": "episodes/lyra2-photo-to-3d-world/images/hero.jpg",
+        "emphasis": [
+          "老照片扣一",
+          "游戏世界扣二",
+          "前沿科技"
+        ],
+        "engagePrompt": {
+          "text": "童年老照片扣 1 / 科幻世界扣 2 · 打【3D】领地址 🌍",
+          "at": "老照片扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "英伟达开源 Lyra 2.0：单张照片秒变可漫游 3D 世界",
+            "tone": "yellow"
+          },
+          {
+            "text": "逐帧几何记忆路由，走远回头看风景依然不穿帮",
+            "tone": "cyan"
+          },
+          {
+            "text": "已开放源码与交互界面，赋能游戏建模与机器人仿真",
+            "tone": "green"
+          }
+        ],
+        "question": "如果能走进一张照片，你选童年老照片（扣 1），还是科幻世界（扣 2）？",
+        "cta": "关注 AI风向标 · 每天带你开眼界"
+      }
+    }
+  ]
+}

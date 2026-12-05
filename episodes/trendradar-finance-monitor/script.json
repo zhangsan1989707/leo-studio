@@ -1,0 +1,302 @@
+{
+  "slug": "trendradar-finance-monitor",
+  "title": "4.5万星神器！财联社加全网热搜自动盯盘推微信",
+  "shortTitle": "4万星全网热点财经监控神器",
+  "coverTitle": [
+    "4.5万星",
+    "AI帮你盯热搜"
+  ],
+  "coverImage": "episodes/trendradar-finance-monitor/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "📡",
+      "label": "盯35个平台",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "📈",
+      "label": "财联社快讯",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "💬",
+      "label": "1分钟推微信",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "免编程开源",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "GitHub 4.5 万星开源舆情与热点雷达 sansan0/TrendRadar：24 小时自动监控财联社、华尔街见闻、抖音、知乎、B站等 35 个平台，关键词命中 1 分钟推送到微信/飞书/钉钉，还能用 AI 对话做趋势和情感分析，无需编程！",
+  "tags": [
+    "GitHub",
+    "开源神器",
+    "财经资讯",
+    "信息差",
+    "效率工具"
+  ],
+  "pinQuestion": "想要这个 4.5 万星全网热点与财经盯盘神器的 GitHub 地址和零代码配置法，评论区直接打【开源】或【盯盘】！你最想监控哪个行业或关键词？",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "capital_game",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破四点五万星！还在十几个软件里来回刷财经快讯和热搜？这款免编程开源雷达，帮你二十四小时全自动盯盘，一有异动一分钟直接推到微信！",
+      "visual": {
+        "kicker": "打工人信息差武器 · 4.5 万星",
+        "emphasis": [
+          "四点五万星",
+          "全自动盯盘",
+          "一分钟直接推到微信"
+        ],
+        "redWords": [
+          "四点五万星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/trendradar-finance-monitor/images/hero.jpg",
+            "episodes/trendradar-finance-monitor/images/ui_1.jpg",
+            "episodes/trendradar-finance-monitor/images/ui_2.jpg"
+          ],
+          "fallbackImage": "episodes/trendradar-finance-monitor/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "📡 sansan0/TrendRadar · 45.2k ⭐",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "每天刷 10 个软件还是慢人一步？",
+            "tone": "white",
+            "at": "全自动盯盘"
+          },
+          {
+            "text": "4.5万星雷达：35大平台异动秒推微信！",
+            "tone": "yellow",
+            "at": "一分钟直接推到微信"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "四点五万星",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "一分钟直接推到微信",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "它叫 TrendRadar，一口气接通财联社、华尔街见闻、知乎、抖音等三十五个主流平台。你只管填上关心的板块、公司或行业词，垃圾八卦自动过滤！",
+      "visual": {
+        "kicker": "官方界面实拍 · 精准去噪",
+        "title": "同时盯紧 35 个平台，只推你关心的真情报",
+        "titleAt": "三十五个主流平台",
+        "bgImage": "episodes/trendradar-finance-monitor/images/ui_1.jpg",
+        "emphasis": [
+          "财联社、华尔街见闻",
+          "三十五个主流平台",
+          "垃圾八卦自动过滤"
+        ],
+        "redWords": [
+          "垃圾八卦自动过滤"
+        ],
+        "media": {
+          "src": "episodes/trendradar-finance-monitor/images/ui_1.jpg",
+          "aspect": "16:9",
+          "badge": "📈 财联社 + 华尔街见闻 + 全网热榜",
+          "caption": "按自定义关键词实时筛选，支持个人微信、企微、飞书、钉钉与邮件推送",
+          "pan": "zoom-in",
+          "at": "财联社、华尔街见闻"
+        },
+        "explain": {
+          "text": "告别算法喂垃圾信息，让工具反过来替你筛选高价值行业信号",
+          "at": "垃圾八卦自动过滤"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "垃圾八卦自动过滤",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "更绝的是它内置了十三款智能分析工具，你可以直接用大白话问它：过去一周黄金或芯片舆情是偏多还是偏空，几秒给你拉出完整趋势复盘！",
+      "visual": {
+        "kicker": "为什么职场和投资人都在用？",
+        "bgImage": "episodes/trendradar-finance-monitor/images/ui_2.jpg",
+        "emphasis": [
+          "十三款智能分析工具",
+          "偏多还是偏空",
+          "完整趋势复盘"
+        ],
+        "redWords": [
+          "完整趋势复盘"
+        ],
+        "collage": {
+          "masthead": "信息差提效工具实测",
+          "issue": "45.2K STARS",
+          "headline": "把每天 1 小时刷资讯，压成 1 分钟看简报",
+          "subhead": "免写代码 · 支持一键云端托管或本地容器",
+          "palette": "dark",
+          "stamp": {
+            "text": "职场必藏",
+            "at": "完整趋势复盘"
+          },
+          "items": [
+            {
+              "tag": "能力 01 · 全天候盯盘",
+              "title": "财联社、华尔街见闻与热搜同步扫，命中关键词 1 分钟推微信。",
+              "stat": "35平台",
+              "src": "episodes/trendradar-finance-monitor/images/hero.jpg",
+              "at": "十三款智能分析工具"
+            },
+            {
+              "tag": "能力 02 · AI 深度复盘",
+              "title": "内置 13 种趋势与情感分析工具，大白话追问立马出总结。",
+              "stat": "13工具",
+              "src": "episodes/trendradar-finance-monitor/images/ui_2.jpg",
+              "at": "完整趋势复盘"
+            }
+          ],
+          "summary": {
+            "text": "盯财经、追竞品、做自媒体找选题，一套开源雷达全包圆",
+            "at": "完整趋势复盘"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "完整趋势复盘",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-flow",
+      "type": "diagram",
+      "narration": "全程不需要懂代码，照着中文文档填好关键词和推送通道，一分钟就能在手机上收到专属早晚报，真正把算法变成替你打工的情报员！",
+      "visual": {
+        "kicker": "零代码运行链路",
+        "bgImage": "episodes/trendradar-finance-monitor/images/hero.jpg",
+        "emphasis": [
+          "不需要懂代码",
+          "专属早晚报",
+          "替你打工的情报员"
+        ],
+        "redWords": [
+          "不需要懂代码"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领配置地址 👇",
+          "at": "替你打工的情报员",
+          "icon": "📡",
+          "tone": "yellow"
+        },
+        "diagram": {
+          "stageTag": "24 小时自动化舆情雷达",
+          "lanes": [
+            {
+              "label": "多源采集",
+              "nodes": [
+                {
+                  "title": "35 个主流平台",
+                  "sub": "财联社 / 华尔街见闻 / 抖音知乎",
+                  "tone": "cyan"
+                },
+                {
+                  "title": "关键词智能降噪",
+                  "sub": "只抓自选股、行业与竞品动态",
+                  "tone": "yellow"
+                }
+              ]
+            },
+            {
+              "label": "触达与分析",
+              "nodes": [
+                {
+                  "title": "1 分钟直推手机",
+                  "sub": "微信 / 飞书 / 钉钉 / 邮件",
+                  "tone": "green"
+                },
+                {
+                  "title": "MCP 对话深挖",
+                  "sub": "趋势追踪 + 情感分析一键出图",
+                  "tone": "yellow"
+                }
+              ]
+            }
+          ],
+          "summary": "纯中文保姆级文档，免费开源零订阅费"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "不需要懂代码",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你会用它盯财经快讯扣一，还是抓行业热点扣二？关注每天扒神器！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "bgImage": "episodes/trendradar-finance-monitor/images/hero.jpg",
+        "emphasis": [
+          "财经快讯扣一",
+          "行业热点扣二",
+          "扒神器"
+        ],
+        "engagePrompt": {
+          "text": "盯财经扣 1 / 抓热点扣 2 · 打【开源】领地址 📡",
+          "at": "财经快讯扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "4.5 万星开源热点雷达，24 小时盯 35 个财经与热搜平台",
+            "tone": "yellow"
+          },
+          {
+            "text": "关键词触发 1 分钟直推微信/飞书/钉钉，告别刷屏焦虑",
+            "tone": "cyan"
+          },
+          {
+            "text": "内置 13 种 AI 情感与趋势分析工具，免写代码上手",
+            "tone": "green"
+          }
+        ],
+        "question": "你会拿它盯财经快讯（扣 1），还是追行业热点找选题（扣 2）？",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

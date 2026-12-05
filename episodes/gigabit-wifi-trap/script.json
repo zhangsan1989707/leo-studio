@@ -1,0 +1,270 @@
+{
+  "slug": "gigabit-wifi-trap",
+  "title": "装了千兆宽带还卡顿？90%的人漏改路由器这2个设置",
+  "shortTitle": "千兆宽带卡顿漏改这2个设置",
+  "coverTitle": [
+    "千兆还卡顿",
+    "漏改这2设置"
+  ],
+  "coverImage": "episodes/gigabit-wifi-trap/images/router_1.jpg",
+  "coverChips": [
+    {
+      "icon": "📶",
+      "label": "网速翻倍",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🔧",
+      "label": "光猫改桥接",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "⚡",
+      "label": "关双频合一",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⭐",
+      "label": "居家必藏",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "花了大价钱升级千兆宽带，打游戏照样跳红、刷视频还是转圈？别急着花钱换高价路由器！90% 家庭都漏改了光猫桥接和双频合一这两个关键设置，5 分钟调完立竿见影！",
+  "tags": [
+    "千兆宽带",
+    "路由器设置",
+    "数码技巧",
+    "居家实用",
+    "网络提速"
+  ],
+  "pinQuestion": "你家现在办的是多少兆的宽带？测速能跑满吗？评论区报一下网速和路由器型号，我帮你看看卡在哪一步！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+20%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "花大价钱装了千兆宽带，刷视频照样转圈、打游戏还跳红？别急着花几百块换路由器，百分之九十的家庭，都是漏改了这两个隐藏设置！",
+      "visual": {
+        "kicker": "家庭网络排雷指南",
+        "emphasis": [
+          "千兆宽带",
+          "打游戏还跳红",
+          "两个隐藏设置"
+        ],
+        "redWords": [
+          "两个隐藏设置"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/gigabit-wifi-trap/images/router_1.jpg",
+            "episodes/gigabit-wifi-trap/images/router_2.jpg",
+            "episodes/gigabit-wifi-trap/images/gateway_3.jpg"
+          ],
+          "fallbackImage": "episodes/gigabit-wifi-trap/images/router_1.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "📶 家庭千兆网速排雷 · 实测有效",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "升级了千兆宽带，为什么照样卡顿？",
+            "tone": "white",
+            "at": "千兆宽带"
+          },
+          {
+            "text": "90% 家庭都漏改了这 2 个关键设置！",
+            "tone": "yellow",
+            "at": "两个隐藏设置"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "千兆宽带",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "两个隐藏设置",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-collage-two-fixes",
+      "type": "collage",
+      "narration": "第一个，立刻把运营商光猫改成桥接模式，让自家路由器拨号！光猫芯片弱、散热差，默认路由模式全屋设备一多就卡死。第二个，关掉双频合一，单独连高速五吉频段，避免手机偷偷切到拥堵低速频道！",
+      "visual": {
+        "kicker": "立竿见影的 2 项核心改动",
+        "bgImage": "episodes/gigabit-wifi-trap/images/router_2.jpg",
+        "emphasis": [
+          "桥接模式",
+          "卡死",
+          "关掉双频合一"
+        ],
+        "redWords": [
+          "桥接模式",
+          "关掉双频合一"
+        ],
+        "collage": {
+          "masthead": "千兆宽带提速实测",
+          "issue": "5 分钟自查",
+          "headline": "不花一分钱，先改完这两项再测速",
+          "subhead": "直接打运营商客服就能远程改桥接",
+          "palette": "dark",
+          "stamp": {
+            "text": "立刻收藏",
+            "at": "关掉双频合一"
+          },
+          "items": [
+            {
+              "tag": "设置 01 · 光猫改桥接",
+              "title": "打客服把光猫改桥接，交给性能强的主路由器拨号，延迟直降。",
+              "stat": "降延迟",
+              "src": "episodes/gigabit-wifi-trap/images/gateway_3.jpg",
+              "at": "桥接模式"
+            },
+            {
+              "tag": "设置 02 · 关双频合一",
+              "title": "拆分 2.4G 与 5G 信号，手机电脑只连 5G 并将频宽调至 160MHz。",
+              "stat": "翻倍速",
+              "src": "episodes/gigabit-wifi-trap/images/router_1.jpg",
+              "at": "关掉双频合一"
+            }
+          ],
+          "summary": {
+            "text": "2.4G 只留给扫地机、智能插座，手机电脑和电视全部锁死 5G",
+            "at": "关掉双频合一"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "桥接模式",
+            "volume": 0.45
+          },
+          {
+            "kind": "ding",
+            "at": "关掉双频合一",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-diagram-bottleneck",
+      "type": "diagram",
+      "narration": "还有一个隐形杀手：顺手看一眼光猫插路由器的那根网线，上面如果印着五类线，最高只跑一百兆！花十块钱换成超五类或六类线，千兆才能真正跑满！",
+      "visual": {
+        "kicker": "最容易忽略的物理瓶颈",
+        "bgImage": "episodes/gigabit-wifi-trap/images/gateway_3.jpg",
+        "emphasis": [
+          "隐形杀手",
+          "最高只跑一百兆",
+          "六类线"
+        ],
+        "redWords": [
+          "最高只跑一百兆"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 收藏这条排雷指南 · 回家花 5 分钟对照检查 👇",
+          "at": "六类线",
+          "icon": "📶",
+          "tone": "yellow"
+        },
+        "diagram": {
+          "stageTag": "千兆宽带跑满 3 道关卡",
+          "lanes": [
+            {
+              "label": "常见限速坑",
+              "nodes": [
+                {
+                  "title": "老旧 Cat5 网线",
+                  "sub": "物理锁死 100Mbps 白交宽带费",
+                  "tone": "cyan"
+                },
+                {
+                  "title": "光猫硬扛拨号",
+                  "sub": "双层转发导致游戏丢包跳红",
+                  "tone": "yellow"
+                }
+              ]
+            },
+            {
+              "label": "满速标准",
+              "nodes": [
+                {
+                  "title": "超五类 / 六类线",
+                  "sub": "认准线身 Cat5e 或 Cat6 字样",
+                  "tone": "green"
+                },
+                {
+                  "title": "桥接 + 独立 5G",
+                  "sub": "900Mbps+ 丝滑跑满零丢包",
+                  "tone": "yellow"
+                }
+              ]
+            }
+          ],
+          "summary": "顺手把光猫自带的弱信号无线关掉，避免跟主路由器互相抢信道干扰"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "最高只跑一百兆",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-outro",
+      "type": "outro",
+      "narration": "你家宽带现在稳如泰山扣一，还是经常莫名卡顿扣二？收藏回家照着改！",
+      "visual": {
+        "kicker": "AI风向标 · 居家数码排雷",
+        "bgImage": "episodes/gigabit-wifi-trap/images/router_1.jpg",
+        "emphasis": [
+          "稳如泰山扣一",
+          "莫名卡顿扣二",
+          "回家照着改"
+        ],
+        "engagePrompt": {
+          "text": "稳如泰山扣 1 / 经常卡顿扣 2 · 收藏转发给家人 📶",
+          "at": "稳如泰山扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "第 1 步：打客服把光猫改桥接，主路由器拨号并关光猫 Wi-Fi",
+            "tone": "yellow"
+          },
+          {
+            "text": "第 2 步：关闭双频合一，手机电脑专连 5G（160MHz 频宽）",
+            "tone": "cyan"
+          },
+          {
+            "text": "第 3 步：检查网线印字，必须为 Cat5e 或 Cat6 才跑满千兆",
+            "tone": "green"
+          }
+        ],
+        "question": "你家宽带现在很稳（扣 1），还是经常刷着刷着突然转圈（扣 2）？",
+        "cta": "关注 AI风向标 · 每天分享实用数码干货"
+      }
+    }
+  ]
+}

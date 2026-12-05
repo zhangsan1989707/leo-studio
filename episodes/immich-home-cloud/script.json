@@ -1,0 +1,302 @@
+{
+  "slug": "immich-home-cloud",
+  "title": "12万星神器！旧硬盘秒变全家无限私有相册省年费",
+  "shortTitle": "12万星旧硬盘变全家云相册",
+  "coverTitle": [
+    "12万星神器",
+    "旧硬盘变云盘"
+  ],
+  "coverImage": "episodes/immich-home-cloud/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "💾",
+      "label": "旧盘复活",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "📸",
+      "label": "原图自动备份",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🧠",
+      "label": "本地AI搜图",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "0年费无限存",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "GitHub 狂飙 12 万星的私有云相册神器 immich-app/immich：把家里吃灰的旧电脑或旧硬盘变成全家无限容量私人相册，手机原图自动备份、本地 AI 人脸和语义搜图，彻底告别每年几百块云空间与网盘会员费！",
+  "tags": [
+    "GitHub",
+    "开源神器",
+    "家庭私有云",
+    "数码改造",
+    "省钱攻略"
+  ],
+  "pinQuestion": "想要这个 12 万星私人云相册的项目地址和旧电脑安装指南，评论区直接打【开源】或【相册】！你每年在云空间和网盘会员上花多少钱？",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚冲破十二万星！手机相册又提示空间不足逼你充年费？用这款爆火开源神器，家里吃灰的旧硬盘直接变身全家无限私人云相册！",
+      "visual": {
+        "kicker": "硬件回血 · GitHub 12 万星神作",
+        "emphasis": [
+          "十二万星",
+          "空间不足",
+          "全家无限私人云相册"
+        ],
+        "redWords": [
+          "十二万星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/immich-home-cloud/images/hero.jpg",
+            "episodes/immich-home-cloud/images/ui_1.jpg",
+            "episodes/immich-home-cloud/images/ui_2.jpg"
+          ],
+          "fallbackImage": "episodes/immich-home-cloud/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "💾 immich-app/immich · 120.8k ⭐",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "手机相册爆满，年年交几百块云空间？",
+            "tone": "white",
+            "at": "空间不足"
+          },
+          {
+            "text": "12万星神器：旧硬盘变全家无限云相册！",
+            "tone": "yellow",
+            "at": "全家无限私人云相册"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "十二万星",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "全家无限私人云相册",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "它叫 Immich，苹果和安卓都有原生客户端，回家连上无线网，全家人的照片和实况视频自动无损备份到自己硬盘，滑动加载比商业网盘还丝滑！",
+      "visual": {
+        "kicker": "官方界面实拍 · 原图不压缩",
+        "title": "连上 Wi-Fi 自动备份，实况照片无损直存",
+        "titleAt": "自动无损备份",
+        "bgImage": "episodes/immich-home-cloud/images/ui_1.jpg",
+        "emphasis": [
+          "原生客户端",
+          "自动无损备份",
+          "比商业网盘还丝滑"
+        ],
+        "redWords": [
+          "自动无损备份"
+        ],
+        "media": {
+          "src": "episodes/immich-home-cloud/images/ui_1.jpg",
+          "aspect": "16:9",
+          "badge": "📸 iOS + 安卓 + 网页全端同步",
+          "caption": "支持时间轴极速滚动、足迹地图、多成员独立账号与共享家庭相册",
+          "pan": "zoom-in",
+          "at": "原生客户端"
+        },
+        "explain": {
+          "text": "完全存放在你自己家硬盘里，绝不限速、不审查删图、不泄露家庭隐私",
+          "at": "比商业网盘还丝滑"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "自动无损备份",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "更狠的是它自带纯本地智能搜图：输入海边日落或者点一下宝宝头像，断网也能一秒从几万张照片里精准翻出来，容量多大只取决于你的硬盘！",
+      "visual": {
+        "kicker": "对比商业云空间会员",
+        "bgImage": "episodes/immich-home-cloud/images/ui_2.jpg",
+        "emphasis": [
+          "纯本地智能搜图",
+          "一秒",
+          "只取决于你的硬盘"
+        ],
+        "redWords": [
+          "纯本地智能搜图"
+        ],
+        "collage": {
+          "masthead": "家庭云相册账本实测",
+          "issue": "120.8K STARS",
+          "headline": "一次买硬盘，省下十年云会员",
+          "subhead": "AGPL-3.0 纯开源 · 旧笔记本 / 迷你主机都能跑",
+          "palette": "dark",
+          "stamp": {
+            "text": "零年费",
+            "at": "只取决于你的硬盘"
+          },
+          "items": [
+            {
+              "tag": "商业云空间痛点",
+              "title": "2TB 空间年费动辄七八百，停费就限速甚至清空数据。",
+              "stat": "¥800/年",
+              "src": "episodes/immich-home-cloud/images/hero.jpg",
+              "at": "纯本地智能搜图"
+            },
+            {
+              "tag": "Immich 私有方案",
+              "title": "旧电脑配硬盘零月费，本地 AI 按人脸地点一句话搜图。",
+              "stat": "0元/年",
+              "src": "episodes/immich-home-cloud/images/ui_2.jpg",
+              "at": "只取决于你的硬盘"
+            }
+          ],
+          "summary": {
+            "text": "爸妈和伴侣各自独立相册，互不串图还能一键建共享宝宝成长册",
+            "at": "只取决于你的硬盘"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "纯本地智能搜图",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-flow",
+      "type": "diagram",
+      "narration": "家里只要有一台闲置旧笔记本、百元小主机或者私有云盒子，容器一键启动就能跑起来，换手机再也不用多花两千块买大内存版本！",
+      "visual": {
+        "kicker": "旧设备改造路线",
+        "bgImage": "episodes/immich-home-cloud/images/hero.jpg",
+        "emphasis": [
+          "闲置旧笔记本",
+          "一键启动",
+          "多花两千块"
+        ],
+        "redWords": [
+          "一键启动"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领部署教程 👇",
+          "at": "多花两千块",
+          "icon": "💾",
+          "tone": "yellow"
+        },
+        "diagram": {
+          "stageTag": "全家私有相册架构",
+          "lanes": [
+            {
+              "label": "旧硬件复活",
+              "nodes": [
+                {
+                  "title": "旧电脑 / 迷你主机",
+                  "sub": "接一块大容量机械硬盘",
+                  "tone": "cyan"
+                },
+                {
+                  "title": "Docker 一键部署",
+                  "sub": "开源免费零订阅门槛",
+                  "tone": "yellow"
+                }
+              ]
+            },
+            {
+              "label": "全家体验",
+              "nodes": [
+                {
+                  "title": "手机无感自动备份",
+                  "sub": "原图实况视频全量保留",
+                  "tone": "green"
+                },
+                {
+                  "title": "本地 AI 语义搜图",
+                  "sub": "隐私不出门，换机省两千",
+                  "tone": "yellow"
+                }
+              ]
+            }
+          ],
+          "summary": "买手机直接选 256G，省下的差价够买 8TB 家庭硬盘"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "一键启动",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你现在存照片靠买云会员扣一，还是打算旧电脑自建扣二？关注扒神器！",
+      "visual": {
+        "kicker": "AI风向标 · 硬件回血神器",
+        "bgImage": "episodes/immich-home-cloud/images/hero.jpg",
+        "emphasis": [
+          "云会员扣一",
+          "自建扣二",
+          "扒神器"
+        ],
+        "engagePrompt": {
+          "text": "买云会员扣 1 / 自建相册扣 2 · 打【开源】领地址 💾",
+          "at": "云会员扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "12 万星开源私有相册，旧电脑/硬盘秒变全家云盘",
+            "tone": "yellow"
+          },
+          {
+            "text": "支持 iOS/安卓无损自动备份 + 本地 AI 人脸语义搜图",
+            "tone": "cyan"
+          },
+          {
+            "text": "零年费不限速，隐私数据完全留在自己家里",
+            "tone": "green"
+          }
+        ],
+        "question": "你现在存照片靠交云空间年费（扣 1），还是准备拿旧设备自建（扣 2）？",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

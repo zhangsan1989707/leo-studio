@@ -1,0 +1,302 @@
+{
+  "slug": "wordcraft-rust-word",
+  "title": "1.9万星神器！纯Rust开源免费平替Word零广告",
+  "shortTitle": "近2万星纯Rust平替Word",
+  "coverTitle": [
+    "1.9万星",
+    "平替Word！"
+  ],
+  "coverImage": "episodes/wordcraft-rust-word/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "⚡",
+      "label": "1.4毫秒重排",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "📄",
+      "label": "原生读写docx",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🌏",
+      "label": "自带简体中文",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "0广告0订阅",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "还记得两个月狂飙 8.2 万星的纯 Rust 平替 PS 神器 PhotoCraft 吗？同团队刚刚开源的 WordCraft 一个月暴涨 498% 飙破 1.9 万星！原生读写 .docx、兼容老 .doc、支持简体中文与修订批注，188 页长文档打字仅 1.4 毫秒！",
+  "tags": [
+    "GitHub",
+    "开源神器",
+    "办公软件",
+    "效率工具",
+    "免费平替"
+  ],
+  "pinQuestion": "想要这个纯 Rust 免费平替 Word 的 GitHub 地址和安装包，评论区直接打【开源】或【Word】！你现在电脑里最想卸载哪款臃肿的付费软件？",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "一个月暴涨近五倍、刚刚冲破一点九万星！之前用纯底层代码免费平替修图软件的传奇团队，这次直接把文字办公软件给免费平替了！",
+      "visual": {
+        "kicker": "爆款 PhotoCraft 同团队新作",
+        "emphasis": [
+          "暴涨近五倍",
+          "一点九万星",
+          "免费平替了"
+        ],
+        "redWords": [
+          "暴涨近五倍"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/wordcraft-rust-word/images/hero.jpg",
+            "episodes/wordcraft-rust-word/images/ui_1.jpg",
+            "episodes/wordcraft-rust-word/images/ui_2.jpg"
+          ],
+          "fallbackImage": "episodes/wordcraft-rust-word/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⚡ storytold/wordcraft · 19.0k ⭐",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "打开文档转半天还满屏会员弹窗？",
+            "tone": "white",
+            "at": "一点九万星"
+          },
+          {
+            "text": "1.9万星纯 Rust 神作：免费平替 Word！",
+            "tone": "yellow",
+            "at": "免费平替了"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "暴涨近五倍",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "免费平替了",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "它叫 WordCraft，完全不用臃肿套壳，直接原生显卡渲染。打开一百八十八页超长文档，打字重排只要一点四毫秒，熟悉的菜单栏、快捷键和简体中文全给你配齐！",
+      "visual": {
+        "kicker": "官方界面实拍 · 原生极速",
+        "title": "188 页长文档打字仅 1.4 毫秒，自带简体中文",
+        "titleAt": "一点四毫秒",
+        "bgImage": "episodes/wordcraft-rust-word/images/ui_1.jpg",
+        "emphasis": [
+          "原生显卡渲染",
+          "一点四毫秒",
+          "简体中文"
+        ],
+        "redWords": [
+          "一点四毫秒"
+        ],
+        "media": {
+          "src": "episodes/wordcraft-rust-word/images/ui_1.jpg",
+          "aspect": "16:9",
+          "badge": "📄 熟悉菜单栏 + 修订批注 + 暗黑模式",
+          "caption": "原生读写 .docx、兼容老 .doc，支持导出带书签的可选文本 PDF",
+          "pan": "zoom-in",
+          "at": "原生显卡渲染"
+        },
+        "explain": {
+          "text": "目录、脚注、参考文献、邮件合并、页眉页脚全齐，断网离线照样丝滑",
+          "at": "简体中文"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "一点四毫秒",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "更绝的是全平台通吃，微软、苹果、甚至网页打开就能用，而且零广告、零云端偷传、彻底告别年年续费，还内置四百多条接口能让人工智能直接帮你改排版！",
+      "visual": {
+        "kicker": "对比传统收费办公软件",
+        "bgImage": "episodes/wordcraft-rust-word/images/ui_2.jpg",
+        "emphasis": [
+          "全平台通吃",
+          "零广告",
+          "帮你改排版"
+        ],
+        "redWords": [
+          "零广告"
+        ],
+        "collage": {
+          "masthead": "开源办公软件横评",
+          "issue": "月涨 498%",
+          "headline": "秒开不卡顿，还敢让 AI 直接接管排版",
+          "subhead": "MIT / Apache 2.0 双协议 · 纯离线守护隐私",
+          "palette": "dark",
+          "stamp": {
+            "text": "0元平替",
+            "at": "零广告"
+          },
+          "items": [
+            {
+              "tag": "传统软件痛点",
+              "title": "安装包几个 G、启动慢，导出 PDF 还要充年费会员。",
+              "stat": "臃肿",
+              "src": "episodes/wordcraft-rust-word/images/hero.jpg",
+              "at": "全平台通吃"
+            },
+            {
+              "tag": "WordCraft 方案",
+              "title": "纯 Rust 极速秒开，0 广告全离线，自带 422 条 AI 自动化指令。",
+              "stat": "1.4ms",
+              "src": "episodes/wordcraft-rust-word/images/ui_2.jpg",
+              "at": "帮你改排版"
+            }
+          ],
+          "summary": {
+            "text": "微软、苹果、Linux、浏览器全支持，安装包轻量便携免折腾",
+            "at": "帮你改排版"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "零广告",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-flow",
+      "type": "diagram",
+      "narration": "不管是写论文加目录参考文献，还是改合同开修订批注，甚至批量导出高清文档，全都可以免费离线搞定，下载便携版解压就能直接用！",
+      "visual": {
+        "kicker": "核心办公能力一览",
+        "bgImage": "episodes/wordcraft-rust-word/images/hero.jpg",
+        "emphasis": [
+          "写论文",
+          "修订批注",
+          "解压就能直接用"
+        ],
+        "redWords": [
+          "解压就能直接用"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领安装包 👇",
+          "at": "解压就能直接用",
+          "icon": "📄",
+          "tone": "yellow"
+        },
+        "diagram": {
+          "stageTag": "纯 Rust 办公全栈能力",
+          "lanes": [
+            {
+              "label": "兼容格式",
+              "nodes": [
+                {
+                  "title": ".docx / 老 .doc",
+                  "sub": "原生无损读写不乱码",
+                  "tone": "cyan"
+                },
+                {
+                  "title": "PDF / Markdown",
+                  "sub": "自带书签与可选文字导出",
+                  "tone": "yellow"
+                }
+              ]
+            },
+            {
+              "label": "高阶体验",
+              "nodes": [
+                {
+                  "title": "学术与审阅",
+                  "sub": "目录 / 批注 / 修订追踪",
+                  "tone": "green"
+                },
+                {
+                  "title": "AI 自动化接口",
+                  "sub": "支持命令行与 MCP 批量排版",
+                  "tone": "yellow"
+                }
+              ]
+            }
+          ],
+          "summary": "目前处于高速迭代期，日常文档与轻办公已经足够丝滑"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "修订批注",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你平时写文档习惯用微软扣一，还是国产软件扣二？关注每天扒神器！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "bgImage": "episodes/wordcraft-rust-word/images/hero.jpg",
+        "emphasis": [
+          "微软扣一",
+          "国产软件扣二",
+          "扒神器"
+        ],
+        "engagePrompt": {
+          "text": "用微软扣 1 / 用国产扣 2 · 打【开源】领安装包 📄",
+          "at": "微软扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "1.9 万星纯 Rust 免费平替 Word，月暴涨 498%",
+            "tone": "yellow"
+          },
+          {
+            "text": "188 页文档重排仅 1.4ms，原生读写 .docx 带简体中文",
+            "tone": "cyan"
+          },
+          {
+            "text": "0 广告 0 订阅全离线，支持 AI 自动化批量排版",
+            "tone": "green"
+          }
+        ],
+        "question": "你平时写文档习惯用 Office（扣 1），还是 WPS（扣 2）？",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

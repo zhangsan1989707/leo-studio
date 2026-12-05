@@ -1,0 +1,302 @@
+{
+  "slug": "aerial-tv-china",
+  "title": "1.4万星神器！小米TCL国产电视一键换零广告桌面",
+  "shortTitle": "1万星国产电视零广告桌面",
+  "coverTitle": [
+    "1.4万星",
+    "电视零广告！"
+  ],
+  "coverImage": "episodes/aerial-tv-china/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "📺",
+      "label": "小米TCL专治",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🌌",
+      "label": "4K航拍屏保",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "📱",
+      "label": "手机扫码整理",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🛡️",
+      "label": "免Root可还原",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "GitHub 刚开源就飙破 1.4 万星的国产电视救星 pengchujin/aerial-tv：专为小米、TCL、创维、索尼等国产电视打造的仿 Apple TV 零广告开源桌面，开机自动接管、自带 114 段 4K 航拍屏保、手机扫码整理图标，免 Root 随时可还原！",
+  "tags": [
+    "GitHub",
+    "开源神器",
+    "智能电视",
+    "数码技巧",
+    "家居好物"
+  ],
+  "pinQuestion": "想要这个 1.4 万星国产电视零广告桌面的安装地址和各品牌开启步骤，评论区直接打【开源】或【电视】！你家电视现在是什么牌子？",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "apple",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破一点四万星！家里几千块买的国产大电视，一开机满屏剧集推荐和套娃会员？这款刚爆火的开源桌面，直接还你一块像苹果电视一样干净的高级大屏！",
+      "visual": {
+        "kicker": "GitHub 11 月飙升榜 · 国产电视救星",
+        "emphasis": [
+          "一点四万星",
+          "套娃会员",
+          "干净的高级大屏"
+        ],
+        "redWords": [
+          "一点四万星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/aerial-tv-china/images/hero.jpg",
+            "episodes/aerial-tv-china/images/ui_1.jpg",
+            "episodes/aerial-tv-china/images/ui_2.jpg"
+          ],
+          "fallbackImage": "episodes/aerial-tv-china/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "📺 pengchujin/aerial-tv · 14.0k ⭐",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "国产电视满屏推荐流和套娃会员？",
+            "tone": "white",
+            "at": "套娃会员"
+          },
+          {
+            "text": "1.4万星开源神器：秒变苹果级零广告桌面！",
+            "tone": "yellow",
+            "at": "干净的高级大屏"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "一点四万星",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "干净的高级大屏",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "它叫 Aerial，专门适配小米、雷鸟、创维、索尼等国内常见机型。装完零广告、零推荐流，底下只留一排磨砂玻璃常用软件，还能一键直达游戏机或机顶盒信号源！",
+      "visual": {
+        "kicker": "真实前后对比 · 极致清爽",
+        "title": "干掉瀑布流推荐，只留应用与 4K 航拍屏保",
+        "titleAt": "零广告",
+        "bgImage": "episodes/aerial-tv-china/images/ui_1.jpg",
+        "emphasis": [
+          "小米、雷鸟、创维",
+          "零广告",
+          "磨砂玻璃"
+        ],
+        "redWords": [
+          "零广告"
+        ],
+        "media": {
+          "src": "episodes/aerial-tv-china/images/ui_1.jpg",
+          "aspect": "16:9",
+          "badge": "🌌 114 段 4K 杜比视界航拍屏保",
+          "caption": "停在主屏 10 秒自动播放电影级航拍壁纸，老人孩子一眼就能找到想看的软件",
+          "pan": "zoom-in",
+          "at": "零广告"
+        },
+        "explain": {
+          "text": "不删系统应用，小爱同学、原有会员和有线电视全都在，随时一键还原",
+          "at": "磨砂玻璃"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "零广告",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "更贴心的是不用拿遥控器费劲折腾：手机扫一下电视二维码，直接拖拽排序、换高清磁贴图标、甚至传全家福做壁纸，而且免刷机不伤系统，连十年前的老盒子都有轻量版！",
+      "visual": {
+        "kicker": "为什么全网都在狂推它？",
+        "bgImage": "episodes/aerial-tv-china/images/ui_2.jpg",
+        "emphasis": [
+          "手机扫一下电视二维码",
+          "免刷机不伤系统",
+          "老盒子"
+        ],
+        "redWords": [
+          "免刷机不伤系统"
+        ],
+        "collage": {
+          "masthead": "国产电视桌面改造实测",
+          "issue": "14.0K STARS",
+          "headline": "手机扫码管电视，老人小孩都会用",
+          "subhead": "MIT 纯开源 · 支持电视 / 盒子 / 投影仪",
+          "palette": "dark",
+          "stamp": {
+            "text": "居家必藏",
+            "at": "免刷机不伤系统"
+          },
+          "items": [
+            {
+              "tag": "亮点 01 · 手机扫码整理",
+              "title": "扫码直接在手机上拖拽排序、隐藏杂项、上传全家福壁纸。",
+              "stat": "超省心",
+              "src": "episodes/aerial-tv-china/images/hero.jpg",
+              "at": "手机扫一下电视二维码"
+            },
+            {
+              "tag": "亮点 02 · 免 Root 随时还原",
+              "title": "不动原系统，不丢自带会员与语音助手，一行命令随时恢复。",
+              "stat": "0风险",
+              "src": "episodes/aerial-tv-china/images/ui_2.jpg",
+              "at": "免刷机不伤系统"
+            }
+          ],
+          "summary": {
+            "text": "连老旧安卓 4.0 电视盒子都专门做了 Lite 轻量版，老电视直接续命",
+            "at": "老盒子"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "免刷机不伤系统",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-flow",
+      "type": "diagram",
+      "narration": "安装也很简单：电视打开调试开关，电脑一行命令或者直接 U 盘拷安装包就能装好，从此开机和按主页键自动接管，待机也不会被清掉！",
+      "visual": {
+        "kicker": "3 分钟极速安装流程",
+        "bgImage": "episodes/aerial-tv-china/images/hero.jpg",
+        "emphasis": [
+          "一行命令",
+          "自动接管",
+          "不会被清掉"
+        ],
+        "redWords": [
+          "自动接管"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领安装包 👇",
+          "at": "不会被清掉",
+          "icon": "📺",
+          "tone": "yellow"
+        },
+        "diagram": {
+          "stageTag": "国产电视焕新路线",
+          "lanes": [
+            {
+              "label": "两种装法",
+              "nodes": [
+                {
+                  "title": "电脑一行命令",
+                  "sub": "同局域网自动配置桌面守护",
+                  "tone": "cyan"
+                },
+                {
+                  "title": "U 盘直装 APK",
+                  "sub": "无电脑也能直接装进电视",
+                  "tone": "yellow"
+                }
+              ]
+            },
+            {
+              "label": "焕新效果",
+              "nodes": [
+                {
+                  "title": "主页键自动接管",
+                  "sub": "待机唤醒不回跳广告桌面",
+                  "tone": "green"
+                },
+                {
+                  "title": "114 段 4K 航拍",
+                  "sub": "客厅瞬间变身苹果级大屏",
+                  "tone": "yellow"
+                }
+              ]
+            }
+          ],
+          "summary": "项目主页附带小米/TCL/海信/创维/索尼分品牌详细图文教程"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "自动接管",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你家电视广告多到烦扣一，还是打算回家就换扣二？关注每天扒神器！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "bgImage": "episodes/aerial-tv-china/images/hero.jpg",
+        "emphasis": [
+          "烦扣一",
+          "回家就换扣二",
+          "扒神器"
+        ],
+        "engagePrompt": {
+          "text": "广告太烦扣 1 / 回家就换扣 2 · 打【开源】领地址 📺",
+          "at": "烦扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "1.4 万星国产电视零广告桌面，专治小米/TCL/创维",
+            "tone": "yellow"
+          },
+          {
+            "text": "自带 114 段 4K 航拍屏保 + 手机扫码拖拽排图标",
+            "tone": "cyan"
+          },
+          {
+            "text": "免 Root 不动原系统，支持 U 盘安装随时一键还原",
+            "tone": "green"
+          }
+        ],
+        "question": "你家电视广告多到烦（扣 1），还是准备周末给爸妈换上（扣 2）？",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "slug": "ppt-master-native",
+  "title": "8.2万星神器！开源AI直接生成可编辑原生PPT",
+  "shortTitle": "8万星开源原生PPT生成器",
+  "coverTitle": [
+    "8.2万星",
+    "直出真PPT"
+  ],
+  "coverImage": "episodes/ppt-master-native/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "📊",
+      "label": "原生可编辑",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "📈",
+      "label": "真数据图表",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🎨",
+      "label": "套公司模板",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "MIT纯开源",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "GitHub 狂飙 8.2 万星的开源 PPT 神器 hugohe3/ppt-master：把 PDF、Word 或网页丢给 AI，本地直接输出真正可逐个元素二次修改的原生 .pptx，自带母版、可改数据图表和动画，彻底告别改不了字的死图和付费会员！",
+  "tags": [
+    "GitHub",
+    "开源神器",
+    "PPT制作",
+    "职场效率",
+    "AI办公"
+  ],
+  "pinQuestion": "想要这个 8.2 万星开源原生 PPT 神器的 GitHub 地址和上手步骤，评论区直接打【开源】或【PPT】！你平时做一份汇报 PPT 要花多久？",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破八点二万星！做汇报再也不用被网上那些改不了字的假PPT坑了，这款开源神器直接生成百分之百原生可编辑幻灯片！",
+      "visual": {
+        "kicker": "GitHub 月度飙升榜 · 职场爆款",
+        "emphasis": [
+          "八点二万星",
+          "改不了字",
+          "原生可编辑幻灯片"
+        ],
+        "redWords": [
+          "八点二万星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/ppt-master-native/images/hero.jpg",
+            "episodes/ppt-master-native/images/ui_1.jpg",
+            "episodes/ppt-master-native/images/ui_2.jpg"
+          ],
+          "fallbackImage": "episodes/ppt-master-native/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "📊 hugohe3/ppt-master · 82.4k ⭐",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "AI 做的 PPT 导出全是死图改不动？",
+            "tone": "white",
+            "at": "改不了字"
+          },
+          {
+            "text": "8.2万星开源神器：直出原生可编辑 PPTX！",
+            "tone": "yellow",
+            "at": "原生可编辑幻灯片"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "八点二万星",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "原生可编辑幻灯片",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "这个由金融老兵开源的 PPT Master，把长篇文档、财报甚至网页丢进去，它在你电脑本地自动梳理逻辑、逐页排版，连柱状图都能右键直接改底层数字！",
+      "visual": {
+        "kicker": "官方直出实拍 · 无需手动精修",
+        "title": "文档一键变原生 PPTX，图表文字全可改",
+        "titleAt": "逐页排版",
+        "bgImage": "episodes/ppt-master-native/images/ui_1.jpg",
+        "emphasis": [
+          "财报",
+          "电脑本地",
+          "右键直接改底层数字"
+        ],
+        "redWords": [
+          "右键直接改底层数字"
+        ],
+        "media": {
+          "src": "episodes/ppt-master-native/images/ui_1.jpg",
+          "aspect": "16:9",
+          "badge": "📈 原生母版 + 真数据图表 + 动效",
+          "caption": "不是平铺死图，每个形状、图表、公式和转场动画均为 PowerPoint 原生对象",
+          "pan": "zoom-in",
+          "at": "财报"
+        },
+        "explain": {
+          "text": "还能直接喂给它你公司的专属品牌模板，原汁原味套壳填充新内容",
+          "at": "右键直接改底层数字"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "右键直接改底层数字",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "以前用在线生成工具，导出水印要开月费会员，而且发给老板一改排版全乱。现在数据全留本地，不绑定任何模型，还能顺手生成演讲备注和语音旁白！",
+      "visual": {
+        "kicker": "碾压收费工具的 2 大杀手锏",
+        "bgImage": "episodes/ppt-master-native/images/ui_2.jpg",
+        "emphasis": [
+          "开月费会员",
+          "数据全留本地",
+          "演讲备注和语音旁白"
+        ],
+        "redWords": [
+          "数据全留本地"
+        ],
+        "collage": {
+          "masthead": "打工人汇报救星",
+          "issue": "82.4K STARS",
+          "headline": "0 订阅费，不传机密文档到第三方",
+          "subhead": "MIT 协议纯开源 · 支持国内外所有主流大模型",
+          "palette": "dark",
+          "stamp": {
+            "text": "职场必藏",
+            "at": "数据全留本地"
+          },
+          "items": [
+            {
+              "tag": "杀手锏 01 · 真原生",
+              "title": "真母版、真矢量形状、真可改数据图表，告别图片套壳。",
+              "stat": "100%",
+              "src": "episodes/ppt-master-native/images/hero.jpg",
+              "at": "开月费会员"
+            },
+            {
+              "tag": "杀手锏 02 · 套自有模板",
+              "title": "丢入公司原有模板，原样保留风格自动填入新汇报。",
+              "stat": "0元",
+              "src": "episodes/ppt-master-native/images/ui_2.jpg",
+              "at": "数据全留本地"
+            }
+          ],
+          "summary": {
+            "text": "还能自动配齐演讲者备注与逐页配音，汇报前直接拿去练",
+            "at": "演讲备注和语音旁白"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "数据全留本地",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-flow",
+      "type": "diagram",
+      "narration": "上手完全不需要写代码：装好基础环境，在对话框里把报告丢进去说一句生成汇报，几分钟后桌面直接躺着一份带动画和图表的标准文件！",
+      "visual": {
+        "kicker": "3 步出稿流程",
+        "bgImage": "episodes/ppt-master-native/images/hero.jpg",
+        "emphasis": [
+          "不需要写代码",
+          "生成汇报",
+          "带动画和图表"
+        ],
+        "redWords": [
+          "不需要写代码"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "带动画和图表",
+          "icon": "📊",
+          "tone": "yellow"
+        },
+        "diagram": {
+          "stageTag": "本地原生 PPT 流水线",
+          "lanes": [
+            {
+              "label": "资料输入",
+              "nodes": [
+                {
+                  "title": "PDF / Word / 网页",
+                  "sub": "可选自带公司 .pptx 模板",
+                  "tone": "cyan"
+                },
+                {
+                  "title": "任意 AI 对话驱动",
+                  "sub": "不锁平台不交 PPT 会员费",
+                  "tone": "yellow"
+                }
+              ]
+            },
+            {
+              "label": "本地直出",
+              "nodes": [
+                {
+                  "title": "逐页逻辑与视觉排版",
+                  "sub": "数据图表 + 原生公式",
+                  "tone": "green"
+                },
+                {
+                  "title": "标准 .pptx 文件",
+                  "sub": "PowerPoint / WPS 直接精修",
+                  "tone": "yellow"
+                }
+              ]
+            }
+          ],
+          "summary": "帮你干掉 80% 排版苦力，留 20% 时间做核心润色"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "不需要写代码",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你平时做汇报最烦排版扣一，还是找图表扣二？关注每天扒开源神器！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "bgImage": "episodes/ppt-master-native/images/hero.jpg",
+        "emphasis": [
+          "排版扣一",
+          "找图表扣二",
+          "开源神器"
+        ],
+        "engagePrompt": {
+          "text": "烦排版扣 1 / 烦图表扣 2 · 打【开源】领地址 📊",
+          "at": "排版扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "8.2 万星开源神器，直出 100% 原生可编辑 .pptx",
+            "tone": "yellow"
+          },
+          {
+            "text": "支持套用公司专属模板、原生数据图表与演讲旁白",
+            "tone": "cyan"
+          },
+          {
+            "text": "全流程跑在本地，不交订阅费不泄密",
+            "tone": "green"
+          }
+        ],
+        "question": "你平时做汇报最头疼调排版（扣 1），还是画数据图表（扣 2）？",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

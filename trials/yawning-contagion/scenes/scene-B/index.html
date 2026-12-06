@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Scene B - Brain Automatic Imitation Flow</title>
+    <script src="./gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #090d16;
+        --surface: #111827;
+        --surface-2: #162033;
+        --border: #25344d;
+        --ink: #f8fafc;
+        --muted: #94a3b8;
+        --gold: #fbbf24;
+        --gold-bright: #fde047;
+        --cyan: #38bdf8;
+        --green: #34d399;
+        --purple: #a78bfa;
+        --font-sans: system-ui, sans-serif;
+        --font-mono: monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--font-sans);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      .bg-fill {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 42%, #17233b 0%, #090d16 70%);
+      }
+      .bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+        background-size: 64px 64px;
+      }
+      .bg-glow-1 {
+        position: absolute;
+        width: 780px;
+        height: 780px;
+        left: 150px;
+        top: 520px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, transparent 66%);
+      }
+      .hud-top {
+        position: absolute;
+        top: 76px;
+        left: 64px;
+        right: 64px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 20px;
+        border-bottom: 1.5px solid rgba(148, 163, 184, 0.2);
+      }
+      .hud-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--gold);
+        letter-spacing: 0.04em;
+      }
+      .hud-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+      .hud-tag {
+        font-family: var(--font-mono);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+      }
+      .header-block {
+        position: absolute;
+        top: 164px;
+        left: 64px;
+        right: 64px;
+      }
+      .kicker-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 26px;
+        border-radius: 999px;
+        background: rgba(56, 189, 248, 0.14);
+        border: 1.5px solid rgba(56, 189, 248, 0.45);
+        color: #7dd3fc;
+        font-size: 28px;
+        font-weight: 700;
+      }
+      .main-title {
+        margin-top: 22px;
+        font-size: 58px;
+        font-weight: 900;
+        line-height: 1.2;
+        color: var(--ink);
+      }
+      .main-title em {
+        font-style: normal;
+        color: var(--gold-bright);
+      }
+      .diagram-stage {
+        position: absolute;
+        top: 390px;
+        left: 56px;
+        right: 56px;
+        height: 1120px;
+      }
+      .svg-wires {
+        position: absolute;
+        inset: 0;
+        width: 968px;
+        height: 1120px;
+        pointer-events: none;
+      }
+      .input-row {
+        position: absolute;
+        top: 16px;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .input-card {
+        flex: 1;
+        height: 220px;
+        border-radius: 28px;
+        background: linear-gradient(180deg, rgba(22, 32, 51, 0.96) 0%, rgba(15, 23, 42, 0.98) 100%);
+        border: 2px solid rgba(56, 189, 248, 0.42);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 20px 14px;
+        text-align: center;
+      }
+      .input-icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 20px;
+        background: rgba(56, 189, 248, 0.16);
+        border: 1.5px solid rgba(56, 189, 248, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .input-title {
+        font-size: 36px;
+        font-weight: 900;
+        color: var(--ink);
+      }
+      .input-sub {
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .brain-hub {
+        position: absolute;
+        top: 390px;
+        left: 84px;
+        right: 84px;
+        height: 230px;
+        border-radius: 34px;
+        background: linear-gradient(135deg, rgba(30, 41, 59, 0.96) 0%, rgba(15, 23, 42, 0.98) 100%);
+        border: 2.5px solid rgba(251, 191, 36, 0.55);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+        padding: 0 42px;
+      }
+      .brain-badge {
+        width: 112px;
+        height: 112px;
+        border-radius: 28px;
+        background: rgba(251, 191, 36, 0.16);
+        border: 2px solid rgba(251, 191, 36, 0.65);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .brain-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .brain-tag {
+        font-family: var(--font-mono);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--gold);
+        letter-spacing: 0.08em;
+      }
+      .brain-title {
+        font-size: 48px;
+        font-weight: 900;
+        color: var(--ink);
+      }
+      .brain-sub {
+        font-size: 26px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .switch-row {
+        position: absolute;
+        top: 720px;
+        left: 164px;
+        right: 164px;
+        height: 132px;
+        border-radius: 999px;
+        background: rgba(17, 24, 39, 0.96);
+        border: 2.5px solid rgba(148, 163, 184, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 36px;
+      }
+      .switch-label {
+        font-size: 38px;
+        font-weight: 900;
+        color: var(--ink);
+      }
+      .switch-pill {
+        width: 170px;
+        height: 76px;
+        border-radius: 999px;
+        background: #1e293b;
+        border: 2px solid #475569;
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 8px;
+      }
+      .switch-knob {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #94a3b8;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      }
+      .switch-state {
+        position: absolute;
+        right: 22px;
+        font-family: var(--font-mono);
+        font-size: 24px;
+        font-weight: 900;
+        color: var(--muted);
+      }
+      .output-card {
+        position: absolute;
+        top: 940px;
+        left: 200px;
+        right: 200px;
+        height: 140px;
+        border-radius: 30px;
+        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        color: #090d16;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        box-shadow: 0 20px 60px rgba(251, 191, 36, 0.45);
+      }
+      .output-text {
+        font-size: 56px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+      }
+      .output-sub {
+        font-size: 26px;
+        font-weight: 800;
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: rgba(9, 13, 22, 0.14);
+      }
+      .subtitle-zone {
+        position: absolute;
+        left: 56px;
+        right: 56px;
+        bottom: 185px;
+        height: 130px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .sub-pill {
+        position: absolute;
+        max-width: 960px;
+        padding: 18px 34px;
+        border-radius: 22px;
+        background: rgba(9, 13, 22, 0.88);
+        border: 1.5px solid rgba(148, 163, 184, 0.28);
+        font-size: 38px;
+        font-weight: 800;
+        line-height: 1.38;
+        text-align: center;
+        color: var(--ink);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      }
+      .sub-pill em {
+        font-style: normal;
+        color: var(--gold-bright);
+      }
+      .progress-track {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 10px;
+        background: rgba(148, 163, 184, 0.18);
+      }
+      .progress-bar {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, var(--gold) 0%, var(--cyan) 100%);
+        transform-origin: left center;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="10.833"
+      data-width="1080"
+      data-height="1920"
+    >
+      <section id="clip-bg" class="clip" data-start="0" data-duration="10.833" data-track-index="0">
+        <div class="bg-fill"></div>
+        <div class="bg-grid"></div>
+        <div id="glow1" class="bg-glow-1"></div>
+      </section>
+
+      <section id="clip-main" class="clip" data-start="0" data-duration="10.833" data-track-index="1">
+        <div class="hud-top">
+          <div class="hud-brand">
+            <span class="hud-dot"></span>
+            <span>AI风向标 · 神经回路图解</span>
+          </div>
+          <div class="hud-tag">MIRROR CIRCUIT · 02</div>
+        </div>
+
+        <div class="header-block">
+          <div class="kicker-pill">大脑机制 · 多感官汇入</div>
+          <h1 class="main-title">三路信号按下<em>同一个开关</em></h1>
+        </div>
+
+        <div class="diagram-stage">
+          <svg class="svg-wires" viewBox="0 0 968 1120" fill="none">
+            <!-- Static guide wires -->
+            <path d="M 152 236 C 152 325, 360 315, 360 390" stroke="rgba(148,163,184,0.22)" stroke-width="5" stroke-dasharray="10 10" />
+            <path d="M 484 236 L 484 390" stroke="rgba(148,163,184,0.22)" stroke-width="5" stroke-dasharray="10 10" />
+            <path d="M 816 236 C 816 325, 608 315, 608 390" stroke="rgba(148,163,184,0.22)" stroke-width="5" stroke-dasharray="10 10" />
+            <path d="M 484 620 L 484 720" stroke="rgba(148,163,184,0.22)" stroke-width="6" stroke-dasharray="10 10" />
+            <path d="M 484 852 L 484 940" stroke="rgba(148,163,184,0.22)" stroke-width="6" stroke-dasharray="10 10" />
+
+            <!-- Active animated energy paths -->
+            <path id="wire-1" d="M 152 236 C 152 325, 360 315, 360 390" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" stroke-dasharray="360" stroke-dashoffset="360" />
+            <path id="wire-2" d="M 484 236 L 484 390" stroke="#34d399" stroke-width="7" stroke-linecap="round" stroke-dasharray="200" stroke-dashoffset="200" />
+            <path id="wire-3" d="M 816 236 C 816 325, 608 315, 608 390" stroke="#a78bfa" stroke-width="7" stroke-linecap="round" stroke-dasharray="360" stroke-dashoffset="360" />
+            <path id="wire-switch" d="M 484 620 L 484 720" stroke="#fbbf24" stroke-width="8" stroke-linecap="round" stroke-dasharray="120" stroke-dashoffset="120" />
+            <path id="wire-out" d="M 484 852 L 484 940" stroke="#fde047" stroke-width="8" stroke-linecap="round" stroke-dasharray="120" stroke-dashoffset="120" />
+          </svg>
+
+          <!-- Three Input Channels -->
+          <div class="input-row">
+            <div id="in-see" class="input-card">
+              <div class="input-icon">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </div>
+              <div class="input-title">看见</div>
+              <div class="input-sub">别人张嘴打哈欠</div>
+            </div>
+
+            <div id="in-hear" class="input-card" style="border-color: rgba(52, 211, 153, 0.45)">
+              <div class="input-icon" style="background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.5)">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0" />
+                  <path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4" />
+                </svg>
+              </div>
+              <div class="input-title">听见</div>
+              <div class="input-sub">听到哈欠的声音</div>
+            </div>
+
+            <div id="in-read" class="input-card" style="border-color: rgba(167, 139, 250, 0.45)">
+              <div class="input-icon" style="background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.5)">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                  <path d="M8 7h8" />
+                  <path d="M8 11h6" />
+                </svg>
+              </div>
+              <div class="input-title">读到「哈欠」</div>
+              <div class="input-sub">仅看到文字也触发</div>
+            </div>
+          </div>
+
+          <!-- Central Hub -->
+          <div id="brain-hub" class="brain-hub">
+            <div class="brain-badge">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04Z" />
+                <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04Z" />
+              </svg>
+            </div>
+            <div class="brain-copy">
+              <div class="brain-tag">AUTOMATIC IMITATION SYSTEM</div>
+              <div class="brain-title">大脑自动模仿系统</div>
+              <div class="brain-sub">多感官线索汇入同一神经回路</div>
+            </div>
+          </div>
+
+          <!-- Shared Switch -->
+          <div id="switch-row" class="switch-row">
+            <div class="switch-label">汇入同一个「开关」</div>
+            <div id="switch-pill" class="switch-pill">
+              <div id="switch-knob" class="switch-knob"></div>
+              <span id="switch-state" class="switch-state">OFF</span>
+            </div>
+          </div>
+
+          <!-- Output Action -->
+          <div id="output-card" class="output-card">
+            <div class="output-text">打哈欠</div>
+            <div class="output-sub">自动同步触发</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="clip-sub" class="clip" data-start="0" data-duration="10.833" data-track-index="2">
+        <div class="subtitle-zone">
+          <div id="sub-1" class="sub-pill">科学家认为，大脑里有一套<em>自动模仿系统</em></div>
+          <div id="sub-2" class="sub-pill"><em>看见</em>、<em>听见</em>，甚至只是<em>读到『哈欠』</em></div>
+          <div id="sub-3" class="sub-pill">都可能按下<em>同一个开关</em></div>
+        </div>
+        <div class="progress-track">
+          <div id="prog-bar" class="progress-bar"></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const switchStateEl = document.getElementById("switch-state");
+
+      // Initial hidden/resting states outside timeline
+      gsap.set(["#in-see", "#in-hear", "#in-read"], { opacity: 0, y: 18, scale: 0.94 });
+      gsap.set("#output-card", { opacity: 0, scale: 0.92, y: 18 });
+      gsap.set(["#sub-1", "#sub-2", "#sub-3"], { opacity: 0, y: 18 });
+      gsap.set("#prog-bar", { scaleX: 0.35 });
+
+      // Progress bar from 35.0% to 58.9%
+      tl.to("#prog-bar", { scaleX: 0.589, duration: 10.833, ease: "none" }, 0);
+
+      // Ambient glow
+      tl.to("#glow1", { scale: 1.12, opacity: 0.85, duration: 2.7, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0);
+
+      // Brain hub pulses bright when "大脑里有一套自动模仿系统" is spoken (1.5s - 3.6s)
+      tl.to(
+        "#brain-hub",
+        {
+          scale: 1.03,
+          borderColor: "#fde047",
+          boxShadow: "0 24px 80px rgba(251, 191, 36, 0.35)",
+          duration: 0.55,
+          ease: "power2.out",
+        },
+        1.55
+      );
+      tl.to("#brain-hub", { scale: 1, duration: 0.4, ease: "power2.inOut" }, 3.4);
+
+      // Channel 1: 看见 (4.15s)
+      tl.to("#in-see", { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.4)" }, 4.15);
+      tl.to("#wire-1", { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, 4.25);
+
+      // Channel 2: 听见 (5.05s)
+      tl.to("#in-hear", { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.4)" }, 5.05);
+      tl.to("#wire-2", { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, 5.15);
+
+      // Channel 3: 读到「哈欠」 (6.55s)
+      tl.to("#in-read", { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.4)" }, 6.55);
+      tl.to("#wire-3", { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, 6.65);
+
+      // Fire into shared switch at 8.15s ("按下同一个开关")
+      tl.to("#wire-switch", { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 8.1);
+      tl.to(
+        "#switch-row",
+        {
+          borderColor: "#fde047",
+          boxShadow: "0 0 50px rgba(251, 191, 36, 0.35)",
+          duration: 0.3,
+        },
+        8.35
+      );
+      tl.to(
+        "#switch-pill",
+        {
+          backgroundColor: "rgba(251, 191, 36, 0.25)",
+          borderColor: "#fde047",
+          duration: 0.3,
+        },
+        8.35
+      );
+      tl.to(
+        "#switch-knob",
+        {
+          x: 94,
+          backgroundColor: "#fde047",
+          duration: 0.35,
+          ease: "back.out(1.6)",
+          onUpdate: function () {
+            if (this.progress() > 0.45) {
+              switchStateEl.textContent = "ON";
+              switchStateEl.style.left = "26px";
+              switchStateEl.style.right = "auto";
+              switchStateEl.style.color = "#fde047";
+            } else {
+              switchStateEl.textContent = "OFF";
+              switchStateEl.style.left = "auto";
+              switchStateEl.style.right = "22px";
+              switchStateEl.style.color = "#94a3b8";
+            }
+          },
+        },
+        8.35
+      );
+
+      // Output triggers 打哈欠 at 8.75s
+      tl.to("#wire-out", { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, 8.65);
+      tl.to("#output-card", { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }, 8.85);
+
+      // Synced subtitles
+      tl.to("#sub-1", { opacity: 1, y: 0, duration: 0.2 }, 0.08);
+      tl.to("#sub-1", { opacity: 0, y: -10, duration: 0.18 }, 4.0);
+      tl.to("#sub-2", { opacity: 1, y: 0, duration: 0.2 }, 4.18);
+      tl.to("#sub-2", { opacity: 0, y: -10, duration: 0.18 }, 7.6);
+      tl.to("#sub-3", { opacity: 1, y: 0, duration: 0.2 }, 7.78);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

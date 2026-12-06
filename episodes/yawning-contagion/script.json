@@ -1,0 +1,286 @@
+{
+  "slug": "yawning-contagion",
+  "title": "为什么打哈欠会传染？你中招了吗",
+  "shortTitle": "为什么打哈欠会传染",
+  "coverTitle": [
+    "为什么打哈欠",
+    "会传染？"
+  ],
+  "coverImage": "episodes/yawning-contagion/images/office_yawn_1.jpg",
+  "coverChips": [
+    {
+      "icon": "📊",
+      "label": "55% vs 21%",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🧠",
+      "label": "自动模仿系统",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "👶",
+      "label": "约4岁后才明显",
+      "color": "#34D399"
+    },
+    {
+      "icon": "💬",
+      "label": "你中招了吗",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "打哈欠传染现象科普（Provine 实验 55% vs 21%、大脑自动模仿系统、约 4 岁后才明显）",
+  "tags": [
+    "冷知识",
+    "脑科学",
+    "人体奥秘",
+    "科普",
+    "涨知识"
+  ],
+  "pinQuestion": "说实话：你看这条视频的时候打哈欠了吗？打了的扣1，没打的扣2，我看看有多少人中招。",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "-12%",
+  "bgm": "daily_hack",
+  "bgmVolume": 0.2,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "为什么别人一打哈欠，你也忍不住想打？",
+      "visual": {
+        "kicker": "脑科学冷知识 · 传染性哈欠",
+        "emphasis": [
+          "一打哈欠",
+          "忍不住想打"
+        ],
+        "redWords": [
+          "忍不住想打"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/yawning-contagion/images/office_yawn_1.jpg",
+            "episodes/yawning-contagion/images/office_yawn_2.jpg"
+          ],
+          "fallbackImage": "episodes/yawning-contagion/images/office_yawn_1.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🧠 为什么打哈欠会传染？",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "为什么别人一打哈欠",
+            "tone": "white"
+          },
+          {
+            "text": "你也忍不住想打？",
+            "tone": "yellow",
+            "at": "忍不住想打"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "忍不住想打",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-bars-experiment",
+      "type": "bars",
+      "narration": "实验里，约55%的人看完打哈欠视频，5分钟内就跟着打了；换成微笑视频，只有约21%。",
+      "visual": {
+        "kicker": "Provine 经典实验",
+        "title": "5分钟内跟着打哈欠的比例",
+        "bgImage": "episodes/yawning-contagion/images/office_yawn_1.jpg",
+        "emphasis": [
+          "55%",
+          "5分钟内",
+          "21%"
+        ],
+        "redWords": [
+          "55%"
+        ],
+        "bars": [
+          {
+            "label": "看打哈欠视频",
+            "value": 55,
+            "unit": "%",
+            "tone": "yellow",
+            "at": "55%"
+          },
+          {
+            "label": "看微笑视频",
+            "value": 21,
+            "unit": "%",
+            "tone": "cyan",
+            "at": "21%"
+          }
+        ],
+        "caption": {
+          "text": "5分钟内跟着打哈欠的比例相差超过一倍",
+          "at": "21%"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "55%",
+            "volume": 0.5
+          },
+          {
+            "kind": "ding",
+            "at": "21%",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-flow-mirror",
+      "type": "flow",
+      "narration": "科学家认为，大脑里有一套自动模仿系统：看见、听见，甚至只是读到『哈欠』，都可能按下同一个开关。",
+      "visual": {
+        "kicker": "大脑自动模仿系统",
+        "title": "三路触发同一个开关",
+        "bgImage": "episodes/yawning-contagion/images/office_yawn_2.jpg",
+        "emphasis": [
+          "自动模仿系统",
+          "看见",
+          "听见",
+          "读到",
+          "同一个开关"
+        ],
+        "redWords": [
+          "同一个开关"
+        ],
+        "nodes": [
+          {
+            "title": "看见 / 听见 / 读到『哈欠』",
+            "sub": "多感官信号同时汇入",
+            "tone": "cyan",
+            "at": "看见"
+          },
+          {
+            "title": "大脑自动模仿系统",
+            "sub": "触发共情与动作镜像回路",
+            "tone": "yellow",
+            "at": "自动模仿系统"
+          },
+          {
+            "title": "按下同一个开关 → 打哈欠",
+            "sub": "不自觉跟着张嘴同步",
+            "tone": "green",
+            "at": "同一个开关"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "同一个开关",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-timeline-age",
+      "type": "timeline",
+      "narration": "有意思的是，这种传染大约4岁后才明显出现，因为它需要大脑先学会感受别人的状态。",
+      "visual": {
+        "kicker": "发育时间线",
+        "title": "传染性哈欠约4岁后才明显出现",
+        "bgImage": "episodes/yawning-contagion/images/office_yawn_1.jpg",
+        "emphasis": [
+          "4岁后",
+          "感受别人的状态"
+        ],
+        "redWords": [
+          "4岁后"
+        ],
+        "events": [
+          {
+            "year": "0 岁",
+            "title": "会自发打哈欠",
+            "desc": "但几乎不会被别人传染",
+            "tone": "cyan"
+          },
+          {
+            "year": "约 4 岁后",
+            "title": "传染性哈欠明显出现",
+            "desc": "大脑开始学会感受别人的状态",
+            "tone": "yellow",
+            "at": "4岁后"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "4岁后",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-video-outro",
+      "type": "video",
+      "narration": "所以下次开会时一排人接连打哈欠，别急着说大家困了——也许只是大脑在悄悄同步。",
+      "visual": {
+        "kicker": "AI风向标 · 脑科学冷知识",
+        "emphasis": [
+          "接连打哈欠",
+          "别急着说大家困了",
+          "大脑在悄悄同步"
+        ],
+        "redWords": [
+          "大脑在悄悄同步"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/yawning-contagion/images/meeting_row_yawn.jpg",
+            "episodes/yawning-contagion/images/office_yawn_1.jpg"
+          ],
+          "fallbackImage": "episodes/yawning-contagion/images/meeting_row_yawn.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "💬 说实话，你看这条视频打哈欠了吗？",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "别急着说大家困了",
+            "tone": "white"
+          },
+          {
+            "text": "也许只是大脑在悄悄同步",
+            "tone": "yellow",
+            "at": "悄悄同步"
+          }
+        ],
+        "engagePrompt": {
+          "text": "你看这条视频打哈欠了吗？打了扣 1 / 没打扣 2 👇",
+          "at": "悄悄同步",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "悄悄同步",
+            "volume": 0.45
+          }
+        ]
+      }
+    }
+  ]
+}

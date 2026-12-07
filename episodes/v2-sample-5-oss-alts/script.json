@@ -1,0 +1,382 @@
+{
+  "slug": "v2-sample-5-oss-alts",
+  "title": "【4个开源平替】免费替掉电脑里4款最贵的收费软件！",
+  "shortTitle": "4个开源平替替掉4款收费软件",
+  "coverTitle": [
+    "不能不知道的",
+    "开源免费平替"
+  ],
+  "listicleCover": {
+    "variant": "dark",
+    "headlineTop": "不能不知道的",
+    "headlineMain": "开源免费平替",
+    "stamp": "附避坑清单",
+    "seriesLabel": "AI风向标 · 开源平替 第 01 期",
+    "mascotImage": "brand/mascot_shock.png",
+    "items": [
+      {
+        "name": "PhotoCraft",
+        "stars": "82k+",
+        "desc": "纯Rust免费开源平替PS",
+        "emoji": "🎨",
+        "accent": "yellow"
+      },
+      {
+        "name": "Filee",
+        "stars": "33k+",
+        "desc": "270种格式断网秒转",
+        "emoji": "🔄",
+        "accent": "cyan"
+      },
+      {
+        "name": "PdfCraft",
+        "stars": "22k+",
+        "desc": "纯Rust秒开PDF免VIP",
+        "emoji": "📄",
+        "accent": "purple"
+      },
+      {
+        "name": "Concat",
+        "stars": "22k+",
+        "desc": "免费开源平替剪映VIP",
+        "emoji": "✂️",
+        "accent": "green"
+      }
+    ]
+  },
+  "topic": "开源平替 · 第 01 期！不吹不黑，用 4 个 GitHub 高星开源软件直接替掉电脑里最贵的 4 款年费软件：PhotoCraft、Filee、PdfCraft、Concat，每款讲清适用场景和真实边界！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "免费软件",
+    "效率神器",
+    "AI工具"
+  ],
+  "pinQuestion": "这 4 个开源平替里你最想先替掉哪款？下一期想拆哪款收费软件的开源平替，评论区留名字，下期就测它！要 4 合 1 清单直接打【开源】👇",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+25%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-beforeafter",
+      "type": "beforeafter",
+      "narration": "电脑里那些会员软件，一年偷偷扣你上千块。别续费了！今天四个开源平替，直接把四款年费软件卸载，每款都讲清优点和边界。",
+      "visual": {
+        "kicker": "开源平替 · EP.01",
+        "emphasis": [
+          "扣你上千块",
+          "四个开源平替",
+          "优点和边界"
+        ],
+        "redWords": [
+          "扣你上千块",
+          "四个开源平替"
+        ],
+        "beforeAfter": {
+          "badge": "实测前后对比",
+          "title": "年费软件一年扣上千？4款开源直接替！",
+          "beforeLabel": "❌ 收费软件痛点",
+          "beforePoints": [
+            "年费加起来 ¥1,500+",
+            "导出/合并疯狂弹窗要 VIP",
+            "臃肿卡顿 · 后台广告弹窗"
+          ],
+          "afterImage": "episodes/photocraft-rust-ps/images/photocraft-demo.jpg",
+          "afterLabel": "✅ 4款开源免费平替",
+          "afterPoints": [
+            "¥0 永久免费开源",
+            "原生秒开 · 零广告无水印"
+          ],
+          "revealAt": "四个开源平替",
+          "beforeStat": "¥1,500+/年 · 广告弹窗",
+          "afterStat": "¥0 开源 · 秒开无水印"
+        },
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "四个开源平替",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "优点和边界",
+            "volume": 0.65,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-showcase-1",
+      "type": "showcase",
+      "narration": "第一个，PhotoCraft，八万两千星平替 PS。图层蒙版曲线全都有，纯 Rust 写的一秒启动。边界：AI 生成填充不如正版，但日常修图做封面彻底免年费。",
+      "visual": {
+        "kicker": "01 / 04 · 修图平替 PS",
+        "emphasis": [
+          "PhotoCraft",
+          "平替 PS",
+          "一秒启动",
+          "彻底免年费"
+        ],
+        "redWords": [
+          "一秒启动",
+          "彻底免年费"
+        ],
+        "showcase": {
+          "indexLabel": "01 / 04",
+          "totalCount": 4,
+          "currentIndex": 1,
+          "name": "PhotoCraft",
+          "stars": "82K+ ★",
+          "replaces": "平替 Photoshop",
+          "priceBefore": "¥888/年",
+          "priceAfter": "¥0 开源",
+          "uiImage": "episodes/photocraft-rust-ps/images/photocraft-demo.jpg",
+          "highlights": [
+            {
+              "text": "🎨 图层/蒙版/曲线全齐",
+              "at": "曲线全都有",
+              "tone": "cyan"
+            },
+            {
+              "text": "⚡ 纯 Rust 一秒冷启动",
+              "at": "一秒启动",
+              "tone": "yellow"
+            }
+          ],
+          "pro": "原生极速不卡顿，无弹窗无订阅费",
+          "con": "AI 生成填充不如正版，适合日常修图做封面",
+          "conAt": "生成填充",
+          "danmaku": {
+            "emoji": "😎",
+            "text": "终于不用到处找盗版安装包了！",
+            "at": "彻底免年费"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "一秒启动",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-showcase-2",
+      "type": "showcase",
+      "narration": "第二个，Filee，专治流氓格式转换网站。拖文件进环形菜单，两百七十种格式断网秒转。边界：初次安装包偏大，但电脑里从此零弹窗广告。",
+      "visual": {
+        "kicker": "02 / 04 · 万能格式转换",
+        "emphasis": [
+          "Filee",
+          "环形菜单",
+          "两百七十种格式",
+          "零弹窗广告"
+        ],
+        "redWords": [
+          "两百七十种格式",
+          "零弹窗广告"
+        ],
+        "showcase": {
+          "indexLabel": "02 / 04",
+          "totalCount": 4,
+          "currentIndex": 2,
+          "name": "Filee",
+          "stars": "33K+ ★",
+          "replaces": "平替格式工厂",
+          "priceBefore": "弹窗+限速",
+          "priceAfter": "¥0 断网转",
+          "uiImage": "episodes/filee-263-converter/images/page-toolbar-en.png",
+          "highlights": [
+            {
+              "text": "🎯 拖拽环形菜单",
+              "at": "环形菜单",
+              "tone": "yellow"
+            },
+            {
+              "text": "📦 270 种格式离线转",
+              "at": "两百七十种格式",
+              "tone": "green"
+            }
+          ],
+          "pro": "不用开软件，拖拽一下断网秒转全格式",
+          "con": "内置完整引擎，初次安装包体积略大",
+          "conAt": "安装包",
+          "danmaku": {
+            "emoji": "🧹",
+            "text": "流氓弹窗网站可以彻底拉黑了",
+            "at": "零弹窗广告"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "两百七十种格式",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-showcase-3",
+      "type": "showcase",
+      "narration": "第三个，PdfCraft，合并两页合同不再被逼充年费。纯 Rust 引擎，几百兆标书照样秒开。边界：刚开源两个月还在高频修细节，但合并加密已经够稳。",
+      "visual": {
+        "kicker": "03 / 04 · PDF 办公神器",
+        "emphasis": [
+          "PdfCraft",
+          "纯 Rust",
+          "秒开",
+          "合并加密"
+        ],
+        "redWords": [
+          "秒开",
+          "合并加密"
+        ],
+        "showcase": {
+          "indexLabel": "03 / 04",
+          "totalCount": 4,
+          "currentIndex": 3,
+          "name": "PdfCraft",
+          "stars": "22K+ ★",
+          "replaces": "平替 PDF 会员",
+          "priceBefore": "¥198/年",
+          "priceAfter": "¥0 无登录",
+          "uiImage": "episodes/pdfcraft-rust-pdf/images/ui_real.png",
+          "highlights": [
+            {
+              "text": "🦀 纯 Rust 极速渲染",
+              "at": "纯 Rust",
+              "tone": "yellow"
+            },
+            {
+              "text": "🔒 合并/拆分/加密全免",
+              "at": "合并加密",
+              "tone": "cyan"
+            }
+          ],
+          "pro": "超大文件不卡顿，零登录零广告追踪",
+          "con": "刚开源两个月，细节功能仍在高频迭代",
+          "conAt": "细节",
+          "danmaku": {
+            "emoji": "😤",
+            "text": "合并两页PDF终于不用充198了！",
+            "at": "充年费"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "秒开",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-showcase-4",
+      "type": "showcase",
+      "narration": "第四个，Concat，专治剪映涨价。多轨时间轴清爽无广告，导出干净无水印。边界：花字特效没剪映多，但剪口播和日常拼片省的都是真金白银。",
+      "visual": {
+        "kicker": "04 / 04 · 视频剪辑平替",
+        "emphasis": [
+          "Concat",
+          "剪映涨价",
+          "干净无水印",
+          "真金白银"
+        ],
+        "redWords": [
+          "干净无水印",
+          "真金白银"
+        ],
+        "showcase": {
+          "indexLabel": "04 / 04",
+          "totalCount": 4,
+          "currentIndex": 4,
+          "name": "Concat",
+          "stars": "22K+ ★",
+          "replaces": "平替剪映 VIP",
+          "priceBefore": "¥398/年",
+          "priceAfter": "¥0 无水印",
+          "uiImage": "episodes/concat-capcut-alt/images/ui_real.png",
+          "highlights": [
+            {
+              "text": "🎬 清爽多轨时间轴",
+              "at": "多轨时间轴",
+              "tone": "cyan"
+            },
+            {
+              "text": "🚀 本地导出零水印",
+              "at": "干净无水印",
+              "tone": "green"
+            }
+          ],
+          "pro": "界面清爽零弹窗，基础剪辑导出全免费",
+          "con": "花字与模板特效较少，适合口播和日常拼片",
+          "conAt": "花字特效",
+          "danmaku": {
+            "emoji": "💸",
+            "text": "剪完导出再也不怕弹窗要VIP！",
+            "at": "干净无水印"
+          }
+        },
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领4合1清单 👇",
+          "at": "真金白银",
+          "icon": "🎁",
+          "tone": "yellow"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "真金白银",
+            "volume": 0.65,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "下期想拆哪款收费软件的开源平替？评论区留个名字，下期就测它！",
+      "visual": {
+        "kicker": "AI风向标 · 开源平替 EP.01",
+        "emphasis": [
+          "哪款收费软件",
+          "评论区留个名字",
+          "下期就测它"
+        ],
+        "engagePrompt": {
+          "text": "💬 留软件名点菜下期 · 领清单打【开源】👇",
+          "at": "评论区留个名字",
+          "icon": "📦",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "PhotoCraft (82k★) 替 PS · Filee (33k★) 270格式秒转",
+            "tone": "yellow"
+          },
+          {
+            "text": "PdfCraft (22k★) 替 PDF会员 · Concat (22k★) 替剪映VIP",
+            "tone": "cyan"
+          }
+        ],
+        "question": "下期想看我帮你拆哪款收费软件的开源平替？评论区留名字，下期就测它！要清单打【开源】！",
+        "cta": "关注 AI风向标 · 每天帮你避坑省钱"
+      }
+    }
+  ]
+}

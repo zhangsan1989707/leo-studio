@@ -11,6 +11,8 @@
     "validate": "/opt/homebrew/bin/python3.13 scripts/pipeline.py validate",
     "douyin:analyze": "python3 scripts/douyin_analytics.py analyze",
     "douyin:favorites": "python3 scripts/douyin_analytics.py favorites",
+    "qc": "/opt/homebrew/bin/python3.13 scripts/visual_qc.py",
+    "clean:artifacts": "/opt/homebrew/bin/python3.13 scripts/clean_artifacts.py",
     "workbench": "node workbench/start.mjs",
     "workbench:build": "node workbench/start.mjs --build-only",
     "workbench:start": "bash scripts/workbench.sh start",

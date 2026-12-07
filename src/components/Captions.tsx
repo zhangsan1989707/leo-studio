@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { WordTiming } from '../types';
 import { FONT, STROKE, useTheme } from './Theme';
 
@@ -42,7 +42,7 @@ const tagWords = (words: WordTiming[], yellow: string[], red: string[]) => {
   return words.map((w, i) => ({ ...w, tone: (r[i] ? 'r' : y[i] ? 'y' : 'w') as 'y' | 'r' | 'w' }));
 };
 
-const toPhrases = (words: ReturnType<typeof tagWords>): Phrase[] => {
+const toPhrases = (words: ReturnType<typeof tagWords>, maxChars = 12, pauseGapMs = 140): Phrase[] => {
   const out: Phrase[] = [];
   let cur: Phrase | null = null;
   let chars = 0;
@@ -50,7 +50,8 @@ const toPhrases = (words: ReturnType<typeof tagWords>): Phrase[] => {
     const prev = words[i - 1];
     const gap = prev ? w.startMs - prev.endMs : 0;
     const len = strip(w.text).length;
-    if (!cur || gap > 140 || chars + len > 12) {
+    const prevEndedClause = prev ? /[，。！？；：,.!?;:]/.test(prev.text) : false;
+    if (!cur || gap > pauseGapMs || prevEndedClause || chars + len > maxChars) {
       cur = { words: [], startMs: w.startMs, endMs: w.endMs };
       out.push(cur);
       chars = 0;
@@ -62,18 +63,28 @@ const toPhrases = (words: ReturnType<typeof tagWords>): Phrase[] => {
   return out;
 };
 
-/** 剪映式逐字弹出字幕：深色主题粗描边，浅色主题(Apple/Claude)配高对比胶囊底 */
+/** 剪映式逐字弹出字幕：支持默认粗描边 / 浅色胶囊 / 风格 C 带头像圆角白色对话胶囊 */
 export const KaraokeCaptions: React.FC<{
   words: WordTiming[];
   emphasis?: string[];
   redWords?: string[];
-}> = ({ words, emphasis = [], redWords = [] }) => {
+  styleVariant?: 'default' | 'capsule';
+  avatar?: string;
+  maxChars?: number;
+}> = ({ words, emphasis = [], redWords = [], styleVariant = 'default', avatar = 'brand/logo.jpg', maxChars }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const th = useTheme();
   const ms = (frame / fps) * 1000;
 
-  const phrases = useMemo(() => toPhrases(tagWords(words, emphasis, redWords)), [words, emphasis, redWords]);
+  const isCapsule = styleVariant === 'capsule';
+  const effectiveMaxChars = maxChars ?? (isCapsule ? 10 : 12);
+  const pauseGapMs = isCapsule ? 115 : 140;
+
+  const phrases = useMemo(
+    () => toPhrases(tagWords(words, emphasis, redWords), effectiveMaxChars, pauseGapMs),
+    [words, emphasis, redWords, effectiveMaxChars, pauseGapMs]
+  );
   if (phrases.length === 0) return null;
 
   let active = phrases.findIndex(
@@ -86,6 +97,105 @@ export const KaraokeCaptions: React.FC<{
 
   const visibleWords = phrase.words.filter((w) => frame >= (w.startMs / 1000) * fps - 2);
   if (visibleWords.length === 0) return null;
+
+  if (isCapsule) {
+    const phraseVisualLen = phrase.words.reduce((sum, w) => sum + strip(w.text).length, 0);
+    const baseFontSize = phraseVisualLen <= 8 ? 46 : phraseVisualLen <= 10 ? 42 : 38;
+    const phraseStartF = (phrase.startMs / 1000) * fps - 2;
+    const capsulePop = spring({
+      frame: Math.max(0, frame - phraseStartF),
+      fps,
+      config: { damping: 14, stiffness: 260, mass: 0.55 },
+    });
+
+    return (
+      <div
+        style={{
+          position: 'absolute',
+          left: 40,
+          right: 116,
+          top: 1310,
+          height: 140,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 62,
+          fontFamily: FONT,
+          pointerEvents: 'none',
+        }}
+      >
+        <div
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 16,
+            maxWidth: '100%',
+            background: '#FFFFFF',
+            border: th.isLight ? `2.5px solid ${th.accent}` : '3.5px solid #FFE600',
+            borderRadius: 999,
+            padding: '12px 30px 12px 14px',
+            boxShadow: th.isLight
+              ? `0 14px 36px rgba(15, 23, 42, 0.16), 0 0 18px ${th.accentGlow}`
+              : '0 14px 36px rgba(0, 0, 0, 0.58), 0 0 24px rgba(255, 230, 0, 0.25)',
+            transform: `scale(${interpolate(capsulePop, [0, 1], [0.92, 1])}) translateY(${interpolate(capsulePop, [0, 1], [14, 0])}px)`,
+            opacity: Math.min(1, capsulePop * 1.5),
+          }}
+        >
+          <div
+            style={{
+              width: 68,
+              height: 68,
+              borderRadius: '50%',
+              overflow: 'hidden',
+              border: '3px solid #0B0F19',
+              background: '#0B0F19',
+              flexShrink: 0,
+            }}
+          >
+            <Img src={staticFile(avatar)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          </div>
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              flexWrap: 'nowrap',
+              overflow: 'hidden',
+              minWidth: 0,
+            }}
+          >
+            {phrase.words.map((w, i) => {
+              const startF = (w.startMs / 1000) * fps - 2;
+              if (frame < startF) return null;
+              const s = spring({ frame: frame - startF, fps, config: { damping: 12, stiffness: 280, mass: 0.45 } });
+              const scale = interpolate(s, [0, 1], [1.2, 1]);
+              const isRed = w.tone === 'r';
+              const isYellow = w.tone === 'y';
+              return (
+                <span
+                  key={i}
+                  style={{
+                    display: 'inline-block',
+                    transform: `scale(${scale})`,
+                    color: isRed ? '#E11D48' : isYellow ? '#B45309' : '#111827',
+                    background: isYellow ? 'rgba(255, 230, 0, 0.34)' : 'transparent',
+                    borderRadius: isYellow ? 8 : 0,
+                    padding: isYellow ? '0 3px' : 0,
+                    fontSize: baseFontSize,
+                    fontWeight: 900,
+                    lineHeight: 1.2,
+                    whiteSpace: 'nowrap',
+                    letterSpacing: 0.5,
+                  }}
+                >
+                  {w.text}
+                </span>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

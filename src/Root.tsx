@@ -1,7 +1,6 @@
 import React from 'react';
 import { Composition, Still } from 'remotion';
 import { KepuVideo, KepuCover } from './KepuVideo';
-import { KepuVideoLandscape, KepuCoverLandscape } from './KepuVideoLandscape';
 import { defaultEpisode } from './defaultEpisode';
 import { EpisodeScript } from './types';
 
@@ -25,7 +24,7 @@ export const RemotionRoot: React.FC = () => {
       <Still id="KepuCover" component={KepuCover} width={1080} height={1920} defaultProps={{ episode: defaultEpisode }} />
       <Composition
         id="KepuVideoLandscape"
-        component={KepuVideoLandscape}
+        component={KepuVideo}
         durationInFrames={300}
         fps={30}
         width={1920}
@@ -39,7 +38,7 @@ export const RemotionRoot: React.FC = () => {
       />
       <Still
         id="KepuCoverLandscape"
-        component={KepuCoverLandscape}
+        component={KepuCover}
         width={1920}
         height={1080}
         defaultProps={{ episode: defaultEpisode }}

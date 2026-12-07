@@ -246,6 +246,9 @@ export interface SceneVisual {
     pro: string;
     con: string;
     conAt?: string;
+    macosChrome?: boolean; // Style C: 拟真 macOS 红黄绿三点窗口顶栏
+    windowTitle?: string;  // macOS 窗口标题
+    seriesBanner?: string; // 窗口下方挂星标与栏目横幅文案
     danmaku?: {
       text: string;
       at?: string;
@@ -266,6 +269,10 @@ export interface SceneVisual {
     revealAt?: string;            // Narration keyword when curtain sweeps open
     beforeStat?: string;          // Bottom strip left e.g. "¥1,500+/年 · 广告弹窗"
     afterStat?: string;           // Bottom strip right e.g. "¥0 开源 · 秒开无水印"
+    macosChrome?: boolean;        // Style C: 拟真 macOS 红黄绿三点窗口顶栏
+    windowTitle?: string;         // macOS 窗口标题
+    starsBadge?: string;          // 窗口下方星标胶囊 e.g. "★ 2.2万星"
+    seriesBanner?: string;        // 窗口下方栏目横幅文案
   };
 
   // 场景级音画同步音效（炮火、爆炸、战鼓、刀剑等）
@@ -327,6 +334,16 @@ export interface EpisodeScript {
   contentFormat?: 'short' | 'deep'; // short: 48~62s 爆款短片（默认）；deep: 90~180s 深度中视频
   accountName?: string;
   accountTag?: string;
+  captionStyle?: 'default' | 'capsule';
+  styleC?: {
+    seriesName: string;       // 栏目名，如 "开源3分钟"
+    tagline: string;          // 定位语，如 "每天拆一个开源工具"
+    episodeBadge: string;     // 红色 EP 期数胶囊，如 "EP.02"
+    avatar?: string;          // 顶栏头像路径（public/ 相对路径）
+    captionAvatar?: string;   // 底部对话胶囊头像路径
+    captionStyle?: 'capsule'; // 底部圆角白色对话胶囊字幕
+    maxCaptionChars?: number; // 每句字幕最大字数（默认 10，实现 6-10 字超短句）
+  };
   theme?: ThemeId; // 视觉风格：dark_yellow(黑底黄字) | apple(苹果极简白) | claude(暖米人文风) | financial(华尔街黑金) | terminal(极客黑客绿)
   voice?: string;
   rate?: string;

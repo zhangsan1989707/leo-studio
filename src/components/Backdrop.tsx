@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { noise2D } from '@remotion/noise';
+import { EpisodeScript } from '../types';
 import { FONT, useTheme } from './Theme';
 
 /** 多主题动态背景：按 theme 呈现 5 种迥异视觉气质 */
@@ -26,7 +27,6 @@ export const Backdrop: React.FC<{ seed?: string }> = ({ seed = 'kepu' }) => {
             height: 820,
             borderRadius: '50%',
             background: 'radial-gradient(circle, rgba(0,113,227,0.16) 0%, rgba(168,85,247,0.08) 45%, rgba(245,245,247,0) 72%)',
-            filter: 'blur(30px)',
           }}
         />
         <div
@@ -38,7 +38,6 @@ export const Backdrop: React.FC<{ seed?: string }> = ({ seed = 'kepu' }) => {
             height: 780,
             borderRadius: '50%',
             background: 'radial-gradient(circle, rgba(236,72,153,0.12) 0%, rgba(56,189,248,0.10) 45%, rgba(245,245,247,0) 72%)',
-            filter: 'blur(36px)',
           }}
         />
         <AbsoluteFill style={{ background: th.vignette }} />
@@ -178,7 +177,7 @@ export const Backdrop: React.FC<{ seed?: string }> = ({ seed = 'kepu' }) => {
   );
 };
 
-/** 顶部品牌条 + 章节进度 */
+/** 顶部品牌条 + 章节进度（支持风格 C 固定栏目条：头像 + 栏目名 + 定位语 + 红色 EP 胶囊） */
 export const BrandHud: React.FC<{
   accountName: string;
   accountTag: string;
@@ -186,10 +185,117 @@ export const BrandHud: React.FC<{
   activeIndex: number;
   progress: number;
   onDarkBg?: boolean;
-}> = ({ accountName, accountTag, chapters, activeIndex, progress, onDarkBg = false }) => {
+  styleC?: EpisodeScript['styleC'];
+}> = ({ accountName, accountTag, chapters, activeIndex, progress, onDarkBg = false, styleC }) => {
   const th = useTheme();
   const nameColor = onDarkBg ? '#FFFFFF' : th.text;
   const tagColor = onDarkBg ? th.accent : th.isLight ? th.accent : th.cyan;
+
+  if (styleC) {
+    const avatarSrc = styleC.avatar ?? 'brand/logo.jpg';
+    return (
+      <div style={{ position: 'absolute', top: 88, left: 44, right: 44, zIndex: 50, fontFamily: FONT }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            background: 'rgba(10, 14, 24, 0.88)',
+            border: '2px solid rgba(255, 230, 0, 0.45)',
+            borderRadius: 22,
+            padding: '12px 20px',
+            boxShadow: '0 12px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 230, 0, 0.14)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0 }}>
+            <div
+              style={{
+                width: 62,
+                height: 62,
+                borderRadius: '50%',
+                overflow: 'hidden',
+                border: '3px solid #FFE600',
+                boxShadow: '0 0 16px rgba(255, 230, 0, 0.4)',
+                flexShrink: 0,
+                background: '#06080E',
+              }}
+            >
+              <Img src={staticFile(avatarSrc)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            </div>
+            <div style={{ minWidth: 0 }}>
+              <div
+                style={{
+                  color: '#FFFFFF',
+                  fontSize: 34,
+                  fontWeight: 900,
+                  lineHeight: 1.12,
+                  letterSpacing: 1,
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {styleC.seriesName}
+              </div>
+              <div
+                style={{
+                  color: '#FFE600',
+                  fontSize: 20,
+                  fontWeight: 800,
+                  letterSpacing: 1.2,
+                  marginTop: 2,
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {styleC.tagline}
+              </div>
+            </div>
+          </div>
+
+          <div
+            style={{
+              flexShrink: 0,
+              background: 'linear-gradient(135deg, #FF2E4C 0%, #E11D48 100%)',
+              color: '#FFFFFF',
+              fontWeight: 900,
+              fontSize: 28,
+              padding: '8px 22px',
+              borderRadius: 999,
+              border: '2px solid rgba(255, 255, 255, 0.35)',
+              boxShadow: '0 6px 20px rgba(255, 46, 76, 0.5)',
+              letterSpacing: 1.2,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {styleC.episodeBadge}
+          </div>
+        </div>
+
+        {/* 分段进度条 */}
+        <div style={{ display: 'flex', gap: 8, marginTop: 12, padding: '0 6px' }}>
+          {chapters.map((_, i) => {
+            const count = Math.max(1, chapters.length);
+            const segStart = i / count;
+            const segEnd = (i + 1) / count;
+            const fill = Math.max(0, Math.min(1, (progress - segStart) / (segEnd - segStart)));
+            return (
+              <div
+                key={i}
+                style={{
+                  flex: 1,
+                  height: 6,
+                  borderRadius: 4,
+                  background: 'rgba(255,255,255,0.14)',
+                  overflow: 'hidden',
+                }}
+              >
+                <div style={{ width: `${fill * 100}%`, height: '100%', background: '#FFE600' }} />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div style={{ position: 'absolute', top: 96, left: 48, right: 48, zIndex: 50, fontFamily: FONT }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>

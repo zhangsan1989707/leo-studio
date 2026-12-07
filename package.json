@@ -9,6 +9,8 @@
     "pipeline": "/opt/homebrew/bin/python3.13 scripts/pipeline.py",
     "typecheck": "tsc --noEmit",
     "validate": "/opt/homebrew/bin/python3.13 scripts/pipeline.py validate",
+    "douyin:analyze": "python3 scripts/douyin_analytics.py analyze",
+    "douyin:favorites": "python3 scripts/douyin_analytics.py favorites",
     "workbench": "node workbench/start.mjs",
     "workbench:build": "node workbench/start.mjs --build-only",
     "workbench:start": "bash scripts/workbench.sh start",

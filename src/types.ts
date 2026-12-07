@@ -16,7 +16,10 @@ export type SceneType =
   | 'video' // 全屏/画中画动态视频（Google Flow / Veo 奇观片段 + 字幕动效叠层）
   | 'stickman' // 火柴人小剧场：声画同步角色表演 + 道具 + 对话气泡
   | 'diagram' // Motion Canvas 风格高级 MG 动态架构/光流对比（取代火柴人）
+  | 'collage' // 商业杂志风黄底报纸拼贴 B-roll（适合商业反转/社会实验/新闻实证）
   | 'riemann' // 黎曼猜想专属数学可视化动效：素数星点 → 波浪 → 1/2 临界线 → 零点吸附
+  | 'showcase' // 工具清单/开源平替展示卡：项目标题 + 星标 + 英雄 UI + 亮点胶囊 + 优缺点实评 + 弹幕
+  | 'beforeafter' // 前后对比拉帘：收费软件痛点 vs 开源免费平替实景拉帘对比
   | 'outro'; // 总结清单 + 关注引导 + 评论区提问
 
 export type StickmanPose =
@@ -77,6 +80,27 @@ export interface DiagramConfig {
   summary?: CueText;
 }
 
+export interface CollageItem {
+  title: string;
+  text?: string;
+  stat?: string;
+  tag?: string;
+  src?: string; // 可选剪报配图（public/ 相对路径或外链）
+  tone?: Tone;
+  at?: string;
+}
+
+export interface CollageConfig {
+  masthead?: string; // 报头大字，如 "AI风向标 · 深度特刊"
+  issue?: string; // 期号/角标，如 "ISSUE 2026.12"
+  headline: string; // 头版主标题（第 0 帧立现）
+  subhead?: string; // 副标题
+  palette?: 'yellow' | 'dark' | 'cream'; // 默认 'yellow'（黄底黑字商业杂志风）
+  stamp?: { text: string; at?: string }; // 红色倾斜印章，如 "实测核验" / "颠覆常识"
+  items: CollageItem[]; // 2~3 张剪报拼贴卡
+  summary?: CueText; // 底部总结黑底黄字条
+}
+
 export interface VideoClipConfig {
   src?: string; // public/ 相对路径，如 "episodes/xxx/clips/hook.mp4"；未生成时可留空或写 "TODO:..."
   fallbackImage?: string; // 视频未就位时的兜底静图（带电影级动态推镜与缓动漂移）
@@ -90,6 +114,7 @@ export interface VideoClipConfig {
   muted?: boolean;
   loop?: boolean;
   startFromSec?: number;
+  sourceDurationSec?: number; // 本地原片时长（秒），由 pipeline 自动探测并写入供 <Loop> 使用
 }
 
 export type ThemeId = 'dark_yellow' | 'apple' | 'claude' | 'financial' | 'terminal';
@@ -168,6 +193,7 @@ export interface SceneVisual {
     zoom?: boolean;
     pan?: 'zoom-in' | 'zoom-out' | 'pan-left' | 'pan-right';
     at?: string;
+    spotlight?: { x: number; y: number; size?: number; label?: string; at?: string };
   };
 
   // video (Google Flow / Veo / 抖音随变 动态镜头)
@@ -197,6 +223,50 @@ export interface SceneVisual {
 
   // diagram (Motion Canvas 风格高级 MG 动态架构/光流对比)
   diagram?: DiagramConfig;
+
+  // collage (商业杂志风黄底报纸拼贴 B-roll)
+  collage?: CollageConfig;
+
+  // showcase (工具清单 / 开源平替展示卡)
+  showcase?: {
+    indexLabel: string;
+    totalCount?: number;
+    currentIndex?: number;
+    name: string;
+    stars: string;
+    replaces: string;
+    priceBefore?: string;
+    priceAfter?: string;
+    uiImage: string;
+    highlights: Array<{
+      text: string;
+      at?: string;
+      tone?: 'yellow' | 'cyan' | 'green' | 'red';
+    }>;
+    pro: string;
+    con: string;
+    conAt?: string;
+    danmaku?: {
+      text: string;
+      at?: string;
+      emoji?: string;
+    };
+  };
+
+  // beforeafter (前后对比拉帘)
+  beforeAfter?: {
+    title: string;                // Top hook headline (max 2 crisp lines)
+    badge?: string;               // Optional stamp pill e.g. "实测对比"
+    beforeImage?: string;         // Optional image under public/
+    beforeLabel: string;          // e.g. "❌ 收费软件"
+    beforePoints?: string[];      // Shown if no beforeImage, or as painful overlay chips
+    afterImage: string;           // Crisp real UI screenshot under public/
+    afterLabel: string;           // e.g. "✅ 开源免费平替"
+    afterPoints?: string[];       // Optional green chips on after side
+    revealAt?: string;            // Narration keyword when curtain sweeps open
+    beforeStat?: string;          // Bottom strip left e.g. "¥1,500+/年 · 广告弹窗"
+    afterStat?: string;           // Bottom strip right e.g. "¥0 开源 · 秒开无水印"
+  };
 
   // 场景级音画同步音效（炮火、爆炸、战鼓、刀剑等）
   sfxCues?: SfxCue[];
@@ -235,6 +305,21 @@ export interface EpisodeScript {
   coverTitle?: string[]; // 封面大字（2~3 行）
   coverImage?: string; // 封面专属主视觉图（public/ 相对路径，展示在 3D 发光展示框内，避免直接裁切 16:9 录屏）
   coverChips?: { icon: string; label: string; color?: string }[]; // 封面底部 4~5 个霓虹玻璃能力徽章
+  listicleCover?: {
+    variant?: 'dark' | 'editorial' | 'apple'; // default 'dark'
+    stamp?: string;                 // e.g. "附避坑清单" (tilted red-orange rubber stamp)
+    seriesLabel?: string;           // e.g. "开源平替 · 第 01 期"
+    headlineTop?: string;
+    headlineMain?: string;
+    mascotImage?: string;
+    items: Array<{
+      name: string;
+      stars: string;
+      desc: string;
+      emoji: string;
+      accent?: 'yellow' | 'cyan' | 'purple' | 'green' | 'red';
+    }>;
+  };
   topic: string;
   tags?: string[]; // 精准垂直中文话题标签（不含 #，严禁英文 slug 与跨垂类标签）
   pinQuestion?: string; // 双平台置顶首评高互动提问（二选一/反常识讨论）

@@ -12,6 +12,7 @@
 
 import argparse
 import asyncio
+import difflib
 import hashlib
 import json
 import math
@@ -129,12 +130,12 @@ POLYPHONE_TTS_MAP: dict[str, str] = {
 }
 
 
-def prepare_tts_text(
+def _build_tts_text_and_spans(
     narration: str, overrides: dict[str, str] | None = None
-) -> tuple[str, list[tuple[str, str]]]:
+) -> tuple[str, list[tuple[str, str]], list[tuple[int, int, str]]]:
     """
-    将口播原文中的高频多音字替换为同音同调汉字用于 TTS 合成，同时返回实际生效的替换列表。
-    支持通过 script.json 顶层或单镜 ttsOverrides 字段追加/覆盖自定义纠音词典。
+    将口播原文中的高频多音字或自定义 ttsOverrides 替换为目标发音文本，
+    同时返回生效替换对列表与 (tts_start, tts_end, orig_substr) 字符区间映射。
     """
     merged = dict(POLYPHONE_TTS_MAP)
     if isinstance(overrides, dict):
@@ -145,31 +146,91 @@ def prepare_tts_text(
                 merged[ks] = vs
 
     if not merged:
-        return narration, []
+        return narration, [], []
 
     keys = sorted(merged.keys(), key=len, reverse=True)
     pattern = re.compile("|".join(re.escape(k) for k in keys))
     applied: list[tuple[str, str]] = []
     seen_pairs: set[tuple[str, str]] = set()
+    spans: list[tuple[int, int, str]] = []
+    tts_parts: list[str] = []
+    tts_len = 0
+    last_orig = 0
 
-    def _repl(match: re.Match[str]) -> str:
+    for match in pattern.finditer(narration):
+        prefix = narration[last_orig : match.start()]
+        if prefix:
+            tts_parts.append(prefix)
+            tts_len += len(prefix)
         src = match.group(0)
         dst = merged[src]
-        if dst != src and (src, dst) not in seen_pairs:
-            seen_pairs.add((src, dst))
-            applied.append((src, dst))
-        return dst
+        if dst != src:
+            spans.append((tts_len, tts_len + len(dst), src))
+            if (src, dst) not in seen_pairs:
+                seen_pairs.add((src, dst))
+                applied.append((src, dst))
+        tts_parts.append(dst)
+        tts_len += len(dst)
+        last_orig = match.end()
 
-    tts_text = pattern.sub(_repl, narration)
+    tail = narration[last_orig:]
+    if tail:
+        tts_parts.append(tail)
+
+    return "".join(tts_parts), applied, spans
+
+
+def prepare_tts_text(
+    narration: str, overrides: dict[str, str] | None = None
+) -> tuple[str, list[tuple[str, str]]]:
+    """
+    将口播原文中的高频多音字替换为同音同调汉字用于 TTS 合成，同时返回实际生效的替换列表。
+    支持通过 script.json 顶层或单镜 ttsOverrides 字段追加/覆盖自定义纠音词典。
+    """
+    tts_text, applied, _ = _build_tts_text_and_spans(narration, overrides)
     return tts_text, applied
 
 
+def _infer_diff_spans(narration: str, tts_text: str) -> list[tuple[int, int, str]]:
+    """当未显式传入替换 spans 时，基于 SequenceMatcher 推导 (tts_start, tts_end, orig_substr)。"""
+    raw_ops = difflib.SequenceMatcher(None, narration, tts_text, autojunk=False).get_opcodes()
+    # 将被单个 ASCII 字母/数字隔开的碎片 diff（如 "GPT-4o" vs "G P T 4 o"）合并为连续区间
+    merged_ops: list[tuple[str, int, int, int, int]] = []
+    idx = 0
+    while idx < len(raw_ops):
+        tag, i1, i2, j1, j2 = raw_ops[idx]
+        if tag == "equal":
+            idx += 1
+            continue
+        while (
+            idx + 2 < len(raw_ops)
+            and raw_ops[idx + 1][0] == "equal"
+            and raw_ops[idx + 2][0] != "equal"
+            and (raw_ops[idx + 1][2] - raw_ops[idx + 1][1]) == 1
+            and narration[raw_ops[idx + 1][1] : raw_ops[idx + 1][2]].isascii()
+            and narration[raw_ops[idx + 1][1] : raw_ops[idx + 1][2]].isalnum()
+        ):
+            i2 = raw_ops[idx + 2][2]
+            j2 = raw_ops[idx + 2][4]
+            idx += 2
+        merged_ops.append(("replace", i1, i2, j1, j2))
+        idx += 1
+
+    return [(j1, j2, narration[i1:i2]) for _, i1, i2, j1, j2 in merged_ops]
+
+
 def restore_display_words(
-    words: list[dict], narration: str, tts_text: str
+    words: list[dict],
+    narration: str,
+    tts_text: str,
+    spans: list[tuple[int, int, str]] | None = None,
+    overrides: dict[str, str] | None = None,
 ) -> list[dict]:
     """
-    将 Edge-TTS 返回的逐词 WordBoundary 文本无损还原为口播原文（确保字幕与 at 关键词仍显示「一行」而非「一航」）。
-    当替换均为等长汉字时，即使 Edge-TTS 把「一航」拆成两个独立 token（「一」「航」），也能按字符索引精确还原。
+    将 Edge-TTS 返回的逐词 WordBoundary 文本无损还原为口播原文（确保字幕与 at 关键词仍显示原文）。
+    - 当替换均为等长文本时走快速等长路径；
+    - 当存在不等长 ttsOverrides 替换时，基于 (tts_start, tts_end, orig_substr) 区间映射将
+      每个词在 tts_text 中的 [start_idx, end_idx] 精确映射回 narration 对应原文（含跨 token 拆分）。
     """
     if not words or narration == tts_text:
         return words
@@ -194,7 +255,100 @@ def restore_display_words(
                 restored.append(w)
         return restored
 
-    return words
+    if spans is None:
+        cand_tts, _, cand_spans = _build_tts_text_and_spans(narration, overrides)
+        spans = cand_spans if cand_tts == tts_text else _infer_diff_spans(narration, tts_text)
+
+    if not spans:
+        return words
+
+    sorted_spans = sorted(spans, key=lambda s: (s[0], s[1]))
+    span_cursors = [0] * len(sorted_spans)
+    tts_lower = tts_text.lower()
+    pos = 0
+    restored_unequal: list[dict] = []
+    pending_start_ms: int | None = None
+    last_span_idx: int | None = None
+
+    for w in words:
+        tok = str(w.get("text", ""))
+        if not tok:
+            restored_unequal.append(w)
+            continue
+        idx = tts_text.find(tok, pos)
+        if idx == -1:
+            idx = tts_lower.find(tok.lower(), pos)
+        if idx == -1 or idx - pos > 32:
+            if pending_start_ms is not None:
+                restored_unequal.append({**w, "startMs": min(int(w.get("startMs", 0)), pending_start_ms)})
+                pending_start_ms = None
+            else:
+                restored_unequal.append(w)
+            last_span_idx = None
+            continue
+
+        gap_start = pos
+        w_start = idx
+        w_end = idx + len(tok)
+        pos = w_end
+
+        out_parts: list[str] = []
+        # 捕获落在前词与当前词之间的零宽删除或空白替换（如被删掉的连字符）
+        for sp_i, (sp_s, sp_e, orig_sub) in enumerate(sorted_spans):
+            if span_cursors[sp_i] >= len(orig_sub):
+                continue
+            if gap_start <= sp_s and sp_e <= w_start and (sp_s == sp_e or not tts_text[sp_s:sp_e].strip()):
+                out_parts.append(orig_sub[span_cursors[sp_i] :])
+                span_cursors[sp_i] = len(orig_sub)
+
+        cur = w_start
+        touched_span_idx: int | None = None
+
+        for sp_i, (sp_s, sp_e, orig_sub) in enumerate(sorted_spans):
+            if sp_e <= cur:
+                continue
+            if sp_s >= w_end:
+                break
+            if sp_s > cur:
+                out_parts.append(tts_text[cur:sp_s])
+                cur = sp_s
+
+            ov_s = max(cur, sp_s)
+            ov_e = min(w_end, sp_e)
+            if ov_e > ov_s:
+                touched_span_idx = sp_i
+                o_start = span_cursors[sp_i]
+                sp_len = sp_e - sp_s
+                if ov_e >= sp_e or not tts_text[ov_e:sp_e].strip():
+                    o_end = len(orig_sub)
+                else:
+                    o_end = max(o_start, min(len(orig_sub), round(((ov_e - sp_s) / sp_len) * len(orig_sub))))
+                out_parts.append(orig_sub[o_start:o_end])
+                span_cursors[sp_i] = o_end
+                cur = ov_e
+
+        if cur < w_end:
+            out_parts.append(tts_text[cur:w_end])
+
+        mapped_text = "".join(out_parts)
+        if not mapped_text:
+            # 当多个 TTS token 对应更短的原词（如 "人工智能" -> "AI"）时，合并时间区间避免生成空词
+            if restored_unequal and touched_span_idx is not None and last_span_idx == touched_span_idx:
+                prev = restored_unequal[-1]
+                prev["endMs"] = max(int(prev.get("endMs", 0)), int(w.get("endMs", 0)))
+            elif pending_start_ms is None:
+                pending_start_ms = int(w.get("startMs", 0))
+            last_span_idx = touched_span_idx
+            continue
+
+        new_w = {**w, "text": mapped_text}
+        if pending_start_ms is not None:
+            new_w["startMs"] = min(int(new_w.get("startMs", 0)), pending_start_ms)
+            pending_start_ms = None
+        restored_unequal.append(new_w)
+        last_span_idx = touched_span_idx
+
+    return restored_unequal
 
 
 async def tts_with_word_boundaries(
@@ -256,6 +410,8 @@ VALID_SCENE_TYPES = (
     "diagram",
     "collage",
     "riemann",
+    "showcase",
+    "beforeafter",
     "outro",
 )
 _NORM_RE = re.compile(r"[\s，。！？、；：,.!?;:“”\"'‘’（）()《》【】\-—…·]")
@@ -579,6 +735,20 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
             errors.append(f"[{sid}] media 分镜缺少 visual.media.src")
         elif stype == "video" and not isinstance(visual.get("video"), dict):
             errors.append(f"[{sid}] video 分镜缺少 visual.video 对象")
+        elif stype == "showcase" and not (
+            isinstance(visual.get("showcase"), dict)
+            and visual["showcase"].get("name")
+            and visual["showcase"].get("uiImage")
+        ):
+            errors.append(f"[{sid}] showcase 分镜缺少 visual.showcase.name 或 uiImage")
+        elif stype == "beforeafter" and not (
+            isinstance(visual.get("beforeAfter"), dict)
+            and visual["beforeAfter"].get("title")
+            and visual["beforeAfter"].get("beforeLabel")
+            and visual["beforeAfter"].get("afterImage")
+            and visual["beforeAfter"].get("afterLabel")
+        ):
+            errors.append(f"[{sid}] beforeafter 分镜缺少 visual.beforeAfter 必填字段")
 
         # 素材图片分辨率预检：标记最大边 < 1080px 的低清图，避免 1080p 渲染发糊
         img_srcs: list[str] = []
@@ -612,7 +782,7 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
                                 )
                         except Exception:
                             pass
-        elif stype == "stickman" and not (
+        if stype == "stickman" and not (
             isinstance(visual.get("stickman"), dict) and visual["stickman"].get("beats")
         ):
             errors.append(f"[{sid}] stickman 分镜缺少 visual.stickman.beats")
@@ -691,6 +861,16 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
                     at_pairs.append(("collage.stamp.at", str(visual["collage"]["stamp"]["at"])))
                 if isinstance(visual["collage"].get("summary"), dict) and visual["collage"]["summary"].get("at"):
                     at_pairs.append(("collage.summary.at", str(visual["collage"]["summary"]["at"])))
+            if isinstance(visual.get("showcase"), dict):
+                for i, hl in enumerate(visual["showcase"].get("highlights") or []):
+                    if isinstance(hl, dict) and hl.get("at"):
+                        at_pairs.append((f"showcase.highlights[{i}].at", str(hl["at"])))
+                if visual["showcase"].get("conAt"):
+                    at_pairs.append(("showcase.conAt", str(visual["showcase"]["conAt"])))
+                if isinstance(visual["showcase"].get("danmaku"), dict) and visual["showcase"]["danmaku"].get("at"):
+                    at_pairs.append(("showcase.danmaku.at", str(visual["showcase"]["danmaku"]["at"])))
+            if isinstance(visual.get("beforeAfter"), dict) and visual["beforeAfter"].get("revealAt"):
+                at_pairs.append(("beforeAfter.revealAt", str(visual["beforeAfter"]["revealAt"])))
             for i, sc in enumerate(visual.get("sfxCues") or []):
                 if isinstance(sc, dict) and sc.get("at"):
                     at_pairs.append((f"sfxCues[{i}].at", str(sc["at"])))
@@ -764,7 +944,7 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
         rich_visual_count = sum(
             1
             for s in body_scenes
-            if s.get("type") in ("video", "media", "stickman", "diagram", "collage")
+            if s.get("type") in ("video", "media", "stickman", "diagram", "collage", "showcase", "beforeafter")
             or bool((s.get("visual") or {}).get("bgImage"))
         )
         coverage = rich_visual_count / len(body_scenes)
@@ -865,7 +1045,23 @@ def synthesize_episode_assets(
         scene_overrides = dict(ep_tts_overrides)
         if isinstance(scene.get("ttsOverrides"), dict):
             scene_overrides.update(scene["ttsOverrides"])
-        tts_text, applied_polyphones = prepare_tts_text(narration, scene_overrides)
+        tts_text, applied_polyphones, tts_spans = _build_tts_text_and_spans(narration, scene_overrides)
+
+        # 若为本地视频分镜且未显式指定 sourceDurationSec，自动探测原片时长供 <Loop> 精确循环
+        if scene.get("type") == "video":
+            vis_obj = scene.get("visual")
+            vid_cfg = vis_obj.get("video") if isinstance(vis_obj, dict) else None
+            if isinstance(vid_cfg, dict) and vid_cfg.get("sourceDurationSec") is None:
+                vid_src = str(vid_cfg.get("src") or "").strip()
+                if vid_src and not vid_src.startswith(("http://", "https://", "TODO")):
+                    vid_abs = PUBLIC_DIR / vid_src.lstrip("/")
+                    if vid_abs.is_file():
+                        try:
+                            vid_dur = probe_duration(vid_abs)
+                            if vid_dur > 0:
+                                vid_cfg["sourceDurationSec"] = round(vid_dur, 3)
+                        except Exception as exc:
+                            print(f"  ⚠️ [{scene_id}] 探测视频时长失败 ({vid_src}): {exc}")
 
         mp3_path = public_ep_dir / f"{scene_id}.mp3"
         words_path = public_ep_dir / f"{scene_id}.words.json"
@@ -919,7 +1115,13 @@ def synthesize_episode_assets(
             if not words:
                 words = fallback_words_from_text(narration, audio_sec)
             else:
-                words = restore_display_words(words, narration, tts_text)
+                words = restore_display_words(
+                    words,
+                    narration,
+                    tts_text,
+                    spans=tts_spans,
+                    overrides=scene_overrides,
+                )
 
             words_path.write_text(
                 json.dumps(
@@ -1053,7 +1255,7 @@ def _infer_tags(episode: dict) -> list[str]:
     cleaned: list[str] = []
     seen: set[str] = set()
     for raw in episode.get("tags") or []:
-        t = str(raw).lstrip("#").strip()
+        t = re.sub(r"\s+", "", str(raw).lstrip("#"))
         tl = t.lower()
         if not t or tl in seen:
             continue
@@ -1085,9 +1287,11 @@ def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
     fps = int(episode.get("fps") or 30)
     track = _detect_content_track(episode)
 
-    # 微信视频号短标题严格限制 6~16 字
+    # 微信视频号短标题严格限制 6~16 字（剔除不支持标点并折叠多余空格）
     raw_short = str(episode.get("shortTitle") or title).strip()
-    wechat_short = _truncate_text(raw_short, 16)
+    clean_short = re.sub(r"[！!，,。、？?：:；;\"'“”‘’（）()【】\[\]]", " ", raw_short)
+    clean_short = re.sub(r"\s+", " ", clean_short).strip()
+    wechat_short = _truncate_text(clean_short, 16)
 
     # 抖音作品标题严格限制 ≤30 字（仅生成唯一主标题，彻底移除容易误选的方案 B 营销后缀标题）
     if len(title) >= 16:
@@ -1115,7 +1319,7 @@ def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
     }
     default_question_map = {
         "history_deep": f"如果换作你是指挥官，面对「{wechat_short}」这一局你会怎么打？",
-        "ai_tools": f"这个开源神器你最想拿来自动化什么软件？需要 GitHub 项目名的评论区扣 1！",
+        "ai_tools": f"这个开源神器你最想拿来自动化什么软件？需要 GitHub 项目地址的评论区打【开源】！",
         "ai_frontier": f"关于「{wechat_short}」，你觉得是里程碑还是新风险？选一边聊聊！",
         "extreme_science": f"你以前是不是也被电影骗了？关于「{wechat_short}」你最意外哪一点？",
     }
@@ -1462,11 +1666,35 @@ def batch_render_episodes(
         cover_jpeg = ep_out_dir / f"{slug}_cover.jpeg"
         script_mtime = sp.stat().st_mtime
 
-        up_to_date = (
+        can_skip = (
             not force
             and not force_tts
             and bgm_override is None
             and theme_override is None
+        )
+        if can_skip:
+            archived_hit: Path | None = None
+            slug_pat = re.compile(rf"^{re.escape(slug)}(?:-(?:已发布|归档|撞题归档.*))?$")
+            if (OUT_DIR / f"{slug}-已发布").is_dir():
+                archived_hit = OUT_DIR / f"{slug}-已发布"
+            else:
+                for bucket in (OUT_DIR / "已发布", OUT_DIR / "归档"):
+                    if not bucket.is_dir():
+                        continue
+                    for cand in bucket.iterdir():
+                        if cand.is_dir() and slug_pat.match(cand.name):
+                            archived_hit = cand
+                            break
+                    if archived_hit is not None:
+                        break
+            if archived_hit is not None:
+                rel_arch = archived_hit.relative_to(ROOT_DIR) if archived_hit.is_relative_to(ROOT_DIR) else archived_hit
+                print(f"⚡ 跳过已发布/归档剧集: {rel} -> {rel_arch}")
+                skipped += 1
+                continue
+
+        up_to_date = (
+            can_skip
             and final_mp4.exists()
             and final_mp4.stat().st_size > 0
             and cover_jpeg.exists()
@@ -1609,6 +1837,17 @@ def main():
     scout_p.add_argument("--no-cache", action="store_true", help="忽略本地缓存强制刷新")
     scout_p.add_argument("--json", action="store_true", help="以 JSON 格式输出")
 
+    da_p = sub.add_parser("douyin-analyze", help="抖音作品互动体检与 0 评论抢救清单")
+    da_p.add_argument("--count", type=int, default=30, help="拉取最近作品条数（默认 30）")
+    da_p.add_argument("--limit", type=int, default=15, help="排行榜展示条数（默认 15）")
+    da_p.add_argument("--json", action="store_true", help="以 JSON 格式输出")
+    da_p.add_argument("--no-save", action="store_true", help="不写入 out/analytics/ 报告文件")
+
+    df_p = sub.add_parser("douyin-favorites", help="抖音收藏夹爆款逐字稿与钩子拆解")
+    df_p.add_argument("--count", type=int, default=10, help="拉取收藏作品条数（默认 10）")
+    df_p.add_argument("--json", action="store_true", help="以 JSON 格式输出")
+    df_p.add_argument("--no-save", action="store_true", help="不写入 out/analytics/ 报告文件")
+
     args = parser.parse_args()
 
     if args.command == "validate":
@@ -1658,9 +1897,36 @@ def main():
         swap_bgm_fast(Path(args.video).resolve(), args.bgm, bgm_vol=args.volume)
     elif args.command == "publish-info":
         sp = Path(args.script).resolve()
-        tl = sp.parent / "timeline.json"
-        ep_data = json.loads((tl if tl.exists() else sp).read_text(encoding="utf-8"))
-        slug = ep_data.get("slug") or sp.parent.name
+        if sp.name == "timeline.json" and (sp.parent / "script.json").is_file():
+            script_src = sp.parent / "script.json"
+            tl = sp
+        else:
+            script_src = sp
+            tl = sp.parent / "timeline.json"
+        ep_data = json.loads(script_src.read_text(encoding="utf-8"))
+        if tl.is_file() and tl != script_src:
+            tl_data = json.loads(tl.read_text(encoding="utf-8"))
+            for top_key in ("totalDurationSec", "totalDurationInFrames", "durationInFrames"):
+                if top_key in tl_data:
+                    ep_data[top_key] = tl_data[top_key]
+            tl_scenes = tl_data.get("scenes") or []
+            tl_by_id = {
+                str(sc.get("id")): sc
+                for sc in tl_scenes
+                if isinstance(sc, dict) and sc.get("id")
+            }
+            for idx, sc in enumerate(ep_data.get("scenes") or []):
+                if not isinstance(sc, dict):
+                    continue
+                sid = str(sc.get("id") or "")
+                tl_sc = tl_by_id.get(sid) if sid else None
+                if tl_sc is None and not sid and idx < len(tl_scenes) and isinstance(tl_scenes[idx], dict):
+                    tl_sc = tl_scenes[idx]
+                if isinstance(tl_sc, dict):
+                    for sc_key in ("durationInFrames", "startFrame", "durationInSeconds"):
+                        if sc_key in tl_sc:
+                            sc[sc_key] = tl_sc[sc_key]
+        slug = ep_data.get("slug") or script_src.parent.name
         ep_data["slug"] = slug
         ep_out_dir = OUT_DIR / slug
         ep_out_dir.mkdir(parents=True, exist_ok=True)
@@ -1721,6 +1987,29 @@ def main():
             print(json.dumps(result, ensure_ascii=False, indent=2))
         else:
             trend_scout.print_pretty_report(result, limit=args.limit)
+    elif args.command == "douyin-analyze":
+        import douyin_analytics
+
+        rep = douyin_analytics.analyze_own_videos(
+            count=args.count,
+            limit=args.limit,
+            save=not args.no_save,
+        )
+        if args.json:
+            print(json.dumps(rep, ensure_ascii=False, indent=2))
+        else:
+            douyin_analytics._print_analyze_console(rep)
+    elif args.command == "douyin-favorites":
+        import douyin_analytics
+
+        rep = douyin_analytics.breakdown_favorites(
+            count=args.count,
+            save=not args.no_save,
+        )
+        if args.json:
+            print(json.dumps(rep, ensure_ascii=False, indent=2))
+        else:
+            douyin_analytics._print_favorites_console(rep)
 
 
 if __name__ == "__main__":

@@ -25,6 +25,8 @@ import { StickmanScene } from './StickmanScene';
 import { DiagramScene } from './DiagramScene';
 import { CollageScene } from './CollageScene';
 import { RiemannScene } from './RiemannScene';
+import { ShowcaseCardScene } from './ShowcaseCardScene';
+import { BeforeAfterScene } from './BeforeAfterScene';
 import { VideoScene } from './VideoScene';
 
 const shakeOf = (frame: number, start: number, strength = 16, n = 12) => {
@@ -1524,6 +1526,10 @@ export const SceneRenderer: React.FC<{ scene: SceneItem; accountName: string; du
       return <CollageScene v={v} duration={duration} />;
     case 'riemann':
       return <RiemannScene v={v} />;
+    case 'showcase':
+      return <ShowcaseCardScene scene={scene} />;
+    case 'beforeafter':
+      return <BeforeAfterScene scene={scene} />;
     case 'outro':
       return <OutroScene v={v} accountName={accountName} duration={duration} />;
     default:

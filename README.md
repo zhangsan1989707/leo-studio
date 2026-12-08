@@ -75,4 +75,10 @@ npm run studio
 # TypeScript 类型检查 & 分镜静态预检
 npm run typecheck
 npm run validate
+
+# 本地创作工作台（默认端口 4180，可用 WORKBENCH_PORT 覆盖）
+npm run workbench:start
+npm run workbench:status
+npm run workbench:restart
+npm run workbench:stop
 ```

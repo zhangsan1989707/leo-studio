@@ -1454,7 +1454,7 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
 
 def run_server() -> None:
     host = os.environ.get("WORKBENCH_HOST", "127.0.0.1")
-    port = int(os.environ.get("WORKBENCH_PORT") or os.environ.get("PORT") or "4173")
+    port = int(os.environ.get("WORKBENCH_PORT") or os.environ.get("PORT") or "4180")
     _start_douyin_scheduler(_trigger_scheduled_douyin_job)
     server = ThreadingHTTPServer((host, port), WorkbenchHandler)
     shutting_down = threading.Event()

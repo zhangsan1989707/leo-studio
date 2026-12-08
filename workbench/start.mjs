@@ -2,13 +2,13 @@
 /**
  * 一键构建并启动 AI风向标 · 创作工作台
  * - 使用项目已内置的 esbuild 极速打包 React/TS 前端（~150ms，零额外 npm 依赖）
- * - 启动 Python 后端服务（默认 http://127.0.0.1:4173）
+ * - 启动 Python 后端服务（默认 http://127.0.0.1:4180）
  * - 传 --build-only 仅打包前端不启动服务
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
 
@@ -22,7 +22,13 @@ const watchMode = process.argv.includes('--watch');
 
 async function buildFrontend() {
   fs.mkdirSync(DIST_DIR, { recursive: true });
-  fs.copyFileSync(path.join(WEB_DIR, 'index.html'), path.join(DIST_DIR, 'index.html'));
+  // 为静态资源追加构建版本号，避免浏览器缓存旧样式
+  const buildId = Date.now().toString(36);
+  const html = fs
+    .readFileSync(path.join(WEB_DIR, 'index.html'), 'utf8')
+    .replace('/styles.css"', `/styles.css?v=${buildId}"`)
+    .replace('/app.js"', `/app.js?v=${buildId}"`);
+  fs.writeFileSync(path.join(DIST_DIR, 'index.html'), html);
   fs.copyFileSync(path.join(WEB_DIR, 'src', 'styles.css'), path.join(DIST_DIR, 'styles.css'));
 
   const buildOptions = {
@@ -33,7 +39,7 @@ async function buildFrontend() {
     outfile: path.join(DIST_DIR, 'app.js'),
     sourcemap: true,
     define: {
-      'process.env.NODE_ENV': '"development"',
+      'process.env.NODE_ENV': watchMode ? '"development"' : '"production"',
     },
   };
 
@@ -49,8 +55,26 @@ async function buildFrontend() {
 
 await buildFrontend();
 
+function resolvePython() {
+  const candidates = [
+    process.env.WORKBENCH_PYTHON,
+    'python3',
+    'python3.13',
+    '/opt/homebrew/bin/python3.13',
+    'python3.12',
+    'python3.11',
+  ].filter(Boolean);
+
+  for (const bin of candidates) {
+    const res = spawnSync(bin, ['-c', 'import edge_tts'], { stdio: 'ignore' });
+    if (res.status === 0) return bin;
+  }
+  return 'python3';
+}
+
 if (!buildOnly) {
-  const py = spawn('python3', [SERVER_PY], {
+  const pythonBin = resolvePython();
+  const py = spawn(pythonBin, [SERVER_PY], {
     stdio: 'inherit',
     env: process.env,
   });

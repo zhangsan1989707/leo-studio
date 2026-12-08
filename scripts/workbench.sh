@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # AI风向标 · 创作工作台 启停脚本
 # 用法: scripts/workbench.sh {start|stop|restart|status|logs}
-# 环境变量: WORKBENCH_PORT（默认 4173）
+# 环境变量: WORKBENCH_PORT（默认 4180）
 
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 RUN_DIR="$ROOT/workbench/.run"
 PID_FILE="$RUN_DIR/workbench.pid"
 LOG_FILE="$RUN_DIR/workbench.log"
-PORT="${WORKBENCH_PORT:-${PORT:-4173}}"
+PORT="${WORKBENCH_PORT:-${PORT:-4180}}"
 URL="http://127.0.0.1:$PORT"
 
 is_alive() { [[ -n "${1:-}" ]] && kill -0 "$1" 2>/dev/null; }
@@ -31,7 +31,9 @@ do_start() {
 
   mkdir -p "$RUN_DIR"
   cd "$ROOT" || return 1
-  WORKBENCH_PORT="$PORT" nohup node workbench/start.mjs >"$LOG_FILE" 2>&1 &
+  # 用 setsid 脱离当前终端会话，关闭终端或调用方退出时服务不会被连带杀掉
+  WORKBENCH_PORT="$PORT" nohup perl -MPOSIX -e 'POSIX::setsid(); exec @ARGV' \
+    node workbench/start.mjs >"$LOG_FILE" 2>&1 </dev/null &
   echo $! >"$PID_FILE"
   pid=$!
 
@@ -52,9 +54,9 @@ do_start() {
 do_stop() {
   local pid; pid="$(read_pid)"
   if is_alive "$pid"; then
-    kill -TERM "$pid" 2>/dev/null
+    kill -TERM -- "-$pid" 2>/dev/null || kill -TERM "$pid" 2>/dev/null
     for _ in $(seq 1 20); do is_alive "$pid" || break; sleep 0.25; done
-    is_alive "$pid" && kill -KILL "$pid" 2>/dev/null
+    is_alive "$pid" && (kill -KILL -- "-$pid" 2>/dev/null || kill -KILL "$pid" 2>/dev/null)
   fi
   rm -f "$PID_FILE"
 

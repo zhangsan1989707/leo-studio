@@ -17,6 +17,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 # Re-export core symbols for workbench/server.py and downstream callers
+from core.assets import ensure_episode_assets  # noqa: E402, F401
 from core.publish_info import (  # noqa: E402, F401
     _infer_tags,
     _truncate_text,
@@ -139,8 +140,9 @@ def batch_render_episodes(
     keep_dry: bool = False,
     skip_qc: bool = False,
 ) -> None:
-    """批量增量渲染多期剧集：自动跳过已归档或成片与封面均已最新的剧集。"""
+    """批量增量渲染多期剧集：Step 0 自动补图 + 单进程常驻 Chrome 批量渲染 + 混音母带。"""
     rendered = skipped = failed = 0
+    prepared: list[dict] = []
     for sp in script_paths:
         rel = sp.relative_to(ROOT_DIR) if sp.is_relative_to(ROOT_DIR) else sp
         try:
@@ -161,6 +163,10 @@ def batch_render_episodes(
                 print(f"⚡ 跳过已最新剧集: {rel} -> {mp4.name}")
                 skipped += 1
                 continue
+        try:
+            ensure_episode_assets(sp)
+        except Exception as exc:
+            print(f"  ⚠️ [{slug}] Step 0 自动拉图异常（继续校验）: {exc}")
         errs, warns = validate_script(sp)
         for w in warns:
             print(f"  ⚠️ [{slug}] {w}")
@@ -171,11 +177,66 @@ def batch_render_episodes(
             continue
         try:
             ep, _ = synthesize_episode_assets(sp, force_tts=force_tts, bgm_override=bgm_override, theme_override=theme_override)
-            render_video_and_cover(ep, keep_dry=keep_dry, skip_qc=skip_qc)
-            rendered += 1
+            ep_out.mkdir(parents=True, exist_ok=True)
+            props_file = ep_out / "input_props.json"
+            props_file.write_text(json.dumps({"episode": {**ep, "bgmFile": None}}, ensure_ascii=False, indent=2), encoding="utf-8")
+            prepared.append({
+                "slug": slug,
+                "episode": ep,
+                "ep_out": ep_out,
+                "props": str(props_file),
+                "coverComp": "KepuCover",
+                "videoComp": "KepuVideo",
+                "coverOut": str(cov),
+                "videoOut": str(ep_out / f"{slug}_dry.mp4"),
+                "finalOut": mp4,
+            })
         except Exception as exc:
-            print(f"❌ [{slug}] 渲染失败: {exc}")
+            print(f"❌ [{slug}] 配音合成失败: {exc}")
             failed += 1
+
+    fast_script = ROOT_DIR / "scripts" / "render_fast.mjs"
+    qc_script = ROOT_DIR / "scripts" / "visual_qc.py"
+    if prepared and fast_script.exists():
+        cache_dir = ROOT_DIR / ".cache"
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        manifest_path = cache_dir / "render_batch_manifest.json"
+        manifest_jobs = [
+            {k: item[k] for k in ("slug", "props", "coverComp", "videoComp", "coverOut", "videoOut")}
+            for item in prepared
+        ]
+        manifest_path.write_text(json.dumps(manifest_jobs, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"\n🚀 [Batch Render] 单进程常驻 Chrome 批量渲染 {len(manifest_jobs)} 期剧集...")
+        try:
+            run_cmd(["node", str(fast_script), "--batch", str(manifest_path)])
+        except Exception as exc:
+            print(f"❌ 批量 Remotion 渲染中断: {exc}")
+            failed += len(prepared)
+            prepared = []
+        for item in prepared:
+            slug, ep, ep_out = item["slug"], item["episode"], item["ep_out"]
+            dry_path, final_path, cover_path = Path(item["videoOut"]), item["finalOut"], Path(item["coverOut"])
+            try:
+                bgm_rel = ep.get("bgmFile")
+                bgm_abs = (PUBLIC_DIR / bgm_rel) if bgm_rel else None
+                mix_bgm_and_master(dry_path, bgm_abs, final_path, bgm_vol=float(ep.get("bgmVolume", 0.26)))
+                if not keep_dry and final_path.exists() and final_path.stat().st_size > 100 * 1024:
+                    dry_path.unlink(missing_ok=True)
+                if not skip_qc and qc_script.exists():
+                    run_cmd([sys.executable, str(qc_script), str(final_path), "--cover", str(cover_path)])
+                write_douyin_publish_info(ep, ep_out)
+                rendered += 1
+            except Exception as exc:
+                print(f"❌ [{slug}] 混音/收尾失败: {exc}")
+                failed += 1
+    else:
+        for item in prepared:
+            try:
+                render_video_and_cover(item["episode"], keep_dry=keep_dry, skip_qc=skip_qc)
+                rendered += 1
+            except Exception as exc:
+                print(f"❌ [{item['slug']}] 渲染失败: {exc}")
+                failed += 1
     print(f"\n📦 批量出片汇总：成功渲染 {rendered} 期 | 增量跳过 {skipped} 期 | 失败 {failed} 期")
     if failed > 0:
         sys.exit(1)
@@ -247,7 +308,9 @@ def main() -> None:
         if total_err > 0 or (args.strict and total_warn > 0):
             sys.exit(1)
     elif args.command == "render":
-        ep, _ = synthesize_episode_assets(Path(args.script).resolve(), force_tts=args.force_tts, bgm_override=args.bgm, theme_override=args.theme)
+        sp = Path(args.script).resolve()
+        ensure_episode_assets(sp)
+        ep, _ = synthesize_episode_assets(sp, force_tts=args.force_tts, bgm_override=args.bgm, theme_override=args.theme)
         render_video_and_cover(ep, aspect=args.aspect, keep_dry=args.keep_dry, skip_qc=args.no_qc)
     elif args.command == "topic":
         sys.exit("💡 topic 命令已升级为对话内 AI 0 成本生成 episodes/<slug>/script.json，再用 `pipeline.py render` 出片。")

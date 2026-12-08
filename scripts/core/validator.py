@@ -487,10 +487,18 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
             isinstance(visual.get("stickman"), dict) and visual["stickman"].get("beats")
         ):
             errors.append(f"[{sid}] stickman 分镜缺少 visual.stickman.beats")
-        elif stype == "diagram" and not (
-            isinstance(visual.get("diagram"), dict) and visual["diagram"].get("lanes")
-        ):
-            errors.append(f"[{sid}] diagram 分镜缺少 visual.diagram.lanes")
+        elif stype == "diagram":
+            diag = visual.get("diagram")
+            if not (isinstance(diag, dict) and diag.get("lanes")):
+                errors.append(f"[{sid}] diagram 分镜缺少 visual.diagram.lanes")
+            else:
+                if "summary" in diag and not isinstance(diag.get("summary"), dict):
+                    errors.append(f"[{sid}] visual.diagram.summary 必须是对象 {{text, at?, tone?}}（严禁传纯字符串，避免触发 String.prototype.at）")
+                for li, ln in enumerate(diag.get("lanes") or []):
+                    if isinstance(ln, dict):
+                        for ni, nd in enumerate(ln.get("nodes") or []):
+                            if isinstance(nd, dict) and not nd.get("label"):
+                                errors.append(f"[{sid}] visual.diagram.lanes[{li}].nodes[{ni}] 缺少 label 字段")
         elif stype == "collage" and not (
             isinstance(visual.get("collage"), dict)
             and visual["collage"].get("headline")

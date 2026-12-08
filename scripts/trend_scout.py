@@ -32,7 +32,7 @@ import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -46,6 +46,13 @@ USER_AGENT = (
 )
 
 # 赛道关键词分类表
+AI_TOOLS_KEYWORDS = [
+    "github", "open source", "open-source", "开源", "自托管", "self-hosted", "free alternative",
+    "免费替代", "开源替代", "神器", "local", "本地运行", "desktop app", "cli", "studio",
+    "ocr", "watermark", "去水印", "语音克隆", "tts", "video editor", "剪辑", "pdf", "notion",
+    "photoshop", "capcut", "workflow", "自动化", "效率工具", "downloader", "remote desktop",
+]
+
 AI_KEYWORDS = [
     "ai", "人工智能", "大模型", "llm", "gpt", "claude", "gemini", "openai", "anthropic",
     "deepseek", "qwen", "千问", "通义", "豆包", "kimi", "算力", "芯片", "gpu", "英伟达",
@@ -91,12 +98,12 @@ YOUTUBE_CHANNELS: list[tuple[str, str, str]] = [
     ("yt_realengineering", "YouTube · Real Engineering", "UCR1IuLEqb6UEA_zQ81kwXfg"),
     ("yt_3b1b", "YouTube · 3Blue1Brown", "UCYO_jab_esuFRV4b17AJtAw"),
     ("yt_vsauce", "YouTube · Vsauce", "UC6nSFpj9HTCZ5t-N3Rm3-HA"),
-    ("yt_cleoabram", "YouTube · Cleo Abram", "UC415bOPUcGSKtmhummZgIIg"),
+    # ("yt_cleoabram", "YouTube · Cleo Abram", "UC415bOPUcGSKtmhummZgIIg"),  # 404 已失效
 ]
 
 # RSS 信源定义: (id, name, tier, region, url, filter_general)
 RSS_SOURCES: list[tuple[str, str, str, str, str, bool]] = [
-    ("kr36", "36氪快讯", "realtime", "cn", "https://36kr.com/feed", False),
+    # ("kr36", "36氪快讯", "realtime", "cn", "https://36kr.com/feed", False),  # 返回 HTML 非 XML
     ("ithome", "IT之家", "realtime", "cn", "https://www.ithome.com/rss/", False),
     ("sspai", "少数派", "platform", "cn", "https://sspai.com/feed", False),
     ("sciencedaily", "ScienceDaily", "realtime", "global", "https://www.sciencedaily.com/rss/top/science.xml", False),
@@ -106,10 +113,11 @@ RSS_SOURCES: list[tuple[str, str, str, str, str, bool]] = [
 ]
 
 REDDIT_SUBS: list[tuple[str, str, str]] = [
-    ("reddit_science", "Reddit · r/science", "science"),
-    ("reddit_til", "Reddit · r/todayilearned", "todayilearned"),
-    ("reddit_eli5", "Reddit · r/explainlikeimfive", "explainlikeimfive"),
-    ("reddit_localllama", "Reddit · r/LocalLLaMA", "LocalLLaMA"),
+    # 以下 4 个 Reddit JSON 端点长期返回 403 拦截，已停用避免每次扫描报失败
+    # ("reddit_science", "Reddit · r/science", "science"),
+    # ("reddit_til", "Reddit · r/todayilearned", "todayilearned"),
+    # ("reddit_eli5", "Reddit · r/explainlikeimfive", "explainlikeimfive"),
+    # ("reddit_localllama", "Reddit · r/LocalLLaMA", "LocalLLaMA"),
 ]
 
 
@@ -146,10 +154,12 @@ def _parse_pubdate(raw: str | None) -> str:
     if not raw:
         return ""
     raw = raw.strip()
-    # ISO 8601
-    if re.match(r"^\d{4}-\d{2}-\d{2}T", raw):
+    # ISO 8601 (含日期或完整时间戳，如 dc:date 2026-12-06 / 2026-12-06T00:00:00Z)
+    if re.match(r"^\d{4}-\d{2}-\d{2}(?:[T ]|$)", raw):
         try:
             dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
             return dt.astimezone(timezone.utc).isoformat()
         except Exception:
             pass
@@ -188,18 +198,22 @@ def _match_keywords(text: str, keywords: list[str]) -> list[str]:
 def _classify_item(title: str, summary: str, source_id: str) -> tuple[str, int, list[str]]:
     """返回 (track, relevance_score, matched_keywords)"""
     blob = f"{title} {summary}"
+    tool_hits = _match_keywords(blob, AI_TOOLS_KEYWORDS)
     ai_hits = _match_keywords(blob, AI_KEYWORDS)
     sci_hits = _match_keywords(blob, SCIENCE_KEYWORDS)
     his_hits = _match_keywords(blob, HISTORY_KEYWORDS)
     noise_hits = _match_keywords(blob, NOISE_KEYWORDS)
 
     # 基于来源自带赛道先验
+    if source_id == "github_rising":
+        return "ai_tools", max(20, len(tool_hits) * 10 + 18), list(dict.fromkeys(tool_hits + ai_hits))[:5]
     if source_id in ("techcrunch_ai", "reddit_localllama", "yt_twominutepapers", "yt_fireship"):
         ai_hits.append(source_id)
     elif source_id in ("sciencedaily", "nature_news", "nasa", "reddit_science", "yt_veritasium", "yt_kurzgesagt", "yt_vsauce", "yt_realengineering", "yt_3b1b", "yt_cleoabram"):
         sci_hits.append(source_id)
 
     scores = {
+        "ai_tools": len(tool_hits) * 13,
         "ai_frontier": len(ai_hits) * 12,
         "extreme_science": len(sci_hits) * 11,
         "history_deep": len(his_hits) * 12,
@@ -208,7 +222,7 @@ def _classify_item(title: str, summary: str, source_id: str) -> tuple[str, int, 
     relevance = max(scores.values()) - len(noise_hits) * 20
     if scores[best_track] == 0:
         best_track = "extreme_science"
-    matched = list(dict.fromkeys([k for k in (ai_hits + sci_hits + his_hits) if not k.startswith(("yt_", "reddit_", "techcrunch", "science", "nature", "nasa"))]))[:5]
+    matched = list(dict.fromkeys([k for k in (tool_hits + ai_hits + sci_hits + his_hits) if not k.startswith(("yt_", "reddit_", "techcrunch", "science", "nature", "nasa", "github_"))]))[:5]
     return best_track, relevance, matched
 
 
@@ -285,8 +299,9 @@ def _make_item(
         # 实时热榜通常没有单独时间戳，默认当下极热
         recency_bonus = 16 if tier == "realtime" else 6
 
-    score = max(1, min(100, base + recency_bonus + min(22, max(-15, relevance)) + min(15, heat_bonus)))
-    suggested_format = "deep" if (track == "history_deep" or len(title_clean) > 45) else "short"
+    weight_delta = _apply_winning_weights(track, f"{title_clean} {summary_clean}")
+    score = max(1, min(100, base + recency_bonus + min(22, max(-15, relevance)) + min(15, heat_bonus) + weight_delta))
+    suggested_format = "deep" if track == "history_deep" else "short"
 
     return {
         "id": item_id,
@@ -303,10 +318,39 @@ def _make_item(
         "format": suggested_format,
         "keywords": keywords,
         "relevance": relevance,
+        "weightDelta": weight_delta,
         "score": score,
         "suggestedSlug": _suggest_slug(title_clean, item_id),
         "alreadyCovered": False,
     }
+
+
+_WINNING_WEIGHTS_CACHE: dict[str, Any] | None = None
+
+
+def _apply_winning_weights(track: str, text: str) -> int:
+    """加载 config/winning_weights.json，用账号实测高转化权重动态微调热点评分。"""
+    global _WINNING_WEIGHTS_CACHE
+    if _WINNING_WEIGHTS_CACHE is None:
+        wp = ROOT_DIR / "config" / "winning_weights.json"
+        if wp.is_file():
+            try:
+                _WINNING_WEIGHTS_CACHE = json.loads(wp.read_text(encoding="utf-8"))
+            except Exception:
+                _WINNING_WEIGHTS_CACHE = {}
+        else:
+            _WINNING_WEIGHTS_CACHE = {}
+    if not _WINNING_WEIGHTS_CACHE:
+        return 0
+    low = text.lower()
+    delta = int((_WINNING_WEIGHTS_CACHE.get("track_bonus") or {}).get(track, 0))
+    for kw, bonus in (_WINNING_WEIGHTS_CACHE.get("boost_keywords") or {}).items():
+        if str(kw).lower() in low:
+            delta += int(bonus)
+    for kw, pen in (_WINNING_WEIGHTS_CACHE.get("penalty_keywords") or {}).items():
+        if str(kw).lower() in low:
+            delta += int(pen)
+    return max(-18, min(18, delta))
 
 
 # ==================== 各信源抓取器 ====================
@@ -375,6 +419,27 @@ def _fetch_rss(source_id: str, name: str, tier: str, region: str, url: str, filt
                     heat=views, heat_bonus=heat_bonus,
                 )
             )
+
+    # RSS 1.0 / RDF (Nature News 等)
+    if not items:
+        rss1_ns = "http://purl.org/rss/1.0/"
+        dc_ns = "http://purl.org/dc/elements/1.1/"
+        for node in root.findall(f".//{{{rss1_ns}}}item")[: limit * 2]:
+            title = (node.findtext(f"{{{rss1_ns}}}title") or "").strip()
+            link = (node.findtext(f"{{{rss1_ns}}}link") or "").strip()
+            desc = (node.findtext(f"{{{rss1_ns}}}description") or "").strip()
+            pub = _parse_pubdate(node.findtext(f"{{{dc_ns}}}date"))
+            if not title:
+                continue
+            it = _make_item(
+                tier=tier, region=region, source_id=source_id, source_name=name,
+                title=title, url=link, summary=desc, published_at=pub,
+            )
+            if filter_general and it["relevance"] <= 0:
+                continue
+            items.append(it)
+            if len(items) >= limit:
+                break
     return items
 
 
@@ -559,6 +624,140 @@ def _fetch_reddit(source_id: str, source_name: str, sub: str, limit: int = 6) ->
     return out
 
 
+def _fetch_github_rising_stars(limit: int = 12, days: int = 180) -> list[dict[str, Any]]:
+    """抓取近 6 个月内创建的 GitHub 高星新锐开源项目（抖音 ai_tools 主力信源，支持可选 GITHUB_TOKEN）。"""
+    since_date = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d")
+    query = urllib.request.quote(f"created:>{since_date} stars:>1500")
+    url = f"https://api.github.com/search/repositories?q={query}&sort=stars&order=desc&per_page=20"
+    headers = {"Accept": "application/vnd.github+json"}
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    data = json.loads(_http_get(url, timeout=9.0, headers=headers))
+    repos = data.get("items") or []
+    out: list[dict[str, Any]] = []
+    for r in repos:
+        if r.get("archived") or r.get("fork"):
+            continue
+        full_name = str(r.get("full_name") or "").strip()
+        repo_name = str(r.get("name") or full_name).strip()
+        desc = str(r.get("description") or "").strip()
+        stars = int(r.get("stargazers_count") or 0)
+        html_url = str(r.get("html_url") or "").strip()
+        created_at = str(r.get("created_at") or "").strip()
+        lang = str(r.get("language") or "").strip()
+        if not full_name:
+            continue
+        stars_label = f"{stars / 10000:.1f}万星" if stars >= 10000 else f"{stars:,}★"
+        heat = f"{stars_label} · {lang}" if lang else stars_label
+        heat_bonus = 15 if stars >= 20000 else (12 if stars >= 8000 else 8)
+        title = f"{stars_label}新星 {repo_name}：{desc[:50]}" if desc else f"{stars_label}新星 {full_name}"
+        it = _make_item(
+            tier="realtime",
+            region="global",
+            source_id="github_rising",
+            source_name="GitHub 近半年新星",
+            title=title,
+            url=html_url,
+            summary=f"{full_name} | {desc}" if desc else full_name,
+            published_at=created_at,
+            heat=heat,
+            heat_bonus=heat_bonus,
+        )
+        it["format"] = "short"
+        it["suggestedSlug"] = re.sub(r"[^a-z0-9-]", "-", repo_name.lower()).strip("-")[:32] or it["suggestedSlug"]
+        out.append(it)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def _import_aihot_client() -> Any:
+    try:
+        import aihot_client  # type: ignore
+        return aihot_client
+    except Exception:
+        try:
+            from scripts import aihot_client  # type: ignore
+            return aihot_client
+        except Exception:
+            return None
+
+
+def _fetch_aihot_hot(limit: int = 10) -> list[dict[str, Any]]:
+    mod = _import_aihot_client()
+    if mod is None:
+        return []
+    res = mod.get_hot_topics()
+    items = res.get("items") or []
+    out: list[dict[str, Any]] = []
+    for row in items[:limit]:
+        if not isinstance(row, dict):
+            continue
+        title = str(row.get("title") or "").strip()
+        if not title:
+            continue
+        rank = int(row.get("rank") or (len(out) + 1))
+        src_count = int(row.get("sourceCount") or 0)
+        sig_count = int(row.get("signalCount") or 0)
+        src_names = row.get("sourceNames") or []
+        links = row.get("links") or {}
+        url = str(links.get("story") or links.get("original") or links.get("aihot") or "").strip()
+        summary = "信源：" + "、".join(str(x) for x in src_names[:4]) if src_names else f"AIHOT 聚合热点 #{rank}"
+        heat = f"AIHOT #{rank} · {src_count}信源/{sig_count}信号"
+        out.append(
+            _make_item(
+                tier="realtime",
+                region="global",
+                source_id="aihot_hot",
+                source_name="AIHOT 热点事件",
+                title=title,
+                url=url,
+                summary=summary,
+                published_at=str(row.get("latestAt") or ""),
+                heat=heat,
+                heat_bonus=14 if rank <= 3 else (11 if rank <= 6 else 8),
+            )
+        )
+    return out
+
+
+def _fetch_aihot_selected(limit: int = 15) -> list[dict[str, Any]]:
+    mod = _import_aihot_client()
+    if mod is None:
+        return []
+    res = mod.get_selected_items(limit=limit)
+    items = res.get("items") or []
+    out: list[dict[str, Any]] = []
+    for row in items[:limit]:
+        if not isinstance(row, dict):
+            continue
+        title = str(row.get("title") or "").strip()
+        if not title:
+            continue
+        links = row.get("links") or {}
+        url = str(links.get("original") or links.get("aihot") or "").strip()
+        summary = str(row.get("reason") or row.get("summary") or "").strip()
+        score_val = int(row.get("score") or 0)
+        cat = str(row.get("category") or "").strip()
+        heat = f"{score_val}分 · {cat}" if cat else (f"{score_val}分" if score_val else "AIHOT 精选")
+        out.append(
+            _make_item(
+                tier="realtime",
+                region="global",
+                source_id="aihot_selected",
+                source_name="AIHOT 精选快讯",
+                title=title,
+                url=url,
+                summary=summary,
+                published_at=str(row.get("publishedAt") or ""),
+                heat=heat,
+                heat_bonus=13 if score_val >= 75 else (10 if score_val >= 60 else 7),
+            )
+        )
+    return out
+
+
 # ==================== 主聚合逻辑 ====================
 
 def scout_trends(
@@ -580,7 +779,10 @@ def scout_trends(
             pass
 
     jobs: list[tuple[str, str, str, str, Any]] = [
-        # Tier 1: 互联网实时热点
+        # Tier 1: 互联网实时热点 + AIHOT 聚合热点 + GitHub 新锐开源神器（抖音 80% 主力）
+        ("aihot_hot", "AIHOT 热点事件", "realtime", "global", lambda: _fetch_aihot_hot(10)),
+        ("aihot_selected", "AIHOT 精选快讯", "realtime", "global", lambda: _fetch_aihot_selected(15)),
+        ("github_rising", "GitHub 近半年新星", "realtime", "global", lambda: _fetch_github_rising_stars(12)),
         ("baidu_hot", "百度实时热搜", "realtime", "cn", lambda: _fetch_baidu_hot(10)),
         ("douyin_hot", "抖音热点榜", "realtime", "cn", lambda: _fetch_douyin_hot(10)),
         ("hackernews", "Hacker News", "realtime", "global", lambda: _fetch_hacker_news(12)),
@@ -681,6 +883,9 @@ def _filter_result(
     from_cache: bool,
 ) -> dict[str, Any]:
     track_alias = {
+        "tools": "ai_tools",
+        "opensource": "ai_tools",
+        "github": "ai_tools",
         "ai": "ai_frontier",
         "science": "extreme_science",
         "history": "history_deep",
@@ -713,6 +918,7 @@ def print_pretty_report(result: dict[str, Any], limit: int = 20) -> None:
     platform = [i for i in items if i["tier"] == "platform"][: limit // 2 + 2]
 
     track_labels = {
+        "ai_tools": "开源神器",
         "ai_frontier": "AI前沿",
         "extreme_science": "硬核科普",
         "history_deep": "历史深度",
@@ -753,7 +959,7 @@ def main() -> None:
     parser.add_argument("--tier", choices=["all", "realtime", "platform"], default="all", help="按优先级分层过滤")
     parser.add_argument(
         "--track",
-        choices=["all", "ai", "science", "history", "ai_frontier", "extreme_science", "history_deep"],
+        choices=["all", "tools", "github", "ai", "science", "history", "ai_tools", "ai_frontier", "extreme_science", "history_deep"],
         default="all",
         help="按赛道过滤",
     )

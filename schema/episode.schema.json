@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kepu-video.local/schema/episode.schema.json",
+  "title": "KepuVideo Episode Script",
+  "description": "Single source of truth for episodes/<slug>/script.json shared between Python validator and Remotion TypeScript renderer.",
+  "type": "object",
+  "required": ["title", "scenes"],
+  "properties": {
+    "slug": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "shortTitle": { "type": "string", "minLength": 6, "maxLength": 16 },
+    "coverTitle": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "maxItems": 2
+    },
+    "coverImage": { "type": "string" },
+    "topic": { "type": "string" },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "pinQuestion": { "type": "string" },
+    "contentTrack": {
+      "type": "string",
+      "enum": ["ai_tools", "ai_frontier", "extreme_science", "history_deep"]
+    },
+    "contentFormat": {
+      "type": "string",
+      "enum": ["short", "deep"]
+    },
+    "theme": {
+      "type": "string",
+      "enum": ["auto", "dark_yellow", "apple", "claude", "financial", "terminal"]
+    },
+    "voice": { "type": "string" },
+    "rate": { "type": "string" },
+    "bgm": { "type": "string" },
+    "bgmVolume": { "type": "number", "minimum": 0, "maximum": 1 },
+    "assetSource": {
+      "type": "object",
+      "description": "Optional Step 0 auto-asset manifest fetched automatically by pipeline.py render when local images are missing.",
+      "properties": {
+        "github": { "type": "string", "description": "owner/repo or https://github.com/owner/repo" },
+        "urls": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "Map of filename (e.g. hero.jpg) -> direct image URL"
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "narration", "visual"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "type": {
+            "type": "string",
+            "enum": [
+              "video", "media", "collage", "diagram", "beforeafter", "outro",
+              "showcase", "code", "hook", "versus", "flow", "bignumber",
+              "bars", "analogy", "timeline", "quote", "stickman", "riemann"
+            ]
+          },
+          "narration": { "type": "string", "minLength": 1 },
+          "visual": {
+            "type": "object",
+            "properties": {
+              "diagram": {
+                "type": "object",
+                "required": ["lanes"],
+                "properties": {
+                  "stageTag": { "type": "string" },
+                  "lanes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["label", "nodes"],
+                      "properties": {
+                        "label": { "type": "string" },
+                        "tone": { "type": "string" },
+                        "at": { "type": "string" },
+                        "nodes": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": ["label"],
+                            "properties": {
+                              "icon": { "type": "string" },
+                              "label": { "type": "string" },
+                              "sub": { "type": "string" }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "summary": {
+                    "type": "object",
+                    "required": ["text"],
+                    "properties": {
+                      "text": { "type": "string" },
+                      "at": { "type": "string" },
+                      "tone": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -248,8 +248,34 @@ def analyze_own_videos(count: int = 30, limit: int = 15, save: bool = True) -> d
         dated.write_text(md, encoding="utf-8")
         latest.write_text(md, encoding="utf-8")
         report["report_path"] = str(latest)
+        _sync_winning_weights(report)
 
     return report
+
+
+def _sync_winning_weights(report: dict[str, Any]) -> None:
+    """将抖音作品复盘结果反哺写入 config/winning_weights.json，供 trend_scout.py 自动重排选题。"""
+    weights_path = ROOT_DIR / "config" / "winning_weights.json"
+    weights_path.parent.mkdir(parents=True, exist_ok=True)
+    data: dict[str, Any] = {}
+    if weights_path.is_file():
+        try:
+            data = json.loads(weights_path.read_text(encoding="utf-8"))
+        except Exception:
+            data = {}
+    boost = dict(data.get("boost_keywords") or {})
+    if float(report.get("star_hook_avg_score") or 0) > float(report.get("template_suffix_avg_score") or 0):
+        boost["万星"] = max(int(boost.get("万星", 6)), 8)
+    for item in (report.get("ranked_top") or [])[:5]:
+        title = str(item.get("title") or "")
+        for kw in ("开源", "平替", "本地", "私有云", "3D", "英伟达", "财经", "宽带", "路由器", "免费"):
+            if kw in title:
+                boost[kw] = min(12, max(int(boost.get(kw, 5)), 6) + 1)
+    data["updated_at"] = report.get("generated_at", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+    data["source"] = "douyin_analytics_auto_sync"
+    data["best_posting_bucket"] = (report.get("bucket_summary") or [{}])[0].get("bucket", "")
+    data["boost_keywords"] = boost
+    weights_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def _render_analyze_markdown(report: dict[str, Any]) -> str:

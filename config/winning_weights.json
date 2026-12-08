@@ -1,0 +1,41 @@
+{
+  "updated_at": "2026-12-08",
+  "source": "douyin_analytics + verified_creator_backend",
+  "track_bonus": {
+    "ai_tools": 6,
+    "ai_frontier": 4,
+    "extreme_science": 2,
+    "history_deep": -10
+  },
+  "boost_keywords": {
+    "万星": 8,
+    "开源": 5,
+    "免费平替": 8,
+    "私有云": 7,
+    "相册": 6,
+    "旧电脑": 7,
+    "旧手机": 7,
+    "3D": 6,
+    "世界模型": 7,
+    "英伟达": 6,
+    "盯盘": 7,
+    "财联社": 6,
+    "财经": 5,
+    "宽带": 6,
+    "路由器": 6,
+    "防诈骗": 6,
+    "隐私": 5,
+    "本地": 4
+  },
+  "penalty_keywords": {
+    "sdk": -12,
+    "kubernetes": -14,
+    "k8s": -14,
+    "微服务": -12,
+    "代码代理": -10,
+    "coding agent": -10,
+    "compiler": -12,
+    "orm": -12,
+    "graphql": -12
+  }
+}

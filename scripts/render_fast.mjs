@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Single-process cached-bundle Remotion renderer (5-8x faster than CLI per-step invocation).
+ * Single-process cached-bundle + persistent-browser Remotion renderer.
  *
- * Reuses a SHA-256-keyed webpack bundle in `.cache/remotion-bundle/` (with `public/`
- * symlinked so freshly synthesized episode audio/assets are immediately visible) and
- * renders both cover still and video MP4 in the same Node process.
+ * - Reuses a SHA-256-keyed webpack bundle in `.cache/remotion-bundle/`
+ * - Reuses ONE persistent Chrome instance via `openBrowser()` across cover + video
+ *   and across ALL jobs in `--batch <manifest.json>` (5-8x faster batch throughput).
  */
 
 import crypto from 'node:crypto';
@@ -12,24 +12,28 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { bundle } from '@remotion/bundler';
-import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
+import { openBrowser, renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 
-const DEFAULT_CHROME_PATH = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const CACHE_DIR = path.resolve('.cache/remotion-bundle');
 const HASH_FILENAME = '.bundle_hash';
-const BUNDLE_CACHE_VERSION = 'v1';
+const BUNDLE_CACHE_VERSION = 'v2';
 
 function printUsage() {
-  console.log(`Usage: node scripts/render_fast.mjs --props <path> [options]
+  console.log(`Usage:
+  Single job:
+    node scripts/render_fast.mjs --props <path> [--cover-out <path>] [--video-out <path>] [options]
+  Batch mode (single bundle + persistent Chrome browser):
+    node scripts/render_fast.mjs --batch <manifest.json> [options]
 
 Options:
-  --props <path>         Required JSON file with { episode: ... }
+  --props <path>         JSON file with { episode: ... }
+  --batch <path>         JSON array of jobs: [{ props, coverComp, videoComp, coverOut, videoOut, coverOnly }]
   --cover-comp <id>      Cover Still composition ID (default: KepuCover)
   --video-comp <id>      Video composition ID (default: KepuVideo)
   --cover-out <path>     Output path for cover JPEG (q95)
   --video-out <path>     Output path for video MP4
   --cover-only           Skip video render even if --video-out is provided
-  --png                  Use PNG frame capture instead of JPEG q92
+  --png                  Use PNG frame capture instead of JPEG q90
   --crf <num>            H.264 CRF quality (default: 18)
   --concurrency <num>    Browser render concurrency (default: ${defaultConcurrency()})
   --no-cache             Force fresh webpack bundle
@@ -43,6 +47,7 @@ function defaultConcurrency() {
 function parseArgs(argv) {
   const opts = {
     props: null,
+    batch: null,
     coverComp: 'KepuCover',
     videoComp: 'KepuVideo',
     coverOut: null,
@@ -68,6 +73,9 @@ function parseArgs(argv) {
     switch (arg) {
       case '--props':
         opts.props = nextValue();
+        break;
+      case '--batch':
+        opts.batch = nextValue();
         break;
       case '--cover-comp':
         opts.coverComp = nextValue();
@@ -119,9 +127,7 @@ function parseArgs(argv) {
 }
 
 function collectFilesRecursively(dirPath, rootDir, outList) {
-  if (!fs.existsSync(dirPath)) {
-    return;
-  }
+  if (!fs.existsSync(dirPath)) return;
   const entries = fs.readdirSync(dirPath, { withFileTypes: true });
   entries.sort((a, b) => a.name.localeCompare(b.name));
   for (const entry of entries) {
@@ -140,7 +146,6 @@ function computeBundleHash() {
   const rootDir = process.cwd();
   const records = [`schema:${BUNDLE_CACHE_VERSION}`];
   collectFilesRecursively(path.join(rootDir, 'src'), rootDir, records);
-
   for (const cfgFile of ['remotion.config.ts', 'package.json', 'tsconfig.json']) {
     const fullPath = path.join(rootDir, cfgFile);
     if (fs.existsSync(fullPath)) {
@@ -148,47 +153,33 @@ function computeBundleHash() {
       records.push(`${cfgFile}|${stat.size}|${stat.mtimeMs}`);
     }
   }
-
   return crypto.createHash('sha256').update(records.join('\n')).digest('hex');
 }
 
 function ensureLivePublicAssets(cacheDir) {
   const publicSrc = path.resolve('public');
-  if (!fs.existsSync(publicSrc)) {
-    return;
-  }
-
+  if (!fs.existsSync(publicSrc)) return;
   const publicDst = path.join(cacheDir, 'public');
   const realPublicSrc = fs.realpathSync(publicSrc);
 
-  let needsTopSymlink = true;
   try {
     const lst = fs.lstatSync(publicDst);
     if (lst.isSymbolicLink() && fs.realpathSync(publicDst) === realPublicSrc) {
-      needsTopSymlink = false;
+      return;
     }
   } catch {
     // Missing or dangling symlink
   }
 
-  if (!needsTopSymlink) {
-    return;
-  }
-
   try {
     fs.rmSync(publicDst, { recursive: true, force: true });
     fs.symlinkSync(publicSrc, publicDst, 'dir');
-    return;
   } catch {
-    // Fallback on filesystems where top-level directory symlink isn't used:
-    // symlink key asset subdirectories individually.
     fs.mkdirSync(publicDst, { recursive: true });
     for (const subdir of ['episodes', 'brand', 'bgm', 'sfx']) {
       const srcSub = path.join(publicSrc, subdir);
       const dstSub = path.join(publicDst, subdir);
-      if (!fs.existsSync(srcSub)) {
-        continue;
-      }
+      if (!fs.existsSync(srcSub)) continue;
       fs.rmSync(dstSub, { recursive: true, force: true });
       fs.symlinkSync(srcSub, dstSub, 'dir');
     }
@@ -239,57 +230,35 @@ async function getOrBuildBundle(noCache) {
 }
 
 function detectBrowserExecutable() {
-  if (process.env.REMOTION_BROWSER_EXECUTABLE) {
-    return process.env.REMOTION_BROWSER_EXECUTABLE;
-  }
-  return null;
+  return process.env.REMOTION_BROWSER_EXECUTABLE || null;
 }
 
 function detectChromeMode(browserExecutable) {
   return browserExecutable ? 'chrome-for-testing' : 'headless-shell';
 }
 
-async function main() {
-  const opts = parseArgs(process.argv.slice(2));
-  if (opts.help) {
-    printUsage();
-    process.exit(0);
-  }
-
-  if (!opts.props) {
-    console.error('Error: --props <path> is required.');
-    printUsage();
-    process.exit(1);
-  }
-
-  const wantCover = Boolean(opts.coverOut);
-  const wantVideo = Boolean(opts.videoOut) && !opts.coverOnly;
-  if (!wantCover && !wantVideo) {
-    console.error('Error: specify --cover-out and/or --video-out (without --cover-only).');
-    printUsage();
-    process.exit(1);
-  }
-
-  const propsPath = path.resolve(opts.props);
+async function renderOneJob(job, ctx) {
+  const { serveUrl, puppeteerInstance, browserExecutable, chromeMode, png, concurrency } = ctx;
+  const propsPath = path.resolve(job.props);
   if (!fs.existsSync(propsPath)) {
     throw new Error(`Props file not found: ${propsPath}`);
   }
   const inputProps = JSON.parse(fs.readFileSync(propsPath, 'utf8'));
-
-  const totalStart = performance.now();
-  const browserExecutable = detectBrowserExecutable();
-  const chromeMode = detectChromeMode(browserExecutable);
-  const serveUrl = await getOrBuildBundle(opts.noCache);
+  const coverCompId = job.coverComp || 'KepuCover';
+  const videoCompId = job.videoComp || 'KepuVideo';
+  const wantCover = Boolean(job.coverOut);
+  const wantVideo = Boolean(job.videoOut) && !job.coverOnly;
 
   if (wantCover) {
     const coverStart = performance.now();
-    const coverOutPath = path.resolve(opts.coverOut);
+    const coverOutPath = path.resolve(job.coverOut);
     fs.mkdirSync(path.dirname(coverOutPath), { recursive: true });
 
     const coverComp = await selectComposition({
       serveUrl,
-      id: opts.coverComp,
+      id: coverCompId,
       inputProps,
+      puppeteerInstance,
       browserExecutable,
       chromeMode,
       timeoutInMilliseconds: 120000,
@@ -303,31 +272,33 @@ async function main() {
       imageFormat: 'jpeg',
       jpegQuality: 95,
       overwrite: true,
+      puppeteerInstance,
       browserExecutable,
       chromeMode,
       timeoutInMilliseconds: 120000,
     });
 
     const coverElapsed = ((performance.now() - coverStart) / 1000).toFixed(2);
-    console.log(`[cover] Rendered ${opts.coverComp} in ${coverElapsed}s -> ${coverOutPath}`);
+    console.log(`[cover] Rendered ${coverCompId} in ${coverElapsed}s -> ${coverOutPath}`);
   }
 
   if (wantVideo) {
     const videoStart = performance.now();
-    const videoOutPath = path.resolve(opts.videoOut);
+    const videoOutPath = path.resolve(job.videoOut);
     fs.mkdirSync(path.dirname(videoOutPath), { recursive: true });
 
     const videoComp = await selectComposition({
       serveUrl,
-      id: opts.videoComp,
+      id: videoCompId,
       inputProps,
+      puppeteerInstance,
       browserExecutable,
       chromeMode,
       timeoutInMilliseconds: 120000,
     });
 
     console.log(
-      `[video] Rendering ${opts.videoComp} (${videoComp.width}x${videoComp.height}, ${videoComp.durationInFrames}f @ ${videoComp.fps}fps, mode=${chromeMode}, format=${opts.png ? 'png' : 'jpeg q90'}, concurrency=${opts.concurrency})`
+      `[video] Rendering ${videoCompId} (${videoComp.width}x${videoComp.height}, ${videoComp.durationInFrames}f @ ${videoComp.fps}fps, mode=${chromeMode}, format=${png ? 'png' : 'jpeg q90'}, concurrency=${concurrency})`
     );
 
     let lastPct = -20;
@@ -337,15 +308,16 @@ async function main() {
       codec: 'h264',
       outputLocation: videoOutPath,
       inputProps,
-      imageFormat: opts.png ? 'png' : 'jpeg',
-      ...(opts.png ? {} : { jpegQuality: 90 }),
+      imageFormat: png ? 'png' : 'jpeg',
+      ...(png ? {} : { jpegQuality: 90 }),
       videoBitrate: '4.8M',
       pixelFormat: 'yuv420p',
       colorSpace: 'bt709',
-      concurrency: opts.concurrency,
+      concurrency,
       hardwareAcceleration: 'if-possible',
       overwrite: true,
       timeoutInMilliseconds: 120000,
+      puppeteerInstance,
       browserExecutable,
       chromeMode,
       onProgress: ({ progress, renderedFrames, encodedFrames, stitchStage }) => {
@@ -362,9 +334,85 @@ async function main() {
     const videoElapsed = ((performance.now() - videoStart) / 1000).toFixed(2);
     console.log(`[video] Rendered in ${videoElapsed}s -> ${videoOutPath}`);
   }
+}
+
+async function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  if (opts.help) {
+    printUsage();
+    process.exit(0);
+  }
+
+  let jobs = [];
+  if (opts.batch) {
+    const batchPath = path.resolve(opts.batch);
+    if (!fs.existsSync(batchPath)) {
+      throw new Error(`Batch manifest not found: ${batchPath}`);
+    }
+    const parsed = JSON.parse(fs.readFileSync(batchPath, 'utf8'));
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      throw new Error('Batch manifest must be a non-empty JSON array.');
+    }
+    jobs = parsed;
+  } else {
+    if (!opts.props) {
+      console.error('Error: --props <path> or --batch <manifest.json> is required.');
+      printUsage();
+      process.exit(1);
+    }
+    const wantCover = Boolean(opts.coverOut);
+    const wantVideo = Boolean(opts.videoOut) && !opts.coverOnly;
+    if (!wantCover && !wantVideo) {
+      console.error('Error: specify --cover-out and/or --video-out (without --cover-only).');
+      printUsage();
+      process.exit(1);
+    }
+    jobs = [
+      {
+        props: opts.props,
+        coverComp: opts.coverComp,
+        videoComp: opts.videoComp,
+        coverOut: opts.coverOut,
+        videoOut: opts.videoOut,
+        coverOnly: opts.coverOnly,
+      },
+    ];
+  }
+
+  const totalStart = performance.now();
+  const browserExecutable = detectBrowserExecutable();
+  const chromeMode = detectChromeMode(browserExecutable);
+  const serveUrl = await getOrBuildBundle(opts.noCache);
+
+  const browserStart = performance.now();
+  const puppeteerInstance = await openBrowser('chrome', {
+    browserExecutable,
+    chromeMode,
+    headless: true,
+  });
+  console.log(`[browser] Opened persistent Chrome (${chromeMode}) in ${((performance.now() - browserStart) / 1000).toFixed(2)}s for ${jobs.length} job(s)`);
+
+  try {
+    for (let i = 0; i < jobs.length; i += 1) {
+      const job = jobs[i];
+      if (jobs.length > 1) {
+        console.log(`\n[batch ${i + 1}/${jobs.length}] ${job.slug || path.basename(path.dirname(job.props))}`);
+      }
+      await renderOneJob(job, {
+        serveUrl,
+        puppeteerInstance,
+        browserExecutable,
+        chromeMode,
+        png: opts.png,
+        concurrency: opts.concurrency,
+      });
+    }
+  } finally {
+    await puppeteerInstance.close({ silent: true });
+  }
 
   const totalElapsed = ((performance.now() - totalStart) / 1000).toFixed(2);
-  console.log(`[done] Total elapsed: ${totalElapsed}s`);
+  console.log(`[done] Completed ${jobs.length} job(s) in ${totalElapsed}s`);
 }
 
 main().catch((err) => {

@@ -19,10 +19,13 @@ from services.episodes import (  # noqa: E402
     _build_structured_publish_copy,
     _find_episode_script,
     _invalidate_summary_cache,
+    _resolve_remotion_cover,
+    _resolve_y2d_covers,
 )
 from services.douyin_scheduler import build_douyin_publish_cmd as _build_douyin_publish_cmd  # noqa: E402
 from services.storage import (  # noqa: E402
     load_workspace_meta as _load_workspace_meta,
+    resolve_out_dir as _resolve_out_dir,
     update_workspace_meta as _update_workspace_meta,
 )
 from services.tasks import TaskRecord, start_task as _start_task  # noqa: E402

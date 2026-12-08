@@ -90,6 +90,12 @@ Y2D_PYTHON = "/opt/homebrew/bin/python3.13" if Path("/opt/homebrew/bin/python3.1
 
 
 from services.episodes import (  # noqa: E402
+    ALLOWED_UPLOAD_EXTS,
+    SCENE_TYPES,
+    THEMES_INFO,
+    VOICES_INFO,
+    _DOUYIN_QR_LOCK,
+    _DOUYIN_QR_PATH,
     _build_starter_script,
     _build_structured_publish_copy,
     _default_episode_meta,

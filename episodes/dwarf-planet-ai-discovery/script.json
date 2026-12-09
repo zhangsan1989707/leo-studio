@@ -1,0 +1,438 @@
+{
+  "slug": "dwarf-planet-ai-discovery",
+  "title": "AI 五小时发现一颗新矮行星",
+  "shortTitle": "AI五小时发现新矮行星",
+  "coverTitle": [
+    "AI 五小时",
+    "发现新矮行星"
+  ],
+  "coverImage": "episodes/bennu-asteroid-life-2026/images/deep_space.jpg",
+  "coverChips": [
+    {
+      "icon": "🔭",
+      "label": "公开档案",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "⏱️",
+      "label": "不到5小时",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🪐",
+      "label": "直径900km",
+      "color": "#A78BFA"
+    },
+    {
+      "icon": "✨",
+      "label": "档案藏星",
+      "color": "#34D399"
+    }
+  ],
+  "topic": "多伦多大学博士生用一句提示词让 Claude 寻找第九行星，AI 不到 5 小时在公开望远镜档案里发现一颗新的矮行星候选体",
+  "tags": [
+    "天文科普",
+    "矮行星",
+    "宇宙探索",
+    "科学发现",
+    "好奇科普"
+  ],
+  "pinQuestion": "你觉得公开档案里还藏着几颗没被发现的矮行星？评论区猜一个数。",
+  "contentTrack": "extreme_science",
+  "contentFormat": "deep",
+  "accountName": "",
+  "accountTag": "",
+  "hideBrandLogo": true,
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+20%",
+  "bgm": "cosmic_voyage",
+  "bgmVolume": 0.18,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "video",
+      "narration": "让 AI 去找第九行星，它没找到行星，却用五个小时，翻出了一颗藏了十几年的新矮行星！",
+      "visual": {
+        "kicker": "好奇科普 · 天文发现",
+        "emphasis": [
+          "第九行星",
+          "五个小时",
+          "新矮行星"
+        ],
+        "redWords": [
+          "藏了十几年",
+          "新矮行星"
+        ],
+        "video": {
+          "src": "episodes/voyager-pale-blue-dot/clips/clip2_cosmic_drift.mp4",
+          "fallbackImages": [
+            "episodes/bennu-asteroid-life-2026/images/deep_space.jpg",
+            "episodes/voyager-pale-blue-dot/images/voyager_drift_9x16.jpg"
+          ],
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🔭 公开望远镜档案新发现",
+          "muted": true,
+          "loop": true
+        },
+        "lines": [
+          {
+            "text": "提示词：Please find Planet 9",
+            "tone": "yellow",
+            "at": "第九行星"
+          },
+          {
+            "text": "不到 5 小时，翻出藏了十几年的新矮行星！",
+            "tone": "red",
+            "at": "五个小时"
+          }
+        ],
+        "explain": {
+          "text": "来源：Anthropic 官方研究博客（2026-12-08）",
+          "tone": "white",
+          "at": "新矮行星"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "新矮行星",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-prompt",
+      "type": "media",
+      "narration": "多伦多大学天体物理博士生诺兰，本行研究星系，从没找过矮行星。二零二五年十一月初，他给克劳德敲了一句提示词：去找第九行星，而且只许用公开数据集。",
+      "visual": {
+        "kicker": "一句提示词引发的发现",
+        "title": "本行研究星系的博士生：Please find Planet 9",
+        "titleAt": "提示词",
+        "bgImage": "episodes/bennu-asteroid-life-2026/images/deep_space.jpg",
+        "emphasis": [
+          "多伦多大学",
+          "从没找过矮行星",
+          "提示词",
+          "只许用公开数据集"
+        ],
+        "redWords": [
+          "去找第九行星",
+          "公开数据集"
+        ],
+        "media": {
+          "src": "episodes/voyager-pale-blue-dot/images/voyager_drift_9x16.jpg",
+          "aspect": "4:3",
+          "pan": "zoom-in",
+          "badge": "Nolan Koblischke · Claude Fable 5.2",
+          "caption": "提示词原文：“Please find Planet 9” · 仅限公开望远镜档案"
+        },
+        "explain": {
+          "text": "2025 年 11 月初 Claude Fable 5.2 发布后展开测试",
+          "tone": "yellow",
+          "at": "公开数据集"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "提示词",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-method",
+      "type": "diagram",
+      "narration": "不到五小时，克劳德自己写出移位叠加软件，专挑恒星极密、少有人搜的银河北部亮带，在假目标上反复测试扣除星光，每个天区试了两万五千条路径。",
+      "visual": {
+        "kicker": "AI 搜寻方法",
+        "title": "自写移位叠加软件，硬闯银河亮带",
+        "bgImage": "episodes/bennu-asteroid-life-2026/images/deep_space.jpg",
+        "emphasis": [
+          "移位叠加软件",
+          "银河北部亮带",
+          "扣除星光",
+          "两万五千条"
+        ],
+        "redWords": [
+          "不到五小时",
+          "两万五千条"
+        ],
+        "diagram": {
+          "stageTag": "SHIFT-AND-STACK",
+          "lanes": [
+            {
+              "label": "① 选最难的冷门天区",
+              "status": "恒星极密 · 少有人搜",
+              "tone": "cyan",
+              "nodes": [
+                {
+                  "icon": "🌌",
+                  "label": "银河北部亮带",
+                  "sub": "背景星光极强"
+                },
+                {
+                  "icon": "🧪",
+                  "label": "假目标反复测",
+                  "sub": "攻克扣除星光"
+                },
+                {
+                  "icon": "💻",
+                  "label": "自写叠加代码",
+                  "sub": "不到 5 小时完成"
+                }
+              ]
+            },
+            {
+              "label": "② 海量轨迹筛选",
+              "status": "25,000 条路径/天区",
+              "tone": "yellow",
+              "at": "两万五千条",
+              "nodes": [
+                {
+                  "icon": "🛰️",
+                  "label": "TESS 公开档案",
+                  "sub": "NASA 望远镜"
+                },
+                {
+                  "icon": "📈",
+                  "label": "试 25,000 路径",
+                  "sub": "每片天区穷举"
+                },
+                {
+                  "icon": "✨",
+                  "label": "锁定明亮候选",
+                  "sub": "非第九行星"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "text": "人眼难挑的银河密集星场，被移位叠加算法筛出移动候选天体",
+            "tone": "yellow",
+            "at": "两万五千条"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "移位叠加软件",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "两万五千条",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-verify",
+      "type": "timeline",
+      "narration": "它最早现身在二零一九年十二月的泰斯旧照里，随后又在泛星计划、二二二三年泰斯与巡天档案里按预测位置找回。最后由夏威夷日本昴星团望远镜未参与算轨道的图像精确证实！",
+      "visual": {
+        "kicker": "多台望远镜交叉验证",
+        "title": "跨越十几年的旧档案，被逐一印证",
+        "bgImage": "episodes/voyager-pale-blue-dot/images/voyager_hook_9x16.jpg",
+        "emphasis": [
+          "二零一九年十二月",
+          "泛星计划",
+          "昴星团望远镜",
+          "精确证实"
+        ],
+        "redWords": [
+          "未参与算轨道",
+          "精确证实"
+        ],
+        "events": [
+          {
+            "year": "2019.12",
+            "title": "NASA TESS 档案首次现身",
+            "detail": "从公开望远镜旧照中筛出明亮矮行星候选体",
+            "tone": "cyan",
+            "at": "二零一九年"
+          },
+          {
+            "year": "2010–2023",
+            "title": "多设备按预测位置找回",
+            "detail": "Pan-STARRS (2010–14)、TESS (2022–23)、ZTF 巡天接连命中",
+            "tone": "yellow",
+            "at": "泛星计划"
+          },
+          {
+            "year": "一锤定音",
+            "title": "日本 Subaru 望远镜（夏威夷）精确证实",
+            "detail": "算轨道时未用过该图，观测已提交小行星中心（MPC）",
+            "tone": "red",
+            "at": "昴星团望远镜"
+          }
+        ],
+        "explain": {
+          "text": "MIT 团队（Te Han）独立发现同天体 TESS TNO-2，合并数据精度提约 4 倍",
+          "tone": "yellow",
+          "at": "精确证实"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "泛星计划",
+            "volume": 0.5
+          },
+          {
+            "kind": "ding",
+            "at": "精确证实",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-numbers",
+      "type": "collage",
+      "narration": "它估计直径七百到九百公里，约为冥王星三分之一，在已知矮行星和候选体里排约第二十位；远日点近冥王星两倍，四年移动约七个满月。麻省理工团队也独立发现了它，合并数据精度提约四倍。",
+      "visual": {
+        "kicker": "核心观测数据 · 来源 Anthropic 研究博客",
+        "bgImage": "episodes/bennu-asteroid-life-2026/images/bennu_hero.jpg",
+        "emphasis": [
+          "七百到九百公里",
+          "冥王星三分之一",
+          "第二十位",
+          "七个满月",
+          "提约四倍"
+        ],
+        "redWords": [
+          "七百到九百公里",
+          "提约四倍"
+        ],
+        "collage": {
+          "masthead": "新矮行星候选体 · 观测档案",
+          "issue": "TESS TNO-2",
+          "headline": "直径 700–900 公里 · 排约第 20 位",
+          "subhead": "观测已提交小行星中心（Minor Planet Center）",
+          "palette": "dark",
+          "stamp": {
+            "text": "精准证实",
+            "at": "第二十位"
+          },
+          "items": [
+            {
+              "tag": "体量与排名",
+              "stat": "约 1/3 冥王星",
+              "title": "估计直径 700–900 公里",
+              "text": "按估计大小，在已知矮行星及候选体中排约第 20 位。",
+              "src": "episodes/bennu-asteroid-life-2026/images/bennu_hero.jpg",
+              "tone": "yellow"
+            },
+            {
+              "tag": "轨道与联合验证",
+              "stat": "精度 ×4 倍",
+              "title": "远日点近冥王星 2 倍 · 4 年移 7 满月",
+              "text": "与 MIT 团队（Te Han）合并数据后轨道拟合精度提高约 4 倍，Koblischke 受邀成共同作者。",
+              "src": "episodes/bennu-asteroid-life-2026/images/deep_space.jpg",
+              "tone": "cyan",
+              "at": "两倍"
+            }
+          ],
+          "summary": {
+            "text": "官方承认的矮行星目前只有 5 颗：谷神星、冥王星、阋神星、妊神星、鸟神星",
+            "tone": "yellow",
+            "at": "提约四倍"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "七百到九百公里",
+            "volume": 0.6
+          },
+          {
+            "kind": "ding",
+            "at": "提约四倍",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-curiosity",
+      "type": "quote",
+      "narration": "官方承认的矮行星只有五颗。按外推，银河亮带外可能还有约三颗同等亮度天体未发现，亮带内可能更多——其中一些十几年前就已经被拍下来，一直躺在档案里没人看。",
+      "visual": {
+        "kicker": "宇宙的未拆封档案",
+        "bgImage": "episodes/voyager-pale-blue-dot/images/voyager_drift_9x16.jpg",
+        "emphasis": [
+          "只有五颗",
+          "约三颗",
+          "十几年前就已经被拍下来",
+          "躺在档案里没人看"
+        ],
+        "redWords": [
+          "躺在档案里没人看"
+        ],
+        "quote": {
+          "text": "有些新世界十几年前就被拍下来，只是躺在公开档案里没人看。",
+          "author": "Anthropic 官方研究博客 · 2026-12-08",
+          "role": "银河亮带外推仍有约 3 颗同等亮度天体待发现，亮带内可能更多",
+          "badge": "细思极恐的浪漫",
+          "at": "十几年前"
+        },
+        "explain": {
+          "text": "官方已承认 5 颗矮行星：谷神星 · 冥王星 · 阋神星 · 妊神星 · 鸟神星",
+          "tone": "yellow",
+          "at": "只有五颗"
+        },
+        "engagePrompt": {
+          "text": "🔭 你猜档案里还藏着几颗矮行星？评论区猜个数",
+          "icon": "🪐",
+          "tone": "yellow",
+          "at": "躺在档案里没人看"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "十几年前",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-7-outro",
+      "type": "outro",
+      "narration": "你觉得公开档案里还藏着几颗没被发现的矮行星？评论区猜一个数，关注我。",
+      "visual": {
+        "kicker": "好奇不止",
+        "title": "AI 翻开宇宙旧档案",
+        "bgImage": "episodes/bennu-asteroid-life-2026/images/deep_space.jpg",
+        "emphasis": [
+          "公开档案",
+          "矮行星",
+          "关注我"
+        ],
+        "checklist": [
+          {
+            "text": "① 提示词找第九行星，5 小时反手翻出新矮行星候选体",
+            "at": "公开档案"
+          },
+          {
+            "text": "② 跨越 2010–2023 多台望远镜档案，Subaru 精确证实",
+            "at": "矮行星"
+          },
+          {
+            "text": "③ 直径约 700–900 公里，更多天体或仍沉睡在公开数据中",
+            "at": "关注我"
+          }
+        ],
+        "question": "你觉得公开档案里还藏着几颗没被发现的矮行星？评论区猜一个数。",
+        "cta": "关注我"
+      }
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "slug": "localsend",
+  "title": "10.2万星神器！手机电脑互传文件，原图秒传不用微信",
+  "shortTitle": "十万星手机电脑秒传原图",
+  "coverTitle": [
+    "10.2万星",
+    "传文件神器"
+  ],
+  "coverImage": "episodes/localsend/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "📡",
+      "label": "局域网直连",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🖼️",
+      "label": "原图零压缩",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "💻",
+      "label": "全平台互通",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "免费开源",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "LocalSend 介绍（GitHub 102,489 星、localsend/localsend、全平台局域网直连、不用联网不用注册、开源版隔空投送）",
+  "tags": [
+    "GitHub",
+    "开源神器",
+    "效率工具",
+    "文件传输",
+    "手机技巧"
+  ],
+  "pinQuestion": "你们平时手机传文件到电脑都用什么？用微信的扣1，用数据线的扣2，已经在用这个的扣3！想要项目地址和安装教程的，评论区打【开源】，我挨个发👇",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "10.2万星神器！手机给电脑传文件，原图秒传，一分钱不花。",
+      "visual": {
+        "kicker": "效率神器 · GitHub 10.2 万星",
+        "emphasis": [
+          "10.2万星",
+          "原图秒传",
+          "一分钱不花"
+        ],
+        "redWords": [
+          "10.2万星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/localsend/images/hero.jpg",
+            "episodes/localsend/images/ui_phone_1.jpg",
+            "episodes/localsend/images/ui_phone_2.jpg"
+          ],
+          "fallbackImage": "episodes/localsend/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "📡 localsend/localsend · 102,489 ⭐",
+          "muted": true
+        },
+        "stat": {
+          "value": 102489,
+          "decimals": 0,
+          "suffix": " ⭐",
+          "label": "GitHub 开源星数",
+          "at": "10.2万星"
+        },
+        "lines": [
+          {
+            "text": "手机给电脑传文件，原图秒传",
+            "tone": "white",
+            "at": "手机给电脑传文件"
+          },
+          {
+            "text": "开源免费，一分钱不花！",
+            "tone": "yellow",
+            "at": "一分钱不花"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "10.2万星",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "原图秒传",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-pain",
+      "type": "media",
+      "narration": "还在用微信传照片？画质被压得糊成一片，大视频还根本发不出去。",
+      "visual": {
+        "kicker": "传图痛点实测 · 压画质 + 限体积",
+        "title": "画质糊成一片，大视频还发不出",
+        "titleAt": "画质被压得糊成一片",
+        "bgImage": "episodes/localsend/images/wechat_pain.jpg",
+        "emphasis": [
+          "微信传照片",
+          "糊成一片",
+          "发不出去"
+        ],
+        "redWords": [
+          "糊成一片",
+          "发不出去"
+        ],
+        "media": {
+          "src": "episodes/localsend/images/wechat_pain.jpg",
+          "aspect": "16:9",
+          "badge": "⚠️ 微信传图对比 · 文件过大拦截",
+          "caption": "照片被暴力压缩失真，大体积视频直接提示文件过大无法发送",
+          "pan": "zoom-in",
+          "at": "微信传照片"
+        },
+        "explain": {
+          "text": "发原图麻烦又受体积上限限制，大视频根本传不过去",
+          "at": "大视频"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "糊成一片",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-media-github",
+      "type": "media",
+      "narration": "它叫 LocalSend，GitHub 上 10.2 万星，安卓、苹果、Windows、Mac 全平台互传。",
+      "visual": {
+        "kicker": "GitHub 官方仓库实拍",
+        "title": "LocalSend · 102,489 星开源神器",
+        "titleAt": "10.2 万星",
+        "bgImage": "episodes/localsend/images/github_repo.jpg",
+        "emphasis": [
+          "LocalSend",
+          "10.2 万星",
+          "全平台互传"
+        ],
+        "redWords": [
+          "10.2 万星"
+        ],
+        "media": {
+          "src": "episodes/localsend/images/github_repo.jpg",
+          "aspect": "16:9",
+          "badge": "⭐ localsend/localsend · 102,489 Stars",
+          "caption": "安卓、iOS、Windows、Mac、Linux 全平台客户端免费下载",
+          "pan": "zoom-in",
+          "at": "LocalSend",
+          "spotlight": {
+            "x": 92,
+            "y": 28,
+            "size": 190,
+            "label": "102,489 ⭐",
+            "at": "10.2 万星"
+          }
+        },
+        "explain": {
+          "text": "彻底打破系统壁垒，手机平板电脑装上就能互相秒发现",
+          "at": "全平台互传"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "10.2 万星",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-video-demo",
+      "type": "video",
+      "narration": "不用联网、不用注册，不经过任何服务器，走家里 WiFi 直连，几个 G 的大文件也是嗖一下就到。",
+      "visual": {
+        "kicker": "官方界面演示 · 局域网满速直连",
+        "emphasis": [
+          "不用联网",
+          "不经过任何服务器",
+          "WiFi",
+          "嗖一下就到"
+        ],
+        "redWords": [
+          "不经过任何服务器"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/localsend/images/ui_phone_3.jpg",
+            "episodes/localsend/images/ui_phone_2.jpg",
+            "episodes/localsend/images/hero.jpg",
+            "episodes/localsend/images/ui_pc.jpg"
+          ],
+          "fallbackImage": "episodes/localsend/images/ui_phone_3.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⚡ 局域网 WiFi 直连 · 零服务器中转",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "不用联网注册 · 隐私不经任何服务器",
+            "tone": "white",
+            "at": "不经过任何服务器"
+          },
+          {
+            "text": "家里 WiFi 直连 · 几个 G 嗖一下就到",
+            "tone": "yellow",
+            "at": "几个 G"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "WiFi",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "嗖一下就到",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-diagram-airdrop",
+      "type": "diagram",
+      "narration": "苹果的隔空投送只有苹果能用，它相当于给所有设备都装上了隔空投送，免费又开源。",
+      "visual": {
+        "kicker": "全平台开源版隔空投送",
+        "bgImage": "episodes/localsend/images/hero.jpg",
+        "emphasis": [
+          "隔空投送",
+          "所有设备",
+          "免费又开源"
+        ],
+        "redWords": [
+          "免费又开源"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "免费又开源",
+          "icon": "📡",
+          "tone": "yellow"
+        },
+        "diagram": {
+          "stageTag": "多平台局域网直传对比",
+          "lanes": [
+            {
+              "label": "苹果隔空投送",
+              "tone": "red",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🍎",
+                  "label": "仅限苹果生态",
+                  "sub": "iPhone / iPad / Mac 内部互通"
+                },
+                {
+                  "icon": "🚫",
+                  "label": "跨系统直接断档",
+                  "sub": "安卓与 Windows 根本连不上"
+                }
+              ]
+            },
+            {
+              "label": "LocalSend 开源版",
+              "tone": "green",
+              "nodes": [
+                {
+                  "icon": "🌐",
+                  "label": "安卓 · 苹果 · Win · Mac",
+                  "sub": "全平台设备自动发现秒连"
+                },
+                {
+                  "icon": "⚡",
+                  "label": "免费开源零限速",
+                  "sub": "原图与几个 G 大文件直传"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "text": "给所有手机和电脑都装上「免费开源版隔空投送」",
+            "tone": "yellow"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "所有设备",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "想要地址的，评论区打【开源】，下载和安装教程我直接发你。",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "bgImage": "episodes/localsend/images/hero.jpg",
+        "emphasis": [
+          "开源",
+          "下载和安装教程"
+        ],
+        "engagePrompt": {
+          "text": "微信扣 1 / 数据线扣 2 · 打【开源】领安装包 👇",
+          "at": "开源",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "10.2 万星开源神器，安卓/苹果/Win/Mac 全互通",
+            "tone": "yellow"
+          },
+          {
+            "text": "家里 WiFi 局域网直连，原图和大视频零压缩",
+            "tone": "cyan"
+          },
+          {
+            "text": "免注册不经服务器，免费又开源",
+            "tone": "green"
+          }
+        ],
+        "question": "平时手机传文件到电脑，你是微信党、数据线党，还是直传神器党？",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

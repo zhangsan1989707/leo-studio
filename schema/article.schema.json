@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kepu-video.local/schema/article.schema.json",
+  "title": "WeChat Official Account Article Source (article.json)",
+  "type": "object",
+  "required": ["slug", "title", "kind", "tier", "track"],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,80}$",
+      "description": "Unique directory slug under articles/<slug>/"
+    },
+    "topicId": {
+      "type": "string",
+      "description": "Optional shared topic identifier linking article and video episodes"
+    },
+    "linkedEpisode": {
+      "type": "string",
+      "description": "Optional linked episode slug under episodes/<slug>/"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["article", "sticker_post"],
+      "default": "article"
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["A", "B", "C"],
+      "default": "A",
+      "description": "A=2500-4000w deep dive, B=1500-2500w evergreen tool/config, C=800-1500w quick note"
+    },
+    "track": {
+      "type": "string",
+      "enum": ["bigtech_capital", "ai_tools_config"],
+      "default": "bigtech_capital",
+      "description": "70% bigtech_capital (high RPM) vs 30% ai_tools_config (search long-tail)"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 32,
+      "description": "WeChat title, target <= 28 Chinese chars (<= 20 for sticker_post)"
+    },
+    "author": {
+      "type": "string",
+      "default": "Leohang"
+    },
+    "digest": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "template": {
+      "type": "string",
+      "enum": ["modern_minimal", "vscode_blue", "business_editorial"],
+      "default": "modern_minimal"
+    },
+    "collectionTag": {
+      "type": "string",
+      "description": "Native WeChat collection tag, e.g. #AI与硅谷算力深度"
+    },
+    "ctaKeyword": {
+      "type": "string",
+      "description": "Topic-specific auto-reply keyword"
+    },
+    "sourceUrl": {
+      "type": "string",
+      "description": "Read-original (阅读原文) URL"
+    },
+    "score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "scheduleDateBjt": {
+      "type": "string",
+      "pattern": "^(|\\d{4}-\\d{2}-\\d{2})$",
+      "description": "Planned publish date in Beijing Time (strictly 1 post per BJT calendar day)"
+    },
+    "scheduleSlotBjt": {
+      "type": "string",
+      "enum": ["07:45", "12:00", "20:30", ""],
+      "default": "20:30"
+    },
+    "hasRealPersonOrEvent": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, enforces >= 5 real copyright-free photos and real-photo cover"
+    },
+    "cover": {
+      "type": "object",
+      "properties": {
+        "bgImage": { "type": "string" },
+        "fgImage": { "type": "string" },
+        "badge": { "type": "string" },
+        "badgeBg": { "type": "string" },
+        "badgeBorder": { "type": "string" },
+        "badgeFg": { "type": "string" },
+        "h1": { "type": "string" },
+        "h2": { "type": "string" },
+        "h2Color": { "type": "string" },
+        "sub": { "type": "string" }
+      }
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["localName"],
+        "properties": {
+          "localName": { "type": "string" },
+          "wikiFile": { "type": "string" },
+          "caption": { "type": "string" }
+        }
+      }
+    }
+  }
+}

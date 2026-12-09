@@ -1,0 +1,32 @@
+{
+  "slug": "tesla-ai45-intel-rescue",
+  "topicId": "tesla-ai45-intel-rescue",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "A",
+  "track": "bigtech_capital",
+  "title": "马斯克突砍特斯拉AI4.5芯片！内存撞墙，急找英特尔救火",
+  "author": "Leohang",
+  "digest": "马斯克突砍特斯拉AI4.5芯片！内存撞墙，急找英特尔救火 造芯片比造火箭还难，连马斯克也在“内存墙”前狠狠栽了一跤！当地时间 12 月 3 日至 5 日，路透社、The Infor",
+  "template": "modern_minimal",
+  "collectionTag": "#AI与硅谷算力深度",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 85,
+  "scheduleDateBjt": "2026-12-12",
+  "scheduleSlotBjt": "20:30",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "bgImage": "assets/chart-01-memory-bandwidth-wall.png",
+    "fgImage": "assets/chart-02-tesla-chip-roadmap-2027.png",
+    "badge": "AI 算力深度",
+    "badgeBg": "#0C4A6E",
+    "badgeBorder": "#38BDF8",
+    "badgeFg": "#BAE6FD",
+    "h1": "马斯克突砍特斯拉A",
+    "h2": "I4.5芯片！内存",
+    "h2Color": "#FBBF24",
+    "sub": "马斯克突砍特斯拉AI4.5芯片！内存撞墙，急找英"
+  },
+  "photos": []
+}

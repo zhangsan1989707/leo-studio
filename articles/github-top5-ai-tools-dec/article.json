@@ -1,0 +1,32 @@
+{
+  "slug": "github-top5-ai-tools-dec",
+  "topicId": "github-top5-ai-tools-dec",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "B",
+  "track": "ai_tools_config",
+  "title": "12月GitHub最火AI开源工具榜！这5个必装（附配置）",
+  "author": "Leohang",
+  "digest": "12月GitHub最火AI开源工具榜！这5个必装（附配置） 每天 GitHub 上冒出几百个号称“颠覆工作流”的 AI 开源项目，90% 都是套壳玩具，甚至前几天还曝出 487 个",
+  "template": "modern_minimal",
+  "collectionTag": "#Claude Code 实战",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 85,
+  "scheduleDateBjt": "2026-12-10",
+  "scheduleSlotBjt": "20:30",
+  "hasRealPersonOrEvent": false,
+  "cover": {
+    "bgImage": "assets/chart-01-dec-github-top5.png",
+    "fgImage": "",
+    "badge": "GitHub 开源实测",
+    "badgeBg": "#134E4A",
+    "badgeBorder": "#2DD4BF",
+    "badgeFg": "#CCFBF1",
+    "h1": "12月GitHub",
+    "h2": "最火AI开源工具榜",
+    "h2Color": "#34D399",
+    "sub": "12月GitHub最火AI开源工具榜！这5个必装"
+  },
+  "photos": []
+}

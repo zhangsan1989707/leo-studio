@@ -1,0 +1,32 @@
+{
+  "slug": "openai-anthropic-crypto-flaw",
+  "topicId": "openai-anthropic-crypto-flaw",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "A",
+  "track": "bigtech_capital",
+  "title": "OpenAI与Anthropic联合摊牌！真发现了加密漏洞",
+  "author": "Leohang",
+  "digest": "OpenAI与Anthropic联合摊牌！真发现了加密漏洞 当地时间 12 月 5 日（周六），硅谷最大的两家 AI 死对头—— OpenAI 与 Anthropic 罕见坐上同一",
+  "template": "modern_minimal",
+  "collectionTag": "#AI与硅谷算力深度",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 85,
+  "scheduleDateBjt": "2026-12-11",
+  "scheduleSlotBjt": "20:30",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "bgImage": "assets/chart-01-openai-anthropic-timeline.png",
+    "fgImage": "assets/chart-02-2027-h1-migration-plan.png",
+    "badge": "AI 算力深度",
+    "badgeBg": "#0C4A6E",
+    "badgeBorder": "#38BDF8",
+    "badgeFg": "#BAE6FD",
+    "h1": "OpenAI与An",
+    "h2": "thropic联合",
+    "h2Color": "#FBBF24",
+    "sub": "OpenAI与Anthropic联合摊牌！真发现"
+  },
+  "photos": []
+}

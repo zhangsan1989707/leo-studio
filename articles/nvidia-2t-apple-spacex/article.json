@@ -1,0 +1,32 @@
+{
+  "slug": "nvidia-2t-apple-spacex",
+  "topicId": "nvidia-2t-apple-spacex",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "A",
+  "track": "bigtech_capital",
+  "title": "英伟达市值蒸发2万亿！苹果与SpaceX凭什么反超它？",
+  "author": "Leohang",
+  "digest": "英伟达市值蒸发2万亿！苹果与SpaceX凭什么反超它？ 经历了过去两周高管风波、国会山闭门质询与参议院公开听证会连环暴击，全球 AI 芯片霸主英伟达的市值已经较历史高点蒸发了超过 ",
+  "template": "modern_minimal",
+  "collectionTag": "#AI与硅谷算力深度",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 85,
+  "scheduleDateBjt": "2026-12-09",
+  "scheduleSlotBjt": "20:30",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "bgImage": "assets/chart-01-three-giants-compare.png",
+    "fgImage": "assets/chart-02-tech-valuation-3-metrics.png",
+    "badge": "AI 算力深度",
+    "badgeBg": "#0C4A6E",
+    "badgeBorder": "#38BDF8",
+    "badgeFg": "#BAE6FD",
+    "h1": "英伟达市值蒸发2万",
+    "h2": "亿！苹果与Spac",
+    "h2Color": "#FBBF24",
+    "sub": "英伟达市值蒸发2万亿！苹果与SpaceX凭什么反"
+  },
+  "photos": []
+}

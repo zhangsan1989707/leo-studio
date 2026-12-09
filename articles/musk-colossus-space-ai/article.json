@@ -1,0 +1,32 @@
+{
+  "slug": "musk-colossus-space-ai",
+  "topicId": "musk-colossus-space-ai",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "A",
+  "track": "bigtech_capital",
+  "title": "马斯克放大招！单座AI机房超全欧盟，还要花190亿上太空",
+  "author": "Leohang",
+  "digest": "马斯克放大招！单座AI机房超全欧盟，还要花190亿上太空 当地时间 12 月 6 日，埃隆·马斯克在 X 上甩出一句让整个欧洲科技圈瞬间沉默的话：位于美国孟菲斯的 SpaceX 超",
+  "template": "modern_minimal",
+  "collectionTag": "#AI与硅谷算力深度",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 85,
+  "scheduleDateBjt": "2026-12-08",
+  "scheduleSlotBjt": "20:30",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "bgImage": "assets/chart-01-colossus-vs-eu-compute.png",
+    "fgImage": "assets/chart-02-space-compute-signals.png",
+    "badge": "AI 算力深度",
+    "badgeBg": "#0C4A6E",
+    "badgeBorder": "#38BDF8",
+    "badgeFg": "#BAE6FD",
+    "h1": "马斯克放大招！单座",
+    "h2": "AI机房超全欧盟，",
+    "h2Color": "#FBBF24",
+    "sub": "马斯克放大招！单座AI机房超全欧盟，还要花190"
+  },
+  "photos": []
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "headroom-token-proxy",
+  "topicId": "headroom-token-proxy",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "B",
+  "track": "ai_tools_config",
+  "title": "Coding Agent烧Token太快？开源压缩代理Headr",
+  "author": "Leohang",
+  "digest": "Coding Agent烧Token太快？开源压缩代理Headroom能省一半，但有条件 以前我试过用 Caveman 提示词压 AI 输出，这次看开源代理 Headroom 从“",
+  "template": "modern_minimal",
+  "collectionTag": "#Claude Code 实战",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 85,
+  "scheduleDateBjt": "2026-12-14",
+  "scheduleSlotBjt": "20:30",
+  "hasRealPersonOrEvent": false,
+  "cover": {
+    "bgImage": "assets/01-headroom-ccr.png",
+    "fgImage": "",
+    "badge": "GitHub 开源实测",
+    "badgeBg": "#134E4A",
+    "badgeBorder": "#2DD4BF",
+    "badgeFg": "#CCFBF1",
+    "h1": "Coding Ag",
+    "h2": "ent烧Token",
+    "h2Color": "#34D399",
+    "sub": "Coding Agent烧Token太快？开源压"
+  },
+  "photos": []
+}

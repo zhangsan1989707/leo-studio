@@ -1,0 +1,32 @@
+{
+  "slug": "google-datacenter-power-crisis",
+  "topicId": "google-datacenter-power-crisis",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "A",
+  "track": "bigtech_capital",
+  "title": "谷歌连夜叫停两大AI数据中心！比缺芯片更狠的危机来了",
+  "author": "Leohang",
+  "digest": "谷歌连夜叫停两大AI数据中心！比缺芯片更狠的危机来了 过去两年大家一直以为，制约 AI 狂飙的最大瓶颈是英伟达的高端芯片。结果这两天一条突发消息直接戳破了真相： 谷歌在同一周内，接",
+  "template": "modern_minimal",
+  "collectionTag": "#AI与硅谷算力深度",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 85,
+  "scheduleDateBjt": "",
+  "scheduleSlotBjt": "20:30",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "bgImage": "assets/01-google-power-wall.png",
+    "fgImage": "assets/hero-sundar-pichai.jpg",
+    "badge": "AI 算力深度",
+    "badgeBg": "#0C4A6E",
+    "badgeBorder": "#38BDF8",
+    "badgeFg": "#BAE6FD",
+    "h1": "谷歌连夜叫停两大A",
+    "h2": "I数据中心！比缺芯",
+    "h2Color": "#FBBF24",
+    "sub": "谷歌连夜叫停两大AI数据中心！比缺芯片更狠的危机"
+  },
+  "photos": []
+}

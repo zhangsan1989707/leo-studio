@@ -1,0 +1,32 @@
+{
+  "slug": "vercel-71-multi-agent",
+  "topicId": "vercel-71-multi-agent",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "B",
+  "track": "ai_tools_config",
+  "title": "AI编程进多Agent时代！Vercel 7.1统一调度（附选型",
+  "author": "Leohang",
+  "digest": "AI编程进多Agent时代！Vercel 7.1统一调度（附选型） 过去半年写代码，很多程序员桌面已经乱成了“菜市场”：改大项目开 Claude Code、跑云端并行任务切 Ope",
+  "template": "modern_minimal",
+  "collectionTag": "#Claude Code 实战",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 85,
+  "scheduleDateBjt": "2026-12-13",
+  "scheduleSlotBjt": "20:30",
+  "hasRealPersonOrEvent": false,
+  "cover": {
+    "bgImage": "assets/chart-01-multi-agent-harness.png",
+    "fgImage": "",
+    "badge": "GitHub 开源实测",
+    "badgeBg": "#134E4A",
+    "badgeBorder": "#2DD4BF",
+    "badgeFg": "#CCFBF1",
+    "h1": "AI编程进多Age",
+    "h2": "nt时代！Verc",
+    "h2Color": "#34D399",
+    "sub": "AI编程进多Agent时代！Vercel 7.1"
+  },
+  "photos": []
+}

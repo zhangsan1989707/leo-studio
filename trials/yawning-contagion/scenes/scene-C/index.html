@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Scene C - Age 0 to 4 Development Timeline</title>
+    <script src="./gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #090d16;
+        --surface: #111827;
+        --surface-2: #162033;
+        --border: #25344d;
+        --ink: #f8fafc;
+        --muted: #94a3b8;
+        --gold: #fbbf24;
+        --gold-bright: #fde047;
+        --cyan: #38bdf8;
+        --green: #34d399;
+        --font-sans: system-ui, sans-serif;
+        --font-mono: monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--font-sans);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      .bg-fill {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 35%, #16243d 0%, #090d16 70%);
+      }
+      .bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(52, 211, 153, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(52, 211, 153, 0.045) 1px, transparent 1px);
+        background-size: 64px 64px;
+      }
+      .bg-glow-1 {
+        position: absolute;
+        width: 720px;
+        height: 720px;
+        left: 180px;
+        top: 460px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(251, 191, 36, 0.14) 0%, transparent 66%);
+      }
+      .hud-top {
+        position: absolute;
+        top: 76px;
+        left: 64px;
+        right: 64px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 20px;
+        border-bottom: 1.5px solid rgba(148, 163, 184, 0.2);
+      }
+      .hud-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--gold);
+        letter-spacing: 0.04em;
+      }
+      .hud-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+      .hud-tag {
+        font-family: var(--font-mono);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+      }
+      .header-block {
+        position: absolute;
+        top: 168px;
+        left: 64px;
+        right: 64px;
+      }
+      .kicker-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 26px;
+        border-radius: 999px;
+        background: rgba(52, 211, 153, 0.14);
+        border: 1.5px solid rgba(52, 211, 153, 0.45);
+        color: #6ee7b7;
+        font-size: 28px;
+        font-weight: 700;
+      }
+      .main-title {
+        margin-top: 24px;
+        font-size: 58px;
+        font-weight: 900;
+        line-height: 1.22;
+        color: var(--ink);
+      }
+      .main-title em {
+        font-style: normal;
+        color: var(--gold-bright);
+      }
+      .axis-card {
+        position: absolute;
+        top: 430px;
+        left: 64px;
+        right: 64px;
+        height: 620px;
+        border-radius: 36px;
+        background: linear-gradient(180deg, rgba(22, 32, 51, 0.94) 0%, rgba(15, 23, 42, 0.96) 100%);
+        border: 2px solid rgba(148, 163, 184, 0.22);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+        padding: 52px 54px;
+      }
+      .axis-top-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 44px;
+      }
+      .axis-title {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+      .age-readout {
+        font-family: var(--font-mono);
+        font-size: 40px;
+        font-weight: 900;
+        color: var(--gold-bright);
+      }
+      .timeline-wrap {
+        position: relative;
+        margin-top: 90px;
+        height: 180px;
+      }
+      .track-base {
+        position: absolute;
+        top: 48px;
+        left: 44px;
+        right: 44px;
+        height: 14px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.22);
+      }
+      .track-fill {
+        position: absolute;
+        top: 48px;
+        left: 44px;
+        width: 756px;
+        height: 14px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #38bdf8 0%, #34d399 58%, #fde047 100%);
+        transform-origin: left center;
+      }
+      .ticks-row {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 0 18px;
+      }
+      .tick-node {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 120px;
+      }
+      .tick-dot {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #1e293b;
+        border: 4px solid #64748b;
+        margin-top: 33px;
+      }
+      .tick-dot.active-start {
+        background: #38bdf8;
+        border-color: #e0f2fe;
+        box-shadow: 0 0 24px rgba(56, 189, 248, 0.65);
+      }
+      .tick-dot.milestone {
+        width: 64px;
+        height: 64px;
+        margin-top: 23px;
+        background: #1e293b;
+        border: 5px solid #64748b;
+      }
+      .tick-age {
+        margin-top: 22px;
+        font-family: var(--font-mono);
+        font-size: 36px;
+        font-weight: 900;
+        color: var(--muted);
+      }
+      .tick-age.gold {
+        color: var(--gold-bright);
+        font-size: 42px;
+      }
+      .tick-desc {
+        margin-top: 8px;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--muted);
+        text-align: center;
+      }
+      .beacon-badge {
+        position: absolute;
+        top: 445px;
+        left: 54px;
+        right: 54px;
+        padding: 26px 34px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, rgba(251, 191, 36, 0.2) 0%, rgba(245, 158, 11, 0.08) 100%);
+        border: 2px solid rgba(251, 191, 36, 0.65);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+      }
+      .beacon-dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--gold-bright);
+        box-shadow: 0 0 18px rgba(253, 224, 71, 0.9);
+        flex-shrink: 0;
+      }
+      .beacon-text {
+        font-size: 36px;
+        font-weight: 900;
+        color: var(--gold-bright);
+      }
+      .empathy-card {
+        position: absolute;
+        top: 1095px;
+        left: 64px;
+        right: 64px;
+        height: 360px;
+        border-radius: 34px;
+        background: linear-gradient(180deg, rgba(17, 24, 39, 0.96) 0%, rgba(15, 23, 42, 0.98) 100%);
+        border: 2px solid rgba(56, 189, 248, 0.35);
+        padding: 40px 46px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 24px;
+      }
+      .empathy-tag {
+        font-size: 26px;
+        font-weight: 800;
+        color: #7dd3fc;
+        letter-spacing: 0.04em;
+      }
+      .empathy-title {
+        font-size: 46px;
+        font-weight: 900;
+        line-height: 1.28;
+        color: var(--ink);
+      }
+      .empathy-title em {
+        font-style: normal;
+        color: var(--green);
+      }
+      .empathy-row {
+        display: flex;
+        gap: 24px;
+      }
+      .empathy-chip {
+        flex: 1;
+        padding: 20px 24px;
+        border-radius: 20px;
+        background: rgba(30, 41, 59, 0.85);
+        border: 1.5px solid rgba(148, 163, 184, 0.22);
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--ink);
+        text-align: center;
+      }
+      .subtitle-zone {
+        position: absolute;
+        left: 56px;
+        right: 56px;
+        bottom: 185px;
+        height: 130px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .sub-pill {
+        position: absolute;
+        max-width: 960px;
+        padding: 18px 34px;
+        border-radius: 22px;
+        background: rgba(9, 13, 22, 0.88);
+        border: 1.5px solid rgba(148, 163, 184, 0.28);
+        font-size: 38px;
+        font-weight: 800;
+        line-height: 1.38;
+        text-align: center;
+        color: var(--ink);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      }
+      .sub-pill em {
+        font-style: normal;
+        color: var(--gold-bright);
+      }
+      .progress-track {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 10px;
+        background: rgba(148, 163, 184, 0.18);
+      }
+      .progress-bar {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, var(--gold) 0%, var(--cyan) 100%);
+        transform-origin: left center;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="9.000"
+      data-width="1080"
+      data-height="1920"
+    >
+      <section id="clip-bg" class="clip" data-start="0" data-duration="9.000" data-track-index="0">
+        <div class="bg-fill"></div>
+        <div class="bg-grid"></div>
+        <div id="glow1" class="bg-glow-1"></div>
+      </section>
+
+      <section id="clip-main" class="clip" data-start="0" data-duration="9.000" data-track-index="1">
+        <div class="hud-top">
+          <div class="hud-brand">
+            <span class="hud-dot"></span>
+            <span>AI风向标 · 发育时间轴</span>
+          </div>
+          <div class="hud-tag">AGE TIMELINE · 03</div>
+        </div>
+
+        <div class="header-block">
+          <div class="kicker-pill">发育科学 · 关键年龄节点</div>
+          <h1 class="main-title">为什么婴儿<em>很少被传染</em>？</h1>
+        </div>
+
+        <div class="axis-card">
+          <div class="axis-top-label">
+            <div class="axis-title">年龄轴：0 岁 → 4 岁</div>
+            <div id="age-readout" class="age-readout">0 岁</div>
+          </div>
+
+          <div class="timeline-wrap">
+            <div class="track-base"></div>
+            <div id="track-fill" class="track-fill"></div>
+
+            <div class="ticks-row">
+              <div class="tick-node">
+                <div class="tick-dot active-start"></div>
+                <div class="tick-age" style="color: #7dd3fc">0岁</div>
+                <div class="tick-desc">自发哈欠</div>
+              </div>
+              <div class="tick-node">
+                <div id="dot-1" class="tick-dot"></div>
+                <div class="tick-age">1岁</div>
+                <div class="tick-desc">极少传染</div>
+              </div>
+              <div class="tick-node">
+                <div id="dot-2" class="tick-dot"></div>
+                <div class="tick-age">2岁</div>
+                <div class="tick-desc">微弱萌芽</div>
+              </div>
+              <div class="tick-node">
+                <div id="dot-3" class="tick-dot"></div>
+                <div class="tick-age">3岁</div>
+                <div class="tick-desc">逐步发育</div>
+              </div>
+              <div class="tick-node">
+                <div id="dot-4" class="tick-dot milestone"></div>
+                <div id="age-4-label" class="tick-age gold">4岁+</div>
+                <div class="tick-desc" style="color: #fde047">明显出现</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="beacon-badge" class="beacon-badge">
+            <span class="beacon-dot"></span>
+            <span class="beacon-text">传染性哈欠约4岁后才明显出现</span>
+          </div>
+        </div>
+
+        <div id="empathy-card" class="empathy-card">
+          <div class="empathy-tag">背后的发育门槛</div>
+          <div class="empathy-title">需要大脑先学会<em>感受别人的状态</em></div>
+          <div class="empathy-row">
+            <div class="empathy-chip">识别他人表情情绪</div>
+            <div class="empathy-chip">建立共情与社交同步</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="clip-sub" class="clip" data-start="0" data-duration="9.000" data-track-index="2">
+        <div class="subtitle-zone">
+          <div id="sub-1" class="sub-pill">有意思的是，这种传染大约<em>4岁后</em>才明显出现</div>
+          <div id="sub-2" class="sub-pill">因为它需要大脑先学会<em>感受别人的状态</em></div>
+        </div>
+        <div class="progress-track">
+          <div id="prog-bar" class="progress-bar"></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const ageObj = { val: 0 };
+      const ageEl = document.getElementById("age-readout");
+
+      // Initial states outside timeline
+      gsap.set("#track-fill", { scaleX: 0 });
+      gsap.set("#beacon-badge", { opacity: 0, y: 24, scale: 0.95 });
+      gsap.set("#empathy-card", { opacity: 0, y: 34 });
+      gsap.set(["#sub-1", "#sub-2"], { opacity: 0, y: 18 });
+      gsap.set("#prog-bar", { scaleX: 0.589 });
+
+      // Progress bar from 58.9% to 78.8%
+      tl.to("#prog-bar", { scaleX: 0.788, duration: 9.0, ease: "none" }, 0);
+
+      // Ambient glow
+      tl.to("#glow1", { scale: 1.1, opacity: 0.88, duration: 2.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0);
+
+      // Sweep timeline from 0 -> 4岁 (0.5s to 2.75s, arriving right at "4岁后")
+      tl.to("#track-fill", { scaleX: 1, duration: 2.25, ease: "power2.inOut" }, 0.5);
+      tl.to(
+        ageObj,
+        {
+          val: 4,
+          duration: 2.25,
+          ease: "power2.inOut",
+          onUpdate: () => {
+            const v = Math.round(ageObj.val);
+            ageEl.textContent = v >= 4 ? "约 4 岁后" : v + " 岁";
+          },
+        },
+        0.5
+      );
+
+      // Light up intermediate dots as bar passes
+      tl.to("#dot-1", { backgroundColor: "#38bdf8", borderColor: "#bae6fd", duration: 0.25 }, 1.05);
+      tl.to("#dot-2", { backgroundColor: "#34d399", borderColor: "#a7f3d0", duration: 0.25 }, 1.6);
+      tl.to("#dot-3", { backgroundColor: "#34d399", borderColor: "#a7f3d0", duration: 0.25 }, 2.15);
+
+      // 4岁 milestone lights up bright gold at 2.65s ("4岁后")
+      tl.to(
+        "#dot-4",
+        {
+          backgroundColor: "#fde047",
+          borderColor: "#ffffff",
+          scale: 1.18,
+          boxShadow: "0 0 42px rgba(253, 224, 71, 0.95)",
+          duration: 0.45,
+          ease: "back.out(1.7)",
+        },
+        2.65
+      );
+      tl.to("#dot-4", { scale: 1, duration: 0.35, ease: "power2.out" }, 3.15);
+
+      // Milestone callout banner pops at 2.8s
+      tl.to("#beacon-badge", { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.3)" }, 2.8);
+
+      // Empathy explanation card enters at 4.85s ("因为它需要大脑先学会感受别人的状态")
+      tl.to("#empathy-card", { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 4.85);
+
+      // Synced subtitles
+      tl.to("#sub-1", { opacity: 1, y: 0, duration: 0.2 }, 0.08);
+      tl.to("#sub-1", { opacity: 0, y: -10, duration: 0.18 }, 4.55);
+      tl.to("#sub-2", { opacity: 1, y: 0, duration: 0.2 }, 4.75);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

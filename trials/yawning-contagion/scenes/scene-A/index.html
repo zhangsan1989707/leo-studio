@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Scene A - 55% vs 21% Experiment Bar Chart</title>
+    <script src="./gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #090d16;
+        --surface: #111827;
+        --surface-2: #162033;
+        --border: #25344d;
+        --ink: #f8fafc;
+        --muted: #94a3b8;
+        --gold: #fbbf24;
+        --gold-bright: #fde047;
+        --cyan: #38bdf8;
+        --green: #34d399;
+        --font-sans: system-ui, sans-serif;
+        --font-mono: monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--font-sans);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      .bg-fill {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 24%, #17233b 0%, #090d16 70%);
+      }
+      .bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+        background-size: 64px 64px;
+      }
+      .bg-glow-1 {
+        position: absolute;
+        width: 760px;
+        height: 760px;
+        left: 160px;
+        top: 280px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(251, 191, 36, 0.14) 0%, transparent 66%);
+      }
+      .bg-glow-2 {
+        position: absolute;
+        width: 640px;
+        height: 640px;
+        left: 220px;
+        top: 980px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, transparent 68%);
+      }
+      .hud-top {
+        position: absolute;
+        top: 76px;
+        left: 64px;
+        right: 64px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 20px;
+        border-bottom: 1.5px solid rgba(148, 163, 184, 0.2);
+      }
+      .hud-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--gold);
+        letter-spacing: 0.04em;
+      }
+      .hud-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+      .hud-tag {
+        font-family: var(--font-mono);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+      }
+      .header-block {
+        position: absolute;
+        top: 168px;
+        left: 64px;
+        right: 64px;
+      }
+      .kicker-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 26px;
+        border-radius: 999px;
+        background: rgba(251, 191, 36, 0.14);
+        border: 1.5px solid rgba(251, 191, 36, 0.45);
+        color: var(--gold-bright);
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+      }
+      .main-title {
+        margin-top: 26px;
+        font-size: 62px;
+        font-weight: 900;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+      }
+      .main-title em {
+        font-style: normal;
+        color: var(--gold-bright);
+      }
+      .chart-card {
+        position: absolute;
+        top: 420px;
+        left: 64px;
+        right: 64px;
+        height: 920px;
+        border-radius: 36px;
+        background: linear-gradient(180deg, rgba(22, 32, 51, 0.92) 0%, rgba(15, 23, 42, 0.95) 100%);
+        border: 2px solid rgba(148, 163, 184, 0.22);
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.52);
+        padding: 48px 52px 52px;
+        display: flex;
+        flex-direction: column;
+      }
+      .chart-top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 36px;
+      }
+      .metric-label {
+        font-size: 34px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+      .time-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 24px;
+        border-radius: 16px;
+        background: rgba(56, 189, 248, 0.14);
+        border: 1.5px solid rgba(56, 189, 248, 0.45);
+        color: #7dd3fc;
+        font-size: 26px;
+        font-weight: 800;
+      }
+      .plot-area {
+        position: relative;
+        flex: 1;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-around;
+        padding: 40px 44px 20px 84px;
+      }
+      .y-grid {
+        position: absolute;
+        left: 84px;
+        right: 24px;
+        bottom: 132px;
+        height: 500px;
+        pointer-events: none;
+      }
+      .y-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: rgba(148, 163, 184, 0.18);
+      }
+      .y-tick {
+        position: absolute;
+        left: -76px;
+        transform: translateY(-50%);
+        font-family: var(--font-mono);
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .bar-col {
+        position: relative;
+        z-index: 2;
+        width: 280px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+      }
+      .bar-value {
+        font-family: var(--font-mono);
+        font-size: 86px;
+        font-weight: 900;
+        line-height: 1;
+        margin-bottom: 18px;
+      }
+      .bar-value.gold {
+        color: var(--gold-bright);
+        text-shadow: 0 8px 30px rgba(251, 191, 36, 0.4);
+      }
+      .bar-value.cyan {
+        color: #7dd3fc;
+        text-shadow: 0 8px 30px rgba(56, 189, 248, 0.35);
+      }
+      .bar-track {
+        width: 220px;
+        height: 500px;
+        border-radius: 26px 26px 12px 12px;
+        background: rgba(15, 23, 42, 0.65);
+        border: 1.5px solid rgba(148, 163, 184, 0.16);
+        display: flex;
+        align-items: flex-end;
+        overflow: hidden;
+        position: relative;
+      }
+      .bar-fill {
+        width: 100%;
+        height: 0px;
+        border-radius: 24px 24px 8px 8px;
+        position: relative;
+      }
+      .bar-fill.gold {
+        background: linear-gradient(180deg, #fde047 0%, #f59e0b 62%, #d97706 100%);
+        box-shadow: 0 -10px 40px rgba(251, 191, 36, 0.38);
+      }
+      .bar-fill.cyan {
+        background: linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 65%, #0369a1 100%);
+        box-shadow: 0 -10px 36px rgba(56, 189, 248, 0.32);
+      }
+      .bar-shine {
+        position: absolute;
+        top: 0;
+        left: 16px;
+        right: 16px;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .bar-caption {
+        margin-top: 26px;
+        text-align: center;
+      }
+      .bar-name {
+        font-size: 38px;
+        font-weight: 900;
+        color: var(--ink);
+      }
+      .bar-sub {
+        margin-top: 8px;
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .delta-banner {
+        position: absolute;
+        top: 1380px;
+        left: 64px;
+        right: 64px;
+        padding: 28px 38px;
+        border-radius: 26px;
+        background: linear-gradient(135deg, rgba(251, 191, 36, 0.18) 0%, rgba(245, 158, 11, 0.08) 100%);
+        border: 2px solid rgba(251, 191, 36, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .delta-left {
+        font-size: 34px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+      .delta-left em {
+        font-style: normal;
+        color: var(--gold-bright);
+      }
+      .delta-pill {
+        padding: 12px 26px;
+        border-radius: 999px;
+        background: var(--gold);
+        color: #090d16;
+        font-size: 30px;
+        font-weight: 900;
+      }
+      .subtitle-zone {
+        position: absolute;
+        left: 56px;
+        right: 56px;
+        bottom: 185px;
+        height: 130px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .sub-pill {
+        position: absolute;
+        max-width: 960px;
+        padding: 18px 34px;
+        border-radius: 22px;
+        background: rgba(9, 13, 22, 0.88);
+        border: 1.5px solid rgba(148, 163, 184, 0.28);
+        font-size: 38px;
+        font-weight: 800;
+        line-height: 1.38;
+        text-align: center;
+        color: var(--ink);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      }
+      .sub-pill em {
+        font-style: normal;
+        color: var(--gold-bright);
+      }
+      .progress-track {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 10px;
+        background: rgba(148, 163, 184, 0.18);
+      }
+      .progress-bar {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, var(--gold) 0%, var(--cyan) 100%);
+        transform-origin: left center;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="11.167"
+      data-width="1080"
+      data-height="1920"
+    >
+      <section id="clip-bg" class="clip" data-start="0" data-duration="11.167" data-track-index="0">
+        <div class="bg-fill"></div>
+        <div class="bg-grid"></div>
+        <div id="glow1" class="bg-glow-1"></div>
+        <div id="glow2" class="bg-glow-2"></div>
+      </section>
+
+      <section id="clip-main" class="clip" data-start="0" data-duration="11.167" data-track-index="1">
+        <div class="hud-top">
+          <div class="hud-brand">
+            <span class="hud-dot"></span>
+            <span>AI风向标 · 脑科学实验图解</span>
+          </div>
+          <div class="hud-tag">PROVINE LAB · 01</div>
+        </div>
+
+        <div class="header-block">
+          <div id="kicker" class="kicker-pill">经典对照实验 · 传染性哈欠</div>
+          <h1 id="headline" class="main-title"><em>5分钟内</em>跟着打哈欠的比例</h1>
+        </div>
+
+        <div id="chart-card" class="chart-card">
+          <div class="chart-top-bar">
+            <div class="metric-label">实验受试者触发率对比</div>
+            <div id="time-badge" class="time-badge">观察窗口：5分钟内</div>
+          </div>
+
+          <div class="plot-area">
+            <div class="y-grid">
+              <div class="y-line" style="top: 0%"><span class="y-tick">60%</span></div>
+              <div class="y-line" style="top: 33.3%"><span class="y-tick">40%</span></div>
+              <div class="y-line" style="top: 66.6%"><span class="y-tick">20%</span></div>
+              <div class="y-line" style="top: 100%"><span class="y-tick">0%</span></div>
+            </div>
+
+            <div class="bar-col">
+              <div id="val-yawn" class="bar-value gold">0%</div>
+              <div class="bar-track">
+                <div id="bar-yawn" class="bar-fill gold">
+                  <div class="bar-shine"></div>
+                </div>
+              </div>
+              <div class="bar-caption">
+                <div class="bar-name">打哈欠视频</div>
+                <div class="bar-sub">实验组 · 约55%</div>
+              </div>
+            </div>
+
+            <div class="bar-col">
+              <div id="val-smile" class="bar-value cyan">0%</div>
+              <div class="bar-track">
+                <div id="bar-smile" class="bar-fill cyan">
+                  <div class="bar-shine"></div>
+                </div>
+              </div>
+              <div class="bar-caption">
+                <div class="bar-name">微笑视频</div>
+                <div class="bar-sub">对照组 · 约21%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="delta-banner" class="delta-banner">
+          <div class="delta-left">5分钟内跟着打哈欠：<em>55%</em> vs <em>21%</em></div>
+          <div class="delta-pill">超过 2.6 倍</div>
+        </div>
+      </section>
+
+      <section id="clip-sub" class="clip" data-start="0" data-duration="11.167" data-track-index="2">
+        <div class="subtitle-zone">
+          <div id="sub-1" class="sub-pill">实验里，约<em>55%</em>的人看完打哈欠视频</div>
+          <div id="sub-2" class="sub-pill"><em>5分钟内</em>就跟着打了</div>
+          <div id="sub-3" class="sub-pill">换成微笑视频，只有约<em>21%</em></div>
+        </div>
+        <div class="progress-track">
+          <div id="prog-bar" class="progress-bar"></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const yawnObj = { val: 0 };
+      const smileObj = { val: 0 };
+      const valYawnEl = document.getElementById("val-yawn");
+      const valSmileEl = document.getElementById("val-smile");
+
+      // Initial states set outside timeline so frame 0 renders cleanly
+      gsap.set(["#delta-banner"], { opacity: 0, y: 28 });
+      gsap.set(["#sub-1", "#sub-2", "#sub-3"], { opacity: 0, y: 18 });
+      gsap.set("#prog-bar", { scaleX: 0.104 });
+
+      // Progress bar from 10.4% to 35.0% of total video
+      tl.to("#prog-bar", { scaleX: 0.35, duration: 11.167, ease: "none" }, 0);
+
+      // Gentle ambient glow breathing
+      tl.to("#glow1", { scale: 1.1, opacity: 0.9, duration: 2.8, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0);
+
+      // Bar 1 (55% out of 60% scale => 458px of 500px track) rises at 1.35s ("约55%")
+      tl.to("#bar-yawn", { height: 458, duration: 1.35, ease: "power3.out" }, 1.35);
+      tl.to(
+        yawnObj,
+        {
+          val: 55,
+          duration: 1.35,
+          ease: "power3.out",
+          onUpdate: () => {
+            valYawnEl.textContent = Math.round(yawnObj.val) + "%";
+          },
+        },
+        1.35
+      );
+
+      // Highlight 5-minute window badge at 4.85s ("5分钟内")
+      tl.to(
+        "#time-badge",
+        {
+          scale: 1.08,
+          backgroundColor: "rgba(251, 191, 36, 0.22)",
+          borderColor: "rgba(251, 191, 36, 0.85)",
+          color: "#fde047",
+          duration: 0.35,
+          ease: "back.out(1.6)",
+        },
+        4.85
+      );
+      tl.to("#time-badge", { scale: 1, duration: 0.3, ease: "power2.out" }, 5.3);
+
+      // Bar 2 (21% out of 60% scale => 175px of 500px track) rises at 7.25s ("微笑视频...约21%")
+      tl.to("#bar-smile", { height: 175, duration: 1.25, ease: "power3.out" }, 7.25);
+      tl.to(
+        smileObj,
+        {
+          val: 21,
+          duration: 1.25,
+          ease: "power3.out",
+          onUpdate: () => {
+            valSmileEl.textContent = Math.round(smileObj.val) + "%";
+          },
+        },
+        7.25
+      );
+
+      // Summary comparison banner pops at 8.95s
+      tl.to("#delta-banner", { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.3)" }, 8.95);
+
+      // Synced subtitles matching timeline.json word boundaries
+      tl.to("#sub-1", { opacity: 1, y: 0, duration: 0.2 }, 0.08);
+      tl.to("#sub-1", { opacity: 0, y: -10, duration: 0.18 }, 4.65);
+      tl.to("#sub-2", { opacity: 1, y: 0, duration: 0.2 }, 4.85);
+      tl.to("#sub-2", { opacity: 0, y: -10, duration: 0.18 }, 6.65);
+      tl.to("#sub-3", { opacity: 1, y: 0, duration: 0.2 }, 6.82);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

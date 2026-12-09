@@ -1,0 +1,49 @@
+{
+  "voicestudio": {
+    "base_url": "http://localhost:3900/v1",
+    "default_model": "omnivoice",
+    "default_voice": "40f46a34",
+    "repo_hint": ""
+  },
+  "branding": {
+    "watermark": "",
+    "series_tag": "硬核科普图鉴",
+    "next_episode_cta": "关注我，下期继续拆解反常识真相"
+  },
+  "audio": {
+    "sample_rate": 44100,
+    "master_lufs": -16,
+    "master_tp": -1.5,
+    "master_lra": 11,
+    "bgm_path": "assets/bgm/suspense_reveal.mp3",
+    "bgm_fallback_paths": [
+      "/Users/USER/project/kepu-video/public/bgm/suspense_reveal.mp3"
+    ],
+    "bgm_volume": 0.14,
+    "amix_batch_size": 35
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "crf": 19,
+    "preset": "medium",
+    "ass_font_name": "得意黑",
+    "ass_font_size": 60,
+    "subtitle_max_chars": 18,
+    "xfade_duration": 0.35
+  },
+  "fonts": {
+    "preferred": [
+      "assets/fonts/SourceHanSansCN-Heavy.otf",
+      "assets/fonts/SmileySans-Oblique.ttf"
+    ],
+    "mac_fallbacks": [
+      "/System/Library/Fonts/STHeiti Medium.ttc",
+      "/System/Library/Fonts/Hiragino Sans GB.ttc",
+      "/System/Library/Fonts/STHeiti Light.ttc",
+      "/System/Library/Fonts/Supplemental/Songti.ttc"
+    ]
+  },
+  "cookies_path": "config/cookies.txt"
+}

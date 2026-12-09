@@ -1,0 +1,100 @@
+{
+  "episode_id": "ep03",
+  "raw_video": "downloads/ep03_raw.mp4",
+  "source": {
+    "title": "Waking Dad up Vs. Waking Mom up",
+    "url": "https://www.youtube.com/watch?v=a49iEyd1es0"
+  },
+  "title_overlay": {
+    "text_lines": ["叫醒老爸 VS", "叫醒老妈"],
+    "box": [155, 252, 925, 558],
+    "bg_color": "#FFFFFF",
+    "text_color": "#111111"
+  },
+  "douyin_tags": [
+    "#搞笑动画",
+    "#沙雕日常",
+    "#家庭日常",
+    "#叫醒老爸VS叫醒老妈",
+    "#真实"
+  ],
+  "tts": {
+    "engine": "edge-tts"
+  },
+  "characters": {
+    "kid": {
+      "voice": "zh-CN-YunxiNeural",
+      "rate": "+8%",
+      "pitch": "+2Hz",
+      "subtitle_color": "#FFE600"
+    },
+    "dad": {
+      "voice": "zh-CN-YunjianNeural",
+      "rate": "-10%",
+      "pitch": "-4Hz",
+      "subtitle_color": "#00E5FF"
+    },
+    "mom": {
+      "voice": "zh-CN-XiaoyiNeural",
+      "rate": "+6%",
+      "pitch": "+0Hz",
+      "subtitle_color": "#FF6B81"
+    }
+  },
+  "segments": [
+    {
+      "start": 0.15,
+      "end": 4.4,
+      "speaker": "kid",
+      "text": "老爸！老爸！快醒醒啊！"
+    },
+    {
+      "start": 4.9,
+      "end": 9.2,
+      "speaker": "kid",
+      "text": "你忘了说好送我的吗？现在就得走！"
+    },
+    {
+      "start": 9.5,
+      "end": 15.6,
+      "speaker": "kid",
+      "text": "天哪老爸！快起来吧，真的要迟到了！"
+    },
+    {
+      "start": 16.0,
+      "end": 17.8,
+      "speaker": "dad",
+      "text": "嗯……好，走吧……"
+    },
+    {
+      "start": 18.2,
+      "end": 22.4,
+      "speaker": "kid",
+      "text": "算了算了，指望不上你，我还是去找老妈吧！"
+    },
+    {
+      "start": 23.0,
+      "end": 27.0,
+      "speaker": "kid",
+      "text": "老妈……老妈……妈！"
+    },
+    {
+      "start": 27.4,
+      "end": 30.4,
+      "speaker": "mom",
+      "text": "干嘛啊大清早的，烦死了！"
+    },
+    {
+      "start": 31.3,
+      "end": 35.5,
+      "speaker": "kid",
+      "text": "听我说，我本来先叫老爸的，但他根本叫不醒！"
+    },
+    {
+      "start": 35.8,
+      "end": 38.7,
+      "speaker": "mom",
+      "text": "那你干嘛不继续叫你爸，偏偏来吵我睡觉？！"
+    }
+  ]
+}

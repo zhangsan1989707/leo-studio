@@ -1,0 +1,170 @@
+{
+  "episode_id": "ancient_night_douyin",
+  "slug": "ancient_night_publish",
+  "title": "凌晨2点醒来不是失眠！古人半夜干的事颠覆认知",
+  "short_title": "凌晨2点醒来不是失眠！",
+  "top_title": "凌晨2点醒来不是失眠？",
+  "title_color": "#FFD000",
+  "speed": 1.14,
+  "bgm": "/Users/USER/project/kepu-video/public/bgm/suspense_reveal.mp3",
+  "bgm_volume": 0.2,
+  "tts": {
+    "base_url": "http://localhost:3900/v1",
+    "model": "omnivoice",
+    "gap_seconds": 0.08
+  },
+  "characters": {
+    "narrator": {
+      "name": "科普旁白",
+      "voice": "40f46a34",
+      "subtitle_color": "#FFE600"
+    }
+  },
+  "hook_card": {
+    "kicker": "反常识睡眠真相 · 30万年人类史",
+    "headline": "凌晨2点醒来不是失眠！",
+    "badge": "古人每晚半夜都醒，干的事彻底颠覆认知！"
+  },
+  "cover": {
+    "bg_image": "assets/ep04_slides/shot_15.png",
+    "line1": "半夜醒来？",
+    "line2": "你根本没病！",
+    "pill": "古人半夜干的事太离谱！"
+  },
+  "publish": {
+    "track": "history_deep",
+    "douyin_title_a": "凌晨2点醒来不是失眠！30万年前古人晚上竟在干这事",
+    "douyin_title_b": "半夜总醒以为失眠？翻开500份古籍，真相颠覆认知！",
+    "short_title": "凌晨2点醒来不是失眠！",
+    "desc": "没有电灯、没有手机的30万年里，人类压根就不是连睡8小时的！从100万年前篝火9米安全圈，到被电灯泡抹去的「两段式睡眠」与催乳素冥想状态，看完彻底解开你的深夜焦虑。",
+    "highlights": [
+      "两段式睡眠：500+古籍记载「第一觉 + 守夜 + 第二觉」",
+      "科学实证：1992年无灯光实验，全员自动恢复古人作息",
+      "篝火革命：白天80%聊干活，晚上81%讲故事催生文明"
+    ],
+    "share_hook": "👉 转给总在半夜醒来焦虑的朋友，原来身体只是记起了本能！",
+    "pin_question": "你有过凌晨两点突然醒来睡不着的经历吗？评论区扣 1，顺便说说你半夜醒来一般都在想啥？",
+    "hashtags": [
+      "#睡眠冷知识",
+      "#人类历史",
+      "#反常识科普",
+      "#涨知识",
+      "#失眠真相"
+    ]
+  },
+  "segments": [
+    {
+      "id": 1,
+      "type": "hook",
+      "speaker": "narrator",
+      "text": "凌晨两点突然醒来？别再怪自己失眠，其实你根本没病！",
+      "image": "assets/ep04_slides/shot_12.png",
+      "motion": "shake_subtle",
+      "start": 0.0,
+      "end": 4.92
+    },
+    {
+      "id": 2,
+      "type": "body",
+      "speaker": "narrator",
+      "text": "因为在没有电灯的三十万年里，人类压根就不是连睡八小时的。",
+      "image": "assets/ep04_slides/shot_14.png",
+      "motion": "zoom_in",
+      "start": 5.0,
+      "end": 9.94
+    },
+    {
+      "id": 3,
+      "type": "body",
+      "speaker": "narrator",
+      "text": "历史学家翻遍五百份古籍发现，古人每晚都要分两觉睡：日落后先睡四小时，半夜自然醒一两小时，再睡第二觉。",
+      "image": "assets/ep04_slides/shot_13.png",
+      "motion": "pan_right",
+      "start": 10.02,
+      "end": 19.71
+    },
+    {
+      "id": 4,
+      "type": "body",
+      "speaker": "narrator",
+      "text": "在半夜这段叫守夜的时间里，他们串门、聊梦、写日记，十六世纪的医生甚至建议夫妻趁这时造人。",
+      "image": "assets/ep04_slides/shot_15.png",
+      "motion": "zoom_in",
+      "start": 19.79,
+      "end": 28.24
+    },
+    {
+      "id": 5,
+      "type": "body",
+      "speaker": "narrator",
+      "text": "一九九二年科学家把志愿者关进无灯光环境一个月，所有人竟自动恢复了两段式睡眠。",
+      "image": "assets/ep04_slides/shot_16.png",
+      "motion": "zoom_out",
+      "start": 28.32,
+      "end": 36.1
+    },
+    {
+      "id": 6,
+      "type": "body",
+      "speaker": "narrator",
+      "text": "检测还发现，半夜醒来时大脑会分泌大量催乳素，让人进入一种类似冥想的极致平静。",
+      "image": "assets/ep04_slides/shot_17.png",
+      "motion": "zoom_in",
+      "start": 36.18,
+      "end": 43.77
+    },
+    {
+      "id": 7,
+      "type": "body",
+      "speaker": "narrator",
+      "text": "其实在有火之前，天黑出门就是给花豹送外卖；直到篝火划出九米安全圈，人类才第一次敢在晚上活动。",
+      "image": "assets/ep04_slides/shot_07.png",
+      "motion": "zoom_out",
+      "start": 43.85,
+      "end": 52.98
+    },
+    {
+      "id": 8,
+      "type": "body",
+      "speaker": "narrator",
+      "text": "更绝的是，白天原始人八成都在聊打猎，晚上围着篝火却有八成在讲故事，人类文明就这么聊出来了。",
+      "image": "assets/ep04_slides/shot_10.png",
+      "motion": "zoom_in",
+      "start": 53.06,
+      "end": 61.99
+    },
+    {
+      "id": 9,
+      "type": "body",
+      "speaker": "narrator",
+      "text": "直到路灯、电灯泡和手机蓝光出现，你的眼睛分不清屏幕和太阳，硬生生杀死了黑夜。",
+      "image": "assets/ep04_slides/shot_20.png",
+      "motion": "shake_subtle",
+      "start": 62.07,
+      "end": 69.52
+    },
+    {
+      "id": 10,
+      "type": "body",
+      "speaker": "narrator",
+      "text": "所以半夜醒来别急着摸手机，那是身体记起了三十万年前它本来的样子。",
+      "image": "assets/ep04_slides/shot_21.png",
+      "motion": "zoom_in",
+      "start": 69.6,
+      "end": 75.98
+    },
+    {
+      "id": 11,
+      "type": "outro",
+      "speaker": "narrator",
+      "text": "你有过凌晨两点莫名醒来吗？评论区扣一，转给总失眠的朋友看真相！",
+      "image": "assets/ep04_slides/shot_22.png",
+      "motion": "zoom_out",
+      "start": 76.06,
+      "end": 82.23
+    }
+  ],
+  "source": {
+    "audio_path": "input_audio/ancient_night_douyin_zh.wav"
+  }
+}

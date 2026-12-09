@@ -1,0 +1,137 @@
+{
+  "episode_id": "ep02",
+  "watermark": "",
+  "source": {
+    "title": "サモハンテレビジョンさんの「2030年、3人目」をいらすとやで作ってみた",
+    "author": "ケけけチャンネル",
+    "url": "https://www.youtube.com/watch?v=jHLaxkrPEzY",
+    "audio_path": "input_audio/ep02_zh.wav"
+  },
+  "hook_title": {
+    "text": "为了省学费爸妈连夜生三胎",
+    "color": "#FF2A2A"
+  },
+  "douyin_tags": [
+    "#搞笑动画",
+    "#沙雕日常",
+    "#家庭日常",
+    "#反转",
+    "#纸片人动画"
+  ],
+  "background": "assets/backgrounds/living_room.png",
+  "tts": {
+    "base_url": "http://localhost:3900/v1",
+    "model": "tts-1",
+    "gap_seconds": 0.12
+  },
+  "characters": {
+    "dad": {
+      "display_name": "爸爸",
+      "position": "left",
+      "subtitle_color": "#FFE600",
+      "voice": "c86554fd",
+      "sprites": {
+        "normal": "assets/characters/normal/dad_normal.png",
+        "shock": "assets/characters/shock/dad_shock.png"
+      }
+    },
+    "mom": {
+      "display_name": "妈妈",
+      "position": "right",
+      "subtitle_color": "#FFFFFF",
+      "voice": "nova",
+      "sprites": {
+        "normal": "assets/characters/normal/mom_normal.png"
+      }
+    },
+    "narrator": {
+      "display_name": "旁白",
+      "position": "center",
+      "subtitle_color": "#00E5FF",
+      "voice": "alloy",
+      "sprites": {}
+    }
+  },
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.11,
+      "speaker": "dad",
+      "original_text": "うちに、医学部行かせるお金はない?",
+      "text": "老婆，咱家可没钱供老大老二上医学院啊！",
+      "emotion": "normal",
+      "shake": false,
+      "effect": null
+    },
+    {
+      "start": 3.23,
+      "end": 7.11,
+      "speaker": "mom",
+      "original_text": "そうじゃなくて!うちの家族は2人兄弟!",
+      "text": "不是钱的事！咱们家现在只有两个娃对吧？",
+      "emotion": "normal",
+      "shake": false,
+      "effect": null
+    },
+    {
+      "start": 7.23,
+      "end": 10.87,
+      "speaker": "mom",
+      "original_text": "進学に必要なのは、お金じゃない?",
+      "text": "听说只要生满三个娃，大学学费全免哦！",
+      "emotion": "normal",
+      "shake": false,
+      "effect": null
+    },
+    {
+      "start": 10.99,
+      "end": 13.29,
+      "speaker": "dad",
+      "original_text": "お? えぇ? あーーー! そういうことか!",
+      "text": "嗯？啥？……卧槽！原来是这么回事啊！",
+      "emotion": "shock",
+      "shake": true,
+      "effect": "assets/effects/sweat_drop.png"
+    },
+    {
+      "start": 13.41,
+      "end": 16.44,
+      "speaker": "dad",
+      "original_text": "今なら、来年の受験に間に合う!",
+      "text": "那现在抓紧再生一个，正好赶上免学费！",
+      "emotion": "normal",
+      "shake": false,
+      "effect": null
+    },
+    {
+      "start": 16.56,
+      "end": 20.2,
+      "speaker": "mom",
+      "original_text": "父さん、恥ずかしい!",
+      "text": "哎呀死鬼，说话这么直白怪不好意思的！",
+      "emotion": "normal",
+      "shake": false,
+      "effect": null
+    },
+    {
+      "start": 20.32,
+      "end": 23.8,
+      "speaker": "narrator",
+      "original_text": "なんて母親は頬を赤らめ、おもむろに化粧道具を手に取った!",
+      "text": "说着，妈妈红着脸，默默拿起了化妆包！",
+      "emotion": "normal",
+      "shake": false,
+      "effect": null
+    },
+    {
+      "start": 23.92,
+      "end": 27.54,
+      "speaker": "dad",
+      "original_text": "父ちゃんわかった! 精力剤、あるだけ全部買ってくるわ!",
+      "text": "老婆我懂了！十全大补汤，药店有多少我买多少！",
+      "emotion": "shock",
+      "shake": true,
+      "effect": null
+    }
+  ]
+}

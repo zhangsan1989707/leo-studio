@@ -1,0 +1,82 @@
+{
+  "episode_id": "ep03",
+  "watermark": "创意来源：Unknown",
+  "source": {
+    "title": "ep03_raw",
+    "author": "Unknown",
+    "url": "",
+    "audio_path": "input_audio/ep03.wav"
+  },
+  "hook_title": {
+    "text": "请填写12字以内中文标题",
+    "color": "#9B30FF"
+  },
+  "douyin_tags": [
+    "#搞笑动画",
+    "#沙雕日常",
+    "#反转",
+    "#纸片人动画"
+  ],
+  "background": "assets/backgrounds/room.png",
+  "tts": {
+    "base_url": "http://localhost:3900/v1",
+    "model": "tts-1",
+    "gap_seconds": 0.15
+  },
+  "characters": {
+    "main": {
+      "display_name": "主角",
+      "position": "left",
+      "subtitle_color": "#FFE600",
+      "voice": "alloy",
+      "sprites": {
+        "normal": "assets/characters/normal/main_normal.png",
+        "angry": "assets/characters/angry/main_angry.png",
+        "sweat": "assets/characters/sweat/main_sweat.png",
+        "shock": "assets/characters/shock/main_shock.png"
+      }
+    }
+  },
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 8.04,
+      "speaker": "main",
+      "original_text": "dad dad dad wake up remember you said you were gonna drive me all right we",
+      "text": "",
+      "emotion": "normal",
+      "shake": false,
+      "effect": null
+    },
+    {
+      "start": 8.04,
+      "end": 17.84,
+      "speaker": "main",
+      "original_text": "gotta go like now oh my god dad dad come on bro we gotta go mm-hmm yeah let's",
+      "text": "",
+      "emotion": "normal",
+      "shake": false,
+      "effect": null
+    },
+    {
+      "start": 17.84,
+      "end": 33.28,
+      "speaker": "main",
+      "original_text": "don't don't do it no bro I'm just gonna ask mom mom mom mom so listen I tried",
+      "text": "",
+      "emotion": "normal",
+      "shake": false,
+      "effect": null
+    },
+    {
+      "start": 33.28,
+      "end": 36.76,
+      "speaker": "main",
+      "original_text": "waking dad up first but he was a wick",
+      "text": "",
+      "emotion": "normal",
+      "shake": false,
+      "effect": null
+    }
+  ]
+}

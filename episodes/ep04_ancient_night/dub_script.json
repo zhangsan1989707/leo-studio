@@ -1,0 +1,260 @@
+{
+  "episode_id": "ep04_ancient_night",
+  "title": "古人晚上都在干嘛？",
+  "title_color": "#FFD000",
+  "watermark": "",
+  "style": "stick_figure_explainer",
+  "source_video": {
+    "title": "What Did Ancient Humans Do at Night?",
+    "author": "Zenn",
+    "url": "https://youtu.be/st_Ah6Ykbh4"
+  },
+  "tts": {
+    "base_url": "http://localhost:3900/v1",
+    "model": "omnivoice",
+    "gap_seconds": 0.18
+  },
+  "characters": {
+    "narrator": {
+      "name": "科普旁白",
+      "voice": "991a16e3",
+      "subtitle_color": "#FFE600"
+    }
+  },
+  "publish": {
+    "douyin_title": "整整30万年没有电灯，古人晚上到底在干嘛？真相颠覆认知！",
+    "douyin_desc": "你以为凌晨两点醒来是失眠？其实在人类99.9%的历史里，人们本来就不是连睡八小时的……从一百万年前的篝火，到被电灯抹去的「两段式睡眠」，看完才明白我们用一盏灯换掉了什么。",
+    "hashtags": [
+      "#涨知识",
+      "#人类历史",
+      "#睡眠冷知识",
+      "#火柴人科普",
+      "#反常识"
+    ]
+  },
+  "segments": [
+    {
+      "id": 1,
+      "speaker": "narrator",
+      "text": "今晚天黑后，你会顺手按下电灯开关，根本不会多想。",
+      "image": "assets/ep04_slides/shot_01.png",
+      "motion": "zoom_in",
+      "visual_note": "手绘火柴人手指按下墙壁电灯开关",
+      "start": 0.0,
+      "end": 4.76
+    },
+    {
+      "id": 2,
+      "speaker": "narrator",
+      "text": "但在人类百分之九十九点九的历史里，这个开关根本不存在。",
+      "image": "assets/ep04_slides/shot_02.png",
+      "motion": "pan_right",
+      "visual_note": "极长黑色人类历史时间条，最右端只有一丝黄色",
+      "start": 4.94,
+      "end": 10.47
+    },
+    {
+      "id": 3,
+      "speaker": "narrator",
+      "text": "整整三十万年，你的祖先有一半的人生，都活在伸手不见五指的黑夜里。",
+      "image": "assets/ep04_slides/shot_03.png",
+      "motion": "zoom_in",
+      "visual_note": "一长排从近到远的火柴人祖先站在夜空下",
+      "start": 10.65,
+      "end": 17.09
+    },
+    {
+      "id": 4,
+      "speaker": "narrator",
+      "text": "没有电灯、没有手机的漫漫长夜，古人晚上到底在干嘛？",
+      "image": "assets/ep04_slides/shot_04.png",
+      "motion": "zoom_out",
+      "visual_note": "漆黑夜色中一个困惑的火柴人，头顶大问号",
+      "start": 17.27,
+      "end": 22.21
+    },
+    {
+      "id": 5,
+      "speaker": "narrator",
+      "text": "一切，都要从一百万年前人类驯服火开始说起。",
+      "image": "assets/ep04_slides/shot_05.png",
+      "motion": "zoom_in",
+      "visual_note": "白底上熊熊燃烧的石头篝火，四周放射红色箭头",
+      "start": 22.39,
+      "end": 26.67
+    },
+    {
+      "id": 6,
+      "speaker": "narrator",
+      "text": "在有火之前，天一黑，出门就等于给花豹和鬣狗送外卖。",
+      "image": "assets/ep04_slides/shot_06.png",
+      "motion": "shake_subtle",
+      "visual_note": "深蓝黑夜里一只黄色斑点花豹扑向惊恐的火柴人",
+      "start": 26.85,
+      "end": 31.81
+    },
+    {
+      "id": 7,
+      "speaker": "narrator",
+      "text": "而一堆篝火，能在黑夜里划出直径九米的绝对安全区。",
+      "image": "assets/ep04_slides/shot_07.png",
+      "motion": "zoom_out",
+      "visual_note": "俯视视角：纯黑背景中篝火照亮一个金色虚线圆圈",
+      "start": 31.99,
+      "end": 36.91
+    },
+    {
+      "id": 8,
+      "speaker": "narrator",
+      "text": "更关键的是，火每天凭空给人类多出了两到四个小时。",
+      "image": "assets/ep04_slides/shot_08.png",
+      "motion": "zoom_in",
+      "visual_note": "白底手绘时钟，表盘外侧用红字延伸出13、14、15点",
+      "start": 37.09,
+      "end": 42.01
+    },
+    {
+      "id": 9,
+      "speaker": "narrator",
+      "text": "人类学家研究原始部落发现，白天人们百分之八十的对话，全在聊打猎和干活。",
+      "image": "assets/ep04_slides/shot_09.png",
+      "motion": "zoom_in",
+      "visual_note": "白底手绘太阳图标+饼图，80%灰色块标80%",
+      "start": 42.19,
+      "end": 49.27
+    },
+    {
+      "id": 10,
+      "speaker": "narrator",
+      "text": "可到了晚上围着篝火，百分之八十一的聊天突然变成了讲故事、神话和笑话。",
+      "image": "assets/ep04_slides/shot_10.png",
+      "motion": "zoom_out",
+      "visual_note": "星空下五个火柴人围坐篝火旁手舞足蹈讲故事大笑",
+      "start": 49.45,
+      "end": 56.33
+    },
+    {
+      "id": 11,
+      "speaker": "narrator",
+      "text": "篝火是人类最早的剧院和课堂，文明的想象力，就是在火光里诞生的。",
+      "image": "assets/ep04_slides/shot_11.png",
+      "motion": "zoom_in",
+      "visual_note": "篝火上方冒出巨大的手绘思想云，里面有城堡、车轮和星辰",
+      "start": 56.51,
+      "end": 62.75
+    },
+    {
+      "id": 12,
+      "speaker": "narrator",
+      "text": "但更颠覆认知的是，古人连睡觉的方式，都和我们完全不一样。",
+      "image": "assets/ep04_slides/shot_12.png",
+      "motion": "shake_subtle",
+      "visual_note": "白底上火柴人躺在床上睡觉，画面打上一个巨大红色叉号",
+      "start": 62.93,
+      "end": 68.53
+    },
+    {
+      "id": 13,
+      "speaker": "narrator",
+      "text": "历史学家翻遍五百多份古籍发现，工业时代以前，人类根本不连睡八小时。",
+      "image": "assets/ep04_slides/shot_13.png",
+      "motion": "pan_right",
+      "visual_note": "密密麻麻手绘羊皮卷与古籍图标矩阵，底部红色时间箭头",
+      "start": 68.71,
+      "end": 75.39
+    },
+    {
+      "id": 14,
+      "speaker": "narrator",
+      "text": "他们日落后先睡四小时，半夜自然醒来一两小时，再接着睡第二觉。",
+      "image": "assets/ep04_slides/shot_14.png",
+      "motion": "zoom_in",
+      "visual_note": "横条两段式睡眠图：深蓝-亮橙色清醒段-深蓝",
+      "start": 75.57,
+      "end": 81.61
+    },
+    {
+      "id": 15,
+      "speaker": "narrator",
+      "text": "在这段被称为守夜的深夜里，他们思考、聊梦、写日记，甚至被医生建议用来造人。",
+      "image": "assets/ep04_slides/shot_15.png",
+      "motion": "zoom_in",
+      "visual_note": "深蓝卧室里火柴人平静坐在床上托腮沉思，头顶梦境云朵",
+      "start": 81.79,
+      "end": 88.95
+    },
+    {
+      "id": 16,
+      "speaker": "narrator",
+      "text": "一九九二年科学家把志愿者关进无灯光环境一个月，所有人竟自动恢复了两段式睡眠。",
+      "image": "assets/ep04_slides/shot_16.png",
+      "motion": "zoom_out",
+      "visual_note": "白底四张小床上的四个火柴人，头顶整齐排列蓝橙蓝睡眠条",
+      "start": 89.13,
+      "end": 97.05
+    },
+    {
+      "id": 17,
+      "speaker": "narrator",
+      "text": "检测还发现，半夜醒来时大脑会分泌大量催乳素，让人进入一种类似冥想的平静状态。",
+      "image": "assets/ep04_slides/shot_17.png",
+      "motion": "zoom_in",
+      "visual_note": "白底粉色手绘大脑，内部滴落金色发光激素水滴",
+      "start": 97.23,
+      "end": 104.95
+    },
+    {
+      "id": 18,
+      "speaker": "narrator",
+      "text": "那这种古老的节律是怎么消失的？答案很简单：人造光。",
+      "image": "assets/ep04_slides/shot_18.png",
+      "motion": "zoom_in",
+      "visual_note": "深蓝夜空中一盏刺眼发亮的黄色电灯泡与路灯",
+      "start": 105.13,
+      "end": 110.09
+    },
+    {
+      "id": 19,
+      "speaker": "narrator",
+      "text": "从巴黎路灯到爱迪生发明电灯，再到如今的手机蓝光，我们彻底点亮了黑夜。",
+      "image": "assets/ep04_slides/shot_19.png",
+      "motion": "zoom_out",
+      "visual_note": "白底密密麻麻十几个疲惫火柴人低头刷着发蓝光的手机",
+      "start": 110.27,
+      "end": 117.15
+    },
+    {
+      "id": 20,
+      "speaker": "narrator",
+      "text": "可你的眼睛分不清灯泡和太阳，深夜刷手机，大脑就会把现在当成白天。",
+      "image": "assets/ep04_slides/shot_20.png",
+      "motion": "zoom_in",
+      "visual_note": "白底极简等式：黄色电灯泡 = 黄色太阳，下方一只睁大的手绘眼睛",
+      "start": 117.33,
+      "end": 123.77
+    },
+    {
+      "id": 21,
+      "speaker": "narrator",
+      "text": "所以，下次凌晨两点突然醒来睡不着，别慌，也许不是你失眠坏掉了。",
+      "image": "assets/ep04_slides/shot_21.png",
+      "motion": "zoom_in",
+      "visual_note": "深蓝夜色床头闹钟显示2:00，火柴人盘腿微笑冥想，周围暖橙光圈",
+      "start": 123.95,
+      "end": 129.84
+    },
+    {
+      "id": 22,
+      "speaker": "narrator",
+      "text": "而是你的身体，记起了三十万年前它本来的样子。",
+      "image": "assets/ep04_slides/shot_22.png",
+      "motion": "zoom_out",
+      "visual_note": "纯黑夜空中横贯画面的璀璨手绘银河与繁星",
+      "start": 130.02,
+      "end": 134.54
+    }
+  ],
+  "source": {
+    "audio_path": "input_audio/ep04_ancient_night_zh.wav"
+  }
+}

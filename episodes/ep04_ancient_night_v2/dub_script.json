@@ -1,0 +1,250 @@
+{
+  "episode_id": "ep04_ancient_night_v2",
+  "title": "古人半夜醒来在干嘛？",
+  "title_color": "#FFD000",
+  "watermark": "",
+  "style": "stick_figure_explainer",
+  "source_video": {
+    "title": "What Did Ancient Humans Do at Night?",
+    "author": "Zenn",
+    "url": "https://youtu.be/st_Ah6Ykbh4"
+  },
+  "tts": {
+    "base_url": "http://localhost:3900/v1",
+    "model": "omnivoice",
+    "gap_seconds": 0.1
+  },
+  "characters": {
+    "narrator": {
+      "name": "科普旁白",
+      "voice": "40f46a34",
+      "subtitle_color": "#FFE600"
+    }
+  },
+  "publish": {
+    "douyin_title": "凌晨两点醒来睡不着？别慌，古人每天半夜都醒，而且干的事颠覆认知！",
+    "douyin_desc": "你以为半夜醒来是失眠坏掉了？历史学家翻遍500多份古籍才发现：在没有电灯的30万年里，人类压根就不连睡8小时！古人半夜醒来那2小时到底在干嘛？看完彻底解开你的失眠焦虑。",
+    "hashtags": [
+      "#涨知识",
+      "#睡眠冷知识",
+      "#反常识",
+      "#人类历史",
+      "#火柴人科普"
+    ]
+  },
+  "segments": [
+    {
+      "id": 1,
+      "speaker": "narrator",
+      "text": "凌晨两点突然醒来睡不着？先别怪自己失眠，其实你根本没病！",
+      "image": "assets/ep04_slides/shot_12.png",
+      "motion": "shake_subtle",
+      "visual_note": "开场0-3秒暴击：床上睡觉打巨大红叉",
+      "start": 0.0,
+      "end": 5.56
+    },
+    {
+      "id": 2,
+      "speaker": "narrator",
+      "text": "因为在没有电灯的三十万年里，人类压根就不是连睡八小时的。",
+      "image": "assets/ep04_slides/shot_14.png",
+      "motion": "zoom_in",
+      "visual_note": "两段式睡眠蓝-橙-蓝结构条",
+      "start": 5.66,
+      "end": 10.6
+    },
+    {
+      "id": 3,
+      "speaker": "narrator",
+      "text": "古人每天半夜都会自然醒来一两小时，而他们在这段时间干的事，绝对颠覆你的认知！",
+      "image": "assets/ep04_slides/shot_15.png",
+      "motion": "zoom_in",
+      "visual_note": "深蓝卧室火柴人半夜坐起沉思+奇异梦境",
+      "start": 10.7,
+      "end": 17.94
+    },
+    {
+      "id": 4,
+      "speaker": "narrator",
+      "text": "先想一个细思极恐的事实：在人类百分之九十九点九的历史里，电灯开关根本不存在。",
+      "image": "assets/ep04_slides/shot_02.png",
+      "motion": "pan_right",
+      "visual_note": "99.9%黑色人类历史长条+最右端一丝黄",
+      "start": 18.04,
+      "end": 25.57
+    },
+    {
+      "id": 5,
+      "speaker": "narrator",
+      "text": "天一黑，整个世界伸手不见五指。没有手机也没有路灯，古人熬过漫漫长夜，全靠三件反常识的事。",
+      "image": "assets/ep04_slides/shot_03.png",
+      "motion": "zoom_in",
+      "visual_note": "30万年火柴人祖先队列站在漆黑星空下",
+      "start": 25.67,
+      "end": 34.22
+    },
+    {
+      "id": 6,
+      "speaker": "narrator",
+      "text": "第一件事，是在黑夜里抢时间。在一百万年前驯服火之前，天一黑出门，就等于给花豹和鬣狗送外卖。",
+      "image": "assets/ep04_slides/shot_06.png",
+      "motion": "shake_subtle",
+      "visual_note": "深蓝黑夜里花豹扑向惊恐火柴人",
+      "start": 34.32,
+      "end": 43.08
+    },
+    {
+      "id": 7,
+      "speaker": "narrator",
+      "text": "直到人类点起篝火，在黑夜里划出直径九米的绝对安全区，才第一次敢在晚上活动。",
+      "image": "assets/ep04_slides/shot_07.png",
+      "motion": "zoom_out",
+      "visual_note": "黑夜俯视：篝火照亮金色虚线安全圈",
+      "start": 43.18,
+      "end": 50.59
+    },
+    {
+      "id": 8,
+      "speaker": "narrator",
+      "text": "火不仅救了命，更每天凭空给人类多出了两到四个小时。",
+      "image": "assets/ep04_slides/shot_08.png",
+      "motion": "zoom_in",
+      "visual_note": "时钟外侧红字延伸出13、14、15点",
+      "start": 50.69,
+      "end": 55.78
+    },
+    {
+      "id": 9,
+      "speaker": "narrator",
+      "text": "而这多出来的几小时，意外引爆了第二件事：人类学家发现，白天原始人百分之八十都在聊打猎干活。",
+      "image": "assets/ep04_slides/shot_09.png",
+      "motion": "zoom_in",
+      "visual_note": "白天太阳+80%灰色饼图",
+      "start": 55.88,
+      "end": 64.61
+    },
+    {
+      "id": 10,
+      "speaker": "narrator",
+      "text": "可一到晚上围着篝火，百分之八十一的对话突然变成了讲故事、神话和笑话。",
+      "image": "assets/ep04_slides/shot_10.png",
+      "motion": "zoom_out",
+      "visual_note": "星空下五个火柴人围坐篝火大笑讲故事",
+      "start": 64.71,
+      "end": 71.46
+    },
+    {
+      "id": 11,
+      "speaker": "narrator",
+      "text": "篝火就是人类最早的剧院和课堂，现代文明的想象力，全是在火光里聊出来的。",
+      "image": "assets/ep04_slides/shot_11.png",
+      "motion": "zoom_in",
+      "visual_note": "篝火升起巨大思想云：城堡、车轮与星辰",
+      "start": 71.56,
+      "end": 78.05
+    },
+    {
+      "id": 12,
+      "speaker": "narrator",
+      "text": "接下来就是最炸裂的第三件事：回到开头的问题，古人半夜醒来那两小时，到底在干嘛？",
+      "image": "assets/ep04_slides/shot_04.png",
+      "motion": "zoom_in",
+      "visual_note": "黑夜困惑火柴人+大问号（回收开头悬念）",
+      "start": 78.15,
+      "end": 85.81
+    },
+    {
+      "id": 13,
+      "speaker": "narrator",
+      "text": "历史学家翻遍五百多份古籍才揭开真相：古人日落后先睡四小时，半夜自然醒来，之后再睡第二觉。",
+      "image": "assets/ep04_slides/shot_13.png",
+      "motion": "pan_right",
+      "visual_note": "500+古籍矩阵与红色时间箭头",
+      "start": 85.91,
+      "end": 94.67
+    },
+    {
+      "id": 14,
+      "speaker": "narrator",
+      "text": "在这段被称为守夜的深夜里，他们串门、聊梦、写日记，十六世纪的医生甚至建议夫妻趁这个时候造人。",
+      "image": "assets/ep04_slides/shot_15.png",
+      "motion": "zoom_out",
+      "visual_note": "深蓝卧室火柴人平静托腮沉思",
+      "start": 94.77,
+      "end": 103.76
+    },
+    {
+      "id": 15,
+      "speaker": "narrator",
+      "text": "更神奇的是，一九九二年科学家把志愿者关进无灯光环境一个月，所有人竟自动恢复了两段式睡眠。",
+      "image": "assets/ep04_slides/shot_16.png",
+      "motion": "zoom_in",
+      "visual_note": "四张小床自动恢复蓝橙蓝两段式睡眠",
+      "start": 103.86,
+      "end": 112.78
+    },
+    {
+      "id": 16,
+      "speaker": "narrator",
+      "text": "检测发现，半夜醒来时大脑会分泌大量催乳素，让人进入一种类似冥想的极致平静状态。",
+      "image": "assets/ep04_slides/shot_17.png",
+      "motion": "zoom_in",
+      "visual_note": "粉色大脑滴落金色催乳素水滴",
+      "start": 112.88,
+      "end": 120.74
+    },
+    {
+      "id": 17,
+      "speaker": "narrator",
+      "text": "那这种刻在基因里的节律，是怎么消失的？凶手只有一个：人造光。",
+      "image": "assets/ep04_slides/shot_18.png",
+      "motion": "shake_subtle",
+      "visual_note": "刺眼发亮的黄色路灯打破黑夜",
+      "start": 120.84,
+      "end": 126.27
+    },
+    {
+      "id": 18,
+      "speaker": "narrator",
+      "text": "从巴黎路灯到爱迪生发明电灯，再到如今睡前刷不停的手机蓝光，我们彻底杀死了黑夜。",
+      "image": "assets/ep04_slides/shot_19.png",
+      "motion": "zoom_out",
+      "visual_note": "疲惫人群低头刷蓝光手机",
+      "start": 126.37,
+      "end": 134.01
+    },
+    {
+      "id": 19,
+      "speaker": "narrator",
+      "text": "可你的眼睛分不清灯泡和太阳，深夜刷手机，大脑就会把现在当成大白天。",
+      "image": "assets/ep04_slides/shot_20.png",
+      "motion": "zoom_in",
+      "visual_note": "视觉等式：黄灯泡 = 黄太阳 + 大眼睛",
+      "start": 134.11,
+      "end": 140.71
+    },
+    {
+      "id": 20,
+      "speaker": "narrator",
+      "text": "所以，下次凌晨两点突然醒来，别再焦虑地摸手机了。那不是你失眠坏掉了。",
+      "image": "assets/ep04_slides/shot_21.png",
+      "motion": "zoom_in",
+      "visual_note": "凌晨2:00床头闹钟，火柴人平静盘腿微笑",
+      "start": 140.81,
+      "end": 147.41
+    },
+    {
+      "id": 21,
+      "speaker": "narrator",
+      "text": "而是你的身体，在安静的黑夜里，记起了三十万年前它本来的样子。",
+      "image": "assets/ep04_slides/shot_22.png",
+      "motion": "zoom_out",
+      "visual_note": "纯黑夜空中横贯画面的璀璨手绘银河",
+      "start": 147.51,
+      "end": 153.47
+    }
+  ],
+  "source": {
+    "audio_path": "input_audio/ep04_ancient_night_v2_zh.wav"
+  }
+}

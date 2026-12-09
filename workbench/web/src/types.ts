@@ -41,6 +41,7 @@ export interface RenderInfo {
   hasDuplicateOutDirs: boolean;
   finalUrl: string | null;
   coverUrl: string | null;
+  extraCovers?: { label: string; name: string; url: string }[];
 }
 
 export interface PlatformPublish {
@@ -82,6 +83,7 @@ export interface EpisodeMeta {
 export interface EpisodeSummary {
   slug: string;
   dirSlug: string;
+  pipeline?: 'remotion' | 'y2d';
   title: string;
   shortTitle: string;
   topic: string;
@@ -154,10 +156,23 @@ export interface SceneTypeInfo {
 
 export interface TaskRecord {
   id: string;
-  kind: 'render' | 'swap-bgm' | 'batch-render' | 'studio' | 'cover';
+  kind:
+    | 'render'
+    | 'swap-bgm'
+    | 'batch-render'
+    | 'studio'
+    | 'cover'
+    | 'fetch-assets'
+    | 'import'
+    | 'y2d-clip'
+    | 'clean'
+    | 'mp-build'
+    | 'mp-cover'
+    | 'mp-push'
+    | 'mp-derive';
   slug: string;
   label: string;
-  status: 'running' | 'done' | 'error' | 'cancelled';
+  status: 'queued' | 'running' | 'done' | 'error' | 'cancelled';
   startedAt: number;
   finishedAt: number | null;
   exitCode: number | null;
@@ -177,8 +192,113 @@ export interface PublishCopy {
   pinQuestion: string;
 }
 
+export interface ArticleAssetItem {
+  name: string;
+  relPath: string;
+  scope: 'article' | 'shared';
+  sizeKb: number;
+  url: string;
+}
+
+export interface ArticleBuildInfo {
+  status: 'none' | 'stale' | 'ready';
+  hasHtml: boolean;
+  hasCover: boolean;
+  hasCover1x1: boolean;
+  htmlMtime: number | null;
+  coverUrl: string | null;
+  cover1x1Url: string | null;
+}
+
+export interface ArticleMetrics {
+  views48h: number | null;
+  recommend48h: number | null;
+  shares48h: number | null;
+  collects48h: number | null;
+  search7d: number | null;
+  views7d: number | null;
+  revenueYuan: number | null;
+  rpm: number | null;
+}
+
+export interface ArticleMeta {
+  status: 'draft' | 'draft_pushed' | 'published' | 'archived' | string;
+  draftMediaId: string;
+  pushedAtBjt: string;
+  pushedAtPst: string;
+  publishedAtBjt: string;
+  checklist: {
+    originalDeclared: boolean;
+    inlineAdEnabled: boolean;
+    collectionTagged: boolean;
+    sourceUrlChecked: boolean;
+    safeZoneChecked: boolean;
+  };
+  metrics: ArticleMetrics;
+  notes: string;
+}
+
+export interface ArticleSummary {
+  slug: string;
+  title: string;
+  kind: 'article' | 'sticker_post' | string;
+  tier: 'A' | 'B' | 'C' | string;
+  track: 'bigtech_capital' | 'ai_tools_config' | string;
+  topicId: string;
+  linkedEpisode: string;
+  author: string;
+  digest: string;
+  template: string;
+  collectionTag: string;
+  ctaKeyword: string;
+  sourceUrl: string;
+  score: number;
+  scheduleDateBjt: string;
+  scheduleSlotBjt: string;
+  hasRealPersonOrEvent: boolean;
+  wordCount: number;
+  imageCount: number;
+  validation: ValidationResult;
+  build: ArticleBuildInfo;
+  assets: ArticleAssetItem[];
+  meta: ArticleMeta;
+}
+
+export interface ArticleDetailResponse {
+  summary: ArticleSummary;
+  article: Record<string, any>;
+  markdown: string;
+  sources: string;
+  formattedHtml: string;
+  mpStatus: MpStatus;
+}
+
+export interface BjtScheduleDay {
+  dateBjt: string;
+  labelBjt: string;
+  labelPst: string;
+  isToday: boolean;
+  collision: boolean;
+  items: Array<{
+    slug: string;
+    title: string;
+    track: string;
+    kind: string;
+    status: string;
+  }>;
+}
+
+export interface MpStatus {
+  configured: boolean;
+  envSource: string | null;
+  mirrorDir: string;
+}
+
 export interface OverviewResponse {
   episodes: EpisodeSummary[];
+  articles: ArticleSummary[];
+  bjtScheduleStrip: BjtScheduleDay[];
+  mpStatus: MpStatus;
   ideas: IdeaItem[];
   bgmCatalog: BgmTrack[];
   themes: ThemeInfo[];
@@ -235,4 +355,135 @@ export interface TrendsResponse {
   totalCount: number;
   sources: TrendSourceStat[];
   items: TrendItem[];
+}
+
+export interface AihotLinks {
+  aihot?: string;
+  original?: string;
+  story?: string;
+}
+
+export interface AihotSourceRef {
+  id?: string;
+  name?: string;
+  firstParty?: boolean;
+}
+
+export interface AihotHotTopic {
+  rank: number;
+  id: string;
+  storyPublicId?: string;
+  title: string;
+  source?: AihotSourceRef;
+  links?: AihotLinks;
+  sourceCount?: number;
+  signalCount?: number;
+  participantCount?: number;
+  sourceNames?: string[];
+  latestAt?: string;
+}
+
+export interface AihotItem {
+  id: string;
+  title: string;
+  originalTitle?: string;
+  summary?: string;
+  source?: AihotSourceRef;
+  links?: AihotLinks;
+  publishedAt?: string;
+  discoveredAt?: string;
+  category?: string;
+  score?: number;
+  selected?: boolean;
+  reason?: string;
+}
+
+export interface AihotDailySection {
+  label: string;
+  items: AihotItem[];
+}
+
+export interface AihotDaily {
+  date?: string;
+  generatedAt?: string;
+  windowStart?: string;
+  windowEnd?: string;
+  links?: AihotLinks;
+  lead?: {
+    title: string;
+    leadParagraph?: string;
+  };
+  sections?: AihotDailySection[];
+}
+
+export interface AihotStoryReport {
+  id?: string;
+  title: string;
+  summary?: string;
+  source?: AihotSourceRef;
+  publishedAt?: string;
+  links?: AihotLinks;
+}
+
+export interface AihotStoryDetail {
+  publicId: string;
+  title: string;
+  status?: string;
+  sourceCount?: number;
+  reportCount?: number;
+  firstReportAt?: string;
+  latestAt?: string;
+  latest?: string;
+  digest?: string;
+  digestUpdatedAt?: string;
+  links?: AihotLinks;
+  reports?: AihotStoryReport[];
+}
+
+export interface DouyinHotWord {
+  rank: number;
+  title: string;
+  hotValue: number;
+  heat: string;
+  url: string;
+  label?: string | number;
+}
+
+export interface ViewpointAngle {
+  id: 'impact' | 'contrast' | 'trend' | string;
+  angleName: string;
+  platform: 'douyin' | 'wechat' | 'both' | string;
+  platformLabel: string;
+  track: 'ai_frontier' | 'extreme_science' | string;
+  hookTitle: string;
+  shortTitle: string;
+  coreViewpoint: string;
+  openingHook: string;
+  pinQuestion: string;
+  suggestedSlug: string;
+}
+
+export interface EventStatementItem {
+  title: string;
+  summary: string;
+  sourceName: string;
+  firstParty: boolean;
+  publishedAt: string;
+  url: string;
+}
+
+export interface EventAnalysis {
+  keyFacts: string[];
+  firstPartyStatements: EventStatementItem[];
+  mediaAndKolTakes: EventStatementItem[];
+  angles: ViewpointAngle[];
+}
+
+export interface EventHubResponse {
+  fetchedAt: string;
+  hotTopics: AihotHotTopic[];
+  daily: AihotDaily;
+  selectedItems: AihotItem[];
+  douyinHot: DouyinHotWord[];
+  warnings: string[];
 }

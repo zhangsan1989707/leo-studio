@@ -2,6 +2,18 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
 import type { IdeaItem, TrendItem, TrendsResponse } from '../types';
 
+/** 把 IDEAS.md 中的 `code` 片段渲染为行内代码，避免显示原始反引号 */
+const renderInlineCode = (text: string): React.ReactNode =>
+  text.split(/(`[^`]+`)/g).map((part, i) =>
+    part.length > 2 && part.startsWith('`') && part.endsWith('`') ? (
+      <code className="inline-code" key={i}>
+        {part.slice(1, -1)}
+      </code>
+    ) : (
+      part
+    ),
+  );
+
 interface Props {
   ideas: IdeaItem[];
   onCreateFromIdea: (idea: IdeaItem) => void;
@@ -18,6 +30,7 @@ interface Props {
 }
 
 const TRACK_LABEL: Record<string, string> = {
+  ai_tools: '开源神器',
   ai_frontier: 'AI前沿',
   extreme_science: '硬核科普',
   history_deep: '历史深度',
@@ -50,7 +63,7 @@ export const IdeasPool: React.FC<Props> = ({
   const [radarError, setRadarError] = useState('');
   const [tierFilter, setTierFilter] = useState<'all' | 'realtime' | 'platform'>('all');
   const [regionFilter, setRegionFilter] = useState<'all' | 'cn' | 'global'>('all');
-  const [trackFilter, setTrackFilter] = useState<'all' | 'ai_frontier' | 'extreme_science' | 'history_deep'>('all');
+  const [trackFilter, setTrackFilter] = useState<'all' | 'ai_tools' | 'ai_frontier' | 'extreme_science' | 'history_deep'>('all');
   const [addedTrendIds, setAddedTrendIds] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
@@ -175,7 +188,7 @@ export const IdeasPool: React.FC<Props> = ({
       </div>
 
       {/* 顶部模式切换 */}
-      <div className="toolbar" style={{ marginBottom: 14 }}>
+      <div className="toolbar mb-14">
         <div className="pill-group">
           <button
             className={`filter-pill ${activeMode === 'ideas' ? 'active' : ''}`}
@@ -191,7 +204,7 @@ export const IdeasPool: React.FC<Props> = ({
           </button>
         </div>
         {trends?.fetchedAtLocal && (
-          <span style={{ fontSize: 12, color: 'var(--muted)' }}>
+          <span className="text-sm text-muted">
             上次扫描：{trends.fetchedAtLocal} · 信源 {okSourceCount}/{trends.sources?.length || 0}
           </span>
         )}
@@ -245,45 +258,45 @@ export const IdeasPool: React.FC<Props> = ({
           <div className="episode-grid">
             {filteredIdeas.map((it) => (
               <div className="ep-card" key={`${it.id}-${it.slug}`}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-                  <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                <div className="flex justify-between items-center gap-8">
+                  <div className="flex gap-6 items-center">
                     <span className={`badge ${it.priority === 'S' ? 'badge-err' : 'badge-info'}`}>
                       {it.id}
                     </span>
                     <span className="badge badge-neutral">{it.timeliness}</span>
                     <span className="badge badge-neutral">{it.mainType}</span>
                   </div>
-                  <span style={{ fontSize: 12, color: 'var(--accent)' }}>{it.potential}</span>
+                  <span className="text-sm text-accent">{it.potential}</span>
                 </div>
 
                 <div>
-                  <h3 className="ep-title" style={{ cursor: 'default' }}>
+                  <h3 className="ep-title cursor-default">
                     {it.title}
                   </h3>
-                  <div className="ep-slug" style={{ marginTop: 2 }}>
+                  <div className="ep-slug mt-2">
                     {it.slug}
                   </div>
                 </div>
 
                 {it.topic && (
-                  <div style={{ fontSize: 12.5, color: 'var(--muted)' }}>
+                  <div className="text-sm text-muted">
                     <strong>核心角度：</strong>
                     {it.topic}
                   </div>
                 )}
                 {it.numbers && (
-                  <div style={{ fontSize: 12, color: 'var(--cyan)' }}>
+                  <div className="text-sm text-soft">
                     <strong>爆点数字：</strong>
                     {it.numbers}
                   </div>
                 )}
                 {it.logic && (
-                  <div style={{ fontSize: 12, color: 'var(--muted-2)', lineHeight: 1.5 }}>
-                    {it.logic}
+                  <div className="text-sm text-muted lh-normal">
+                    {renderInlineCode(it.logic)}
                   </div>
                 )}
 
-                <div className="ep-card-footer" style={{ marginTop: 'auto' }}>
+                <div className="ep-card-footer mt-auto">
                   <span className={`badge ${it.hasEpisode ? 'badge-ok' : 'badge-neutral'}`}>
                     {it.hasEpisode ? '✅ 已创建脚本' : '待立项'}
                   </span>
@@ -303,7 +316,7 @@ export const IdeasPool: React.FC<Props> = ({
         </>
       ) : (
         <>
-          <div className="toolbar" style={{ flexWrap: 'wrap', gap: 10 }}>
+          <div className="toolbar flex-wrap gap-10">
             <div className="pill-group">
               <button
                 className={`filter-pill ${tierFilter === 'all' ? 'active' : ''}`}
@@ -354,6 +367,12 @@ export const IdeasPool: React.FC<Props> = ({
                 全部赛道
               </button>
               <button
+                className={`filter-pill ${trackFilter === 'ai_tools' ? 'active-douyin' : ''}`}
+                onClick={() => setTrackFilter('ai_tools')}
+              >
+                开源神器 (GitHub)
+              </button>
+              <button
                 className={`filter-pill ${trackFilter === 'ai_frontier' ? 'active' : ''}`}
                 onClick={() => setTrackFilter('ai_frontier')}
               >
@@ -375,14 +394,14 @@ export const IdeasPool: React.FC<Props> = ({
           </div>
 
           {radarError && (
-            <div className="card" style={{ borderColor: 'var(--red)', marginBottom: 14, color: 'var(--red)' }}>
+            <div className="card border-red mb-14 text-red">
               {radarError}
             </div>
           )}
 
           {!trends || !trends.items || trends.items.length === 0 ? (
-            <div className="card" style={{ textAlign: 'center', padding: 48 }}>
-              <h3 style={{ marginTop: 0 }}>尚未扫描全网热点</h3>
+            <div className="card text-center p-48">
+              <h3 className="mt-0">尚未扫描全网热点</h3>
               <p style={{ color: 'var(--muted)', maxWidth: 460, margin: '8px auto 18px' }}>
                 点击下方按钮并发抓取百度/抖音实时热搜、36氪、IT之家、B站知识/科技榜、Hacker News、Nature、ScienceDaily、NASA、YouTube 科普头部频道与 Reddit。
               </p>
@@ -394,15 +413,15 @@ export const IdeasPool: React.FC<Props> = ({
             <div className="episode-grid">
               {filteredTrends.map((tr) => (
                 <div className="ep-card" key={tr.id}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
-                    <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+                  <div className="flex justify-between items-center gap-6">
+                    <div className="flex gap-6 items-center flex-wrap">
                       <span className={`badge ${tr.tier === 'realtime' ? 'badge-err' : 'badge-info'}`}>
                         {tr.tier === 'realtime' ? '🔥 实时热点' : '🌍 热门平台'}
                       </span>
                       <span className="badge badge-neutral">{tr.sourceName}</span>
                       <span className="badge badge-neutral">{TRACK_LABEL[tr.track] || tr.track}</span>
                     </div>
-                    <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent)', whiteSpace: 'nowrap' }}>
+                    <span className="text-sm fw-strong text-accent nowrap">
                       {tr.score} 分
                     </span>
                   </div>
@@ -417,20 +436,20 @@ export const IdeasPool: React.FC<Props> = ({
                     >
                       {tr.title} ↗
                     </a>
-                    <div style={{ display: 'flex', gap: 8, marginTop: 4, fontSize: 11.5, color: 'var(--cyan)' }}>
+                    <div className="flex gap-8 mt-4 text-xs text-soft">
                       {tr.heat && <span>{tr.heat}</span>}
                       <span>建议：{tr.format === 'deep' ? 'deep 长片' : 'short 48~60s'}</span>
-                      {tr.alreadyCovered && <span style={{ color: 'var(--accent)' }}>⚠️ 选题库可能已覆盖</span>}
+                      {tr.alreadyCovered && <span className="text-accent">⚠️ 选题库可能已覆盖</span>}
                     </div>
                   </div>
 
                   {tr.summary && (
-                    <div style={{ fontSize: 12, color: 'var(--muted-2)', lineHeight: 1.5 }}>
+                    <div className="text-sm text-faint lh-normal">
                       {tr.summary}
                     </div>
                   )}
 
-                  <div className="ep-card-footer" style={{ marginTop: 'auto', gap: 6 }}>
+                  <div className="ep-card-footer mt-auto gap-6">
                     <button
                       className="btn btn-sm"
                       disabled={!!addedTrendIds[tr.id]}
@@ -455,7 +474,7 @@ export const IdeasPool: React.FC<Props> = ({
       {showModal && (
         <div className="modal-backdrop" onClick={() => setShowModal(false)}>
           <form className="modal-card" onClick={(e) => e.stopPropagation()} onSubmit={handleAdd}>
-            <h3 style={{ margin: 0 }}>新增选题灵感</h3>
+            <h3 className="m-0">新增选题灵感</h3>
             <div className="form-grid-2">
               <label className="field">
                 <span className="field-label">英文 Slug（目录名）</span>
@@ -507,7 +526,7 @@ export const IdeasPool: React.FC<Props> = ({
                 onChange={(e) => setForm({ ...form, logic: e.target.value })}
               />
             </label>
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+            <div className="flex justify-end gap-8">
               <button type="button" className="btn" onClick={() => setShowModal(false)}>
                 取消
               </button>

@@ -322,14 +322,14 @@ export const CollageScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v
         <div
           style={{
             fontFamily: SERIF_FONT,
-            fontSize: cfg.headline.length > 14 ? 50 : 58,
+            fontSize: (cfg.headline ?? '').length > 14 ? 50 : 58,
             fontWeight: 900,
             lineHeight: 1.18,
             color: pal.ink,
             letterSpacing: 1,
           }}
         >
-          {cfg.headline}
+          {cfg.headline ?? ''}
         </div>
         {cfg.subhead && (
           <div

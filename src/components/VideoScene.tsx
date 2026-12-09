@@ -1,6 +1,114 @@
-import React, { useContext } from 'react';
-import { AbsoluteFill, Img, Loop, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import React, { useContext, useEffect, useState } from 'react';
+import { AbsoluteFill, Img, Loop, OffthreadVideo, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { CueText, SceneVisual } from '../types';
+
+const landscapeImageCache = new Map<string, boolean>();
+
+/**
+ * 智能适配 9:16 竖屏全屏模式下的横屏截图/UI 演示图：
+ * - 若图片为横屏（宽/高 > 1.15）且当前为竖屏全屏：自动切换为「同图高斯模糊暗底 + 居中 contain 完整高清展示」，
+ *   彻底避免 1280x720 横图被 objectFit:cover 强行放大 3 倍导致发糊。
+ * - 竖图或方图保持原生全屏 cover 沉浸运镜。
+ */
+const SmartSlideImage: React.FC<{
+  src: string;
+  opacity: number;
+  transform: string;
+  subtleScale: number;
+  enableSmartBackdrop: boolean;
+}> = ({ src, opacity, transform, subtleScale, enableSmartBackdrop }) => {
+  const [isLandscape, setIsLandscape] = useState<boolean>(() => landscapeImageCache.get(src) ?? false);
+
+  useEffect(() => {
+    if (!enableSmartBackdrop) return;
+    if (landscapeImageCache.has(src)) {
+      setIsLandscape(landscapeImageCache.get(src)!);
+      return;
+    }
+    const handle = delayRender(`probe-img-${src}`);
+    const img = new window.Image();
+    let settled = false;
+    const finish = (landscape: boolean) => {
+      if (settled) return;
+      settled = true;
+      landscapeImageCache.set(src, landscape);
+      setIsLandscape(landscape);
+      continueRender(handle);
+    };
+    img.onload = () => finish(img.naturalWidth > img.naturalHeight * 1.15);
+    img.onerror = () => finish(false);
+    img.src = src;
+    const fallbackTimer = window.setTimeout(() => finish(false), 4000);
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      if (!settled) {
+        settled = true;
+        continueRender(handle);
+      }
+    };
+  }, [src, enableSmartBackdrop]);
+
+  if (enableSmartBackdrop && isLandscape) {
+    return (
+      <AbsoluteFill style={{ opacity, overflow: 'hidden' }}>
+        {/* 柔和模糊暗底，消除黑边同时保持 9:16 沉浸氛围 */}
+        <Img
+          src={src}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            filter: 'blur(26px) brightness(0.42) saturate(1.15)',
+            transform: 'scale(1.14)',
+          }}
+        />
+        {/* 居中高清完整展示原图，杜绝 3x 裁切放大发糊 */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '220px 28px 420px',
+          }}
+        >
+          <Img
+            src={src}
+            style={{
+              maxWidth: '100%',
+              maxHeight: '100%',
+              width: 'auto',
+              height: 'auto',
+              objectFit: 'contain',
+              borderRadius: 20,
+              border: '2px solid rgba(255, 255, 255, 0.2)',
+              boxShadow: '0 24px 64px rgba(0, 0, 0, 0.65)',
+              transform: `scale(${subtleScale.toFixed(4)})`,
+            }}
+          />
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  return (
+    <Img
+      src={src}
+      style={{
+        position: 'absolute',
+        inset: 0,
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        opacity,
+        transform,
+      }}
+    />
+  );
+};
 import { FONT, MONO, SERIF_FONT, STROKE, toneColor, useTheme } from './Theme';
 import { CountUp, Kicker, LightSweep, Pop, SceneCtx, Slam, TitleReveal, resolveCue, useCue } from './fx';
 import { Sfx } from './Sfx';
@@ -124,49 +232,56 @@ const OverlayLine: React.FC<{ line: CueText; start: number; idx: number }> = ({ 
  */
 export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, duration }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
   const { words } = useContext(SceneCtx);
   const th = useTheme();
+  const eStart = useCue(v.explain?.at, 18);
+  const titleStart = useCue(v.titleAt, 2);
+  const newsStart = useCue(v.newsCard?.at, 6);
+  const statStart = useCue(v.stat?.at, 16);
   const cfg = v.video;
   if (!cfg) return null;
 
   const hasVideo = isReadyVideoSrc(cfg.src);
   const layout = cfg.layout ?? 'fullscreen';
+  const isVerticalCanvas = height > width;
   const lines = v.lines ?? [];
-  const lineStarts = lines.map((l, i) => (i === 0 ? 0 : resolveCue(words, fps, l.at, 6 + i * 18)));
-  const eStart = useCue(v.explain?.at, 18);
-  const titleStart = useCue(v.titleAt, 2);
-  const newsStart = useCue(v.newsCard?.at, 6);
-  const statStart = useCue(v.stat?.at, 16);
+  // 黄金前 2 秒锁留存：第 1 行第 0 帧直出，第 2 行核心卖点最多延迟 14 帧 (~0.45s) 立刻亮出，绝不拖到第 5 秒
+  const lineStarts = lines.map((l, i) => {
+    if (i === 0) return 0;
+    const cued = resolveCue(words, fps, l.at, 6 + i * 16);
+    if (i === 1) return Math.min(cued, 14);
+    return cued;
+  });
 
   const safeDuration = Math.max(30, duration);
   const motionMode = cfg.motion ?? 'cinematic';
 
   const getKenBurnsTransform = (localProgress: number, variant = 0) => {
-    const swayX = Math.sin(frame * 0.035 + variant * 1.7) * 10;
-    const swayY = Math.cos(frame * 0.028 + variant * 1.3) * 8;
-    const microRot = Math.sin(frame * 0.022 + variant) * 0.65;
+    const swayX = Math.sin(frame * 0.035 + variant * 1.7) * 7;
+    const swayY = Math.cos(frame * 0.028 + variant * 1.3) * 6;
+    const microRot = Math.sin(frame * 0.022 + variant) * 0.45;
     if (motionMode === 'zoom-out') {
-      const s = interpolate(localProgress, [0, 1], [1.18, 1.04]);
+      const s = interpolate(localProgress, [0, 1], [1.11, 1.02]);
       return `scale(${s.toFixed(4)}) translate(${swayX.toFixed(1)}px, ${swayY.toFixed(1)}px)`;
     }
     if (motionMode === 'pan-up') {
-      const s = interpolate(localProgress, [0, 1], [1.12, 1.18]);
-      const y = interpolate(localProgress, [0, 1], [28, -28]);
+      const s = interpolate(localProgress, [0, 1], [1.07, 1.12]);
+      const y = interpolate(localProgress, [0, 1], [20, -20]);
       return `scale(${s.toFixed(4)}) translate(${(swayX * 0.6).toFixed(1)}px, ${y.toFixed(1)}px)`;
     }
     if (motionMode === 'pan-down') {
-      const s = interpolate(localProgress, [0, 1], [1.12, 1.18]);
-      const y = interpolate(localProgress, [0, 1], [-28, 28]);
+      const s = interpolate(localProgress, [0, 1], [1.07, 1.12]);
+      const y = interpolate(localProgress, [0, 1], [-20, 20]);
       return `scale(${s.toFixed(4)}) translate(${(swayX * 0.6).toFixed(1)}px, ${y.toFixed(1)}px)`;
     }
     if (motionMode === 'zoom-in') {
-      const s = interpolate(localProgress, [0, 1], [1.03, 1.17]);
+      const s = interpolate(localProgress, [0, 1], [1.01, 1.11]);
       return `scale(${s.toFixed(4)})`;
     }
-    const s = interpolate(localProgress, [0, 1], variant % 2 === 0 ? [1.04, 1.18] : [1.16, 1.05]);
-    const driftX = interpolate(localProgress, [0, 1], variant % 2 === 0 ? [-14, 14] : [14, -14]);
-    const driftY = interpolate(localProgress, [0, 1], variant % 2 === 0 ? [12, -12] : [-10, 10]);
+    const s = interpolate(localProgress, [0, 1], variant % 2 === 0 ? [1.02, 1.11] : [1.1, 1.02]);
+    const driftX = interpolate(localProgress, [0, 1], variant % 2 === 0 ? [-10, 10] : [10, -10]);
+    const driftY = interpolate(localProgress, [0, 1], variant % 2 === 0 ? [9, -9] : [-8, 8]);
     return `scale(${s.toFixed(4)}) translate(${(driftX + swayX * 0.5).toFixed(1)}px, ${(driftY + swayY * 0.5).toFixed(1)}px) rotate(${microRot.toFixed(2)}deg)`;
   };
 
@@ -183,7 +298,15 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
         />
       );
       if (cfg.loop) {
-        return <Loop durationInFrames={Math.max(90, Math.round((5 / rate) * fps))}>{vid}</Loop>;
+        const remainingSec =
+          typeof cfg.sourceDurationSec === 'number' && cfg.sourceDurationSec > 0
+            ? (cfg.sourceDurationSec - (cfg.startFromSec ?? 0)) / rate
+            : 0;
+        const loopFrames =
+          remainingSec > 0
+            ? Math.max(1, Math.round(remainingSec * fps))
+            : Math.max(90, Math.round((8 / rate) * fps));
+        return <Loop durationInFrames={loopFrames}>{vid}</Loop>;
       }
       return vid;
     }
@@ -217,19 +340,15 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
                       extrapolateLeft: 'clamp',
                       extrapolateRight: 'clamp',
                     });
+            const subtleScale = interpolate(localP, [0, 1], [1.0, 1.045]);
             return (
-              <Img
+              <SmartSlideImage
                 key={`${imgSrc}-${idx}`}
                 src={resolveMediaSrc(imgSrc)}
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  opacity,
-                  transform: getKenBurnsTransform(localP, idx),
-                }}
+                opacity={opacity}
+                transform={getKenBurnsTransform(localP, idx)}
+                subtleScale={subtleScale}
+                enableSmartBackdrop={isVerticalCanvas && layout === 'fullscreen'}
               />
             );
           })}
@@ -409,24 +528,26 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
           justifyContent: 'space-between',
         }}
       >
-        {/* 顶部角标 */}
-        <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-          {v.kicker && <Kicker text={v.kicker} start={0} />}
-          {cfg.badge && (
+        {/* 顶部角标：精简去噪，有 kicker 时不再并排塞重复 badge 避免折行拥挤 */}
+        <div style={{ display: 'flex', gap: 12, alignItems: 'center', justifyContent: 'center', maxWidth: '100%' }}>
+          {v.kicker ? (
+            <Kicker text={v.kicker} start={0} />
+          ) : cfg.badge ? (
             <div
               style={{
-                padding: '10px 22px',
+                padding: '8px 22px',
                 borderRadius: 999,
-                background: 'rgba(0,0,0,0.68)',
+                background: 'rgba(0,0,0,0.72)',
                 border: `2px solid ${th.accent}`,
                 color: '#FFFFFF',
                 fontSize: 26,
                 fontWeight: 900,
+                whiteSpace: 'nowrap',
               }}
             >
               {cfg.badge}
             </div>
-          )}
+          ) : null}
         </div>
 
         {/* 中部砸屏大字 / 新闻速报卡 / 巨型数字 */}

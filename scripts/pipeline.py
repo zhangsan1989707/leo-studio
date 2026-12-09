@@ -82,6 +82,10 @@ def render_video_and_cover(
         if fast_script.exists():
             print(f"\n🚀 [Step 3/4] render_fast.mjs 加速渲染 {label} (主题: {episode.get('theme', 'dark_yellow')})...")
             run_cmd(["node", str(fast_script), "--props", str(props_file), "--cover-comp", cover_comp, "--video-comp", video_comp, "--cover-out", str(cover_path), "--video-out", str(dry_path)])
+            if suffix == "" and aspect == "vertical":
+                land_cov = ep_out_dir / f"{slug}_cover_landscape.jpeg"
+                run_cmd(["node", str(fast_script), "--props", str(props_file), "--cover-comp", "KepuCoverLandscape", "--cover-out", str(land_cov)])
+                outputs_summary.append(f"🖼️ 16:9 横封面: {land_cov}")
         else:
             print(f"\n🖼️ [Step 3/4] Remotion 渲染 {label} 封面与视频 (主题: {episode.get('theme', 'dark_yellow')})...")
             run_cmd(["npx", "remotion", "still", "src/index.ts", cover_comp, str(cover_path), f"--props={props_file}", "--image-format=jpeg", "--jpeg-quality=95", *browser_args])

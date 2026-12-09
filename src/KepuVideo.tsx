@@ -24,14 +24,14 @@ const coverVisualLen = (s: string) =>
 const DEFAULT_CHIP_COLORS = ['#38BDF8', '#A855F7', '#34D399', '#FBBF24', '#F472B6'];
 const DEFAULT_CHIP_ICONS = ['⚡', '🤖', '🛠️', '🚀', '✨'];
 
-const GridBg: React.FC<{ id: string; size: number; stroke: string; strokeWidth: number; opacity: number }> = ({ id, size, stroke, strokeWidth, opacity }) => (
-  <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, opacity, pointerEvents: 'none' }}>
+const GridBg: React.FC<{ id: string; size: number; stroke: string; strokeWidth: number; opacity: number; w?: number; h?: number }> = ({ id, size, stroke, strokeWidth, opacity, w = 1080, h = 1920 }) => (
+  <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ position: 'absolute', inset: 0, opacity, pointerEvents: 'none' }}>
     <defs>
       <pattern id={id} width={size} height={size} patternUnits="userSpaceOnUse">
         <path d={`M ${size} 0 L 0 0 0 ${size}`} fill="none" stroke={stroke} strokeWidth={strokeWidth} />
       </pattern>
     </defs>
-    <rect width="1080" height="1920" fill={`url(#${id})`} />
+    <rect width={w} height={h} fill={`url(#${id})`} />
   </svg>
 );
 
@@ -150,6 +150,7 @@ export const KepuVideo: React.FC<{ episode: EpisodeScript }> = ({ episode }) => 
             progress={progress}
             onDarkBg={scenes[activeIdx]?.type === 'video' && scenes[activeIdx]?.visual?.video?.layout !== 'framed'}
             styleC={episode.styleC}
+            hideBrandLogo={episode.hideBrandLogo}
           />
 
           {scenes.map((scene, i) => (
@@ -176,6 +177,8 @@ export const KepuVideo: React.FC<{ episode: EpisodeScript }> = ({ episode }) => 
 };
 
 const ListicleCover: React.FC<{ episode: EpisodeScript }> = ({ episode }) => {
+  const { width, height } = useVideoConfig();
+  const isLandscape = width > height;
   const theme = getTheme(episode.theme);
   const lc = episode.listicleCover!;
   const variant: PresetVariant = lc.variant && lc.variant in COVER_PRESETS ? lc.variant : 'dark';
@@ -192,6 +195,80 @@ const ListicleCover: React.FC<{ episode: EpisodeScript }> = ({ episode }) => {
   const cardLayout = items.length <= 3 ? preset.cardLayouts.three : items.length === 4 ? preset.cardLayouts.four : preset.cardLayouts.five;
   const arrowTop = 532;
   const arrowTipY = Math.max(58, cardLayout.top - arrowTop - 18);
+
+  if (isLandscape) {
+    const lCardH = items.length <= 3 ? 250 : items.length === 4 ? 198 : 158;
+    const lGap = items.length <= 3 ? 28 : items.length === 4 ? 22 : 16;
+    const lTop = Math.round((height - (items.length * lCardH + (items.length - 1) * lGap)) / 2);
+    return (
+      <ThemeCtx.Provider value={theme}>
+        <AbsoluteFill style={{ background: preset.canvasBg, fontFamily: FONT, overflow: 'hidden' }}>
+          {preset.glowOrbs.map((orb, idx) => (
+            <div key={idx} style={{ position: 'absolute', borderRadius: '50%', pointerEvents: 'none', ...orb.style }} />
+          ))}
+          {preset.grid && <GridBg id={`listicleGridLand_${variant}`} {...preset.grid} w={width} h={height} />}
+
+          {/* 16:9 / 4:3 safe outer neon frame */}
+          <div style={{ position: 'absolute', top: 36, bottom: 36, left: 36, right: 36, pointerEvents: 'none', zIndex: 30, ...preset.outerFrame }} />
+
+          {/* Left column: Headline + Stamp + Mascot + Series Pill */}
+          <div style={{ position: 'absolute', top: 88, left: 96, width: 830, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 16, zIndex: 20 }}>
+            <div style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 22 }}>
+              <div style={{ fontSize: Math.min(82, topSize), whiteSpace: 'nowrap', ...(preset.headlineTop.stroke ? STROKE(...preset.headlineTop.stroke) : {}), ...preset.headlineTop.style }}>
+                {headlineTop}
+              </div>
+              {lc.stamp && <div style={{ flexShrink: 0, fontWeight: 900, whiteSpace: 'nowrap', ...preset.stampStyle }}>{lc.stamp}</div>}
+            </div>
+
+            <div style={{ position: 'relative', display: 'inline-block' }}>
+              <div style={{ fontSize: Math.min(118, mainSize), ...(preset.headlineMain.stroke ? STROKE(...preset.headlineMain.stroke) : {}), ...preset.headlineMain.style, ...(preset.headlineMain.gradientText ? { background: preset.headlineMain.gradientText, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' } : {}) }}>
+                {headlineMain}
+              </div>
+              {preset.headlineMain.showBrushUnderline && (
+                <svg width="100%" height="24" viewBox="0 0 680 24" preserveAspectRatio="none" style={{ display: 'block', marginTop: 18, overflow: 'visible' }}>
+                  <path d="M 6 15 Q 190 4 380 12 T 672 9" fill="none" stroke="#FF2E4C" strokeWidth="13" strokeLinecap="round" style={{ filter: 'drop-shadow(0 4px 12px rgba(255, 46, 76, 0.65))' }} />
+                </svg>
+              )}
+            </div>
+          </div>
+
+          {lc.mascotImage && (
+            <div style={{ position: 'absolute', bottom: 52, left: 92, width: 470, height: 470, zIndex: 15, pointerEvents: 'none' }}>
+              <Img src={resolveAsset(lc.mascotImage)} style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'bottom left', mixBlendMode: preset.mascotMixBlend }} />
+            </div>
+          )}
+
+          {lc.seriesLabel && (
+            <div style={{ position: 'absolute', bottom: 72, left: 530, zIndex: 25, pointerEvents: 'none' }}>
+              <div style={{ fontSize: 26, padding: '10px 30px', borderRadius: 999, whiteSpace: 'nowrap', ...preset.seriesPillStyle }}>{lc.seriesLabel}</div>
+            </div>
+          )}
+
+          {/* Right column: 4 crisp neon cards */}
+          <div style={{ position: 'absolute', right: 92, top: lTop, width: 820, display: 'flex', flexDirection: 'column', gap: lGap, zIndex: 20 }}>
+            {items.map((item, idx) => {
+              const pal = preset.accents[item.accent ?? ACCENT_ORDER[idx % ACCENT_ORDER.length]];
+              const starsText = /[★⭐]/.test(item.stars) ? item.stars.trim() : `★ ${item.stars.trim()}`;
+              return (
+                <div key={idx} style={{ height: lCardH, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 22, ...preset.cardBase, ...(pal.cardBorder ? { border: pal.cardBorder } : {}), ...(pal.cardShadow ? { boxShadow: pal.cardShadow } : {}) }}>
+                  <div style={{ width: 96, height: 96, borderRadius: preset.badgeRadius, background: pal.badgeBg, border: `${preset.badgeBorderWidth}px solid ${pal.badgeBorder}`, boxShadow: pal.badgeShadow, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 52, lineHeight: 1, flexShrink: 0 }}>
+                    {item.emoji}
+                  </div>
+                  <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 12 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+                      <div style={{ color: preset.nameColor, fontSize: 42, fontWeight: 900, lineHeight: 1.15, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.name}</div>
+                      <div style={{ whiteSpace: 'nowrap', flexShrink: 0, fontSize: 26, ...preset.starPillStyle }}>{starsText}</div>
+                    </div>
+                    <div style={{ color: preset.descColor, fontSize: 30, fontWeight: preset.descWeight, lineHeight: 1.25, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.desc}</div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </AbsoluteFill>
+      </ThemeCtx.Provider>
+    );
+  }
 
   return (
     <ThemeCtx.Provider value={theme}>
@@ -305,18 +382,20 @@ export const KepuCover: React.FC<{ episode: EpisodeScript }> = ({ episode }) => 
         {coverHeroImg && <Img src={resolveAsset(coverHeroImg)} style={{ position: 'absolute', inset: -24, width: 'calc(100% + 48px)', height: 'calc(100% + 48px)', objectFit: 'cover', objectPosition: 'center center', filter: 'blur(14px) brightness(0.30) contrast(1.18) saturate(1.25)' }} />}
         <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 80% 55% at 50% 48%, rgba(56, 189, 248, 0.16) 0%, rgba(10, 14, 34, 0.62) 55%, rgba(5, 7, 18, 0.94) 100%)', pointerEvents: 'none' }} />
 
-        <div style={{ position: 'absolute', top: 468, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 16, padding: '12px 30px 12px 14px', borderRadius: 999, background: 'rgba(10, 15, 38, 0.82)', border: '2.5px solid rgba(96, 165, 250, 0.55)', boxShadow: '0 12px 32px rgba(0, 0, 0, 0.55), 0 0 28px rgba(56, 189, 248, 0.25)' }}>
-            <div style={{ width: 48, height: 48, borderRadius: '50%', overflow: 'hidden', border: '2.5px solid #38BDF8' }}>
-              <Img src={staticFile('brand/logo.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-            </div>
-            <div style={{ color: '#F8FAFC', fontSize: 30, fontWeight: 900, letterSpacing: 1.5 }}>{episode.accountName ?? 'AI风向标'}</div>
-            <div style={{ width: 2, height: 24, background: 'rgba(148,163,184,0.45)' }} />
-            <div style={{ color: '#38BDF8', fontSize: 26, fontWeight: 800, letterSpacing: 1 }}>
-              {episode.contentTrack === 'ai_tools' ? 'GitHub 开源神器' : episode.theme === 'financial' ? '全球财经特刊' : '深度科普特刊'}
+        {!episode.hideBrandLogo && (
+          <div style={{ position: 'absolute', top: 468, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 16, padding: '12px 30px 12px 14px', borderRadius: 999, background: 'rgba(10, 15, 38, 0.82)', border: '2.5px solid rgba(96, 165, 250, 0.55)', boxShadow: '0 12px 32px rgba(0, 0, 0, 0.55), 0 0 28px rgba(56, 189, 248, 0.25)' }}>
+              <div style={{ width: 48, height: 48, borderRadius: '50%', overflow: 'hidden', border: '2.5px solid #38BDF8' }}>
+                <Img src={staticFile('brand/logo.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              </div>
+              <div style={{ color: '#F8FAFC', fontSize: 30, fontWeight: 900, letterSpacing: 1.5 }}>{episode.accountName ?? 'AI风向标'}</div>
+              <div style={{ width: 2, height: 24, background: 'rgba(148,163,184,0.45)' }} />
+              <div style={{ color: '#38BDF8', fontSize: 26, fontWeight: 800, letterSpacing: 1 }}>
+                {episode.contentTrack === 'ai_tools' ? 'GitHub 开源神器' : episode.theme === 'financial' ? '全球财经特刊' : '深度科普特刊'}
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
         <div style={{ position: 'absolute', top: 590, left: '50%', transform: 'translateX(-50%)', width: 860, height: 460, borderRadius: '50%', background: 'radial-gradient(ellipse at center, rgba(99, 102, 241, 0.34) 0%, rgba(56, 189, 248, 0.14) 48%, transparent 74%)', filter: 'blur(18px)', pointerEvents: 'none' }} />
 

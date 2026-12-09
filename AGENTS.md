@@ -236,3 +236,16 @@ python3 scripts/bgm_library.py
 6. **Remotion 并发稳定性与 `douyin-open-cli` 生产红线**：
    - Remotion 渲染已统一使用 `--concurrency=3 --timeout=120000`（配合 `≤1280px` 图片）避免并发内存抖动与超时。
    - `douyin-open-cli`（v1.0.8，本机路径 `~/.local/bin/douyin-open-cli`）已接入 `scripts/douyin_cli_publish.py` 与工作台：仅支持**个人号**且扫码授权每 **24 小时**过期（无法无人值守跨周定时发，需每日复授）；自定义封面必须先 `video upload-image --file <path> --yes` 拿到 `image_id` 再传给 `video publish` 的 `custom_cover_image_url`（不可直接传本地路径或普通 URL）；写操作须预览确认后再加 `--yes`，遇到超时或 `WRITE_OUTCOME_UNKNOWN` 严禁自动盲目重试。
+
+## 14. 公众号图文与贴图管线（mp，与视频产线并轨）
+
+本仓库已将微信公众号图文与贴图全流程合并为主仓平等产线（与 `remotion`、`y2d` 三足鼎立），共用 `EventHub` 事件发现台、`public/shared/` 共享素材层、`episodes/workspace_meta.json` 状态库与 `workbench/` 创作工作台：
+
+- **源码与配置**：`articles/<slug>/article.json` + `article.md` + `sources.md` + `assets/`（纳入 Git）；`config/mp/PROJECT_RULES.md`（权威规则）、`config/mp/.env`（微信凭证，严禁入库）；`out/articles/<slug>/`（构建产物 HTML、2.35:1 与 1:1 封面预览，不进 Git）。
+- **常用命令**：
+  - 红线质检（含北京日历单日防撞车）：`npm run mp -- check <slug>` 或 `npm run mp -- check --all`
+  - 3 秒合成 2.35:1 + 1:1 安全区双封面：`npm run mp -- cover <slug>`
+  - 构建现代极简风微信合规 HTML：`npm run mp -- build <slug>`
+  - 幂等推送微信公众号草稿箱：`npm run mp -- push <slug>`（预演加 `--dry-run`）
+  - 一题多吃双向派生：`npm run mp -- derive --from-episode <ep_slug>` / `npm run mp -- derive --from-article <art_slug>`
+- **详细规范**：见 `config/mp/PROJECT_RULES.md`。

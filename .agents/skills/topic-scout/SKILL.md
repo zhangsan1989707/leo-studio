@@ -11,7 +11,7 @@ description: >-
 ## 执行流程（严格按顺序）
 
 ### Step 0：读取本地上下文 & 避免撞题
-1. 列出 `episodes/` 已有剧集目录，并速览 `episodes/IDEAS.md` 中已有 slug 与标题。
+1. 必须同时盘点 `episodes/`、`out/`、`out/已发布/`、`out/归档/` 全部目录及其真实标题，并速览 `episodes/IDEAS.md` 中已有 slug 与标题，严禁与已发布或已渲染未发布库存撞题（含同类题材，如智能电视去广告/TV 类工具用户已发过）。
 2. 如存在 `episodes/.trends_cache.json` 且生成时间在 6 小时内，直接读取作为底池；否则可优先运行：
    ```bash
    npm run pipeline -- scout --json

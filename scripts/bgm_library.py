@@ -6,6 +6,7 @@
 """
 
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -310,24 +311,29 @@ def render_track(spec: dict, out_mp3: Path) -> None:
     mix = mix / peak * 0.88
 
     tmp_wav = out_mp3.with_suffix(".wav")
-    sf.write(str(tmp_wav), mix, SR)
-    subprocess.run(
-        [
-            "ffmpeg",
-            "-y",
-            "-loglevel",
-            "error",
-            "-i",
-            str(tmp_wav),
-            "-c:a",
-            "libmp3lame",
-            "-b:a",
-            "192k",
-            str(out_mp3),
-        ],
-        check=True,
-    )
-    tmp_wav.unlink(missing_ok=True)
+    tmp_mp3 = out_mp3.with_name(f"{out_mp3.stem}.tmp.mp3")
+    try:
+        sf.write(str(tmp_wav), mix, SR)
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-loglevel",
+                "error",
+                "-i",
+                str(tmp_wav),
+                "-c:a",
+                "libmp3lame",
+                "-b:a",
+                "192k",
+                str(tmp_mp3),
+            ],
+            check=True,
+        )
+        os.replace(tmp_mp3, out_mp3)
+    finally:
+        tmp_wav.unlink(missing_ok=True)
+        tmp_mp3.unlink(missing_ok=True)
     print(f"  ✓ 已生成 {out_mp3.name} ({total_sec:.1f}s | {bpm} BPM | {spec['label']})")
 
 

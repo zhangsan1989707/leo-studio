@@ -121,6 +121,26 @@ from services.douyin_cli import (  # noqa: E402
     _run_douyin_cli_json,
     _trigger_scheduled_douyin_job,
 )
+from services.articles import (  # noqa: E402
+    ALLOWED_ARTICLE_IMG_EXTS,
+    ARTICLES_DIR,
+    OUT_ARTICLES_DIR,
+    build_bjt_schedule_strip as _build_bjt_schedule_strip,
+    build_starter_article as _build_starter_article,
+    invalidate_article_cache as _invalidate_article_cache,
+    list_all_articles as _list_all_articles,
+    merge_article_meta as _merge_article_meta,
+    summarize_article as _summarize_article,
+)
+from services.wechat_mp import (  # noqa: E402
+    get_mp_status as _get_mp_status,
+    launch_derive_from_article as _launch_derive_from_article,
+    launch_derive_from_episode as _launch_derive_from_episode,
+    launch_mp_build as _launch_mp_build,
+    launch_mp_cover as _launch_mp_cover,
+    launch_mp_push as _launch_mp_push,
+)
+from mp import pipeline as mp_pipe  # noqa: E402
 
 
 class WorkbenchHandler(BaseHTTPRequestHandler):
@@ -264,6 +284,24 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             self._serve_file_with_range(target, no_cache=True)
             return
 
+        if path.startswith("/media/articles/"):
+            rel = urllib.parse.unquote(path[len("/media/articles/"):])
+            target = self._safe_under(ARTICLES_DIR, rel)
+            if not target:
+                self.send_error(HTTPStatus.FORBIDDEN)
+                return
+            self._serve_file_with_range(target, no_cache=True)
+            return
+
+        if path.startswith("/media/out-articles/"):
+            rel = urllib.parse.unquote(path[len("/media/out-articles/"):])
+            target = self._safe_under(OUT_ARTICLES_DIR, rel)
+            if not target:
+                self.send_error(HTTPStatus.FORBIDDEN)
+                return
+            self._serve_file_with_range(target, no_cache=True)
+            return
+
         if path.startswith("/media/out/"):
             rest = urllib.parse.unquote(path[len("/media/out/"):])
             parts = rest.split("/", 1)
@@ -293,12 +331,16 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 key=lambda p: p.parent.name,
             )
             episodes = [_summarize_episode_cached(sp, ws_meta) for sp in script_paths]
+            articles = _list_all_articles(ws_meta)
             existing_slugs = {e["dirSlug"] for e in episodes}
             ideas = _parse_ideas(existing_slugs, ws_meta)
             with _TASK_LOCK:
                 tasks = [TASKS[tid].to_dict(since=max(0, TASKS[tid].total_logs - 5)) for tid in reversed(TASK_ORDER)]
             self._send_json({
                 "episodes": episodes,
+                "articles": articles,
+                "bjtScheduleStrip": _build_bjt_schedule_strip(articles, days=7),
+                "mpStatus": _get_mp_status(),
                 "ideas": ideas,
                 "bgmCatalog": _load_bgm_catalog(),
                 "themes": THEMES_INFO,
@@ -306,6 +348,36 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 "sceneTypes": SCENE_TYPES,
                 "tasks": tasks,
                 "workspaceRoot": str(ROOT_DIR),
+            })
+            return
+
+        m_art = re.fullmatch(r"/api/articles/([a-zA-Z0-9_-]+)", path)
+        if m_art:
+            slug = m_art.group(1)
+            art_json = ARTICLES_DIR / slug / "article.json"
+            if not art_json.is_file():
+                self._send_error_json(f"找不到公众号文章 {slug}", 404)
+                return
+            try:
+                article_data = json.loads(art_json.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as exc:
+                self._send_error_json(f"article.json 解析失败: {exc}", 422)
+                return
+            md_path = ARTICLES_DIR / slug / "article.md"
+            src_path = ARTICLES_DIR / slug / "sources.md"
+            html_path = OUT_ARTICLES_DIR / slug / "formatted.html"
+            markdown = md_path.read_text(encoding="utf-8") if md_path.is_file() else ""
+            sources = src_path.read_text(encoding="utf-8") if src_path.is_file() else ""
+            formatted_html = html_path.read_text(encoding="utf-8") if html_path.is_file() else mp_pipe.render_wechat_html(markdown, article_data)
+            ws_meta = _load_workspace_meta()
+            summary = _summarize_article(art_json, ws_meta)
+            self._send_json({
+                "summary": summary,
+                "article": article_data,
+                "markdown": markdown,
+                "sources": sources,
+                "formattedHtml": formatted_html,
+                "mpStatus": _get_mp_status(),
             })
             return
 
@@ -548,6 +620,63 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 self._send_json({"ok": True, "meta": current})
             except Exception as exc:
                 self._send_error_json(f"更新状态失败: {exc}", 400)
+            return
+
+        # 保存公众号文章（article.json + article.md + sources.md）
+        m_art_put = re.fullmatch(r"/api/articles/([a-zA-Z0-9_-]+)", path)
+        if m_art_put:
+            slug = m_art_put.group(1)
+            art_dir = ARTICLES_DIR / slug
+            art_json = art_dir / "article.json"
+            if not art_json.is_file():
+                self._send_error_json("文章不存在", 404)
+                return
+            try:
+                body = self._read_json_body()
+                if isinstance(body.get("article"), dict):
+                    _atomic_write_json(art_json, body["article"])
+                if isinstance(body.get("markdown"), str):
+                    (art_dir / "article.md").write_text(body["markdown"], encoding="utf-8")
+                if isinstance(body.get("sources"), str):
+                    (art_dir / "sources.md").write_text(body["sources"], encoding="utf-8")
+                _invalidate_article_cache(slug)
+                ws_meta = _load_workspace_meta()
+                summary = _summarize_article(art_json, ws_meta)
+                art_data = json.loads(art_json.read_text(encoding="utf-8"))
+                md_text = (art_dir / "article.md").read_text(encoding="utf-8") if (art_dir / "article.md").is_file() else ""
+                self._send_json({
+                    "ok": True,
+                    "summary": summary,
+                    "article": art_data,
+                    "formattedHtml": mp_pipe.render_wechat_html(md_text, art_data),
+                })
+            except Exception as exc:
+                self._send_error_json(f"保存文章失败: {exc}", 400)
+            return
+
+        # 更新公众号文章状态、Checklist 与流量主复盘指标
+        m_art_meta = re.fullmatch(r"/api/articles/([a-zA-Z0-9_-]+)/meta", path)
+        if m_art_meta:
+            slug = m_art_meta.group(1)
+            try:
+                patch = self._read_json_body()
+                def _mutate_art_meta(ws_meta: dict[str, Any]) -> dict[str, Any]:
+                    cur = _merge_article_meta(ws_meta.get("articles", {}).get(slug))
+                    for k in ("status", "draftMediaId", "pushedAtBjt", "pushedAtPst", "publishedAtBjt", "notes"):
+                        if isinstance(patch.get(k), str):
+                            cur[k] = patch[k]
+                    if isinstance(patch.get("checklist"), dict):
+                        cur["checklist"].update(patch["checklist"])
+                    if isinstance(patch.get("metrics"), dict):
+                        cur["metrics"].update(patch["metrics"])
+                    cur = _merge_article_meta(cur)
+                    ws_meta.setdefault("articles", {})[slug] = cur
+                    return cur
+                _, current = _update_workspace_meta(_mutate_art_meta)
+                _invalidate_article_cache(slug)
+                self._send_json({"ok": True, "meta": current})
+            except Exception as exc:
+                self._send_error_json(f"更新文章状态失败: {exc}", 400)
             return
 
         self._send_error_json("未知 PUT 路由", 404)
@@ -1452,6 +1581,148 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             tid = m_cancel.group(1)
             ok = _cancel_task(tid)
             self._send_json({"ok": ok})
+            return
+
+        # ---------- 公众号图文与贴图 (mp) 路由 ----------
+        if path == "/api/articles":
+            try:
+                body = self._read_json_body()
+                slug = re.sub(r"[^a-z0-9_-]", "-", str(body.get("slug") or "").strip().lower()).strip("-_")
+                if not slug or len(slug) < 2:
+                    self._send_error_json("slug 需为至少 2 位的小写字母/数字/连字符", 400)
+                    return
+                art_dir = ARTICLES_DIR / slug
+                if (art_dir / "article.json").exists():
+                    self._send_error_json(f"文章 {slug} 已存在", 409)
+                    return
+                (art_dir / "assets").mkdir(parents=True, exist_ok=True)
+                art_json, md_text, src_text = _build_starter_article(
+                    slug=slug,
+                    title=str(body.get("title") or slug).strip(),
+                    track=str(body.get("track") or "bigtech_capital").strip(),
+                    tier=str(body.get("tier") or "A").strip(),
+                    kind=str(body.get("kind") or "article").strip(),
+                    digest=str(body.get("digest") or "").strip(),
+                    schedule_date_bjt=str(body.get("scheduleDateBjt") or "").strip(),
+                    topic_id=str(body.get("topicId") or slug).strip(),
+                    linked_episode=str(body.get("linkedEpisode") or "").strip(),
+                )
+                _atomic_write_json(art_dir / "article.json", art_json)
+                (art_dir / "article.md").write_text(md_text, encoding="utf-8")
+                (art_dir / "sources.md").write_text(src_text, encoding="utf-8")
+                _invalidate_article_cache()
+                ws_meta = _load_workspace_meta()
+                summary = _summarize_article(art_dir / "article.json", ws_meta)
+                self._send_json({"ok": True, "slug": slug, "summary": summary}, status=201)
+            except Exception as exc:
+                self._send_error_json(f"创建公众号文章失败: {exc}", 400)
+            return
+
+        m_art_val = re.fullmatch(r"/api/articles/([a-zA-Z0-9_-]+)/validate", path)
+        if m_art_val:
+            slug = m_art_val.group(1)
+            try:
+                body = self._read_json_body()
+                art_data = body.get("article") if isinstance(body.get("article"), dict) else None
+                md_text = body.get("markdown") if isinstance(body.get("markdown"), str) else None
+                errs, warns, stats = mp_pipe.validate_article(slug, meta=art_data, md=md_text, art_dir=ARTICLES_DIR / slug)
+                status = "error" if errs else ("warn" if warns else "ok")
+                self._send_json({"validation": {"errors": errs, "warnings": warns, "status": status}, "stats": stats})
+            except Exception as exc:
+                self._send_error_json(f"文章预检失败: {exc}", 400)
+            return
+
+        m_art_up = re.fullmatch(r"/api/articles/([a-zA-Z0-9_-]+)/upload", path)
+        if m_art_up:
+            slug = m_art_up.group(1)
+            art_dir = ARTICLES_DIR / slug
+            if not (art_dir / "article.json").is_file():
+                self._send_error_json("文章不存在", 404)
+                return
+            try:
+                raw_name = urllib.parse.unquote((qs.get("filename") or ["image.png"])[0])
+                ext = Path(raw_name).suffix.lower()
+                if ext not in ALLOWED_ARTICLE_IMG_EXTS:
+                    self._send_error_json(f"不支持的图片格式 {ext}", 400)
+                    return
+                safe_stem = re.sub(r"[^a-zA-Z0-9_-]", "_", Path(raw_name).stem).strip("_") or "img"
+                dest = art_dir / "assets" / f"{safe_stem}{ext}"
+                length = int(self.headers.get("Content-Length") or 0)
+                if length <= 0 or length > 30 * 1024 * 1024:
+                    self._send_error_json("图片大小须在 1B ~ 30MB 之间", 400)
+                    return
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                fd, tmp_name = tempfile.mkstemp(prefix=".img_", dir=str(dest.parent))
+                try:
+                    with os.fdopen(fd, "wb") as out_f:
+                        remaining = length
+                        while remaining > 0:
+                            chunk = self.rfile.read(min(65536, remaining))
+                            if not chunk:
+                                break
+                            out_f.write(chunk)
+                            remaining -= len(chunk)
+                    os.replace(tmp_name, dest)
+                except Exception:
+                    if os.path.exists(tmp_name):
+                        os.unlink(tmp_name)
+                    raise
+                _invalidate_article_cache(slug)
+                ws_meta = _load_workspace_meta()
+                summary = _summarize_article(art_dir / "article.json", ws_meta)
+                self._send_json({"ok": True, "relPath": f"assets/{dest.name}", "summary": summary})
+            except Exception as exc:
+                self._send_error_json(f"上传图片失败: {exc}", 500)
+            return
+
+        m_art_build = re.fullmatch(r"/api/articles/([a-zA-Z0-9_-]+)/build", path)
+        if m_art_build:
+            slug = m_art_build.group(1)
+            body = self._read_json_body() if int(self.headers.get("Content-Length") or "0") > 0 else {}
+            rec = _launch_mp_build(slug, also_cover=bool(body.get("alsoCover", False)))
+            self._send_json({"ok": True, "task": rec.to_dict()}, status=202)
+            return
+
+        m_art_cov = re.fullmatch(r"/api/articles/([a-zA-Z0-9_-]+)/cover", path)
+        if m_art_cov:
+            slug = m_art_cov.group(1)
+            rec = _launch_mp_cover(slug)
+            self._send_json({"ok": True, "task": rec.to_dict()}, status=202)
+            return
+
+        m_art_push = re.fullmatch(r"/api/articles/([a-zA-Z0-9_-]+)/push", path)
+        if m_art_push:
+            slug = m_art_push.group(1)
+            body = self._read_json_body() if int(self.headers.get("Content-Length") or "0") > 0 else {}
+            rec = _launch_mp_push(slug, dry_run=bool(body.get("dryRun", False)), force=bool(body.get("force", False)))
+            self._send_json({"ok": True, "task": rec.to_dict()}, status=202)
+            return
+
+        m_art_open = re.fullmatch(r"/api/articles/([a-zA-Z0-9_-]+)/open-folder", path)
+        if m_art_open:
+            slug = m_art_open.group(1)
+            target = ARTICLES_DIR / slug
+            if not target.is_dir():
+                self._send_error_json("文章目录不存在", 404)
+                return
+            subprocess.Popen(["open", str(target)])
+            self._send_json({"ok": True, "path": str(target)})
+            return
+
+        m_art_derive = re.fullmatch(r"/api/articles/([a-zA-Z0-9_-]+)/derive-episode", path)
+        if m_art_derive:
+            slug = m_art_derive.group(1)
+            body = self._read_json_body() if int(self.headers.get("Content-Length") or "0") > 0 else {}
+            rec = _launch_derive_from_article(slug, target_slug=str(body.get("targetSlug") or "").strip())
+            self._send_json({"ok": True, "task": rec.to_dict()}, status=202)
+            return
+
+        m_ep_derive = re.fullmatch(r"/api/episodes/([a-zA-Z0-9_-]+)/derive-article", path)
+        if m_ep_derive:
+            slug = m_ep_derive.group(1)
+            body = self._read_json_body() if int(self.headers.get("Content-Length") or "0") > 0 else {}
+            rec = _launch_derive_from_episode(slug, target_slug=str(body.get("targetSlug") or "").strip())
+            self._send_json({"ok": True, "task": rec.to_dict()}, status=202)
             return
 
         self._send_error_json("未知 POST 路由", 404)

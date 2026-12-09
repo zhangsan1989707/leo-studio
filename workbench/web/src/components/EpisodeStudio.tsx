@@ -1,5 +1,16 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../api';
+import {
+  IconArrowLeft,
+  IconCheck,
+  IconFilm,
+  IconFolder,
+  IconImage,
+  IconPlay,
+  IconRotateCcw,
+  IconSave,
+  IconUploadCheck,
+} from './Icons';
 import { DouyinCliPublishPanel } from './studio/DouyinCliPublishPanel';
 import { MetricsTab } from './studio/MetricsTab';
 import { Y2dToolsPanel } from './studio/Y2dToolsPanel';
@@ -65,8 +76,9 @@ export const EpisodeStudio: React.FC<Props> = ({
   const [rawJsonMode, setRawJsonMode] = useState(false);
   const [rawJsonText, setRawJsonText] = useState('');
   const [rawJsonErr, setRawJsonErr] = useState<string | null>(null);
-  const [expandedVisualJson, setExpandedVisualJson] = useState<Record<string, boolean>>({});
-  const [visualJsonErrs, setVisualJsonErrs] = useState<Record<string, string>>({});
+  const [expandedVisualJson, setExpandedVisualJson] = useState<Record<number, boolean>>({});
+  const [visualJsonErrs, setVisualJsonErrs] = useState<Record<number, string>>({});
+  const [visualJsonDrafts, setVisualJsonDrafts] = useState<Record<number, string>>({});
 
   // Live preflight validation
   const [liveVal, setLiveVal] = useState<ValidationResult | null>(null);
@@ -87,7 +99,12 @@ export const EpisodeStudio: React.FC<Props> = ({
   const [selectedCoverIdx, setSelectedCoverIdx] = useState(0);
   const [forceTts, setForceTts] = useState(false);
   const [metaDraft, setMetaDraft] = useState<EpisodeMeta | null>(null);
+  const [metaDirty, setMetaDirty] = useState(false);
+  const metaDirtyRef = useRef(false);
+  const dirtyRef = useRef(false);
+  dirtyRef.current = dirty;
   const [rebuildingPub, setRebuildingPub] = useState(false);
+  const [confirmPublish, setConfirmPublish] = useState(false);
 
   // Tag input
   const [tagInput, setTagInput] = useState('');
@@ -100,14 +117,24 @@ export const EpisodeStudio: React.FC<Props> = ({
     try {
       const res = await api.getEpisode(slug);
       setDetail(res);
-      setMetaDraft(res.summary.meta);
-      if (!preserveDraft || !dirty) {
+      if (!preserveDraft || !metaDirtyRef.current) {
+        setMetaDraft(res.summary.meta);
+        setMetaDirty(false);
+        metaDirtyRef.current = false;
+      }
+      if (!preserveDraft || !dirtyRef.current) {
         setDraft(res.script);
         setRawJsonText(JSON.stringify(res.script, null, 2));
         setRawJsonErr(null);
+        setVisualJsonDrafts({});
+        setVisualJsonErrs({});
+        if (!preserveDraft) {
+          setExpandedVisualJson({});
+        }
         setRawJsonMode(res.summary.pipeline === 'y2d');
         setSelectedCoverIdx(0);
         setDirty(false);
+        dirtyRef.current = false;
         setLiveVal(res.summary.validation);
         setLiveChars(res.summary.totalChars);
         setLiveEstSec(res.summary.estDurationSec);
@@ -158,24 +185,28 @@ export const EpisodeStudio: React.FC<Props> = ({
     });
   };
 
-  const handleSaveScript = async () => {
-    if (!draft) return;
-    if (rawJsonMode && rawJsonErr) {
+  const handleSaveScript = async (): Promise<boolean> => {
+    if (!draft) return false;
+    if (rawJsonErr) {
       onToast('JSON 语法有误，请先修正后再保存');
-      return;
+      return false;
     }
     setSaving(true);
     try {
       const res = await api.saveScript(slug, draft);
       setDirty(false);
+      dirtyRef.current = false;
       setLiveVal(res.summary.validation);
       setLiveChars(res.summary.totalChars);
       setLiveEstSec(res.summary.estDurationSec);
       setDetail((prev) => (prev ? { ...prev, summary: res.summary, script: res.script } : prev));
+      await loadEpisode(true);
       onOverviewDirty();
       onToast('✅ 脚本已原子保存并完成预检');
+      return true;
     } catch (err: any) {
       onToast(`❌ 保存失败：${err.message}`);
+      return false;
     } finally {
       setSaving(false);
     }
@@ -186,6 +217,8 @@ export const EpisodeStudio: React.FC<Props> = ({
     try {
       const res = await api.saveMeta(slug, nextMeta);
       setMetaDraft(res.meta);
+      setMetaDirty(false);
+      metaDirtyRef.current = false;
       setDetail((prev) =>
         prev ? { ...prev, summary: { ...prev.summary, meta: res.meta } } : prev
       );
@@ -275,6 +308,20 @@ export const EpisodeStudio: React.FC<Props> = ({
   };
 
   const scenes: any[] = useMemo(() => (Array.isArray(draft?.scenes) ? draft!.scenes : []), [draft]);
+  const extraCovers = useMemo(() => detail?.summary.render.extraCovers || [], [detail?.summary.render.extraCovers]);
+
+  // 切换 Tab 或离开页面时自动暂停 BGM 试听，避免后台继续出声
+  useEffect(() => {
+    if (tab !== 'media' && bgmAudioRef.current && !bgmAudioRef.current.paused) {
+      bgmAudioRef.current.pause();
+      setPreviewPlayingBgm(null);
+    }
+    return () => {
+      if (bgmAudioRef.current && !bgmAudioRef.current.paused) {
+        bgmAudioRef.current.pause();
+      }
+    };
+  }, [tab]);
 
   if (!detail || !draft || !metaDraft) {
     return (
@@ -297,7 +344,6 @@ export const EpisodeStudio: React.FC<Props> = ({
   const shortTitleLen = effectiveShortTitle.trim().length;
   const shortTitleOk = shortTitleLen >= 6 && shortTitleLen <= 16;
   const isShortFormat = (draft.contentFormat || 'short') !== 'deep';
-  const extraCovers = summary.render.extraCovers || [];
   const activeCover = extraCovers[selectedCoverIdx] || null;
   const activeCoverUrl = activeCover?.url || summary.render.coverUrl;
   const isLandscapePreview =
@@ -307,6 +353,9 @@ export const EpisodeStudio: React.FC<Props> = ({
   const moveScene = (idx: number, dir: -1 | 1) => {
     const target = idx + dir;
     if (target < 0 || target >= scenes.length) return;
+    setVisualJsonDrafts({});
+    setVisualJsonErrs({});
+    setExpandedVisualJson({});
     updateDraft((prev) => {
       const nextScenes = [...prev.scenes];
       const [item] = nextScenes.splice(idx, 1);
@@ -320,6 +369,9 @@ export const EpisodeStudio: React.FC<Props> = ({
       onToast('至少保留 1 个分镜');
       return;
     }
+    setVisualJsonDrafts({});
+    setVisualJsonErrs({});
+    setExpandedVisualJson({});
     updateDraft((prev) => ({
       ...prev,
       scenes: prev.scenes.filter((_: any, i: number) => i !== idx),
@@ -397,8 +449,9 @@ export const EpisodeStudio: React.FC<Props> = ({
       {/* 顶部栏 */}
       <div className="page-header mb-14">
         <div className="flex items-start gap-12">
-          <button className="btn btn-sm" onClick={onBack}>
-            ← 返回看板
+          <button className="btn btn-sm btn-ghost" onClick={onBack}>
+            <IconArrowLeft size={14} />
+            返回看板
           </button>
           <div>
             <div className="flex items-center gap-8 flex-wrap">
@@ -432,26 +485,33 @@ export const EpisodeStudio: React.FC<Props> = ({
               }
             }}
           >
-            📂 打开目录
+            <IconFolder size={13} />
+            打开目录
           </button>
           <button className="btn btn-sm" onClick={onOpenStudio}>
-            🎬 Studio
+            <IconFilm size={13} />
+            Studio
           </button>
           <button
             className={`btn btn-sm ${dirty ? 'btn-primary' : ''}`}
             disabled={saving || !dirty}
             onClick={handleSaveScript}
           >
-            {saving ? '保存中...' : '💾 保存脚本'}
+            <IconSave size={13} />
+            {saving ? '保存中...' : '保存脚本'}
           </button>
           <button
             className="btn btn-sm btn-green"
             onClick={async () => {
-              if (dirty) await handleSaveScript();
+              if (dirty) {
+                const ok = await handleSaveScript();
+                if (!ok) return;
+              }
               onStartRender(slug, { forceTts });
             }}
           >
-            🚀 渲染成片
+            <IconPlay size={13} />
+            渲染成片
           </button>
         </div>
       </div>
@@ -498,6 +558,8 @@ export const EpisodeStudio: React.FC<Props> = ({
                     setRawJsonMode((v) => !v);
                     setRawJsonText(JSON.stringify(draft, null, 2));
                     setRawJsonErr(null);
+                    setVisualJsonDrafts({});
+                    setVisualJsonErrs({});
                   }}
                 >
                   {rawJsonMode ? '📋 切回混合表单模式' : '{ } 切换整篇原始 JSON'}
@@ -523,6 +585,8 @@ export const EpisodeStudio: React.FC<Props> = ({
                       const parsed = JSON.parse(txt);
                       setDraft(parsed);
                       setRawJsonErr(null);
+                      setVisualJsonDrafts({});
+                      setVisualJsonErrs({});
                       setDirty(true);
                     } catch (err: any) {
                       setRawJsonErr(err.message);
@@ -785,7 +849,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                   const narWarn =
                     (isFirst && narLen > 55) || (isOutro && narLen > 35);
                   const actualSec = detail.sceneTimings[sid];
-                  const visOpen = !!expandedVisualJson[sid];
+                  const visOpen = !!expandedVisualJson[idx];
                   const vis = sc.visual || {};
 
                   const patchScene = (patch: Record<string, any>) => {
@@ -797,11 +861,23 @@ export const EpisodeStudio: React.FC<Props> = ({
                   };
 
                   const patchVisual = (vPatch: Record<string, any>) => {
+                    setVisualJsonDrafts((m) => {
+                      if (!(idx in m)) return m;
+                      const cp = { ...m };
+                      delete cp[idx];
+                      return cp;
+                    });
+                    setVisualJsonErrs((m) => {
+                      if (!(idx in m)) return m;
+                      const cp = { ...m };
+                      delete cp[idx];
+                      return cp;
+                    });
                     patchScene({ visual: { ...(sc.visual || {}), ...vPatch } });
                   };
 
                   return (
-                    <div className="scene-card" key={`${sid}-${idx}`}>
+                    <div className="scene-card" key={idx}>
                       <div className="scene-card-header">
                         <div className="flex items-center gap-8 flex-wrap">
                           <span className="badge badge-accent">#{idx + 1}</span>
@@ -841,9 +917,24 @@ export const EpisodeStudio: React.FC<Props> = ({
                           </button>
                           <button
                             className="btn btn-sm"
-                            onClick={() =>
-                              setExpandedVisualJson((m) => ({ ...m, [sid]: !m[sid] }))
-                            }
+                            onClick={() => {
+                              const nextOpen = !expandedVisualJson[idx];
+                              setExpandedVisualJson((m) => ({ ...m, [idx]: nextOpen }));
+                              if (!nextOpen) {
+                                setVisualJsonDrafts((m) => {
+                                  if (!(idx in m)) return m;
+                                  const cp = { ...m };
+                                  delete cp[idx];
+                                  return cp;
+                                });
+                                setVisualJsonErrs((m) => {
+                                  if (!(idx in m)) return m;
+                                  const cp = { ...m };
+                                  delete cp[idx];
+                                  return cp;
+                                });
+                              }
+                            }}
                           >
                             {visOpen ? '收起 visual JSON' : '{ } visual JSON'}
                           </button>
@@ -977,26 +1068,37 @@ export const EpisodeStudio: React.FC<Props> = ({
                         <div className="field">
                           <span className="field-label">
                             <span>分镜 visual JSON（完整字段自由编辑）</span>
-                            {visualJsonErrs[sid] && (
-                              <span className="text-red">{visualJsonErrs[sid]}</span>
+                            {visualJsonErrs[idx] && (
+                              <span className="text-red">{visualJsonErrs[idx]}</span>
                             )}
                           </span>
                           <textarea
                             className="textarea textarea-mono"
                             style={{ minHeight: 180 }}
-                            defaultValue={JSON.stringify(vis, null, 2)}
-                            key={`${sid}-json-${dirty ? 'd' : 'c'}`}
+                            value={visualJsonDrafts[idx] ?? JSON.stringify(vis, null, 2)}
                             onChange={(e) => {
+                              const txt = e.target.value;
+                              setVisualJsonDrafts((m) => ({ ...m, [idx]: txt }));
                               try {
-                                const parsed = JSON.parse(e.target.value);
+                                const parsed = JSON.parse(txt);
                                 setVisualJsonErrs((m) => {
                                   const cp = { ...m };
-                                  delete cp[sid];
+                                  delete cp[idx];
                                   return cp;
                                 });
                                 patchScene({ visual: parsed });
                               } catch (err: any) {
-                                setVisualJsonErrs((m) => ({ ...m, [sid]: err.message }));
+                                setVisualJsonErrs((m) => ({ ...m, [idx]: err.message }));
+                              }
+                            }}
+                            onBlur={() => {
+                              if (!visualJsonErrs[idx]) {
+                                setVisualJsonDrafts((m) => {
+                                  if (!(idx in m)) return m;
+                                  const cp = { ...m };
+                                  delete cp[idx];
+                                  return cp;
+                                });
                               }
                             }}
                           />
@@ -1415,11 +1517,15 @@ export const EpisodeStudio: React.FC<Props> = ({
               <button
                 className="btn btn-primary"
                 onClick={async () => {
-                  if (dirty) await handleSaveScript();
+                  if (dirty) {
+                    const ok = await handleSaveScript();
+                    if (!ok) return;
+                  }
                   onStartRender(slug, { forceTts });
                 }}
               >
-                🎬 {summary.render.hasFinal ? '重新渲染成片与封面' : '首次渲染成片与封面'}
+                <IconPlay size={14} />
+                {summary.render.hasFinal ? '重新渲染成片与封面' : '首次渲染成片与封面'}
               </button>
               <div className="flex gap-8">
                 <button
@@ -1433,21 +1539,26 @@ export const EpisodeStudio: React.FC<Props> = ({
                     }
                   }}
                 >
-                  📂 Finder 打开目录
+                  <IconFolder size={13} />
+                  打开目录
                 </button>
                 <button
                   className="btn btn-sm flex-1"
                   onClick={async () => {
-                    if (dirty) await handleSaveScript();
+                    if (dirty) {
+                      const ok = await handleSaveScript();
+                      if (!ok) return;
+                    }
                     onStartCoverRender(slug);
                   }}
                 >
-                  🖼️ 3秒重渲封面
+                  <IconImage size={13} />
+                  重渲封面
                 </button>
               </div>
               {summary.render.hasDuplicateOutDirs && (
                 <div className="text-xs text-amber">
-                  ⚠️ 检测到重复输出目录，建议点击左侧「一键整理 out/ 目录」自动合并归位。
+                  ⚠️ 检测到重复输出目录，建议点击左侧「整理目录」自动合并归位。
                 </div>
               )}
             </div>
@@ -1469,29 +1580,49 @@ export const EpisodeStudio: React.FC<Props> = ({
                     <span className="ep-slug">📁 {summary.render.outRelPath || `out/${slug}`}</span>
                   </div>
                   <div className="text-sm text-muted mt-4">
-                    手工上传完平台后，点右侧按钮自动标记已发布并将文件夹移入 out/已发布/{slug}-已发布
+                    手工上传完平台后，点右侧「标为已发并归档」自动将文件夹移入 out/已发布/{slug}-已发布
                   </div>
                 </div>
                 <div className="flex gap-8">
                   {(summary.render.outBucket || 'pending') === 'pending' ? (
-                    <button
-                      className={`btn btn-sm ${summary.primaryPlatform === 'douyin' ? 'btn-douyin' : 'btn-wechat'}`}
-                      onClick={async () => {
-                        try {
-                          const res = await api.markPublished(slug, {
-                            platform: summary.primaryPlatform,
-                            moveDir: true,
-                          });
-                          await loadEpisode(true);
-                          onOverviewDirty();
-                          onToast(res.movedTo ? `✅ 已标记发布并归档至 ${res.movedTo}` : '✅ 已标记发布');
-                        } catch (err: any) {
-                          onToast(`❌ ${err.message}`);
-                        }
-                      }}
-                    >
-                      ✅ 标记已发并归档目录
-                    </button>
+                    confirmPublish ? (
+                      <div className="confirm-inline">
+                        <button
+                          className={`btn btn-sm ${summary.primaryPlatform === 'douyin' ? 'btn-douyin-solid' : 'btn-wechat-solid'}`}
+                          onClick={async () => {
+                            setConfirmPublish(false);
+                            try {
+                              const res = await api.markPublished(slug, {
+                                platform: summary.primaryPlatform,
+                                moveDir: true,
+                              });
+                              await loadEpisode(true);
+                              onOverviewDirty();
+                              onToast(res.movedTo ? `✅ 已标记发布并归档至 ${res.movedTo}` : '✅ 已标记发布');
+                            } catch (err: any) {
+                              onToast(`❌ ${err.message}`);
+                            }
+                          }}
+                        >
+                          <IconCheck size={13} />
+                          确认已发并归档
+                        </button>
+                        <button
+                          className="btn btn-sm btn-ghost"
+                          onClick={() => setConfirmPublish(false)}
+                        >
+                          取消
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        className={`btn btn-sm ${summary.primaryPlatform === 'douyin' ? 'btn-douyin' : 'btn-wechat'}`}
+                        onClick={() => setConfirmPublish(true)}
+                      >
+                        <IconUploadCheck size={13} />
+                        标为已发并归档
+                      </button>
+                    )
                   ) : (
                     <button
                       className="btn btn-sm"
@@ -1506,7 +1637,8 @@ export const EpisodeStudio: React.FC<Props> = ({
                         }
                       }}
                     >
-                      ↩️ 撤销归档并移回待发
+                      <IconRotateCcw size={13} />
+                      移回待发
                     </button>
                   )}
                 </div>
@@ -1524,9 +1656,15 @@ export const EpisodeStudio: React.FC<Props> = ({
               finalSizeMb={summary.render.finalSizeMb}
               actualDurationSec={summary.render.actualDurationSec}
               hasCover={summary.render.hasCover}
+              coverUrl={summary.render.coverUrl}
+              extraCovers={extraCovers}
               outRelPath={summary.render.outRelPath || `out/${slug}`}
               onToast={onToast}
               onTaskStarted={onTaskStarted}
+              onCoverUpdated={() => {
+                loadEpisode(true);
+                onOverviewDirty();
+              }}
             />
 
             {/* 双平台发布打卡 */}
@@ -1589,15 +1727,17 @@ export const EpisodeStudio: React.FC<Props> = ({
                           style={{ padding: '5px 8px', fontSize: 12 }}
                           placeholder="作品链接（可选）"
                           value={p.url || ''}
-                          onChange={(e) =>
+                          onChange={(e) => {
                             setMetaDraft({
                               ...metaDraft,
                               platforms: {
                                 ...metaDraft.platforms,
                                 [plat]: { ...p, url: e.target.value },
                               },
-                            })
-                          }
+                            });
+                            setMetaDirty(true);
+                            metaDirtyRef.current = true;
+                          }}
                           onBlur={() => handleSaveMeta(metaDraft, true)}
                         />
                       </div>
@@ -1743,7 +1883,11 @@ export const EpisodeStudio: React.FC<Props> = ({
       {tab === 'metrics' && (
         <MetricsTab
           metaDraft={metaDraft}
-          onChange={setMetaDraft}
+          onChange={(next) => {
+            setMetaDraft(next);
+            setMetaDirty(true);
+            metaDirtyRef.current = true;
+          }}
           onSave={(next) => handleSaveMeta(next)}
         />
       )}

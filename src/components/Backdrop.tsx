@@ -186,7 +186,8 @@ export const BrandHud: React.FC<{
   progress: number;
   onDarkBg?: boolean;
   styleC?: EpisodeScript['styleC'];
-}> = ({ accountName, accountTag, chapters, activeIndex, progress, onDarkBg = false, styleC }) => {
+  hideBrandLogo?: boolean;
+}> = ({ accountName, accountTag, chapters, activeIndex, progress, onDarkBg = false, styleC, hideBrandLogo = false }) => {
   const th = useTheme();
   const nameColor = onDarkBg ? '#FFFFFF' : th.text;
   const tagColor = onDarkBg ? th.accent : th.isLight ? th.accent : th.cyan;
@@ -299,34 +300,38 @@ export const BrandHud: React.FC<{
   return (
     <div style={{ position: 'absolute', top: 96, left: 48, right: 48, zIndex: 50, fontFamily: FONT }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <div
-            style={{
-              width: 64,
-              height: 64,
-              borderRadius: '50%',
-              overflow: 'hidden',
-              border: `3px solid ${th.isLight ? th.accent : th.cyan}`,
-              boxShadow: `0 4px 16px ${th.accentGlow}`,
-            }}
-          >
-            <Img src={staticFile('brand/logo.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-          </div>
-          <div>
+        {hideBrandLogo ? (
+          <div />
+        ) : (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <div
               style={{
-                color: nameColor,
-                fontSize: 32,
-                fontWeight: 900,
-                lineHeight: 1.1,
-                textShadow: onDarkBg ? '0 2px 10px rgba(0,0,0,0.65)' : 'none',
+                width: 64,
+                height: 64,
+                borderRadius: '50%',
+                overflow: 'hidden',
+                border: `3px solid ${th.isLight ? th.accent : th.cyan}`,
+                boxShadow: `0 4px 16px ${th.accentGlow}`,
               }}
             >
-              {accountName}
+              <Img src={staticFile('brand/logo.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
-            <div style={{ color: tagColor, fontSize: 18, fontWeight: 800, letterSpacing: 3 }}>{accountTag}</div>
+            <div>
+              <div
+                style={{
+                  color: nameColor,
+                  fontSize: 32,
+                  fontWeight: 900,
+                  lineHeight: 1.1,
+                  textShadow: onDarkBg ? '0 2px 10px rgba(0,0,0,0.65)' : 'none',
+                }}
+              >
+                {accountName}
+              </div>
+              <div style={{ color: tagColor, fontSize: 18, fontWeight: 800, letterSpacing: 3 }}>{accountTag}</div>
+            </div>
           </div>
-        </div>
+        )}
         <div
           style={{
             color: th.accentText,

@@ -1,0 +1,796 @@
+import React, { useCallback, useEffect, useState } from 'react';
+import { api } from '../api';
+import type { ArticleDetailResponse, TaskRecord, ValidationResult } from '../types';
+
+export type ArticleStudioTab = 'edit' | 'assets' | 'preview' | 'publish';
+
+interface Props {
+  slug: string;
+  initialTab?: ArticleStudioTab;
+  refreshSignal: number;
+  onBack: () => void;
+  onToast: (msg: string) => void;
+  onOverviewDirty: () => void;
+  onTaskStarted: (task: TaskRecord) => void;
+  onOpenEpisode: (slug: string) => void;
+}
+
+export const ArticleStudio: React.FC<Props> = ({
+  slug,
+  initialTab = 'edit',
+  refreshSignal,
+  onBack,
+  onToast,
+  onOverviewDirty,
+  onTaskStarted,
+  onOpenEpisode,
+}) => {
+  const [tab, setTab] = useState<ArticleStudioTab>(initialTab);
+  const [detail, setDetail] = useState<ArticleDetailResponse | null>(null);
+  const [articleJson, setArticleJson] = useState<Record<string, any>>({});
+  const [markdown, setMarkdown] = useState('');
+  const [sources, setSources] = useState('');
+  const [formattedHtml, setFormattedHtml] = useState('');
+  const [liveValidation, setLiveValidation] = useState<ValidationResult | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+
+  const loadDetail = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await api.getArticle(slug);
+      setDetail(res);
+      setArticleJson(res.article || {});
+      setMarkdown(res.markdown || '');
+      setSources(res.sources || '');
+      setFormattedHtml(res.formattedHtml || '');
+      setLiveValidation(res.summary.validation);
+    } catch (err: any) {
+      onToast(`❌ 加载文章失败：${err.message}`);
+    } finally {
+      setLoading(false);
+    }
+  }, [slug, onToast]);
+
+  useEffect(() => {
+    setTab(initialTab);
+  }, [initialTab, slug]);
+
+  useEffect(() => {
+    loadDetail();
+  }, [loadDetail, refreshSignal]);
+
+  const handleSave = async () => {
+    setSaving(true);
+    try {
+      const res = await api.saveArticle(slug, {
+        article: articleJson,
+        markdown,
+        sources,
+      });
+      setFormattedHtml(res.formattedHtml);
+      setLiveValidation(res.summary.validation);
+      setDetail((prev) => (prev ? { ...prev, summary: res.summary, article: res.article } : prev));
+      onOverviewDirty();
+      onToast('✅ 已保存 article.json 与正文 Markdown');
+    } catch (err: any) {
+      onToast(`❌ 保存失败：${err.message}`);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleValidateDraft = async () => {
+    try {
+      const res = await api.validateArticleDraft(slug, { article: articleJson, markdown });
+      setLiveValidation(res.validation);
+      onToast(
+        res.validation.status === 'ok'
+          ? '✅ 红线质检全部通过'
+          : `⚠️ 质检完成：${res.validation.errors.length} 错误，${res.validation.warnings.length} 提醒`
+      );
+    } catch (err: any) {
+      onToast(`❌ 质检失败：${err.message}`);
+    }
+  };
+
+  const handleUploadImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const res = await api.uploadArticleImage(slug, file);
+      setDetail((prev) => (prev ? { ...prev, summary: res.summary } : prev));
+      onOverviewDirty();
+      onToast(`✅ 已上传配图：${res.relPath}`);
+    } catch (err: any) {
+      onToast(`❌ ${err.message}`);
+    } finally {
+      setUploading(false);
+      e.target.value = '';
+    }
+  };
+
+  const handleBuild = async (alsoCover = false) => {
+    try {
+      const res = await api.buildArticle(slug, alsoCover);
+      onTaskStarted(res.task);
+      onToast('⚡ 已启动公众号 HTML 构建');
+    } catch (err: any) {
+      onToast(`❌ ${err.message}`);
+    }
+  };
+
+  const handleRenderCover = async () => {
+    try {
+      await api.saveArticle(slug, { article: articleJson });
+      const res = await api.renderArticleCover(slug);
+      onTaskStarted(res.task);
+      onToast('🖼️ 正在合成 2.35:1 + 1:1 安全区双封面');
+    } catch (err: any) {
+      onToast(`❌ ${err.message}`);
+    }
+  };
+
+  const handlePush = async (dryRun = false) => {
+    try {
+      const res = await api.pushArticleDraft(slug, { dryRun });
+      onTaskStarted(res.task);
+      onToast(dryRun ? '🧪 正在预演推送检查' : '🚀 正在推送至微信公众号草稿箱');
+    } catch (err: any) {
+      onToast(`❌ ${err.message}`);
+    }
+  };
+
+  const handleDeriveEpisode = async () => {
+    try {
+      const res = await api.deriveEpisodeFromArticle(slug);
+      onTaskStarted(res.task);
+      onToast('🎬 正在从本文一键派生同源短视频脚手架');
+    } catch (err: any) {
+      onToast(`❌ ${err.message}`);
+    }
+  };
+
+  const updateMetaPatch = async (patch: Record<string, any>) => {
+    try {
+      const res = await api.saveArticleMeta(slug, patch);
+      setDetail((prev) =>
+        prev ? { ...prev, summary: { ...prev.summary, meta: res.meta } } : prev
+      );
+      onOverviewDirty();
+      onToast('✅ 已保存发布状态与复盘指标');
+    } catch (err: any) {
+      onToast(`❌ ${err.message}`);
+    }
+  };
+
+  if (loading || !detail) {
+    return <div className="card p-48 text-center text-muted">正在加载公众号文章 {slug}...</div>;
+  }
+
+  const { summary } = detail;
+  const coverCfg = articleJson.cover || {};
+  const val = liveValidation || summary.validation;
+  const titleLen = String(articleJson.title || '').length;
+
+  return (
+    <div>
+      <div className="page-header">
+        <div>
+          <div className="flex items-center gap-8 mb-6">
+            <button className="btn btn-sm" onClick={onBack}>
+              ← 返回公众号队列
+            </button>
+            <span className="font-mono text-xs text-muted">articles/{slug}/</span>
+            {summary.linkedEpisode && (
+              <button
+                className="btn btn-sm"
+                onClick={() => onOpenEpisode(summary.linkedEpisode)}
+              >
+                🎬 打开同源视频 ({summary.linkedEpisode})
+              </button>
+            )}
+          </div>
+          <h1 className="page-title">{articleJson.title || slug}</h1>
+        </div>
+        <div className="header-actions">
+          <button className="btn btn-sm" onClick={() => api.openArticleFolder(slug)}>
+            📂 打开目录
+          </button>
+          <button className="btn btn-sm" onClick={handleValidateDraft}>
+            🔍 实时质检
+          </button>
+          <button className="btn btn-sm" onClick={() => handleBuild(false)}>
+            ⚙️ 构建 HTML
+          </button>
+          <button className="btn btn-primary" onClick={handleSave} disabled={saving}>
+            {saving ? '保存中...' : '💾 保存修改'}
+          </button>
+        </div>
+      </div>
+
+      {/* 4 个极简 Tab */}
+      <div className="pill-group mb-16">
+        <button className={`filter-pill ${tab === 'edit' ? 'active' : ''}`} onClick={() => setTab('edit')}>
+          ✍️ 正文与红线
+        </button>
+        <button className={`filter-pill ${tab === 'assets' ? 'active' : ''}`} onClick={() => setTab('assets')}>
+          🖼️ 配图与封面 ({summary.assets.length})
+        </button>
+        <button className={`filter-pill ${tab === 'preview' ? 'active' : ''}`} onClick={() => setTab('preview')}>
+          📱 手机排版预览
+        </button>
+        <button className={`filter-pill ${tab === 'publish' ? 'active' : ''}`} onClick={() => setTab('publish')}>
+          🚀 推送与复盘
+        </button>
+      </div>
+
+      {/* Tab 1: 正文与红线 */}
+      {tab === 'edit' && (
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: 16, alignItems: 'start' }}>
+          <div className="flex-col gap-12">
+            <div className="card flex-col gap-10">
+              <div className="form-grid-2">
+                <label className="field">
+                  <span className="field-label">
+                    文章标题（当前 {titleLen} 字 · 建议 ≤28 字）
+                  </span>
+                  <input
+                    className="input"
+                    value={articleJson.title || ''}
+                    onChange={(e) => setArticleJson({ ...articleJson, title: e.target.value })}
+                  />
+                </label>
+                <label className="field">
+                  <span className="field-label">北京排期（YYYY-MM-DD，单日唯一防撞车）</span>
+                  <div className="flex gap-6">
+                    <input
+                      className="input flex-1"
+                      type="date"
+                      value={articleJson.scheduleDateBjt || ''}
+                      onChange={(e) =>
+                        setArticleJson({ ...articleJson, scheduleDateBjt: e.target.value })
+                      }
+                    />
+                    <select
+                      className="select"
+                      style={{ width: 96 }}
+                      value={articleJson.scheduleSlotBjt || '20:30'}
+                      onChange={(e) =>
+                        setArticleJson({ ...articleJson, scheduleSlotBjt: e.target.value })
+                      }
+                    >
+                      <option value="07:45">07:45</option>
+                      <option value="12:00">12:00</option>
+                      <option value="20:30">20:30</option>
+                    </select>
+                  </div>
+                </label>
+              </div>
+
+              <div className="form-grid-2">
+                <div className="flex gap-8">
+                  <label className="field flex-1">
+                    <span className="field-label">内容轨道（70/30）</span>
+                    <select
+                      className="select"
+                      value={articleJson.track || 'bigtech_capital'}
+                      onChange={(e) => setArticleJson({ ...articleJson, track: e.target.value })}
+                    >
+                      <option value="bigtech_capital">70% 科技商业/算力深度</option>
+                      <option value="ai_tools_config">30% AI工具/配置实测</option>
+                    </select>
+                  </label>
+                  <label className="field" style={{ width: 90 }}>
+                    <span className="field-label">分级</span>
+                    <select
+                      className="select"
+                      value={articleJson.tier || 'A'}
+                      onChange={(e) => setArticleJson({ ...articleJson, tier: e.target.value })}
+                    >
+                      <option value="A">A 级</option>
+                      <option value="B">B 级</option>
+                      <option value="C">C 级</option>
+                    </select>
+                  </label>
+                </div>
+                <div className="flex gap-8">
+                  <label className="field flex-1">
+                    <span className="field-label">原生合集标签</span>
+                    <input
+                      className="input"
+                      value={articleJson.collectionTag || ''}
+                      onChange={(e) =>
+                        setArticleJson({ ...articleJson, collectionTag: e.target.value })
+                      }
+                    />
+                  </label>
+                  <label className="field" style={{ width: 120 }}>
+                    <span className="field-label">CTA 关键词</span>
+                    <input
+                      className="input"
+                      value={articleJson.ctaKeyword || ''}
+                      onChange={(e) =>
+                        setArticleJson({ ...articleJson, ctaKeyword: e.target.value })
+                      }
+                    />
+                  </label>
+                </div>
+              </div>
+
+              <label className="field">
+                <span className="field-label">阅读原文 URL（开源仓库 / 官方报告，破 0 跳转）</span>
+                <input
+                  className="input"
+                  placeholder="https://..."
+                  value={articleJson.sourceUrl || ''}
+                  onChange={(e) => setArticleJson({ ...articleJson, sourceUrl: e.target.value })}
+                />
+              </label>
+            </div>
+
+            <div className="card flex-col gap-8">
+              <div className="flex items-center justify-between">
+                <span className="text-sm fw-strong">正文 Markdown（article.md）</span>
+                <span className="text-xs text-muted">
+                  当前 {summary.wordCount} 字 · {summary.imageCount} 张图
+                </span>
+              </div>
+              <textarea
+                className="textarea textarea-mono"
+                style={{ minHeight: 460, lineHeight: 1.7 }}
+                value={markdown}
+                onChange={(e) => setMarkdown(e.target.value)}
+              />
+            </div>
+
+            <div className="card flex-col gap-8">
+              <span className="text-sm fw-strong">外部资料内参（sources.md，构建时物理隔离，永不进正文）</span>
+              <textarea
+                className="textarea textarea-mono"
+                style={{ minHeight: 120 }}
+                value={sources}
+                onChange={(e) => setSources(e.target.value)}
+              />
+            </div>
+          </div>
+
+          {/* 右侧实时红线质检栏 */}
+          <div className="card flex-col gap-10" style={{ position: 'sticky', top: 16 }}>
+            <div className="flex items-center justify-between">
+              <span className="text-sm fw-strong">公众号红线质检</span>
+              <span
+                className={`badge ${
+                  val.status === 'error'
+                    ? 'badge-err'
+                    : val.status === 'warn'
+                      ? 'badge-warn'
+                      : 'badge-ok'
+                }`}
+              >
+                {val.status === 'error' ? '阻断项' : val.status === 'warn' ? '待优化' : '全部通过'}
+              </span>
+            </div>
+
+            {val.errors.length === 0 && val.warnings.length === 0 && (
+              <div className="alert-item alert-ok">✅ 标题、排期防撞车、配图密度、无泄漏全部达标</div>
+            )}
+
+            {val.errors.map((err, i) => (
+              <div key={`e-${i}`} className="alert-item alert-err">
+                ❌ {err}
+              </div>
+            ))}
+            {val.warnings.map((w, i) => (
+              <div key={`w-${i}`} className="alert-item alert-warn">
+                ⚠️ {w}
+              </div>
+            ))}
+
+            <div className="flex-col gap-6 pt-8" style={{ borderTop: '1px solid var(--border)' }}>
+              <span className="text-xs text-muted">一题多吃 · 跨平台派生</span>
+              <button className="btn btn-sm w-full" onClick={handleDeriveEpisode}>
+                🎬 一键派生同源短视频脚本
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 2: 配图与封面（双框安全区预览） */}
+      {tab === 'assets' && (
+        <div className="flex-col gap-16">
+          <div className="card flex-col gap-12">
+            <div className="flex items-center justify-between flex-wrap gap-8">
+              <div>
+                <div className="text-sm fw-strong">封面双框实时校验（2.35:1 横幅 + 中间 1:1 信息流安全区）</div>
+                <div className="text-xs text-muted">
+                  所有核心大字与人物面部锁死在正中间 766×766 区域，防止微信列表与聊天转发切字切头
+                </div>
+              </div>
+              <button className="btn btn-primary btn-sm" onClick={handleRenderCover}>
+                🖼️ 3 秒合成双封面
+              </button>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 14, alignItems: 'start' }}>
+              <div className="flex-col gap-6">
+                <span className="text-xs text-muted">2.35:1 完整头图（1800×766）</span>
+                <div
+                  style={{
+                    border: '1px solid var(--border)',
+                    borderRadius: 6,
+                    overflow: 'hidden',
+                    background: 'var(--surface-2)',
+                    aspectRatio: '1800 / 766',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  {summary.build.coverUrl ? (
+                    <img
+                      src={summary.build.coverUrl}
+                      alt="2.35:1 cover"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                  ) : (
+                    <span className="text-xs text-muted">点击右上角「3 秒合成双封面」生成</span>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex-col gap-6">
+                <span className="text-xs text-accent">1:1 居中安全区裁切实况（766×766）</span>
+                <div
+                  style={{
+                    border: '1px solid var(--accent)',
+                    borderRadius: 6,
+                    overflow: 'hidden',
+                    background: 'var(--surface-2)',
+                    aspectRatio: '1 / 1',
+                    maxWidth: 260,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  {summary.build.cover1x1Url ? (
+                    <img
+                      src={summary.build.cover1x1Url}
+                      alt="1:1 safe zone"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                  ) : (
+                    <span className="text-xs text-muted">待生成</span>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* 封面文案与底图配置 */}
+            <div className="form-grid-2">
+              <label className="field">
+                <span className="field-label">封面底图（bgImage，相对路径如 assets/photo-01.jpg）</span>
+                <input
+                  className="input font-mono"
+                  value={coverCfg.bgImage || ''}
+                  onChange={(e) =>
+                    setArticleJson({
+                      ...articleJson,
+                      cover: { ...coverCfg, bgImage: e.target.value },
+                    })
+                  }
+                />
+              </label>
+              <label className="field">
+                <span className="field-label">前景人物图（fgImage，可选）</span>
+                <input
+                  className="input font-mono"
+                  value={coverCfg.fgImage || ''}
+                  onChange={(e) =>
+                    setArticleJson({
+                      ...articleJson,
+                      cover: { ...coverCfg, fgImage: e.target.value },
+                    })
+                  }
+                />
+              </label>
+              <label className="field">
+                <span className="field-label">主标题第 1 行（白字，≤10 字）</span>
+                <input
+                  className="input"
+                  value={coverCfg.h1 || ''}
+                  onChange={(e) =>
+                    setArticleJson({
+                      ...articleJson,
+                      cover: { ...coverCfg, h1: e.target.value },
+                    })
+                  }
+                />
+              </label>
+              <label className="field">
+                <span className="field-label">主标题第 2 行（高对比彩字，≤10 字）</span>
+                <input
+                  className="input"
+                  value={coverCfg.h2 || ''}
+                  onChange={(e) =>
+                    setArticleJson({
+                      ...articleJson,
+                      cover: { ...coverCfg, h2: e.target.value },
+                    })
+                  }
+                />
+              </label>
+              <label className="field">
+                <span className="field-label">顶部胶囊标签</span>
+                <input
+                  className="input"
+                  value={coverCfg.badge || ''}
+                  onChange={(e) =>
+                    setArticleJson({
+                      ...articleJson,
+                      cover: { ...coverCfg, badge: e.target.value },
+                    })
+                  }
+                />
+              </label>
+              <label className="field">
+                <span className="field-label">底部副标题条</span>
+                <input
+                  className="input"
+                  value={coverCfg.sub || ''}
+                  onChange={(e) =>
+                    setArticleJson({
+                      ...articleJson,
+                      cover: { ...coverCfg, sub: e.target.value },
+                    })
+                  }
+                />
+              </label>
+            </div>
+          </div>
+
+          {/* 正文配图池 */}
+          <div className="card flex-col gap-12">
+            <div className="flex items-center justify-between flex-wrap gap-8">
+              <span className="text-sm fw-strong">正文实景配图池（articles/{slug}/assets/）</span>
+              <label className="btn btn-sm" style={{ cursor: 'pointer' }}>
+                {uploading ? '上传中...' : '📤 上传本地图片'}
+                <input
+                  type="file"
+                  accept="image/*"
+                  style={{ display: 'none' }}
+                  onChange={handleUploadImage}
+                  disabled={uploading}
+                />
+              </label>
+            </div>
+
+            {summary.assets.length === 0 ? (
+              <div className="text-sm text-muted p-24 text-center">
+                暂无配图，请上传无版权高清实拍图或实测截图
+              </div>
+            ) : (
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
+                  gap: 10,
+                }}
+              >
+                {summary.assets.map((img) => (
+                  <div
+                    key={img.relPath}
+                    style={{
+                      background: 'var(--surface-2)',
+                      border: '1px solid var(--border)',
+                      borderRadius: 6,
+                      overflow: 'hidden',
+                    }}
+                  >
+                    <img
+                      src={img.url}
+                      alt={img.name}
+                      style={{ width: '100%', height: 112, objectFit: 'cover', display: 'block' }}
+                    />
+                    <div style={{ padding: 8 }} className="flex-col gap-4">
+                      <div className="text-xs font-mono truncate" title={img.relPath}>
+                        {img.name}
+                      </div>
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="text-xs text-faint">{img.sizeKb} KB</span>
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          style={{ padding: '2px 6px', fontSize: 11 }}
+                          onClick={() => {
+                            navigator.clipboard.writeText(`![${img.name}](${img.relPath})`);
+                            onToast(`📋 已复制 Markdown 引用：${img.relPath}`);
+                          }}
+                        >
+                          复制引用
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Tab 3: 375px 手机排版实时预览 */}
+      {tab === 'preview' && (
+        <div className="flex-col gap-12 items-center">
+          <div className="flex items-center justify-between w-full">
+            <span className="text-sm text-muted">
+              现代极简风微信合规 HTML（零 ul/li、内联浅灰表头、浅灰代码块卡片）
+            </span>
+            <button className="btn btn-primary btn-sm" onClick={() => handleBuild(false)}>
+              ⚙️ 重新构建 formatted.html
+            </button>
+          </div>
+          <div
+            style={{
+              width: 390,
+              maxWidth: '100%',
+              background: '#ffffff',
+              color: '#2c2c2c',
+              borderRadius: 12,
+              border: '1px solid var(--border-strong)',
+              padding: '20px 16px',
+              maxHeight: '75vh',
+              overflowY: 'auto',
+            }}
+          >
+            <h1 style={{ fontSize: 20, fontWeight: 700, color: '#111827', margin: '0 0 8px', lineHeight: 1.4 }}>
+              {articleJson.title || slug}
+            </h1>
+            <div style={{ fontSize: 12, color: '#6b7280', marginBottom: 16 }}>
+              {articleJson.author || 'Leohang'} · {articleJson.collectionTag || 'AI风向标'}
+            </div>
+            <div
+              dangerouslySetInnerHTML={{
+                __html: formattedHtml.replace(
+                  /src=["'](assets\/[^"']+)["']/g,
+                  `src="/media/articles/${encodeURIComponent(slug)}/$1"`
+                ),
+              }}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Tab 4: 推送与流量主复盘 */}
+      {tab === 'publish' && (
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, alignItems: 'start' }}>
+          <div className="card flex-col gap-12">
+            <div className="flex items-center justify-between">
+              <span className="text-sm fw-strong">推送微信公众号草稿箱</span>
+              <span className={`badge ${detail.mpStatus.configured ? 'badge-ok' : 'badge-warn'}`}>
+                {detail.mpStatus.configured ? '凭证已配置' : '缺少 .env'}
+              </span>
+            </div>
+            <div className="text-xs text-muted lh-normal">
+              自动流程：红线校验 → 拉取草稿箱防重 → 上传 2.35:1 封面 → 批量上传正文图片并替换微信 CDN 链接 → 写入草稿箱并开启留言与阅读原文。
+            </div>
+            <div className="flex gap-8 flex-wrap">
+              <button className="btn btn-sm" onClick={() => handlePush(true)}>
+                🧪 预演检查 (Dry Run)
+              </button>
+              <button className="btn btn-primary btn-sm" onClick={() => handlePush(false)}>
+                🚀 一键推送到草稿箱
+              </button>
+              <button
+                className="btn btn-sm"
+                onClick={() =>
+                  updateMetaPatch({
+                    status: 'published',
+                    publishedAtBjt: new Date().toISOString().slice(0, 10),
+                  })
+                }
+              >
+                ✅ 标记已在微信后台发布
+              </button>
+            </div>
+
+            {summary.meta.pushedAtBjt && (
+              <div className="alert-item alert-ok">
+                最近推送：{summary.meta.pushedAtBjt}（{summary.meta.pushedAtPst}）
+              </div>
+            )}
+
+            <div className="flex-col gap-8 pt-8" style={{ borderTop: '1px solid var(--border)' }}>
+              <span className="text-sm fw-strong">微信后台发前必检 Checklist</span>
+              {(
+                [
+                  ['originalDeclared', '已勾选原创声明'],
+                  ['inlineAdEnabled', '已开启智能插入文中广告 + 文末广告'],
+                  ['collectionTagged', `已挂载原生合集（${articleJson.collectionTag || '待填'}）`],
+                  ['sourceUrlChecked', '已核对「阅读原文」链接'],
+                  ['safeZoneChecked', '已核对 1:1 信息流安全区封面不切字'],
+                ] as const
+              ).map(([key, label]) => (
+                <label key={key} className="flex items-center gap-8 text-sm" style={{ cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={Boolean(summary.meta.checklist[key])}
+                    onChange={(e) =>
+                      updateMetaPatch({
+                        checklist: { ...summary.meta.checklist, [key]: e.target.checked },
+                      })
+                    }
+                  />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* 流量主 48h + 7d 复盘录入 */}
+          <div className="card flex-col gap-12">
+            <div className="flex items-center justify-between">
+              <span className="text-sm fw-strong">流量主复盘（48h 破池线 + 7d RPM）</span>
+              {summary.meta.metrics.rpm != null && (
+                <span className="badge badge-accent">RPM ¥{summary.meta.metrics.rpm} / 千读</span>
+              )}
+            </div>
+            <div className="text-xs text-muted">
+              48h 晋级线：推荐 ≥100 / 聊天转发 ≥5 / 收藏 ≥3；转发 ≥10 立即追更续集。
+            </div>
+            <div className="form-grid-2">
+              {(
+                [
+                  ['views48h', '48h 总阅读'],
+                  ['recommend48h', '48h 推荐阅读'],
+                  ['shares48h', '48h 聊天转发'],
+                  ['collects48h', '48h 微信收藏'],
+                  ['views7d', '7 天总阅读'],
+                  ['search7d', '7 天搜一搜'],
+                  ['revenueYuan', '单篇流量主收入 (元)'],
+                ] as const
+              ).map(([k, lbl]) => (
+                <label key={k} className="field">
+                  <span className="field-label">{lbl}</span>
+                  <input
+                    className="input"
+                    type="number"
+                    step={k === 'revenueYuan' ? '0.01' : '1'}
+                    value={summary.meta.metrics[k] ?? ''}
+                    onChange={(e) => {
+                      const v = e.target.value === '' ? null : Number(e.target.value);
+                      setDetail((prev) =>
+                        prev
+                          ? {
+                              ...prev,
+                              summary: {
+                                ...prev.summary,
+                                meta: {
+                                  ...prev.summary.meta,
+                                  metrics: { ...prev.summary.meta.metrics, [k]: v },
+                                },
+                              },
+                            }
+                          : prev
+                      );
+                    }}
+                  />
+                </label>
+              ))}
+            </div>
+            <button
+              className="btn btn-primary btn-sm"
+              onClick={() => updateMetaPatch({ metrics: summary.meta.metrics })}
+            >
+              💾 保存流量主复盘数据（自动算 RPM）
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

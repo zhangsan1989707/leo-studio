@@ -496,7 +496,7 @@ def synthesize_episode_assets(
         )
 
     async def _run_concurrent_tts() -> list[tuple[list[dict], float, list[str]]]:
-        sem = asyncio.Semaphore(6)
+        sem = asyncio.Semaphore(3)
 
         async def _process_job(job: dict) -> tuple[list[dict], float, list[str]]:
             logs: list[str] = []
@@ -510,11 +510,23 @@ def synthesize_episode_assets(
                 if job["applied_polyphones"]:
                     pairs_str = " / ".join(f"{src}→{dst}" for src, dst in job["applied_polyphones"])
                     logs.append(f"  🔤 [{scene_id}] 多音字纠音: {pairs_str}（字幕自动还原原字）")
+                engine_used = "edge-tts"
+                words = []
+                last_err: Exception | None = None
                 async with sem:
-                    try:
-                        words = await tts_with_word_boundaries(tts_text, voice, rate, mp3_path)
-                    except Exception as e:
-                        logs.append(f"  ⚠️ edge-tts 在线合成异常 ({e})，切换至 macOS 本机离线语音引擎...")
+                    for attempt in range(1, 4):
+                        try:
+                            words = await tts_with_word_boundaries(tts_text, voice, rate, mp3_path)
+                            if mp3_path.exists() and mp3_path.stat().st_size > 0:
+                                last_err = None
+                                break
+                        except Exception as e:
+                            last_err = e
+                            if attempt < 3:
+                                await asyncio.sleep(0.8 * attempt)
+                    if last_err is not None:
+                        engine_used = "offline_say"
+                        logs.append(f"  ⚠️ edge-tts 在线合成重试 3 次均异常 ({last_err})，切换至 macOS 本机离线语音引擎...")
                         await asyncio.to_thread(_offline_say_tts_sync, tts_text, public_ep_dir, scene_id, mp3_path)
                         words = []
 
@@ -536,6 +548,7 @@ def synthesize_episode_assets(
                             "ttsText": tts_text,
                             "voice": voice,
                             "rate": rate,
+                            "engine": engine_used,
                             "words": words,
                         },
                         ensure_ascii=False,

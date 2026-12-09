@@ -27,7 +27,9 @@ export const TaskDrawer: React.FC<Props> = ({
   if (!task) return null;
 
   const statusBadge =
-    task.status === 'running' ? (
+    task.status === 'queued' ? (
+      <span className="badge badge-info">🕒 排队中</span>
+    ) : task.status === 'running' ? (
       <span className="badge badge-accent">⏳ 运行中</span>
     ) : task.status === 'done' ? (
       <span className="badge badge-ok">✅ 已完成</span>
@@ -40,7 +42,7 @@ export const TaskDrawer: React.FC<Props> = ({
   return (
     <div className="task-dock">
       <div className="task-dock-header" onClick={onToggle}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+        <div className="flex items-center gap-8 min-w-0">
           {statusBadge}
           <span
             style={{
@@ -54,8 +56,8 @@ export const TaskDrawer: React.FC<Props> = ({
             {task.label}
           </span>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          {task.status === 'running' && (
+        <div className="flex items-center gap-6">
+          {(task.status === 'running' || task.status === 'queued') && (
             <button
               className="btn btn-sm btn-danger"
               onClick={(e) => {
@@ -75,7 +77,7 @@ export const TaskDrawer: React.FC<Props> = ({
           >
             {expanded ? '收起' : '展开日志'}
           </button>
-          {task.status !== 'running' && (
+          {task.status !== 'running' && task.status !== 'queued' && (
             <button
               className="btn btn-sm btn-ghost"
               onClick={(e) => {

@@ -66,11 +66,11 @@ export const BgmLibrary: React.FC<Props> = ({ catalog, episodes, onSwapBgm }) =>
       <audio
         ref={audioRef}
         onEnded={() => setPlayingId(null)}
-        style={{ display: 'none' }}
+        className="hidden"
       />
 
-      <div className="card" style={{ marginBottom: 16 }}>
-        <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      <div className="card mb-16">
+        <div className="flex gap-12 items-center flex-wrap">
           <input
             className="input"
             style={{ width: 260 }}
@@ -78,22 +78,23 @@ export const BgmLibrary: React.FC<Props> = ({ catalog, episodes, onSwapBgm }) =>
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginLeft: 'auto', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 12.5, color: 'var(--muted)' }}>快捷换配乐目标剧集：</span>
+          <div className="flex items-center gap-8 ml-auto flex-wrap">
+            <span className="text-sm text-muted">快捷换配乐目标剧集：</span>
             <select
               className="select"
-              style={{ width: 220 }}
+              style={{ width: 240 }}
+              title={targetSlug || undefined}
               value={targetSlug}
               onChange={(e) => setTargetSlug(e.target.value)}
             >
               <option value="">-- 选择已有成片的剧集 --</option>
               {renderedEpisodes.map((ep) => (
                 <option key={ep.dirSlug} value={ep.dirSlug}>
-                  {ep.title.slice(0, 18)} ({ep.dirSlug})
+                  {ep.title.length > 14 ? `${ep.title.slice(0, 14)}…` : ep.title}
                 </option>
               ))}
             </select>
-            <span style={{ fontSize: 12.5, color: 'var(--muted)' }}>音量 {volume.toFixed(2)}</span>
+            <span className="text-sm text-muted">音量 {volume.toFixed(2)}</span>
             <input
               type="range"
               min={0.1}
@@ -118,25 +119,25 @@ export const BgmLibrary: React.FC<Props> = ({ catalog, episodes, onSwapBgm }) =>
                 borderColor: isPlaying ? 'var(--accent)' : undefined,
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+              <div className="flex justify-between items-center gap-8">
                 <div>
-                  <div style={{ fontWeight: 700, fontSize: 14.5 }}>{t.label}</div>
+                  <div className="fw-strong text-md">{t.label}</div>
                   <div className="ep-slug">{t.id}</div>
                 </div>
                 <span className="badge badge-accent">{t.bpm} BPM</span>
               </div>
 
-              <div style={{ fontSize: 12.5, color: 'var(--muted)', lineHeight: 1.5 }}>
+              <div className="text-sm text-muted lh-normal">
                 {t.best_for}
               </div>
 
               {usedBy.length > 0 && (
-                <div style={{ fontSize: 11.5, color: 'var(--muted-2)' }}>
+                <div className="text-xs text-muted">
                   已用于：{usedBy.join(', ')}
                 </div>
               )}
 
-              <div className="ep-card-footer" style={{ marginTop: 'auto' }}>
+              <div className="ep-card-footer mt-auto">
                 <button
                   className={`btn btn-sm ${isPlaying ? 'btn-primary' : ''}`}
                   disabled={!t.exists}

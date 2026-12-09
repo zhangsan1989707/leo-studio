@@ -138,6 +138,91 @@ def _extract_error_msg(parsed: dict[str, Any], stderr: str) -> str:
     return stderr or json.dumps(parsed, ensure_ascii=False)[:400]
 
 
+def _parse_help_subcommands(help_text: str) -> set[str]:
+    """提取 cobra/CLI `--help` 输出中的 Available Commands 子命令名集合。"""
+    cmds: set[str] = set()
+    in_cmds = False
+    for line in (help_text or "").splitlines():
+        stripped = line.strip()
+        if stripped.startswith("Available Commands:"):
+            in_cmds = True
+            continue
+        if in_cmds:
+            if not stripped:
+                in_cmds = False
+                continue
+            if stripped.startswith(("Flags:", "Global Flags:", "Use ")):
+                in_cmds = False
+                continue
+            m = re.match(r"^\s+([a-zA-Z0-9_-]+)\b", line)
+            if m:
+                cmds.add(m.group(1))
+    return cmds
+
+
+def _check_cli_publish_support(cli_bin: str) -> tuple[bool, str]:
+    """
+    校验已安装的 douyin-open-cli 是否真实包含 video upload / video publish 等写操作子命令。
+    部分只读版本（如 v1.0.12）仅含查询命令，缺少上传/发布/评论能力。
+    """
+    try:
+        top_proc = subprocess.run(
+            [cli_bin, "--help"],
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+        vid_proc = subprocess.run(
+            [cli_bin, "video", "--help"],
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+    except Exception as exc:
+        return False, f"执行 {cli_bin} --help 探测子命令失败: {exc}"
+
+    top_out = f"{top_proc.stdout or ''}\n{top_proc.stderr or ''}"
+    vid_out = f"{vid_proc.stdout or ''}\n{vid_proc.stderr or ''}"
+    top_cmds = _parse_help_subcommands(top_out)
+    vid_cmds = _parse_help_subcommands(vid_out)
+
+    missing: list[str] = []
+    if "video" not in top_cmds and not re.search(r"^\s+video\b", top_out, re.MULTILINE):
+        missing.append("video")
+    if "upload" not in vid_cmds and not re.search(r"^\s+upload\b", vid_out, re.MULTILINE):
+        missing.append("video upload")
+    if "publish" not in vid_cmds and not re.search(r"^\s+publish\b", vid_out, re.MULTILINE):
+        missing.append("video publish")
+
+    if missing:
+        version_str = ""
+        try:
+            ver_proc = subprocess.run(
+                [cli_bin, "--version"],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            version_str = (ver_proc.stdout or ver_proc.stderr or "").strip().splitlines()[0].strip()
+        except Exception:
+            version_str = ""
+
+        if "comment" not in top_cmds and not re.search(r"^\s+comment\b", top_out, re.MULTILINE):
+            missing.append("comment")
+
+        ver_note = f" ({version_str})" if version_str else ""
+        avail_vid = ", ".join(sorted(vid_cmds)) or "无"
+        return (
+            False,
+            f"当前安装的 douyin-open-cli{ver_note} 为只读版本，缺少自动投稿所需子命令: {', '.join(missing)}"
+            f"（当前 video 子命令仅支持: {avail_vid}）。\n"
+            "   该版本不支持视频上传/投稿/评论，无法自动发布；请改用抖音创作者中心网页端手动上传成片、"
+            "封面与 douyin_publish_info.txt 文案，或升级至支持 video upload / video publish 的版本。",
+        )
+
+    return True, ""
+
+
 def archive_published_episode(slug: str, item_id: str = "") -> str | None:
     if str(WORKBENCH_DIR) not in sys.path:
         sys.path.insert(0, str(WORKBENCH_DIR))
@@ -231,8 +316,13 @@ def main() -> int:
     print(f"🏷️ 已校验话题标签（每个标签后均带空格）: {''.join(hashtags_found) or '无'}", flush=True)
     print(f"📝 最终文案 ({len(final_text)} 字):\n{final_text}", flush=True)
 
-    # Step 1: 检查登录态
-    print("\n🔐 [1/4] 检查抖音 CLI 授权状态...", flush=True)
+    # Step 1: 校验 CLI 写操作支持与登录态（--dry-run 与真实投稿均执行）
+    print("\n🔐 [1/4] 校验抖音 CLI 投稿能力与授权状态...", flush=True)
+    supported, support_err = _check_cli_publish_support(cli_bin)
+    if not supported:
+        print(f"❌ {support_err}", flush=True)
+        return 1
+
     rc, st_data, st_err = run_cli(cli_bin, ["auth", "status"], timeout=30)
     if rc != 0 or not st_data.get("ok"):
         print(f"❌ 授权状态查询失败: {_extract_error_msg(st_data, st_err)}", flush=True)

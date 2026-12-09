@@ -1,14 +1,18 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from './api';
 import { AnalyticsView } from './components/AnalyticsView';
+import { ArticlesBoard } from './components/ArticlesBoard';
+import { ArticleStudio, type ArticleStudioTab } from './components/ArticleStudio';
 import { BgmLibrary } from './components/BgmLibrary';
 import { EpisodeStudio, type StudioTab } from './components/EpisodeStudio';
+import { EventHub } from './components/EventHub';
+import { IconFolderSync, IconPlus, IconRefresh } from './components/Icons';
 import { IdeasPool } from './components/IdeasPool';
 import { OverviewBoard, type BoardView } from './components/OverviewBoard';
 import { TaskDrawer } from './components/TaskDrawer';
 import type { IdeaItem, OverviewResponse, TaskRecord } from './types';
 
-type NavPage = 'overview' | 'ideas' | 'bgm' | 'analytics' | 'episode';
+type NavPage = 'events' | 'overview' | 'articles' | 'article' | 'ideas' | 'bgm' | 'analytics' | 'episode';
 type UiTheme = 'dark' | 'light';
 
 export const App: React.FC = () => {
@@ -24,9 +28,23 @@ export const App: React.FC = () => {
   const [boardView, setBoardView] = useState<BoardView>('douyin_pending');
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
   const [activeStudioTab, setActiveStudioTab] = useState<StudioTab>('script');
+  const [activeArticleSlug, setActiveArticleSlug] = useState<string | null>(null);
+  const [activeArticleTab, setActiveArticleTab] = useState<ArticleStudioTab>('edit');
   const [episodeRefreshSignal, setEpisodeRefreshSignal] = useState(0);
+  const [newArtOpen, setNewArtOpen] = useState(false);
+  const [newArtForm, setNewArtForm] = useState({
+    slug: '',
+    title: '',
+    track: 'bigtech_capital',
+    tier: 'A',
+    kind: 'article',
+    digest: '',
+    scheduleDateBjt: '',
+  });
+  const [creatingArt, setCreatingArt] = useState(false);
 
   const [activeTask, setActiveTask] = useState<TaskRecord | null>(null);
+  const activeTaskLogsRef = useRef(0);
   const [drawerExpanded, setDrawerExpanded] = useState(true);
   const [toast, setToast] = useState<string | null>(null);
   const [organizing, setOrganizing] = useState(false);
@@ -76,12 +94,18 @@ export const App: React.FC = () => {
   }, [loadOverview]);
 
   useEffect(() => {
+    activeTaskLogsRef.current = activeTask?.totalLogs ?? 0;
+  }, [activeTask?.id, activeTask?.totalLogs]);
+
+  useEffect(() => {
     if (!activeTask || (activeTask.status !== 'running' && activeTask.status !== 'queued')) return;
+    const taskId = activeTask.id;
     let cancelled = false;
     const timer = setInterval(async () => {
       try {
-        const next = await api.getTask(activeTask.id, activeTask.totalLogs);
+        const next = await api.getTask(taskId, activeTaskLogsRef.current);
         if (cancelled) return;
+        activeTaskLogsRef.current = next.totalLogs;
         setActiveTask((prev) => {
           if (!prev || prev.id !== next.id) return prev;
           return {
@@ -107,7 +131,7 @@ export const App: React.FC = () => {
       cancelled = true;
       clearInterval(timer);
     };
-  }, [activeTask?.id, activeTask?.status, activeTask?.totalLogs, loadOverview, showToast]);
+  }, [activeTask?.id, activeTask?.status, loadOverview, showToast]);
 
   const openEpisode = (slug: string, tab: StudioTab = 'script') => {
     setActiveSlug(slug);
@@ -115,9 +139,67 @@ export const App: React.FC = () => {
     setPage('episode');
   };
 
+  const openArticle = (slug: string, tab: ArticleStudioTab = 'edit') => {
+    setActiveArticleSlug(slug);
+    setActiveArticleTab(tab);
+    setPage('article');
+  };
+
   const openBoard = (view: BoardView) => {
     setBoardView(view);
     setPage('overview');
+  };
+
+  const openNewArticleFromAngle = (draft: { slug: string; title: string; digest: string; track: string }) => {
+    setNewArtForm({
+      slug: draft.slug,
+      title: draft.title.slice(0, 28),
+      track: draft.track || 'bigtech_capital',
+      tier: draft.track === 'ai_tools_config' ? 'B' : 'A',
+      kind: 'article',
+      digest: draft.digest || '',
+      scheduleDateBjt: '',
+    });
+    setNewArtOpen(true);
+  };
+
+  const handleCreateArticle = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCreatingArt(true);
+    try {
+      const res = await api.createArticle(newArtForm);
+      setNewArtOpen(false);
+      setNewArtForm({ slug: '', title: '', track: 'bigtech_capital', tier: 'A', kind: 'article', digest: '', scheduleDateBjt: '' });
+      await loadOverview();
+      openArticle(res.slug, 'edit');
+      showToast(`✅ 已创建公众号文章脚手架：${res.slug}`);
+    } catch (err: any) {
+      showToast(`❌ ${err.message}`);
+    } finally {
+      setCreatingArt(false);
+    }
+  };
+
+  const handleBuildArticle = async (slug: string) => {
+    try {
+      const res = await api.buildArticle(slug, false);
+      setActiveTask(res.task);
+      setDrawerExpanded(true);
+      showToast(`⚙️ 正在构建公众号 HTML：${slug}`);
+    } catch (err: any) {
+      showToast(`❌ ${err.message}`);
+    }
+  };
+
+  const handlePushArticle = async (slug: string) => {
+    try {
+      const res = await api.pushArticleDraft(slug, { dryRun: false });
+      setActiveTask(res.task);
+      setDrawerExpanded(true);
+      showToast(`🚀 正在推送至微信公众号草稿箱：${slug}`);
+    } catch (err: any) {
+      showToast(`❌ ${err.message}`);
+    }
   };
 
   const handleStartRender = async (slug: string, opts: { forceTts?: boolean } = {}) => {
@@ -306,6 +388,26 @@ export const App: React.FC = () => {
     setNewEpOpen(true);
   };
 
+  const openNewEpisodeFromAngle = (draft: {
+    slug: string;
+    title: string;
+    shortTitle: string;
+    topic: string;
+    contentTrack: string;
+  }) => {
+    setNewEpForm({
+      pipeline: 'remotion',
+      youtubeUrl: '',
+      slug: draft.slug,
+      title: draft.title,
+      shortTitle: draft.shortTitle,
+      topic: draft.topic,
+      contentTrack: draft.contentTrack || 'ai_frontier',
+      contentFormat: 'short',
+    });
+    setNewEpOpen(true);
+  };
+
   const handleCreateEpisode = async (e: React.FormEvent) => {
     e.preventDefault();
     setCreatingEp(true);
@@ -354,6 +456,11 @@ export const App: React.FC = () => {
     }
   };
 
+  const handleTaskStarted = useCallback((t: TaskRecord) => {
+    setActiveTask(t);
+    setDrawerExpanded(true);
+  }, []);
+
   const handleAddIdea = async (payload: {
     slug: string;
     title: string;
@@ -363,14 +470,24 @@ export const App: React.FC = () => {
     numbers: string;
     logic: string;
   }) => {
-    await api.createIdea(payload);
-    await loadOverview();
-    showToast('✅ 已加入选题库');
+    try {
+      await api.createIdea(payload);
+      await loadOverview();
+      showToast('✅ 已加入选题库');
+    } catch (err: any) {
+      showToast(`❌ ${err?.message || '添加选题失败'}`);
+    }
   };
 
   const episodes = data?.episodes || [];
+  const articles = data?.articles || [];
+  const scheduleStrip = data?.bjtScheduleStrip || [];
   const ideas = data?.ideas || [];
   const bgmCatalog = data?.bgmCatalog || [];
+  const mpPendingCount = useMemo(
+    () => articles.filter((a) => a.meta.status !== 'published' && a.meta.status !== 'archived').length,
+    [articles]
+  );
 
   const navCounts = useMemo(() => {
     let douyinPending = 0;
@@ -422,6 +539,16 @@ export const App: React.FC = () => {
         </div>
 
         <div className="nav-group">
+          <div className="nav-label">发现 · 找事件与观点</div>
+          <button
+            className={`nav-item ${page === 'events' ? 'active' : ''}`}
+            onClick={() => setPage('events')}
+          >
+            <span>🔥 事件与观点</span>
+          </button>
+        </div>
+
+        <div className="nav-group">
           <div className="nav-label">分平台分发队列</div>
           <button
             className={`nav-item ${page === 'overview' && boardView === 'douyin_pending' ? 'active-douyin' : ''}`}
@@ -436,6 +563,13 @@ export const App: React.FC = () => {
           >
             <span>💬 视频号待发 · 科普</span>
             <span className="nav-badge">{navCounts.wechatPending}</span>
+          </button>
+          <button
+            className={`nav-item ${page === 'articles' || page === 'article' ? 'active' : ''}`}
+            onClick={() => setPage('articles')}
+          >
+            <span>📝 公众号待发 · 图文</span>
+            <span className="nav-badge">{mpPendingCount}</span>
           </button>
           <button
             className={`nav-item ${page === 'overview' && boardView === 'published' ? 'active' : ''}`}
@@ -473,7 +607,7 @@ export const App: React.FC = () => {
             className={`nav-item ${page === 'analytics' ? 'active' : ''}`}
             onClick={() => setPage('analytics')}
           >
-            <span>📊 双平台复盘</span>
+            <span>📊 三平台复盘</span>
           </button>
         </div>
 
@@ -492,18 +626,25 @@ export const App: React.FC = () => {
         )}
 
         <div className="sidebar-footer">
-          <button className="btn btn-primary w-full" onClick={() => setNewEpOpen(true)}>
-            + 新建剧集
+          <button className="btn btn-sm w-full" onClick={() => setNewEpOpen(true)}>
+            <IconPlus size={13} />
+            新建视频剧集
+          </button>
+          <button className="btn btn-sm w-full" onClick={() => setNewArtOpen(true)}>
+            <IconPlus size={13} />
+            新建公众号文章
           </button>
           <button
-            className="btn btn-sm w-full"
+            className="btn btn-sm btn-ghost w-full"
             onClick={handleOrganizeOut}
             disabled={organizing}
           >
-            {organizing ? '整理中...' : '🧹 一键整理 out/ 目录'}
+            <IconFolderSync size={13} />
+            {organizing ? '整理中...' : '整理 out/ 目录'}
           </button>
           <button className="btn btn-sm btn-ghost w-full" onClick={loadOverview}>
-            🔄 刷新工作区
+            <IconRefresh size={13} />
+            刷新工作区
           </button>
         </div>
       </aside>
@@ -524,6 +665,15 @@ export const App: React.FC = () => {
             </div>
           ) : (
             <>
+              {page === 'events' && (
+                <EventHub
+                  onCreateFromAngle={openNewEpisodeFromAngle}
+                  onCreateArticleFromAngle={openNewArticleFromAngle}
+                  onAddIdea={handleAddIdea}
+                  onToast={showToast}
+                />
+              )}
+
               {page === 'overview' && (
                 <OverviewBoard
                   episodes={episodes}
@@ -541,6 +691,32 @@ export const App: React.FC = () => {
                   onUnpublish={handleUnpublish}
                   onArchive={handleArchive}
                   onOrganizeOut={handleOrganizeOut}
+                />
+              )}
+
+              {page === 'articles' && (
+                <ArticlesBoard
+                  articles={articles}
+                  scheduleStrip={scheduleStrip}
+                  mpStatus={data?.mpStatus}
+                  onOpenArticle={openArticle}
+                  onNewArticle={() => setNewArtOpen(true)}
+                  onBuildArticle={handleBuildArticle}
+                  onPushArticle={handlePushArticle}
+                  onOpenEpisode={(s) => openEpisode(s, 'script')}
+                />
+              )}
+
+              {page === 'article' && activeArticleSlug && (
+                <ArticleStudio
+                  slug={activeArticleSlug}
+                  initialTab={activeArticleTab}
+                  refreshSignal={episodeRefreshSignal}
+                  onBack={() => setPage('articles')}
+                  onToast={showToast}
+                  onOverviewDirty={loadOverview}
+                  onTaskStarted={handleTaskStarted}
+                  onOpenEpisode={(s) => openEpisode(s, 'script')}
                 />
               )}
 
@@ -564,7 +740,9 @@ export const App: React.FC = () => {
               {page === 'analytics' && (
                 <AnalyticsView
                   episodes={episodes}
+                  articles={articles}
                   onOpenEpisode={(s, t) => openEpisode(s, t)}
+                  onOpenArticle={(s, t) => openArticle(s, t || 'publish')}
                   onBatchImported={loadOverview}
                   onToast={showToast}
                 />
@@ -589,10 +767,7 @@ export const App: React.FC = () => {
                   onCleanY2dTemp={handleCleanY2dTemp}
                   onOpenStudio={handleOpenStudio}
                   onOverviewDirty={loadOverview}
-                  onTaskStarted={(t) => {
-                    setActiveTask(t);
-                    setDrawerExpanded(true);
-                  }}
+                  onTaskStarted={handleTaskStarted}
                 />
               )}
             </>
@@ -747,6 +922,101 @@ export const App: React.FC = () => {
                   : newEpForm.pipeline === 'y2d'
                     ? '开始下载并生成脚本'
                     : '立即创建并编辑'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {newArtOpen && (
+        <div className="modal-backdrop" onClick={() => setNewArtOpen(false)}>
+          <form className="modal-card" onClick={(e) => e.stopPropagation()} onSubmit={handleCreateArticle}>
+            <h3 className="m-0">新建公众号文章脚手架</h3>
+            <p className="page-subtitle" style={{ marginTop: -8 }}>
+              自动生成标准 articles/&lt;slug&gt;/ 结构，接入红线质检、1:1 封面安全区与微信草稿箱推送
+            </p>
+            <div className="form-grid-2">
+              <label className="field">
+                <span className="field-label">英文 Slug（目录名）</span>
+                <input
+                  className="input"
+                  required
+                  placeholder="如 musk-colossus-space-ai"
+                  value={newArtForm.slug}
+                  onChange={(e) => setNewArtForm({ ...newArtForm, slug: e.target.value })}
+                />
+              </label>
+              <label className="field">
+                <span className="field-label">北京排期（单日唯一防撞车）</span>
+                <input
+                  className="input"
+                  type="date"
+                  value={newArtForm.scheduleDateBjt}
+                  onChange={(e) => setNewArtForm({ ...newArtForm, scheduleDateBjt: e.target.value })}
+                />
+              </label>
+            </div>
+            <label className="field">
+              <span className="field-label">公众号标题（建议 ≤28 字）</span>
+              <input
+                className="input"
+                required
+                placeholder="如 马斯克放大招！单座AI机房超全欧盟，还要花190亿上太空"
+                value={newArtForm.title}
+                onChange={(e) => setNewArtForm({ ...newArtForm, title: e.target.value })}
+              />
+            </label>
+            <div className="form-grid-2">
+              <label className="field">
+                <span className="field-label">内容轨道（70/30 变现配比）</span>
+                <select
+                  className="select"
+                  value={newArtForm.track}
+                  onChange={(e) => setNewArtForm({ ...newArtForm, track: e.target.value })}
+                >
+                  <option value="bigtech_capital">70% 科技商业/算力深度（高 RPM）</option>
+                  <option value="ai_tools_config">30% AI工具/配置实测（搜一搜长尾）</option>
+                </select>
+              </label>
+              <label className="field">
+                <span className="field-label">分级 / 形态</span>
+                <div className="flex gap-6">
+                  <select
+                    className="select flex-1"
+                    value={newArtForm.tier}
+                    onChange={(e) => setNewArtForm({ ...newArtForm, tier: e.target.value })}
+                  >
+                    <option value="A">A 级 (2500-4000字)</option>
+                    <option value="B">B 级 (1500-2500字)</option>
+                    <option value="C">C 级 (800-1500字)</option>
+                  </select>
+                  <select
+                    className="select"
+                    style={{ width: 92 }}
+                    value={newArtForm.kind}
+                    onChange={(e) => setNewArtForm({ ...newArtForm, kind: e.target.value })}
+                  >
+                    <option value="article">长文</option>
+                    <option value="sticker_post">贴图</option>
+                  </select>
+                </div>
+              </label>
+            </div>
+            <label className="field">
+              <span className="field-label">导语摘要（可选）</span>
+              <input
+                className="input"
+                placeholder="一句话核心反差结论"
+                value={newArtForm.digest}
+                onChange={(e) => setNewArtForm({ ...newArtForm, digest: e.target.value })}
+              />
+            </label>
+            <div className="flex justify-end gap-8">
+              <button type="button" className="btn" onClick={() => setNewArtOpen(false)}>
+                取消
+              </button>
+              <button type="submit" className="btn btn-primary" disabled={creatingArt}>
+                {creatingArt ? '创建中...' : '立即创建并编辑'}
               </button>
             </div>
           </form>

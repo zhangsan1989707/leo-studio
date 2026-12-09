@@ -1,9 +1,14 @@
-import React, { useMemo } from 'react';
-import type { EpisodeSummary } from '../types';
+import React, { useMemo, useState } from 'react';
+import { api } from '../api';
+import type { ArticleSummary, EpisodeSummary } from '../types';
 
 interface Props {
   episodes: EpisodeSummary[];
+  articles?: ArticleSummary[];
   onOpenEpisode: (slug: string, tab: 'metrics') => void;
+  onOpenArticle?: (slug: string, tab?: 'publish') => void;
+  onBatchImported?: () => void;
+  onToast?: (msg: string) => void;
 }
 
 function avg(nums: (number | null | undefined)[]): number | null {
@@ -12,7 +17,107 @@ function avg(nums: (number | null | undefined)[]): number | null {
   return Number((valid.reduce((a, b) => a + b, 0) / valid.length).toFixed(1));
 }
 
-export const AnalyticsView: React.FC<Props> = ({ episodes, onOpenEpisode }) => {
+function parseMetricNum(raw: string | undefined): number | null {
+  if (!raw) return null;
+  const s = raw.trim().replace(/[,%％\s]/g, '');
+  if (!s || s === '-' || s === '--') return null;
+  if (s.endsWith('万') || s.toLowerCase().endsWith('w')) {
+    const n = Number(s.slice(0, -1));
+    return Number.isNaN(n) ? null : Math.round(n * 10000);
+  }
+  const n = Number(s);
+  return Number.isNaN(n) ? null : n;
+}
+
+export const AnalyticsView: React.FC<Props> = ({
+  episodes,
+  articles = [],
+  onOpenEpisode,
+  onOpenArticle,
+  onBatchImported,
+  onToast,
+}) => {
+  const [viewMode, setViewMode] = useState<'video' | 'mp'>('video');
+  const [importOpen, setImportOpen] = useState(false);
+  const [importPlat, setImportPlat] = useState<'douyin' | 'wechat'>('douyin');
+  const [rawPaste, setRawPaste] = useState('');
+  const [importing, setImporting] = useState(false);
+
+  const parsedRows = useMemo(() => {
+    const lines = rawPaste
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    const out: Array<{
+      matched: EpisodeSummary | null;
+      query: string;
+      views: number | null;
+      completionRate: number | null;
+      fiveSecRate: number | null;
+      twoSecBounce: number | null;
+      likes: number | null;
+      shares: number | null;
+      comments: number | null;
+    }> = [];
+
+    for (const line of lines) {
+      const cols = line.includes('\t')
+        ? line.split('\t').map((c) => c.trim())
+        : line.split(/[,，]/).map((c) => c.trim());
+      if (cols.length < 2) continue;
+      const q = cols[0].toLowerCase();
+      if (q === 'slug' || q === '标题' || q === '剧集' || q === '作品') continue;
+      const matched =
+        episodes.find((e) => e.dirSlug.toLowerCase() === q || e.slug.toLowerCase() === q) ||
+        episodes.find(
+          (e) =>
+            e.title.toLowerCase().includes(q) ||
+            (q.length >= 4 && q.includes(e.title.toLowerCase().slice(0, 8)))
+        ) ||
+        null;
+      out.push({
+        matched,
+        query: cols[0],
+        views: parseMetricNum(cols[1]),
+        completionRate: parseMetricNum(cols[2]),
+        fiveSecRate: parseMetricNum(cols[3]),
+        twoSecBounce: parseMetricNum(cols[4]),
+        likes: parseMetricNum(cols[5]),
+        shares: parseMetricNum(cols[6]),
+        comments: parseMetricNum(cols[7]),
+      });
+    }
+    return out;
+  }, [rawPaste, episodes]);
+
+  const matchedRows = useMemo(() => parsedRows.filter((r) => r.matched), [parsedRows]);
+
+  const handleBatchImport = async () => {
+    if (matchedRows.length === 0) return;
+    setImporting(true);
+    try {
+      const payload = matchedRows.map((r) => ({
+        slug: r.matched!.dirSlug,
+        views: r.views,
+        completionRate: r.completionRate,
+        fiveSecRate: r.fiveSecRate,
+        twoSecBounce: r.twoSecBounce,
+        likes: r.likes,
+        shares: r.shares,
+        comments: r.comments,
+      }));
+      const res = await api.batchImportMetrics(importPlat, payload);
+      setRawPaste('');
+      setImportOpen(false);
+      onBatchImported?.();
+      onToast?.(`✅ 已批量导入 ${res.updatedCount} 期${importPlat === 'douyin' ? '抖音' : '视频号'}复盘数据`);
+    } catch (err: any) {
+      onToast?.(`❌ 导入失败：${err.message}`);
+    } finally {
+      setImporting(false);
+    }
+  };
+
   const summary = useMemo(() => {
     const shortEps = episodes.filter((e) => e.contentFormat !== 'deep');
     const deepEps = episodes.filter((e) => e.contentFormat === 'deep');
@@ -32,16 +137,209 @@ export const AnalyticsView: React.FC<Props> = ({ episodes, onOpenEpisode }) => {
     };
   }, [episodes]);
 
+  const mpStats = useMemo(() => {
+    const withRev = articles.filter((a) => typeof a.meta.metrics.revenueYuan === 'number');
+    const totalRev = withRev.reduce((s, a) => s + (a.meta.metrics.revenueYuan || 0), 0);
+    const bigtechRpm = avg(articles.filter((a) => a.track === 'bigtech_capital').map((a) => a.meta.metrics.rpm));
+    const toolsRpm = avg(articles.filter((a) => a.track === 'ai_tools_config').map((a) => a.meta.metrics.rpm));
+    const breakthroughCount = articles.filter(
+      (a) =>
+        (a.meta.metrics.recommend48h || 0) >= 100 ||
+        (a.meta.metrics.shares48h || 0) >= 5 ||
+        (a.meta.metrics.collects48h || 0) >= 3
+    ).length;
+    return { totalRev: Number(totalRev.toFixed(2)), bigtechRpm, toolsRpm, breakthroughCount };
+  }, [articles]);
+
   return (
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">双平台数据复盘</h1>
+          <h1 className="page-title">三平台数据复盘</h1>
           <p className="page-subtitle">
-            横向对比抖音与微信视频号的播放量、完播率、2s 跳出率，用实测数据验证短爆款 vs 深度长片策略
+            统一追踪抖音、微信视频号完播表现与公众号流量主 RPM（元/千读），验证 70/30 内容变现模型
           </p>
         </div>
+        <div className="header-actions">
+          <div className="pill-group">
+            <button
+              className={`filter-pill ${viewMode === 'video' ? 'active' : ''}`}
+              onClick={() => setViewMode('video')}
+            >
+              🎬 视频双平台 ({episodes.length})
+            </button>
+            <button
+              className={`filter-pill ${viewMode === 'mp' ? 'active' : ''}`}
+              onClick={() => setViewMode('mp')}
+            >
+              📝 公众号流量主 ({articles.length})
+            </button>
+          </div>
+          {viewMode === 'video' && (
+            <button
+              className={`btn ${importOpen ? 'btn-primary' : ''}`}
+              onClick={() => setImportOpen((v) => !v)}
+            >
+              {importOpen ? '收起批量导入' : '📥 批量粘贴导入数据'}
+            </button>
+          )}
+        </div>
       </div>
+
+      {viewMode === 'mp' ? (
+        <>
+          <div className="kpi-grid">
+            <div className="kpi-card">
+              <div className="kpi-label">已记录流量主总收入</div>
+              <div className="kpi-value">¥{mpStats.totalRev}</div>
+              <div className="kpi-hint">共 {articles.length} 篇公众号文章</div>
+            </div>
+            <div className="kpi-card">
+              <div className="kpi-label">70% 深度热点平均 RPM</div>
+              <div className="kpi-value">
+                {mpStats.bigtechRpm != null ? `¥${mpStats.bigtechRpm}` : '--'}
+              </div>
+              <div className="kpi-hint">目标 6–12 元 / 千读</div>
+            </div>
+            <div className="kpi-card">
+              <div className="kpi-label">30% 工具实测平均 RPM</div>
+              <div className="kpi-value">
+                {mpStats.toolsRpm != null ? `¥${mpStats.toolsRpm}` : '--'}
+              </div>
+              <div className="kpi-hint">搜一搜 3–6 个月长尾</div>
+            </div>
+            <div className="kpi-card">
+              <div className="kpi-label">48h 突破一级池篇数</div>
+              <div className="kpi-value">{mpStats.breakthroughCount}</div>
+              <div className="kpi-hint">推荐≥100 / 转发≥5 / 收藏≥3</div>
+            </div>
+          </div>
+
+          <div className="card p-0 overflow-x-auto">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>文章</th>
+                  <th>轨道 / 级别</th>
+                  <th>排期 (BJT)</th>
+                  <th>48h 推荐</th>
+                  <th>48h 转发 / 收藏</th>
+                  <th>7d 搜一搜</th>
+                  <th>单篇收入</th>
+                  <th>RPM (元/千读)</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                {articles.length === 0 ? (
+                  <tr>
+                    <td colSpan={9} className="text-center text-muted p-24">
+                      暂无公众号文章记录
+                    </td>
+                  </tr>
+                ) : (
+                  articles.map((art) => {
+                    const m = art.meta.metrics;
+                    return (
+                      <tr key={art.slug}>
+                        <td>
+                          <div className="fw-medium">{art.title}</div>
+                          <div className="ep-slug">{art.slug}</div>
+                        </td>
+                        <td>
+                          <span className="badge badge-neutral">
+                            {art.track === 'bigtech_capital' ? '深度热点' : '工具实测'} · {art.tier}级
+                          </span>
+                        </td>
+                        <td className="text-xs text-muted">{art.scheduleDateBjt || '--'}</td>
+                        <td>{m.recommend48h != null ? m.recommend48h : '--'}</td>
+                        <td>
+                          {m.shares48h != null || m.collects48h != null
+                            ? `${m.shares48h ?? '-'} / ${m.collects48h ?? '-'}`
+                            : '--'}
+                        </td>
+                        <td>{m.search7d != null ? m.search7d : '--'}</td>
+                        <td>{m.revenueYuan != null ? `¥${m.revenueYuan}` : '--'}</td>
+                        <td>
+                          {m.rpm != null ? (
+                            <span className={`badge ${m.rpm >= 6 ? 'badge-ok' : 'badge-neutral'}`}>
+                              ¥{m.rpm}
+                            </span>
+                          ) : (
+                            '--'
+                          )}
+                        </td>
+                        <td>
+                          <button
+                            className="btn btn-sm"
+                            onClick={() => onOpenArticle?.(art.slug, 'publish')}
+                          >
+                            录入 / 编辑
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })
+                )}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ) : (
+        <>
+
+      {importOpen && (
+        <div className="card mb-16 flex-col gap-12">
+          <div className="flex justify-between items-center flex-wrap gap-8">
+            <div className="fw-strong">粘贴创作者中心数据（支持 Tab / 逗号分隔，自动识别「万」和「%」）</div>
+            <div className="pill-group">
+              <button
+                className={`filter-pill ${importPlat === 'douyin' ? 'active-douyin' : ''}`}
+                onClick={() => setImportPlat('douyin')}
+              >
+                📡 导入到抖音
+              </button>
+              <button
+                className={`filter-pill ${importPlat === 'wechat' ? 'active-wechat' : ''}`}
+                onClick={() => setImportPlat('wechat')}
+              >
+                💬 导入到视频号
+              </button>
+            </div>
+          </div>
+          <div className="text-xs text-muted">
+            列顺序：<code>slug或标题关键词, 播放量, 完播率%, 5s完播%, 2s跳出%, 点赞, 转发, 评论</code>（后面列可省略）
+          </div>
+          <textarea
+            className="textarea textarea-mono"
+            style={{ minHeight: 110 }}
+            placeholder={'例如：\ncli-anything-github, 9018, 28.4%, 49.6%, 28.3%, 195, 42, 18\nwatermarks-remover-ai, 1.2万, 32.1%, 46.0%, 26.5%, 240'}
+            value={rawPaste}
+            onChange={(e) => setRawPaste(e.target.value)}
+          />
+          <div className="flex justify-between items-center flex-wrap gap-8">
+            <div className="text-sm text-muted">
+              已识别 {parsedRows.length} 行，成功匹配剧集{' '}
+              <strong style={{ color: matchedRows.length > 0 ? 'var(--green)' : 'var(--muted)' }}>
+                {matchedRows.length}
+              </strong>{' '}
+              条
+              {parsedRows.length > matchedRows.length && (
+                <span className="text-amber">
+                  （{parsedRows.length - matchedRows.length} 条未匹配到 slug/标题）
+                </span>
+              )}
+            </div>
+            <button
+              className="btn btn-primary"
+              disabled={importing || matchedRows.length === 0}
+              onClick={handleBatchImport}
+            >
+              {importing ? '写入中...' : `⚡ 一键写入 ${matchedRows.length} 条复盘数据`}
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="kpi-grid">
         <div className="kpi-card">
@@ -51,14 +349,14 @@ export const AnalyticsView: React.FC<Props> = ({ episodes, onOpenEpisode }) => {
         </div>
         <div className="kpi-card">
           <div className="kpi-label">短爆款 · 抖音平均完播</div>
-          <div className="kpi-value" style={{ color: 'var(--accent)' }}>
+          <div className="kpi-value">
             {summary.dyCompShort != null ? `${summary.dyCompShort}%` : '--'}
           </div>
           <div className="kpi-hint">48~60s 主力形态</div>
         </div>
         <div className="kpi-card">
           <div className="kpi-label">短爆款 · 视频号平均完播</div>
-          <div className="kpi-value" style={{ color: 'var(--green)' }}>
+          <div className="kpi-value">
             {summary.wxCompShort != null ? `${summary.wxCompShort}%` : '--'}
           </div>
           <div className="kpi-hint">目标 26%~42%+</div>
@@ -80,7 +378,7 @@ export const AnalyticsView: React.FC<Props> = ({ episodes, onOpenEpisode }) => {
         </div>
       </div>
 
-      <div className="card" style={{ padding: 0, overflowX: 'auto' }}>
+      <div className="card p-0 overflow-x-auto">
         <table className="data-table">
           <thead>
             <tr>
@@ -103,7 +401,7 @@ export const AnalyticsView: React.FC<Props> = ({ episodes, onOpenEpisode }) => {
               return (
                 <tr key={ep.dirSlug}>
                   <td>
-                    <div style={{ fontWeight: 600 }}>{ep.title}</div>
+                    <div className="fw-medium">{ep.title}</div>
                     <div className="ep-slug">{ep.dirSlug}</div>
                   </td>
                   <td>
@@ -112,7 +410,7 @@ export const AnalyticsView: React.FC<Props> = ({ episodes, onOpenEpisode }) => {
                     </span>
                   </td>
                   <td>
-                    <div style={{ display: 'flex', gap: 4 }}>
+                    <div className="flex gap-4">
                       <span className={`badge ${ep.meta.platforms.douyin.published ? 'badge-ok' : 'badge-neutral'}`}>
                         抖
                       </span>
@@ -125,7 +423,7 @@ export const AnalyticsView: React.FC<Props> = ({ episodes, onOpenEpisode }) => {
                   <td style={{ minWidth: 110 }}>
                     {dm.completionRate != null ? (
                       <div>
-                        <div style={{ fontSize: 12, marginBottom: 3 }}>{dm.completionRate}%</div>
+                        <div className="text-sm mb-4">{dm.completionRate}%</div>
                         <div className="bar-track">
                           <div
                             className="bar-fill"
@@ -153,7 +451,7 @@ export const AnalyticsView: React.FC<Props> = ({ episodes, onOpenEpisode }) => {
                   <td style={{ minWidth: 110 }}>
                     {wm.completionRate != null ? (
                       <div>
-                        <div style={{ fontSize: 12, marginBottom: 3 }}>{wm.completionRate}%</div>
+                        <div className="text-sm mb-4">{wm.completionRate}%</div>
                         <div className="bar-track">
                           <div
                             className="bar-fill"
@@ -182,6 +480,8 @@ export const AnalyticsView: React.FC<Props> = ({ episodes, onOpenEpisode }) => {
           </tbody>
         </table>
       </div>
+        </>
+      )}
     </div>
   );
 };

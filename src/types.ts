@@ -334,6 +334,7 @@ export interface EpisodeScript {
   contentFormat?: 'short' | 'deep'; // short: 48~62s 爆款短片（默认）；deep: 90~180s 深度中视频
   accountName?: string;
   accountTag?: string;
+  hideBrandLogo?: boolean; // 隐藏成片左上角与封面顶部的个人头像/品牌徽章（避免跨平台串台）
   captionStyle?: 'default' | 'capsule';
   styleC?: {
     seriesName: string;       // 栏目名，如 "开源3分钟"

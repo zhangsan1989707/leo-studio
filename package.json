@@ -7,6 +7,7 @@
     "studio": "remotion studio",
     "render": "remotion render src/index.ts KepuVideo out/video.mp4",
     "pipeline": "/opt/homebrew/bin/python3.13 scripts/pipeline.py",
+    "mp": "/opt/homebrew/bin/python3.13 scripts/mp/pipeline.py",
     "typecheck": "tsc --noEmit",
     "validate": "/opt/homebrew/bin/python3.13 scripts/pipeline.py validate",
     "douyin:analyze": "python3 scripts/douyin_analytics.py analyze",

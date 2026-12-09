@@ -55,6 +55,8 @@ public/sfx/*.wav
 episodes/*/timeline.json
 # 热点雷达本地抓取缓存（由 trend_scout.py / pipeline.py scout 生成）
 episodes/.trends_cache.json
+# AIHOT + 抖音热榜缓存（由 aihot_client.py 生成）
+episodes/.aihot_cache/
 
 # ---------- WorkBuddy 工作区数据 ----------
 .workbuddy/
@@ -70,3 +72,16 @@ workbench/dist/
 *.pem
 # 工作台运行时数据（PID/日志）
 workbench/.run/
+
+# ---------- 海外科普复刻管线 (y2d) 缓存与凭据 ----------
+.cache/
+config/y2d/cookies.txt
+public/y2d/bgm/
+
+# ---------- 公众号图文管线 (mp) 凭据 ----------
+config/mp/.env
+
+# ---------- 实验性动画渲染产物 (trials) ----------
+trials/**/.hyperframes/
+trials/**/*.mp4
+

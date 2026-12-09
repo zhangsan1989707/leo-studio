@@ -1,0 +1,423 @@
+{
+  "slug": "strata-local-ai",
+  "title": "5.6万星神器！普通电脑跑顶级大模型，3步抄作业教程",
+  "shortTitle": "5万星普通电脑跑大模型教程",
+  "coverTitle": [
+    "5.6万星神器",
+    "普通电脑跑AI"
+  ],
+  "listicleCover": {
+    "variant": "dark",
+    "headlineTop": "5.6万星神器",
+    "headlineMain": "普通电脑跑AI",
+    "stamp": "附显存选包表",
+    "seriesLabel": "AI风向标 · 开源黑科技 EP.01",
+    "mascotImage": "brand/mascot_shock.png",
+    "items": [
+      {
+        "name": "GPU+内存分层",
+        "stars": "6GB 起步",
+        "desc": "35B大模型断网不爆显存",
+        "emoji": "⚡",
+        "accent": "yellow"
+      },
+      {
+        "name": "每秒92字极速",
+        "stars": "真机跑分",
+        "desc": "5070/3090 实测45~92 tok/s",
+        "emoji": "🚀",
+        "accent": "cyan"
+      },
+      {
+        "name": "显存对号选包表",
+        "stars": "3档方案",
+        "desc": "6G/12G/24G 截图照着下",
+        "emoji": "📊",
+        "accent": "purple"
+      },
+      {
+        "name": "直连编程工具",
+        "stars": "免API费",
+        "desc": "一行接入 Claude Code",
+        "emoji": "🔌",
+        "accent": "green"
+      }
+    ]
+  },
+  "topic": "2个半月狂飙 5.6 万星的本地大模型开源引擎 Niko1221/Strata（MIT 开源免费）！用 GPU 热专家缓存 + 内存 CPU 并行 + SSD 查表三层协同，最低 6G 显卡或 16G 内存 Mac 就能离线跑 35B 大模型，RTX 3090 实测飙到 92 tok/s，还能一行命令 strata connect 直接接入 Claude Code / Codex CLI 省掉每月高额 API 账单！",
+  "tags": [
+    "GitHub",
+    "本地大模型",
+    "开源项目",
+    "AI工具",
+    "效率神器"
+  ],
+  "pinQuestion": "你的电脑是多少 G 显存或内存？直接打在评论区（如 4060 8G / 3060 12G / Mac 24G），我逐条回你最稳模型包！完整 GitHub 仓库地址、选包表和安装命令已整理好，评论打【本地】或去公众号「我用AI做事」回复【Strata】直接拿 👇",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.21,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "ttsOverrides": {
+    "3090": "三零九零",
+    "5070": "五零七零",
+    "12G": "十二G",
+    "24G": "二十四G",
+    "6G": "六G",
+    "16G": "十六G",
+    "32G": "三十二G",
+    "35B": "三百五十亿",
+    "OOM": "爆显存"
+  },
+  "scenes": [
+    {
+      "id": "scene-1-beforeafter",
+      "type": "beforeafter",
+      "narration": "刚刚飙破五万六千星！12G 普通显卡本地跑 35B 大模型，实测每秒四十五字不爆显存！今天三步保姆级抄作业，连选包和避坑全讲透。",
+      "visual": {
+        "kicker": "GitHub 56.5K★ · 硬核实操",
+        "emphasis": [
+          "五万六千星",
+          "每秒四十五字",
+          "三步保姆级抄作业"
+        ],
+        "redWords": [
+          "不爆显存",
+          "选包和避坑"
+        ],
+        "beforeAfter": {
+          "badge": "RTX 5070 12G 实机对比",
+          "title": "普通显卡跑 35B 大模型？每秒45字！",
+          "beforeLabel": "❌ 传统本地部署痛点",
+          "beforePoints": [
+            "12G 显存直接 OOM 报错崩掉",
+            "手动调量化与环境参数劝退",
+            "云端 API 每月白扣几十上百美元"
+          ],
+          "afterImage": "episodes/strata-local-ai/images/terminal-monitor.png",
+          "afterLabel": "✅ Strata 三层协同引擎",
+          "afterPoints": [
+            "最低 6G 显卡 / 16G Mac 就能启动",
+            "Win/Mac/Linux 一键装 · 零登录免费"
+          ],
+          "revealAt": "每秒四十五字",
+          "beforeStat": "爆显存 · 门槛高 · 烧 API 费",
+          "afterStat": "45~92 tok/s · ¥0 离线开源"
+        },
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "每秒四十五字",
+            "volume": 0.58
+          },
+          {
+            "kind": "hit",
+            "at": "选包和避坑",
+            "volume": 0.65,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-diagram",
+      "type": "diagram",
+      "title": "为什么不爆显存？三层分工黑科技",
+      "narration": "为什么以前动不动爆显存，它却能丝滑跑？因为大模型有两万多小专家，每写一个字只用十个！它把热专家留显卡，每多一 G 存七百个，其余全放内存让 CPU 并行算。",
+      "visual": {
+        "kicker": "01 / 04 · 底层核心原理",
+        "emphasis": [
+          "每写一个字只用十个",
+          "热专家留显卡",
+          "CPU 并行算"
+        ],
+        "redWords": [
+          "爆显存",
+          "七百个"
+        ],
+        "bgImage": "episodes/strata-local-ai/images/terminal-monitor.png",
+        "diagram": {
+          "stageTag": "MOE 专家分层卸载 + 先猜后审",
+          "lanes": [
+            {
+              "label": "传统单卡硬塞",
+              "status": "直接崩溃",
+              "tone": "red",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "📦",
+                  "label": "全部权重",
+                  "sub": "动辄 40~100GB"
+                },
+                {
+                  "icon": "💥",
+                  "label": "12G 显卡",
+                  "sub": "显存瞬间溢出 OOM"
+                }
+              ],
+              "metrics": [
+                "单卡吃不下",
+                "纯切内存慢成幻灯片"
+              ]
+            },
+            {
+              "label": "Strata 三层协同",
+              "status": "丝滑并行",
+              "tone": "cyan",
+              "at": "热专家留显卡",
+              "nodes": [
+                {
+                  "icon": "⚡",
+                  "label": "显卡热缓存",
+                  "sub": "每 1G 存 ~700 专家"
+                },
+                {
+                  "icon": "🧠",
+                  "label": "内存 + CPU",
+                  "sub": "24,576 专家并行算"
+                },
+                {
+                  "icon": "💾",
+                  "label": "SSD 查表",
+                  "sub": "每词仅读几行"
+                }
+              ],
+              "metrics": [
+                "自适应换入高频专家",
+                "MTP 小助手先猜后审提速"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "实测核心规律：显存容量比显卡算力更关键！",
+            "tone": "yellow",
+            "at": "并行算"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "热专家留显卡",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-showcase",
+      "type": "showcase",
+      "narration": "直接看真实桌面端，它叫 Strata，MIT 开源免费商用。聊天、看图、写代码和实时三维预览全在一个窗口！社区最新实测，3090 飙到每秒九十二字，5070 十二 G 也能稳跑！",
+      "visual": {
+        "kicker": "02 / 04 · 真实桌面与实测跑分",
+        "emphasis": [
+          "Strata",
+          "实时三维预览",
+          "每秒九十二字",
+          "稳跑"
+        ],
+        "redWords": [
+          "MIT 开源免费商用",
+          "每秒九十二字"
+        ],
+        "showcase": {
+          "indexLabel": "实测数据",
+          "totalCount": 4,
+          "currentIndex": 2,
+          "name": "Niko1221/Strata",
+          "stars": "56.5K ★",
+          "replaces": "本地全能 AI 桌面+引擎",
+          "priceBefore": "云端 $20~200/月",
+          "priceAfter": "¥0 离线开源",
+          "uiImage": "episodes/strata-local-ai/images/app-chat.png",
+          "macosChrome": true,
+          "windowTitle": "Strata Desktop · Qwen3.8-Flash-Next 本地实时预览",
+          "highlights": [
+            {
+              "text": "🚀 RTX 3090 24G：86~92 tok/s",
+              "at": "每秒九十二字",
+              "tone": "yellow"
+            },
+            {
+              "text": "⚡ RTX 5070 12G：21~45 tok/s（26万上下文）",
+              "at": "稳跑",
+              "tone": "cyan"
+            }
+          ],
+          "pro": "Win / Mac M芯片 / Linux 一键安装包，首次启动自动匹配显卡引擎",
+          "con": "首次下模型需 15~30G 固态空间；6G 显卡能启动但出字较慢",
+          "conAt": "稳跑",
+          "danmaku": {
+            "emoji": "🔥",
+            "text": "聊天和实时代码预览同屏还不花API钱！",
+            "at": "实时三维预览"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "每秒九十二字",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-collage",
+      "type": "collage",
+      "narration": "干货来了，建议截图照着显卡选包！6G 到 12G 显存或 16G 苹果电脑，选十一 G 的精简包；24G 显卡直接上均衡包，32G 内存改一个参数预填充直接翻倍！",
+      "visual": {
+        "kicker": "03 / 04 · 抄作业选包清单",
+        "emphasis": [
+          "截图照着显卡选包",
+          "十一 G 的精简包",
+          "均衡包",
+          "预填充直接翻倍"
+        ],
+        "redWords": [
+          "6G 到 12G",
+          "24G 显卡",
+          "翻倍"
+        ],
+        "collage": {
+          "masthead": "STRATA 选包与调优速查表",
+          "issue": "2026.12 实测版",
+          "headline": "你的显卡该下哪个模型包？",
+          "palette": "dark",
+          "stamp": {
+            "text": "建议截图",
+            "at": "截图"
+          },
+          "items": [
+            {
+              "tag": "主流档 · 6G~12G 显存 / 16G Mac",
+              "stat": "11.49 GB",
+              "title": "Qwen4-35B-A3B Strata Compact",
+              "text": "6G 显卡起步能跑，12G 显卡流畅用；4G 老卡可选 Inkling 2 Mini（10.47 GB）",
+              "src": "episodes/strata-local-ai/images/terminal-monitor.png",
+              "tone": "yellow"
+            },
+            {
+              "tag": "进阶档 · 24G 显存（3090/4090/7900XTX）",
+              "stat": "86~116 tok/s",
+              "title": "Strata Balanced（22.64 GB）",
+              "text": "32G 内存隐藏神技：设 HEADROOM=4，预填充从 1565 飙到 3393 tok/s（2.2×）",
+              "src": "episodes/strata-local-ai/images/app-chat.png",
+              "tone": "cyan",
+              "at": "24G"
+            }
+          ],
+          "summary": {
+            "text": "避坑：N卡 RTX 20~50 / A卡 RX 7000+ / Mac M1+ 稳用；RX 6000 仍为实验版",
+            "tone": "yellow",
+            "at": "翻倍"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "24G",
+            "volume": 0.55
+          },
+          {
+            "kind": "ding",
+            "at": "翻倍",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-code",
+      "type": "code",
+      "title": "3 步上手 + 隐藏绝活：直连编程工具",
+      "narration": "怎么装？小白直接去 GitHub 搜仓库名点 Releases 下桌面安装包！极客终端敲 strata launch，再加一行 strata connect，直接把免费本地模型接进编程工具，彻底免掉月费！",
+      "visual": {
+        "kicker": "04 / 04 · 3步抄作业命令",
+        "emphasis": [
+          "点 Releases 下桌面安装包",
+          "strata launch",
+          "strata connect",
+          "彻底免掉月费"
+        ],
+        "redWords": [
+          "strata connect",
+          "彻底免掉月费"
+        ],
+        "bgImage": "episodes/strata-local-ai/images/terminal-monitor.png",
+        "file": "strata-3-step-setup.sh",
+        "code": [
+          "# 仓库：github.com/Niko1221/Strata (MIT 开源)",
+          "# 1. 小白免命令行：Releases 直接下 .exe / .dmg",
+          "# 2. Mac/Linux 终端一行安装并启动：",
+          "curl -fsSL .../Strata/releases/latest/download/install.sh | sh",
+          "strata launch",
+          "# 3. 隐藏绝活：一键接入 Claude Code / Codex CLI",
+          "strata connect   # OpenAI & Anthropic 本地双兼容"
+        ],
+        "explain": {
+          "text": "Win / Mac / Linux 全支持 · 断网写代码零 API 费！",
+          "tone": "yellow",
+          "at": "彻底免掉月费"
+        },
+        "engagePrompt": {
+          "text": "⭐ 选包表+命令先收藏防走丢 · 评论区打【本地】领地址 👇",
+          "at": "彻底免掉月费",
+          "icon": "🎁",
+          "tone": "yellow"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "strata connect",
+            "volume": 0.65,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你电脑多少G显存？打评论区我帮你配包！下期实测旧手机变Steam掌机，点关注不错过！",
+      "visual": {
+        "kicker": "下期预告 · 旧安卓秒变 Steam 掌机",
+        "emphasis": [
+          "多少G显存",
+          "旧手机变Steam掌机",
+          "点关注不错过"
+        ],
+        "redWords": [
+          "旧手机变Steam掌机",
+          "点关注不错过"
+        ],
+        "engagePrompt": {
+          "text": "💬 报显卡我帮你配包 · 完整清单去公众号「我用AI做事」领 👇",
+          "at": "打评论区",
+          "icon": "🎯",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "本期仓库：github.com/Niko1221/Strata（56.5K★ · 6G起步）",
+            "tone": "yellow"
+          },
+          {
+            "text": "下期 EP.02：2.4万星 DroidDeck 旧安卓手机秒变 Steam 掌机！",
+            "tone": "cyan"
+          }
+        ],
+        "question": "你电脑多少G显存？打评论区我帮你配包！点关注进主页合集领清单，下期测旧手机变Steam掌机！",
+        "cta": "点关注 AI风向标 · 进主页合集领往期选包表"
+      }
+    }
+  ]
+}

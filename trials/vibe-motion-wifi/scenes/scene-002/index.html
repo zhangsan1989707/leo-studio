@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Scene 02 - Bridge Mode & Dual Band</title>
+    <script src="./gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #090d16;
+        --surface: #111827;
+        --border: #25344d;
+        --ink: #f8fafc;
+        --muted: #94a3b8;
+        --gold: #fbbf24;
+        --cyan: #38bdf8;
+        --red: #ef4444;
+        --green: #10b981;
+        --font-sans: system-ui, sans-serif;
+        --font-mono: monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--font-sans);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      .bg-fill {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 30%, #132136 0%, #090d16 70%);
+      }
+      .bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+      .bg-glow {
+        position: absolute;
+        width: 760px;
+        height: 760px;
+        left: 160px;
+        top: 420px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(56, 189, 248, 0.13) 0%, transparent 66%);
+      }
+      .hud-top {
+        position: absolute;
+        top: 76px;
+        left: 64px;
+        right: 64px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 20px;
+        border-bottom: 1.5px solid rgba(148, 163, 184, 0.18);
+      }
+      .hud-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--cyan);
+        letter-spacing: 0.04em;
+      }
+      .hud-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--cyan);
+      }
+      .hud-index {
+        font-family: var(--font-mono);
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+      }
+      .act-layer {
+        position: absolute;
+        top: 164px;
+        left: 64px;
+        right: 64px;
+        bottom: 340px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .step-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 28px;
+        border-radius: 999px;
+        background: rgba(56, 189, 248, 0.14);
+        border: 1.5px solid rgba(56, 189, 248, 0.45);
+        color: var(--cyan);
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 22px;
+      }
+      .act-title {
+        font-size: 68px;
+        font-weight: 900;
+        text-align: center;
+        line-height: 1.2;
+        margin-bottom: 36px;
+      }
+      .act-title span {
+        color: var(--gold);
+      }
+      /* Topology cards */
+      .topo-card {
+        width: 952px;
+        border-radius: 30px;
+        padding: 32px 36px;
+        background: rgba(17, 24, 39, 0.94);
+        border: 2px solid var(--border);
+        margin-bottom: 28px;
+        position: relative;
+      }
+      .topo-card.bad {
+        border-color: rgba(239, 68, 68, 0.45);
+      }
+      .topo-card.good {
+        border-color: rgba(16, 185, 129, 0.55);
+        background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, rgba(17, 24, 39, 0.96) 100%);
+      }
+      .topo-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+      .topo-label {
+        font-size: 32px;
+        font-weight: 800;
+      }
+      .topo-pill {
+        font-size: 24px;
+        font-weight: 800;
+        padding: 8px 20px;
+        border-radius: 999px;
+      }
+      .pill-red {
+        background: rgba(239, 68, 68, 0.18);
+        color: #f87171;
+        border: 1px solid rgba(239, 68, 68, 0.45);
+      }
+      .pill-green {
+        background: rgba(16, 185, 129, 0.18);
+        color: #34d399;
+        border: 1px solid rgba(16, 185, 129, 0.5);
+      }
+      .topo-note {
+        margin-top: 18px;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .cpu-tag {
+        font-family: var(--font-mono);
+        font-size: 26px;
+        font-weight: 800;
+        padding: 6px 16px;
+        border-radius: 10px;
+        background: rgba(239, 68, 68, 0.16);
+        color: #f87171;
+      }
+      .summary-banner {
+        width: 952px;
+        padding: 24px 36px;
+        border-radius: 22px;
+        background: rgba(16, 185, 129, 0.12);
+        border: 2px solid rgba(16, 185, 129, 0.45);
+        font-size: 32px;
+        font-weight: 800;
+        color: #34d399;
+        text-align: center;
+      }
+      /* Act 2: Toggle & Spectrum */
+      .toggle-card {
+        width: 952px;
+        background: rgba(17, 24, 39, 0.96);
+        border: 2px solid var(--border);
+        border-radius: 28px;
+        padding: 32px 42px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 32px;
+      }
+      .toggle-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .toggle-title {
+        font-size: 40px;
+        font-weight: 900;
+        color: var(--ink);
+      }
+      .toggle-sub {
+        font-family: var(--font-mono);
+        font-size: 24px;
+        color: var(--muted);
+      }
+      .switch-wrap {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .switch-state {
+        font-family: var(--font-mono);
+        font-size: 28px;
+        font-weight: 900;
+        color: var(--cyan);
+      }
+      .switch-track {
+        width: 132px;
+        height: 68px;
+        border-radius: 999px;
+        background: #38bdf8;
+        padding: 8px;
+        position: relative;
+      }
+      .switch-knob {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: #ffffff;
+        transform: translateX(64px);
+      }
+      .lane-card {
+        width: 952px;
+        border-radius: 28px;
+        padding: 32px 36px;
+        background: rgba(17, 24, 39, 0.95);
+        border: 2px solid var(--border);
+        margin-bottom: 26px;
+      }
+      .lane-card.fast {
+        border-color: rgba(16, 185, 129, 0.6);
+        background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, rgba(17, 24, 39, 0.96) 100%);
+      }
+      .lane-card.slow {
+        border-color: rgba(239, 68, 68, 0.45);
+      }
+      .lane-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      .lane-name {
+        font-size: 38px;
+        font-weight: 900;
+      }
+      .lane-spec {
+        font-family: var(--font-mono);
+        font-size: 26px;
+        font-weight: 800;
+        padding: 8px 18px;
+        border-radius: 12px;
+      }
+      .lane-devices {
+        margin-top: 16px;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      /* Subtitles */
+      .subtitle-zone {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        bottom: 165px;
+        height: 130px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .sub-pill {
+        position: absolute;
+        max-width: 952px;
+        padding: 20px 28px;
+        border-radius: 22px;
+        background: rgba(9, 13, 22, 0.88);
+        border: 1.5px solid rgba(148, 163, 184, 0.25);
+        font-size: 34px;
+        font-weight: 800;
+        line-height: 1.35;
+        text-align: center;
+        color: var(--ink);
+      }
+      .sub-pill em {
+        font-style: normal;
+        color: var(--gold);
+      }
+      .progress-track {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        bottom: 96px;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.16);
+        overflow: hidden;
+      }
+      .progress-bar {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, var(--cyan), var(--gold));
+        transform-origin: left center;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="16.780"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Track 0: Background -->
+      <section id="clip-bg" class="clip" data-start="0" data-duration="16.780" data-track-index="0">
+        <div class="bg-fill"></div>
+        <div class="bg-grid"></div>
+        <div id="bg-glow" class="bg-glow"></div>
+      </section>
+
+      <!-- Track 1: HUD + Act 1 (Bridge Mode) + Act 2 (Dual Band) -->
+      <section id="clip-main" class="clip" data-start="0" data-duration="16.780" data-track-index="1">
+        <div class="hud-top">
+          <div class="hud-brand">
+            <span class="hud-dot"></span>
+            <span>AI风向标 · 核心设置图解</span>
+          </div>
+          <div class="hud-index">02 / 04</div>
+        </div>
+
+        <!-- ACT 1: Bridge Mode (0.0s - 10.0s) -->
+        <div id="act-1" class="act-layer">
+          <div class="step-badge">核心设置 01 / 02</div>
+          <h1 class="act-title">光猫改<span>桥接模式</span></h1>
+
+          <!-- Bad Topology -->
+          <div id="topo-bad" class="topo-card bad">
+            <div class="topo-head">
+              <div class="topo-label" style="color: #f87171;">默认路由模式（卡顿元凶）</div>
+              <div class="topo-pill pill-red">全屋设备一多就卡死</div>
+            </div>
+            <svg width="876" height="170" viewBox="0 0 876 170">
+              <!-- Fiber -->
+              <rect x="8" y="45" width="136" height="80" rx="16" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+              <text x="76" y="80" text-anchor="middle" fill="#f8fafc" font-size="24" font-weight="800">入户光纤</text>
+              <text x="76" y="108" text-anchor="middle" fill="#94a3b8" font-size="18" font-family="monospace">1000M</text>
+
+              <line x1="144" y1="85" x2="220" y2="85" stroke="#ef4444" stroke-width="4" stroke-dasharray="10 8" />
+
+              <!-- Weak Modem -->
+              <rect id="weak-modem" x="220" y="25" width="270" height="120" rx="20" fill="rgba(239,68,68,0.16)" stroke="#ef4444" stroke-width="3" />
+              <text x="355" y="66" text-anchor="middle" fill="#fecaca" font-size="28" font-weight="900">运营商光猫</text>
+              <text x="355" y="98" text-anchor="middle" fill="#f87171" font-size="21" font-weight="700">硬扛拨号 + 转发</text>
+              <text x="355" y="128" text-anchor="middle" fill="#fbbf24" font-size="20" font-weight="700">芯片弱 · 散热差</text>
+
+              <line x1="490" y1="85" x2="576" y2="85" stroke="#ef4444" stroke-width="4" stroke-dasharray="6 10" />
+              <circle id="bad-pkt" cx="498" cy="85" r="9" fill="#ef4444" />
+
+              <!-- Bottlenecked devices -->
+              <rect x="576" y="30" width="290" height="110" rx="18" fill="#1e293b" stroke="rgba(239,68,68,0.5)" stroke-width="2" />
+              <text x="721" y="75" text-anchor="middle" fill="#f8fafc" font-size="25" font-weight="800">全屋多台设备</text>
+              <text x="721" y="112" text-anchor="middle" fill="#f87171" font-size="22" font-weight="700">排队堵塞 · 频繁丢包</text>
+            </svg>
+            <div class="topo-note">
+              <span>双层 NAT 转发，负载过载</span>
+              <span id="cpu-tag" class="cpu-tag">CPU 99% · 过热</span>
+            </div>
+          </div>
+
+          <!-- Good Topology -->
+          <div id="topo-good" class="topo-card good">
+            <div class="topo-head">
+              <div class="topo-label" style="color: #34d399;">桥接模式（满血推荐）</div>
+              <div class="topo-pill pill-green">自家路由器拨号</div>
+            </div>
+            <svg width="876" height="170" viewBox="0 0 876 170">
+              <!-- Fiber -->
+              <rect x="8" y="45" width="136" height="80" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+              <text x="76" y="80" text-anchor="middle" fill="#f8fafc" font-size="24" font-weight="800">入户光纤</text>
+              <text x="76" y="108" text-anchor="middle" fill="#38bdf8" font-size="18" font-family="monospace">1000M</text>
+
+              <line x1="144" y1="85" x2="210" y2="85" stroke="#10b981" stroke-width="5" />
+
+              <!-- Bridge Modem -->
+              <rect x="210" y="38" width="196" height="94" rx="18" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2.5" />
+              <text x="308" y="78" text-anchor="middle" fill="#e0f2fe" font-size="25" font-weight="800">光猫（桥接）</text>
+              <text x="308" y="110" text-anchor="middle" fill="#38bdf8" font-size="20" font-weight="700">仅做光电转换</text>
+
+              <line x1="406" y1="85" x2="474" y2="85" stroke="#10b981" stroke-width="5" />
+
+              <!-- Main Router -->
+              <rect x="474" y="25" width="224" height="120" rx="20" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="3" />
+              <text x="586" y="74" text-anchor="middle" fill="#ecfdf5" font-size="27" font-weight="900">自家主路由器</text>
+              <text x="586" y="112" text-anchor="middle" fill="#34d399" font-size="21" font-weight="800">高性能芯片拨号</text>
+
+              <line x1="698" y1="85" x2="758" y2="85" stroke="#10b981" stroke-width="5" />
+
+              <!-- Fast Output -->
+              <rect x="758" y="42" width="110" height="86" rx="16" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="2" />
+              <text x="813" y="80" text-anchor="middle" fill="#34d399" font-size="24" font-weight="900">稳如</text>
+              <text x="813" y="110" text-anchor="middle" fill="#34d399" font-size="24" font-weight="900">泰山</text>
+
+              <!-- Flowing green packets -->
+              <circle id="good-pkt-1" cx="150" cy="85" r="9" fill="#34d399" />
+              <circle id="good-pkt-2" cx="410" cy="85" r="9" fill="#38bdf8" />
+            </svg>
+            <div class="topo-note">
+              <span style="color: #a7f3d0;">打运营商客服即可免费远程改桥接</span>
+              <span style="color: #34d399; font-family: monospace;">LOW LATENCY</span>
+            </div>
+          </div>
+
+          <div id="act1-summary" class="summary-banner">彻底释放光猫性能瓶颈 · 多设备同时连也不卡</div>
+        </div>
+
+        <!-- ACT 2: Dual Band Off (10.0s - 16.78s) -->
+        <div id="act-2" class="act-layer">
+          <div class="step-badge" style="color: var(--gold); border-color: rgba(251,191,36,0.45); background: rgba(251,191,36,0.12);">核心设置 02 / 02</div>
+          <h1 class="act-title">关掉<span>双频合一</span> 专连 5G</h1>
+
+          <div id="toggle-card" class="toggle-card">
+            <div class="toggle-copy">
+              <div class="toggle-title">双频合一（Smart Connect）</div>
+              <div class="toggle-sub">ROUTER WIRELESS SETTINGS</div>
+            </div>
+            <div class="switch-wrap">
+              <div id="switch-state" class="switch-state">ON</div>
+              <div id="switch-track" class="switch-track">
+                <div id="switch-knob" class="switch-knob"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="lane-5g" class="lane-card fast">
+            <div class="lane-top">
+              <div class="lane-name" style="color: #34d399;">5G 频段 · 高速专用道</div>
+              <div class="lane-spec" style="background: rgba(16,185,129,0.18); color: #34d399;">160 MHz 宽通道</div>
+            </div>
+            <svg width="876" height="90" viewBox="0 0 876 90">
+              <rect x="0" y="16" width="876" height="58" rx="29" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.45)" stroke-width="2" />
+              <line x1="24" y1="45" x2="852" y2="45" stroke="rgba(52,211,153,0.3)" stroke-width="3" stroke-dasharray="16 14" />
+              <rect id="fast-bar-1" x="30" y="31" width="110" height="28" rx="14" fill="#10b981" />
+              <rect id="fast-bar-2" x="280" y="31" width="110" height="28" rx="14" fill="#38bdf8" />
+              <rect id="fast-bar-3" x="530" y="31" width="110" height="28" rx="14" fill="#34d399" />
+            </svg>
+            <div class="lane-devices" style="color: #d1fae5;">手机 · 电脑 · 电视全部锁定连接 5G 信号</div>
+          </div>
+
+          <div id="lane-24g" class="lane-card slow">
+            <div class="lane-top">
+              <div class="lane-name" style="color: #f87171;">2.4G 频段 · 拥堵低速频道</div>
+              <div class="lane-spec" style="background: rgba(239,68,68,0.18); color: #f87171;">干扰多 · 速度慢</div>
+            </div>
+            <svg width="876" height="90" viewBox="0 0 876 90">
+              <rect x="0" y="16" width="876" height="58" rx="29" fill="rgba(239,68,68,0.1)" stroke="rgba(239,68,68,0.4)" stroke-width="2" />
+              <rect x="30" y="31" width="86" height="28" rx="8" fill="#ef4444" opacity="0.85" />
+              <rect x="134" y="31" width="96" height="28" rx="8" fill="#f97316" opacity="0.85" />
+              <rect x="250" y="31" width="76" height="28" rx="8" fill="#ef4444" opacity="0.85" />
+              <rect x="346" y="31" width="110" height="28" rx="8" fill="#f59e0b" opacity="0.8" />
+              <rect x="476" y="31" width="84" height="28" rx="8" fill="#ef4444" opacity="0.85" />
+              <rect x="580" y="31" width="102" height="28" rx="8" fill="#f97316" opacity="0.85" />
+              <text x="774" y="53" text-anchor="middle" fill="#fca5a5" font-size="22" font-weight="800">严重拥堵</text>
+            </svg>
+            <div class="lane-devices">仅留给智能插座 / 扫地机 · 防止手机偷偷自动回切</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Track 2: Subtitles & Progress -->
+      <section id="clip-sub" class="clip" data-start="0" data-duration="16.780" data-track-index="2">
+        <div class="subtitle-zone">
+          <div id="sub-1" class="sub-pill">第一个：把光猫改成<em>桥接模式</em>，让自家路由器拨号！</div>
+          <div id="sub-2" class="sub-pill">光猫芯片弱、散热差，默认路由模式设备一多就<em>卡死</em></div>
+          <div id="sub-3" class="sub-pill">第二个：立刻<em>关掉双频合一</em></div>
+          <div id="sub-4" class="sub-pill">单独连接高速 <em>5G 频段</em></div>
+          <div id="sub-5" class="sub-pill">避免手机偷偷切到<em>拥堵低速频道</em>！</div>
+        </div>
+        <div class="progress-track">
+          <div id="prog-bar" class="progress-bar"></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const switchStateEl = document.getElementById("switch-state");
+
+      gsap.set(["#act-2", "#topo-good", "#act1-summary", "#lane-5g", "#lane-24g"], { opacity: 0 });
+      gsap.set(["#sub-1", "#sub-2", "#sub-3", "#sub-4", "#sub-5"], { opacity: 0, y: 18 });
+      gsap.set("#prog-bar", { scaleX: 0.25 });
+
+      // Progress bar (25% -> 62%)
+      tl.to("#prog-bar", { scaleX: 0.62, duration: 16.78, ease: "none" }, 0);
+      tl.to("#bg-glow", { scale: 1.14, duration: 4.0, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0);
+
+      // Act 1 entrance
+      tl.from("#act-1", { y: 30, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.05);
+      tl.fromTo("#topo-good", { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 2.25);
+      tl.fromTo("#act1-summary", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 3.4);
+
+      // Good packets smooth flow (finite repeats)
+      tl.to("#good-pkt-1", { x: 255, duration: 1.4, repeat: 5, ease: "none" }, 2.3);
+      tl.to("#good-pkt-2", { x: 345, duration: 1.4, repeat: 5, ease: "none" }, 2.5);
+
+      // Bad packet struggles & modem heats up at 4.95s ("光猫芯片弱、散热差")
+      tl.to("#bad-pkt", { x: 45, duration: 0.9, yoyo: true, repeat: 4, ease: "power1.inOut" }, 4.9);
+      tl.to("#weak-modem", { stroke: "#fbbf24", duration: 0.35, yoyo: true, repeat: 7, ease: "sine.inOut" }, 4.95);
+      tl.to("#cpu-tag", { scale: 1.1, duration: 0.35, yoyo: true, repeat: 5, ease: "sine.inOut" }, 5.1);
+
+      // Switch from Act 1 -> Act 2 at 9.85s - 10.15s
+      tl.to("#act-1", { opacity: 0, y: -32, duration: 0.35, ease: "power2.in" }, 9.75);
+      tl.fromTo("#act-2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 10.05);
+
+      // Toggle switch animates ON -> OFF at 10.75s ("关掉双频合一")
+      const swObj = { p: 0 };
+      tl.to("#switch-knob", { x: 0, duration: 0.45, ease: "power3.inOut" }, 10.75);
+      tl.to("#switch-track", { backgroundColor: "#334155", duration: 0.45 }, 10.75);
+      tl.to(
+        swObj,
+        {
+          p: 1,
+          duration: 0.45,
+          onUpdate: () => {
+            if (swObj.p > 0.5) {
+              switchStateEl.textContent = "OFF · 已关闭";
+              switchStateEl.style.color = "#fbbf24";
+            } else {
+              switchStateEl.textContent = "ON";
+              switchStateEl.style.color = "#38bdf8";
+            }
+          },
+        },
+        10.75
+      );
+
+      // 5G fast lane reveals at 12.0s ("单独连高速五吉频段")
+      tl.fromTo("#lane-5g", { y: 32, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, ease: "power3.out" }, 12.0);
+      tl.to("#fast-bar-1", { x: 210, duration: 1.1, repeat: 3, ease: "none" }, 12.1);
+      tl.to("#fast-bar-2", { x: 210, duration: 1.1, repeat: 3, ease: "none" }, 12.1);
+      tl.to("#fast-bar-3", { x: 210, duration: 1.1, repeat: 3, ease: "none" }, 12.1);
+
+      // 2.4G slow lane reveals at 13.7s ("避免手机偷偷切到拥堵低速频道")
+      tl.fromTo("#lane-24g", { y: 32, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, ease: "power3.out" }, 13.7);
+
+      // Synced subtitles
+      tl.to("#sub-1", { opacity: 1, y: 0, duration: 0.2 }, 0.05);
+      tl.to("#sub-1", { opacity: 0, y: -12, duration: 0.18 }, 4.75);
+      tl.to("#sub-2", { opacity: 1, y: 0, duration: 0.2 }, 4.9);
+      tl.to("#sub-2", { opacity: 0, y: -12, duration: 0.18 }, 9.8);
+      tl.to("#sub-3", { opacity: 1, y: 0, duration: 0.2 }, 10.0);
+      tl.to("#sub-3", { opacity: 0, y: -12, duration: 0.18 }, 11.88);
+      tl.to("#sub-4", { opacity: 1, y: 0, duration: 0.2 }, 12.02);
+      tl.to("#sub-4", { opacity: 0, y: -12, duration: 0.18 }, 13.52);
+      tl.to("#sub-5", { opacity: 1, y: 0, duration: 0.2 }, 13.68);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

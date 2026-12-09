@@ -1,0 +1,312 @@
+{
+  "slug": "screenpipe-stylec",
+  "title": "2.2万星神器！给电脑装上24小时全息记忆",
+  "shortTitle": "给电脑装上24小时全息记忆",
+  "coverTitle": [
+    "2.2万星神器",
+    "电脑全息记忆"
+  ],
+  "listicleCover": {
+    "variant": "dark",
+    "headlineTop": "2.2万星神器",
+    "headlineMain": "电脑全息记忆",
+    "stamp": "EP.02 · 避坑实测",
+    "seriesLabel": "开源3分钟 · EP.02 · 每天拆一个开源工具",
+    "mascotImage": "brand/mascot_shock.png",
+    "items": [
+      {
+        "name": "Screenpipe",
+        "stars": "2.2万★",
+        "desc": "24小时本地录屏与会议录音",
+        "emoji": "⏪",
+        "accent": "yellow"
+      },
+      {
+        "name": "大白话秒搜",
+        "stars": "原声转字",
+        "desc": "直达历史截图与会议原话",
+        "emoji": "🎙️",
+        "accent": "cyan"
+      },
+      {
+        "name": "纯本地存硬盘",
+        "stars": "坦白边界",
+        "desc": "占硬盘·断网需配Ollama",
+        "emoji": "🔒",
+        "accent": "green"
+      }
+    ]
+  },
+  "topic": "开源3分钟 · EP.02！单品实测 GitHub 2.2 万星开源项目 screenpipe/screenpipe：给电脑装上 24 小时本地全息记忆，讲清什么时候打开它，也坦白硬盘占用、录屏权限与本地模型 Ollama 的真实边界。",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "效率神器",
+    "办公提效"
+  ],
+  "pinQuestion": "下期想拆哪款收费软件的开源平替？评论区留个名字，下期就测它！想领 Screenpipe 项目地址的也可以留言告诉我。",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "styleC": {
+    "seriesName": "开源3分钟",
+    "tagline": "每天拆一个开源工具",
+    "episodeBadge": "EP.02",
+    "avatar": "brand/logo.jpg",
+    "captionAvatar": "brand/logo.jpg",
+    "captionStyle": "capsule",
+    "maxCaptionChars": 10
+  },
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+24%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook-beforeafter",
+      "type": "beforeafter",
+      "narration": "给电脑装上二十四小时全息记忆！两点二万星开源神器 Screenpipe，看过说过，都能倒带秒搜。",
+      "visual": {
+        "kicker": "开源3分钟 · EP.02",
+        "emphasis": [
+          "全息记忆",
+          "两点二万星",
+          "倒带秒搜"
+        ],
+        "redWords": [
+          "二十四小时",
+          "倒带秒搜"
+        ],
+        "beforeAfter": {
+          "badge": "开源3分钟 · EP.02 单品实测",
+          "title": "给电脑装上 24 小时全息记忆！",
+          "macosChrome": true,
+          "windowTitle": "screenpipe/screenpipe — macOS / Windows / Linux",
+          "starsBadge": "★ 2.2万星",
+          "seriesBanner": "开源3分钟 · EP.02 · 每天拆一个开源工具",
+          "beforeLabel": "❌ 传统靠脑子翻找",
+          "beforePoints": [
+            "关掉网页就彻底找不回",
+            "开完会忘记关键原话",
+            "翻半小时聊天记录仍漏掉"
+          ],
+          "afterImage": "episodes/screenpipe-pc-memory/images/hero_dark.png",
+          "afterLabel": "✅ Screenpipe 24h 全息记忆",
+          "afterPoints": [
+            "画面与会议原声全记录",
+            "默认纯本地硬盘存储"
+          ],
+          "revealAt": "Screenpipe",
+          "beforeStat": "关页就忘 · 翻半小时",
+          "afterStat": "2.2万星 · 倒带一秒搜"
+        },
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "Screenpipe",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "倒带秒搜",
+            "volume": 0.65,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-scenario",
+      "type": "showcase",
+      "narration": "什么时候打开它？上周开会老板说过啥，前天关掉的网页啥数字，大白话一问，秒出截图和原声转文字。",
+      "visual": {
+        "kicker": "场景拆解 · 什么时候用它",
+        "emphasis": [
+          "什么时候打开",
+          "大白话一问",
+          "原声转文字"
+        ],
+        "redWords": [
+          "秒出截图"
+        ],
+        "showcase": {
+          "indexLabel": "01 / 03",
+          "totalCount": 3,
+          "currentIndex": 1,
+          "name": "Screenpipe",
+          "stars": "2.2万★",
+          "replaces": "具体场景 · 秒找会议与历史网页",
+          "uiImage": "episodes/screenpipe-pc-memory/images/hero_dark.png",
+          "macosChrome": true,
+          "windowTitle": "Screenpipe — AI 全息检索 (屏幕 + 会议录音)",
+          "seriesBanner": "开源3分钟 · EP.02 · 大白话秒搜全天记忆",
+          "highlights": [
+            {
+              "text": "⏪ 拖动时间轴倒带",
+              "at": "上周开会",
+              "tone": "cyan"
+            },
+            {
+              "text": "🎙️ 会议原声转文字",
+              "at": "原声转文字",
+              "tone": "yellow"
+            }
+          ],
+          "pro": "翻旧网页、复盘会议原话，大白话一问直达截图",
+          "con": "适合高频多任务办公，轻度用户不必常驻",
+          "conAt": "大白话一问"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "大白话一问",
+            "volume": 0.52
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-workflow-local",
+      "type": "showcase",
+      "narration": "Rust 轻量底层，只在画面变化时抓取。还能识别重复琐事，打包流程交给 AI。数据默认锁在自己硬盘。",
+      "visual": {
+        "kicker": "核心能力 · 自动沉淀流程",
+        "emphasis": [
+          "画面变化时抓取",
+          "打包流程",
+          "锁在自己硬盘"
+        ],
+        "redWords": [
+          "锁在自己硬盘"
+        ],
+        "showcase": {
+          "indexLabel": "02 / 03",
+          "totalCount": 3,
+          "currentIndex": 2,
+          "name": "Workflows 自动化",
+          "stars": "2.2万★",
+          "replaces": "Rust 轻量引擎 · 本地优先",
+          "uiImage": "episodes/screenpipe-pc-memory/images/workflow.png",
+          "macosChrome": true,
+          "windowTitle": "Screenpipe — Workflows 自动工作流沉淀",
+          "seriesBanner": "开源3分钟 · EP.02 · 默认纯本地不传云端",
+          "highlights": [
+            {
+              "text": "🦀 事件驱动低耗抓取",
+              "at": "画面变化时抓取",
+              "tone": "yellow"
+            },
+            {
+              "text": "🔒 敏感软件可设排除",
+              "at": "锁在自己硬盘",
+              "tone": "green"
+            }
+          ],
+          "pro": "自动识别每天重复操作，沉淀成工作流移交 AI",
+          "con": "自动化流程仍需人工核对结果，别盲目全托管",
+          "conAt": "打包流程"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "打包流程",
+            "volume": 0.52
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-boundaries",
+      "type": "showcase",
+      "narration": "边界也说透：全天记录会占硬盘，首次要开录屏和麦克风权限。想断网用 AI 搜，得自配本地模型 Ollama。",
+      "visual": {
+        "kicker": "坦白边界 · 真实限制",
+        "emphasis": [
+          "会占硬盘",
+          "录屏和麦克风权限",
+          "本地模型 Ollama"
+        ],
+        "redWords": [
+          "边界也说透",
+          "会占硬盘"
+        ],
+        "showcase": {
+          "indexLabel": "03 / 03",
+          "totalCount": 3,
+          "currentIndex": 3,
+          "name": "真实使用边界",
+          "stars": "2.2万★",
+          "replaces": "开源透明 · 不吹不黑",
+          "uiImage": "episodes/screenpipe-pc-memory/images/chat_dark.png",
+          "macosChrome": true,
+          "windowTitle": "Screenpipe — 本地存储 ~/.screenpipe & Ollama 配置",
+          "seriesBanner": "开源3分钟 · EP.02 · 看清边界再上手",
+          "highlights": [
+            {
+              "text": "💾 24h 本地记录占硬盘",
+              "at": "会占硬盘",
+              "tone": "red"
+            },
+            {
+              "text": "🦙 断网搜需配 Ollama",
+              "at": "Ollama",
+              "tone": "cyan"
+            }
+          ],
+          "pro": "数据默认落本地 SQLite，可手动排除隐私窗口",
+          "con": "需授录屏/麦克风权限，长期录屏注意预留磁盘",
+          "conAt": "录屏和麦克风权限"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "Ollama",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "下期想拆哪款收费软件的开源平替？评论区留个名字，下期就测它！",
+      "visual": {
+        "kicker": "开源3分钟 · EP.02",
+        "emphasis": [
+          "哪款收费软件",
+          "评论区留个名字",
+          "下期就测它"
+        ],
+        "engagePrompt": {
+          "text": "💬 评论区留软件名点菜，下期就测它 👇",
+          "at": "评论区留个名字",
+          "icon": "🎯",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "Screenpipe (2.2万★)：24 小时本地屏幕与会议全息记忆",
+            "tone": "yellow"
+          },
+          {
+            "text": "适用场景：秒找历史网页数字、复盘会议原话、沉淀重复流程",
+            "tone": "cyan"
+          },
+          {
+            "text": "真实边界：会占本地硬盘、需录屏/麦克风权限、离线搜配 Ollama",
+            "tone": "green"
+          }
+        ],
+        "question": "下期想拆哪款收费软件的开源平替？评论区留个名字，下期就测它！",
+        "cta": "关注 AI风向标 · 开源3分钟每天拆 1 个开源工具"
+      }
+    }
+  ]
+}

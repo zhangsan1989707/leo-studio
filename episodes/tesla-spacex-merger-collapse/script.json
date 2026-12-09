@@ -1,0 +1,296 @@
+{
+  "slug": "tesla-spacex-merger-collapse",
+  "title": "突发！特斯拉与SpaceX谈崩，3.2万亿美元合并告吹",
+  "shortTitle": "特斯拉SpaceX世纪合并谈崩",
+  "coverTitle": [
+    "3.2万亿合并告吹",
+    "特斯拉重挫10%"
+  ],
+  "listicleCover": {
+    "variant": "dark",
+    "headlineTop": "3.2万亿合并告吹",
+    "headlineMain": "特斯拉重挫10%",
+    "stamp": "24小时突发",
+    "seriesLabel": "AI输出小助手 · 全球商业突发",
+    "mascotImage": "brand/mascot_shock.png",
+    "items": [
+      {
+        "name": "SEC 同步官宣",
+        "stars": "12月7日",
+        "desc": "正式终止合并并解散委员会",
+        "emoji": "⚡",
+        "accent": "yellow"
+      },
+      {
+        "name": "SpaceX 估值",
+        "stars": "1.8万亿$",
+        "desc": "今年6月上市后反超特斯拉",
+        "emoji": "🚀",
+        "accent": "cyan"
+      },
+      {
+        "name": "特斯拉市值",
+        "stars": "1.5万亿$",
+        "desc": "股东要每股475美元溢价被拒",
+        "emoji": "📉",
+        "accent": "purple"
+      },
+      {
+        "name": "早盘重挫10%",
+        "stars": "单飞重估",
+        "desc": "失去星链算力直连后的考验",
+        "emoji": "🔥",
+        "accent": "green"
+      }
+    ]
+  },
+  "topic": "2026年12月7日全球商业突发：特斯拉与 SpaceX 同步向美国证监会提交文件，正式终止超 3.2 万亿美元的史上最大企业合并谈判！核心分歧在估值溢价，特斯拉股东要求高溢价遭 SpaceX 董事会拒绝，消息一出特斯拉早盘重挫约 10% 至 11%！",
+  "tags": [
+    "特斯拉",
+    "马斯克",
+    "财经热点",
+    "商业洞察",
+    "前沿科技"
+  ],
+  "pinQuestion": "3.2 万亿美元世纪合并谈崩，你站哪边？觉得分拆保持独立更稳扣 1，觉得必须合体才无敌扣 2！你怎么看特斯拉单飞后的机器人和无人出租车？👇",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI输出小助手",
+  "accountTag": "GLOBAL BRIEF",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "breaking_pulse",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "ttsOverrides": {
+    "SpaceX": "太空探索",
+    "SEC": "美国证监会",
+    "10%": "百分之十",
+    "11%": "百分之十一"
+  },
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "video",
+      "narration": "刚刚突发！人类商业史上最大的三点二万亿美元世纪合并，彻底谈崩了！十二月七日，特斯拉和 SpaceX 同步发公告终止谈判，特斯拉股价早盘瞬间暴跌百分之十！",
+      "visual": {
+        "kicker": "全球商业突发 · 2026.12.07",
+        "emphasis": [
+          "三点二万亿美元",
+          "彻底谈崩",
+          "暴跌百分之十"
+        ],
+        "redWords": [
+          "彻底谈崩",
+          "暴跌百分之十"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/tesla-spacex-merger-collapse/images/spacex-launch.jpg",
+            "episodes/tesla-spacex-merger-collapse/images/tesla-giga.jpg"
+          ],
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "BREAKING · SEC 同步公告"
+        },
+        "newsCard": {
+          "source": "SEC FILINGS · 2026.12.07",
+          "headline": "特斯拉 × SpaceX 终止 3.2 万亿美元合并谈判",
+          "subline": "双方董事会正式解散合并特别委员会",
+          "status": "特斯拉早盘重挫 10%~11%",
+          "at": "彻底谈崩"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "彻底谈崩",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-collage",
+      "type": "collage",
+      "narration": "都是马斯克掌舵的公司，为什么连自己人都谈不拢？账本一摊开全明白了！SpaceX 今年六月上市后估值飙到一点八万亿美元，而特斯拉市值约一点五万亿美元！",
+      "visual": {
+        "kicker": "01 / 03 · 真实估值摊牌",
+        "emphasis": [
+          "连自己人都谈不拢",
+          "一点八万亿美元",
+          "一点五万亿美元"
+        ],
+        "redWords": [
+          "一点八万亿美元",
+          "一点五万亿美元"
+        ],
+        "collage": {
+          "masthead": "华尔街估值摊牌 · 史上最大合并案",
+          "issue": "2026.12.07 SEC",
+          "headline": "两家巨头到底值多少钱？",
+          "palette": "dark",
+          "stamp": {
+            "text": "估值谈崩",
+            "at": "谈不拢"
+          },
+          "items": [
+            {
+              "tag": "航天与星链巨头",
+              "stat": "$1.75T~1.8T",
+              "title": "SpaceX（2026年6月已上市）",
+              "text": "握有星链与火箭垄断优势，董事会拒绝为特斯拉支付高额换股溢价",
+              "src": "episodes/tesla-spacex-merger-collapse/images/spacex-launch.jpg",
+              "tone": "cyan"
+            },
+            {
+              "tag": "电动车与机器人巨头",
+              "stat": "$1.45T~1.6T",
+              "title": "特斯拉（Tesla）",
+              "text": "市场测算特斯拉股东要求每股 475 美元以上高溢价，双方彻底僵持",
+              "src": "episodes/tesla-spacex-merger-collapse/images/tesla-giga.jpg",
+              "tone": "yellow",
+              "at": "一点五万亿"
+            }
+          ],
+          "summary": {
+            "text": "合体原本超 3.2 万亿美元，最终卡死在「谁给谁让利」",
+            "tone": "yellow",
+            "at": "一点五万亿"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "一点八万亿",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-diagram",
+      "type": "diagram",
+      "title": "谈崩背后：资本为什么立刻用脚投票？",
+      "narration": "因为这次谈判由两家独立特别委员会把关，必须对各自股东负责！合并一吹，资本立刻重新算账：特斯拉的无人出租车、人形机器人和 AI 算力，短期内只能靠自己单飞硬扛！",
+      "visual": {
+        "kicker": "02 / 03 · 股价重挫底层逻辑",
+        "emphasis": [
+          "独立特别委员会",
+          "无人出租车",
+          "单飞硬扛"
+        ],
+        "redWords": [
+          "单飞硬扛"
+        ],
+        "bgImage": "episodes/tesla-spacex-merger-collapse/images/tesla-giga.jpg",
+        "diagram": {
+          "stageTag": "合并预期落空 → 估值逻辑重构",
+          "lanes": [
+            {
+              "label": "原定合并剧本",
+              "status": "已终止",
+              "tone": "red",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🛰️",
+                  "label": "SpaceX 星链算力",
+                  "sub": "太空基础设施直连"
+                },
+                {
+                  "icon": "🤖",
+                  "label": "特斯拉 AI 生态",
+                  "sub": "Robotaxi + Optimus"
+                }
+              ],
+              "metrics": [
+                "3.2 万亿美元超级帝国",
+                "溢价分歧无法弥合"
+              ]
+            },
+            {
+              "label": "谈崩后的现实",
+              "status": "独立作战",
+              "tone": "yellow",
+              "at": "单飞硬扛",
+              "nodes": [
+                {
+                  "icon": "📉",
+                  "label": "特斯拉早盘 -10%",
+                  "sub": "挤掉合并溢价预期"
+                },
+                {
+                  "icon": "⚖️",
+                  "label": "各自独立治理",
+                  "sub": "避免小股东诉讼风险"
+                }
+              ],
+              "metrics": [
+                "独立特别委员会已解散",
+                "考验汽车与机器人真盈利"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "哪怕同属马斯克，公开市场里依然是「亲兄弟明算账」",
+            "tone": "yellow",
+            "at": "单飞硬扛"
+          }
+        },
+        "engagePrompt": {
+          "text": "👍 点个推荐转给关心美股的朋友 · 下期拆解马斯克下一步棋",
+          "at": "单飞硬扛",
+          "icon": "📈",
+          "tone": "yellow"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "单飞硬扛",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-outro",
+      "type": "outro",
+      "narration": "你觉得谈崩是好事还是利空？看好特斯拉单飞扣一，觉得必须合体扣二，点关注第一时间追全局！",
+      "visual": {
+        "kicker": "AI输出小助手 · 全球财经科技突发",
+        "emphasis": [
+          "单飞扣一",
+          "合体扣二",
+          "点关注"
+        ],
+        "redWords": [
+          "单飞扣一",
+          "合体扣二"
+        ],
+        "engagePrompt": {
+          "text": "💬 单飞扣 1 / 合体扣 2 · 点关注不错过下一条全球突发 👇",
+          "at": "单飞扣一",
+          "icon": "🔥",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "12月7日 SEC 公告：特斯拉与 SpaceX 正式终止 3.2 万亿美元合并",
+            "tone": "yellow"
+          },
+          {
+            "text": "分歧核心：估值溢价谈不拢，特斯拉早盘重挫 10%~11%",
+            "tone": "cyan"
+          }
+        ],
+        "question": "特斯拉与 SpaceX 谈崩，你看空还是看好？单飞扣 1，合体扣 2！",
+        "cta": "关注 AI输出小助手 · 每天拆解全球顶流科技财经突发"
+      }
+    }
+  ]
+}

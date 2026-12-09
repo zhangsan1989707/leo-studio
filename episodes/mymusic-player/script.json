@@ -1,0 +1,313 @@
+{
+  "slug": "mymusic-player",
+  "title": "7万人在用的听歌神器！一个App听全平台的歌",
+  "shortTitle": "7万人在用的全平台听歌神器",
+  "coverTitle": [
+    "7万人在用",
+    "听全平台的歌"
+  ],
+  "listicleCover": {
+    "variant": "dark",
+    "headlineTop": "7万人在用",
+    "headlineMain": "听全平台的歌",
+    "stamp": "EP.03 · 避坑实测",
+    "seriesLabel": "开源3分钟 · EP.03 · 每天拆一个开源工具",
+    "mascotImage": "brand/mascot_shock.png",
+    "items": [
+      {
+        "name": "myMusic",
+        "stars": "7.4万下载",
+        "desc": "聚合十余平台音源·自动切完整版",
+        "emoji": "🎵",
+        "accent": "yellow"
+      },
+      {
+        "name": "全端安装离线听",
+        "stars": "多端通用",
+        "desc": "手机平板折叠屏电视·歌词动画",
+        "emoji": "📺",
+        "accent": "cyan"
+      },
+      {
+        "name": "开源免费明边界",
+        "stars": "坦白边界",
+        "desc": "安卓为主·部分需导入音源脚本",
+        "emoji": "🔓",
+        "accent": "green"
+      }
+    ]
+  },
+  "topic": "开源3分钟 · EP.03！开源免费播放器 myMusic（mytv-android/myMusic），累计下载约 7.4 万次：一个 App 聚合网易云、QQ 音乐、酷狗、汽水音乐、Apple Music、YouTube Music 等十余个平台音源，自动切完整版，手机平板折叠屏电视都能装，也坦白安卓为主与部分音源需自导脚本的真实边界。",
+  "tags": [
+    "开源项目",
+    "听歌神器",
+    "免费软件",
+    "App推荐"
+  ],
+  "pinQuestion": "你们听歌一个月会员要花多少钱？我先说：全平台都开的话奔着一百去了。",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "styleC": {
+    "seriesName": "开源3分钟",
+    "tagline": "每天拆一个开源工具",
+    "episodeBadge": "EP.03",
+    "avatar": "brand/logo.jpg",
+    "captionAvatar": "brand/logo.jpg",
+    "captionStyle": "capsule",
+    "maxCaptionChars": 10
+  },
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+24%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook-beforeafter",
+      "type": "beforeafter",
+      "narration": "七万人在用的听歌神器，一个 App，听全平台的歌。开源免费播放器 myMusic，累计下载约七点四万次。",
+      "visual": {
+        "kicker": "开源3分钟 · EP.03",
+        "emphasis": [
+          "七万人在用",
+          "听全平台的歌",
+          "七点四万次"
+        ],
+        "redWords": [
+          "七万人在用",
+          "听全平台的歌"
+        ],
+        "beforeAfter": {
+          "badge": "开源3分钟 · EP.03 单品实测",
+          "title": "7万人在用！一个App听全平台的歌",
+          "macosChrome": true,
+          "windowTitle": "mytv-android/myMusic — 开源免费全平台播放器",
+          "starsBadge": "📥 7.4万次下载",
+          "seriesBanner": "开源3分钟 · EP.03 · 每天拆一个开源工具",
+          "beforeLabel": "❌ 传统装一堆听歌App",
+          "beforePoints": [
+            "歌单分散三四个平台来回切",
+            "每个App都要单独续费会员",
+            "开车或电视端操作极其折腾"
+          ],
+          "afterImage": "episodes/mymusic-player/images/hero_platforms.png",
+          "afterLabel": "✅ myMusic 一站聚合音源",
+          "afterPoints": [
+            "聚合十余个主流平台音源",
+            "开源免费 · 累计下载约7.4万次"
+          ],
+          "revealAt": "myMusic",
+          "beforeStat": "多App来回切 · 重复买会员",
+          "afterStat": "7.4万下载 · 一个App全聚合"
+        },
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "myMusic",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "七点四万次",
+            "volume": 0.65,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-aggregate-sources",
+      "type": "showcase",
+      "narration": "网易云、QQ 音乐、酷狗、汽水音乐、Apple Music、YouTube Music，十余个平台全聚合。聚合搜索直达，能播的平台自动切完整版。",
+      "visual": {
+        "kicker": "核心亮点 · 十余平台聚合",
+        "emphasis": [
+          "十余个平台全聚合",
+          "聚合搜索",
+          "自动切完整版"
+        ],
+        "redWords": [
+          "自动切完整版"
+        ],
+        "showcase": {
+          "indexLabel": "01 / 03",
+          "totalCount": 3,
+          "currentIndex": 1,
+          "name": "myMusic 聚合搜索",
+          "stars": "7.4万下载",
+          "replaces": "十余平台音源 · 能播自动切完整版",
+          "uiImage": "episodes/mymusic-player/images/showcase_sources.png",
+          "macosChrome": true,
+          "windowTitle": "myMusic — 聚合搜索 · 逐曲音源状态与自动换源",
+          "seriesBanner": "开源3分钟 · EP.03 · 一个App聚合十余个平台",
+          "highlights": [
+            {
+              "text": "🔍 聚合搜索多平台合并",
+              "at": "聚合搜索",
+              "tone": "cyan"
+            },
+            {
+              "text": "⚡ 能播自动切换完整版",
+              "at": "自动切完整版",
+              "tone": "yellow"
+            }
+          ],
+          "pro": "网易云/QQ/酷狗/汽水/Apple/YouTube 等十余平台一站搜",
+          "con": "遇到版权受限曲目时，依赖可用音源自动回退",
+          "conAt": "自动切完整版"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "聚合搜索",
+            "volume": 0.52
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-devices-scenes",
+      "type": "showcase",
+      "narration": "手机、平板、折叠屏、电视都能装。开车或在客厅电视听歌，不用再开好几个会员 App，还带歌词动画和下载离线听。",
+      "visual": {
+        "kicker": "全端场景 · 开车电视都能用",
+        "emphasis": [
+          "折叠屏、电视都能装",
+          "开车或在客厅电视",
+          "歌词动画",
+          "下载离线听"
+        ],
+        "redWords": [
+          "不用再开好几个会员",
+          "下载离线听"
+        ],
+        "showcase": {
+          "indexLabel": "02 / 03",
+          "totalCount": 3,
+          "currentIndex": 2,
+          "name": "全设备自适应",
+          "stars": "多端通用",
+          "replaces": "手机 / 平板 / 折叠屏 / 电视全适配",
+          "uiImage": "episodes/mymusic-player/images/showcase_devices.png",
+          "macosChrome": true,
+          "windowTitle": "myMusic — 电视大屏版 + 实时歌词动画 & 离线下载",
+          "seriesBanner": "开源3分钟 · EP.03 · 开车与客厅电视一装就用",
+          "highlights": [
+            {
+              "text": "📺 手机/平板/折叠屏/电视",
+              "at": "电视都能装",
+              "tone": "yellow"
+            },
+            {
+              "text": "✨ 歌词动画 + 离线下载",
+              "at": "歌词动画",
+              "tone": "green"
+            }
+          ],
+          "pro": "开车或客厅大屏听歌，告别来回切换好几个会员 App",
+          "con": "离线下载歌曲记得按需清理本地缓存空间",
+          "conAt": "下载离线听"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "歌词动画",
+            "volume": 0.52
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-boundaries",
+      "type": "showcase",
+      "narration": "真实边界也说透：目前以安卓端为主。部分平台的音源，需要自己导入自定义音源脚本，不是装上就全都能听。",
+      "visual": {
+        "kicker": "坦白边界 · 真实限制",
+        "emphasis": [
+          "安卓端为主",
+          "自定义音源脚本",
+          "不是装上就全都能听"
+        ],
+        "redWords": [
+          "真实边界也说透",
+          "安卓端为主"
+        ],
+        "showcase": {
+          "indexLabel": "03 / 03",
+          "totalCount": 3,
+          "currentIndex": 3,
+          "name": "真实使用边界",
+          "stars": "坦白边界",
+          "replaces": "开源透明 · 不吹不黑",
+          "uiImage": "episodes/mymusic-player/images/showcase_boundary.png",
+          "macosChrome": true,
+          "windowTitle": "myMusic — 设置 › 音乐源 (支持导入自定义音源脚本)",
+          "seriesBanner": "开源3分钟 · EP.03 · 看清边界再上手",
+          "highlights": [
+            {
+              "text": "🤖 目前以安卓端为主",
+              "at": "安卓端为主",
+              "tone": "red"
+            },
+            {
+              "text": "🧩 支持导入自定义音源脚本",
+              "at": "自定义音源脚本",
+              "tone": "cyan"
+            }
+          ],
+          "pro": "支持灵活导入自定义音源脚本，玩法扩展性高",
+          "con": "非开箱即听全网，部分平台需手动导入音源脚本",
+          "conAt": "不是装上就全都能听"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "自定义音源脚本",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "下期想拆哪个 App 的开源平替？评论区留个名字！",
+      "visual": {
+        "kicker": "开源3分钟 · EP.03",
+        "emphasis": [
+          "哪个 App",
+          "开源平替",
+          "评论区留个名字"
+        ],
+        "engagePrompt": {
+          "text": "💬 评论区留个 App 名字，下期就拆它 👇",
+          "at": "评论区留个名字",
+          "icon": "🎯",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "myMusic (7.4万下载)：一个 App 聚合十余个平台音源",
+            "tone": "yellow"
+          },
+          {
+            "text": "多端体验：手机/平板/折叠屏/电视通吃，带歌词动画与离线听",
+            "tone": "cyan"
+          },
+          {
+            "text": "坦白边界：以安卓端为主，部分音源需自行导入自定义脚本",
+            "tone": "green"
+          }
+        ],
+        "question": "下期想拆哪个 App 的开源平替？评论区留个名字！",
+        "cta": "关注 AI风向标 · 开源3分钟每天拆 1 个开源工具"
+      }
+    }
+  ]
+}

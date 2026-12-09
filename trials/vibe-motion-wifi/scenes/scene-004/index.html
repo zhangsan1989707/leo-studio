@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Scene 04 - Summary & Interactive CTA</title>
+    <script src="./gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #090d16;
+        --surface: #111827;
+        --border: #25344d;
+        --ink: #f8fafc;
+        --muted: #94a3b8;
+        --gold: #fbbf24;
+        --cyan: #38bdf8;
+        --red: #ef4444;
+        --green: #10b981;
+        --font-sans: system-ui, sans-serif;
+        --font-mono: monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--font-sans);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      .bg-fill {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 35%, #16243d 0%, #090d16 70%);
+      }
+      .bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(251, 191, 36, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(251, 191, 36, 0.05) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+      .bg-glow {
+        position: absolute;
+        width: 780px;
+        height: 780px;
+        left: 150px;
+        top: 420px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(251, 191, 36, 0.14) 0%, transparent 65%);
+      }
+      .hud-top {
+        position: absolute;
+        top: 76px;
+        left: 64px;
+        right: 64px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 20px;
+        border-bottom: 1.5px solid rgba(148, 163, 184, 0.18);
+      }
+      .hud-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--gold);
+        letter-spacing: 0.04em;
+      }
+      .hud-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+      .hud-index {
+        font-family: var(--font-mono);
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+      }
+      .stage {
+        position: absolute;
+        top: 164px;
+        left: 64px;
+        right: 64px;
+        bottom: 340px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .checklist-card {
+        width: 952px;
+        background: rgba(17, 24, 39, 0.94);
+        border: 2px solid var(--border);
+        border-radius: 30px;
+        padding: 32px 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 36px;
+      }
+      .check-header {
+        font-size: 32px;
+        font-weight: 900;
+        color: var(--gold);
+        margin-bottom: 6px;
+      }
+      .check-row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 18px 24px;
+        border-radius: 18px;
+        background: rgba(30, 41, 59, 0.65);
+        border: 1.5px solid rgba(148, 163, 184, 0.16);
+      }
+      .check-num {
+        font-family: var(--font-mono);
+        font-size: 28px;
+        font-weight: 900;
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: #090d16;
+      }
+      .check-text {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+      .vote-title {
+        font-size: 48px;
+        font-weight: 900;
+        color: var(--ink);
+        margin-bottom: 28px;
+        text-align: center;
+      }
+      .vote-row {
+        width: 952px;
+        display: flex;
+        gap: 28px;
+        margin-bottom: 36px;
+      }
+      .vote-card {
+        flex: 1;
+        border-radius: 30px;
+        padding: 38px 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        background: rgba(17, 24, 39, 0.95);
+      }
+      .vote-card.opt1 {
+        border: 2.5px solid rgba(16, 185, 129, 0.65);
+        background: linear-gradient(180deg, rgba(16, 185, 129, 0.14) 0%, rgba(17, 24, 39, 0.96) 100%);
+      }
+      .vote-card.opt2 {
+        border: 2.5px solid rgba(239, 68, 68, 0.6);
+        background: linear-gradient(180deg, rgba(239, 68, 68, 0.14) 0%, rgba(17, 24, 39, 0.96) 100%);
+      }
+      .vote-key {
+        font-family: var(--font-mono);
+        font-size: 62px;
+        font-weight: 900;
+        line-height: 1;
+      }
+      .vote-label {
+        font-size: 40px;
+        font-weight: 900;
+        color: var(--ink);
+      }
+      .cta-pill {
+        width: 952px;
+        padding: 30px 40px;
+        border-radius: 26px;
+        background: linear-gradient(90deg, rgba(251, 191, 36, 0.22), rgba(56, 189, 248, 0.18));
+        border: 2.5px solid var(--gold);
+        font-size: 40px;
+        font-weight: 900;
+        color: var(--gold);
+        text-align: center;
+      }
+      .subtitle-zone {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        bottom: 165px;
+        height: 130px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .sub-pill {
+        position: absolute;
+        max-width: 940px;
+        padding: 20px 34px;
+        border-radius: 22px;
+        background: rgba(9, 13, 22, 0.88);
+        border: 1.5px solid rgba(148, 163, 184, 0.25);
+        font-size: 40px;
+        font-weight: 800;
+        line-height: 1.35;
+        text-align: center;
+        color: var(--ink);
+      }
+      .sub-pill em {
+        font-style: normal;
+        color: var(--gold);
+      }
+      .progress-track {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        bottom: 96px;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.16);
+        overflow: hidden;
+      }
+      .progress-bar {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, var(--cyan), var(--gold));
+        transform-origin: left center;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="6.576"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Track 0: Background -->
+      <section id="clip-bg" class="clip" data-start="0" data-duration="6.576" data-track-index="0">
+        <div class="bg-fill"></div>
+        <div class="bg-grid"></div>
+        <div id="bg-glow" class="bg-glow"></div>
+      </section>
+
+      <!-- Track 1: Content -->
+      <section id="clip-main" class="clip" data-start="0" data-duration="6.576" data-track-index="1">
+        <div class="hud-top">
+          <div class="hud-brand">
+            <span class="hud-dot"></span>
+            <span>AI风向标 · 3 步提速清单</span>
+          </div>
+          <div class="hud-index">04 / 04</div>
+        </div>
+
+        <div class="stage">
+          <div id="checklist" class="checklist-card">
+            <div class="check-header">千兆宽带跑满 · 回家 3 步自查</div>
+            <div class="check-row">
+              <div class="check-num" style="background: #fbbf24;">01</div>
+              <div class="check-text">光猫改桥接，主路由器拨号</div>
+            </div>
+            <div class="check-row">
+              <div class="check-num" style="background: #38bdf8;">02</div>
+              <div class="check-text">关闭双频合一，专连高速 5G</div>
+            </div>
+            <div class="check-row">
+              <div class="check-num" style="background: #10b981;">03</div>
+              <div class="check-text">网线认准 Cat5e / Cat6</div>
+            </div>
+          </div>
+
+          <div id="vote-title" class="vote-title">你家宽带现在什么状态？</div>
+
+          <div class="vote-row">
+            <div id="vote-1" class="vote-card opt1">
+              <svg width="72" height="56" viewBox="0 0 72 56">
+                <rect x="4" y="38" width="12" height="16" rx="3" fill="#10b981" />
+                <rect x="22" y="28" width="12" height="26" rx="3" fill="#10b981" />
+                <rect x="40" y="16" width="12" height="38" rx="3" fill="#10b981" />
+                <rect x="58" y="4" width="12" height="50" rx="3" fill="#10b981" />
+              </svg>
+              <div class="vote-key" style="color: #34d399;">扣 1</div>
+              <div class="vote-label">稳如泰山</div>
+            </div>
+
+            <div id="vote-2" class="vote-card opt2">
+              <svg width="72" height="56" viewBox="0 0 72 56">
+                <rect x="4" y="38" width="12" height="16" rx="3" fill="#ef4444" />
+                <rect x="22" y="28" width="12" height="26" rx="3" fill="#ef4444" opacity="0.28" />
+                <rect x="40" y="16" width="12" height="38" rx="3" fill="#ef4444" opacity="0.2" />
+                <rect x="58" y="4" width="12" height="50" rx="3" fill="#ef4444" opacity="0.15" />
+              </svg>
+              <div class="vote-key" style="color: #f87171;">扣 2</div>
+              <div class="vote-label">莫名卡顿</div>
+            </div>
+          </div>
+
+          <div id="cta-pill" class="cta-pill">⭐ 收藏回家照着改 · 关注 AI风向标</div>
+        </div>
+      </section>
+
+      <!-- Track 2: Subtitles & Progress -->
+      <section id="clip-sub" class="clip" data-start="0" data-duration="6.576" data-track-index="2">
+        <div class="subtitle-zone">
+          <div id="sub-1" class="sub-pill">你家宽带现在<em>稳如泰山扣 1</em></div>
+          <div id="sub-2" class="sub-pill">还是经常<em>莫名卡顿扣 2</em>？</div>
+          <div id="sub-3" class="sub-pill"><em>收藏回家照着改</em>！</div>
+        </div>
+        <div class="progress-track">
+          <div id="prog-bar" class="progress-bar"></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set(["#vote-1", "#vote-2", "#cta-pill"], { opacity: 0 });
+      gsap.set(["#sub-1", "#sub-2", "#sub-3"], { opacity: 0, y: 18 });
+      gsap.set("#prog-bar", { scaleX: 0.86 });
+
+      // Progress bar (86% -> 100%)
+      tl.to("#prog-bar", { scaleX: 1, duration: 6.576, ease: "none" }, 0);
+      tl.to("#bg-glow", { scale: 1.12, duration: 2.0, yoyo: true, repeat: 2, ease: "sine.inOut" }, 0);
+
+      // Entrance
+      tl.from("#checklist", { y: 28, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.05);
+      tl.from("#vote-title", { y: 20, opacity: 0, duration: 0.35, ease: "power3.out" }, 0.65);
+
+      // Vote 1 at 1.25s ("稳如泰山扣一")
+      tl.fromTo("#vote-1", { y: 34, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.4)" }, 1.25);
+
+      // Vote 2 at 2.85s ("还是经常莫名卡顿扣二")
+      tl.fromTo("#vote-2", { y: 34, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.4)" }, 2.85);
+
+      // CTA pill at 4.4s ("收藏回家照着改")
+      tl.fromTo("#cta-pill", { y: 28, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.3)" }, 4.4);
+      tl.to("#cta-pill", { scale: 1.03, duration: 0.55, yoyo: true, repeat: 1, ease: "sine.inOut" }, 5.0);
+
+      // Synced subtitles
+      tl.to("#sub-1", { opacity: 1, y: 0, duration: 0.18 }, 0.05);
+      tl.to("#sub-1", { opacity: 0, y: -12, duration: 0.16 }, 2.42);
+      tl.to("#sub-2", { opacity: 1, y: 0, duration: 0.18 }, 2.58);
+      tl.to("#sub-2", { opacity: 0, y: -12, duration: 0.16 }, 4.25);
+      tl.to("#sub-3", { opacity: 1, y: 0, duration: 0.18 }, 4.42);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

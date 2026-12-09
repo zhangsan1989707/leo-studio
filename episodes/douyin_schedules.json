@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "schedules": [
+    {
+      "id": "b592a3642f",
+      "slug": "qwen-code-agent",
+      "scheduledAt": "2026-12-05 19:00",
+      "scheduledTs": 1796468400.0,
+      "status": "cancelled",
+      "createdAt": "2026-12-05 09:07:06",
+      "taskId": "",
+      "error": "",
+      "payload": {
+        "text": "3.1万星神器！阿里开源全能AI编程助手\nGitHub 狂飙 3.1 万星的阿里通义开源 AI 编程智能体：终端、IDE、桌面端、网页壳全部打通，还能直连微信、钉钉、飞书随时派活，支持自由切换任意大模型接口或本地 Ollama，彻底告别昂贵闭源月费！项目名放视频结尾，需要地址评论区打【编程】。\n\n#GitHub #开源项目 #AI编程 #开发者工具 #效率工具 ",
+        "useCover": true,
+        "coverName": "",
+        "coverTsp": null,
+        "privateStatus": 0,
+        "comment": "想要这个 GitHub 开源项目地址和部署指南的，评论区直接打【开源】或软件名，我发给你！顺便说说你最想免费平替哪款付费软件？",
+        "autoArchive": true
+      }
+    }
+  ]
+}

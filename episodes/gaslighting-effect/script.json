@@ -1,0 +1,466 @@
+{
+  "slug": "gaslighting-effect",
+  "title": "煤气灯效应：没打没骂，却让你怀疑自己疯了",
+  "shortTitle": "煤气灯效应 隐秘的情感操控",
+  "coverTitle": [
+    "煤气灯效应",
+    "让你怀疑疯了"
+  ],
+  "coverImage": "episodes/gaslighting-effect/images/cover_gaslight.jpg",
+  "coverChips": [
+    {
+      "icon": "🕯️",
+      "label": "否认事实",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🎭",
+      "label": "转移指责",
+      "color": "#F472B6"
+    },
+    {
+      "icon": "🧠",
+      "label": "制造依赖",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🛡️",
+      "label": "守住判断",
+      "color": "#34D399"
+    }
+  ],
+  "topic": "人性心理科普：拆解「煤气灯效应」的三步隐秘操控机制，帮你守住自己的判断力",
+  "tags": [
+    "煤气灯效应",
+    "心理学",
+    "人性",
+    "情感操控",
+    "自我成长"
+  ],
+  "pinQuestion": "你有没有遇到过总说「你记错了、你太敏感」的人？遇到过扣 1，身边有人正在经历扣 2 👇",
+  "contentTrack": "extreme_science",
+  "contentFormat": "deep",
+  "accountName": "Leo Li",
+  "accountTag": "人性心理",
+  "hideBrandLogo": true,
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+20%",
+  "bgm": "mystery_code",
+  "bgmVolume": 0.18,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "video",
+      "narration": "他没打你，没骂你，却让你开始怀疑自己疯了！明明昨天亲口答应的事，今天他却一脸平静地说：根本没这回事，是你记错了。",
+      "visual": {
+        "kicker": "人性心理 · 01",
+        "emphasis": [
+          "没打你",
+          "没骂你",
+          "根本没这回事",
+          "是你记错了"
+        ],
+        "redWords": [
+          "怀疑自己疯了"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/gaslighting-effect/images/scene1_dim_room.jpg",
+            "episodes/gaslighting-effect/images/cover_gaslight.jpg"
+          ],
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🕯️ 隐秘心理操控",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "没打你，没骂你",
+            "tone": "white",
+            "at": "没打你"
+          },
+          {
+            "text": "却让你怀疑自己疯了！",
+            "tone": "red",
+            "at": "怀疑自己疯了"
+          }
+        ],
+        "explain": {
+          "text": "“根本没这回事，是你记错了。”",
+          "tone": "yellow",
+          "at": "根本没这回事"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "怀疑自己疯了",
+            "volume": 0.65,
+            "shake": true
+          },
+          {
+            "kind": "pop",
+            "at": "是你记错了",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-life-scene",
+      "type": "media",
+      "narration": "等你委屈地拿出证据反驳，他又皱起眉叹气：你至于吗，怎么这么敏感？无论是伴侣还是上级，只要这种否定反复上演，你就会从怀疑那件事，变成怀疑自己。",
+      "visual": {
+        "kicker": "日常陷阱",
+        "title": "从怀疑那件事，变成怀疑自己",
+        "titleAt": "怎么这么敏感",
+        "bgImage": "episodes/gaslighting-effect/images/scene5_dark_glow.jpg",
+        "emphasis": [
+          "伴侣还是上级",
+          "反复上演",
+          "怀疑那件事"
+        ],
+        "redWords": [
+          "怎么这么敏感",
+          "怀疑自己"
+        ],
+        "media": {
+          "src": "episodes/gaslighting-effect/images/scene2_confrontation.jpg",
+          "aspect": "4:3",
+          "pan": "zoom-in",
+          "badge": "高频对话还原",
+          "caption": "“你记错了” · “你太敏感了” · “根本没这回事”"
+        },
+        "explain": {
+          "text": "反复否定你的记忆与感受，正在悄悄瓦解你的自信",
+          "tone": "yellow",
+          "at": "怀疑自己"
+        },
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "怎么这么敏感",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "怀疑自己",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-origin",
+      "type": "media",
+      "narration": "心理学把这种隐秘操控，叫做煤气灯效应。它出自一九三八年的话剧《煤气灯下》和一九四四年同名电影：丈夫偷偷调暗屋里的煤气灯，妻子察觉变暗，他却坚决否认，逼得妻子以为自己精神失常。",
+      "visual": {
+        "kicker": "概念出处",
+        "title": "为什么叫「煤气灯效应」？",
+        "titleAt": "煤气灯效应",
+        "bgImage": "episodes/gaslighting-effect/images/cover_gaslight.jpg",
+        "emphasis": [
+          "煤气灯效应",
+          "一九三八年",
+          "一九四四年",
+          "调暗屋里的煤气灯"
+        ],
+        "redWords": [
+          "坚决否认",
+          "精神失常"
+        ],
+        "media": {
+          "src": "episodes/gaslighting-effect/images/scene3_1938_gaslamp.jpg",
+          "aspect": "4:3",
+          "pan": "zoom-in",
+          "badge": "1938 话剧 · 1944 电影",
+          "caption": "《煤气灯下》：灯真的变暗了，他却说你眼花了",
+          "spotlight": {
+            "x": 31,
+            "y": 31,
+            "size": 210,
+            "label": "被悄悄调暗的灯",
+            "at": "调暗屋里的煤气灯"
+          }
+        },
+        "explain": {
+          "text": "名称就来自这盏被偷偷调暗、却被硬说没变的煤气灯",
+          "tone": "yellow",
+          "at": "坚决否认"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "煤气灯效应",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "坚决否认",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-mech-12",
+      "type": "diagram",
+      "narration": "这套操控拆开看，精准分为三步。第一步，否认事实：哪怕聊天记录就在眼前，他也死口咬定没说过、是你记错了。第二步，转移指责：绝不谈对错，只攻击你情绪，说你太敏感、想太多。",
+      "visual": {
+        "kicker": "操控拆解 · 1/2",
+        "title": "煤气灯效应的前两步套路",
+        "bgImage": "episodes/gaslighting-effect/images/scene5_dark_glow.jpg",
+        "emphasis": [
+          "分为三步",
+          "否认事实",
+          "聊天记录",
+          "转移指责"
+        ],
+        "redWords": [
+          "死口咬定",
+          "太敏感",
+          "想太多"
+        ],
+        "diagram": {
+          "stageTag": "STEP 01 → 02",
+          "lanes": [
+            {
+              "label": "① 否认事实",
+              "status": "动摇记忆",
+              "tone": "yellow",
+              "nodes": [
+                {
+                  "icon": "📄",
+                  "label": "事实摆眼前",
+                  "sub": "明明约定过"
+                },
+                {
+                  "icon": "🚫",
+                  "label": "坚决否认",
+                  "sub": "“没这回事”"
+                },
+                {
+                  "icon": "❓",
+                  "label": "怀疑记忆",
+                  "sub": "“是我记错？”"
+                }
+              ],
+              "metrics": [
+                "高频话术：“我从没说过，是你记错了”"
+              ]
+            },
+            {
+              "label": "② 转移指责",
+              "status": "情绪定罪",
+              "tone": "red",
+              "at": "第二步",
+              "nodes": [
+                {
+                  "icon": "💬",
+                  "label": "你表达不满",
+                  "sub": "据理力争"
+                },
+                {
+                  "icon": "🎭",
+                  "label": "倒打一耙",
+                  "sub": "“你太敏感”"
+                },
+                {
+                  "icon": "😔",
+                  "label": "陷入自责",
+                  "sub": "“我想太多？”"
+                }
+              ],
+              "metrics": [
+                "高频话术：“你怎么这么玻璃心、想太多”"
+              ]
+            }
+          ]
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "否认事实",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "转移指责",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-mech-3",
+      "type": "diagram",
+      "narration": "等前两步磨光你的自信，第三步就水到渠成：让你彻底依赖他的判断。到最后，连买件衣服、做个普通决定，你都要先回头问他一句：你觉得呢？因为你已经不敢相信自己了。",
+      "visual": {
+        "kicker": "操控拆解 · 3",
+        "title": "终极一步：让你交出判断权",
+        "bgImage": "episodes/gaslighting-effect/images/scene1_dim_room.jpg",
+        "emphasis": [
+          "第三步",
+          "依赖他的判断",
+          "买件衣服",
+          "你觉得呢"
+        ],
+        "redWords": [
+          "磨光你的自信",
+          "不敢相信自己"
+        ],
+        "diagram": {
+          "stageTag": "STEP 03 · 闭环",
+          "lanes": [
+            {
+              "label": "③ 让你依赖他的判断",
+              "status": "自信耗尽",
+              "tone": "cyan",
+              "nodes": [
+                {
+                  "icon": "🔋",
+                  "label": "自信归零",
+                  "sub": "反复被否定"
+                },
+                {
+                  "icon": "🔄",
+                  "label": "事事请示",
+                  "sub": "“你觉得呢？”"
+                },
+                {
+                  "icon": "🔒",
+                  "label": "交出主导权",
+                  "sub": "不敢信自己"
+                }
+              ],
+              "metrics": [
+                "日常信号：连小决定都要先看他点头才安心"
+              ]
+            },
+            {
+              "label": "心理操控闭环",
+              "status": "高度危险",
+              "tone": "red",
+              "at": "不敢相信自己",
+              "nodes": [
+                {
+                  "icon": "🕯️",
+                  "label": "直觉报警",
+                  "sub": "明明不对劲"
+                },
+                {
+                  "icon": "🔇",
+                  "label": "强行消音",
+                  "sub": "压下真感受"
+                },
+                {
+                  "icon": "⛓️",
+                  "label": "精神绑定",
+                  "sub": "完全被拿捏"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "text": "前两步毁掉你的直觉，第三步接管你的决定",
+            "tone": "yellow",
+            "at": "不敢相信自己"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "依赖他的判断",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "不敢相信自己",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-quote",
+      "type": "quote",
+      "narration": "请永远记住这句话：真正的操控，不是大声压倒你，而是让你亲手关掉自己的判断。你的感受，本来就很重要。",
+      "visual": {
+        "kicker": "清醒一刻",
+        "bgImage": "episodes/gaslighting-effect/images/cover_gaslight.jpg",
+        "emphasis": [
+          "真正的操控",
+          "本来就很重要"
+        ],
+        "redWords": [
+          "亲手关掉自己的判断"
+        ],
+        "quote": {
+          "text": "真正的操控，是让你亲手关掉自己的判断。",
+          "author": "煤气灯效应 · 警醒",
+          "role": "守住记忆与感受，就是守住自我边界",
+          "badge": "人性洞察",
+          "at": "真正的操控"
+        },
+        "explain": {
+          "text": "记录事实 · 相信直觉 · 你的感受无需他人批准",
+          "tone": "yellow",
+          "at": "本来就很重要"
+        },
+        "engagePrompt": {
+          "text": "🕯️ 转发给那个总被否定的人 · 提醒他相信自己",
+          "icon": "✨",
+          "tone": "yellow",
+          "at": "本来就很重要"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "真正的操控",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-7-outro",
+      "type": "outro",
+      "narration": "把这条转给那个总被否定的人。关注我们，每晚七点带你拆透人性心理。",
+      "visual": {
+        "kicker": "守住边界",
+        "title": "反制煤气灯效应的 3 道防线",
+        "bgImage": "episodes/gaslighting-effect/images/scene5_dark_glow.jpg",
+        "emphasis": [
+          "总被否定的人",
+          "关注我们",
+          "人性心理"
+        ],
+        "checklist": [
+          {
+            "text": "① 留存事实：重要约定记下来，不被口头推翻",
+            "at": "总被否定"
+          },
+          {
+            "text": "② 拒绝自责：对方指责你太敏感时，对事不对人",
+            "at": "关注我们"
+          },
+          {
+            "text": "③ 守住直觉：你的真实感受，不需要他人批准",
+            "at": "人性心理"
+          }
+        ],
+        "question": "你身边有没有总被否定的人？转发给他，或在评论区聊聊你的经历",
+        "cta": "关注我 · 每晚七点，拆透一个实用人性心理课题",
+        "engagePrompt": {
+          "text": "💬 评论区写下你最想识破的心理操控",
+          "icon": "🛡️",
+          "tone": "cyan",
+          "at": "关注我们"
+        }
+      }
+    }
+  ]
+}

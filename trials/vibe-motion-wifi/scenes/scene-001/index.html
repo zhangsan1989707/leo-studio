@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Scene 01 - Gigabit WiFi Hook</title>
+    <script src="./gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #090d16;
+        --surface: #111827;
+        --surface-2: #162033;
+        --border: #25344d;
+        --ink: #f8fafc;
+        --muted: #94a3b8;
+        --gold: #fbbf24;
+        --cyan: #38bdf8;
+        --red: #ef4444;
+        --green: #10b981;
+        --font-sans: system-ui, sans-serif;
+        --font-mono: monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--font-sans);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      /* Background layer */
+      .bg-fill {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 24%, #162238 0%, #090d16 68%);
+      }
+      .bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+      .bg-glow-1 {
+        position: absolute;
+        width: 720px;
+        height: 720px;
+        left: 180px;
+        top: 260px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(251, 191, 36, 0.14) 0%, transparent 65%);
+      }
+      .bg-glow-2 {
+        position: absolute;
+        width: 640px;
+        height: 640px;
+        left: 220px;
+        top: 860px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(239, 68, 68, 0.12) 0%, transparent 68%);
+      }
+      .ghost-text {
+        position: absolute;
+        top: 520px;
+        left: -40px;
+        font-family: var(--font-mono);
+        font-size: 210px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        color: rgba(248, 250, 252, 0.03);
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      /* Top HUD */
+      .hud-top {
+        position: absolute;
+        top: 76px;
+        left: 64px;
+        right: 64px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 20px;
+        border-bottom: 1.5px solid rgba(148, 163, 184, 0.18);
+      }
+      .hud-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--gold);
+        letter-spacing: 0.04em;
+      }
+      .hud-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+      .hud-index {
+        font-family: var(--font-mono);
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+      }
+      /* Main stage */
+      .stage {
+        position: absolute;
+        top: 164px;
+        left: 64px;
+        right: 64px;
+        bottom: 340px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .kicker-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 28px;
+        border-radius: 999px;
+        background: rgba(251, 191, 36, 0.12);
+        border: 1.5px solid rgba(251, 191, 36, 0.45);
+        color: var(--gold);
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 24px;
+      }
+      .hero-title {
+        font-size: 60px;
+        font-weight: 900;
+        line-height: 1.2;
+        text-align: center;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        margin-bottom: 36px;
+        white-space: nowrap;
+      }
+      .hero-title .accent-gold {
+        color: var(--gold);
+      }
+      /* Gauge Card */
+      .gauge-card {
+        width: 952px;
+        background: linear-gradient(180deg, rgba(22, 32, 51, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%);
+        border: 2px solid var(--border);
+        border-radius: 32px;
+        padding: 34px 40px 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+      }
+      .gauge-header {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .gauge-label {
+        font-family: var(--font-mono);
+        font-size: 24px;
+        color: var(--muted);
+        letter-spacing: 0.06em;
+      }
+      .gauge-status {
+        font-size: 24px;
+        font-weight: 700;
+        padding: 6px 18px;
+        border-radius: 999px;
+        background: rgba(251, 191, 36, 0.16);
+        color: var(--gold);
+        border: 1px solid rgba(251, 191, 36, 0.4);
+      }
+      .gauge-svg-wrap {
+        position: relative;
+        width: 560px;
+        height: 310px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .speed-readout {
+        position: absolute;
+        bottom: 24px;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .speed-num {
+        font-family: var(--font-mono);
+        font-size: 112px;
+        font-weight: 900;
+        line-height: 1;
+        color: var(--gold);
+      }
+      .speed-unit {
+        font-family: var(--font-mono);
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      /* Symptom Cards */
+      .symptom-row {
+        width: 952px;
+        display: flex;
+        gap: 28px;
+        margin-top: 28px;
+      }
+      .symptom-card {
+        flex: 1;
+        background: rgba(17, 24, 39, 0.94);
+        border: 2px solid rgba(239, 68, 68, 0.35);
+        border-radius: 26px;
+        padding: 28px 30px;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .symptom-icon-box {
+        width: 88px;
+        height: 88px;
+        border-radius: 20px;
+        background: rgba(239, 68, 68, 0.12);
+        border: 1.5px solid rgba(239, 68, 68, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .symptom-info {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .symptom-title {
+        font-size: 36px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+      .symptom-sub {
+        font-family: var(--font-mono);
+        font-size: 26px;
+        font-weight: 700;
+        color: #f87171;
+      }
+      /* Myth buster banner */
+      .myth-bar {
+        width: 952px;
+        margin-top: 28px;
+        background: rgba(22, 32, 51, 0.95);
+        border: 2px solid rgba(148, 163, 184, 0.3);
+        border-radius: 24px;
+        padding: 26px 36px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .myth-left {
+        position: relative;
+        font-size: 36px;
+        font-weight: 800;
+        color: var(--muted);
+        padding: 0 8px;
+      }
+      .myth-strike {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: 6px;
+        background: var(--red);
+        border-radius: 4px;
+        transform-origin: left center;
+      }
+      .myth-right {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--gold);
+      }
+      /* 90% Spotlight Overlay */
+      .reveal-panel {
+        position: absolute;
+        top: 256px;
+        left: 0;
+        right: 0;
+        background: linear-gradient(165deg, #131d31 0%, #0d1422 100%);
+        border: 2.5px solid rgba(251, 191, 36, 0.7);
+        border-radius: 36px;
+        padding: 46px 48px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      }
+      .reveal-top {
+        display: flex;
+        align-items: center;
+        gap: 44px;
+        width: 100%;
+        justify-content: center;
+      }
+      .ring-wrap {
+        position: relative;
+        width: 260px;
+        height: 260px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .ring-val {
+        position: absolute;
+        font-family: var(--font-mono);
+        font-size: 80px;
+        font-weight: 900;
+        color: var(--gold);
+      }
+      .reveal-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .reveal-tag {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--cyan);
+        letter-spacing: 0.04em;
+      }
+      .reveal-head {
+        font-size: 56px;
+        font-weight: 900;
+        line-height: 1.2;
+        color: var(--ink);
+      }
+      .reveal-head span {
+        color: var(--gold);
+      }
+      .setting-chips {
+        width: 100%;
+        display: flex;
+        gap: 24px;
+        margin-top: 36px;
+      }
+      .setting-chip {
+        flex: 1;
+        background: rgba(251, 191, 36, 0.1);
+        border: 2px solid rgba(251, 191, 36, 0.45);
+        border-radius: 22px;
+        padding: 24px 28px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .chip-num {
+        font-family: var(--font-mono);
+        font-size: 32px;
+        font-weight: 900;
+        color: #090d16;
+        background: var(--gold);
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .chip-text {
+        font-size: 34px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+      /* Bottom Subtitle Strip */
+      .subtitle-zone {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        bottom: 165px;
+        height: 130px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .sub-pill {
+        position: absolute;
+        max-width: 940px;
+        padding: 20px 36px;
+        border-radius: 22px;
+        background: rgba(9, 13, 22, 0.88);
+        border: 1.5px solid rgba(148, 163, 184, 0.25);
+        font-size: 40px;
+        font-weight: 800;
+        line-height: 1.35;
+        text-align: center;
+        color: var(--ink);
+      }
+      .sub-pill em {
+        font-style: normal;
+        color: var(--gold);
+      }
+      /* Bottom progress bar */
+      .progress-track {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        bottom: 96px;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.16);
+        overflow: hidden;
+      }
+      .progress-bar {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, var(--cyan), var(--gold));
+        transform-origin: left center;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="11.028"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Track 0: Background -->
+      <section id="clip-bg" class="clip" data-start="0" data-duration="11.028" data-track-index="0">
+        <div class="bg-fill"></div>
+        <div class="bg-grid"></div>
+        <div id="glow1" class="bg-glow-1"></div>
+        <div id="glow2" class="bg-glow-2"></div>
+      </section>
+
+      <!-- Track 1: HUD + Main Diagrams -->
+      <section id="clip-main" class="clip" data-start="0" data-duration="11.028" data-track-index="1">
+        <div class="hud-top">
+          <div class="hud-brand">
+            <span class="hud-dot"></span>
+            <span>AI风向标 · 网络原理图解</span>
+          </div>
+          <div class="hud-index">01 / 04</div>
+        </div>
+
+        <div class="stage">
+          <div id="kicker" class="kicker-pill">家庭网络排雷 · 实测诊断</div>
+          <h1 id="headline" class="hero-title">装了<span class="accent-gold">千兆宽带</span> 为什么照样卡？</h1>
+
+          <!-- Diagnostic Group (0s - 7.3s) -->
+          <div id="diag-group" style="width: 952px; display: flex; flex-direction: column; align-items: center;">
+            <div id="gauge-card" class="gauge-card">
+              <div class="gauge-header">
+                <div class="gauge-label">BANDWIDTH TELEMETRY</div>
+                <div id="gauge-status" class="gauge-status">套餐标称 1000M</div>
+              </div>
+              <div class="gauge-svg-wrap">
+                <svg width="520" height="290" viewBox="0 0 520 290">
+                  <path
+                    d="M 55 250 A 205 205 0 0 1 465 250"
+                    fill="none"
+                    stroke="#1e293b"
+                    stroke-width="28"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    id="gauge-arc"
+                    d="M 55 250 A 205 205 0 0 1 465 250"
+                    fill="none"
+                    stroke="#fbbf24"
+                    stroke-width="28"
+                    stroke-linecap="round"
+                    stroke-dasharray="644"
+                    stroke-dashoffset="644"
+                  />
+                  <text x="48" y="284" fill="#cbd5e1" font-size="22" font-family="monospace">0</text>
+                  <text x="234" y="34" fill="#cbd5e1" font-size="22" font-family="monospace">500</text>
+                  <text x="430" y="284" fill="#cbd5e1" font-size="22" font-family="monospace">1000</text>
+                </svg>
+                <div class="speed-readout">
+                  <div id="speed-num" class="speed-num">0</div>
+                  <div class="speed-unit">Mbps 实时下行速率</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="symptom-row">
+              <div id="sym-video" class="symptom-card">
+                <div class="symptom-icon-box">
+                  <svg id="spinner-svg" width="54" height="54" viewBox="0 0 54 54">
+                    <circle cx="27" cy="27" r="20" fill="none" stroke="rgba(239,68,68,0.22)" stroke-width="6" />
+                    <path d="M 27 7 A 20 20 0 0 1 47 27" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="symptom-info">
+                  <div class="symptom-title">刷视频转圈</div>
+                  <div class="symptom-sub">BUFFERING 0%</div>
+                </div>
+              </div>
+
+              <div id="sym-game" class="symptom-card">
+                <div class="symptom-icon-box">
+                  <svg width="54" height="54" viewBox="0 0 54 54">
+                    <rect x="6" y="34" width="8" height="14" rx="2" fill="#ef4444" />
+                    <rect x="18" y="24" width="8" height="24" rx="2" fill="#ef4444" />
+                    <rect x="30" y="14" width="8" height="34" rx="2" fill="#ef4444" opacity="0.35" />
+                    <rect x="42" y="6" width="8" height="42" rx="2" fill="#ef4444" opacity="0.2" />
+                  </svg>
+                </div>
+                <div class="symptom-info">
+                  <div class="symptom-title">打游戏跳红</div>
+                  <div id="ping-val" class="symptom-sub">PING 460 ms</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="myth-bar" class="myth-bar">
+              <div class="myth-left">
+                ¥500+ 换新路由器
+                <div id="myth-strike" class="myth-strike"></div>
+              </div>
+              <div class="myth-right">先别花冤枉钱！</div>
+            </div>
+          </div>
+
+          <!-- 90% Reveal Panel (7.4s - 11.028s) -->
+          <div id="reveal-panel" class="reveal-panel">
+            <div class="reveal-top">
+              <div class="ring-wrap">
+                <svg width="260" height="260" viewBox="0 0 260 260" style="transform: rotate(-90deg);">
+                  <circle cx="130" cy="130" r="106" fill="none" stroke="#1e293b" stroke-width="22" />
+                  <circle
+                    id="ring-90"
+                    cx="130"
+                    cy="130"
+                    r="106"
+                    fill="none"
+                    stroke="#fbbf24"
+                    stroke-width="22"
+                    stroke-linecap="round"
+                    stroke-dasharray="666"
+                    stroke-dashoffset="666"
+                  />
+                </svg>
+                <div id="ring-val" class="ring-val">0%</div>
+              </div>
+              <div class="reveal-copy">
+                <div class="reveal-tag">核心原因统计</div>
+                <div class="reveal-head"><span>90% 家庭</span> 都漏改了<br />这 2 个隐藏设置</div>
+              </div>
+            </div>
+            <div class="setting-chips">
+              <div id="chip-1" class="setting-chip">
+                <div class="chip-num">01</div>
+                <div class="chip-text">光猫改桥接模式</div>
+              </div>
+              <div id="chip-2" class="setting-chip">
+                <div class="chip-num">02</div>
+                <div class="chip-text">关闭双频合一</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Track 2: Subtitles & Progress -->
+      <section id="clip-sub" class="clip" data-start="0" data-duration="11.028" data-track-index="2">
+        <div class="subtitle-zone">
+          <div id="sub-1" class="sub-pill">花大价钱装了<em>千兆宽带</em></div>
+          <div id="sub-2" class="sub-pill">刷视频照样转圈、<em>打游戏还跳红</em>？</div>
+          <div id="sub-3" class="sub-pill">别急着花几百块换路由器</div>
+          <div id="sub-4" class="sub-pill"><em>90% 的家庭</em>，都漏改了这 <em>2 个隐藏设置</em>！</div>
+        </div>
+        <div class="progress-track">
+          <div id="prog-bar" class="progress-bar"></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const speedObj = { val: 0 };
+      const pctObj = { val: 0 };
+      const speedEl = document.getElementById("speed-num");
+      const pctEl = document.getElementById("ring-val");
+      const statusEl = document.getElementById("gauge-status");
+
+      // Initial hidden states (outside timeline so frame 0 renders cleanly)
+      gsap.set(["#sym-video", "#sym-game", "#myth-bar", "#reveal-panel", "#chip-1", "#chip-2"], { opacity: 0 });
+      gsap.set(["#sub-1", "#sub-2", "#sub-3", "#sub-4"], { opacity: 0, y: 18 });
+      gsap.set("#myth-strike", { scaleX: 0 });
+      gsap.set("#prog-bar", { scaleX: 0 });
+
+      // Progress bar (0 -> 25% of whole video)
+      tl.to("#prog-bar", { scaleX: 0.25, duration: 11.028, ease: "none" }, 0);
+
+      // Ambient background drift (finite cycles)
+      tl.to("#glow1", { scale: 1.12, opacity: 0.9, duration: 2.6, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0);
+
+      // Entrance: kicker + headline + gauge
+      tl.from("#kicker", { y: -24, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.05);
+      tl.from("#headline", { y: 28, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.15);
+      tl.from("#gauge-card", { y: 36, opacity: 0, scale: 0.96, duration: 0.55, ease: "power3.out" }, 0.25);
+
+      // Speed climbs to 1000 Mbps at 0.4s - 1.6s
+      tl.to("#gauge-arc", { strokeDashoffset: 0, duration: 1.2, ease: "power2.out" }, 0.4);
+      tl.to(
+        speedObj,
+        {
+          val: 1000,
+          duration: 1.2,
+          ease: "power2.out",
+          onUpdate: () => {
+            speedEl.textContent = Math.round(speedObj.val);
+          },
+        },
+        0.4
+      );
+
+      // Speed crashes to 94 Mbps at 2.1s when "刷视频照样转圈" starts
+      tl.to("#gauge-arc", { strokeDashoffset: 583, stroke: "#ef4444", duration: 0.65, ease: "power3.inOut" }, 2.1);
+      tl.to("#speed-num", { color: "#ef4444", duration: 0.4 }, 2.1);
+      tl.to(
+        speedObj,
+        {
+          val: 94,
+          duration: 0.65,
+          ease: "power3.inOut",
+          onUpdate: () => {
+            speedEl.textContent = Math.round(speedObj.val);
+            if (speedObj.val < 300) {
+              statusEl.textContent = "实测严重限速";
+              statusEl.style.color = "#f87171";
+              statusEl.style.background = "rgba(239, 68, 68, 0.16)";
+              statusEl.style.borderColor = "rgba(239, 68, 68, 0.45)";
+            } else {
+              statusEl.textContent = "套餐标称 1000M";
+              statusEl.style.color = "#fbbf24";
+              statusEl.style.background = "rgba(251, 191, 36, 0.16)";
+              statusEl.style.borderColor = "rgba(251, 191, 36, 0.4)";
+            }
+          },
+        },
+        2.1
+      );
+
+      // Symptom 1: video buffering at 2.2s
+      tl.fromTo("#sym-video", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 2.2);
+      tl.to("#spinner-svg", { rotation: 1440, duration: 5.0, ease: "none" }, 2.2);
+
+      // Symptom 2: game ping spike at 3.75s
+      tl.fromTo("#sym-game", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 3.75);
+
+      // Myth buster bar at 5.4s
+      tl.fromTo("#myth-bar", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 5.4);
+      tl.to("#myth-strike", { scaleX: 1, duration: 0.4, ease: "power2.out" }, 5.95);
+
+      // Transition to 90% reveal at 7.35s
+      tl.to("#diag-group", { opacity: 0.14, scale: 0.94, duration: 0.45, ease: "power2.inOut" }, 7.3);
+      tl.fromTo(
+        "#reveal-panel",
+        { y: 60, scale: 0.92, opacity: 0 },
+        { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.2)" },
+        7.35
+      );
+      tl.to("#ring-90", { strokeDashoffset: 66.6, duration: 1.0, ease: "power2.out" }, 7.55);
+      tl.to(
+        pctObj,
+        {
+          val: 90,
+          duration: 1.0,
+          ease: "power2.out",
+          onUpdate: () => {
+            pctEl.textContent = Math.round(pctObj.val) + "%";
+          },
+        },
+        7.55
+      );
+
+      // Two setting chips pop at 9.2s
+      tl.fromTo("#chip-1", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 9.2);
+      tl.fromTo("#chip-2", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 9.45);
+
+      // Synced subtitles
+      tl.to("#sub-1", { opacity: 1, y: 0, duration: 0.2 }, 0.05);
+      tl.to("#sub-1", { opacity: 0, y: -12, duration: 0.18 }, 2.05);
+      tl.to("#sub-2", { opacity: 1, y: 0, duration: 0.2 }, 2.2);
+      tl.to("#sub-2", { opacity: 0, y: -12, duration: 0.18 }, 5.25);
+      tl.to("#sub-3", { opacity: 1, y: 0, duration: 0.2 }, 5.4);
+      tl.to("#sub-3", { opacity: 0, y: -12, duration: 0.18 }, 7.25);
+      tl.to("#sub-4", { opacity: 1, y: 0, duration: 0.22 }, 7.4);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

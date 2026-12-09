@@ -1,0 +1,459 @@
+{
+  "slug": "bystander-effect",
+  "title": "旁观者效应：人越多，越没人救你",
+  "shortTitle": "旁观者效应 人越多越没人救",
+  "coverTitle": [
+    "旁观者效应",
+    "人越多越没人救"
+  ],
+  "coverImage": "episodes/gaslighting-effect/images/scene1_dim_room.jpg",
+  "coverChips": [
+    {
+      "icon": "🚨",
+      "label": "责任分散",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "👀",
+      "label": "多元无知",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "😰",
+      "label": "评价恐惧",
+      "color": "#F472B6"
+    },
+    {
+      "icon": "🎯",
+      "label": "点名破局",
+      "color": "#34D399"
+    }
+  ],
+  "topic": "人性心理科普：用烟雾实验与癫痫实验拆解「旁观者效应」三大心理机制，教你一句点名破局",
+  "tags": [
+    "旁观者效应",
+    "心理学",
+    "人性",
+    "社会心理学",
+    "自我保护"
+  ],
+  "pinQuestion": "说实话：路上有人摔倒，你是第一个冲上去的，还是先看看别人动不动？",
+  "contentTrack": "extreme_science",
+  "contentFormat": "deep",
+  "accountName": "",
+  "accountTag": "",
+  "hideBrandLogo": true,
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+20%",
+  "bgm": "mystery_code",
+  "bgmVolume": 0.18,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "video",
+      "narration": "深夜小区有人喊救命，整栋楼亮起十几户灯，却没一个人下楼报警；街头有人摔倒，围一圈人拍手机，就是没人扶。",
+      "visual": {
+        "kicker": "人性心理 · 02",
+        "emphasis": [
+          "深夜小区",
+          "十几户灯",
+          "没一个人下楼",
+          "没人扶"
+        ],
+        "redWords": [
+          "没一个人下楼报警",
+          "没人扶"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/gaslighting-effect/images/scene1_dim_room.jpg",
+            "episodes/midnight-wakeup-trap/images/room_quiet.jpg"
+          ],
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🚨 越热闹，越危险",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "整栋楼亮起十几户灯",
+            "tone": "white",
+            "at": "十几户灯"
+          },
+          {
+            "text": "却没有一个人下楼、没人报警！",
+            "tone": "red",
+            "at": "没一个人下楼"
+          }
+        ],
+        "explain": {
+          "text": "街头有人摔倒，围了一圈人举着手机拍，就是没人上前扶",
+          "tone": "yellow",
+          "at": "没人扶"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "没一个人下楼",
+            "volume": 0.65,
+            "shake": true
+          },
+          {
+            "kind": "pop",
+            "at": "没人扶",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-name",
+      "type": "media",
+      "narration": "这不是因为大家天生冷漠，心理学把这种现象叫做——旁观者效应。只要在场的人越多，每个人的行动意愿反而越低，人越多，越没人动。",
+      "visual": {
+        "kicker": "点名效应",
+        "title": "这不是冷漠，这叫——旁观者效应",
+        "titleAt": "旁观者效应",
+        "bgImage": "episodes/gaslighting-effect/images/scene5_dark_glow.jpg",
+        "emphasis": [
+          "不是因为大家天生冷漠",
+          "旁观者效应",
+          "人越多",
+          "越没人动"
+        ],
+        "redWords": [
+          "旁观者效应",
+          "越没人动"
+        ],
+        "media": {
+          "src": "episodes/decision-fatigue-trap/images/brain_hero.jpg",
+          "aspect": "4:3",
+          "pan": "zoom-in",
+          "badge": "社会心理学经典效应",
+          "caption": "Bystander Effect · 在场人数越多，个体出手概率反而暴跌"
+        },
+        "explain": {
+          "text": "两个经典实验室数据，直接撕开背后的心理真相",
+          "tone": "yellow",
+          "at": "越没人动"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "旁观者效应",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-experiments",
+      "type": "bars",
+      "narration": "拉坦内和达利做过两个经典实验。烟雾实验里，门缝冒烟时独自一人约七成五报告，旁坐两个不动者只剩约一成。癫痫实验里，独自听到求助约八成五帮忙，以为另有四人听见，掉到约三成一！",
+      "visual": {
+        "kicker": "经典实验实证 · Latané & Darley",
+        "title": "旁边多几个人，出手概率断崖下跌",
+        "bgImage": "episodes/gaslighting-effect/images/scene5_dark_glow.jpg",
+        "emphasis": [
+          "烟雾实验",
+          "七成五",
+          "一成",
+          "癫痫实验",
+          "八成五",
+          "三成一"
+        ],
+        "redWords": [
+          "只剩约一成",
+          "掉到约三成一"
+        ],
+        "bars": [
+          {
+            "label": "烟雾实验 · 独自一人",
+            "value": 75,
+            "display": "约 75%",
+            "tone": "cyan",
+            "at": "七成五"
+          },
+          {
+            "label": "烟雾实验 · 旁坐 2 名不动者",
+            "value": 10,
+            "display": "约 10%",
+            "tone": "red",
+            "at": "一成"
+          },
+          {
+            "label": "癫痫实验 · 独自听到求助",
+            "value": 85,
+            "display": "约 85%",
+            "tone": "cyan",
+            "at": "八成五"
+          },
+          {
+            "label": "癫痫实验 · 以为另有 4 人听见",
+            "value": 31,
+            "display": "约 31%",
+            "tone": "red",
+            "at": "三成一"
+          }
+        ],
+        "caption": {
+          "text": "实验证明：决定你救不救人的，往往不是善恶，而是周围有多少人",
+          "tone": "yellow",
+          "at": "三成一"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "一成",
+            "volume": 0.6
+          },
+          {
+            "kind": "hit",
+            "at": "三成一",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-mechanisms",
+      "type": "diagram",
+      "narration": "为什么会这样？背后藏着三大心理机制。第一，责任分散：人人有份，等于人人没份，都在等别人出头。第二，多元无知：看周围人都不动，下意识以为没大事。第三，评价恐惧：怕自己反应过度、判断错了丢脸。",
+      "visual": {
+        "kicker": "三大底层机制",
+        "title": "让人集体按兵不动的 3 道心理锁",
+        "bgImage": "episodes/decision-fatigue-trap/images/fatigue_lock.jpg",
+        "emphasis": [
+          "责任分散",
+          "人人没份",
+          "多元无知",
+          "以为没大事",
+          "评价恐惧",
+          "判断错了丢脸"
+        ],
+        "redWords": [
+          "责任分散",
+          "多元无知",
+          "评价恐惧"
+        ],
+        "diagram": {
+          "stageTag": "3 PSYCHOLOGICAL LOCKS",
+          "lanes": [
+            {
+              "label": "① 责任分散 · 人人有份 = 人人没份",
+              "status": "总有人会管",
+              "tone": "yellow",
+              "nodes": [
+                {
+                  "icon": "👥",
+                  "label": "在场人很多",
+                  "sub": "责任被摊薄"
+                },
+                {
+                  "icon": "⏳",
+                  "label": "互相观望",
+                  "sub": "等别人先动"
+                },
+                {
+                  "icon": "❄️",
+                  "label": "全员不动",
+                  "sub": "错过黄金救援"
+                }
+              ]
+            },
+            {
+              "label": "② 多元无知 + ③ 评价恐惧",
+              "status": "从众误判 + 怕丢脸",
+              "tone": "red",
+              "at": "多元无知",
+              "nodes": [
+                {
+                  "icon": "👀",
+                  "label": "多元无知",
+                  "sub": "别人不动=没事"
+                },
+                {
+                  "icon": "😰",
+                  "label": "评价恐惧",
+                  "sub": "怕判断错丢脸"
+                },
+                {
+                  "icon": "🔒",
+                  "label": "集体沉默",
+                  "sub": "不敢第一个动"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "text": "三大机制叠加，把一群普通人锁在了原地",
+            "tone": "yellow",
+            "at": "评价恐惧"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "责任分散",
+            "volume": 0.55
+          },
+          {
+            "kind": "whoosh",
+            "at": "多元无知",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "评价恐惧",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-solution",
+      "type": "collage",
+      "narration": "怎么破局？关键时刻求助，千万别泛泛地喊救命，一定要点名！盯着具体一个人说：穿红衣服的大哥，帮我打一二零！只要把责任钉死在一个人身上，旁观者效应就会当场失效。",
+      "visual": {
+        "kicker": "实用破局法",
+        "bgImage": "episodes/gaslighting-effect/images/scene2_confrontation.jpg",
+        "emphasis": [
+          "千万别泛泛地喊救命",
+          "一定要点名",
+          "穿红衣服的大哥",
+          "把责任钉死",
+          "当场失效"
+        ],
+        "redWords": [
+          "一定要点名",
+          "当场失效"
+        ],
+        "collage": {
+          "masthead": "危机求助 · 实用破局",
+          "issue": "反制旁观者效应",
+          "headline": "别喊「救命」，直接点名指定人！",
+          "subhead": "把模糊的群体责任，瞬间变成明确的一对一责任",
+          "palette": "yellow",
+          "stamp": {
+            "text": "当场失效",
+            "at": "当场失效"
+          },
+          "items": [
+            {
+              "tag": "❌ 无效求助",
+              "stat": "责任分散",
+              "title": "对着人群喊「救命」「谁来帮帮我」",
+              "text": "每个人都会觉得你在叫别人，大家互相张望、没人迈出第一步。",
+              "src": "episodes/gaslighting-effect/images/scene1_dim_room.jpg",
+              "tone": "red"
+            },
+            {
+              "tag": "✅ 破局点名",
+              "stat": "锁定一人",
+              "title": "「穿红衣服的大哥，帮我打 120！」",
+              "text": "明确特征 + 具体指令，直接把责任钉在一个人身上，效应当场失效。",
+              "src": "episodes/gaslighting-effect/images/scene2_confrontation.jpg",
+              "tone": "green",
+              "at": "穿红衣服的大哥"
+            }
+          ],
+          "summary": {
+            "text": "口诀：眼神锁定 + 特征点名 + 具体指令（如打 120）",
+            "tone": "yellow",
+            "at": "当场失效"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "一定要点名",
+            "volume": 0.65
+          },
+          {
+            "kind": "ding",
+            "at": "当场失效",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-quote",
+      "type": "quote",
+      "narration": "请记住这句话：人越多，每个人心里的总有人会管就越响。打破它的，从来不是更善良的人，而是第一个站出来的人。",
+      "visual": {
+        "kicker": "清醒一刻",
+        "bgImage": "episodes/gaslighting-effect/images/scene5_dark_glow.jpg",
+        "emphasis": [
+          "人越多",
+          "总有人会管",
+          "第一个站出来的人"
+        ],
+        "redWords": [
+          "第一个站出来的人"
+        ],
+        "quote": {
+          "text": "人越多，每个人心里的「总有人会管」就越响。打破它的，从来不是更善良的人，而是第一个站出来的人。",
+          "author": "旁观者效应 · 警醒",
+          "role": "把责任钉在一个人身上，也能提醒自己成为破局者",
+          "badge": "人性洞察",
+          "at": "人越多"
+        },
+        "explain": {
+          "text": "危机时刻别只喊救命 · 点名指定一个人求助",
+          "tone": "yellow",
+          "at": "第一个站出来的人"
+        },
+        "engagePrompt": {
+          "text": "💬 路上有人摔倒，你会第一个冲上去吗？评论区说实话",
+          "icon": "🚨",
+          "tone": "yellow",
+          "at": "第一个站出来的人"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "第一个站出来的人",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-7-outro",
+      "type": "outro",
+      "narration": "把这招点名求助转给家人朋友。关注我，每晚七点，拆透一个实用人性心理课题。",
+      "visual": {
+        "kicker": "实用防身",
+        "title": "记住旁观者效应的 3 个关键",
+        "bgImage": "episodes/gaslighting-effect/images/scene5_dark_glow.jpg",
+        "emphasis": [
+          "点名求助",
+          "关注我",
+          "实用人性心理课题"
+        ],
+        "checklist": [
+          {
+            "text": "① 人越多越容易责任分散、多元无知与评价恐惧",
+            "at": "点名求助"
+          },
+          {
+            "text": "② 求助别只喊救命，用特征直接点名指定一个人",
+            "at": "关注我"
+          },
+          {
+            "text": "③ 打破沉默的，永远是第一个站出来的人",
+            "at": "人性心理"
+          }
+        ],
+        "question": "说实话：路上有人摔倒，你是第一个冲上去的，还是先看看别人动不动？",
+        "cta": "关注我 · 每晚七点，拆透一个实用人性心理课题"
+      }
+    }
+  ]
+}

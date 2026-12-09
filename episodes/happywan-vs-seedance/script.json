@@ -1,0 +1,402 @@
+{
+  "slug": "happywan-vs-seedance",
+  "title": "免费的打贵的？HappyWan vs Seedance 公开实测对比",
+  "shortTitle": "免费对比付费AI视频工具拆解",
+  "coverTitle": [
+    "免费打贵的？",
+    "两大视频AI对比"
+  ],
+  "coverImage": "episodes/hyperframes-ai-editor/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "💸",
+      "label": "成本对比",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🎬",
+      "label": "六拍骨架",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🎭",
+      "label": "面部稳定",
+      "color": "#A78BFA"
+    },
+    {
+      "icon": "⚡",
+      "label": "省钱打法",
+      "color": "#34D399"
+    }
+  ],
+  "topic": "基于 @wquguru 公开实测，拆解 HappyWan（便宜可免费跑）与 Seedance（付费但稳、每日 100 积分免费额度）在同提示词同参考图下的优劣与组合省钱打法",
+  "tags": [
+    "AI视频",
+    "AI工具",
+    "HappyWan",
+    "Seedance",
+    "效率神器"
+  ],
+  "pinQuestion": "下期想看我测哪个 AI 视频工具？评论区点名，下期就测它。",
+  "contentTrack": "ai_frontier",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "hideBrandLogo": false,
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "hook",
+      "narration": "同一个奇幻镜头，一个免费跑、一个烧钱跑，差距到底有多大？本期对比信息来自开源博主公开实测，直接给你拆透！",
+      "visual": {
+        "kicker": "AI 视频对比 · 信息来源 @wquguru 公开实测",
+        "bgImage": "episodes/hyperframes-ai-editor/images/hero.jpg",
+        "emphasis": [
+          "奇幻镜头",
+          "免费跑",
+          "烧钱跑",
+          "公开实测"
+        ],
+        "redWords": [
+          "差距到底有多大"
+        ],
+        "lines": [
+          {
+            "text": "同一奇幻镜头：免费跑 vs 烧钱跑",
+            "tone": "white",
+            "at": "免费跑"
+          },
+          {
+            "text": "HappyWan vs Seedance 差距有多大？",
+            "tone": "yellow",
+            "at": "差距到底有多大"
+          }
+        ],
+        "explain": {
+          "text": "真实边界：本机无两款工具账号/额度，本期数据来自 @wquguru 公开实测",
+          "tone": "white",
+          "at": "公开实测"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "差距到底有多大",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-setup",
+      "type": "diagram",
+      "narration": "先看测试设置：四十五秒短片拆六拍，分段提示词只留单拍内容，套用镜头加动作加环境加细节骨架，配齐角色、镜头、氛围三张参考图。",
+      "visual": {
+        "kicker": "同条件对比设置 · 来源 @wquguru",
+        "title": "同一提示词骨架 + 三张分工参考图",
+        "bgImage": "episodes/hyperframes-ai-editor/images/ui_1.jpg",
+        "emphasis": [
+          "四十五秒",
+          "拆六拍",
+          "镜头加动作加环境加细节",
+          "三张参考图"
+        ],
+        "redWords": [
+          "只留单拍内容"
+        ],
+        "diagram": {
+          "stageTag": "6 BEATS · 5–8s / BEAT",
+          "lanes": [
+            {
+              "label": "① 提示词骨架（单拍独立）",
+              "status": "45 秒拆 6 拍",
+              "tone": "cyan",
+              "nodes": [
+                {
+                  "icon": "🎥",
+                  "label": "镜头",
+                  "sub": "视角与景别"
+                },
+                {
+                  "icon": "🏃",
+                  "label": "动作 + 环境",
+                  "sub": "单拍不串戏"
+                },
+                {
+                  "icon": "✨",
+                  "label": "细节",
+                  "sub": "画面质感"
+                }
+              ]
+            },
+            {
+              "label": "② 参考图严格分工",
+              "status": "角色 / 镜头 / 氛围",
+              "tone": "yellow",
+              "at": "三张参考图",
+              "nodes": [
+                {
+                  "icon": "🧑",
+                  "label": "角色图",
+                  "sub": "管长相"
+                },
+                {
+                  "icon": "📐",
+                  "label": "镜头图",
+                  "sub": "管视角运镜"
+                },
+                {
+                  "icon": "🌅",
+                  "label": "氛围图",
+                  "sub": "管光线情绪"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "text": "两款工具使用同一套提示词与参考图对照（信息来源 @wquguru）",
+            "tone": "yellow",
+            "at": "三张参考图"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "三张参考图",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-happywan",
+      "type": "flow",
+      "narration": "先看免费派代表：最大优势是便宜，甚至能免费跑；但公开实测短板也很明显——动作控制偏弱，而且复杂镜头下面部容易崩。",
+      "visual": {
+        "kicker": "选手一 · HappyWan（@wquguru 公开实测结论）",
+        "title": "HappyWan：便宜可免费跑，但动作与面部易翻车",
+        "bgImage": "episodes/hyperframes-ai-editor/images/hero.jpg",
+        "emphasis": [
+          "免费跑",
+          "动作控制偏弱",
+          "面部容易崩"
+        ],
+        "redWords": [
+          "动作控制偏弱",
+          "面部容易崩"
+        ],
+        "nodes": [
+          {
+            "icon": "🆓",
+            "title": "优势：便宜 / 可免费跑",
+            "desc": "低成本验证镜头构图与动态节奏，试错压力小",
+            "tone": "green",
+            "at": "免费跑"
+          },
+          {
+            "icon": "⚠️",
+            "title": "短板 1：动作控制差",
+            "desc": "公开实测中复杂动作与运镜可控性不足",
+            "tone": "red",
+            "at": "动作控制"
+          },
+          {
+            "icon": "😵",
+            "title": "短板 2：面部容易崩",
+            "desc": "镜头变化或表情幅度大时，人物脸部一致性难保",
+            "tone": "red",
+            "at": "面部容易崩"
+          }
+        ],
+        "explain": {
+          "text": "定位：适合做前期低成本动效草稿，不宜直接当成片交付",
+          "tone": "yellow",
+          "at": "面部容易崩"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "面部容易崩",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-seedance",
+      "type": "flow",
+      "narration": "再看付费派代表：单次成本更贵，不过每天有一百积分免费额度；强在支持多分段生成，动作稳、人物面部统一性好，直接奔着成片去。",
+      "visual": {
+        "kicker": "选手二 · Seedance（@wquguru & @xiaoying_eth）",
+        "title": "Seedance：偏贵但稳，支持多分段与面部统一",
+        "bgImage": "episodes/hyperframes-ai-editor/images/ui_2.jpg",
+        "emphasis": [
+          "更贵",
+          "一百积分免费额度",
+          "多分段生成",
+          "动作稳",
+          "面部统一性好"
+        ],
+        "redWords": [
+          "动作稳",
+          "面部统一性好"
+        ],
+        "nodes": [
+          {
+            "icon": "💰",
+            "title": "成本：偏贵（免费 100 积分/天）",
+            "desc": "每日免费额度信息来自 @xiaoying_eth 公开帖",
+            "tone": "yellow",
+            "at": "一百积分"
+          },
+          {
+            "icon": "🎞️",
+            "title": "长处 1：支持多分段生成",
+            "desc": "更适配 6 拍分段短片工作流，衔接更顺",
+            "tone": "cyan",
+            "at": "多分段"
+          },
+          {
+            "icon": "🎯",
+            "title": "长处 2：动作稳定 + 面部统一",
+            "desc": "公开实测中人物长相与动作表现明显更稳",
+            "tone": "green",
+            "at": "面部统一性好"
+          }
+        ],
+        "explain": {
+          "text": "定位：适合锁定分镜后做最终成片精修输出",
+          "tone": "yellow",
+          "at": "面部统一性好"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "面部统一性好",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-versus",
+      "type": "versus",
+      "narration": "四项并排看清：价格、动作、面部、分段，一个胜在免费试错，一个赢在成片稳定。先收藏，马上看最省钱的组合打法！",
+      "visual": {
+        "kicker": "四维并排对比 · 来源 @wquguru 公开实测",
+        "title": "HappyWan vs Seedance 核心四项对照",
+        "bgImage": "episodes/hyperframes-ai-editor/images/hero.jpg",
+        "emphasis": [
+          "价格",
+          "动作",
+          "面部",
+          "分段",
+          "先收藏"
+        ],
+        "redWords": [
+          "免费试错",
+          "成片稳定"
+        ],
+        "left": {
+          "name": "HappyWan",
+          "tag": "免费测动效",
+          "tone": "cyan",
+          "points": [
+            "价格：便宜 / 可免费跑",
+            "动作：控制偏弱",
+            "面部：容易崩",
+            "分段：适合单段快测"
+          ]
+        },
+        "right": {
+          "name": "Seedance",
+          "tag": "成片精修主力",
+          "tone": "yellow",
+          "points": [
+            "价格：贵（免费 100 积分/天）",
+            "动作：输出稳定",
+            "面部：统一性好",
+            "分段：支持多分段"
+          ]
+        },
+        "verdict": {
+          "text": "不二选一：免费测草稿 + 付费出终版",
+          "at": "成片稳定"
+        },
+        "engagePrompt": {
+          "text": "⭐ 先收藏省钱流程 · 评论区点名下期测什么工具 👇",
+          "icon": "⭐",
+          "tone": "yellow",
+          "at": "先收藏"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "成片稳定",
+            "volume": 0.6
+          },
+          {
+            "kind": "pop",
+            "at": "先收藏",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "最优打法：先用免费工具测动效，确认镜头后再上付费出成片，试错成本压到最低！关注 AI 风向标！",
+      "visual": {
+        "kicker": "省钱实战打法 · 来源 @wquguru",
+        "title": "一条 AI 短片把试错成本压到最低",
+        "bgImage": "episodes/hyperframes-ai-editor/images/ui_1.jpg",
+        "emphasis": [
+          "测动效",
+          "出成片",
+          "试错成本压到最低"
+        ],
+        "checklist": [
+          {
+            "text": "① 先用 HappyWan 免费跑动效，验证 6 拍节奏与运镜",
+            "tone": "cyan",
+            "at": "测动效"
+          },
+          {
+            "text": "② 锁定镜头与提示词后，再上 Seedance 精修出成片",
+            "tone": "yellow",
+            "at": "出成片"
+          },
+          {
+            "text": "③ 本期为公开实测整理（@wquguru / @xiaoying_eth），非本机实跑",
+            "tone": "green",
+            "at": "试错成本"
+          }
+        ],
+        "question": "下期想看我测哪个 AI 视频工具？评论区点名，下期就测它。",
+        "cta": "关注 AI风向标 · 每天拆 1 个实用 AI 工具打法",
+        "engagePrompt": {
+          "text": "💬 评论区点名下期想测的 AI 视频工具 👇",
+          "icon": "💬",
+          "tone": "yellow",
+          "at": "试错成本"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "试错成本",
+            "volume": 0.55
+          }
+        ]
+      }
+    }
+  ]
+}

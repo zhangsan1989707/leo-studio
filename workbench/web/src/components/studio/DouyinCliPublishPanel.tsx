@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../../api';
+import { useStore } from '../../store';
 import type { TaskRecord } from '../../types';
 import {
   IconCheck,
@@ -230,22 +231,15 @@ export const DouyinCliPublishPanel: React.FC<Props> = ({
     }
   }, [slug]);
 
+  const scheduleVersion = useStore((s) => s.scheduleVersion);
+
   useEffect(() => {
     refreshAuth();
   }, [refreshAuth]);
 
   useEffect(() => {
     refreshSchedules();
-  }, [refreshSchedules]);
-
-  const hasPendingSchedule = schedules.some((s) => s.status === 'scheduled' || s.status === 'triggering');
-  useEffect(() => {
-    if (!hasPendingSchedule) return;
-    const timer = setInterval(() => {
-      refreshSchedules();
-    }, 10_000);
-    return () => clearInterval(timer);
-  }, [hasPendingSchedule, refreshSchedules]);
+  }, [refreshSchedules, scheduleVersion]);
 
   const handleBeginLogin = async (force = false) => {
     setLoginBusy(true);

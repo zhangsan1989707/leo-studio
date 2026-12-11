@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { SceneCard } from './studio/SceneCard';
 import { api } from '../api';
 import {
   IconArrowLeft,
@@ -11,9 +12,10 @@ import {
   IconSave,
   IconUploadCheck,
 } from './Icons';
-import { DouyinCliPublishPanel } from './studio/DouyinCliPublishPanel';
-import { MetricsTab } from './studio/MetricsTab';
-import { Y2dToolsPanel } from './studio/Y2dToolsPanel';
+
+const MediaTab = lazy(() => import('./studio/MediaTab').then((m) => ({ default: m.MediaTab })));
+const PublishTab = lazy(() => import('./studio/PublishTab').then((m) => ({ default: m.PublishTab })));
+const MetricsTab = lazy(() => import('./studio/MetricsTab').then((m) => ({ default: m.MetricsTab })));
 import type {
   BgmTrack,
   EpisodeDetailResponse,
@@ -76,35 +78,22 @@ export const EpisodeStudio: React.FC<Props> = ({
   const [rawJsonMode, setRawJsonMode] = useState(false);
   const [rawJsonText, setRawJsonText] = useState('');
   const [rawJsonErr, setRawJsonErr] = useState<string | null>(null);
-  const [expandedVisualJson, setExpandedVisualJson] = useState<Record<number, boolean>>({});
-  const [visualJsonErrs, setVisualJsonErrs] = useState<Record<number, string>>({});
-  const [visualJsonDrafts, setVisualJsonDrafts] = useState<Record<number, string>>({});
+
 
   // Live preflight validation
   const [liveVal, setLiveVal] = useState<ValidationResult | null>(null);
   const [liveChars, setLiveChars] = useState<number>(0);
   const [liveEstSec, setLiveEstSec] = useState<number>(0);
 
-  // Media / BGM state
-  const [uploadingKey, setUploadingKey] = useState<string | null>(null);
-  const [dragKey, setDragKey] = useState<string | null>(null);
+  // Shared preview / BGM defaults synced from loaded script
   const [swapBgmId, setSwapBgmId] = useState<string>('tech_pulse');
   const [swapBgmVol, setSwapBgmVol] = useState<number>(0.24);
-  const bgmAudioRef = useRef<HTMLAudioElement | null>(null);
-  const [previewPlayingBgm, setPreviewPlayingBgm] = useState<string | null>(null);
-  const [ghRepoUrl, setGhRepoUrl] = useState<string>('');
-
-  // Publish & Render state
-  const [previewMode, setPreviewMode] = useState<'video' | 'cover'>('video');
-  const [selectedCoverIdx, setSelectedCoverIdx] = useState(0);
-  const [forceTts, setForceTts] = useState(false);
+  const [videoAspect, setVideoAspect] = useState<'vertical' | 'landscape'>('vertical');
   const [metaDraft, setMetaDraft] = useState<EpisodeMeta | null>(null);
   const [metaDirty, setMetaDirty] = useState(false);
   const metaDirtyRef = useRef(false);
   const dirtyRef = useRef(false);
   dirtyRef.current = dirty;
-  const [rebuildingPub, setRebuildingPub] = useState(false);
-  const [confirmPublish, setConfirmPublish] = useState(false);
 
   // Tag input
   const [tagInput, setTagInput] = useState('');
@@ -126,13 +115,7 @@ export const EpisodeStudio: React.FC<Props> = ({
         setDraft(res.script);
         setRawJsonText(JSON.stringify(res.script, null, 2));
         setRawJsonErr(null);
-        setVisualJsonDrafts({});
-        setVisualJsonErrs({});
-        if (!preserveDraft) {
-          setExpandedVisualJson({});
-        }
         setRawJsonMode(res.summary.pipeline === 'y2d');
-        setSelectedCoverIdx(0);
         setDirty(false);
         dirtyRef.current = false;
         setLiveVal(res.summary.validation);
@@ -229,36 +212,6 @@ export const EpisodeStudio: React.FC<Props> = ({
     }
   };
 
-  const handleUploadFile = async (
-    file: File,
-    opts: { sceneId?: string; kind: 'video' | 'media'; targetRel?: string }
-  ) => {
-    const key = opts.sceneId || opts.targetRel || 'upload';
-    setUploadingKey(key);
-    try {
-      const res = await api.uploadAsset(slug, file, opts);
-      setDetail((prev) =>
-        prev
-          ? {
-              ...prev,
-              summary: { ...prev.summary, assets: res.assets },
-              script: res.script,
-            }
-          : prev
-      );
-      if (!dirty) {
-        setDraft(res.script);
-        setRawJsonText(JSON.stringify(res.script, null, 2));
-      }
-      onOverviewDirty();
-      onToast(`✅ 素材已归位：public/${res.relPath}`);
-    } catch (err: any) {
-      onToast(`❌ 上传失败：${err.message}`);
-    } finally {
-      setUploadingKey(null);
-    }
-  };
-
   const copyText = async (text: string, label: string) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -269,7 +222,6 @@ export const EpisodeStudio: React.FC<Props> = ({
   };
 
   const handleRebuildPublishInfo = async () => {
-    setRebuildingPub(true);
     try {
       if (dirty && draft) {
         await api.saveScript(slug, draft);
@@ -288,40 +240,72 @@ export const EpisodeStudio: React.FC<Props> = ({
       onToast('✅ 已重新生成双平台发布文案');
     } catch (err: any) {
       onToast(`❌ 生成失败：${err.message}`);
-    } finally {
-      setRebuildingPub(false);
-    }
-  };
-
-  const toggleBgmPreview = (trackId: string) => {
-    const el = bgmAudioRef.current;
-    const track = bgmCatalog.find((b) => b.id === trackId);
-    if (!el || !track) return;
-    if (previewPlayingBgm === trackId && !el.paused) {
-      el.pause();
-      setPreviewPlayingBgm(null);
-    } else {
-      el.src = track.url;
-      el.play().catch(() => {});
-      setPreviewPlayingBgm(trackId);
     }
   };
 
   const scenes: any[] = useMemo(() => (Array.isArray(draft?.scenes) ? draft!.scenes : []), [draft]);
   const extraCovers = useMemo(() => detail?.summary.render.extraCovers || [], [detail?.summary.render.extraCovers]);
 
-  // 切换 Tab 或离开页面时自动暂停 BGM 试听，避免后台继续出声
+  const saveShortcutRef = useRef<() => void>(() => {});
+  saveShortcutRef.current = () => {
+    if (dirty && !saving) handleSaveScript();
+  };
   useEffect(() => {
-    if (tab !== 'media' && bgmAudioRef.current && !bgmAudioRef.current.paused) {
-      bgmAudioRef.current.pause();
-      setPreviewPlayingBgm(null);
-    }
-    return () => {
-      if (bgmAudioRef.current && !bgmAudioRef.current.paused) {
-        bgmAudioRef.current.pause();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        saveShortcutRef.current();
       }
     };
-  }, [tab]);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const handlePatchScene = useCallback((idx: number, patch: Record<string, any>) => {
+    setDraft((prev) => {
+      if (!prev || !Array.isArray(prev.scenes)) return prev;
+      const arr = [...prev.scenes];
+      arr[idx] = { ...arr[idx], ...patch };
+      const next = { ...prev, scenes: arr };
+      setRawJsonText(JSON.stringify(next, null, 2));
+      return next;
+    });
+    setDirty(true);
+    dirtyRef.current = true;
+  }, []);
+
+  const handleMoveScene = useCallback((idx: number, dir: -1 | 1) => {
+    setDraft((prev) => {
+      if (!prev || !Array.isArray(prev.scenes)) return prev;
+      const target = idx + dir;
+      if (target < 0 || target >= prev.scenes.length) return prev;
+      const nextScenes = [...prev.scenes];
+      const [item] = nextScenes.splice(idx, 1);
+      nextScenes.splice(target, 0, item);
+      const next = { ...prev, scenes: nextScenes };
+      setRawJsonText(JSON.stringify(next, null, 2));
+      return next;
+    });
+    setDirty(true);
+    dirtyRef.current = true;
+  }, []);
+
+  const handleDeleteScene = useCallback((idx: number) => {
+    let blocked = false;
+    setDraft((prev) => {
+      if (!prev || !Array.isArray(prev.scenes)) return prev;
+      if (prev.scenes.length <= 1) { blocked = true; return prev; }
+      const next = { ...prev, scenes: prev.scenes.filter((_: any, i: number) => i !== idx) };
+      setRawJsonText(JSON.stringify(next, null, 2));
+      return next;
+    });
+    if (blocked) {
+      onToast('至少保留 1 个分镜');
+    } else {
+      setDirty(true);
+      dirtyRef.current = true;
+    }
+  }, [onToast]);
 
   if (!detail || !draft || !metaDraft) {
     return (
@@ -344,39 +328,21 @@ export const EpisodeStudio: React.FC<Props> = ({
   const shortTitleLen = effectiveShortTitle.trim().length;
   const shortTitleOk = shortTitleLen >= 6 && shortTitleLen <= 16;
   const isShortFormat = (draft.contentFormat || 'short') !== 'deep';
-  const activeCover = extraCovers[selectedCoverIdx] || null;
-  const activeCoverUrl = activeCover?.url || summary.render.coverUrl;
-  const isLandscapePreview =
-    (previewMode === 'video' && isY2d) ||
-    (previewMode === 'cover' && !!activeCover && (activeCover.label.includes('16:9') || activeCover.label.includes('4:3')));
+  const hasVerticalVideo = Boolean(summary.render.finalUrl);
+  const hasLandscapeVideo = Boolean(summary.render.landscapeFinalUrl);
+  const effectiveVideoAspect: 'vertical' | 'landscape' =
+    videoAspect === 'landscape' && hasLandscapeVideo
+      ? 'landscape'
+      : hasVerticalVideo
+        ? 'vertical'
+        : hasLandscapeVideo
+          ? 'landscape'
+          : 'vertical';
+  const activeVideoUrl =
+    effectiveVideoAspect === 'landscape' ? summary.render.landscapeFinalUrl : summary.render.finalUrl;
+  const activeVideoSizeMb =
+    effectiveVideoAspect === 'landscape' ? (summary.render.landscapeSizeMb ?? 0) : summary.render.finalSizeMb;
 
-  const moveScene = (idx: number, dir: -1 | 1) => {
-    const target = idx + dir;
-    if (target < 0 || target >= scenes.length) return;
-    setVisualJsonDrafts({});
-    setVisualJsonErrs({});
-    setExpandedVisualJson({});
-    updateDraft((prev) => {
-      const nextScenes = [...prev.scenes];
-      const [item] = nextScenes.splice(idx, 1);
-      nextScenes.splice(target, 0, item);
-      return { ...prev, scenes: nextScenes };
-    });
-  };
-
-  const deleteScene = (idx: number) => {
-    if (scenes.length <= 1) {
-      onToast('至少保留 1 个分镜');
-      return;
-    }
-    setVisualJsonDrafts({});
-    setVisualJsonErrs({});
-    setExpandedVisualJson({});
-    updateDraft((prev) => ({
-      ...prev,
-      scenes: prev.scenes.filter((_: any, i: number) => i !== idx),
-    }));
-  };
 
   const addScene = (type = 'diagram') => {
     const n = scenes.length + 1;
@@ -507,7 +473,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                 const ok = await handleSaveScript();
                 if (!ok) return;
               }
-              onStartRender(slug, { forceTts });
+              onStartRender(slug, { forceTts: false });
             }}
           >
             <IconPlay size={13} />
@@ -558,9 +524,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                     setRawJsonMode((v) => !v);
                     setRawJsonText(JSON.stringify(draft, null, 2));
                     setRawJsonErr(null);
-                    setVisualJsonDrafts({});
-                    setVisualJsonErrs({});
-                  }}
+                                          }}
                 >
                   {rawJsonMode ? '📋 切回混合表单模式' : '{ } 切换整篇原始 JSON'}
                 </button>
@@ -585,9 +549,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                       const parsed = JSON.parse(txt);
                       setDraft(parsed);
                       setRawJsonErr(null);
-                      setVisualJsonDrafts({});
-                      setVisualJsonErrs({});
-                      setDirty(true);
+                                                  setDirty(true);
                     } catch (err: any) {
                       setRawJsonErr(err.message);
                     }
@@ -841,272 +803,19 @@ export const EpisodeStudio: React.FC<Props> = ({
                   </div>
                 </div>
 
-                {scenes.map((sc, idx) => {
-                  const sid = sc.id || `scene-${idx + 1}`;
-                  const narLen = String(sc.narration || '').replace(/\s+/g, '').length;
-                  const isFirst = idx === 0;
-                  const isOutro = sc.type === 'outro';
-                  const narWarn =
-                    (isFirst && narLen > 55) || (isOutro && narLen > 35);
-                  const actualSec = detail.sceneTimings[sid];
-                  const visOpen = !!expandedVisualJson[idx];
-                  const vis = sc.visual || {};
-
-                  const patchScene = (patch: Record<string, any>) => {
-                    updateDraft((prev) => {
-                      const arr = [...prev.scenes];
-                      arr[idx] = { ...arr[idx], ...patch };
-                      return { ...prev, scenes: arr };
-                    });
-                  };
-
-                  const patchVisual = (vPatch: Record<string, any>) => {
-                    setVisualJsonDrafts((m) => {
-                      if (!(idx in m)) return m;
-                      const cp = { ...m };
-                      delete cp[idx];
-                      return cp;
-                    });
-                    setVisualJsonErrs((m) => {
-                      if (!(idx in m)) return m;
-                      const cp = { ...m };
-                      delete cp[idx];
-                      return cp;
-                    });
-                    patchScene({ visual: { ...(sc.visual || {}), ...vPatch } });
-                  };
-
-                  return (
-                    <div className="scene-card" key={idx}>
-                      <div className="scene-card-header">
-                        <div className="flex items-center gap-8 flex-wrap">
-                          <span className="badge badge-accent">#{idx + 1}</span>
-                          <select
-                            className="select"
-                            style={{ width: 195, padding: '4px 8px', fontSize: 12.5 }}
-                            value={sc.type || 'hook'}
-                            onChange={(e) => patchScene({ type: e.target.value })}
-                          >
-                            {sceneTypes.map((st) => (
-                              <option key={st.id} value={st.id}>
-                                {st.label}
-                              </option>
-                            ))}
-                          </select>
-                          <input
-                            className="input"
-                            style={{ width: 165, padding: '4px 8px', fontSize: 12, fontFamily: 'var(--font-mono)' }}
-                            value={sc.id || ''}
-                            onChange={(e) => patchScene({ id: e.target.value })}
-                          />
-                          {actualSec != null && (
-                            <span className="badge badge-info">实测 {actualSec}s</span>
-                          )}
-                        </div>
-
-                        <div className="flex gap-4">
-                          <button className="btn btn-sm btn-ghost" onClick={() => moveScene(idx, -1)} disabled={idx === 0}>
-                            ↑
-                          </button>
-                          <button
-                            className="btn btn-sm btn-ghost"
-                            onClick={() => moveScene(idx, 1)}
-                            disabled={idx === scenes.length - 1}
-                          >
-                            ↓
-                          </button>
-                          <button
-                            className="btn btn-sm"
-                            onClick={() => {
-                              const nextOpen = !expandedVisualJson[idx];
-                              setExpandedVisualJson((m) => ({ ...m, [idx]: nextOpen }));
-                              if (!nextOpen) {
-                                setVisualJsonDrafts((m) => {
-                                  if (!(idx in m)) return m;
-                                  const cp = { ...m };
-                                  delete cp[idx];
-                                  return cp;
-                                });
-                                setVisualJsonErrs((m) => {
-                                  if (!(idx in m)) return m;
-                                  const cp = { ...m };
-                                  delete cp[idx];
-                                  return cp;
-                                });
-                              }
-                            }}
-                          >
-                            {visOpen ? '收起 visual JSON' : '{ } visual JSON'}
-                          </button>
-                          <button className="btn btn-sm btn-danger" onClick={() => deleteScene(idx)}>
-                            删
-                          </button>
-                        </div>
-                      </div>
-
-                      <label className="field">
-                        <span className="field-label">
-                          <span>配音口播 (narration)</span>
-                          <span style={{ color: narWarn ? 'var(--red)' : 'var(--muted-2)' }}>
-                            {narLen} 字
-                            {isFirst ? '（首镜红线 ≤55字）' : isOutro ? '（片尾红线 ≤35字）' : ''}
-                          </span>
-                        </span>
-                        <textarea
-                          className="textarea"
-                          style={{ minHeight: 62 }}
-                          value={sc.narration || ''}
-                          onChange={(e) => patchScene({ narration: e.target.value })}
-                        />
-                      </label>
-
-                      <div className="form-grid-3">
-                        <label className="field">
-                          <span className="field-label">角标 (kicker)</span>
-                          <input
-                            className="input"
-                            value={vis.kicker || ''}
-                            onChange={(e) => patchVisual({ kicker: e.target.value })}
-                          />
-                        </label>
-                        <label className="field">
-                          <span className="field-label">高亮黄词 (逗号分隔)</span>
-                          <input
-                            className="input"
-                            value={(vis.emphasis || []).join('，')}
-                            onChange={(e) =>
-                              patchVisual({
-                                emphasis: e.target.value
-                                  .split(/[,，]/)
-                                  .map((s) => s.trim())
-                                  .filter(Boolean),
-                              })
-                            }
-                          />
-                        </label>
-                        <label className="field">
-                          <span className="field-label">警示红词 (逗号分隔)</span>
-                          <input
-                            className="input"
-                            value={(vis.redWords || []).join('，')}
-                            onChange={(e) =>
-                              patchVisual({
-                                redWords: e.target.value
-                                  .split(/[,，]/)
-                                  .map((s) => s.trim())
-                                  .filter(Boolean),
-                              })
-                            }
-                          />
-                        </label>
-                      </div>
-
-                      {sc.type === 'video' && (
-                        <div className="card-subtle flex-col gap-8">
-                          <div className="form-grid-2">
-                            <label className="field">
-                              <span className="field-label">视频相对路径 (public/ 下)</span>
-                              <input
-                                className="input"
-                                value={vis.video?.src || ''}
-                                onChange={(e) =>
-                                  patchVisual({ video: { ...(vis.video || {}), src: e.target.value } })
-                                }
-                              />
-                            </label>
-                            <label className="field">
-                              <span className="field-label">画幅布局</span>
-                              <select
-                                className="select"
-                                value={vis.video?.layout || 'fullscreen'}
-                                onChange={(e) =>
-                                  patchVisual({ video: { ...(vis.video || {}), layout: e.target.value } })
-                                }
-                              >
-                                <option value="fullscreen">fullscreen · 9:16 满屏沉浸</option>
-                                <option value="framed">framed · 卡片画框</option>
-                              </select>
-                            </label>
-                          </div>
-                          <label className="field">
-                            <span className="field-label">Veo / Flow 镜头提示词 (placeholderPrompt)</span>
-                            <input
-                              className="input"
-                              value={vis.video?.placeholderPrompt || ''}
-                              onChange={(e) =>
-                                patchVisual({
-                                  video: { ...(vis.video || {}), placeholderPrompt: e.target.value },
-                                })
-                              }
-                            />
-                          </label>
-                        </div>
-                      )}
-
-                      {sc.type === 'outro' && (
-                        <div className="form-grid-2">
-                          <label className="field">
-                            <span className="field-label">结尾互动反问 (question)</span>
-                            <input
-                              className="input"
-                              value={vis.question || ''}
-                              onChange={(e) => patchVisual({ question: e.target.value })}
-                            />
-                          </label>
-                          <label className="field">
-                            <span className="field-label">引导行动 (cta)</span>
-                            <input
-                              className="input"
-                              value={vis.cta || ''}
-                              onChange={(e) => patchVisual({ cta: e.target.value })}
-                            />
-                          </label>
-                        </div>
-                      )}
-
-                      {visOpen && (
-                        <div className="field">
-                          <span className="field-label">
-                            <span>分镜 visual JSON（完整字段自由编辑）</span>
-                            {visualJsonErrs[idx] && (
-                              <span className="text-red">{visualJsonErrs[idx]}</span>
-                            )}
-                          </span>
-                          <textarea
-                            className="textarea textarea-mono"
-                            style={{ minHeight: 180 }}
-                            value={visualJsonDrafts[idx] ?? JSON.stringify(vis, null, 2)}
-                            onChange={(e) => {
-                              const txt = e.target.value;
-                              setVisualJsonDrafts((m) => ({ ...m, [idx]: txt }));
-                              try {
-                                const parsed = JSON.parse(txt);
-                                setVisualJsonErrs((m) => {
-                                  const cp = { ...m };
-                                  delete cp[idx];
-                                  return cp;
-                                });
-                                patchScene({ visual: parsed });
-                              } catch (err: any) {
-                                setVisualJsonErrs((m) => ({ ...m, [idx]: err.message }));
-                              }
-                            }}
-                            onBlur={() => {
-                              if (!visualJsonErrs[idx]) {
-                                setVisualJsonDrafts((m) => {
-                                  if (!(idx in m)) return m;
-                                  const cp = { ...m };
-                                  delete cp[idx];
-                                  return cp;
-                                });
-                              }
-                            }}
-                          />
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
+                {scenes.map((sc, idx) => (
+                  <SceneCard
+                    key={sc.id ? `${sc.id}-${idx}` : idx}
+                    scene={sc}
+                    idx={idx}
+                    total={scenes.length}
+                    actualSec={detail.sceneTimings[sc.id || `scene-${idx + 1}`]}
+                    sceneTypes={sceneTypes}
+                    onPatchScene={handlePatchScene}
+                    onMove={handleMoveScene}
+                    onDelete={handleDeleteScene}
+                  />
+                ))}
               </>
             )}
           </div>
@@ -1196,692 +905,82 @@ export const EpisodeStudio: React.FC<Props> = ({
 
       {/* ================= TAB 2: Veo 素材 & 2秒换BGM ================= */}
       {tab === 'media' && (
-        <div className="flex-col gap-20">
-          <audio
-            ref={bgmAudioRef}
-            onEnded={() => setPreviewPlayingBgm(null)}
-            className="hidden"
+        <Suspense fallback={<div className="card p-24 text-muted">加载素材与换 BGM 面板...</div>}>
+          <MediaTab
+            slug={slug}
+            summary={summary}
+            bgmCatalog={bgmCatalog}
+            initialBgmId={swapBgmId}
+            initialBgmVol={swapBgmVol}
+            hasVerticalVideo={hasVerticalVideo}
+            hasLandscapeVideo={hasLandscapeVideo}
+            effectiveVideoAspect={effectiveVideoAspect}
+            activeVideoUrl={activeVideoUrl || null}
+            onVideoAspectChange={setVideoAspect}
+            onFetchGithubAssets={onFetchGithubAssets}
+            onStartSwapBgm={onStartSwapBgm}
+            onUploadComplete={(res) => {
+              setDetail((prev) =>
+                prev ? { ...prev, summary: { ...prev.summary, assets: res.assets }, script: res.script } : prev
+              );
+              if (!dirty) {
+                setDraft(res.script);
+                setRawJsonText(JSON.stringify(res.script, null, 2));
+              }
+            }}
+            onCopyText={copyText}
+            onToast={onToast}
           />
-
-          {/* 0-Flow 方案 A：GitHub 仓库官方 Demo & 截图一键拉取 */}
-          <div className="card">
-            <div className="flex justify-between items-center flex-wrap gap-10 mb-10">
-              <div>
-                <h3 className="m-0 text-md">⚡ 一键稀疏拉取 GitHub 官方 Demo 与 UI 截图（0 Flow 额度）</h3>
-                <p className="page-subtitle">
-                  自动执行 shallow sparse-clone 提取高清 MP4（GIF 自动转 30fps MP4）与截图至 public/episodes/{slug}/
-                </p>
-              </div>
-            </div>
-            <div className="flex gap-8 flex-wrap">
-              <input
-                className="input flex-1"
-                style={{ minWidth: 260 }}
-                placeholder="粘贴 GitHub 仓库地址，例如 https://github.com/owner/repo"
-                value={ghRepoUrl}
-                onChange={(e) => setGhRepoUrl(e.target.value)}
-              />
-              <button
-                className="btn btn-primary"
-                disabled={!ghRepoUrl.trim()}
-                onClick={() => onFetchGithubAssets(slug, ghRepoUrl.trim())}
-              >
-                📦 一键拉取仓库素材
-              </button>
-            </div>
-          </div>
-
-          {/* 0-Flow 素材管理 */}
-          <div className="card">
-            <div className="flex justify-between items-center mb-14">
-              <div>
-                <h3 className="m-0 text-md">🎞 实机演示视频、电影运镜图与图文素材位</h3>
-                <p className="page-subtitle">
-                  支持拖拽 GitHub 官方演示 .mp4、暗黑 UI 截图或 0-Flow 多图运镜素材到对应槽位自动归位
-                </p>
-              </div>
-              <span className={`badge ${summary.assets.missingClips ? 'badge-warn' : 'badge-ok'}`}>
-                已就位 {summary.assets.totalClips - summary.assets.missingClips} / {summary.assets.totalClips}
-              </span>
-            </div>
-
-            {summary.assets.clips.length === 0 ? (
-              <div className="card-subtle text-muted text-center p-24">
-                当前剧集不包含 video 或 media 分镜（纯动效/火柴人剧集无需额外视频素材）。
-              </div>
-            ) : (
-              <div className="episode-grid">
-                {summary.assets.clips.map((c) => {
-                  const isUp = uploadingKey === c.sceneId;
-                  const isDrag = dragKey === c.sceneId;
-                  return (
-                    <div className="card-subtle flex-col gap-10" key={c.sceneId}>
-                      <div className="flex justify-between items-center">
-                        <span className="fw-strong text-base">
-                          #{c.sceneIndex + 1} · {c.sceneId}
-                        </span>
-                        <span className={`badge ${c.exists ? 'badge-ok' : 'badge-err'}`}>
-                          {c.exists ? `✅ 已就位 (${c.sizeMb} MB)` : '❌ 缺失素材'}
-                        </span>
-                      </div>
-
-                      <div className="ep-slug break-all">
-                        public/{c.src || '(未设置路径)'}
-                      </div>
-
-                      {c.prompt && (
-                        <div
-                          style={{
-                            fontSize: 12,
-                            color: 'var(--muted)',
-                            background: 'var(--surface)',
-                            padding: 9,
-                            borderRadius: 6,
-                            border: '1px solid var(--border)',
-                          }}
-                        >
-                          <div className="mb-6">{c.prompt}</div>
-                          <button
-                            className="btn btn-sm"
-                            onClick={() => copyText(c.prompt, `${c.sceneId} 提示词`)}
-                          >
-                            📋 复制 Veo / Flow 提示词
-                          </button>
-                        </div>
-                      )}
-
-                      {c.exists && c.url && (
-                        <div style={{ borderRadius: 8, overflow: 'hidden', background: '#000', maxHeight: 220 }}>
-                          {c.kind === 'video' ? (
-                            <video
-                              src={c.url}
-                              controls
-                              muted
-                              style={{ width: '100%', maxHeight: 220, display: 'block' }}
-                            />
-                          ) : (
-                            <img
-                              src={c.url}
-                              alt={c.sceneId}
-                              style={{ width: '100%', maxHeight: 220, objectFit: 'contain', display: 'block' }}
-                            />
-                          )}
-                        </div>
-                      )}
-
-                      <label
-                        className={`dropzone ${isDrag ? 'dragover' : ''}`}
-                        onDragOver={(e) => {
-                          e.preventDefault();
-                          setDragKey(c.sceneId);
-                        }}
-                        onDragLeave={() => setDragKey(null)}
-                        onDrop={(e) => {
-                          e.preventDefault();
-                          setDragKey(null);
-                          const f = e.dataTransfer.files?.[0];
-                          if (f) {
-                            handleUploadFile(f, {
-                              sceneId: c.sceneId,
-                              kind: c.kind,
-                              targetRel: c.isTodo ? undefined : c.src,
-                            });
-                          }
-                        }}
-                      >
-                        <input
-                          type="file"
-                          accept={c.kind === 'video' ? 'video/*' : 'image/*'}
-                          className="hidden"
-                          onChange={(e) => {
-                            const f = e.target.files?.[0];
-                            if (f) {
-                              handleUploadFile(f, {
-                                sceneId: c.sceneId,
-                                kind: c.kind,
-                                targetRel: c.isTodo ? undefined : c.src,
-                              });
-                            }
-                          }}
-                        />
-                        <div className="text-sm fw-medium">
-                          {isUp
-                            ? '⏳ 正在上传归位...'
-                            : c.exists
-                            ? '🔄 拖拽或点击替换此镜头素材'
-                            : '⬆️ 拖拽 .mp4 / 图片到此处，或点击上传'}
-                        </div>
-                      </label>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* 2秒极速换 BGM 对比区 */}
-          <div className="split-2">
-            <div className="card flex-col gap-12">
-              <div>
-                <h3 className="m-0 text-md">🎵 2 秒无损换 BGM（自动复用干声母版）</h3>
-                <p className="page-subtitle">
-                  不重渲染视频画面，直接用 _dry.mp4 + 人声侧链闪避 + -16 LUFS 母带重混
-                </p>
-              </div>
-
-              {!summary.render.hasFinal && (
-                <div className="alert-item alert-warn">
-                  当前尚未生成成片 _final.mp4，请先点击右上角「一键渲染成片」。
-                </div>
-              )}
-              {summary.render.hasFinal && !summary.render.hasDry && (
-                <div className="alert-item alert-warn">
-                  未检测到干声母版 _dry.mp4，建议重渲染一次以支持无叠播的真正无损替换。
-                </div>
-              )}
-
-              <div className="form-grid-2">
-                <label className="field">
-                  <span className="field-label">选择曲目（24 首）</span>
-                  <select
-                    className="select"
-                    value={swapBgmId}
-                    onChange={(e) => setSwapBgmId(e.target.value)}
-                  >
-                    {bgmCatalog.map((b) => (
-                      <option key={b.id} value={b.id}>
-                        {b.label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="field">
-                  <span className="field-label">
-                    <span>混音音量</span>
-                    <span>{swapBgmVol.toFixed(2)}</span>
-                  </span>
-                  <input
-                    type="range"
-                    min={0.1}
-                    max={0.45}
-                    step={0.02}
-                    value={swapBgmVol}
-                    onChange={(e) => setSwapBgmVol(Number(e.target.value))}
-                  />
-                </label>
-              </div>
-
-              {bgmCatalog.find((b) => b.id === swapBgmId) && (
-                <div className="card-subtle text-sm text-muted">
-                  适用风格：{bgmCatalog.find((b) => b.id === swapBgmId)?.best_for}
-                </div>
-              )}
-
-              <div className="flex gap-8">
-                <button
-                  className="btn"
-                  onClick={() => toggleBgmPreview(swapBgmId)}
-                >
-                  {previewPlayingBgm === swapBgmId ? '⏸ 暂停试听 BGM' : '▶ 先试听这首 BGM'}
-                </button>
-                <button
-                  className="btn btn-primary"
-                  disabled={!summary.render.hasFinal}
-                  onClick={() => onStartSwapBgm(slug, swapBgmId, swapBgmVol)}
-                >
-                  ⚡ 2 秒无损替换并同步脚本
-                </button>
-              </div>
-            </div>
-
-            <div className="card text-center">
-              <div className="fw-strong mb-10">成片即时回听对比</div>
-              {summary.render.finalUrl ? (
-                <div className="phone-frame" style={{ maxWidth: 260 }}>
-                  <video key={summary.render.finalUrl} src={summary.render.finalUrl} controls playsInline />
-                </div>
-              ) : (
-                <div className="p-48 text-muted">暂无成片可预览</div>
-              )}
-            </div>
-          </div>
-        </div>
+        </Suspense>
       )}
 
       {/* ================= TAB 3: 成片预览 & 双平台发布台 ================= */}
       {tab === 'publish' && (
-        <div className="split-publish">
-          {/* 左侧：9:16 手机预览框 */}
-          <div className="card flex-col gap-12">
-            <div className="flex justify-between items-center">
-              <div className="pill-group">
-                <button
-                  className={`filter-pill ${previewMode === 'video' ? 'active' : ''}`}
-                  onClick={() => setPreviewMode('video')}
-                >
-                  成片视频
-                </button>
-                <button
-                  className={`filter-pill ${previewMode === 'cover' ? 'active' : ''}`}
-                  onClick={() => setPreviewMode('cover')}
-                >
-                  封面图
-                </button>
-              </div>
-              {summary.render.finalSizeMb > 0 && (
-                <span className="badge badge-neutral">{summary.render.finalSizeMb} MB</span>
-              )}
-            </div>
-
-            {previewMode === 'cover' && extraCovers.length > 1 && (
-              <div className="pill-group flex-wrap">
-                {extraCovers.map((cov, idx) => (
-                  <button
-                    key={cov.name}
-                    className={`filter-pill ${selectedCoverIdx === idx ? 'active' : ''}`}
-                    onClick={() => setSelectedCoverIdx(idx)}
-                  >
-                    {cov.label}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            <div className={`phone-frame ${isLandscapePreview ? 'landscape' : ''}`}>
-              {previewMode === 'video' ? (
-                summary.render.finalUrl ? (
-                  <video key={summary.render.finalUrl} src={summary.render.finalUrl} controls playsInline />
-                ) : (
-                  <div className="text-muted p-20 text-center">
-                    尚未渲染成片
-                  </div>
-                )
-              ) : activeCoverUrl ? (
-                <img src={activeCoverUrl} alt={activeCover?.label || '封面'} />
-              ) : (
-                <div className="text-muted p-20 text-center">
-                  尚未生成封面图
-                </div>
-              )}
-            </div>
-
-            <div className="card-subtle flex-col gap-8">
-              <label className="flex items-center gap-8 text-sm cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={forceTts}
-                  onChange={(e) => setForceTts(e.target.checked)}
-                />
-                强制重新合成配音（--force-tts）
-              </label>
-              <button
-                className="btn btn-primary"
-                onClick={async () => {
-                  if (dirty) {
-                    const ok = await handleSaveScript();
-                    if (!ok) return;
-                  }
-                  onStartRender(slug, { forceTts });
-                }}
-              >
-                <IconPlay size={14} />
-                {summary.render.hasFinal ? '重新渲染成片与封面' : '首次渲染成片与封面'}
-              </button>
-              <div className="flex gap-8">
-                <button
-                  className="btn btn-sm flex-1"
-                  onClick={async () => {
-                    try {
-                      await api.openFolder(slug);
-                      onToast(`📂 已在 Finder 打开 ${summary.render.outRelPath || slug}`);
-                    } catch (err: any) {
-                      onToast(`❌ ${err.message}`);
-                    }
-                  }}
-                >
-                  <IconFolder size={13} />
-                  打开目录
-                </button>
-                <button
-                  className="btn btn-sm flex-1"
-                  onClick={async () => {
-                    if (dirty) {
-                      const ok = await handleSaveScript();
-                      if (!ok) return;
-                    }
-                    onStartCoverRender(slug);
-                  }}
-                >
-                  <IconImage size={13} />
-                  重渲封面
-                </button>
-              </div>
-              {summary.render.hasDuplicateOutDirs && (
-                <div className="text-xs text-amber">
-                  ⚠️ 检测到重复输出目录，建议点击左侧「整理目录」自动合并归位。
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* 右侧：一键发完归档 + 双平台打卡 + 5秒自检 + 一键复制发布文案 */}
-          <div className="flex-col gap-16">
-            <div
-              className={`publish-platform-card ${
-                summary.primaryPlatform === 'douyin' ? 'is-primary-douyin' : 'is-primary-wechat'
-              }`}
-            >
-              <div className="flex justify-between items-center flex-wrap gap-10">
-                <div>
-                  <div className="flex items-center gap-8">
-                    <span className={`badge ${summary.primaryPlatform === 'douyin' ? 'badge-douyin' : 'badge-wechat'}`}>
-                      {summary.primaryPlatform === 'douyin' ? '📡 主发平台：抖音（开源项目）' : '💬 主发平台：微信视频号（科普）'}
-                    </span>
-                    <span className="ep-slug">📁 {summary.render.outRelPath || `out/${slug}`}</span>
-                  </div>
-                  <div className="text-sm text-muted mt-4">
-                    手工上传完平台后，点右侧「标为已发并归档」自动将文件夹移入 out/已发布/{slug}-已发布
-                  </div>
-                </div>
-                <div className="flex gap-8">
-                  {(summary.render.outBucket || 'pending') === 'pending' ? (
-                    confirmPublish ? (
-                      <div className="confirm-inline">
-                        <button
-                          className={`btn btn-sm ${summary.primaryPlatform === 'douyin' ? 'btn-douyin-solid' : 'btn-wechat-solid'}`}
-                          onClick={async () => {
-                            setConfirmPublish(false);
-                            try {
-                              const res = await api.markPublished(slug, {
-                                platform: summary.primaryPlatform,
-                                moveDir: true,
-                              });
-                              await loadEpisode(true);
-                              onOverviewDirty();
-                              onToast(res.movedTo ? `✅ 已标记发布并归档至 ${res.movedTo}` : '✅ 已标记发布');
-                            } catch (err: any) {
-                              onToast(`❌ ${err.message}`);
-                            }
-                          }}
-                        >
-                          <IconCheck size={13} />
-                          确认已发并归档
-                        </button>
-                        <button
-                          className="btn btn-sm btn-ghost"
-                          onClick={() => setConfirmPublish(false)}
-                        >
-                          取消
-                        </button>
-                      </div>
-                    ) : (
-                      <button
-                        className={`btn btn-sm ${summary.primaryPlatform === 'douyin' ? 'btn-douyin' : 'btn-wechat'}`}
-                        onClick={() => setConfirmPublish(true)}
-                      >
-                        <IconUploadCheck size={13} />
-                        标为已发并归档
-                      </button>
-                    )
-                  ) : (
-                    <button
-                      className="btn btn-sm"
-                      onClick={async () => {
-                        try {
-                          const res = await api.unpublish(slug);
-                          await loadEpisode(true);
-                          onOverviewDirty();
-                          onToast(res.movedTo ? `↩️ 已移回 ${res.movedTo}` : '↩️ 已移回待发');
-                        } catch (err: any) {
-                          onToast(`❌ ${err.message}`);
-                        }
-                      }}
-                    >
-                      <IconRotateCcw size={13} />
-                      移回待发
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* 抖音官方 CLI 一键自动预填与发布台 */}
-            <DouyinCliPublishPanel
-              slug={slug}
-              douyinTitle={effectiveDouyinTitle}
-              topic={String(draft.topic || '')}
-              tags={copyData?.tags || (Array.isArray(draft.tags) ? draft.tags : [])}
-              pinQuestion={effectivePinQuestion}
-              hasFinal={summary.render.hasFinal}
-              finalSizeMb={summary.render.finalSizeMb}
-              actualDurationSec={summary.render.actualDurationSec}
-              hasCover={summary.render.hasCover}
-              coverUrl={summary.render.coverUrl}
-              extraCovers={extraCovers}
-              outRelPath={summary.render.outRelPath || `out/${slug}`}
-              onToast={onToast}
-              onTaskStarted={onTaskStarted}
-              onCoverUpdated={() => {
-                loadEpisode(true);
-                onOverviewDirty();
-              }}
-            />
-
-            {/* 双平台发布打卡 */}
-            <div className="card">
-              <h3 className="card-title">📱 双平台发布状态打卡</h3>
-              <div className="form-grid-2">
-                {(
-                  [
-                    ['douyin', '抖音 (Douyin)'],
-                    ['wechat', '微信视频号 (WeChat Channels)'],
-                  ] as const
-                ).map(([plat, label]) => {
-                  const p = metaDraft.platforms[plat];
-                  return (
-                    <div className="card-subtle flex-col gap-8" key={plat}>
-                      <div className="flex justify-between items-center">
-                        <strong>{label}</strong>
-                        <button
-                          className={`btn btn-sm ${p.published ? 'btn-green' : ''}`}
-                          onClick={() => {
-                            const nextPub = !p.published;
-                            const today = new Date().toISOString().slice(0, 10);
-                            handleSaveMeta({
-                              ...metaDraft,
-                              platforms: {
-                                ...metaDraft.platforms,
-                                [plat]: {
-                                  ...p,
-                                  published: nextPub,
-                                  publishedAt: nextPub ? p.publishedAt || today : '',
-                                },
-                              },
-                            });
-                          }}
-                        >
-                          {p.published ? '✅ 已发布' : '标记为已发布'}
-                        </button>
-                      </div>
-                      <div className="form-grid-2">
-                        <input
-                          type="date"
-                          className="input"
-                          style={{ padding: '5px 8px', fontSize: 12 }}
-                          value={p.publishedAt || ''}
-                          onChange={(e) =>
-                            handleSaveMeta(
-                              {
-                                ...metaDraft,
-                                platforms: {
-                                  ...metaDraft.platforms,
-                                  [plat]: { ...p, publishedAt: e.target.value },
-                                },
-                              },
-                              true
-                            )
-                          }
-                        />
-                        <input
-                          className="input"
-                          style={{ padding: '5px 8px', fontSize: 12 }}
-                          placeholder="作品链接（可选）"
-                          value={p.url || ''}
-                          onChange={(e) => {
-                            setMetaDraft({
-                              ...metaDraft,
-                              platforms: {
-                                ...metaDraft.platforms,
-                                [plat]: { ...p, url: e.target.value },
-                              },
-                            });
-                            setMetaDirty(true);
-                            metaDirtyRef.current = true;
-                          }}
-                          onBlur={() => handleSaveMeta(metaDraft, true)}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 发布前 5 秒自检清单 */}
-            <div className="card">
-              <h3 className="card-title">✅ 发布前 5 秒红线自检</h3>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 8 }}>
-                {(
-                  [
-                    ['titleChecked', '标题无错字、无空标题'],
-                    ['shortTitleChecked', `视频号短标题 6~16 字（当前 ${shortTitleLen} 字）`],
-                    ['tagsClean', '无英文 slug / 无 #作品由ai生成 标签'],
-                    ['aiDeclareChecked', '如需 AI 声明，仅在平台「自主声明」勾选'],
-                    ['pinCommentReady', '发布后 1 分钟内发置顶首评'],
-                  ] as const
-                ).map(([key, text]) => (
-                  <label
-                    key={key}
-                    className="card-subtle flex items-center gap-8 cursor-pointer text-sm"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={!!metaDraft.checklist[key]}
-                      onChange={(e) =>
-                        handleSaveMeta(
-                          {
-                            ...metaDraft,
-                            checklist: { ...metaDraft.checklist, [key]: e.target.checked },
-                          },
-                          true
-                        )
-                      }
-                    />
-                    <span>{text}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            {/* 一键复制核心字段 */}
-            <div className="card flex-col gap-10">
-              <div className="flex justify-between items-center">
-                <h3 className="m-0 text-md">📋 双平台一键复制台</h3>
-                <button className="btn btn-sm" disabled={rebuildingPub} onClick={handleRebuildPublishInfo}>
-                  {rebuildingPub ? '生成中...' : '🔄 0.1秒重建发布文案'}
-                </button>
-              </div>
-
-              <div className="copy-row">
-                <div>
-                  <div className="text-xs text-muted">抖音主标题</div>
-                  <div className="fw-medium">{effectiveDouyinTitle || '(未填)'}</div>
-                </div>
-                <button className="btn btn-sm" onClick={() => copyText(effectiveDouyinTitle, '抖音主标题')}>
-                  复制
-                </button>
-              </div>
-
-              <div className="copy-row">
-                <div>
-                  <div style={{ fontSize: 11.5, color: shortTitleOk ? 'var(--green)' : 'var(--red)' }}>
-                    微信视频号短标题（{shortTitleLen} 字 · 要求 6~16 字）
-                  </div>
-                  <div className="fw-medium">{effectiveShortTitle || '(未填，请在脚本页补充)'}</div>
-                </div>
-                <button
-                  className="btn btn-sm"
-                  disabled={!effectiveShortTitle}
-                  onClick={() => copyText(effectiveShortTitle, '视频号短标题')}
-                >
-                  复制
-                </button>
-              </div>
-
-              <div className="copy-row">
-                <div>
-                  <div className="text-xs text-muted">精准话题标签</div>
-                  <div className="text-accent fw-medium">{effectiveTagsLine || '(未设置)'}</div>
-                </div>
-                <button
-                  className="btn btn-sm"
-                  disabled={!effectiveTagsLine}
-                  onClick={() => copyText(effectiveTagsLine, '话题标签')}
-                >
-                  复制
-                </button>
-              </div>
-
-              <div className="copy-row">
-                <div>
-                  <div className="text-xs text-muted">置顶首评话术（发布后 1 分钟内发）</div>
-                  <div>{effectivePinQuestion || '(未设置)'}</div>
-                </div>
-                <button
-                  className="btn btn-sm"
-                  disabled={!effectivePinQuestion}
-                  onClick={() => copyText(effectivePinQuestion, '置顶首评')}
-                >
-                  复制
-                </button>
-              </div>
-
-              {detail.publishInfoText && (
-                <div className="field mt-4">
-                  <div className="field-label">
-                    <span>完整发布文案（douyin_publish_info.txt）</span>
-                    <button
-                      className="btn btn-sm"
-                      onClick={() => copyText(detail.publishInfoText, '完整发布文案')}
-                    >
-                      复制全文
-                    </button>
-                  </div>
-                  <textarea
-                    className="textarea textarea-mono"
-                    readOnly
-                    style={{ minHeight: 200 }}
-                    value={detail.publishInfoText}
-                  />
-                </div>
-              )}
-            </div>
-
-            {isY2d && (
-              <Y2dToolsPanel
-                slug={slug}
-                hasFinal={summary.render.hasFinal}
-                onStartClip={onStartY2dClip}
-                onCleanTemp={onCleanY2dTemp}
-              />
-            )}
-          </div>
-        </div>
+        <Suspense fallback={<div className="card p-24 text-muted">加载成片预览与发布台...</div>}>
+          <PublishTab
+            slug={slug}
+            isY2d={isY2d}
+            detail={detail}
+            draft={draft}
+            metaDraft={metaDraft}
+            dirty={dirty}
+            hasVerticalVideo={hasVerticalVideo}
+            hasLandscapeVideo={hasLandscapeVideo}
+            effectiveVideoAspect={effectiveVideoAspect}
+            activeVideoUrl={activeVideoUrl || null}
+            activeVideoSizeMb={activeVideoSizeMb}
+            extraCovers={extraCovers}
+            effectiveDouyinTitle={effectiveDouyinTitle}
+            effectiveShortTitle={effectiveShortTitle}
+            effectiveTagsLine={effectiveTagsLine}
+            effectivePinQuestion={effectivePinQuestion}
+            shortTitleLen={shortTitleLen}
+            shortTitleOk={shortTitleOk}
+            onVideoAspectChange={setVideoAspect}
+            onSaveScript={handleSaveScript}
+            onSaveMeta={handleSaveMeta}
+            onMetaDraftChange={(next) => {
+              setMetaDraft(next);
+              setMetaDirty(true);
+              metaDirtyRef.current = true;
+            }}
+            onReloadEpisode={() => loadEpisode(true)}
+            onRebuildPublishInfo={handleRebuildPublishInfo}
+            onStartRender={onStartRender}
+            onStartCoverRender={onStartCoverRender}
+            onStartY2dClip={onStartY2dClip}
+            onCleanY2dTemp={onCleanY2dTemp}
+            onCopyText={copyText}
+            onToast={onToast}
+            onTaskStarted={onTaskStarted}
+          />
+        </Suspense>
       )}
 
       {/* ================= TAB 4: 数据复盘 ================= */}
       {tab === 'metrics' && (
-        <MetricsTab
+        <Suspense fallback={<div className="card p-24 text-muted">加载复盘面板...</div>}>
+          <MetricsTab
           metaDraft={metaDraft}
           onChange={(next) => {
             setMetaDraft(next);
@@ -1890,6 +989,7 @@ export const EpisodeStudio: React.FC<Props> = ({
           }}
           onSave={(next) => handleSaveMeta(next)}
         />
+        </Suspense>
       )}
     </div>
   );

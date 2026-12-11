@@ -34,13 +34,18 @@ export interface RenderInfo {
   hasCover: boolean;
   hasPublishInfo: boolean;
   finalSizeMb: number;
+  landscapeSizeMb?: number;
+  hasLandscapeFinal?: boolean;
+  hasLandscapeCover?: boolean;
   finalMtime: number | null;
   scriptMtime: number | null;
   actualDurationSec: number | null;
   isLegacyPublishedDir: boolean;
   hasDuplicateOutDirs: boolean;
   finalUrl: string | null;
+  landscapeFinalUrl?: string | null;
   coverUrl: string | null;
+  landscapeCoverUrl?: string | null;
   extraCovers?: { label: string; name: string; url: string }[];
 }
 

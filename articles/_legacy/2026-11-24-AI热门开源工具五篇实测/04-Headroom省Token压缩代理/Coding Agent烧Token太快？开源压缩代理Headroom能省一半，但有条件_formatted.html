@@ -1,0 +1,117 @@
+<!-- ⚠️ 标题请在微信公众号编辑器中单独填写：Coding Agent烧Token太快？开源压缩代理Headroom能省一半，但有条件 -->
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif; line-height: 1.8; color: #333333; padding: 15px; max-width: 100%; box-sizing: border-box; background-color: #ffffff; text-indent: 0; font-size: 15px;">
+
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
+        <tr>
+            <td style="background-color: #f0fdfa; border-left: 5px solid #0f766e; padding: 16px 18px; text-align: left;">
+                <p style="margin: 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;">以前我试过用 Caveman 提示词压 AI 输出，这次看开源代理 Headroom 从“输入端”动刀：日志和大 JSON 省 60–95%，但普通短对话别指望奇迹。</p>
+            </td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">9 月底我发过一篇《我给 Coding Agent 装了 Caveman：AI 不说废话了，但省 65% token 有条件》，那篇在后台数据里同时吃到了推荐和搜一搜，说明大家对<strong style="color: #0f766e;">给 AI 编程工具省账单</strong>是真刚需。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">但 Caveman 只解决了<strong style="color: #0f766e;">输出端</strong>（让 AI 少说客套话）。平时跑 Claude Code、Codex 或 Cursor，账单里最大头往往不是输出，而是<strong style="color: #0f766e;">输入端</strong>：一次 <code style="background-color: #f3f4f6; color: #0f766e; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">npm test</code> 吐出 800 行报错日志、一个接口返回几百 KB 嵌套 JSON、或者 AI 一口气读了 5 个大文件，这些机器生成的冗余文本每轮对话都在重复计费。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">最近 GitHub 上很火的开源项目 <strong style="color: #0f766e;">Headroom</strong>（<code style="background-color: #f3f4f6; color: #0f766e; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">headroomlabs-ai/headroom</code>）就是冲着输入端去的——它在本地起一层透明代理和 MCP，把工具返回的冗长日志、大 JSON 和重复结构先压缩再喂给大模型。但实事求是地说，<strong style="color: #0f766e;">它能不能把账单砍半，完全取决于你的任务类型。</strong></p>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #0f766e; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">01</span>
+        <span style="display: inline-block; font-size: 19px; color: #0f766e; font-weight: bold; vertical-align: middle; margin-left: 8px;">Headroom 怎么省 Token？最妙的是“可逆压缩”</span>
+    </h2>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">传统省 Token 方案最让人不敢用的地方，是“一刀切截断”：把报错日志直接砍掉后半截，结果关键堆栈刚好在最后 20 行，AI 看不全上下文，反而反复猜错，多聊 5 轮把省下来的钱全亏回去。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">Headroom 用了一套叫 <strong style="color: #0f766e;">CCR（可逆上下文压缩）</strong> 的思路，分两步走：</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;"><strong style="color: #0f766e;">第一步：先压掉机器噪音，留下哈希面包屑。</strong> 代理拦截工具返回的大段 JSON、构建日志或代码搜索结果，剔除重复字段、无用空行和模板样板，把压缩后的精简摘要发给大模型，同时把原始数据缓存在本地并附上一个短哈希标记。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;"><strong style="color: #0f766e;">第二步：模型真需要细节时，按需取回。</strong> 如果大模型觉得摘要信息不够，它可以直接调用 <code style="background-color: #f3f4f6; color: #0f766e; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">headroom_retrieve</code> 工具，凭哈希把那一段的原始未压缩文本拉回来。</p>
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/01-headroom-ccr.png" alt="Headroom可逆压缩CCR机制与按需取回流程" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e2e8f0;" />
+    </p>
+    <p style="margin: 0 0 22px 0; text-align: center; font-size: 12px; color: #888888; text-indent: 0;">▲ Headroom可逆压缩CCR机制与按需取回流程</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">此外，Headroom 还能配合 <code style="background-color: #f3f4f6; color: #0f766e; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">codebase-memory-mcp</code> 或 <code style="background-color: #f3f4f6; color: #0f766e; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">codegraph</code> 类代码图谱后端，把仓库结构做成符号关系图，并跨工具记录常见踩坑记忆，减少 Agent 在同一个仓库里反复盲读文件。</p>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #0f766e; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">02</span>
+        <span style="display: inline-block; font-size: 19px; color: #0f766e; font-weight: bold; vertical-align: middle; margin-left: 8px;">怎么接入 Claude Code / Codex / Cursor？</span>
+    </h2>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">Headroom 做得最省心的一点，是不用改你原来工具的源码，直接用 CLI 包装器（Wrapper）套在外面就能跑：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0; border: 1px solid #d0d7de;">
+        <tr>
+            <td style="background-color: #eaf0f6; color: #1f2937; padding: 7px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #d0d7de; text-align: left;">
+                Bash · Shell
+            </td>
+        </tr>
+        <tr>
+            <td style="background-color: #f6f8fa; color: #24292f; padding: 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">
+                #&nbsp;1.&nbsp;安装&nbsp;Headroom（具体包名与最新版参数以官方&nbsp;GitHub&nbsp;README&nbsp;为准）<br>
+pip&nbsp;install&nbsp;headroom-ai<br>
+<br>
+#&nbsp;2.&nbsp;直接包裹你日常在用的&nbsp;Coding&nbsp;Agent<br>
+headroom&nbsp;wrap&nbsp;claude&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;包裹&nbsp;Claude&nbsp;Code<br>
+headroom&nbsp;wrap&nbsp;codex&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;包裹&nbsp;OpenAI&nbsp;Codex<br>
+headroom&nbsp;wrap&nbsp;cursor&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;包裹&nbsp;Cursor<br>
+headroom&nbsp;wrap&nbsp;aider&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;包裹&nbsp;Aider
+            </td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">启动后，你的 Coding Agent 发出的请求会自动经过本地 Headroom 压缩层，终端里也能直接看到每一轮压缩前后的 Token 节省比例。</p>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #0f766e; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">03</span>
+        <span style="display: inline-block; font-size: 19px; color: #0f766e; font-weight: bold; vertical-align: middle; margin-left: 8px;">实话实说：哪些场景省得多，哪些场景别白折腾？</span>
+    </h2>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">别被宣传里的“最高省 95%”冲昏头脑，把它的省钱边界拆开看就非常清楚了：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 16px 0 22px 0; font-size: 13px; border: 1px solid #99f6e4;">
+        <thead>
+            <tr>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #99f6e4; background-color: #e6f7f5; color: #115e59; font-weight: bold;">使用场景</th>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #99f6e4; background-color: #e6f7f5; color: #115e59; font-weight: bold;">典型 Token 降幅</th>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #99f6e4; background-color: #e6f7f5; color: #115e59; font-weight: bold;">值不值得挂 Headroom</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;">频繁调接口/查数据库，返回大段冗余 JSON</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;"><strong style="color: #0f766e;">60% – 95%</strong></td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">极度值得，立竿见影</td>
+            </tr>
+            <tr style="background-color: #f8fbff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;">跑长测试日志、CI 构建排错、大型 Monorepo</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;"><strong style="color: #0f766e;">30% – 50%</strong></td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">非常值得，还能减少上下文撑爆</td>
+            </tr>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;">常规中小型项目、几百行代码的日常开发循环</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;"><strong style="color: #0f766e;">15% – 20%</strong></td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">锦上添花，长期跑能省一笔</td>
+            </tr>
+            <tr style="background-color: #f8fbff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;">短对话问答、写几十行独立小脚本</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;"><strong style="color: #0f766e;">&lt; 10%</strong></td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">没必要，反而多一层代理开销</td>
+            </tr>
+        </tbody>
+    </table>
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/02-headroom-scenarios.png" alt="不同开发场景下Headroom省Token收益对比" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e2e8f0;" />
+    </p>
+    <p style="margin: 0 0 22px 0; text-align: center; font-size: 12px; color: #888888; text-indent: 0;">▲ 不同开发场景下Headroom省Token收益对比</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">再补充两个实操避坑点：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 18px 0;">
+        <tr>
+            <td style="background-color: #fffaf0; border-left: 5px solid #ff9800; padding: 14px 16px; text-align: left;">
+                <p style="margin: 0 0 10px 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;"><strong style="color: #d97706;">【别忽略提示词缓存（Prompt Caching）的配合】</strong>现在 Anthropic 和 Gemini 的输入缓存命中后价格能打到 1 折甚至更低。如果压缩代理把前面已经缓存好的前缀频繁改动，反而可能破坏缓存命中率；配置时要确认开启稳定前缀策略，别“省了芝麻丢了西瓜”。</p>
+                <p style="margin: 0 0 0 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;"><strong style="color: #d97706;">【极度敏感的代码排查任务】</strong>调试微妙的字符编码、正则边界或精确 diff 行号时，如果发现压缩后信息太简略，记得直接让模型调用 <code style="background-color: #f3f4f6; color: #0f766e; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">headroom_retrieve</code> 拉原文，或者对该任务临时直连。</p>
+            </td>
+        </tr>
+    </table>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #0f766e; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">✓</span>
+        <span style="display: inline-block; font-size: 19px; color: #0f766e; font-weight: bold; vertical-align: middle; margin-left: 8px;">写在最后</span>
+    </h2>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0;">
+        <tr>
+            <td style="background-color: #fff5f0; border-left: 5px solid #ff6b35; padding: 18px; text-align: left;">
+                <p style="margin: 0 0 12px 0; font-size: 15px; color: #333333; text-indent: 0;">给 Coding Agent 控成本，现在已经拆成了很清晰的两条线：<strong style="color: #0f766e;">输出端</strong>靠精简规则（如 Caveman 或明确的 <code style="background-color: #f3f4f6; color: #0f766e; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">AGENTS.md</code> 约束），<strong style="color: #0f766e;">输入端</strong>靠 Headroom 这类可逆压缩代理 + 代码图谱索引，再叠上不同难度的模型分级用工。</p>
+                <p style="margin: 0 0 0 0; font-size: 15px; color: #333333; text-indent: 0;"><strong style="color: #0f766e;">你现在每个月在 AI 编程工具上的账单大概是多少？烧 Token 最狠的是哪个环节？</strong> 欢迎在评论区报个数聊聊。</p>
+            </td>
+        </tr>
+    </table>
+    <section style="border-top: 1px dashed #cbd5e1; padding-top: 16px; font-size: 14px; color: #64748b; text-indent: 0;">
+        <p style="margin: 0; text-indent: 0; line-height: 1.75;">📦 需要我整理的 <strong style="color: #0f766e;">Coding Agent 输入/输出双端省钱配置清单（含 Headroom 常用命令与缓存避坑）</strong>，可以在公众号后台回复 <strong style="color: #0f766e;">【Headroom省钱】</strong> 获取；也可以点底部合集 <strong style="color: #0f766e;">#AI工作流实战</strong>，顺手把之前那篇 Caveman 实测对照着看。</p>
+    </section>
+
+</div>

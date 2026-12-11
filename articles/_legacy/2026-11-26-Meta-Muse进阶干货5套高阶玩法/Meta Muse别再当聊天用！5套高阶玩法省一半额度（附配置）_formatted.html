@@ -1,0 +1,223 @@
+<!-- ⚠️ 标题请在微信公众号编辑器中单独填写：Meta Muse别再当聊天用！5套高阶玩法省一半额度（附配置） -->
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif; line-height: 1.85; letter-spacing: 0.4px; color: #2c2c2c; padding: 14px 12px; max-width: 100%; box-sizing: border-box; background-color: #ffffff; text-indent: 0; font-size: 15px;">
+
+    <table style="width: 100%; border-collapse: collapse; margin: 0 0 24px 0;">
+        <tr>
+            <td style="background-color: #f8f9fa; border-left: 3px solid #111827; padding: 14px 16px; text-align: left;">
+                <p style="margin: 0; font-size: 14px; color: #4b5563; line-height: 1.75; text-indent: 0;">上一篇连夜实测 Meta Muse 建站后，不少人装完还是把它当“能上网的 ChatGPT”一句句聊，结果 Token 烧飞、代码还老改偏。其实它真正的威力在终端 CLI、<code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">agents.md</code> 规则锁和并行子 Agent——这篇直接给 5 套能立刻抄走的干货配置。</p>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin: 18px 0 8px 0; text-align: center;">
+        <img src="assets/hero-zuckerberg.jpg" alt="Meta CEO扎克伯格（2026公开新闻实拍图）" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e5e7eb;" />
+    </p>
+    <p style="margin: 0 0 20px 0; text-align: center; font-size: 12px; color: #9ca3af; text-indent: 0;">Meta CEO扎克伯格（2026公开新闻实拍图）</p>
+
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">前两天发完我用 Meta Muse 躺床上 0 元建站的实测后，后台收到了不少同款反馈：</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">“我也装上 Muse 了，但让它改个稍微复杂点的项目，它动不动就自己瞎加一堆没用的代码，还会在报错里死循环重试，没聊几轮额度就见底了。”</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">我翻了几个读者的对话截图，问题出奇一致：<strong style="color: #111827;">大家手里拿着一套带云端电脑和原生终端的 Agent 工程平台，却还在用两年前“一句话许愿式聊天”的老习惯去使唤它。</strong></p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">Meta 这次放出来的 Muse 生态（底层是主打推理规划的 <strong style="color: #111827;">Muse Spark</strong>），压根不是给你当闲聊助手的。它给了你三个协同入口：手机端带云端虚拟机的 <strong style="color: #111827;">Muse App</strong>、本地跑代码仓库的 <strong style="color: #111827;">Muse Code CLI（<code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">muse</code>）</strong>，以及兼容 OpenAI/Anthropic 协议的 <strong style="color: #111827;">API 端点</strong>。</p>
+
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/01-muse-ecosystem-map.png" alt="Meta Muse 进阶全景图：从手机聊天到三端协同干活" style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #e5e7eb;" />
+    </p>
+    <p style="margin: 0 0 20px 0; text-align: center; font-size: 12px; color: #9ca3af; text-indent: 0;">Meta Muse 进阶全景图：从手机聊天到三端协同干活</p>
+
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;"><strong style="color: #111827;">想让 Meta Muse 真正帮你早下班、还不白烧额度，核心不是换更长的提示词，而是给它立好工程规矩。</strong> 这篇直接拆 5 套实测最顺手的高阶玩法，附可直接复制的命令、配置文件和指令模板。</p>
+
+    <h2 style="margin: 34px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; font-size: 18px; font-weight: 700; color: #111827; text-align: left; letter-spacing: 0.3px;">01 第 1 套玩法：写代码别堆在手机里，直接切 Muse Code CLI</h2>
+    <p style="margin: 18px 0 8px 0; text-align: center;">
+        <img src="assets/photo-01-terminal.jpg" alt="使用原生终端CLI接管代码仓库，告别手机小屏低效粘贴" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e5e7eb;" />
+    </p>
+    <p style="margin: 0 0 20px 0; text-align: center; font-size: 12px; color: #9ca3af; text-indent: 0;">使用原生终端CLI接管代码仓库，告别手机小屏低效粘贴</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">手机上的 Muse App 适合“睡前派个异步调研、清邮箱、配云控制台”这类轻操作，但真要改几万行的本地仓库，靠手机小屏打字效率太低。</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">正经写代码，直接在本地终端装 Meta 官方的原生 CLI 工具 <strong style="color: #111827;"><code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">muse</code></strong>，一行命令搞定：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 20px 0; border: 1px solid #e5e7eb;">
+        <tr>
+            <td style="background-color: #f3f4f6; color: #374151; padding: 6px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #e5e7eb; text-align: left;">BASH · 安装 Muse Code CLI</td>
+        </tr>
+        <tr>
+            <td style="background-color: #f9fafb; color: #1f2937; padding: 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">#&nbsp;安装原生&nbsp;Muse&nbsp;Code&nbsp;终端客户端<br>
+curl&nbsp;-fsSL&nbsp;https://dev.meta.ai/install.sh&nbsp;|&nbsp;sh<br><br>
+#&nbsp;进入项目目录直接启动<br>
+cd&nbsp;your-project&nbsp;&amp;&amp;&nbsp;muse</td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">它原生支持仓库级上下文映射、独立 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">git worktree</code> 隔离和后台子 Agent，比在网页或手机里来回粘贴代码稳得多。</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">如果你早就用惯了 OpenCode、Codex 或 Claude Code，不想换顺手的客户端，也可以直接通过兼容端点把 <strong style="color: #111827;">Muse Spark</strong> 接进你现有的工具里：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 20px 0; border: 1px solid #e5e7eb;">
+        <tr>
+            <td style="background-color: #f3f4f6; color: #374151; padding: 6px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #e5e7eb; text-align: left;">JSON · 兼容端点接入示例</td>
+        </tr>
+        <tr>
+            <td style="background-color: #f9fafb; color: #1f2937; padding: 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">{<br>
+&nbsp;&nbsp;"provider":&nbsp;"meta-muse",<br>
+&nbsp;&nbsp;"baseUrl":&nbsp;"https://api.meta.ai/v1",<br>
+&nbsp;&nbsp;"apiKey":&nbsp;"${MODEL_API_KEY}"<br>
+}</td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">（注意：密钥一律走环境变量注入，别直接写死在提交到 Git 的配置文件里。）</p>
+
+    <h2 style="margin: 34px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; font-size: 18px; font-weight: 700; color: #111827; text-align: left; letter-spacing: 0.3px;">02 第 2 套玩法：根目录放一份 agents.md，把返工砍掉一半</h2>
+    <p style="margin: 18px 0 8px 0; text-align: center;">
+        <img src="assets/photo-02-workflow.jpg" alt="通过根目录agents.md把工程边界与红线写死在每轮推理里" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e5e7eb;" />
+    </p>
+    <p style="margin: 0 0 20px 0; text-align: center; font-size: 12px; color: #9ca3af; text-indent: 0;">通过根目录agents.md把工程边界与红线写死在每轮推理里</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">Muse Spark 对长程推理和规划做了深度优化，但有一个明显副作用：<strong style="color: #111827;">你不给边界，它就特别爱“过度发挥”</strong>——让你修一个接口报错，它顺手把你整个路由层重构了。</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">最省钱的办法，是在项目根目录放一份精简的 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">agents.md</code>（控制在 80 行以内）。Muse 启动时会自动解析它，把你的目录边界、构建命令和“绝对不能碰的禁区”钉死在每轮推理里：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 20px 0; border: 1px solid #e5e7eb;">
+        <tr>
+            <td style="background-color: #f3f4f6; color: #374151; padding: 6px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #e5e7eb; text-align: left;">MARKDOWN · 项目根目录 agents.md</td>
+        </tr>
+        <tr>
+            <td style="background-color: #f9fafb; color: #1f2937; padding: 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">#&nbsp;项目工程约束（agents.md）<br><br>
+##&nbsp;常用验证命令<br>
+-&nbsp;单元测试：`npm&nbsp;test`（或&nbsp;`pytest&nbsp;tests/&nbsp;-q`）<br>
+-&nbsp;类型检查：`npm&nbsp;run&nbsp;typecheck`<br><br>
+##&nbsp;绝对红线（禁止越权）<br>
+-&nbsp;未经明确确认，严禁修改&nbsp;`core/auth/`&nbsp;下的鉴权中间件<br>
+-&nbsp;严禁修改已上线的数据库历史迁移脚本<br>
+-&nbsp;遇到验证码墙、支付/密码页立刻停手等待人工接力，禁止死循环重试<br><br>
+##&nbsp;交付验收标准<br>
+-&nbsp;每次改动前必须先输出修改文件清单与步骤计划<br>
+-&nbsp;改完代码必须自动跑通测试并修复编译报错，才能回报完成</td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">别小看这几十行文本：以前你需要每轮重复强调“别动鉴权、改完跑测试”，现在一次写进 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">agents.md</code>，整周都能省掉大量来回扯皮的 Token。</p>
+
+    <h2 style="margin: 34px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; font-size: 18px; font-weight: 700; color: #111827; text-align: left; letter-spacing: 0.3px;">03 第 3 套玩法：套用「4 步指令闭环」，拒绝盲目改代码</h2>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">在 Muse 里派发中大型需求（比如框架迁移、跨模块修 Bug），别直接说“帮我把 Express 换成 Fastify”或者“帮我看看登录为什么超时”。直接照抄下面这套 <strong style="color: #111827;">4 步约束闭环</strong>：</p>
+
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/02-muse-4step-loop.png" alt="Meta Muse 防翻车 4 步指令闭环" style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #e5e7eb;" />
+    </p>
+    <p style="margin: 0 0 20px 0; text-align: center; font-size: 12px; color: #9ca3af; text-indent: 0;">Meta Muse 防翻车 4 步指令闭环</p>
+
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">这里给两套可直接复制的实战提示词模板，把中括号内容换成你自己的项目就行：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 20px 0; border: 1px solid #e5e7eb;">
+        <tr>
+            <td style="background-color: #f3f4f6; color: #374151; padding: 6px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #e5e7eb; text-align: left;">PROMPT · 模板 A（多文件重构与迁移）</td>
+        </tr>
+        <tr>
+            <td style="background-color: #f9fafb; color: #1f2937; padding: 14px; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif; font-size: 13px; line-height: 1.7; text-align: left; text-indent: 0;">请以资深架构师视角分析当前仓库，将 [Express 路由逻辑] 迁移到 [Fastify]：<br>
+1. 先出计划：列出所有需要新建或修改的文件清单和分步方案，等我确认后再动手写代码。<br>
+2. 执行约束：保持严格 TypeScript 类型校验；严禁改动 [/core/auth] 下的旧中间件。<br>
+3. 自动验收：改动完成后自动运行 [npm test]，如有编译或测试报错自行修通后再汇报结果。</td>
+        </tr>
+    </table>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 20px 0; border: 1px solid #e5e7eb;">
+        <tr>
+            <td style="background-color: #f3f4f6; color: #374151; padding: 6px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #e5e7eb; text-align: left;">PROMPT · 模板 B（自动化 Bug 排查与最小补丁）</td>
+        </tr>
+        <tr>
+            <td style="background-color: #f9fafb; color: #1f2937; padding: 14px; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif; font-size: 13px; line-height: 1.7; text-align: left; text-indent: 0;">请排查 CI 中关于 [用户会话超时] 的失败测试：<br>
+1. 先读取 [logs/ci-failure.log] 定位报错根因。<br>
+2. 结合 git diff 排查最近提交里可能引入问题的改动。<br>
+3. 输出“最小改动补丁”并补一条回归测试验证通过，最后给我一份 PR 改动摘要。</td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">这两套模板的精髓就八个字：<strong style="color: #111827;">先批计划、最小补丁</strong>。先把 Muse 的脑子锁在轨道上，再放它去干活，额度和返工率能同时腰斩。</p>
+
+    <h2 style="margin: 34px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; font-size: 18px; font-weight: 700; color: #111827; text-align: left; letter-spacing: 0.3px;">04 第 4 套玩法：主从并行子 Agent + 推理深度按需调档</h2>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">很多人用 Muse 习惯“串行排队”：等它改完数据库迁移，再让它补工具类的单元测试，干等十几分钟。</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">在 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Muse Code</code> 里可以直接把互不冲突的活拆给后台并行子 Agent，比如直接对它说：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 20px 0;">
+        <tr>
+            <td style="background-color: #fafafa; border-left: 3px solid #9ca3af; padding: 12px 16px; text-align: left;">
+                <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.75; text-indent: 0;">“你主线程专注做订单模块的数据库迁移；同时拉一个后台子 Agent 去给 <code style="background-color: #f3f4f6; color: #1f2937; padding: 1px 4px; border-radius: 3px; font-size: 12px;">utils/</code> 目录补齐缺失的单元测试，两边互不干扰。”</p>
+            </td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 14px 0; color: #2c2c2c; text-indent: 0; text-align: left;">另外，Muse Spark 支持按任务难度调整<strong style="color: #111827;">推理计算深度（Reasoning Effort）</strong>：</p>
+    <p style="margin: 0 0 12px 0; color: #2c2c2c; text-indent: 0; text-align: left;"><strong style="color: #111827;">• 改文案、写简单脚本、查日志：</strong>保持默认低/中档，快且省钱；</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;"><strong style="color: #111827;">• 复杂算法、跨 5 个以上文件的架构改造：</strong>再临时调高推理深度，让它多花一点思考 Token 把依赖图理清楚再下笔，避免改完东墙塌西墙。</p>
+
+    <h2 style="margin: 34px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; font-size: 18px; font-weight: 700; color: #111827; text-align: left; letter-spacing: 0.3px;">05 第 5 套玩法：接进 CI/CD 死守“两周渐进放权法”</h2>
+    <p style="margin: 18px 0 8px 0; text-align: center;">
+        <img src="assets/photo-03-cicd.jpg" alt="生产环境与CI/CD流水线务必采用渐进放权与安全沙箱隔离" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e5e7eb;" />
+    </p>
+    <p style="margin: 0 0 20px 0; text-align: center; font-size: 12px; color: #9ca3af; text-indent: 0;">生产环境与CI/CD流水线务必采用渐进放权与安全沙箱隔离</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">不少团队看到 Muse 写代码顺手，恨不得第一天就把它挂进 GitHub Actions 自动修 Bug、自动合并 PR。<strong style="color: #111827;">千万别这么干。</strong> 更稳的工程落地节奏是 <strong style="color: #111827;">两周渐进试点</strong>：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 16px 0 22px 0; font-size: 12.5px; border: 1px solid #e5e7eb;">
+        <thead>
+            <tr>
+                <th style="padding: 9px 6px; text-align: left; border: 1px solid #e5e7eb; background-color: #f3f4f6; color: #111827; font-weight: bold;">阶段</th>
+                <th style="padding: 9px 6px; text-align: left; border: 1px solid #e5e7eb; background-color: #f3f4f6; color: #111827; font-weight: bold;">开放权限</th>
+                <th style="padding: 9px 6px; text-align: left; border: 1px solid #e5e7eb; background-color: #f3f4f6; color: #111827; font-weight: bold;">核心任务与过关标准</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">第 1 周</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">只读审查</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">审 PR、找低级 Bug、提修复建议；误报率低才进下一阶段</td>
+            </tr>
+            <tr style="background-color: #fafafa;">
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">第 2 周</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">门控写入</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">允许自动提补丁分支，必须人工 Review + CI 全绿才合并</td>
+            </tr>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">第 3 周起</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">局部自动</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">仅对文档、依赖升级、单测补齐开放；核心主干保留人工卡点</td>
+            </tr>
+        </tbody>
+    </table>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">同时，凡是让 Muse 自动跑 Shell 命令和测试，务必开启它的 <strong style="color: #111827;">原生安全沙箱（Sandbox）</strong> 或容器隔离环境，防止一条跑偏的清理脚本把宿主机环境搞崩。</p>
+
+    <h2 style="margin: 34px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; font-size: 18px; font-weight: 700; color: #111827; text-align: left; letter-spacing: 0.3px;">06 一屏可抄：Meta Muse 5 套玩法速查卡</h2>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">建议直接收藏，日常用 Muse 前扫一眼，基本不会踩坑：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 16px 0 24px 0; font-size: 12.5px; border: 1px solid #e5e7eb;">
+        <thead>
+            <tr>
+                <th style="padding: 9px 6px; text-align: left; border: 1px solid #e5e7eb; background-color: #f3f4f6; color: #111827; font-weight: bold;">你想干什么</th>
+                <th style="padding: 9px 6px; text-align: left; border: 1px solid #e5e7eb; background-color: #f3f4f6; color: #111827; font-weight: bold;">最佳入口 / 配置</th>
+                <th style="padding: 9px 6px; text-align: left; border: 1px solid #e5e7eb; background-color: #f3f4f6; color: #111827; font-weight: bold;">核心防坑动作</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">手机派活、部署测试站</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">Meta Muse App 云端电脑</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">敏感页走 Secure Store，遇风控立刻人机接力</td>
+            </tr>
+            <tr style="background-color: #fafafa;">
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">本地大仓库写代码重构</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">安装原生 <code style="background-color: #f3f4f6; color: #1f2937; padding: 1px 4px; border-radius: 3px; font-size: 12px;">muse</code> CLI</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">根目录必放 <code style="background-color: #f3f4f6; color: #1f2937; padding: 1px 4px; border-radius: 3px; font-size: 12px;">agents.md</code> 锁死禁改目录</td>
+            </tr>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">OpenCode / Codex 接入</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;"><code style="background-color: #f3f4f6; color: #1f2937; padding: 1px 4px; border-radius: 3px; font-size: 12px;">api.meta.ai/v1</code> + Key</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">密钥走环境变量，严禁硬编码进仓库</td>
+            </tr>
+            <tr style="background-color: #fafafa;">
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">跨多文件改需求怕改崩</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">4 步指令 + 并行子 Agent</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">先批文件清单再写代码，改完强制跑测试</td>
+            </tr>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">团队接入 GitHub CI</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">两周渐进放权 + 安全沙箱</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">第 1 周只读、第 2 周门控，核心分支不裸放</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 style="margin: 34px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; font-size: 18px; font-weight: 700; color: #111827; text-align: left; letter-spacing: 0.3px;">写在最后</h2>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">工具本身决定下限，工作流才决定上限。</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">把 Meta Muse 当聊天框，它顶多是个贵一点的问答机器人；但当你配好 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Muse Code CLI</code>、在仓库里压上 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">agents.md</code>、再用“先批计划 + 沙箱跑测 + 两周放权”把流程框住，它才真正从玩具变成能替你扛活的云端工程副驾。</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">如果这篇配置和模板帮到了你，<strong style="color: #111827;">顺手转给团队里正在试玩 Meta Muse、或者天天喊 AI 写代码爱跑偏的同事和技术群</strong>。</p>
+    <p style="margin: 0 0 20px 0; color: #2c2c2c; text-indent: 0; text-align: left;">你平时用 Muse 或其他 Coding Agent 时，最让你头疼的是“爱过度设计”还是“改完老功能崩了”？评论区聊聊你的踩坑经历。</p>
+
+    <section style="margin-top: 22px; border-top: 1px solid #e5e7eb; padding-top: 14px; font-size: 13.5px; color: #6b7280; text-indent: 0;">
+        <p style="margin: 0 0 8px 0; line-height: 1.75; text-indent: 0;"><strong style="color: #111827;">领取配置包：</strong>需要文中整理的完整《Meta Muse 高阶配置包（<code style="background-color: #f3f4f6; color: #1f2937; padding: 1px 4px; border-radius: 3px; font-size: 12px;">agents.md</code> 模板 + 2 套提示词 + API 接入示例）》，在公众号后台回复 <strong style="color: #111827;">【Muse进阶】</strong> 直接领取。</p>
+        <p style="margin: 0 0 8px 0; line-height: 1.75; text-indent: 0;"><strong style="color: #111827;">官方文档：</strong>想看 Meta Muse 开发者安装说明与最新文档，点击文末左下角 <strong style="color: #111827;">【阅读原文】</strong> 直达。</p>
+        <p style="margin: 0 0 8px 0; line-height: 1.75; text-indent: 0;"><strong style="color: #111827;">系列合集：</strong>点底部合集 <strong style="color: #111827;">#Claude Code 实战</strong>，把《连夜实测 Meta Muse 躺床上 0 元建站》和《Google Antigravity 27 个模型怎么选》连起来看，对比多平台工作流最直观。</p>
+        <p style="margin: 0; line-height: 1.75; text-indent: 0;"><strong style="color: #111827;">下一篇预告：</strong>把 Meta Muse、Claude Code 和 Google Antigravity 拉到同一个真实项目里跑同题横向对比，谁最省钱、谁最稳、谁最容易翻车？关注不迷路。</p>
+    </section>
+
+</div>

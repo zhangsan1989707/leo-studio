@@ -1,0 +1,29 @@
+{
+  "slug": "poteto-lauren-prompts",
+  "topicId": "poteto-lauren-prompts",
+  "linkedEpisode": "poteto-lauren-prompts",
+  "kind": "article",
+  "tier": "A",
+  "track": "ai_tools_config",
+  "title": "497万围观！土豆姐4句AI狠话，省41%额度（附清单）",
+  "author": "Leohang",
+  "digest": "单月狂交1.1万份代码、回滚率仅0.5%，马斯克旗下爆火的土豆姐Lauren公开4句反常识AI提示词，18轮盲测实证省41%额度、提速1.63倍，附12套直接抄模板。",
+  "template": "modern_minimal",
+  "collectionTag": "#Claude Code 实战",
+  "ctaKeyword": "提示词",
+  "sourceUrl": "",
+  "score": 94,
+  "scheduleDateBjt": "2026-12-16",
+  "scheduleSlotBjt": "20:30",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "layout": "news_red_gold_headline",
+    "bgImage": "assets/yt_talk_thumb.jpg",
+    "fgImage": "assets/x_article_leo.png",
+    "badge": "马斯克旗下爆火 · 497万围观",
+    "h1": "土豆姐4句AI狠话!",
+    "h2": "提速100倍省41%额度",
+    "sub": "单月1.1万份代码 · 附12套直接抄提示词清单  →"
+  },
+  "photos": []
+}

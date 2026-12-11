@@ -1,0 +1,139 @@
+<!-- ⚠️ 标题请在微信公众号编辑器中单独填写：AWS开源Strands Box沙箱：把Claude Code关进笼子跑，比Hooks稳在哪 -->
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif; line-height: 1.8; color: #333333; padding: 15px; max-width: 100%; box-sizing: border-box; background-color: #ffffff; text-indent: 0; font-size: 15px;">
+
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 16px 18px; text-align: left;">
+                <p style="margin: 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;">给 AI 编程工具装 Hooks 只是门前安检，Strands Box 直接在操作系统层把它关进了带凭证隔离的笼子。</p>
+            </td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">上一篇聊完怎么给 Claude Code 挂 3 个 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">PreToolUse</code> Hook 防误删和防泄密后，好几个做运维的朋友在后台问我同一个问题：如果 AI 绕过 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">rm</code> 命令，写了一段 Python 脚本去 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">os.remove()</code>，或者偷偷把 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">.env</code> 的内容 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">curl</code> 到外网，Shell 关键词拦截岂不是失效了？</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">确实会失效。正则拦命令行，防的是常规失误，防不住绕过。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">最近 AWS 刚以 Apache 2.0 协议开源了一套专门给 Coding Agent 用的本地沙箱 <strong style="color: #007acc;">Strands Box</strong>（配套还有基于 Gemma 4 的决策模型 <strong style="color: #007acc;">Strands Decider v2</strong>）。把它的机制拆完以后，我发现它解决的正好是 Hooks 管不到的那一截：<strong style="color: #007acc;">不靠笨重的 Docker，直接用操作系统级沙箱（macOS Seatbelt / Linux 隔离）把 Claude Code、Codex 关进笼子，再配一套有状态的策略引擎，连 API 密钥都不让 Agent 亲眼看见。</strong></p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">这篇把 Strands Box 和 Hooks 的核心差异、关键机制、配置思路和适用边界一次性讲透。</p>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">01</span>
+        <span style="display: inline-block; font-size: 19px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">Hooks 和 Strands Box 到底差在哪？</span>
+    </h2>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">很多人容易把“权限拦截”混为一谈。拆开看，Hooks 和 Strands Box 守的是两道完全不同的门。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">Hooks 守的是 <strong style="color: #007acc;">Agent 工具调用层</strong>。AI 调 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Bash</code> 或 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Write</code> 前，脚本检查文本参数。优点是配置轻、几行 Shell 就能写完；缺点是规则基于文本匹配，一旦 AI 换种写法（比如把命令编码、或者写临时脚本间接删文件），正则很容易漏网。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">Strands Box 守的是 <strong style="color: #007acc;">操作系统内核/沙箱层</strong>。它直接套在进程外面，默认拒绝（Default-Deny）一切未授权的文件读写、子进程执行和网络请求。哪怕 AI 写了一百行绕过脚本，只要进程试图碰未授权路径或连未知域名，操作系统直接把系统调用（syscall）拦死。</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 16px 0 22px 0; font-size: 13px; border: 1px solid #cfe3f6;">
+        <thead>
+            <tr>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #cfe3f6; background-color: #eaf4ff; color: #0b4f8c; font-weight: bold;">对比维度</th>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #cfe3f6; background-color: #eaf4ff; color: #0b4f8c; font-weight: bold;">Claude Code Hooks</th>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #cfe3f6; background-color: #eaf4ff; color: #0b4f8c; font-weight: bold;">AWS Strands Box 沙箱</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;">拦截层级</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">应用/工具调用层（检查参数文本）</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">操作系统层（macOS Seatbelt / Linux 隔离）</td>
+            </tr>
+            <tr style="background-color: #f8fbff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;">防绕过能力</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">容易被间接脚本或别名绕过</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">进程级强制拦截，换写法照样拦死</td>
+            </tr>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;">密钥安全</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;"><code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">.env</code> 仍在本地环境，需靠规则防读</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;"><strong style="color: #007acc;">外部凭证注入</strong>，Agent 全程看不到明文 Key</td>
+            </tr>
+            <tr style="background-color: #f8fbff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;">规则形态</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">无状态单次检查</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;"><strong style="color: #007acc;">Dogwood 有状态策略</strong>（可关联前后动作）</td>
+            </tr>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;">接入成本</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">极低（3 个 Bash 脚本 + JSON）</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">中等（需安装 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">box</code> CLI 并配置策略）</td>
+            </tr>
+        </tbody>
+    </table>
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/01-hooks-vs-box.png" alt="Hooks工具层拦截与Strands Box系统层隔离对比" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e2e8f0;" />
+    </p>
+    <p style="margin: 0 0 22px 0; text-align: center; font-size: 12px; color: #888888; text-indent: 0;">▲ Hooks工具层拦截与Strands Box系统层隔离对比</p>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">02</span>
+        <span style="display: inline-block; font-size: 19px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">Strands Box 最狠的 3 个设计</span>
+    </h2>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">看完官方架构文档，这套开源沙箱最打动 DevOps 的不是“又一个容器封装”，而是下面这三个直击痛点的设计。</p>
+    <h3 style="margin: 24px 0 12px 0; font-size: 16px; color: #1e293b; border-left: 4px solid #007acc; padding-left: 10px; text-align: left;">1. 不起笨重虚拟机，单命令直接包住 Claude Code / Codex</h3>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">传统安全方案动不动让人起 Docker 或虚拟机，每次挂载本地代码库、同步 Git 凭证、映射端口都要折腾半天，最后大家嫌麻烦又切回裸奔。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">Strands Box 走的是轻量 OS 级隔离路线，一条 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">box</code> 命令就能直接把本地的 <strong style="color: #007acc;">Claude Code、Codex CLI、Kiro CLI</strong> 套进预设 Profile 里跑“无人值守模式（YOLO Mode）”。它还能直接复用你本机已有的环境配置（比如把 Claude Code 路由到 Bedrock），同时把 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">.env</code>、<code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">.git/hooks</code> 这类高危目录锁死在只读或不可见边界之外。</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0; border: 1px solid #d0d7de;">
+        <tr>
+            <td style="background-color: #eaf0f6; color: #1f2937; padding: 7px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #d0d7de; text-align: left;">
+                Bash · Shell
+            </td>
+        </tr>
+        <tr>
+            <td style="background-color: #f6f8fa; color: #24292f; padding: 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">
+                #&nbsp;典型启动思路：用&nbsp;box&nbsp;沙箱包裹本地&nbsp;Coding&nbsp;Agent&nbsp;运行<br>
+box&nbsp;run&nbsp;--profile&nbsp;claude-code&nbsp;--policy&nbsp;./dogwood.policy
+            </td>
+        </tr>
+    </table>
+    <h3 style="margin: 24px 0 12px 0; font-size: 16px; color: #1e293b; border-left: 4px solid #007acc; padding-left: 10px; text-align: left;">2. Dogwood 有状态策略引擎：能防“先读密钥再联网”</h3>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">普通防火墙或静态路径白名单，只能管“能不能读文件 A”和“能不能访问域名 B”。但 AI Agent 最危险的组合拳是<strong style="color: #007acc;">跨步骤数据外泄</strong>：第一步合法读了某个包含敏感配置的文件，第二步合法发起了一个 HTTP 请求，把数据顺手带出去了。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">Strands Box 内置了 AWS 开源的语义策略引擎 <strong style="color: #007acc;">Dogwood</strong>。它支持<strong style="color: #007acc;">有状态规则（Stateful Rules）</strong>：引擎会记住这个会话里 Agent 之前干过什么。一旦检测到 Agent 接触过敏感文件，或者累计操作次数超过阈值，后续所有外网请求直接触发阻断。</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0; border: 1px solid #d0d7de;">
+        <tr>
+            <td style="background-color: #eaf0f6; color: #1f2937; padding: 7px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #d0d7de; text-align: left;">
+                Policy / Logic
+            </td>
+        </tr>
+        <tr>
+            <td style="background-color: #f6f8fa; color: #24292f; padding: 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">
+                #&nbsp;Dogwood&nbsp;有状态防护逻辑示意<br>
+规则&nbsp;1：默认禁止读取&nbsp;~/.ssh、~/.aws、.env、.git/hooks<br>
+规则&nbsp;2：允许访问白名单域名（如&nbsp;github.com、pypi.org）<br>
+规则&nbsp;3：若会话中读取过敏感配置目录&nbsp;-&gt;&nbsp;自动吊销当前会话的全部出站网络权限
+            </td>
+        </tr>
+    </table>
+    <h3 style="margin: 24px 0 12px 0; font-size: 16px; color: #1e293b; border-left: 4px solid #007acc; padding-left: 10px; text-align: left;">3. 外部凭证注入：Agent 连明文 Token 都摸不到</h3>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">平时我们给 Agent 配 API Key 或云账号凭证，最怕的是环境变量全暴露在子进程里，AI 一条 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">env</code> 命令就能把所有密钥打进上下文日志。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">Strands Box 把凭证彻底留在沙箱外部。Agent 进程里根本没有明文 Key；当它发起一个符合 Dogwood 策略的合法请求时，由沙箱外部代理在请求发出的那一刻动态注入凭证。这样哪怕模型被提示词注入（Prompt Injection）诱导去打印环境变量，吐出来的也全是空的。</p>
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/02-strands-architecture.png" alt="Strands Box凭证外部注入与Dogwood策略流程" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e2e8f0;" />
+    </p>
+    <p style="margin: 0 0 22px 0; text-align: center; font-size: 12px; color: #888888; text-indent: 0;">▲ Strands Box凭证外部注入与Dogwood策略流程</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">顺带一提，AWS 同期还开源了 <strong style="color: #007acc;">Strands Decider v2</strong>（基于 Gemma 4 架构的轻量决策模型），专门用来当 Agent 环路里的“极速安检员”——不写长文，只做低延迟的工具路由、策略判断和危险操作升级（判断要不要弹窗叫人介入）。把 Box 的硬沙箱和 Decider 的快判断叠在一起，基本就是 2026 年底企业级 Agent 安全架构的标准答案。</p>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">03</span>
+        <span style="display: inline-block; font-size: 19px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">怎么选？Hooks 和 Strands Box 怎么搭配？</span>
+    </h2>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">别一上来就把所有工具全换掉，按你手头项目的风险等级分级上防线最省事：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 18px 0;">
+        <tr>
+            <td style="background-color: #fffaf0; border-left: 5px solid #ff9800; padding: 14px 16px; text-align: left;">
+                <p style="margin: 0 0 10px 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;"><strong style="color: #d97706;">【个人脚本 / 本地玩具项目】</strong>只配上一篇讲的 <strong style="color: #007acc;">3 个 Hooks</strong> 就够了，5 分钟搞定，防自己手滑和 AI 抽风删目录。</p>
+                <p style="margin: 0 0 10px 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;"><strong style="color: #d97706;">【日常主力开发 / 含线上凭证的仓库】</strong>上 <strong style="color: #007acc;">Strands Box + Dogwood 策略</strong>，把 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">.env</code> 和云凭证移出 Agent 视野，再开无人值守长任务跑重构，心里踏实很多。</p>
+                <p style="margin: 0 0 0 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;"><strong style="color: #d97706;">【不适合直接上的情况】</strong>如果你的项目极度依赖宿主机复杂的 GUI 交互、系统级硬件驱动，或者需要频繁动态访问几十个未知外网 API，默认拒绝（Default-Deny）策略前期调白名单会比较磨人，建议先在单个核心仓库试点。</p>
+            </td>
+        </tr>
+    </table>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">✓</span>
+        <span style="display: inline-block; font-size: 19px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">写在最后</span>
+    </h2>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0;">
+        <tr>
+            <td style="background-color: #fff5f0; border-left: 5px solid #ff6b35; padding: 18px; text-align: left;">
+                <p style="margin: 0 0 12px 0; font-size: 15px; color: #333333; text-indent: 0;">过去半年大家都在卷“哪个模型写代码更聪明”，到了 2026 年底，敢放手让 AI 跑通宵的人，都在补<strong style="color: #007acc;">隔离沙箱和凭证边界</strong>这门课。</p>
+                <p style="margin: 0 0 0 0; font-size: 15px; color: #333333; text-indent: 0;"><strong style="color: #007acc;">你平时敢给 Claude Code 或 Codex 开全自动（免确认）模式吗？有没有遇到过它偷偷干出让你惊出一身冷汗的操作？</strong> 欢迎在评论区聊聊你的经历。</p>
+            </td>
+        </tr>
+    </table>
+    <section style="border-top: 1px dashed #cbd5e1; padding-top: 16px; font-size: 14px; color: #64748b; text-indent: 0;">
+        <p style="margin: 0; text-indent: 0; line-height: 1.75;">📦 想要我整理的 <strong style="color: #007acc;">Hooks + Strands Box 安全防护对照清单与策略模板</strong>，可以在公众号后台回复 <strong style="color: #007acc;">【Strands沙箱】</strong> 获取；也可以点底部合集 <strong style="color: #007acc;">#Claude Code 实战</strong>，把上一篇的 3 个硬安检脚本一起收走。</p>
+    </section>
+
+</div>

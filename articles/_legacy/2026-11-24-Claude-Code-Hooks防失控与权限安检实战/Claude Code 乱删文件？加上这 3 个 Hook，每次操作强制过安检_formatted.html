@@ -1,0 +1,310 @@
+<!-- ⚠️ 标题请在微信公众号编辑器中单独填写：Claude Code 乱删文件？加上这 3 个 Hook，每次操作强制过安检 -->
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif; line-height: 1.8; color: #333333; padding: 15px; max-width: 100%; box-sizing: border-box; background-color: #ffffff; text-indent: 0; font-size: 15px;">
+
+    <!-- 【导语块】白底深字，微信 100% 兼容 -->
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 16px 18px; text-align: left;">
+                <p style="margin: 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;">
+                    你写在规则里的禁令 AI 会忘，但写进 <strong style="color: #007acc;">Hook</strong> 里的安检脚本不会。
+                </p>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin: 18px 0 8px 0; text-align: center;">
+        <img src="assets/photo-01-cyberguard.jpg" alt="用系统级Hooks给Claude Code装上不可绕过的硬安检门" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e5e7eb;" />
+    </p>
+    <p style="margin: 0 0 20px 0; text-align: center; font-size: 12px; color: #9ca3af; text-indent: 0;">用系统级Hooks给Claude Code装上不可绕过的硬安检门</p>
+
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">
+        上周五改线上配置时，我明明在 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px;">CLAUDE.md</code> 开头加粗写了一句“禁止执行 <code style="background-color: #f3f4f6; color: #dc2626; padding: 2px 5px; border-radius: 3px; font-size: 13px;">rm</code> 删除任何文件”。结果对话跑到第 40 轮、上下文触发自动压缩后，Claude Code 在清理重构产物时，顺手把一个环境配置文件给删了。
+    </p>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+        <tr>
+            <td style="background-color: #fffaf0; border-left: 5px solid #ff9800; padding: 16px 18px; text-align: left;">
+                <p style="margin: 0; font-size: 15px; color: #333333; line-height: 1.75; text-indent: 0;">
+                    <strong style="color: #d97706;">核心结论：</strong><code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px;">CLAUDE.md</code> 只是“软提醒”，上下文一压缩就可能被稀释；能把高危操作死死按住的，是写进 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px;">~/.claude/settings.json</code> 里的 <strong style="color: #007acc;">Hooks 硬安检</strong>。
+                </p>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">
+        这篇不讲虚的概念，直接给出我实测跑通的 3 个必装 Hook 脚本、完整 JSON 配置和终端拦截测试记录，复制过去就能用。
+    </p>
+
+    <!-- 章节 01 -->
+    <h2 style="margin: 36px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">01</span>
+        <span style="display: inline-block; font-size: 19px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">为什么 CLAUDE.md 拦不住 AI 失控？</span>
+    </h2>
+
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">
+        很多人把 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px;">CLAUDE.md</code> 当成配置文件来用，其实它说到底只是一段“每次开对话自动塞进系统提示词的文本”。对话短的时候很听话，一旦遇到长任务、多文件重构或者 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px;">/compact</code> 压缩，注意力权重一分散，禁令就变成了“建议”。
+    </p>
+
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">
+        <strong style="color: #007acc;">Hooks</strong> 完全是另一套逻辑。它是挂在 Claude Code 工具调用链路上的系统级钩子——只要 AI 准备调用 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px;">Bash</code>、<code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px;">Write</code>、<code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px;">Edit</code> 这些工具，系统就会先起一个本地进程把参数喂给你的脚本。脚本返回 <code style="background-color: #f3f4f6; color: #dc2626; padding: 2px 5px; border-radius: 3px; font-size: 13px;">exit 2</code>，操作直接被物理阻断，连弹确认框的机会都不给。
+    </p>
+
+    <!-- 对比表格（浅蓝底+深蓝字直接内联在每个 th 上） -->
+    <table style="width: 100%; border-collapse: collapse; margin: 16px 0 22px 0; font-size: 13px; border: 1px solid #d9e6f2;">
+        <thead>
+            <tr>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #cfe3f6; background-color: #eaf4ff; color: #0b4f8c; font-weight: bold;">对比维度</th>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #cfe3f6; background-color: #eaf4ff; color: #0b4f8c; font-weight: bold;">CLAUDE.md / 提示词</th>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #cfe3f6; background-color: #eaf4ff; color: #0b4f8c; font-weight: bold;">Hooks 脚本安检（PreToolUse）</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; font-weight: bold;">约束性质</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7;">上下文软提醒（概率遵守）</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #059669; font-weight: bold;">进程级硬拦截（100% 执行）</td>
+            </tr>
+            <tr style="background-color: #f8fbff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; font-weight: bold;">上下文压缩后</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #dc2626;">容易遗忘或被覆盖</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #059669;">完全不受上下文长度影响</td>
+            </tr>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; font-weight: bold;">拦截方式</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7;">靠模型自觉不调用</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7;">返回 exit 2 物理阻断并报错</td>
+            </tr>
+            <tr style="background-color: #f8fbff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; font-weight: bold;">适用场景</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7;">代码风格、背景、目录说明</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7;">禁删文件、防密钥泄露、禁强推</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/01-hooks-checkpoint.png" alt="CLAUDE.md软提醒与Hooks硬安检对比" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #eef2f7;" />
+    </p>
+    <p style="margin: 0 0 22px 0; text-align: center; font-size: 12px; color: #888888; text-indent: 0;">▲ 软提醒会被长对话冲淡，PreToolUse 安检门每次必过</p>
+
+    <!-- 章节 02 -->
+    <h2 style="margin: 36px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">02</span>
+        <span style="display: inline-block; font-size: 19px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">3 个必装 Hook 配置（直接复制可用）</span>
+    </h2>
+    <p style="margin: 18px 0 8px 0; text-align: center;">
+        <img src="assets/photo-02-terminal-code.jpg" alt="通过PreToolUse脚本拦截rm -rf与敏感文件写入操作" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e5e7eb;" />
+    </p>
+    <p style="margin: 0 0 20px 0; text-align: center; font-size: 12px; color: #9ca3af; text-indent: 0;">通过PreToolUse脚本拦截rm -rf与敏感文件写入操作</p>
+
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">
+        日常开发和运维里，90% 的翻车都集中在这三件事上：<strong style="color: #007acc;">误删文件/强推仓库、把 .env 或密钥写进代码、改完代码忘了跑格式化和语法检查</strong>。下面这 3 个脚本直接放进 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px;">~/.claude/hooks/</code> 目录，加上可执行权限（<code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px;">chmod +x</code>）就能接管。
+    </p>
+
+    <h3 style="margin: 24px 0 12px 0; font-size: 16px; color: #1e293b; border-left: 4px solid #007acc; padding-left: 10px;">1. 拦截高危命令（PreToolUse · Bash）</h3>
+    <p style="margin: 0 0 12px 0; text-indent: 0; text-align: left;">
+        专门盯住 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px;">Bash</code> 工具。只要命令里出现 <code style="background-color: #f3f4f6; color: #dc2626; padding: 2px 5px; border-radius: 3px; font-size: 13px;">rm -rf</code>、<code style="background-color: #f3f4f6; color: #dc2626; padding: 2px 5px; border-radius: 3px; font-size: 13px;">rmdir</code>、<code style="background-color: #f3f4f6; color: #dc2626; padding: 2px 5px; border-radius: 3px; font-size: 13px;">git reset --hard</code> 或 <code style="background-color: #f3f4f6; color: #dc2626; padding: 2px 5px; border-radius: 3px; font-size: 13px;">git push --force</code>，直接返回 <code style="background-color: #f3f4f6; color: #dc2626; padding: 2px 5px; border-radius: 3px; font-size: 13px;">exit 2</code> 拦截，并把报错吐给 Claude，逼它改用安全方案。
+    </p>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0; border: 1px solid #d0d7de;">
+        <tr>
+            <td style="background-color: #eaf0f6; color: #1f2937; padding: 7px 14px; font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #d0d7de; text-align: left;">
+                Bash · ~/.claude/hooks/block-dangerous-bash.sh
+            </td>
+        </tr>
+        <tr>
+            <td style="background-color: #f6f8fa; color: #24292f; padding: 14px; font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">
+                #!/bin/bash<br>
+#&nbsp;~/.claude/hooks/block-dangerous-bash.sh<br>
+INPUT=$(cat)<br>
+TOOL=$(echo&nbsp;"$INPUT"&nbsp;|&nbsp;jq&nbsp;-r&nbsp;'.tool_name&nbsp;//&nbsp;empty')<br>
+<br>
+if&nbsp;[&nbsp;"$TOOL"&nbsp;=&nbsp;"Bash"&nbsp;];&nbsp;then<br>
+&nbsp;&nbsp;CMD=$(echo&nbsp;"$INPUT"&nbsp;|&nbsp;jq&nbsp;-r&nbsp;'.tool_input.command&nbsp;//&nbsp;empty')<br>
+&nbsp;&nbsp;if&nbsp;echo&nbsp;"$CMD"&nbsp;|&nbsp;grep&nbsp;-qE&nbsp;'(^|[;&amp;|[:space:]])(rm[[:space:]]+-rf|rm[[:space:]]+-r|rmdir|git[[:space:]]+reset[[:space:]]+--hard|git[[:space:]]+push[[:space:]]+--force)';&nbsp;then<br>
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;"BLOCKED:&nbsp;高危删除/强推命令已被&nbsp;PreToolUse&nbsp;Hook&nbsp;拦截&nbsp;-&gt;&nbsp;$CMD"&nbsp;&gt;&amp;2<br>
+&nbsp;&nbsp;&nbsp;&nbsp;exit&nbsp;2<br>
+&nbsp;&nbsp;fi<br>
+fi<br>
+exit&nbsp;0
+            </td>
+        </tr>
+    </table>
+
+    <h3 style="margin: 24px 0 12px 0; font-size: 16px; color: #1e293b; border-left: 4px solid #007acc; padding-left: 10px;">2. 防硬编码密钥与敏感文件改写（PreToolUse · Write|Edit）</h3>
+    <p style="margin: 0 0 12px 0; text-indent: 0; text-align: left;">
+        每次 AI 准备写新文件或改代码时，提前扫描两件事：目标路径是不是 <code style="background-color: #f3f4f6; color: #dc2626; padding: 2px 5px; border-radius: 3px; font-size: 13px;">.env</code>、<code style="background-color: #f3f4f6; color: #dc2626; padding: 2px 5px; border-radius: 3px; font-size: 13px;">.pem</code>、<code style="background-color: #f3f4f6; color: #dc2626; padding: 2px 5px; border-radius: 3px; font-size: 13px;">id_rsa</code>；写入内容里有没有明文 <code style="background-color: #f3f4f6; color: #dc2626; padding: 2px 5px; border-radius: 3px; font-size: 13px;">api_key</code>、<code style="background-color: #f3f4f6; color: #dc2626; padding: 2px 5px; border-radius: 3px; font-size: 13px;">secret</code>、<code style="background-color: #f3f4f6; color: #dc2626; padding: 2px 5px; border-radius: 3px; font-size: 13px;">password</code>。
+    </p>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0; border: 1px solid #d0d7de;">
+        <tr>
+            <td style="background-color: #eaf0f6; color: #1f2937; padding: 7px 14px; font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #d0d7de; text-align: left;">
+                Bash · ~/.claude/hooks/block-secrets.sh
+            </td>
+        </tr>
+        <tr>
+            <td style="background-color: #f6f8fa; color: #24292f; padding: 14px; font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">
+                #!/bin/bash<br>
+#&nbsp;~/.claude/hooks/block-secrets.sh<br>
+INPUT=$(cat)<br>
+FILE=$(echo&nbsp;"$INPUT"&nbsp;|&nbsp;jq&nbsp;-r&nbsp;'.tool_input.file_path&nbsp;//&nbsp;empty')<br>
+CONTENT=$(echo&nbsp;"$INPUT"&nbsp;|&nbsp;jq&nbsp;-r&nbsp;'.tool_input.content&nbsp;//&nbsp;.tool_input.new_string&nbsp;//&nbsp;empty')<br>
+<br>
+if&nbsp;echo&nbsp;"$FILE"&nbsp;|&nbsp;grep&nbsp;-qiE&nbsp;'(\.env|\.pem|id_rsa|secrets\.)';&nbsp;then<br>
+&nbsp;&nbsp;echo&nbsp;"BLOCKED:&nbsp;禁止直接修改敏感凭证文件&nbsp;-&gt;&nbsp;$FILE"&nbsp;&gt;&amp;2<br>
+&nbsp;&nbsp;exit&nbsp;2<br>
+fi<br>
+<br>
+if&nbsp;echo&nbsp;"$CONTENT"&nbsp;|&nbsp;grep&nbsp;-qiE&nbsp;'(api_key|secret|password|token)[[:space:]]*[:=][[:space:]]*["'\''][A-Za-z0-9_\-]{8,}';&nbsp;then<br>
+&nbsp;&nbsp;echo&nbsp;"BLOCKED:&nbsp;检测到疑似硬编码密钥，请改用环境变量"&nbsp;&gt;&amp;2<br>
+&nbsp;&nbsp;exit&nbsp;2<br>
+fi<br>
+exit&nbsp;0
+            </td>
+        </tr>
+    </table>
+
+    <h3 style="margin: 24px 0 12px 0; font-size: 16px; color: #1e293b; border-left: 4px solid #007acc; padding-left: 10px;">3. 改完代码自动质检（PostToolUse · Write|Edit）</h3>
+    <p style="margin: 0 0 12px 0; text-indent: 0; text-align: left;">
+        前两个是“门前安检”，这一个是“出门质检”。每次 Claude 改完 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px;">.py</code> 或 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px;">.ts/.tsx</code> 文件，后台静默跑一次 <code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px;">ruff</code> 或 <code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px;">prettier</code>，把格式和明显语法错误顺手修掉。
+    </p>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0; border: 1px solid #d0d7de;">
+        <tr>
+            <td style="background-color: #eaf0f6; color: #1f2937; padding: 7px 14px; font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #d0d7de; text-align: left;">
+                Bash · ~/.claude/hooks/auto-check.sh
+            </td>
+        </tr>
+        <tr>
+            <td style="background-color: #f6f8fa; color: #24292f; padding: 14px; font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">
+                #!/bin/bash<br>
+#&nbsp;~/.claude/hooks/auto-check.sh<br>
+INPUT=$(cat)<br>
+FILE=$(echo&nbsp;"$INPUT"&nbsp;|&nbsp;jq&nbsp;-r&nbsp;'.tool_input.file_path&nbsp;//&nbsp;empty')<br>
+<br>
+if&nbsp;[[&nbsp;"$FILE"&nbsp;==&nbsp;*.py&nbsp;]]&nbsp;&amp;&amp;&nbsp;command&nbsp;-v&nbsp;ruff&nbsp;&gt;/dev/null&nbsp;2&gt;&amp;1;&nbsp;then<br>
+&nbsp;&nbsp;ruff&nbsp;check&nbsp;--fix&nbsp;"$FILE"&nbsp;&gt;/dev/null&nbsp;2&gt;&amp;1&nbsp;||&nbsp;true<br>
+elif&nbsp;[[&nbsp;"$FILE"&nbsp;==&nbsp;*.ts&nbsp;||&nbsp;"$FILE"&nbsp;==&nbsp;*.tsx&nbsp;]]&nbsp;&amp;&amp;&nbsp;command&nbsp;-v&nbsp;npx&nbsp;&gt;/dev/null&nbsp;2&gt;&amp;1;&nbsp;then<br>
+&nbsp;&nbsp;npx&nbsp;prettier&nbsp;--write&nbsp;"$FILE"&nbsp;&gt;/dev/null&nbsp;2&gt;&amp;1&nbsp;||&nbsp;true<br>
+fi<br>
+exit&nbsp;0
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/02-hooks-pipeline.png" alt="Claude Code工具调用安检流水线" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #eef2f7;" />
+    </p>
+    <p style="margin: 0 0 22px 0; text-align: center; font-size: 12px; color: #888888; text-indent: 0;">▲ PreToolUse 门前安检 + PostToolUse 自动质检闭环</p>
+
+    <h3 style="margin: 24px 0 12px 0; font-size: 16px; color: #1e293b; border-left: 4px solid #007acc; padding-left: 10px;">4. 一键挂载到 ~/.claude/settings.json</h3>
+    <p style="margin: 0 0 12px 0; text-indent: 0; text-align: left;">
+        把上面三个脚本放好后，在 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px;">~/.claude/settings.json</code> 里加上这段配置，重启会话立刻生效：
+    </p>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0; border: 1px solid #d0d7de;">
+        <tr>
+            <td style="background-color: #eaf0f6; color: #1f2937; padding: 7px 14px; font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #d0d7de; text-align: left;">
+                JSON · ~/.claude/settings.json
+            </td>
+        </tr>
+        <tr>
+            <td style="background-color: #f6f8fa; color: #24292f; padding: 14px; font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">
+                {<br>
+&nbsp;&nbsp;"hooks":&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"PreToolUse":&nbsp;[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"matcher":&nbsp;"Bash",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"hooks":&nbsp;[{&nbsp;"type":&nbsp;"command",&nbsp;"command":&nbsp;"bash&nbsp;~/.claude/hooks/block-dangerous-bash.sh"&nbsp;}]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"matcher":&nbsp;"Write|Edit",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"hooks":&nbsp;[{&nbsp;"type":&nbsp;"command",&nbsp;"command":&nbsp;"bash&nbsp;~/.claude/hooks/block-secrets.sh"&nbsp;}]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"PostToolUse":&nbsp;[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"matcher":&nbsp;"Write|Edit",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"hooks":&nbsp;[{&nbsp;"type":&nbsp;"command",&nbsp;"command":&nbsp;"bash&nbsp;~/.claude/hooks/auto-check.sh"&nbsp;}]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;]<br>
+&nbsp;&nbsp;}<br>
+}
+            </td>
+        </tr>
+    </table>
+
+    <!-- 章节 03 -->
+    <h2 style="margin: 36px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">03</span>
+        <span style="display: inline-block; font-size: 19px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">终端实测与不适合的场景</span>
+    </h2>
+    <p style="margin: 18px 0 8px 0; text-align: center;">
+        <img src="assets/photo-03-server-lock.jpg" alt="把核心仓库与密钥安全关进进程级硬隔离规则里" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e5e7eb;" />
+    </p>
+    <p style="margin: 0 0 20px 0; text-align: center; font-size: 12px; color: #9ca3af; text-indent: 0;">把核心仓库与密钥安全关进进程级硬隔离规则里</p>
+
+    <p style="margin: 0 0 14px 0; text-indent: 0; text-align: left;">
+        配置完别直接上生产，先用模拟 JSON payload 在本地终端跑一遍，确认 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px;">jq</code> 解析和退出码符合预期。下面是我刚刚在终端实测拦截 <code style="background-color: #f3f4f6; color: #dc2626; padding: 2px 5px; border-radius: 3px; font-size: 13px;">rm -rf ./dist</code> 和放行 <code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px;">ls -la ./dist</code> 的真实返回：
+    </p>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0; border: 1px solid #d0d7de;">
+        <tr>
+            <td style="background-color: #eaf0f6; color: #1f2937; padding: 7px 14px; font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #d0d7de; text-align: left;">
+                Terminal · 本地拦截实测输出
+            </td>
+        </tr>
+        <tr>
+            <td style="background-color: #f6f8fa; color: #24292f; padding: 14px; font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">
+                [危险命令&nbsp;rm&nbsp;-rf]&nbsp;exit=2,&nbsp;stderr='BLOCKED:&nbsp;高危删除/强推命令已被&nbsp;PreToolUse&nbsp;Hook&nbsp;拦截&nbsp;-&gt;&nbsp;rm&nbsp;-rf&nbsp;./dist'<br>
+[安全命令&nbsp;ls&nbsp;-la]&nbsp;exit=0,&nbsp;stderr=''
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin: 16px 0 12px 0; text-indent: 0; text-align: left;">
+        最后说清楚边界，<strong style="color: #007acc;">有两类场景不适合把这套 Hook 全部开死</strong>：
+    </p>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 12px 0 18px 0;">
+        <tr>
+            <td style="background-color: #fffaf0; border-left: 5px solid #ff9800; padding: 14px 16px;">
+                <p style="margin: 0 0 8px 0; font-size: 14px; color: #333333; text-indent: 0;"><strong style="color: #d97706;">【一次性原型目录】</strong>如果你正在 <code style="background-color: #f3f4f6; color: #007acc; padding: 1px 4px; border-radius: 3px;">/tmp/</code> 或全新空目录里做快速实验，频繁要删重建目录，可以给脚本开头加白名单判断，或临时注释掉拦截脚本。</p>
+                <p style="margin: 0; font-size: 14px; color: #333333; text-indent: 0;"><strong style="color: #d97706;">【极度追求单步响应速度】</strong>每次 PostToolUse 调 <code style="background-color: #f3f4f6; color: #007acc; padding: 1px 4px; border-radius: 3px;">npx prettier</code> 会有几百毫秒到 1 秒冷启动开销；大型前端项目改用本地 <code style="background-color: #f3f4f6; color: #007acc; padding: 1px 4px; border-radius: 3px;">biome</code> 或 <code style="background-color: #f3f4f6; color: #007acc; padding: 1px 4px; border-radius: 3px;">eslint_d</code> 会更顺滑。</p>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin: 0 0 18px 0; text-indent: 0; text-align: left;">
+        顺便提一句，如果你同时在用 <strong style="color: #007acc;">Codex</strong>，原理也一样：Codex 的 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px;">approval_policy</code> 和 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px;">sandbox_mode</code>（如 <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px;">workspace-write</code>）负责权限边界，关键仓库再配合 Git <code style="background-color: #f3f4f6; color: #007acc; padding: 2px 5px; border-radius: 3px; font-size: 13px;">pre-commit</code> hook 做密钥扫描，两套工具就能共用同一条防线。
+    </p>
+
+    <!-- 文末互动钩子 -->
+    <h2 style="margin: 36px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">✓</span>
+        <span style="display: inline-block; font-size: 19px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">写在最后</span>
+    </h2>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 16px 0 22px 0;">
+        <tr>
+            <td style="background-color: #fff5f0; border-left: 5px solid #ff6b35; padding: 18px;">
+                <p style="margin: 0 0 12px 0; font-size: 15px; color: #333333; text-indent: 0;">
+                    规则写在对话里，早晚会被长上下文冲掉；把安检写进 Hook 脚本，才是给 AI 编程工具装上物理刹车。
+                </p>
+                <p style="margin: 0; font-size: 15px; color: #333333; text-indent: 0;">
+                    <strong style="color: #ea580c;">评论区聊聊：</strong>你平时用 Claude Code 或 Codex 时，最怕它偷偷干哪件危险操作？踩坑最多的场景我后面单独拆一期脚本模板。
+                </p>
+            </td>
+        </tr>
+    </table>
+
+    <section style="border-top: 1px dashed #cbd5e1; padding-top: 16px; font-size: 14px; color: #64748b; text-indent: 0;">
+        <p style="margin: 0 0 8px 0; text-indent: 0;">
+            📦 <strong>脚本领取：</strong>在公众号后台回复 <strong style="color: #007acc;">【Hooks安检】</strong>，直接拿这 3 个完整脚本和 <code style="background-color: #f3f4f6; color: #007acc; padding: 1px 4px; border-radius: 3px; font-size: 12px;">settings.json</code> 配置模板。
+        </p>
+        <p style="margin: 0; text-indent: 0;">
+            📚 <strong>合集连看：</strong>点击底部合集 <strong style="color: #007acc;">#Claude Code 实战</strong>，顺手把之前的 8 行省钱配置一起看完。
+        </p>
+    </section>
+
+</div>

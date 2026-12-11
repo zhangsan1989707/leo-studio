@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微信公众号文章</title>
+    <style>
+        :root {
+            
+  --primary-color: #7c3aed;        /* 主色调：紫色 */
+  --secondary-color: #3b82f6;      /* 辅助色：蓝色 */
+  --text-color: #333333;           /* 正文颜色 */
+  --text-light: #666666;           /* 浅色文字 */
+  --background: #ffffff;           /* 背景色 */
+  --code-bg: #282c34;              /* 代码块背景 */
+  --code-color: #abb2bf;           /* 代码文字 */
+  --quote-border: #7c3aed;         /* 引用边框 */
+  --quote-bg: #f8f5ff;             /* 引用背景 */
+  --border-radius: 8px;            /* 圆角半径 */
+
+        }
+
+        /* 基础样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+            background: #fff;
+            padding: 20px;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- ⚠️ 标题请在微信公众号编辑器中单独填写，HTML 中已自动移除 H1 标题 -->
+    <blockquote style="margin: 20px 0; padding: 16px 20px; background: #f8f5ff; border-left: 4px solid #7c3aed; border-radius: 0 8px 8px 0; color: #666666; font-style: italic">
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这不是劝退 Codex，而是给所有重度用户一张硬盘体检单。</p>
+</blockquote>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word"><img alt="Codex硬盘写入" src="assets/01-ssd-sweat.png" style="max-width: 100%; height: auto; display: block; margin: 24px auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1)"/></p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">事情是这样的。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">前两天我在 GitHub 上刷 Codex 的 issue，本来只是想看看最近有没有什么新坑。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">结果刷到一个标题，我整个人停了两秒。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">Codex 的 SQLite 日志，可能一年写掉 640TB。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">不是 640GB。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">是 640TB。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">你敢信？？？</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">我第一反应是，这是不是又是哪位开发者压力太大，把自己电脑里的锅全甩给 Codex 了。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">毕竟我们都知道，开发者的电脑非常复杂。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">npm 在写。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">Docker 在写。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">浏览器在写。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">各种 IDE、插件、缓存、索引、同步盘，也都在写。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">你看到硬盘灯狂闪，第一时间很难判断到底是谁在里面搬砖。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但我顺着那个 issue 往下看，越看越不对劲。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">有人说自己的主硬盘 21 天写了大概 37TB，过程级别的检查指向 Codex 本地的 SQLite 日志。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">有人说 Codex 桌面端在 Windows 上不断打 SQLite 和 WAL 文件，机器配置不差，Ryzen 9、32G 内存，照样会周期性卡住。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">有人在 macOS 上抓到诊断报告，Codex native process 在 648 秒里写了约 2.1GB，最热的调用路径落在 pwrite。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">还有一个更离谱的，usage limit 报错之后重试循环，把 codex-tui.log 写到了 67GB。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">67GB 的日志文件。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这玩意已经不是日志了。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这是硬盘上的一块砖。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">我当时的感受很怪。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">一方面，Codex 这类 agent 确实需要本地状态。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它要记 session，要记日志，要记你的操作轨迹，要留 debug 线索。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">你不可能一边要求它帮你干复杂任务，一边要求它像一只无痕幽灵，什么都不留下。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这不现实。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但另一方面，一个 idle 的 Codex 进程，坐在那里没干活，还在持续写磁盘。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这个就有点吓人了。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">因为它刚好踩中了 AI 编程工具里最容易被忽略的那一层。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">我们平时讨论 Codex，讨论什么？</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">模型强不强。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">改代码准不准。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">会不会乱删文件。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">能不能跑测试。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">额度够不够。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">很少有人会想，它在你电脑里长时间开着的时候，到底在怎么记东西。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">说真的，我自己也没怎么想过。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">我关心它会不会把我的项目改坏。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">我关心它会不会把任务做完。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">我甚至关心它会不会误读我的中文需求。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但我很少关心一个问题。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它会不会在后台，把我的硬盘寿命当草稿纸用。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word"><img alt="日志砖块" src="assets/02-log-brick.png" style="max-width: 100%; height: auto; display: block; margin: 24px auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1)"/></p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">回到这次 Codex 磁盘写入 bug。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这件事之所以适合写给普通用户，不是因为 640TB 这个数字足够吓人。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">数字当然有传播性。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">公众号推荐流也吃这个。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">标题里有一个让人停住的冲突，开头能在 10 秒内把人拉住，读者才有机会读到后面的东西。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但只靠吓人，文章很快就会垮。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">因为读者点进来以后，心里会立刻问三个问题。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">真的假的？</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">跟我有没有关系？</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">我现在该干嘛？</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这三个问题答不上来，哪怕标题再炸，也只是骗一次点击。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">推荐流不傻。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它会看读者有没有继续往下读，会看有没有收藏，会看有没有转发给同样用 Codex 的朋友。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">所以我更想把这篇写成一张体检单。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">不是喊大家卸载。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">也不是替任何产品开脱。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">就是把这事掰开揉碎，告诉你哪里危险，哪里已经在修，哪里需要你自己看一眼。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这次公开讨论里，最核心的文件名是 logs_2.sqlite。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">听起来很普通对吧。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">SQLite 嘛，本地小数据库。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">很多桌面软件都会用。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它的好处是轻，不用单独起一个数据库服务，一个文件就能存很多状态。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">问题也在这里。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">如果一个软件频繁写 SQLite，而且日志级别很细，每个 websocket delta、每段流式响应、每个状态事件都往里面塞，文件本身可能不一定肉眼疯长，但底层写入可以很夸张。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">尤其再碰上 WAL。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">WAL 可以简单理解成数据库的记账本。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">数据库不一定每次都直接改主文件，而是先把变化记到旁边的 WAL 文件里，再慢慢合并。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">正常情况下，这能提高性能，也能让崩溃恢复更稳。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但如果写入太频繁，日志太细，checkpoint、flush、page rewrite 一路叠上去，你看到的文件大小，和硬盘真实承受的写入压力，可能不是一回事。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这也是这次最值得警惕的地方。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">有些人会说，我看了一眼 ~/.codex，也就几百 MB、1GB 出头，没什么啊。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">问题是，硬盘寿命看的不是文件最终有多大，而是这期间写了多少。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">一个 1GB 的数据库文件，如果被反复更新、刷盘、写 WAL、合并、再写、再合并，它对 SSD 的消耗可能远大于你在 Finder 里看到的 1GB。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这就像你看厨房水槽里只剩半碗水。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但这半碗水可能是水龙头开了一整晚以后留下来的。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">让人后背发凉的是，很多写入并不会以一个巨大文件的形式站出来认罪。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它更像一种持续的摩擦。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">你用一天没事。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">用三天没事。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">用一个月，突然发现电脑变卡，SSD 写入量不对，系统日志里 Codex 反复出现。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">那时候你才意识到，原来 AI agent 的成本不只在订阅费里。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">还有本地机器在默默付账。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word"><img alt="后台水龙头" src="assets/03-background-tap.png" style="max-width: 100%; height: auto; display: block; margin: 24px auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1)"/></p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这里我想替普通用户说句公道话。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">你不是专业运维。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">你不可能每天开着 iostat、fs_usage、Process Monitor、Activity Monitor 去盯一个工具。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">你只是想让 Codex 帮你改个项目，写个脚本，跑个测试，顺手生成一个文档。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">工具的本分，是把复杂性藏起来。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">可一旦它变成一个长期驻留的 agent，它就不再只是一个命令行小玩具了。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它有点像一个住进你电脑里的同事。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这个同事很能干。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但他可能会把所有草稿、便签、会议纪要、碎碎念，全塞到你桌子底下。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">你平时看不见。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">桌子也没有马上塌。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但有一天你要搬家，才发现底下已经堆成山了。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">大时代啊，朋友们。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">AI 编程助手正在从一次性调用，变成长时间协作。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这个变化很爽。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">以前你问一下，AI 答一下。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">现在你给一个目标，它读文件、跑命令、改代码、写测试、等你确认、再继续下一步。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它像一个小队友。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但队友有一个副作用。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">队友会产生状态。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">状态要存。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">存就会写磁盘。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">写磁盘就会有边界问题。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">所以这次 Codex 磁盘写入 bug，其实不是一个单纯的性能 bug。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它更像一次提醒。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">提醒我们别只盯着模型输出，也要盯着 agent 的运行代价。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这话听着有点烦。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">因为大部分人用 AI，本来就是为了少管这些破事。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">我非常理解。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">你买一个工具，就是希望它替你省心。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">结果现在还要关心日志轮转、SQLite WAL、SSD TBW、后台进程写入。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">不是哥们，我是来写代码的，不是来当半个系统管理员的。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但现实就是，越强的本地 agent，越像一个小型系统。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">你可以不懂它的所有内部实现。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但你至少要知道，哪些位置可能积灰。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这就像开车。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">你不需要会修发动机。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但机油灯亮了，你不能假装没看见。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">Codex 现在这盏灯，已经被用户在 GitHub 上点出来了。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">而且不是一个人点。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">Linux 上有 idle 进程持续写。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">macOS 上有桌面端卡顿和磁盘写入诊断。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">Windows 上有 SQLite I/O 造成系统阻塞。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">还有报错重试把日志写到几十 GB 的案例。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这些现象不完全一样。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">有的是 CLI。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">有的是 Desktop。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">有的是日志太细。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">有的是重试循环。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">有的是本地持久化策略太频繁。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但它们共同指向一个问题。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">Codex 的本地写入，需要更克制。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word"><img alt="多平台告警" src="assets/04-platform-alerts.png" style="max-width: 100%; height: auto; display: block; margin: 24px auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1)"/></p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">我也顺手看了一下最新进展。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这个地方必须讲清楚，不然容易写成过时恐慌文。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">截至 2026 年 6 月 24 日，我看到最核心的 640TB 那个 issue 里，发帖者已经更新，说有 3 个 PR 合入。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">其中两个在 0.142.0 里发布，目标是停止记录每一个 Responses WebSocket event，以及过滤噪音日志目标。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">还有一个停止持久化 bridged log events 的 PR，标注会在 0.143.0 发布。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">发帖者自己说，按他的 Codex 反馈，日志可以减少 85% 左右，于是关闭了那个 issue。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这说明什么？</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">说明问题不是完全没人管。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">也说明别拿旧版本的症状，去吓唬所有新版本用户。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但我依然建议你看一下自己的机器。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">因为修复合入是一回事，你本地有没有更新，是另一回事。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">CLI 和桌面端是不是同一个版本，是另一回事。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">旧日志文件有没有清理，是另一回事。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">你电脑上是不是还有长时间挂着的 Codex 进程，是另一回事。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">尤其是重度用户。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">如果你每天开几个 Codex session，长期挂 tmux，桌面端也不关，还经常跑大项目，那你真的应该花两分钟看一眼。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">不是焦虑。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">是体检。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">我自己会怎么做？</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">很简单。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">先看版本。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">如果你用 npm 装的 Codex CLI，就查一下当前版本，尽量更新到包含日志修复的新版本。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">然后看本地 Codex 目录。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">macOS 和 Linux 用户可以重点看 ~/.codex 或 ~/.config/codex 下面的 logs_2.sqlite、logs_2.sqlite-wal、state_5.sqlite、codex-tui.log、sessions。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">Windows 用户看 Codex 的用户数据目录，尤其是 SQLite、WAL、SHM 这些文件。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">看文件大小只是第一步。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">如果你愿意再认真一点，就看系统级写入。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">macOS 可以用活动监视器看磁盘写入，也可以用系统诊断。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">Linux 可以用 iotop、pidstat、lsof。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">Windows 可以用资源监视器或 Process Monitor。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">我知道这里有点硬核。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但你不用每天看。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">就像体检不是每天抽血。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">你只要在工具大更新、电脑突然卡顿、SSD 写入异常、Codex 长期开着的时候看一次。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">看完没事，就继续用。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">看出异常，就先关 Codex，再处理日志。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">有用户给过一个临时办法，关闭 Codex 后截断 codex-tui.log。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">也有人用 SQLite trigger 阻止日志写入。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但我不建议普通用户上来就改数据库。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这类操作很容易把自己绕晕。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">稳妥一点的顺序是，更新版本，退出所有 Codex 进程，备份重要项目，清理明显异常的大日志，再重新打开观察。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">如果你不知道某个文件能不能删，那就先移动到临时目录，不要直接清空。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">真的出了问题，还能搬回来。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">别问我为什么这么谨慎。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">因为所有看似聪明的清理脚本，到头来都可能变成新的事故现场。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">我见过太多了。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">一开始只是想删缓存。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">删着删着，项目没了。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">人也安静了。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word"><img alt="体检清单" src="assets/05-checklist.png" style="max-width: 100%; height: auto; display: block; margin: 24px auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1)"/></p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">顺着这个事，我有一个更大的感受。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">以后判断 AI 编程工具，不能只问它会不会写代码。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">还要问它会不会好好住在我的电脑里。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这句话有点奇怪，但我觉得很准。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">一个 agent 好不好，不只看它在屏幕上给你的答案。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">还要看它在屏幕背后怎么工作。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它会不会把日志无限写大。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它会不会在 idle 的时候还像上班一样疯狂刷盘。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它会不会把敏感信息写进原始日志。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它会不会有明确的日志上限、轮转策略、诊断入口。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它会不会在本地状态膨胀时提醒你。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它会不会把临时日志和长期记忆分开。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这些东西以前是后端工程师、桌面软件工程师、SRE 关心的。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">现在普通创作者也要稍微懂一点。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">因为 Codex 不是只在云上跑。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它正在你的电脑里跑。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它会读你的仓库。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">会改你的文件。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">会保存你的 session。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">会调你本地命令。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">会和你的工作流一起待很久。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这就是 agent 时代的新常识。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">你不能只把它当聊天框。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">你要把它当一个有权限、有状态、有副作用的本地程序。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这也是我为什么没有把这篇写成「Codex 完蛋了」。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">因为这不准确。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">Codex 依然是我现在很看好的工具。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它的方向没问题。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">让 AI 进入真实工作目录，理解项目，执行任务，留下可追踪记录，这条路肯定会继续往前走。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但越是好工具，越不能靠用户替它擦屁股。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">日志默认级别要克制。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">大文件要轮转。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">重试要有退避。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">本地数据库要能自我清理。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">用户要能看见到底是谁在写盘。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这些不是锦上添花。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这是 agent 住进电脑以后，最基本的邻里礼貌。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">你来我电脑里干活，可以。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但别半夜偷偷砌墙。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">我写到这里，突然觉得这个 bug 还有一个很讽刺的地方。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">我们总说 AI 编程把开发效率提高了。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但效率不是免费午餐。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它会从别的地方找账单。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">有时候账单是 token。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">有时候账单是人工审核。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">有时候账单是安全边界。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这次账单变成了 SSD 写入。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">你平时感受不到，是因为 SSD 太安静了。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它不会叫。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它也不会弹窗说，兄弟，我今天被写得有点累。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">它只是默默记账。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">等你想起来看 SMART 数据，才发现数字已经不太对劲。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">所以这篇最想提醒的，不是别用 Codex。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">恰恰相反。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">我觉得常用 Codex 的人，更应该养成一套小习惯。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">新版本出来先更新。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">长时间不用就关掉。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">每隔一阵看一次本地日志目录。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">电脑突然卡，不要只怪模型慢，看看磁盘写入。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">团队里如果统一用 Codex，就把版本、日志目录、清理规则写进 onboarding 文档。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这几件事不性感。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">也不酷。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">但它们能少很多后患。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">AI 编程到了这个阶段，厉害的人可能不是 prompt 写得多玄。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">而是知道什么时候让 agent 跑，什么时候让 agent 停，什么时候检查它留下的痕迹。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">你让一个东西替你干活，就要知道它干完以后房间变成了什么样。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">这句话放在 Codex 上，很合适。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">放在所有本地 AI agent 上，也很合适。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">收个尾，给正在用 Codex 的朋友留一个很短的动作。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">今天不用研究 SQLite。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">也不用研究 WAL。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">你就做三件事。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">看一眼版本。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">看一眼日志目录。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">看一眼系统磁盘写入。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">如果一切正常，继续开心用。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">如果不正常，先停，再查，再清。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">别等硬盘替你发出那条日志。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">那就真的太特么赤鸡了。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">回复【Codex硬盘】，我会把 Codex 磁盘写入检查命令、日志路径、临时止损步骤整理成一份清单，macOS、Linux、Windows 都放进去。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">以上，既然看到这里了，如果觉得不错，随手点个赞、在看、转发三连吧，如果想第一时间收到推送，也可以给我个星标。</p>
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">谢谢你看我的文章，我们，下次再见。</p>
+<blockquote style="margin: 20px 0; padding: 16px 20px; background: #f8f5ff; border-left: 4px solid #7c3aed; border-radius: 0 8px 8px 0; color: #666666; font-style: italic">
+<p style="margin: 18px 0; text-align: justify; word-break: break-word">作者，卡兹克</p>
+</blockquote>
+</body>
+</html>

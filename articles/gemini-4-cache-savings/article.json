@@ -1,0 +1,29 @@
+{
+  "slug": "gemini-4-cache-savings",
+  "topicId": "gemini-4-cache-savings",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "B",
+  "track": "ai_tools_config",
+  "title": "Gemini 4连发3大省钱王炸！免费12小时缓存（附配置）",
+  "author": "Leohang",
+  "digest": "Gemini 4连发3大省钱王炸！免费12小时缓存（附配置） 如果你之前写 Agent 或跑长上下文项目时，最肉痛的是“每次对话都要把几万字系统提示词重新计费一遍、而且中途改个工具定义整个 ",
+  "template": "modern_minimal",
+  "collectionTag": "#Claude Code 实战",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 85,
+  "scheduleDateBjt": "",
+  "scheduleSlotBjt": "20:30",
+  "hasRealPersonOrEvent": false,
+  "cover": {
+    "layout": "canva_deep_blue_tech",
+    "bgImage": "assets/chart-01-gemini4-3-upgrades.png",
+    "fgImage": "",
+    "badge": "AI 新特性实测 · 省钱配置",
+    "h1": "Gemini 4连发3大王炸",
+    "h2": "免费12小时缓存必开",
+    "sub": "长上下文直降成本 · 附一键开启配置代码"
+  },
+  "photos": []
+}

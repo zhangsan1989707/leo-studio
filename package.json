@@ -20,7 +20,8 @@
     "workbench:stop": "bash scripts/workbench.sh stop",
     "workbench:restart": "bash scripts/workbench.sh restart",
     "workbench:status": "bash scripts/workbench.sh status",
-    "workbench:logs": "bash scripts/workbench.sh logs"
+    "workbench:logs": "bash scripts/workbench.sh logs",
+    "workbench:test": "/opt/homebrew/bin/python3.13 workbench/test_smoke.py"
   },
   "dependencies": {
     "@fontsource/noto-sans-sc": "^5.3.1",

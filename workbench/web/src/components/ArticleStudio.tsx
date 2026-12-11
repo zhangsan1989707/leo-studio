@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../api';
 import type { ArticleDetailResponse, TaskRecord, ValidationResult } from '../types';
 
@@ -80,6 +80,19 @@ export const ArticleStudio: React.FC<Props> = ({
       setSaving(false);
     }
   };
+
+  const saveRef = useRef<() => void>(() => {});
+  saveRef.current = () => { if (!saving) handleSave(); };
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        saveRef.current();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const handleValidateDraft = async () => {
     try {

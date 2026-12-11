@@ -8,6 +8,7 @@ import re
 import sys
 import threading
 import urllib.parse
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -24,7 +25,25 @@ if str(WORKBENCH_DIR) not in sys.path:
     sys.path.insert(0, str(WORKBENCH_DIR))
 if str(ROOT_DIR / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT_DIR / "scripts"))
-import pipeline as kp  # noqa: E402
+
+
+class _LazyPipeline:
+    """精确按路径懒加载 scripts/pipeline.py，避免启动时同步加载 numpy/edge_tts 且不受 sys.path 污染。"""
+    _mod: Any = None
+
+    def __getattr__(self, name: str) -> Any:
+        if self._mod is None:
+            import importlib.util
+            p = ROOT_DIR / "scripts" / "pipeline.py"
+            spec = importlib.util.spec_from_file_location("_kepu_root_pipeline", p)
+            assert spec and spec.loader
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            self._mod = mod
+        return getattr(self._mod, name)
+
+
+kp = _LazyPipeline()
 from services.storage import (  # noqa: E402
     ARCHIVED_ROOT,
     PUBLISHED_ROOT,
@@ -64,7 +83,37 @@ VOICES_INFO = [
     {"id": "zh-CN-YunyangNeural", "name": "云扬 (男声·新闻播报)"},
     {"id": "zh-CN-XiaoxiaoNeural", "name": "晓晓 (女声·自然亲和)"},
     {"id": "zh-CN-XiaoyiNeural", "name": "晓伊 (女声·活泼明快)"},
+    {"id": "voicestudio:default", "name": "🎙️ 本地 VoiceStudio (默认克隆音色)"},
 ]
+
+
+def get_available_voices() -> list[dict[str, str]]:
+    """返回内置 Edge-TTS 音色 + 动态探测本地 VoiceStudio 克隆音色（0.4s 超时防卡顿）。"""
+    voices = list(VOICES_INFO)
+    seen = {v["id"] for v in voices}
+    try:
+        from core.tts import load_voicestudio_config
+        vs_cfg = load_voicestudio_config()
+        url = f"{vs_cfg['base_url'].rstrip('/')}/audio/voices"
+        with urllib.request.urlopen(url, timeout=0.4) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        raw_list = data.get("voices") if isinstance(data, dict) else (data if isinstance(data, list) else [])
+        for item in raw_list:
+            if not isinstance(item, dict):
+                continue
+            if item.get("type") == "openai_alias":
+                continue
+            vid = str(item.get("id") or item.get("voice_id") or item.get("name") or "").strip()
+            vname = str(item.get("name") or item.get("title") or vid).strip()
+            if not vid:
+                continue
+            full_id = f"voicestudio:{vid}"
+            if full_id not in seen:
+                seen.add(full_id)
+                voices.append({"id": full_id, "name": f"🎙️ 本地克隆 · {vname} ({vid})"})
+    except Exception:
+        pass
+    return voices
 
 SCENE_TYPES = [
     {"id": "video", "label": "动态视频 (video)", "desc": "全屏/画中画动态演示或电影运镜多图（高留存主力）"},
@@ -414,6 +463,25 @@ def _get_render_info(slug: str, script_path: Path, pipeline: str = "remotion") -
             cover_jpg = out_dir / f"{slug}_cover.jpeg"
     else:
         cover_jpg = _resolve_remotion_cover(out_dir, slug)
+        landscape_cov = out_dir / f"{slug}_cover_landscape.jpeg"
+        if cover_jpg.is_file():
+            extra_covers.append({
+                "label": "9:16 竖屏封面",
+                "name": cover_jpg.name,
+                "url": f"/media/out/{urllib.parse.quote(slug)}/{urllib.parse.quote(cover_jpg.name)}?v={int(cover_jpg.stat().st_mtime)}",
+            })
+        if landscape_cov.is_file():
+            extra_covers.append({
+                "label": "16:9 横屏封面",
+                "name": landscape_cov.name,
+                "url": f"/media/out/{urllib.parse.quote(slug)}/{urllib.parse.quote(landscape_cov.name)}?v={int(landscape_cov.stat().st_mtime)}",
+            })
+    landscape_mp4 = out_dir / f"{slug}_landscape_final.mp4"
+    has_landscape_final = landscape_mp4.is_file()
+    landscape_mtime = landscape_mp4.stat().st_mtime if has_landscape_final else 0.0
+    landscape_size_mb = round(landscape_mp4.stat().st_size / (1024 * 1024), 2) if has_landscape_final else 0.0
+    landscape_cov_file = out_dir / f"{slug}_cover_landscape.jpeg"
+    has_landscape_cover = landscape_cov_file.is_file()
     pub_txt = out_dir / "douyin_publish_info.txt"
     timeline_json = EPISODES_DIR / slug / "timeline.json"
 
@@ -451,17 +519,24 @@ def _get_render_info(slug: str, script_path: Path, pipeline: str = "remotion") -
         "hasCover": cover_jpg.is_file(),
         "hasPublishInfo": pub_txt.is_file(),
         "finalSizeMb": final_size_mb,
+        "landscapeSizeMb": landscape_size_mb,
+        "hasLandscapeFinal": has_landscape_final,
+        "hasLandscapeCover": has_landscape_cover,
         "finalMtime": int(final_mtime * 1000) if final_mtime else None,
         "scriptMtime": int(script_mtime * 1000) if script_mtime else None,
         "actualDurationSec": actual_duration,
         "isLegacyPublishedDir": is_legacy_pub,
         "hasDuplicateOutDirs": has_dup,
         "finalUrl": f"/media/out/{urllib.parse.quote(slug)}/{urllib.parse.quote(final_mp4.name)}?v={int(final_mtime)}" if has_final else None,
+        "landscapeFinalUrl": f"/media/out/{urllib.parse.quote(slug)}/{urllib.parse.quote(landscape_mp4.name)}?v={int(landscape_mtime)}" if has_landscape_final else None,
         "coverUrl": f"/media/out/{urllib.parse.quote(slug)}/{urllib.parse.quote(cover_jpg.name)}?v={int(cover_jpg.stat().st_mtime)}" if cover_jpg.is_file() else None,
+        "landscapeCoverUrl": f"/media/out/{urllib.parse.quote(slug)}/{urllib.parse.quote(landscape_cov_file.name)}?v={int(landscape_cov_file.stat().st_mtime)}" if has_landscape_cover else None,
         "extraCovers": extra_covers,
     }
     return info, is_legacy_pub, out_bucket
 
+
+from services import cache_db as _cache_db  # noqa: E402
 
 _SUMMARY_CACHE_LOCK = threading.Lock()
 _SUMMARY_CACHE: dict[str, tuple[tuple[Any, ...], dict[str, Any]]] = {}
@@ -471,9 +546,10 @@ def _invalidate_summary_cache(slug: str | None = None) -> None:
     with _SUMMARY_CACHE_LOCK:
         if not slug:
             _SUMMARY_CACHE.clear()
-            return
-        for k in [k for k in _SUMMARY_CACHE if f"/{slug}/" in k]:
-            _SUMMARY_CACHE.pop(k, None)
+        else:
+            for k in [k for k in _SUMMARY_CACHE if f"/{slug}/" in k]:
+                _SUMMARY_CACHE.pop(k, None)
+    _cache_db.invalidate(slug)
 
 
 def _episode_cache_key(script_path: Path, ws_meta: dict[str, Any]) -> tuple[Any, ...]:
@@ -507,16 +583,23 @@ def _episode_cache_key(script_path: Path, ws_meta: dict[str, Any]) -> tuple[Any,
 
 
 def _summarize_episode_cached(script_path: Path, ws_meta: dict[str, Any]) -> dict[str, Any]:
-    """带 mtime 增量缓存的剧集摘要计算，避免 100+ 剧集每次刷新重复全量解析与校验。"""
+    """L1 内存 + L2 SQLite 持久化双级 mtime 缓存：重启后首屏直接命中，零 pipeline/numpy 加载。"""
     key = _episode_cache_key(script_path, ws_meta)
     cache_id = str(script_path)
     with _SUMMARY_CACHE_LOCK:
         hit = _SUMMARY_CACHE.get(cache_id)
         if hit is not None and hit[0] == key:
             return hit[1]
+    key_str = json.dumps(key, ensure_ascii=False, separators=(",", ":"))
+    disk_hit = _cache_db.get_cached(cache_id, key_str)
+    if disk_hit is not None:
+        with _SUMMARY_CACHE_LOCK:
+            _SUMMARY_CACHE[cache_id] = (key, disk_hit)
+        return disk_hit
     summary = _summarize_episode(script_path, ws_meta)
     with _SUMMARY_CACHE_LOCK:
         _SUMMARY_CACHE[cache_id] = (key, summary)
+    _cache_db.put_cached(cache_id, key_str, summary)
     return summary
 
 
@@ -880,6 +963,38 @@ def _build_starter_script(slug: str, title: str, topic: str, content_track: str,
 
 
 # ============================================================
-# HTTP Request Handler
+# 列表瘦身与统一枚举
 # ============================================================
+
+
+def slim_episode_summary(summary: dict[str, Any]) -> dict[str, Any]:
+    """裁剪总览列表不需要的巨型明细（123KB+ assets 槽位列表与完整报错文本），保留看板/复盘所需全部字段。"""
+    assets = summary.get("assets") or {}
+    val = summary.get("validation") or {}
+    return {
+        **summary,
+        "assets": {
+            "total": assets.get("total", 0),
+            "ready": assets.get("ready", 0),
+            "missing": assets.get("missing", 0),
+            "items": [],
+        },
+        "validation": {
+            "status": val.get("status", "ok"),
+            "errors": [],
+            "warnings": [],
+            "errorCount": len(val.get("errors") or []),
+            "warnCount": len(val.get("warnings") or []),
+        },
+    }
+
+
+def list_all_episodes(ws_meta: dict[str, Any], *, slim: bool = True) -> list[dict[str, Any]]:
+    script_paths = sorted(
+        list(EPISODES_DIR.glob("*/script.json")) + list(EPISODES_DIR.glob("*/dub_script.json")),
+        key=lambda p: p.parent.name,
+    )
+    items = [_summarize_episode_cached(sp, ws_meta) for sp in script_paths]
+    return [slim_episode_summary(x) for x in items] if slim else items
+
 

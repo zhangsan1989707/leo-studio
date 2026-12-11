@@ -15,337 +15,112 @@ import type {
   ValidationResult,
 } from './types';
 
-async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
+async function req<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
     ...init,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(init?.headers || {}),
-    },
+    headers: { 'Content-Type': 'application/json', ...(init?.headers || {}) },
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data.error || `请求失败 (${res.status})`);
-  }
+  if (!res.ok) throw new Error(data.error || `请求失败 (${res.status})`);
   return data as T;
 }
 
+const get = <T>(url: string) => req<T>(url);
+const post = <T>(url: string, body: unknown = {}) => req<T>(url, { method: 'POST', body: JSON.stringify(body) });
+const put = <T>(url: string, body: unknown) => req<T>(url, { method: 'PUT', body: JSON.stringify(body) });
+const enc = encodeURIComponent;
+
+async function upload<T>(url: string, file: File, errPrefix = '上传失败'): Promise<T> {
+  const res = await fetch(url, { method: 'POST', body: file });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `${errPrefix} (${res.status})`);
+  return data as T;
+}
+
+export interface BootstrapResponse {
+  bgmCatalog: OverviewResponse['bgmCatalog'];
+  themes: OverviewResponse['themes'];
+  voices: OverviewResponse['voices'];
+  sceneTypes: OverviewResponse['sceneTypes'];
+  workspaceRoot: string;
+}
+
 export const api = {
-  getOverview: () => requestJson<OverviewResponse>('/api/overview'),
+  getBootstrap: () => get<BootstrapResponse>('/api/bootstrap'),
+  getOverview: (lite = false) => get<OverviewResponse>(lite ? '/api/overview?lite=1' : '/api/overview'),
 
-  getEpisode: (slug: string) =>
-    requestJson<EpisodeDetailResponse>(`/api/episodes/${encodeURIComponent(slug)}`),
-
-  createEpisode: (payload: {
-    slug: string;
-    title: string;
-    shortTitle?: string;
-    topic?: string;
-    contentTrack?: string;
-    contentFormat?: string;
-  }) =>
-    requestJson<{ ok: boolean; slug: string; summary: EpisodeSummary }>('/api/episodes', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    }),
-
+  // Episodes
+  getEpisode: (slug: string) => get<EpisodeDetailResponse>(`/api/episodes/${enc(slug)}`),
+  createEpisode: (payload: { slug: string; title: string; shortTitle?: string; topic?: string; contentTrack?: string; contentFormat?: string }) =>
+    post<{ ok: boolean; slug: string; summary: EpisodeSummary }>('/api/episodes', payload),
   importY2dFromUrl: (payload: { slug: string; url: string; title?: string }) =>
-    requestJson<{ ok: boolean; slug: string; task: TaskRecord }>('/api/y2d/import', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    }),
-
-  createIdea: (payload: {
-    slug: string;
-    title: string;
-    priority?: string;
-    mainType?: string;
-    topic?: string;
-    numbers?: string;
-    logic?: string;
-  }) =>
-    requestJson<{ ok: boolean }>('/api/ideas', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    }),
-
-  saveScript: (slug: string, script: Record<string, any>) =>
-    requestJson<{ ok: boolean; summary: EpisodeSummary; script: Record<string, any> }>(
-      `/api/episodes/${encodeURIComponent(slug)}/script`,
-      {
-        method: 'PUT',
-        body: JSON.stringify({ script }),
-      }
-    ),
-
-  validateDraft: (slug: string, script: Record<string, any>) =>
-    requestJson<{ validation: ValidationResult; totalChars: number; estDurationSec: number }>(
-      `/api/episodes/${encodeURIComponent(slug)}/validate`,
-      {
-        method: 'POST',
-        body: JSON.stringify({ script }),
-      }
-    ),
-
+    post<{ ok: boolean; slug: string; task: TaskRecord }>('/api/y2d/import', payload),
+  createIdea: (payload: { slug: string; title: string; priority?: string; mainType?: string; topic?: string; numbers?: string; logic?: string }) =>
+    post<{ ok: boolean }>('/api/ideas', payload),
+  saveScript: (slug: string, script: Record<string, unknown>) =>
+    put<{ ok: boolean; summary: EpisodeSummary; script: Record<string, unknown> }>(`/api/episodes/${enc(slug)}/script`, { script }),
+  validateDraft: (slug: string, script: Record<string, unknown>) =>
+    post<{ validation: ValidationResult; totalChars: number; estDurationSec: number }>(`/api/episodes/${enc(slug)}/validate`, { script }),
   saveMeta: (slug: string, patch: Partial<EpisodeMeta>) =>
-    requestJson<{ ok: boolean; meta: EpisodeMeta }>(
-      `/api/episodes/${encodeURIComponent(slug)}/meta`,
-      {
-        method: 'PUT',
-        body: JSON.stringify(patch),
-      }
-    ),
-
-  uploadAsset: async (
-    slug: string,
-    file: File,
-    opts: { sceneId?: string; kind?: 'video' | 'media'; targetRel?: string }
-  ) => {
-    const params = new URLSearchParams({
-      filename: file.name,
-      kind: opts.kind || 'video',
-    });
-    if (opts.sceneId) params.set('sceneId', opts.sceneId);
-    if (opts.targetRel) params.set('targetRel', opts.targetRel);
-    const res = await fetch(`/api/episodes/${encodeURIComponent(slug)}/upload?${params.toString()}`, {
-      method: 'POST',
-      body: file,
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || `上传失败 (${res.status})`);
-    return data as {
-      ok: boolean;
-      relPath: string;
-      updatedScript: boolean;
-      assets: EpisodeSummary['assets'];
-      script: Record<string, any>;
-    };
-  },
-
-  rebuildPublishInfo: (slug: string) =>
-    requestJson<{ ok: boolean; publishInfoText: string; publishCopy?: PublishCopy; outDirName: string }>(
-      `/api/episodes/${encodeURIComponent(slug)}/publish-info`,
-      { method: 'POST', body: '{}' }
-    ),
-
-  organizeOut: () =>
-    requestJson<{ ok: boolean; moved: { from: string; to: string }[]; skipped: string[]; movedCount: number }>(
-      '/api/workspace/organize',
-      { method: 'POST', body: '{}' }
-    ),
-
-  openFolder: (slug: string) =>
-    requestJson<{ ok: boolean; path: string }>(
-      `/api/episodes/${encodeURIComponent(slug)}/open-folder`,
-      { method: 'POST', body: '{}' }
-    ),
-
-  markPublished: (slug: string, payload?: { platform?: 'douyin' | 'wechat' | 'all'; moveDir?: boolean }) =>
-    requestJson<{ ok: boolean; movedTo: string | null; summary: EpisodeSummary }>(
-      `/api/episodes/${encodeURIComponent(slug)}/publish`,
-      { method: 'POST', body: JSON.stringify(payload || {}) }
-    ),
-
-  unpublish: (slug: string) =>
-    requestJson<{ ok: boolean; movedTo: string | null; summary: EpisodeSummary }>(
-      `/api/episodes/${encodeURIComponent(slug)}/unpublish`,
-      { method: 'POST', body: '{}' }
-    ),
-
-  archiveEpisode: (slug: string) =>
-    requestJson<{ ok: boolean; movedTo: string | null; summary: EpisodeSummary }>(
-      `/api/episodes/${encodeURIComponent(slug)}/archive`,
-      { method: 'POST', body: '{}' }
-    ),
-
-  startCoverRender: (slug: string) =>
-    requestJson<{ ok: boolean; task: TaskRecord }>('/api/tasks/cover', {
-      method: 'POST',
-      body: JSON.stringify({ slug }),
-    }),
-
-  startRender: (payload: {
-    slug: string;
-    forceTts?: boolean;
-    bgm?: string;
-    theme?: string;
-  }) =>
-    requestJson<{ ok: boolean; task: TaskRecord }>('/api/tasks/render', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    }),
-
-  startSwapBgm: (payload: {
-    slug: string;
-    bgm: string;
-    volume: number;
-    syncScript?: boolean;
-  }) =>
-    requestJson<{ ok: boolean; task: TaskRecord }>('/api/tasks/swap-bgm', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    }),
-
-  startBatchRender: (payload?: { slugs?: string[]; force?: boolean; forceTts?: boolean }) =>
-    requestJson<{ ok: boolean; task: TaskRecord }>('/api/tasks/batch-render', {
-      method: 'POST',
-      body: JSON.stringify(payload || {}),
-    }),
-
-  startStudio: () =>
-    requestJson<{ ok: boolean; task: TaskRecord; url: string }>('/api/tasks/studio', {
-      method: 'POST',
-      body: '{}',
-    }),
-
-  getTask: (id: string, since = 0) =>
-    requestJson<TaskRecord>(`/api/tasks/${encodeURIComponent(id)}?since=${since}`),
-
-  cancelTask: (id: string) =>
-    requestJson<{ ok: boolean }>(`/api/tasks/${encodeURIComponent(id)}/cancel`, {
-      method: 'POST',
-      body: '{}',
-    }),
-
-  getTrends: () => requestJson<TrendsResponse>('/api/trends'),
-
-  refreshTrends: (payload?: { tier?: string; track?: string; region?: string }) =>
-    requestJson<TrendsResponse>('/api/trends/refresh', {
-      method: 'POST',
-      body: JSON.stringify(payload || {}),
-    }),
-
-  fetchGithubAssets: (slug: string, repoUrl: string) =>
-    requestJson<{ ok: boolean; task: TaskRecord }>(
-      `/api/episodes/${encodeURIComponent(slug)}/fetch-github-assets`,
-      {
-        method: 'POST',
-        body: JSON.stringify({ repoUrl }),
-      }
-    ),
-
-  batchImportMetrics: (
-    platform: 'douyin' | 'wechat',
-    rows: Array<{
-      slug: string;
-      views?: number | null;
-      completionRate?: number | null;
-      fiveSecRate?: number | null;
-      twoSecBounce?: number | null;
-      likes?: number | null;
-      shares?: number | null;
-      comments?: number | null;
-    }>
-  ) =>
-    requestJson<{ ok: boolean; updatedCount: number; updatedSlugs: string[] }>('/api/metrics/batch', {
-      method: 'POST',
-      body: JSON.stringify({ platform, rows }),
-    }),
-
-  startY2dClip: (payload: {
-    slug: string;
-    start: number;
-    end: number;
-    line1: string;
-    line2: string;
-    tag?: string;
-    cta?: string;
-  }) =>
-    requestJson<{ ok: boolean; task: TaskRecord }>('/api/tasks/y2d-clip', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    }),
-
-  cleanY2dTemp: (slug: string) =>
-    requestJson<{ ok: boolean; task: TaskRecord }>(
-      `/api/episodes/${encodeURIComponent(slug)}/clean-temp`,
-      { method: 'POST', body: '{}' }
-    ),
-
-  getDouyinAuthStatus: () =>
-    requestJson<{
-      installed: boolean;
-      cliPath: string | null;
-      ok?: boolean;
-      loggedIn: boolean;
-      canPublish?: boolean;
-      credentialStatus: string;
-      openId?: string;
-      expiresAt?: string;
-      missingScopes?: string[];
-      reauthorizationRequired?: boolean;
-      error?: string;
-    }>('/api/douyin/auth/status'),
-
-  beginDouyinLogin: (force = false) =>
-    requestJson<{
-      ok: boolean;
-      status: string;
-      hasQr: boolean;
-      qrUrl: string | null;
-      expiresAt: string;
-      verificationUrl: string;
-      retryAfterSeconds: number;
-      error?: string;
-    }>('/api/douyin/auth/login-begin', {
-      method: 'POST',
-      body: JSON.stringify({ force }),
-    }),
-
-  completeDouyinLogin: () =>
-    requestJson<{
-      ok: boolean;
-      status: string;
-      loggedIn: boolean;
-      error?: string;
-    }>('/api/douyin/auth/login-complete', {
-      method: 'POST',
-      body: '{}',
-    }),
-
-  logoutDouyin: () =>
-    requestJson<{ ok: boolean; error?: string }>('/api/douyin/auth/logout', {
-      method: 'POST',
-      body: '{}',
-    }),
-
-  uploadDouyinCover: async (slug: string, file: File) => {
-    const params = new URLSearchParams({ filename: file.name });
-    const res = await fetch(
-      `/api/episodes/${encodeURIComponent(slug)}/douyin-cover?${params.toString()}`,
-      {
-        method: 'POST',
-        body: file,
-      }
+    put<{ ok: boolean; meta: EpisodeMeta }>(`/api/episodes/${enc(slug)}/meta`, patch),
+  uploadAsset: (slug: string, file: File, opts: { sceneId?: string; kind?: 'video' | 'media'; targetRel?: string }) => {
+    const p = new URLSearchParams({ filename: file.name, kind: opts.kind || 'video' });
+    if (opts.sceneId) p.set('sceneId', opts.sceneId);
+    if (opts.targetRel) p.set('targetRel', opts.targetRel);
+    return upload<{ ok: boolean; relPath: string; updatedScript: boolean; assets: EpisodeSummary['assets']; script: Record<string, unknown> }>(
+      `/api/episodes/${enc(slug)}/upload?${p}`, file
     );
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || `上传封面失败 (${res.status})`);
-    return data as { ok: boolean; coverName: string; coverUrl: string };
   },
+  rebuildPublishInfo: (slug: string) =>
+    post<{ ok: boolean; publishInfoText: string; publishCopy?: PublishCopy; outDirName: string }>(`/api/episodes/${enc(slug)}/publish-info`),
+  organizeOut: () =>
+    post<{ ok: boolean; moved: { from: string; to: string }[]; skipped: string[]; movedCount: number }>('/api/workspace/organize'),
+  openFolder: (slug: string) => post<{ ok: boolean; path: string }>(`/api/episodes/${enc(slug)}/open-folder`),
+  markPublished: (slug: string, payload?: { platform?: 'douyin' | 'wechat' | 'all'; moveDir?: boolean }) =>
+    post<{ ok: boolean; movedTo: string | null; summary: EpisodeSummary }>(`/api/episodes/${enc(slug)}/publish`, payload),
+  unpublish: (slug: string) => post<{ ok: boolean; movedTo: string | null; summary: EpisodeSummary }>(`/api/episodes/${enc(slug)}/unpublish`),
+  archiveEpisode: (slug: string) => post<{ ok: boolean; movedTo: string | null; summary: EpisodeSummary }>(`/api/episodes/${enc(slug)}/archive`),
+  fetchGithubAssets: (slug: string, repoUrl: string) =>
+    post<{ ok: boolean; task: TaskRecord }>(`/api/episodes/${enc(slug)}/fetch-github-assets`, { repoUrl }),
+  cleanY2dTemp: (slug: string) => post<{ ok: boolean; task: TaskRecord }>(`/api/episodes/${enc(slug)}/clean-temp`),
+  batchImportMetrics: (platform: 'douyin' | 'wechat', rows: Array<Record<string, unknown>>) =>
+    post<{ ok: boolean; updatedCount: number; updatedSlugs: string[] }>('/api/metrics/batch', { platform, rows }),
 
-  publishDouyinCli: (
-    slug: string,
-    payload: {
-      text: string;
-      useCover: boolean;
-      coverName?: string;
-      coverTsp?: number | null;
-      privateStatus: 0 | 1 | 2;
-      comment?: string;
-      autoArchive?: boolean;
-      dryRun?: boolean;
-    }
-  ) =>
-    requestJson<{ ok: boolean; task: TaskRecord }>(
-      `/api/episodes/${encodeURIComponent(slug)}/douyin-publish`,
-      {
-        method: 'POST',
-        body: JSON.stringify(payload),
-      }
-    ),
+  // Tasks
+  startCoverRender: (slug: string) => post<{ ok: boolean; task: TaskRecord }>('/api/tasks/cover', { slug }),
+  startRender: (payload: { slug: string; forceTts?: boolean; bgm?: string; theme?: string }) =>
+    post<{ ok: boolean; task: TaskRecord }>('/api/tasks/render', payload),
+  startSwapBgm: (payload: { slug: string; bgm: string; volume: number; syncScript?: boolean }) =>
+    post<{ ok: boolean; task: TaskRecord }>('/api/tasks/swap-bgm', payload),
+  startBatchRender: (payload?: { slugs?: string[]; force?: boolean; forceTts?: boolean }) =>
+    post<{ ok: boolean; task: TaskRecord }>('/api/tasks/batch-render', payload),
+  startStudio: () => post<{ ok: boolean; task: TaskRecord; url: string }>('/api/tasks/studio'),
+  startY2dClip: (payload: { slug: string; start: number; end: number; line1: string; line2: string; tag?: string; cta?: string }) =>
+    post<{ ok: boolean; task: TaskRecord }>('/api/tasks/y2d-clip', payload),
+  getTask: (id: string, since = 0) => get<TaskRecord>(`/api/tasks/${enc(id)}?since=${since}`),
+  cancelTask: (id: string) => post<{ ok: boolean }>(`/api/tasks/${enc(id)}/cancel`),
 
+  // Trends & Events
+  getTrends: () => get<TrendsResponse>('/api/trends'),
+  refreshTrends: (payload?: { tier?: string; track?: string; region?: string }) => post<TrendsResponse>('/api/trends/refresh', payload),
+  getEventHub: (refresh = false) => get<EventHubResponse>(refresh ? '/api/events/hub?refresh=1' : '/api/events/hub'),
+  getEventStory: (publicId: string, refresh = false) =>
+    get<{ story: AihotStoryDetail; analysis: EventAnalysis; warning?: string }>(`/api/events/story/${enc(publicId)}${refresh ? '?refresh=1' : ''}`),
+  analyzeEvent: (payload: Record<string, unknown>) => post<{ analysis: EventAnalysis }>('/api/events/analyze', payload),
+
+  // Douyin CLI
+  getDouyinAuthStatus: () =>
+    get<{ installed: boolean; cliPath: string | null; ok?: boolean; loggedIn: boolean; canPublish?: boolean; credentialStatus: string; openId?: string; expiresAt?: string; missingScopes?: string[]; reauthorizationRequired?: boolean; error?: string }>('/api/douyin/auth/status'),
+  beginDouyinLogin: (force = false) =>
+    post<{ ok: boolean; status: string; hasQr: boolean; qrUrl: string | null; expiresAt: string; verificationUrl: string; retryAfterSeconds: number; error?: string }>('/api/douyin/auth/login-begin', { force }),
+  completeDouyinLogin: () => post<{ ok: boolean; status: string; loggedIn: boolean; error?: string }>('/api/douyin/auth/login-complete'),
+  logoutDouyin: () => post<{ ok: boolean; error?: string }>('/api/douyin/auth/logout'),
+  uploadDouyinCover: (slug: string, file: File) =>
+    upload<{ ok: boolean; coverName: string; coverUrl: string }>(`/api/episodes/${enc(slug)}/douyin-cover?${new URLSearchParams({ filename: file.name })}`, file, '上传封面失败'),
+  publishDouyinCli: (slug: string, payload: Record<string, unknown>) =>
+    post<{ ok: boolean; task: TaskRecord }>(`/api/episodes/${enc(slug)}/douyin-publish`, payload),
   listDouyinSchedules: (slug?: string) =>
-    requestJson<{
+    get<{
       schedules: Array<{
         id: string;
         slug: string;
@@ -365,160 +140,31 @@ export const api = {
           autoArchive?: boolean;
         };
       }>;
-    }>(slug ? `/api/douyin/schedules?slug=${encodeURIComponent(slug)}` : '/api/douyin/schedules'),
+    }>(slug ? `/api/douyin/schedules?slug=${enc(slug)}` : '/api/douyin/schedules'),
+  scheduleDouyinCli: (slug: string, payload: Record<string, unknown>) =>
+    post<{ ok: boolean; schedule: Record<string, unknown> }>(`/api/episodes/${enc(slug)}/douyin-schedule`, payload),
+  cancelDouyinSchedule: (jobId: string) => post<{ ok: boolean }>(`/api/douyin/schedules/${enc(jobId)}/cancel`),
 
-  scheduleDouyinCli: (
-    slug: string,
-    payload: {
-      scheduledAt: string;
-      text: string;
-      useCover: boolean;
-      coverName?: string;
-      coverTsp?: number | null;
-      privateStatus: 0 | 1 | 2;
-      comment?: string;
-      autoArchive?: boolean;
-    }
-  ) =>
-    requestJson<{ ok: boolean; schedule: any }>(
-      `/api/episodes/${encodeURIComponent(slug)}/douyin-schedule`,
-      {
-        method: 'POST',
-        body: JSON.stringify(payload),
-      }
-    ),
-
-  cancelDouyinSchedule: (jobId: string) =>
-    requestJson<{ ok: boolean }>(`/api/douyin/schedules/${encodeURIComponent(jobId)}/cancel`, {
-      method: 'POST',
-      body: '{}',
-    }),
-
-  getEventHub: (refresh = false) =>
-    requestJson<EventHubResponse>(refresh ? '/api/events/hub?refresh=1' : '/api/events/hub'),
-
-  getEventStory: (publicId: string, refresh = false) =>
-    requestJson<{
-      story: AihotStoryDetail;
-      analysis: EventAnalysis;
-      warning?: string;
-    }>(
-      `/api/events/story/${encodeURIComponent(publicId)}${refresh ? '?refresh=1' : ''}`
-    ),
-
-  analyzeEvent: (payload: {
-    title: string;
-    summary?: string;
-    digest?: string;
-    reason?: string;
-    sourceName?: string;
-    reports?: Array<Record<string, any>>;
-    url?: string;
-    heat?: string;
-  }) =>
-    requestJson<{ analysis: EventAnalysis }>('/api/events/analyze', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    }),
-
-  getArticle: (slug: string) =>
-    requestJson<ArticleDetailResponse>(`/api/articles/${encodeURIComponent(slug)}`),
-
-  createArticle: (payload: {
-    slug: string;
-    title: string;
-    track?: string;
-    tier?: string;
-    kind?: string;
-    digest?: string;
-    scheduleDateBjt?: string;
-    topicId?: string;
-    linkedEpisode?: string;
-  }) =>
-    requestJson<{ ok: boolean; slug: string; summary: ArticleSummary }>('/api/articles', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    }),
-
-  saveArticle: (
-    slug: string,
-    payload: { article?: Record<string, any>; markdown?: string; sources?: string }
-  ) =>
-    requestJson<{
-      ok: boolean;
-      summary: ArticleSummary;
-      article: Record<string, any>;
-      formattedHtml: string;
-    }>(`/api/articles/${encodeURIComponent(slug)}`, {
-      method: 'PUT',
-      body: JSON.stringify(payload),
-    }),
-
-  validateArticleDraft: (
-    slug: string,
-    payload: { article?: Record<string, any>; markdown?: string }
-  ) =>
-    requestJson<{ validation: ValidationResult; stats: Record<string, any> }>(
-      `/api/articles/${encodeURIComponent(slug)}/validate`,
-      {
-        method: 'POST',
-        body: JSON.stringify(payload),
-      }
-    ),
-
+  // WeChat MP Articles
+  getArticle: (slug: string) => get<ArticleDetailResponse>(`/api/articles/${enc(slug)}`),
+  createArticle: (payload: Record<string, unknown>) => post<{ ok: boolean; slug: string; summary: ArticleSummary }>('/api/articles', payload),
+  saveArticle: (slug: string, payload: { article?: Record<string, unknown>; markdown?: string; sources?: string }) =>
+    put<{ ok: boolean; summary: ArticleSummary; article: Record<string, unknown>; formattedHtml: string }>(`/api/articles/${enc(slug)}`, payload),
+  validateArticleDraft: (slug: string, payload: { article?: Record<string, unknown>; markdown?: string }) =>
+    post<{ validation: ValidationResult; stats?: Record<string, unknown> }>(`/api/articles/${enc(slug)}/validate`, payload),
   saveArticleMeta: (slug: string, patch: Partial<ArticleMeta>) =>
-    requestJson<{ ok: boolean; meta: ArticleMeta }>(
-      `/api/articles/${encodeURIComponent(slug)}/meta`,
-      {
-        method: 'PUT',
-        body: JSON.stringify(patch),
-      }
+    put<{ ok: boolean; meta: ArticleMeta }>(`/api/articles/${enc(slug)}/meta`, patch),
+  uploadArticleImage: (slug: string, file: File) =>
+    upload<{ ok: boolean; relPath: string; summary: ArticleSummary; url?: string; name?: string; markdownSnippet?: string }>(
+      `/api/articles/${enc(slug)}/upload?${new URLSearchParams({ filename: file.name })}`, file, '上传图片失败'
     ),
-
-  uploadArticleImage: async (slug: string, file: File) => {
-    const params = new URLSearchParams({ filename: file.name });
-    const res = await fetch(
-      `/api/articles/${encodeURIComponent(slug)}/upload?${params.toString()}`,
-      { method: 'POST', body: file }
-    );
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || `上传图片失败 (${res.status})`);
-    return data as { ok: boolean; relPath: string; summary: ArticleSummary };
-  },
-
-  buildArticle: (slug: string, alsoCover = false) =>
-    requestJson<{ ok: boolean; task: TaskRecord }>(
-      `/api/articles/${encodeURIComponent(slug)}/build`,
-      { method: 'POST', body: JSON.stringify({ alsoCover }) }
-    ),
-
-  renderArticleCover: (slug: string) =>
-    requestJson<{ ok: boolean; task: TaskRecord }>(
-      `/api/articles/${encodeURIComponent(slug)}/cover`,
-      { method: 'POST', body: '{}' }
-    ),
-
+  buildArticle: (slug: string, alsoCover = false) => post<{ ok: boolean; task: TaskRecord }>(`/api/articles/${enc(slug)}/build`, { alsoCover }),
+  renderArticleCover: (slug: string) => post<{ ok: boolean; task: TaskRecord }>(`/api/articles/${enc(slug)}/cover`),
   pushArticleDraft: (slug: string, opts?: { dryRun?: boolean; force?: boolean }) =>
-    requestJson<{ ok: boolean; task: TaskRecord }>(
-      `/api/articles/${encodeURIComponent(slug)}/push`,
-      { method: 'POST', body: JSON.stringify(opts || {}) }
-    ),
-
-  openArticleFolder: (slug: string) =>
-    requestJson<{ ok: boolean; path: string }>(
-      `/api/articles/${encodeURIComponent(slug)}/open-folder`,
-      { method: 'POST', body: '{}' }
-    ),
-
+    post<{ ok: boolean; task: TaskRecord }>(`/api/articles/${enc(slug)}/push`, opts),
+  openArticleFolder: (slug: string) => post<{ ok: boolean; path: string }>(`/api/articles/${enc(slug)}/open-folder`),
   deriveEpisodeFromArticle: (slug: string, targetSlug?: string) =>
-    requestJson<{ ok: boolean; task: TaskRecord }>(
-      `/api/articles/${encodeURIComponent(slug)}/derive-episode`,
-      { method: 'POST', body: JSON.stringify({ targetSlug: targetSlug || '' }) }
-    ),
-
+    post<{ ok: boolean; task: TaskRecord }>(`/api/articles/${enc(slug)}/derive-episode`, { targetSlug: targetSlug || '' }),
   deriveArticleFromEpisode: (slug: string, targetSlug?: string) =>
-    requestJson<{ ok: boolean; task: TaskRecord }>(
-      `/api/episodes/${encodeURIComponent(slug)}/derive-article`,
-      { method: 'POST', body: JSON.stringify({ targetSlug: targetSlug || '' }) }
-    ),
+    post<{ ok: boolean; task: TaskRecord }>(`/api/episodes/${enc(slug)}/derive-article`, { targetSlug: targetSlug || '' }),
 };

@@ -13,6 +13,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
+from services import events as _events
+
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 _TASK_LOCK = threading.Lock()
 
@@ -37,12 +39,13 @@ class TaskRecord:
     def total_logs(self) -> int:
         return self.baseOffset + len(self.logs)
 
-    def append_log_unlocked(self, line: str) -> None:
+    def append_log_unlocked(self, line: str) -> int:
         self.logs.append(line)
         if len(self.logs) > 2000:
             drop = len(self.logs) - 1500
             self.logs = self.logs[drop:]
             self.baseOffset += drop
+        return self.total_logs
 
     def to_dict(self, since: int = 0) -> dict[str, Any]:
         rel_idx = max(0, since - self.baseOffset)
@@ -109,13 +112,19 @@ def _drain_heavy_queue() -> None:
         _launch_task_thread(next_rec)
 
 
+def _emit_task_state(rec: TaskRecord, tail: int = 5) -> None:
+    _events.emit("task.update", rec.to_dict(since=max(0, rec.total_logs - tail)))
+
+
 def _launch_task_thread(rec: TaskRecord) -> None:
     def _runner() -> None:
         env = os.environ.copy()
         env["PYTHONUNBUFFERED"] = "1"
         try:
             with _TASK_LOCK:
-                rec.append_log_unlocked(f"$ {' '.join(rec.cmd)}")
+                cmd_line = f"$ {' '.join(rec.cmd)}"
+                total = rec.append_log_unlocked(cmd_line)
+            _events.emit("task.log", {"id": rec.id, "lines": [cmd_line], "totalLogs": total})
             proc = subprocess.Popen(
                 rec.cmd,
                 cwd=str(ROOT_DIR),
@@ -130,27 +139,34 @@ def _launch_task_thread(rec: TaskRecord) -> None:
                 rec.proc = proc
             assert proc.stdout is not None
             for line in proc.stdout:
+                cleaned = line.rstrip("\n")
                 with _TASK_LOCK:
-                    rec.append_log_unlocked(line.rstrip("\n"))
+                    total = rec.append_log_unlocked(cleaned)
+                _events.emit("task.log", {"id": rec.id, "lines": [cleaned], "totalLogs": total})
             rc = proc.wait()
             with _TASK_LOCK:
                 rec.exitCode = rc
                 if rec.status == "running":
                     rec.status = "done" if rc == 0 else "error"
         except Exception as exc:
+            err_line = f"❌ 执行异常: {exc}"
             with _TASK_LOCK:
-                rec.append_log_unlocked(f"❌ 执行异常: {exc}")
+                total = rec.append_log_unlocked(err_line)
                 rec.status = "error"
                 rec.exitCode = -1
+            _events.emit("task.log", {"id": rec.id, "lines": [err_line], "totalLogs": total})
         finally:
             with _TASK_LOCK:
                 rec.finishedAt = int(time.time() * 1000)
                 cb = rec.on_complete
+                snap = rec.to_dict(since=max(0, rec.total_logs - 5))
             if cb is not None:
                 try:
                     cb(rec)
                 except Exception:
                     pass
+            _events.emit("task.update", snap)
+            _events.next_rev()
             if rec.kind in ("render", "batch-render"):
                 _drain_heavy_queue()
 
@@ -187,7 +203,9 @@ def start_task(
             old = TASK_ORDER.pop(0)
             if TASKS.get(old) and TASKS[old].status not in ("running", "queued"):
                 TASKS.pop(old, None)
+        snap = rec.to_dict(since=0)
 
+    _events.emit("task.update", snap)
     if not should_queue:
         _launch_task_thread(rec)
     return rec
@@ -207,6 +225,7 @@ def cancel_task(tid: str) -> bool:
         if tid in HEAVY_QUEUE:
             HEAVY_QUEUE.remove(tid)
         proc = rec.proc
+        snap = rec.to_dict(since=max(0, rec.total_logs - 5))
     if not was_queued and proc and proc.poll() is None:
         try:
             os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
@@ -215,6 +234,7 @@ def cancel_task(tid: str) -> bool:
                 proc.terminate()
             except Exception:
                 pass
+    _events.emit("task.update", snap)
     if was_heavy:
         _drain_heavy_queue()
     return True

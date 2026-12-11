@@ -20,6 +20,10 @@ export type SceneType =
   | 'riemann' // 黎曼猜想专属数学可视化动效：素数星点 → 波浪 → 1/2 临界线 → 零点吸附
   | 'showcase' // 工具清单/开源平替展示卡：项目标题 + 星标 + 英雄 UI + 亮点胶囊 + 优缺点实评 + 弹幕
   | 'beforeafter' // 前后对比拉帘：收费软件痛点 vs 开源免费平替实景拉帘对比
+  | 'psych' // 极简暗黑心理隐喻场景：博物馆级 SVG 隐喻 + 衬线大字 + 节拍高亮
+  | 'curve' // 自我认知曲线：多条流体丝带 + 达克效应动态双曲线 + 镜面/靶环/螺旋阶段动效
+  | 'hexmap' // 六维人性弱点图谱：暗黑建筑感阶梯底座 + 六边形节点逐一揭示 + 光束汇聚中心
+  | 'dramastage' // 暗黑剧场演绎：聚光灯轮廓人物 + 雪夜/博弈多幕分镜 + 闪白破局/剪断假设
   | 'outro'; // 总结清单 + 关注引导 + 评论区提问
 
 export type StickmanPose =
@@ -117,7 +121,111 @@ export interface VideoClipConfig {
   sourceDurationSec?: number; // 本地原片时长（秒），由 pipeline 自动探测并写入供 <Loop> 使用
 }
 
-export type ThemeId = 'dark_yellow' | 'apple' | 'claude' | 'financial' | 'terminal';
+export type PsychMetaphor =
+  | 'crab_bucket'
+  | 'spotlight_crowd'
+  | 'eyes'
+  | 'mask_detach'
+  | 'ring_timer'
+  | 'prism'
+  | 'wave_calm'
+  | 'mirror_reversal';
+
+export interface PsychBeat {
+  text: string;
+  highlight?: string;
+  at?: string;
+  tone?: Tone;
+}
+
+export interface PsychConfig {
+  metaphor: PsychMetaphor;
+  headline: string;
+  enSub?: string;
+  subline?: string;
+  citation?: string;
+  highlightWord?: string;
+  accentColor?: string;
+  beats?: PsychBeat[];
+}
+
+export interface CurveStage {
+  startSec: number;
+  endSec: number;
+  tag: string;           // e.g. "第一个道理"
+  title: string;         // e.g. "达克效应"
+  citation?: string;     // e.g. "Dunning & Kruger · 1999"
+  headline?: string;     // e.g. "成绩垫底的人，以为自己超过六成人"
+  stageBadge?: string;   // e.g. "愚昧山峰" | "绝望之谷" | "开悟之坡"
+  badgeColor?: string;   // e.g. "#FBBF24" | "#A855F7" | "#34D399"
+  perceivedStart: number; // 0..100
+  perceivedEnd: number;
+  actualStart: number;    // 0..100
+  actualEnd: number;
+  effect?: 'peak' | 'crowd_waves' | 'mirrors' | 'impostor_ring' | 'helix' | 'panorama';
+  mirrorLabels?: string[]; // e.g. ["爸妈眼里的我","老师眼里的我","喜欢的人眼里的我","同事眼里的我"]
+  ringText?: string;       // e.g. "都是装出来的"
+}
+
+export interface CurveConfig {
+  topLabel?: string;       // e.g. "自我认知曲线"
+  closingQuestion: string; // e.g. "你现在，在曲线的哪一段？"
+  closingStartSec?: number;
+  stages: CurveStage[];
+}
+
+export interface HexMapNode {
+  type: string;     // e.g. "暴躁者"
+  method: string;   // e.g. "激将法，拿下"
+  revealSec: number;
+  accent?: string;
+}
+
+export interface HexMapConfig {
+  title: string;         // e.g. "如何拿下任何人"
+  subtitle?: string;     // e.g. "读懂 6 种人性底层弱点"
+  centerLabel: string;   // e.g. "拿下\n任何人"
+  convergeSec: number;   // when all 6 rays converge to center
+  nodes: HexMapNode[];   // 6 nodes clockwise from top
+}
+
+export interface DramaBeat {
+  startSec: number;
+  endSec: number;
+  topText: string;       // e.g. "暴风雪夜，你开车经过一个车站"
+  highlight?: string;    // crimson highlighted substring inside topText
+  subText?: string;      // optional subtle caption below
+  visualState:
+    | 'snow_arrive'
+    | 'elder_appear'
+    | 'doctor_appear'
+    | 'lover_appear'
+    | 'dilemma_choice'
+    | 'flash_mindset'
+    | 'cut_assumption'
+    | 'resolution_keys'
+    | 'closing_quote'
+    | 'table_dominant'
+    | 'table_retreat'
+    | 'truel_triangle'
+    | 'truel_verdict';
+  assumptionText?: string; // e.g. "必须我开车"
+  bigTitle?: string;       // e.g. "思维定势" | "枪手博弈"
+  bigEn?: string;          // e.g. "MINDSET" | "TRUEL"
+}
+
+export interface DramaStageConfig {
+  story: 'blizzard_mindset' | 'table_truel';
+  beats: DramaBeat[];
+}
+
+export interface SummaryCardConfig {
+  title: string;
+  subtitle?: string;
+  items: Array<{ label: string; desc?: string; tone?: Tone }>;
+}
+
+export type ThemeId = 'dark_yellow' | 'apple' | 'claude' | 'financial' | 'terminal' | 'dark_psych';
 
 export type Tone = 'yellow' | 'red' | 'white' | 'cyan' | 'green';
 
@@ -290,12 +398,23 @@ export interface SceneVisual {
   checklist?: CueText[];
   question?: string;
   cta?: string;
+
+  // psych & summaryCard
+  psych?: PsychConfig;
+  summaryCard?: SummaryCardConfig;
+
+  // dark cognition clone templates
+  curve?: CurveConfig;
+  hexmap?: HexMapConfig;
+  dramastage?: DramaStageConfig;
 }
 
 export interface SceneItem {
   id: string;
   type: SceneType;
   narration: string;
+  durationSec?: number; // 可选：无口播纯BGM定时场景时长（秒）
+  prePauseFrames?: number; // 可选：场景内音频与字幕开始前的 0.25s 静默呼吸停顿
   ttsOverrides?: Record<string, string>; // 可选：单镜中文多音字发音覆写（如 { "一行": "一航" }），字幕自动还原原字
   visual: SceneVisual;
   // pipeline 自动填充
@@ -335,6 +454,8 @@ export interface EpisodeScript {
   accountName?: string;
   accountTag?: string;
   hideBrandLogo?: boolean; // 隐藏成片左上角与封面顶部的个人头像/品牌徽章（避免跨平台串台）
+  progressSteps?: string[]; // 可选：顶部全局步骤胶囊条
+  minimalChannelsMode?: boolean; // 极简视频号模式：严格隐藏个人头像/账号水印，仅保留干净“关注我”引导
   captionStyle?: 'default' | 'capsule';
   styleC?: {
     seriesName: string;       // 栏目名，如 "开源3分钟"

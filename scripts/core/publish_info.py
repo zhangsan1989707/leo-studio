@@ -124,7 +124,10 @@ def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
     questions: list[str] = []
     chapters: list[str] = []
     scene_highlights: list[str] = []
+    scene_types: set[str] = set()
     for s in episode.get("scenes", []):
+        if s.get("type"):
+            scene_types.add(str(s["type"]))
         vis = s.get("visual", {})
         for item in vis.get("checklist", []):
             if item.get("text"):
@@ -154,6 +157,49 @@ def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
         "ai_frontier": "📱💬 双平台通吃（顶流AI大事件，抖音重前3秒、视频号重反转传播）",
         "history_deep": "⚠️ 仅限独立历史号或视频号长片（严禁发往抖音科技主号）",
     }
+
+    slug = str(episode.get("slug", ""))
+    bgm_id = str(episode.get("bgm") or "").strip()
+    is_silent_visual = all(not str(s.get("narration") or "").strip() for s in episode.get("scenes", []))
+
+    douyin_bgm_map = {
+        "epic_curve_soar": (
+            "首选：抖音搜索《光年之外》（邓紫棋）副歌高潮片段（原爆款 8.85万赞同款，~88 BPM 史诗情绪推升，26s 后情绪起飞）\n"
+            "• 备选：抖音搜索《Experience》（Ludovico Einaudi）或《星际穿越》纯弦乐渐强版\n"
+            "• 卡点提示：第 40.5s 进入全景结尾提问「你现在，在曲线的哪一段？」"
+        ),
+        "dark_choir_808": (
+            "首选：抖音搜索「暗黑圣咏 808」/「Phonk 重低音吟唱」（原爆款 42万赞 / 14万藏同款曲风，~92 BPM 无歌词低频压迫感）\n"
+            "• 备选：抖音搜索《Metamorphosis》《Kerosene》《Sahara》慢速纯音乐版（适配 22 秒极简暗黑导图）\n"
+            "• 卡点提示：第 17.2s 六线同时汇聚中心「拿下任何人」"
+        ),
+        "tension_drop_15s": (
+            "首选：抖音搜索《Gasolina》重低音 Remix / 暗黑卡点变速版（原爆款 4 连爆同款，~94 BPM，前 15s 紧绷蓄力 + 15s 重低音炸裂）\n"
+            "• 备选：抖音搜索《After Dark》或《GigaChad Theme》卡点版\n"
+            "• 关键卡点：拖动音乐节拍点，让最重一声 Drop 精准落在第 15.0s 白闪切「思维定势」瞬间！"
+        ),
+    }
+    douyin_bgm_block = ""
+    if bgm_id in douyin_bgm_map or "curve" in scene_types or "hexmap" in scene_types or "dramastage" in scene_types:
+        rec_key = bgm_id if bgm_id in douyin_bgm_map else (
+            "epic_curve_soar" if "curve" in scene_types else (
+                "dark_choir_808" if "hexmap" in scene_types else "tension_drop_15s"
+            )
+        )
+        dry_hint = f"out/{slug}/{slug}_dry.mp4（无声干版，专门用于手工上传抖音自选音乐）"
+        final_hint = f"out/{slug}/{slug}_final.mp4（已自带免版权合成 BGM，可直接发微信视频号）"
+        douyin_bgm_block = (
+            f"\n【5. 抖音手工配乐推荐与文件选择】\n"
+            f"• 上传抖音用：{dry_hint}\n"
+            f"• 上传视频号用：{final_hint}\n"
+            f"• {douyin_bgm_map[rec_key]}\n"
+        )
+    elif is_silent_visual:
+        douyin_bgm_block = (
+            f"\n【5. 抖音手工配乐文件选择】\n"
+            f"• 无声干版：out/{slug}/{slug}_dry.mp4（上传抖音后可在内置曲库自选音乐）\n"
+            f"• 有声成片：out/{slug}/{slug}_final.mp4\n"
+        )
 
     copy_text = f"""============================================================
 零、发布前 5 秒防呆自检（双平台后台复盘红线）
@@ -188,6 +234,7 @@ def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
 • 设置封面：上传 out/{episode.get('slug', '')}/{episode.get('slug', '')}_cover.jpeg（居中裁切 3:4 竖封面，绝不用系统自动截帧）
 • 官方活动：优先勾选垂直知识/科普活动蹭流量池
 • 自主声明：若含 AI 生成镜头，在平台「自主声明」处按规勾选即可；切勿在正文/话题里打 #作品由ai生成 #ai生成视频（实测 2s 跳出率 >60%）
+{douyin_bgm_block}
 
 ============================================================
 二、微信视频号（WeChat Channels）发布配置  [重推荐(赞) + 社交转发]

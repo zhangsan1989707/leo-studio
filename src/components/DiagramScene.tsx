@@ -329,15 +329,17 @@ export const DiagramScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v
   });
 
   const gridShift = (frame * 0.7) % 48;
+  const { width, height } = useVideoConfig();
+  const isLandscape = width > height;
 
   return (
     <div
       style={{
         position: 'absolute',
-        top: 230,
-        left: 52,
-        right: 52,
-        height: 1050,
+        top: isLandscape ? 105 : 230,
+        left: isLandscape ? 110 : 52,
+        right: isLandscape ? 110 : 52,
+        height: isLandscape ? 785 : 1050,
         fontFamily: FONT,
         display: 'flex',
         flexDirection: 'column',
@@ -359,7 +361,7 @@ export const DiagramScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v
       />
 
       {/* 顶部标题区 + 科技角标 */}
-      <div style={{ position: 'relative', marginBottom: 24 }}>
+      <div style={{ position: 'relative', marginBottom: isLandscape ? 12 : 24 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14 }}>
           {v.kicker ? <Kicker text={v.kicker} start={0} /> : <div />}
           {cfg.stageTag && (
@@ -381,14 +383,14 @@ export const DiagramScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v
           )}
         </div>
         {v.title && (
-          <div style={{ marginTop: 16 }}>
-            <TitleReveal text={v.title} start={titleStart} size={62} />
+          <div style={{ marginTop: isLandscape ? 10 : 16 }}>
+            <TitleReveal text={v.title} start={titleStart} size={isLandscape ? 44 : 62} />
           </div>
         )}
       </div>
 
       {/* 多链路架构对比流 */}
-      <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 22 }}>
+      <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: isLandscape ? 14 : 22 }}>
         {cfg.lanes.map((lane, i) => (
           <DiagramLaneCard
             key={i}
@@ -402,15 +404,15 @@ export const DiagramScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v
 
       {/* 底部核心结论条 */}
       {cfg.summary && frame >= summaryStart && (
-        <Pop start={summaryStart} from="up" style={{ marginTop: 22 }}>
+        <Pop start={summaryStart} from="up" style={{ marginTop: isLandscape ? 12 : 22 }}>
           <div
             style={{
               background: 'rgba(15, 23, 42, 0.92)',
               borderLeft: `12px solid ${toneColor(cfg.summary.tone ?? 'yellow', th)}`,
               borderRadius: 20,
-              padding: '18px 26px',
+              padding: isLandscape ? '12px 22px' : '18px 26px',
               color: '#FFFFFF',
-              fontSize: 34,
+              fontSize: isLandscape ? 28 : 34,
               fontWeight: 900,
               boxShadow: '0 16px 40px rgba(0,0,0,0.55)',
             }}

@@ -141,6 +141,7 @@ def batch_render_episodes(
     force_tts: bool = False,
     bgm_override: str | None = None,
     theme_override: str | None = None,
+    voice_override: str | None = None,
     keep_dry: bool = False,
     skip_qc: bool = False,
 ) -> None:
@@ -157,7 +158,7 @@ def batch_render_episodes(
             continue
         ep_out = OUT_DIR / slug
         mp4, cov = ep_out / f"{slug}_final.mp4", ep_out / f"{slug}_cover.jpeg"
-        if not force and not force_tts and bgm_override is None and theme_override is None:
+        if not force and not force_tts and bgm_override is None and theme_override is None and voice_override is None:
             if (arch := _find_archived_dir(slug)) is not None:
                 print(f"⚡ 跳过已发布/归档剧集: {rel} -> {arch.name}")
                 skipped += 1
@@ -180,7 +181,7 @@ def batch_render_episodes(
             failed += 1
             continue
         try:
-            ep, _ = synthesize_episode_assets(sp, force_tts=force_tts, bgm_override=bgm_override, theme_override=theme_override)
+            ep, _ = synthesize_episode_assets(sp, force_tts=force_tts, bgm_override=bgm_override, theme_override=theme_override, voice_override=voice_override)
             ep_out.mkdir(parents=True, exist_ok=True)
             props_file = ep_out / "input_props.json"
             props_file.write_text(json.dumps({"episode": {**ep, "bgmFile": None}}, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -259,6 +260,7 @@ def _build_parser() -> argparse.ArgumentParser:
         sp.add_argument("--force-tts", action="store_true")
         sp.add_argument("--bgm", default=None)
         sp.add_argument("--theme", default=None, choices=["auto", *VALID_THEMES])
+        sp.add_argument("--voice", default=None, help="覆盖音色，如 voicestudio:default 或 voicestudio:<音色ID>")
         sp.add_argument("--keep-dry", action="store_true", help="保留 *_dry.mp4 干声母版")
         sp.add_argument("--no-qc", action="store_true", help="跳过视觉质检接触表生成")
     tp = sub.add_parser("topic", help="（已迁移至对话内 0 成本生成 script.json）")
@@ -314,7 +316,7 @@ def main() -> None:
     elif args.command == "render":
         sp = Path(args.script).resolve()
         ensure_episode_assets(sp)
-        ep, _ = synthesize_episode_assets(sp, force_tts=args.force_tts, bgm_override=args.bgm, theme_override=args.theme)
+        ep, _ = synthesize_episode_assets(sp, force_tts=args.force_tts, bgm_override=args.bgm, theme_override=args.theme, voice_override=args.voice)
         render_video_and_cover(ep, aspect=args.aspect, keep_dry=args.keep_dry, skip_qc=args.no_qc)
     elif args.command == "topic":
         sys.exit("💡 topic 命令已升级为对话内 AI 0 成本生成 episodes/<slug>/script.json，再用 `pipeline.py render` 出片。")
@@ -344,7 +346,7 @@ def main() -> None:
         targets = [Path(p).resolve() for p in args.scripts] if args.scripts else sorted((ROOT_DIR / "episodes").glob("*/script.json"))
         if not targets:
             sys.exit("⚠️ 未找到任何 script.json")
-        batch_render_episodes(targets, force=args.force, force_tts=args.force_tts, bgm_override=args.bgm, theme_override=args.theme, keep_dry=args.keep_dry, skip_qc=args.no_qc)
+        batch_render_episodes(targets, force=args.force, force_tts=args.force_tts, bgm_override=args.bgm, theme_override=args.theme, voice_override=args.voice, keep_dry=args.keep_dry, skip_qc=args.no_qc)
     elif args.command == "scout":
         import trend_scout
         res = trend_scout.scout_trends(tier_filter=args.tier, track_filter=args.track, region_filter=args.region, use_cache=not args.no_cache)

@@ -244,21 +244,23 @@ export const CollageScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v
   });
 
   const compact = cfg.items.length >= 3;
+  const { width, height } = useVideoConfig();
+  const isLandscape = width > height;
 
   return (
     <div
       style={{
         position: 'absolute',
-        top: 222,
-        left: 48,
-        right: 48,
-        height: 1065,
+        top: isLandscape ? 105 : 222,
+        left: isLandscape ? 110 : 48,
+        right: isLandscape ? 110 : 48,
+        height: isLandscape ? 785 : 1065,
         borderRadius: 24,
         background: pal.paper,
         border: `5px solid ${pal.cardBorder}`,
         boxShadow: isDark ? `0 24px 60px rgba(0,0,0,0.7), 0 0 36px ${th.accentGlow}` : '0 24px 60px rgba(0,0,0,0.58)',
         overflow: 'hidden',
-        padding: '26px 28px 24px',
+        padding: isLandscape ? '18px 28px 16px' : '26px 28px 24px',
         display: 'flex',
         flexDirection: 'column',
         fontFamily: FONT,
@@ -353,33 +355,35 @@ export const CollageScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v
           position: 'relative',
           flex: 1,
           display: 'flex',
-          flexDirection: 'column',
+          flexDirection: isLandscape ? 'row' : 'column',
+          alignItems: isLandscape ? 'stretch' : 'stretch',
           justifyContent: 'center',
           gap: compact ? 20 : 26,
         }}
       >
         {cfg.items.map((item, i) => (
-          <ClippingCard
-            key={i}
-            item={item}
-            start={itemStarts[i]}
-            idx={i}
-            paletteKey={paletteKey}
-            compact={compact}
-          />
+          <div key={i} style={isLandscape ? { flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' } : undefined}>
+            <ClippingCard
+              item={item}
+              start={itemStarts[i]}
+              idx={i}
+              paletteKey={paletteKey}
+              compact={compact || isLandscape}
+            />
+          </div>
         ))}
       </div>
 
       {/* 底部杂志结论条 */}
       {cfg.summary && frame >= summaryStart && (
-        <Pop start={summaryStart} from="up" style={{ position: 'relative', marginTop: 18 }}>
+        <Pop start={summaryStart} from="up" style={{ position: 'relative', marginTop: isLandscape ? 12 : 18 }}>
           <div
             style={{
               background: isDark ? '#FFE600' : '#111111',
               color: isDark ? '#111111' : '#FFE600',
-              padding: '18px 26px',
+              padding: isLandscape ? '12px 24px' : '18px 26px',
               borderRadius: 8,
-              fontSize: 38,
+              fontSize: isLandscape ? 30 : 38,
               fontWeight: 900,
               lineHeight: 1.3,
               boxShadow: '0 10px 24px rgba(0,0,0,0.35)',

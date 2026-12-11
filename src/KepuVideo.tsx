@@ -35,17 +35,33 @@ const GridBg: React.FC<{ id: string; size: number; stroke: string; strokeWidth: 
   </svg>
 );
 
-const SceneView: React.FC<{ scene: SceneItem; idx: number; accountName: string; duration: number }> = ({ scene, idx, accountName, duration }) => {
+const SceneView: React.FC<{
+  scene: SceneItem;
+  idx: number;
+  accountName: string;
+  duration: number;
+  prePauseFrames?: number;
+  minimalChannelsMode?: boolean;
+}> = ({ scene, idx, accountName, duration, prePauseFrames = 0, minimalChannelsMode = false }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
   const th = useTheme();
   const zoom = 1 + 0.045 * Math.min(1, frame / Math.max(1, duration));
   const bgZoom = 1.04 + 0.08 * Math.min(1, frame / Math.max(1, duration));
-  const showGlobalBg = Boolean(scene.visual.bgImage && scene.type !== 'hook' && scene.type !== 'video');
+  const showGlobalBg = Boolean(
+    scene.visual.bgImage && scene.type !== 'hook' && scene.type !== 'video' && scene.type !== 'psych'
+  );
+
+  const pauseMs = prePauseFrames > 0 ? (prePauseFrames * 1000) / fps : 0;
+  const syncedWords =
+    pauseMs > 0
+      ? (scene.words ?? []).map((w) => ({ ...w, startMs: w.startMs + pauseMs, endMs: w.endMs + pauseMs }))
+      : (scene.words ?? []);
 
   const resolvedCues = (scene.visual.sfxCues ?? []).map((c, i) => ({
     ...c,
-    frame: resolveCue(scene.words ?? [], fps, c.at, 6 + i * 24),
+    frame: resolveCue(syncedWords, fps, c.at, 6 + i * 24),
   }));
 
   let shakeX = 0;
@@ -62,13 +78,13 @@ const SceneView: React.FC<{ scene: SceneItem; idx: number; accountName: string; 
   }
 
   const engage = scene.visual.engagePrompt;
-  const engageStart = engage ? resolveCue(scene.words ?? [], fps, engage.at, 12) : -1;
+  const engageStart = engage ? resolveCue(syncedWords, fps, engage.at, 12) : -1;
   const engagePop = engage && frame >= engageStart ? spring({ frame: frame - engageStart, fps, config: { damping: 12, stiffness: 220, mass: 0.6 } }) : 0;
   const engageTone = engage?.tone ?? 'yellow';
   const engageBg = engageTone === 'red' ? th.red : engageTone === 'cyan' ? th.cyan : '#FFE600';
 
   return (
-    <SceneCtx.Provider value={{ words: scene.words ?? [], duration }}>
+    <SceneCtx.Provider value={{ words: syncedWords, duration }}>
       <AbsoluteFill>
         <Backdrop seed={`s${idx}`} />
         {showGlobalBg && scene.visual.bgImage && (
@@ -78,11 +94,11 @@ const SceneView: React.FC<{ scene: SceneItem; idx: number; accountName: string; 
           </AbsoluteFill>
         )}
         <AbsoluteFill style={{ transform: `translate(${shakeX}px, ${shakeY}px) scale(${zoom})` }}>
-          <SceneRenderer scene={scene} accountName={accountName} duration={duration} />
+          <SceneRenderer scene={scene} accountName={accountName} duration={duration} minimalChannelsMode={minimalChannelsMode} />
         </AbsoluteFill>
         {engage && frame >= engageStart && (
-          <div style={{ position: 'absolute', top: 1472, left: 48, right: 120, display: 'flex', justifyContent: 'center', zIndex: 65, pointerEvents: 'none', transform: `translateY(${(1 - engagePop) * 28}px) scale(${0.86 + engagePop * 0.14})`, opacity: Math.min(1, engagePop * 1.4) }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12, background: engageBg, color: engageTone === 'red' ? '#FFFFFF' : '#111111', fontFamily: FONT, fontSize: 34, fontWeight: 900, padding: '12px 28px', borderRadius: 999, border: '3px solid rgba(0,0,0,0.85)', boxShadow: '0 10px 28px rgba(0,0,0,0.45)', letterSpacing: 0.5 }}>
+          <div style={{ position: 'absolute', top: isLandscape ? 830 : 1472, left: isLandscape ? 120 : 48, right: 120, display: 'flex', justifyContent: 'center', zIndex: 65, pointerEvents: 'none', transform: `translateY(${(1 - engagePop) * 28}px) scale(${0.86 + engagePop * 0.14})`, opacity: Math.min(1, engagePop * 1.4) }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12, background: engageBg, color: engageTone === 'red' ? '#FFFFFF' : '#111111', fontFamily: FONT, fontSize: isLandscape ? 28 : 34, fontWeight: 900, padding: isLandscape ? '10px 24px' : '12px 28px', borderRadius: 999, border: '3px solid rgba(0,0,0,0.85)', boxShadow: '0 10px 28px rgba(0,0,0,0.45)', letterSpacing: 0.5 }}>
               <span>{engage.icon ?? '💬'}</span>
               <span>{engage.text}</span>
             </div>
@@ -132,7 +148,14 @@ export const KepuVideo: React.FC<{ episode: EpisodeScript }> = ({ episode }) => 
               return (
                 <React.Fragment key={scene.id}>
                   <TransitionSeries.Sequence durationInFrames={isLast ? d : d + TRANSITION_FRAMES}>
-                    <SceneView scene={scene} idx={i} accountName={accountName} duration={d} />
+                    <SceneView
+                      scene={scene}
+                      idx={i}
+                      accountName={accountName}
+                      duration={d}
+                      prePauseFrames={scene.prePauseFrames ?? 0}
+                      minimalChannelsMode={episode.minimalChannelsMode}
+                    />
                   </TransitionSeries.Sequence>
                   {!isLast && (
                     <TransitionSeries.Transition presentation={presentations[i % presentations.length] as never} timing={linearTiming({ durationInFrames: TRANSITION_FRAMES })} />
@@ -151,24 +174,52 @@ export const KepuVideo: React.FC<{ episode: EpisodeScript }> = ({ episode }) => 
             onDarkBg={scenes[activeIdx]?.type === 'video' && scenes[activeIdx]?.visual?.video?.layout !== 'framed'}
             styleC={episode.styleC}
             hideBrandLogo={episode.hideBrandLogo}
+            progressSteps={episode.progressSteps}
+            minimalChannelsMode={episode.minimalChannelsMode}
           />
 
-          {scenes.map((scene, i) => (
-            <Sequence key={scene.id} from={starts[i]} durationInFrames={scene.durationInFrames ?? 150}>
-              {scene.audioFile && <Audio src={staticFile(scene.audioFile)} />}
-              <KaraokeCaptions
-                words={scene.words ?? []}
-                emphasis={scene.visual.emphasis}
-                redWords={scene.visual.redWords}
-                styleVariant={episode.captionStyle ?? episode.styleC?.captionStyle}
-                avatar={episode.styleC?.captionAvatar ?? episode.styleC?.avatar}
-                maxChars={episode.styleC?.maxCaptionChars}
-              />
-            </Sequence>
-          ))}
-          {starts.slice(1).map((s, i) => (
-            <Sfx key={i} kind="whoosh" at={s - 6} volume={0.45} />
-          ))}
+          {scenes.map((scene, i) => {
+            const dur = scene.durationInFrames ?? 150;
+            const prePauseFrames = Math.max(0, scene.prePauseFrames ?? 0);
+            const audioAndCaptions = (
+              <>
+                {scene.audioFile && <Audio src={staticFile(scene.audioFile)} />}
+                <KaraokeCaptions
+                  words={scene.words ?? []}
+                  emphasis={scene.visual.emphasis}
+                  redWords={scene.visual.redWords}
+                  styleVariant={episode.captionStyle ?? episode.styleC?.captionStyle}
+                  avatar={episode.styleC?.captionAvatar ?? episode.styleC?.avatar}
+                  maxChars={episode.styleC?.maxCaptionChars}
+                />
+              </>
+            );
+            return (
+              <Sequence key={scene.id} from={starts[i]} durationInFrames={dur}>
+                {prePauseFrames > 0 ? (
+                  <Sequence from={prePauseFrames} durationInFrames={Math.max(1, dur - prePauseFrames)}>
+                    {audioAndCaptions}
+                  </Sequence>
+                ) : (
+                  audioAndCaptions
+                )}
+              </Sequence>
+            );
+          })}
+          {episode.theme !== 'dark_psych' &&
+            starts.slice(1).map((s, i) => {
+              const prevType = scenes[i]?.type;
+              const nextType = scenes[i + 1]?.type;
+              if (prevType === 'psych' || nextType === 'psych') return null;
+              return (
+                <Sfx
+                  key={i}
+                  kind="whoosh"
+                  at={s - 6}
+                  volume={episode.minimalChannelsMode ? 0.15 : 0.45}
+                />
+              );
+            })}
           {episode.bgmFile && <Audio src={staticFile(episode.bgmFile)} volume={episode.bgmVolume ?? 0.26} loop />}
         </AbsoluteFill>
       </SfxCtx.Provider>

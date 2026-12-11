@@ -1,0 +1,136 @@
+{
+  "slug": "self-cognition-curve",
+  "title": "自我认知曲线：最自信的时候，往往是懂得最少的时候",
+  "shortTitle": "最自信时往往懂得最少",
+  "coverTitle": [
+    "自我认知曲线"
+  ],
+  "topic": "用一条动态曲线看懂人一生的五个认知阶段：达克效应愚昧山峰、社会比较、镜中自我、冒名顶替综合征绝望之谷与自我同一性开悟之坡。",
+  "tags": [
+    "人性心理",
+    "自我认知",
+    "达克效应",
+    "认知觉醒",
+    "心理学"
+  ],
+  "pinQuestion": "对照最后那条完整的认知曲线，你觉得自己现在正处在哪一段？愚昧山峰、绝望之谷还是开悟之坡？评论区聊聊👇",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_psych",
+  "minimalChannelsMode": true,
+  "hideBrandLogo": true,
+  "bgm": "epic_curve_soar",
+  "bgmVolume": 0.85,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-curve",
+      "type": "curve",
+      "narration": "",
+      "durationSec": 46,
+      "visual": {
+        "curve": {
+          "topLabel": "自我认知曲线",
+          "closingQuestion": "你现在，在曲线的哪一段？",
+          "closingStartSec": 40.5,
+          "stages": [
+            {
+              "startSec": 0,
+              "endSec": 11,
+              "tag": "第一个道理",
+              "title": "达克效应",
+              "citation": "Dunning & Kruger · 1999",
+              "headline": "成绩垫底的人，以为自己超过六成人",
+              "stageBadge": "愚昧山峰",
+              "badgeColor": "#FBBF24",
+              "perceivedStart": 18,
+              "perceivedEnd": 96,
+              "actualStart": 12,
+              "actualEnd": 16,
+              "effect": "peak"
+            },
+            {
+              "startSec": 11,
+              "endSec": 18.5,
+              "tag": "第二个道理",
+              "title": "社会比较",
+              "citation": "Festinger · 1954",
+              "headline": "走进更大的世界，才看见满屏比你强的人",
+              "perceivedStart": 96,
+              "perceivedEnd": 40,
+              "actualStart": 16,
+              "actualEnd": 23,
+              "effect": "crowd_waves"
+            },
+            {
+              "startSec": 18.5,
+              "endSec": 26,
+              "tag": "第三个道理",
+              "title": "镜中自我",
+              "citation": "Cooley · 1902",
+              "headline": "我以为的我，其实是别人眼里的我",
+              "stageBadge": "绝望之谷",
+              "badgeColor": "#A855F7",
+              "perceivedStart": 40,
+              "perceivedEnd": 10,
+              "actualStart": 23,
+              "actualEnd": 30,
+              "effect": "mirrors",
+              "mirrorLabels": [
+                "爸妈眼里的我",
+                "老师眼里的我",
+                "喜欢的人眼里的我",
+                "同事眼里的我"
+              ]
+            },
+            {
+              "startSec": 26,
+              "endSec": 33.5,
+              "tag": "第四个道理",
+              "title": "冒名顶替综合征",
+              "citation": "Clance & Imes · 1978",
+              "headline": "哪怕升职拿奖，也总怀疑自己只是运气好",
+              "perceivedStart": 10,
+              "perceivedEnd": 24,
+              "actualStart": 30,
+              "actualEnd": 42,
+              "effect": "impostor_ring",
+              "ringText": "都是装出来的"
+            },
+            {
+              "startSec": 33.5,
+              "endSec": 40.5,
+              "tag": "第五个道理",
+              "title": "自我同一性",
+              "citation": "Erikson · 1968",
+              "headline": "知道自己是谁之前，必先穿过漫长低谷",
+              "stageBadge": "开悟之坡",
+              "badgeColor": "#34D399",
+              "perceivedStart": 24,
+              "perceivedEnd": 54,
+              "actualStart": 42,
+              "actualEnd": 60,
+              "effect": "helix"
+            },
+            {
+              "startSec": 40.5,
+              "endSec": 46,
+              "tag": "全景回望",
+              "title": "自我认知曲线",
+              "headline": "最自信的时候，往往懂得最少",
+              "perceivedStart": 54,
+              "perceivedEnd": 62,
+              "actualStart": 60,
+              "actualEnd": 65,
+              "effect": "panorama"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

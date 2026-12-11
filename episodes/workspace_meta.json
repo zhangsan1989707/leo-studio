@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "episodes": {
     "photocraft-rust-ps": {
       "platforms": {
@@ -473,7 +473,824 @@
         }
       },
       "legacyDetected": true
+    },
+    "self_checkout_full_zh": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": true,
+          "publishedAt": "2026-12-11 12:27",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "bystander-effect": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": true,
+          "publishedAt": "2026-12-10 19:00",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "dwarf-planet-ai-discovery": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": true,
+          "publishedAt": "2026-12-10 12:00",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "gaslighting-effect": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": true,
+          "publishedAt": "2026-12-09 19:00",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "cold-shower-dopamine": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": true,
+          "publishedAt": "2026-12-09 12:00",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "blood-test-50-cancers-2026": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": true,
+          "publishedAt": "2026-12-08 19:00",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "bennu-asteroid-life-2026": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": true,
+          "publishedAt": "2026-12-08 12:00",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "yawning-contagion": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": true,
+          "publishedAt": "2026-12-07 12:00",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "post-lunch-food-coma": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": true,
+          "publishedAt": "2026-12-06 12:00",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "happywan-vs-seedance": {
+      "platforms": {
+        "douyin": {
+          "published": true,
+          "publishedAt": "2026-12-10 12:30",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "screenpipe-stylec": {
+      "platforms": {
+        "douyin": {
+          "published": true,
+          "publishedAt": "2026-12-09 20:00",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "strata-local-ai": {
+      "platforms": {
+        "douyin": {
+          "published": true,
+          "publishedAt": "2026-12-09 12:09",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "mymusic-player": {
+      "platforms": {
+        "douyin": {
+          "published": true,
+          "publishedAt": "2026-12-08 21:00",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "ppt-master-native": {
+      "platforms": {
+        "douyin": {
+          "published": true,
+          "publishedAt": "2026-12-08 12:00",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "localsend": {
+      "platforms": {
+        "douyin": {
+          "published": true,
+          "publishedAt": "2026-12-07 12:00",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "filee-263-converter": {
+      "platforms": {
+        "douyin": {
+          "published": true,
+          "publishedAt": "2026-12-04 08:17",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "browser-use-ai-web": {
+      "platforms": {
+        "douyin": {
+          "published": true,
+          "publishedAt": "2026-12-11 14:34",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
     }
   },
-  "customIdeas": []
+  "customIdeas": [],
+  "articles": {
+    "nano-banana-3-test": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED129WX6FXTAvlI2qMkh_-KqjpsIMA88Hlb99MCSvinBohQ",
+      "pushedTitle": "Nano Banana 3实测：改图不重绘（附清单）",
+      "pushedAtBjt": "2026-12-09 12:47 BJT",
+      "pushedAtPst": "2026-12-08 20:47 PST"
+    },
+    "nvidia-2t-apple-spacex": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED127MHlaukxPBtR7V6Hs-VqIsUam7uRC-Lx_wfmeuQt0jX",
+      "pushedTitle": "英伟达市值蒸发2万亿！苹果与SpaceX凭什么反超它？",
+      "pushedAtBjt": "2026-12-09 16:02 BJT",
+      "pushedAtPst": "2026-12-09 00:02 PST"
+    },
+    "github-top5-ai-tools-dec": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED12701K8oX9k8TubQuaaJI3kEGi0xnVTr4S4Y_zV0zMqEu",
+      "pushedTitle": "12月GitHub最火AI开源工具榜！这5个必装（附配置）",
+      "pushedAtBjt": "2026-12-09 16:02 BJT",
+      "pushedAtPst": "2026-12-09 00:02 PST"
+    },
+    "gemini-4-cache-savings": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED12_cbh-yI7rLO4DQY952pZHJZ5xJoNqoU7INRw5C_ynRr",
+      "pushedTitle": "Gemini 4连发3大省钱王炸！免费12小时缓存（附配置）",
+      "pushedAtBjt": "2026-12-09 16:02 BJT",
+      "pushedAtPst": "2026-12-09 00:02 PST"
+    },
+    "claude-code-context-85": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED12_B1QEB2Q3kBR2qUg5Z5OrHmQBgEsZVW52F6DANnqfjD",
+      "pushedTitle": "Claude Code新版指南：省85%上下文的5招（附配置）",
+      "pushedAtBjt": "2026-12-09 16:02 BJT",
+      "pushedAtPst": "2026-12-09 00:02 PST"
+    },
+    "claude-code-3-hooks-safety": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED121CZpDaTPj-7npF7Xi4T1BLjTTXIUqOfHbIrLpTrtdHI",
+      "pushedTitle": "Claude Code乱删文件？3个Hook强制过安检（附配置）",
+      "pushedAtBjt": "2026-12-09 16:02 BJT",
+      "pushedAtPst": "2026-12-09 00:02 PST"
+    },
+    "coding-agent-npm-worm-defense": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED122edP1VGEZXJ4-5x2qLZOs_PN0abP44oRI0_GHKIKSzj",
+      "pushedTitle": "别让Coding Agent自动装包！npm蠕虫爆发，3招锁死防火墙",
+      "pushedAtBjt": "2026-12-09 16:03 BJT",
+      "pushedAtPst": "2026-12-09 00:03 PST"
+    },
+    "mps-ai-api-key-theft": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED124fwdBGrl93BN7LWvn0eEuv2hQV8v38U-o50bsG515CC",
+      "pushedTitle": "公安部点名！黑客专偷AI算力密钥，3步锁死天价账单",
+      "pushedAtBjt": "2026-12-09 16:03 BJT",
+      "pushedAtPst": "2026-12-09 00:03 PST"
+    },
+    "poteto-lauren-prompts": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED127d_IfDX24derekEuQyaz2o8kKd8qNguGMP8DW_OMSdg",
+      "pushedTitle": "497万围观！土豆姐4句AI狠话，省41%额度（附清单）",
+      "pushedAtBjt": "2026-12-09 16:17 BJT",
+      "pushedAtPst": "2026-12-09 00:17 PST"
+    },
+    "google-antigravity-2-full-guide": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED126bZ4RzxyZLnh-hZJz-_dg0W-2IMT2Xbm_79GeiAxyOw",
+      "pushedTitle": "一人管十个AI？谷歌Antigravity教程（附配置）",
+      "pushedAtBjt": "2026-12-11 11:15 BJT",
+      "pushedAtPst": "2026-12-10 19:15 PST"
+    },
+    "nscale-anthropic-45b-crash": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED12-5o91N9b_jFXM_VF3EwvqkQ_LnyVu7FzxwWvbzx8bY5",
+      "pushedTitle": "美股暴跌1586点！450亿AI算力停工，泡沫要破？",
+      "pushedAtBjt": "2026-12-11 11:15 BJT",
+      "pushedAtPst": "2026-12-10 19:15 PST"
+    },
+    "unitree-wangxingxing-robot-gpt-moment": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED126aoG8UlfhKTkZT8Fsny2nHBW4lji4TcJJkB1yG-4Wav",
+      "pushedTitle": "王兴兴突发研判！机器人GPT时刻将至，DeepSeek已入场",
+      "pushedAtBjt": "2026-12-11 11:15 BJT",
+      "pushedAtPst": "2026-12-10 19:15 PST"
+    }
+  }
 }

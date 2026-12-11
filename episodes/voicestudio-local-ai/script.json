@@ -20,7 +20,7 @@
   "accountName": "AI风向标",
   "accountTag": "AI TRENDS",
   "theme": "dark_yellow",
-  "voice": "zh-CN-YunxiNeural",
+  "voice": "voicestudio:02d716c5",
   "rate": "+22%",
   "bgm": "cyber_drive",
   "bgmVolume": 0.24,

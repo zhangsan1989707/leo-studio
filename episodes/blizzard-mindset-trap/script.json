@@ -1,0 +1,113 @@
+{
+  "slug": "blizzard-mindset-trap",
+  "title": "暴风雪夜车只能载一人，你会怎么选？90%的人都被第一反应骗了",
+  "shortTitle": "暴风雪夜车只能载一人",
+  "coverTitle": [
+    "思维定势"
+  ],
+  "topic": "暴风雪夜车站有病危老人、救命医生和梦中情人，车只能载一人，你会怎么选？打破思维定势，剪断必须我开车的隐形假设。",
+  "tags": [
+    "人性心理",
+    "思维定势",
+    "打破思维",
+    "认知觉醒",
+    "心理学"
+  ],
+  "pinQuestion": "实话实说，看到第 12 秒“如果是你，选谁？”的时候，你第一反应选了哪一个？评论区坦白👇",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_psych",
+  "minimalChannelsMode": true,
+  "hideBrandLogo": true,
+  "bgm": "tension_drop_15s",
+  "bgmVolume": 0.88,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-drama",
+      "type": "dramastage",
+      "narration": "",
+      "durationSec": 36,
+      "visual": {
+        "dramastage": {
+          "story": "blizzard_mindset",
+          "beats": [
+            {
+              "startSec": 0,
+              "endSec": 3.2,
+              "topText": "暴风雪夜，你开车经过一个车站",
+              "highlight": "一个车站",
+              "visualState": "snow_arrive"
+            },
+            {
+              "startSec": 3.2,
+              "endSec": 6.2,
+              "topText": "车站里站着一位病危的老人",
+              "highlight": "病危的老人",
+              "visualState": "elder_appear"
+            },
+            {
+              "startSec": 6.2,
+              "endSec": 9.0,
+              "topText": "一位曾经救过你命的医生",
+              "highlight": "救过你命的医生",
+              "visualState": "doctor_appear"
+            },
+            {
+              "startSec": 9.0,
+              "endSec": 11.8,
+              "topText": "还有你梦寐以求的恋人",
+              "highlight": "梦寐以求的恋人",
+              "visualState": "lover_appear"
+            },
+            {
+              "startSec": 11.8,
+              "endSec": 15.0,
+              "topText": "车只能载一个人，如果是你，选谁？",
+              "highlight": "选谁？",
+              "subText": "90%的人，都在三个人里纠结",
+              "visualState": "dilemma_choice"
+            },
+            {
+              "startSec": 15.0,
+              "endSec": 19.5,
+              "topText": "你被一个没说出口的假设框住了",
+              "highlight": "没说出口的假设",
+              "bigTitle": "思维定势",
+              "bigEn": "MINDSET",
+              "visualState": "flash_mindset"
+            },
+            {
+              "startSec": 19.5,
+              "endSec": 25.0,
+              "topText": "如果……不必是你开车呢？",
+              "highlight": "不必是你开车",
+              "assumptionText": "必须我开车",
+              "visualState": "cut_assumption"
+            },
+            {
+              "startSec": 25.0,
+              "endSec": 31.5,
+              "topText": "把车钥匙交给医生送老人去医院",
+              "highlight": "把车钥匙交给医生",
+              "subText": "而我，留下来陪恋人等车",
+              "visualState": "resolution_keys"
+            },
+            {
+              "startSec": 31.5,
+              "endSec": 36.0,
+              "topText": "跳出默认前提，答案往往就在眼前",
+              "highlight": "就在眼前",
+              "subText": "你第一反应中招了吗？评论区告诉我",
+              "visualState": "closing_quote"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -3,32 +3,9 @@
   "title": "为什么打哈欠会传染？你中招了吗",
   "shortTitle": "为什么打哈欠会传染",
   "coverTitle": [
-    "为什么打哈欠",
-    "会传染？"
+    "哈欠为何传染"
   ],
   "coverImage": "episodes/yawning-contagion/images/office_yawn_1.jpg",
-  "coverChips": [
-    {
-      "icon": "📊",
-      "label": "55% vs 21%",
-      "color": "#FBBF24"
-    },
-    {
-      "icon": "🧠",
-      "label": "自动模仿系统",
-      "color": "#38BDF8"
-    },
-    {
-      "icon": "👶",
-      "label": "约4岁后才明显",
-      "color": "#34D399"
-    },
-    {
-      "icon": "💬",
-      "label": "你中招了吗",
-      "color": "#F87171"
-    }
-  ],
   "topic": "打哈欠传染现象科普（Provine 实验 55% vs 21%、大脑自动模仿系统、约 4 岁后才明显）",
   "tags": [
     "冷知识",
@@ -37,14 +14,23 @@
     "科普",
     "涨知识"
   ],
-  "pinQuestion": "说实话：你看这条视频的时候打哈欠了吗？打了的扣1，没打的扣2，我看看有多少人中招。",
+  "pinQuestion": "你最容易在什么场合被传染打哈欠？开会、坐地铁还是看手机？评论区聊聊👇",
   "contentTrack": "extreme_science",
   "contentFormat": "short",
   "accountName": "AI风向标",
   "accountTag": "AI TRENDS",
   "theme": "dark_yellow",
+  "minimalChannelsMode": true,
+  "hideBrandLogo": true,
+  "progressSteps": [
+    "1.反常识",
+    "2.实验对比",
+    "3.大脑开关",
+    "4.4岁分界",
+    "5.速记卡"
+  ],
   "voice": "zh-CN-YunxiNeural",
-  "rate": "-12%",
+  "rate": "+18%",
   "bgm": "daily_hack",
   "bgmVolume": 0.2,
   "fps": 30,
@@ -54,15 +40,16 @@
     {
       "id": "scene-1-video-hook",
       "type": "video",
-      "narration": "为什么别人一打哈欠，你也忍不住想打？",
+      "narration": "看见别人打哈欠你也跟着张嘴？先别笑，这根本不是因为太困，而是大脑的共情开关被触发了！",
       "visual": {
         "kicker": "脑科学冷知识 · 传染性哈欠",
         "emphasis": [
-          "一打哈欠",
-          "忍不住想打"
+          "跟着张嘴",
+          "根本不是因为太困",
+          "共情开关被触发了"
         ],
         "redWords": [
-          "忍不住想打"
+          "共情开关被触发了"
         ],
         "video": {
           "fallbackImages": [
@@ -77,19 +64,20 @@
         },
         "lines": [
           {
-            "text": "为什么别人一打哈欠",
-            "tone": "white"
+            "text": "看见别人打哈欠你也跟着张嘴？",
+            "tone": "white",
+            "at": "跟着张嘴"
           },
           {
-            "text": "你也忍不住想打？",
+            "text": "不是因为太困，是共情开关被触发了！",
             "tone": "yellow",
-            "at": "忍不住想打"
+            "at": "共情开关被触发了"
           }
         ],
         "sfxCues": [
           {
             "kind": "whoosh",
-            "at": "忍不住想打",
+            "at": "共情开关被触发了",
             "volume": 0.45
           }
         ]
@@ -98,7 +86,7 @@
     {
       "id": "scene-2-bars-experiment",
       "type": "bars",
-      "narration": "实验里，约55%的人看完打哈欠视频，5分钟内就跟着打了；换成微笑视频，只有约21%。",
+      "narration": "经典心理实验里，约55%的人看完打哈欠视频，5分钟内就忍不住跟着张嘴；换成微笑视频，只有约21%，传染率直接翻了一倍多！",
       "visual": {
         "kicker": "Provine 经典实验",
         "title": "5分钟内跟着打哈欠的比例",
@@ -148,7 +136,7 @@
     {
       "id": "scene-3-flow-mirror",
       "type": "flow",
-      "narration": "科学家认为，大脑里有一套自动模仿系统：看见、听见，甚至只是读到『哈欠』，都可能按下同一个开关。",
+      "narration": "科学家发现，大脑里藏着一套自动模仿系统：不管是亲眼看见、竖耳听见，甚至只是心里读到『哈欠』两个字，都可能瞬间按下同一个开关。",
       "visual": {
         "kicker": "大脑自动模仿系统",
         "title": "三路触发同一个开关",
@@ -195,7 +183,8 @@
     {
       "id": "scene-4-timeline-age",
       "type": "timeline",
-      "narration": "有意思的是，这种传染大约4岁后才明显出现，因为它需要大脑先学会感受别人的状态。",
+      "prePauseFrames": 7,
+      "narration": "更有意思的是，这种传染大约4岁后才明显出现，而且关系越亲近的人之间越容易互相传染，因为它需要大脑先学会感受别人的状态。",
       "visual": {
         "kicker": "发育时间线",
         "title": "传染性哈欠约4岁后才明显出现",
@@ -207,6 +196,12 @@
         "redWords": [
           "4岁后"
         ],
+        "engagePrompt": {
+          "text": "⭐ 收藏这条脑科学冷知识 · 转给开会爱打哈欠的同事 👇",
+          "at": "感受别人的状态",
+          "icon": "🧠",
+          "tone": "yellow"
+        },
         "events": [
           {
             "year": "0 岁",
@@ -232,54 +227,40 @@
       }
     },
     {
-      "id": "scene-5-video-outro",
-      "type": "video",
-      "narration": "所以下次开会时一排人接连打哈欠，别急着说大家困了——也许只是大脑在悄悄同步。",
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "老实说，刷到这里你打哈欠了吗？打了扣一，忍住扣二，下期聊饭后犯困！",
       "visual": {
-        "kicker": "AI风向标 · 脑科学冷知识",
+        "kicker": "脑科学速记",
+        "bgImage": "episodes/yawning-contagion/images/meeting_row_yawn.jpg",
         "emphasis": [
-          "接连打哈欠",
-          "别急着说大家困了",
-          "大脑在悄悄同步"
+          "打哈欠了吗",
+          "打了扣一",
+          "忍住扣二"
         ],
-        "redWords": [
-          "大脑在悄悄同步"
-        ],
-        "video": {
-          "fallbackImages": [
-            "episodes/yawning-contagion/images/meeting_row_yawn.jpg",
-            "episodes/yawning-contagion/images/office_yawn_1.jpg"
-          ],
-          "fallbackImage": "episodes/yawning-contagion/images/meeting_row_yawn.jpg",
-          "motion": "cinematic",
-          "layout": "fullscreen",
-          "badge": "💬 说实话，你看这条视频打哈欠了吗？",
-          "muted": true
+        "summaryCard": {
+          "title": "哈欠传染 · 3条脑科学真相",
+          "subtitle": "转发测测身边谁最容易中招",
+          "items": [
+            {
+              "label": "55% vs 21%",
+              "desc": "看哈欠视频5分钟内传染率翻倍",
+              "tone": "yellow"
+            },
+            {
+              "label": "三路触发",
+              "desc": "看见、听见甚至读到都会触发镜像回路",
+              "tone": "cyan"
+            },
+            {
+              "label": "约4岁分界",
+              "desc": "大脑学会共情后传染才明显出现",
+              "tone": "green"
+            }
+          ]
         },
-        "lines": [
-          {
-            "text": "别急着说大家困了",
-            "tone": "white"
-          },
-          {
-            "text": "也许只是大脑在悄悄同步",
-            "tone": "yellow",
-            "at": "悄悄同步"
-          }
-        ],
-        "engagePrompt": {
-          "text": "你看这条视频打哈欠了吗？打了扣 1 / 没打扣 2 👇",
-          "at": "悄悄同步",
-          "icon": "💬",
-          "tone": "yellow"
-        },
-        "sfxCues": [
-          {
-            "kind": "whoosh",
-            "at": "悄悄同步",
-            "volume": 0.45
-          }
-        ]
+        "question": "说实话，看这条视频你打哈欠了吗？打了扣 1，忍住了扣 2",
+        "cta": "关注我"
       }
     }
   ]

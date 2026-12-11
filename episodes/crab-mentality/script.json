@@ -1,0 +1,216 @@
+{
+  "slug": "crab-mentality",
+  "title": "为什么最不想看你变好的人，往往就在你身边？",
+  "shortTitle": "为什么熟人最怕你变好",
+  "coverTitle": [
+    "螃蟹效应"
+  ],
+  "topic": "为什么把螃蟹放进敞口桶一只都爬不出去？心理学里的螃蟹效应揭示：最见不得你变好的往往不是陌生人，而是本来和你处于同一层级的熟人。",
+  "tags": [
+    "人性心理",
+    "心理学效应",
+    "认知觉醒",
+    "职场人际",
+    "科普"
+  ],
+  "pinQuestion": "你被身边熟人劝退过最扎心的一句话是什么？评论区写出来，看看多少人听过同款👇",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_psych",
+  "minimalChannelsMode": true,
+  "hideBrandLogo": true,
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+16%",
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.18,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-psych-hook",
+      "type": "psych",
+      "narration": "把一堆螃蟹放进敞口桶里，一只都爬不出去——不是桶太高，是底下的同伴总在把往上爬的那只拽下来。",
+      "visual": {
+        "kicker": "人性心理 · 经典隐喻",
+        "emphasis": [
+          "一只都爬不出去",
+          "总在把往上爬的那只拽下来"
+        ],
+        "redWords": [
+          "拽下来"
+        ],
+        "psych": {
+          "metaphor": "crab_bucket",
+          "headline": "一只都爬不出去",
+          "enSub": "THE CRAB MENTALITY",
+          "highlightWord": "爬不出去",
+          "subline": "不是桶太高，是底下的同伴总在往下拽",
+          "beats": [
+            {
+              "text": "不是桶壁太高",
+              "at": "不是桶太高"
+            },
+            {
+              "text": "是同伴总在把往上爬的拽下来",
+              "highlight": "拽下来",
+              "at": "拽下来",
+              "tone": "red"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-2-psych-name",
+      "type": "psych",
+      "narration": "心理学把这叫螃蟹效应：如果我也出不去，你也别想上去。最见不得你突然变好的，往往不是陌生人，而是本来和你差不多的人。",
+      "visual": {
+        "kicker": "社会心理学 · 群体拉平机制",
+        "emphasis": [
+          "螃蟹效应",
+          "你也别想上去",
+          "本来和你差不多的人"
+        ],
+        "redWords": [
+          "螃蟹效应"
+        ],
+        "psych": {
+          "metaphor": "spotlight_crowd",
+          "headline": "螃蟹效应",
+          "enSub": "IF I CAN'T HAVE IT, NEITHER CAN YOU",
+          "citation": "社会心理学 · 群体拉平机制",
+          "highlightWord": "螃蟹效应",
+          "beats": [
+            {
+              "text": "如果我也出不去，你也别想上去",
+              "highlight": "你也别想上去",
+              "at": "你也别想上去",
+              "tone": "red"
+            },
+            {
+              "text": "最怕你变好的，往往是本来和你一样的人",
+              "highlight": "本来和你一样",
+              "at": "本来和你差不多"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-3-psych-life",
+      "type": "psych",
+      "narration": "你想升职、做副业或者早起健身，身边立刻有人劝你：折腾啥啊，安稳点不好吗？表面是关心，底层是怕你拉开差距，显得他在原地踏步。",
+      "visual": {
+        "kicker": "职场与熟人圈",
+        "emphasis": [
+          "折腾啥啊",
+          "表面是关心",
+          "拉开差距",
+          "原地踏步"
+        ],
+        "redWords": [
+          "拉开差距"
+        ],
+        "psych": {
+          "metaphor": "eyes",
+          "headline": "“安稳点不好吗”",
+          "enSub": "DISGUISED AS CONCERN",
+          "highlightWord": "安稳点",
+          "beats": [
+            {
+              "text": "表面在劝你安稳，底层怕你拉开差距",
+              "highlight": "拉开差距",
+              "at": "拉开差距",
+              "tone": "red"
+            },
+            {
+              "text": "你一往上走，就照出了他的原地踏步",
+              "highlight": "原地踏步",
+              "at": "原地踏步"
+            }
+          ]
+        },
+        "engagePrompt": {
+          "text": "⭐ 收藏这条清醒提醒 · 转给正在默默努力的朋友 👇",
+          "at": "原地踏步",
+          "icon": "⚡",
+          "tone": "yellow"
+        }
+      }
+    },
+    {
+      "id": "scene-4-psych-reversal",
+      "type": "psych",
+      "prePauseFrames": 8,
+      "narration": "可停下来反问自己一句：当身边的熟人突然起飞时，你第一反应，是真心鼓掌，还是心里也悄悄酸了一下？",
+      "visual": {
+        "kicker": "自我觉察",
+        "emphasis": [
+          "反问自己一句",
+          "真心鼓掌",
+          "悄悄酸了一下"
+        ],
+        "redWords": [
+          "悄悄酸了一下"
+        ],
+        "psych": {
+          "metaphor": "mirror_reversal",
+          "headline": "反问自己一句",
+          "enSub": "THE MIRROR",
+          "highlightWord": "自己",
+          "beats": [
+            {
+              "text": "身边熟人突然起飞时",
+              "at": "突然起飞"
+            },
+            {
+              "text": "你是真心鼓掌，还是心里也悄悄酸了一下？",
+              "highlight": "悄悄酸了一下",
+              "at": "悄悄酸了一下",
+              "tone": "red"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你遇到过见不得你好的人吗？遇到扣一，没有扣二，下期拆解破窗效应。",
+      "visual": {
+        "kicker": "人性清醒速记",
+        "emphasis": [
+          "遇到扣一",
+          "没有扣二",
+          "破窗效应"
+        ],
+        "summaryCard": {
+          "title": "远离螃蟹桶 · 3条清醒法则",
+          "subtitle": "截图收藏 · 下次被泼冷水翻出来看",
+          "items": [
+            {
+              "label": "别争辩",
+              "desc": "永远叫不醒不想看你赢的人",
+              "tone": "red"
+            },
+            {
+              "label": "少汇报",
+              "desc": "事情没干成前，少向同圈层剧透",
+              "tone": "yellow"
+            },
+            {
+              "label": "先干成",
+              "desc": "拉开足够差距后，拉拽自然消失",
+              "tone": "green"
+            }
+          ]
+        },
+        "question": "你身边遇到过见不得你往上走的人吗？遇到扣 1，没有扣 2",
+        "cta": "关注我"
+      }
+    }
+  ]
+}

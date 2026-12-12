@@ -205,7 +205,7 @@ async def build_article(request: web.Request) -> web.Response:
     slug = request.match_info["slug"]
     try:
         body = await read_json_body(request)
-        rec = launch_mp_build(slug, with_cover=bool(body.get("withCover") or body.get("alsoCover")))
+        rec = launch_mp_build(slug, also_cover=bool(body.get("withCover") or body.get("alsoCover")))
         return json_ok({"ok": True, "task": rec.to_dict()}, status=202)
     except Exception as exc:
         return json_err(f"构建文章失败: {exc}", 500)

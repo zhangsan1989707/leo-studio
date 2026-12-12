@@ -971,13 +971,18 @@ def slim_episode_summary(summary: dict[str, Any]) -> dict[str, Any]:
     """裁剪总览列表不需要的巨型明细（123KB+ assets 槽位列表与完整报错文本），保留看板/复盘所需全部字段。"""
     assets = summary.get("assets") or {}
     val = summary.get("validation") or {}
+    total_clips = int(assets.get("totalClips", assets.get("total", 0)) or 0)
+    missing_clips = int(assets.get("missingClips", assets.get("missing", 0)) or 0)
+    ready_clips = max(0, total_clips - missing_clips)
     return {
         **summary,
         "assets": {
-            "total": assets.get("total", 0),
-            "ready": assets.get("ready", 0),
-            "missing": assets.get("missing", 0),
-            "items": [],
+            "totalClips": total_clips,
+            "missingClips": missing_clips,
+            "clips": [],
+            "total": total_clips,
+            "ready": ready_clips,
+            "missing": missing_clips,
         },
         "validation": {
             "status": val.get("status", "ok"),

@@ -114,7 +114,7 @@ def _launch_douyin_publish_job(slug: str, pipeline: str, body: dict[str, Any], s
     private_status = int(body.get("privateStatus", 0))
     if private_status not in (0, 1, 2):
         private_status = 0
-    comment_text = str(body.get("comment") or "").strip()
+    comment_text = str(body.get("comment") or body.get("commentText") or "").strip()
     auto_archive = bool(body.get("autoArchive", True))
     dry_run = bool(body.get("dryRun", False))
 

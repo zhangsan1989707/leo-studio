@@ -1,0 +1,281 @@
+{
+  "slug": "cancer-sugar-overdrive",
+  "title": "自然子刊重磅：不是饿死癌细胞，而是用糖撑爆它",
+  "shortTitle": "自然子刊发现用糖撑爆癌细胞",
+  "coverTitle": [
+    "自然子刊突破",
+    "用糖撑爆癌细胞"
+  ],
+  "coverImage": "episodes/cancer-sugar-overdrive/images/hero-cancer-cell.jpg",
+  "coverChips": [
+    {
+      "icon": "🧬",
+      "label": "自然子刊发布",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "⚡",
+      "label": "强推糖代谢过载",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🛡️",
+      "label": "切断脂肪退路",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🔬",
+      "label": "动物实验见效",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "2026年12月《自然·化学生物学》重磅发现：德克萨斯大学奥斯汀分校团队开发出新型双头龙抗癌分子，不再试图饿死癌细胞，而是强迫癌细胞疯狂烧糖同时切断它的脂肪备用能源，在动物实验中精准瓦解恶性黑色素瘤且基本不伤健康细胞。",
+  "tags": [
+    "硬核科普",
+    "前沿医学",
+    "自然杂志",
+    "生命科学",
+    "健康科普"
+  ],
+  "pinQuestion": "你觉得这套用糖撑爆癌细胞的新思路能早日落地吗？评论区聊聊你的看法！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "cosmic_voyage",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "自然子刊刚刚颠覆了几十年的抗癌思路！科学家发现，想消灭狡猾的癌细胞，与其拼命饿死它，不如反向操作，直接用糖把它活活撑爆！",
+      "visual": {
+        "kicker": "2026年12月《自然·化学生物学》",
+        "emphasis": [
+          "自然子刊",
+          "反向操作",
+          "用糖把它活活撑爆"
+        ],
+        "redWords": [
+          "用糖把它活活撑爆"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/cancer-sugar-overdrive/images/hero-cancer-cell.jpg",
+            "episodes/cancer-sugar-overdrive/images/glucose-molecule.jpg",
+            "episodes/cancer-sugar-overdrive/images/lab-research.jpg"
+          ],
+          "fallbackImage": "episodes/cancer-sugar-overdrive/images/hero-cancer-cell.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🧬 UT Austin × Nature Chemical Biology",
+          "muted": true,
+          "src": "episodes/cancer-sugar-overdrive/videos/broll-01.mp4"
+        },
+        "lines": [
+          {
+            "text": "《自然·化学生物学》重磅突破！",
+            "tone": "white",
+            "at": "自然子刊"
+          },
+          {
+            "text": "不是饿死，而是用糖撑爆癌细胞！",
+            "tone": "yellow",
+            "at": "用糖把它活活撑爆"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "自然子刊",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "活活撑爆",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-mechanism",
+      "type": "media",
+      "narration": "过去医生总想切断糖分来饿死肿瘤，但癌细胞太鸡贼了，一旦断糖它立刻切换去烧脂肪续命！这次德州大学奥斯汀分校团队设计出一种双头龙新分子！",
+      "visual": {
+        "kicker": "为什么传统断糖总失败",
+        "title": "双头龙新分子：一边踩油门，一边断退路",
+        "titleAt": "双头龙新分子",
+        "bgImage": "episodes/cancer-sugar-overdrive/images/lab-research.jpg",
+        "emphasis": [
+          "切换去烧脂肪续命",
+          "双头龙新分子"
+        ],
+        "redWords": [
+          "双头龙新分子"
+        ],
+        "media": {
+          "src": "episodes/cancer-sugar-overdrive/images/glucose-molecule.jpg",
+          "aspect": "16:9",
+          "badge": "🔬 亲电药物偶联物 EDCs",
+          "caption": "第一作者蒋晓丁与通讯作者 Ken Hsu 团队成果",
+          "pan": "zoom-in",
+          "at": "德州大学"
+        },
+        "explain": {
+          "text": "传统疗法堵住糖通道，癌细胞会迅速改烧脂肪酸逃生",
+          "at": "烧脂肪续命"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "双头龙新分子",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-dual",
+      "type": "collage",
+      "narration": "它的前半段狠狠踩下油门，把癌细胞烧糖的酶推到极限过载；紧接着释放后半段，一把锁死脂肪供能通道！癌细胞瞬间代谢崩溃，自己瓦解！",
+      "visual": {
+        "kicker": "两步精准瓦解机制",
+        "bgImage": "episodes/cancer-sugar-overdrive/images/hero-cancer-cell.jpg",
+        "emphasis": [
+          "推到极限过载",
+          "锁死脂肪供能通道",
+          "瞬间代谢崩溃"
+        ],
+        "redWords": [
+          "瞬间代谢崩溃"
+        ],
+        "collage": {
+          "masthead": "前沿医学快报 · 抗癌新解",
+          "issue": "NATURE CHEM BIOL 2026",
+          "headline": "两步组合拳，逼癌细胞进入代谢过载",
+          "subhead": "分子体积比传统 ADC 更小，能直达细胞内部靶点",
+          "palette": "dark",
+          "stamp": {
+            "text": "代谢崩溃",
+            "at": "瞬间代谢崩溃"
+          },
+          "items": [
+            {
+              "tag": "第一步 · 激活 PFKL 酶",
+              "title": "靶向分子强迫糖酵解飙到过载，制造剧烈代谢压力。",
+              "stat": "踩油门",
+              "src": "episodes/cancer-sugar-overdrive/images/hero-cancer-cell.jpg",
+              "at": "极限过载"
+            },
+            {
+              "tag": "第二步 · 抑制 CPT2 酶",
+              "title": "同步释放抑制剂，彻底切断脂肪酸备用能量。",
+              "stat": "断退路",
+              "src": "episodes/cancer-sugar-overdrive/images/glucose-molecule.jpg",
+              "at": "锁死脂肪"
+            }
+          ],
+          "summary": {
+            "text": "对黑色素瘤、肺癌、乳腺癌、肝癌等多类细胞有效",
+            "at": "瞬间代谢崩溃"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "瞬间代谢崩溃",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-media-result",
+      "type": "media",
+      "narration": "在恶性黑色素瘤小鼠实验里，它消灭了绝大多数癌细胞，还基本保住了健康细胞！虽然离人体临床还需更多验证，但这套反向破局的思路太惊艳了！",
+      "visual": {
+        "kicker": "精准减伤与客观进展",
+        "title": "动物实验精准击杀，同时保住健康细胞",
+        "titleAt": "保住了健康细胞",
+        "bgImage": "episodes/cancer-sugar-overdrive/images/lab-research.jpg",
+        "emphasis": [
+          "绝大多数癌细胞",
+          "保住了健康细胞",
+          "离人体临床还需更多验证"
+        ],
+        "redWords": [
+          "保住了健康细胞"
+        ],
+        "engagePrompt": {
+          "text": "🧬 转发给关心医学前沿的家人朋友 · 一起期待临床进展 👇",
+          "at": "离人体临床",
+          "icon": "🔬",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/cancer-sugar-overdrive/images/lab-research.jpg",
+          "aspect": "16:9",
+          "badge": "🧪 早期动物实验 · 仍需人体临床检验",
+          "caption": "相比传统大分子抗体药，制造更简单且能深入胞内靶点",
+          "pan": "zoom-in",
+          "at": "恶性黑色素瘤"
+        },
+        "explain": {
+          "text": "理性提示：目前处于实验室与小鼠阶段，尚未进入人体临床试验",
+          "at": "更多验证"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "保住了健康细胞",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你看好这种用糖撑爆癌细胞的新思路吗？点个推荐，关注我，评论区扣一一起期待早日落地临床！",
+      "visual": {
+        "kicker": "前沿科学快报",
+        "bgImage": "episodes/cancer-sugar-overdrive/images/hero-cancer-cell.jpg",
+        "emphasis": [
+          "点个推荐",
+          "关注我",
+          "评论区扣一"
+        ],
+        "engagePrompt": {
+          "text": "期待早日进入临床的评论区扣 1 👇",
+          "at": "评论区扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "2026年12月《自然·化学生物学》发布双头龙新分子",
+            "tone": "yellow"
+          },
+          {
+            "text": "强推糖代谢过载 + 锁死脂肪备用通路双杀肿瘤",
+            "tone": "cyan"
+          },
+          {
+            "text": "小鼠黑色素瘤显著消退，后续将推进临床前验证",
+            "tone": "green"
+          }
+        ],
+        "question": "你看好这套反向破局的抗癌新思路吗？评论区扣 1 一起期待！",
+        "cta": "点个「推荐」👍 · 关注我"
+      }
+    }
+  ]
+}

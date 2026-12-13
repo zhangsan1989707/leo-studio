@@ -1,0 +1,29 @@
+{
+  "slug": "mps-ai-api-key-theft",
+  "topicId": "mps-ai-api-key-theft",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "A",
+  "track": "bigtech_capital",
+  "title": "公安部点名！黑客专偷AI算力密钥，3步锁死天价账单",
+  "author": "Leohang",
+  "digest": "公安部点名！黑客专偷AI算力密钥倒卖，你的账号安全吗？ 这两天公安部网安局集中公布了一批打击黑客犯罪的典型案例，其中一个细节让所有用 AI 的企业和个人打工人瞬间清醒：不法分子不再只偷银行卡",
+  "template": "modern_minimal",
+  "collectionTag": "#AI与硅谷算力深度",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 85,
+  "scheduleDateBjt": "",
+  "scheduleSlotBjt": "20:30",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "layout": "news_red_gold_headline",
+    "bgImage": "assets/photo-02-server.jpg",
+    "fgImage": "assets/photo-01-hacker.jpg",
+    "badge": "权威预警 · AI算力密钥防盗",
+    "h1": "公安部点名AI盗号!",
+    "h2": "3步锁死天价算力账单",
+    "sub": "黑客专扫GitHub与本地.env · 附排查与止损清单  →"
+  },
+  "photos": []
+}

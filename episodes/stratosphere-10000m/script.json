@@ -1,0 +1,33 @@
+{
+  "slug": "stratosphere-10000m",
+  "title": "每次起飞穿云时总是剧烈颠簸，为什么民航客机一定要拼命爬升到一万米高空？",
+  "shortTitle": "为什么飞机非要飞在一万米",
+  "coverTitle": [
+    "为什么飞机非",
+    "要飞在一万米"
+  ],
+  "topic": "每次起飞穿云时总是剧烈颠簸，为什么民航客机一定要拼命爬升到一万米高空？",
+  "tags": [
+    "航空科普",
+    "物理",
+    "成长感悟",
+    "科学图鉴",
+    "励志"
+  ],
+  "pinQuestion": "你现在正处在「穿云颠簸期」还是「平稳巡航期」？",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "cosmic_voyage",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "standaloneRendered": true,
+  "scenes": [],
+  "durationSec": 53.5
+}

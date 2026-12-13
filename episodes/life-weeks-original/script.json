@@ -1,0 +1,46 @@
+{
+  "slug": "life-weeks-original",
+  "title": "30岁以后你以为还剩大半辈子？按体验换算，真正自由的时间只剩953周",
+  "shortTitle": "30岁后真正自由只剩953周",
+  "track": "人性心理",
+  "specs": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "durationSeconds": 55,
+    "durationFrames": 1650,
+    "anchorAge": 30,
+    "lifespanYears": 80,
+    "weeksPerYear": 52,
+    "totalWeeks": 4160,
+    "usedWeeks": 1560,
+    "remainingWeeks": 2600,
+    "sleepWeeks": 867,
+    "workRoutineWeeks": 780,
+    "freeWakingWeeks": 953
+  },
+  "sources": [
+    "Oliver Burkeman, Four Thousand Weeks: Time Management for Mortals (Farrar, Straus and Giroux, 2021)"
+  ],
+  "artDirection": {
+    "theme": "Obsidian Ledger & Brass Chronos Dial (黑曜石时间账本与黄铜日晷同心环)",
+    "palette": {
+      "bg": "#0F0D0B",
+      "surface": "#1A1613",
+      "text": "#F4EDE2",
+      "muted": "#A3988C",
+      "elapsed": "#D9534F",
+      "remaining": "#E5A93C",
+      "sage": "#5FA89D"
+    }
+  },
+  "beats": [
+    { "id": 1, "startFrame": 0, "endFrame": 105, "sec": "0.0-3.5", "zh": "30岁那年，我们总以为人生才刚过三分之一" },
+    { "id": 2, "startFrame": 105, "endFrame": 270, "sec": "3.5-9.0", "zh": "按80岁算，人生满打满算也就4160周，约四千个星期" },
+    { "id": 3, "startFrame": 270, "endFrame": 480, "sec": "9.0-16.0", "zh": "走到30岁，1560周已经花完，账面上还剩2600周" },
+    { "id": 4, "startFrame": 480, "endFrame": 750, "sec": "16.0-25.0", "zh": "扣掉睡觉867周、谋生与琐事780周，真正自由清醒的只剩953周" },
+    { "id": 5, "startFrame": 750, "endFrame": 1080, "sec": "25.0-36.0", "zh": "换算成体验：只剩50个盛夏、200本深读好书，和3到4次全力转身" },
+    { "id": 6, "startFrame": 1080, "endFrame": 1380, "sec": "36.0-46.0", "zh": "Burkeman在《Four Thousand Weeks》里点破：焦虑不是时间太少，而是总想把一切都塞进待办清单" },
+    { "id": 7, "startFrame": 1380, "endFrame": 1650, "sec": "46.0-55.0", "zh": "承认有限，反而是自由的起点。这周，先选一件真正值得花掉1/2600的事" }
+  ]
+}

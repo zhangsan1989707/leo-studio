@@ -188,6 +188,7 @@ async def create_douyin_schedule(request: web.Request) -> web.Response:
             return json_err("投稿文案不能为空", 400)
         if len(text) > 1000:
             return json_err(f"投稿文案共 {len(text)} 字，超出抖音 1000 字上限", 400)
+        comment_val = str(body.get("comment") or body.get("commentText") or "").strip()
         job = add_schedule(
             slug=slug,
             scheduled_at=dt.strftime("%Y-%m-%d %H:%M"),
@@ -199,7 +200,8 @@ async def create_douyin_schedule(request: web.Request) -> web.Response:
                 "coverTsp": body.get("coverTsp"),
                 "privateStatus": int(body.get("privateStatus", 0)),
                 "sendComment": bool(body.get("sendComment", False)),
-                "commentText": str(body.get("commentText") or "").strip(),
+                "comment": comment_val,
+                "commentText": comment_val,
                 "autoArchive": bool(body.get("autoArchive", True)),
                 "dryRun": bool(body.get("dryRun", False)),
             },

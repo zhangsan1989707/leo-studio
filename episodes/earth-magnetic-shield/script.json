@@ -1,0 +1,33 @@
+{
+  "slug": "earth-magnetic-shield",
+  "title": "此刻，太阳高能粒子正以每秒 400 公里的速度扑向地球——火星就是这样被剥光了大气。",
+  "shortTitle": "极光其实是地球挡枪的痕迹",
+  "coverTitle": [
+    "极光其实是地",
+    "球挡枪的痕迹"
+  ],
+  "topic": "此刻，太阳高能粒子正以每秒 400 公里的速度扑向地球——火星就是这样被剥光了大气。",
+  "tags": [
+    "天文科普",
+    "极光",
+    "地球磁场",
+    "科学图鉴",
+    "宇宙浪漫"
+  ],
+  "pinQuestion": "你亲眼见过极光吗？最想和谁一起去看一次？",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "cosmic_voyage",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "standaloneRendered": true,
+  "scenes": [],
+  "durationSec": 49.0
+}

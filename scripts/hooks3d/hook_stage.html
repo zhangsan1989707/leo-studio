@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kepu 3D Hook Stage</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #060a13;
+    }
+    canvas {
+      display: block;
+      width: 1280px;
+      height: 720px;
+    }
+  </style>
+  <script src="/node_modules/gsap/dist/gsap.min.js"></script>
+</head>
+<body>
+  <script type="module">
+    import * as THREE from '/node_modules/three/build/three.module.js';
+
+    const W = 1280;
+    const H = 720;
+
+    // 固定随机种子，确保逐帧与跨次渲染 100% 确定性
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function createSoftGlowTexture(innerHex, outerHex) {
+      const c = document.createElement('canvas');
+      c.width = 128;
+      c.height = 128;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(64, 64, 2, 64, 64, 64);
+      g.addColorStop(0, innerHex);
+      g.addColorStop(0.35, outerHex);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 128, 128);
+      const tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    function createBackdropTexture() {
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 0, 512);
+      g.addColorStop(0.0, '#060A13');
+      g.addColorStop(0.55, '#0C1627');
+      g.addColorStop(0.74, '#111D32');
+      g.addColorStop(1.0, '#050910');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 64, 512);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    let renderer, scene, camera, activeUpdater;
+
+    function setupBaseScene() {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: false,
+        preserveDrawingBuffer: true,
+        powerPreference: 'high-performance',
+      });
+      renderer.setSize(W, H, false);
+      renderer.setPixelRatio(1);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.18;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      document.body.innerHTML = '';
+      document.body.appendChild(renderer.domElement);
+
+      scene = new THREE.Scene();
+      scene.background = createBackdropTexture();
+      scene.fog = new THREE.FogExp2(0x070c18, 0.042);
+
+      camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 100);
+      camera.position.set(0, 0.25, 8.2);
+
+      // 暗夜暖金三点电影光
+      const amb = new THREE.AmbientLight(0x283652, 0.9);
+      scene.add(amb);
+
+      const keyLight = new THREE.PointLight(0xf5c26b, 48, 30, 1.4);
+      keyLight.position.set(4.5, 4.2, 5.5);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.PointLight(0x60d4c8, 30, 26, 1.5);
+      rimLight.position.set(-5.2, 2.2, -3.5);
+      scene.add(rimLight);
+
+      const warmUnder = new THREE.PointLight(0xee6e60, 14, 18, 1.6);
+      warmUnder.position.set(0, -3.4, 3.0);
+      scene.add(warmUnder);
+    }
+
+    function addStarDust(seed, count = 1500, spread = 16) {
+      const rand = mulberry32(seed);
+      const positions = new Float32Array(count * 3);
+      const colors = new Float32Array(count * 3);
+      const cGold = new THREE.Color(0xf5c26b);
+      const cWhite = new THREE.Color(0xe6edf8);
+      const cTeal = new THREE.Color(0x60d4c8);
+
+      for (let i = 0; i < count; i++) {
+        positions[i * 3] = (rand() - 0.5) * spread;
+        positions[i * 3 + 1] = (rand() - 0.5) * (spread * 0.62);
+        positions[i * 3 + 2] = (rand() - 0.5) * spread - 1.5;
+        const pick = rand();
+        const col = pick < 0.52 ? cGold : pick < 0.85 ? cWhite : cTeal;
+        colors[i * 3] = col.r;
+        colors[i * 3 + 1] = col.g;
+        colors[i * 3 + 2] = col.b;
+      }
+
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+      const mat = new THREE.PointsMaterial({
+        size: 0.14,
+        map: createSoftGlowTexture('rgba(255,255,255,1)', 'rgba(245,194,107,0.45)'),
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.82,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      });
+      const pts = new THREE.Points(geom, mat);
+      scene.add(pts);
+      return pts;
+    }
+
+    /* ---------------- Preset 1: 深空分光棱镜 (prism) ---------------- */
+    function buildPrismScene(cfg) {
+      const dust = addStarDust(cfg.seed || 101, 1600, 18);
+
+      const prismGroup = new THREE.Group();
+      prismGroup.position.set(0, -0.35, 0);
+      scene.add(prismGroup);
+
+      // 物理玻璃三棱镜
+      const prismGeo = new THREE.CylinderGeometry(1.75, 1.75, 2.55, 3, 1);
+      const prismMat = new THREE.MeshPhysicalMaterial({
+        color: 0xd8e8ff,
+        metalness: 0.08,
+        roughness: 0.06,
+        transmission: 0.88,
+        thickness: 1.8,
+        ior: 1.54,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.05,
+        transparent: true,
+        opacity: 0.92,
+      });
+      const prismMesh = new THREE.Mesh(prismGeo, prismMat);
+      prismMesh.rotation.x = Math.PI * 0.12;
+      prismGroup.add(prismMesh);
+
+      // 棱镜金边高光线框
+      const edges = new THREE.EdgesGeometry(prismGeo);
+      const wire = new THREE.LineSegments(
+        edges,
+        new THREE.LineBasicMaterial({ color: 0xf5c26b, transparent: true, opacity: 0.72 })
+      );
+      prismMesh.add(wire);
+
+      // 入射白光束
+      const inGeo = new THREE.CylinderGeometry(0.045, 0.045, 7.5, 16);
+      inGeo.rotateZ(Math.PI / 2);
+      const inBeam = new THREE.Mesh(
+        inGeo,
+        new THREE.MeshBasicMaterial({
+          color: 0xffffff,
+          transparent: true,
+          opacity: 0.9,
+          blending: THREE.AdditiveBlending,
+        })
+      );
+      inBeam.position.set(-4.1, -0.35, 0);
+      inBeam.rotation.z = -0.11;
+      scene.add(inBeam);
+
+      // 5 束色散暖金/青/珊瑚体积光束
+      const rayDefs = [
+        { color: 0xf5c26b, angle: 0.28, radius: 0.075 },
+        { color: 0xffdf99, angle: 0.14, radius: 0.055 },
+        { color: 0xffffff, angle: 0.0, radius: 0.045 },
+        { color: 0x60d4c8, angle: -0.14, radius: 0.055 },
+        { color: 0xee6e60, angle: -0.28, radius: 0.06 },
+      ];
+      const outBeams = rayDefs.map((rd) => {
+        const g = new THREE.CylinderGeometry(rd.radius * 0.5, rd.radius * 2.2, 8.2, 16, 1, true);
+        g.rotateZ(Math.PI / 2);
+        g.translate(4.1, 0, 0);
+        const m = new THREE.Mesh(
+          g,
+          new THREE.MeshBasicMaterial({
+            color: rd.color,
+            transparent: true,
+            opacity: 0.62,
+            side: THREE.DoubleSide,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          })
+        );
+        m.position.set(0.3, -0.35, 0);
+        m.rotation.z = rd.angle;
+        scene.add(m);
+        return m;
+      });
+
+      // 核心散射光晕精灵
+      const coreSprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: createSoftGlowTexture('rgba(255,248,225,1)', 'rgba(245,194,107,0.45)'),
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        })
+      );
+      coreSprite.position.set(0.1, -0.35, 0.4);
+      coreSprite.scale.set(3.2, 3.2, 1);
+      scene.add(coreSprite);
+
+      const state = { camZ: 9.2, camX: -0.7, spread: 0.12, prismRotY: -0.45, glowScale: 2.0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(state, { camZ: 7.4, camX: 0.45, duration: 5.0, ease: 'power2.inOut' }, 0);
+      tl.to(state, { spread: 1.0, duration: 2.2, ease: 'expo.out' }, 0.2);
+      tl.to(state, { prismRotY: 0.58, duration: 5.0, ease: 'sine.inOut' }, 0);
+      tl.to(state, { glowScale: 4.1, duration: 1.8, ease: 'power3.out' }, 0.3);
+
+      return (t) => {
+        tl.time(t, true);
+        camera.position.set(state.camX, 0.2 + Math.sin(t * 0.7) * 0.14, state.camZ);
+        camera.lookAt(0, -0.3, 0);
+        prismGroup.rotation.y = state.prismRotY;
+        prismGroup.position.y = -0.35 + Math.sin(t * 1.4) * 0.08;
+        outBeams.forEach((b, i) => {
+          b.scale.x = 0.05 + state.spread * 0.95;
+          b.rotation.z = rayDefs[i].angle * (0.45 + state.spread * 0.55);
+          b.material.opacity = (0.35 + 0.35 * state.spread) * (0.88 + Math.sin(t * 2.5 + i) * 0.12);
+        });
+        coreSprite.scale.set(state.glowScale, state.glowScale, 1);
+        dust.rotation.y = t * 0.045;
+        dust.position.y = Math.sin(t * 0.4) * 0.12;
+      };
+    }
+
+    /* ---------------- Preset 2: 暗夜裂变金球 (fractured_sphere) ---------------- */
+    function buildFracturedSphereScene(cfg) {
+      const dust = addStarDust(cfg.seed || 202, 1800, 16);
+      const group = new THREE.Group();
+      group.position.set(0, -0.32, 0);
+      scene.add(group);
+
+      // 内核：炙热暖金发光核
+      const core = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.95, 3),
+        new THREE.MeshStandardMaterial({
+          color: 0xf5c26b,
+          emissive: 0xf5a638,
+          emissiveIntensity: 2.6,
+          roughness: 0.25,
+          metalness: 0.5,
+        })
+      );
+      group.add(core);
+
+      const coreGlow = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: createSoftGlowTexture('rgba(255,245,210,1)', 'rgba(245,194,107,0.5)'),
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        })
+      );
+      coreGlow.scale.set(3.8, 3.8, 1);
+      group.add(coreGlow);
+
+      // 外壳裂片（20 个独立三角锥面，由 GSAP 控制从闭合到优雅裂开）
+      const baseGeo = new THREE.IcosahedronGeometry(1.75, 1).toNonIndexed();
+      const posAttr = baseGeo.attributes.position;
+      const shards = [];
+      const shellMat = new THREE.MeshStandardMaterial({
+        color: 0x131b2b,
+        metalness: 0.82,
+        roughness: 0.28,
+        side: THREE.DoubleSide,
+      });
+      const edgeMat = new THREE.LineBasicMaterial({ color: 0xf5c26b, transparent: true, opacity: 0.55 });
+
+      for (let i = 0; i < posAttr.count; i += 3) {
+        const v0 = new THREE.Vector3().fromBufferAttribute(posAttr, i);
+        const v1 = new THREE.Vector3().fromBufferAttribute(posAttr, i + 1);
+        const v2 = new THREE.Vector3().fromBufferAttribute(posAttr, i + 2);
+        const center = new THREE.Vector3().add(v0).add(v1).add(v2).divideScalar(3);
+        const dir = center.clone().normalize();
+
+        const triGeo = new THREE.BufferGeometry();
+        const verts = new Float32Array([
+          v0.x - center.x, v0.y - center.y, v0.z - center.z,
+          v1.x - center.x, v1.y - center.y, v1.z - center.z,
+          v2.x - center.x, v2.y - center.y, v2.z - center.z,
+        ]);
+        triGeo.setAttribute('position', new THREE.BufferAttribute(verts, 3));
+        triGeo.computeVertexNormals();
+
+        const mesh = new THREE.Mesh(triGeo, shellMat);
+        mesh.position.copy(center);
+        mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(triGeo), edgeMat));
+        group.add(mesh);
+        shards.push({ mesh, basePos: center, dir, phase: (i % 11) * 0.4 });
+      }
+
+      // 外围暖金轨道环
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(2.65, 0.025, 16, 120),
+        new THREE.MeshBasicMaterial({ color: 0xf5c26b, transparent: true, opacity: 0.55 })
+      );
+      ring.rotation.x = Math.PI * 0.42;
+      group.add(ring);
+
+      const state = { crack: 0.06, camZ: 8.4, rotY: 0, corePulse: 1.0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(state, { crack: 0.82, duration: 2.8, ease: 'expo.out' }, 0.35);
+      tl.to(state, { camZ: 6.9, duration: 5.0, ease: 'power2.inOut' }, 0);
+      tl.to(state, { rotY: 1.15, duration: 5.0, ease: 'sine.inOut' }, 0);
+      tl.to(state, { corePulse: 1.35, duration: 2.2, ease: 'power3.out' }, 0.5);
+
+      return (t) => {
+        tl.time(t, true);
+        camera.position.set(Math.sin(t * 0.45) * 0.45, 0.15, state.camZ);
+        camera.lookAt(0, -0.32, 0);
+        group.rotation.y = state.rotY;
+        group.rotation.x = Math.sin(t * 0.6) * 0.12;
+        shards.forEach((s) => {
+          const dist = state.crack * (0.75 + Math.sin(t * 1.4 + s.phase) * 0.08);
+          s.mesh.position.copy(s.basePos).addScaledVector(s.dir, dist);
+          s.mesh.rotation.x = dist * 0.35;
+          s.mesh.rotation.y = dist * 0.25;
+        });
+        const gs = (3.4 + Math.sin(t * 3.0) * 0.35) * state.corePulse;
+        coreGlow.scale.set(gs, gs, 1);
+        ring.rotation.z = t * 0.35;
+        dust.rotation.y = -t * 0.04;
+      };
+    }
+
+    /* ---------------- Preset 3: 三滴悬空微光泪滴 (teardrops) ---------------- */
+    function buildTeardropsScene(cfg) {
+      const dust = addStarDust(cfg.seed || 303, 1400, 15);
+
+      // 构造平滑 3D 泪滴旋转曲面
+      const pts = [];
+      for (let i = 0; i <= 28; i++) {
+        const u = i / 28; // 0 = 底部圆弧, 1 = 顶部尖端
+        const y = (u - 0.38) * 2.1;
+        const r = Math.sin(u * Math.PI) * Math.pow(1 - u * 0.52, 0.72) * 0.72;
+        pts.push(new THREE.Vector2(Math.max(0.002, r), y));
+      }
+      const dropGeo = new THREE.LatheGeometry(pts, 48);
+
+      const dropDefs = [
+        { x: -2.25, y: -0.25, z: -0.6, scale: 0.86, tint: 0x9fd8e8, glow: 'rgba(96,212,200,0.45)' },
+        { x: 0.0, y: -0.05, z: 0.35, scale: 1.15, tint: 0xfff0cc, glow: 'rgba(245,194,107,0.55)' },
+        { x: 2.25, y: -0.3, z: -0.5, scale: 0.88, tint: 0xffccb8, glow: 'rgba(238,110,96,0.42)' },
+      ];
+
+      const drops = dropDefs.map((dd) => {
+        const g = new THREE.Group();
+        g.position.set(dd.x, dd.y, dd.z);
+        const mat = new THREE.MeshPhysicalMaterial({
+          color: dd.tint,
+          metalness: 0.05,
+          roughness: 0.04,
+          transmission: 0.92,
+          thickness: 1.6,
+          ior: 1.38,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.02,
+          transparent: true,
+          opacity: 0.94,
+        });
+        const mesh = new THREE.Mesh(dropGeo, mat);
+        mesh.scale.setScalar(dd.scale);
+        g.add(mesh);
+
+        const halo = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: createSoftGlowTexture('rgba(255,255,255,0.85)', dd.glow),
+            transparent: true,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          })
+        );
+        halo.scale.set(2.4 * dd.scale, 2.8 * dd.scale, 1);
+        g.add(halo);
+        scene.add(g);
+        return { g, base: dd };
+      });
+
+      // 暗夜反光水面线（保持在下方不干扰字幕）
+      const water = new THREE.Mesh(
+        new THREE.PlaneGeometry(32, 16),
+        new THREE.MeshStandardMaterial({ color: 0x081020, metalness: 0.88, roughness: 0.16 })
+      );
+      water.rotation.x = -Math.PI / 2;
+      water.position.y = -2.25;
+      scene.add(water);
+
+      const state = { camZ: 8.6, lift: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(state, { camZ: 7.2, duration: 5.0, ease: 'power2.inOut' }, 0);
+      tl.to(state, { lift: 1.0, duration: 2.4, ease: 'expo.out' }, 0.15);
+
+      return (t) => {
+        tl.time(t, true);
+        camera.position.set(Math.sin(t * 0.5) * 0.55, 0.12, state.camZ);
+        camera.lookAt(0, -0.25, 0);
+        drops.forEach((d, i) => {
+          const bob = Math.sin(t * 1.6 + i * 1.4) * 0.16;
+          d.g.position.y = d.base.y - (1 - state.lift) * 0.7 + bob;
+          d.g.rotation.y = t * 0.42 + i * 0.8;
+        });
+        dust.rotation.y = t * 0.03;
+      };
+    }
+
+    /* ---------------- Preset 4: 巨幅发光 3D 进度环 (progress_halo) ---------------- */
+    function buildProgressHaloScene(cfg) {
+      const dust = addStarDust(cfg.seed || 404, 1400, 16);
+      const targetPct = Math.max(0.05, Math.min(1.0, (cfg.percent ?? 87) / 100));
+
+      const group = new THREE.Group();
+      group.position.set(0, -0.32, 0);
+      scene.add(group);
+
+      // 暗金背景轨道环
+      const track = new THREE.Mesh(
+        new THREE.TorusGeometry(2.15, 0.12, 24, 128),
+        new THREE.MeshStandardMaterial({ color: 0x1a253a, metalness: 0.75, roughness: 0.35 })
+      );
+      group.add(track);
+
+      // 细外环装饰刻度
+      const outerThin = new THREE.Mesh(
+        new THREE.TorusGeometry(2.55, 0.018, 12, 128),
+        new THREE.MeshBasicMaterial({ color: 0x60d4c8, transparent: true, opacity: 0.45 })
+      );
+      group.add(outerThin);
+
+      // 动态扫掠发光金弧（通过分段小圆柱/球拼接实现任意帧精确弧长）
+      const segCount = 96;
+      const segs = [];
+      const segGeo = new THREE.SphereGeometry(0.145, 14, 14);
+      const segMat = new THREE.MeshStandardMaterial({
+        color: 0xf5c26b,
+        emissive: 0xf5b248,
+        emissiveIntensity: 1.85,
+        metalness: 0.6,
+        roughness: 0.2,
+      });
+
+      for (let i = 0; i < segCount; i++) {
+        const theta = Math.PI * 0.5 - (i / segCount) * Math.PI * 2;
+        const m = new THREE.Mesh(segGeo, segMat);
+        m.position.set(Math.cos(theta) * 2.15, Math.sin(theta) * 2.15, 0.04);
+        m.visible = false;
+        group.add(m);
+        segs.push(m);
+      }
+
+      const headSpark = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: createSoftGlowTexture('rgba(255,255,255,1)', 'rgba(245,194,107,0.75)'),
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        })
+      );
+      headSpark.scale.set(1.4, 1.4, 1);
+      group.add(headSpark);
+
+      const state = { sweep: 0.02, camZ: 8.6, tiltY: -0.28 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(state, { sweep: targetPct, duration: 2.6, ease: 'expo.out' }, 0.2);
+      tl.to(state, { camZ: 7.45, tiltY: 0.14, duration: 5.0, ease: 'power2.inOut' }, 0);
+
+      return (t) => {
+        tl.time(t, true);
+        camera.position.set(0, 0.08, state.camZ);
+        camera.lookAt(0, -0.32, 0);
+        group.rotation.y = state.tiltY;
+        group.rotation.x = Math.sin(t * 0.8) * 0.08;
+
+        const activeCount = Math.max(1, Math.round(state.sweep * segCount));
+        for (let i = 0; i < segCount; i++) {
+          segs[i].visible = i < activeCount;
+        }
+        const tipAngle = Math.PI * 0.5 - state.sweep * Math.PI * 2;
+        headSpark.position.set(Math.cos(tipAngle) * 2.15, Math.sin(tipAngle) * 2.15, 0.12);
+        dust.rotation.z = t * 0.04;
+      };
+    }
+
+    window.initHook = function (config = {}) {
+      setupBaseScene();
+      const preset = config.preset || 'prism';
+      if (preset === 'fractured_sphere') {
+        activeUpdater = buildFracturedSphereScene(config);
+      } else if (preset === 'teardrops') {
+        activeUpdater = buildTeardropsScene(config);
+      } else if (preset === 'progress_halo') {
+        activeUpdater = buildProgressHaloScene(config);
+      } else {
+        activeUpdater = buildPrismScene(config);
+      }
+      activeUpdater(0);
+      renderer.render(scene, camera);
+      return true;
+    };
+
+    window.seekFrame = function (tSec) {
+      if (activeUpdater) {
+        activeUpdater(tSec);
+        renderer.render(scene, camera);
+      }
+      return true;
+    };
+  </script>
+</body>
+</html>

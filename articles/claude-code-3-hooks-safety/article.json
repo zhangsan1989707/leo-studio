@@ -1,0 +1,29 @@
+{
+  "slug": "claude-code-3-hooks-safety",
+  "topicId": "claude-code-3-hooks-safety",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "B",
+  "track": "ai_tools_config",
+  "title": "Claude Code乱删文件？3个Hook强制过安检（附配置）",
+  "author": "Leohang",
+  "digest": "Claude Code 乱删文件？加上这 3 个 Hook，每次操作强制过安检 你写在规则里的禁令 AI 会忘，但写进 Hook 里的安检脚本不会。 上周五改线上配置时，我明明在 CLAUD",
+  "template": "modern_minimal",
+  "collectionTag": "#Claude Code 实战",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 85,
+  "scheduleDateBjt": "",
+  "scheduleSlotBjt": "20:30",
+  "hasRealPersonOrEvent": false,
+  "cover": {
+    "layout": "canva_deep_blue_tech",
+    "bgImage": "assets/01-hooks-checkpoint.png",
+    "fgImage": "",
+    "badge": "CLAUDE CODE · 防失控实战",
+    "h1": "Claude Code乱删文件?",
+    "h2": "3个Hook强制过安检",
+    "sub": "拦住rm -rf与高危改写 · 每次操作先审计"
+  },
+  "photos": []
+}

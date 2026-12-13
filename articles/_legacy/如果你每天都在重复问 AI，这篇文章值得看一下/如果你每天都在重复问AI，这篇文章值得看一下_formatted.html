@@ -1,0 +1,511 @@
+<!-- ⚠️ 标题请在微信公众号编辑器中单独填写 -->
+<!-- Title: 如果你每天都在重复问AI，这篇文章值得看一下 -->
+
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif; line-height: 1.8; color: #333; padding: 15px; max-width: 100%; box-sizing: border-box; background-color: #ffffff; text-indent: 0;">
+
+    <!-- 导语块 -->
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 20px; text-align: left;">
+                <p style="margin: 0 0 10px; font-size: 16px; color: #007acc; font-weight: bold; text-indent: 0; text-align: left;">
+                    别再一句句 Prompt 了：2026 年，真正会用 AI 的人开始写 Loop
+                </p>
+                <p style="margin: 0; font-size: 15px; color: #444; text-indent: 0; text-align: left;">
+                    从"我指挥 AI"到"我设计一套会持续推进的系统"
+                </p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 开篇引入（原文表格） -->
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 25px;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 20px; text-align: left;">
+                <p style="margin: 0; font-size: 15px; color: #444; text-indent: 0; text-align: left;">
+                    过去两年，我们大多数人用 AI 的方式都差不多：写一句 prompt，等它回；读一遍，再补一句；继续等。<br>人一直握着工具，一回合一回合往前推。<br>但到了 2026 年年中，一个更关键的变化开始出现：你不再只是 prompt 一个 agent，而是设计那些替你持续 prompt agent 的循环。
+                </p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 开篇段落 -->
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        我第一次意识到这个变化，不是因为又出了一个新工具，也不是因为某个模型参数更漂亮。恰恰相反，是因为大家开始少聊"哪一个 AI 更聪明"，多聊"怎么让它自己把事往前推"。
+    </p>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        OpenClaw 作者 Peter Steinberger 说过一个很直白的观点：你不该再一条条去 prompt 编程 agent，而应该去设计那些替你 prompt agent 的循环。Claude Code 负责人 Boris Cherny 也提到类似经验：他已经不是每次都手动 prompt Claude，而是让一堆 loop 去 prompt Claude、决定下一步；他的工作变成了写 loop。后来 Addy Osmani 把这件事叫作 Loop Engineering，循环工程。
+    </p>
+
+    <p style="margin-bottom: 25px; text-indent: 0; text-align: left;">
+        这个词听起来有点抽象。换成人话就是：不要再把 AI 当成一个需要你不停催的助手，而是把它放进一套能观察、判断、行动、验证的流程里。人负责说清楚目标，定义边界，承担结果；中间那些反复问、反复查、反复改的动作，可以交给循环。
+    </p>
+
+    <!-- 01 先别管工具名，先看懂 Loop 的形状 -->
+    <h2 style="margin: 40px 0 20px; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">01</span>
+        <span style="display: inline-block; font-size: 20px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">
+            先别管工具名，先看懂 Loop 的形状
+        </span>
+    </h2>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        很多人一听 Loop Engineering，第一反应是去找命令：Claude Code 怎么写？Codex 怎么配？OpenCode 有没有同款？这个顺序反了。工具每个月都会变，真正值得记住的是形状。
+    </p>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        一个 loop 和普通定时任务最大的差别，是里面多了一个会判断下一步的 agent。cron 只能按时间跑一段写死的脚本；loop 会先看当前状态，再挑动作，执行之后检查结果，然后决定继续、重试、回滚，还是停下来。
+    </p>
+
+    <!-- 一个循环最小的内核（原文表格） -->
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+        <tr>
+            <td style="background-color: #fffaf0; border-left: 5px solid #ff9800; padding: 15px; font-size: 15px; color: #666; text-indent: 0;">
+                <p style="margin: 0 0 10px; text-indent: 0;"><strong style="color: #ff9800;">一个循环最小的内核</strong></p>
+                <p style="margin: 0 0 5px; text-indent: 0;">Observe：观察现在发生了什么。</p>
+                <p style="margin: 0 0 5px; text-indent: 0;">Decide：判断下一步该做什么。</p>
+                <p style="margin: 0 0 5px; text-indent: 0;">Act：调用工具执行动作。</p>
+                <p style="margin: 0 0 5px; text-indent: 0;">Verify：检查结果是否达标。</p>
+                <p style="margin: 0; text-indent: 0;">State：把这次运行的结果写到外部状态里，留给下一次读。</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 六件套卡片 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+        <tr>
+            <td style="background-color: #fffaf0; border-left: 5px solid #ff9800; padding: 15px; font-size: 15px; color: #666; text-indent: 0;">
+                <p style="margin: 0 0 8px; text-indent: 0;"><strong>🔑 Loop 六件套：</strong>心跳、执行者、技能、工具连接器、检查者、状态层</p>
+                <p style="margin: 0; text-indent: 0;">把形状看懂了，换什么 CLI 都能迁移；只背命令，过两个月就又要重学。</p>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin-bottom: 25px; text-indent: 0; text-align: left;">
+        这里最容易被新手忽略的是"状态"。模型每次跑完都会忘，状态文件就是让今天这次运行知道昨天干过什么、卡在哪里、哪些事情不要重复做。少了它，很多系统看起来像循环，其实只是每天重复同一个第一步。
+    </p>
+
+    <!-- 02 不是所有事情都配得上 Loop -->
+    <h2 style="margin: 40px 0 20px; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">02</span>
+        <span style="display: inline-block; font-size: 20px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">
+            不是所有事情都配得上 Loop
+        </span>
+    </h2>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        循环很有诱惑力。它看起来像是把"懒"工程化了：每天自动跑，自动查，自动改，自动开 PR。但真正用起来你会发现，很多事情不应该做成 loop。
+    </p>
+
+    <p style="margin-bottom: 10px; text-indent: 0; text-align: left;">
+        判断一件事值不值得做成 loop，先过三道筛子。
+    </p>
+
+    <!-- 三道筛子 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 15px;">
+                <strong style="color: #007acc;">🔁 重复：</strong><span style="font-size: 14px; color: #555;">这件事你做得够频繁，搭系统的成本能赚回来。</span>
+            </td>
+        </tr>
+    </table>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0fff4; border-left: 5px solid #10b981; padding: 15px;">
+                <strong style="color: #10b981;">✅ 可验：</strong><span style="font-size: 14px; color: #555;">你能说清楚"完成长什么样"，最好能被测试、清单、命令或另一个 agent 检查。</span>
+            </td>
+        </tr>
+    </table>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #fff5f0; border-left: 5px solid #ff6b35; padding: 15px;">
+                <strong style="color: #ff6b35;">💰 值得：</strong><span style="font-size: 14px; color: #555;">它消耗的 token、时间和风险，对得起产出。</span>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        三条都满足，它才值得拥有一个循环。缺一条，手动 prompt 或普通脚本反而更干净。
+    </p>
+
+    <p style="margin-bottom: 10px; text-indent: 0; text-align: left;">
+        还有一个更实用的分法：
+    </p>
+
+    <!-- 三种工作类型 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 15px;">
+                <strong style="color: #007acc;">⚙️ 流程型工作：</strong><span style="font-size: 14px; color: #555;">步骤和顺序都固定，比如发票匹配、固定报表生成。这类用脚本、RPA、定时任务就够了，不必上 agent。</span>
+            </td>
+        </tr>
+    </table>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0fff4; border-left: 5px solid #10b981; padding: 15px;">
+                <strong style="color: #10b981;">🤝 工具辅助型工作：</strong><span style="font-size: 14px; color: #555;">目标清楚，但过程需要人拍板。大多数 AI copilot 都在这里，人还在方向盘上。</span>
+            </td>
+        </tr>
+    </table>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #fff5f0; border-left: 5px solid #ff6b35; padding: 15px;">
+                <strong style="color: #ff6b35;">🎯 目标驱动型工作：</strong><span style="font-size: 14px; color: #555;">你给目标和边界，系统自己拆步骤、试错、检查、推进，高风险部分再交给人。这类才适合 loop。</span>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin-bottom: 25px; text-indent: 0; text-align: left;">
+        所以真正的问题不是"我要不要用最新的 agent 工具"，而是：这项工作里，哪一段需要一个会判断下一步的循环？
+    </p>
+
+    <!-- 03 第一个 Loop：从晨间维护开始 -->
+    <h2 style="margin: 40px 0 20px; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">03</span>
+        <span style="display: inline-block; font-size: 20px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">
+            第一个 Loop：从晨间维护开始
+        </span>
+    </h2>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        最适合入门的，不是搞一个全自动改代码机器人，而是做一个很小的"晨间维护循环"。它每天早上帮你看一眼昨晚发生了什么，把简单的事情推进掉，把危险的事情留给你。
+    </p>
+
+    <p style="margin-bottom: 20px; text-indent: 0; text-align: left;">
+        这个循环不追求"全自动替你干完所有事"。它真正做的是把重复劳动和初步判断从你手里拿走，把最终决策留给你。
+    </p>
+
+    <!-- 晨间维护 Loop 的样子（原文表格） -->
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 15px; font-size: 15px; color: #444; text-indent: 0;">
+                <p style="margin: 0 0 10px; text-indent: 0;"><strong style="color: #007acc;">晨间维护 Loop 的样子</strong></p>
+                <p style="margin: 0 0 5px; text-indent: 0;">每个工作日早上 9 点：</p>
+                <p style="margin: 0 0 5px; text-indent: 0;">1. 读取 progress.md，知道上次做到哪里。</p>
+                <p style="margin: 0 0 5px; text-indent: 0;">2. 找昨夜 CI 失败、新 issue、依赖审计告警。</p>
+                <p style="margin: 0 0 5px; text-indent: 0;">3. 每条问题都在独立分支或 worktree 里处理。</p>
+                <p style="margin: 0 0 5px; text-indent: 0;">4. 用项目的 skill 指导它怎么处理。</p>
+                <p style="margin: 0 0 5px; text-indent: 0;">5. 让一个只读 reviewer 子 agent 复查。</p>
+                <p style="margin: 0 0 5px; text-indent: 0;">6. 低风险且通过检查的开 PR；有风险的写进 progress.md，交给人。</p>
+                <p style="margin: 0; text-indent: 0;">7. 最后更新 progress.md，退出。</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 第一步 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 15px;">
+                <strong style="color: #007acc; display: block; margin-bottom: 5px;">📝 第一步：先把"完成"写清楚</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">这是全场最难的一步，也是循环工程最像工程的地方。很多人会写："帮我把代码改好。"这句话对 loop 来说太虚了。更好的写法是："test/auth 下所有测试通过，npm run lint 没有报错，不修改公开 API，不直接推 main，最多尝试 8 次。"你写的不是一句愿望，而是一张验收单。</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 第二步 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0fff4; border-left: 5px solid #10b981; padding: 15px;">
+                <strong style="color: #10b981; display: block; margin-bottom: 5px;">💓 第二步：装上心跳，让它自己启动</strong>
+                <p style="margin: 0 0 8px; font-size: 14px; color: #555; text-indent: 0;">心跳就是 loop 被触发的方式。简单说，有四种。</p>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">会话内循环：你开着会话，它每隔几分钟检查一次，适合盯一个长任务。目标循环：你给停止条件，它一轮轮做，直到达标或触发上限。定时循环：每天、每周、每个工作日自动启动。事件循环：PR 打开、CI 挂了、消息来了，就触发一次。</p>
+                <p style="margin: 8px 0 0; font-size: 14px; color: #555; text-indent: 0;">无论哪一种，都必须有两个刹车：成功条件和上限。少了上限，预算会被一个永远达不到的目标慢慢烧掉。</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 第三步 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #fff5f0; border-left: 5px solid #ff6b35; padding: 15px;">
+                <strong style="color: #ff6b35; display: block; margin-bottom: 5px;">🧩 第三步：把重复解释写进 Skill</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">凡是你每次都要重新告诉 AI 的规则，都应该沉到 skill 里。比如：不要直接改 main；一次最多开 5 个 PR；涉及数据迁移、公开 API、删除文件时必须交给人；每次开始先读 progress.md，每次结束必须更新。这样一来，你的定时任务里就不用写一大段 prompt，只需要一句"运行 daily-triage 技能"。</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 第四步 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 15px;">
+                <strong style="color: #007acc; display: block; margin-bottom: 5px;">🔍 第四步：做事的和检查的分开</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">循环里有一条很重要的原则：写代码的 agent，不要给自己的代码判分。模型给自己打分时，经常会过于宽松。更稳的做法是配一个只读 reviewer。它不改文件，只跑测试、看 diff、读规范，然后只给 PASS 或 FAIL。通过了，才允许进入下一步；失败了，就带着理由退回。</p>
+                <p style="margin: 10px 0 0; font-size: 14px; color: #555; text-indent: 0; background-color: #f0f7ff; padding: 10px; border-radius: 4px;"><strong style="color: #007acc;">给 reviewer 的一句铁律：</strong>"看起来没问题"不算 PASS。测试真的过了，lint 真的干净，改动范围真的没有越界，才算 PASS。</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 第五步 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0fff4; border-left: 5px solid #10b981; padding: 15px;">
+                <strong style="color: #10b981; display: block; margin-bottom: 5px;">🧠 第五步：状态文件就是它的记忆</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">模型本身不会天然记得上次做了什么。你要把记忆放在模型外面，最简单就是一个 progress.md。习惯只有一条：每次运行，开头读它，结尾更新它。当循环反复犯同一个错，不要急着写更玄的 prompt，把教训写进规则文件，让后面的每一次运行都能读到。</p>
+                <p style="margin: 10px 0 0; font-size: 14px; color: #555; text-indent: 0; background-color: #f0fff4; padding: 10px; border-radius: 4px;"><strong style="color: #10b981;">progress.md 可以很简单：</strong><br>已完成：2026-06-22 修复 auth 测试里的 token 刷新重试问题。<br>进行中：依赖审计 7 个告警已处理 3 个，lodash 升级遇到 API 变更。<br>需要人：图像库安全修复会改变输出格式，等待维护者拍板。</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 第六步 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0 25px;">
+        <tr>
+            <td style="background-color: #fff5f0; border-left: 5px solid #ff6b35; padding: 15px;">
+                <strong style="color: #ff6b35; display: block; margin-bottom: 5px;">🔌 第六步：接上工具，它才真的能做事</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">只能读文件的循环，最后只能给你一段建议。接上工具以后，它才可以开 PR、改工单、发 Slack、查数据库、调 staging API。这也是连接器的价值。一个系统只能说"我建议这么修"，另一个系统能在测试通过后开 PR、关联 issue、通知频道。两者之间差的不是模型智商，而是外层工程。</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 04 一个真实早晨会发生什么 -->
+    <h2 style="margin: 40px 0 20px; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">04</span>
+        <span style="display: inline-block; font-size: 20px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">
+            一个真实早晨会发生什么
+        </span>
+    </h2>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        把上面这些拼起来，某个工作日早上，你看到的记录可能是这样：
+    </p>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 20px;">
+                <p style="margin: 0; font-size: 15px; color: #333; text-indent: 0;">
+                    你 9 点半打开电脑，看到两个待 review 的 PR，一个需要你拍板的风险项。你一个字没敲，但事情已经被推进到了"值得你判断"的位置。
+                </p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 真实早晨场景（原文表格） -->
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+        <tr>
+            <td style="background-color: #fffaf0; border-left: 5px solid #ff9800; padding: 15px; font-size: 15px; color: #444; text-indent: 0;">
+                <p style="margin: 0 0 5px; text-indent: 0;">09:00 daily-triage 触发。</p>
+                <p style="margin: 0 0 5px; text-indent: 0;">读取 progress.md：一个依赖升级还在进行，无新增人工标记。</p>
+                <p style="margin: 0 0 5px; text-indent: 0;">发现昨夜 2 个 CI 失败，1 个新依赖告警。</p>
+                <p style="margin: 0 0 5px; text-indent: 0;">CI 失败 #1：在 claude/fix-auth-retry 分支起草修复，reviewer PASS，开 PR #142。</p>
+                <p style="margin: 0 0 5px; text-indent: 0;">CI 失败 #2：修复 report.ts 类型错误，reviewer PASS，开 PR #143。</p>
+                <p style="margin: 0 0 5px; text-indent: 0;">依赖告警：图像库升级会改变输出格式，reviewer FAIL，写进"需要人"，不开 PR。</p>
+                <p style="margin: 0; text-indent: 0;">更新 progress.md，退出。</p>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin-bottom: 25px; text-indent: 0; text-align: left;">
+        这就是循环工程真正省下来的东西：不是让你完全离开工作，而是把你从重复起手式里解放出来。
+    </p>
+
+    <!-- 05 它能搬到哪些场景里 -->
+    <h2 style="margin: 40px 0 20px; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">05</span>
+        <span style="display: inline-block; font-size: 20px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">
+            它能搬到哪些场景里
+        </span>
+    </h2>
+
+    <p style="margin-bottom: 20px; text-indent: 0; text-align: left;">
+        晨间维护只是一个骨架。看懂以后，你会发现很多工作都能套进去。但前提还是那句话：产出必须能被命令、清单，或者另一个 agent 验收。
+    </p>
+
+    <!-- 代码与工程 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 15px;">
+                <strong style="color: #007acc; display: block; margin-bottom: 5px;">💻 代码与工程</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">这类最天然适合 loop。比如每天拉 CI 失败、给 issue 分诊、修一类反复出现的 bug、依赖升级、框架迁移、逐个 review PR。这里的关键不是"让 AI 写更多代码"，而是把队列清空的动作做成循环：找下一个旧 API 文件，迁到新写法，跑测试；通过就继续，失败就记录原因；直到没有文件再匹配旧写法，或者达到上限。</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 内容流水线 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0fff4; border-left: 5px solid #10b981; padding: 15px;">
+                <strong style="color: #10b981; display: block; margin-bottom: 5px;">✍️ 内容流水线</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">写文章、短视频脚本、公众号选题也能做 loop，但要特别警惕"垃圾内容自动化"。这类循环的瓶颈不是模型，而是你的判断。你写进 rubric、skill、检查步骤里的品味越清楚，循环越能放大它；判断越糊，它只是更快地产出一堆你不该发的东西。</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 信息监控与研究 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #fff5f0; border-left: 5px solid #ff6b35; padding: 15px;">
+                <strong style="color: #ff6b35; display: block; margin-bottom: 5px;">📡 信息监控与研究</strong>
+                <p style="margin: 0 0 8px; font-size: 14px; color: #555; text-indent: 0;">日志监控、竞品定价页、API changelog、新闻线索、行业资料，都可以用 loop 盯。</p>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">心跳式：每 5 分钟看一次 staging 错误日志，错误率超过阈值就开 issue。定时式：每个工作日 10 点总结超过 3 天没动的 PR，并提醒负责人。事件式：PR 推上来、CI 挂了、状态页异常，就触发一次。目标式：找出某个品类的公开竞品，按固定维度打分，生成定位简报。</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 文档生成与维护 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 15px;">
+                <strong style="color: #007acc; display: block; margin-bottom: 5px;">📄 文档生成与维护</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">把一摞 PDF 写摘要，把零散数据整理成结构化报告，按模板起草提案，维护一份容易过时的说明文档，也很适合"清空队列 + 检查"的循环。但风险越高，闸门越多。普通内部文档可以让 agent 起草、checker 查格式、最后人扫一遍；合规、医疗、合同类文档，就必须多 agent review 加人工签字，不能让它自己闭环。</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 办公与运营 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0 25px;">
+        <tr>
+            <td style="background-color: #f0fff4; border-left: 5px solid #10b981; padding: 15px;">
+                <strong style="color: #10b981; display: block; margin-bottom: 5px;">🏢 办公与运营</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">很多公司真正浪费的不是某一次操作，而是那些本来应该持续做、却被做成季度会议的决策。定价信号、客户流失、工单堆积、竞品变化、招聘漏斗，这些都可以从"偶尔复盘"变成"持续观察"。这时候要画的不是功能地图，而是循环地图：哪些能力适合传统自动化，哪些位置只需要给人配更好的工具，哪些位置应该部署一个有边界、有升级触发、有人类监督的目标驱动循环。</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 06 风险 -->
+    <h2 style="margin: 40px 0 20px; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">06</span>
+        <span style="display: inline-block; font-size: 20px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">
+            风险：Loop 不是魔法，它只是更快地放大系统
+        </span>
+    </h2>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        循环越强，风险也越直接。它不会把你从责任里删掉，只会把你没想清楚的东西更快地暴露出来。
+    </p>
+
+    <!-- 风险卡片 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #fff5f0; border-left: 5px solid #ff6b35; padding: 15px;">
+                <strong style="color: #ff6b35; display: block; margin-bottom: 5px;">🛑 第一，循环必须能停下来</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">每个 loop 都要有硬刹车：迭代次数上限、无进展检测、时间或费用上限。最容易花钱的不是单次调用，而是频率。一天跑 5 次，和每 5 分钟跑一次，成本不是一个量级。很多 loop 不是因为模型贵，而是因为触发太密、目标太虚、停不下来。</p>
+            </td>
+        </tr>
+    </table>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 15px;">
+                <strong style="color: #007acc; display: block; margin-bottom: 5px;">👁️ 第二，验证仍然是人的工作</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">无人值守地跑，也会无人值守地犯错。做和检拆开，只是让"完成"这件事更可信，不等于你可以不看。最诚实的 checker，往往不是另一段漂亮回答，而是测试 runner、linter、schema 校验、差异范围检查。命令不会安慰自己"差不多能用"。</p>
+            </td>
+        </tr>
+    </table>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0 25px;">
+        <tr>
+            <td style="background-color: #fffaf0; border-left: 5px solid #ff9800; padding: 15px;">
+                <strong style="color: #ff9800; display: block; margin-bottom: 5px;">📚 第三，理解债会变大</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">loop 会把你没有亲手写的代码、更快送进仓库。久而久之，"仓库里有什么"和"你真正理解什么"之间会拉开距离。这就是理解债。更危险的是认知投降：因为它跑得很顺，你就开始照单全收。带着判断去设计 loop，它会帮你把熟悉的工作推进得更快；为了逃避思考去设计 loop，它会把你推到更陌生、更失控的地方。</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 07 怎么开始 -->
+    <h2 style="margin: 40px 0 20px; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">07</span>
+        <span style="display: inline-block; font-size: 20px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">
+            怎么开始：一阶一阶赚信任
+        </span>
+    </h2>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        不要第一天就追求"全自动合并"。成熟的做法，是按阶梯往上爬。
+    </p>
+
+    <!-- 阶梯卡片 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 15px;">
+                <strong style="color: #007acc;">📊 只读汇报：</strong><span style="font-size: 14px; color: #555;">只总结、不修改、不发送。先看它能不能稳定抓住重点。</span>
+            </td>
+        </tr>
+    </table>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0fff4; border-left: 5px solid #10b981; padding: 15px;">
+                <strong style="color: #10b981;">✏️ 草稿模式：</strong><span style="font-size: 14px; color: #555;">允许生成草稿、改本地文件，但不对外动作。</span>
+            </td>
+        </tr>
+    </table>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #fff5f0; border-left: 5px solid #ff6b35; padding: 15px;">
+                <strong style="color: #ff6b35;">🚧 人工闸门：</strong><span style="font-size: 14px; color: #555;">允许开 PR、起草工单，但必须人审核。</span>
+            </td>
+        </tr>
+    </table>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #fffaf0; border-left: 5px solid #ff9800; padding: 15px;">
+                <strong style="color: #ff9800;">⚡ 低风险自动化：</strong><span style="font-size: 14px; color: #555;">只对小范围、可回滚、可测试的动作自动执行。</span>
+            </td>
+        </tr>
+    </table>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 15px;">
+                <strong style="color: #007acc;">🤖 高自治循环：</strong><span style="font-size: 14px; color: #555;">有成熟监控、日志、预算上限和回滚机制后，再考虑。</span>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin-bottom: 25px; text-indent: 0; text-align: left;">
+        放手前，至少要有七样东西：成功条件、上限、隔离分支或 worktree、只读 checker、状态文件、人类闸门、日志或通知。缺一样，loop 就容易不安全、健忘，或者出了事没人知道。
+    </p>
+
+    <!-- 结尾 -->
+    <h2 style="margin: 40px 0 20px; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">✓</span>
+        <span style="display: inline-block; font-size: 20px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">人的位置变了，但责任没有变</span>
+    </h2>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        过去两年，我们把大量时间花在"怎么 prompt 得更好"上。到了 2026 年，问题开始变成：怎么设计一套会持续 prompt、持续验证、持续推进的系统。
+    </p>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        工具会继续吸收机械部分：调度、编排、检查、连接器、子 agent、状态管理。去年还要自己攒 shell 脚本，今年可能就变成内置的 goal、routine、workflow。
+    </p>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        但工具吸收不掉两端的东西：意图和担责。
+    </p>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+        <tr>
+            <td style="background-color: #fff5f0; border-left: 5px solid #ff6b35; padding: 20px;">
+                <p style="margin: 0 0 10px; font-size: 15px; color: #333; text-indent: 0;">
+                    意图，是你能不能把"我要什么"说到可以验收。担责，是循环跑出来的东西，最后算在你头上。
+                </p>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        所以，去搭你的 loop。把那些重复、可验、值得的工作交出去。但要像一个打算继续当工程师的人那样去搭：读它写出来的东西，定义好停止条件，写好 skill，留好状态文件，对质量负责。
+    </p>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        循环可以让你在已经理解的工作上更快，也可以帮你逃开那些本该理解的部分。选哪条路，工具不会替你决定。
+    </p>
+
+    <!-- 一个好记的公式（原文表格） -->
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 20px; text-align: center;">
+                <p style="margin: 0 0 10px; font-size: 18px; color: #007acc; font-weight: bold; text-indent: 0;">一个好记的公式</p>
+                <p style="margin: 0 0 10px; font-size: 16px; color: #333; text-indent: 0;">AI 杠杆 = 你的技能 × 你的清晰度</p>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">清晰度，是把"完成长什么样"定义清楚的能力。技能，是 review 产出、改进循环、承担结果的能力。</p>
+            </td>
+        </tr>
+    </table>
+
+</div>

@@ -1,0 +1,83 @@
+{
+  "total_sec": 53.45,
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "航空物理 · 01",
+      "headline": "为什么民航客机都要爬到一万米",
+      "narration": "每次坐飞机起飞，最颠簸、最让人抓紧扶手的，永远是刚穿过厚重云层的那几分钟。为什么客机非要拼命爬到一万米高空？",
+      "sub": "起飞穿云时总是剧烈颠簸\n为什么客机一定要爬升到一万米高空？",
+      "highlight": "一万米高空",
+      "audio": "/Users/USER/project/kepu-video/episodes/stratosphere-10000m/vo_clips/b01.mp3",
+      "audio_dur": 10.128,
+      "start_sec": 0.25,
+      "end_sec": 8.592,
+      "dur": 8.342
+    },
+    {
+      "id": "b02",
+      "chapter": "对流层风暴 · 02",
+      "headline": "地面到 10 公里：气流翻滚的对流层",
+      "narration": "因为地面到一万米属于对流层，这里集中了地球几乎所有的雷暴、积雨云和剧烈垂直气流，空气稠密，飞得越低越颠簸。",
+      "sub": "0–10 km 对流层集中了雷暴与垂直气流\n空气稠密，飞得越低阻力越大、越颠簸",
+      "highlight": "雷暴与垂直气流",
+      "audio": "/Users/USER/project/kepu-video/episodes/stratosphere-10000m/vo_clips/b02.mp3",
+      "audio_dur": 10.56,
+      "start_sec": 8.592,
+      "end_sec": 17.28,
+      "dur": 8.688
+    },
+    {
+      "id": "b03",
+      "chapter": "平流层秘境 · 03",
+      "headline": "跨过 10 公里：空气稀薄到只剩三成",
+      "narration": "可一旦冲破云顶进入平流层，神奇的事发生了：气流瞬间转为水平稳流，空气密度降到地面的三分之一，飞行阻力骤降，油耗省下近一半。",
+      "sub": "进入平流层后空气密度降至约 30%\n气流转为水平稳流，阻力与油耗骤降",
+      "highlight": "空气密度降至约 30%",
+      "audio": "/Users/USER/project/kepu-video/episodes/stratosphere-10000m/vo_clips/b03.mp3",
+      "audio_dur": 11.952,
+      "start_sec": 17.28,
+      "end_sec": 27.082,
+      "dur": 9.802
+    },
+    {
+      "id": "b04",
+      "chapter": "穿云之后 · 04",
+      "headline": "地面暴雨倾盆，云上永远晴空万里",
+      "narration": "哪怕地面正在狂风暴雨，只要爬升到一万米以上，舷窗外永远是湛蓝的晴空和耀眼的阳光，安静得像另一个世界。",
+      "sub": "哪怕地面正在狂风暴雨\n一万米以上的舷窗外，永远晴空万里",
+      "highlight": "永远晴空万里",
+      "audio": "/Users/USER/project/kepu-video/episodes/stratosphere-10000m/vo_clips/b04.mp3",
+      "audio_dur": 9.648,
+      "start_sec": 27.082,
+      "end_sec": 35.18,
+      "dur": 8.098
+    },
+    {
+      "id": "b05",
+      "chapter": "人生高度 · 05",
+      "headline": "很多颠簸，只是因为还在穿云层",
+      "narration": "人的成长其实也遵循同样的空气动力学。当你觉得四周全是摩擦、阻力、质疑和颠簸时，往往是因为你正处在拼命爬升的对流层。",
+      "sub": "四周全是阻力、质疑与颠簸时\n往往是因为你正处在爬升的对流层",
+      "highlight": "爬升的对流层",
+      "audio": "/Users/USER/project/kepu-video/episodes/stratosphere-10000m/vo_clips/b05.mp3",
+      "audio_dur": 12.048,
+      "start_sec": 35.18,
+      "end_sec": 45.199,
+      "dur": 10.018
+    },
+    {
+      "id": "b06",
+      "chapter": "穿越云顶 · 06",
+      "headline": "稳住姿态，再往上走一程就安静了",
+      "narration": "别在颠簸最剧烈的时候放弃爬升。稳住机翼，穿过这层厚云，属于你的平流层就在上面等着你。",
+      "sub": "稳住姿态，穿过这层厚重的云\n属于你的平流层，就在上面安静等着你",
+      "highlight": "属于你的平流层",
+      "audio": "/Users/USER/project/kepu-video/episodes/stratosphere-10000m/vo_clips/b06.mp3",
+      "audio_dur": 8.88,
+      "start_sec": 45.199,
+      "end_sec": 53.453,
+      "dur": 8.254
+    }
+  ]
+}

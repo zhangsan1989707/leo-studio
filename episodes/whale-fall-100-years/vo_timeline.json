@@ -1,0 +1,83 @@
+{
+  "total_sec": 56.41,
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "海洋生态 · 01",
+      "headline": "一头鲸落入深海，能养活生命一百年",
+      "narration": "深海两千米以下，终年没有一丝阳光，荒凉得像外星荒漠。但每当一头巨鲸沉落海底，一场持续百年的生命奇迹就会开启。",
+      "sub": "两千米以下终年漆黑的深海荒漠\n一头巨鲸沉落，开启长达百年的生态绿洲",
+      "highlight": "长达百年",
+      "audio": "/Users/USER/project/kepu-video/episodes/whale-fall-100-years/vo_clips/b01.mp3",
+      "audio_dur": 11.328,
+      "start_sec": 0.25,
+      "end_sec": 9.552,
+      "dur": 9.302
+    },
+    {
+      "id": "b02",
+      "chapter": "第一阶段 · 02",
+      "headline": "0 到 2 年：移动清道夫的盛宴",
+      "narration": "最初的一两年，盲鳗、睡鲨和深海螃蟹循着气味聚集而来，分食巨鲸九成以上的软组织，把荒芜的海底变成热闹的绿洲。",
+      "sub": "0–2 年 · 移动清道夫阶段\n盲鳗与深海鱼分食软组织，点亮海底",
+      "highlight": "移动清道夫",
+      "audio": "/Users/USER/project/kepu-video/episodes/whale-fall-100-years/vo_clips/b02.mp3",
+      "audio_dur": 11.04,
+      "start_sec": 9.552,
+      "end_sec": 18.624,
+      "dur": 9.072
+    },
+    {
+      "id": "b03",
+      "chapter": "第二三阶段 · 03",
+      "headline": "5 到 50 年：骨骼滋养化能生态",
+      "narration": "软组织散尽后，多毛类与食骨蠕虫接力进驻；接下来的几十年，厌氧细菌分解鲸骨脂质，释放硫化氢，撑起一整套无需阳光的食物链。",
+      "sub": "5–50 年 · 化能自养阶段\n分解鲸骨脂质，撑起无需阳光的食物链",
+      "highlight": "无需阳光的食物链",
+      "audio": "/Users/USER/project/kepu-video/episodes/whale-fall-100-years/vo_clips/b03.mp3",
+      "audio_dur": 11.496,
+      "start_sec": 18.624,
+      "end_sec": 28.061,
+      "dur": 9.437
+    },
+    {
+      "id": "b04",
+      "chapter": "第四阶段 · 04",
+      "headline": "50 到 100 年：化作深海礁岩",
+      "narration": "当最后一丝养分耗尽，矿化后的巨大骨架化作深海礁岩，继续为珊瑚、海葵和无数微小生命提供长达百年的庇护所。",
+      "sub": "50–100 年 · 礁岩阶段\n矿化骨骼成为深海生命长久的庇护所",
+      "highlight": "长久的庇护所",
+      "audio": "/Users/USER/project/kepu-video/episodes/whale-fall-100-years/vo_clips/b04.mp3",
+      "audio_dur": 11.136,
+      "start_sec": 28.061,
+      "end_sec": 37.35,
+      "dur": 9.289
+    },
+    {
+      "id": "b05",
+      "chapter": "一鲸落万物生 · 05",
+      "headline": "它把一生，还给了整片大海",
+      "narration": "海洋学家统计，一头鲸落至少能供养四十三类、超过一万两千个深海生物个体。巨鲸生于大海，最后又把自己完整地还给了大海。",
+      "sub": "一头鲸落可滋养 43 类、超 12,000 个生命\n生于大海，最后把自己温柔地还给大海",
+      "highlight": "12,000 个生命",
+      "audio": "/Users/USER/project/kepu-video/episodes/whale-fall-100-years/vo_clips/b05.mp3",
+      "audio_dur": 11.544,
+      "start_sec": 37.35,
+      "end_sec": 46.965,
+      "dur": 9.615
+    },
+    {
+      "id": "b06",
+      "chapter": "温柔余温 · 06",
+      "headline": "善良离开后，依然在照亮后来人",
+      "narration": "人世间很多温柔的人也一样。他们留下的善意、鼓励和托举，不会随着告别消失，而会在很久很久以后，继续照亮后来人的路。",
+      "sub": "温柔的人留下的善意与托举\n会在很久以后，继续照亮后来人的路",
+      "highlight": "照亮后来人的路",
+      "audio": "/Users/USER/project/kepu-video/episodes/whale-fall-100-years/vo_clips/b06.mp3",
+      "audio_dur": 10.368,
+      "start_sec": 46.965,
+      "end_sec": 56.41,
+      "dur": 9.444
+    }
+  ]
+}

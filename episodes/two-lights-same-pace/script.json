@@ -1,0 +1,33 @@
+{
+  "slug": "two-lights-same-pace",
+  "title": "好的感情，从来不是谁追着谁跑，而是你走一步我也迎上来",
+  "shortTitle": "好的感情从来不是谁追着谁跑",
+  "coverTitle": [
+    "好的感情",
+    "从来不是追赶"
+  ],
+  "topic": "一个人拼命追赶，终究会耗尽热忱；真正舒服的关系，是你放慢脚步，我也刚好向你走来。",
+  "tags": [
+    "情感共鸣",
+    "爱情观",
+    "双向奔赴",
+    "深夜治愈",
+    "视觉散文"
+  ],
+  "pinQuestion": "你更希望遇到一个让你拼命追赶的人，还是一个愿意为你放慢脚步的人？评论区说说。",
+  "contentTrack": "ai_frontier",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "none",
+  "bgmVolume": 0.0,
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "standaloneRendered": true,
+  "scenes": [],
+  "durationSec": 48.0
+}

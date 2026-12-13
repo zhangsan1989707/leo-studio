@@ -1,0 +1,33 @@
+{
+  "slug": "jupiter-silent-shield",
+  "title": "你每天醒来，阳光刚好、平安无事；可很少有人知道，45 亿年来，木星一直像太阳系的沉默盾牌，替地球挡下了无数深空撞击。",
+  "shortTitle": "木星替地球挡了45亿年陨石",
+  "coverTitle": [
+    "木星替地球挡",
+    "了45亿年陨"
+  ],
+  "topic": "你每天醒来，阳光刚好、平安无事；可很少有人知道，45 亿年来，木星一直像太阳系的沉默盾牌，替地球挡下了无数深空撞击。",
+  "tags": [
+    "天文科普",
+    "木星",
+    "宇宙浪漫",
+    "情感治愈",
+    "科学图鉴"
+  ],
+  "pinQuestion": "谁是你人生里最沉默却最稳的守护者？评论区写下 TA",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "cosmic_voyage",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "standaloneRendered": true,
+  "scenes": [],
+  "durationSec": 72.0
+}

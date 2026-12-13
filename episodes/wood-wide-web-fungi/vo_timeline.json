@@ -1,0 +1,83 @@
+{
+  "total_sec": 52.74,
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "森林生态 · 01",
+      "headline": "每棵树看起来都很孤单，地下却连成网",
+      "narration": "走进一片安静的森林，你看到的是一棵棵彼此独立的树。可如果你把泥土掀开，会看见一张比互联网更古老的庞大网络。",
+      "sub": "地上看起来是一棵棵彼此独立的树\n掀开泥土，却是一张古老的地下网络",
+      "highlight": "古老的地下网络",
+      "audio": "/Users/USER/project/kepu-video/episodes/wood-wide-web-fungi/vo_clips/b01.mp3",
+      "audio_dur": 10.128,
+      "start_sec": 0.25,
+      "end_sec": 8.592,
+      "dur": 8.342
+    },
+    {
+      "id": "b02",
+      "chapter": "Nature 1997 · 02",
+      "headline": "真菌菌丝，把整片森林连成一体",
+      "narration": "生态学家苏珊西马德在《自然》杂志发表了震撼发现：超过九成陆地植物的根系，都被亿万条极细的真菌菌丝彼此相连。",
+      "sub": "《Nature》研究发现：超 90% 森林根系\n被亿万条真菌菌丝连成「木维网」",
+      "highlight": "木维网",
+      "audio": "/Users/USER/project/kepu-video/episodes/wood-wide-web-fungi/vo_clips/b02.mp3",
+      "audio_dur": 10.44,
+      "start_sec": 8.592,
+      "end_sec": 17.184,
+      "dur": 8.592
+    },
+    {
+      "id": "b03",
+      "chapter": "老树输血 · 03",
+      "headline": "阴影里的幼苗，靠老母树地下供养",
+      "narration": "当林下幼苗被树冠挡住、晒不到阳光时，高大的老母树会顺着地下菌丝，把多余的碳水养分精准输送到幼苗根部，帮它撑过黑暗。",
+      "sub": "幼苗晒不到阳光时，高大的老母树\n会顺着菌丝向阴影里的它精准输送养分",
+      "highlight": "精准输送养分",
+      "audio": "/Users/USER/project/kepu-video/episodes/wood-wide-web-fungi/vo_clips/b03.mp3",
+      "audio_dur": 11.52,
+      "start_sec": 17.184,
+      "end_sec": 26.64,
+      "dur": 9.456
+    },
+    {
+      "id": "b04",
+      "chapter": "互助预警 · 04",
+      "headline": "一棵树遇险，整片林子都会收到警报",
+      "narration": "一旦某棵树遭到虫害，它还会立刻通过菌根网络发出化学预警信号，让周围的邻居提前分泌防御物质，共同抵御危机。",
+      "sub": "一棵树遭遇虫害，地下网络立刻传讯\n周围邻居提前启动防御，共同抵御危机",
+      "highlight": "提前启动防御",
+      "audio": "/Users/USER/project/kepu-video/episodes/wood-wide-web-fungi/vo_clips/b04.mp3",
+      "audio_dur": 10.344,
+      "start_sec": 26.64,
+      "end_sec": 35.296,
+      "dur": 8.655
+    },
+    {
+      "id": "b05",
+      "chapter": "隐形联结 · 05",
+      "headline": "森林能活千年，靠的从不是单打独斗",
+      "narration": "我们总以为大自然只讲弱肉强食，可撑起整片原始森林生生不息的，恰恰是泥土之下不动声色的彼此托举。",
+      "sub": "撑起原始森林生生不息的\n不是单打独斗，而是泥土下无声的托举",
+      "highlight": "无声的托举",
+      "audio": "/Users/USER/project/kepu-video/episodes/wood-wide-web-fungi/vo_clips/b05.mp3",
+      "audio_dur": 9.264,
+      "start_sec": 35.296,
+      "end_sec": 43.087,
+      "dur": 7.791
+    },
+    {
+      "id": "b06",
+      "chapter": "彼此照应 · 06",
+      "headline": "成年人看起来独行，其实都在互相输血",
+      "narration": "城市里的我们看起来各自奔忙、互不打扰，但家人的一顿热饭、朋友的一句撑腰，都是暗中相连的根系。你从来不是孤身一人。",
+      "sub": "家人的一顿热饭、朋友的一句撑腰\n都是暗中相连的根系，你从来不是孤身一人",
+      "highlight": "从来不是孤身一人",
+      "audio": "/Users/USER/project/kepu-video/episodes/wood-wide-web-fungi/vo_clips/b06.mp3",
+      "audio_dur": 10.632,
+      "start_sec": 43.087,
+      "end_sec": 52.742,
+      "dur": 9.656
+    }
+  ]
+}

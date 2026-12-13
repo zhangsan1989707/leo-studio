@@ -1,0 +1,179 @@
+<!-- ⚠️ 标题请在微信公众号编辑器中单独填写：不想被订阅绑死？开源终端Agent OpenCode接入BYOK完整配置指南 -->
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif; line-height: 1.8; color: #333333; padding: 15px; max-width: 100%; box-sizing: border-box; background-color: #ffffff; text-indent: 0; font-size: 15px;">
+
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
+        <tr>
+            <td style="background-color: #ecfdf5; border-left: 5px solid #059669; padding: 16px 18px; text-align: left;">
+                <p style="margin: 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;">订阅制封号焦虑、额度限流、模型锁死——MIT 开源的 OpenCode 用一套终端壳子接了 75 家模型商，怎么配最顺手？</p>
+            </td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">用了一年 AI 编程工具，最让人头疼的早就不是“AI 能不能写出代码”，而是<strong style="color: #059669;">被单一厂商锁死</strong>：Claude 账号时不时风控限流、Codex 额度月底见底、想把简单重构切到本地 Ollama 或便宜 API 省钱，却得来回切换好几个客户端。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">最近 GitHub 上热度一直居高不下的终端开源项目 <strong style="color: #059669;">OpenCode</strong>（MIT 协议），戳中的正好是这个痛点。它不卖模型，只做一套极轻的终端界面（TUI/CLI），主打 <strong style="color: #059669;">BYOK（Bring Your Own Key，自带密钥）</strong>，直接对接 75+ 模型提供商——Anthropic、OpenAI、Google Gemini、GitHub Copilot 甚至本地 Ollama 全都能往里插。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">这篇把 OpenCode 的安装方式、BYOK 三种配置路径、<code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Plan / Build</code> 双模式切换和它跟 Claude Code 的真实分工边界整理成一份可直接照抄的手册。</p>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #059669; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">01</span>
+        <span style="display: inline-block; font-size: 19px; color: #059669; font-weight: bold; vertical-align: middle; margin-left: 8px;">OpenCode 和 Claude Code 到底什么关系？</span>
+    </h2>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">一句话定位：<strong style="color: #059669;">Claude Code 是 Anthropic 自家的精装样板间，OpenCode 是开源社区搭的通用毛坯房，水电管线全通，你想装哪家大模型自己选。</strong></p>
+    <table style="width: 100%; border-collapse: collapse; margin: 16px 0 22px 0; font-size: 13px; border: 1px solid #a7f3d0;">
+        <thead>
+            <tr>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #a7f3d0; background-color: #e6f9f1; color: #065f46; font-weight: bold;">对比维度</th>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #a7f3d0; background-color: #e6f9f1; color: #065f46; font-weight: bold;">Claude Code</th>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #a7f3d0; background-color: #e6f9f1; color: #065f46; font-weight: bold;">OpenCode（开源 MIT）</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;">模型绑定</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">强绑定 Anthropic 模型体系</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;"><strong style="color: #059669;">BYOK 支持 75+ 模型商</strong> + 本地 Ollama</td>
+            </tr>
+            <tr style="background-color: #f8fbff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;">计费方式</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">官方订阅或 Anthropic API</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">自带任意 Key / 已有订阅 / 本地免费模型</td>
+            </tr>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;">规则文件</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;"><code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">CLAUDE.md</code></td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;"><code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">/init</code> 自动生成 <code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">AGENTS.md</code></td>
+            </tr>
+            <tr style="background-color: #f8fbff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;">安全模式</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">需配合权限设置或 Hooks</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">原生 Tab 键秒切 <strong style="color: #059669;">Plan（只读）/ Build（执行）</strong></td>
+            </tr>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;">最优场景</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">深度复杂重构，预算充足</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">多模型混用、防封号兜底、私有代码跑本地模型</td>
+            </tr>
+        </tbody>
+    </table>
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/01-opencode-byok.png" alt="OpenCode多模型BYOK架构与双模式切换" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e2e8f0;" />
+    </p>
+    <p style="margin: 0 0 22px 0; text-align: center; font-size: 12px; color: #888888; text-indent: 0;">▲ OpenCode多模型BYOK架构与双模式切换</p>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #059669; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">02</span>
+        <span style="display: inline-block; font-size: 19px; color: #059669; font-weight: bold; vertical-align: middle; margin-left: 8px;">3 分钟安装与 BYOK 配置（可直接照抄）</span>
+    </h2>
+    <h3 style="margin: 24px 0 12px 0; font-size: 16px; color: #1e293b; border-left: 4px solid #059669; padding-left: 10px; text-align: left;">1. 安装 OpenCode</h3>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">macOS、Linux 和 WSL 推荐直接用官方脚本或 Homebrew 安装，Node 用户也可以走 npm 全局装：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0; border: 1px solid #d0d7de;">
+        <tr>
+            <td style="background-color: #eaf0f6; color: #1f2937; padding: 7px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #d0d7de; text-align: left;">
+                Bash · Shell
+            </td>
+        </tr>
+        <tr>
+            <td style="background-color: #f6f8fa; color: #24292f; padding: 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">
+                #&nbsp;方式&nbsp;A：官方一键脚本（推荐）<br>
+curl&nbsp;-fsSL&nbsp;https://opencode.ai/install&nbsp;|&nbsp;bash<br>
+<br>
+#&nbsp;方式&nbsp;B：macOS&nbsp;/&nbsp;Linux&nbsp;Homebrew<br>
+brew&nbsp;install&nbsp;anomalyco/tap/opencode<br>
+<br>
+#&nbsp;方式&nbsp;C：npm&nbsp;全局安装<br>
+npm&nbsp;install&nbsp;-g&nbsp;opencode-ai<br>
+<br>
+#&nbsp;验证安装成功<br>
+opencode&nbsp;--version
+            </td>
+        </tr>
+    </table>
+    <h3 style="margin: 24px 0 12px 0; font-size: 16px; color: #1e293b; border-left: 4px solid #059669; padding-left: 10px; text-align: left;">2. 三种接入密钥（BYOK）的方法</h3>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">装完后进入你的项目根目录，直接运行 <code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">opencode</code> 就能拉起终端界面（TUI）。接模型有三种办法，按习惯选一种就行：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 18px 0;">
+        <tr>
+            <td style="background-color: #fffaf0; border-left: 5px solid #ff9800; padding: 14px 16px; text-align: left;">
+                <p style="margin: 0 0 10px 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;"><strong style="color: #d97706;">【交互式配置（最省事）】</strong>在 TUI 里直接敲 <code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">/connect</code> 或 <code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">/models</code>，列表里选厂商（Anthropic / OpenAI / Gemini / Ollama 等），粘贴 API Key 回车即用。</p>
+                <p style="margin: 0 0 0 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;"><strong style="color: #d97706;">【环境变量注入（适合 DevOps / 多项目）】</strong>直接写进 <code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">~/.zshrc</code> 或 <code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">~/.bashrc</code>，OpenCode 启动时会自动识别：</p>
+            </td>
+        </tr>
+    </table>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0; border: 1px solid #d0d7de;">
+        <tr>
+            <td style="background-color: #eaf0f6; color: #1f2937; padding: 7px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #d0d7de; text-align: left;">
+                Bash · Shell
+            </td>
+        </tr>
+        <tr>
+            <td style="background-color: #f6f8fa; color: #24292f; padding: 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">
+                export&nbsp;ANTHROPIC_API_KEY=&quot;sk-ant-xxx&quot;<br>
+export&nbsp;OPENAI_API_KEY=&quot;sk-xxx&quot;<br>
+export&nbsp;GEMINI_API_KEY=&quot;AIza-xxx&quot;
+            </td>
+        </tr>
+    </table>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 18px 0;">
+        <tr>
+            <td style="background-color: #fffaf0; border-left: 5px solid #ff9800; padding: 14px 16px; text-align: left;">
+                <p style="margin: 0 0 0 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;"><strong style="color: #d97706;">【配置文件 <code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">opencode.json</code>（适合分级用工）】</strong>在项目根目录或全局配置目录建一个 <code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">opencode.json</code>，把“规划”和“干活”拆给不同性价比的模型：</p>
+            </td>
+        </tr>
+    </table>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0; border: 1px solid #d0d7de;">
+        <tr>
+            <td style="background-color: #eaf0f6; color: #1f2937; padding: 7px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #d0d7de; text-align: left;">
+                JSON · Config
+            </td>
+        </tr>
+        <tr>
+            <td style="background-color: #f6f8fa; color: #24292f; padding: 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">
+                {<br>
+&nbsp;&nbsp;&quot;provider&quot;:&nbsp;&quot;anthropic&quot;,<br>
+&nbsp;&nbsp;&quot;model&quot;:&nbsp;&quot;claude-sonnet-4-5&quot;,<br>
+&nbsp;&nbsp;&quot;agents&quot;:&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;plan&quot;:&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;model&quot;:&nbsp;&quot;google/gemini-2.5-pro&quot;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;build&quot;:&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;model&quot;:&nbsp;&quot;anthropic/claude-sonnet-4-5&quot;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;}<br>
+}
+            </td>
+        </tr>
+    </table>
+    <h3 style="margin: 24px 0 12px 0; font-size: 16px; color: #1e293b; border-left: 4px solid #059669; padding-left: 10px; text-align: left;">3. 上手必用的 2 个核心指令</h3>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">刚把 OpenCode 拉进一个老仓库，别急着让它改代码，先走这两步能少踩一半坑：</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;"><strong style="color: #059669;">第一步：敲 <code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">/init</code> 自动扫描仓库。</strong> OpenCode 会把目录结构、构建命令、测试入口自动整理成一份 <code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">AGENTS.md</code> 放在根目录，后面每次对话都能直接继承项目上下文，不用反复解释“我们这个项目怎么跑测试”。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;"><strong style="color: #059669;">第二步：善用 <code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Tab</code> 键切换 Plan / Build 模式。</strong> 这是 OpenCode 我最喜欢的交互设计：按一下 <code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Tab</code> 切到 <strong style="color: #059669;">Plan Agent（只读模式）</strong>，它只能看代码、画方案，物理禁止改文件和跑破坏性命令；等方案确认没问题，再按一下 <code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Tab</code> 切回 <strong style="color: #059669;">Build Agent</strong> 放手落地。</p>
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/02-opencode-plan-build.png" alt="OpenCode Plan只读规划与Build执行切换流程" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e2e8f0;" />
+    </p>
+    <p style="margin: 0 0 22px 0; text-align: center; font-size: 12px; color: #888888; text-indent: 0;">▲ OpenCode Plan只读规划与Build执行切换流程</p>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #059669; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">03</span>
+        <span style="display: inline-block; font-size: 19px; color: #059669; font-weight: bold; vertical-align: middle; margin-left: 8px;">哪些情况下别硬切 OpenCode？</span>
+    </h2>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">开源平替很香，但有两个边界得提前说清楚，免得白折腾：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 18px 0;">
+        <tr>
+            <td style="background-color: #fffaf0; border-left: 5px solid #ff9800; padding: 14px 16px; text-align: left;">
+                <p style="margin: 0 0 10px 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;"><strong style="color: #d97706;">【重度依赖官方最新专属特性】</strong>比如 Claude Code 深度绑定的某些原生插件生态或专属上下文缓存策略，官方客户端往往迭代最快；如果你已经稳稳用着官方高阶订阅且没有封号顾虑，没必要为了开源而迁移。</p>
+                <p style="margin: 0 0 0 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;"><strong style="color: #d97706;">【模型选型需要自己把关】</strong>BYOK 给了自由，也把“调模型”的责任交给了你。如果接了一个工具调用（Tool Calling）能力弱的小模型，OpenCode 照样会反复改错文件、陷入死循环——底盘再好，干活的模型也不能太拉胯。</p>
+            </td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">我现在的用法是<strong style="color: #059669;">主力 + 备胎双轨制</strong>：平时深度重构继续用主力工具，但电脑里常备 OpenCode 挂着 Gemini 和本地 Ollama——一旦主力限流、或者遇到涉及公司内网敏感代码不方便传外网的活，切到 OpenCode 就能无缝续上。</p>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #059669; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">✓</span>
+        <span style="display: inline-block; font-size: 19px; color: #059669; font-weight: bold; vertical-align: middle; margin-left: 8px;">写在最后</span>
+    </h2>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0;">
+        <tr>
+            <td style="background-color: #fff5f0; border-left: 5px solid #ff6b35; padding: 18px; text-align: left;">
+                <p style="margin: 0 0 12px 0; font-size: 15px; color: #333333; text-indent: 0;">工具本身不该变成锁链。把规则沉淀在仓库的 <code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">AGENTS.md</code> 里，把执行壳子换成支持 BYOK 的开源终端，哪家模型性价比高就切哪家，主动权才在自己手里。</p>
+                <p style="margin: 0 0 0 0; font-size: 15px; color: #333333; text-indent: 0;"><strong style="color: #059669;">你现在主力用的是 Claude Code、Codex、Cursor 还是已经切到 OpenCode 这类开源平替了？最让你想换工具的痛点是什么？</strong> 欢迎在评论区聊聊。</p>
+            </td>
+        </tr>
+    </table>
+    <section style="border-top: 1px dashed #cbd5e1; padding-top: 16px; font-size: 14px; color: #64748b; text-indent: 0;">
+        <p style="margin: 0; text-indent: 0; line-height: 1.75;">📦 需要我整理的 <strong style="color: #059669;"><code style="background-color: #f3f4f6; color: #059669; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">opencode.json</code> 分级用工配置模板与常用指令速查表</strong>，可以在公众号后台回复 <strong style="color: #059669;">【OpenCode配置】</strong> 获取；也可以点底部合集 <strong style="color: #059669;">#AI工作流实战</strong>，看更多多模型分工实战。</p>
+    </section>
+
+</div>

@@ -14,7 +14,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import bgm_library  # noqa: E402
 
-VALID_THEMES = ("dark_yellow", "apple", "claude", "financial", "terminal")
+VALID_THEMES = ("dark_yellow", "apple", "claude", "financial", "terminal", "dark_psych")
 VALID_SCENE_TYPES = (
     "hook",
     "versus",
@@ -33,6 +33,10 @@ VALID_SCENE_TYPES = (
     "riemann",
     "showcase",
     "beforeafter",
+    "psych",
+    "curve",
+    "hexmap",
+    "dramastage",
     "outro",
 )
 _NORM_RE = re.compile(r"[\s，。！？、；：,.!?;:“”\"'‘’（）()《》【】\-—…·]")
@@ -254,6 +258,32 @@ def _collect_cue_at_pairs(visual: dict) -> list[tuple[str, str]]:
             at_pairs.append(("showcase.danmaku.at", str(visual["showcase"]["danmaku"]["at"])))
     if isinstance(visual.get("beforeAfter"), dict) and visual["beforeAfter"].get("revealAt"):
         at_pairs.append(("beforeAfter.revealAt", str(visual["beforeAfter"]["revealAt"])))
+    if isinstance(visual.get("psych"), dict):
+        for i, bt in enumerate(visual["psych"].get("beats") or []):
+            if isinstance(bt, dict) and bt.get("at"):
+                at_pairs.append((f"psych.beats[{i}].at", str(bt["at"])))
+        if isinstance(visual["psych"].get("summary"), dict) and visual["psych"]["summary"].get("at"):
+            at_pairs.append(("psych.summary.at", str(visual["psych"]["summary"]["at"])))
+    if isinstance(visual.get("curve"), dict):
+        for i, stg in enumerate(visual["curve"].get("stages") or []):
+            if isinstance(stg, dict) and stg.get("at"):
+                at_pairs.append((f"curve.stages[{i}].at", str(stg["at"])))
+        if isinstance(visual["curve"].get("summary"), dict) and visual["curve"]["summary"].get("at"):
+            at_pairs.append(("curve.summary.at", str(visual["curve"]["summary"]["at"])))
+    if isinstance(visual.get("hexmap"), dict):
+        for i, nd in enumerate(visual["hexmap"].get("nodes") or []):
+            if isinstance(nd, dict) and nd.get("at"):
+                at_pairs.append((f"hexmap.nodes[{i}].at", str(nd["at"])))
+        if isinstance(visual["hexmap"].get("summary"), dict) and visual["hexmap"]["summary"].get("at"):
+            at_pairs.append(("hexmap.summary.at", str(visual["hexmap"]["summary"]["at"])))
+    if isinstance(visual.get("dramastage"), dict):
+        for i, bt in enumerate(visual["dramastage"].get("beats") or []):
+            if isinstance(bt, dict) and bt.get("at"):
+                at_pairs.append((f"dramastage.beats[{i}].at", str(bt["at"])))
+        if isinstance(visual["dramastage"].get("summary"), dict) and visual["dramastage"]["summary"].get("at"):
+            at_pairs.append(("dramastage.summary.at", str(visual["dramastage"]["summary"]["at"])))
+    if isinstance(visual.get("summaryCard"), dict) and visual["summaryCard"].get("at"):
+        at_pairs.append(("summaryCard.at", str(visual["summaryCard"]["at"])))
     for i, sc in enumerate(visual.get("sfxCues") or []):
         if isinstance(sc, dict) and sc.get("at"):
             at_pairs.append((f"sfxCues[{i}].at", str(sc["at"])))
@@ -352,22 +382,40 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
     if theme is not None and str(theme).strip().lower() not in ("", "auto", *VALID_THEMES):
         errors.append(f"未知 theme={theme!r}（可选: auto / {', '.join(VALID_THEMES)}）")
 
+    if "progressSteps" in ep and ep.get("progressSteps") is not None:
+        ps = ep.get("progressSteps")
+        if not isinstance(ps, list) or not all(isinstance(x, str) for x in ps):
+            errors.append("progressSteps 必须是字符串数组")
+
+    if "minimalChannelsMode" in ep and ep.get("minimalChannelsMode") is not None:
+        if not isinstance(ep.get("minimalChannelsMode"), bool):
+            errors.append("minimalChannelsMode 必须是布尔值")
+
     bgm = ep.get("bgm")
     if bgm and str(bgm).strip().lower() not in ("random", "auto"):
         stem = Path(str(bgm).strip().removeprefix("bgm/")).stem
         if stem not in bgm_library.TRACK_MAP and not (BGM_DIR / f"{stem}.mp3").exists():
-            warnings.append(f"指定 bgm={bgm!r} 不在内置 24 首曲库中，渲染时将随机回退")
+            warnings.append(f"指定 bgm={bgm!r} 不在内置 {len(bgm_library.TRACK_MAP)} 首曲库中，渲染时将随机回退")
 
     scenes = ep.get("scenes")
+    if ep.get("standaloneRendered") is True and (not isinstance(scenes, list) or len(scenes) == 0):
+        return errors, warnings
     if not isinstance(scenes, list) or len(scenes) == 0:
         errors.append("缺少 scenes 数组或分镜为空")
         return errors, warnings
 
-    if not (4 <= len(scenes) <= 10):
-        warnings.append(f"当前共 {len(scenes)} 个分镜（建议 6~8 个）")
+    is_psych_fmt = (
+        str(ep.get("theme") or "").strip().lower() == "dark_psych"
+        or any(isinstance(s, dict) and s.get("type") == "psych" for s in scenes)
+    )
+    min_scenes = 3 if is_psych_fmt else 4
+    if not (min_scenes <= len(scenes) <= 10):
+        warnings.append(f"当前共 {len(scenes)} 个分镜（建议 {'3~6' if is_psych_fmt else '6~8'} 个）")
 
     seen_ids: set[str] = set()
     total_chars = 0
+    silent_scene_count = 0
+    total_silent_sec = 0.0
     has_question = bool(str(ep.get("pinQuestion") or "").strip())
 
     for idx, sc in enumerate(scenes):
@@ -384,9 +432,27 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
         if stype not in VALID_SCENE_TYPES:
             errors.append(f"[{sid}] 未知分镜类型 type={stype!r}")
 
-        narration = str(sc.get("narration", "")).strip()
+        if "prePauseFrames" in sc and sc.get("prePauseFrames") is not None:
+            ppf = sc.get("prePauseFrames")
+            if not isinstance(ppf, int) or isinstance(ppf, bool) or ppf < 0:
+                errors.append(f"[{sid}] prePauseFrames 必须是非负整数")
+
+        dur_sec_raw = sc.get("durationSec")
+        has_valid_dur_sec = (
+            isinstance(dur_sec_raw, (int, float))
+            and not isinstance(dur_sec_raw, bool)
+            and float(dur_sec_raw) > 0
+        )
+        if "durationSec" in sc and dur_sec_raw is not None and not has_valid_dur_sec:
+            errors.append(f"[{sid}] durationSec 必须是大于 0 的数字")
+
+        narration = str(sc.get("narration") or "").strip()
         if not narration:
-            errors.append(f"[{sid}] narration 为空")
+            if has_valid_dur_sec:
+                silent_scene_count += 1
+                total_silent_sec += float(dur_sec_raw)
+            else:
+                errors.append(f"[{sid}] narration 为空且未设置有效的 durationSec (> 0)")
         else:
             chars = len(_norm_text(narration))
             total_chars += chars
@@ -505,6 +571,31 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
             and visual["collage"].get("items")
         ):
             errors.append(f"[{sid}] collage 分镜缺少 visual.collage.headline 或 items")
+        elif stype == "psych":
+            psych = visual.get("psych")
+            if not (
+                isinstance(psych, dict)
+                and str(psych.get("metaphor") or "").strip()
+                and str(psych.get("headline") or "").strip()
+            ):
+                errors.append(f"[{sid}] psych 分镜缺少 visual.psych.metaphor 或 headline")
+            elif "beats" in psych and psych.get("beats") is not None and not isinstance(psych.get("beats"), list):
+                errors.append(f"[{sid}] visual.psych.beats 必须是数组")
+        elif stype == "curve":
+            curve = visual.get("curve")
+            if not (isinstance(curve, dict) and isinstance(curve.get("stages"), list) and len(curve["stages"]) > 0):
+                errors.append(f"[{sid}] curve 分镜缺少 visual.curve.stages")
+        elif stype == "hexmap":
+            hexmap = visual.get("hexmap")
+            if not (isinstance(hexmap, dict) and isinstance(hexmap.get("nodes"), list) and len(hexmap["nodes"]) > 0):
+                errors.append(f"[{sid}] hexmap 分镜缺少 visual.hexmap.nodes")
+        elif stype == "dramastage":
+            ds = visual.get("dramastage")
+            if not (isinstance(ds, dict) and isinstance(ds.get("beats"), list) and len(ds["beats"]) > 0):
+                errors.append(f"[{sid}] dramastage 分镜缺少 visual.dramastage.beats")
+
+        if "summaryCard" in visual and visual.get("summaryCard") is not None and not isinstance(visual.get("summaryCard"), dict):
+            errors.append(f"[{sid}] visual.summaryCard 必须是对象")
 
         nar_norm = _norm_text(narration)
         if nar_norm:
@@ -556,12 +647,13 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
         )
 
     has_engage_prompt = any(isinstance((s.get("visual") or {}).get("engagePrompt"), dict) for s in scenes)
-    if not has_engage_prompt:
+    if not has_engage_prompt and not is_psych_fmt:
         warnings.append("全片未配置 visual.engagePrompt 视觉互动胶囊（建议在第 5 镜或片尾叠加站队/领地址提示，拉升收藏与评论率）")
 
     total_sfx_cues = sum(len((s.get("visual") or {}).get("sfxCues") or []) for s in scenes if isinstance(s, dict))
     is_deep_fmt = str(ep.get("contentFormat") or "").strip().lower() == "deep" or track == "history_deep"
-    if not is_deep_fmt and total_sfx_cues < 3:
+    is_all_silent = silent_scene_count == len(scenes) and total_chars == 0
+    if not is_deep_fmt and not is_psych_fmt and not is_all_silent and total_sfx_cues < 3:
         warnings.append(f"全片仅配置 {total_sfx_cues} 处 sfxCues 词同步音效（短爆款建议 5~6 处以增强视听节奏）")
 
     if track == "history_deep":
@@ -575,7 +667,7 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
         rich_visual_count = sum(
             1
             for s in body_scenes
-            if s.get("type") in ("video", "media", "stickman", "diagram", "collage", "showcase", "beforeafter")
+            if s.get("type") in ("video", "media", "stickman", "diagram", "collage", "showcase", "beforeafter", "psych", "curve", "hexmap", "dramastage")
             or bool((s.get("visual") or {}).get("bgImage"))
         )
         coverage = rich_visual_count / len(body_scenes)
@@ -585,7 +677,22 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
                 "（建议 ≥75%，为 timeline/versus/quote/flow 等分镜补充 visual.bgImage 消除留白感）"
             )
 
-    if total_chars > 0:
+    if is_all_silent:
+        est_sec = total_silent_sec
+        if is_deep_fmt:
+            if est_sec < 60 or est_sec > 210:
+                warnings.append(f"无口播深度短片总时长 {est_sec:.1f}s（建议 80~190s）")
+        elif is_psych_fmt:
+            if est_sec < 20:
+                warnings.append(f"无口播暗黑心理短片总时长 {est_sec:.1f}s 偏短（建议 25~55s）")
+            elif est_sec > 65:
+                warnings.append(f"无口播暗黑心理短片总时长 {est_sec:.1f}s 偏长（建议 25~55s）")
+        else:
+            if est_sec < 20:
+                warnings.append(f"无口播纯视觉短片总时长 {est_sec:.1f}s 偏短（建议 25~60s）")
+            elif est_sec > 75:
+                warnings.append(f"无口播纯视觉短片总时长 {est_sec:.1f}s 偏长（建议 25~60s）")
+    elif total_chars > 0:
         rate_str = str(ep.get("rate") or "+18%")
         rate_match = re.search(r"([+-]?\d+)", rate_str)
         rate_pct = int(rate_match.group(1)) if rate_match else 18
@@ -594,6 +701,11 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
         if is_deep_fmt:
             if est_sec < 60 or est_sec > 210:
                 warnings.append(f"深度中视频口播 {total_chars} 字，预估 {est_sec:.0f}s（建议 80~190s）")
+        elif is_psych_fmt:
+            if est_sec < 25:
+                warnings.append(f"极简心理短片口播 {total_chars} 字，预估 {est_sec:.0f}s（偏短，建议 28~40s）")
+            elif est_sec > 55:
+                warnings.append(f"极简心理短片口播 {total_chars} 字，预估 {est_sec:.0f}s（偏长，建议 28~40s）")
         else:
             if est_sec < 35:
                 warnings.append(f"全片口播 {total_chars} 字，预估 {est_sec:.0f}s（偏短，建议 48~62s）")
@@ -601,6 +713,20 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
                 warnings.append(
                     f"全片口播 {total_chars} 字，预估 {est_sec:.0f}s（超过 65s 爆款黄金区；历史数据 50~60s 完播率是 80s+ 的 3~4 倍；若确需做深度长片可设 contentFormat=\"deep\"）"
                 )
+
+    # 数据一致性与音效字段快速质检（复用 viral_scorer 事实核验核心）
+    try:
+        from .viral_scorer import score_episode_script
+        v_report = score_episode_script(ep)
+        for mm in (v_report.get("factAudit") or {}).get("mismatches") or []:
+            warnings.append(f"[数据核验] {mm['message']}")
+        for idx, sc in enumerate(scenes):
+            sid = str(sc.get("id") or f"scene-{idx + 1}")
+            for ci, c in enumerate(((sc.get("visual") or {}).get("sfxCues") or [])):
+                if isinstance(c, dict) and not c.get("kind") and c.get("sfx"):
+                    warnings.append(f"[{sid}] sfxCues[{ci}] 使用了无效字段 sfx，应改为 kind（否则音效静默）")
+    except Exception:
+        pass
 
     return errors, warnings
 

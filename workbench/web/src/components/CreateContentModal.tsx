@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../api';
-import { patchArticle, patchEpisode, runAction, showToast, trackTask } from '../store';
+import { patchArticle, patchEpisode, runAction, trackTask } from '../store';
+import type { TemplateInfo } from '../types';
 
 export interface EpisodePrefill {
   pipeline?: 'remotion' | 'y2d';
@@ -11,6 +12,7 @@ export interface EpisodePrefill {
   topic?: string;
   contentTrack?: string;
   contentFormat?: string;
+  templateId?: string;
 }
 
 export interface ArticlePrefill {
@@ -41,6 +43,7 @@ const DEFAULT_EP = {
   topic: '',
   contentTrack: 'ai_tools',
   contentFormat: 'short',
+  templateId: 'douyin_tool_viral',
 };
 
 const DEFAULT_ART = {
@@ -63,10 +66,16 @@ export const CreateContentModal: React.FC<Props> = ({
 }) => {
   const [ep, setEp] = useState(DEFAULT_EP);
   const [art, setArt] = useState(DEFAULT_ART);
+  const [templates, setTemplates] = useState<TemplateInfo[]>([]);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (mode === 'episode') setEp({ ...DEFAULT_EP, ...(episodePrefill || {}) });
+    if (mode === 'episode') {
+      setEp({ ...DEFAULT_EP, ...(episodePrefill || {}) });
+      if (templates.length === 0) {
+        api.getTemplates().then((r) => setTemplates(r.templates || [])).catch(() => {});
+      }
+    }
     if (mode === 'article') setArt({ ...DEFAULT_ART, ...(articlePrefill || {}) });
   }, [mode, episodePrefill, articlePrefill]);
 
@@ -152,6 +161,50 @@ export const CreateContentModal: React.FC<Props> = ({
             </>
           ) : (
             <>
+              {templates.length > 0 && (
+                <div className="field">
+                  <span className="field-label">
+                    <span>爆款流水线蓝图模板（自动配置张力弧线、BGM卡点与信源槽位）</span>
+                    <span className="text-xs text-muted">{templates.length} 套可选</span>
+                  </span>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 8 }}>
+                    {templates.map((tpl) => {
+                      const active = ep.templateId === tpl.id;
+                      return (
+                        <button
+                          key={tpl.id}
+                          type="button"
+                          onClick={() =>
+                            setEp((prev) => ({
+                              ...prev,
+                              templateId: tpl.id,
+                              contentTrack: tpl.contentTrack,
+                              contentFormat: tpl.contentFormat,
+                            }))
+                          }
+                          style={{
+                            textAlign: 'left',
+                            padding: '8px 10px',
+                            borderRadius: 8,
+                            border: active ? '1.5px solid var(--accent)' : '1px solid var(--border)',
+                            background: active ? 'rgba(250, 204, 21, 0.10)' : 'var(--bg-subtle, rgba(255,255,255,0.03))',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: 4,
+                          }}
+                        >
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                            <span className="text-xs fw-strong" style={{ color: active ? 'var(--accent)' : 'var(--text)' }}>{tpl.name}</span>
+                            <span className="badge" style={{ fontSize: 10 }}>{tpl.targetSec}</span>
+                          </div>
+                          <div className="text-xs text-muted" style={{ lineHeight: 1.35 }}>{tpl.sceneArc}</div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
               <div className="form-grid-2">
                 <label className="field">
                   <span className="field-label">英文 Slug（目录名）</span>

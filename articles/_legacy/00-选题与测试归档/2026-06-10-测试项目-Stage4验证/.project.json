@@ -1,0 +1,24 @@
+{
+  "testDraftVerified": false,
+  "verifiedAt": null,
+  "history": [
+    {
+      "action": "topic-confirm",
+      "at": "2026-06-10T10:56:41.195Z",
+      "detail": "确认选题：选题1：Claude Code新功能解读"
+    }
+  ],
+  "topics": [
+    {
+      "id": "t1",
+      "title": "选题1：Claude Code新功能解读",
+      "audience": "Claude Code用户",
+      "takeaway": "3个核心技巧",
+      "hook": "太强了",
+      "risk": "太技术向",
+      "priority": 1,
+      "status": "confirmed",
+      "confirmedAt": "2026-06-10T10:56:41.195Z"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "headwind-takeoff-lift",
+  "title": "为什么飞机起飞，偏要逆着风？顺风适合赶路，逆风才适合起飞",
+  "shortTitle": "飞机起飞为何偏要逆着风",
+  "coverTitle": [
+    "为什么飞机起飞",
+    "偏要逆着风？"
+  ],
+  "topic": "顺风看着轻松，飞机却飞不起来；迎着阻力逆风滑跑，反而更快腾空。顺风适合赶路，逆风才适合起飞。",
+  "tags": [
+    "硬核科普",
+    "人生感悟",
+    "物理浪漫",
+    "认知觉醒",
+    "视觉散文"
+  ],
+  "pinQuestion": "你现在正处在顺风赶路，还是逆风起飞的阶段？评论区留下一句话给正在熬的自己。",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "none",
+  "bgmVolume": 0.0,
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "standaloneRendered": true,
+  "scenes": [],
+  "durationSec": 52.0
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微信公众号文章</title>
+    <style>
+        :root {
+            
+  --primary-color: #333333;
+  --secondary-color: #666666;
+  --text-color: #333333;
+  --text-light: #666666;
+  --background: #ffffff;
+  --code-bg: #f5f5f5;
+  --code-color: #333333;
+  --quote-border: #ddd;
+  --quote-bg: #f9f9f9;
+  --border-radius: 4px;
+
+        }
+
+        /* 基础样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+            background: #fff;
+            padding: 20px;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- ⚠️ 标题请在微信公众号编辑器中单独填写 -->
+<blockquote style="margin: 20px 0; padding: 12px 20px; background: #f9f9f9; border-left: 3px solid #ddd; color: #666666; font-style: italic">
+<p style="margin: 18px 0; text-align: justify">之前花大量时间整理的 Prompt 模板，现在用不上了。</p>
+</blockquote>
+<p style="margin: 18px 0; text-align: justify"><img alt="封面图" src="cover.png" style="max-width: 100%; height: auto; display: block; margin: 24px auto; border-radius: 4px"/></p>
+<p style="margin: 18px 0; text-align: justify"><img alt="内容结构图" src="structure.png" style="max-width: 100%; height: auto; display: block; margin: 24px auto; border-radius: 4px"/></p>
+<h2 style="font-size: 24px; font-weight: 600; color: #000; margin: 28px 0 20px 0; padding-bottom: 8px; border-bottom: 1px solid #eee; line-height: 1.4">先看这一屏</h2>
+<p style="margin: 12px 0; padding: 12px 16px; background: #f7f8fa; border-left: 3px solid #333; border-radius: 4px; line-height: 1.8"><strong style="font-weight: 600; color: #000">适合谁</strong>：已经在用 AI 但觉得没用到位的人</p>
+<p style="margin: 12px 0; padding: 12px 16px; background: #f7f8fa; border-left: 3px solid #333; border-radius: 4px; line-height: 1.8"><strong style="font-weight: 600; color: #000">能带走什么</strong>：一个重新组织 AI 工作流的思路</p>
+<p style="margin: 12px 0; padding: 12px 16px; background: #f7f8fa; border-left: 3px solid #333; border-radius: 4px; line-height: 1.8"><strong style="font-weight: 600; color: #000">建议读法</strong>：直接看"文本文件替代 Prompt"那部分</p>
+<h2 style="font-size: 24px; font-weight: 600; color: #000; margin: 28px 0 20px 0; padding-bottom: 8px; border-bottom: 1px solid #eee; line-height: 1.4">先说背景</h2>
+<p style="margin: 18px 0; text-align: justify">上个月整理电脑，翻出一个文件夹，里面存了 200 多条 Prompt。</p>
+<p style="margin: 18px 0; text-align: justify">什么类型的都有：写文章的、做表格的、分析数据的、翻译的。</p>
+<p style="margin: 18px 0; text-align: justify">每一条都调过好几遍，自认为是"精品"。</p>
+<p style="margin: 18px 0; text-align: justify">但仔细一想，我已经三个月没打开过这个文件夹了。</p>
+<p style="margin: 18px 0; text-align: justify">因为我换成了 Claude，而且用法完全不同。</p>
+<h2 style="font-size: 24px; font-weight: 600; color: #000; margin: 28px 0 20px 0; padding-bottom: 8px; border-bottom: 1px solid #eee; line-height: 1.4">Prompt 模板的根本问题</h2>
+<p style="margin: 18px 0; text-align: justify">我之前用 ChatGPT，养成了一个习惯：每次遇到好用的 Prompt，就存下来。</p>
+<p style="margin: 18px 0; text-align: justify">"帮我写一篇技术文章"、"分析一下这个竞品"、"帮我把这个表格整理一下"。</p>
+<p style="margin: 18px 0; text-align: justify">存了 200 条，觉得自己很专业。</p>
+<p style="margin: 18px 0; text-align: justify">但用久了发现一个问题：这些 Prompt 是死的。</p>
+<p style="margin: 18px 0; text-align: justify">我的写作风格会变，项目需求会变，读者群体也会变。一条三个月前写的 Prompt，现在拿出来用，输出的东西总觉得差了点意思。</p>
+<p style="margin: 18px 0; text-align: justify">每次都要手动改半天。</p>
+<p style="margin: 18px 0; text-align: justify">烦的是，每次新开一个对话，ChatGPT 完全不记得我之前聊过什么。我得重新把背景讲一遍。</p>
+<h2 style="font-size: 24px; font-weight: 600; color: #000; margin: 28px 0 20px 0; padding-bottom: 8px; border-bottom: 1px solid #eee; line-height: 1.4">我现在怎么用 Claude</h2>
+<p style="margin: 18px 0; text-align: justify">核心就一句话：<strong style="font-weight: 600; color: #000">用文本文件替代 Prompt。</strong></p>
+<p style="margin: 18px 0; text-align: justify">具体说就是：把所有跟"我是谁""我要什么""我怎么写"相关的东西，全部存成 Markdown 文件。</p>
+<p style="margin: 18px 0; text-align: justify">比如我有一个 <code style='background: #f0f0f0; color: #d73a49; padding: 2px 6px; border-radius: 3px; font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace; font-size: 0.9em'>写作风格.md</code>，里面写了我平时写文章的语气、用词偏好、喜欢的句式。</p>
+<p style="margin: 18px 0; text-align: justify">还有一个 <code style='background: #f0f0f0; color: #d73a49; padding: 2px 6px; border-radius: 3px; font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace; font-size: 0.9em'>项目背景.md</code>，把我正在做的几个项目的基本信息写进去。</p>
+<p style="margin: 18px 0; text-align: justify">甚至还有一个 <code style='background: #f0f0f0; color: #d73a49; padding: 2px 6px; border-radius: 3px; font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace; font-size: 0.9em'>常用数据.md</code>，放了一些我经常引用的数据和来源。</p>
+<p style="margin: 18px 0; text-align: justify">然后在 Claude 的 Cowork 里，直接指向这个文件夹。</p>
+<p style="margin: 18px 0; text-align: justify">Claude 会先读完所有文件，再回答我的问题。</p>
+<h2 style="font-size: 24px; font-weight: 600; color: #000; margin: 28px 0 20px 0; padding-bottom: 8px; border-bottom: 1px solid #eee; line-height: 1.4">效果差多少</h2>
+<p style="margin: 18px 0; text-align: justify">举个具体例子。</p>
+<p style="margin: 18px 0; text-align: justify">之前我要写一篇关于 AI 编程工具的文章，在 ChatGPT 里的流程是：</p>
+<p style="margin: 10px 0; padding: 10px 16px; background: #f7f8fa; border-radius: 4px; line-height: 1.8"><strong style="color: #333">1.</strong> 新开对话</p>
+<p style="margin: 10px 0; padding: 10px 16px; background: #f7f8fa; border-radius: 4px; line-height: 1.8"><strong style="color: #333">2.</strong> 粘贴一条写了很久的 Prompt</p>
+<p style="margin: 10px 0; padding: 10px 16px; background: #f7f8fa; border-radius: 4px; line-height: 1.8"><strong style="color: #333">3.</strong> 补充一些最新的背景信息</p>
+<p style="margin: 10px 0; padding: 10px 16px; background: #f7f8fa; border-radius: 4px; line-height: 1.8"><strong style="color: #333">4.</strong> 生成初稿</p>
+<p style="margin: 10px 0; padding: 10px 16px; background: #f7f8fa; border-radius: 4px; line-height: 1.8"><strong style="color: #333">5.</strong> 发现语气不对，再调 Prompt</p>
+<p style="margin: 10px 0; padding: 10px 16px; background: #f7f8fa; border-radius: 4px; line-height: 1.8"><strong style="color: #333">6.</strong> 重复两三轮</p>
+<p style="margin: 18px 0; text-align: justify">现在用 Claude，流程变成：</p>
+<p style="margin: 10px 0; padding: 10px 16px; background: #f0f7f0; border-radius: 4px; line-height: 1.8"><strong style="color: #2d7d32">1.</strong> 打开 Cowork（它已经读过我的所有文件）</p>
+<p style="margin: 10px 0; padding: 10px 16px; background: #f0f7f0; border-radius: 4px; line-height: 1.8"><strong style="color: #2d7d32">2.</strong> 说一句："写一篇关于 AI 编程工具的，用我平时的风格"</p>
+<p style="margin: 10px 0; padding: 10px 16px; background: #f0f7f0; border-radius: 4px; line-height: 1.8"><strong style="color: #2d7d32">3.</strong> 它直接输出，语气基本就是对的</p>
+<p style="margin: 10px 0; padding: 10px 16px; background: #f0f7f0; border-radius: 4px; line-height: 1.8"><strong style="color: #2d7d32">4.</strong> 我只需要微调细节</p>
+<p style="margin: 18px 0; text-align: justify">省掉了反复调整 Prompt 的过程。</p>
+<h2 style="font-size: 24px; font-weight: 600; color: #000; margin: 28px 0 20px 0; padding-bottom: 8px; border-bottom: 1px solid #eee; line-height: 1.4">三个最值得试的功能</h2>
+<p style="margin: 18px 0; text-align: justify">用了三个月，我觉得真正改变工作流的就三个：</p>
+<p style="margin: 18px 0; text-align: justify"><strong style="font-weight: 600; color: #000">第一个是 Cowork。</strong></p>
+<p style="margin: 18px 0; text-align: justify">它是装在电脑上的桌面应用，能直接读你本地的文件。</p>
+<p style="margin: 18px 0; text-align: justify">听起来不酷，但解决了我最大的问题：AI 每次不用从零开始了解你。</p>
+<p style="margin: 18px 0; text-align: justify">你把文件夹指向你的项目目录，Claude 就知道你最近在做什么、你的代码风格是什么、你之前遇到过什么问题。</p>
+<p style="margin: 18px 0; text-align: justify">省事多了。</p>
+<p style="margin: 18px 0; text-align: justify"><strong style="font-weight: 600; color: #000">第二个是 Extended Thinking。</strong></p>
+<p style="margin: 18px 0; text-align: justify">就是让 Claude 先想一想再回答。</p>
+<p style="margin: 18px 0; text-align: justify">默认不开的话，它拿到问题就输出。开了之后，它会在脑子里过一遍，输出质量差别很明显。</p>
+<p style="margin: 18px 0; text-align: justify">特别是需要分析、比较、规划的任务，开了 Extended Thinking 之后，逻辑链条完整得多。</p>
+<p style="margin: 18px 0; text-align: justify">怎么开：聊天框底部，模型选择那里，选 Opus + Extended Thinking。</p>
+<p style="margin: 18px 0; text-align: justify"><strong style="font-weight: 600; color: #000">第三个是 Artifacts。</strong></p>
+<p style="margin: 18px 0; text-align: justify">就是 Claude 能直接输出可交互的东西，不只是文字。</p>
+<p style="margin: 18px 0; text-align: justify">比如你说"做一个周计划表"，它直接给你一个能用的 HTML 页面，不是一段文字。</p>
+<p style="margin: 18px 0; text-align: justify">你说"做一个数据看板"，它直接给你一个带图表的交互式页面。</p>
+<p style="margin: 18px 0; text-align: justify">这个功能不用单独装，Cowork 里自带。</p>
+<h2 style="font-size: 24px; font-weight: 600; color: #000; margin: 28px 0 20px 0; padding-bottom: 8px; border-bottom: 1px solid #eee; line-height: 1.4">还有一件事</h2>
+<p style="margin: 18px 0; text-align: justify">以前大家讨论 AI 工具，总在聊"怎么写更好的 Prompt"。</p>
+<p style="margin: 18px 0; text-align: justify">现在我觉得跑偏了。</p>
+<p style="margin: 18px 0; text-align: justify">Prompt 当然重要，但它只是启动对话的方式。真正决定输出质量的，是你给 AI 提供了多少上下文。</p>
+<p style="margin: 18px 0; text-align: justify">200 条精心调教的 Prompt，不如 10 个结构清晰的 Markdown 文件。</p>
+<p style="margin: 18px 0; text-align: justify">因为文件是活的，你随时可以改。而且 Claude 会每次都读，不需要你手动复制粘贴。</p>
+<h2 style="font-size: 24px; font-weight: 600; color: #000; margin: 28px 0 20px 0; padding-bottom: 8px; border-bottom: 1px solid #eee; line-height: 1.4">说句实话</h2>
+<p style="margin: 18px 0; text-align: justify">Claude 不是万能的。它不会画图，实时搜索也不如 Grok，视频生成更是完全不行。</p>
+<p style="margin: 18px 0; text-align: justify">但如果你的工作主要是文字相关——写文章、做分析、整理资料、写代码——那它确实是目前最好的选择。</p>
+<p style="margin: 18px 0; text-align: justify">不是因为它最新，而是因为它的上下文处理能力确实强一截。</p>
+<p style="margin: 18px 0; text-align: justify">用了三个月，我发现：AI 工具的竞争，已经从"谁更聪明"变成了"谁更能理解你的上下文"。</p>
+<hr style="border: none; height: 1px; background: #eee; margin: 32px 0"/>
+<p style="margin: 18px 0; text-align: justify"><strong style="font-weight: 600; color: #000">今日互动</strong>：你现在用 AI 最大的痛点是什么？是输出质量不行，还是每次都要重新解释背景？评论区聊聊。</p>
+</body>
+</html>

@@ -6,6 +6,7 @@ import atexit
 import os
 import signal
 import subprocess
+import sys
 import threading
 import time
 import uuid
@@ -163,8 +164,8 @@ def _launch_task_thread(rec: TaskRecord) -> None:
             if cb is not None:
                 try:
                     cb(rec)
-                except Exception:
-                    pass
+                except Exception as exc:
+                    print(f"[tasks] on_complete 回调异常 ({rec.kind}/{rec.slug}): {exc}", file=sys.stderr)
             _events.emit("task.update", snap)
             _events.next_rev()
             if rec.kind in ("render", "batch-render"):

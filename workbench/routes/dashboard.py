@@ -1,0 +1,111 @@
+"""多平台数据看板 API 路由：总览查询、一键同步、通用数据接入、自定义平台注册与单条指标补录。"""
+
+from __future__ import annotations
+
+import asyncio
+
+from aiohttp import web
+
+from routes.common import json_err, json_ok, read_json_body
+from services import dashboard as dash_svc
+from services import events as ev
+
+
+async def get_dashboard(request: web.Request) -> web.Response:
+    platform = request.rel_url.query.get("platform", "all").strip() or "all"
+    try:
+        payload = await asyncio.to_thread(dash_svc.build_dashboard_payload, platform)
+        return json_ok(payload)
+    except Exception as exc:
+        return json_err(f"加载数据看板失败: {exc}", 500)
+
+
+async def post_dashboard_sync(request: web.Request) -> web.Response:
+    try:
+        body = await read_json_body(request)
+        targets = body.get("platforms")
+        if targets is not None and not isinstance(targets, list):
+            return json_err("platforms 参数必须为字符串数组", 400)
+        res = await asyncio.to_thread(dash_svc.sync_platforms, targets)
+        ev.emit("dashboard.updated", {"date": res.get("date")})
+        return json_ok(res)
+    except Exception as exc:
+        return json_err(f"同步平台数据失败: {exc}", 500)
+
+
+async def post_dashboard_ingest(request: web.Request) -> web.Response:
+    try:
+        body = await read_json_body(request)
+        platform_id = str(body.get("platform") or "").strip()
+        rows = body.get("items") or body.get("rows") or []
+        snapshot_date = str(body.get("date") or "").strip() or None
+        if not platform_id:
+            return json_err("缺少 platform 参数", 400)
+        if not isinstance(rows, list) or not rows:
+            return json_err("items 参数必须为非空数组", 400)
+        res = await asyncio.to_thread(dash_svc.ingest_items, platform_id, rows, snapshot_date)
+        ev.emit("dashboard.updated", {"platform": platform_id})
+        return json_ok(res)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except Exception as exc:
+        return json_err(f"导入数据失败: {exc}", 500)
+
+
+async def get_dashboard_platforms(_request: web.Request) -> web.Response:
+    return json_ok({"platforms": await asyncio.to_thread(dash_svc.list_platforms)})
+
+
+async def post_dashboard_platform(request: web.Request) -> web.Response:
+    try:
+        body = await read_json_body(request)
+        entry = await asyncio.to_thread(dash_svc.register_custom_platform, body)
+        ev.emit("dashboard.updated", {"platform": entry["id"]})
+        return json_ok({"ok": True, "platform": entry}, status=201)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except Exception as exc:
+        return json_err(f"注册自定义平台失败: {exc}", 500)
+
+
+async def delete_dashboard_platform(request: web.Request) -> web.Response:
+    pid = request.match_info["platform_id"]
+    try:
+        ok = await asyncio.to_thread(dash_svc.delete_custom_platform, pid)
+        if ok:
+            ev.emit("dashboard.updated", {"platform": pid})
+        return json_ok({"ok": ok})
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except Exception as exc:
+        return json_err(f"删除平台失败: {exc}", 500)
+
+
+async def get_dashboard_snapshots(_request: web.Request) -> web.Response:
+    dates = await asyncio.to_thread(dash_svc.list_snapshot_dates)
+    return json_ok({"dates": dates})
+
+
+async def put_dashboard_item(request: web.Request) -> web.Response:
+    pid = request.match_info["platform_id"]
+    item_id = request.match_info["item_id"]
+    try:
+        body = await read_json_body(request)
+        res = await asyncio.to_thread(dash_svc.update_single_item, pid, item_id, body)
+        ev.emit("dashboard.updated", {"platform": pid, "itemId": item_id})
+        return json_ok(res)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except Exception as exc:
+        return json_err(f"更新单条作品指标失败: {exc}", 500)
+
+
+def setup_dashboard_routes(app: web.Application) -> None:
+    app.router.add_get("/api/dashboard", get_dashboard)
+    app.router.add_post("/api/dashboard/sync", post_dashboard_sync)
+    app.router.add_post("/api/dashboard/ingest", post_dashboard_ingest)
+    app.router.add_get("/api/dashboard/platforms", get_dashboard_platforms)
+    app.router.add_post("/api/dashboard/platforms", post_dashboard_platform)
+    app.router.add_delete(r"/api/dashboard/platforms/{platform_id:[a-z0-9_-]+}", delete_dashboard_platform)
+    app.router.add_get("/api/dashboard/snapshots", get_dashboard_snapshots)
+    app.router.add_put(r"/api/dashboard/items/{platform_id:[a-z0-9_-]+}/{item_id:.+}", put_dashboard_item)

@@ -1,0 +1,208 @@
+<!-- ⚠️ 标题请在微信公众号编辑器中单独填写：Claude Code挂完MCP又慢又贵？4招瘦身（附配置） -->
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif; line-height: 1.85; letter-spacing: 0.4px; color: #2c2c2c; padding: 14px 12px; max-width: 100%; box-sizing: border-box; background-color: #ffffff; text-indent: 0; font-size: 15px;">
+
+    <table style="width: 100%; border-collapse: collapse; margin: 0 0 24px 0;">
+        <tr>
+            <td style="background-color: #f8f9fa; border-left: 3px solid #111827; padding: 14px 16px; text-align: left;">
+                <p style="margin: 0; font-size: 14px; color: #4b5563; line-height: 1.75; text-indent: 0;">上一篇发完「3个必挂开源MCP」，好几个读者留言说挂完之后回复明显变慢、额度掉得飞快。问题不在 MCP 本身，而在你一开对话，工具定义就已经先吃掉了 2 万多 Token。</p>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">前两天刚分享完我每天必挂的 3 个开源 MCP，评论区和私信里立刻冒出一个高频吐槽：</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">“照着装了几个顺手的 MCP，结果 Claude Code 刚开一个新窗口，还没让它改一行代码，响应速度就肉眼可见地变慢，5 小时额度半下午就见底了。”</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">这事我前阵子也踩过坑。当时顺手给全局挂了 6 个 MCP，再加上一份写得像百科全书一样的 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">CLAUDE.md</code>，某天敲了个 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">/context</code> 一看，直接愣住：<strong style="color: #111827;">还没发第一条消息，空会话的底噪上下文就已经占掉了将近 3 万 Token。</strong></p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">Claude Code 每发一轮对话，都会把当前的系统提示、活跃的 MCP 工具定义（Tool Schema）、项目规则和历史记录打包重发一遍。开局就背着 3 万 Token 的死重，后面聊 15 轮，每一轮都在为这些你根本没用到的工具说明书重复买单。</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;"><strong style="color: #111827;">真正省钱提速的解法不是卸载 MCP，而是把“全量预加载”改成“按需加载 + 空间隔离”。</strong> 这篇直接给 4 招能立刻落地的瘦身配置，照着改完，空载上下文能压掉一半以上。</p>
+
+    <h2 style="margin: 34px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; font-size: 18px; font-weight: 700; color: #111827; text-align: left; letter-spacing: 0.3px;">01 先体检：一行 /context 揪出谁在偷吃 Token</h2>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">优化之前别靠猜，先在 Claude Code 终端里直接敲一句内置命令：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 20px 0; border: 1px solid #e5e7eb;">
+        <tr>
+            <td style="background-color: #f3f4f6; color: #374151; padding: 6px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #e5e7eb; text-align: left;">COMMAND</td>
+        </tr>
+        <tr>
+            <td style="background-color: #f9fafb; color: #1f2937; padding: 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; text-indent: 0;">/context</td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">它会把当前会话的上下文占用按模块摊开给你看：系统提示占多少、MCP 工具定义占多少、<code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">CLAUDE.md</code> 占多少、历史对话占多少。</p>
+
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/01-context-before-after.png" alt="Claude Code 上下文瘦身前后对比" style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #e5e7eb;" />
+    </p>
+    <p style="margin: 0 0 20px 0; text-align: center; font-size: 12px; color: #9ca3af; text-indent: 0;">Claude Code 上下文瘦身前后对比</p>
+
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">大多数人一查 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">/context</code>，真正的“肥肉”都集中在这三个地方：</p>
+    <p style="margin: 0 0 14px 0; color: #2c2c2c; text-indent: 0; text-align: left;"><strong style="color: #111827;">第一大户是 MCP Tool Schema。</strong> 像 GitHub、Jira、浏览器调试这类功能丰富的 MCP，单个服务器动辄带二三十个子工具，每个工具都有名字、描述和一整段 JSON 参数定义。全局挂 5–6 个，光说明书就能吃掉 1.5 万到 2.5 万 Token。</p>
+    <p style="margin: 0 0 14px 0; color: #2c2c2c; text-indent: 0; text-align: left;"><strong style="color: #111827;">第二大户是发胖的 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">CLAUDE.md</code>。</strong> 很多人把接口文档、历史排坑记录、代码规范全塞进项目根目录的 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">CLAUDE.md</code>。它不是“需要时才读”，而是每轮对话无条件注入。</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;"><strong style="color: #111827;">第三大户是舍不得清的长对话（暗上下文）。</strong> 上午改登录接口、下午修打包脚本，全塞在同一个窗口里，前面几十轮早就过期的报错堆栈和旧代码片段，每轮都在拖慢推理、稀释注意力。</p>
+
+    <h2 style="margin: 34px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; font-size: 18px; font-weight: 700; color: #111827; text-align: left; letter-spacing: 0.3px;">02 4 招实战瘦身配置（直接抄作业）</h2>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">摸清底细后，按下面 4 步逐项处理，5 分钟就能配完。</p>
+
+    <h3 style="margin: 24px 0 12px 0; font-size: 16px; font-weight: 700; color: #111827; text-align: left;">第 1 招：开启 MCP Tool Search（延迟加载），工具定义直降 85%</h3>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">以前客户端必须把所有 MCP 工具的完整 Schema 一次性塞进上下文，现在 Claude Code 已经支持 <strong style="color: #111827;">MCP Tool Search（按需延迟加载）</strong> 机制。</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">它的逻辑很像查字典：开局不再把整本字典背在身上，只给模型留一个极轻量的搜索入口；等你真正要调浏览器或查仓库时，模型再按需检索出对应工具的完整定义。官方和社区实测，多 MCP 环境下工具定义的上下文开销最多能降 <strong style="color: #111827;">85%</strong>。</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">默认情况下，当 MCP 工具定义超过上下文窗口一定阈值（约 10%）时会自动触发，但如果你希望强制开启、不赌默认阈值，可以直接在 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">~/.claude/settings.json</code> 里加上环境变量开关：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 20px 0; border: 1px solid #e5e7eb;">
+        <tr>
+            <td style="background-color: #f3f4f6; color: #374151; padding: 6px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #e5e7eb; text-align: left;">JSON · ~/.claude/settings.json</td>
+        </tr>
+        <tr>
+            <td style="background-color: #f9fafb; color: #1f2937; padding: 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; text-indent: 0;">{<br>
+&nbsp;&nbsp;"env":&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"ENABLE_TOOL_SEARCH":&nbsp;"true"<br>
+&nbsp;&nbsp;}<br>
+}</td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">如果你习惯在命令行临时验证效果，启动前加一行环境变量即可：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 20px 0; border: 1px solid #e5e7eb;">
+        <tr>
+            <td style="background-color: #f3f4f6; color: #374151; padding: 6px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #e5e7eb; text-align: left;">BASH</td>
+        </tr>
+        <tr>
+            <td style="background-color: #f9fafb; color: #1f2937; padding: 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; text-indent: 0;">ENABLE_TOOL_SEARCH=true&nbsp;claude</td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">配完重启会话再敲一次 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">/context</code>，就能直观看到 MCP Tools 那一栏的 Token 占用瞬间缩水。</p>
+
+    <h3 style="margin: 24px 0 12px 0; font-size: 16px; font-weight: 700; color: #111827; text-align: left;">第 2 招：把全局 MCP 拆进项目级 .mcp.json，干什么活背什么包</h3>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">很多人习惯用全局配置把所有 MCP 一锅端，结果写一个纯后端 Python 脚本，终端里还挂着前端浏览器调试 MCP 和设计稿 MCP。</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">更干净的做法是：<strong style="color: #111827;">全局只保留 1 个几乎天天用的基础 MCP，其余全部下放到具体项目根目录的 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">.mcp.json</code> 里按需加载。</strong></p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">比如一个只做后端接口和定时任务的仓库，根目录放一份极简 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">.mcp.json</code> 就够了：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 20px 0; border: 1px solid #e5e7eb;">
+        <tr>
+            <td style="background-color: #f3f4f6; color: #374151; padding: 6px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #e5e7eb; text-align: left;">JSON · 后端项目 .mcp.json</td>
+        </tr>
+        <tr>
+            <td style="background-color: #f9fafb; color: #1f2937; padding: 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">{<br>
+&nbsp;&nbsp;"mcpServers":&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"github":&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"command":&nbsp;"npx",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"args":&nbsp;["-y",&nbsp;"@modelcontextprotocol/server-github"]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;}<br>
+}</td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">而前端项目目录再单独挂 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">chrome-devtools-mcp</code>：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 20px 0; border: 1px solid #e5e7eb;">
+        <tr>
+            <td style="background-color: #f3f4f6; color: #374151; padding: 6px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #e5e7eb; text-align: left;">JSON · 前端项目 .mcp.json</td>
+        </tr>
+        <tr>
+            <td style="background-color: #f9fafb; color: #1f2937; padding: 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">{<br>
+&nbsp;&nbsp;"mcpServers":&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"chrome-devtools":&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"command":&nbsp;"npx",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"args":&nbsp;["-y",&nbsp;"chrome-devtools-mcp@latest",&nbsp;"--isolated"]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;}<br>
+}</td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">这样做完有两个直接好处：一是不同项目互不拖累，空载 Token 立刻减半；二是 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">.mcp.json</code> 可以跟着仓库一起走（注意别把 API Key 硬编码进去，改用环境变量），团队里其他人拉完代码开箱即用。</p>
+
+    <h3 style="margin: 24px 0 12px 0; font-size: 16px; font-weight: 700; color: #111827; text-align: left;">第 3 招：给 CLAUDE.md 做减法，只留“目录”不塞“百科全书”</h3>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;"><code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">CLAUDE.md</code> 是每轮必带的常驻上下文，我现在的硬标准是 <strong style="color: #111827;">控制在 100 行以内</strong>。</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">只留三类高价值信息：项目目录结构、构建与测试命令、绝对不能碰的红线规则。至于详细的接口文档、数据库表结构、部署脚本说明，全部拆成独立的 Markdown 文件放在 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">docs/</code> 目录下，在 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">CLAUDE.md</code> 里只留一行路径索引：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 20px 0; border: 1px solid #e5e7eb;">
+        <tr>
+            <td style="background-color: #f3f4f6; color: #374151; padding: 6px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #e5e7eb; text-align: left;">MARKDOWN · 精简版 CLAUDE.md</td>
+        </tr>
+        <tr>
+            <td style="background-color: #f9fafb; color: #1f2937; padding: 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">#&nbsp;项目开发约束（精简版）<br><br>
+##&nbsp;常用命令<br>
+-&nbsp;本地测试：`pytest&nbsp;tests/&nbsp;-q`<br>
+-&nbsp;代码检查：`ruff&nbsp;check&nbsp;.`<br><br>
+##&nbsp;硬红线<br>
+-&nbsp;严禁直接修改&nbsp;`migrations/`&nbsp;下已上线的历史迁移脚本<br>
+-&nbsp;涉及鉴权逻辑改动，必须补齐单元测试并跑通<br><br>
+##&nbsp;按需查阅文档（不要预加载，用到再读）<br>
+-&nbsp;数据库表结构：`docs/schema.md`<br>
+-&nbsp;外部接口约定：`docs/api-spec.md`</td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">同时养成一个顺手习惯：让 AI 改代码时，尽量用 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">@文件路径</code> 精准点名（比如“修 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">@src/auth.py</code> 里的 Token 过期判断”），少说“你去看看鉴权模块哪里有问题”。模糊指令会逼着 Claude Code 满仓库 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">grep</code> 和全量读文件，两轮就能把刚省下来的上下文重新塞爆。</p>
+
+    <h3 style="margin: 24px 0 12px 0; font-size: 16px; font-weight: 700; color: #111827; text-align: left;">第 4 招：守住 80% 红线，分清什么时候用 /clear 和 /compact</h3>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">再好的初始配置，也扛不住一个聊了 60 轮的“巨型长对话”。一旦会话上下文冲过 80% 占用线，不仅费用翻倍，模型的推理精度也会明显下滑（圈内常说的 Context Rot，上下文腐烂）。</p>
+
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/02-session-lifecycle.png" alt="Claude Code 会话生命周期与瘦身决策图" style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #e5e7eb;" />
+    </p>
+    <p style="margin: 0 0 20px 0; text-align: center; font-size: 12px; color: #9ca3af; text-indent: 0;">Claude Code 会话生命周期与瘦身决策图</p>
+
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">日常只需要记住一条铁律：<strong style="color: #111827;">换任务就 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">/clear</code>，没做完才 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">/compact</code>。</strong></p>
+
+    <h2 style="margin: 34px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; font-size: 18px; font-weight: 700; color: #111827; text-align: left; letter-spacing: 0.3px;">03 一屏可抄：Claude Code 上下文瘦身速查表</h2>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">把上面 4 招压成一张操作卡，建议直接收藏，每次感觉 Claude Code 变笨、变慢时对照扫一遍：</p>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 16px 0 24px 0; font-size: 13px; border: 1px solid #e5e7eb;">
+        <thead>
+            <tr>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #e5e7eb; background-color: #f3f4f6; color: #111827; font-weight: bold;">痛点症状</th>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #e5e7eb; background-color: #f3f4f6; color: #111827; font-weight: bold;">对应动作 / 配置</th>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #e5e7eb; background-color: #f3f4f6; color: #111827; font-weight: bold;">预期效果</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">不知道 Token 去哪了</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; color: #374151;">终端输入 <code style="background-color: #f3f4f6; color: #1f2937; padding: 1px 4px; border-radius: 3px; font-size: 12px;">/context</code></td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; color: #374151;">一眼定位 MCP / 规则 / 历史谁最占空间</td>
+            </tr>
+            <tr style="background-color: #fafafa;">
+                <td style="padding: 8px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">挂多个 MCP 开局很慢</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; color: #374151;">配置 <code style="background-color: #f3f4f6; color: #1f2937; padding: 1px 4px; border-radius: 3px; font-size: 12px;">ENABLE_TOOL_SEARCH=true</code></td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; color: #374151;">MCP 定义改为按需检索，开销最多降 85%</td>
+            </tr>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">后端拖着前端 MCP 跑</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; color: #374151;">清空冗余全局配置，改用 <code style="background-color: #f3f4f6; color: #1f2937; padding: 1px 4px; border-radius: 3px; font-size: 12px;">.mcp.json</code></td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; color: #374151;">按仓库隔离工具，消除无效常驻开销</td>
+            </tr>
+            <tr style="background-color: #fafafa;">
+                <td style="padding: 8px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">CLAUDE.md 越写越长</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; color: #374151;">压到 100 行内，长文档外链 <code style="background-color: #f3f4f6; color: #1f2937; padding: 1px 4px; border-radius: 3px; font-size: 12px;">docs/</code></td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; color: #374151;">减少每轮固定税，避免无关规范干扰</td>
+            </tr>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">修完 Bug 切新需求</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; color: #374151;">直接输入 <code style="background-color: #f3f4f6; color: #1f2937; padding: 1px 4px; border-radius: 3px; font-size: 12px;">/clear</code></td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; color: #374151;">彻底清掉旧报错堆栈，防止注意力稀释</td>
+            </tr>
+            <tr style="background-color: #fafafa;">
+                <td style="padding: 8px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">长任务做到一半快超限</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; color: #374151;">接近 70%–80% 时敲 <code style="background-color: #f3f4f6; color: #1f2937; padding: 1px 4px; border-radius: 3px; font-size: 12px;">/compact</code></td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; color: #374151;">压缩历史保留主线，避开上下文腐烂</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 style="margin: 34px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; font-size: 18px; font-weight: 700; color: #111827; text-align: left; letter-spacing: 0.3px;">04 哪些情况别盲目套用？看清 2 个边界</h2>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">省 Token 不是越省越好，有两个场景没必要硬套这套瘦身法：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0;">
+        <tr>
+            <td style="background-color: #fafafa; border-left: 3px solid #9ca3af; padding: 14px 16px; text-align: left;">
+                <p style="margin: 0 0 12px 0; font-size: 14.5px; color: #374151; line-height: 1.75; text-indent: 0;"><strong style="color: #111827;">【边界 1：只挂了 1 个高频轻量 MCP】</strong> 如果你当前仓库 90% 的操作都在反复调用同一个轻量 MCP（比如只有 3–4 个工具的本地文档检索），开不开延迟加载差别很小，反而可能多一次工具搜索的往返延迟。只有当你挂了多个重型 MCP、工具总数超过二三十个时，延迟加载的收益才最明显。</p>
+                <p style="margin: 0; font-size: 14.5px; color: #374151; line-height: 1.75; text-indent: 0;"><strong style="color: #111827;">【边界 2：复杂根因排查中途别手快敲 /clear】</strong> 尤其是刚复现一个偶发 Bug、上下文里还保留着完整的复现路径和日志线索时，直接 <code style="background-color: #f3f4f6; color: #1f2937; padding: 1px 4px; border-radius: 3px; font-size: 12px;">/clear</code> 等于让 AI 失忆重头排查。这种情况先让 AI 把当前结论写进临时笔记或直接用 <code style="background-color: #f3f4f6; color: #1f2937; padding: 1px 4px; border-radius: 3px; font-size: 12px;">/compact</code>，比清空重来稳妥得多。</p>
+            </td>
+        </tr>
+    </table>
+
+    <h2 style="margin: 34px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; font-size: 18px; font-weight: 700; color: #111827; text-align: left; letter-spacing: 0.3px;">写在最后</h2>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">用好 Claude Code 的分水岭，往往不在你有没有买最贵的套餐，也不在装了多少花哨的插件，而在你有没有把 <strong style="color: #111827;">上下文当成内存来管理</strong>。</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">把无用的全局工具拆进 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">.mcp.json</code>，把重型 MCP 改成按需加载，把 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">CLAUDE.md</code> 压回 100 行以内，再配合干脆利落的 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">/clear</code>，你会发现同一个模型不仅省额度，连写代码的准头都会跟着变稳。</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">如果这篇配置清单帮到了你，<strong style="color: #111827;">顺手转给团队里一起用 Claude Code、总吐槽额度不够用的同事或技术群</strong>，省得大家继续花冤枉钱。</p>
+    <p style="margin: 0 0 20px 0; color: #2c2c2c; text-indent: 0; text-align: left;">你现在敲一次 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">/context</code>，空载上下文占了多少 Token？评论区报个数字，看看谁是“最重工具箱”。</p>
+
+    <section style="margin-top: 22px; border-top: 1px solid #e5e7eb; padding-top: 14px; font-size: 13.5px; color: #6b7280; text-indent: 0;">
+        <p style="margin: 0 0 8px 0; line-height: 1.75; text-indent: 0;"><strong style="color: #111827;">领取模板：</strong>需要文中提到的完整 <code style="background-color: #f3f4f6; color: #1f2937; padding: 1px 4px; border-radius: 3px; font-size: 12px;">.mcp.json</code> 分场景模板 + 100 行精简版 <code style="background-color: #f3f4f6; color: #1f2937; padding: 1px 4px; border-radius: 3px; font-size: 12px;">CLAUDE.md</code> 模板，在公众号后台回复 <strong style="color: #111827;">【MCP瘦身】</strong> 直接获取。</p>
+        <p style="margin: 0 0 8px 0; line-height: 1.75; text-indent: 0;"><strong style="color: #111827;">官方文档：</strong>想查看 Claude Code 官方 MCP 与上下文管理说明，点击文末左下角 <strong style="color: #111827;">【阅读原文】</strong> 直达。</p>
+        <p style="margin: 0 0 8px 0; line-height: 1.75; text-indent: 0;"><strong style="color: #111827;">系列合集：</strong>点底部合集 <strong style="color: #111827;">#Claude Code 实战</strong>，把《3个必挂开源MCP》《Superpowers 工程化工作流》《Hooks 权限安检》连起来看效果最好。</p>
+        <p style="margin: 0; line-height: 1.75; text-indent: 0;"><strong style="color: #111827;">下一篇预告：</strong>上下文压下来之后，怎么搭配开源压缩代理和模型分级路由，把日常开发的月度 API 账单再砍一刀？关注不迷路。</p>
+    </section>
+
+</div>

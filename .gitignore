@@ -34,16 +34,18 @@ Thumbs.db
 # ---------- 渲染产物（均可由脚本再生成，详见 AGENTS.md §3） ----------
 # 成片、封面、props、抖音发布文案
 out/
-# TTS 配音、字幕(VTT)、逐词时间戳、视频混剪片段
-public/episodes/*/*.mp3
-public/episodes/*/*.wav
-public/episodes/*/*.aiff
-public/episodes/*/*.vtt
-public/episodes/*/*.words.json
-public/episodes/*/*.mp4
+# TTS 配音、字幕(VTT)、逐词时间戳、视频混剪片段与 B-roll / 原始音频
+public/episodes/**/*.mp3
+public/episodes/**/*.wav
+public/episodes/**/*.aiff
+public/episodes/**/*.vtt
+public/episodes/**/*.words.json
+public/episodes/**/*.mp4
 public/episodes/*/clips/
 # 临时素材暂存区（手机照片/录屏原片，体积可达数百 MB，严禁入库）
 public/tmp/
+# 复刻参考视频本地下载目录（原始 MP4 体积大，严禁入库）
+public/复刻视频下载/
 # 个人自媒体平台后台导出数据（严禁入库）
 public/自媒体账号数据/
 # BGM 音乐库（bgm_library.py 以固定 seed 确定性生成）与 SFX（audio_synth.py 生成）
@@ -51,6 +53,15 @@ public/bgm/*.mp3
 public/bgm/*.wav
 public/bgm/catalog.json
 public/sfx/*.wav
+# 剧集目录下生成的本地配音与合成 BGM 音频（体积大且可再生成）
+episodes/*/*.wav
+episodes/*/*.mp3
+# 个人声音克隆原始录音（隐私且大体积，严禁入库）
+public/MyVoices/
+# 定时热点扫描运行日志
+public/x-scan/*.log
+# 历史共享素材目录（大体积，不纳入代码库）
+public/shared/
 # 流水线生成的帧级时间轴（由 script.json 推导）
 episodes/*/timeline.json
 # 热点雷达本地抓取缓存（由 trend_scout.py / pipeline.py scout 生成）
@@ -80,6 +91,9 @@ public/y2d/bgm/
 
 # ---------- 公众号图文管线 (mp) 凭据 ----------
 config/mp/.env
+
+# ---------- 抖音参考视频解析 Cookie 凭据 ----------
+config/douyin_ref_cookie.json
 
 # ---------- 实验性动画渲染产物 (trials) ----------
 trials/**/.hyperframes/

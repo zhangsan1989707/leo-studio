@@ -1,0 +1,29 @@
+{
+  "slug": "claude-code-context-85",
+  "topicId": "claude-code-context-85",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "B",
+  "track": "ai_tools_config",
+  "title": "Claude Code新版指南：省85%上下文的5招（附配置）",
+  "author": "Leohang",
+  "digest": "Claude Code新版指南：省85%上下文的5招（附配置） 11 月底 Anthropic 连续放出两个重磅更新：MCP 正式公测 Skills over MCP（配合 Tool Sea",
+  "template": "modern_minimal",
+  "collectionTag": "#Claude Code 实战",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 85,
+  "scheduleDateBjt": "",
+  "scheduleSlotBjt": "20:30",
+  "hasRealPersonOrEvent": false,
+  "cover": {
+    "layout": "canva_deep_blue_tech",
+    "bgImage": "assets/01-overview.png",
+    "fgImage": "",
+    "badge": "CLAUDE CODE · 实战指南",
+    "h1": "Claude Code新版指南",
+    "h2": "省85%上下文的5招",
+    "sub": "Skills替代臃肿MCP · 速度翻倍不爆Token"
+  },
+  "photos": []
+}

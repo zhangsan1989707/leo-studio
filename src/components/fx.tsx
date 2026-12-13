@@ -1,7 +1,30 @@
 import React, { createContext, useContext } from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { WordTiming } from '../types';
+import { BeatGridMeta, WordTiming } from '../types';
 import { FONT, MONO, SERIF_FONT, STROKE, useTheme } from './Theme';
+import { GsapEaseName, gsapEase } from './gsapMotion';
+
+/* ---------------- BGM 节拍同步上下文 ---------------- */
+
+export const BeatCtx = createContext<{ beatGrid?: BeatGridMeta; sceneStartFrame: number }>({
+  beatGrid: undefined,
+  sceneStartFrame: 0,
+});
+
+/** 返回当前帧对应的 BGM 节拍脉冲强度 (0..1)，在强拍/重拍处产生克制的高级呼吸动感。 */
+export const useBeatPulse = (opts: { downbeatOnly?: boolean; decayFrames?: number } = {}): number => {
+  const frame = useCurrentFrame();
+  const { beatGrid, sceneStartFrame } = useContext(BeatCtx);
+  if (!beatGrid || !beatGrid.beatIntervalFrames || beatGrid.beatIntervalFrames <= 0) return 0;
+  const globalFrame = sceneStartFrame + frame;
+  const interval = opts.downbeatOnly
+    ? beatGrid.beatIntervalFrames * (beatGrid.beatsPerBar ?? 4)
+    : beatGrid.beatIntervalFrames;
+  const dist = globalFrame % interval;
+  const decay = opts.decayFrames ?? 8;
+  if (dist >= decay) return 0;
+  return Math.pow(1 - dist / decay, 2.2);
+};
 
 /* ---------------- 音画同步：关键词 → 帧 ---------------- */
 
@@ -91,7 +114,7 @@ export const Pop: React.FC<{
   return <div style={{ transform, opacity: op, ...style }}>{children}</div>;
 };
 
-/** 数字滚动计数 */
+/** 数字滚动计数（GSAP 缓动驱动，默认 expo.out 更有爆发收敛感） */
 export const CountUp: React.FC<{
   start: number;
   value: number;
@@ -99,14 +122,15 @@ export const CountUp: React.FC<{
   prefix?: string;
   suffix?: string;
   duration?: number;
+  ease?: GsapEaseName;
   style?: React.CSSProperties;
-}> = ({ start, value, decimals = 0, prefix = '', suffix = '', duration = 28, style }) => {
+}> = ({ start, value, decimals = 0, prefix = '', suffix = '', duration = 28, ease = 'expo.out', style }) => {
   const frame = useCurrentFrame();
   const t = interpolate(frame - start, [0, duration], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const eased = 1 - Math.pow(1 - t, 3);
+  const eased = gsapEase(ease, t);
   const v = value * eased;
   const txt = v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   return (
@@ -459,3 +483,7 @@ export const FocusSpotlight: React.FC<{
 };
 
 export { FONT, MONO };
+export { GsapReveal, gsapEase, useGsapProgress, useGsapStagger, useGsapTimeline } from './gsapMotion';
+export type { GsapEaseName, GsapRevealPreset } from './gsapMotion';
+export { LottieBadge } from './LottieBadge';
+export type { LottiePresetName } from './LottieBadge';

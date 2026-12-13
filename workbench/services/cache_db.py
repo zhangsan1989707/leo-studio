@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import sys
 import threading
 from pathlib import Path
 from typing import Any
@@ -37,6 +38,10 @@ def _conn() -> sqlite3.Connection:
     return _CONN
 
 
+def _escape_like(value: str) -> str:
+    return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
 def get_cached(cache_id: str, key_str: str) -> dict[str, Any] | None:
     try:
         with _LOCK:
@@ -46,8 +51,8 @@ def get_cached(cache_id: str, key_str: str) -> dict[str, Any] | None:
             ).fetchone()
         if row and row[0] == key_str:
             return json.loads(row[1])
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"[cache_db] get_cached 异常 ({cache_id}): {exc}", file=sys.stderr)
     return None
 
 
@@ -61,8 +66,8 @@ def put_cached(cache_id: str, key_str: str, payload: dict[str, Any]) -> None:
                 (cache_id, key_str, raw),
             )
             c.commit()
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"[cache_db] put_cached 异常 ({cache_id}): {exc}", file=sys.stderr)
 
 
 def invalidate(slug: str | None = None) -> None:
@@ -72,7 +77,11 @@ def invalidate(slug: str | None = None) -> None:
             if not slug:
                 c.execute("DELETE FROM summary_cache")
             else:
-                c.execute("DELETE FROM summary_cache WHERE cache_id LIKE ?", (f"%/{slug}/%",))
+                escaped = _escape_like(slug)
+                c.execute(
+                    "DELETE FROM summary_cache WHERE cache_id LIKE ? ESCAPE '\\'",
+                    (f"%/{escaped}/%",),
+                )
             c.commit()
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"[cache_db] invalidate 异常 ({slug}): {exc}", file=sys.stderr)

@@ -1,0 +1,111 @@
+<!-- ⚠️ 标题请在微信公众号编辑器中单独填写：阿里开源Open Code Review：混合架构拦Bug很爽，但这2种边界要看清 -->
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif; line-height: 1.8; color: #333333; padding: 15px; max-width: 100%; box-sizing: border-box; background-color: #ffffff; text-indent: 0; font-size: 15px;">
+
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
+        <tr>
+            <td style="background-color: #eff6ff; border-left: 5px solid #1d4ed8; padding: 16px 18px; text-align: left;">
+                <p style="margin: 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;">纯大模型审代码爱乱报错、烧钱还慢；阿里把内部跑了 2 年的混合架构 <code style="background-color: #f3f4f6; color: #1d4ed8; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">open-code-review</code> 开源了，凭什么敢说 Token 只要通用 Agent 的 1/9？</p>
+            </td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">把 AI 接进 Code Review 流程，几乎所有研发团队都踩过同一个坑：刚上线前两天觉得新鲜，第三天就开始集体忽略机器人评论。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">原因很简单——<strong style="color: #1d4ed8;">误报太多（Reviewer Fatigue）</strong>。你把整个 PR 丢给通用大模型，它为了显得自己很努力，动不动提十几条“建议变量名改得更优雅”“这里可以加个注释”的废话评论，真藏在深处的空指针或并发竞态反而被淹没了，Token 账单还蹭蹭往上涨。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">最近阿里以 Apache 2.0 协议开源了内部用了两年的代码审查工具 <strong style="color: #1d4ed8;">Open Code Review</strong>（仓库 <code style="background-color: #f3f4f6; color: #1d4ed8; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">alibaba/open-code-review</code>，命令行简称 <code style="background-color: #f3f4f6; color: #1d4ed8; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">ocr</code>）。看懂它的底层取舍后，我觉得这是今年最务实的 DevOps AI 开源项目之一：<strong style="color: #1d4ed8;">把确定性静态检查和 LLM 推理拆开，明确选择“高准确率优先于高召回”，宁可少说两句，也不拿垃圾评论骚扰开发者。</strong></p>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #1d4ed8; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">01</span>
+        <span style="display: inline-block; font-size: 19px; color: #1d4ed8; font-weight: bold; vertical-align: middle; margin-left: 8px;">为什么它比直接问大模型省 9 倍 Token？</span>
+    </h2>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">通用 Coding Agent 做审查，习惯把相关文件大段塞进上下文让模型自己找茬。Open Code Review 走的是 <strong style="color: #1d4ed8;">Harness（确定性管道）+ Brain（LLM 推理）</strong> 的混合架构：</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;"><strong style="color: #1d4ed8;">确定性管道（Harness）干脏活</strong>：解析 Git Diff、精准切片上下文、剥离无关代码，同时直接用内置多语言规则引擎扫一遍空指针（NPE）、线程安全、XSS、SQL 注入这类高危模式。这部分不花一分钱 Token，也不会产生幻觉。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;"><strong style="color: #1d4ed8;">大模型（Brain）只做深水区判断</strong>：只把切好、带精确行号锚定的变更片段交给可配置的模型（支持 OpenAI、Anthropic、AWS Bedrock 等），专门审逻辑漏洞、边界遗漏和业务一致性。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">官方在同步开源的 <code style="background-color: #f3f4f6; color: #1d4ed8; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">AACR-Bench</code> 基准（50 个热门开源库、200 个真实 PR、覆盖 10 种语言）里对比过：这套混合架构的 Token 消耗大约只有通用 Agent 的 <strong style="color: #1d4ed8;">1/9</strong>，行号定位漂移和胡说八道大幅下降。</p>
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/01-ocr-hybrid-arch.png" alt="Open Code Review确定性规则管道与LLM混合架构" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e2e8f0;" />
+    </p>
+    <p style="margin: 0 0 22px 0; text-align: center; font-size: 12px; color: #888888; text-indent: 0;">▲ Open Code Review确定性规则管道与LLM混合架构</p>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #1d4ed8; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">02</span>
+        <span style="display: inline-block; font-size: 19px; color: #1d4ed8; font-weight: bold; vertical-align: middle; margin-left: 8px;">3 种落地姿势：本地 CLI、CI 流水线、托管模式</span>
+    </h2>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;"><code style="background-color: #f3f4f6; color: #1d4ed8; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">ocr</code> 的定位很灵活，个人开发者和小团队不用搭复杂平台，三种模式里挑一种就能接进现有工作流：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 16px 0 22px 0; font-size: 13px; border: 1px solid #bfdbfe;">
+        <thead>
+            <tr>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #bfdbfe; background-color: #e8f1ff; color: #1e3a8a; font-weight: bold;">运行模式</th>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #bfdbfe; background-color: #e8f1ff; color: #1e3a8a; font-weight: bold;">适用场景</th>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #bfdbfe; background-color: #e8f1ff; color: #1e3a8a; font-weight: bold;">核心特点</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;"><strong style="color: #1d4ed8;">Diff / Workspace 模式</strong></td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">提交代码前本地自查</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">只审暂存区、未暂存改动或指定 commit/branch 区间</td>
+            </tr>
+            <tr style="background-color: #f8fbff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;"><strong style="color: #1d4ed8;">Scan 模式</strong></td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">老项目体检 / 无 Git Diff</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">直接扫整个文件或指定目录</td>
+            </tr>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;"><strong style="color: #1d4ed8;">Delegation（委托）模式</strong></td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">已经装了 Claude Code / Codex</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">直接复用现有编程工具的模型通道，不用单独配 API Key</td>
+            </tr>
+        </tbody>
+    </table>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">在日常 DevOps 流水线里，最推荐把它卡在 <strong style="color: #1d4ed8;">本地 <code style="background-color: #f3f4f6; color: #1d4ed8; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">pre-push</code> 或 GitHub Actions / GitLab CI 的 PR 阶段</strong>：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0; border: 1px solid #d0d7de;">
+        <tr>
+            <td style="background-color: #eaf0f6; color: #1f2937; padding: 7px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #d0d7de; text-align: left;">
+                Bash · Shell
+            </td>
+        </tr>
+        <tr>
+            <td style="background-color: #f6f8fa; color: #24292f; padding: 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">
+                #&nbsp;示例&nbsp;1：提交前本地审查当前分支相对&nbsp;main&nbsp;的改动<br>
+ocr&nbsp;diff&nbsp;--base&nbsp;main<br>
+<br>
+#&nbsp;示例&nbsp;2：在已有&nbsp;Claude&nbsp;Code&nbsp;/&nbsp;Codex&nbsp;环境下用委托模式直接审<br>
+ocr&nbsp;review&nbsp;--delegate<br>
+<br>
+#&nbsp;示例&nbsp;3：对关键老模块做全量扫描<br>
+ocr&nbsp;scan&nbsp;./src/payment
+            </td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;"><em style="color: #64748b;">(注：具体安装方式与子命令参数会随仓库迭代微调，落地前以 <code style="background-color: #f3f4f6; color: #1d4ed8; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">alibaba/open-code-review</code> 官方 README 为准。)</em></p>
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/02-ocr-precision-tradeoff.png" alt="AI Code Review高准确率优先与误报过滤边界" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e2e8f0;" />
+    </p>
+    <p style="margin: 0 0 22px 0; text-align: center; font-size: 12px; color: #888888; text-indent: 0;">▲ AI Code Review高准确率优先与误报过滤边界</p>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #1d4ed8; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">03</span>
+        <span style="display: inline-block; font-size: 19px; color: #1d4ed8; font-weight: bold; vertical-align: middle; margin-left: 8px;">这 2 种边界要看清，别把它当银弹</span>
+    </h2>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">再好用的工具都有边界，打算往团队里推之前，这两件事得先跟研发对齐：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 18px 0;">
+        <tr>
+            <td style="background-color: #fffaf0; border-left: 5px solid #ff9800; padding: 14px 16px; text-align: left;">
+                <p style="margin: 0 0 10px 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;"><strong style="color: #d97706;">【边界 1：高准确率取舍，意味着不会替你兜底 100% 的业务 Bug】</strong><code style="background-color: #f3f4f6; color: #1d4ed8; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">ocr</code> 刻意压低误报率，换来的是“报出来的基本都值得修”，但它<strong style="color: #1d4ed8;">不是全知全能的架构师</strong>。涉及跨微服务分布式事务、隐蔽业务需求理解偏差的问题，依然必须靠资深研发做人工 Review。</p>
+                <p style="margin: 0 0 0 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;"><strong style="color: #d97706;">【边界 2：团队内部规范仍需补自定义规则】</strong>开源内置规则覆盖的是 NPE、注入、并发这类通用高危项；像公司特有的埋点规范、接口鉴权注解、特定中间件用法，需要结合项目自定义规则或仓库里的 <code style="background-color: #f3f4f6; color: #1d4ed8; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">AGENTS.md</code> 补充进去，才能发挥最大威力。</p>
+            </td>
+        </tr>
+    </table>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #1d4ed8; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">✓</span>
+        <span style="display: inline-block; font-size: 19px; color: #1d4ed8; font-weight: bold; vertical-align: middle; margin-left: 8px;">写在最后</span>
+    </h2>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0;">
+        <tr>
+            <td style="background-color: #fff5f0; border-left: 5px solid #ff6b35; padding: 18px; text-align: left;">
+                <p style="margin: 0 0 12px 0; font-size: 15px; color: #333333; text-indent: 0;">AI 进研发流水线，最怕的是“看起来很热闹，实际在制造噪音”。阿里开源的这套混合架构给了一个很实在的信号：<strong style="color: #1d4ed8;">能用确定性代码干的活，就别让大模型瞎猜；把贵的推理算力留给需要理解上下文的逻辑漏洞。</strong></p>
+                <p style="margin: 0 0 0 0; font-size: 15px; color: #333333; text-indent: 0;"><strong style="color: #1d4ed8;">你们团队现在用上 AI 自动 Code Review 了吗？最让你受不了的是误报太多、还是漏掉了关键 Bug？</strong> 欢迎在评论区聊聊你的真实体验。</p>
+            </td>
+        </tr>
+    </table>
+    <section style="border-top: 1px dashed #cbd5e1; padding-top: 16px; font-size: 14px; color: #64748b; text-indent: 0;">
+        <p style="margin: 0; text-indent: 0; line-height: 1.75;">📦 需要我整理的 <strong style="color: #1d4ed8;"><code style="background-color: #f3f4f6; color: #1d4ed8; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">open-code-review</code> 接入 Git 流水线检查清单与混合审查配置参考</strong>，可以在公众号后台回复 <strong style="color: #1d4ed8;">【CodeReview】</strong> 获取；也可以点底部合集 <strong style="color: #1d4ed8;">#AI工作流实战</strong>，看更多 DevOps + AI 落地实战。</p>
+    </section>
+
+</div>

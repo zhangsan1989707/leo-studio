@@ -1,0 +1,31 @@
+{
+  "slug": "nscale-anthropic-45b-crash",
+  "topicId": "nscale-anthropic-45b-crash",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "A",
+  "track": "bigtech_capital",
+  "title": "美股暴跌1586点！450亿AI算力停工，泡沫要破？",
+  "author": "Leohang",
+  "digest": "道指一夜蒸发1586点失守5万关口，英伟达投资的AI新云巨头Nscale因融资未到位暂停Anthropic 450亿美元数据中心建设，叠加美国11月CPI飙至3.7%，AI基建杠杆神话首次出现肉眼可见的裂痕。",
+  "template": "modern_minimal",
+  "collectionTag": "#AI与硅谷算力深度",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 92,
+  "scheduleDateBjt": "2026-12-12",
+  "scheduleSlotBjt": "10:00",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "style": "bigtech_editorial",
+    "layout": "news_red_gold_headline",
+    "bgImage": "assets/photo-02-nyse-wall-street.jpg",
+    "fgImage": "assets/photo-01-jensen-huang.jpg",
+    "badge": "突发重挫 · 算力警报",
+    "h1": "美股暴跌1586点！",
+    "h2": "450亿AI算力停工",
+    "h2Color": "#FACC15",
+    "sub": "道指失守5万点，AI基建泡沫裂了？"
+  },
+  "photos": []
+}

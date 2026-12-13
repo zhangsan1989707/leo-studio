@@ -1,0 +1,31 @@
+{
+  "slug": "huang-third-hearing-1dollar",
+  "topicId": "huang-third-hearing-1dollar",
+  "linkedEpisode": "huang-third-hearing-1dollar",
+  "kind": "article",
+  "tier": "A",
+  "track": "bigtech_capital",
+  "title": "黄仁勋彻底低头！年薪1美元，英伟达改写游戏规则",
+  "author": "Leohang",
+  "digest": "10天3场听证会累计15小时，黄仁勋在众议院情报委闭门质询中公开致歉，并宣布海外区域云市场不再卖裸芯片，改为提供整机并保留永久所有权。叠加压哨提交的10-Q季报披露年薪降为1美元、放弃1.89亿美元股权与三方围剿，英伟达正被迫从轻资产印钞机变成重资产算力管家。",
+  "template": "modern_minimal",
+  "collectionTag": "#AI与硅谷算力深度",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 95,
+  "scheduleDateBjt": "2026-12-20",
+  "scheduleSlotBjt": "07:45",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "style": "bigtech_editorial",
+    "layout": "news_red_gold_headline",
+    "bgImage": "assets/photo-04-nyse-wallstreet.jpg",
+    "fgImage": "assets/photo-01-jensen-portrait.jpg",
+    "badge": "国会低头 · 规则巨变",
+    "h1": "黄仁勋彻底低头！",
+    "h2": "年薪1美元弃1.89亿",
+    "h2Color": "#FACC15",
+    "sub": "海外不再卖裸芯片，英伟达变算力管家"
+  },
+  "photos": []
+}

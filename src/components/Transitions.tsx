@@ -47,3 +47,40 @@ const GlitchComp: React.FC<TransitionPresentationComponentProps<P>> = ({ childre
   );
 };
 export const glitch = (): TransitionPresentation<P> => ({ component: GlitchComp, props: {} });
+
+/** 高张力白闪冲击切：专为反转/数据爆发/高潮分镜设计，瞬间曝光拉满 + 强力推镜 */
+const ImpactFlashComp: React.FC<TransitionPresentationComponentProps<P>> = ({ children, presentationDirection, presentationProgress }) => {
+  const p = presentationProgress;
+  const entering = presentationDirection === 'entering';
+  const flashPeak = Math.sin(p * Math.PI);
+  const scale = entering ? interpolate(p, [0, 1], [1.22, 1]) : interpolate(p, [0, 1], [1, 1.18]);
+  const brightness = 1 + flashPeak * 1.15;
+  const opacity = entering ? interpolate(p, [0, 0.35, 1], [0, 1, 1]) : interpolate(p, [0, 0.5, 1], [1, 0.2, 0]);
+  return (
+    <AbsoluteFill style={{ transform: `scale(${scale})`, filter: `brightness(${brightness}) contrast(${1 + flashPeak * 0.15})`, opacity }}>
+      {children}
+    </AbsoluteFill>
+  );
+};
+export const impactFlash = (): TransitionPresentation<P> => ({ component: ImpactFlashComp, props: {} });
+
+/** 电影快门斜切：极速对角线遮罩切镜，增强信息推进节奏 */
+const ShutterSliceComp: React.FC<TransitionPresentationComponentProps<P>> = ({ children, presentationDirection, presentationProgress }) => {
+  const p = presentationProgress;
+  const entering = presentationDirection === 'entering';
+  if (!entering) {
+    return (
+      <AbsoluteFill style={{ transform: `scale(${interpolate(p, [0, 1], [1, 0.94])})`, opacity: interpolate(p, [0, 0.8, 1], [1, 0.5, 0]) }}>
+        {children}
+      </AbsoluteFill>
+    );
+  }
+  const edge = interpolate(p, [0, 1], [-15, 115]);
+  const clip = `polygon(0% 0%, ${Math.min(100, edge + 14)}% 0%, ${Math.max(0, edge)}% 100%, 0% 100%)`;
+  return (
+    <AbsoluteFill style={{ clipPath: clip, transform: `scale(${interpolate(p, [0, 1], [1.06, 1])})` }}>
+      {children}
+    </AbsoluteFill>
+  );
+};
+export const shutterSlice = (): TransitionPresentation<P> => ({ component: ShutterSliceComp, props: {} });

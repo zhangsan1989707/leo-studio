@@ -1,0 +1,33 @@
+{
+  "slug": "water-drop-hot-oil",
+  "title": "同样一滴冷水，落进水杯悄无声息，滴进热油锅却瞬间炸开——因为水比油重会迅速沉底，而 180℃+ 的热油远超水 100℃ 的沸点，水滴在千分之一秒内汽化膨胀 1,600 倍，瞬间掀翻油花。",
+  "shortTitle": "为什么水滴进油锅会炸开",
+  "coverTitle": [
+    "为什么水滴进",
+    "油锅会炸开"
+  ],
+  "topic": "同样一滴冷水，落进水杯悄无声息，滴进热油锅却瞬间炸开——因为水比油重会迅速沉底，而 180℃+ 的热油远超水 100℃ 的沸点，水滴在千分之一秒内汽化膨胀 1,600 倍，瞬间掀翻油花。",
+  "tags": [
+    "物理科普",
+    "情绪管理",
+    "成年人崩溃",
+    "科学图鉴",
+    "治愈"
+  ],
+  "pinQuestion": "你上次因为一件「微不足道的小事」突然绷不住，是什么时候？",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "cosmic_voyage",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "standaloneRendered": true,
+  "scenes": [],
+  "durationSec": 59.8
+}

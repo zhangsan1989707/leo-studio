@@ -11,6 +11,7 @@ export interface WorkbenchState {
   toast: string | null;
   episodeRefreshSignal: number;
   scheduleVersion: number;
+  referenceVersion: number;
 }
 
 const listeners = new Set<() => void>();
@@ -27,6 +28,7 @@ let state: WorkbenchState = {
   toast: null,
   episodeRefreshSignal: 0,
   scheduleVersion: 0,
+  referenceVersion: 0,
 };
 
 function setState(patch: Partial<WorkbenchState> | ((prev: WorkbenchState) => WorkbenchState)) {
@@ -186,6 +188,14 @@ export function connectEventStream() {
 
   es.addEventListener('douyin.schedule', () => {
     setState((prev) => ({ ...prev, scheduleVersion: prev.scheduleVersion + 1 }));
+  });
+
+  es.addEventListener('reference.updated', () => {
+    setState((prev) => ({ ...prev, referenceVersion: prev.referenceVersion + 1 }));
+  });
+
+  es.addEventListener('dashboard.updated', () => {
+    setState((prev) => ({ ...prev, episodeRefreshSignal: prev.episodeRefreshSignal + 1 }));
   });
 
   es.addEventListener('ideas.updated', () => { loadOverview(); });

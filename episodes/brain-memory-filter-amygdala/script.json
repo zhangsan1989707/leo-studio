@@ -1,0 +1,282 @@
+{
+  "slug": "brain-memory-filter-amygdala",
+  "title": "自然神经科学发现：车停哪总忘，竟是大脑里这颗核桃没放电",
+  "shortTitle": "自然子刊揭开大脑记忆总开关",
+  "coverTitle": [
+    "自然子刊揭秘",
+    "大脑记忆总开关"
+  ],
+  "coverImage": "episodes/brain-memory-filter-amygdala/images/hero-brain-amygdala.jpg",
+  "coverChips": [
+    {
+      "icon": "🧠",
+      "label": "112名患者单神经记录",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "⚡",
+      "label": "杏仁核记忆滤网",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "📰",
+      "label": "自然神经科学",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🔬",
+      "label": "阿尔茨海默新靶点",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "2026年12月《自然·神经科学》重磅突破：美国西达赛奈医学中心团队直接记录了112名外科患者的单个大脑神经元，发现核桃大小的杏仁核不只是管恐惧，它其实是大脑的“记忆总滤网”，第一次看画面时的放电强度直接决定了你能不能记住这件事！",
+  "tags": [
+    "脑科学",
+    "硬核科普",
+    "记忆力",
+    "自然杂志",
+    "神经科学"
+  ],
+  "pinQuestion": "你是不是也经常转身就忘车停在哪、钥匙放哪？评论区扣 1 看看有多少同款健忘星人！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "cosmic_voyage",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "为什么有的人过目不忘，而你刚停完车转个身就忘了停在几楼？自然神经科学刚刚揭开真相：不是你记性差，是你大脑里这颗核桃大小的开关，当时没放电！",
+      "visual": {
+        "kicker": "2026年12月《自然·神经科学》",
+        "emphasis": [
+          "转个身就忘了停在几楼",
+          "自然神经科学",
+          "核桃大小的开关"
+        ],
+        "redWords": [
+          "核桃大小的开关"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/brain-memory-filter-amygdala/images/hero-brain-amygdala.jpg",
+            "episodes/brain-memory-filter-amygdala/images/neurons-synapse.jpg",
+            "episodes/brain-memory-filter-amygdala/images/memory-parking.jpg"
+          ],
+          "fallbackImage": "episodes/brain-memory-filter-amygdala/images/hero-brain-amygdala.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🧠 Cedars-Sinai × Nature Neuroscience",
+          "muted": true,
+          "src": "episodes/brain-memory-filter-amygdala/videos/broll-01.mp4"
+        },
+        "lines": [
+          {
+            "text": "总忘车停哪、钥匙放哪？",
+            "tone": "white",
+            "at": "停在几楼"
+          },
+          {
+            "text": "竟是大脑这颗“核桃开关”没放电！",
+            "tone": "yellow",
+            "at": "核桃大小的开关"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "自然神经科学",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "没放电",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-experiment",
+      "type": "media",
+      "narration": "美国西达赛奈医学中心团队，直接监测了一百一十二名脑部电极监测患者的单个神经元！让他们看一批陌生照片，当天稍后再测试谁能记住！",
+      "visual": {
+        "kicker": "112名人类患者单神经元直录",
+        "title": "直接在活体人脑捕捉“记忆诞生瞬间”",
+        "titleAt": "单个神经元",
+        "bgImage": "episodes/brain-memory-filter-amygdala/images/neurons-synapse.jpg",
+        "emphasis": [
+          "一百一十二名",
+          "单个神经元",
+          "谁能记住"
+        ],
+        "redWords": [
+          "单个神经元"
+        ],
+        "media": {
+          "src": "episodes/brain-memory-filter-amygdala/images/neurons-synapse.jpg",
+          "aspect": "16:9",
+          "badge": "🔬 NIH BRAIN Initiative 资助项目",
+          "caption": "第一作者肖佳阳博士与 Ueli Rutishauser 教授团队在两组独立数据中复现",
+          "pan": "zoom-in",
+          "at": "西达赛奈"
+        },
+        "explain": {
+          "text": "过去教科书以为杏仁核只负责恐惧和强烈情绪，这次彻底改写认知",
+          "at": "谁能记住"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "单个神经元",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-filter",
+      "type": "collage",
+      "narration": "结果彻底改写了教科书！大脑深处核桃大小的杏仁核，里面藏着专门识别人脸、动物和风景的神经元，就像一道生物滤网：你第一眼看画面时它放电越猛，就越容易存成长期记忆！",
+      "visual": {
+        "kicker": "改写教科书的生物滤网",
+        "bgImage": "episodes/brain-memory-filter-amygdala/images/hero-brain-amygdala.jpg",
+        "emphasis": [
+          "核桃大小的杏仁核",
+          "生物滤网",
+          "放电越猛"
+        ],
+        "redWords": [
+          "生物滤网"
+        ],
+        "collage": {
+          "masthead": "前沿脑科学快报 · 记忆篇",
+          "issue": "NATURE NEUROSCI 2026",
+          "headline": "杏仁核不只管恐惧，更是记忆总滤网",
+          "subhead": "第一眼的放电强度，直接决定画面留存还是清空",
+          "palette": "dark",
+          "stamp": {
+            "text": "记忆开关",
+            "at": "长期记忆"
+          },
+          "items": [
+            {
+              "tag": "发现 01 · 视觉分类筛选",
+              "title": "杏仁核专用神经元分别对应人脸、动物与风景画面。",
+              "stat": "精准分类",
+              "src": "episodes/brain-memory-filter-amygdala/images/hero-brain-amygdala.jpg",
+              "at": "人脸"
+            },
+            {
+              "tag": "发现 02 · 放电预测留存",
+              "title": "初次注视放电越强，越容易刻进日常情景记忆。",
+              "stat": "强弱决定",
+              "src": "episodes/brain-memory-filter-amygdala/images/memory-parking.jpg",
+              "at": "放电越猛"
+            }
+          ],
+          "summary": {
+            "text": "日常琐事记不住，往往是因为第一眼走神没触发杏仁核标记",
+            "at": "长期记忆"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "长期记忆",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-media-future",
+      "type": "media",
+      "narration": "以后停完车别急着低头看手机，多花两秒盯一眼柱子编号，主动激活你的杏仁核滤网！而且这项发现还为阿尔茨海默病和记忆衰退，指明了全新的精准调控靶点！",
+      "visual": {
+        "kicker": "日常妙招与医学前景",
+        "title": "多盯两秒激活开关，更照亮阿尔茨海默新疗法",
+        "titleAt": "阿尔茨海默病",
+        "bgImage": "episodes/brain-memory-filter-amygdala/images/memory-parking.jpg",
+        "emphasis": [
+          "多花两秒盯一眼",
+          "阿尔茨海默病",
+          "全新的精准调控靶点"
+        ],
+        "redWords": [
+          "阿尔茨海默病"
+        ],
+        "engagePrompt": {
+          "text": "🧠 转发给总忘钥匙和车位的健忘朋友 · 多盯两秒真管用 👇",
+          "at": "精准调控靶点",
+          "icon": "⚡",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/brain-memory-filter-amygdala/images/memory-parking.jpg",
+          "aspect": "16:9",
+          "badge": "🏥 神经调控与细胞疗法新方向",
+          "caption": "未来有望通过靶向调节杏仁核神经环路，帮助记忆障碍患者守住珍贵回忆",
+          "pan": "zoom-in",
+          "at": "多花两秒"
+        },
+        "explain": {
+          "text": "把注意力停在画面上 2 秒，就能显著提高杏仁核神经元编码概率",
+          "at": "精准调控靶点"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "精准调控靶点",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你是不是也经常转身就忘事？评论区扣一认领同款，点个推荐，关注我，每天带你涨一个硬核冷知识！",
+      "visual": {
+        "kicker": "前沿脑科学快报",
+        "bgImage": "episodes/brain-memory-filter-amygdala/images/hero-brain-amygdala.jpg",
+        "emphasis": [
+          "评论区扣一",
+          "点个推荐",
+          "关注我"
+        ],
+        "engagePrompt": {
+          "text": "同款健忘星人评论区扣 1 认领 👇",
+          "at": "评论区扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "2026年12月《自然·神经科学》112人活体单神经研究",
+            "tone": "yellow"
+          },
+          {
+            "text": "杏仁核不只是恐惧中枢，更是大脑记忆总滤网",
+            "tone": "cyan"
+          },
+          {
+            "text": "为阿尔茨海默病和癫痫记忆衰退开辟新靶点",
+            "tone": "green"
+          }
+        ],
+        "question": "你最常忘记的小事是车停哪、钥匙放哪还是人名？",
+        "cta": "点个「推荐」👍 · 关注我"
+      }
+    }
+  ]
+}

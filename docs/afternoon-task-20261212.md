@@ -1,0 +1,1 @@
+见主会话交付的完整提示词：任务一参考库21条批量拆解→docs/reference-template-library.md；任务二库存29条开头返工→docs/stock-rework-20261212.md；任务三P0修复（分支overnight-20261212-p0）→docs/p0-fix-report-20261212.md。进度文件 docs/afternoon-progress-20261212.md。

@@ -1,0 +1,83 @@
+{
+  "slug": "six-human-keys",
+  "title": "22秒看懂六种人：读懂人性底层需求，沟通事半功倍",
+  "shortTitle": "22秒读懂六种人的弱点",
+  "coverTitle": [
+    "如何拿下任何人"
+  ],
+  "topic": "22秒极简六边形人际法则图谱：针对暴躁、虚伪、傲慢、智慧、缺爱、缺钱六类典型人格的对应破局思路。",
+  "tags": [
+    "人性心理",
+    "识人术",
+    "高情商沟通",
+    "认知思维",
+    "人际关系"
+  ],
+  "pinQuestion": "这六种人里，你平时在职场或生活里最常打交道的是哪一种？评论区打出来看看👇",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_psych",
+  "minimalChannelsMode": true,
+  "hideBrandLogo": true,
+  "bgm": "dark_choir_808",
+  "bgmVolume": 0.88,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hexmap",
+      "type": "hexmap",
+      "narration": "",
+      "durationSec": 22,
+      "visual": {
+        "hexmap": {
+          "title": "如何拿下任何人",
+          "subtitle": "6 种人性底层破局公式",
+          "centerLabel": "拿下\n任何人",
+          "convergeSec": 17.2,
+          "nodes": [
+            {
+              "type": "暴躁者",
+              "method": "激将法，拿下",
+              "revealSec": 1.5,
+              "accent": "#FF3B30"
+            },
+            {
+              "type": "虚伪者",
+              "method": "顺其意，拿下",
+              "revealSec": 4.1,
+              "accent": "#F59E0B"
+            },
+            {
+              "type": "傲慢者",
+              "method": "捧杀计，拿下",
+              "revealSec": 6.7,
+              "accent": "#EC4899"
+            },
+            {
+              "type": "智慧者",
+              "method": "请教计，拿下",
+              "revealSec": 9.3,
+              "accent": "#38BDF8"
+            },
+            {
+              "type": "缺爱者",
+              "method": "安全感，拿下",
+              "revealSec": 11.9,
+              "accent": "#A855F7"
+            },
+            {
+              "type": "缺钱者",
+              "method": "画大饼，拿下",
+              "revealSec": 14.5,
+              "accent": "#34D399"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

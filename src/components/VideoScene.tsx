@@ -518,10 +518,10 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
       <div
         style={{
           position: 'absolute',
-          top: 240,
-          left: 52,
-          right: 52,
-          bottom: 700,
+          top: isVerticalCanvas ? 240 : 108,
+          left: isVerticalCanvas ? 52 : 120,
+          right: isVerticalCanvas ? 52 : 120,
+          bottom: isVerticalCanvas ? 700 : 190,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -622,7 +622,7 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
                   position: 'relative',
                   background: th.accent,
                   color: th.accentText,
-                  padding: '18px 46px 24px',
+                  padding: isVerticalCanvas ? '18px 46px 24px' : '12px 36px 16px',
                   borderRadius: th.radius,
                   boxShadow: `0 20px 60px ${th.accentGlow}`,
                   overflow: 'hidden',
@@ -634,9 +634,9 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
                   decimals={v.stat.decimals}
                   prefix={v.stat.prefix}
                   suffix={v.stat.suffix}
-                  style={{ fontSize: 128, fontWeight: 900, lineHeight: 1 }}
+                  style={{ fontSize: isVerticalCanvas ? 128 : 88, fontWeight: 900, lineHeight: 1 }}
                 />
-                <div style={{ fontSize: 36, fontWeight: 900, marginTop: 8 }}>{v.stat.label}</div>
+                <div style={{ fontSize: isVerticalCanvas ? 36 : 28, fontWeight: 900, marginTop: 8 }}>{v.stat.label}</div>
                 <LightSweep start={statStart + 8} every={55} />
               </div>
               <Sfx kind="hit" at={statStart} volume={0.65} />

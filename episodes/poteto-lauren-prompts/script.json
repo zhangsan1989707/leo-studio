@@ -1,0 +1,467 @@
+{
+  "slug": "poteto-lauren-prompts",
+  "title": "497万围观！土豆姐4句AI狠话提示词，实测省41%额度",
+  "shortTitle": "土豆姐四句AI神级提示词",
+  "coverTitle": [
+    "497万围观！",
+    "AI狠话提示词"
+  ],
+  "coverImage": "episodes/poteto-lauren-prompts/assets/yt_talk_thumb.jpg",
+  "coverChips": [
+    {
+      "icon": "🚀",
+      "label": "提速100倍",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "💰",
+      "label": "省41%额度",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🔁",
+      "label": "复述防跑偏",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🔬",
+      "label": "实证防瞎编",
+      "color": "#A78BFA"
+    }
+  ],
+  "listicleCover": {
+    "variant": "dark",
+    "headlineTop": "土豆姐爆火497万",
+    "headlineMain": "4句AI狠话",
+    "stamp": "直接抄作业",
+    "seriesLabel": "AI风向标 · 顶流提示词心法",
+    "mascotImage": "episodes/poteto-lauren-prompts/assets/lauren_badge.png",
+    "items": [
+      {
+        "name": "妄想症狠话",
+        "stars": "497万看",
+        "desc": "提速100倍 · 删半代码不报错",
+        "emoji": "🚀",
+        "accent": "yellow"
+      },
+      {
+        "name": "复述对齐法",
+        "stars": "87万看",
+        "desc": "动手前先让AI复述你的目标",
+        "emoji": "🔁",
+        "accent": "cyan"
+      },
+      {
+        "name": "实证作弊码",
+        "stars": "47万看",
+        "desc": "加讲实证逼AI拿真实数据说话",
+        "emoji": "🔬",
+        "accent": "purple"
+      },
+      {
+        "name": "删冗余规则",
+        "stars": "省41%额度",
+        "desc": "先裸跑 错两次再固化成硬检查",
+        "emoji": "🧹",
+        "accent": "green"
+      }
+    ]
+  },
+  "topic": "马斯克旗下 xAI Grok Bot 核心负责人土豆姐 Lauren Tan（@poteto）全网爆火的 4 句 AI 狠话提示词与反常识工程心法，附真实 18 轮盲测省 41% Token 提速 1.63 倍实证",
+  "tags": [
+    "AI提示词",
+    "人工智能",
+    "AI编程",
+    "效率神器",
+    "马斯克"
+  ],
+  "pinQuestion": "这4句里你最想立刻试哪一句？试【提速100倍狠话】扣1，试【先复述目标】扣2！想要土豆姐4句中英原话+12套大白话提示词清单，评论区打【提示词】，我挨个发👇",
+  "contentTrack": "ai_frontier",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "马斯克旗下爆火的土豆姐，单月狂交一万一千份代码！她公开四句狠话提示词，全网四百九十七万围观，实测提速百倍还省四成额度！",
+      "visual": {
+        "kicker": "全网刷屏 · SpaceX / Grok Bot 核心负责人",
+        "emphasis": [
+          "土豆姐",
+          "一万一千份",
+          "四句狠话",
+          "四百九十七万",
+          "提速百倍",
+          "省四成额度"
+        ],
+        "redWords": [
+          "一万一千份",
+          "四百九十七万",
+          "提速百倍"
+        ],
+        "video": {
+          "src": "episodes/poteto-lauren-prompts/assets/lauren_stage_hook.mp4",
+          "fallbackImage": "episodes/poteto-lauren-prompts/assets/yt_talk_thumb.jpg",
+          "layout": "fullscreen",
+          "badge": "🎤 Lauren Tan (@poteto) · AI Engineer 峰会现场",
+          "muted": true,
+          "loop": true
+        },
+        "stat": {
+          "value": 497,
+          "decimals": 0,
+          "suffix": " 万浏览",
+          "label": "单条提示词原帖全网爆火",
+          "at": "四百九十七万"
+        },
+        "lines": [
+          {
+            "text": "金融转行 · 单月狂交 1.1 万份代码",
+            "tone": "white",
+            "at": "一万一千份"
+          },
+          {
+            "text": "4 句狠话提示词：提速百倍 + 省 41% 额度！",
+            "tone": "yellow",
+            "at": "提速百倍"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "土豆姐",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "四百九十七万",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-collage-prompts-1-2",
+      "type": "collage",
+      "narration": "第一句，别客气说帮我优化，直接下狠话：提速一百倍，删掉一半代码还不许报错！第二句，动工前先让它用自己的话复述目标，专治听偏白干！",
+      "visual": {
+        "kicker": "土豆姐核心提示词 · 上篇",
+        "bgImage": "episodes/poteto-lauren-prompts/assets/lauren_stage_1.jpg",
+        "emphasis": [
+          "提速一百倍",
+          "删掉一半代码",
+          "用自己的话复述",
+          "听偏白干"
+        ],
+        "redWords": [
+          "提速一百倍",
+          "听偏白干"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 顶流提示词拆解",
+          "issue": "X 爆款原帖核验",
+          "headline": "别客气！给 AI 下「妄想级」狠话",
+          "subhead": "客气只会换来小修小补，极端目标才能逼出底层重构",
+          "palette": "yellow",
+          "stamp": {
+            "text": "直接抄作业",
+            "at": "提速一百倍"
+          },
+          "items": [
+            {
+              "tag": "第 1 句 · 妄想症式提需求",
+              "stat": "497万浏览",
+              "title": "提速 100 倍，删一半代码不报错",
+              "text": "别说“帮我优化一下”，直接提极端目标，逼模型跳出局部凑合，实测有人跑出 552 倍提速。",
+              "src": "episodes/poteto-lauren-prompts/assets/lauren_stage_1.jpg",
+              "tone": "red"
+            },
+            {
+              "tag": "第 2 句 · 动工前先对齐",
+              "stat": "87万浏览",
+              "title": "用你自己的话复述我的目标",
+              "text": "写代码或做方案前先让它复述目标与问题，一条消息就能拦住理解跑偏、白干一小时。",
+              "src": "episodes/poteto-lauren-prompts/assets/lauren_stage_2.jpg",
+              "tone": "cyan",
+              "at": "第二句"
+            }
+          ],
+          "summary": {
+            "text": "狠话拉高上限 + 复述堵死跑偏 = 省下 80% 返工时间",
+            "tone": "yellow",
+            "at": "听偏白干"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "提速一百倍",
+            "volume": 0.6
+          },
+          {
+            "kind": "pop",
+            "at": "复述目标",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-prompts-3-4",
+      "type": "collage",
+      "narration": "第三句，顺手加上讲实证、用数据证明，逼它真跑测试，彻底治好一本正经胡说八道！第四句最扎心：叫不出专业词，你就只能要到大路货！",
+      "visual": {
+        "kicker": "土豆姐核心提示词 · 下篇",
+        "bgImage": "episodes/poteto-lauren-prompts/assets/lauren_stage_3.jpg",
+        "emphasis": [
+          "讲实证",
+          "用数据证明",
+          "胡说八道",
+          "专业词",
+          "大路货"
+        ],
+        "redWords": [
+          "胡说八道",
+          "大路货"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 防幻觉与认知上限",
+          "issue": "196万浏览原帖",
+          "headline": "治好 AI 瞎编的 2 句终极咒语",
+          "subhead": "“所有人学了十年写代码，终极技能其实是写作文”",
+          "palette": "dark",
+          "stamp": {
+            "text": "反常识金句",
+            "at": "专业词"
+          },
+          "items": [
+            {
+              "tag": "第 3 句 · 实证作弊码",
+              "stat": "47万浏览",
+              "title": "be empirical · 用实跑数据证明",
+              "text": "别让它口头宣称“已修好”，强制跑测试、抓日志、拿真实数据说话，专治一本正经瞎编。",
+              "src": "episodes/poteto-lauren-prompts/assets/lauren_stage_3.jpg",
+              "tone": "green"
+            },
+            {
+              "tag": "第 4 句 · 词汇即天花板",
+              "stat": "149万浏览",
+              "title": "多学专业词，想不到就问不出",
+              "text": "说“做得丝滑点”没用；抛出渐进披露、乐观更新、土狼时间等精确术语，瞬间调出顶级方案。",
+              "src": "episodes/poteto-lauren-prompts/assets/yt_talk_thumb.jpg",
+              "tone": "yellow",
+              "at": "第四句"
+            }
+          ],
+          "summary": {
+            "text": "先让 AI 帮你把大白话翻译成行业专业词，再下达指令",
+            "tone": "yellow",
+            "at": "大路货"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "讲实证",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "专业词",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-diagram-pyramid",
+      "type": "diagram",
+      "narration": "最反常识的是，她建议先删掉几万字的规则文档！别一上来堆插件，先裸跑，同一个错犯两次，再固化成自动检查卡死！",
+      "visual": {
+        "kicker": "核心工程观 · 倒金字塔法则",
+        "title": "为什么越写长规则，AI 越容易降智？",
+        "bgImage": "episodes/poteto-lauren-prompts/assets/yt_talk_thumb.jpg",
+        "emphasis": [
+          "删掉几万字",
+          "先裸跑",
+          "错犯两次",
+          "自动检查卡死"
+        ],
+        "redWords": [
+          "删掉几万字",
+          "自动检查卡死"
+        ],
+        "diagram": {
+          "stageTag": "THE POTETO PYRAMID",
+          "lanes": [
+            {
+              "label": "❌ 传统堆长文档（90%人踩坑）",
+              "status": "占满上下文 · 越写越笨",
+              "tone": "red",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "📄",
+                  "label": "几万字规则",
+                  "sub": "口头叮嘱易失效"
+                },
+                {
+                  "icon": "🔌",
+                  "label": "狂装插件包",
+                  "sub": "79/81 份从未打开"
+                },
+                {
+                  "icon": "😵",
+                  "label": "AI 降智跑偏",
+                  "sub": "Token 白白烧光"
+                }
+              ]
+            },
+            {
+              "label": "✅ 土豆姐倒金字塔（高信任工程）",
+              "status": "硬约束 · 省额度提速",
+              "tone": "green",
+              "at": "先裸跑",
+              "nodes": [
+                {
+                  "icon": "🏃",
+                  "label": "极简裸跑",
+                  "sub": "观察真实翻车点"
+                },
+                {
+                  "icon": "🛡️",
+                  "label": "错两次固化",
+                  "sub": "转成类型/Lint/测试"
+                },
+                {
+                  "icon": "⚡",
+                  "label": "机器自动卡错",
+                  "sub": "不靠嘴说靠代码拦"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "text": "能用代码和测试自动拦住的错，绝不写进提示词废话里",
+            "tone": "yellow",
+            "at": "自动检查卡死"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "删掉几万字",
+            "volume": 0.55
+          },
+          {
+            "kind": "ding",
+            "at": "先裸跑",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-media-benchmark",
+      "type": "media",
+      "narration": "有开发者按这套提示词跑了十八轮盲测：砍掉九成废话文档后，额度直省四成一，干活快了一点六倍！原话我都整理好了，先收藏防走丢！",
+      "visual": {
+        "kicker": "真实盲测实证 · 18 轮对比数据",
+        "title": "砍掉 88.9% 废话文档：省 41% 额度、快 1.63 倍",
+        "bgImage": "episodes/poteto-lauren-prompts/assets/benchmark_lawrence.jpg",
+        "emphasis": [
+          "十八轮盲测",
+          "九成废话",
+          "直省四成一",
+          "一点六倍",
+          "先收藏"
+        ],
+        "redWords": [
+          "直省四成一",
+          "一点六倍"
+        ],
+        "media": {
+          "src": "episodes/poteto-lauren-prompts/assets/benchmark_lawrence.jpg",
+          "aspect": "4:3",
+          "badge": "📊 @LawrenceW_Zen 18 轮盲测实录",
+          "caption": "提示词体积 -88.9% · 输入省 41% Token（桌面端省 68%）· 速度暴涨 1.63 倍",
+          "pan": "zoom-in"
+        },
+        "explain": {
+          "text": "模型越强，提示词越短：目标明确 + 实跑验收才是王道",
+          "at": "一点六倍"
+        },
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【提示词】领全套原话 👇",
+          "at": "先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "直省四成一",
+            "volume": 0.6
+          },
+          {
+            "kind": "ding",
+            "at": "先收藏",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "想要全套中英原话清单，评论区打提示词！关注我，每天拆一个顶级实战技巧！",
+      "visual": {
+        "kicker": "一键抄作业 · 土豆姐四步法",
+        "bgImage": "episodes/poteto-lauren-prompts/assets/yt_talk_thumb.jpg",
+        "emphasis": [
+          "原话清单",
+          "打提示词",
+          "关注我"
+        ],
+        "checklist": [
+          {
+            "text": "① 提妄想级大目标（提速100倍 / 删半代码）",
+            "tone": "yellow"
+          },
+          {
+            "text": "② 动工前先复述目标 + 验收加【讲实证】",
+            "tone": "cyan"
+          },
+          {
+            "text": "③ 删冗余规则文档，错两次直接写硬检查",
+            "tone": "green"
+          }
+        ],
+        "question": "评论区打【提示词】领 4 句原话 + 12 套大白话模板 👇",
+        "cta": "关注 AI风向标 · 每天拆 1 个顶流 AI 实战技巧",
+        "engagePrompt": {
+          "text": "💬 评论区打【提示词】领全套清单 · 站队扣 1 或 2 👇",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "打提示词",
+            "volume": 0.55
+          }
+        ]
+      }
+    }
+  ]
+}

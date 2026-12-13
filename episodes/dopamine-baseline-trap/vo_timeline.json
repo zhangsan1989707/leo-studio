@@ -1,0 +1,83 @@
+{
+  "total_sec": 51.38,
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "大脑奖赏 · 01",
+      "headline": "为什么越刷手机，反而越空虚",
+      "narration": "你有没有过这种体验：本来只想躺着刷十分钟短视频放松，结果一刷两小时，放下手机那一刻，心里却比没刷之前更空虚？",
+      "sub": "本来只想刷十分钟放松一下\n放下手机却比没刷之前更空虚",
+      "highlight": "更空虚",
+      "audio": "/Users/USER/project/kepu-video/episodes/dopamine-baseline-trap/vo_clips/b01.mp3",
+      "audio_dur": 9.72,
+      "start_sec": 0.25,
+      "end_sec": 8.266,
+      "dur": 8.016
+    },
+    {
+      "id": "b02",
+      "chapter": "多巴胺基线 · 02",
+      "headline": "快乐不是直线，而是一架天平",
+      "narration": "斯坦福成瘾医学专家安娜伦布克指出：大脑里的快乐与痛苦，共用同一架天平。任何瞬间拉高多巴胺的刺激，都会触发反向代偿。",
+      "sub": "大脑里的快乐与痛苦共用同一架天平\n瞬间飙升的刺激，必然触发反向代偿",
+      "highlight": "反向代偿",
+      "audio": "/Users/USER/project/kepu-video/episodes/dopamine-baseline-trap/vo_clips/b02.mp3",
+      "audio_dur": 11.616,
+      "start_sec": 8.266,
+      "end_sec": 17.799,
+      "dur": 9.533
+    },
+    {
+      "id": "b03",
+      "chapter": "基线跌落 · 03",
+      "headline": "冲得越猛，跌得比基线更低",
+      "narration": "高频刷屏让多巴胺瞬间飙到百分之一百八，但刺激一停，它不会回到平稳线，而是狠狠跌到基线以下，只剩百分之六十二。",
+      "sub": "刺激一停，多巴胺不会回到平稳线\n而是狠狠跌穿基线，带来强烈空虚感",
+      "highlight": "狠狠跌穿基线",
+      "audio": "/Users/USER/project/kepu-video/episodes/dopamine-baseline-trap/vo_clips/b03.mp3",
+      "audio_dur": 10.248,
+      "start_sec": 17.799,
+      "end_sec": 26.237,
+      "dur": 8.438
+    },
+    {
+      "id": "b04",
+      "chapter": "阈值麻木 · 04",
+      "headline": "廉价多巴胺，透支了明天的快乐",
+      "narration": "久而久之，你对读书、散步、做饭这些慢节奏的快乐彻底失去耐心，必须靠更强的刺激才能勉强回到正常情绪。",
+      "sub": "廉价刺激透支了大脑的快乐阈值\n让你对读书与散步渐渐失去耐心",
+      "highlight": "透支了大脑的快乐阈值",
+      "audio": "/Users/USER/project/kepu-video/episodes/dopamine-baseline-trap/vo_clips/b04.mp3",
+      "audio_dur": 9.984,
+      "start_sec": 26.237,
+      "end_sec": 34.604,
+      "dur": 8.367
+    },
+    {
+      "id": "b05",
+      "chapter": "温和修复 · 05",
+      "headline": "把感知力找回来的真正方法",
+      "narration": "想让天平重新稳住，不需要用意志力死扛，只需要每天留出三十分钟离线时间：散步、晒太阳、读几页纸质书。",
+      "sub": "每天留出三十分钟离线时间\n散步、晒太阳、读几页纸质书",
+      "highlight": "三十分钟离线时间",
+      "audio": "/Users/USER/project/kepu-video/episodes/dopamine-baseline-trap/vo_clips/b05.mp3",
+      "audio_dur": 9.888,
+      "start_sec": 34.604,
+      "end_sec": 42.895,
+      "dur": 8.29
+    },
+    {
+      "id": "b06",
+      "chapter": "找回生活 · 06",
+      "headline": "慢一点，快乐才会重新长出来",
+      "narration": "真正的放松不是被信息流灌满，而是让大脑安静下来。今晚睡前半小时，试着把手机放远一点吧。",
+      "sub": "真正的放松，是让大脑安静下来\n今晚睡前半小时，把手机放远一点吧",
+      "highlight": "把手机放远一点吧",
+      "audio": "/Users/USER/project/kepu-video/episodes/dopamine-baseline-trap/vo_clips/b06.mp3",
+      "audio_dur": 9.168,
+      "start_sec": 42.895,
+      "end_sec": 51.379,
+      "dur": 8.484
+    }
+  ]
+}

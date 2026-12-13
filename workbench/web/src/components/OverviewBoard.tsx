@@ -44,6 +44,16 @@ const TRACK_LABELS: Record<string, string> = {
   overseas_dub: '海外复刻',
 };
 
+export type EpisodeSort =
+  | 'render_newest'
+  | 'script_newest'
+  | 'publish_newest'
+  | 'duration_desc'
+  | 'duration_asc'
+  | 'title_asc';
+
+const EPISODE_SORT_KEY = 'wb.episodes.sort';
+
 export const OverviewBoard: React.FC<Props> = ({
   episodes,
   themes,
@@ -63,7 +73,30 @@ export const OverviewBoard: React.FC<Props> = ({
 }) => {
   const [renderFilter, setRenderFilter] = useState<'all' | 'ready' | 'need_render'>('all');
   const [pipelineFilter, setPipelineFilter] = useState<'all' | 'remotion' | 'y2d'>('all');
+  const [sortBy, setSortBy] = useState<EpisodeSort>(() => {
+    try {
+      const saved = localStorage.getItem(EPISODE_SORT_KEY);
+      if (
+        saved === 'render_newest' ||
+        saved === 'script_newest' ||
+        saved === 'publish_newest' ||
+        saved === 'duration_desc' ||
+        saved === 'duration_asc' ||
+        saved === 'title_asc'
+      ) {
+        return saved;
+      }
+    } catch {}
+    return 'render_newest';
+  });
   const [search, setSearch] = useState('');
+
+  const handleSortChange = (next: EpisodeSort) => {
+    setSortBy(next);
+    try {
+      localStorage.setItem(EPISODE_SORT_KEY, next);
+    } catch {}
+  };
   const [confirming, setConfirming] = useState<{ slug: string; action: 'publish' | 'archive' } | null>(null);
 
   useEffect(() => {
@@ -169,13 +202,42 @@ export const OverviewBoard: React.FC<Props> = ({
         return true;
       })
       .sort((a, b) => {
-        // 成片就绪的优先排在前面，再按最近更新时间倒序
+        const durA = a.render.actualDurationSec ?? a.estDurationSec ?? 0;
+        const durB = b.render.actualDurationSec ?? b.estDurationSec ?? 0;
+        if (sortBy === 'script_newest') {
+          return (b.render.scriptMtime || 0) - (a.render.scriptMtime || 0);
+        }
+        if (sortBy === 'publish_newest') {
+          const parsePub = (ep: EpisodeSummary) => {
+            const dates = [ep.meta.platforms.douyin.publishedAt, ep.meta.platforms.wechat.publishedAt].filter(Boolean);
+            let maxTs = 0;
+            for (const raw of dates) {
+              const norm = raw.trim().replace(' ', 'T');
+              const ts = Date.parse(norm.length === 10 ? `${norm}T12:00:00` : norm);
+              if (!Number.isNaN(ts) && ts > maxTs) maxTs = ts;
+            }
+            return maxTs;
+          };
+          const pubDiff = parsePub(b) - parsePub(a);
+          if (pubDiff !== 0) return pubDiff;
+          return (b.render.finalMtime || b.render.scriptMtime || 0) - (a.render.finalMtime || a.render.scriptMtime || 0);
+        }
+        if (sortBy === 'duration_desc') return durB - durA;
+        if (sortBy === 'duration_asc') return durA - durB;
+        if (sortBy === 'title_asc') {
+          return (a.title || a.slug).localeCompare(b.title || b.slug, 'zh-Hans-CN');
+        }
+        // 默认 render_newest：已成片优先，且按最新渲染时间（finalMtime）倒序，未渲染按脚本时间倒序
         const readyA = a.render.hasFinal ? 1 : 0;
         const readyB = b.render.hasFinal ? 1 : 0;
         if (readyA !== readyB) return readyB - readyA;
+        if (readyA && readyB) {
+          const renderDiff = (b.render.finalMtime || 0) - (a.render.finalMtime || 0);
+          if (renderDiff !== 0) return renderDiff;
+        }
         return (b.render.scriptMtime || 0) - (a.render.scriptMtime || 0);
       });
-  }, [episodes, activeView, renderFilter, pipelineFilter, search]);
+  }, [episodes, activeView, renderFilter, pipelineFilter, sortBy, search]);
 
   const viewMeta: Record<BoardView, { eyebrow: string; title: string; desc: string }> = {
     douyin_pending: {
@@ -350,7 +412,21 @@ export const OverviewBoard: React.FC<Props> = ({
         <div className="flex gap-8 items-center flex-wrap">
           <select
             className="select"
-            style={{ width: 132 }}
+            style={{ width: 146 }}
+            title="排序方式"
+            value={sortBy}
+            onChange={(e) => handleSortChange(e.target.value as EpisodeSort)}
+          >
+            <option value="render_newest">最新渲染优先</option>
+            <option value="script_newest">最近编辑脚本</option>
+            <option value="publish_newest">最近发布优先</option>
+            <option value="duration_desc">时长从长到短</option>
+            <option value="duration_asc">时长从短到长</option>
+            <option value="title_asc">标题名称 A-Z</option>
+          </select>
+          <select
+            className="select"
+            style={{ width: 128 }}
             value={pipelineFilter}
             onChange={(e) => setPipelineFilter(e.target.value as any)}
           >
@@ -370,7 +446,7 @@ export const OverviewBoard: React.FC<Props> = ({
           </select>
           <input
             className="input"
-            style={{ width: 220 }}
+            style={{ width: 210 }}
             placeholder="搜索标题 / slug / 标签..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -461,10 +537,14 @@ export const OverviewBoard: React.FC<Props> = ({
                     <div className="ep-meta-row">
                       {durOver && <span className="badge badge-err">⚠️ 超 60s 进 1-3min 池</span>}
                       {ep.validation.status === 'error' && (
-                        <span className="badge badge-err">❌ {ep.validation.errors.length} 错误</span>
+                        <span className="badge badge-err">
+                          ❌ {ep.validation.errorCount ?? ep.validation.errors.length} 错误
+                        </span>
                       )}
                       {ep.validation.status === 'warn' && (
-                        <span className="badge badge-warn">⚠️ {ep.validation.warnings.length} 告警</span>
+                        <span className="badge badge-warn">
+                          ⚠️ {ep.validation.warnCount ?? ep.validation.warnings.length} 告警
+                        </span>
                       )}
                       {ep.assets.missingClips > 0 && (
                         <span

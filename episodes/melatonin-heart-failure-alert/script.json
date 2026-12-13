@@ -1,0 +1,280 @@
+{
+  "slug": "melatonin-heart-failure-alert",
+  "title": "13万人研究预警：长期吃褪黑素，心衰风险竟高90%？",
+  "shortTitle": "长期吃褪黑素心衰风险高九成",
+  "coverTitle": [
+    "长期吃褪黑素",
+    "心衰风险高90%"
+  ],
+  "coverImage": "episodes/melatonin-heart-failure-alert/images/hero-melatonin-pills.jpg",
+  "coverChips": [
+    {
+      "icon": "❤️",
+      "label": "AHA 13万人追踪",
+      "color": "#F87171"
+    },
+    {
+      "icon": "💊",
+      "label": "服药超1年预警",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🏥",
+      "label": "住院率高3.5倍",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🔬",
+      "label": "属相关性研究",
+      "color": "#34D399"
+    }
+  ],
+  "topic": "美国心脏协会科学年会重磅初步研究追踪超过13万名慢性失眠成年人长达5年发现：有记录连续服用褪黑素超过一年的人群，心衰风险高出约90%，因心衰住院风险高近3.5倍。虽尚未证实直接因果，但彻底打破了“天然助眠零风险”的误区。",
+  "tags": [
+    "健康科普",
+    "硬核科普",
+    "睡眠健康",
+    "褪黑素",
+    "医学前沿"
+  ],
+  "pinQuestion": "你或身边家人有没有吃过褪黑素助眠？评论区说说你的感受，别忘了转发提醒爱吃褪黑素的朋友！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "cosmic_voyage",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "很多失眠的人把褪黑素当糖吃，觉得纯天然零副作用！但美国心脏协会刚公布的一项十三万人大型追踪研究，直接拉响了心脏警报！",
+      "visual": {
+        "kicker": "美国心脏协会 · 13万人5年追踪",
+        "emphasis": [
+          "把褪黑素当糖吃",
+          "十三万人大型追踪研究",
+          "拉响了心脏警报"
+        ],
+        "redWords": [
+          "拉响了心脏警报"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/melatonin-heart-failure-alert/images/hero-melatonin-pills.jpg",
+            "episodes/melatonin-heart-failure-alert/images/heart-monitor.jpg",
+            "episodes/melatonin-heart-failure-alert/images/insomnia-night.jpg"
+          ],
+          "fallbackImage": "episodes/melatonin-heart-failure-alert/images/hero-melatonin-pills.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "❤️ American Heart Association · 130,000+ 样本",
+          "muted": true,
+          "src": "episodes/melatonin-heart-failure-alert/videos/broll-01.mp4"
+        },
+        "lines": [
+          {
+            "text": "美国心脏协会 13 万人研究预警！",
+            "tone": "white",
+            "at": "美国心脏协会"
+          },
+          {
+            "text": "长期吃褪黑素，心衰风险竟高 90%？",
+            "tone": "yellow",
+            "at": "心脏警报"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "褪黑素",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "心脏警报",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-data",
+      "type": "media",
+      "narration": "纽约州立大学团队追踪了十三万名慢性失眠成年人整整五年，结果令人震惊：连续服用褪黑素满一年以上的人，心衰风险竟然高出大约百分之九十！",
+      "visual": {
+        "kicker": "核心追踪数据震撼",
+        "title": "服药超 1 年：心衰风险高出约 90%",
+        "titleAt": "百分之九十",
+        "bgImage": "episodes/melatonin-heart-failure-alert/images/insomnia-night.jpg",
+        "emphasis": [
+          "连续服用褪黑素满一年",
+          "心衰风险竟然高出大约百分之九十"
+        ],
+        "redWords": [
+          "高出大约百分之九十"
+        ],
+        "media": {
+          "src": "episodes/melatonin-heart-failure-alert/images/heart-monitor.jpg",
+          "aspect": "16:9",
+          "badge": "📊 SUNY Downstate 临床追踪",
+          "caption": "哪怕只筛选间隔 90 天以上开过两次处方的人群，心衰风险依然高出 82%",
+          "pan": "zoom-in",
+          "at": "十三万名"
+        },
+        "explain": {
+          "text": "心衰不是心脏骤停，而是心脏泵血能力下降、无法满足全身供氧需求",
+          "at": "心衰风险"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "百分之九十",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-metrics",
+      "type": "collage",
+      "narration": "更刺眼的是另外两组数字：长期服用褪黑素的人群，因为心衰住院的概率高出近三点五倍，五年全因离世风险也几乎翻倍！",
+      "visual": {
+        "kicker": "住院与离世风险同步飙升",
+        "bgImage": "episodes/melatonin-heart-failure-alert/images/hero-melatonin-pills.jpg",
+        "emphasis": [
+          "心衰住院的概率高出近三点五倍",
+          "五年全因离世风险也几乎翻倍"
+        ],
+        "redWords": [
+          "高出近三点五倍"
+        ],
+        "collage": {
+          "masthead": "前沿健康预警 · 睡眠篇",
+          "issue": "AHA SCIENTIFIC SESSIONS",
+          "headline": "天然激素 ≠ 长期吃完全无害",
+          "subhead": "13 万慢性失眠成年人 5 年随访对比数据",
+          "palette": "dark",
+          "stamp": {
+            "text": "谨慎长服",
+            "at": "几乎翻倍"
+          },
+          "items": [
+            {
+              "tag": "指标 01 · 心衰住院率",
+              "title": "长期褪黑素组 19.0% vs 对照组 6.6%，高近 3.5 倍。",
+              "stat": "3.5倍",
+              "src": "episodes/melatonin-heart-failure-alert/images/heart-monitor.jpg",
+              "at": "三点五倍"
+            },
+            {
+              "tag": "指标 02 · 5年全因风险",
+              "title": "长期褪黑素组 7.8% vs 对照组 4.3%，几乎翻倍。",
+              "stat": "近2倍",
+              "src": "episodes/melatonin-heart-failure-alert/images/insomnia-night.jpg",
+              "at": "几乎翻倍"
+            }
+          ],
+          "summary": {
+            "text": "尤其是非处方保健品，各品牌实际剂量与纯度参差不齐",
+            "at": "几乎翻倍"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "几乎翻倍",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-media-caveat",
+      "type": "media",
+      "narration": "不过先别扔药瓶！科学家特别强调，这只是观察性初步研究，目前只发现强相关，不能直接证明是褪黑素导致心衰，也可能是严重失眠本身在伤害心脏！",
+      "visual": {
+        "kicker": "科学理性解读 · 不制造恐慌",
+        "title": "强相关 ≠ 直接因果，但别再盲目长期吃",
+        "titleAt": "不能直接证明",
+        "bgImage": "episodes/melatonin-heart-failure-alert/images/insomnia-night.jpg",
+        "emphasis": [
+          "观察性初步研究",
+          "不能直接证明",
+          "严重失眠本身在伤害心脏"
+        ],
+        "redWords": [
+          "不能直接证明"
+        ],
+        "engagePrompt": {
+          "text": "❤️ 转发提醒身边常年吃褪黑素的家人朋友 · 长期失眠一定要看医生 👇",
+          "at": "伤害心脏",
+          "icon": "💊",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/melatonin-heart-failure-alert/images/hero-melatonin-pills.jpg",
+          "aspect": "16:9",
+          "badge": "⚕️ 临床医生建议",
+          "caption": "短期倒时差相对安全，但长期慢性失眠请先咨询医生评估病因",
+          "pan": "zoom-in",
+          "at": "观察性初步研究"
+        },
+        "explain": {
+          "text": "该研究为会议初步摘要，后续仍需随机对照临床试验验证因果关系",
+          "at": "伤害心脏"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "伤害心脏",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你平时靠褪黑素助眠吗？记得转发提醒身边失眠的朋友，点个推荐，关注我，评论区聊聊你的助眠方法！",
+      "visual": {
+        "kicker": "前沿健康科普",
+        "bgImage": "episodes/melatonin-heart-failure-alert/images/hero-melatonin-pills.jpg",
+        "emphasis": [
+          "转发提醒",
+          "点个推荐",
+          "关注我"
+        ],
+        "engagePrompt": {
+          "text": "转发给爱熬夜失眠的朋友 · 评论区聊聊你的助眠招 👇",
+          "at": "转发提醒",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "AHA 13万人追踪：服褪黑素超1年心衰风险高约90%",
+            "tone": "yellow"
+          },
+          {
+            "text": "属观察性初步研究，证实强相关但未定论因果",
+            "tone": "cyan"
+          },
+          {
+            "text": "短期倒时差可用，长期失眠切勿自行当糖常年吃",
+            "tone": "green"
+          }
+        ],
+        "question": "你或家人吃过褪黑素吗？平时怎么改善睡眠？",
+        "cta": "点个「推荐」👍 · 关注我"
+      }
+    }
+  ]
+}

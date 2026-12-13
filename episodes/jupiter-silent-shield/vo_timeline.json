@@ -1,0 +1,113 @@
+{
+  "total_sec": 90.224,
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "宇宙尺度 · 01",
+      "headline": "如果没有木星，地球活不到今天",
+      "narration": "你每天醒来，阳光刚好，平安无事。但很少有人知道，四十五亿年来，一直有一颗沉默的巨星替地球挡着枪。",
+      "sub": "四十五亿年来，一颗沉默的巨星\n一直在替地球挡下来自深空的撞击",
+      "highlight": "沉默的巨星",
+      "audio": "/Users/USER/project/kepu-video/episodes/jupiter-silent-shield/vo_clips/b01.mp3",
+      "audio_dur": 10.368,
+      "start_sec": 0.35,
+      "end_sec": 11.038
+    },
+    {
+      "id": "b02",
+      "chapter": "引力屏障 · 02",
+      "headline": "318 倍地球质量的「清道夫」",
+      "narration": "木星的质量，是地球的三百一十八倍。它就像太阳系的引力盾牌，把无数冲向内太阳系的彗星，提前吸进自己怀里。",
+      "sub": "木星质量是地球的 318 倍\n把冲向内太阳系的彗星提前吸进怀里",
+      "highlight": "318 倍",
+      "audio": "/Users/USER/project/kepu-video/episodes/jupiter-silent-shield/vo_clips/b02.mp3",
+      "audio_dur": 9.48,
+      "start_sec": 11.038,
+      "end_sec": 20.838
+    },
+    {
+      "id": "b03",
+      "chapter": "1994 真实记录 · 03",
+      "headline": "苏梅克-列维九号彗星撞击",
+      "narration": "人类亲眼见证过最震撼的一次，发生在1994年7月。苏梅克列维九号彗星，被木星的潮汐力硬生生撕成二十一块碎片。",
+      "sub": "1994年7月 · 苏梅克-列维九号彗星\n被木星潮汐力撕成 21 块碎片",
+      "highlight": "21 块碎片",
+      "audio": "/Users/USER/project/kepu-video/episodes/jupiter-silent-shield/vo_clips/b03.mp3",
+      "audio_dur": 10.848,
+      "start_sec": 20.838,
+      "end_sec": 32.006
+    },
+    {
+      "id": "b04",
+      "chapter": "连续六天撞击 · 04",
+      "headline": "每秒 60 公里的致命连环撞",
+      "narration": "它们排成一列珍珠，以每秒六十公里的速度，连续六天，一头砸进木星南半球。",
+      "sub": "以每秒 60 公里的速度\n连续六天，接连撞入木星南半球",
+      "highlight": "60 公里",
+      "audio": "/Users/USER/project/kepu-video/episodes/jupiter-silent-shield/vo_clips/b04.mp3",
+      "audio_dur": 7.032,
+      "start_sec": 32.006,
+      "end_sec": 39.358
+    },
+    {
+      "id": "b05",
+      "chapter": "毁灭级能量 · 05",
+      "headline": "一个伤疤，装得下整个地球",
+      "narration": "最大的一块碎片，释放的能量相当于六万亿吨TNT，约为全球核武库总和的六百倍。留下的黑色伤疤，比整个地球还大。",
+      "sub": "单次撞击能量 ≈ 6 万亿吨 TNT\n留下的黑色伤疤，直径超过整个地球",
+      "highlight": "超过整个地球",
+      "audio": "/Users/USER/project/kepu-video/episodes/jupiter-silent-shield/vo_clips/b05.mp3",
+      "audio_dur": 10.68,
+      "start_sec": 39.358,
+      "end_sec": 50.358
+    },
+    {
+      "id": "b06",
+      "chapter": "如果撞向地球 · 06",
+      "headline": "它替我们接下了这一击",
+      "narration": "如果当年这串彗星没有被木星拦下，而是撞在地球上，足以在几天之内改写整个人类文明。",
+      "sub": "如果当年没有木星拦下这一击\n足以在几天内改写整个人类文明",
+      "highlight": "改写整个人类文明",
+      "audio": "/Users/USER/project/kepu-video/episodes/jupiter-silent-shield/vo_clips/b06.mp3",
+      "audio_dur": 7.872,
+      "start_sec": 50.358,
+      "end_sec": 58.78
+    },
+    {
+      "id": "b07",
+      "chapter": "沉默的守护 · 07",
+      "headline": "满身坑洼，却从不邀功",
+      "narration": "可木星什么也没说。它只是带着满身伤痕，继续安静地绕着太阳公转，把晴朗的天空留给了几亿公里外的地球。",
+      "sub": "它带着满身伤痕，继续安静公转\n把晴朗的天空留给了几亿公里外的我们",
+      "highlight": "满身伤痕",
+      "audio": "/Users/USER/project/kepu-video/episodes/jupiter-silent-shield/vo_clips/b07.mp3",
+      "audio_dur": 9.672,
+      "start_sec": 58.78,
+      "end_sec": 69.002
+    },
+    {
+      "id": "b08",
+      "chapter": "生活里的木星 · 08",
+      "headline": "哪有什么理所当然的晴天",
+      "narration": "生活里也是这样。那些你以为理所当然的风平浪静，往往是因为有人站在你看不见的轨道上，默默替你接住了陨石。",
+      "sub": "你以为理所当然的风平浪静\n往往是有人在暗处，替你接住了陨石",
+      "highlight": "替你接住了陨石",
+      "audio": "/Users/USER/project/kepu-video/episodes/jupiter-silent-shield/vo_clips/b08.mp3",
+      "audio_dur": 9.696,
+      "start_sec": 69.002,
+      "end_sec": 79.248
+    },
+    {
+      "id": "b09",
+      "chapter": "致替你挡过风的人 · 09",
+      "headline": "今晚，发一句晚安吧",
+      "narration": "父母藏起来的体检单，伴侣咽回去的委屈，朋友不动声色的托底。今晚，给那个替你挡过风的人，发一句晚安吧。",
+      "sub": "今晚，给那个替你挡过风的人\n发一句晚安吧",
+      "highlight": "发一句晚安吧",
+      "audio": "/Users/USER/project/kepu-video/episodes/jupiter-silent-shield/vo_clips/b09.mp3",
+      "audio_dur": 9.576,
+      "start_sec": 79.248,
+      "end_sec": 90.224
+    }
+  ]
+}

@@ -3,32 +3,9 @@
   "title": "为什么总在凌晨3点准时醒来？越看手机越难睡",
   "shortTitle": "凌晨3点总醒的科学真相",
   "coverTitle": [
-    "凌晨3点总醒",
-    "别干这1事！"
+    "3点醒别看表"
   ],
   "coverImage": "episodes/midnight-wakeup-trap/images/sleep_hero.jpg",
-  "coverChips": [
-    {
-      "icon": "🌙",
-      "label": "睡眠周期",
-      "color": "#FBBF24"
-    },
-    {
-      "icon": "⚡",
-      "label": "皮质醇升高",
-      "color": "#38BDF8"
-    },
-    {
-      "icon": "📵",
-      "label": "别看时间",
-      "color": "#34D399"
-    },
-    {
-      "icon": "⭐",
-      "label": "失眠必藏",
-      "color": "#F87171"
-    }
-  ],
   "topic": "明明很累，为什么一到凌晨三四点就准时睁眼，之后翻来覆去到天亮？睡眠医学揭示：这其实是深睡切换浅睡的正常节点，真正毁掉下半夜睡眠的，是你睁眼后顺手做的那件事！",
   "tags": [
     "健康科普",
@@ -37,12 +14,21 @@
     "失眠自救",
     "生活常识"
   ],
-  "pinQuestion": "看完这期你最大的感受是什么？评论区聊聊你的真实经历或看法，高赞留言我来一一回复！",
+  "pinQuestion": "你平时半夜最常在几点醒来？评论区报个时间，看看凌晨三点是不是最多人中招👇",
   "contentTrack": "extreme_science",
   "contentFormat": "short",
   "accountName": "AI风向标",
   "accountTag": "AI TRENDS",
   "theme": "claude",
+  "minimalChannelsMode": true,
+  "hideBrandLogo": true,
+  "progressSteps": [
+    "1.为何醒",
+    "2.生理节律",
+    "3.看表陷阱",
+    "4.自救法",
+    "5.速记卡"
+  ],
   "voice": "zh-CN-YunxiNeural",
   "rate": "+18%",
   "bgm": "mystery_code",
@@ -54,16 +40,16 @@
     {
       "id": "scene-1-video-hook",
       "type": "video",
-      "narration": "你有没有发现，很多人一到凌晨三四点就准时醒来，而且越想睡越精神？睡眠科学告诉你，醒来本身很正常，真正让你彻底失眠的是睁眼后的那个动作！",
+      "narration": "凌晨三点准时睁眼，越想睡越精神？醒来其实很正常，真正让你瞪眼到天亮的，是你睁眼后顺手做的那个动作！",
       "visual": {
         "kicker": "睡眠医学 · 凌晨 3 点之谜",
         "emphasis": [
-          "凌晨三四点就准时醒来",
-          "醒来本身很正常",
-          "睁眼后的那个动作"
+          "凌晨三点准时睁眼",
+          "醒来其实很正常",
+          "顺手做的那个动作"
         ],
         "redWords": [
-          "睁眼后的那个动作"
+          "顺手做的那个动作"
         ],
         "video": {
           "fallbackImages": [
@@ -79,20 +65,20 @@
         },
         "lines": [
           {
-            "text": "总在凌晨 3—4 点准时睁眼？",
+            "text": "凌晨 3 点准时睁眼？",
             "tone": "white",
-            "at": "凌晨三四点就准时醒来"
+            "at": "凌晨三点准时睁眼"
           },
           {
             "text": "真正毁掉睡眠的是睁眼后那一步！",
             "tone": "yellow",
-            "at": "睁眼后的那个动作"
+            "at": "顺手做的那个动作"
           }
         ],
         "sfxCues": [
           {
             "kind": "whoosh",
-            "at": "睁眼后的那个动作",
+            "at": "顺手做的那个动作",
             "volume": 0.45
           }
         ]
@@ -156,6 +142,7 @@
     {
       "id": "scene-3-collage-trap",
       "type": "collage",
+      "prePauseFrames": 8,
       "narration": "可你一旦顺手摸手机看时间，惨了！第一，屏幕蓝光瞬间压掉褪黑素；第二，看到三点半大脑立刻开始算还剩几小时起床，焦虑一飙升，彻底睡不着了！",
       "visual": {
         "kicker": "最致命的失眠陷阱",
@@ -256,37 +243,44 @@
     {
       "id": "scene-5-outro",
       "type": "outro",
-      "narration": "你最近经常凌晨三四点醒扣一，一觉到天亮扣二？转发给身边睡不好的朋友，今晚试试别看表！",
+      "narration": "半夜醒来你会先看手机吗？会的扣一，忍住扣二，下期聊饭后犯困真相！",
       "visual": {
-        "kicker": "AI风向标 · 实用健康科普",
+        "kicker": "睡眠自救速记",
         "bgImage": "episodes/midnight-wakeup-trap/images/sleep_hero.jpg",
         "emphasis": [
-          "凌晨三四点醒扣一",
-          "一觉到天亮扣二",
-          "今晚试试别看表"
+          "先看手机吗",
+          "会的扣一",
+          "忍住扣二"
         ],
         "engagePrompt": {
-          "text": "常醒扣 1 / 一觉到天亮扣 2 · 转给失眠朋友 🌙",
-          "at": "凌晨三四点醒扣一",
+          "text": "先看手机扣 1 / 忍住不看扣 2 · 转给失眠朋友 🌙",
+          "at": "会的扣一",
           "icon": "💬",
           "tone": "yellow"
         },
-        "checklist": [
-          {
-            "text": "凌晨微醒多是 90 分钟周期切换，不必恐慌",
-            "tone": "yellow"
-          },
-          {
-            "text": "千万别摸手机看时间，蓝光+算时间最毁睡眠",
-            "tone": "cyan"
-          },
-          {
-            "text": "自救法：闭眼 4 秒吸气 8 秒慢呼，把手机放远",
-            "tone": "green"
-          }
-        ],
-        "question": "你最近总在凌晨三四点醒（扣 1），还是一觉到天亮（扣 2）？转发给睡不好的家人！",
-        "cta": "点个「推荐」👍 · 关注 AI风向标"
+        "summaryCard": {
+          "title": "凌晨3点醒 · 一图自救卡",
+          "subtitle": "收藏转给家里总失眠的人",
+          "items": [
+            {
+              "label": "别恐慌",
+              "desc": "90分钟周期微醒很正常",
+              "tone": "yellow"
+            },
+            {
+              "label": "别看表",
+              "desc": "蓝光+算时间最毁后半夜睡眠",
+              "tone": "red"
+            },
+            {
+              "label": "4-8呼吸",
+              "desc": "吸气4秒慢呼8秒，手机放远半米",
+              "tone": "green"
+            }
+          ]
+        },
+        "question": "你半夜醒来会先摸手机看时间吗？会的扣 1，忍住不看扣 2",
+        "cta": "关注我"
       }
     }
   ]

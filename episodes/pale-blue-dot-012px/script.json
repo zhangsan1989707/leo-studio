@@ -1,0 +1,33 @@
+{
+  "slug": "pale-blue-dot-012px",
+  "title": "1990 年 2 月 14 日，飞离地球 64 亿公里的旅行者 1 号，在关闭相机前最后一次掉转镜头回望家园——在漆黑宇宙与一缕微弱阳光里，整个地球只占 0.12 个像素。",
+  "shortTitle": "地球在宇宙中只有0.12像素",
+  "coverTitle": [
+    "地球在宇宙中",
+    "只有0.12"
+  ],
+  "topic": "1990 年 2 月 14 日，飞离地球 64 亿公里的旅行者 1 号，在关闭相机前最后一次掉转镜头回望家园——在漆黑宇宙与一缕微弱阳光里，整个地球只占 0.12 个像素。",
+  "tags": [
+    "暗淡蓝点",
+    "天文科普",
+    "治愈焦虑",
+    "科学图鉴",
+    "宇宙浪漫"
+  ],
+  "pinQuestion": "看完这张 0.12 像素的地球，你此刻最大的感受是什么？",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "cosmic_voyage",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "standaloneRendered": true,
+  "scenes": [],
+  "durationSec": 49.3
+}

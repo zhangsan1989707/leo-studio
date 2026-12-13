@@ -73,7 +73,8 @@ export const KaraokeCaptions: React.FC<{
   maxChars?: number;
 }> = ({ words, emphasis = [], redWords = [], styleVariant = 'default', avatar = 'brand/logo.jpg', maxChars }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
   const th = useTheme();
   const ms = (frame / fps) * 1000;
 
@@ -112,10 +113,10 @@ export const KaraokeCaptions: React.FC<{
       <div
         style={{
           position: 'absolute',
-          left: 40,
-          right: 116,
-          top: 1310,
-          height: 140,
+          left: isLandscape ? 120 : 40,
+          right: isLandscape ? 120 : 116,
+          top: isLandscape ? 920 : 1310,
+          height: isLandscape ? 110 : 140,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -201,10 +202,10 @@ export const KaraokeCaptions: React.FC<{
     <div
       style={{
         position: 'absolute',
-        left: 40,
+        left: isLandscape ? 120 : 40,
         right: 120,
-        top: 1260,
-        height: 200,
+        top: isLandscape ? 910 : 1260,
+        height: isLandscape ? 130 : 200,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',

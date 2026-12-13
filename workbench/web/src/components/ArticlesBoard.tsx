@@ -32,8 +32,32 @@ export const ArticlesBoard: React.FC<Props> = ({
   onPushArticle,
   onOpenEpisode,
 }) => {
+  type ArticleSort = 'build_newest' | 'schedule_asc' | 'score_desc' | 'words_desc' | 'title_asc';
+  const ARTICLE_SORT_KEY = 'wb.articles.sort';
   const [filter, setFilter] = useState<ArticleFilter>('pending');
+  const [sortBy, setSortBy] = useState<ArticleSort>(() => {
+    try {
+      const saved = localStorage.getItem(ARTICLE_SORT_KEY);
+      if (
+        saved === 'build_newest' ||
+        saved === 'schedule_asc' ||
+        saved === 'score_desc' ||
+        saved === 'words_desc' ||
+        saved === 'title_asc'
+      ) {
+        return saved;
+      }
+    } catch {}
+    return 'build_newest';
+  });
   const [query, setQuery] = useState('');
+
+  const handleSortChange = (next: ArticleSort) => {
+    setSortBy(next);
+    try {
+      localStorage.setItem(ARTICLE_SORT_KEY, next);
+    } catch {}
+  };
 
   const stats = useMemo(() => {
     const total = articles.length;
@@ -47,16 +71,34 @@ export const ArticlesBoard: React.FC<Props> = ({
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return articles.filter((a) => {
-      if (filter === 'pending' && (a.meta.status === 'published' || a.meta.status === 'archived')) return false;
-      if (filter === 'bigtech_capital' && a.track !== 'bigtech_capital') return false;
-      if (filter === 'ai_tools_config' && a.track !== 'ai_tools_config') return false;
-      if (filter === 'draft_pushed' && a.meta.status !== 'draft_pushed') return false;
-      if (filter === 'published' && a.meta.status !== 'published') return false;
-      if (q && !a.title.toLowerCase().includes(q) && !a.slug.toLowerCase().includes(q)) return false;
-      return true;
-    });
-  }, [articles, filter, query]);
+    return articles
+      .filter((a) => {
+        if (filter === 'pending' && (a.meta.status === 'published' || a.meta.status === 'archived')) return false;
+        if (filter === 'bigtech_capital' && a.track !== 'bigtech_capital') return false;
+        if (filter === 'ai_tools_config' && a.track !== 'ai_tools_config') return false;
+        if (filter === 'draft_pushed' && a.meta.status !== 'draft_pushed') return false;
+        if (filter === 'published' && a.meta.status !== 'published') return false;
+        if (q && !a.title.toLowerCase().includes(q) && !a.slug.toLowerCase().includes(q)) return false;
+        return true;
+      })
+      .sort((a, b) => {
+        if (sortBy === 'schedule_asc') {
+          const da = a.scheduleDateBjt || '9999-12-31';
+          const db = b.scheduleDateBjt || '9999-12-31';
+          if (da !== db) return da.localeCompare(db);
+          return (b.build.htmlMtime || 0) - (a.build.htmlMtime || 0);
+        }
+        if (sortBy === 'score_desc') {
+          const diff = (b.score || 0) - (a.score || 0);
+          return diff !== 0 ? diff : (b.build.htmlMtime || 0) - (a.build.htmlMtime || 0);
+        }
+        if (sortBy === 'words_desc') return (b.wordCount || 0) - (a.wordCount || 0);
+        if (sortBy === 'title_asc') return (a.title || a.slug).localeCompare(b.title || b.slug, 'zh-Hans-CN');
+        const buildDiff = (b.build.htmlMtime || 0) - (a.build.htmlMtime || 0);
+        if (buildDiff !== 0) return buildDiff;
+        return (b.score || 0) - (a.score || 0);
+      });
+  }, [articles, filter, sortBy, query]);
 
   return (
     <div>
@@ -203,13 +245,28 @@ export const ArticlesBoard: React.FC<Props> = ({
             全部 ({stats.total})
           </button>
         </div>
-        <input
-          className="input"
-          style={{ width: 260 }}
-          placeholder="搜索标题或 slug..."
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
+        <div className="flex gap-8 items-center flex-wrap">
+          <select
+            className="select"
+            style={{ width: 146 }}
+            title="排序方式"
+            value={sortBy}
+            onChange={(e) => handleSortChange(e.target.value as ArticleSort)}
+          >
+            <option value="build_newest">最新构建优先</option>
+            <option value="schedule_asc">排期从近到远</option>
+            <option value="score_desc">爆款评分优先</option>
+            <option value="words_desc">篇幅从长到短</option>
+            <option value="title_asc">标题名称 A-Z</option>
+          </select>
+          <input
+            className="input"
+            style={{ width: 220 }}
+            placeholder="搜索标题或 slug..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
       </div>
 
       {filtered.length === 0 ? (

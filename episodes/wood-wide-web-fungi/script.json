@@ -1,0 +1,33 @@
+{
+  "slug": "wood-wide-web-fungi",
+  "title": "走进森林，每棵树看起来都彼此独立；可《Nature》研究发现，超过 90% 的陆地植物根系都被亿万条真菌菌丝连成了一张「木维网」。",
+  "shortTitle": "森林地下的秘密互联网",
+  "coverTitle": [
+    "森林地下的秘",
+    "密互联网"
+  ],
+  "topic": "走进森林，每棵树看起来都彼此独立；可《Nature》研究发现，超过 90% 的陆地植物根系都被亿万条真菌菌丝连成了一张「木维网」。",
+  "tags": [
+    "植物科普",
+    "自然奇迹",
+    "人际关系",
+    "科学图鉴",
+    "治愈"
+  ],
+  "pinQuestion": "谁是你人生森林里那棵「老母树」？",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "cosmic_voyage",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "standaloneRendered": true,
+  "scenes": [],
+  "durationSec": 52.7
+}

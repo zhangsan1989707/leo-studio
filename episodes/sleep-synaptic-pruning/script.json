@@ -1,0 +1,33 @@
+{
+  "slug": "sleep-synaptic-pruning",
+  "title": "你有没有发现，很多白天让你焦虑到窒息的事，好好睡一觉，醒来突然就没那么刺痛了？",
+  "shortTitle": "睡觉时大脑在悄悄删草稿",
+  "coverTitle": [
+    "睡觉时大脑在",
+    "悄悄删草稿"
+  ],
+  "topic": "你有没有发现，很多白天让你焦虑到窒息的事，好好睡一觉，醒来突然就没那么刺痛了？",
+  "tags": [
+    "脑科学",
+    "睡眠科普",
+    "熬夜",
+    "科学图鉴",
+    "反内耗"
+  ],
+  "pinQuestion": "你昨晚是几点放下手机睡觉的？评论区打卡",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "cosmic_voyage",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "standaloneRendered": true,
+  "scenes": [],
+  "durationSec": 50.1
+}

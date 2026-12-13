@@ -4,10 +4,13 @@ import asyncio
 import difflib
 import json
 import math
+import os
 import random
 import re
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 import edge_tts
@@ -354,19 +357,119 @@ async def tts_with_word_boundaries(
 
 
 def fallback_words_from_text(text: str, duration_sec: float) -> list[dict]:
-    """Fallback proportional word timings if offline TTS is used."""
-    tokens = re.findall(r"[A-Za-z0-9.%+-]+|[\u4e00-\u9fa5]{1,2}", text)
-    if not tokens:
+    """Proportional word timings with punctuation pause weighting (used for VoiceStudio / offline TTS)."""
+    parts = re.findall(r"[A-Za-z0-9.%+-]+|[\u4e00-\u9fa5]{1,2}|[，,、；;：:。！？!?…—]", text)
+    if not parts:
         return [{"text": text, "startMs": 0, "endMs": int(duration_sec * 1000)}]
-    total_chars = sum(len(t) for t in tokens)
-    eff_ms = int(max(400, (duration_sec - 0.15) * 1000))
-    cur = 0
-    out = []
-    for t in tokens:
-        span = max(50, int(eff_ms * (len(t) / max(1, total_chars))))
-        out.append({"text": t, "startMs": cur, "endMs": cur + span})
+
+    # 计算字词与标点停顿的相对权重：逗号/顿号约 0.65 字时长，句号/叹号/问号约 1.15 字时长
+    weighted: list[tuple[str | None, float]] = []
+    for p in parts:
+        if p in "，,、；;：:":
+            weighted.append((None, 0.65))
+        elif p in "。！？!?…—":
+            weighted.append((None, 1.15))
+        else:
+            w = float(len(p)) if re.search(r"[\u4e00-\u9fa5]", p) else max(0.8, len(p) * 0.55)
+            weighted.append((p, w))
+
+    total_weight = sum(w for _, w in weighted)
+    if total_weight <= 0:
+        return [{"text": text, "startMs": 0, "endMs": int(duration_sec * 1000)}]
+
+    eff_ms = max(400.0, (duration_sec - 0.12) * 1000.0)
+    cur = 0.0
+    out: list[dict] = []
+    for tok, w in weighted:
+        span = eff_ms * (w / total_weight)
+        if tok is not None:
+            start_ms = int(round(cur))
+            end_ms = int(round(cur + max(50.0, span)))
+            out.append({"text": tok, "startMs": start_ms, "endMs": end_ms})
         cur += span
-    return out
+    return out or [{"text": text, "startMs": 0, "endMs": int(duration_sec * 1000)}]
+
+
+def load_voicestudio_config() -> dict[str, str]:
+    """Load local VoiceStudio (OpenAI-compatible /v1/audio/speech) settings from config/y2d/settings.json + env."""
+    cfg: dict = {}
+    settings_path = ROOT_DIR / "config" / "y2d" / "settings.json"
+    if settings_path.is_file():
+        try:
+            cfg = json.loads(settings_path.read_text(encoding="utf-8")).get("voicestudio", {})
+        except Exception:
+            cfg = {}
+    return {
+        "base_url": os.environ.get("VOICESTUDIO_BASE_URL") or str(cfg.get("base_url") or "http://localhost:3900/v1"),
+        "default_model": os.environ.get("VOICESTUDIO_MODEL") or str(cfg.get("default_model") or "omnivoice"),
+        "default_voice": os.environ.get("VOICESTUDIO_VOICE") or str(cfg.get("default_voice") or "40f46a34"),
+    }
+
+
+def _parse_atempo(rate: str) -> float:
+    """Convert Edge-TTS rate string (e.g. '+18%', '-5%', '1.15x', '0%') into an ffmpeg atempo factor."""
+    s = str(rate or "").strip().lower()
+    if not s:
+        return 1.0
+    m_pct = re.fullmatch(r"([+-]?\d+(?:\.\d+)?)%", s)
+    if m_pct:
+        return max(0.5, min(2.0, 1.0 + float(m_pct.group(1)) / 100.0))
+    m_mul = re.fullmatch(r"(\d+(?:\.\d+)?)x", s)
+    if m_mul:
+        return max(0.5, min(2.0, float(m_mul.group(1))))
+    return 1.0
+
+
+def _voicestudio_tts_sync(
+    tts_text: str,
+    vs_voice: str,
+    rate: str,
+    base_url: str,
+    model: str,
+    public_ep_dir: Path,
+    scene_id: str,
+    mp3_path: Path,
+) -> None:
+    """Synthesize speech via local VoiceStudio OpenAI-compatible API and transcode to MP3."""
+    url = f"{base_url.rstrip('/')}/audio/speech"
+    payload = json.dumps(
+        {
+            "model": model,
+            "voice": vs_voice,
+            "input": tts_text,
+            "response_format": "wav",
+        },
+        ensure_ascii=False,
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    wav_path = public_ep_dir / f"{scene_id}.vs.wav"
+    try:
+        with urllib.request.urlopen(req, timeout=180) as resp:
+            wav_path.write_bytes(resp.read())
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"VoiceStudio 配音接口报错 ({e.code}): {detail}") from e
+    except Exception as e:
+        raise RuntimeError(
+            f"无法连接本地 VoiceStudio ({base_url}): {e}\n"
+            f"请先启动本地 VoiceStudio 服务（或检查 VOICESTUDIO_BASE_URL 配置）后再重试。"
+        ) from e
+
+    try:
+        tempo = _parse_atempo(rate)
+        cmd = ["ffmpeg", "-y", "-i", str(wav_path)]
+        if abs(tempo - 1.0) >= 0.02:
+            cmd.extend(["-af", f"atempo={tempo:.3f}"])
+        cmd.extend(["-c:a", "libmp3lame", "-q:a", "2", str(mp3_path)])
+        subprocess.run(cmd, cwd=str(ROOT_DIR), capture_output=True, check=True)
+    finally:
+        if wav_path.exists():
+            wav_path.unlink(missing_ok=True)
 
 
 def _offline_say_tts_sync(tts_text: str, public_ep_dir: Path, scene_id: str, mp3_path: Path) -> None:
@@ -391,6 +494,7 @@ def synthesize_episode_assets(
     force_tts: bool = False,
     bgm_override: str | None = None,
     theme_override: str | None = None,
+    voice_override: str | None = None,
 ) -> tuple[dict, Path]:
     errors, warnings = validate_script(script_path)
     for w in warnings:
@@ -406,8 +510,23 @@ def synthesize_episode_assets(
     slug = episode.get("slug") or script_path.parent.name
     episode["slug"] = slug
     fps = int(episode.get("fps", 30))
-    voice = episode.get("voice", "zh-CN-YunxiNeural")
+    voice = (voice_override or episode.get("voice") or "zh-CN-YunxiNeural").strip()
     rate = episode.get("rate", "+18%")
+
+    vs_cfg = load_voicestudio_config()
+    use_voicestudio = (
+        voice.lower().startswith("voicestudio:")
+        or str(episode.get("ttsEngine") or "").strip().lower() == "voicestudio"
+    )
+    vs_base_url = str(episode.get("ttsBaseUrl") or vs_cfg["base_url"])
+    vs_model = str(episode.get("ttsModel") or vs_cfg["default_model"])
+    if use_voicestudio:
+        raw_vs_voice = voice.split(":", 1)[1].strip() if ":" in voice else voice
+        vs_voice = vs_cfg["default_voice"] if (not raw_vs_voice or raw_vs_voice.lower() == "default") else raw_vs_voice
+        effective_voice_key = f"voicestudio:{vs_voice}"
+    else:
+        vs_voice = ""
+        effective_voice_key = voice
 
     public_ep_dir = PUBLIC_DIR / "episodes" / slug
     public_ep_dir.mkdir(parents=True, exist_ok=True)
@@ -425,21 +544,33 @@ def synthesize_episode_assets(
         "sword": "sfx/sword.wav",
     }
 
-    print(f"\n🎙️ [Step 1/4] 正在为剧集《{episode.get('title')}》并发合成逐词时间轴配音...")
+    scenes = episode.get("scenes", [])
+    all_silent = bool(scenes) and all(not str(s.get("narration") or "").strip() for s in scenes)
+    if all_silent:
+        print(f"\n🔇 [Step 1/4] 正在为纯视觉剧集《{episode.get('title')}》构建无口播时间轴...")
+    else:
+        engine_banner = (
+            f"本地 VoiceStudio ({vs_model} / voice={vs_voice} / rate={rate})"
+            if use_voicestudio
+            else f"Edge-TTS ({voice} / rate={rate})"
+        )
+        print(f"\n🎙️ [Step 1/4] 正在为剧集《{episode.get('title')}》合成配音 [{engine_banner}]...")
 
     ep_tts_overrides = episode.get("ttsOverrides") if isinstance(episode.get("ttsOverrides"), dict) else {}
-    scenes = episode.get("scenes", [])
 
     # Prepare per-scene metadata & cache check before concurrent synthesis
     scene_jobs: list[dict] = []
     for idx, scene in enumerate(scenes):
         scene_id = scene.get("id") or f"scene-{idx + 1}"
         scene["id"] = scene_id
-        narration = scene["narration"].strip()
+        narration = str(scene.get("narration") or "").strip()
+        is_silent = not narration
         scene_overrides = dict(ep_tts_overrides)
         if isinstance(scene.get("ttsOverrides"), dict):
             scene_overrides.update(scene["ttsOverrides"])
-        tts_text, applied_polyphones, tts_spans = _build_tts_text_and_spans(narration, scene_overrides)
+        tts_text, applied_polyphones, tts_spans = (
+            ("", [], []) if is_silent else _build_tts_text_and_spans(narration, scene_overrides)
+        )
 
         if scene.get("type") == "video":
             vis_obj = scene.get("visual")
@@ -459,24 +590,27 @@ def synthesize_episode_assets(
         mp3_path = public_ep_dir / f"{scene_id}.mp3"
         words_path = public_ep_dir / f"{scene_id}.words.json"
 
-        need_synth = (
-            force_tts
-            or not mp3_path.exists()
-            or mp3_path.stat().st_size == 0
-            or not words_path.exists()
-        )
         cached_words: list[dict] | None = None
-        if not need_synth:
-            cached = json.loads(words_path.read_text(encoding="utf-8"))
-            if (
-                cached.get("narration") != narration
-                or cached.get("ttsText", cached.get("narration")) != tts_text
-                or cached.get("rate") != rate
-                or cached.get("voice", "zh-CN-YunxiNeural") != voice
-            ):
-                need_synth = True
-            else:
-                cached_words = cached["words"]
+        if is_silent:
+            need_synth = False
+        else:
+            need_synth = (
+                force_tts
+                or not mp3_path.exists()
+                or mp3_path.stat().st_size == 0
+                or not words_path.exists()
+            )
+            if not need_synth:
+                cached = json.loads(words_path.read_text(encoding="utf-8"))
+                if (
+                    cached.get("narration") != narration
+                    or cached.get("ttsText", cached.get("narration")) != tts_text
+                    or cached.get("rate") != rate
+                    or cached.get("voice", "zh-CN-YunxiNeural") != effective_voice_key
+                ):
+                    need_synth = True
+                else:
+                    cached_words = cached["words"]
 
         scene_jobs.append(
             {
@@ -484,6 +618,7 @@ def synthesize_episode_assets(
                 "scene": scene,
                 "scene_id": scene_id,
                 "narration": narration,
+                "is_silent": is_silent,
                 "scene_overrides": scene_overrides,
                 "tts_text": tts_text,
                 "applied_polyphones": applied_polyphones,
@@ -496,11 +631,17 @@ def synthesize_episode_assets(
         )
 
     async def _run_concurrent_tts() -> list[tuple[list[dict], float, list[str]]]:
-        sem = asyncio.Semaphore(3)
+        # VoiceStudio 本地推理串行保护显存/内存，Edge-TTS 并发 3 路加速
+        sem = asyncio.Semaphore(1 if use_voicestudio else 3)
 
         async def _process_job(job: dict) -> tuple[list[dict], float, list[str]]:
             logs: list[str] = []
             scene_id = job["scene_id"]
+            if job["is_silent"]:
+                duration_sec = float(job["scene"].get("durationSec") or 5.0)
+                logs.append(f"  ⚡ [{scene_id}] 无口播纯视觉分镜 (时长: {duration_sec:.2f}s)")
+                return [], duration_sec, logs
+
             mp3_path = job["mp3_path"]
             words_path = job["words_path"]
             narration = job["narration"]
@@ -510,25 +651,40 @@ def synthesize_episode_assets(
                 if job["applied_polyphones"]:
                     pairs_str = " / ".join(f"{src}→{dst}" for src, dst in job["applied_polyphones"])
                     logs.append(f"  🔤 [{scene_id}] 多音字纠音: {pairs_str}（字幕自动还原原字）")
-                engine_used = "edge-tts"
                 words = []
-                last_err: Exception | None = None
-                async with sem:
-                    for attempt in range(1, 4):
-                        try:
-                            words = await tts_with_word_boundaries(tts_text, voice, rate, mp3_path)
-                            if mp3_path.exists() and mp3_path.stat().st_size > 0:
-                                last_err = None
-                                break
-                        except Exception as e:
-                            last_err = e
-                            if attempt < 3:
-                                await asyncio.sleep(0.8 * attempt)
-                    if last_err is not None:
-                        engine_used = "offline_say"
-                        logs.append(f"  ⚠️ edge-tts 在线合成重试 3 次均异常 ({last_err})，切换至 macOS 本机离线语音引擎...")
-                        await asyncio.to_thread(_offline_say_tts_sync, tts_text, public_ep_dir, scene_id, mp3_path)
-                        words = []
+                if use_voicestudio:
+                    engine_used = f"voicestudio:{vs_model}"
+                    async with sem:
+                        await asyncio.to_thread(
+                            _voicestudio_tts_sync,
+                            tts_text,
+                            vs_voice,
+                            rate,
+                            vs_base_url,
+                            vs_model,
+                            public_ep_dir,
+                            scene_id,
+                            mp3_path,
+                        )
+                else:
+                    engine_used = "edge-tts"
+                    last_err: Exception | None = None
+                    async with sem:
+                        for attempt in range(1, 4):
+                            try:
+                                words = await tts_with_word_boundaries(tts_text, voice, rate, mp3_path)
+                                if mp3_path.exists() and mp3_path.stat().st_size > 0:
+                                    last_err = None
+                                    break
+                            except Exception as e:
+                                last_err = e
+                                if attempt < 3:
+                                    await asyncio.sleep(0.8 * attempt)
+                        if last_err is not None:
+                            engine_used = "offline_say"
+                            logs.append(f"  ⚠️ edge-tts 在线合成重试 3 次均异常 ({last_err})，切换至 macOS 本机离线语音引擎...")
+                            await asyncio.to_thread(_offline_say_tts_sync, tts_text, public_ep_dir, scene_id, mp3_path)
+                            words = []
 
                 audio_sec = await asyncio.to_thread(probe_duration, mp3_path)
                 if not words:
@@ -546,7 +702,7 @@ def synthesize_episode_assets(
                         {
                             "narration": narration,
                             "ttsText": tts_text,
-                            "voice": voice,
+                            "voice": effective_voice_key,
                             "rate": rate,
                             "engine": engine_used,
                             "words": words,
@@ -576,19 +732,34 @@ def synthesize_episode_assets(
         scene_id = job["scene_id"]
         mp3_path = job["mp3_path"]
 
-        # 紧缩分镜尾音留白：首镜 0.18s 快速切入正片，中段 0.22s 保持高密度节奏，片尾 0.12s 干净收束
-        tail_pad = 0.18 if idx == 0 else (0.12 if scene.get("type") == "outro" else 0.22)
-        scene_sec = audio_sec + tail_pad
-        scene_frames = max(45, int(math.ceil(scene_sec * fps)))
+        pre_pause_frames = max(0, int(scene.get("prePauseFrames") or 0))
+        if job["is_silent"]:
+            # 无口播纯视觉分镜：tail_pad 为 0，确保 15.0s Drop 等卡点帧级精准
+            scene_sec = audio_sec + (pre_pause_frames / fps)
+            scene_frames = max(30, int(math.ceil(scene_sec * fps)))
+            scene.pop("audioFile", None)
+            scene["durationInSeconds"] = round(scene_sec, 3)
+            scene["durationInFrames"] = scene_frames
+            scene["startFrame"] = total_frames
+            scene["words"] = []
 
-        scene["audioFile"] = f"episodes/{slug}/{mp3_path.name}"
-        scene["durationInSeconds"] = round(scene_sec, 3)
-        scene["durationInFrames"] = scene_frames
-        scene["startFrame"] = total_frames
-        scene["words"] = words
+            total_frames += scene_frames
+            print(f"  ✓ [{scene_id}] 无口播纯视觉 | 时长: {audio_sec:.2f}s | 帧数: {scene_frames}f")
+        else:
+            # 紧缩分镜尾音留白：首镜 0.18s 快速切入正片，中段 0.22s 保持高密度节奏，带总结卡的片尾多留 0.65s 方便截图收藏
+            has_summary_card = bool((scene.get("visual") or {}).get("summaryCard"))
+            tail_pad = 0.18 if idx == 0 else ((0.65 if has_summary_card else 0.12) if scene.get("type") == "outro" else 0.22)
+            scene_sec = audio_sec + tail_pad + (pre_pause_frames / fps)
+            scene_frames = max(45, int(math.ceil(scene_sec * fps)))
 
-        total_frames += scene_frames
-        print(f"  ✓ [{scene_id}] 时长: {audio_sec:.2f}s | 词数: {len(words)} | 帧数: {scene_frames}f")
+            scene["audioFile"] = f"episodes/{slug}/{mp3_path.name}"
+            scene["durationInSeconds"] = round(scene_sec, 3)
+            scene["durationInFrames"] = scene_frames
+            scene["startFrame"] = total_frames
+            scene["words"] = words
+
+            total_frames += scene_frames
+            print(f"  ✓ [{scene_id}] 时长: {audio_sec:.2f}s | 词数: {len(words)} | 帧数: {scene_frames}f")
 
     resolved_theme = resolve_theme(theme_override, episode)
     episode["theme"] = resolved_theme
@@ -598,6 +769,18 @@ def synthesize_episode_assets(
     episode["bgmFile"] = bgm_rel
     episode.setdefault("bgmVolume", 0.26)
     episode["totalDurationInFrames"] = total_frames
+
+    # BGM 节拍网格计算与分镜卡点对齐（默认开启，可通过 script.json beatSync: false 关闭）
+    from .beat_sync import apply_beat_sync_to_episode
+    episode = apply_beat_sync_to_episode(episode, bgm_rel, fps=fps)
+    total_frames = int(episode.get("totalDurationInFrames") or total_frames)
+    beat_grid = episode.get("beatGrid") or {}
+    snapped = beat_grid.get("snappedTransitions") or []
+    if beat_grid.get("enabled") and snapped:
+        print(
+            f"  🥁 [Beat-Sync] 已对齐 {len(snapped)} 处分镜切点至 {beat_grid.get('bpm')} BPM 节拍网格"
+            f"（每拍 {beat_grid.get('beatIntervalFrames')}f）"
+        )
 
     timeline_path = script_path.parent / "timeline.json"
     with open(timeline_path, "w", encoding="utf-8") as f:
@@ -609,23 +792,87 @@ def synthesize_episode_assets(
     return episode, timeline_path
 
 
+def _has_audible_audio(video_path: Path) -> bool:
+    """Probe whether video_path has an audio stream whose max_volume >= -85 dB."""
+    probe = subprocess.run(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-select_streams",
+            "a",
+            "-show_entries",
+            "stream=codec_type",
+            "-of",
+            "csv=p=0",
+            str(video_path),
+        ],
+        capture_output=True,
+        text=True,
+    )
+    if probe.returncode != 0 or not probe.stdout.strip():
+        return False
+
+    vd = subprocess.run(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-v",
+            "info",
+            "-i",
+            str(video_path),
+            "-af",
+            "volumedetect",
+            "-f",
+            "null",
+            "-",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    m = re.search(r"max_volume:\s*(-inf|[+-]?\d+(?:\.\d+)?)\s*dB", vd.stderr)
+    if not m:
+        return False
+    val = m.group(1).strip().lower()
+    if val == "-inf":
+        return False
+    return float(val) >= -85.0
+
+
 def mix_bgm_and_master(
     src_video: Path, bgm_abs: Path | None, out_video: Path, bgm_vol: float = 0.26
 ) -> None:
-    """FFmpeg 母带处理：人声侧链闪避混音 + 抖音 -16 LUFS 响度标准化。"""
+    """FFmpeg 母带处理：有口播时人声侧链闪避混音，纯视觉静音视频时直混 BGM + 抖音 -16 LUFS 响度标准化。"""
     if bgm_abs is not None and bgm_abs.exists():
-        fc = (
-            f"[0:a]asplit=2[vo_main][vo_sc];"
-            f"[1:a]aloop=loop=-1:size=2e+09,volume={bgm_vol}[bgm_loop];"
-            f"[bgm_loop][vo_sc]sidechaincompress=threshold=0.03:ratio=4:attack=15:release=220[bgm_duck];"
-            f"[vo_main][bgm_duck]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,"
-            f"loudnorm=I=-16:TP=-1.5:LRA=11[aout]"
-        )
-        cmd = [
-            "ffmpeg", "-y", "-i", str(src_video), "-i", str(bgm_abs),
-            "-filter_complex", fc, "-map", "0:v:0", "-map", "[aout]",
-            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out_video),
-        ]
+        if not _has_audible_audio(src_video):
+            video_dur = probe_duration(src_video)
+            fade_st = max(0.0, video_dur - 1.2)
+            fc = (
+                f"[1:a]aloop=loop=-1:size=2e+09,atrim=0:{video_dur:.3f},"
+                f"afade=t=out:st={fade_st:.3f}:d=1.2,"
+                f"loudnorm=I=-16:TP=-1.5:LRA=11[aout]"
+            )
+            cmd = [
+                "ffmpeg", "-y", "-i", str(src_video), "-i", str(bgm_abs),
+                "-filter_complex", fc, "-map", "0:v:0", "-map", "[aout]",
+                "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out_video),
+            ]
+        else:
+            video_dur = probe_duration(src_video)
+            fade_st = max(0.0, video_dur - 1.0)
+            fc = (
+                f"[0:a]highpass=f=75,equalizer=f=3200:t=q:w=1.2:g=1.8,asplit=2[vo_main][vo_sc];"
+                f"[1:a]aloop=loop=-1:size=2e+09,atrim=0:{video_dur:.3f},volume={bgm_vol},"
+                f"afade=t=out:st={fade_st:.3f}:d=1.0[bgm_loop];"
+                f"[bgm_loop][vo_sc]sidechaincompress=threshold=0.025:ratio=4.5:attack=12:release=200[bgm_duck];"
+                f"[vo_main][bgm_duck]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,"
+                f"loudnorm=I=-16:TP=-1.5:LRA=11[aout]"
+            )
+            cmd = [
+                "ffmpeg", "-y", "-i", str(src_video), "-i", str(bgm_abs),
+                "-filter_complex", fc, "-map", "0:v:0", "-map", "[aout]",
+                "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out_video),
+            ]
     else:
         cmd = [
             "ffmpeg", "-y", "-i", str(src_video), "-c:v", "copy",

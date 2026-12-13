@@ -1,0 +1,160 @@
+<!-- ⚠️ 标题请在微信公众号编辑器中单独填写：Google Antigravity教程：模型怎么选（附速查表） -->
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif; line-height: 1.85; letter-spacing: 0.4px; color: #2c2c2c; padding: 14px 12px; max-width: 100%; box-sizing: border-box; background-color: #ffffff; text-indent: 0; font-size: 15px;">
+
+    <table style="width: 100%; border-collapse: collapse; margin: 0 0 24px 0;">
+        <tr>
+            <td style="background-color: #f8f9fa; border-left: 3px solid #111827; padding: 14px 16px; text-align: left;">
+                <p style="margin: 0; font-size: 14px; color: #4b5563; line-height: 1.75; text-indent: 0;">装完 Google Antigravity 别只盯着默认模型硬跑。我把本机 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">agy</code> CLI 里的 27 个模型档位、4 档思考深度和 Orchestrator 编排模式全部拆了一遍，整理出一张“看任务选模型”的实战速查表。</p>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">很多人刚装上 <strong style="color: #111827;">Google Antigravity</strong> 时，第一眼都会被它下拉菜单里的模型列表看懵：</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">Gemini 4 系列一口气摆着 Hydrogen、Neon、Carbon、Argon 四个元素周期表名字，下面还混着 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Orchestrator</code>、<code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Gemini 3.8 Flash</code>、Anthropic 的 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Claude Sonnet / Opus</code>，甚至还有 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">GPT-OSS 120B</code>，每个模型后面还拖着 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Low / Medium / High / Extra</code> 四档思考级别。</p>
+
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/01-antigravity-home.png" alt="Google Antigravity 官网首页与最新 Gemini 4 Neon / Orchestrator 发布横幅" style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #e5e7eb;" />
+    </p>
+    <p style="margin: 0 0 20px 0; text-align: center; font-size: 12px; color: #9ca3af; text-indent: 0;">Google Antigravity 官网首页与最新 Gemini 4 Neon / Orchestrator 发布横幅</p>
+
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">结果大多数人的用法走向两个极端：要么全程挂着最贵的 Carbon / Opus High，改一行 CSS 都要等半分钟、额度半天见底；要么全程用免费轻模型，遇到跨文件重构反复翻车，修 Bug 的时间比自己手写还长。</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;"><strong style="color: #111827;">用好 Google Antigravity 的核心不是背参数，而是把“入口形态 + 模型档位 + 思考深度”按任务复杂度对号入座。</strong> 这篇结合官方中文文档和我本机实测的 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">agy</code> CLI（v1.5.16）真实截图，把安装入口、模型选型和避坑边界一次讲透。</p>
+
+    <h2 style="margin: 34px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; font-size: 18px; font-weight: 700; color: #111827; text-align: left; letter-spacing: 0.3px;">01 先选对入口：Antigravity 的 4 种形态怎么挑？</h2>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">在官网快速入门页能看到，Google Antigravity 不是单一软件，而是共享同一套 Agent 底座的 <strong style="color: #111827;">4 个入口</strong>：</p>
+
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/02-antigravity-surfaces.png" alt="Google Antigravity 官方文档四种开发环境入口" style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #e5e7eb;" />
+    </p>
+    <p style="margin: 0 0 20px 0; text-align: center; font-size: 12px; color: #9ca3af; text-indent: 0;">Google Antigravity 官方文档四种开发环境入口</p>
+
+    <p style="margin: 0 0 14px 0; color: #2c2c2c; text-indent: 0; text-align: left;"><strong style="color: #111827;">1. Antigravity App（桌面独立版，v2.5+）：</strong>适合同时开多个项目、跑定时后台任务（Scheduled Tasks）、或者开多 Agent 并行干活。左侧管理项目和 Skills/MCP，主界面聊天执行，右侧辅助面板直接看子 Agent 进度、改动文件和终端。</p>
+    <p style="margin: 0 0 14px 0; color: #2c2c2c; text-indent: 0; text-align: left;"><strong style="color: #111827;">2. Antigravity CLI（<code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">agy</code> 命令行，v1.2+）：</strong>极客和 DevOps 最顺手的入口。轻量、启动快，支持直接在终端里指定模型、思考深度、沙箱和无头批处理（<code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">agy -p</code>），非常适合接进自动化脚本或远程服务器。</p>
+    <p style="margin: 0 0 14px 0; color: #2c2c2c; text-indent: 0; text-align: left;"><strong style="color: #111827;">3. For IDEs（IDE 扩展与独立 IDE）：</strong>覆盖 VS Code、JetBrains、Android Studio、Zed、Xcode 等 7 款主流编辑器，提供 Tab 补全、<code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">⌘+I</code> 行内改写和侧边栏 Agent 模式，适合不想换编辑器习惯的人。</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;"><strong style="color: #111827;">4. Antigravity SDK（Python）：</strong>面向二次开发，用代码直接调用 Agent 编排和自定义工具。</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">如果你是第一次上手，建议 <strong style="color: #111827;">桌面端装 Antigravity App + 终端装 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">agy</code> CLI</strong>，写方案和多任务用 App，日常快修和脚本批处理敲 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">agy</code>。</p>
+
+    <h2 style="margin: 34px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; font-size: 18px; font-weight: 700; color: #111827; text-align: left; letter-spacing: 0.3px;">02 最关键一步：27 个模型档位，不同场景怎么选？</h2>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">打开官方模型文档或直接在本机终端敲一行 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">agy models</code>，能看到当前可用模型其实非常清晰：</p>
+
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/03-antigravity-models-doc.png" alt="Google Antigravity 官方模型选择器与思考级别说明" style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #e5e7eb;" />
+    </p>
+    <p style="margin: 0 0 20px 0; text-align: center; font-size: 12px; color: #9ca3af; text-indent: 0;">Google Antigravity 官方模型选择器与思考级别说明</p>
+
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/04-agy-models-terminal.png" alt="本机终端实测 agy models 返回的可用模型与档位" style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #e5e7eb;" />
+    </p>
+    <p style="margin: 0 0 20px 0; text-align: center; font-size: 12px; color: #9ca3af; text-indent: 0;">本机终端实测 agy models 返回的可用模型与档位</p>
+
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">别被 27 个组合吓到，真正决定你速度和账单的，其实是 <strong style="color: #111827;">6 大类角色</strong> + <strong style="color: #111827;">4 档思考深度（<code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Low / Medium / High / Extra</code>）</strong>：</p>
+
+    <p style="margin: 0 0 14px 0; color: #2c2c2c; text-indent: 0; text-align: left;"><strong style="color: #111827;">1. 日常 80% 工程主力：<code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Gemini 4 Neon</code>（默认 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Medium</code>，硬骨头切 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">High</code>）。</strong> 11 月 18 日刚上的甜点主力，推理精度和响应速度最均衡。写常规业务功能、前后端联调、常规脚本开发、代码审查，闭眼挂 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Gemini 4 Neon (Medium)</code> 就够用，性价比最高。</p>
+
+    <p style="margin: 0 0 14px 0; color: #2c2c2c; text-indent: 0; text-align: left;"><strong style="color: #111827;">2. 极速高频琐碎活：<code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Gemini 4 Hydrogen</code>（<code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Low / Medium</code>）。</strong> 改字段名、调样式、写一次性清洗脚本、批量改配置文件这类“规则明确、要快不要慢”的活，直接切 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Hydrogen</code>。响应极快，额度消耗比旗舰低一截。注意别拿它去啃强约束的跨模块核心重构，容易顾头不顾尾。</p>
+
+    <p style="margin: 0 0 14px 0; color: #2c2c2c; text-indent: 0; text-align: left;"><strong style="color: #111827;">3. 硬核架构与疑难排错：<code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Gemini 4 Carbon</code> / <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Argon</code> 或 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Claude Opus 5.5</code>。</strong> 涉及数据库迁移方案、并发死锁排查、大型老仓库重构时，再请旗舰出场。其中 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Carbon / Argon</code> 擅长长上下文全局推理；如果遇到极端讲究代码风格和精确修改的工程活，可以在同一对话里直接无缝切到 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Claude Opus 5.5</code> 或 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Claude Sonnet 5.5</code>，<strong style="color: #111827;">上下文完全保留，不用重头解释背景</strong>。</p>
+
+    <p style="margin: 0 0 14px 0; color: #2c2c2c; text-indent: 0; text-align: left;"><strong style="color: #111827;">4. 大任务既要稳又要快：<code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Orchestrator</code>（双模型编排）。</strong> 这是 Antigravity 里很多人忽略的隐藏王牌。选 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Orchestrator (Neon / Carbon / Argon)</code> 后，系统会在同一个对话里自动分工：<strong style="color: #111827;">用顶级规划模型拆解方案、把控全局，把具体的代码读取和执行交给速度更快的执行模型</strong>。跑复杂多步需求时，既不容易跑偏，又比全程挂旗舰省时间。</p>
+
+    <p style="margin: 0 0 14px 0; color: #2c2c2c; text-indent: 0; text-align: left;"><strong style="color: #111827;">5. 思考深度（Thinking / <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">--effort</code>）怎么调？</strong> 大多数 Gemini 模型提供 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Low</code>、<code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Medium</code>（默认）、<code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">High</code> 三档；<code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Gemini 4 Neon</code> 和 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Hydrogen</code> 额外多了第四档 <strong style="color: #111827;"><code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Extra</code></strong>（CLI 里用 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">--effort xhigh</code> 触发）。原则很简单：<strong style="color: #111827;">90% 场景留 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Medium</code>；只有在写核心算法、复杂状态机或多次修不好同一个 Bug 时，才临时拉到 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">High</code> 或 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Extra</code>。</strong></p>
+
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;"><strong style="color: #111827;">6. 关于 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Gemini 3.8 Flash</code> 和 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">GPT-OSS 120B</code>。</strong> 官方模型选择器里已经给 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Gemini 3.8 Flash</code> 打上了 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Leaving Soon</code> 标签，日常轻活直接迁移到 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">Gemini 4 Hydrogen</code> 即可；<code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">GPT-OSS 120B</code> 更适合作为特定开源偏好或备用对照。</p>
+
+    <h2 style="margin: 34px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; font-size: 18px; font-weight: 700; color: #111827; text-align: left; letter-spacing: 0.3px;">03 一屏可抄：Google Antigravity 模型选型与命令速查表</h2>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">建议直接收藏下面两张卡片，用的时候对照挑，基本不会再踩“杀鸡用牛刀”或“小马拉大车”的坑：</p>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 16px 0 24px 0; font-size: 12.5px; border: 1px solid #e5e7eb;">
+        <thead>
+            <tr>
+                <th style="padding: 9px 6px; text-align: left; border: 1px solid #e5e7eb; background-color: #f3f4f6; color: #111827; font-weight: bold;">真实开发场景</th>
+                <th style="padding: 9px 6px; text-align: left; border: 1px solid #e5e7eb; background-color: #f3f4f6; color: #111827; font-weight: bold;">推荐模型</th>
+                <th style="padding: 9px 6px; text-align: left; border: 1px solid #e5e7eb; background-color: #f3f4f6; color: #111827; font-weight: bold;">思考深度</th>
+                <th style="padding: 9px 6px; text-align: left; border: 1px solid #e5e7eb; background-color: #f3f4f6; color: #111827; font-weight: bold;">为什么选它</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">改文案、调样式、写小脚本</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">Gemini 4 Hydrogen</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">Low / Medium</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">响应极快、额度最省</td>
+            </tr>
+            <tr style="background-color: #fafafa;">
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">日常业务、联调、写单测</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">Gemini 4 Neon</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">Medium</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">速度与准确度最均衡的主力</td>
+            </tr>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">跨多文件复杂功能</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">Orchestrator (Neon)</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">自动编排</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">强规划 + 快执行，稳且不拖沓</td>
+            </tr>
+            <tr style="background-color: #fafafa;">
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">架构设计、疑难并发排查</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">Gemini 4 Carbon / Argon</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">High</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">长程推理深，看清隐性依赖</td>
+            </tr>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">高精度改代码 / 限流平替</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">Claude Sonnet / Opus 5.5</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">Medium / High</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">同窗口无缝切换，不丢上下文</td>
+            </tr>
+            <tr style="background-color: #fafafa;">
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #111827; font-weight: 600;">极难算法 / 反复修不通</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">Gemini 4 Neon</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">Extra (xhigh)</td>
+                <td style="padding: 8px 6px; border: 1px solid #e5e7eb; color: #374151;">最大推理预算，啃硬骨头底牌</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">终端党（<code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">agy</code> CLI）最常用的 5 条启动与切换命令，直接复制就能跑：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 20px 0; border: 1px solid #e5e7eb;">
+        <tr>
+            <td style="background-color: #f3f4f6; color: #374151; padding: 6px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #e5e7eb; text-align: left;">BASH · agy CLI 高频命令</td>
+        </tr>
+        <tr>
+            <td style="background-color: #f9fafb; color: #1f2937; padding: 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">#&nbsp;1.&nbsp;查看当前账号可用的全部模型与档位<br>
+agy&nbsp;models<br><br>
+#&nbsp;2.&nbsp;日常主力模式：Neon&nbsp;+&nbsp;先规划模式（动手前先给你看计划）<br>
+agy&nbsp;--model&nbsp;gemini-4-neon-medium&nbsp;--mode&nbsp;plan<br><br>
+#&nbsp;3.&nbsp;啃硬骨头：开启&nbsp;Extra&nbsp;High&nbsp;推理深度&nbsp;+&nbsp;沙箱隔离<br>
+agy&nbsp;--model&nbsp;gemini-4-neon-xhigh&nbsp;--sandbox<br><br>
+#&nbsp;4.&nbsp;接续上一次未完成对话，无缝切到&nbsp;Claude&nbsp;Sonnet<br>
+agy&nbsp;--continue&nbsp;--model&nbsp;claude-sonnet-5-5-medium<br><br>
+#&nbsp;5.&nbsp;非交互式批处理（适合放进&nbsp;CI/CD&nbsp;或定时脚本）<br>
+agy&nbsp;-p&nbsp;"检查当前目录&nbsp;git&nbsp;diff&nbsp;是否有硬编码密钥"&nbsp;--model&nbsp;gemini-4-hydrogen-low</td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">进入交互界面后，还有 4 个高频斜杠命令非常实用：复杂需求先敲 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">/plan</code> 出方案再动手；需求模糊时敲 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">/grill-me</code> 让 AI 反过来把边界问清楚；长任务跑通宵用 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">/goal</code>；对话太长变慢时敲 <code style="background-color: #f3f4f6; color: #1f2937; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">/compact</code> 压缩上下文。</p>
+
+    <h2 style="margin: 34px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; font-size: 18px; font-weight: 700; color: #111827; text-align: left; letter-spacing: 0.3px;">04 上手前看清这 3 个避坑边界</h2>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0;">
+        <tr>
+            <td style="background-color: #fafafa; border-left: 3px solid #9ca3af; padding: 14px 16px; text-align: left;">
+                <p style="margin: 0 0 12px 0; font-size: 14.5px; color: #374151; line-height: 1.75; text-indent: 0;"><strong style="color: #111827;">【坑 1：别把 High / Extra 当默认配置】</strong> 推理预算拉满后，简单任务也会强行“想半天”，不仅等待体感极差，还容易过度设计——让你改个按钮颜色，它顺手帮你把整个组件库重构了一遍。</p>
+                <p style="margin: 0 0 12px 0; font-size: 14.5px; color: #374151; line-height: 1.75; text-indent: 0;"><strong style="color: #111827;">【坑 2：运行中切模型不会立刻打断当前回合】</strong> 如果 Agent 正在执行当前步骤时你切了模型，它会先把当前这一步用旧模型跑完，下一轮才生效；如果想立刻切，必须先取消当前执行。</p>
+                <p style="margin: 0; font-size: 14.5px; color: #374151; line-height: 1.75; text-indent: 0;"><strong style="color: #111827;">【坑 3：免费版与付费版可见模型不同】</strong> Free 档位默认以轻量模型为主，想解锁 Gemini 4 Carbon / Argon、高配 Claude 或更高额度上限，需要绑定 Google AI Pro / Ultra 订阅或按量计费的 Google Cloud 项目。</p>
+            </td>
+        </tr>
+    </table>
+
+    <h2 style="margin: 34px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; font-size: 18px; font-weight: 700; color: #111827; text-align: left; letter-spacing: 0.3px;">写在最后</h2>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">Google Antigravity 最大的优势，不是某一个单点模型有多无敌，而是它把 <strong style="color: #111827;">桌面 App、终端 CLI、主流 IDE 插件、多厂商前沿模型和 Orchestrator 编排</strong> 揉进了同一套工作流里。</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">花 2 分钟建好自己的选型直觉：<strong style="color: #111827;">小活找 Hydrogen，主力用 Neon，大活开 Orchestrator，卡壳切 Carbon 或 Claude</strong>，你会明显感觉干活节奏顺畅一大截。</p>
+    <p style="margin: 0 0 16px 0; color: #2c2c2c; text-indent: 0; text-align: left;">如果这份选型速查表帮到了你，<strong style="color: #111827;">顺手转给团队里正在折腾 Google Antigravity 或纠结怎么挑模型的同事和技术群</strong>，省得大家一个个去试错烧额度。</p>
+    <p style="margin: 0 0 20px 0; color: #2c2c2c; text-indent: 0; text-align: left;">你现在用 Antigravity 最顺手的主力模型是哪一个？有没有遇到过某个模型突然犯傻的翻车现场？欢迎在评论区聊聊。</p>
+
+    <section style="margin-top: 22px; border-top: 1px solid #e5e7eb; padding-top: 14px; font-size: 13.5px; color: #6b7280; text-indent: 0;">
+        <p style="margin: 0 0 8px 0; line-height: 1.75; text-indent: 0;"><strong style="color: #111827;">领取速查卡：</strong>需要文中整理的完整《Google Antigravity 多模型选型矩阵 + <code style="background-color: #f3f4f6; color: #1f2937; padding: 1px 4px; border-radius: 3px; font-size: 12px;">agy</code> CLI 命令速查卡》，在公众号后台回复 <strong style="color: #111827;">【AGY指南】</strong> 直接获取。</p>
+        <p style="margin: 0 0 8px 0; line-height: 1.75; text-indent: 0;"><strong style="color: #111827;">官方文档：</strong>想查看最新的官方模型列表与订阅额度说明，点击文末左下角 <strong style="color: #111827;">【阅读原文】</strong> 直达 Google Antigravity 官方模型文档。</p>
+        <p style="margin: 0 0 8px 0; line-height: 1.75; text-indent: 0;"><strong style="color: #111827;">系列合集：</strong>点底部合集 <strong style="color: #111827;">#Claude Code 实战</strong>，把《Gemini 4 三模型 4 项目翻车实测》《Claude Code 挂完 MCP 上下文瘦身》连起来看，多工具搭配效果最好。</p>
+        <p style="margin: 0; line-height: 1.75; text-indent: 0;"><strong style="color: #111827;">下一篇预告：</strong>把 Google Antigravity 的 Skills + Rules + MCP 和本地工作区打通，打造一套真正能替你跑日常巡检和自动写周报的后台定时 Agent，关注不迷路。</p>
+    </section>
+
+</div>

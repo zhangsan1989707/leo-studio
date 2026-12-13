@@ -3,6 +3,9 @@ import type {
   ArticleDetailResponse,
   ArticleMeta,
   ArticleSummary,
+  DashboardPlatformCard,
+  DashboardResponse,
+  DouyinRefCookieStatus,
   EpisodeDetailResponse,
   EpisodeMeta,
   EpisodeSummary,
@@ -10,9 +13,15 @@ import type {
   EventHubResponse,
   OverviewResponse,
   PublishCopy,
+  ReferenceBreakdown,
+  ReferenceDetailResponse,
+  ReferenceSummary,
   TaskRecord,
+  TemplateInfo,
   TrendsResponse,
   ValidationResult,
+  ViralScoreReport,
+  WxDownloaderStatus,
 } from './types';
 
 async function req<T>(url: string, init?: RequestInit): Promise<T> {
@@ -49,9 +58,10 @@ export const api = {
   getBootstrap: () => get<BootstrapResponse>('/api/bootstrap'),
   getOverview: (lite = false) => get<OverviewResponse>(lite ? '/api/overview?lite=1' : '/api/overview'),
 
-  // Episodes
+  // Episodes & Templates
+  getTemplates: () => get<{ templates: TemplateInfo[] }>('/api/templates'),
   getEpisode: (slug: string) => get<EpisodeDetailResponse>(`/api/episodes/${enc(slug)}`),
-  createEpisode: (payload: { slug: string; title: string; shortTitle?: string; topic?: string; contentTrack?: string; contentFormat?: string }) =>
+  createEpisode: (payload: { slug: string; title: string; shortTitle?: string; topic?: string; contentTrack?: string; contentFormat?: string; templateId?: string }) =>
     post<{ ok: boolean; slug: string; summary: EpisodeSummary }>('/api/episodes', payload),
   importY2dFromUrl: (payload: { slug: string; url: string; title?: string }) =>
     post<{ ok: boolean; slug: string; task: TaskRecord }>('/api/y2d/import', payload),
@@ -60,7 +70,9 @@ export const api = {
   saveScript: (slug: string, script: Record<string, unknown>) =>
     put<{ ok: boolean; summary: EpisodeSummary; script: Record<string, unknown> }>(`/api/episodes/${enc(slug)}/script`, { script }),
   validateDraft: (slug: string, script: Record<string, unknown>) =>
-    post<{ validation: ValidationResult; totalChars: number; estDurationSec: number }>(`/api/episodes/${enc(slug)}/validate`, { script }),
+    post<{ validation: ValidationResult; totalChars: number; estDurationSec: number; viralScore?: ViralScoreReport | null }>(`/api/episodes/${enc(slug)}/validate`, { script }),
+  autoOptimizeDraft: (slug: string, script: Record<string, unknown>, save = false) =>
+    post<{ ok: boolean; script: Record<string, any>; changes: string[]; viralScore: ViralScoreReport; validation: ValidationResult; totalChars: number; estDurationSec: number }>(`/api/episodes/${enc(slug)}/auto-optimize`, { script, save }),
   saveMeta: (slug: string, patch: Partial<EpisodeMeta>) =>
     put<{ ok: boolean; meta: EpisodeMeta }>(`/api/episodes/${enc(slug)}/meta`, patch),
   uploadAsset: (slug: string, file: File, opts: { sceneId?: string; kind?: 'video' | 'media'; targetRel?: string }) => {
@@ -167,4 +179,53 @@ export const api = {
     post<{ ok: boolean; task: TaskRecord }>(`/api/articles/${enc(slug)}/derive-episode`, { targetSlug: targetSlug || '' }),
   deriveArticleFromEpisode: (slug: string, targetSlug?: string) =>
     post<{ ok: boolean; task: TaskRecord }>(`/api/episodes/${enc(slug)}/derive-article`, { targetSlug: targetSlug || '' }),
+
+  // Reference Videos (Douyin & WeChat Channels Download + Frame-by-Frame Breakdown)
+  listReferences: () => get<{ references: ReferenceSummary[]; cookie: DouyinRefCookieStatus; wxStatus?: WxDownloaderStatus }>('/api/references'),
+  getWxDownloaderStatus: () => get<WxDownloaderStatus>('/api/references/wx/status'),
+  startWxDownloaderLogin: () => post<{ ok: boolean; task: TaskRecord }>('/api/references/wx/login'),
+  getReference: (refId: string) => get<ReferenceDetailResponse>(`/api/references/${enc(refId)}`),
+  downloadDouyinReference: (payload: { input: string; sceneThreshold?: number; sampleFps?: number }) =>
+    post<{ ok: boolean; task: TaskRecord }>('/api/references/download', payload),
+  uploadLocalReference: (file: File, opts?: { sceneThreshold?: number; sampleFps?: number }) => {
+    const p = new URLSearchParams({ filename: file.name });
+    if (opts?.sceneThreshold) p.set('sceneThreshold', String(opts.sceneThreshold));
+    if (opts?.sampleFps) p.set('sampleFps', String(opts.sampleFps));
+    return upload<{ ok: boolean; id: string; task: TaskRecord }>(`/api/references/upload?${p}`, file, '上传视频失败');
+  },
+  reanalyzeReference: (refId: string, payload?: { sceneThreshold?: number; sampleFps?: number }) =>
+    post<{ ok: boolean; task: TaskRecord }>(`/api/references/${enc(refId)}/analyze`, payload),
+  saveReferenceBreakdown: (refId: string, payload: Partial<ReferenceBreakdown>) =>
+    put<{ ok: boolean; breakdown: ReferenceBreakdown }>(`/api/references/${enc(refId)}/breakdown`, payload),
+  openReferenceFolder: (refId: string) => post<{ ok: boolean; path: string }>(`/api/references/${enc(refId)}/open-folder`),
+  deleteReference: (refId: string) => req<{ ok: boolean }>(`/api/references/${enc(refId)}`, { method: 'DELETE' }),
+  getRefCookieStatus: (verify = false) =>
+    get<DouyinRefCookieStatus>(verify ? '/api/references/cookie/status?verify=1' : '/api/references/cookie/status'),
+  saveRefCookie: (payload: { cookie: string; userAgent?: string }) =>
+    put<{ ok: boolean; cookie: DouyinRefCookieStatus }>('/api/references/cookie', payload),
+  importLegacyRefCookie: () => post<{ ok: boolean; cookie: DouyinRefCookieStatus }>('/api/references/cookie/import-legacy'),
+  startRefCookieLogin: (timeoutSec = 180) =>
+    post<{ ok: boolean; task: TaskRecord }>('/api/references/cookie/login', { timeoutSec }),
+
+  // Multi-Platform Data Dashboard
+  getDashboard: (platform = 'all') => get<DashboardResponse>(`/api/dashboard?platform=${enc(platform)}`),
+  syncDashboard: (platforms?: string[]) =>
+    post<{ ok: boolean; date: string; updatedAt: string; syncResults: Record<string, any>; itemCount: number }>(
+      '/api/dashboard/sync',
+      platforms ? { platforms } : {}
+    ),
+  ingestDashboard: (platform: string, items: Array<Record<string, unknown>>, date?: string) =>
+    post<{ ok: boolean; platform: string; ingestedCount: number; snapshotDate: string }>(
+      '/api/dashboard/ingest',
+      { platform, items, date }
+    ),
+  registerDashboardPlatform: (payload: { id: string; name: string; shortName?: string; kind?: string; color?: string; description?: string }) =>
+    post<{ ok: boolean; platform: DashboardPlatformCard }>('/api/dashboard/platforms', payload),
+  deleteDashboardPlatform: (platformId: string) =>
+    req<{ ok: boolean }>(`/api/dashboard/platforms/${enc(platformId)}`, { method: 'DELETE' }),
+  updateDashboardItem: (platformId: string, itemId: string, patch: Record<string, unknown>) =>
+    put<{ ok: boolean; platform: string; ingestedCount: number; snapshotDate: string }>(
+      `/api/dashboard/items/${enc(platformId)}/${enc(itemId)}`,
+      patch
+    ),
 };

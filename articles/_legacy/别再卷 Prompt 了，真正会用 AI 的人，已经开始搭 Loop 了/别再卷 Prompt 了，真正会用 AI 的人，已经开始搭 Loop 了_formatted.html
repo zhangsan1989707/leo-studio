@@ -1,0 +1,408 @@
+<!-- ⚠️ 标题请在微信公众号编辑器中单独填写：别再卷 Prompt 了，真正会用 AI 的人，已经开始搭 Loop 了 -->
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif; line-height: 1.8; color: #333; padding: 15px; max-width: 100%; box-sizing: border-box; background-color: #ffffff; text-indent: 0;">
+
+    <!-- 导语块 -->
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 20px; text-align: left;">
+                <p style="margin: 0; font-size: 15px; color: #444; text-indent: 0; text-align: left;">
+                    大多数人还在用 AI 最慢的方式——一步步指挥，一步步检查。真正拉开差距的，不是谁的 Prompt 写得更漂亮，而是谁能把 AI 放进一个可以自动执行、自动检查、自动迭代的闭环里。
+                </p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 引言 -->
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        这两天，我认真看了几份关于 AI Agent 的内容。
+    </p>
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        一个是 AnatoliKopadze 写的长文：<strong style="color: #007acc;">《Loops explained: Claude, GPT, Mira and what actually works》</strong>，这篇在 X 上传播很猛，核心讲的是：大多数人其实还在用 AI 最慢的方式。
+    </p>
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        另一个是 Peter Steinberger 在 AI Engineer Europe 上的分享。Peter 是 OpenClaw 的作者。他在分享里有一句话让我印象很深：
+    </p>
+
+    <!-- 引用块 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 15px; font-size: 15px; color: #666; text-indent: 0;">
+                <p style="margin: 0; font-style: italic; text-indent: 0;">
+                    "Each loop is so much faster now that I ship more than ever with way less effort."
+                </p>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        但我真正觉得被打通，是把它们和 @addyosmani 的《Loop Engineering》放在一起看。这三份内容放在一起，刚好形成了一个完整拼图：
+    </p>
+    <p style="margin-bottom: 8px; text-indent: 0; text-align: left;">
+        <strong style="color: #007acc;">Addy 讲 Loop Engineering 的框架</strong>
+    </p>
+    <p style="margin-bottom: 8px; text-indent: 0; text-align: left;">
+        <strong style="color: #10b981;">Anatoli 讲普通人为什么还在用 AI 的慢模式</strong>
+    </p>
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        <strong style="color: #ff9800;">Peter 讲真实工程工作流里，Loop 到底怎么跑</strong>
+    </p>
+
+    <!-- 核心金句 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 25px 0;">
+        <tr>
+            <td style="background-color: #fffaf0; border-left: 5px solid #ff9800; padding: 15px; font-size: 15px; color: #666; text-indent: 0;">
+                <p style="margin: 0; font-size: 16px; font-weight: bold; color: #333; text-indent: 0;">
+                    以后真正拉开差距的，可能不是谁的 Prompt 写得更漂亮，而是谁能把 AI 放进一个可以自动执行、自动检查、自动迭代的闭环里。
+                </p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- ==================== 01 ==================== -->
+    <h2 style="margin: 40px 0 20px; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">01</span>
+        <span style="display: inline-block; font-size: 20px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">
+            很多人还在用 AI 的"最慢模式"
+        </span>
+    </h2>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        我们现在用 Claude、ChatGPT、Codex、Claude Code，表面上好像已经很先进了。但仔细想想，大多数人的使用方式其实还是这样：
+    </p>
+    <p style="margin-bottom: 8px; text-indent: 0; text-align: left;">① 我输入一个需求</p>
+    <p style="margin-bottom: 8px; text-indent: 0; text-align: left;">② AI 给我一个结果</p>
+    <p style="margin-bottom: 8px; text-indent: 0; text-align: left;">③ 我发现不对，继续补充说明</p>
+    <p style="margin-bottom: 8px; text-indent: 0; text-align: left;">④ AI 再改一版</p>
+    <p style="margin-bottom: 8px; text-indent: 0; text-align: left;">⑤ 我再检查，再追问</p>
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">⑥ 它再继续……</p>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        这个过程当然有用。但问题是：<strong style="color: #007acc;">整个流程还是靠人一步一步往前推。</strong>你是发动机，AI 是工具。你不动，它就停。
+    </p>
+
+    <!-- 配图1 -->
+    <p style="text-align: center; margin: 25px 0;">
+        <img src="assets/01-prompt-vs-loop.png" style="width: 100%; max-width: 100%; border-radius: 8px;" />
+    </p>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        这就是典型的 Prompt 模式。<strong style="color: #007acc;">Prompt 模式的本质是你一步一步指挥 AI 干活。</strong>
+    </p>
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        而 Loop 模式不一样。Loop 模式更像是：你给 AI 一个目标，再给它规则、上下文、工具和验收标准，然后让它自己反复执行，直到结果达标。
+    </p>
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        这里的关键变化是：<strong style="color: #007acc;">人不再是每一步的操作员，而是闭环系统的设计者。</strong>
+    </p>
+
+    <!-- ==================== 02 ==================== -->
+    <h2 style="margin: 40px 0 20px; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">02</span>
+        <span style="display: inline-block; font-size: 20px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">
+            Prompt Engineering 和 Loop Engineering 不是一个层级
+        </span>
+    </h2>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        Prompt Engineering 解决的是：<strong style="color: #007acc;">这一轮，我怎么让 AI 回答得更好？</strong>
+    </p>
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        Loop Engineering 解决的是：<strong style="color: #007acc;">这一类任务，我怎么让 AI 自己持续跑完？</strong>
+    </p>
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        举个很简单的例子。你让 AI 帮你修一个 Bug。
+    </p>
+
+    <!-- 对比块 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+        <tr>
+            <td style="background-color: #fffaf0; border-left: 5px solid #ff9800; padding: 15px; font-size: 15px; color: #666; text-indent: 0;">
+                <p style="margin-bottom: 8px; text-indent: 0;">❌ <strong>Prompt 模式：</strong>你贴报错 → AI 给建议 → 你改代码 → 你跑测试 → 没过 → 你再贴给它……你一直在中间传话。</p>
+                <p style="margin: 0; text-indent: 0;">✅ <strong>Loop 模式：</strong>给目标 + 限制 + 验收标准，AI 自己看代码、找问题、改文件、跑测试、看报错、再修改，直到满足条件。</p>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        <strong style="color: #007acc;">真正的 Loop 不是重复。真正的 Loop 是：目标 + 状态 + 工具 + 检查 + 继续决策。</strong>
+    </p>
+
+    <!-- ==================== 03 ==================== -->
+    <h2 style="margin: 40px 0 20px; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">03</span>
+        <span style="display: inline-block; font-size: 20px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">
+            一个靠谱的 Loop 需要什么
+        </span>
+    </h2>
+
+    <!-- 配图2 -->
+    <p style="text-align: center; margin: 25px 0;">
+        <img src="assets/02-loop-components.png" style="width: 100%; max-width: 100%; border-radius: 8px;" />
+    </p>
+
+    <!-- Automation -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 15px;">
+                <strong style="color: #007acc; display: block; margin-bottom: 5px;">1. Automation：让任务自己触发</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">Automation 是 Loop 的心跳。每天检查未处理 Issue、CI 失败后自动总结原因、每周扫描 TODO。靠人记很容易忘，变成 Automation 就能在固定时间或事件下自动触发。</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Worktrees -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0fff4; border-left: 5px solid #10b981; padding: 15px;">
+                <strong style="color: #10b981; display: block; margin-bottom: 5px;">2. Worktrees：让多个 Agent 不要互相踩脚</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">多个 Agent 并行工作，没有隔离很容易把代码改乱。每个任务在独立 worktree 里跑，最后再人工合并。<strong>并行不是重点，隔离才是重点。</strong></p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Skills -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 15px;">
+                <strong style="color: #007acc; display: block; margin-bottom: 5px;">3. Skills：把重复经验沉淀成规则</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">Skill 不是一句 Prompt，更像是一个小型操作手册——告诉 Agent 输入是什么、输出是什么、操作步骤是什么、不允许做什么、判断标准是什么。</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Connectors -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0fff4; border-left: 5px solid #10b981; padding: 15px;">
+                <strong style="color: #10b981; display: block; margin-bottom: 5px;">4. Plugins / Connectors：让 AI 真正接触工作现场</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">连接 GitHub、终端、数据库、飞书、CI/CD，AI 才能从"给建议"变成"执行动作"。<strong>普通聊天是 AI 告诉你应该怎么做，Loop 是 AI 在规则范围内自己去做。</strong></p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Sub-agents -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 15px;">
+                <strong style="color: #007acc; display: block; margin-bottom: 5px;">5. Sub-agents：写的人和检查的人要分开</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">让一个 Agent 既当运动员又当裁判，本身就不稳定。拆角色：一个实现、一个审查、一个测试、一个安全检查。<strong>Loop 能不能放心跑，取决于有没有一个可靠的检查者。</strong></p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- State/Memory -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0fff4; border-left: 5px solid #10b981; padding: 15px;">
+                <strong style="color: #10b981; display: block; margin-bottom: 5px;">6. State / Memory：别让 AI 每次都从零开始</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">单次对话的上下文会丢。所以 Loop 需要外部状态——一个 Markdown 文件就行。模型会忘，但文件不会忘。<strong>这才有可能从"一次性对话"变成"持续性系统"。</strong></p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- ==================== 04 ==================== -->
+    <h2 style="margin: 40px 0 20px; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">04</span>
+        <span style="display: inline-block; font-size: 20px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">
+            Verifier 才是 Loop 成败的关键
+        </span>
+    </h2>
+
+    <!-- 配图3 -->
+    <p style="text-align: center; margin: 25px 0;">
+        <img src="assets/03-verifier-gate.png" style="width: 100%; max-width: 100%; border-radius: 8px;" />
+    </p>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        很多人做 AI 工作流失败，不是因为 AI 不会生成，而是因为没有设计验收标准。如果你只告诉 AI"认真检查一下""确保没问题"，这类话其实很虚，因为它没有硬标准。
+    </p>
+    <p style="margin-bottom: 10px; text-indent: 0; text-align: left;">更可靠的验收应该是确定性的：</p>
+    <p style="margin-bottom: 8px; text-indent: 0; text-align: left;">• 单元测试 / 类型检查 / lint 是否通过</p>
+    <p style="margin-bottom: 8px; text-indent: 0; text-align: left;">• diff 是否只包含允许修改的文件</p>
+    <p style="margin-bottom: 8px; text-indent: 0; text-align: left;">• 输出 JSON 是否符合 schema</p>
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">• 任务列表是否全部勾选</p>
+
+    <!-- 金句 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 25px 0;">
+        <tr>
+            <td style="background-color: #fffaf0; border-left: 5px solid #ff9800; padding: 15px; font-size: 15px; color: #666; text-indent: 0;">
+                <p style="margin: 0; font-size: 16px; font-weight: bold; color: #333; text-indent: 0;">
+                    Loop Engineering 的核心不是让 AI 多跑几轮，而是设计一个它跑偏后能被及时拦住的系统。
+                </p>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        一个没有 Verifier 的 Loop，很容易变成 AI 自嗨——它看起来一直在干活、一直在输出、一直在修改，但最后你一检查，发现根本没法用。
+    </p>
+
+    <!-- ==================== 05 ==================== -->
+    <h2 style="margin: 40px 0 20px; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">05</span>
+        <span style="display: inline-block; font-size: 20px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">
+            项目结构要开始为 Agent 优化
+        </span>
+    </h2>
+
+    <!-- 配图4 -->
+    <p style="text-align: center; margin: 25px 0;">
+        <img src="assets/04-agent-project-structure.png" style="width: 100%; max-width: 100%; border-radius: 8px;" />
+    </p>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        以前我们做项目，主要考虑人怎么读。现在可能还要多考虑一层：<strong style="color: #007acc;">Agent 怎么读。</strong>很多时候，不是 AI 不够聪明，而是项目结构对它太不友好。
+    </p>
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        一个适合 AI 协作的项目，最好至少有 README.md、CLAUDE.md、docs/、tasks/、src/、tests/。让 Agent 一进项目就知道：项目是干什么的、当前任务是什么、哪些文件可以改、什么情况算完成、什么情况必须停下来问人。
+    </p>
+
+    <!-- ==================== 06 ==================== -->
+    <h2 style="margin: 40px 0 20px; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">06</span>
+        <span style="display: inline-block; font-size: 20px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">
+            我自己的一个小实践
+        </span>
+    </h2>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        我最近也在尝试把自己的 Obsidian 新笔记整理做成一个很小的 Loop。以前整理一条笔记：复制、改标题、加标签、写摘要、归类、想选题、补理解——过程不难，但很碎，碎到最后就容易堆积。
+    </p>
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        现在我想做的是：只要有一条新笔记进入 inbox，就让系统自动跑一轮——判断主题、提取核心观点、生成标签、判断是否适合变成文章选题、给出标题方向、最后移动到对应目录。
+    </p>
+
+    <!-- Insight 块 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 15px;">
+                <p style="margin: 0; font-size: 15px; color: #444; text-indent: 0;">
+                    我不用再从零开始整理每一条笔记，而是让系统先帮我跑完第一轮粗加工。我负责最后的判断、取舍和创作。这比让 AI"帮我总结一下"更进一步——因为它不是一次问答，而是一个可以重复运行的小流程。
+                </p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- ==================== 07 ==================== -->
+    <h2 style="margin: 40px 0 20px; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">07</span>
+        <span style="display: inline-block; font-size: 20px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">
+            普通人不要一上来就搞复杂 Agent 系统
+        </span>
+    </h2>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        普通人不要一开始就追求多 Agent、全自动、黑灯工厂。更适合的方式是：<strong style="color: #007acc;">从一个很小、很重复、很容易验收的任务开始。</strong>
+    </p>
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">然后给它补齐三个东西：</p>
+
+    <!-- 三要素卡片 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0f7ff; border-left: 5px solid #007acc; padding: 15px;">
+                <strong style="color: #007acc; display: block; margin-bottom: 5px;">① 固定输入</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">一条新笔记、一段会议记录、一个代码 diff、一个网页链接</p>
+            </td>
+        </tr>
+    </table>
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #f0fff4; border-left: 5px solid #10b981; padding: 15px;">
+                <strong style="color: #10b981; display: block; margin-bottom: 5px;">② 固定输出</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">Markdown 摘要、标签、待办事项、检查报告、标题列表</p>
+            </td>
+        </tr>
+    </table>
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <td style="background-color: #fffaf0; border-left: 5px solid #ff9800; padding: 15px;">
+                <strong style="color: #ff9800; display: block; margin-bottom: 5px;">③ 固定验收</strong>
+                <p style="margin: 0; font-size: 14px; color: #555; text-indent: 0;">字段是否完整、格式是否正确、测试是否通过、是否只改了指定文件</p>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        先跑通一个小闭环。Automation → Skills → Connectors → Sub-agents，这才是比较现实的路线。
+    </p>
+
+    <!-- ==================== 08 ==================== -->
+    <h2 style="margin: 40px 0 20px; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">08</span>
+        <span style="display: inline-block; font-size: 20px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">
+            我现在对 AI 工具的判断变了
+        </span>
+    </h2>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+        <tr>
+            <td style="background-color: #fffaf0; border-left: 5px solid #ff9800; padding: 15px; font-size: 15px; color: #666; text-indent: 0;">
+                <p style="margin-bottom: 8px; text-indent: 0;">🏗️ <strong>以前：</strong>哪个模型更强、回答更快、价格更便宜、Prompt 更好用</p>
+                <p style="margin: 0; text-indent: 0;">✨ <strong>现在：</strong>能不能读取真实上下文、执行真实动作、被测试约束、保存状态、接入工作流、形成可复用的闭环</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 终极金句 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 25px 0;">
+        <tr>
+            <td style="background-color: #fff5f0; border-left: 5px solid #ff6b35; padding: 20px;">
+                <p style="margin: 0; font-size: 16px; font-weight: bold; color: #333; line-height: 1.8; text-indent: 0;">
+                    Prompt 是一次性的。Loop 是可复用的。<br>
+                    Prompt 是你临时指挥。Loop 是你搭了一条流水线。<br>
+                    Prompt 解决一个问题。Loop 持续解决一类问题。
+                </p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- ==================== 09 ==================== -->
+    <h2 style="margin: 40px 0 20px; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">09</span>
+        <span style="display: inline-block; font-size: 20px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">
+            这三份内容建议一起看
+        </span>
+    </h2>
+
+    <p style="margin-bottom: 8px; text-indent: 0; text-align: left;">① Addy Osmani 的《Loop Engineering》— 理论框架</p>
+    <p style="margin-bottom: 8px; text-indent: 0; text-align: left;">② AnatoliKopadze 的《Loops explained》— 把使用误区讲透</p>
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">③ Peter Steinberger 在 AI Engineer Europe 的分享 — 真实工程工作流案例</p>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        三份内容连起来看，就会更容易理解：<strong style="color: #007acc;">为什么现在大家开始从 Prompt Engineering 转向 Loop Engineering。</strong>
+    </p>
+
+    <!-- ==================== 总结 ==================== -->
+    <h2 style="margin: 40px 0 20px; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #007acc; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">✓</span>
+        <span style="display: inline-block; font-size: 20px; color: #007acc; font-weight: bold; vertical-align: middle; margin-left: 8px;">最后</span>
+    </h2>
+
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        AI 工具真正的门槛，不是会不会问问题。而是你能不能把自己的工作，拆成一个个可以被 AI 执行、检查、记录、迭代的小闭环。
+    </p>
+    <p style="margin-bottom: 15px; text-indent: 0; text-align: left;">
+        这件事一开始会有点麻烦——你要写规则、设计目录、补验收标准、整理上下文。但一旦这个闭环跑起来，你会明显感觉到：自己不再是每一步都亲自推着 AI 往前走，而是开始设计系统，让 AI 在规则里自己往前跑。
+    </p>
+
+    <!-- 终极总结块 -->
+    <table style="width: 100%; border-collapse: collapse; margin: 25px 0;">
+        <tr>
+            <td style="background-color: #fff5f0; border-left: 5px solid #ff6b35; padding: 20px;">
+                <p style="margin: 0; font-size: 16px; font-weight: bold; color: #333; line-height: 1.8; text-indent: 0;">
+                    不是别再写 Prompt 了。而是别只写 Prompt 了。<br>
+                    真正值得开始练的，是 Loop Engineering。
+                </p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 资源链接 -->
+    <section style="border-top: 1px dashed #ccc; padding-top: 20px; font-size: 14px; color: #888; text-indent: 0;">
+        <p style="margin-bottom: 10px; font-weight: bold; text-indent: 0;">相关资源：</p>
+        <p style="margin: 5px 0; text-indent: 0;">Addy Osmani《Loop Engineering》</p>
+        <p style="margin: 5px 0; text-indent: 0;">AnatoliKopadze《Loops explained: Claude, GPT, Mira and what actually works》</p>
+        <p style="margin: 5px 0; text-indent: 0;">Peter Steinberger @ AI Engineer Europe（19 分钟分享）</p>
+    </section>
+
+</div>

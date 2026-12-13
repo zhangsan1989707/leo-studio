@@ -1,0 +1,8 @@
+{
+  "template": "channels_psych",
+  "badge": "人性心理",
+  "main": "拒扫码点餐",
+  "sub": "看穿3个心理真相",
+  "sub_color": "crimson",
+  "screenshot": "public/episodes/refuse-qr-ordering-psychology/images/paper-menu-cafe.jpg"
+}

@@ -27,6 +27,7 @@ from services.episodes import (
     _invalidate_summary_cache,
     _load_bgm_catalog,
     _parse_ideas,
+    _resolve_final_mp4,
     _summarize_episode,
     get_available_voices,
     list_all_episodes,
@@ -139,7 +140,10 @@ async def list_tasks(_request: web.Request) -> web.Response:
 
 async def get_task(request: web.Request) -> web.Response:
     tid = request.match_info["tid"]
-    since = int(request.rel_url.query.get("since", "0") or 0)
+    try:
+        since = max(0, int(request.rel_url.query.get("since", "0") or 0))
+    except ValueError:
+        return json_err("since 参数必须为非负整数", 400)
     snap = get_task_snapshot(tid, since=since)
     if not snap:
         return json_err("任务不存在", 404)
@@ -166,14 +170,16 @@ async def start_render(request: web.Request) -> web.Response:
             else:
                 cmd, label = [Y2D_PYTHON, y2d_entry, "run", "--script", str(sp), "--clean-temp"], f"海外复刻全流程(y2d) · {slug}"
         else:
-            cmd = [sys.executable, str(ROOT_DIR / "scripts" / "pipeline.py"), "render", str(sp)]
+            cmd = [Y2D_PYTHON, str(ROOT_DIR / "scripts" / "pipeline.py"), "render", str(sp)]
+            if body.get("commercial"):
+                cmd.append("--commercial")
             if body.get("forceTts"):
                 cmd.append("--force-tts")
             if body.get("bgm"):
                 cmd.extend(["--bgm", str(body["bgm"])])
             if body.get("theme"):
                 cmd.extend(["--theme", str(body["theme"])])
-            label = f"渲染成片 · {slug}"
+            label = f"商业动态渲染 · {slug}" if body.get("commercial") else f"渲染成片 · {slug}"
         rec = start_task("render", slug, label, cmd, on_complete=_on_episode_task_done(slug))
         return json_ok({"ok": True, "task": rec.to_dict()})
     except RuntimeError as exc:
@@ -195,7 +201,7 @@ async def start_cover(request: web.Request) -> web.Response:
             cmd = [Y2D_PYTHON, str(ROOT_DIR / "scripts" / "y2d" / "pipeline.py"), "package", "--script", str(sp), "--covers-only"]
             label = f"重出四尺寸封面(y2d) · {slug}"
         else:
-            cmd = [sys.executable, str(ROOT_DIR / "scripts" / "pipeline.py"), "cover", str(sp), "--out", str(out_dir)]
+            cmd = [Y2D_PYTHON, str(ROOT_DIR / "scripts" / "pipeline.py"), "cover", str(sp), "--out", str(out_dir)]
             label = f"极速重渲封面 · {slug}"
         rec = start_task("cover", slug, label, cmd, on_complete=_on_episode_task_done(slug))
         return json_ok({"ok": True, "task": rec.to_dict()})
@@ -208,9 +214,13 @@ async def start_swap_bgm(request: web.Request) -> web.Response:
         body = await read_json_body(request)
         slug = str(body.get("slug") or "").strip()
         bgm = str(body.get("bgm") or "random").strip()
-        volume = float(body.get("volume") if body.get("volume") is not None else 0.24)
+        try:
+            volume = max(0.0, min(1.0, float(body.get("volume") if body.get("volume") is not None else 0.24)))
+        except (TypeError, ValueError):
+            return json_err("volume 参数必须为 0~1 之间的数字", 400)
+        _, pipeline = _find_episode_script(slug)
         out_dir, _, _, _ = resolve_out_dir(slug)
-        final_mp4 = out_dir / f"{slug}_final.mp4"
+        final_mp4 = _resolve_final_mp4(out_dir, slug, pipeline=pipeline or "remotion")
         if not final_mp4.is_file():
             return json_err(f"未找到成片 {final_mp4.name}，请先渲染一次视频", 404)
         if bool(body.get("syncScript", True)) and bgm != "random":
@@ -219,7 +229,7 @@ async def start_swap_bgm(request: web.Request) -> web.Response:
                 ep = json.loads(sp.read_text(encoding="utf-8"))
                 ep["bgm"], ep["bgmVolume"] = bgm, volume
                 atomic_write_json(sp, ep)
-        cmd = [sys.executable, str(ROOT_DIR / "scripts" / "pipeline.py"), "swap-bgm", str(final_mp4), bgm, "--volume", str(volume)]
+        cmd = [Y2D_PYTHON, str(ROOT_DIR / "scripts" / "pipeline.py"), "swap-bgm", str(final_mp4), bgm, "--volume", str(volume)]
         rec = start_task("swap-bgm", slug, f"极速换 BGM · {slug} → {bgm}", cmd, on_complete=_on_episode_task_done(slug))
         return json_ok({"ok": True, "task": rec.to_dict()})
     except Exception as exc:
@@ -229,7 +239,7 @@ async def start_swap_bgm(request: web.Request) -> web.Response:
 async def start_batch_render(request: web.Request) -> web.Response:
     try:
         body = await read_json_body(request)
-        cmd = [sys.executable, str(ROOT_DIR / "scripts" / "pipeline.py"), "batch-render"]
+        cmd = [Y2D_PYTHON, str(ROOT_DIR / "scripts" / "pipeline.py"), "batch-render"]
         slugs = body.get("slugs") or []
         for s in slugs:
             sp = EPISODES_DIR / str(s) / "script.json"
@@ -267,11 +277,7 @@ async def start_y2d_clip(request: web.Request) -> web.Response:
         if not sp or pipeline != "y2d":
             return json_err(f"剧集 {slug} 不是 y2d 海外复刻产线", 400)
         out_dir, _, _, _ = resolve_out_dir(slug)
-        final_mp4 = out_dir / f"{slug}_final.mp4"
-        if not final_mp4.is_file() and out_dir.is_dir():
-            cands = sorted(out_dir.glob("*_final.mp4"))
-            if cands:
-                final_mp4 = cands[0]
+        final_mp4 = _resolve_final_mp4(out_dir, slug, pipeline="y2d")
         if not final_mp4.is_file():
             return json_err("未找到 16:9 终版成片，请先完成全流程渲染", 404)
         start_s, end_s = float(body.get("start")), float(body.get("end"))

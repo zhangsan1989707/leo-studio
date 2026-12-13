@@ -1,0 +1,31 @@
+{
+  "slug": "rtx5090-6499-memory-famine",
+  "topicId": "rtx5090-6499-memory-famine",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "A",
+  "track": "bigtech_capital",
+  "title": "5090炒到6499美元！HBM涨121%，算力失控？",
+  "author": "Leohang",
+  "digest": "黑五RTX 5090飙至原价3.25倍，英伟达单机柜内存成本暴涨435%逼近200万美元，云端GPU租金同比大涨57%。明明手握数千亿订单，英伟达股价为何反跌42%？",
+  "template": "modern_minimal",
+  "collectionTag": "#AI与硅谷算力深度",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 93,
+  "scheduleDateBjt": "2026-12-18",
+  "scheduleSlotBjt": "20:30",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "style": "bigtech_editorial",
+    "layout": "news_red_gold_headline",
+    "bgImage": "assets/photo-02-gpu-datacenter.jpg",
+    "fgImage": "assets/photo-01-jensen-huang.jpg",
+    "badge": "算力饥荒 · 硬件暴涨",
+    "h1": "5090炒到6499美元！",
+    "h2": "HBM暴涨121%",
+    "h2Color": "#FACC15",
+    "sub": "订单爆棚，英伟达为何反跌"
+  },
+  "photos": []
+}

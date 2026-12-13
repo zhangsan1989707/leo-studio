@@ -1,0 +1,447 @@
+<!-- ⚠️ 标题请在微信公众号编辑器中单独填写：我把Gemini 4三个新模型塞进4个项目，最贵的反而把我坑惨了 -->
+<section style="margin: 10px auto; max-width: 100%; font-family: -apple-system-font, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif; color: #111; line-height: 1.8; text-align: justify; padding: 0 4px;">
+
+  <!-- 1. 醒目开篇框（新潮杂志·孟菲斯风） -->
+  <section style="background-color: #ccff00; border: 3px solid #000; padding: 20px; margin-bottom: 32px; box-shadow: 6px 6px 0px rgba(0,0,0,0.85);">
+    <p style="margin: 0 0 8px 0; font-size: 20px; font-weight: 900; line-height: 1.3; color: #000;">
+      REAL TEST · GEMINI 4 TRIO
+    </p>
+    <p style="margin: 0; font-size: 15px; font-weight: bold; color: #000; line-height: 1.65;">
+      最贵的旗舰 Carbon，在最简单的活上把我拖到怀疑人生；最便宜的 Hydrogen，差点把我修好的 19 个历史暗坑全改回去。真正稳坐主力工位的，反而是 11 月 18 号突袭出来的 Neon。
+    </p>
+  </section>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">上周末到今天，我干了一件特别手贱的事。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">谷歌这段时间把 Gemini 4 系列当元素周期表发：先放了旗舰 <strong style="color:#000;">Carbon（碳）</strong>，紧接着铺了日常工作马 <strong style="color:#000;">Hydrogen（氢）</strong>，11 月 18 号又突然甩出一个中间档 <strong style="color:#000;">Neon（氖）</strong>。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">朋友圈和 X 上全在刷跑分：有人说 Neon 在智商榜冲到 61 分了，有人说 Carbon 才是真大哥，还有人盯着 12 月 1 号涨价前拼命囤 API 额度。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">我看完跑分表，心里只有一个念头：别扯那些榜单分数，直接拉进我电脑里干活，看看谁真能帮我早点下班。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">我电脑的 <code style="background:#f3f4f6; padding:2px 6px; border:1px solid #000; font-size:14px;">~/project/</code> 目录下，这周正好同时开着 <span style="background-color: #ccff00; color: #000; padding: 1px 5px; font-weight: bold;">4 条真实在跑的 AI 视频自动化流水线</span>。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">结果实测了两天，我整个人看傻了。</p>
+
+  <section style="border: 3px solid #000; margin: 24px 0;">
+    <div style="background: #000; color: #ccff00; padding: 6px 12px; font-weight: bold; font-size: 13px; letter-spacing: 1px;">
+      SYSTEM MESSAGE · 实测反常识结论
+    </div>
+    <div style="padding: 16px; background: #fff;">
+      <p style="margin: 0; font-size: 15px; font-weight: bold; color: #111; line-height: 1.75;">
+        最贵的旗舰 Carbon，不仅没让我省心，反而在最简单的活上把我拖到怀疑人生；最便宜的 Hydrogen 爽是真爽，但它差点把我辛辛苦苦踩出来的 19 个历史暗坑全改回解放前。真正稳坐我电脑主力工位的，反而是 11 月 18 号刚突袭出来的 Gemini 4 Neon。
+      </p>
+    </div>
+  </section>
+
+  <p style="margin: 22px 0; text-align: center;">
+    <img src="assets/01-four-projects-real.png" alt="我电脑里同时在跑的4条真实AI视频流水线" style="max-width: 100%; border: 2px solid #000; box-shadow: 4px 4px 0px #000;" />
+  </p>
+
+  <!-- 章节 01 -->
+  <section style="margin: 38px 0 20px; text-align: left;">
+    <span style="display: inline-block; background: #000; color: #fff; padding: 6px 16px; font-weight: bold; font-size: 16px; border-radius: 50px; border: 2px solid #000;">
+      # 01. 先交代现场：4 个真实项目“刑场”
+    </span>
+  </section>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">写实测最怕拿“写个贪吃蛇”“总结一篇新闻”去测模型。那种题现在随便拉个小模型都能交满分，根本测不出真差距。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">我直接把这周正在改代码、正在出成片的 4 个本地项目全拉上了桌，刚好覆盖 4 种完全不同的工程复杂度：</p>
+
+  <section style="border: 2px solid #000; padding: 14px 16px; margin: 0 0 14px; background: #fafafa; box-shadow: 3px 3px 0px #000;">
+    <p style="margin: 0 0 6px; font-size: 15px; font-weight: 900; color: #000;">01 / MangaVoiceFlow（漫画解说自动化流水线）</p>
+    <p style="margin: 0; font-size: 15px; color: #333;">正在做藤本树《蓦然回首》第二版成片。第一版虽然过了验收（时长 2 分 57 秒、响度 -15.0 LUFS、音画同步 0.0ms），但配音太像朗读课文，配乐压在人声下面 22 到 27 分贝，手机外放几乎听不见。第二版要重写 <code style="background:#eee; padding:1px 4px;">tts_gen.py</code>、加情绪演绎、跑 <code style="background:#eee; padding:1px 4px;">tts_eval.py</code> 测声纹相似度和音高起伏，顺手还得躲开 19 条已经踩过的历史暗坑。属于典型的<strong>重状态、强约束、跨文件</strong>硬骨头。</p>
+  </section>
+
+  <section style="border: 2px solid #000; padding: 14px 16px; margin: 0 0 14px; background: #fafafa; box-shadow: 3px 3px 0px #000;">
+    <p style="margin: 0 0 6px; font-size: 15px; font-weight: 900; color: #000;">02 / youtube2douyin（海外视频二创 + 纸片人搞笑短视频）</p>
+    <p style="margin: 0; font-size: 15px; color: #333;">一套 1080×1920 竖屏流水线：yt-dlp 扒素材、Whisper 转写、本地 VoiceStudio（<code style="background:#eee; padding:1px 4px;">localhost:3900</code>）多角色中文配音，再自动回写 <code style="background:#eee; padding:1px 4px;">start / end</code> 时间轴，配上 105% 说话放大和情绪抖动贴纸。日常改动全是调字幕坐标、改分镜 JSON、修水印位置，属于<strong>高频、琐碎、要快</strong>的活。</p>
+  </section>
+
+  <section style="border: 2px solid #000; padding: 14px 16px; margin: 0 0 14px; background: #fafafa; box-shadow: 3px 3px 0px #000;">
+    <p style="margin: 0 0 6px; font-size: 15px; font-weight: 900; color: #000;">03 / github-video（GitHub 热榜项目视频自动生成）</p>
+    <p style="margin: 0; font-size: 15px; color: #333;">双渲染引擎（PIL 逐帧 + HyperFrames HTML 动画），带桌面浏览器录制和 Web 控制台。平时既要生成口播脚本，又要修前端动效和分镜计划 <code style="background:#eee; padding:1px 4px;">desktop_review_plan.json</code>，属于<strong>中等复杂度、前后端混合</strong>的日常工程。</p>
+  </section>
+
+  <section style="border: 2px solid #000; padding: 14px 16px; margin: 0 0 20px; background: #fafafa; box-shadow: 3px 3px 0px #000;">
+    <p style="margin: 0 0 6px; font-size: 15px; font-weight: 900; color: #000;">04 / kepu-video（AI 硬核科技/历史科普短视频）</p>
+    <p style="margin: 0; font-size: 15px; color: #333;">用 Remotion 跑 9:16 竖屏，内置 11 套动画模板（<code style="background:#eee; padding:1px 4px;">hook / versus / flow / bignumber / bars / code / timeline</code> 等），靠 Edge-TTS 的 WordBoundary 做毫秒级 Karaoke 字幕，最近还接了 Google Flow Veo 的视频片段和王阳明、黎曼猜想这几期新脚本。属于<strong>创意脚本 + React/TS 组件 + 视觉密度校验</strong>的综合项目。</p>
+  </section>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">4 个项目，4 种活法。我把 Gemini 4 的三兄弟——Hydrogen、Neon、Carbon——轮流接进去干同一批真实任务，记录下速度、返工次数、踩坑记录和账单变化。</p>
+
+  <!-- 章节 02 -->
+  <section style="margin: 38px 0 20px; text-align: left;">
+    <span style="display: inline-block; background: #000; color: #fff; padding: 6px 16px; font-weight: bold; font-size: 16px; border-radius: 50px; border: 2px solid #000;">
+      # 02. 谷歌玩“元素周期表”，先把人绕晕了
+    </span>
+  </section>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">在聊翻车之前，得先说清楚这三个模型到底是什么关系。很多人一看 Hydrogen、Neon、Carbon，下意识觉得这是“小杯、中杯、大杯”的线性升级。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">其实不是。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">这次 Gemini 4 三款模型全线标配 <span style="background-color: #ccff00; color: #000; padding: 1px 5px; font-weight: bold;">100 万（1M）上下文窗口</span>，连最便宜的 Hydrogen 都没缩水。真正拉开差距的，是<strong>思考习惯、响应速度和价格曲线</strong>：</p>
+
+  <section style="border-left: 5px solid #000; padding: 10px 14px; margin: 0 0 12px; background: #f8f9fa;">
+    <p style="margin: 0; font-size: 15px; color: #222;"><strong>Gemini 4 Hydrogen（氢）</strong>：日常高频工作马。标准 API 定价输入 <strong>$1.50 / 百万 Token</strong>，输出 <strong>$7.50 / 百万 Token</strong>。主打一个快、便宜、不啰嗦。</p>
+  </section>
+
+  <section style="border-left: 5px solid #7c3aed; padding: 10px 14px; margin: 0 0 12px; background: #f5f3ff;">
+    <p style="margin: 0; font-size: 15px; color: #222;"><strong>Gemini 4 Neon（氖）</strong>：11 月 18 号刚突袭发布的新主力，由 Carbon 改进适配而来。标准 API 定价输入 <strong>$3.00 / 百万 Token</strong>，输出 <strong>$15.00 / 百万 Token</strong>（命中缓存输入只要 <strong>$0.15</strong>）。最狠的地方是给了 <strong>4 档思考强度（low / medium / high / xhigh）</strong>，拉满 xhigh 在 Artificial Analysis 智商榜摸到 61 分，Coding Agent 跑分 58.6，但在很多多步骤代码任务里，比 Carbon 结题更快、废话更少。</p>
+  </section>
+
+  <section style="border-left: 5px solid #e11d48; padding: 10px 14px; margin: 0 0 20px; background: #fff1f2;">
+    <p style="margin: 0; font-size: 15px; color: #222;"><strong>Gemini 4 Carbon（碳）</strong>：10 月底发布的重型深度推理旗舰。标准定价输入 <strong>$4.00 / 百万 Token</strong>，输出 <strong>$20.00 / 百万 Token</strong>（注意：11 月 30 号之前官方给了促销价 <strong>$2.00 / $10.00</strong>，12 月 1 号恢复原价）。专为跨多文件、超长周期的疑难杂症准备。</p>
+  </section>
+
+  <p style="margin: 22px 0; text-align: center;">
+    <img src="assets/03-xiaohei-three-models.png" alt="Gemini 4三模型定位差异小黑手绘" style="max-width: 100%; border: 2px solid #000;" />
+  </p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">纸面参数看着清清楚楚，对吧？</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">我也以为清清楚楚。直到我真把它们放进项目里干活，才发现<span style="background-color: #b388ff; color: #fff; padding: 1px 5px; font-weight: bold;">选错模型工位，比模型本身笨更致命。</span></p>
+
+  <!-- 章节 03 -->
+  <section style="margin: 38px 0 20px; text-align: left;">
+    <span style="display: inline-block; background: #000; color: #fff; padding: 6px 16px; font-weight: bold; font-size: 16px; border-radius: 50px; border: 2px solid #000;">
+      # 03. 最贵的 Carbon，为什么反而把我坑惨了？
+    </span>
+  </section>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">先说我踩的第一个大坑：迷信“最贵 = 最好用”。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">周一晚上我改 <code style="background:#f3f4f6; padding:1px 5px;">youtube2douyin</code> 和 <code style="background:#f3f4f6; padding:1px 5px;">github-video</code>，心想既然 Carbon 11 月底前还在打折，干脆全程开着旗舰 Carbon 当默认主力，图个“一步到位”。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">结果第一小时我就坐不住了。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">在 <code style="background:#f3f4f6; padding:1px 5px;">youtube2douyin</code> 里，我只是让它改一个特别具体的需求：把底部台词字幕的 Y 坐标往上提 24px，避开抖音底部滚动条，再顺手把 <code style="background:#f3f4f6; padding:1px 5px;">ep04</code> 分镜里两句台词的 <code style="background:#f3f4f6; padding:1px 5px;">shake</code> 开关打开。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">这种活，我自己手动改也就两分钟。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">Carbon 接单之后，开始了它长达一分多钟的“深度冥想”。它先把整个 <code style="background:#f3f4f6; padding:1px 5px;">PROJECT_RULES.md</code> 和 <code style="background:#f3f4f6; padding:1px 5px;">src/render_video.py</code> 从头推演了一遍，然后洋洋洒洒给我列了 4 个“潜在架构优化建议”：建议我把硬编码的坐标抽成响应式布局配置类、建议重构字幕渲染管线、建议顺便给 <code style="background:#f3f4f6; padding:1px 5px;">tts_voicestudio.py</code> 加个异步重试队列……</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">大哥，我只是想把字幕往上挪 24 个像素，好让我今晚 11 点前把片子渲染出来发抖音啊！</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">更要命的是它在 <code style="background:#f3f4f6; padding:1px 5px;">github-video</code> 里的表现。我让它给一段 45 秒的 GitHub 热榜口播稿润色一下节奏，把太书面的句子改成短视频口语。Carbon 思考了快 50 秒，交出一份极其严谨、逻辑严密、但完全没人爱听的“技术白皮书式口播”。</p>
+
+  <p style="margin: 0 0 14px; font-size: 16px; color: #222;">我盯着屏幕算了一笔账：</p>
+
+  <section style="border: 2px solid #000; padding: 14px 16px; margin: 0 0 18px; background: #fffbeb;">
+    <p style="margin: 0 0 10px; font-size: 15px; color: #222;">▸ 同样改 6 个小需求（调字幕安全区、改 JSON 字段、加一行 BGM 电平参数、修个 typo），<strong>Hydrogen 平均 8 到 15 秒出结果</strong>，6 个活不到 5 分钟全搞定；</p>
+    <p style="margin: 0; font-size: 15px; color: #222;">▸ <strong>Carbon 平均每轮要卡 40 到 90 秒</strong>，而且老想顺手帮你重构半个仓库，光看它那堆“过度设计”的 diff 和把它拉回正轨，就多花了我将近 25 分钟。</p>
+  </section>
+
+  <p style="margin: 22px 0; text-align: center;">
+    <img src="assets/04-xiaohei-carbon-overkill.png" alt="最贵的Carbon干小活反而过度设计" style="max-width: 100%; border: 2px solid #000;" />
+  </p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">很多人以为“反正模型聪明，慢点就慢点”。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">真到写代码、调视频、赶上线的时候你会发现，<span style="background-color: #ccff00; color: #000; padding: 1px 5px; font-weight: bold;">高频交互里，超过 30 秒的等待就是心流杀手</span>。你等它思考的这 1 分钟，随手切出去刷了两条微信，回来早就忘了刚才要测哪一帧画面。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">Carbon 不是不强。它的强，是用在“你已经卡了半天、完全不知道 bug 藏在哪层”的那种硬骨头上。拿它去拧螺丝，就像开着重型吊车去楼下买瓶酱油——油费贵不说，光是倒车入库就能把你急出一身汗。</p>
+
+  <!-- 章节 04 -->
+  <section style="margin: 38px 0 20px; text-align: left;">
+    <span style="display: inline-block; background: #000; color: #fff; padding: 6px 16px; font-weight: bold; font-size: 16px; border-radius: 50px; border: 2px solid #000;">
+      # 04. Hydrogen 爽是真爽，但它差点把我 19 个暗坑全改回去
+    </span>
+  </section>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">被 Carbon 拖得没脾气之后，我反手把默认模型切到了最轻快的 <strong>Gemini 4 Hydrogen</strong>。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">头半小时，我差点以为自己找到版本答案了。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">给 <code style="background:#f3f4f6; padding:1px 5px;">youtube2douyin</code> 批量生成分镜 JSON，快；给 <code style="background:#f3f4f6; padding:1px 5px;">kepu-video</code> 批量校验 11 套动画模板的文案字数，快；给 <code style="background:#f3f4f6; padding:1px 5px;">github-video</code> 写个小脚本批量抽帧，几秒钟就吐完代码，输入 $1.50 / 输出 $7.50 的账单看着也完全不肉疼。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">然后我膨胀了。我顺手把 <code style="background:#f3f4f6; padding:1px 5px;">MangaVoiceFlow</code> 第二版的改造任务，也丢给了 Hydrogen。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">这一下，直接翻大车。</p>
+
+  <p style="margin: 0 0 14px; font-size: 16px; color: #222;"><code style="background:#f3f4f6; padding:1px 5px;">MangaVoiceFlow</code> 的工程目录里，有一份我专门给 AI 写的 <code style="background:#f3f4f6; padding:1px 5px;">交接说明-HANDOFF.md</code>，里面明明白白列了 <strong>19 条已经用血泪踩出来的红线</strong>，比如：</p>
+
+  <section style="border: 3px solid #000; margin: 18px 0 22px;">
+    <div style="background: #e11d48; color: #fff; padding: 6px 12px; font-weight: bold; font-size: 13px;">
+      WARNING · 3 条被 Hydrogen 差点改回去的保命红线
+    </div>
+    <div style="padding: 14px 16px; background: #fff;">
+      <p style="margin: 0 0 10px; font-size: 15px; color: #222;"><strong>第 13 条</strong>：<code style="background:#f3f4f6; padding:1px 4px;">omnivoice-infer</code> 不给参考音频时每次都会随机换说话人，声纹相似度必须卡死在 <strong>>= 0.70</strong>；</p>
+      <p style="margin: 0 0 10px; font-size: 15px; color: #222;"><strong>第 14 条</strong>：Apple Silicon 的 MPS 跑长文本会无限卡死，所以 <code style="background:#f3f4f6; padding:1px 4px;">tts_gen.py</code> 里必须留着看门狗进程，重启两次失败自动降级转 CPU；</p>
+      <p style="margin: 0; font-size: 15px; color: #222;"><strong>第 15 条</strong>：ASS 字幕时间戳小数位是<strong>厘秒</strong>不是毫秒，而且用 FFmpeg <code style="background:#f3f4f6; padding:1px 4px;">concat demuxer</code> 拼片段会累计丢帧 1.8 秒，必须走 <code style="background:#f3f4f6; padding:1px 4px;">concat</code> 滤镜按帧切分。</p>
+    </div>
+  </section>
+
+  <p style="margin: 22px 0; text-align: center;">
+    <img src="assets/02-terminal-real-evidence.png" alt="终端实拍与MangaVoiceFlow踩坑红线" style="max-width: 100%; border: 2px solid #000; box-shadow: 4px 4px 0px #000;" />
+  </p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">我让 Hydrogen 帮我补完 <code style="background:#f3f4f6; padding:1px 5px;">tts_gen.py</code> 的 <code style="background:#f3f4f6; padding:1px 5px;">main()</code> 入口，顺便把 <code style="background:#f3f4f6; padding:1px 5px;">build_video.py</code> 里的配乐电平从 -22dB 往上拉一点。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">它 12 秒就改完了，态度特别积极，还自信满满地告诉我：“顺便帮您精简了冗余的 subprocess 看门狗逻辑，并把 FFmpeg 拼接换成了更快的 concat demuxer，渲染速度提升 3 倍！”</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">我当时冷汗直接下来了。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; font-weight: bold; color: #000;">它把我花了一整天踩坑写进去的防卡死看门狗给“优化”删了，还把我好不容易修掉的 1.8 秒音画漂移 bug 原封不动请了回来。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">而且更隐蔽的是声纹问题：它在循环生成 33 句配音时，漏传了 <code style="background:#f3f4f6; padding:1px 5px;">B_f_mmod_0.wav</code> 这条统一参考音色。要不是我后面跑了 <code style="background:#f3f4f6; padding:1px 5px;">tts_eval.py</code> 测声纹相似度，成片里女主声音就会一句一个声优，直接废片。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">这就是 Hydrogen 最大的死穴：<strong>它太想快点交卷了。</strong>一旦上下文里塞满跨文件的历史约束和“看起来像冗余代码、其实全是保命补丁”的逻辑，Hydrogen 很容易只盯着眼前那个函数，顺手把你之前修好的坑重新挖开。</p>
+
+  <!-- 章节 05 -->
+  <section style="margin: 38px 0 20px; text-align: left;">
+    <span style="display: inline-block; background: #000; color: #fff; padding: 6px 16px; font-weight: bold; font-size: 16px; border-radius: 50px; border: 2px solid #000;">
+      # 05. 11 月 18 号突袭的 Neon，靠“4 档变速”抢走主力工位
+    </span>
+  </section>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">折腾完一贵一便宜两个极端，我终于把重心放到了 11 月 18 号刚发布的 <strong>Gemini 4 Neon</strong> 上。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">说实话，刚看到新闻时我没太当回事，觉得不就是 Carbon 降配版嘛。但真把它接进 <code style="background:#f3f4f6; padding:1px 5px;">MangaVoiceFlow</code> 和 <code style="background:#f3f4f6; padding:1px 5px;">kepu-video</code> 跑了一整天之后，我才明白谷歌为什么要专门切出 Neon 这一刀。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">Neon 最让我上头的，不是它智商榜拿了 61 分，而是它的 <span style="background-color: #ccff00; color: #000; padding: 1px 5px; font-weight: bold;">4 档思考深度（low / medium / high / xhigh）</span>。这东西放在真实开发里，简直就是给 AI 装了一套手动挡变速箱：</p>
+
+  <section style="border: 2px solid #000; padding: 14px 16px; margin: 0 0 14px; background: #fafafa;">
+    <p style="margin: 0 0 6px; font-size: 15px; font-weight: 900; color: #2563eb;">第一档（low / medium）：当快枪手用</p>
+    <p style="margin: 0; font-size: 15px; color: #333;">在 <code style="background:#eee; padding:1px 4px;">kepu-video</code> 里改王阳明龙场悟道那一期的分镜文案、调 Remotion 的字幕安全区、改封面黄白大字描边，开 <code style="background:#eee; padding:1px 4px;">medium</code> 档，响应速度只比 Hydrogen 慢几秒，但指令遵循度稳得多，不会乱删我原有的视觉密度校验规则。</p>
+  </section>
+
+  <section style="border: 2px solid #000; padding: 14px 16px; margin: 0 0 14px; background: #fafafa;">
+    <p style="margin: 0 0 6px; font-size: 15px; font-weight: 900; color: #7c3aed;">第二档（high）：日常写代码的主力巡航档</p>
+    <p style="margin: 0; font-size: 15px; color: #333;">在 <code style="background:#eee; padding:1px 4px;">MangaVoiceFlow</code> 里，我把同一份 <code style="background:#eee; padding:1px 4px;">交接说明-HANDOFF.md</code> 和 <code style="background:#eee; padding:1px 4px;">tts_gen.py</code>、<code style="background:#eee; padding:1px 4px;">build_video.py</code> 丢给 Neon（high 档）。它没删我的 MPS 看门狗，也没动 concat 滤镜，老老实实保留了重启降级逻辑，还在 <code style="background:#eee; padding:1px 4px;">build_bgm()</code> 里精准把相对人声电平从 -22dB 调到了 -15dB（噩耗段依然保留 -44dB 抽空反差），甚至主动提醒我：“第一版 <code style="background:#eee; padding:1px 4px;">tts/v1_calm/</code> 备份目录我没动，新配音输出到 <code style="background:#eee; padding:1px 4px;">tts/v2_emotion/</code> 方便做 A/B 对比。”</p>
+  </section>
+
+  <section style="border: 2px solid #000; padding: 14px 16px; margin: 0 0 20px; background: #fafafa;">
+    <p style="margin: 0 0 6px; font-size: 15px; font-weight: 900; color: #e11d48;">第三档（xhigh）：遇到跨文件硬骨头再挂低速四驱</p>
+    <p style="margin: 0; font-size: 15px; color: #333;">昨天在 <code style="background:#eee; padding:1px 4px;">kepu-video</code> 里修一个挺阴间的 bug：浅色主题下全屏视频叠加白色大字，某些镜头对比度不够，而且长句会自动撑出安全区。开到 Neon <code style="background:#eee; padding:1px 4px;">xhigh</code>，它顺着 <code style="background:#eee; padding:1px 4px;">SceneTemplates.tsx</code>、<code style="background:#eee; padding:1px 4px;">types.ts</code> 和全局背景图组件一路查下去，直接加了动态暗角遮罩 + 自动折行字号缩放，一次编译通过，没返工。</p>
+  </section>
+
+  <p style="margin: 22px 0; text-align: center;">
+    <img src="assets/05-xiaohei-neon-4gears.png" alt="小黑操作Neon四档变速分流4个项目" style="max-width: 100%; border: 2px solid #000;" />
+  </p>
+
+  <p style="margin: 0 0 14px; font-size: 16px; color: #222;">我把这两天在 4 个项目里实测下来的体感，浓缩成一张实打实的对比记录：</p>
+
+  <table style="width: 100%; border-collapse: collapse; margin: 16px 0 22px; font-size: 13px; border: 2px solid #000;">
+    <thead>
+      <tr>
+        <th style="padding: 8px 6px; border: 1px solid #000; text-align: left; background-color: #f2ffcc; color: #111111; font-weight: bold;">真实项目场景</th>
+        <th style="padding: 8px 6px; border: 1px solid #000; text-align: left; background-color: #f2ffcc; color: #111111; font-weight: bold;">Hydrogen</th>
+        <th style="padding: 8px 6px; border: 1px solid #000; text-align: left; background-color: #f2ffcc; color: #111111; font-weight: bold;">Neon</th>
+        <th style="padding: 8px 6px; border: 1px solid #000; text-align: left; background-color: #f2ffcc; color: #111111; font-weight: bold;">Carbon</th>
+        <th style="padding: 8px 6px; border: 1px solid #000; text-align: left; background-color: #f2ffcc; color: #111111; font-weight: bold;">最后留了谁</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background: #fff;">
+        <td style="padding: 8px 6px; border: 1px solid #000; font-weight: bold;">youtube2douyin 调字幕/JSON</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">10 秒搞定，极爽</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">15 秒搞定，稳</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">思考 60 秒想重构</td>
+        <td style="padding: 8px 6px; border: 1px solid #000; font-weight: bold;">Hydrogen</td>
+      </tr>
+      <tr style="background: #f9fafb;">
+        <td style="padding: 8px 6px; border: 1px solid #000; font-weight: bold;">github-video 口播/批处理</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">快，口语自然</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">更稳，不返工</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">像技术论文，偏慢</td>
+        <td style="padding: 8px 6px; border: 1px solid #000; font-weight: bold;">Hydrogen / Neon</td>
+      </tr>
+      <tr style="background: #fff;">
+        <td style="padding: 8px 6px; border: 1px solid #000; font-weight: bold;">kepu-video 11套模板修复</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">偶漏安全区约束</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">med/high 一次过</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">能过，等得心焦</td>
+        <td style="padding: 8px 6px; border: 1px solid #000; font-weight: bold;">Neon（主力）</td>
+      </tr>
+      <tr style="background: #fff1f2;">
+        <td style="padding: 8px 6px; border: 1px solid #000; font-weight: bold;">MangaVoiceFlow 19条暗坑</td>
+        <td style="padding: 8px 6px; border: 1px solid #000; color: #e11d48; font-weight: bold;">翻车：删看门狗</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">high/xhigh 守红线</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">极稳但贵且慢</td>
+        <td style="padding: 8px 6px; border: 1px solid #000; font-weight: bold;">Neon + Carbon兜底</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">看到这你应该就明白了：<strong>根本不存在“一个模型打天下”</strong>。把 Hydrogen 塞进重约束项目，它帮你挖坑；把 Carbon 塞进琐碎小活，它拖垮你的节奏；反倒是 Neon，靠 4 档可调思考强度，吃掉了我日常 <strong>75% 以上</strong> 的工程工作量。</p>
+
+  <!-- 章节 06 -->
+  <section style="margin: 38px 0 20px; text-align: left;">
+    <span style="display: inline-block; background: #000; color: #fff; padding: 6px 16px; font-weight: bold; font-size: 16px; border-radius: 50px; border: 2px solid #000;">
+      # 06. 90% 人没注意：12 月 1 日前的价格倒挂窗口
+    </span>
+  </section>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">聊完干活，必须算一笔真金白银的账。先看三款模型的官方 API 定价（每百万 Token）：</p>
+
+  <section style="border: 2px solid #000; padding: 14px 16px; margin: 0 0 18px; background: #fafafa;">
+    <p style="margin: 0 0 8px; font-size: 15px; color: #222;">▸ <strong>Gemini 4 Hydrogen</strong>：输入 <strong>$1.50</strong> / 输出 <strong>$7.50</strong></p>
+    <p style="margin: 0 0 8px; font-size: 15px; color: #222;">▸ <strong>Gemini 4 Neon</strong>：输入 <strong>$3.00</strong> / 输出 <strong>$15.00</strong>（缓存命中低至 <strong>$0.15</strong>）</p>
+    <p style="margin: 0; font-size: 15px; color: #222;">▸ <strong>Gemini 4 Carbon</strong>：11 月 30 日前促销价 <strong>$2.00 / $10.00</strong>；<span style="background:#ff2a2a; color:#fff; padding:1px 5px; font-weight:bold;">12 月 1 日起恢复标准价 $4.00 / $20.00</span></p>
+  </section>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">你发现那个诡异的地方了吗？<strong>就在这几天（11 月底前），旗舰 Carbon 的单价（$2/$10）居然比中端 Neon（$3/$15）还便宜！</strong></p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">于是好多开发者群里都在喊：“趁着 11 月底前 Carbon 便宜，赶紧全线切 Carbon 薅羊毛！”</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">我一开始也这么想，结果真跑完两天 API 账单，发现事情没那么简单——<strong>单价便宜，不代表总账单便宜。</strong></p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">第一，<strong>Carbon 是个“思考大户”</strong>。同样解决一个跨文件 bug，Carbon 的隐式思考 Token 和输出长度经常比 Neon 多出一截。按单次任务总消耗算，哪怕 11 月 Carbon 在打折，总费用跟 Neon 开 medium / high 档也差不多，而且你多赔进去双倍的等待时间。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">第二，<strong>12 月 1 日一到，Carbon 单价直接翻倍到 $4 / $20</strong>。如果你现在图省事把所有脚本和自动化流水线全硬编码成 Carbon，下周二凌晨醒来，账单直接原地起飞。</p>
+
+  <p style="margin: 22px 0; text-align: center;">
+    <img src="assets/06-xiaohei-price-inversion.png" alt="12月1日价格倒挂窗口与分流账单对比" style="max-width: 100%; border: 2px solid #000;" />
+  </p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">更别说网页端订阅的门槛差异：普通 <strong>Gemini Pro</strong> 订阅用户现在就能直接用上 <strong>Neon</strong> 和 <strong>Hydrogen</strong>，而旗舰 <strong>Carbon</strong> 在应用端大多卡在更贵的 <strong>Google AI Ultra</strong> 档位里。</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">所以最划算的策略其实特别反直觉：<strong>11 月 30 日之前</strong>，只把手里积压的最难、最绕的架构级硬骨头集中丢给促销价的 Carbon 啃完；而<strong>长期写入项目配置文件的默认模型</strong>，从今天起就直接按 Hydrogen + Neon + Carbon 三级路由来搭，12 月 1 日涨价根本伤不到你一分钱。</p>
+
+  <!-- 章节 07 -->
+  <section style="margin: 38px 0 20px; text-align: left;">
+    <span style="display: inline-block; background: #000; color: #fff; padding: 6px 16px; font-weight: bold; font-size: 16px; border-radius: 50px; border: 2px solid #000;">
+      # 07. 我后来怎么调的？一套直接抄走的“三级工位”配法
+    </span>
+  </section>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">吃过这两次亏之后，我把我电脑里 4 个项目的 AI 调用方式彻底拆成了三层。不搞玄学，直接给一套你在自己项目里 5 分钟就能落地的分流规则。</p>
+
+  <p style="margin: 0 0 14px; font-size: 16px; font-weight: bold; color: #000;">第一步：按“返工代价”分级，别按“代码行数”分级</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;"><code style="background:#f3f4f6; padding:1px 5px;">MangaVoiceFlow</code> 里改配乐电平和看门狗，加起来不到 30 行代码，但改错一行就会导致 MPS 无限卡死或者 1.8 秒音画漂移，返工代价极高；而 <code style="background:#f3f4f6; padding:1px 5px;">youtube2douyin</code> 里生成 200 行分镜 JSON，改错了删掉重跑只要 10 秒，返工代价极低。所以我现在只看两个指标：<strong>有没有隐性历史约束</strong>、<strong>改错一次要花多久排查</strong>。</p>
+
+  <p style="margin: 0 0 14px; font-size: 16px; font-weight: bold; color: #000;">第二步：把三级路由写进你的配置或工作流脚本</p>
+
+  <p style="margin: 0 0 14px; font-size: 16px; color: #222;">如果你用 Python 写自己的自动化流水线，别再全局写死一个 <code style="background:#f3f4f6; padding:1px 5px;">MODEL_NAME</code> 了。直接按任务类型做一层极简路由：</p>
+
+  <section style="background: #161b22; color: #e6edf3; padding: 14px 16px; border: 2px solid #000; margin: 14px 0 20px; font-family: Menlo, Monaco, Consolas, monospace; font-size: 13px; line-height: 1.6; overflow-x: auto;">
+    <div style="color:#8b949e;"># model_router.py — Gemini 4 三级任务路由示例</div>
+    <div>GEMINI_ROUTES = {</div>
+    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#a5d6ff;">"fast_batch"</span>: {<span style="color:#a5d6ff;">"model"</span>: <span style="color:#a5d6ff;">"gemini-4-hydrogen"</span>, <span style="color:#a5d6ff;">"thinking_level"</span>: <span style="color:#a5d6ff;">"low"</span>},</div>
+    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#a5d6ff;">"daily_dev"</span>: {<span style="color:#a5d6ff;">"model"</span>: <span style="color:#a5d6ff;">"gemini-4-neon"</span>, <span style="color:#a5d6ff;">"thinking_level"</span>: <span style="color:#a5d6ff;">"high"</span>},</div>
+    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#a5d6ff;">"hard_debug"</span>: {<span style="color:#a5d6ff;">"model"</span>: <span style="color:#a5d6ff;">"gemini-4-neon"</span>, <span style="color:#a5d6ff;">"thinking_level"</span>: <span style="color:#a5d6ff;">"xhigh"</span>},</div>
+    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#a5d6ff;">"architect_fallback"</span>: {<span style="color:#a5d6ff;">"model"</span>: <span style="color:#a5d6ff;">"gemini-4-carbon"</span>, <span style="color:#a5d6ff;">"thinking_level"</span>: <span style="color:#a5d6ff;">"high"</span>},</div>
+    <div>}</div>
+    <br/>
+    <div><span style="color:#ff7b72;">def</span> <span style="color:#d2a8ff;">pick_model</span>(task_type: str, has_legacy_constraints: bool = False):</div>
+    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#8b949e;"># 只要项目带历史踩坑文档/强约束红线，强制跳过 Hydrogen</span></div>
+    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#ff7b72;">if</span> has_legacy_constraints <span style="color:#ff7b72;">and</span> task_type == <span style="color:#a5d6ff;">"fast_batch"</span>:</div>
+    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#ff7b72;">return</span> GEMINI_ROUTES[<span style="color:#a5d6ff;">"daily_dev"</span>]</div>
+    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#ff7b72;">return</span> GEMINI_ROUTES.get(task_type, GEMINI_ROUTES[<span style="color:#a5d6ff;">"daily_dev"</span>])</div>
+  </section>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">只要你的目录里有 <code style="background:#f3f4f6; padding:1px 5px;">HANDOFF.md</code>、<code style="background:#f3f4f6; padding:1px 5px;">PROJECT_RULES.md</code> 或者 <code style="background:#f3f4f6; padding:1px 5px;">CLAUDE.md</code> 这种写满红线的文档，<strong>不管这次改动看起来多小，自动跳过 Hydrogen，直接进 Neon。</strong>就这一条护栏，帮我省掉了 90% 的“AI 帮倒忙”事故。</p>
+
+  <p style="margin: 0 0 14px; font-size: 16px; font-weight: bold; color: #000;">第三步：用好 1M 上下文 + 隐式缓存，把 Neon 成本打下来</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">很多人觉得 Neon 标准价 $3 / $15 还是比 Hydrogen 贵一倍。但别忘了，Neon 的<strong>缓存输入低至 $0.15 / 百万 Token</strong>，足足打了 0.5 折。把固定的项目规范、目录地图、踩坑红线永远放在 Prompt 最前面且别每次微调字眼，把每次变动的报错日志和需求放最后面。我在 <code style="background:#f3f4f6; padding:1px 5px;">kepu-video</code> 里连续改了 14 轮 Remotion 组件，前面 2 万多 Token 全程命中缓存，整个下午的账单连一杯瑞幸都不到。</p>
+
+  <!-- 章节 08 -->
+  <section style="margin: 38px 0 20px; text-align: left;">
+    <span style="display: inline-block; background: #000; color: #fff; padding: 6px 16px; font-weight: bold; font-size: 16px; border-radius: 50px; border: 2px solid #000;">
+      # 08. 哪些情况下，别急着上这套方案？
+    </span>
+  </section>
+
+  <section style="border: 2px solid #000; padding: 14px 16px; margin: 0 0 20px; background: #fafafa;">
+    <p style="margin: 0 0 10px; font-size: 15px; color: #222;"><strong>1. 每天写代码不到 10 轮</strong>：别折腾路由，直接开网页端 Gemini Pro 挂着 Neon 用就行。</p>
+    <p style="margin: 0 0 10px; font-size: 15px; color: #222;"><strong>2. 全新的单文件小脚本，零历史包袱</strong>：直接 Hydrogen 一路狂飙，速度就是最好的体验。</p>
+    <p style="margin: 0; font-size: 15px; color: #222;"><strong>3. 底层算法、安全逆向或死锁级故障</strong>：别在中档试探，直接 Neon <code style="background:#eee; padding:1px 4px;">xhigh</code> 或趁 11 月底前打折甩给 Carbon。</p>
+  </section>
+
+  <!-- 章节 09 -->
+  <section style="margin: 38px 0 20px; text-align: left;">
+    <span style="display: inline-block; background: #000; color: #fff; padding: 6px 16px; font-weight: bold; font-size: 16px; border-radius: 50px; border: 2px solid #000;">
+      # 09. 一张表带走：Gemini 4 三模型实战速查表
+    </span>
+  </section>
+
+  <table style="width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 13px; border: 2px solid #000;">
+    <thead>
+      <tr>
+        <th style="padding: 8px 6px; border: 1px solid #000; text-align: left; background-color: #f2ffcc; color: #111111; font-weight: bold;">对比项</th>
+        <th style="padding: 8px 6px; border: 1px solid #000; text-align: left; background-color: #f2ffcc; color: #111111; font-weight: bold;">Hydrogen（氢）</th>
+        <th style="padding: 8px 6px; border: 1px solid #000; text-align: left; background-color: #f2ffcc; color: #111111; font-weight: bold;">Neon（氖）</th>
+        <th style="padding: 8px 6px; border: 1px solid #000; text-align: left; background-color: #f2ffcc; color: #111111; font-weight: bold;">Carbon（碳）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background: #fff;">
+        <td style="padding: 8px 6px; border: 1px solid #000; font-weight: bold;">定位</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">极速廉价工作马</td>
+        <td style="padding: 8px 6px; border: 1px solid #000; font-weight: bold; background: #f5f3ff;">全能主力工位（推荐）</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">重型深度推理兜底</td>
+      </tr>
+      <tr style="background: #f9fafb;">
+        <td style="padding: 8px 6px; border: 1px solid #000; font-weight: bold;">上下文</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">1M（100万）</td>
+        <td style="padding: 8px 6px; border: 1px solid #000; background: #f5f3ff;">1M（100万）</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">1M（100万）</td>
+      </tr>
+      <tr style="background: #fff;">
+        <td style="padding: 8px 6px; border: 1px solid #000; font-weight: bold;">API 价格</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">$1.50 / $7.50</td>
+        <td style="padding: 8px 6px; border: 1px solid #000; background: #f5f3ff;">$3.00 / $15.00<br/>(缓存 $0.15)</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">11月底前 $2/$10<br/><strong>12月起 $4/$20</strong></td>
+      </tr>
+      <tr style="background: #f9fafb;">
+        <td style="padding: 8px 6px; border: 1px solid #000; font-weight: bold;">思考档位</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">轻量可调</td>
+        <td style="padding: 8px 6px; border: 1px solid #000; font-weight: bold; background: #f5f3ff;">4 档（low~xhigh）</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">多档重度思考</td>
+      </tr>
+      <tr style="background: #fff;">
+        <td style="padding: 8px 6px; border: 1px solid #000; font-weight: bold;">最大翻车点</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">爱“帮倒忙”删补丁</td>
+        <td style="padding: 8px 6px; border: 1px solid #000; background: #f5f3ff;">硬骨头需手动切 xhigh</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">干小活慢、爱重构</td>
+      </tr>
+      <tr style="background: #f9fafb;">
+        <td style="padding: 8px 6px; border: 1px solid #000; font-weight: bold;">我的占比</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">约 20%</td>
+        <td style="padding: 8px 6px; border: 1px solid #000; font-weight: bold; background: #f5f3ff;">约 75%</td>
+        <td style="padding: 8px 6px; border: 1px solid #000;">约 5%</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 最后留一句 -->
+  <section style="margin: 36px 0 20px; text-align: left;">
+    <span style="display: inline-block; background: #000; color: #ccff00; padding: 6px 16px; font-weight: bold; font-size: 16px; border-radius: 50px; border: 2px solid #000;">
+      # 最后留一句
+    </span>
+  </section>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">以前选模型，大家总爱问：“谁跑分第一？谁最聪明？”</p>
+
+  <p style="margin: 0 0 18px; font-size: 16px; color: #222;">但当你手里同时跑着三四个真实项目、天天跟字幕漂移、MPS 卡死、声纹跑偏这些脏活累活打交道的时候，你会突然醒悟过来：</p>
+
+  <section style="background-color: #ccff00; border: 3px solid #000; padding: 16px 18px; margin: 20px 0; box-shadow: 5px 5px 0px #000;">
+    <p style="margin: 0; font-size: 16px; font-weight: 900; color: #000; line-height: 1.65;">
+      AI 编程工具拼到最后，拼的早就不是单点智商上限，而是“别在简单活上拖慢我，别在复杂活上背刺我”。
+    </p>
+  </section>
+
+  <p style="margin: 0 0 24px; font-size: 16px; color: #222;">最贵的 Carbon 不是万能解药，最便宜的 Hydrogen 也不是免费午餐。把 <strong>Neon</strong> 放上主力工位，用 <strong>Hydrogen</strong> 干脏活快活，留 <strong>Carbon</strong> 兜底最难的 5%——这才是 2026 年底这套 Gemini 4 三兄弟最舒服的打开方式。</p>
+
+  <!-- CTA 资料包与下一篇预告 -->
+  <section style="border: 3px solid #000; margin: 28px 0;">
+    <div style="background: #000; color: #fff; padding: 8px 14px; font-weight: bold; font-size: 14px;">
+      📦 资料包领取 & 下一篇预告
+    </div>
+    <div style="padding: 16px; background: #fff;">
+      <p style="margin: 0 0 10px; font-size: 15px; color: #222;">我把这次 4 个项目实测用下来的 <strong>《Gemini 4 三模型分流实战包》</strong> 整理好了（含可直接复用的 <code style="background:#f3f4f6; padding:1px 4px;">model_router.py</code> 三级路由模板、防 AI 帮倒忙红线写法模板、12 月调价成本与缓存优化清单）。</p>
+      <p style="margin: 0 0 14px; font-size: 15px; font-weight: bold; color: #000;">在公众号后台回复 <span style="background:#ccff00; padding:2px 8px; border:2px solid #000;">Gemini4</span>，直接发你。</p>
+      <p style="margin: 0; font-size: 14px; color: #444; border-top: 2px dashed #ccc; padding-top: 12px;"><strong>下一篇预告：</strong>在 <code style="background:#f3f4f6; padding:1px 4px;">MangaVoiceFlow</code> 里，光靠大模型改代码还不够，怎么用本地 VoiceStudio + 声纹/音高量化评估脚本，让 AI 配音彻底摆脱“机器朗读味”，做到真正有感情的解说腔？24 条实验样本和完整验收代码我已经跑通了，下一篇直接拆给你看。点个关注，别漏掉。</p>
+    </div>
+  </section>
+
+  <!-- 装饰性页脚（孟菲斯风） -->
+  <div style="margin-top: 40px; height: 10px; background: repeating-linear-gradient(45deg, #000, #000 10px, transparent 10px, transparent 20px); border-top: 2px solid #000; border-bottom: 2px solid #000;"></div>
+  <p style="text-align: center; font-weight: 900; margin-top: 10px; font-size: 14px; letter-spacing: 2px; color: #000;">KEEP IT REAL.</p>
+
+</section>

@@ -41,6 +41,8 @@ from core.validator import (  # noqa: E402, F401
     resolve_theme,
     validate_script,
 )
+from core.viral_scorer import auto_optimize_script, score_episode_script  # noqa: E402, F401
+from core.templates import TEMPLATE_CATALOG, build_script_from_template  # noqa: E402, F401
 
 
 def run_cmd(cmd: list[str], cwd: Path = ROOT_DIR) -> None:
@@ -50,7 +52,10 @@ def run_cmd(cmd: list[str], cwd: Path = ROOT_DIR) -> None:
 
 def _browser_args() -> list[str]:
     exe = os.environ.get("REMOTION_BROWSER_EXECUTABLE", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
-    return [f"--browser-executable={exe}"] if Path(exe).exists() else []
+    try:
+        return [f"--browser-executable={exe}"] if exe and Path(exe).exists() else []
+    except PermissionError:
+        return []
 
 
 def render_video_and_cover(
@@ -141,6 +146,7 @@ def batch_render_episodes(
     force_tts: bool = False,
     bgm_override: str | None = None,
     theme_override: str | None = None,
+    voice_override: str | None = None,
     keep_dry: bool = False,
     skip_qc: bool = False,
 ) -> None:
@@ -157,7 +163,7 @@ def batch_render_episodes(
             continue
         ep_out = OUT_DIR / slug
         mp4, cov = ep_out / f"{slug}_final.mp4", ep_out / f"{slug}_cover.jpeg"
-        if not force and not force_tts and bgm_override is None and theme_override is None:
+        if not force and not force_tts and bgm_override is None and theme_override is None and voice_override is None:
             if (arch := _find_archived_dir(slug)) is not None:
                 print(f"⚡ 跳过已发布/归档剧集: {rel} -> {arch.name}")
                 skipped += 1
@@ -180,7 +186,7 @@ def batch_render_episodes(
             failed += 1
             continue
         try:
-            ep, _ = synthesize_episode_assets(sp, force_tts=force_tts, bgm_override=bgm_override, theme_override=theme_override)
+            ep, _ = synthesize_episode_assets(sp, force_tts=force_tts, bgm_override=bgm_override, theme_override=theme_override, voice_override=voice_override)
             ep_out.mkdir(parents=True, exist_ok=True)
             props_file = ep_out / "input_props.json"
             props_file.write_text(json.dumps({"episode": {**ep, "bgmFile": None}}, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -254,13 +260,19 @@ def _build_parser() -> argparse.ArgumentParser:
         sp.add_argument("script" if name == "render" else "scripts", **({} if name == "render" else {"nargs": "*"}))
         if name == "render":
             sp.add_argument("--aspect", default="vertical", choices=["vertical", "landscape", "both"])
+            sp.add_argument("--commercial", action="store_true", help="启用商业级动态B-roll渲染器（实拍视频4.2s切镜+卡拉OK高亮字幕+SFX震动）")
         else:
             sp.add_argument("--force", action="store_true")
         sp.add_argument("--force-tts", action="store_true")
         sp.add_argument("--bgm", default=None)
         sp.add_argument("--theme", default=None, choices=["auto", *VALID_THEMES])
+        sp.add_argument("--voice", default=None, help="覆盖音色，如 voicestudio:default 或 voicestudio:<音色ID>")
         sp.add_argument("--keep-dry", action="store_true", help="保留 *_dry.mp4 干声母版")
         sp.add_argument("--no-qc", action="store_true", help="跳过视觉质检接触表生成")
+    br = sub.add_parser("broll", help="为指定剧集拉取并转码 1080x1920 30fps 免版权实拍 B-roll 视频")
+    br.add_argument("target", type=str, help="剧集 slug 或 episodes/<slug>/script.json 路径")
+    br.add_argument("--queries", default=None, help="逗号分隔的1-2词英文检索词，如 'heart,cardiac,ECG,hospital'")
+    br.add_argument("--count", type=int, default=4, help="拉取片段数量（默认 4 段）")
     tp = sub.add_parser("topic", help="（已迁移至对话内 0 成本生成 script.json）")
     tp.add_argument("topic", type=str)
     tp.add_argument("--slug", default=None)
@@ -273,6 +285,10 @@ def _build_parser() -> argparse.ArgumentParser:
     va = sub.add_parser("validate", help="静态预检分镜 script.json")
     va.add_argument("scripts", nargs="*")
     va.add_argument("--strict", action="store_true")
+    au = sub.add_parser("audit", help="6维爆款张力/吸引力/共鸣力/代入感/卡点/数据核验诊断")
+    au.add_argument("script", type=str, help="script.json 路径或剧集 slug")
+    au.add_argument("--optimize", action="store_true", help="一键自动优化机械项（张力层级/音效卡点/beatSync/短标题）并写回")
+    au.add_argument("--json", action="store_true")
     sub.add_parser("publish-info", help="0.1秒重建双平台发布文案").add_argument("script", type=str)
     cv = sub.add_parser("cover", help="极速单独重渲染 9:16 封面图")
     cv.add_argument("scripts", nargs="+")
@@ -311,11 +327,62 @@ def main() -> None:
                 print(msg)
         if total_err > 0 or (args.strict and total_warn > 0):
             sys.exit(1)
+    elif args.command == "audit":
+        raw = Path(args.script)
+        sp = raw.resolve() if raw.is_file() else (ROOT_DIR / "episodes" / args.script / "script.json")
+        if not sp.is_file():
+            sys.exit(f"❌ 找不到脚本: {sp}")
+        ep_data = json.loads(sp.read_text(encoding="utf-8"))
+        changes: list[str] = []
+        if args.optimize:
+            ep_data, changes = auto_optimize_script(ep_data)
+            sp.write_text(json.dumps(ep_data, ensure_ascii=False, indent=2), encoding="utf-8")
+        report = score_episode_script(ep_data)
+        if args.json:
+            print(json.dumps({"report": report, "changes": changes}, ensure_ascii=False, indent=2))
+        else:
+            if changes:
+                print("✨ 已自动应用优化:")
+                for c in changes:
+                    print(f"  • {c}")
+            print(f"\n🎯 6维爆款诊断总分: {report['overall']}/100 (等级 {report['grade']})")
+            for dim in report["dimensions"].values():
+                bar = "█" * (dim["score"] // 10) + "░" * (10 - dim["score"] // 10)
+                print(f"  {dim['label']:<6} [{bar}] {dim['score']:>3}/100")
+                for iss in dim["issues"][:2]:
+                    print(f"      ⚠️ {iss}")
+            fa = report["factAudit"]
+            print(f"\n🔍 数据核验: 抽取陈述 {len(fa['claims'])} 条 | 音画冲突 {len(fa['mismatches'])} 处 | 已登记信源 {fa['sourcesCount']} 条")
+            if report["suggestions"]:
+                print("\n💡 优先优化建议:")
+                for s in report["suggestions"][:5]:
+                    print(f"  [{s['priority'].upper()}] {s['text']}")
+    elif args.command == "broll":
+        from core.broll_fetcher import fetch_episode_broll, infer_queries_from_script
+        p = Path(args.target)
+        if p.is_file() and p.suffix == ".json":
+            slug, inferred = infer_queries_from_script(p)
+        else:
+            slug = args.target
+            sp = ROOT_DIR / "episodes" / slug / "script.json"
+            _, inferred = infer_queries_from_script(sp) if sp.is_file() else (slug, ["technology", "science", "city", "laboratory"])
+        queries = [q.strip() for q in args.queries.split(",") if q.strip()] if args.queries else inferred
+        fetch_episode_broll(slug, queries, target_count=args.count)
     elif args.command == "render":
         sp = Path(args.script).resolve()
         ensure_episode_assets(sp)
-        ep, _ = synthesize_episode_assets(sp, force_tts=args.force_tts, bgm_override=args.bgm, theme_override=args.theme)
-        render_video_and_cover(ep, aspect=args.aspect, keep_dry=args.keep_dry, skip_qc=args.no_qc)
+        ep, _ = synthesize_episode_assets(sp, force_tts=args.force_tts, bgm_override=args.bgm, theme_override=args.theme, voice_override=args.voice)
+        if getattr(args, "commercial", False):
+            from core.broll_fetcher import fetch_episode_broll, infer_queries_from_script
+            from core.commercial_renderer import render_commercial_episode
+            slug = ep["slug"]
+            vid_dir = PUBLIC_DIR / "episodes" / slug / "videos"
+            if not (vid_dir.is_dir() and list(vid_dir.glob("broll-*.mp4"))):
+                _, queries = infer_queries_from_script(sp)
+                fetch_episode_broll(slug, queries, target_count=4)
+            render_commercial_episode(slug)
+        else:
+            render_video_and_cover(ep, aspect=args.aspect, keep_dry=args.keep_dry, skip_qc=args.no_qc)
     elif args.command == "topic":
         sys.exit("💡 topic 命令已升级为对话内 AI 0 成本生成 episodes/<slug>/script.json，再用 `pipeline.py render` 出片。")
     elif args.command == "swap-bgm":
@@ -344,7 +411,7 @@ def main() -> None:
         targets = [Path(p).resolve() for p in args.scripts] if args.scripts else sorted((ROOT_DIR / "episodes").glob("*/script.json"))
         if not targets:
             sys.exit("⚠️ 未找到任何 script.json")
-        batch_render_episodes(targets, force=args.force, force_tts=args.force_tts, bgm_override=args.bgm, theme_override=args.theme, keep_dry=args.keep_dry, skip_qc=args.no_qc)
+        batch_render_episodes(targets, force=args.force, force_tts=args.force_tts, bgm_override=args.bgm, theme_override=args.theme, voice_override=args.voice, keep_dry=args.keep_dry, skip_qc=args.no_qc)
     elif args.command == "scout":
         import trend_scout
         res = trend_scout.scout_trends(tier_filter=args.tier, track_filter=args.track, region_filter=args.region, use_cache=not args.no_cache)

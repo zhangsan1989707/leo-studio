@@ -1,0 +1,31 @@
+{
+  "slug": "unitree-wangxingxing-robot-gpt-moment",
+  "topicId": "unitree-wangxingxing-robot-gpt-moment",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "A",
+  "track": "bigtech_capital",
+  "title": "王兴兴突发研判！机器人GPT时刻将至，DeepSeek已入场",
+  "author": "Leohang",
+  "digest": "12月10日杭州国际人工智能开放创新会议上，宇树科技王兴兴半年内第四次提前预测时间表，直言具身智能已接近GPT时刻临界点。背后是Anthropic、DeepSeek、MiniMax等中外大模型巨头集体疯狂下场造肉身。",
+  "template": "modern_minimal",
+  "collectionTag": "#AI与硅谷算力深度",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 90,
+  "scheduleDateBjt": "2026-12-13",
+  "scheduleSlotBjt": "10:02",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "style": "bigtech_editorial",
+    "layout": "news_red_gold_headline",
+    "bgImage": "assets/photo-04-server-rack.jpg",
+    "fgImage": "assets/photo-01-embodied-hardware.jpg",
+    "badge": "具身临界 · 大佬研判",
+    "h1": "机器人GPT时刻将至！",
+    "h2": "DeepSeek已重金入场",
+    "h2Color": "#FACC15",
+    "sub": "王兴兴4次提前预测，明年迎来大爆发？"
+  },
+  "photos": []
+}

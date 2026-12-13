@@ -1,0 +1,83 @@
+{
+  "total_sec": 49.31,
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "航天史诗 · 01",
+      "headline": "人类拍过最远的一张地球照片",
+      "narration": "1990年2月14日，飞离地球六十四亿公里的旅行者一号，在关闭相机前最后一次掉转镜头，回望了一眼家园。",
+      "sub": "1990 年 · 距离地球 64 亿公里\n旅行者一号关机前，最后一次回望家园",
+      "highlight": "64 亿公里",
+      "audio": "/Users/USER/project/kepu-video/episodes/pale-blue-dot-012px/vo_clips/b01.mp3",
+      "audio_dur": 9.408,
+      "start_sec": 0.25,
+      "end_sec": 8.016,
+      "dur": 7.766
+    },
+    {
+      "id": "b02",
+      "chapter": "0.12 像素 · 02",
+      "headline": "整个地球，只占 0.12 个像素点",
+      "narration": "照片传回地球那一刻，所有科学家都沉默了。在漆黑的宇宙与一缕微弱阳光中，整个地球小到只占零点一二个像素。",
+      "sub": "在一缕微弱的太阳光束里\n整个地球，只占不到 0.12 个像素点",
+      "highlight": "0.12 个像素点",
+      "audio": "/Users/USER/project/kepu-video/episodes/pale-blue-dot-012px/vo_clips/b02.mp3",
+      "audio_dur": 10.68,
+      "start_sec": 8.016,
+      "end_sec": 16.8,
+      "dur": 8.784
+    },
+    {
+      "id": "b03",
+      "chapter": "暗淡蓝点 · 03",
+      "headline": "人类全部历史，都挤在这粒尘埃里",
+      "narration": "天文学家卡尔萨根说：你爱过的所有人、所有的骄傲与痛苦、帝王将相与平凡你我，全都生存在这粒悬浮在阳光里的微尘上。",
+      "sub": "你爱过的所有人、所有的骄傲与痛苦\n全都发生在这粒悬浮在阳光里的微尘上",
+      "highlight": "悬浮在阳光里的微尘",
+      "audio": "/Users/USER/project/kepu-video/episodes/pale-blue-dot-012px/vo_clips/b03.mp3",
+      "audio_dur": 10.392,
+      "start_sec": 16.8,
+      "end_sec": 25.354,
+      "dur": 8.554
+    },
+    {
+      "id": "b04",
+      "chapter": "缩小烦恼 · 04",
+      "headline": "把镜头拉远，天大的焦虑突然变小了",
+      "narration": "刚才让你喘不过气的失误、一次冷眼、一场争吵，放回这六十四亿公里外的镜头里，甚至连一粒尘埃的影子都看不见。",
+      "sub": "此刻让你喘不过气的失误与内耗\n放回 64 亿公里外，不过是一阵极小的风",
+      "highlight": "一阵极小的风",
+      "audio": "/Users/USER/project/kepu-video/episodes/pale-blue-dot-012px/vo_clips/b04.mp3",
+      "audio_dur": 9.408,
+      "start_sec": 25.354,
+      "end_sec": 33.26,
+      "dur": 7.906
+    },
+    {
+      "id": "b05",
+      "chapter": "唯一家园 · 05",
+      "headline": "宇宙很大，但值得珍惜的都在这里",
+      "narration": "镜头拉远不是为了说人生毫无意义，恰恰相反——茫茫宇宙里，这是我们唯一拥有的家，也是我们彼此相遇的唯一坐标。",
+      "sub": "茫茫宇宙里，这是我们唯一拥有的家\n也是你我能够彼此相遇的唯一坐标",
+      "highlight": "唯一坐标",
+      "audio": "/Users/USER/project/kepu-video/episodes/pale-blue-dot-012px/vo_clips/b05.mp3",
+      "audio_dur": 9.384,
+      "start_sec": 33.26,
+      "end_sec": 41.148,
+      "dur": 7.887
+    },
+    {
+      "id": "b06",
+      "chapter": "温柔相待 · 06",
+      "headline": "善待自己，也善待这粒蓝点上的人",
+      "narration": "别再为不值得的小事反复折磨自己了。今夜抬头看看天空，对自己温柔一点，也对身边的人温柔一点。",
+      "sub": "别再为小事反复折磨自己\n对这粒蓝点上的自己和身边人，温柔一点",
+      "highlight": "温柔一点",
+      "audio": "/Users/USER/project/kepu-video/episodes/pale-blue-dot-012px/vo_clips/b06.mp3",
+      "audio_dur": 8.76,
+      "start_sec": 41.148,
+      "end_sec": 49.306,
+      "dur": 8.158
+    }
+  ]
+}

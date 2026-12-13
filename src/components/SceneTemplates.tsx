@@ -6,8 +6,10 @@ import {
   BorderBeam,
   CountUp,
   FocusSpotlight,
+  GsapReveal,
   Kicker,
   LightSweep,
+  LottieBadge,
   Marker,
   Pop,
   SceneCtx,
@@ -15,6 +17,7 @@ import {
   SpotlightOverlay,
   Sticker,
   TitleReveal,
+  gsapEase,
   resolveCue,
   useCue,
 } from './fx';
@@ -24,6 +27,10 @@ import { CollageScene } from './CollageScene';
 import { ShowcaseCardScene } from './ShowcaseCardScene';
 import { BeforeAfterScene } from './BeforeAfterScene';
 import { VideoScene } from './VideoScene';
+import { PsychScene } from './PsychScene';
+import { CurveScene } from './CurveScene';
+import { HexMapScene } from './HexMapScene';
+import { DramaStageScene } from './DramaStageScene';
 import { adaptLegacyScene } from './legacyAdapter';
 
 const shakeOf = (frame: number, start: number, strength = 16, n = 12) => {
@@ -35,11 +42,15 @@ const shakeOf = (frame: number, start: number, strength = 16, n = 12) => {
 
 const resolveAsset = (s: string) => (/^https?:\/\//i.test(s) ? s : staticFile(s));
 
-const Box: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
-  <div style={{ position: 'absolute', top: 240, left: 56, right: 56, height: 1000, fontFamily: FONT, display: 'flex', flexDirection: 'column', ...style }}>
-    {children}
-  </div>
-);
+const Box: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => {
+  const { width, height } = useVideoConfig();
+  const isLandscape = width > height;
+  return (
+    <div style={{ position: 'absolute', top: isLandscape ? 105 : 240, left: isLandscape ? 120 : 56, right: isLandscape ? 120 : 56, height: isLandscape ? 775 : 1000, fontFamily: FONT, display: 'flex', flexDirection: 'column', ...style }}>
+      {children}
+    </div>
+  );
+};
 
 const Header: React.FC<{ v: SceneVisual }> = ({ v }) => {
   const titleStart = useCue(v.titleAt, 4);
@@ -218,8 +229,10 @@ const MediaScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, duratio
   const eStart = useCue(v.explain?.at, Math.max(36, Math.round(duration * 0.48)));
   if (!m) return null;
 
+  const { width: vw, height: vh } = useVideoConfig();
+  const isLandscape = vw > vh;
   const imgSrc = resolveAsset(m.src);
-  const boxHeight = ({ '16:9': 560, '4:3': 660, '1:1': 740 } as const)[m.aspect ?? '16:9'];
+  const boxHeight = isLandscape ? 465 : ({ '16:9': 560, '4:3': 660, '1:1': 740 } as const)[m.aspect ?? '16:9'];
   const prog = interpolate(frame, [0, Math.max(45, duration)], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const focusSpring = spring({ frame: Math.max(0, frame - focusStart), fps, config: { damping: 18, stiffness: 90 } });
   const focusX = m.spotlight?.x ?? 52;
@@ -242,11 +255,11 @@ const MediaScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, duratio
   const scanY = interpolate((frame - focusStart) % 48, [0, 48], [8, 92], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   return (
-    <Box style={{ right: 86 }}>
+    <Box style={{ right: isLandscape ? 120 : 86 }}>
       <Header v={v} />
       <Pop start={0} from="up">
         <div style={{ position: 'relative', height: boxHeight, borderRadius: th.radius, border: `4px solid ${th.accent}`, background: th.card, overflow: 'hidden', boxShadow: `0 22px 58px ${th.accentGlow}, ${th.cardShadow}` }}>
-          <Img src={imgSrc} style={{ width: '100%', height: '100%', objectFit: 'cover', transformOrigin: `${focusX}% ${focusY}%`, transform: imgTransform }} />
+          <Img src={imgSrc} style={{ width: '100%', height: '100%', objectFit: isLandscape ? 'contain' : 'cover', transformOrigin: `${focusX}% ${focusY}%`, transform: imgTransform }} />
           <LightSweep start={12} every={72} />
           <BorderBeam color={th.accent} borderRadius={th.radius} strokeWidth={3.5} durationFrames={90} delay={0} />
           {m.spotlight && <FocusSpotlight x={m.spotlight.x} y={m.spotlight.y} size={m.spotlight.size} label={m.spotlight.label} start={focusStart} color={th.accent} />}
@@ -279,8 +292,8 @@ const MediaScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, duratio
         </div>
       </Pop>
       {v.explain && frame >= eStart && (
-        <Pop start={eStart} from="up" style={{ marginTop: 26 }}>
-          <div style={{ position: 'relative', background: th.cardActive, borderLeft: `14px solid ${th.accent}`, borderRadius: th.radius, padding: '20px 26px', color: th.text, fontSize: 39, fontWeight: 900, lineHeight: 1.42, boxShadow: th.cardShadow, overflow: 'hidden' }}>
+        <Pop start={eStart} from="up" style={{ marginTop: isLandscape ? 14 : 26 }}>
+          <div style={{ position: 'relative', background: th.cardActive, borderLeft: `14px solid ${th.accent}`, borderRadius: th.radius, padding: isLandscape ? '14px 22px' : '20px 26px', color: th.text, fontSize: isLandscape ? 30 : 39, fontWeight: 900, lineHeight: 1.42, boxShadow: th.cardShadow, overflow: 'hidden' }}>
             <Marker start={eStart + 3}>{v.explain.text}</Marker>
           </div>
           <Sfx kind="ding" at={eStart} volume={0.5} />
@@ -293,42 +306,135 @@ const MediaScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, duratio
 
 /* ============ 4. OUTRO ============ */
 const CheckItem: React.FC<{ item: CueText; fallback: number; idx: number }> = ({ item, fallback, idx }) => {
-  const frame = useCurrentFrame();
   const th = useTheme();
   const at = useCue(item.at, fallback);
-  const p = interpolate(frame - at, [0, 8], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
-    <Pop start={at} from="left">
-      <div style={{ display: 'flex', alignItems: 'center', gap: 18, background: th.card, borderRadius: th.radius, padding: '15px 22px', border: `2px solid ${th.cardBorder}`, boxShadow: th.cardShadow }}>
-        <svg width={44} height={44} style={{ flexShrink: 0 }}>
-          <rect x={2} y={2} width={40} height={40} rx={11} fill={p > 0.2 ? th.accent : 'transparent'} stroke={th.accent} strokeWidth={4} />
-          <path d="M 11 23 L 19 31 L 34 14" stroke={th.accentText} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={48} strokeDashoffset={48 * (1 - p)} />
-        </svg>
+    <GsapReveal start={at} preset="slideLeft" durationFrames={15} distance={36}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16, background: th.card, borderRadius: th.radius, padding: '15px 22px', border: `2px solid ${th.cardBorder}`, boxShadow: th.cardShadow }}>
+        <LottieBadge preset="check" size={44} start={at} loop={false} style={{ flexShrink: 0 }} />
         <span style={{ color: th.text, fontSize: 34, fontWeight: 900, lineHeight: 1.3 }}>
           <span style={{ color: th.accent }}>{idx + 1}.</span> {item.text}
         </span>
       </div>
-    </Pop>
+    </GsapReveal>
   );
 };
 
-const OutroScene: React.FC<{ v: SceneVisual; accountName: string; duration: number }> = ({ v, accountName, duration }) => {
+const OutroScene: React.FC<{ v: SceneVisual; accountName: string; duration: number; minimalChannelsMode?: boolean }> = ({
+  v,
+  accountName,
+  duration,
+  minimalChannelsMode = false,
+}) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
   const th = useTheme();
   const items = (v.checklist ?? []).slice(0, 3);
-  const qStart = 2;
-  const ctaStart = 14;
+  const summary = v.summaryCard;
+  const qStart = summary ? 6 : 2;
+  const ctaStart = summary ? 10 : 14;
   const pulse = 1 + Math.sin(frame / 4) * 0.035;
   const tap = spring({ frame: Math.max(0, (frame - ctaStart) % 24), fps, config: { damping: 10 } });
   const remainRatio = interpolate(frame, [0, Math.max(15, duration)], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const cardEnter = spring({ frame, fps, config: { damping: 16, stiffness: 120, mass: 0.9 } });
 
   return (
-    <Box style={{ right: 86, justifyContent: 'flex-start' }}>
-      <Header v={v} />
+    <Box style={{ right: isLandscape ? 120 : 86, justifyContent: 'flex-start' }}>
+      {(v.kicker || v.title) && <Header v={v} />}
+      {summary && (
+        <div
+          style={{
+            background: th.card,
+            border: `2px solid ${th.cardBorder}`,
+            borderRadius: th.radius,
+            padding: isLandscape ? '16px 24px' : '22px 26px',
+            boxShadow: th.cardShadow,
+            marginBottom: isLandscape ? 14 : 20,
+            transform: `translateY(${(1 - cardEnter) * 14}px)`,
+            opacity: 0.4 + cardEnter * 0.6,
+          }}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <div
+              style={{
+                fontFamily: th.serifTitle ? SERIF_FONT : FONT,
+                fontSize: isLandscape ? 34 : 44,
+                fontWeight: 900,
+                color: th.text,
+                lineHeight: 1.2,
+              }}
+            >
+              {summary.title}
+            </div>
+            {summary.subtitle && (
+              <div style={{ fontSize: isLandscape ? 20 : 24, fontWeight: 700, color: th.muted }}>
+                {summary.subtitle}
+              </div>
+            )}
+          </div>
+          <div style={{ height: 1, background: th.line, margin: isLandscape ? '10px 0 12px' : '14px 0 16px' }} />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: isLandscape ? 10 : 14 }}>
+            {summary.items.map((item, i) => {
+              const itemStart = 3 + i * 5;
+              const itemRaw = Math.max(0, Math.min(1, (frame - itemStart) / 14));
+              const itemP = frame < itemStart ? 0 : gsapEase('back.out(1.6)', itemRaw);
+              const itemOp = frame < itemStart ? 0 : Math.min(1, (frame - itemStart) / 5);
+              const badgeColor = toneColor(item.tone, th);
+              const badgeText =
+                item.tone === 'red'
+                  ? '#FFFFFF'
+                  : item.tone === 'white' || item.tone === 'cyan' || item.tone === 'green'
+                    ? th.isLight
+                      ? '#FFFFFF'
+                      : '#050507'
+                    : th.accentText;
+              return (
+                <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 14, opacity: itemOp, transform: `translateY(${(1 - itemP) * 18}px)` }}>
+                  <div
+                    style={{
+                      width: isLandscape ? 34 : 40,
+                      height: isLandscape ? 34 : 40,
+                      borderRadius: 10,
+                      background: badgeColor,
+                      color: badgeText,
+                      fontSize: isLandscape ? 20 : 24,
+                      fontWeight: 900,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                      marginTop: 2,
+                    }}
+                  >
+                    {i + 1}
+                  </div>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div
+                      style={{
+                        color: th.text,
+                        fontSize: isLandscape ? 28 : 36,
+                        fontWeight: 800,
+                        lineHeight: 1.28,
+                      }}
+                    >
+                      {item.label}
+                    </div>
+                    {item.desc && (
+                      <div style={{ color: th.muted, fontSize: isLandscape ? 21 : 25, fontWeight: 600, lineHeight: 1.35, marginTop: 2 }}>
+                        {item.desc}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
       {v.question && (
-        <Pop start={qStart} from="up" style={{ marginBottom: 22 }}>
-          <div style={{ position: 'relative', background: th.isLight ? th.text : '#FFFFFF', color: th.isLight ? th.bg : '#000000', borderRadius: th.radius, padding: '22px 28px', fontSize: 42, fontWeight: 900, lineHeight: 1.32, boxShadow: `0 16px 44px ${th.accentGlow}, ${th.cardShadow}`, border: `4px solid ${th.accent}`, overflow: 'hidden' }}>
+        <Pop start={qStart} from="up" style={{ marginBottom: isLandscape ? 14 : 22 }}>
+          <div style={{ position: 'relative', background: th.isLight ? th.text : '#FFFFFF', color: th.isLight ? th.bg : '#000000', borderRadius: th.radius, padding: isLandscape ? '16px 24px' : '20px 26px', fontSize: isLandscape ? 32 : 40, fontWeight: 900, lineHeight: 1.32, boxShadow: `0 16px 44px ${th.accentGlow}, ${th.cardShadow}`, border: `4px solid ${th.accent}`, overflow: 'hidden' }}>
             💬 {v.question}
             <LightSweep start={qStart + 6} every={50} />
           </div>
@@ -342,30 +448,66 @@ const OutroScene: React.FC<{ v: SceneVisual; accountName: string; duration: numb
           ))}
         </div>
       )}
-      <Pop start={ctaStart} from="up" style={{ marginTop: 26 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 18, background: th.accent, borderRadius: 999, padding: '14px 18px', transform: `scale(${pulse})`, position: 'relative', boxShadow: `0 14px 36px ${th.accentGlow}`, overflow: 'hidden' }}>
-          <div style={{ width: 78, height: 78, borderRadius: '50%', overflow: 'hidden', border: `4px solid ${th.accentText}`, flexShrink: 0 }}>
-            <Img src={staticFile('brand/logo.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+      <Pop start={ctaStart} from="up" style={{ marginTop: summary ? 16 : 26 }}>
+        {minimalChannelsMode ? (
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 14,
+                background: th.accent,
+                color: th.accentText,
+                borderRadius: 999,
+                padding: isLandscape ? '12px 36px' : '16px 46px',
+                transform: `scale(${pulse * interpolate(tap, [0, 1], [1.04, 1])})`,
+                position: 'relative',
+                boxShadow: `0 14px 36px ${th.accentGlow}`,
+                overflow: 'hidden',
+              }}
+            >
+              <span style={{ fontSize: isLandscape ? 30 : 36, fontWeight: 900, letterSpacing: 1.5, lineHeight: 1.15 }}>
+                {v.cta ?? '关注我'}
+              </span>
+              <LightSweep start={ctaStart + 4} every={45} />
+            </div>
+            <div style={{ width: '68%', marginTop: 14, height: 4, borderRadius: 999, background: 'rgba(255,255,255,0.14)', overflow: 'hidden' }}>
+              <div style={{ width: `${remainRatio * 100}%`, height: '100%', background: th.accent, borderRadius: 999 }} />
+            </div>
           </div>
-          <div style={{ flex: 1, color: th.accentText, fontSize: 34, fontWeight: 900, lineHeight: 1.2 }}>
-            {v.cta ?? `关注@${accountName} 每天扒 1 个免费开源神器`}
-          </div>
-          <div style={{ background: th.red, color: '#fff', fontSize: 34, fontWeight: 900, padding: '12px 24px', borderRadius: 999, flexShrink: 0, transform: `scale(${interpolate(tap, [0, 1], [1.08, 1])})` }}>
-            +关注
-          </div>
-          <LightSweep start={ctaStart + 4} every={45} />
-        </div>
-        <div style={{ marginTop: 14, height: 6, borderRadius: 999, background: 'rgba(255,255,255,0.16)', overflow: 'hidden' }}>
-          <div style={{ width: `${remainRatio * 100}%`, height: '100%', background: th.accent, borderRadius: 999 }} />
-        </div>
+        ) : (
+          <>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 18, background: th.accent, borderRadius: 999, padding: '14px 18px', transform: `scale(${pulse})`, position: 'relative', boxShadow: `0 14px 36px ${th.accentGlow}`, overflow: 'hidden' }}>
+              <div style={{ width: 78, height: 78, borderRadius: '50%', overflow: 'hidden', border: `4px solid ${th.accentText}`, flexShrink: 0 }}>
+                <Img src={staticFile('brand/logo.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              </div>
+              <div style={{ flex: 1, color: th.accentText, fontSize: 34, fontWeight: 900, lineHeight: 1.2 }}>
+                {v.cta ?? `关注@${accountName} 每天扒 1 个免费开源神器`}
+              </div>
+              <div style={{ background: th.red, color: '#fff', fontSize: 34, fontWeight: 900, padding: '12px 24px', borderRadius: 999, flexShrink: 0, transform: `scale(${interpolate(tap, [0, 1], [1.08, 1])})` }}>
+                +关注
+              </div>
+              <LightSweep start={ctaStart + 4} every={45} />
+            </div>
+            <div style={{ marginTop: 14, height: 6, borderRadius: 999, background: 'rgba(255,255,255,0.16)', overflow: 'hidden' }}>
+              <div style={{ width: `${remainRatio * 100}%`, height: '100%', background: th.accent, borderRadius: 999 }} />
+            </div>
+          </>
+        )}
         <Sfx kind="ding" at={ctaStart} volume={0.5} />
       </Pop>
     </Box>
   );
 };
 
-/* ============ 入口路由（9 大主力 + legacyAdapter 兼容全部 18 种历史分镜） ============ */
-export const SceneRenderer: React.FC<{ scene: SceneItem; accountName: string; duration: number }> = ({ scene, accountName, duration }) => {
+/* ============ 入口路由（10 大主力 + legacyAdapter 兼容全部 19 种分镜） ============ */
+export const SceneRenderer: React.FC<{
+  scene: SceneItem;
+  accountName: string;
+  duration: number;
+  minimalChannelsMode?: boolean;
+}> = ({ scene, accountName, duration, minimalChannelsMode }) => {
   const v = scene.visual;
   switch (scene.type) {
     case 'hook':
@@ -384,8 +526,16 @@ export const SceneRenderer: React.FC<{ scene: SceneItem; accountName: string; du
       return <ShowcaseCardScene scene={scene} />;
     case 'beforeafter':
       return <BeforeAfterScene scene={scene} />;
+    case 'psych':
+      return <PsychScene v={v} duration={duration} />;
+    case 'curve':
+      return <CurveScene v={v} duration={duration} />;
+    case 'hexmap':
+      return <HexMapScene v={v} duration={duration} />;
+    case 'dramastage':
+      return <DramaStageScene v={v} duration={duration} />;
     case 'outro':
-      return <OutroScene v={v} accountName={accountName} duration={duration} />;
+      return <OutroScene v={v} accountName={accountName} duration={duration} minimalChannelsMode={minimalChannelsMode} />;
     case 'flow':
     case 'versus':
     case 'bars':

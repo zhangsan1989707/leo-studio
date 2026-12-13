@@ -1,0 +1,137 @@
+<!-- ⚠️ 标题请在微信公众号编辑器中单独填写：MCP 2026新规范落地：3个我每天必挂的开源MCP（附一键配置） -->
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif; line-height: 1.8; color: #333333; padding: 15px; max-width: 100%; box-sizing: border-box; background-color: #ffffff; text-indent: 0; font-size: 15px;">
+
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
+        <tr>
+            <td style="background-color: #eef2ff; border-left: 5px solid #4f46e5; padding: 16px 18px; text-align: left;">
+                <p style="margin: 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;">MCP 已经进了 Linux 基金会并升级无状态新规范，但装 20 个 MCP 只会撑爆上下文——每天高频用得上的，其实就这 3 个。</p>
+            </td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">很多人刚接触 MCP（Model Context Protocol）时都犯过同一个毛病：逛一圈开源榜单，一口气给 Claude Code 或 Cursor 挂上十几个 MCP 服务器。结果对话还没开始，光工具定义（Tool Schema）就吃掉上万 Token，响应变慢，模型还老选错工具。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">到了 2026 年下半年，MCP 已经由 Linux 基金会旗下的 Agentic AI Foundation（AAIF）正式托管，7 月发布的 <strong style="color: #4f46e5;">MCP 2026-07-28 新规范</strong> 也落地了无状态协议核心和基于 Header 的路由机制，稳定性比早期高了一大截。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">趁着规范成熟，我把自己日常高频使用的 MCP 做了减法，砍掉花哨的玩具，<strong style="color: #4f46e5;">最后只留下 3 个每天都在干脏活累活的开源 MCP</strong>。这篇直接给配置命令、真实使用场景和防 Token 膨胀的避坑法。</p>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #4f46e5; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">01</span>
+        <span style="display: inline-block; font-size: 19px; color: #4f46e5; font-weight: bold; vertical-align: middle; margin-left: 8px;">为什么只留 3 个？MCP 挂载的铁律</span>
+    </h2>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">每多挂一个 MCP，客户端就要在每次请求里把它的全部工具列表、参数说明塞进上下文。挂 15 个 MCP，等于让 AI 每天背着 30 斤工具箱去拧一颗螺丝。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">我的筛选标准就三条：<strong style="color: #4f46e5;">能不能省掉频繁切窗口复制粘贴？能不能拿到 AI 原本看不到的实时现场数据？每天至少用得上 2 次吗？</strong> 过完这三关，剩下的就只有下面三位。</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 16px 0 22px 0; font-size: 13px; border: 1px solid #c7d2fe;">
+        <thead>
+            <tr>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #c7d2fe; background-color: #e8ecff; color: #312e81; font-weight: bold;">序号</th>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #c7d2fe; background-color: #e8ecff; color: #312e81; font-weight: bold;">开源 MCP</th>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #c7d2fe; background-color: #e8ecff; color: #312e81; font-weight: bold;">解决的核心痛点</th>
+                <th style="padding: 9px 8px; text-align: left; border: 1px solid #c7d2fe; background-color: #e8ecff; color: #312e81; font-weight: bold;">推荐运行模式</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;">01</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;"><strong style="color: #4f46e5;">chrome-devtools-mcp</strong></td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">AI 写完前端看不见报错和网络请求，全靠人肉截图粘贴</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;"><code style="background-color: #f3f4f6; color: #4f46e5; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">--autoConnect</code> 或 <code style="background-color: #f3f4f6; color: #4f46e5; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">--isolated</code></td>
+            </tr>
+            <tr style="background-color: #f8fbff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;">02</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;"><strong style="color: #4f46e5;">代码图谱/符号索引 MCP</strong></td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">大型仓库里 AI 盲目 <code style="background-color: #f3f4f6; color: #4f46e5; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">cat</code> 整个目录，Token 烧飞还找错文件</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">按项目根目录按需挂载</td>
+            </tr>
+            <tr style="background-color: #ffffff;">
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333; font-weight: bold;">03</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;"><strong style="color: #4f46e5;">文档/仓库协作 MCP（如 GitHub / Context7）</strong></td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">AI 拿过时训练数据瞎编新版 SDK API，改半天跑不通</td>
+                <td style="padding: 8px; border: 1px solid #e5eef7; color: #333333;">仅查最新官方文档与 PR 时触发</td>
+            </tr>
+        </tbody>
+    </table>
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/01-mcp-top3.png" alt="3个高频开源MCP打通浏览器、代码库与最新文档" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e2e8f0;" />
+    </p>
+    <p style="margin: 0 0 22px 0; text-align: center; font-size: 12px; color: #888888; text-indent: 0;">▲ 3个高频开源MCP打通浏览器、代码库与最新文档</p>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #4f46e5; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">02</span>
+        <span style="display: inline-block; font-size: 19px; color: #4f46e5; font-weight: bold; vertical-align: middle; margin-left: 8px;">3 个必挂 MCP 的一键配置与实战用法</span>
+    </h2>
+    <h3 style="margin: 24px 0 12px 0; font-size: 16px; color: #1e293b; border-left: 4px solid #4f46e5; padding-left: 10px; text-align: left;">1. 浏览器排错神器：<code style="background-color: #f3f4f6; color: #4f46e5; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">chrome-devtools-mcp</code>（Google 官方开源）</h3>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">写前端、调接口、查样式错位时，以前最烦的是自己在 Chrome F12 里复制 Console 红字、切 Network 抄返回 JSON，再粘回终端让 AI 修。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">挂上 Google 官方开源的 <code style="background-color: #f3f4f6; color: #4f46e5; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">chrome-devtools-mcp</code> 以后，Claude Code 可以直接读控制台报错、抓网络请求、看 DOM 结构甚至执行页面脚本。一行命令就能全局装进 Claude Code：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0; border: 1px solid #d0d7de;">
+        <tr>
+            <td style="background-color: #eaf0f6; color: #1f2937; padding: 7px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #d0d7de; text-align: left;">
+                Bash · Shell
+            </td>
+        </tr>
+        <tr>
+            <td style="background-color: #f6f8fa; color: #24292f; padding: 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">
+                #&nbsp;基础版：默认启动受控浏览器实例<br>
+claude&nbsp;mcp&nbsp;add&nbsp;chrome-devtools&nbsp;--&nbsp;npx&nbsp;-y&nbsp;chrome-devtools-mcp@latest<br>
+<br>
+#&nbsp;进阶版&nbsp;A：复用你当前已登录的&nbsp;Chrome（适合测本地后台/已登录站点）<br>
+claude&nbsp;mcp&nbsp;add&nbsp;chrome-devtools&nbsp;--&nbsp;npx&nbsp;-y&nbsp;chrome-devtools-mcp@latest&nbsp;--autoConnect<br>
+<br>
+#&nbsp;进阶版&nbsp;B：纯净临时隔离实例（退出自动清空数据，适合自动化回归）<br>
+claude&nbsp;mcp&nbsp;add&nbsp;chrome-devtools&nbsp;--&nbsp;npx&nbsp;-y&nbsp;chrome-devtools-mcp@latest&nbsp;--isolated
+            </td>
+        </tr>
+    </table>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">用 <code style="background-color: #f3f4f6; color: #4f46e5; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">--autoConnect</code> 时有个小前提：先在 Chrome 地址栏打开 <code style="background-color: #f3f4f6; color: #4f46e5; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">chrome://inspect/#remote-debugging</code> 把远程调试开关打开，否则连不上当前窗口。如果你更习惯手动管 JSON 配置，直接贴进 MCP 配置文件也行：</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0; border: 1px solid #d0d7de;">
+        <tr>
+            <td style="background-color: #eaf0f6; color: #1f2937; padding: 7px 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12px; font-weight: bold; border-bottom: 1px solid #d0d7de; text-align: left;">
+                JSON · Config
+            </td>
+        </tr>
+        <tr>
+            <td style="background-color: #f6f8fa; color: #24292f; padding: 14px; font-family: SFMono-Regular, Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.65; text-align: left; word-break: break-all; text-indent: 0;">
+                {<br>
+&nbsp;&nbsp;&quot;mcpServers&quot;:&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;chrome-devtools&quot;:&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;command&quot;:&nbsp;&quot;npx&quot;,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;args&quot;:&nbsp;[&quot;-y&quot;,&nbsp;&quot;chrome-devtools-mcp@latest&quot;,&nbsp;&quot;--isolated&quot;]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;}<br>
+}
+            </td>
+        </tr>
+    </table>
+    <h3 style="margin: 24px 0 12px 0; font-size: 16px; color: #1e293b; border-left: 4px solid #4f46e5; padding-left: 10px; text-align: left;">2. 大仓库防迷路：代码知识图谱 MCP（如 <code style="background-color: #f3f4f6; color: #4f46e5; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">codebase-memory-mcp</code>）</h3>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">几万行以上的项目里，最烧 Token 的动作就是 AI 一通 <code style="background-color: #f3f4f6; color: #4f46e5; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">grep</code> 加全量读文件。挂上代码符号图谱类 MCP 后，工具会提前把仓库里的函数定义、调用链、依赖关系建成轻量索引图。</p>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">AI 查“哪个接口改了订单状态”时，不用把 20 个文件全读进上下文，直接走图谱查询定位到精确的 3 个函数和行号，响应速度和 Token 消耗能同时降一个档次。</p>
+    <h3 style="margin: 24px 0 12px 0; font-size: 16px; color: #1e293b; border-left: 4px solid #4f46e5; padding-left: 10px; text-align: left;">3. 防幻觉查文档：最新文档 / GitHub MCP</h3>
+    <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">大模型训练数据永远滞后于最新框架版本（比如 Next.js、Tailwind 或新出的云 SDK 参数改动）。挂一个文档检索或 GitHub MCP，让 AI 在写依赖外部库的代码前先拉一眼当前版本的真实文档和类型定义，能直接把“API 名字编造、参数已废弃”的返工砍掉一大半。</p>
+    <p style="margin: 20px 0 8px 0; text-align: center;">
+        <img src="assets/02-mcp-context-budget.png" alt="MCP无状态路由与按需调用减少上下文膨胀" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e2e8f0;" />
+    </p>
+    <p style="margin: 0 0 22px 0; text-align: center; font-size: 12px; color: #888888; text-indent: 0;">▲ MCP无状态路由与按需调用减少上下文膨胀</p>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #4f46e5; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">03</span>
+        <span style="display: inline-block; font-size: 19px; color: #4f46e5; font-weight: bold; vertical-align: middle; margin-left: 8px;">挂载 MCP 最容易踩的 2 个坑</span>
+    </h2>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 18px 0;">
+        <tr>
+            <td style="background-color: #fffaf0; border-left: 5px solid #ff9800; padding: 14px 16px; text-align: left;">
+                <p style="margin: 0 0 10px 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;"><strong style="color: #d97706;">【坑 1：所有项目全局硬挂 10+ 个 MCP】</strong>正确做法是<strong style="color: #4f46e5;">项目级按需挂载</strong>。写纯后端 Python 脚本的仓库，根本不需要加载 <code style="background-color: #f3f4f6; color: #4f46e5; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">chrome-devtools-mcp</code>；用项目目录下的 <code style="background-color: #f3f4f6; color: #4f46e5; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">.mcp.json</code> 做按需隔离，既快又省钱。</p>
+                <p style="margin: 0 0 0 0; font-size: 14px; color: #333333; line-height: 1.7; text-indent: 0;"><strong style="color: #d97706;">【坑 2：直接把 <code style="background-color: #f3f4f6; color: #4f46e5; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">--autoConnect</code> 放给高风险自动任务】</strong>复用你日常登录的浏览器虽然方便，但意味着 AI 能碰到你已登录的后台 Cookie。只要涉及无人值守脚本或不可信网页测试，务必切回 <code style="background-color: #f3f4f6; color: #4f46e5; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">--isolated</code> 隔离模式，别拿日常主账号冒险。</p>
+            </td>
+        </tr>
+    </table>
+    <h2 style="margin: 34px 0 18px 0; text-align: left; line-height: 32px;">
+        <span style="display: inline-block; background-color: #4f46e5; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; vertical-align: middle;">✓</span>
+        <span style="display: inline-block; font-size: 19px; color: #4f46e5; font-weight: bold; vertical-align: middle; margin-left: 8px;">写在最后</span>
+    </h2>
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0 22px 0;">
+        <tr>
+            <td style="background-color: #fff5f0; border-left: 5px solid #ff6b35; padding: 18px; text-align: left;">
+                <p style="margin: 0 0 12px 0; font-size: 15px; color: #333333; text-indent: 0;">MCP 进到 2026 年的无状态成熟期后，拼的已经不是“谁装的插件多”，而是<strong style="color: #4f46e5;">用最少的工具槽位，打通 AI 原本瞎掉的那几块现场信息（浏览器控制台、大仓库调用链、最新文档）</strong>。</p>
+                <p style="margin: 0 0 0 0; font-size: 15px; color: #333333; text-indent: 0;"><strong style="color: #4f46e5;">你现在每天都在用的 MCP 是哪几个？有没有踩过“装了一堆结果拖慢速度”的坑？</strong> 欢迎在评论区晒出你的清单。</p>
+            </td>
+        </tr>
+    </table>
+    <section style="border-top: 1px dashed #cbd5e1; padding-top: 16px; font-size: 14px; color: #64748b; text-indent: 0;">
+        <p style="margin: 0; text-indent: 0; line-height: 1.75;">📦 需要这 3 个开源 MCP 的 <strong style="color: #4f46e5;">完整 <code style="background-color: #f3f4f6; color: #4f46e5; padding: 2px 5px; border-radius: 3px; font-size: 13px; font-family: SFMono-Regular, Consolas, Menlo, monospace;">.mcp.json</code> 按项目隔离模板</strong>，可以在公众号后台回复 <strong style="color: #4f46e5;">【MCP三件套】</strong> 获取；也可以点底部合集 <strong style="color: #4f46e5;">#Claude Code 实战</strong>，把之前的 Hooks 和配置教程一并收齐。</p>
+    </section>
+
+</div>

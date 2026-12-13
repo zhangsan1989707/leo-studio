@@ -2,7 +2,7 @@ import React, { useContext, useId } from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { PsychBeat, PsychMetaphor, SceneVisual, Tone } from '../types';
 import { FONT, SERIF_FONT, useTheme } from './Theme';
-import { SceneCtx, resolveCue } from './fx';
+import { LottieBadge, SceneCtx, resolveCue, useGsapProgress } from './fx';
 
 const SPRING_CFG = { damping: 16, stiffness: 120, mass: 0.9 };
 
@@ -698,7 +698,8 @@ export const PsychScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
   if (!p) return null;
 
   const accent = p.accentColor ?? th.red;
-  const enter = spring({ frame, fps, config: SPRING_CFG });
+  const enter = useGsapProgress(0, 20, 'expo.out');
+  const headBlur = Math.max(0, (1 - enter) * 6);
   const headChars = Array.from(p.headline).length;
   const headlineSize = isLandscape
     ? headChars <= 10
@@ -721,11 +722,8 @@ export const PsychScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
   });
   const activeBeat = activeBeatIdx >= 0 ? beats[activeBeatIdx] : null;
   const activeBeatStart = activeBeatIdx >= 0 ? beatCues[activeBeatIdx] : 0;
-  const beatSpring = spring({
-    frame: Math.max(0, frame - activeBeatStart),
-    fps,
-    config: SPRING_CFG,
-  });
+  const beatEnter = useGsapProgress(activeBeatStart, 16, 'power4.out');
+  const beatPreset = activeBeat?.tone === 'red' ? 'alert' : activeBeat?.tone === 'green' ? 'check' : 'pulse';
 
   const headlineBlock = (
     <div
@@ -734,7 +732,8 @@ export const PsychScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
         flexDirection: 'column',
         alignItems: isLandscape ? 'flex-start' : 'center',
         textAlign: isLandscape ? 'left' : 'center',
-        transform: `translateY(${(1 - enter) * 14}px)`,
+        transform: `translateY(${(1 - enter) * 22}px)`,
+        filter: headBlur > 0.15 ? `blur(${headBlur.toFixed(2)}px)` : undefined,
       }}
     >
       {p.enSub && (
@@ -787,23 +786,30 @@ export const PsychScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
   const beatBlock = activeBeat ? (
     <div
       style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: isLandscape ? 'flex-start' : 'center',
+        gap: 12,
         fontFamily: FONT,
         fontSize: isLandscape ? 34 : 40,
         fontWeight: 700,
         lineHeight: 1.48,
         color: '#E5E7EB',
         textAlign: isLandscape ? 'left' : 'center',
-        transform: `translateY(${interpolate(beatSpring, [0, 1], [18, 0])}px)`,
-        opacity: 0.25 + beatSpring * 0.75,
+        transform: `translateY(${(1 - beatEnter) * 22}px) scale(${0.95 + beatEnter * 0.05})`,
+        opacity: 0.2 + beatEnter * 0.8,
         textShadow: '0 4px 20px rgba(0,0,0,0.85)',
       }}
     >
-      {highlightSegment(
-        activeBeat.text,
-        activeBeat.highlight,
-        resolveBeatColor(activeBeat.tone, accent, th),
-        { weight: 900 }
-      )}
+      <LottieBadge preset={beatPreset} size={34} start={activeBeatStart} loop={beatPreset !== 'check'} style={{ flexShrink: 0 }} />
+      <span>
+        {highlightSegment(
+          activeBeat.text,
+          activeBeat.highlight,
+          resolveBeatColor(activeBeat.tone, accent, th),
+          { weight: 900 }
+        )}
+      </span>
     </div>
   ) : p.subline ? (
     <div

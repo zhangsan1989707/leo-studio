@@ -1,1 +1,44 @@
-{"checklist":{"字数":"约2600字","开头3段":"已落数字：45章、12.1万字、24小时","截图计划":"待配：番茄后台作品页、AI-Novel-Studio目录、工作台角色表、流水总表、审稿意见页（均由助手取证）","文中可拿走的东西":"六步流程、八项审查、8角色分工（正文内）+ 文末工具包清单","本文脉络":"有","标题公式":"冲突+数字（12万字/一天/上架番茄）","结尾":"观点收束 + 一键三连 + 具体问题引评论 + 工具包钩子","编号分节":"01-06 + ∞","踩坑实录":"05节：三处数字硬伤+人设矛盾+爽点模板化"},"ctaKeyword":"工具包","giveaway":"《AI写长篇工作流清单》：六步流程、八项审查表、8个AI角色分工表、资产流水总表模板","slug":"ai-novel-fanqie-pipeline","status":"定稿待 hang 审阅（2026-12-10 hang 拍板：不取番茄后台数据，06 节按磁盘可证实事实收尾，并预告一周后数据复盘篇）","title":"我用AI一天写了12万字，还上架了番茄：全流程拆给你看","type":"教程线（马佳彬打法检查单第一篇）"}
+{
+  "slug": "ai-novel-fanqie-pipeline",
+  "topicId": "ai-novel-fanqie-pipeline",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "B",
+  "track": "ai_tools_config",
+  "title": "我用AI写长篇小说的流水线，跑了几十章（附提示词）",
+  "author": "Leohang",
+  "digest": "直接让AI写长篇，写不了几章就名字串台、伏笔忘光、算术翻车。拆解我跑通几十章二十多万字的本地Markdown流水线：8角色分工、六步流程、八项审查与流水账本，附审稿提示词。",
+  "template": "modern_minimal",
+  "collectionTag": "#教程与工作流",
+  "ctaKeyword": "工具包",
+  "sourceUrl": "",
+  "score": 90,
+  "scheduleDateBjt": "2026-12-21",
+  "scheduleSlotBjt": "20:30",
+  "hasRealPersonOrEvent": false,
+  "cover": {
+    "style": "model_review",
+    "layout": "canva_minimal_blue_white",
+    "bgImage": "assets/photo-02-laptop-desk.jpg",
+    "fgImage": "",
+    "badge": "复刻实验室 · 01",
+    "h1": "AI写长篇流水线",
+    "h2": "几十章不崩实战",
+    "sub": "8角色分工 · 六步流程 · 八项审查",
+    "cta": "附审稿提示词与工作流清单"
+  },
+  "photos": [
+    {
+      "localName": "photo-01-writer-workspace.jpg",
+      "wikiFile": "Person_writing_in_notebook_while_using_laptop_at_a_modern_workspace.jpg"
+    },
+    {
+      "localName": "photo-02-laptop-desk.jpg",
+      "wikiFile": "Laptop_on_a_desk_(Unsplash).jpg"
+    },
+    {
+      "localName": "photo-03-notebook-review.jpg",
+      "wikiFile": "Person_writing_in_a_notebook_while_sitting_at_a_desk.jpg"
+    }
+  ]
+}

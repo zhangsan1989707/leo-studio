@@ -1,0 +1,47 @@
+{
+  "slug": "life-4000-weeks",
+  "title": "按80岁算，人生满打满算也就4000周：30岁已翻篇1560格，46.9%还在走神",
+  "shortTitle": "人生满打满算也就4000周",
+  "version": "v3-original-nocturnal",
+  "specs": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "durationSeconds": 55,
+    "durationFrames": 1650,
+    "gridCols": 80,
+    "gridRows": 52,
+    "totalCells": 4160,
+    "anchorAge": 30,
+    "usedCells": 1560,
+    "remainingCells": 2600,
+    "wanderingPercent": 46.9,
+    "wanderingDimCount": 1219
+  },
+  "artDirection": {
+    "protagonist": "孤独黑影人物（修长风衣剪影 + 轮廓逆光 + 地面长投影）",
+    "palette": "午夜青灰 + 暮色微雾 + 陶土红（已过30年）+ 提灯暖金（当下与觉醒）",
+    "weekMotif": "7 根竖向发光光柱胶囊（周一至周日）"
+  },
+  "references": [
+    "Oliver Burkeman, Four Thousand Weeks: Time Management for Mortals (2021)",
+    "Matthew A. Killingsworth & Daniel T. Gilbert, A Wandering Mind Is an Unhappy Mind, Science 330(6006): 932 (2010)"
+  ],
+  "beats": [
+    { "id": 1, "startSec": 0.0, "endSec": 3.2, "zh": "按 80 岁算 / 人生满打满算，也就 4000 个星期", "en": "At eighty years, a lifetime fits into 4,000 weeks" },
+    { "id": 2, "startSec": 3.2, "endSec": 6.2, "zh": "眼前这一格，就是完整的一周", "en": "This single tile holds seven whole days" },
+    { "id": 3, "startSec": 6.2, "endSec": 9.5, "zh": "纵向 52 格，拼出一整年", "en": "Fifty-two tiles stacked make a single year" },
+    { "id": 4, "startSec": 9.5, "endSec": 13.0, "zh": "走到 30 岁，前 1560 格已经翻篇", "en": "By thirty, 1,560 tiles are already behind you" },
+    { "id": 5, "startSec": 13.0, "endSec": 16.0, "zh": "往后余生，还剩 2600 格空白", "en": "Ahead of you, 2,600 tiles remain unwritten" },
+    { "id": 6, "startSec": 16.0, "endSec": 18.8, "zh": "哈佛团队曾随机追踪 2250 人的日常", "en": "Harvard researchers pinged 2,250 people at random" },
+    { "id": 7, "startSec": 18.8, "endSec": 22.2, "zh": "高达 46.9% 的清醒时刻，我们都在走神", "en": "46.9% of waking hours, our minds are elsewhere" },
+    { "id": 8, "startSec": 22.2, "endSec": 25.0, "zh": "而思绪飘走时，人往往更难感到快乐", "en": "And a wandering mind is rarely a happier one" },
+    { "id": 9, "startSec": 25.0, "endSec": 27.8, "zh": "我们总习惯把重心，押在“某一天”", "en": "We keep placing our weight on 'someday'" },
+    { "id": 10, "startSec": 27.8, "endSec": 31.8, "zh": "心里默念：熬过这阵，就好了", "en": "Telling ourselves: once this passes, life begins" },
+    { "id": 11, "startSec": 31.8, "endSec": 36.2, "zh": "于是，眼下的日子全成了垫脚石", "en": "So ordinary days get demoted to stepping stones" },
+    { "id": 12, "startSec": 36.2, "endSec": 39.0, "zh": "可真正走到那天，又开始等下一次", "en": "Yet when that day arrives, another wait begins" },
+    { "id": 13, "startSec": 39.0, "endSec": 41.8, "zh": "你苦苦等的那一格，究竟在哪？", "en": "Where is the tile you've been waiting for?" },
+    { "id": 14, "startSec": 41.8, "endSec": 47.5, "zh": "其实没有遥远的“某一天” / 只有脚下这一格 今天", "en": "There is no distant 'someday'—only the today beneath your feet" },
+    { "id": 15, "startSec": 47.5, "endSec": 55.0, "zh": "4000 个星期 / 每一格，都不该只是彩排", "en": "Four thousand weeks—not a single one is a rehearsal" }
+  ]
+}

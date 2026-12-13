@@ -1,9 +1,11 @@
 import React, { useContext } from 'react';
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { evolvePath } from '@remotion/paths';
 import { DiagramLane, SceneVisual } from '../types';
 import { FONT, MONO, toneColor, useTheme } from './Theme';
-import { BorderBeam, Kicker, LightSweep, Pop, SceneCtx, SpotlightOverlay, TitleReveal, resolveCue } from './fx';
+import { BorderBeam, Kicker, LightSweep, SceneCtx, SpotlightOverlay, TitleReveal, resolveCue } from './fx';
+import { GsapReveal, gsapEase, useGsapProgress } from './gsapMotion';
+import { LottieBadge, LottiePresetName } from './LottieBadge';
 import { Sfx } from './Sfx';
 
 const lanePalette = (tone: DiagramLane['tone'], accent: string, accentGlow: string) => {
@@ -109,6 +111,13 @@ const EnergyLink: React.FC<{
   );
 };
 
+const laneLottiePreset = (tone: DiagramLane['tone']): LottiePresetName => {
+  if (tone === 'green') return 'check';
+  if (tone === 'red') return 'alert';
+  if (tone === 'cyan') return 'pulse';
+  return 'sparkle';
+};
+
 const DiagramLaneCard: React.FC<{
   lane: DiagramLane;
   start: number;
@@ -116,19 +125,15 @@ const DiagramLaneCard: React.FC<{
   idx: number;
 }> = ({ lane, start, dimmed, idx }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
   const th = useTheme();
   const pal = lanePalette(lane.tone, th.accent, th.accentGlow);
 
-  const enter = spring({
-    frame: Math.max(0, frame - start),
-    fps,
-    config: { damping: 14, stiffness: 190 },
-  });
+  const enter = useGsapProgress(start, 18, 'power4.out');
+  const enterOpacity = Math.min(1, Math.max(0, (frame - start) / 6));
   const isDanger = lane.tone === 'red';
   const dimFactor = dimmed ? 0.5 : 1;
-  const cardScale = dimmed ? 0.965 : interpolate(enter, [0, 1], [0.92, 1]);
-  const translateY = interpolate(enter, [0, 1], [36, 0]);
+  const cardScale = dimmed ? 0.965 : 0.93 + enter * 0.07;
+  const translateY = (1 - enter) * 38;
   const nodeCount = lane.nodes.length;
 
   if (frame < start) return null;
@@ -142,7 +147,7 @@ const DiagramLaneCard: React.FC<{
         borderRadius: 28,
         padding: '24px 26px 26px',
         boxShadow: dimmed ? '0 10px 30px rgba(0,0,0,0.4)' : `0 22px 54px ${pal.glow}, inset 0 1px 0 rgba(255,255,255,0.12)`,
-        opacity: enter * dimFactor,
+        opacity: enterOpacity * dimFactor,
         transform: `translateY(${translateY}px) scale(${cardScale})`,
         overflow: 'hidden',
       }}
@@ -162,16 +167,26 @@ const DiagramLaneCard: React.FC<{
 
       {/* 链路标题栏 */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 22 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <div
-            style={{
-              width: 14,
-              height: 14,
-              borderRadius: '50%',
-              background: pal.color,
-              boxShadow: `0 0 14px ${pal.color}`,
-            }}
-          />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          {dimmed ? (
+            <div
+              style={{
+                width: 14,
+                height: 14,
+                borderRadius: '50%',
+                background: pal.color,
+                opacity: 0.5,
+              }}
+            />
+          ) : (
+            <LottieBadge
+              preset={laneLottiePreset(lane.tone)}
+              size={38}
+              start={start}
+              loop={lane.tone !== 'green'}
+              style={{ flexShrink: 0 }}
+            />
+          )}
           <span style={{ color: '#FFFFFF', fontSize: 34, fontWeight: 900, letterSpacing: 0.5 }}>{lane.label}</span>
         </div>
         {lane.status && (
@@ -202,12 +217,11 @@ const DiagramLaneCard: React.FC<{
         }}
       >
         {lane.nodes.map((nd, nIdx) => {
-          const nStart = start + 4 + nIdx * 8;
-          const nPop = spring({
-            frame: Math.max(0, frame - nStart),
-            fps,
-            config: { damping: 13, stiffness: 220 },
-          });
+          const nStart = start + 3 + nIdx * 6;
+          const nRaw = Math.max(0, Math.min(1, (frame - nStart) / 16));
+          const nPop = frame < nStart ? 0 : gsapEase('back.out(1.7)', nRaw);
+          const nOpacity = frame < nStart ? 0 : Math.min(1, (frame - nStart) / 5);
+          const nY = (1 - nPop) * 26;
           const pulse = !dimmed && nIdx === nodeCount - 1 ? 1 + Math.sin(frame * 0.14) * 0.025 : 1;
           return (
             <React.Fragment key={nIdx}>
@@ -234,8 +248,8 @@ const DiagramLaneCard: React.FC<{
                   justifyContent: 'center',
                   textAlign: 'center',
                   gap: 8,
-                  opacity: nPop,
-                  transform: `scale(${interpolate(nPop, [0, 1], [0.86, 1]) * pulse})`,
+                  opacity: nOpacity,
+                  transform: `translateY(${nY}px) scale(${(0.84 + nPop * 0.16) * pulse})`,
                   boxShadow:
                     nIdx === nodeCount - 1 && !dimmed
                       ? `0 0 28px ${pal.glow}`
@@ -402,11 +416,14 @@ export const DiagramScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v
         ))}
       </div>
 
-      {/* 底部核心结论条 */}
+      {/* 底部核心结论条（GSAP punch 弹入 + Lottie 星光微徽章） */}
       {cfg.summary && frame >= summaryStart && (
-        <Pop start={summaryStart} from="up" style={{ marginTop: isLandscape ? 12 : 22 }}>
+        <GsapReveal start={summaryStart} preset="punch" durationFrames={16} style={{ marginTop: isLandscape ? 12 : 22 }}>
           <div
             style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 14,
               background: 'rgba(15, 23, 42, 0.92)',
               borderLeft: `12px solid ${toneColor(cfg.summary.tone ?? 'yellow', th)}`,
               borderRadius: 20,
@@ -417,9 +434,10 @@ export const DiagramScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v
               boxShadow: '0 16px 40px rgba(0,0,0,0.55)',
             }}
           >
-            {cfg.summary.text}
+            <LottieBadge preset="sparkle" size={40} start={summaryStart} style={{ flexShrink: 0 }} />
+            <span>{cfg.summary.text}</span>
           </div>
-        </Pop>
+        </GsapReveal>
       )}
     </div>
   );

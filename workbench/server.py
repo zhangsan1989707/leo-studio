@@ -28,13 +28,17 @@ from routes.common import (  # noqa: E402
     safe_under,
     serve_media_file,
 )
+from routes.dashboard import setup_dashboard_routes  # noqa: E402
 from routes.douyin import setup_douyin_routes  # noqa: E402
 from routes.episodes import setup_episode_routes  # noqa: E402
+from routes.references import setup_reference_routes  # noqa: E402
 from routes.tasks_events import setup_task_and_event_routes  # noqa: E402
 from services import events as ev  # noqa: E402
 from services.articles import ARTICLES_DIR, OUT_ARTICLES_DIR  # noqa: E402
+from services.dashboard import start_dashboard_auto_sync_loop  # noqa: E402
 from services.douyin_cli import _trigger_scheduled_douyin_job  # noqa: E402
 from services.douyin_scheduler import start_scheduler_loop  # noqa: E402
+from services.references import REFERENCES_DIR  # noqa: E402
 from services.storage import resolve_out_dir  # noqa: E402
 from services.tasks import cleanup_running_tasks  # noqa: E402
 
@@ -77,6 +81,11 @@ async def serve_spa(request: web.Request) -> web.StreamResponse:
 async def on_startup(app: web.Application) -> None:
     ev.bind_loop(asyncio.get_running_loop())
     start_scheduler_loop(_trigger_scheduled_douyin_job)
+    sync_hour = int(os.environ.get("DASHBOARD_AUTO_SYNC_HOUR", "9") or "9")
+    start_dashboard_auto_sync_loop(
+        on_synced=lambda res: ev.emit("dashboard.updated", {"date": res.get("date")}),
+        target_hour=sync_hour,
+    )
 
 
 async def on_cleanup(_app: web.Application) -> None:
@@ -96,13 +105,16 @@ def create_app() -> web.Application:
     app.router.add_get("/media/public/{tail:.+}", lambda r: media_static(PUBLIC_DIR, True, r))
     app.router.add_get("/media/articles/{tail:.+}", lambda r: media_static(ARTICLES_DIR, True, r))
     app.router.add_get("/media/out-articles/{tail:.+}", lambda r: media_static(OUT_ARTICLES_DIR, True, r))
+    app.router.add_get("/media/references/{tail:.+}", lambda r: media_static(REFERENCES_DIR, True, r))
     app.router.add_get("/media/out/{slug}/{tail:.+}", media_out)
 
     # 业务 API 路由
     setup_task_and_event_routes(app)
+    setup_dashboard_routes(app)
     setup_episode_routes(app)
     setup_article_routes(app)
     setup_douyin_routes(app)
+    setup_reference_routes(app)
 
     # 前端静态资源与 SPA Fallback
     app.router.add_get("/", serve_spa)

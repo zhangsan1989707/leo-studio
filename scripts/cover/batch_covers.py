@@ -131,21 +131,26 @@ def main():
             r = subprocess.run([sys.executable, GEN, "--config", cj, "--out", out_png], capture_output=True, text=True, timeout=120)
             if r.returncode != 0 or not os.path.exists(out_png):
                 row["status"] = "FAIL"; row["note"] += "cover_gen 失败: " + (r.stderr or r.stdout)[-200:]; rows.append(row); continue
-            im = Image.open(out_png)
-            qc = (im.size == (1080, 1440))
+            with Image.open(out_png) as im:
+                im_size = im.size
+            expected_size = (1080, 1260) if cfg.get("template") == "channels_news" else (1080, 1440)
+            qc = (im_size == expected_size)
             row["cover"] = "cover.png"
-            row["qc_size"] = "PASS" if qc else f"FAIL {im.size}"
-            # 更新发布信息
+            row["qc_size"] = "PASS" if qc else f"FAIL {im_size} (expect {expected_size})"
+            # 更新发布信息（不破坏 _cover_landscape，且已含 cover.png 时不重复追加）
             info = os.path.join(pkg, "douyin_publish_info.txt")
             if os.path.exists(info):
-                txt = open(info, encoding="utf-8").read()
-                new = re.sub(r"[\w\-]*_cover(_landscape)?(_legacy)?\.(jpe?g|png)", "cover.png", txt)
+                with open(info, encoding="utf-8") as fh:
+                    txt = fh.read()
+                new = re.sub(r"[\w\-]*_cover(?:_legacy)?\.(?:jpe?g|png)", "cover.png", txt)
                 if "cover.png" not in new:
-                    new = new.rstrip() + "\n封面文件：cover.png（定版新封面 2026-12-10）\n"
-                elif new == txt:
-                    new = txt.rstrip() + "\n封面文件：cover.png（定版新封面 2026-12-10）\n"
-                open(info, "w", encoding="utf-8").write(new)
-                row["note"] += "发布信息已更新封面名; "
+                    new = new.rstrip() + "\n封面文件：cover.png（定版新封面）\n"
+                if new != txt:
+                    with open(info, "w", encoding="utf-8") as fh:
+                        fh.write(new)
+                    row["note"] += "发布信息已更新封面名; "
+                else:
+                    row["note"] += "发布信息已是 cover.png; "
             else:
                 row["note"] += "无 douyin_publish_info.txt，未更新; "
             row["status"] = "OK" if qc else "FAIL"

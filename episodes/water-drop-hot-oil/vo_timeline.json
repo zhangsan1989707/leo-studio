@@ -1,0 +1,83 @@
+{
+  "total_sec": 59.79,
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "厨房物理 · 01",
+      "headline": "一滴冷水，为什么能让热油锅瞬间炸开",
+      "narration": "同样是一滴冷水，落进水杯里悄无声息，可一旦滴进滚烫的油锅，瞬间就会劈里啪啦剧烈炸开。背后其实是两个残酷的物理数字。",
+      "sub": "一滴冷水落进水杯悄无声息\n滴进热油锅，却会瞬间剧烈炸开",
+      "highlight": "瞬间剧烈炸开",
+      "audio": "/Users/USER/project/kepu-video/episodes/water-drop-hot-oil/vo_clips/b01.mp3",
+      "audio_dur": 11.328,
+      "start_sec": 0.25,
+      "end_sec": 9.552,
+      "dur": 9.302
+    },
+    {
+      "id": "b02",
+      "chapter": "密度与沸点 · 02",
+      "headline": "水比油重，直接沉进 180℃ 锅底",
+      "narration": "第一，水的密度大于食用油，水滴一落进去就会迅速沉底；第二，热油温度通常超过一百八十度，远高于水一百度就会沸腾的临界点。",
+      "sub": "水密度大于油，迅速沉入 180℃+ 锅底\n瞬间远超水 100℃ 的沸腾临界点",
+      "highlight": "180℃+ 锅底",
+      "audio": "/Users/USER/project/kepu-video/episodes/water-drop-hot-oil/vo_clips/b02.mp3",
+      "audio_dur": 12.0,
+      "start_sec": 9.552,
+      "end_sec": 19.392,
+      "dur": 9.84
+    },
+    {
+      "id": "b03",
+      "chapter": "1600 倍膨胀 · 03",
+      "headline": "千分之一秒汽化，体积暴涨 1600 倍",
+      "narration": "沉底的水滴在千分之一秒内瞬间汽化，体积骤然膨胀一千六百倍，像一枚微型炸弹一样冲破油层，把滚烫的油花四处掀翻。",
+      "sub": "沉底水滴瞬间汽化，体积暴涨 1,600 倍\n冲破油层，把滚烫油花四处掀翻",
+      "highlight": "暴涨 1,600 倍",
+      "audio": "/Users/USER/project/kepu-video/episodes/water-drop-hot-oil/vo_clips/b03.mp3",
+      "audio_dur": 11.328,
+      "start_sec": 19.392,
+      "end_sec": 28.695,
+      "dur": 9.302
+    },
+    {
+      "id": "b04",
+      "chapter": "情绪隐喻 · 04",
+      "headline": "人的情绪炸裂，从来不是因为那滴水",
+      "narration": "成年人的情绪崩溃其实一模一样。外人只看见你因为一句小话、一件小事突然发火，却没看见那之前，你的情绪油锅早就默默烧到了两百度。",
+      "sub": "外人只看见你因为一件小事突然发火\n却没看见你的油锅早就默默烧到了临界点",
+      "highlight": "烧到了临界点",
+      "audio": "/Users/USER/project/kepu-video/episodes/water-drop-hot-oil/vo_clips/b04.mp3",
+      "audio_dur": 13.464,
+      "start_sec": 28.695,
+      "end_sec": 39.846,
+      "dur": 11.151
+    },
+    {
+      "id": "b05",
+      "chapter": "提前降温 · 05",
+      "headline": "别等滚烫到极限，才怪自己脾气差",
+      "narration": "压抑越久、隐忍越多，油温就越高。真正成熟的自我保护，不是强忍着不炸，而是在锅还没滚烫之前，就及时关小火、替自己降降温。",
+      "sub": "真正成熟的自我保护，不是强忍到爆炸\n而是在滚烫之前，及时替自己关小火降温",
+      "highlight": "及时替自己关小火",
+      "audio": "/Users/USER/project/kepu-video/episodes/water-drop-hot-oil/vo_clips/b05.mp3",
+      "audio_dur": 12.96,
+      "start_sec": 39.846,
+      "end_sec": 50.594,
+      "dur": 10.748
+    },
+    {
+      "id": "b06",
+      "chapter": "温柔关照 · 06",
+      "headline": "感觉快撑不住时，允许自己先歇一会儿",
+      "narration": "如果你最近一点小事就想发火或想哭，别责怪自己太脆弱——那只是身体在提醒你，该给自己降降温、好好歇一会儿了。",
+      "sub": "最近一点小事就想发火或落泪，别自责\n那是身体提醒你：该给自己降降温了",
+      "highlight": "该给自己降降温了",
+      "audio": "/Users/USER/project/kepu-video/episodes/water-drop-hot-oil/vo_clips/b06.mp3",
+      "audio_dur": 10.056,
+      "start_sec": 50.594,
+      "end_sec": 59.789,
+      "dur": 9.195
+    }
+  ]
+}

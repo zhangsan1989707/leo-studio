@@ -1,0 +1,31 @@
+{
+  "slug": "big5-800b-20gw-power-crisis",
+  "topicId": "big5-800b-20gw-power-crisis",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "A",
+  "track": "bigtech_capital",
+  "title": "五巨头砸8000亿被卡死！比缺芯片更狠的20GW电荒来了",
+  "author": "Leohang",
+  "digest": "BCG最新报告显示五大云巨头2026年资本开支超8000亿美元，但全球算力仍面临20GW电力硬缺口。比特币矿企集体改行出租电力，中东与印度正靠廉价绿电重塑AI版图。",
+  "template": "modern_minimal",
+  "collectionTag": "#AI与硅谷算力深度",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 92,
+  "scheduleDateBjt": "2026-12-19",
+  "scheduleSlotBjt": "10:00",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "style": "bigtech_editorial",
+    "layout": "news_red_gold_headline",
+    "bgImage": "assets/photo-02-hyperscale-dc.jpg",
+    "fgImage": "assets/photo-01-power-substation.jpg",
+    "badge": "电网警报 · 8000亿狂飙",
+    "h1": "8000亿算力被卡死！",
+    "h2": "20GW电荒来了",
+    "h2Color": "#FACC15",
+    "sub": "比缺芯片更狠，矿企改行卖电赚翻"
+  },
+  "photos": []
+}

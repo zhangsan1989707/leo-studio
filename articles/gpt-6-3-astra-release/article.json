@@ -1,0 +1,41 @@
+{
+  "slug": "gpt-6-3-astra-release",
+  "topicId": "gpt-6-3-astra-release",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "A",
+  "track": "bigtech_capital",
+  "title": "GPT-6.3来了！原生音视频+24小时干活，真不一样",
+  "author": "Leohang",
+  "digest": "被吐槽的6.2上线仅24天就被换下场，OpenAI火速端出GPT-6.3 Astra：ChatGPT额度直接翻3倍、编程任务账单砍到对手十分之一、1小时视频分析只要0.26美元，更放出最长连干24小时的持续模式。附打工人与开发者可直接抄的实操提示词与避坑清单。",
+  "template": "modern_minimal",
+  "collectionTag": "#AI与硅谷算力深度",
+  "ctaKeyword": "GPT63",
+  "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
+  "score": 96,
+  "scheduleDateBjt": "2026-12-14",
+  "scheduleSlotBjt": "20:30",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "style": "bigtech_editorial",
+    "layout": "reuters_editorial",
+    "bgImage": "assets/official-astra-hero.jpg",
+    "fgImage": "assets/official-astra-hero.jpg",
+    "focusX": 0.65,
+    "focusY": 0.45,
+    "badge": "重磅旗舰 · GPT-6.3 Astra",
+    "h1": "GPT-6.3来了！",
+    "h2": "音视频+24小时干活",
+    "sub": "额度翻3倍 · 成本砍90% · 附实操提示词"
+  },
+  "photos": [
+    {
+      "localName": "sam-altman-portrait.jpg",
+      "wikiFile": "Sam_Altman_TechCrunch_SF_2019_Day_2_Oct_3_(cropped).jpg"
+    },
+    {
+      "localName": "openai-hq-sf.jpg",
+      "wikiFile": "1515_Third_Street.jpg"
+    }
+  ]
+}

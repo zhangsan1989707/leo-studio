@@ -1,0 +1,83 @@
+{
+  "total_sec": 56.79,
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "工程力学 · 01",
+      "headline": "为什么几千吨大桥，偏要故意留道缝",
+      "narration": "每次开车经过跨江大桥，车轮碾过那几道锯齿状的铁缝，都会发出咯噔一声。你有没有想过，为什么耗资亿万的大桥偏要故意断开？",
+      "sub": "车轮驶过大桥总能听见「咯噔」一声\n为什么耗资亿万的大桥偏要故意留道缝？",
+      "highlight": "故意留道缝",
+      "audio": "/Users/USER/project/kepu-video/episodes/bridge-expansion-joint/vo_clips/b01.mp3",
+      "audio_dur": 11.784,
+      "start_sec": 0.25,
+      "end_sec": 9.917,
+      "dur": 9.667
+    },
+    {
+      "id": "b02",
+      "chapter": "热胀冷缩 · 02",
+      "headline": "1000 米钢桥，冬夏相差近半米",
+      "narration": "物理学里有一个铁律叫热胀冷缩。一座一千米长的钢结构大桥，在冬夏四十度温差下，整座桥身会实实在在伸长将近四十八厘米。",
+      "sub": "1,000 米钢桥在 40℃ 温差下\n整座桥身会热胀冷缩将近 48 厘米",
+      "highlight": "48 厘米",
+      "audio": "/Users/USER/project/kepu-video/episodes/bridge-expansion-joint/vo_clips/b02.mp3",
+      "audio_dur": 11.808,
+      "start_sec": 9.917,
+      "end_sec": 19.604,
+      "dur": 9.686
+    },
+    {
+      "id": "b03",
+      "chapter": "致命应力 · 03",
+      "headline": "如果不留缝，钢铁也会被自己撑断",
+      "narration": "如果当初为了看着严丝合缝，把桥面彻底焊死，夏天升温产生的巨大热应力无处释放，足以把坚硬的钢筋混凝土当场拱裂崩断。",
+      "sub": "如果把桥面彻底焊死、不留丝毫空隙\n升温应力足以把钢铁大桥当场撑裂",
+      "highlight": "当场撑裂",
+      "audio": "/Users/USER/project/kepu-video/episodes/bridge-expansion-joint/vo_clips/b03.mp3",
+      "audio_dur": 10.848,
+      "start_sec": 19.604,
+      "end_sec": 28.522,
+      "dur": 8.918
+    },
+    {
+      "id": "b04",
+      "chapter": "留白智慧 · 04",
+      "headline": "正是这道空隙，护住了整座桥百年稳固",
+      "narration": "所以工程师特意设计了伸缩缝：天冷时悄悄张开，天热时温柔合拢。看似不完美的缺口，恰恰是整座大桥能承受百年风雨的秘诀。",
+      "sub": "天冷张开、天热合拢的「伸缩缝」\n看似是缺口，却是百年稳固的真正秘诀",
+      "highlight": "百年稳固",
+      "audio": "/Users/USER/project/kepu-video/episodes/bridge-expansion-joint/vo_clips/b04.mp3",
+      "audio_dur": 12.744,
+      "start_sec": 28.522,
+      "end_sec": 39.097,
+      "dur": 10.575
+    },
+    {
+      "id": "b05",
+      "chapter": "生活隐喻 · 05",
+      "headline": "严丝合缝的日程和关系，最容易崩断",
+      "narration": "生活和亲密关系其实也一样。把日程排得密不透风，把伴侣抓得严丝合缝，只要情绪一升温，一点点摩擦就能让人彻底崩溃。",
+      "sub": "把日程排得密不透风、把关系抓得太紧\n情绪稍微升温，就容易在紧绷中崩断",
+      "highlight": "在紧绷中崩断",
+      "audio": "/Users/USER/project/kepu-video/episodes/bridge-expansion-joint/vo_clips/b05.mp3",
+      "audio_dur": 11.184,
+      "start_sec": 39.097,
+      "end_sec": 48.424,
+      "dur": 9.327
+    },
+    {
+      "id": "b06",
+      "chapter": "留白呼吸 · 06",
+      "headline": "给生活留一道伸缩缝，才能走得更远",
+      "narration": "允许计划有松动，允许彼此有独处的空间。给人生留一道呼吸的伸缩缝，再烈的风雨，你也稳稳扛得住。",
+      "sub": "允许计划有松动，允许彼此有独处空间\n留一道呼吸的伸缩缝，才能走得更稳更远",
+      "highlight": "呼吸的伸缩缝",
+      "audio": "/Users/USER/project/kepu-video/episodes/bridge-expansion-joint/vo_clips/b06.mp3",
+      "audio_dur": 9.024,
+      "start_sec": 48.424,
+      "end_sec": 56.794,
+      "dur": 8.369
+    }
+  ]
+}

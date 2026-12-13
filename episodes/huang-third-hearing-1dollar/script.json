@@ -1,0 +1,307 @@
+{
+  "slug": "huang-third-hearing-1dollar",
+  "title": "黄仁勋彻底认栽！年薪1美元弃1.89亿，英伟达改写芯片规则",
+  "shortTitle": "黄仁勋听证后主动降薪一美元",
+  "coverTitle": [
+    "老黄彻底认栽",
+    "改写芯片规则"
+  ],
+  "coverImage": "episodes/huang-third-hearing-1dollar/images/hearing_reuters.jpg",
+  "brollQueries": [
+    "server",
+    "microchip",
+    "circuit",
+    "skyscraper",
+    "city night",
+    "technology"
+  ],
+  "topic": "10天3场国会听证累计15小时，黄仁勋公开致歉、年薪降至1美元放弃1.89亿股权，并宣布海外区域云不再卖裸芯片、保留永久所有权。",
+  "tags": [
+    "英伟达",
+    "黄仁勋",
+    "AI芯片",
+    "美股",
+    "科技热点"
+  ],
+  "pinQuestion": "暴跌44%并被迫变成重资产算力管家，你觉得现在的英伟达怎么看？1. 黄金坑，算力霸权还在  2. 估值重构，重资产利润率承压  3. 先观望，等监管罚款落地。评论区打个数字说说你的判断！",
+  "contentTrack": "ai_frontier",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+20%",
+  "bgm": "silicon_storm",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-bow",
+      "type": "video",
+      "narration": "连听十五小时国会听证后，黄仁勋突然低头认栽！年薪降为一美元、放弃一点八九亿股权，还亲手改写了英伟达的芯片规则！",
+      "visual": {
+        "kicker": "突发快讯 · 10天3场国会听证",
+        "emphasis": [
+          "十五小时国会听证",
+          "年薪降为一美元",
+          "改写了英伟达的芯片规则"
+        ],
+        "redWords": [
+          "低头认栽",
+          "年薪降为一美元"
+        ],
+        "video": {
+          "src": "episodes/huang-third-hearing-1dollar/videos/broll-01.mp4",
+          "fallbackImages": [
+            "episodes/huang-third-hearing-1dollar/images/hearing_reuters.jpg",
+            "episodes/huang-third-hearing-1dollar/images/hearing_fortune.jpg"
+          ],
+          "fallbackImage": "episodes/huang-third-hearing-1dollar/images/hearing_reuters.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "美国国会山 · 众议院情报委闭门质询",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "10天3场听证 老黄认栽！",
+            "tone": "white",
+            "at": "国会听证"
+          },
+          {
+            "text": "年薪1美元，亲手改写芯片规则",
+            "tone": "yellow",
+            "at": "一美元"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "国会听证",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "低头认栽",
+            "volume": 0.7,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-crash",
+      "type": "media",
+      "narration": "看看昨天压哨交出的季报有多惨烈：股价较历史高点暴跌百分之四十四，老黄主动把年薪砍到一美元，二零二八年前冻结一切奖金！",
+      "visual": {
+        "kicker": "20年首次延期季报",
+        "title": "较历史高点暴跌44%，年薪砍至1美元",
+        "titleAt": "百分之四十四",
+        "bgImage": "episodes/huang-reinstated/images/nyse_wallstreet.jpg",
+        "emphasis": [
+          "暴跌百分之四十四",
+          "年薪砍到一美元",
+          "冻结一切奖金"
+        ],
+        "redWords": [
+          "暴跌百分之四十四",
+          "一美元"
+        ],
+        "media": {
+          "src": "episodes/huang-third-hearing-1dollar/images/hearing_reuters.jpg",
+          "aspect": "16:9",
+          "badge": "路透社现场 · 国会山听证",
+          "caption": "基本年薪降至 $1 · 放弃 $1.89 亿未归属股权 · 奖金冻结至 2028 财年",
+          "pan": "zoom-in",
+          "at": "季报"
+        },
+        "explain": {
+          "text": "黄仁勋在闭门质询中公开致歉，承认安全判断失职与芯片被转运",
+          "at": "一美元"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "百分之四十四",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-probes",
+      "type": "collage",
+      "narration": "更致命的是附注里的连环雷：公司正式承认财务内控存在重大缺陷，证监会、司法部、商务部三方同时围剿，外加八起股东集体诉讼！",
+      "visual": {
+        "kicker": "10-Q 财报暗雷连环引爆",
+        "bgImage": "episodes/huang-reinstated/images/nvidia_hq_campus.jpg",
+        "emphasis": [
+          "财务内控存在重大缺陷",
+          "三方同时围剿",
+          "八起股东集体诉讼"
+        ],
+        "redWords": [
+          "重大缺陷",
+          "三方同时围剿"
+        ],
+        "collage": {
+          "masthead": "突发财经追踪 · 财报暗雷",
+          "issue": "SEC 10-Q FILING",
+          "headline": "三方监管围剿 + 8起集体诉讼",
+          "subhead": "20年来首次延期提交财报，合规风暴全面升级",
+          "palette": "dark",
+          "stamp": {
+            "text": "连环暴雷",
+            "at": "三方同时围剿"
+          },
+          "items": [
+            {
+              "tag": "暗雷 01 · 三方监管围剿",
+              "title": "SEC、司法部、商务部联合调查，正式承认财务内控重大缺陷。",
+              "stat": "3大部门",
+              "src": "episodes/huang-third-hearing-1dollar/images/hearing_fortune.jpg",
+              "at": "三方同时围剿"
+            },
+            {
+              "tag": "暗雷 02 · 传票与集体诉讼",
+              "title": "披露收到大陪审团传票，11月以来连续遭8起股东集体诉讼。",
+              "stat": "8起诉讼",
+              "src": "episodes/huang-reinstated/images/nyse_wallstreet.jpg",
+              "at": "集体诉讼"
+            }
+          ],
+          "summary": {
+            "text": "恐临巨额合规罚款，华尔街市场信心遭遇重创",
+            "at": "集体诉讼"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "重大缺陷",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "三方同时围剿",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-newrule",
+      "type": "media",
+      "narration": "为了保住牌桌，黄仁勋宣布彻底改写规则：海外区域云市场不再卖裸芯片，改为提供整机并保留永久所有权，穿透审查客户并定期物理核查！",
+      "visual": {
+        "kicker": "彻底改写游戏规则",
+        "title": "海外不再卖裸芯片，保留永久产权",
+        "titleAt": "改写规则",
+        "bgImage": "episodes/huang-reinstated/images/nvidia_hq_campus.jpg",
+        "emphasis": [
+          "不再卖裸芯片",
+          "保留永久所有权",
+          "定期物理核查"
+        ],
+        "redWords": [
+          "彻底改写规则",
+          "永久所有权"
+        ],
+        "media": {
+          "src": "episodes/huang-reinstated/images/megaspeed_hq.jpg",
+          "aspect": "16:9",
+          "badge": "端到端合规新政",
+          "caption": "部署 Fleet Intelligence 软件追踪每颗芯片，切断中间商转运链条",
+          "pan": "zoom-in",
+          "at": "不再卖裸芯片"
+        },
+        "explain": {
+          "text": "云服务商无法转售它并不拥有的系统，核查结果将同步美国政府",
+          "at": "物理核查"
+        },
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "不再卖裸芯片",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-steward",
+      "type": "media",
+      "narration": "这意味着什么？为了换取政治安全，英伟达正从躺赚毛利的轻资产印钞机，被迫变成自己扛折旧、全球查机房的重资产算力管家！",
+      "visual": {
+        "kicker": "商业逻辑彻底重构",
+        "title": "从印钞机，变成重资产算力管家",
+        "titleAt": "轻资产印钞机",
+        "bgImage": "episodes/huang-reinstated/images/nyse_wallstreet.jpg",
+        "emphasis": [
+          "轻资产印钞机",
+          "重资产算力管家"
+        ],
+        "redWords": [
+          "被迫变成",
+          "重资产算力管家"
+        ],
+        "media": {
+          "src": "episodes/huang-reinstated/images/nvidia_hq_campus.jpg",
+          "aspect": "16:9",
+          "badge": "估值逻辑生变",
+          "caption": "单季营收虽破 1158 亿美元，但重资产租赁与合规成本正改写盈利模型",
+          "pan": "pan-right",
+          "at": "算力管家"
+        },
+        "explain": {
+          "text": "设备所有权与融资压力回流资产负债表，英伟达下半场不再是原来的游戏",
+          "at": "算力管家"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "算力管家",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你觉得暴跌的英伟达是黄金坑还是估值重构？转给关心美股的朋友，点个推荐关注我！",
+      "visual": {
+        "kicker": "核心复盘 · 评论区表态",
+        "bgImage": "episodes/huang-third-hearing-1dollar/images/hearing_reuters.jpg",
+        "emphasis": [
+          "黄金坑",
+          "估值重构",
+          "点个推荐"
+        ],
+        "redWords": [
+          "暴跌"
+        ],
+        "checklist": [
+          {
+            "text": "10天3场听证公开致歉：年薪降至1美元、放弃1.89亿股权",
+            "tone": "yellow"
+          },
+          {
+            "text": "10-Q暗雷：承认内控重大缺陷，三方监管围剿+8起集体诉讼",
+            "tone": "cyan"
+          },
+          {
+            "text": "海外不再卖裸芯片、保留永久产权，从印钞机变重资产管家",
+            "tone": "green"
+          }
+        ],
+        "question": "暴跌44%改写规则，英伟达是黄金坑还是估值重构？",
+        "cta": "点个「推荐」 · 关注我"
+      }
+    }
+  ]
+}

@@ -6,8 +6,10 @@ import {
   BorderBeam,
   CountUp,
   FocusSpotlight,
+  GsapReveal,
   Kicker,
   LightSweep,
+  LottieBadge,
   Marker,
   Pop,
   SceneCtx,
@@ -15,6 +17,7 @@ import {
   SpotlightOverlay,
   Sticker,
   TitleReveal,
+  gsapEase,
   resolveCue,
   useCue,
 } from './fx';
@@ -303,22 +306,17 @@ const MediaScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, duratio
 
 /* ============ 4. OUTRO ============ */
 const CheckItem: React.FC<{ item: CueText; fallback: number; idx: number }> = ({ item, fallback, idx }) => {
-  const frame = useCurrentFrame();
   const th = useTheme();
   const at = useCue(item.at, fallback);
-  const p = interpolate(frame - at, [0, 8], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
-    <Pop start={at} from="left">
-      <div style={{ display: 'flex', alignItems: 'center', gap: 18, background: th.card, borderRadius: th.radius, padding: '15px 22px', border: `2px solid ${th.cardBorder}`, boxShadow: th.cardShadow }}>
-        <svg width={44} height={44} style={{ flexShrink: 0 }}>
-          <rect x={2} y={2} width={40} height={40} rx={11} fill={p > 0.2 ? th.accent : 'transparent'} stroke={th.accent} strokeWidth={4} />
-          <path d="M 11 23 L 19 31 L 34 14" stroke={th.accentText} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={48} strokeDashoffset={48 * (1 - p)} />
-        </svg>
+    <GsapReveal start={at} preset="slideLeft" durationFrames={15} distance={36}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16, background: th.card, borderRadius: th.radius, padding: '15px 22px', border: `2px solid ${th.cardBorder}`, boxShadow: th.cardShadow }}>
+        <LottieBadge preset="check" size={44} start={at} loop={false} style={{ flexShrink: 0 }} />
         <span style={{ color: th.text, fontSize: 34, fontWeight: 900, lineHeight: 1.3 }}>
           <span style={{ color: th.accent }}>{idx + 1}.</span> {item.text}
         </span>
       </div>
-    </Pop>
+    </GsapReveal>
   );
 };
 
@@ -378,6 +376,10 @@ const OutroScene: React.FC<{ v: SceneVisual; accountName: string; duration: numb
           <div style={{ height: 1, background: th.line, margin: isLandscape ? '10px 0 12px' : '14px 0 16px' }} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: isLandscape ? 10 : 14 }}>
             {summary.items.map((item, i) => {
+              const itemStart = 3 + i * 5;
+              const itemRaw = Math.max(0, Math.min(1, (frame - itemStart) / 14));
+              const itemP = frame < itemStart ? 0 : gsapEase('back.out(1.6)', itemRaw);
+              const itemOp = frame < itemStart ? 0 : Math.min(1, (frame - itemStart) / 5);
               const badgeColor = toneColor(item.tone, th);
               const badgeText =
                 item.tone === 'red'
@@ -388,7 +390,7 @@ const OutroScene: React.FC<{ v: SceneVisual; accountName: string; duration: numb
                       : '#050507'
                     : th.accentText;
               return (
-                <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 14 }}>
+                <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 14, opacity: itemOp, transform: `translateY(${(1 - itemP) * 18}px)` }}>
                   <div
                     style={{
                       width: isLandscape ? 34 : 40,

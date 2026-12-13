@@ -1,10 +1,13 @@
-# 数据来源（全部经磁盘/后台核查）
+# 图片与素材来源记录
 
-- 章节与字数：Mac 磁盘实测（AI-Novel-Studio D 项目 08_正文）：第 1–45 章，第一卷精修版 62,044 纯汉字，全本 121,019 纯汉字；第 21–45 章章均约 2,359，第 39 章 1,844 字。
-- 时间线：文件修改时间（12-09 下午建台与初稿、12-10 01:15 精修定稿、09:56 与 10:13 两份番茄导入 docx、13:29 第 45 章更新）。
-- 三处数字硬伤：《调整建议.md》原文（灵晶 90 vs 118、抚恤金倍率、4.82 亿血债）。
-- 八个 AI 角色与分工：AI-Novel-Studio/03_AI助手各角色文件与 README（共 8 个，非 6 个）。
-- 六步工作流与八项审查：AI_WORKFLOW.md 原文。
-- 书名/简介/标签/发布节奏：《番茄投稿包装与发布指南.md》（12-10 修订版）：日更 2 章 5,200–5,600 字，30 万字发起签约审核。
-- 蒸馏语料：滚开小说合集 11 个 txt、约 61.1 MB、10 部作品；蒸馏库 03_跨书机制蒸馏仅有占位 README（文中已如实说明未跑完）。
-- 番茄后台数据：2026-12-10 尝试云端登录核查——验证码被滑块验证拦截、扫码二维码约 1 分钟即失效且截图转发不及，未能进入后台。hang 拍板不取后台数据：正文只写磁盘可证实事实＋其本人确认的「首批章节已提交」，并预告一周后复盘篇再摊数据。
+## 本地真实工作台截图
+- `assets/01-studio-directory.jpg`：本地 macOS Finder 工作台根目录真实截图
+- `assets/02-roles-directory.jpg`：本地 macOS Finder 8 个 AI 角色设定文件真实截图
+
+## 互联网无版权实拍配图（Unsplash Free License）
+- `assets/photo-01-writer-workspace.jpg`：https://unsplash.com/photos/man-working-at-desk-with-laptop-and-notebook-qnm5RTmMasE
+- `assets/photo-02-laptop-desk.jpg`：https://unsplash.com/photos/hand-writing-notes-in-a-notebook-at-a-desk-1rm4_SojyNM
+- `assets/photo-03-notebook-review.jpg`：https://unsplash.com/photos/woman-writing-in-notebook-at-workspace-4f7-bomAv9Q
+
+## 信息图与清单卡片
+- `assets/03-six-steps.jpg` ~ `assets/12-cost.jpg`：本地工作流结构与审稿清单图（其中 `06-arithmetic-fail.jpg` 已重绘修复缺字方块）

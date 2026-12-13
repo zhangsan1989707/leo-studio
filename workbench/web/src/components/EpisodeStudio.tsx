@@ -24,6 +24,7 @@ import type {
   TaskRecord,
   ThemeInfo,
   ValidationResult,
+  ViralScoreReport,
   VoiceInfo,
 } from '../types';
 
@@ -80,8 +81,10 @@ export const EpisodeStudio: React.FC<Props> = ({
   const [rawJsonErr, setRawJsonErr] = useState<string | null>(null);
 
 
-  // Live preflight validation
+  // Live preflight validation & 6-dimension viral radar
   const [liveVal, setLiveVal] = useState<ValidationResult | null>(null);
+  const [liveViral, setLiveViral] = useState<ViralScoreReport | null>(null);
+  const [optimizing, setOptimizing] = useState(false);
   const [liveChars, setLiveChars] = useState<number>(0);
   const [liveEstSec, setLiveEstSec] = useState<number>(0);
 
@@ -119,6 +122,7 @@ export const EpisodeStudio: React.FC<Props> = ({
         setDirty(false);
         dirtyRef.current = false;
         setLiveVal(res.summary.validation);
+        setLiveViral(res.viralScore ?? null);
         setLiveChars(res.summary.totalChars);
         setLiveEstSec(res.summary.estDurationSec);
         const bgmStem = String(res.script.bgm || 'tech_pulse')
@@ -149,6 +153,7 @@ export const EpisodeStudio: React.FC<Props> = ({
       try {
         const res = await api.validateDraft(slug, draft);
         setLiveVal(res.validation);
+        if (res.viralScore !== undefined) setLiveViral(res.viralScore ?? null);
         setLiveChars(res.totalChars);
         setLiveEstSec(res.estDurationSec);
       } catch {
@@ -192,6 +197,32 @@ export const EpisodeStudio: React.FC<Props> = ({
       return false;
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleAutoOptimize = async () => {
+    if (!draft || optimizing) return;
+    setOptimizing(true);
+    try {
+      const res = await api.autoOptimizeDraft(slug, draft, false);
+      setDraft(res.script);
+      setRawJsonText(JSON.stringify(res.script, null, 2));
+      setRawJsonErr(null);
+      setDirty(true);
+      dirtyRef.current = true;
+      setLiveVal(res.validation);
+      setLiveViral(res.viralScore);
+      setLiveChars(res.totalChars);
+      setLiveEstSec(res.estDurationSec);
+      if (res.changes.length > 0) {
+        onToast(`✨ 一键优化完成（${res.changes.length} 项升级，总分 ${res.viralScore.overall} / ${res.viralScore.grade}），确认后点击保存`);
+      } else {
+        onToast(`✅ 脚本已达标（总分 ${res.viralScore.overall} / ${res.viralScore.grade}），无需自动改动`);
+      }
+    } catch (err: any) {
+      onToast(`❌ 一键优化失败：${err.message}`);
+    } finally {
+      setOptimizing(false);
     }
   };
 
@@ -671,7 +702,14 @@ export const EpisodeStudio: React.FC<Props> = ({
                       </select>
                     </label>
                     <label className="field">
-                      <span className="field-label">背景音乐 (bgm)</span>
+                      <span className="field-label">
+                        <span>背景音乐 (bgm)</span>
+                        {(() => {
+                          const curId = String(draft.bgm || 'tech_pulse').replace(/^bgm\//, '').replace(/\.mp3$/, '');
+                          const hit = bgmCatalog.find((b) => b.id === curId);
+                          return hit?.bpm ? <span className="text-xs text-muted">{hit.bpm} BPM</span> : null;
+                        })()}
+                      </span>
                       <select
                         className="select"
                         value={String(draft.bgm || 'tech_pulse').replace(/^bgm\//, '').replace(/\.mp3$/, '')}
@@ -679,25 +717,36 @@ export const EpisodeStudio: React.FC<Props> = ({
                       >
                         {bgmCatalog.map((b) => (
                           <option key={b.id} value={b.id}>
-                            {b.label}
+                            {b.label}{b.bpm ? ` (${b.bpm} BPM)` : ''}
                           </option>
                         ))}
                       </select>
                     </label>
-                    <label className="field">
+                    <div className="field">
                       <span className="field-label">
-                        <span>BGM 音量</span>
+                        <span>BGM 音量 & 节拍卡点</span>
                         <span>{Number(draft.bgmVolume ?? 0.24).toFixed(2)}</span>
                       </span>
-                      <input
-                        type="range"
-                        min={0.08}
-                        max={0.45}
-                        step={0.02}
-                        value={Number(draft.bgmVolume ?? 0.24)}
-                        onChange={(e) => updateDraft((p) => ({ ...p, bgmVolume: Number(e.target.value) }))}
-                      />
-                    </label>
+                      <div className="flex items-center gap-8">
+                        <input
+                          type="range"
+                          className="flex-1"
+                          min={0.08}
+                          max={0.45}
+                          step={0.02}
+                          value={Number(draft.bgmVolume ?? 0.24)}
+                          onChange={(e) => updateDraft((p) => ({ ...p, bgmVolume: Number(e.target.value) }))}
+                        />
+                        <label className="flex items-center gap-4 text-xs" style={{ cursor: 'pointer', whiteSpace: 'nowrap' }} title="渲染时自动将分镜切换微调对齐到 BGM 强拍并启用镜头节拍呼吸">
+                          <input
+                            type="checkbox"
+                            checked={draft.beatSync !== false}
+                            onChange={(e) => updateDraft((p) => ({ ...p, beatSync: e.target.checked }))}
+                          />
+                          <span>🎵 卡点</span>
+                        </label>
+                      </div>
+                    </div>
                   </div>
 
                   {/* 5套主题可视化选择 */}
@@ -872,6 +921,85 @@ export const EpisodeStudio: React.FC<Props> = ({
                 </div>
               </div>
             </div>
+
+            {!isY2d && liveViral && (
+              <div className="card">
+                <div className="flex justify-between items-center mb-10">
+                  <div className="flex items-center gap-8">
+                    <span className="fw-strong">六维爆款 & 事实核验雷达</span>
+                    <span
+                      className={`badge ${
+                        liveViral.grade === 'S'
+                          ? 'badge-ok'
+                          : liveViral.grade === 'A'
+                          ? 'badge-accent'
+                          : liveViral.grade === 'B'
+                          ? 'badge-warn'
+                          : 'badge-err'
+                      }`}
+                    >
+                      {liveViral.overall} 分 · {liveViral.grade} 级
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-primary"
+                    disabled={optimizing}
+                    onClick={handleAutoOptimize}
+                  >
+                    {optimizing ? '优化中...' : '✨ 一键优化'}
+                  </button>
+                </div>
+
+                <div className="flex-col gap-8 mb-10">
+                  {(['hook', 'tension', 'resonance', 'immersion', 'beatSync', 'dataAccuracy'] as const).map((k) => {
+                    const dim = liveViral.dimensions[k];
+                    const barColor =
+                      dim.score >= 82 ? 'var(--green)' : dim.score >= 65 ? 'var(--amber)' : 'var(--red)';
+                    return (
+                      <div key={k} style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+                        <div className="flex justify-between items-center text-xs">
+                          <span className="fw-strong">{dim.label}</span>
+                          <span style={{ color: barColor, fontWeight: 600 }}>{dim.score}</span>
+                        </div>
+                        <div style={{ height: 6, borderRadius: 999, background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
+                          <div style={{ width: `${Math.max(4, Math.min(100, dim.score))}%`, height: '100%', background: barColor, borderRadius: 999, transition: 'width 0.25s ease' }} />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="card-subtle mb-10" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12 }}>
+                  <span>🔎 数据陈述 {liveViral.factAudit.claims.length} 处 · 信源 {liveViral.factAudit.sourcesCount} 条</span>
+                  {liveViral.factAudit.mismatches.length > 0 ? (
+                    <span style={{ color: 'var(--red)', fontWeight: 700 }}>
+                      ⚠️ 音画数字冲突 {liveViral.factAudit.mismatches.length} 处
+                    </span>
+                  ) : liveViral.factAudit.placeholders.length > 0 ? (
+                    <span style={{ color: 'var(--amber)', fontWeight: 700 }}>
+                      ⚠️ 占位符 {liveViral.factAudit.placeholders.length} 处
+                    </span>
+                  ) : (
+                    <span style={{ color: 'var(--green)' }}>✓ 音画数字一致</span>
+                  )}
+                </div>
+
+                {liveViral.suggestions.length > 0 && (
+                  <div className="alert-list">
+                    {liveViral.suggestions.slice(0, 3).map((s, idx) => (
+                      <div
+                        key={idx}
+                        className={`alert-item ${s.priority === 'high' ? 'alert-warn' : 'alert-ok'}`}
+                        style={{ fontSize: 12 }}
+                      >
+                        {s.priority === 'high' ? '🔥' : '💡'} {s.text}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
 
             <div className="card">
               <div className="flex justify-between items-center mb-10">

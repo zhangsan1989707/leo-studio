@@ -1,0 +1,83 @@
+{
+  "total_sec": 48.96,
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "行星物理 · 01",
+      "headline": "太阳风每秒 400 公里吹向地球",
+      "narration": "此刻，来自太阳的高能带电粒子正以每秒四百公里的速度，呼啸着扑向地球，足以在漫长岁月里剥光一颗行星的大气。",
+      "sub": "太阳高能粒子以每秒 400 公里扑向地球\n足以剥光一颗行星的大气与海洋",
+      "highlight": "每秒 400 公里",
+      "audio": "/Users/USER/project/kepu-video/episodes/earth-magnetic-shield/vo_clips/b01.mp3",
+      "audio_dur": 10.56,
+      "start_sec": 0.25,
+      "end_sec": 8.938,
+      "dur": 8.688
+    },
+    {
+      "id": "b02",
+      "chapter": "地核发电 · 02",
+      "headline": "地下三千公里，旋转着液态铁核",
+      "narration": "火星就是这样失去大气的。而地球脚下三千公里深处，炙热的液态铁镍外核正在昼夜不停地对流旋转。",
+      "sub": "地球深处 3000 公里，液态铁核昼夜旋转\n像一台永不停歇的行星发电机",
+      "highlight": "液态铁核",
+      "audio": "/Users/USER/project/kepu-video/episodes/earth-magnetic-shield/vo_clips/b02.mp3",
+      "audio_dur": 9.048,
+      "start_sec": 8.938,
+      "end_sec": 16.416,
+      "dur": 7.478
+    },
+    {
+      "id": "b03",
+      "chapter": "六万公里防线 · 03",
+      "headline": "在太空撑起 65,000 公里磁层盾",
+      "narration": "它向太空撑起了一座高达六万五千公里的无形磁层。太阳风暴撞上磁顶层的那一刻，被迫沿着弧线绕道滑开。",
+      "sub": "它在太空撑起 65,000 公里无形磁层\n把致命太阳风暴沿着弧线悄然偏转",
+      "highlight": "65,000 公里",
+      "audio": "/Users/USER/project/kepu-video/episodes/earth-magnetic-shield/vo_clips/b03.mp3",
+      "audio_dur": 9.912,
+      "start_sec": 16.416,
+      "end_sec": 24.586,
+      "dur": 8.17
+    },
+    {
+      "id": "b04",
+      "chapter": "极光浪漫 · 04",
+      "headline": "极光，其实是磁场挡枪的痕迹",
+      "narration": "只有极少数粒子顺着磁力线滑进南北极高层大气，与氧氮分子碰撞发光——那就是人类仰望了千年的极光。",
+      "sub": "极少数粒子顺磁力线滑入两极发光\n极光，其实是地球替我们挡枪的痕迹",
+      "highlight": "挡枪的痕迹",
+      "audio": "/Users/USER/project/kepu-video/episodes/earth-magnetic-shield/vo_clips/b04.mp3",
+      "audio_dur": 9.672,
+      "start_sec": 24.586,
+      "end_sec": 32.704,
+      "dur": 8.118
+    },
+    {
+      "id": "b05",
+      "chapter": "无声守护 · 05",
+      "headline": "真正护住你的，往往没有声音",
+      "narration": "我们每天呼吸空气、晒着太阳，却听不见地核的轰鸣，也看不见六万公里外那场永不停歇的偏转。",
+      "sub": "真正护住你的力量往往没有声音\n直到夜空亮起极光，你才看见它的存在",
+      "highlight": "没有声音",
+      "audio": "/Users/USER/project/kepu-video/episodes/earth-magnetic-shield/vo_clips/b05.mp3",
+      "audio_dur": 8.28,
+      "start_sec": 32.704,
+      "end_sec": 39.708,
+      "dur": 7.004
+    },
+    {
+      "id": "b06",
+      "chapter": "温柔致敬 · 06",
+      "headline": "那些不动声色的爱，也在发光",
+      "narration": "生活里那些不善言辞的守护也一样，它们不喧哗，却替你挡下了大半风暴。记得回头看看，那些一直在你身后的光。",
+      "sub": "不善言辞的守护，替你挡下大半风暴\n记得回头看看，一直在你身后的光",
+      "highlight": "一直在你身后的光",
+      "audio": "/Users/USER/project/kepu-video/episodes/earth-magnetic-shield/vo_clips/b06.mp3",
+      "audio_dur": 10.128,
+      "start_sec": 39.708,
+      "end_sec": 48.96,
+      "dur": 9.252
+    }
+  ]
+}

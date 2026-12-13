@@ -1,9 +1,8 @@
 import React, { useId } from 'react';
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { CurveConfig, CurveStage, SceneVisual } from '../types';
 import { FONT, MONO, SERIF_FONT, useTheme } from './Theme';
-
-const SPRING_CFG = { damping: 16, stiffness: 120, mass: 0.9 };
+import { LottieBadge, gsapEase, useGsapProgress } from './fx';
 
 const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
 
@@ -283,18 +282,12 @@ export const CurveScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v }
     return `${topPts.join(' ')} ${botPts.join(' ')} Z`;
   })();
 
-  // Header & Closing springs
+  // Header & Closing GSAP curves
   const stageEnterFrame = Math.round(activeStage.startSec * fps);
-  const stageEnter = spring({
-    frame: Math.max(0, frame - stageEnterFrame),
-    fps,
-    config: SPRING_CFG,
-  });
+  const stageEnter = useGsapProgress(stageEnterFrame, 18, 'expo.out');
 
   const closingEnterFrame = Math.round(closingStart * fps);
-  const closingP = isClosing
-    ? spring({ frame: Math.max(0, frame - closingEnterFrame), fps, config: { damping: 18, stiffness: 80, mass: 1 } })
-    : 0;
+  const closingP = isClosing ? useGsapProgress(closingEnterFrame, 24, 'power4.out') : 0;
 
   const headerOpacity = isClosing ? Math.max(0, 1 - closingP * 1.4) : 1;
   const stageZoom = isClosing ? interpolate(closingP, [0, 1], [1, 0.92]) : 1;
@@ -354,13 +347,9 @@ export const CurveScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v }
 
       const triggerSec = s.startSec + (s.endSec - s.startSec) * 0.48;
       const visible = tSec >= triggerSec || isClosing;
-      const pop = visible
-        ? spring({
-            frame: Math.max(0, frame - Math.round(triggerSec * fps)),
-            fps,
-            config: { damping: 14, stiffness: 160, mass: 0.8 },
-          })
-        : 0;
+      const trigF = Math.round(triggerSec * fps);
+      const popRaw = Math.max(0, Math.min(1, (frame - trigF) / 16));
+      const pop = visible ? gsapEase('back.out(1.85)', popRaw) : 0;
       const anchorVal = evalPerceived(anchorU);
       return {
         label: s.stageBadge!,
@@ -657,7 +646,7 @@ export const CurveScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v }
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: 14,
+              gap: 12,
               fontFamily: FONT,
               fontSize: isLandscape ? 20 : 24,
               fontWeight: 700,
@@ -666,6 +655,12 @@ export const CurveScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v }
               marginBottom: 10,
             }}
           >
+            <LottieBadge
+              preset={activeStage.effect === 'peak' ? 'sparkle' : activeStage.effect === 'impostor_ring' ? 'alert' : 'pulse'}
+              size={28}
+              start={stageEnterFrame}
+              style={{ flexShrink: 0 }}
+            />
             {c.topLabel && <span style={{ color: 'rgba(255,255,255,0.45)' }}>{c.topLabel}</span>}
             {c.topLabel && activeStage.tag && <span style={{ opacity: 0.35 }}>·</span>}
             {activeStage.tag && <span>{activeStage.tag}</span>}

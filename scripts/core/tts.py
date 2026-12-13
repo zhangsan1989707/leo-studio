@@ -770,6 +770,18 @@ def synthesize_episode_assets(
     episode.setdefault("bgmVolume", 0.26)
     episode["totalDurationInFrames"] = total_frames
 
+    # BGM 节拍网格计算与分镜卡点对齐（默认开启，可通过 script.json beatSync: false 关闭）
+    from .beat_sync import apply_beat_sync_to_episode
+    episode = apply_beat_sync_to_episode(episode, bgm_rel, fps=fps)
+    total_frames = int(episode.get("totalDurationInFrames") or total_frames)
+    beat_grid = episode.get("beatGrid") or {}
+    snapped = beat_grid.get("snappedTransitions") or []
+    if beat_grid.get("enabled") and snapped:
+        print(
+            f"  🥁 [Beat-Sync] 已对齐 {len(snapped)} 处分镜切点至 {beat_grid.get('bpm')} BPM 节拍网格"
+            f"（每拍 {beat_grid.get('beatIntervalFrames')}f）"
+        )
+
     timeline_path = script_path.parent / "timeline.json"
     with open(timeline_path, "w", encoding="utf-8") as f:
         json.dump(episode, f, ensure_ascii=False, indent=2)
@@ -846,10 +858,13 @@ def mix_bgm_and_master(
                 "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out_video),
             ]
         else:
+            video_dur = probe_duration(src_video)
+            fade_st = max(0.0, video_dur - 1.0)
             fc = (
-                f"[0:a]asplit=2[vo_main][vo_sc];"
-                f"[1:a]aloop=loop=-1:size=2e+09,volume={bgm_vol}[bgm_loop];"
-                f"[bgm_loop][vo_sc]sidechaincompress=threshold=0.03:ratio=4:attack=15:release=220[bgm_duck];"
+                f"[0:a]highpass=f=75,equalizer=f=3200:t=q:w=1.2:g=1.8,asplit=2[vo_main][vo_sc];"
+                f"[1:a]aloop=loop=-1:size=2e+09,atrim=0:{video_dur:.3f},volume={bgm_vol},"
+                f"afade=t=out:st={fade_st:.3f}:d=1.0[bgm_loop];"
+                f"[bgm_loop][vo_sc]sidechaincompress=threshold=0.025:ratio=4.5:attack=12:release=200[bgm_duck];"
                 f"[vo_main][bgm_duck]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,"
                 f"loudnorm=I=-16:TP=-1.5:LRA=11[aout]"
             )

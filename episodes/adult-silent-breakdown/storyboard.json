@@ -1,0 +1,121 @@
+{
+  "slug": "adult-silent-breakdown",
+  "title": "成年人的崩溃，都是静音的",
+  "style": "王家卫港风 × 暗夜地铁暖灯",
+  "atmosphere": "wong_rain",
+  "durationSec": 75.0,
+  "transitionSec": 0.9,
+  "coverShotIndex": 4,
+  "coverTitleLines": [
+    "成年人的崩溃",
+    "都是静音的"
+  ],
+  "coverSubtitle": "推开门的那一刻，才敢卸下防备",
+  "shots": [
+    {
+      "id": "shot_01",
+      "duration": 12.5,
+      "motion": "dolly_in",
+      "camera": "24mm 低角度推进 · 末班地铁车厢",
+      "prompt": "Cinematic 35mm film still in Wong Kar-wai style, 24mm low-angle shot inside a nearly empty late-night subway car, a solitary young East Asian adult in a dark trench coat sitting by the dark window looking down at a faintly glowing phone, moody emerald-cyan overhead fluorescent lighting contrasting with warm amber window reflections, shallow depth of field, rich film grain, spatial foreground handrails and deep corridor depth, no text, no watermark"
+    },
+    {
+      "id": "shot_02",
+      "duration": 12.0,
+      "motion": "handheld_push",
+      "camera": "85mm 浅景深微距 · 扶手与雨夜霓虹",
+      "prompt": "Cinematic 35mm film close-up in Wong Kar-wai style, 85mm macro lens with shallow depth of field, a weathered hand tightly gripping a cold metal subway handrail, rain-streaked glass window behind with glowing amber and teal city neon lights melting into dreamy bokeh, subtle condensation droplets, moody film grain, emotional restraint, no text, no watermark"
+    },
+    {
+      "id": "shot_03",
+      "duration": 13.0,
+      "motion": "pan_right",
+      "camera": "35mm 过肩镜头 · 雨夜地铁口霓虹街道",
+      "prompt": "Cinematic 35mm film over-the-shoulder shot in Wong Kar-wai style, 35mm lens from behind a lone adult stepping out of a rain-soaked subway exit into a neon-lit East Asian night street, wet asphalt puddles reflecting emerald green and warm amber streetlamps, blurred passing umbrellas in the midground, deep urban night perspective, atmospheric mist and film grain, no text, no watermark"
+    },
+    {
+      "id": "shot_04",
+      "duration": 12.5,
+      "motion": "dolly_out",
+      "camera": "50mm 侧面中景 · 24小时便利店外长椅",
+      "prompt": "Cinematic 35mm medium side-profile shot in Wong Kar-wai style, 50mm lens, the lone young adult sitting quietly on a damp concrete bench outside a glowing 24-hour convenience store in light night rain, holding a steaming paper cup with both hands, warm tungsten convenience store light spilling across wet pavement against cool blue-green night rain, deep atmospheric perspective, rich film grain, no text, no watermark"
+    },
+    {
+      "id": "shot_05",
+      "duration": 12.5,
+      "motion": "dolly_in",
+      "camera": "28mm 纵深广角 · 昏暗楼道与门缝暖光",
+      "prompt": "Cinematic 35mm wide-angle shot in Wong Kar-wai style, 28mm lens looking down a quiet dim vintage residential hallway with deep spatial perspective, the lone figure in a damp coat pausing in front of an apartment door, hand resting on the doorknob, bowing their head to take a quiet breath, a warm glowing amber strip of light leaking from beneath the door onto the tiled floor, rich 35mm film grain, no text, no watermark"
+    },
+    {
+      "id": "shot_06",
+      "duration": 12.5,
+      "motion": "dolly_out",
+      "camera": "35mm 室内逆光 · 推门见暖灯与热汤",
+      "prompt": "Cinematic 35mm film shot from inside a cozy dimly lit home looking toward the gently opened apartment door, golden warm table lamp illuminating a small ceramic bowl of steaming soup on a wooden table in the foreground, soft amber glow welcoming the silhouette stepping inside from the cool blue hallway, deep emotional warmth and relief, shallow depth of field, Wong Kar-wai warm tungsten aesthetic, rich film grain, no text, no watermark"
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.6,
+      "end": 5.2,
+      "isTitle": true,
+      "lines": ["成年人的崩溃", "都是静音的"]
+    },
+    {
+      "start": 6.0,
+      "end": 12.0,
+      "lines": ["白天在人群里不动声色", "直到坐上空荡的末班地铁"]
+    },
+    {
+      "start": 13.0,
+      "end": 19.0,
+      "lines": ["手机屏幕亮了又暗", "翻遍通讯录，却不知道该发给谁"]
+    },
+    {
+      "start": 20.0,
+      "end": 25.0,
+      "lines": ["有些委屈不是不想说", "只是说了，也怕让人担心"]
+    },
+    {
+      "start": 26.2,
+      "end": 32.5,
+      "lines": ["走出地铁口，外面正下着雨", "街灯把每个人的影子都拉得很长"]
+    },
+    {
+      "start": 33.5,
+      "end": 38.2,
+      "lines": ["原来大家都在自己的雨里", "一边淋湿，一边赶路"]
+    },
+    {
+      "start": 39.2,
+      "end": 45.2,
+      "lines": ["在便利店门口坐了十分钟", "捧着一杯刚买的热豆浆"]
+    },
+    {
+      "start": 46.2,
+      "end": 50.8,
+      "lines": ["不哭不闹，只是安静地", "把那阵难过咽回心里"]
+    },
+    {
+      "start": 51.8,
+      "end": 57.8,
+      "lines": ["走到家门口，手搭在门把上", "先深呼吸，把疲惫留在门外"]
+    },
+    {
+      "start": 58.6,
+      "end": 63.2,
+      "lines": ["门缝里漏出来的那一束暖光", "是整座城市唯一不催你的地方"]
+    },
+    {
+      "start": 64.2,
+      "end": 70.0,
+      "lines": ["生活很重，但推开门的那一刻", "你终于可以不用再撑着了"]
+    },
+    {
+      "start": 70.6,
+      "end": 74.2,
+      "lines": ["今晚早点睡", "辛苦了，一直很努力的你"]
+    }
+  ]
+}

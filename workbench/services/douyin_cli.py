@@ -19,6 +19,7 @@ from services.episodes import (  # noqa: E402
     _build_structured_publish_copy,
     _find_episode_script,
     _invalidate_summary_cache,
+    _resolve_final_mp4,
     _resolve_remotion_cover,
     _resolve_y2d_covers,
 )
@@ -71,13 +72,9 @@ def _run_douyin_cli_json(args: list[str], timeout: int = 30) -> tuple[int, dict[
 
 def _launch_douyin_publish_job(slug: str, pipeline: str, body: dict[str, Any], scheduled: bool = False) -> TaskRecord:
     out_dir, _, _, _ = _resolve_out_dir(slug)
-    final_mp4 = out_dir / f"{slug}_final.mp4"
-    if not final_mp4.is_file() and pipeline == "y2d" and out_dir.is_dir():
-        cands = sorted(out_dir.glob("*_final.mp4")) or sorted(out_dir.glob("*.mp4"))
-        if cands:
-            final_mp4 = cands[0]
+    final_mp4 = _resolve_final_mp4(out_dir, slug, pipeline=pipeline)
     if not final_mp4.is_file():
-        raise FileNotFoundError("未找到已渲染成片 _final.mp4，请先渲染成片")
+        raise FileNotFoundError("未找到已渲染成片（_final.mp4 或 <slug>.mp4），请先渲染成片")
 
     text = str(body.get("text") or "")
     if not text.strip():

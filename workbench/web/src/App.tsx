@@ -19,9 +19,10 @@ import type { BoardView } from './components/OverviewBoard';
 import type { StudioTab } from './components/EpisodeStudio';
 import type { ArticleStudioTab } from './components/ArticleStudio';
 
-type NavPage = 'events' | 'overview' | 'episode' | 'articles' | 'article' | 'ideas' | 'bgm' | 'analytics';
+type NavPage = 'dashboard' | 'events' | 'overview' | 'episode' | 'articles' | 'article' | 'ideas' | 'bgm' | 'analytics' | 'references';
 
 // 路由级按需懒加载（配合 esbuild splitting，大幅缩减首屏 JS 体积）
+const DataDashboard = lazy(() => import('./components/DataDashboard').then((m) => ({ default: m.DataDashboard })));
 const OverviewBoard = lazy(() => import('./components/OverviewBoard').then((m) => ({ default: m.OverviewBoard })));
 const EpisodeStudio = lazy(() => import('./components/EpisodeStudio').then((m) => ({ default: m.EpisodeStudio })));
 const ArticlesBoard = lazy(() => import('./components/ArticlesBoard').then((m) => ({ default: m.ArticlesBoard })));
@@ -30,6 +31,7 @@ const IdeasPool = lazy(() => import('./components/IdeasPool').then((m) => ({ def
 const EventHub = lazy(() => import('./components/EventHub').then((m) => ({ default: m.EventHub })));
 const BgmLibrary = lazy(() => import('./components/BgmLibrary').then((m) => ({ default: m.BgmLibrary })));
 const AnalyticsView = lazy(() => import('./components/AnalyticsView').then((m) => ({ default: m.AnalyticsView })));
+const ReferenceStudio = lazy(() => import('./components/ReferenceStudio').then((m) => ({ default: m.ReferenceStudio })));
 
 type UiTheme = 'dark' | 'light';
 
@@ -39,7 +41,7 @@ export const App: React.FC = () => {
   const [uiTheme, setUiTheme] = useState<UiTheme>(() =>
     typeof window !== 'undefined' && window.localStorage.getItem('wb-theme') === 'light' ? 'light' : 'dark'
   );
-  const [page, setPage] = useState<NavPage>('overview');
+  const [page, setPage] = useState<NavPage>('dashboard');
   const [boardView, setBoardView] = useState<BoardView>('douyin_pending');
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
   const [activeStudioTab, setActiveStudioTab] = useState<StudioTab>('script');
@@ -170,6 +172,13 @@ export const App: React.FC = () => {
         </div>
 
         <div className="nav-group">
+          <div className="nav-label">首页 · 数据总控</div>
+          <button className={`nav-item ${page === 'dashboard' ? 'active' : ''}`} onClick={() => setPage('dashboard')}>
+            <span>📈 多平台数据看板</span>
+          </button>
+        </div>
+
+        <div className="nav-group">
           <div className="nav-label">发现 · 找事件与观点</div>
           <button className={`nav-item ${page === 'events' ? 'active' : ''}`} onClick={() => setPage('events')}>
             <span>🔥 事件与观点</span>
@@ -202,6 +211,9 @@ export const App: React.FC = () => {
 
         <div className="nav-group">
           <div className="nav-label">制片与复盘</div>
+          <button className={`nav-item ${page === 'references' ? 'active' : ''}`} onClick={() => setPage('references')}>
+            <span>🎞️ 拆解复刻</span>
+          </button>
           <button className={`nav-item ${page === 'ideas' ? 'active' : ''}`} onClick={() => setPage('ideas')}>
             <span>💡 爆款选题库</span>
             <span className="nav-badge">{ideas.filter((i) => !i.hasEpisode).length}</span>
@@ -252,6 +264,18 @@ export const App: React.FC = () => {
             </div>
           ) : (
             <Suspense fallback={PageFallback}>
+              {page === 'dashboard' && (
+                <DataDashboard
+                  onOpenEpisode={(slug, tab) => openEpisode(slug, tab || 'metrics')}
+                  onOpenArticle={(slug, tab) => openArticle(slug, tab || 'publish')}
+                  onCreateEpisodeFromTopic={(p) => {
+                    setEpPrefill({ pipeline: 'remotion', ...p });
+                    setModalMode('episode');
+                  }}
+                  onToast={showToast}
+                />
+              )}
+
               {page === 'events' && (
                 <EventHub
                   onCreateFromAngle={(p) => { setEpPrefill({ pipeline: 'remotion', ...p }); setModalMode('episode'); }}
@@ -342,6 +366,17 @@ export const App: React.FC = () => {
                   onOpenArticle={(s, t) => openArticle(s, t || 'publish')}
                   onBatchImported={() => {}}
                   onToast={showToast}
+                />
+              )}
+
+              {page === 'references' && (
+                <ReferenceStudio
+                  onTaskStarted={trackTask}
+                  onToast={showToast}
+                  onCreateEpisodeFromRef={(p) => {
+                    setEpPrefill({ pipeline: 'remotion', ...p });
+                    setModalMode('episode');
+                  }}
                 />
               )}
 

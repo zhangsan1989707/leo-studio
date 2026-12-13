@@ -1,0 +1,33 @@
+{
+  "slug": "dopamine-baseline-trap",
+  "title": "本来只想刷十分钟放松一下，结果一刷两小时，放下手机却比没刷之前更空虚？",
+  "shortTitle": "为什么越刷手机越觉得空虚",
+  "coverTitle": [
+    "为什么越刷手",
+    "机越觉得空虚"
+  ],
+  "topic": "本来只想刷十分钟放松一下，结果一刷两小时，放下手机却比没刷之前更空虚？",
+  "tags": [
+    "多巴胺",
+    "脑科学",
+    "戒手机",
+    "科学图鉴",
+    "自我提升"
+  ],
+  "pinQuestion": "你每天屏幕使用时间大概几小时？评论区报个数",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "cosmic_voyage",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "standaloneRendered": true,
+  "scenes": [],
+  "durationSec": 51.4
+}

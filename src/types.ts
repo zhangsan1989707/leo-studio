@@ -409,12 +409,48 @@ export interface SceneVisual {
   dramastage?: DramaStageConfig;
 }
 
+export type TensionLevel = 'low' | 'build' | 'peak' | 'release';
+
+export interface BeatGridMeta {
+  trackId?: string;
+  bgm?: string;
+  bpm: number;
+  beatIntervalSec?: number;
+  beatIntervalFrames?: number;
+  beatsPerBar?: number;
+  beatFrames: number[];
+  downbeatFrames: number[];
+  dropFrame?: number | null;
+  enabled?: boolean;
+  snappedTransitions?: Array<{
+    sceneId: string;
+    cutFrame: number;
+    deltaFrames: number;
+    snapKind: 'beat' | 'downbeat' | 'drop';
+  }>;
+}
+
+export interface FactSource {
+  title: string;
+  url?: string;
+  date?: string;
+  publisher?: string;
+}
+
+export interface FactCheckItem {
+  claim: string;
+  source?: string;
+  verified?: boolean;
+  note?: string;
+}
+
 export interface SceneItem {
   id: string;
   type: SceneType;
   narration: string;
   durationSec?: number; // 可选：无口播纯BGM定时场景时长（秒）
   prePauseFrames?: number; // 可选：场景内音频与字幕开始前的 0.25s 静默呼吸停顿
+  tensionLevel?: TensionLevel; // 情绪张力曲线：low | build | peak | release（驱动转场与暗角脉冲）
   ttsOverrides?: Record<string, string>; // 可选：单镜中文多音字发音覆写（如 { "一行": "一航" }），字幕自动还原原字
   visual: SceneVisual;
   // pipeline 自动填充
@@ -477,6 +513,10 @@ export interface EpisodeScript {
   bgm?: string; // public/bgm/ 下的曲目名，如 "tech_pulse" | "suspense_reveal" | "cyber_drive" | "future_minimal" | "epic_breakthrough"
   bgmFile?: string;
   bgmVolume?: number;
+  beatSync?: boolean; // 默认开启：按 BGM 节拍网格微调分镜切换帧并驱动镜头节拍呼吸
+  beatGrid?: BeatGridMeta; // pipeline 自动计算的 BGM 节拍帧网格
+  sources?: FactSource[]; // 数据准确性核验来源列表
+  factChecks?: FactCheckItem[]; // 关键数据声明核验记录
   sfx?: {
     whoosh?: string;
     hit?: string;

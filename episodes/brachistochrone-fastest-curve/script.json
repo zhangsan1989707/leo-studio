@@ -1,0 +1,29 @@
+{
+  "slug": "brachistochrone-fastest-curve",
+  "title": "两点之间，直线真的最快吗？（最速降线）",
+  "shortTitle": "两点之间直线真的最快吗",
+  "coverTitle": [
+    "直线真的最快吗",
+    "这条弯路反而先到"
+  ],
+  "topic": "最速降线与等时曲线的数学美学",
+  "tags": [
+    "最速降线",
+    "数学之美",
+    "几何",
+    "科学探索",
+    "人生感悟"
+  ],
+  "pinQuestion": "哪一段看似「下沉」的经历，后来反而给了你最快的加速度？",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "geo_poetry",
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "standaloneRendered": true,
+  "scenes": [],
+  "durationSec": 30.0
+}

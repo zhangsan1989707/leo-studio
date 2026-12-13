@@ -1204,6 +1204,221 @@
         }
       },
       "legacyDetected": true
+    },
+    "crab-mentality": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": true,
+          "publishedAt": "2026-12-11 19:00",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": true
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "huang-third-hearing-1dollar": {
+      "platforms": {
+        "douyin": {
+          "published": true,
+          "publishedAt": "2026-12-11 18:51",
+          "url": ""
+        },
+        "wechat": {
+          "published": true,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "lighthouse-dark-interval": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": true,
+          "publishedAt": "2026-12-12 17:05",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "two-lights-same-pace": {
+      "platforms": {
+        "douyin": {
+          "published": true,
+          "publishedAt": "2026-12-12 18:15",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": false
+    },
+    "voicestudio-local-ai": {
+      "platforms": {
+        "douyin": {
+          "published": true,
+          "publishedAt": "2026-12-13 22:26",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
     }
   },
   "customIdeas": [],
@@ -1291,6 +1506,66 @@
       "pushedTitle": "王兴兴突发研判！机器人GPT时刻将至，DeepSeek已入场",
       "pushedAtBjt": "2026-12-11 11:15 BJT",
       "pushedAtPst": "2026-12-10 19:15 PST"
+    },
+    "huang-third-hearing-1dollar": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED124NUgwF-n7wopTPl1_LKWGS8WItGAO_-jr71JwL2SNS8",
+      "pushedTitle": "黄仁勋彻底低头！年薪1美元，英伟达改写游戏规则",
+      "pushedAtBjt": "2026-12-11 16:56 BJT",
+      "pushedAtPst": "2026-12-11 00:56 PST"
+    },
+    "ai-novel-fanqie-pipeline": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED12ze9z-PddUS57xt9aaTN85VGch29omUTLRwwH4-ttLQx",
+      "pushedTitle": "我用AI写长篇小说的流水线，跑了几十章（附提示词）",
+      "pushedAtBjt": "2026-12-11 23:17 BJT",
+      "pushedAtPst": "2026-12-11 07:17 PST"
+    },
+    "eight-giants-pqc-2027-deadline": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED128jnNmfxAq2Og2-IaLu-XPYf3iPTusvzSiYBqPqBirZs",
+      "pushedTitle": "八大巨头连夜倒计时！比RSA被破更狠的2027死线来了",
+      "pushedAtBjt": "2026-12-13 10:16 BJT",
+      "pushedAtPst": "2026-12-12 18:16 PST"
+    },
+    "rtx5090-6499-memory-famine": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED125oh68wa2P4aJE3Pde02eFv0hHORkFWx2J73kYqT1XhV",
+      "pushedTitle": "5090炒到6499美元！HBM涨121%，算力失控？",
+      "pushedAtBjt": "2026-12-13 10:16 BJT",
+      "pushedAtPst": "2026-12-12 18:16 PST"
+    },
+    "big5-800b-20gw-power-crisis": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED12-XKP5Rn_Ix5tEQzQZXqvgezT-xdGz1UKKaU6u6Lg63H",
+      "pushedTitle": "五巨头砸8000亿被卡死！比缺芯片更狠的20GW电荒来了",
+      "pushedAtBjt": "2026-12-13 10:16 BJT",
+      "pushedAtPst": "2026-12-12 18:16 PST"
+    },
+    "gpt-6-3-astra-release": {
+      "status": "published",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED1268BlbstAfYpzI_PJ7zQ5mN4CTqb85TKzKMr10oJDvRt",
+      "pushedAtBjt": "2026-12-13 10:16 BJT",
+      "pushedAtPst": "2026-12-12 18:16 PST",
+      "publishedAtBjt": "",
+      "checklist": {
+        "originalDeclared": false,
+        "inlineAdEnabled": false,
+        "collectionTagged": false,
+        "sourceUrlChecked": false,
+        "safeZoneChecked": false
+      },
+      "metrics": {
+        "views48h": null,
+        "recommend48h": null,
+        "shares48h": null,
+        "collects48h": null,
+        "search7d": null,
+        "views7d": null,
+        "revenueYuan": null,
+        "rpm": null
+      },
+      "notes": ""
     }
   }
 }

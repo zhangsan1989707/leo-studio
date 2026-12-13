@@ -1,0 +1,33 @@
+{
+  "slug": "bayesian-mindset-update",
+  "title": "很多人觉得推翻自己之前的判断很丢脸；但在概率论里，最顶尖的决策大脑，恰恰最擅长随时推翻自己。",
+  "shortTitle": "高手为什么敢随时改主意",
+  "coverTitle": [
+    "高手为什么敢",
+    "随时改主意"
+  ],
+  "topic": "很多人觉得推翻自己之前的判断很丢脸；但在概率论里，最顶尖的决策大脑，恰恰最擅长随时推翻自己。",
+  "tags": [
+    "贝叶斯思维",
+    "认知升级",
+    "数学科普",
+    "科学图鉴",
+    "成长"
+  ],
+  "pinQuestion": "你最近一次「推翻自己旧想法」是因为什么事？",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "cosmic_voyage",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "standaloneRendered": true,
+  "scenes": [],
+  "durationSec": 49.8
+}

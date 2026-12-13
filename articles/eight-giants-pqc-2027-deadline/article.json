@@ -1,0 +1,31 @@
+{
+  "slug": "eight-giants-pqc-2027-deadline",
+  "topicId": "eight-giants-pqc-2027-deadline",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "A",
+  "track": "bigtech_capital",
+  "title": "八大巨头连夜倒计时！比RSA被破更狠的2027死线来了",
+  "author": "Leohang",
+  "digest": "NSA与八大科技巨头同日发声，Cloudflare将全网后量子迁移提前两年至2027年底，比特币紧急进入战时模式。AI到底攻破了什么？普通人和技术团队今天该如何自保？",
+  "template": "modern_minimal",
+  "collectionTag": "#AI与硅谷算力深度",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 94,
+  "scheduleDateBjt": "2026-12-16",
+  "scheduleSlotBjt": "20:30",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "style": "bigtech_editorial",
+    "layout": "news_red_gold_headline",
+    "bgImage": "assets/photo-01-nsa-cyber-hq.jpg",
+    "fgImage": "assets/photo-02-quantum-computer.jpg",
+    "badge": "突发警报 · 加密危机",
+    "h1": "八大巨头连夜倒计时！",
+    "h2": "比RSA被破更狠",
+    "h2Color": "#FACC15",
+    "sub": "全网2027死线提前，如何自保"
+  },
+  "photos": []
+}

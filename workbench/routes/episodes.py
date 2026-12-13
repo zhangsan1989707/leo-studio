@@ -92,12 +92,15 @@ async def get_episode(request: web.Request) -> web.Response:
             except Exception:
                 pass
 
+    viral_score = kp.score_episode_script(script_data) if pipeline == "remotion" else None
+
     return json_ok({
         "summary": summary,
         "script": script_data,
         "publishInfoText": pub_text,
         "publishCopy": _build_structured_publish_copy(script_data, pipeline=pipeline),
         "sceneTimings": scene_timings,
+        "viralScore": viral_score,
     })
 
 
@@ -118,6 +121,7 @@ async def create_episode(request: web.Request) -> web.Response:
             str(body.get("contentTrack") or "extreme_science").strip(),
             str(body.get("contentFormat") or "short").strip(),
             str(body.get("shortTitle") or "").strip(),
+            template_id=str(body.get("templateId") or "").strip(),
         )
         atomic_write_json(sp, starter)
         summary = _summarize_episode(sp, load_workspace_meta())
@@ -214,13 +218,58 @@ async def validate_episode_draft(request: web.Request) -> web.Response:
             est_sec = round(float(segs[-1].get("end") or 0.0), 1) if segs and isinstance(segs[-1], dict) else 0.0
         else:
             total_chars, est_sec = _estimate_duration_sec(script_data)
+        viral_score = None if is_y2d else kp.score_episode_script(script_data)
         return json_ok({
+            "validation": {"errors": errs, "warnings": warns, "status": status},
+            "totalChars": total_chars,
+            "estDurationSec": est_sec,
+            "viralScore": viral_score,
+        })
+    except Exception as exc:
+        return json_err(f"预检失败: {exc}", 400)
+
+
+async def auto_optimize_episode(request: web.Request) -> web.Response:
+    slug = request.match_info["slug"]
+    try:
+        body = await read_json_body(request)
+        script_data = body.get("script") if "script" in body else None
+        sp, pipeline = _find_episode_script(slug)
+        if script_data is None:
+            if not sp:
+                return json_err("剧集不存在", 404)
+            script_data = json.loads(sp.read_text(encoding="utf-8"))
+        if pipeline == "y2d" or (isinstance(script_data, dict) and "segments" in script_data and "scenes" not in script_data):
+            return json_err("一键爆款优化仅支持 Remotion 分镜脚本", 400)
+        optimized, changes = kp.auto_optimize_script(script_data)
+        with tempfile.TemporaryDirectory() as td:
+            tmp_ep_dir = Path(td) / slug
+            tmp_ep_dir.mkdir(parents=True, exist_ok=True)
+            tmp_sp = tmp_ep_dir / "script.json"
+            tmp_sp.write_text(json.dumps(optimized, ensure_ascii=False, indent=2), encoding="utf-8")
+            errs, warns = kp.validate_script(tmp_sp)
+        status = "error" if errs else ("warn" if warns else "ok")
+        total_chars, est_sec = _estimate_duration_sec(optimized)
+        viral_score = kp.score_episode_script(optimized)
+        if bool(body.get("save")) and sp:
+            atomic_write_json(sp, optimized)
+            _invalidate_summary_cache(slug)
+            _emit_episode_patch(slug, _summarize_episode(sp, load_workspace_meta()))
+        return json_ok({
+            "ok": True,
+            "script": optimized,
+            "changes": changes,
+            "viralScore": viral_score,
             "validation": {"errors": errs, "warnings": warns, "status": status},
             "totalChars": total_chars,
             "estDurationSec": est_sec,
         })
     except Exception as exc:
-        return json_err(f"预检失败: {exc}", 400)
+        return json_err(f"自动优化失败: {exc}", 400)
+
+
+async def list_templates(_request: web.Request) -> web.Response:
+    return json_ok({"templates": kp.TEMPLATE_CATALOG})
 
 
 async def upload_episode_asset(request: web.Request) -> web.Response:
@@ -579,6 +628,8 @@ def setup_episode_routes(app: web.Application) -> None:
     app.router.add_put(f"/api/episodes/{slug_re}/script", save_episode_script)
     app.router.add_put(f"/api/episodes/{slug_re}/meta", save_episode_meta)
     app.router.add_post(f"/api/episodes/{slug_re}/validate", validate_episode_draft)
+    app.router.add_post(f"/api/episodes/{slug_re}/auto-optimize", auto_optimize_episode)
+    app.router.add_get("/api/templates", list_templates)
     app.router.add_post(f"/api/episodes/{slug_re}/upload", upload_episode_asset)
     app.router.add_post(f"/api/episodes/{slug_re}/publish", publish_episode)
     app.router.add_post(f"/api/episodes/{slug_re}/unpublish", unpublish_episode)

@@ -201,16 +201,29 @@ def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
             f"• 有声成片：out/{slug}/{slug}_final.mp4\n"
         )
 
+    # 优先识别新版 cover.png（若已存在或 episodes/<slug>/cover.json 存在），兼容旧版 {slug}_cover.jpeg
+    cover_file = "cover.png" if (
+        (ep_out_dir / "cover.png").is_file()
+        or (ep_out_dir / "cover.json").is_file()
+        or (ep_out_dir.parent.parent / "episodes" / slug / "cover.json").is_file()
+    ) else f"{slug}_cover.jpeg"
+    cover_rel = f"out/{slug}/{cover_file}"
+    tag_rule = (
+        "#GitHub 放首位、无英文 slug、无 #作品由ai生成"
+        if track == "ai_tools"
+        else "无英文 slug、无跨垂类 #AI/#GitHub、无 #作品由ai生成"
+    )
+
     copy_text = f"""============================================================
 零、发布前 5 秒防呆自检（双平台后台复盘红线）
 ============================================================
 [ ] 平台匹配：{platform_advice_map[track]}
 [ ] 发布时间护栏：抖音主攻 12:30–13:30（避开早 7 点！）；视频号严禁短时间连发，同平台每日最多 1~2 条且间隔 ≥8 小时
-[ ] 标题直接复制下方唯一主标题（前 5 字带「X万星」锚点，确保无漏字/错字）
-[ ] 话题标签纯净：#GitHub 放首位、无英文 slug、无跨垂类 #AI（非 AI 题）、无 #作品由ai生成
-[ ] 封面已手动上传 out/{episode.get('slug', '')}/{episode.get('slug', '')}_cover.jpeg
+[ ] 标题直接复制下方唯一主标题（前 5 字直击核心痛点/反差，禁止过时星数模板与方案B，确保无漏字/错字）
+[ ] 话题标签纯净：{tag_rule}
+[ ] 封面已手动上传 {cover_rel}
 [ ] 抖音务必填入「视频章节」（实测安装/开源地址章节占 55%+ 点击，助推搜索流量）
-[ ] 发布后 1 分钟内发置顶首评（扣1/二选一），视频号立刻自点「推荐(👍)」并转 1~2 个活跃群撬动「朋友♡」池
+[ ] 发布后 1 分钟内发置顶首评（结合内容设真实讨论问题），视频号立刻自点「推荐(👍)」并转 1~2 个活跃群撬动「朋友♡」池
 
 ============================================================
 一、抖音创作者中心（Douyin）发布配置  [赛道: {track}]
@@ -231,7 +244,7 @@ def write_douyin_publish_info(episode: dict, ep_out_dir: Path) -> Path:
 {chapters_block}
 
 【4. 抖音发布页避坑勾选】
-• 设置封面：上传 out/{episode.get('slug', '')}/{episode.get('slug', '')}_cover.jpeg（居中裁切 3:4 竖封面，绝不用系统自动截帧）
+• 设置封面：上传 {cover_rel}（绝不用系统自动截帧）
 • 官方活动：优先勾选垂直知识/科普活动蹭流量池
 • 自主声明：若含 AI 生成镜头，在平台「自主声明」处按规勾选即可；切勿在正文/话题里打 #作品由ai生成 #ai生成视频（实测 2s 跳出率 >60%）
 {douyin_bgm_block}

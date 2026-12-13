@@ -1,0 +1,276 @@
+{
+  "slug": "refuse-qr-ordering-psychology",
+  "title": "为什么高段位的人，吃饭总拒绝扫码点餐？背后藏着3个心理真相",
+  "shortTitle": "高段位的人为什么拒绝扫码点餐",
+  "coverTitle": [
+    "拒绝扫码点餐",
+    "背后的心理真相"
+  ],
+  "coverImage": "episodes/refuse-qr-ordering-psychology/images/paper-menu-cafe.jpg",
+  "coverChips": [
+    {
+      "icon": "🧠",
+      "label": "认知带宽保护",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🛡️",
+      "label": "微边界感测试",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "📱",
+      "label": "拒绝隐性剥削",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "生活中你会发现，越是内心强大、认知段位高的人，进餐厅越习惯温和地要一份纸质菜单，而不是乖乖扫码关注公众号授权手机号。这根本不是矫情或不懂科技，而是背后藏着三个极深的心理学底层逻辑。",
+  "tags": [
+    "人性心理",
+    "心理学",
+    "认知觉醒",
+    "生活洞察",
+    "边界感"
+  ],
+  "pinQuestion": "你去餐厅遇到过最离谱的强制扫码套路是什么？评论区晒出来避避雷！",
+  "contentTrack": "psychology_insight",
+  "contentFormat": "deep",
+  "accountName": "AI风向标",
+  "accountTag": "PSYCHOLOGY",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+14%",
+  "bgm": "cosmic_voyage",
+  "bgmVolume": 0.2,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "你有没有发现一个特别扎心的现象？现在走进餐厅，服务员第一句话永远是桌上有码自己扫。但真正段位高、内心极其稳的人，往往会温和地说一句：麻烦拿份纸质菜单。他们真不是不会用手机，而是早就看穿了背后的三个心理陷阱！",
+      "visual": {
+        "kicker": "生活心理学深度洞察",
+        "emphasis": [
+          "桌上有码自己扫",
+          "麻烦拿份纸质菜单",
+          "三个心理陷阱"
+        ],
+        "redWords": [
+          "三个心理陷阱"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/refuse-qr-ordering-psychology/images/paper-menu-cafe.jpg",
+            "episodes/refuse-qr-ordering-psychology/images/smartphone-privacy.jpg"
+          ],
+          "fallbackImage": "episodes/refuse-qr-ordering-psychology/images/paper-menu-cafe.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🧠 为什么越清醒的人越反感强制扫码",
+          "muted": true,
+          "src": "episodes/refuse-qr-ordering-psychology/videos/broll-01.mp4"
+        },
+        "lines": [
+          {
+            "text": "进餐厅总要纸质菜单的人",
+            "tone": "white",
+            "at": "纸质菜单"
+          },
+          {
+            "text": "早就看穿了背后的 3 个心理陷阱",
+            "tone": "yellow",
+            "at": "三个心理陷阱"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "纸质菜单",
+            "volume": 0.45
+          },
+          {
+            "kind": "hit",
+            "at": "三个心理陷阱",
+            "volume": 0.6,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-media-bandwidth",
+      "type": "media",
+      "narration": "第一个真相，叫保护注意力的认知带宽！你仔细回想一下：你只是想吃碗面，结果一扫码，先弹授权手机号，再弹关注公众号，接着跳出储值三百送五十的弹窗，点个菜像在拆炸弹！心理学研究早就证明，每一次无关的弹窗和权限索取，都在悄悄消耗你的决策意志力。清醒的人非常清楚，吃饭是为了放松回血，绝不把宝贵的专注力浪费在跟小程序斗智斗勇上！",
+      "visual": {
+        "kicker": "第一层真相 · 注意力劫持",
+        "title": "每一次冗余弹窗，都在偷走你的决策带宽",
+        "titleAt": "决策意志力",
+        "bgImage": "episodes/refuse-qr-ordering-psychology/images/smartphone-privacy.jpg",
+        "emphasis": [
+          "保护注意力的认知带宽",
+          "像在拆炸弹",
+          "消耗你的决策意志力"
+        ],
+        "redWords": [
+          "消耗你的决策意志力"
+        ],
+        "media": {
+          "src": "episodes/refuse-qr-ordering-psychology/images/smartphone-privacy.jpg",
+          "aspect": "16:9",
+          "badge": "📱 认知负荷与微损耗",
+          "caption": "从扫码授权到广告弹窗，你的放松时间被悄悄切碎",
+          "pan": "zoom-in",
+          "at": "授权手机号"
+        },
+        "explain": {
+          "text": "高精力者的共性：在琐事上极力减少无意义的摩擦与信息噪音",
+          "at": "专注力"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "决策意志力",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-collage-boundary",
+      "type": "collage",
+      "narration": "第二个真相，是对隐性成本转嫁的敏锐边界感！行为经济学里有个概念叫影子劳动。本来介绍菜品、记录下单是商家该提供的服务，但强制扫码把所有操作成本全甩给了顾客，顺手还免费收割了你的隐私数据和精准推送权！很多普通人怕麻烦、怕显得自己不合群，只能憋着气默默顺从；而真正有边界感的人，会在小事上温和而坚定地说不，因为你每一次无底线退让，都在训练环境继续压榨你！",
+      "visual": {
+        "kicker": "第二层真相 · 心理边界感",
+        "bgImage": "episodes/refuse-qr-ordering-psychology/images/paper-menu-cafe.jpg",
+        "emphasis": [
+          "影子劳动",
+          "温和而坚定地说不",
+          "训练环境继续压榨你"
+        ],
+        "redWords": [
+          "温和而坚定地说不"
+        ],
+        "collage": {
+          "masthead": "人性心理洞察 · 边界篇",
+          "issue": "PSYCHOLOGY INSIGHT",
+          "headline": "怕显得不合群，才是最昂贵的顺从成本",
+          "subhead": "小事上的温和拒绝，是一个人心理主权的试金石",
+          "palette": "dark",
+          "stamp": {
+            "text": "守住边界",
+            "at": "温和而坚定地说不"
+          },
+          "items": [
+            {
+              "tag": "陷阱 01 · 影子劳动",
+              "title": "把服务员的活转嫁给顾客，还顺走你的隐私权限。",
+              "stat": "转嫁",
+              "src": "episodes/refuse-qr-ordering-psychology/images/smartphone-privacy.jpg",
+              "at": "影子劳动"
+            },
+            {
+              "tag": "破局 02 · 温和说不",
+              "title": "不发火也不讨好，平静提出合理诉求就是最高级的气场。",
+              "stat": "清醒",
+              "src": "episodes/refuse-qr-ordering-psychology/images/paper-menu-cafe.jpg",
+              "at": "温和而坚定"
+            }
+          ],
+          "summary": {
+            "text": "边界感不是吵架，而是平静地拒绝不合理的默认选项",
+            "at": "训练环境"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "温和而坚定地说不",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-media-presence",
+      "type": "media",
+      "narration": "第三个真相最容易被忽略，叫夺回餐桌上的真实连接！你注意过没有？自从大家进店第一件事变成各自低头扫码，朋友聚会的前十分钟全在盯着发光的手机屏，抬头时彼此的热络劲儿早就凉了一半！而展开一份纸质菜单，你们会自然地指着同一张纸商量点什么菜，那一刻，你是在跟眼前真实的人相处，而不是被困在手机的推送算法里！",
+      "visual": {
+        "kicker": "第三层真相 · 真实临在感",
+        "title": "放下手机屏，才算真正开始一顿饭",
+        "titleAt": "真实连接",
+        "bgImage": "episodes/refuse-qr-ordering-psychology/images/paper-menu-cafe.jpg",
+        "emphasis": [
+          "夺回餐桌上的真实连接",
+          "各自低头扫码",
+          "跟眼前真实的人相处"
+        ],
+        "redWords": [
+          "夺回餐桌上的真实连接"
+        ],
+        "engagePrompt": {
+          "text": "🧠 认同的转发给常一起吃饭的朋友 · 下次试试放下手机 👇",
+          "at": "跟眼前真实的人相处",
+          "icon": "🍽️",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/refuse-qr-ordering-psychology/images/paper-menu-cafe.jpg",
+          "aspect": "16:9",
+          "badge": "✨ 高质量关系的微细节",
+          "caption": "同看一份纸质菜单，瞬间拉近餐桌上的互动温度",
+          "pan": "zoom-in",
+          "at": "纸质菜单"
+        },
+        "explain": {
+          "text": "心理学称手机放在桌上就会触发「在场手机效应」，悄悄降低对话深度",
+          "at": "真实的人相处"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "真实连接",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你出门吃饭习惯扫码点餐扣一，还是更爱纸质菜单扣二？点个推荐，关注我，评论区聊聊你的真实体验！",
+      "visual": {
+        "kicker": "人性心理洞察",
+        "bgImage": "episodes/refuse-qr-ordering-psychology/images/paper-menu-cafe.jpg",
+        "emphasis": [
+          "扫码点餐扣一",
+          "纸质菜单扣二",
+          "点个推荐"
+        ],
+        "engagePrompt": {
+          "text": "扫码点餐扣 1 / 纸质菜单扣 2 · 评论区聊聊 👇",
+          "at": "扫码点餐扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "保护注意力：拒绝无意义弹窗消耗决策带宽",
+            "tone": "yellow"
+          },
+          {
+            "text": "守住边界感：温和拒绝不合理的隐性成本转嫁",
+            "tone": "cyan"
+          },
+          {
+            "text": "夺回临在感：放下屏幕，把餐桌还给眼前的人",
+            "tone": "green"
+          }
+        ],
+        "question": "你去餐厅更习惯扫码（扣 1）还是纸质菜单（扣 2）？",
+        "cta": "点个「推荐」👍 · 关注我"
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "total_sec": 50.15,
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "神经科学 · 01",
+      "headline": "为什么睡一觉，烦恼会轻一半",
+      "narration": "你有没有发现，很多白天让你焦虑到崩溃的事，好好睡一觉之后，第二天醒来突然就没那么刺痛了？",
+      "sub": "很多白天让你崩溃到窒息的事\n好好睡一觉，醒来突然没那么刺痛了",
+      "highlight": "没那么刺痛了",
+      "audio": "/Users/USER/project/kepu-video/episodes/sleep-synaptic-pruning/vo_clips/b01.mp3",
+      "audio_dur": 8.016,
+      "start_sec": 0.25,
+      "end_sec": 6.903,
+      "dur": 6.653
+    },
+    {
+      "id": "b02",
+      "chapter": "白昼过载 · 02",
+      "headline": "清醒 16 小时，大脑存满噪音",
+      "narration": "因为你醒着的每一小时，大脑神经元都在疯狂长出新的突触连接，把工作、委屈、杂念和情绪全部塞进内存。",
+      "sub": "醒着的每小时，神经元都在狂长新突触\n把工作、委屈与杂念全部塞进内存",
+      "highlight": "塞进内存",
+      "audio": "/Users/USER/project/kepu-video/episodes/sleep-synaptic-pruning/vo_clips/b02.mp3",
+      "audio_dur": 10.752,
+      "start_sec": 6.903,
+      "end_sec": 15.744,
+      "dur": 8.842
+    },
+    {
+      "id": "b03",
+      "chapter": "突触稳态 · 03",
+      "headline": "深度睡眠，自动修剪 20% 冗余",
+      "narration": "神经科学家托诺尼提出过著名的突触稳态假说。当你进入深度睡眠，大脑会主动修剪掉白天约百分之二十的弱连接。",
+      "sub": "神经科学「突触稳态假说」发现\n深度睡眠会主动修剪约 20% 冗余连接",
+      "highlight": "修剪约 20%",
+      "audio": "/Users/USER/project/kepu-video/episodes/sleep-synaptic-pruning/vo_clips/b03.mp3",
+      "audio_dur": 10.824,
+      "start_sec": 15.744,
+      "end_sec": 24.644,
+      "dur": 8.899
+    },
+    {
+      "id": "b04",
+      "chapter": "保留核心 · 04",
+      "headline": "删掉情绪杂草，加粗重要记忆",
+      "narration": "它像一位极度冷静的编辑：把无关紧要的焦虑草稿删掉，同时把真正重要的经验、技能和温暖记忆加粗留存。",
+      "sub": "删掉无关紧要的焦虑草稿\n把真正重要的经验与温暖加粗留存",
+      "highlight": "加粗留存",
+      "audio": "/Users/USER/project/kepu-video/episodes/sleep-synaptic-pruning/vo_clips/b04.mp3",
+      "audio_dur": 9.264,
+      "start_sec": 24.644,
+      "end_sec": 32.435,
+      "dur": 7.791
+    },
+    {
+      "id": "b05",
+      "chapter": "熬夜代价 · 05",
+      "headline": "熬夜不是赚时间，是跳过清理",
+      "narration": "所以你熬夜刷手机时，以为自己在偷时间，其实只是强行跳过了大脑的夜间清理程序，让昨天的情绪垃圾一路堆到今天。",
+      "sub": "熬夜不是在偷时间，而是跳过夜间清理\n让昨天的情绪垃圾一路堆到今天",
+      "highlight": "跳过夜间清理",
+      "audio": "/Users/USER/project/kepu-video/episodes/sleep-synaptic-pruning/vo_clips/b05.mp3",
+      "audio_dur": 10.296,
+      "start_sec": 32.435,
+      "end_sec": 41.052,
+      "dur": 8.617
+    },
+    {
+      "id": "b06",
+      "chapter": "温柔重启 · 06",
+      "headline": "早点睡，把剩下的交给黑夜",
+      "narration": "睡一觉从来不是逃避现实，而是让身体替你把心里多余的刺一根根拔掉。今晚别硬扛了，早点关灯睡觉吧。",
+      "sub": "睡一觉不是逃避，是大脑在帮你拔刺\n今晚别硬扛了，早点关灯睡觉吧",
+      "highlight": "早点关灯睡觉吧",
+      "audio": "/Users/USER/project/kepu-video/episodes/sleep-synaptic-pruning/vo_clips/b06.mp3",
+      "audio_dur": 9.936,
+      "start_sec": 41.052,
+      "end_sec": 50.15,
+      "dur": 9.099
+    }
+  ]
+}

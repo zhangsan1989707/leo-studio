@@ -157,6 +157,18 @@ def resolve_image_path(art_dir: Path, rel_or_abs: str, topic_id: str = "") -> Pa
     return None
 
 
+def today_bjt_str() -> str:
+    return datetime.now(BJT_TZ).strftime("%Y-%m-%d")
+
+
+def _bjt_weekday_cn(date_str: str) -> str:
+    try:
+        wd = datetime.strptime(date_str, "%Y-%m-%d").weekday()
+        return "周" + "一二三四五六日"[wd]
+    except Exception:
+        return ""
+
+
 def collect_scheduled_dates(exclude_slug: str = "") -> dict[str, list[str]]:
     """收集所有文章的北京日历排期（YYYY-MM-DD -> [slugs]），用于单日防撞车检测。"""
     by_date: dict[str, list[str]] = {}
@@ -172,6 +184,30 @@ def collect_scheduled_dates(exclude_slug: str = "") -> dict[str, list[str]]:
                     by_date.setdefault(d, []).append(s)
             except Exception:
                 continue
+    return by_date
+
+
+def collect_pushed_dates(exclude_slug: str = "") -> dict[str, list[dict[str, str]]]:
+    """从 workspace_meta.json 收集各北京自然日已推送草稿箱的记录，防止漏填 scheduleDateBjt 导致同日超发。"""
+    by_date: dict[str, list[dict[str, str]]] = {}
+    if not META_FILE.is_file():
+        return by_date
+    try:
+        ws_meta = json.loads(META_FILE.read_text(encoding="utf-8"))
+        articles_map = ws_meta.get("articles") if isinstance(ws_meta, dict) else {}
+        if not isinstance(articles_map, dict):
+            return by_date
+        for s, info in articles_map.items():
+            if s == exclude_slug or not isinstance(info, dict):
+                continue
+            pushed_at = str(info.get("pushedAtBjt") or "").strip()
+            m = re.match(r"(\d{4}-\d{2}-\d{2})", pushed_at)
+            if m:
+                by_date.setdefault(m.group(1), []).append(
+                    {"slug": s, "title": str(info.get("pushedTitle") or s), "pushedAtBjt": pushed_at}
+                )
+    except Exception:
+        pass
     return by_date
 
 
@@ -289,9 +325,13 @@ def validate_article(
     elif cover_bg and not cover_bg_url and resolve_image_path(art_dir, cover_bg, topic_id=topic_id) is None:
         errors.append(f"封面底图不存在：{cover_bg}")
 
-    # 8. 北京日历单日防撞车硬校验
+    # 8. 北京日历「一天只发一篇」防撞车硬校验（article.json 排期 + workspace_meta.json 推送记录双源核对）
     date_collisions: list[str] = []
-    if sched_date:
+    if not sched_date:
+        warnings.append(
+            "未填写北京排期日 (scheduleDateBjt)，推送时将默认按今日北京日校验「一天只发一篇」；建议明确填写 YYYY-MM-DD"
+        )
+    else:
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", sched_date):
             errors.append(f"北京排期格式错误：{sched_date}（应为 YYYY-MM-DD）")
         else:
@@ -299,16 +339,30 @@ def validate_article(
             if sched_date in all_sched:
                 date_collisions = all_sched[sched_date]
                 errors.append(
-                    f"北京日历 {sched_date} 撞车！当日已排期：{', '.join(date_collisions)}（严禁同日发 ≥2 篇）"
+                    f"【一天只发一篇拦截】北京日历 {sched_date}({_bjt_weekday_cn(sched_date)}) 撞车！"
+                    f"当日已排期：{', '.join(date_collisions)}（严禁同日发 ≥2 篇）"
+                )
+            pushed_map = collect_pushed_dates(exclude_slug=slug)
+            if sched_date == today_bjt_str() and sched_date in pushed_map:
+                pushed_others = [f"{x['slug']}({x['pushedAtBjt']})" for x in pushed_map[sched_date]]
+                if not date_collisions:
+                    date_collisions = [x["slug"] for x in pushed_map[sched_date]]
+                errors.append(
+                    f"【一天只发一篇拦截】今日({sched_date} BJT) 已推送过其他文章：{', '.join(pushed_others)}，"
+                    "严禁同日发第 2 篇！若为提前备稿，请把 scheduleDateBjt 设为未来空闲日期"
                 )
 
-    # 9. 选题评分与工具文收藏钩子提示
+    # 9. 选题评分与 10x 爆款标题/收藏钩子提示
     score = meta.get("score")
     if isinstance(score, (int, float)) and score < 60:
         errors.append(f"选题评分 {score} 分低于 60 分门槛，不建议投入写作")
     if track == "ai_tools_config" and kind == "article":
         if "附" not in title and "配置" not in title and "清单" not in title and "速查" not in title:
-            warnings.append("工具实测类文章建议标题末尾增加「（附配置）」或「（附速查表）」提升收藏率")
+            warnings.append("工具实测类文章建议标题末尾增加「（附配置）」或「（附速查表）」提升搜一搜与收藏率")
+    elif track == "bigtech_capital" and kind == "article" and title:
+        crisis_cues = ("！", "？", "比", "突发", "警报", "暴跌", "蒸发", "叫停", "重磅", "惊现", "突砍", "连夜", "紧急", "反超")
+        if not any(c in title for c in crisis_cues):
+            warnings.append("科技深度类标题偏平淡，建议采用「权威主体紧急动作 + 递进危机悬念」结构以拉升看一看推荐点击")
 
     # 10. 75% 位置清单/代码块检查（启发式）
     if kind == "article" and word_count >= 1200:
@@ -373,7 +427,14 @@ def download_wiki_photos(art_dir: Path, photos: list[dict[str, Any]]) -> list[st
 def _load_font(size: int, bold: bool = True, style: str = "sans"):
     from PIL import ImageFont
 
-    if style == "display":
+    if style == "news_heavy":
+        ali = ROOT_DIR / "scripts" / "cover" / "fonts" / "AlibabaPuHuiTi-Heavy.ttf"
+        if ali.is_file():
+            try:
+                return ImageFont.truetype(str(ali), size)
+            except Exception:
+                pass
+    elif style == "display":
         smiley = PUBLIC_DIR / "y2d" / "fonts" / "SmileySans-Oblique.ttf"
         if smiley.is_file():
             try:
@@ -490,11 +551,87 @@ def generate_cover(slug: str) -> tuple[Path, Path]:
             if imgs:
                 bg_path = imgs[0]
 
-    # 按风格决定底图构图：默认 ai_tools_config / model_review 采用「方案一：满版 2.35:1 极简蓝白峰会风」(canva_minimal_blue_white)
-    # 左侧得意黑大标题 + 冬青黑体 W6 胶囊与数据副标，右侧纯净圆角悬浮官方主视觉卡，满版铺开不挤中间
+    # 按风格决定底图构图：
+    # - ai_tools_config / model_review 默认「方案一：满版 2.35:1 极简蓝白峰会风」(canva_minimal_blue_white)
+    # - bigtech_capital / 新闻线默认「V2 路透/财新权威快讯风」(reuters_editorial)：全幅实拍 + 左侧深石板渐变 + 阿里巴巴普惠体 Heavy
     layout = str(cfg.get("layout") or "").strip()
-    if not layout and style == "model_review":
-        layout = "canva_minimal_blue_white"
+    if not layout:
+        layout = "canva_minimal_blue_white" if style == "model_review" else "reuters_editorial"
+
+    if layout in ("reuters_editorial", "news_red_gold_headline"):
+        from PIL import ImageOps
+
+        fg_ref = str(cfg.get("fgImage") or "").strip()
+        fg_path = resolve_image_path(art_dir, fg_ref, topic_id=topic_id) if fg_ref else None
+        hero_path = fg_path or bg_path
+        focus_x = float(cfg.get("focusX") if cfg.get("focusX") is not None else 0.65)
+        focus_y = float(cfg.get("focusY") if cfg.get("focusY") is not None else 0.45)
+
+        if hero_path is not None:
+            raw_hero = Image.open(hero_path).convert("RGB")
+            bg_v2 = ImageOps.fit(raw_hero, (W, H), method=Image.Resampling.LANCZOS, centering=(focus_x, focus_y))
+            bg_v2 = ImageEnhance.Contrast(bg_v2).enhance(1.08)
+            bg_v2 = ImageEnhance.Brightness(bg_v2).enhance(0.92)
+        else:
+            bg_v2 = Image.new("RGB", (W, H), (14, 18, 28))
+
+        c_v2 = bg_v2.convert("RGBA")
+        ov_v2 = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        od_v2 = ImageDraw.Draw(ov_v2)
+        for x in range(0, 1220):
+            t = 1 - x / 1220
+            od_v2.line([(x, 0), (x, H)], fill=(12, 16, 24, int(242 * (t ** 1.25))))
+        od_v2.rectangle([0, 0, 420, 10], fill=(239, 68, 68, 255))
+        c_v2 = Image.alpha_composite(c_v2, ov_v2).convert("RGB")
+        d2 = ImageDraw.Draw(c_v2)
+
+        title = str(meta.get("title") or slug).strip()
+        h1 = str(cfg.get("h1") or title[:10]).strip()
+        h2 = str(cfg.get("h2") or title[10:20]).strip()
+        sub = str(cfg.get("sub") or str(meta.get("digest") or "")[:24]).strip()
+        badge = str(cfg.get("badge") or "突发深度 · 科技前线").strip()
+        h1_col = str(cfg.get("h1Color") or "#FFFFFF")
+        h2_col = str(cfg.get("h2Color") or "#FBBF24")
+        brand = str(cfg.get("brand") or "BREAKING DEPTH  ·  我用AI做事 · 深度观察").strip()
+
+        def _fit_news_heavy(txt: str, max_w: int, start_sz: int, min_sz: int = 56):
+            sz = start_sz
+            while sz >= min_sz:
+                fn = _load_font(sz, bold=True, style="news_heavy")
+                bb = d2.textbbox((0, 0), txt, font=fn)
+                if (bb[2] - bb[0]) <= max_w:
+                    return fn
+                sz -= 4
+            return _load_font(min_sz, bold=True, style="news_heavy")
+
+        f_kicker = _load_font(26, bold=True, style="news_heavy")
+        d2.rectangle([88, 98, 100, 134], fill="#EF4444")
+        d2.text((116, 98), badge[:22], font=f_kicker, fill="#FCA5A5")
+
+        fh1 = _fit_news_heavy(h1[:14], 960, 102)
+        d2.text((91, 190), h1[:14], font=fh1, fill="#000000")
+        d2.text((88, 186), h1[:14], font=fh1, fill=h1_col)
+        if h2:
+            fh2 = _fit_news_heavy(h2[:14], 960, 114)
+            d2.text((91, 330), h2[:14], font=fh2, fill="#000000")
+            d2.text((88, 326), h2[:14], font=fh2, fill=h2_col)
+
+        d2.rectangle([88, 490, 220, 496], fill="#EF4444")
+        if sub:
+            f_sub = _load_font(34, bold=True, style="sans")
+            d2.text((88, 524), sub[:26], font=f_sub, fill="#E2E8F0")
+        if brand:
+            f_brand = _load_font(23, bold=False, style="sans")
+            d2.text((88, 668), brand[:34], font=f_brand, fill="#94A3B8")
+
+        cover_full = out_dir / "cover_235x1.png"
+        c_v2.save(cover_full, "PNG")
+        left = (W - H) // 2
+        cover_1x1 = out_dir / "cover_1x1_preview.png"
+        c_v2.crop((left, 0, left + H, H)).save(cover_1x1, "PNG")
+        print(f"✅ 已生成 2.35:1 封面 ({style}/reuters_editorial): {cover_full}", flush=True)
+        print(f"✅ 已生成 1:1 裁切预览: {cover_1x1}", flush=True)
+        return cover_full, cover_1x1
 
     if layout == "canva_minimal_blue_white":
         # 方案一（标准模板）：极简蓝白峰会风（满版 1800×766，得意黑 + 冬青黑体 W6）
@@ -1172,9 +1309,149 @@ def _update_article_meta_after_push(slug: str, media_id: str, title: str) -> Non
     atomic_write_json(META_FILE, ws_meta)
 
 
+def _print_daily_guard_banner(target_bjt: str, slot_bjt: str, today_bjt: str) -> None:
+    wd = _bjt_weekday_cn(target_bjt)
+    print("=" * 66, flush=True)
+    if target_bjt > today_bjt:
+        print(f"🛡️ 【一天只发一篇提醒】本篇排期为未来日期：{target_bjt} ({wd}) {slot_bjt} BJT", flush=True)
+        print(f"⚠️ 推送到草稿箱后，请务必在微信后台设置【定时发表：{target_bjt}】！", flush=True)
+        print("🚫 严禁点击「立即发表」，以免与今日或已定时文章撞车导致权重归零！", flush=True)
+    else:
+        print(f"🛡️ 【一天只发一篇安检通过】今日({target_bjt} {wd} BJT) 第 1/1 篇，今日额度将满！", flush=True)
+        print("📌 发表后今日严禁再发第 2 篇；30 分钟内转 1-2 个群做 48h 推荐冷启动。", flush=True)
+    print("=" * 66, flush=True)
+
+
+def show_schedule(days_back: int = 3, days_ahead: int = 14, check_wechat: bool = False) -> int:
+    """打印近 N 天北京日历排期与「一天只发一篇」防撞车看板。"""
+    now_utc = datetime.now(timezone.utc)
+    now_bjt = now_utc.astimezone(BJT_TZ)
+    now_pst = now_utc.astimezone(PST_TZ)
+    today_str = now_bjt.strftime("%Y-%m-%d")
+
+    by_date: dict[str, list[dict[str, str]]] = {}
+    unscheduled: list[dict[str, str]] = []
+    if ARTICLES_DIR.is_dir():
+        for aj in sorted(ARTICLES_DIR.glob("*/article.json")):
+            slug = aj.parent.name
+            try:
+                d = json.loads(aj.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            sd = str(d.get("scheduleDateBjt") or "").strip()
+            item = {
+                "slug": slug,
+                "slot": str(d.get("scheduleSlotBjt") or "--:--").strip(),
+                "track": str(d.get("track") or "").strip(),
+                "title": str(d.get("title") or slug).strip(),
+            }
+            if sd:
+                by_date.setdefault(sd, []).append(item)
+            else:
+                unscheduled.append(item)
+
+    pushed_map = collect_pushed_dates()
+
+    print("=" * 78, flush=True)
+    print(
+        f"📅 公众号「一天只发一篇」北京日历排期看板  |  当前: {now_bjt.strftime('%Y-%m-%d %H:%M BJT')} "
+        f"({now_pst.strftime('%m-%d %H:%M PST')})",
+        flush=True,
+    )
+    today_items = by_date.get(today_str, [])
+    today_pushed = pushed_map.get(today_str, [])
+    if len(today_items) >= 2:
+        print(f"🚨 今日({today_str} BJT) 严重撞车！已排 {len(today_items)} 篇，请立即错峰！", flush=True)
+    elif len(today_items) == 1 or today_pushed:
+        print(f"🔒 今日({today_str} BJT) 限额已满 (1/1)，今日严禁再群发第 2 篇！", flush=True)
+    else:
+        print(f"✅ 今日({today_str} BJT) 尚有 1 个空档，可安排今日唯一一篇。", flush=True)
+    print("=" * 78, flush=True)
+
+    has_collision = False
+    for offset in range(-days_back, days_ahead + 1):
+        dt = (now_bjt + timedelta(days=offset)).strftime("%Y-%m-%d")
+        wd = _bjt_weekday_cn(dt)
+        marker = "◀ 今天" if dt == today_str else "      "
+        items = by_date.get(dt, [])
+        if len(items) >= 2:
+            if dt >= today_str:
+                has_collision = True
+                print(f"🚨 {dt} ({wd}) {marker} | 撞车 ({len(items)} 篇！必须移走多余篇目)：", flush=True)
+            else:
+                print(f"⚠️ {dt} ({wd}) {marker} | 历史双发 ({len(items)} 篇，已过去)：", flush=True)
+            for it in items:
+                print(f"      - [{it['slot']}] {it['slug']} — {it['title'][:30]}", flush=True)
+        elif len(items) == 1:
+            it = items[0]
+            print(f"🔒 {dt} ({wd}) {marker} | [{it['slot']}] {it['slug']} — {it['title'][:30]}", flush=True)
+        else:
+            print(f"🟢 {dt} ({wd}) {marker} | 空档（可排 1 篇）", flush=True)
+
+    if unscheduled:
+        print("-" * 78, flush=True)
+        print(f"📝 未填写 scheduleDateBjt 的本地文章 ({len(unscheduled)} 篇，推送前建议补齐排期)：", flush=True)
+        for it in unscheduled[:10]:
+            print(f"   - {it['slug']} — {it['title'][:32]}", flush=True)
+
+    if check_wechat:
+        print("-" * 78, flush=True)
+        env, _ = resolve_mp_env()
+        appid, secret = env.get("WECHAT_APPID"), env.get("WECHAT_SECRET")
+        if not appid or not secret:
+            print("⚠️ 未配置 WECHAT_APPID / WECHAT_SECRET，跳过微信草稿箱实时核对", flush=True)
+        else:
+            try:
+                tok = _http_get_json(
+                    f"https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential&appid={appid}&secret={secret}"
+                )
+                token = tok.get("access_token")
+                if not token:
+                    print(f"⚠️ 获取微信 access_token 失败: {tok}", flush=True)
+                else:
+                    bg = _http_post_json(
+                        f"https://api.weixin.qq.com/cgi-bin/draft/batchget?access_token={token}",
+                        {"offset": 0, "count": 20, "no_content": 1},
+                    )
+                    drafts = bg.get("item", [])
+                    print(f"☁️ 微信草稿箱实时待发 ({len(drafts)} 条，按更新时间倒序)：", flush=True)
+                    for it in drafts[:10]:
+                        ut = int(it.get("update_time") or 0)
+                        ut_bjt = datetime.fromtimestamp(ut, BJT_TZ).strftime("%Y-%m-%d %H:%M BJT") if ut else "未知"
+                        titles = [ni.get("title", "") for ni in it.get("content", {}).get("news_item", [])]
+                        flag = " 🔥[今日写入]" if ut_bjt.startswith(today_str) else ""
+                        print(f"   - [{ut_bjt}]{flag} {' / '.join(titles)}", flush=True)
+            except Exception as exc:
+                print(f"⚠️ 拉取微信草稿箱失败: {exc}", flush=True)
+
+    print("=" * 78, flush=True)
+    return 1 if has_collision else 0
+
+
 def push_article_to_draft(slug: str, dry_run: bool = False, force: bool = False) -> dict[str, Any]:
     art_dir, meta, md = load_article_bundle(slug)
     errors, warnings, _ = validate_article(slug, meta=meta, md=md, art_dir=art_dir)
+
+    # 单日限发 1 篇实时安检（即使 scheduleDateBjt 留空也强制按今日北京日校验）
+    today_bjt = today_bjt_str()
+    sched_date = str(meta.get("scheduleDateBjt") or "").strip()
+    sched_slot = str(meta.get("scheduleSlotBjt") or "20:30").strip()
+    target_bjt = sched_date or today_bjt
+    if not sched_date:
+        all_sched = collect_scheduled_dates(exclude_slug=slug)
+        if today_bjt in all_sched:
+            errors.append(
+                f"【一天只发一篇拦截】本篇未设排期日，而今日({today_bjt} BJT) 已有排期文章："
+                f"{', '.join(all_sched[today_bjt])}！请先设置未来空闲的 scheduleDateBjt 再推送"
+            )
+        pushed_map = collect_pushed_dates(exclude_slug=slug)
+        if today_bjt in pushed_map:
+            others = [x["slug"] for x in pushed_map[today_bjt]]
+            errors.append(
+                f"【一天只发一篇拦截】本篇未设排期日，而今日({today_bjt} BJT) 已推送过："
+                f"{', '.join(others)}！若为提前备稿，请设置未来空闲的 scheduleDateBjt"
+            )
+
     if errors and not force:
         raise RuntimeError("红线质检未通过，已阻断推送：\n" + "\n".join(f"- {e}" for e in errors))
     for w in warnings:
@@ -1207,11 +1484,12 @@ def push_article_to_draft(slug: str, dry_run: bool = False, force: bool = False)
     )
 
     if dry_run:
+        _print_daily_guard_banner(target_bjt, sched_slot, today_bjt)
         print(f"[DRY-RUN] 标题: {title}", flush=True)
         print(f"[DRY-RUN] 封面: {cover_path}", flush=True)
         print(f"[DRY-RUN] 待上传正文图片 ({len(local_imgs)} 张): {local_imgs}", flush=True)
         print(f"[DRY-RUN] 阅读原文: {source_url or '(无)'}", flush=True)
-        return {"ok": True, "dryRun": True, "title": title, "images": len(local_imgs)}
+        return {"ok": True, "dryRun": True, "title": title, "images": len(local_imgs), "targetBjt": target_bjt}
 
     env, env_src = resolve_mp_env()
     appid = env.get("WECHAT_APPID")
@@ -1229,20 +1507,43 @@ def push_article_to_draft(slug: str, dry_run: bool = False, force: bool = False)
         raise RuntimeError(f"获取 access_token 失败（请检查公众号后台 IP 白名单）: {tok}")
     token = tok["access_token"]
 
-    # 幂等查重
+    # 幂等查重 + 微信草稿箱「今日单日限额 1 篇」实时核对
     if not force:
         try:
             bg = _http_post_json(
                 f"https://api.weixin.qq.com/cgi-bin/draft/batchget?access_token={token}",
                 {"offset": 0, "count": 20, "no_content": 1},
             )
+            today_other_drafts: list[str] = []
             for it in bg.get("item", []):
+                ut = int(it.get("update_time") or 0)
+                ut_bjt_day = datetime.fromtimestamp(ut, BJT_TZ).strftime("%Y-%m-%d") if ut else ""
                 for ni in it.get("content", {}).get("news_item", []):
-                    if ni.get("title") == title:
+                    nt = str(ni.get("title") or "").strip()
+                    if nt == title:
                         print(f"⏭️ 草稿箱已存在同名文章《{title}》，跳过重复推送（加 --force 可强制推送）", flush=True)
                         return {"ok": True, "skipped": True, "title": title}
+                    if ut_bjt_day == today_bjt and nt:
+                        today_other_drafts.append(nt)
+            if today_other_drafts:
+                if target_bjt == today_bjt:
+                    raise RuntimeError(
+                        f"🚨【一天只发一篇硬门禁】微信草稿箱今日({today_bjt} BJT) 已有其他草稿："
+                        f"{' / '.join(today_other_drafts)}。严禁同一北京自然日发 ≥2 篇！"
+                        "若本篇是提前备稿，请先将 article.json 的 scheduleDateBjt 设为未来空闲日期再推（或加 --force）。"
+                    )
+                else:
+                    print(
+                        f"⚠️ 提示：微信草稿箱今日({today_bjt} BJT) 已有草稿：{' / '.join(today_other_drafts)}；"
+                        f"本篇排期为未来 {target_bjt}，允许提前入箱但切勿今日群发！",
+                        flush=True,
+                    )
+        except RuntimeError:
+            raise
         except Exception as exc:
             print(f"⚠️ 拉取草稿箱列表失败，继续执行: {exc}", flush=True)
+
+    _print_daily_guard_banner(target_bjt, sched_slot, today_bjt)
 
     # 1. 上传封面
     print(f"📤 上传封面: {cover_path.name}", flush=True)
@@ -1605,6 +1906,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="kepu-video 公众号图文与贴图全自动管线 (mp)")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
+    p_sched = sub.add_parser("schedule", help="查看近 14 天北京日历排期与「一天只发一篇」防撞车看板")
+    p_sched.add_argument("--days-back", type=int, default=3, help="向前展示天数（默认 3）")
+    p_sched.add_argument("--days-ahead", type=int, default=14, help="向后展示天数（默认 14）")
+    p_sched.add_argument("--check-wechat", action="store_true", help="同步拉取微信草稿箱实时核对")
+
     p_check = sub.add_parser("check", help="红线质检（单篇或 --all）")
     p_check.add_argument("slug", nargs="?", help="文章 slug")
     p_check.add_argument("--all", action="store_true", help="校验 articles/ 下全部文章")
@@ -1633,6 +1939,13 @@ def main() -> int:
     p_mig.add_argument("--schedule", default="", help="北京排期 YYYY-MM-DD")
 
     args = parser.parse_args()
+
+    if args.cmd == "schedule":
+        return show_schedule(
+            days_back=args.days_back,
+            days_ahead=args.days_ahead,
+            check_wechat=args.check_wechat,
+        )
 
     if args.cmd == "check":
         slugs = (

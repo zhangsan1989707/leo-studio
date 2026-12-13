@@ -2,6 +2,8 @@ export interface ValidationResult {
   errors: string[];
   warnings: string[];
   status: 'ok' | 'warn' | 'error';
+  errorCount?: number;
+  warnCount?: number;
 }
 
 export interface ClipAsset {
@@ -174,7 +176,11 @@ export interface TaskRecord {
     | 'mp-build'
     | 'mp-cover'
     | 'mp-push'
-    | 'mp-derive';
+    | 'mp-derive'
+    | 'ref-download'
+    | 'ref-analyze'
+    | 'ref-cookie-login'
+    | 'wx-login';
   slug: string;
   label: string;
   status: 'queued' | 'running' | 'done' | 'error' | 'cancelled';
@@ -313,12 +319,62 @@ export interface OverviewResponse {
   workspaceRoot: string;
 }
 
+export interface ViralDimensionScore {
+  score: number;
+  label: string;
+  highlights: string[];
+  issues: string[];
+}
+
+export interface ViralFactAudit {
+  claims: Array<{ sceneId: string; kind: string; claim: string; context: string; hasSource: boolean }>;
+  mismatches: Array<{ sceneId: string; field: string; visualValue: string; narrationNumbers: string[]; message: string }>;
+  sourcesCount: number;
+  verifiedCount: number;
+  placeholders: Array<{ sceneId: string; token: string }>;
+}
+
+export interface ViralSuggestion {
+  priority: 'high' | 'medium' | 'low' | string;
+  dimension: string;
+  text: string;
+}
+
+export interface ViralScoreReport {
+  overall: number;
+  grade: 'S' | 'A' | 'B' | 'C' | string;
+  dimensions: {
+    hook: ViralDimensionScore;
+    tension: ViralDimensionScore;
+    resonance: ViralDimensionScore;
+    immersion: ViralDimensionScore;
+    beatSync: ViralDimensionScore;
+    dataAccuracy: ViralDimensionScore;
+  };
+  factAudit: ViralFactAudit;
+  suggestions: ViralSuggestion[];
+}
+
+export interface TemplateInfo {
+  id: string;
+  name: string;
+  platform: string;
+  contentTrack: string;
+  contentFormat: string;
+  bgm: string;
+  theme: string;
+  targetSec: string;
+  sceneArc: string;
+  desc: string;
+}
+
 export interface EpisodeDetailResponse {
   summary: EpisodeSummary;
   script: Record<string, any>;
   publishInfoText: string;
   publishCopy?: PublishCopy;
   sceneTimings: Record<string, number>;
+  viralScore?: ViralScoreReport | null;
 }
 
 export interface TrendItem {
@@ -492,3 +548,328 @@ export interface EventHubResponse {
   douyinHot: DouyinHotWord[];
   warnings: string[];
 }
+
+export interface DouyinRefCookieStatus {
+  configured: boolean;
+  formatValid: boolean;
+  hasSessionId: boolean;
+  hasTtwid: boolean;
+  cookieLength: number;
+  hasUserAgent: boolean;
+  updatedAt: number;
+  source: string;
+  legacyAvailable: boolean;
+  qrLoginReady?: boolean;
+  liveValid?: boolean;
+  liveMessage?: string;
+}
+
+export interface WxDownloaderStatus {
+  installed: boolean;
+  cliPath: string | null;
+  loggedIn: boolean;
+  statusText: string;
+  rawOutput?: string;
+}
+
+export interface ReferenceFrameItem {
+  index: number;
+  timeSec: number;
+  frame: number;
+  file: string;
+  url: string | null;
+}
+
+export interface ReferenceShot {
+  id: string;
+  startSec: number;
+  endSec: number | null;
+  frame: number;
+  shotType: string;
+  visual: string;
+  camera: string;
+  text: string;
+  audio: string;
+  note: string;
+}
+
+export interface ReferenceBreakdown {
+  summary: string;
+  hookNote: string;
+  pacingNote: string;
+  shots: ReferenceShot[];
+  updatedAt: number;
+}
+
+export interface ReferenceSummary {
+  id: string;
+  title: string;
+  desc: string;
+  source: 'douyin' | 'wechat_channels' | 'upload' | string;
+  sourceUrl: string;
+  awemeId: string;
+  authorNickname: string;
+  musicTitle: string;
+  hashtags: string[];
+  stats: {
+    diggCount?: number;
+    commentCount?: number;
+    shareCount?: number;
+    collectCount?: number;
+  };
+  durationSec: number;
+  fps: number;
+  width: number;
+  height: number;
+  frameCount: number;
+  sizeBytes: number;
+  hasVideo: boolean;
+  videoUrl: string | null;
+  coverUrl: string | null;
+  cutsCount: number;
+  framesCount: number;
+  shotsCount: number;
+  sceneThreshold: number;
+  sampleFps: number;
+  createdAt: number;
+  analyzedAt: number;
+}
+
+export interface ReferenceDetailResponse {
+  summary: ReferenceSummary;
+  probe: Record<string, any>;
+  cuts: ReferenceFrameItem[];
+  frames: ReferenceFrameItem[];
+  breakdown: ReferenceBreakdown;
+  dirPath: string;
+}
+
+export interface DashboardSyncState {
+  lastSyncAt: string;
+  status: 'idle' | 'ok' | 'limited' | 'auth_required' | 'not_installed' | 'not_configured' | 'network_error' | 'error' | string;
+  message: string;
+  missingFields: string[];
+  fetchedCount?: number;
+}
+
+export interface DashboardPlatformCard {
+  id: string;
+  name: string;
+  shortName: string;
+  kind: 'video' | 'article' | 'mixed' | string;
+  color: string;
+  builtin: boolean;
+  connector: string;
+  description: string;
+  sync: DashboardSyncState;
+  stats: {
+    count: number;
+    views: number | null;
+    followersGain: number | null;
+    likes: number;
+    collects: number;
+    comments: number;
+    shares: number;
+    interactions: number;
+    revenueYuan: number | null;
+    deltaViews: number | null;
+    deltaFollowers: number | null;
+    deltaInteractions: number | null;
+    medianFollowersPer1k: number | null;
+    medianCompletionRate: number | null;
+    medianRpm: number | null;
+    account?: Record<string, any>;
+  };
+}
+
+export interface DashboardItemDiagnosis {
+  conclusion: string;
+  highlight: string;
+  issue: string;
+  nextStep: string;
+}
+
+export interface DashboardItem {
+  id: string;
+  platform: string;
+  title: string;
+  slug: string;
+  linkType: 'episode' | 'article' | '' | string;
+  category: string;
+  categoryColor: string;
+  publishedAt: string;
+  publishedDate: string;
+  coverUrl: string | null;
+  url: string;
+  views: number | null;
+  likes: number | null;
+  collects: number | null;
+  comments: number | null;
+  shares: number | null;
+  followersGain: number | null;
+  completionRate: number | null;
+  fiveSecRate: number | null;
+  twoSecBounce: number | null;
+  avgWatchSec: number | null;
+  coverCtr: number | null;
+  revenueYuan: number | null;
+  rpm: number | null;
+  recommend48h: number | null;
+  search7d: number | null;
+  interactions: number | null;
+  weightedScore: number | null;
+  followersPer1kViews: number | null;
+  engagementRate: number | null;
+  trafficSources: Array<{ name: string; pct?: number; count?: number }>;
+  retentionCurve: Array<{ sec: number; pct: number; peerPct?: number }>;
+  audience: Record<string, any>;
+  notes: string;
+  source: string;
+  ranks?: Record<string, { rank: number; total: number }>;
+  diagnosis?: DashboardItemDiagnosis;
+}
+
+export interface DashboardCategoryStat {
+  name: string;
+  color: string;
+  count: number;
+  views: number | null;
+  followersGain: number | null;
+  interactions: number;
+  followersPer1kViews: number | null;
+  avgWeightedScore: number;
+  medianCompletionRate: number | null;
+}
+
+export interface DashboardDailyPoint {
+  date: string;
+  views: number | null;
+  deltaViews: number | null;
+  followersGain: number | null;
+  deltaFollowers: number | null;
+  interactions: number;
+  deltaInteractions: number | null;
+}
+
+export interface DashboardTopicSuggestion {
+  slug: string;
+  title: string;
+  category: string;
+  categoryColor: string;
+  why: string;
+  evidence: string;
+  priority: string;
+}
+
+export interface DashboardAlert {
+  level: 'info' | 'warn' | 'err' | string;
+  title: string;
+  detail: string;
+  itemId?: string;
+  platform?: string;
+}
+
+export interface DashboardTodayPlatformSummary {
+  platform: string;
+  name: string;
+  color: string;
+  count: number;
+  status: 'done' | 'scheduled' | 'empty' | string;
+  statusLabel: string;
+}
+
+export interface DashboardTodayItem {
+  platform: string;
+  platformName: string;
+  platformColor: string;
+  id: string;
+  slug: string;
+  linkType: 'episode' | 'article' | '' | string;
+  title: string;
+  category: string;
+  categoryColor: string;
+  publishedAt: string;
+  status: 'published' | 'draft_pushed' | 'scheduled' | string;
+  statusLabel: string;
+  coverUrl: string | null;
+  views: number | null;
+  likes: number | null;
+  interactions: number | null;
+}
+
+export interface DashboardTodayPublished {
+  dateBjt: string;
+  dateLabel: string;
+  totalCount: number;
+  platformSummary: DashboardTodayPlatformSummary[];
+  items: DashboardTodayItem[];
+}
+
+export interface DashboardTomorrowCandidate {
+  kind: 'episode' | 'article' | 'idea' | string;
+  slug: string;
+  title: string;
+  category: string;
+  categoryColor: string;
+  coverUrl: string | null;
+  readiness: 'scheduled' | 'ready' | 'needs_render' | 'needs_build' | 'idea' | string;
+  readinessLabel: string;
+  score: number;
+  reasons: string[];
+  actionType: 'open_episode_publish' | 'open_episode_script' | 'open_article_publish' | 'open_article_edit' | 'create_episode' | string;
+  actionLabel: string;
+  scheduledAt: string;
+}
+
+export interface DashboardTomorrowPlatform {
+  platform: string;
+  name: string;
+  fullName: string;
+  color: string;
+  recommendedWindow: string;
+  strategyHint: string;
+  primary: DashboardTomorrowCandidate | null;
+  backups: DashboardTomorrowCandidate[];
+  pendingReadyCount: number;
+  warning: string;
+}
+
+export interface DashboardTomorrowPlan {
+  dateBjt: string;
+  dateLabel: string;
+  platforms: DashboardTomorrowPlatform[];
+}
+
+export interface DashboardResponse {
+  generatedAt: string;
+  activePlatform: string;
+  snapshotDates: string[];
+  latestSnapshotDate: string;
+  prevSnapshotDate: string;
+  platforms: DashboardPlatformCard[];
+  todayPublished?: DashboardTodayPublished;
+  tomorrowPlan?: DashboardTomorrowPlan;
+  summaryLines: string[];
+  kpis: {
+    totalItems: number;
+    totalViews: number | null;
+    deltaViews: number | null;
+    totalFollowers: number | null;
+    deltaFollowers: number | null;
+    totalInteractions: number;
+    deltaInteractions: number | null;
+    followersPer1kViews: number | null;
+    medianFollowersPer1k: number | null;
+    medianCompletionRate: number | null;
+    medianRpm: number | null;
+    totalRevenueYuan: number | null;
+  };
+  medians: Record<string, Record<string, number | null>>;
+  recentItems: DashboardItem[];
+  topicSuggestions: DashboardTopicSuggestion[];
+  alerts: DashboardAlert[];
+  categories: DashboardCategoryStat[];
+  dailyTrend: DashboardDailyPoint[];
+  items: DashboardItem[];
+}
+

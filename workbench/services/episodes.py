@@ -425,8 +425,15 @@ def _resolve_y2d_covers(out_dir: Path, slug: str) -> tuple[Path | None, list[dic
 
 
 def _resolve_remotion_cover(out_dir: Path, slug: str) -> Path:
-    """解析封面文件路径：兼容自定义 png/webp/jpg/jpeg 封面与默认 _cover.jpeg，优先返回最新修改的封面。"""
+    """解析封面文件路径：优先识别新版 cover.png / 视频号封面 / 自定义封面，兼容旧版 _cover.jpeg，返回最新修改的封面。"""
     candidates = [
+        out_dir / "cover.png",
+        out_dir / "cover_shipinhao_6x7.png",
+        out_dir / "cover_shipinhao_3x4.png",
+        out_dir / "cover_3x4.png",
+        out_dir / "cover_9x16.png",
+        out_dir / "cover.jpg",
+        out_dir / "cover.jpeg",
         out_dir / f"{slug}_cover_custom.png",
         out_dir / f"{slug}_cover_custom.webp",
         out_dir / f"{slug}_cover_custom.jpg",
@@ -436,16 +443,28 @@ def _resolve_remotion_cover(out_dir: Path, slug: str) -> Path:
     existing = [p for p in candidates if p.is_file()]
     if existing:
         return max(existing, key=lambda p: p.stat().st_mtime_ns)
-    return out_dir / f"{slug}_cover.jpeg"
+    return out_dir / "cover.png"
+
+
+def _resolve_final_mp4(out_dir: Path, slug: str, pipeline: str = "remotion") -> Path:
+    """解析主成片路径：优先 <slug>_final.mp4，兼容独立成片 <slug>.mp4 与 y2d 输出。"""
+    final_mp4 = out_dir / f"{slug}_final.mp4"
+    if final_mp4.is_file():
+        return final_mp4
+    if out_dir.is_dir():
+        alt_mp4 = out_dir / f"{slug}.mp4"
+        if alt_mp4.is_file():
+            return alt_mp4
+        if pipeline == "y2d":
+            cands = sorted(out_dir.glob("*_final.mp4")) or sorted(out_dir.glob("*.mp4"))
+            if cands:
+                return cands[0]
+    return final_mp4
 
 
 def _get_render_info(slug: str, script_path: Path, pipeline: str = "remotion") -> tuple[dict[str, Any], bool, str]:
     out_dir, is_legacy_pub, has_dup, out_bucket = _resolve_out_dir(slug)
-    final_mp4 = out_dir / f"{slug}_final.mp4"
-    if not final_mp4.is_file() and pipeline == "y2d" and out_dir.is_dir():
-        cands = sorted(out_dir.glob("*_final.mp4")) or sorted(out_dir.glob("*.mp4"))
-        if cands:
-            final_mp4 = cands[0]
+    final_mp4 = _resolve_final_mp4(out_dir, slug, pipeline=pipeline)
     dry_mp4 = out_dir / f"{slug}_dry.mp4"
     extra_covers: list[dict[str, str]] = []
     if pipeline == "y2d":
@@ -464,13 +483,30 @@ def _get_render_info(slug: str, script_path: Path, pipeline: str = "remotion") -
     else:
         cover_jpg = _resolve_remotion_cover(out_dir, slug)
         landscape_cov = out_dir / f"{slug}_cover_landscape.jpeg"
+        seen_names: set[str] = set()
         if cover_jpg.is_file():
+            seen_names.add(cover_jpg.name)
             extra_covers.append({
-                "label": "9:16 竖屏封面",
+                "label": "主封面",
                 "name": cover_jpg.name,
                 "url": f"/media/out/{urllib.parse.quote(slug)}/{urllib.parse.quote(cover_jpg.name)}?v={int(cover_jpg.stat().st_mtime)}",
             })
-        if landscape_cov.is_file():
+        for lbl, cname in [
+            ("4:3 分享封面", "cover_shipinhao_4x3.png"),
+            ("6:7 视频号封面", "cover_shipinhao_6x7.png"),
+            ("3:4 竖屏封面", "cover_shipinhao_3x4.png"),
+            ("16:9 横屏封面", "cover_16x9.png"),
+        ]:
+            cp = out_dir / cname
+            if cp.is_file() and cp.name not in seen_names:
+                seen_names.add(cp.name)
+                extra_covers.append({
+                    "label": lbl,
+                    "name": cp.name,
+                    "url": f"/media/out/{urllib.parse.quote(slug)}/{urllib.parse.quote(cp.name)}?v={int(cp.stat().st_mtime)}",
+                })
+        if landscape_cov.is_file() and landscape_cov.name not in seen_names:
+            seen_names.add(landscape_cov.name)
             extra_covers.append({
                 "label": "16:9 横屏封面",
                 "name": landscape_cov.name,
@@ -498,6 +534,26 @@ def _get_render_info(slug: str, script_path: Path, pipeline: str = "remotion") -
             total_frames = sum(int(s.get("durationInFrames") or 0) for s in tl.get("scenes") or [])
             if total_frames > 0:
                 actual_duration = round(total_frames / fps, 1)
+        except Exception:
+            pass
+    if actual_duration is None and script_path.is_file():
+        try:
+            ep_raw = json.loads(script_path.read_text(encoding="utf-8"))
+            d_raw = ep_raw.get("durationSec")
+            if isinstance(d_raw, (int, float)) and d_raw > 0:
+                actual_duration = round(float(d_raw), 1)
+        except Exception:
+            pass
+    if actual_duration is None and has_final:
+        try:
+            import subprocess as _sp
+            pr = _sp.run(
+                ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(final_mp4)],
+                capture_output=True, text=True, timeout=5,
+            )
+            d_val = float((pr.stdout or "").strip() or 0)
+            if d_val > 0:
+                actual_duration = round(d_val, 1)
         except Exception:
             pass
 
@@ -568,7 +624,8 @@ def _episode_cache_key(script_path: Path, ws_meta: dict[str, Any]) -> tuple[Any,
         out_mtime = out_dir.stat().st_mtime_ns if out_dir.is_dir() else 0
     except OSError:
         out_mtime = 0
-    final_path = out_dir / f"{slug}_final.mp4"
+    pipeline = "y2d" if script_path.name == "dub_script.json" else "remotion"
+    final_path = _resolve_final_mp4(out_dir, slug, pipeline=pipeline)
     cover_path = _resolve_remotion_cover(out_dir, slug)
     try:
         final_mtime = final_path.stat().st_mtime_ns if final_path.is_file() else 0
@@ -842,124 +899,36 @@ def _load_bgm_catalog() -> list[dict[str, Any]]:
 # TaskRecord / TASKS / HEAVY_QUEUE / _start_task / _cancel_task 已拆至 services/tasks.py
 
 
-def _build_starter_script(slug: str, title: str, topic: str, content_track: str, content_format: str, short_title: str) -> dict[str, Any]:
+def _build_starter_script(
+    slug: str,
+    title: str,
+    topic: str,
+    content_track: str,
+    content_format: str,
+    short_title: str,
+    template_id: str = "",
+) -> dict[str, Any]:
     track = (content_track or "ai_tools").strip().lower()
-    is_ai_tools = track == "ai_tools"
-    st = re.sub(r"[，,！!。.]", " ", (short_title.strip() if short_title else title[:14])).strip()[:16]
-    if len(st) < 6:
-        st = (st + " 硬核深度解析")[:14]
-    cover_line1 = (title[:5] or ("X万星神器" if is_ai_tools else "核心悬念")).strip()
-    cover_line2 = (title[5:11] or ("免费平替！" if is_ai_tools else "反常识真相")).strip()
-    return {
-        "slug": slug,
-        "title": title,
-        "shortTitle": st,
-        "coverTitle": [cover_line1, cover_line2],
-        "topic": topic or (f"免费开源神器，直接替代高价付费软件" if is_ai_tools else f"一分钟讲透 {title} 的底层原理"),
-        "tags": ["GitHub", "开源项目", "AI工具", "效率神器", "免费软件"] if is_ai_tools else ["硬核科普", "涨知识", "科学原理", "冷知识"],
-        "pinQuestion": "你最想用它替代哪款付费软件？直接打软件名或【开源】领地址！" if is_ai_tools else f"关于「{st}」，你选 A 还是 B？评论区扣 1 或 2！",
-        "contentTrack": track,
-        "contentFormat": content_format or "short",
-        "accountName": "AI风向标",
-        "accountTag": "AI TRENDS",
-        "theme": "dark_yellow",
-        "voice": "zh-CN-YunxiNeural",
-        "rate": "+21%",
-        "bgm": "tech_pulse" if is_ai_tools else "suspense_reveal",
-        "bgmVolume": 0.24,
-        "fps": 30,
-        "width": 1080,
-        "height": 1920,
-        "scenes": [
-            {
-                "id": "scene-1-video-hook",
-                "type": "video",
-                "narration": (
-                    f"刚刚飙破万星！这款完全免费的开源神器，直接把几百块一年的付费软件按在地上摩擦！"
-                    if is_ai_tools
-                    else f"你绝对想不到！关于{st}，其实九成人都被直觉骗了，真实结果完全反着来！"
-                ),
-                "visual": {
-                    "kicker": "GitHub 爆火新星" if is_ai_tools else "反常识真相",
-                    "emphasis": ["完全免费", "开源神器"] if is_ai_tools else ["九成人", "真实结果"],
-                    "redWords": ["几百块一年"] if is_ai_tools else ["直觉骗了"],
-                    "video": {
-                        "src": f"episodes/{slug}/clips/demo_hook.mp4",
-                        "fallbackImages": [],
-                        "motion": "cinematic",
-                        "placeholderPrompt": "方案A优先：放 GitHub 官方实机演示 MP4；方案B兜底：填入 fallbackImages[] 官方暗黑截图",
-                        "layout": "fullscreen",
-                        "badge": "⚡ 实机演示",
-                        "muted": True,
-                    },
-                    "sfxCues": [{"at": "刚刚" if is_ai_tools else "想不到", "sfx": "hit"}],
-                },
-            },
-            {
-                "id": "scene-2-media-proof",
-                "type": "media",
-                "narration": "直接看官方真实界面，不用折腾复杂环境，本地一键就能跑起来，数据全程留在自己电脑里。",
-                "visual": {
-                    "kicker": "官方实测界面",
-                    "emphasis": ["真实界面", "本地一键"],
-                    "media": {
-                        "src": f"episodes/{slug}/media/ui_main.png",
-                        "caption": "替换为项目官方高清暗黑 UI 截图或权威实证图",
-                    },
-                    "sfxCues": [{"at": "一键", "sfx": "pop"}],
-                },
-            },
-            {
-                "id": "scene-3-diagram-arch",
-                "type": "diagram",
-                "narration": "它最狠的地方在于底层逻辑完全换了赛道，以前要花钱排队等云端，现在本地秒出结果。",
-                "visual": {
-                    "kicker": "底层对比",
-                    "emphasis": ["底层逻辑", "本地秒出"],
-                    "diagram": {
-                        "stageTag": "新旧方案对比",
-                        "lanes": [
-                            {"label": "传统付费方案", "nodes": ["按月付费", "云端排队"], "tone": "muted"},
-                            {"label": "开源新方案", "nodes": ["本地免费", "一键秒出"], "tone": "accent", "at": "本地秒出"},
-                        ],
-                        "summary": {"text": "零月费 · 本地隐私安全", "at": "本地秒出"},
-                    },
-                    "sfxCues": [{"at": "本地秒出", "sfx": "ding"}],
-                },
-            },
-            {
-                "id": "scene-4-bignumber",
-                "type": "bignumber",
-                "narration": "核心实测差距直接拉开十倍以上，而且代码完全开源免费，先收藏防走丢。",
-                "visual": {
-                    "kicker": "硬核实测",
-                    "emphasis": ["十倍以上", "开源免费"],
-                    "number": {"value": 10, "suffix": "x", "label": "核心效率 / 成本优势", "at": "十倍以上"},
-                    "caption": {"text": "请替换为本选题真实量化数据", "at": "开源免费"},
-                    "engagePrompt": {
-                        "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇" if is_ai_tools else "⭐ 先收藏防走丢 · 转发给朋友测测 👇",
-                        "at": "先收藏",
-                    },
-                    "sfxCues": [{"at": "十倍以上", "sfx": "hit"}, {"at": "先收藏", "sfx": "pop"}],
-                },
-            },
-            {
-                "id": "scene-5-outro",
-                "type": "outro",
-                "narration": (
-                    "你想拿它替代哪款付费工具？打【开源】领地址，关注 AI风向标，每天扒一个免费神器！"
-                    if is_ai_tools
-                    else "如果让你选，你选一还是二？关注 AI风向标，每天看透一个反常识真相！"
-                ),
-                "visual": {
-                    "kicker": "互动投票",
-                    "question": "你想用它替代哪款软件？评论区打【开源】领地址" if is_ai_tools else "你会选 1 还是 2？评论区聊聊",
-                    "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器" if is_ai_tools else "关注 AI风向标 · 每天一个硬核科普",
-                    "sfxCues": [{"at": "关注", "sfx": "ding"}],
-                },
-            },
-        ],
-    }
+    fmt = (content_format or "short").strip().lower()
+    chosen_tpl = (template_id or "").strip()
+    if not chosen_tpl:
+        if fmt == "deep":
+            chosen_tpl = "data_story_deep"
+        elif track == "ai_tools":
+            chosen_tpl = "douyin_tool_viral"
+        elif track == "ai_frontier":
+            chosen_tpl = "myth_buster_versus"
+        else:
+            chosen_tpl = "channels_science_hook"
+    return kp.build_script_from_template(
+        chosen_tpl,
+        slug=slug,
+        title=title,
+        topic=topic,
+        short_title=short_title,
+        content_track=track,
+        content_format=fmt,
+    )
 
 
 # ============================================================

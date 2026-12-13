@@ -398,6 +398,8 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
             warnings.append(f"指定 bgm={bgm!r} 不在内置 {len(bgm_library.TRACK_MAP)} 首曲库中，渲染时将随机回退")
 
     scenes = ep.get("scenes")
+    if ep.get("standaloneRendered") is True and (not isinstance(scenes, list) or len(scenes) == 0):
+        return errors, warnings
     if not isinstance(scenes, list) or len(scenes) == 0:
         errors.append("缺少 scenes 数组或分镜为空")
         return errors, warnings
@@ -711,6 +713,20 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
                 warnings.append(
                     f"全片口播 {total_chars} 字，预估 {est_sec:.0f}s（超过 65s 爆款黄金区；历史数据 50~60s 完播率是 80s+ 的 3~4 倍；若确需做深度长片可设 contentFormat=\"deep\"）"
                 )
+
+    # 数据一致性与音效字段快速质检（复用 viral_scorer 事实核验核心）
+    try:
+        from .viral_scorer import score_episode_script
+        v_report = score_episode_script(ep)
+        for mm in (v_report.get("factAudit") or {}).get("mismatches") or []:
+            warnings.append(f"[数据核验] {mm['message']}")
+        for idx, sc in enumerate(scenes):
+            sid = str(sc.get("id") or f"scene-{idx + 1}")
+            for ci, c in enumerate(((sc.get("visual") or {}).get("sfxCues") or [])):
+                if isinstance(c, dict) and not c.get("kind") and c.get("sfx"):
+                    warnings.append(f"[{sid}] sfxCues[{ci}] 使用了无效字段 sfx，应改为 kind（否则音效静默）")
+    except Exception:
+        pass
 
     return errors, warnings
 

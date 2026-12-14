@@ -487,3 +487,14 @@ export { GsapReveal, gsapEase, useGsapProgress, useGsapStagger, useGsapTimeline 
 export type { GsapEaseName, GsapRevealPreset } from './gsapMotion';
 export { LottieBadge } from './LottieBadge';
 export type { LottiePresetName } from './LottieBadge';
+export {
+  TextSoftGlow,
+  VibeMotionCtx,
+  VibeMotionReveal,
+  resolveVibeMotionConfig,
+  useVibeMotion,
+  useVibeSpring,
+  vibeDriftOffset,
+  vibeMotionBlurPx,
+} from './vibeMotion';
+export type { ResolvedVibeMotionConfig } from './vibeMotion';

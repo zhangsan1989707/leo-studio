@@ -744,6 +744,46 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
     except Exception:
         pass
 
+    # Vibe Motion 视觉物理与克制美学预检（仅在显式开启 vibeMotion 时生效）
+    vm_raw = ep.get("vibeMotion")
+    if vm_raw is not None and not isinstance(vm_raw, (bool, dict)):
+        errors.append("vibeMotion 必须是布尔值或配置对象")
+    else:
+        vm_enabled = vm_raw is True or (isinstance(vm_raw, dict) and vm_raw.get("enabled", True) is not False)
+        if vm_enabled:
+            no_bombard = True if vm_raw is True else bool(vm_raw.get("noBombardFx", True))
+            if total_sfx_cues > 6:
+                warnings.append(
+                    f"[Vibe Motion] 全片 sfxCues 共 {total_sfx_cues} 处偏密（建议 ≤6 处，避免无因果音效轰炸）"
+                )
+            bgm_vol = ep.get("bgmVolume")
+            if isinstance(bgm_vol, (int, float)) and not isinstance(bgm_vol, bool) and bgm_vol > 0.16:
+                warnings.append(
+                    f"[Vibe Motion] bgmVolume={bgm_vol} 偏高（渲染期已自动闪避至 ≤0.10，建议脚本显式保持 ≤0.14）"
+                )
+            for idx, sc in enumerate(scenes):
+                if not isinstance(sc, dict):
+                    continue
+                sid = str(sc.get("id") or f"scene-{idx + 1}")
+                vis = sc.get("visual") or {}
+                if no_bombard:
+                    for ci, cue in enumerate(vis.get("sfxCues") or []):
+                        if isinstance(cue, dict) and (cue.get("flash") or cue.get("shake")):
+                            warnings.append(
+                                f"[Vibe Motion][{sid}] sfxCues[{ci}] 配置了 flash/shake 轰炸特效（noBombardFx 已拦截，建议移除）"
+                            )
+                nar_len = len(_norm_text(str(sc.get("narration") or "")))
+                cue_pairs = _collect_cue_at_pairs(vis)
+                est_scene_sec = (
+                    float(sc["durationSec"])
+                    if isinstance(sc.get("durationSec"), (int, float)) and not isinstance(sc.get("durationSec"), bool)
+                    else (nar_len / 5.2 if nar_len > 0 else 0.0)
+                )
+                if est_scene_sec >= 6.0 and len(cue_pairs) == 0:
+                    warnings.append(
+                        f"[Vibe Motion][{sid}] 预估时长 {est_scene_sec:.1f}s 且无任何 at 视觉节拍触发点（存在 4~6 秒静态死屏风险）"
+                    )
+
     return errors, warnings
 
 

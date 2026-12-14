@@ -8,9 +8,9 @@ import { EpisodeScript, SceneItem } from './types';
 import { Backdrop, BrandHud, Flash } from './components/Backdrop';
 import { SceneRenderer } from './components/SceneTemplates';
 import { KaraokeCaptions } from './components/Captions';
-import { BeatCtx, LottieBadge, SceneCtx, gsapEase, resolveCue, useBeatPulse } from './components/fx';
+import { BeatCtx, LottieBadge, SceneCtx, VibeMotionCtx, gsapEase, resolveCue, resolveVibeMotionConfig, useBeatPulse, useVibeMotion } from './components/fx';
 import { SfxCtx, Sfx } from './components/Sfx';
-import { glitch, impactFlash, shutterSlice, whip, zoomPunch } from './components/Transitions';
+import { glitch, impactFlash, shutterSlice, vibeSmooth, whip, zoomPunch } from './components/Transitions';
 import { FONT, STROKE, ThemeCtx, getTheme, useTheme } from './components/Theme';
 import { ACCENT_ORDER, COVER_PRESETS, PresetVariant } from './theme/presets';
 
@@ -18,7 +18,13 @@ export const TRANSITION_FRAMES = 12;
 
 const presentations = [zoomPunch(), whip(), shutterSlice(), glitch()] as const;
 
-const pickTransition = (nextScene: SceneItem | undefined, idx: number) => {
+const pickTransition = (nextScene: SceneItem | undefined, idx: number, noBombardFx = false) => {
+  if (noBombardFx) {
+    if (nextScene?.type === 'outro' || nextScene?.tensionLevel === 'release') {
+      return vibeSmooth('up');
+    }
+    return vibeSmooth(idx % 2 === 0 ? 'left' : 'up');
+  }
   if (!nextScene) return presentations[idx % presentations.length];
   if (nextScene.type === 'outro' || nextScene.tensionLevel === 'release') {
     return slide({ direction: 'from-bottom' });
@@ -63,6 +69,7 @@ const SceneView: React.FC<{
   const { fps, width, height } = useVideoConfig();
   const isLandscape = width > height;
   const th = useTheme();
+  const vm = useVibeMotion();
   const isPeak = scene.tensionLevel === 'peak';
   const beatPulse = useBeatPulse({ downbeatOnly: !isPeak, decayFrames: isPeak ? 10 : 8 });
   const pulseScale = beatPulse * (isPeak ? 0.014 : 0.008);
@@ -85,14 +92,16 @@ const SceneView: React.FC<{
 
   let shakeX = 0;
   let shakeY = 0;
-  for (const c of resolvedCues) {
-    if (!c.shake) continue;
-    const t = frame - c.frame;
-    if (t >= 0 && t < 14) {
-      const decay = (1 - t / 14) ** 2;
-      const strength = c.kind === 'explosion' || c.kind === 'cannon' ? 22 : 12;
-      shakeX += Math.sin(t * 2.9) * strength * decay;
-      shakeY += Math.cos(t * 3.7) * strength * 0.7 * decay;
+  if (!(vm.enabled && vm.noBombardFx)) {
+    for (const c of resolvedCues) {
+      if (!c.shake) continue;
+      const t = frame - c.frame;
+      if (t >= 0 && t < 14) {
+        const decay = (1 - t / 14) ** 2;
+        const strength = c.kind === 'explosion' || c.kind === 'cannon' ? 22 : 12;
+        shakeX += Math.sin(t * 2.9) * strength * decay;
+        shakeY += Math.cos(t * 3.7) * strength * 0.7 * decay;
+      }
     }
   }
 
@@ -154,6 +163,7 @@ export const KepuVideo: React.FC<{ episode: EpisodeScript }> = ({ episode }) => 
   const accountName = episode.accountName ?? 'AI风向标';
   const accountTag = episode.accountTag ?? 'AI TRENDS';
   const theme = getTheme(episode.theme);
+  const vibeMotion = resolveVibeMotionConfig(episode.vibeMotion);
 
   let acc = 0;
   const starts = scenes.map((s) => {
@@ -161,6 +171,18 @@ export const KepuVideo: React.FC<{ episode: EpisodeScript }> = ({ episode }) => 
     acc = st + (s.durationInFrames ?? 150);
     return st;
   });
+  const effectivePrePause = (scene: SceneItem, idx: number): number => {
+    if (typeof scene.prePauseFrames === 'number') return Math.max(0, scene.prePauseFrames);
+    if (
+      vibeMotion.enabled &&
+      idx > 0 &&
+      vibeMotion.conclusionPauseFrames > 0 &&
+      (scene.type === 'outro' || scene.tensionLevel === 'release' || scene.tensionLevel === 'peak')
+    ) {
+      return vibeMotion.conclusionPauseFrames;
+    }
+    return 0;
+  };
   let activeIdx = 0;
   starts.forEach((s, i) => {
     if (frame >= s) activeIdx = i;
@@ -168,94 +190,120 @@ export const KepuVideo: React.FC<{ episode: EpisodeScript }> = ({ episode }) => 
   const curDur = scenes[activeIdx]?.durationInFrames ?? 150;
   const progress = scenes.length > 0 && curDur > 0 ? (activeIdx + Math.min(1, Math.max(0, (frame - (starts[activeIdx] ?? 0)) / curDur))) / scenes.length : 0;
 
+  const baseBgmVol = episode.bgmVolume ?? 0.26;
+  const bgmVolumeProp = vibeMotion.enabled
+    ? (f: number) => {
+        // Vibe Motion 口播期自动压低 BGM 至 bgmDuckVolume（默认 0.10），静默呼吸段轻微抬升
+        let idxAtFrame = 0;
+        for (let k = 0; k < starts.length; k++) {
+          if (f >= starts[k]) idxAtFrame = k;
+        }
+        const sc = scenes[idxAtFrame];
+        if (!sc) return vibeMotion.bgmDuckVolume;
+        const localF = f - (starts[idxAtFrame] ?? 0);
+        const pauseF = effectivePrePause(sc, idxAtFrame);
+        const hasVoice = Boolean(sc.audioFile || (sc.narration && sc.narration.trim().length > 0));
+        if (!hasVoice || localF < pauseF) {
+          return Math.min(baseBgmVol, Math.max(vibeMotion.bgmDuckVolume, 0.18));
+        }
+        return Math.min(baseBgmVol, vibeMotion.bgmDuckVolume);
+      }
+    : baseBgmVol;
+
   return (
     <ThemeCtx.Provider value={theme}>
-      <SfxCtx.Provider value={episode.sfx ?? {}}>
-        <AbsoluteFill style={{ backgroundColor: theme.bg }}>
-          <TransitionSeries>
-            {scenes.map((scene, i) => {
-              const d = scene.durationInFrames ?? 150;
-              const isLast = i === scenes.length - 1;
-              return (
-                <React.Fragment key={scene.id}>
-                  <TransitionSeries.Sequence durationInFrames={isLast ? d : d + TRANSITION_FRAMES}>
-                    <BeatCtx.Provider value={{ beatGrid: episode.beatGrid, sceneStartFrame: starts[i] ?? 0 }}>
-                      <SceneView
-                        scene={scene}
-                        idx={i}
-                        accountName={accountName}
-                        duration={d}
-                        prePauseFrames={scene.prePauseFrames ?? 0}
-                        minimalChannelsMode={episode.minimalChannelsMode}
+      <VibeMotionCtx.Provider value={vibeMotion}>
+        <SfxCtx.Provider value={episode.sfx ?? {}}>
+          <AbsoluteFill style={{ backgroundColor: theme.bg }}>
+            <TransitionSeries>
+              {scenes.map((scene, i) => {
+                const d = scene.durationInFrames ?? 150;
+                const isLast = i === scenes.length - 1;
+                return (
+                  <React.Fragment key={scene.id}>
+                    <TransitionSeries.Sequence durationInFrames={isLast ? d : d + TRANSITION_FRAMES}>
+                      <BeatCtx.Provider value={{ beatGrid: episode.beatGrid, sceneStartFrame: starts[i] ?? 0 }}>
+                        <SceneView
+                          scene={scene}
+                          idx={i}
+                          accountName={accountName}
+                          duration={d}
+                          prePauseFrames={effectivePrePause(scene, i)}
+                          minimalChannelsMode={episode.minimalChannelsMode}
+                        />
+                      </BeatCtx.Provider>
+                    </TransitionSeries.Sequence>
+                    {!isLast && (
+                      <TransitionSeries.Transition
+                        presentation={pickTransition(scenes[i + 1], i, vibeMotion.enabled && vibeMotion.noBombardFx) as never}
+                        timing={linearTiming({ durationInFrames: TRANSITION_FRAMES })}
                       />
-                    </BeatCtx.Provider>
-                  </TransitionSeries.Sequence>
-                  {!isLast && (
-                    <TransitionSeries.Transition presentation={pickTransition(scenes[i + 1], i) as never} timing={linearTiming({ durationInFrames: TRANSITION_FRAMES })} />
-                  )}
-                </React.Fragment>
+                    )}
+                  </React.Fragment>
+                );
+              })}
+            </TransitionSeries>
+
+            <BrandHud
+              accountName={accountName}
+              accountTag={accountTag}
+              chapters={scenes.map((s) => s.id)}
+              activeIndex={activeIdx}
+              progress={progress}
+              onDarkBg={scenes[activeIdx]?.type === 'video' && scenes[activeIdx]?.visual?.video?.layout !== 'framed'}
+              styleC={episode.styleC}
+              hideBrandLogo={episode.hideBrandLogo}
+              progressSteps={episode.progressSteps}
+              minimalChannelsMode={episode.minimalChannelsMode}
+            />
+
+            {scenes.map((scene, i) => {
+              const dur = scene.durationInFrames ?? 150;
+              const prePauseFrames = effectivePrePause(scene, i);
+              const audioAndCaptions = (
+                <>
+                  {scene.audioFile && <Audio src={staticFile(scene.audioFile)} />}
+                  <KaraokeCaptions
+                    words={scene.words ?? []}
+                    emphasis={scene.visual.emphasis}
+                    redWords={scene.visual.redWords}
+                    styleVariant={episode.captionStyle ?? episode.styleC?.captionStyle}
+                    avatar={episode.styleC?.captionAvatar ?? episode.styleC?.avatar}
+                    maxChars={episode.styleC?.maxCaptionChars}
+                  />
+                </>
               );
-            })}
-          </TransitionSeries>
-
-          <BrandHud
-            accountName={accountName}
-            accountTag={accountTag}
-            chapters={scenes.map((s) => s.id)}
-            activeIndex={activeIdx}
-            progress={progress}
-            onDarkBg={scenes[activeIdx]?.type === 'video' && scenes[activeIdx]?.visual?.video?.layout !== 'framed'}
-            styleC={episode.styleC}
-            hideBrandLogo={episode.hideBrandLogo}
-            progressSteps={episode.progressSteps}
-            minimalChannelsMode={episode.minimalChannelsMode}
-          />
-
-          {scenes.map((scene, i) => {
-            const dur = scene.durationInFrames ?? 150;
-            const prePauseFrames = Math.max(0, scene.prePauseFrames ?? 0);
-            const audioAndCaptions = (
-              <>
-                {scene.audioFile && <Audio src={staticFile(scene.audioFile)} />}
-                <KaraokeCaptions
-                  words={scene.words ?? []}
-                  emphasis={scene.visual.emphasis}
-                  redWords={scene.visual.redWords}
-                  styleVariant={episode.captionStyle ?? episode.styleC?.captionStyle}
-                  avatar={episode.styleC?.captionAvatar ?? episode.styleC?.avatar}
-                  maxChars={episode.styleC?.maxCaptionChars}
-                />
-              </>
-            );
-            return (
-              <Sequence key={scene.id} from={starts[i]} durationInFrames={dur}>
-                {prePauseFrames > 0 ? (
-                  <Sequence from={prePauseFrames} durationInFrames={Math.max(1, dur - prePauseFrames)}>
-                    {audioAndCaptions}
-                  </Sequence>
-                ) : (
-                  audioAndCaptions
-                )}
-              </Sequence>
-            );
-          })}
-          {episode.theme !== 'dark_psych' &&
-            starts.slice(1).map((s, i) => {
-              const prevType = scenes[i]?.type;
-              const nextType = scenes[i + 1]?.type;
-              if (prevType === 'psych' || nextType === 'psych') return null;
               return (
-                <Sfx
-                  key={i}
-                  kind="whoosh"
-                  at={s - 6}
-                  volume={episode.minimalChannelsMode ? 0.15 : 0.45}
-                />
+                <Sequence key={scene.id} from={starts[i]} durationInFrames={dur}>
+                  {prePauseFrames > 0 ? (
+                    <Sequence from={prePauseFrames} durationInFrames={Math.max(1, dur - prePauseFrames)}>
+                      {audioAndCaptions}
+                    </Sequence>
+                  ) : (
+                    audioAndCaptions
+                  )}
+                </Sequence>
               );
             })}
-          {episode.bgmFile && <Audio src={staticFile(episode.bgmFile)} volume={episode.bgmVolume ?? 0.26} loop />}
-        </AbsoluteFill>
-      </SfxCtx.Provider>
+            {episode.theme !== 'dark_psych' &&
+              !(vibeMotion.enabled && vibeMotion.noBombardFx) &&
+              starts.slice(1).map((s, i) => {
+                const prevType = scenes[i]?.type;
+                const nextType = scenes[i + 1]?.type;
+                if (prevType === 'psych' || nextType === 'psych') return null;
+                return (
+                  <Sfx
+                    key={i}
+                    kind="whoosh"
+                    at={s - 6}
+                    volume={episode.minimalChannelsMode ? 0.15 : 0.45}
+                  />
+                );
+              })}
+            {episode.bgmFile && <Audio src={staticFile(episode.bgmFile)} volume={bgmVolumeProp} loop />}
+          </AbsoluteFill>
+        </SfxCtx.Provider>
+      </VibeMotionCtx.Provider>
     </ThemeCtx.Provider>
   );
 };

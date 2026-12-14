@@ -3,6 +3,7 @@ import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoCo
 import { noise2D } from '@remotion/noise';
 import { EpisodeScript } from '../types';
 import { FONT, useTheme } from './Theme';
+import { useVibeMotion, vibeDriftOffset } from './vibeMotion';
 
 const microDrift = (frame: number) => {
   const pulse = 14 * (0.5 + 0.5 * Math.tanh((frame - 5) / 3.2));
@@ -12,10 +13,11 @@ const microDrift = (frame: number) => {
 /** 多主题动态背景：按 theme 呈现 6 种迥异视觉气质 */
 export const Backdrop: React.FC<{ seed?: string }> = ({ seed = 'kepu' }) => {
   const frame = useCurrentFrame();
-  const { width, height } = useVideoConfig();
+  const { width, height, fps } = useVideoConfig();
   const th = useTheme();
-  const drift = microDrift(frame);
-  const gridShift = (frame * 1.2 + drift * 0.6) % 90;
+  const vm = useVibeMotion();
+  const drift = vm.enabled ? vibeDriftOffset(frame, fps, vm.bgDriftPxPerSec) : microDrift(frame);
+  const gridShift = vm.enabled ? (drift * 1.0) % 90 : (frame * 1.2 + drift * 0.6) % 90;
 
   // 0. 极简暗黑心理风 (dark_psych)：纯黑剧场暗房 + 顶部聚光锥 + 深红呼吸微光 + 22 颗极微漂浮尘埃
   if (th.id === 'dark_psych') {
@@ -25,8 +27,9 @@ export const Backdrop: React.FC<{ seed?: string }> = ({ seed = 'kepu' }) => {
       const by = noise2D(seed + 'py', 0, i * 0.61) * 0.5 + 0.5;
       const speed = 0.34 + (i % 4) * 0.04; // ~12px/s @ 30fps
       const wobble = noise2D(seed + 'pw', i * 0.7, frame / 220) * 28;
-      const left = ((bx * width + frame * speed * 0.7 + wobble + width) % width);
-      const top = ((by * height - frame * speed + height) % height);
+      const vDrift = vm.enabled ? drift * (0.75 + (i % 3) * 0.12) : frame * speed;
+      const left = ((bx * width + vDrift * 0.7 + wobble + width) % width);
+      const top = ((by * height - vDrift + height) % height);
       const size = 1.6 + (i % 3) * 0.9;
       const isCrimson = i % 6 === 0;
       return {
@@ -90,12 +93,13 @@ export const Backdrop: React.FC<{ seed?: string }> = ({ seed = 'kepu' }) => {
     );
   }
 
-  // 1. Apple 极简银白发布会风：柔和 Apple Intelligence 流光球 + 极简浅灰白
+  // 1. Apple 极简银白发布会风：柔和 Apple Intelligence 流光球 + 极简浅灰白（支持 Vibe Motion 14px/s 对角微漂移）
   if (th.id === 'apple') {
-    const x1 = 120 + Math.sin(frame / 45) * 90;
-    const y1 = 180 + Math.cos(frame / 55) * 70;
-    const x2 = 620 + Math.cos(frame / 40) * 100;
-    const y2 = 1280 + Math.sin(frame / 50) * 80;
+    const driftShift = vm.enabled ? (drift * 0.45) % 48 : 0;
+    const x1 = 120 + Math.sin(frame / 45) * 90 + driftShift;
+    const y1 = 180 + Math.cos(frame / 55) * 70 + driftShift * 0.7;
+    const x2 = 620 + Math.cos(frame / 40) * 100 - driftShift * 0.6;
+    const y2 = 1280 + Math.sin(frame / 50) * 80 - driftShift * 0.5;
     return (
       <AbsoluteFill style={{ backgroundColor: th.bg, overflow: 'hidden' }}>
         <div
@@ -120,6 +124,16 @@ export const Backdrop: React.FC<{ seed?: string }> = ({ seed = 'kepu' }) => {
             background: 'radial-gradient(circle, rgba(236,72,153,0.12) 0%, rgba(56,189,248,0.10) 45%, rgba(245,245,247,0) 72%)',
           }}
         />
+        {vm.enabled && (
+          <AbsoluteFill
+            style={{
+              backgroundImage: 'radial-gradient(rgba(15,23,42,0.055) 1.2px, transparent 1.2px)',
+              backgroundSize: '44px 44px',
+              backgroundPosition: `${(drift * 0.55) % 44}px ${(drift * 0.75) % 44}px`,
+              pointerEvents: 'none',
+            }}
+          />
+        )}
         <AbsoluteFill style={{ background: th.vignette }} />
       </AbsoluteFill>
     );
@@ -608,9 +622,11 @@ export const BrandHud: React.FC<{
   );
 };
 
-/** 转场白闪 */
+/** 转场白闪（在 Vibe Motion noBombardFx 模式下自动静默禁止闪白轰炸） */
 export const Flash: React.FC<{ at?: number; len?: number; color?: string }> = ({ at = 0, len = 6, color = '#fff' }) => {
   const frame = useCurrentFrame();
+  const vm = useVibeMotion();
+  if (vm.enabled && vm.noBombardFx) return null;
   const op = interpolate(frame - at, [0, 1, len], [0, 0.55, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   if (op <= 0) return null;
   return <AbsoluteFill style={{ background: color, opacity: op, zIndex: 80, pointerEvents: 'none' }} />;

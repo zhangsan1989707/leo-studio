@@ -1,0 +1,1124 @@
+{
+  "slug": "naval-ravikant-8-rules",
+  "title": "硅谷哲人纳瓦尔：写给普通人的8句清醒财富真话",
+  "shortTitle": "纳瓦尔8句清醒财富大实话",
+  "coverTitle": [
+    "纳瓦尔8句",
+    "清醒财富真话"
+  ],
+  "coverImage": "episodes/naval-ravikant-8-rules/images/naval_2011_portrait.jpg",
+  "coverChips": [
+    {
+      "icon": "💎",
+      "label": "不靠卖时间",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🧭",
+      "label": "杠杆与复利",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🧘",
+      "label": "内心平静",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⭐",
+      "label": "值得反复藏",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "为什么很多人拼命加班却依然存不下钱？硅谷传奇投资人纳瓦尔在《纳瓦尔宝典》里留下的 8 句关于财富、杠杆、时间与幸福的大实话，越早读懂越少走十年弯路！",
+  "tags": [
+    "纳瓦尔宝典",
+    "商业思维",
+    "认知提升",
+    "财富智慧",
+    "人生清醒"
+  ],
+  "pinQuestion": "纳瓦尔留下的这 8 句大实话里，哪一句最戳中现在的你？评论区打下序号 1 到 8，收藏起来慢慢读！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+20%",
+  "bgm": "capital_game",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-tribute",
+      "type": "video",
+      "narration": "为什么很多人拼命加班却越忙越穷？硅谷投资人纳瓦尔留给普通人的八句清醒真话，越早看懂越少走十年弯路！",
+      "visual": {
+        "kicker": "硅谷思想档案 · 纳瓦尔宝典",
+        "emphasis": [
+          "越忙越穷",
+          "八句清醒真话",
+          "少走十年弯路"
+        ],
+        "redWords": [
+          "越忙越穷"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/naval-ravikant-8-rules/images/naval_2011_portrait.jpg",
+            "episodes/naval-ravikant-8-rules/images/naval_2011_wide.jpg",
+            "episodes/naval-ravikant-8-rules/images/naval_2019.jpg",
+            "episodes/naval-ravikant-8-rules/images/naval_2009.jpg"
+          ],
+          "fallbackImage": "episodes/naval-ravikant-8-rules/images/naval_2011_portrait.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "💎 《纳瓦尔宝典》· 8 句清醒大实话",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "拼命加班为什么还是越忙越穷？",
+            "tone": "white",
+            "at": "越忙越穷"
+          },
+          {
+            "text": "纳瓦尔留下的 8 句清醒真话！",
+            "tone": "yellow",
+            "at": "八句清醒真话"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "八句清醒真话",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/naval-ravikant-8-rules/scene-1-video-tribute.mp3",
+      "durationInSeconds": 9.42,
+      "durationInFrames": 283,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "为什么",
+          "startMs": 92,
+          "endMs": 394
+        },
+        {
+          "text": "很多",
+          "startMs": 415,
+          "endMs": 603
+        },
+        {
+          "text": "人",
+          "startMs": 602,
+          "endMs": 706
+        },
+        {
+          "text": "拼命",
+          "startMs": 727,
+          "endMs": 1008
+        },
+        {
+          "text": "加班",
+          "startMs": 1019,
+          "endMs": 1457
+        },
+        {
+          "text": "却",
+          "startMs": 1550,
+          "endMs": 1738
+        },
+        {
+          "text": "越",
+          "startMs": 1748,
+          "endMs": 1883
+        },
+        {
+          "text": "忙",
+          "startMs": 1883,
+          "endMs": 2018
+        },
+        {
+          "text": "越",
+          "startMs": 2029,
+          "endMs": 2133
+        },
+        {
+          "text": "穷",
+          "startMs": 2133,
+          "endMs": 2466
+        },
+        {
+          "text": "硅谷",
+          "startMs": 2927,
+          "endMs": 3260
+        },
+        {
+          "text": "投资人",
+          "startMs": 3271,
+          "endMs": 3656
+        },
+        {
+          "text": "纳瓦尔",
+          "startMs": 3677,
+          "endMs": 4198
+        },
+        {
+          "text": "留给",
+          "startMs": 4292,
+          "endMs": 4552
+        },
+        {
+          "text": "普通人",
+          "startMs": 4562,
+          "endMs": 4947
+        },
+        {
+          "text": "的",
+          "startMs": 4948,
+          "endMs": 5010
+        },
+        {
+          "text": "八",
+          "startMs": 5031,
+          "endMs": 5229
+        },
+        {
+          "text": "句",
+          "startMs": 5229,
+          "endMs": 5354
+        },
+        {
+          "text": "清醒",
+          "startMs": 5375,
+          "endMs": 5625
+        },
+        {
+          "text": "真话",
+          "startMs": 5635,
+          "endMs": 6020
+        },
+        {
+          "text": "越",
+          "startMs": 6427,
+          "endMs": 6635
+        },
+        {
+          "text": "早",
+          "startMs": 6635,
+          "endMs": 6781
+        },
+        {
+          "text": "看懂",
+          "startMs": 6781,
+          "endMs": 7166
+        },
+        {
+          "text": "越",
+          "startMs": 7250,
+          "endMs": 7469
+        },
+        {
+          "text": "少",
+          "startMs": 7469,
+          "endMs": 7657
+        },
+        {
+          "text": "走",
+          "startMs": 7656,
+          "endMs": 7771
+        },
+        {
+          "text": "十",
+          "startMs": 7792,
+          "endMs": 8032
+        },
+        {
+          "text": "年",
+          "startMs": 8031,
+          "endMs": 8166
+        },
+        {
+          "text": "弯路",
+          "startMs": 8177,
+          "endMs": 8500
+        }
+      ]
+    },
+    {
+      "id": "scene-2-collage-12",
+      "type": "collage",
+      "narration": "第一句，靠出租时间永远不会真正富有。第二句，去打造睡着觉也能替你赚钱的资产。",
+      "visual": {
+        "kicker": "财富铁律 · 第 1—2 句",
+        "bgImage": "episodes/naval-ravikant-8-rules/images/naval_2011_wide.jpg",
+        "emphasis": [
+          "出租时间",
+          "睡着觉也能替你赚钱"
+        ],
+        "redWords": [
+          "出租时间"
+        ],
+        "collage": {
+          "masthead": "纳瓦尔清醒真话 · 01—02",
+          "issue": "NAVAL 01 — 02",
+          "headline": "脱贫靠勤奋，致富靠资产",
+          "subhead": "打破线性时薪天花板",
+          "palette": "dark",
+          "stamp": {
+            "text": "拒绝死卖时间",
+            "at": "出租时间"
+          },
+          "items": [
+            {
+              "tag": "NO.01 · 跳出时薪",
+              "title": "靠出租时间换钱，上限永远被 24 小时锁死。",
+              "stat": "01",
+              "src": "episodes/naval-ravikant-8-rules/images/naval_2011_portrait.jpg",
+              "at": "出租时间"
+            },
+            {
+              "tag": "NO.02 · 拥有资产",
+              "title": "去打造睡觉时也在为你运转的睡后资产。",
+              "stat": "02",
+              "src": "episodes/naval-ravikant-8-rules/images/naval_2011_wide.jpg",
+              "at": "睡着觉也能替你赚钱"
+            }
+          ],
+          "summary": {
+            "text": "停止纯靠体力换钱，开始积累属于自己的股权、作品或产品",
+            "at": "睡着觉也能替你赚钱"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "出租时间",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/naval-ravikant-8-rules/scene-2-collage-12.mp3",
+      "durationInSeconds": 7.348,
+      "durationInFrames": 221,
+      "startFrame": 283,
+      "words": [
+        {
+          "text": "第一",
+          "startMs": 92,
+          "endMs": 311
+        },
+        {
+          "text": "句",
+          "startMs": 310,
+          "endMs": 581
+        },
+        {
+          "text": "靠",
+          "startMs": 821,
+          "endMs": 1019
+        },
+        {
+          "text": "出租",
+          "startMs": 1029,
+          "endMs": 1248
+        },
+        {
+          "text": "时间",
+          "startMs": 1258,
+          "endMs": 1633
+        },
+        {
+          "text": "永远",
+          "startMs": 1717,
+          "endMs": 2050
+        },
+        {
+          "text": "不会",
+          "startMs": 2060,
+          "endMs": 2258
+        },
+        {
+          "text": "真正",
+          "startMs": 2279,
+          "endMs": 2550
+        },
+        {
+          "text": "富有",
+          "startMs": 2560,
+          "endMs": 2862
+        },
+        {
+          "text": "第二",
+          "startMs": 3323,
+          "endMs": 3573
+        },
+        {
+          "text": "句",
+          "startMs": 3573,
+          "endMs": 3875
+        },
+        {
+          "text": "去",
+          "startMs": 4094,
+          "endMs": 4240
+        },
+        {
+          "text": "打造",
+          "startMs": 4250,
+          "endMs": 4510
+        },
+        {
+          "text": "睡着",
+          "startMs": 4531,
+          "endMs": 4812
+        },
+        {
+          "text": "觉",
+          "startMs": 4812,
+          "endMs": 5072
+        },
+        {
+          "text": "也",
+          "startMs": 5156,
+          "endMs": 5281
+        },
+        {
+          "text": "能",
+          "startMs": 5281,
+          "endMs": 5396
+        },
+        {
+          "text": "替",
+          "startMs": 5406,
+          "endMs": 5541
+        },
+        {
+          "text": "你",
+          "startMs": 5542,
+          "endMs": 5625
+        },
+        {
+          "text": "赚钱",
+          "startMs": 5646,
+          "endMs": 5927
+        },
+        {
+          "text": "的",
+          "startMs": 5927,
+          "endMs": 5989
+        },
+        {
+          "text": "资产",
+          "startMs": 6000,
+          "endMs": 6385
+        }
+      ]
+    },
+    {
+      "id": "scene-3-collage-34",
+      "type": "collage",
+      "narration": "第三句，利用代码和媒体这两种零边际成本的新杠杆。第四句，财富、关系和知识，一切回报都来自复利。",
+      "visual": {
+        "kicker": "杠杆与复利 · 第 3—4 句",
+        "bgImage": "episodes/naval-ravikant-8-rules/images/naval_2019.jpg",
+        "emphasis": [
+          "零边际成本的新杠杆",
+          "一切回报都来自复利"
+        ],
+        "redWords": [
+          "一切回报都来自复利"
+        ],
+        "collage": {
+          "masthead": "纳瓦尔清醒真话 · 03—04",
+          "issue": "NAVAL 03 — 04",
+          "headline": "普通人最公平的武器：杠杆与复利",
+          "subhead": "不需要巨额资本，也能放大你的产出",
+          "palette": "cream",
+          "stamp": {
+            "text": "复利思维",
+            "at": "一切回报都来自复利"
+          },
+          "items": [
+            {
+              "tag": "NO.03 · 新型杠杆",
+              "title": "代码和自媒体，复制一万份几乎零成本。",
+              "stat": "03",
+              "src": "episodes/naval-ravikant-8-rules/images/naval_2019.jpg",
+              "at": "零边际成本的新杠杆"
+            },
+            {
+              "tag": "NO.04 · 相信复利",
+              "title": "财富、人脉和认知，所有回报都来自复利。",
+              "stat": "04",
+              "src": "episodes/naval-ravikant-8-rules/images/naval_2009.jpg",
+              "at": "一切回报都来自复利"
+            }
+          ],
+          "summary": {
+            "text": "把你自己产品化，让每一次努力都能叠加滚雪球",
+            "at": "一切回报都来自复利"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "一切回报都来自复利",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/naval-ravikant-8-rules/scene-3-collage-34.mp3",
+      "durationInSeconds": 9.604,
+      "durationInFrames": 289,
+      "startFrame": 504,
+      "words": [
+        {
+          "text": "第三",
+          "startMs": 92,
+          "endMs": 394
+        },
+        {
+          "text": "句",
+          "startMs": 394,
+          "endMs": 675
+        },
+        {
+          "text": "利用",
+          "startMs": 956,
+          "endMs": 1206
+        },
+        {
+          "text": "代码",
+          "startMs": 1217,
+          "endMs": 1519
+        },
+        {
+          "text": "和",
+          "startMs": 1540,
+          "endMs": 1644
+        },
+        {
+          "text": "媒体",
+          "startMs": 1654,
+          "endMs": 2092
+        },
+        {
+          "text": "这",
+          "startMs": 2185,
+          "endMs": 2352
+        },
+        {
+          "text": "两",
+          "startMs": 2352,
+          "endMs": 2519
+        },
+        {
+          "text": "种",
+          "startMs": 2519,
+          "endMs": 2654
+        },
+        {
+          "text": "零边际",
+          "startMs": 2675,
+          "endMs": 3050
+        },
+        {
+          "text": "成本",
+          "startMs": 3060,
+          "endMs": 3331
+        },
+        {
+          "text": "的",
+          "startMs": 3331,
+          "endMs": 3498
+        },
+        {
+          "text": "新",
+          "startMs": 3519,
+          "endMs": 3748
+        },
+        {
+          "text": "杠杆",
+          "startMs": 3748,
+          "endMs": 4113
+        },
+        {
+          "text": "第四",
+          "startMs": 4573,
+          "endMs": 4885
+        },
+        {
+          "text": "句",
+          "startMs": 4885,
+          "endMs": 5135
+        },
+        {
+          "text": "财富",
+          "startMs": 5333,
+          "endMs": 5760
+        },
+        {
+          "text": "关系",
+          "startMs": 6073,
+          "endMs": 6396
+        },
+        {
+          "text": "和",
+          "startMs": 6417,
+          "endMs": 6511
+        },
+        {
+          "text": "知识",
+          "startMs": 6521,
+          "endMs": 6948
+        },
+        {
+          "text": "一切",
+          "startMs": 7188,
+          "endMs": 7448
+        },
+        {
+          "text": "回报",
+          "startMs": 7458,
+          "endMs": 7927
+        },
+        {
+          "text": "都",
+          "startMs": 7948,
+          "endMs": 8094
+        },
+        {
+          "text": "来自",
+          "startMs": 8104,
+          "endMs": 8302
+        },
+        {
+          "text": "复利",
+          "startMs": 8312,
+          "endMs": 8635
+        }
+      ]
+    },
+    {
+      "id": "scene-4-collage-56",
+      "type": "collage",
+      "narration": "第五句，只和长期主义者一起玩长期游戏。第六句，方向比速度重要得多，选错路跑得越快越惨。",
+      "visual": {
+        "kicker": "选择与同行 · 第 5—6 句",
+        "bgImage": "episodes/naval-ravikant-8-rules/images/naval_2011_portrait.jpg",
+        "emphasis": [
+          "长期主义者",
+          "方向比速度重要得多"
+        ],
+        "redWords": [
+          "方向比速度重要得多"
+        ],
+        "collage": {
+          "masthead": "纳瓦尔清醒真话 · 05—06",
+          "issue": "NAVAL 05 — 06",
+          "headline": "选对牌桌和队友，胜过盲目努力",
+          "subhead": "人生最贵的成本，是在错的方向上死磕",
+          "palette": "dark",
+          "stamp": {
+            "text": "长期主义",
+            "at": "方向比速度重要得多"
+          },
+          "items": [
+            {
+              "tag": "NO.05 · 长期游戏",
+              "title": "远离短视投机者，和靠谱的人做长线事。",
+              "stat": "05",
+              "src": "episodes/naval-ravikant-8-rules/images/naval_2011_wide.jpg",
+              "at": "长期主义者"
+            },
+            {
+              "tag": "NO.06 · 选对方向",
+              "title": "方向比速度更重要，别在烂牌桌上硬熬。",
+              "stat": "06",
+              "src": "episodes/naval-ravikant-8-rules/images/naval_2011_portrait.jpg",
+              "at": "方向比速度重要得多"
+            }
+          ],
+          "summary": {
+            "text": "慢下来想清楚方向，再把油门踩到底",
+            "at": "方向比速度重要得多"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "方向比速度重要得多",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/naval-ravikant-8-rules/scene-4-collage-56.mp3",
+      "durationInSeconds": 8.644,
+      "durationInFrames": 260,
+      "startFrame": 793,
+      "words": [
+        {
+          "text": "第五",
+          "startMs": 92,
+          "endMs": 415
+        },
+        {
+          "text": "句",
+          "startMs": 415,
+          "endMs": 707
+        },
+        {
+          "text": "只",
+          "startMs": 967,
+          "endMs": 1113
+        },
+        {
+          "text": "和",
+          "startMs": 1123,
+          "endMs": 1227
+        },
+        {
+          "text": "长期主义者",
+          "startMs": 1248,
+          "endMs": 2040
+        },
+        {
+          "text": "一起",
+          "startMs": 2112,
+          "endMs": 2341
+        },
+        {
+          "text": "玩",
+          "startMs": 2352,
+          "endMs": 2508
+        },
+        {
+          "text": "长期",
+          "startMs": 2508,
+          "endMs": 2883
+        },
+        {
+          "text": "游戏",
+          "startMs": 2894,
+          "endMs": 3217
+        },
+        {
+          "text": "第六",
+          "startMs": 3688,
+          "endMs": 4011
+        },
+        {
+          "text": "句",
+          "startMs": 4010,
+          "endMs": 4312
+        },
+        {
+          "text": "方向",
+          "startMs": 4594,
+          "endMs": 4927
+        },
+        {
+          "text": "比",
+          "startMs": 4948,
+          "endMs": 5031
+        },
+        {
+          "text": "速度",
+          "startMs": 5042,
+          "endMs": 5302
+        },
+        {
+          "text": "重要",
+          "startMs": 5323,
+          "endMs": 5531
+        },
+        {
+          "text": "得",
+          "startMs": 5531,
+          "endMs": 5604
+        },
+        {
+          "text": "多",
+          "startMs": 5615,
+          "endMs": 5855
+        },
+        {
+          "text": "选错路",
+          "startMs": 6052,
+          "endMs": 6646
+        },
+        {
+          "text": "跑",
+          "startMs": 6740,
+          "endMs": 6938
+        },
+        {
+          "text": "得",
+          "startMs": 6938,
+          "endMs": 7000
+        },
+        {
+          "text": "越",
+          "startMs": 7010,
+          "endMs": 7145
+        },
+        {
+          "text": "快",
+          "startMs": 7146,
+          "endMs": 7292
+        },
+        {
+          "text": "越",
+          "startMs": 7302,
+          "endMs": 7427
+        },
+        {
+          "text": "惨",
+          "startMs": 7427,
+          "endMs": 7708
+        }
+      ]
+    },
+    {
+      "id": "scene-5-collage-78",
+      "type": "collage",
+      "narration": "第七句，欲望是你和自己签的合约，得到前都不会快乐。第八句，真正的幸福，就是内心彻底的平静！",
+      "visual": {
+        "kicker": "欲望与幸福 · 第 7—8 句",
+        "bgImage": "episodes/naval-ravikant-8-rules/images/naval_2009.jpg",
+        "emphasis": [
+          "欲望",
+          "内心彻底的平静"
+        ],
+        "redWords": [
+          "内心彻底的平静"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 收藏这 8 句真话 · 转发给并肩同行的朋友 👇",
+          "at": "内心彻底的平静",
+          "icon": "💎",
+          "tone": "yellow"
+        },
+        "collage": {
+          "masthead": "纳瓦尔清醒真话 · 07—08",
+          "issue": "NAVAL 07 — 08",
+          "headline": "赚钱是为了自由，不是换来焦虑",
+          "subhead": "越早悟透越松弛的人生心法",
+          "palette": "cream",
+          "stamp": {
+            "text": "内心平静",
+            "at": "内心彻底的平静"
+          },
+          "items": [
+            {
+              "tag": "NO.07 · 管理欲望",
+              "title": "克制多余欲望，瞬间就能卸掉一半痛苦。",
+              "stat": "07",
+              "src": "episodes/naval-ravikant-8-rules/images/naval_2019.jpg",
+              "at": "欲望"
+            },
+            {
+              "tag": "NO.08 · 终极幸福",
+              "title": "幸福不是狂喜，而是内心长久的平静。",
+              "stat": "08",
+              "src": "episodes/naval-ravikant-8-rules/images/naval_2009.jpg",
+              "at": "内心彻底的平静"
+            }
+          ],
+          "summary": {
+            "text": "少为虚荣买单，少和烂人纠缠，守住你的平静与自由",
+            "at": "内心彻底的平静"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "内心彻底的平静",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/naval-ravikant-8-rules/scene-5-collage-78.mp3",
+      "durationInSeconds": 8.476,
+      "durationInFrames": 255,
+      "startFrame": 1053,
+      "words": [
+        {
+          "text": "第七",
+          "startMs": 92,
+          "endMs": 394
+        },
+        {
+          "text": "句",
+          "startMs": 394,
+          "endMs": 644
+        },
+        {
+          "text": "欲望",
+          "startMs": 915,
+          "endMs": 1186
+        },
+        {
+          "text": "是",
+          "startMs": 1206,
+          "endMs": 1352
+        },
+        {
+          "text": "你",
+          "startMs": 1352,
+          "endMs": 1435
+        },
+        {
+          "text": "和",
+          "startMs": 1456,
+          "endMs": 1539
+        },
+        {
+          "text": "自己",
+          "startMs": 1550,
+          "endMs": 1748
+        },
+        {
+          "text": "签",
+          "startMs": 1758,
+          "endMs": 1883
+        },
+        {
+          "text": "的",
+          "startMs": 1883,
+          "endMs": 1945
+        },
+        {
+          "text": "合约",
+          "startMs": 1956,
+          "endMs": 2300
+        },
+        {
+          "text": "得到",
+          "startMs": 2529,
+          "endMs": 2769
+        },
+        {
+          "text": "前",
+          "startMs": 2769,
+          "endMs": 2957
+        },
+        {
+          "text": "都",
+          "startMs": 2977,
+          "endMs": 3092
+        },
+        {
+          "text": "不会",
+          "startMs": 3092,
+          "endMs": 3269
+        },
+        {
+          "text": "快乐",
+          "startMs": 3279,
+          "endMs": 3623
+        },
+        {
+          "text": "第八",
+          "startMs": 4094,
+          "endMs": 4354
+        },
+        {
+          "text": "句",
+          "startMs": 4354,
+          "endMs": 4604
+        },
+        {
+          "text": "真正",
+          "startMs": 4990,
+          "endMs": 5365
+        },
+        {
+          "text": "的",
+          "startMs": 5365,
+          "endMs": 5417
+        },
+        {
+          "text": "幸福",
+          "startMs": 5427,
+          "endMs": 5958
+        },
+        {
+          "text": "就",
+          "startMs": 6229,
+          "endMs": 6406
+        },
+        {
+          "text": "是",
+          "startMs": 6406,
+          "endMs": 6489
+        },
+        {
+          "text": "内心",
+          "startMs": 6500,
+          "endMs": 6771
+        },
+        {
+          "text": "彻底",
+          "startMs": 6792,
+          "endMs": 7104
+        },
+        {
+          "text": "的",
+          "startMs": 7104,
+          "endMs": 7166
+        },
+        {
+          "text": "平静",
+          "startMs": 7177,
+          "endMs": 7510
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "这八句大实话哪句最戳你？评论区打序号一到八，收藏慢慢读！",
+      "visual": {
+        "kicker": "AI风向标 · 每日清醒智慧",
+        "bgImage": "episodes/naval-ravikant-8-rules/images/naval_2011_portrait.jpg",
+        "emphasis": [
+          "哪句最戳你",
+          "序号一到八",
+          "收藏慢慢读"
+        ],
+        "engagePrompt": {
+          "text": "评论区打下序号 1—8 · 转发给并肩同行的朋友 💎",
+          "at": "序号一到八",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "1—4 句：跳出卖时间，用代码/媒体杠杆积累复利资产",
+            "tone": "yellow"
+          },
+          {
+            "text": "5—6 句：和长期主义者同行，方向远大于速度",
+            "tone": "cyan"
+          },
+          {
+            "text": "7—8 句：管好欲望，守住内心长久的平静",
+            "tone": "green"
+          }
+        ],
+        "question": "纳瓦尔这 8 句大实话里，哪一句最戳中现在的你？评论区打下序号 1—8！",
+        "cta": "点个「推荐」👍 · 关注 AI风向标"
+      },
+      "audioFile": "episodes/naval-ravikant-8-rules/scene-6-outro.mp3",
+      "durationInSeconds": 6.202,
+      "durationInFrames": 187,
+      "startFrame": 1308,
+      "words": [
+        {
+          "text": "这",
+          "startMs": 92,
+          "endMs": 217
+        },
+        {
+          "text": "八",
+          "startMs": 227,
+          "endMs": 415
+        },
+        {
+          "text": "句",
+          "startMs": 415,
+          "endMs": 498
+        },
+        {
+          "text": "大实话",
+          "startMs": 508,
+          "endMs": 1196
+        },
+        {
+          "text": "哪",
+          "startMs": 1290,
+          "endMs": 1498
+        },
+        {
+          "text": "句",
+          "startMs": 1498,
+          "endMs": 1602
+        },
+        {
+          "text": "最",
+          "startMs": 1612,
+          "endMs": 1716
+        },
+        {
+          "text": "戳",
+          "startMs": 1717,
+          "endMs": 1863
+        },
+        {
+          "text": "你",
+          "startMs": 1862,
+          "endMs": 2060
+        },
+        {
+          "text": "评论区",
+          "startMs": 2521,
+          "endMs": 3011
+        },
+        {
+          "text": "打",
+          "startMs": 3031,
+          "endMs": 3166
+        },
+        {
+          "text": "序号",
+          "startMs": 3167,
+          "endMs": 3521
+        },
+        {
+          "text": "一到",
+          "startMs": 3542,
+          "endMs": 3761
+        },
+        {
+          "text": "八",
+          "startMs": 3760,
+          "endMs": 4020
+        },
+        {
+          "text": "收藏",
+          "startMs": 4250,
+          "endMs": 4688
+        },
+        {
+          "text": "慢慢",
+          "startMs": 4708,
+          "endMs": 4979
+        },
+        {
+          "text": "读",
+          "startMs": 4979,
+          "endMs": 5229
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/capital_game.mp3",
+  "totalDurationInFrames": 1495
+}

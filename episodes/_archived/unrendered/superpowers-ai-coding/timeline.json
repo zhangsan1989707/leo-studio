@@ -1,0 +1,1090 @@
+{
+  "slug": "superpowers-ai-coding",
+  "title": "32.5万星封神！治好AI写代码一改就崩的开源神器",
+  "shortTitle": "32万星神器治好AI乱改代码",
+  "coverTitle": [
+    "32万星神器",
+    "治好AI乱改！"
+  ],
+  "topic": "GitHub 爆火 32.5 万星 obra/superpowers！给 Claude Code / Cursor / Codex 装上大厂研发铁律：先写设计文档、开独立分支、先写测试再写码，彻底根治 AI 瞎改代码越改越崩！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "AI编程",
+    "效率神器"
+  ],
+  "pinQuestion": "用 AI 写代码时，你最崩溃的是它乱改无关文件（扣 1），还是越修 Bug 越多（扣 2）？需要这个 32.5 万星开源项目名的扣 1！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "GitHub 狂飙三十二万五千星！用 AI 写代码总是一改就崩、满屏报错？这个开源神器直接给 AI 戴上紧箍咒，秒变大厂架构师！",
+      "visual": {
+        "kicker": "GitHub 32.5万星神作",
+        "emphasis": [
+          "三十二万五千星",
+          "一改就崩",
+          "戴上紧箍咒",
+          "大厂架构师"
+        ],
+        "redWords": [
+          "满屏报错"
+        ],
+        "video": {
+          "src": "episodes/superpowers-ai-coding/clips/clip1_superpowers_hook.mp4",
+          "fallbackImage": "episodes/superpowers-ai-coding/images/superpowers_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑编程舱内，原本失控乱飞的红色报错代码风暴被一道金色架构光环瞬间锁住，重构为井然有序的翠绿色测试绿灯代码矩阵",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 325K+ Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 狂飙 32.5 万星！",
+            "tone": "white",
+            "at": "三十二万五千星"
+          },
+          {
+            "text": "AI 写代码一改就崩？",
+            "tone": "yellow",
+            "at": "一改就崩"
+          },
+          {
+            "text": "装上秒变大厂架构师！",
+            "tone": "red",
+            "at": "大厂架构师"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "三十二万五千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "大厂架构师",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/superpowers-ai-coding/scene-1-video-hook.mp3",
+      "durationInSeconds": 11.484,
+      "durationInFrames": 345,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "GitHub",
+          "startMs": 91,
+          "endMs": 624
+        },
+        {
+          "text": "狂飙",
+          "startMs": 716,
+          "endMs": 1105
+        },
+        {
+          "text": "三十二万五千星",
+          "startMs": 1126,
+          "endMs": 2192
+        },
+        {
+          "text": "用",
+          "startMs": 2654,
+          "endMs": 2972
+        },
+        {
+          "text": "AI",
+          "startMs": 3064,
+          "endMs": 3576
+        },
+        {
+          "text": "写",
+          "startMs": 3586,
+          "endMs": 3729
+        },
+        {
+          "text": "代码",
+          "startMs": 3730,
+          "endMs": 4130
+        },
+        {
+          "text": "总是",
+          "startMs": 4211,
+          "endMs": 4518
+        },
+        {
+          "text": "一",
+          "startMs": 4529,
+          "endMs": 4631
+        },
+        {
+          "text": "改",
+          "startMs": 4631,
+          "endMs": 4764
+        },
+        {
+          "text": "就",
+          "startMs": 4775,
+          "endMs": 4888
+        },
+        {
+          "text": "崩",
+          "startMs": 4887,
+          "endMs": 5133
+        },
+        {
+          "text": "满屏",
+          "startMs": 5359,
+          "endMs": 5677
+        },
+        {
+          "text": "报错",
+          "startMs": 5686,
+          "endMs": 6034
+        },
+        {
+          "text": "这个",
+          "startMs": 6506,
+          "endMs": 6701
+        },
+        {
+          "text": "开源",
+          "startMs": 6721,
+          "endMs": 6957
+        },
+        {
+          "text": "神器",
+          "startMs": 6967,
+          "endMs": 7387
+        },
+        {
+          "text": "直接",
+          "startMs": 7408,
+          "endMs": 7654
+        },
+        {
+          "text": "给",
+          "startMs": 7664,
+          "endMs": 7859
+        },
+        {
+          "text": "AI",
+          "startMs": 7951,
+          "endMs": 8443
+        },
+        {
+          "text": "戴上",
+          "startMs": 8453,
+          "endMs": 8689
+        },
+        {
+          "text": "紧箍咒",
+          "startMs": 8699,
+          "endMs": 9150
+        },
+        {
+          "text": "秒变",
+          "startMs": 9354,
+          "endMs": 9713
+        },
+        {
+          "text": "大厂",
+          "startMs": 9734,
+          "endMs": 10062
+        },
+        {
+          "text": "架",
+          "startMs": 10072,
+          "endMs": 10226
+        },
+        {
+          "text": "构师",
+          "startMs": 10225,
+          "endMs": 10573
+        }
+      ]
+    },
+    {
+      "id": "scene-2-stickman-pain",
+      "type": "stickman",
+      "narration": "被 AI 改崩过项目的评论区扣一！它最大毛病就是太心急，需求都没问清就埋头狂写，改好一个 Bug 顺手炸掉三个功能！先点赞收藏！",
+      "visual": {
+        "kicker": "程序员血泪史",
+        "title": "AI 乱改代码的根源：跳过工程纪律！",
+        "titleAt": "太心急",
+        "emphasis": [
+          "改崩过项目",
+          "埋头狂写",
+          "点赞收藏"
+        ],
+        "redWords": [
+          "炸掉三个功能"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先点赞收藏，被 AI 改崩过的扣 1 👇",
+          "at": "点赞收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "崩溃码农",
+          "stageTag": "翻车现场",
+          "beats": [
+            {
+              "at": "埋头狂写",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "我就让它改个按钮颜色，它把我登录模块全删了！",
+              "prop": "warning",
+              "propEmoji": "💥",
+              "propTitle": "AI 编程通病",
+              "propText": "不规划、不写测试、乱改主分支，越修越乱",
+              "tone": "red"
+            },
+            {
+              "at": "点赞收藏",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "装上 Superpowers，直接强制执行顶级工程流程！",
+              "prop": "lightbulb",
+              "propEmoji": "⚡",
+              "propTitle": "过程约束 > 单句提示词",
+              "propText": "用可组合技能自动把关每一步开发动作",
+              "tone": "yellow"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/superpowers-ai-coding/scene-2-stickman-pain.mp3",
+      "durationInSeconds": 11.74,
+      "durationInFrames": 353,
+      "startFrame": 345,
+      "words": [
+        {
+          "text": "被",
+          "startMs": 91,
+          "endMs": 378
+        },
+        {
+          "text": "AI",
+          "startMs": 470,
+          "endMs": 1003
+        },
+        {
+          "text": "改崩",
+          "startMs": 1013,
+          "endMs": 1259
+        },
+        {
+          "text": "过",
+          "startMs": 1259,
+          "endMs": 1331
+        },
+        {
+          "text": "项目",
+          "startMs": 1341,
+          "endMs": 1577
+        },
+        {
+          "text": "的",
+          "startMs": 1577,
+          "endMs": 1649
+        },
+        {
+          "text": "评论",
+          "startMs": 1659,
+          "endMs": 1905
+        },
+        {
+          "text": "区",
+          "startMs": 1904,
+          "endMs": 2099
+        },
+        {
+          "text": "扣",
+          "startMs": 2109,
+          "endMs": 2314
+        },
+        {
+          "text": "一",
+          "startMs": 2314,
+          "endMs": 2529
+        },
+        {
+          "text": "它",
+          "startMs": 2982,
+          "endMs": 3125
+        },
+        {
+          "text": "最大",
+          "startMs": 3135,
+          "endMs": 3412
+        },
+        {
+          "text": "毛病",
+          "startMs": 3422,
+          "endMs": 3883
+        },
+        {
+          "text": "就",
+          "startMs": 3975,
+          "endMs": 4118
+        },
+        {
+          "text": "是",
+          "startMs": 4119,
+          "endMs": 4191
+        },
+        {
+          "text": "太心",
+          "startMs": 4201,
+          "endMs": 4529
+        },
+        {
+          "text": "急",
+          "startMs": 4529,
+          "endMs": 4734
+        },
+        {
+          "text": "需求",
+          "startMs": 4990,
+          "endMs": 5338
+        },
+        {
+          "text": "都",
+          "startMs": 5348,
+          "endMs": 5420
+        },
+        {
+          "text": "没",
+          "startMs": 5420,
+          "endMs": 5502
+        },
+        {
+          "text": "问清",
+          "startMs": 5512,
+          "endMs": 5932
+        },
+        {
+          "text": "就",
+          "startMs": 6014,
+          "endMs": 6157
+        },
+        {
+          "text": "埋头",
+          "startMs": 6158,
+          "endMs": 6373
+        },
+        {
+          "text": "狂",
+          "startMs": 6383,
+          "endMs": 6537
+        },
+        {
+          "text": "写",
+          "startMs": 6537,
+          "endMs": 6762
+        },
+        {
+          "text": "改好",
+          "startMs": 7070,
+          "endMs": 7347
+        },
+        {
+          "text": "一个",
+          "startMs": 7346,
+          "endMs": 7592
+        },
+        {
+          "text": "Bug",
+          "startMs": 7674,
+          "endMs": 8022
+        },
+        {
+          "text": "顺手",
+          "startMs": 8115,
+          "endMs": 8566
+        },
+        {
+          "text": "炸掉",
+          "startMs": 8576,
+          "endMs": 8822
+        },
+        {
+          "text": "三个",
+          "startMs": 8842,
+          "endMs": 9098
+        },
+        {
+          "text": "功能",
+          "startMs": 9109,
+          "endMs": 9386
+        },
+        {
+          "text": "先",
+          "startMs": 9846,
+          "endMs": 10133
+        },
+        {
+          "text": "点赞",
+          "startMs": 10133,
+          "endMs": 10389
+        },
+        {
+          "text": "收藏",
+          "startMs": 10400,
+          "endMs": 10800
+        }
+      ]
+    },
+    {
+      "id": "scene-3-stickman-how",
+      "type": "stickman",
+      "narration": "这个神器叫 Superpowers，直接锁死六道大厂铁律：先脑暴写方案、自动开独立分支、先写失败测试再写代码，最后还会派子代理自动审查！",
+      "visual": {
+        "kicker": "六道大厂铁律",
+        "title": "先规划 → 独立分支 → 测试驱动 → 自动审查",
+        "titleAt": "六道大厂铁律",
+        "emphasis": [
+          "Superpowers",
+          "六道大厂铁律",
+          "先写失败测试",
+          "自动审查"
+        ],
+        "redWords": [
+          "直接锁死"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "stageTag": "硬核工程流",
+          "beats": [
+            {
+              "at": "六道大厂铁律",
+              "speaker": "host",
+              "pose": "typing",
+              "face": "smug",
+              "bubble": "① 脑暴对齐需求 → ② 写详细实施计划 → ③ Git Worktree 隔离！",
+              "prop": "blackboard",
+              "propEmoji": "📐",
+              "propTitle": "绝不污染主分支",
+              "propText": "没确认方案前，绝不准 AI 乱动一行核心代码",
+              "tone": "cyan"
+            },
+            {
+              "at": "先写失败测试",
+              "speaker": "host",
+              "pose": "celebrate",
+              "face": "happy",
+              "bubble": "④ 严格 TDD 先写测试 → ⑤ 系统排错 → ⑥ 独立代码评审！",
+              "prop": "card",
+              "propEmoji": "✅",
+              "propTitle": "交付稳如老狗",
+              "propText": "从“盲猜瞎改”彻底进化成严谨的软件工程流水线",
+              "tone": "green"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/superpowers-ai-coding/scene-3-stickman-how.mp3",
+      "durationInSeconds": 10.708,
+      "durationInFrames": 322,
+      "startFrame": 698,
+      "words": [
+        {
+          "text": "这个",
+          "startMs": 91,
+          "endMs": 286
+        },
+        {
+          "text": "神器",
+          "startMs": 296,
+          "endMs": 552
+        },
+        {
+          "text": "叫",
+          "startMs": 562,
+          "endMs": 808
+        },
+        {
+          "text": "Superpowers",
+          "startMs": 900,
+          "endMs": 1822
+        },
+        {
+          "text": "直接",
+          "startMs": 2038,
+          "endMs": 2315
+        },
+        {
+          "text": "锁死",
+          "startMs": 2325,
+          "endMs": 2581
+        },
+        {
+          "text": "六道",
+          "startMs": 2581,
+          "endMs": 2909
+        },
+        {
+          "text": "大厂",
+          "startMs": 2991,
+          "endMs": 3288
+        },
+        {
+          "text": "铁律",
+          "startMs": 3298,
+          "endMs": 3636
+        },
+        {
+          "text": "先脑",
+          "startMs": 3923,
+          "endMs": 4302
+        },
+        {
+          "text": "暴写",
+          "startMs": 4323,
+          "endMs": 4538
+        },
+        {
+          "text": "方案",
+          "startMs": 4548,
+          "endMs": 4835
+        },
+        {
+          "text": "自动",
+          "startMs": 4999,
+          "endMs": 5276
+        },
+        {
+          "text": "开",
+          "startMs": 5286,
+          "endMs": 5440
+        },
+        {
+          "text": "独立",
+          "startMs": 5460,
+          "endMs": 5634
+        },
+        {
+          "text": "分支",
+          "startMs": 5644,
+          "endMs": 5972
+        },
+        {
+          "text": "先",
+          "startMs": 6116,
+          "endMs": 6331
+        },
+        {
+          "text": "写",
+          "startMs": 6331,
+          "endMs": 6464
+        },
+        {
+          "text": "失败",
+          "startMs": 6484,
+          "endMs": 6709
+        },
+        {
+          "text": "测试",
+          "startMs": 6720,
+          "endMs": 7068
+        },
+        {
+          "text": "再",
+          "startMs": 7150,
+          "endMs": 7314
+        },
+        {
+          "text": "写",
+          "startMs": 7314,
+          "endMs": 7437
+        },
+        {
+          "text": "代码",
+          "startMs": 7448,
+          "endMs": 7766
+        },
+        {
+          "text": "最后",
+          "startMs": 7991,
+          "endMs": 8350
+        },
+        {
+          "text": "还",
+          "startMs": 8359,
+          "endMs": 8502
+        },
+        {
+          "text": "会",
+          "startMs": 8503,
+          "endMs": 8585
+        },
+        {
+          "text": "派子",
+          "startMs": 8595,
+          "endMs": 8851
+        },
+        {
+          "text": "代理",
+          "startMs": 8861,
+          "endMs": 9086
+        },
+        {
+          "text": "自动",
+          "startMs": 9107,
+          "endMs": 9353
+        },
+        {
+          "text": "审查",
+          "startMs": 9364,
+          "endMs": 9764
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-demo",
+      "type": "video",
+      "narration": "不管是 Claude Code、Cursor、Codex 还是 Gemini CLI 全都原生支持，原本一团乱麻的复杂重构，瞬间稳稳跑通全部测试！",
+      "visual": {
+        "kicker": "全生态通吃",
+        "title": "Claude Code · Cursor · Codex · Gemini 全适配",
+        "titleAt": "原生支持",
+        "emphasis": [
+          "Claude Code",
+          "Cursor",
+          "Codex",
+          "Gemini CLI",
+          "跑通全部测试"
+        ],
+        "redWords": [
+          "全都原生支持"
+        ],
+        "video": {
+          "src": "episodes/superpowers-ai-coding/clips/clip2_tdd_pipeline.mp4",
+          "fallbackImage": "episodes/superpowers-ai-coding/images/superpowers_demo_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：发光模块化工程流水线，六个悬浮步骤晶体依次点亮并发出翠绿通过光波，复杂架构分支丝滑合入主干",
+          "layout": "framed",
+          "badge": "🛡️ SDLC 技能引擎",
+          "caption": "脑暴 · 计划 · 分支隔离 · TDD · 系统排错 · 自动评审",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "跑通全部测试",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/superpowers-ai-coding/scene-4-video-demo.mp3",
+      "durationInSeconds": 9.436,
+      "durationInFrames": 284,
+      "startFrame": 1020,
+      "words": [
+        {
+          "text": "不管",
+          "startMs": 91,
+          "endMs": 327
+        },
+        {
+          "text": "是",
+          "startMs": 327,
+          "endMs": 593
+        },
+        {
+          "text": "Claude",
+          "startMs": 675,
+          "endMs": 982
+        },
+        {
+          "text": "Code",
+          "startMs": 993,
+          "endMs": 1321
+        },
+        {
+          "text": "Cursor",
+          "startMs": 1495,
+          "endMs": 1895
+        },
+        {
+          "text": "Codex",
+          "startMs": 2130,
+          "endMs": 2724
+        },
+        {
+          "text": "还是",
+          "startMs": 2806,
+          "endMs": 3144
+        },
+        {
+          "text": "Gemini",
+          "startMs": 3165,
+          "endMs": 3534
+        },
+        {
+          "text": "CLI",
+          "startMs": 3544,
+          "endMs": 3985
+        },
+        {
+          "text": "全都",
+          "startMs": 3995,
+          "endMs": 4323
+        },
+        {
+          "text": "原生",
+          "startMs": 4333,
+          "endMs": 4589
+        },
+        {
+          "text": "支持",
+          "startMs": 4599,
+          "endMs": 5009
+        },
+        {
+          "text": "原本",
+          "startMs": 5296,
+          "endMs": 5552
+        },
+        {
+          "text": "一团",
+          "startMs": 5573,
+          "endMs": 5829
+        },
+        {
+          "text": "乱麻",
+          "startMs": 5839,
+          "endMs": 6085
+        },
+        {
+          "text": "的",
+          "startMs": 6085,
+          "endMs": 6157
+        },
+        {
+          "text": "复杂",
+          "startMs": 6177,
+          "endMs": 6382
+        },
+        {
+          "text": "重构",
+          "startMs": 6392,
+          "endMs": 6720
+        },
+        {
+          "text": "瞬间",
+          "startMs": 6874,
+          "endMs": 7294
+        },
+        {
+          "text": "稳稳",
+          "startMs": 7314,
+          "endMs": 7509
+        },
+        {
+          "text": "跑通",
+          "startMs": 7509,
+          "endMs": 7847
+        },
+        {
+          "text": "全部",
+          "startMs": 7868,
+          "endMs": 8186
+        },
+        {
+          "text": "测试",
+          "startMs": 8196,
+          "endMs": 8503
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "开源完全免费，在终端敲一行安装命令立刻生效，再也不用帮 AI 擦屁股！",
+      "visual": {
+        "kicker": "一行命令安装",
+        "title": "GitHub 搜 obra/superpowers",
+        "titleAt": "一行安装命令",
+        "bgImage": "episodes/superpowers-ai-coding/images/superpowers_demo_9x16.jpg",
+        "emphasis": [
+          "开源完全免费",
+          "一行安装命令",
+          "立刻生效"
+        ],
+        "redWords": [
+          "擦屁股"
+        ],
+        "file": "terminal — obra/superpowers (325K+ ★)",
+        "code": [
+          "# Claude Code 一键安装插件",
+          "/plugin install superpowers@claude-plugins-official",
+          "",
+          "# Antigravity / Gemini CLI 一键安装",
+          "agy plugin install https://github.com/obra/superpowers",
+          "gemini extensions install https://github.com/obra/superpowers",
+          "",
+          "✓ 自动触发规划、TDD 与代码审查，开源免费"
+        ]
+      },
+      "audioFile": "episodes/superpowers-ai-coding/scene-5-code-install.mp3",
+      "durationInSeconds": 6.172,
+      "durationInFrames": 186,
+      "startFrame": 1304,
+      "words": [
+        {
+          "text": "开源",
+          "startMs": 91,
+          "endMs": 439
+        },
+        {
+          "text": "完全",
+          "startMs": 460,
+          "endMs": 737
+        },
+        {
+          "text": "免费",
+          "startMs": 747,
+          "endMs": 1136
+        },
+        {
+          "text": "在",
+          "startMs": 1392,
+          "endMs": 1556
+        },
+        {
+          "text": "终端",
+          "startMs": 1556,
+          "endMs": 1812
+        },
+        {
+          "text": "敲",
+          "startMs": 1833,
+          "endMs": 2007
+        },
+        {
+          "text": "一",
+          "startMs": 2007,
+          "endMs": 2079
+        },
+        {
+          "text": "行",
+          "startMs": 2079,
+          "endMs": 2253
+        },
+        {
+          "text": "安装",
+          "startMs": 2273,
+          "endMs": 2560
+        },
+        {
+          "text": "命令",
+          "startMs": 2570,
+          "endMs": 2816
+        },
+        {
+          "text": "立刻",
+          "startMs": 2837,
+          "endMs": 3073
+        },
+        {
+          "text": "生效",
+          "startMs": 3083,
+          "endMs": 3452
+        },
+        {
+          "text": "再",
+          "startMs": 3667,
+          "endMs": 3862
+        },
+        {
+          "text": "也",
+          "startMs": 3861,
+          "endMs": 3922
+        },
+        {
+          "text": "不用",
+          "startMs": 3933,
+          "endMs": 4189
+        },
+        {
+          "text": "帮",
+          "startMs": 4271,
+          "endMs": 4476
+        },
+        {
+          "text": "AI",
+          "startMs": 4476,
+          "endMs": 4722
+        },
+        {
+          "text": "擦",
+          "startMs": 4732,
+          "endMs": 4906
+        },
+        {
+          "text": "屁股",
+          "startMs": 4907,
+          "endMs": 5235
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你平时主力用哪款 AI 编程工具？要开源项目名评论区扣一！",
+      "visual": {
+        "kicker": "AI风向标 · 开源神器",
+        "emphasis": [
+          "AI 编程工具",
+          "项目名评论区扣一"
+        ],
+        "engagePrompt": {
+          "text": "需要 GitHub 项目名的评论区扣 1 👇",
+          "at": "项目名",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 32.5 万星：obra/superpowers（开源免费）",
+            "tone": "yellow"
+          },
+          {
+            "text": "强制脑暴→计划→分支隔离→TDD→代码审查",
+            "tone": "cyan"
+          },
+          {
+            "text": "通吃 Claude Code / Cursor / Codex / Gemini CLI",
+            "tone": "green"
+          }
+        ],
+        "question": "用 AI 写代码你最怕它乱改文件（扣 1）还是越修 Bug 越多（扣 2）？要项目名扣 1！",
+        "cta": "点赞收藏 · 关注不迷路"
+      },
+      "audioFile": "episodes/superpowers-ai-coding/scene-6-outro.mp3",
+      "durationInSeconds": 5.674,
+      "durationInFrames": 171,
+      "startFrame": 1490,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 245
+        },
+        {
+          "text": "平时",
+          "startMs": 255,
+          "endMs": 655
+        },
+        {
+          "text": "主力",
+          "startMs": 675,
+          "endMs": 849
+        },
+        {
+          "text": "用",
+          "startMs": 859,
+          "endMs": 961
+        },
+        {
+          "text": "哪",
+          "startMs": 972,
+          "endMs": 1126
+        },
+        {
+          "text": "款",
+          "startMs": 1126,
+          "endMs": 1382
+        },
+        {
+          "text": "AI",
+          "startMs": 1474,
+          "endMs": 1925
+        },
+        {
+          "text": "编程",
+          "startMs": 1935,
+          "endMs": 2150
+        },
+        {
+          "text": "工具",
+          "startMs": 2161,
+          "endMs": 2468
+        },
+        {
+          "text": "要",
+          "startMs": 2930,
+          "endMs": 3094
+        },
+        {
+          "text": "开源",
+          "startMs": 3104,
+          "endMs": 3360
+        },
+        {
+          "text": "项目",
+          "startMs": 3381,
+          "endMs": 3586
+        },
+        {
+          "text": "名",
+          "startMs": 3586,
+          "endMs": 3760
+        },
+        {
+          "text": "评论",
+          "startMs": 3781,
+          "endMs": 4047
+        },
+        {
+          "text": "区",
+          "startMs": 4047,
+          "endMs": 4221
+        },
+        {
+          "text": "扣",
+          "startMs": 4232,
+          "endMs": 4437
+        },
+        {
+          "text": "一",
+          "startMs": 4436,
+          "endMs": 4702
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cyber_drive.mp3",
+  "totalDurationInFrames": 1661
+}

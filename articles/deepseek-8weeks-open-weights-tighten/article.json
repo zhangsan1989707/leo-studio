@@ -1,0 +1,31 @@
+{
+  "slug": "deepseek-8weeks-open-weights-tighten",
+  "topicId": "deepseek-8weeks-open-weights-tighten",
+  "linkedEpisode": "deepseek-8weeks-open-weights-tighten",
+  "kind": "article",
+  "tier": "A",
+  "track": "bigtech_capital",
+  "title": "DeepSeek连霸8周第一！国产开源却悄悄收紧",
+  "author": "Leohang",
+  "digest": "OpenRouter最新数据：全球AI周调用量破250万亿Token，前五占三席中国模型，DeepSeek连续8周第一、智谱暴涨23%升第二！但同一天外媒曝出：多家国产旗舰正推迟开放权重并收紧开源协议。开发者该如何应对？",
+  "template": "modern_minimal",
+  "collectionTag": "#AI与硅谷算力深度",
+  "ctaKeyword": "",
+  "sourceUrl": "https://explainx.ai/blog/chinese-ai-labs-delay-open-weights-flagships-license-shift-claimed-vs-verified-december-2026",
+  "score": 94,
+  "scheduleDateBjt": "2026-12-15",
+  "scheduleSlotBjt": "20:00",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "style": "bigtech_editorial",
+    "layout": "news_red_gold_headline",
+    "bgImage": "assets/photo-01-ai-conference.jpg",
+    "fgImage": "assets/photo-02-server-rack.jpg",
+    "badge": "行业风向 · 250万亿Token",
+    "h1": "DeepSeek连霸8周第一！",
+    "h2": "国产开源却在收紧",
+    "h2Color": "#FACC15",
+    "sub": "前五占三席背后，开发者必须知道的变化"
+  },
+  "photos": []
+}

@@ -1,0 +1,1107 @@
+{
+  "slug": "openmanus-ai-agent",
+  "title": "5.9万星神器！零门槛把通用AI员工搬回家",
+  "shortTitle": "零门槛把通用AI员工搬回家",
+  "coverTitle": [
+    "5.9万星",
+    "开源AI员工"
+  ],
+  "coverImage": "episodes/openmanus-ai-agent/images/case_1.png",
+  "coverChips": [
+    {
+      "icon": "🔓",
+      "label": "免邀请码直用",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🧭",
+      "label": "自主拆解任务",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🌐",
+      "label": "自动上网查数",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "MIT免费开源",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 狂飙 5.9 万星的现象级开源通用智能体 FoundationAgents/OpenManus！无需任何邀请码，输入复杂需求就能像真人一样自动规划步骤、调用浏览器搜集信息并直接交付成品报告或网页，MIT 协议完全开源免费！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "智能体",
+    "AI工具",
+    "效率神器"
+  ],
+  "pinQuestion": "想要这个 5.9 万星开源通用 AI 员工的项目直达地址和部署清单，评论区直接打【员工】我发你！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "agent_swarm",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破五点九万星！不用等邀请码，免费开源就能让AI像真人一样从头干到尾，直接给你交成品！",
+      "visual": {
+        "kicker": "GitHub 飙破 5.9 万星 · 通用智能体",
+        "emphasis": [
+          "五点九万星",
+          "不用等邀请码",
+          "直接给你交成品"
+        ],
+        "redWords": [
+          "五点九万星",
+          "不用等邀请码"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/openmanus-ai-agent/images/case_1.png",
+            "episodes/openmanus-ai-agent/images/case_2.png"
+          ],
+          "fallbackImage": "episodes/openmanus-ai-agent/images/case_1.png",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🤖 GitHub 59.1K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 飙破 5.9 万星！",
+            "tone": "yellow",
+            "at": "五点九万星"
+          },
+          {
+            "text": "不用等邀请码的通用 AI 员工！",
+            "tone": "white",
+            "at": "不用等邀请码"
+          },
+          {
+            "text": "自动上网干活 · 直接交成品！",
+            "tone": "red",
+            "at": "直接给你交成品"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "五点九万星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "直接给你交成品",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/openmanus-ai-agent/scene-1-video-hook.mp3",
+      "durationInSeconds": 8.412,
+      "durationInFrames": 253,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "刚刚",
+          "startMs": 91,
+          "endMs": 450
+        },
+        {
+          "text": "飙破",
+          "startMs": 460,
+          "endMs": 849
+        },
+        {
+          "text": "五点九万星",
+          "startMs": 870,
+          "endMs": 1710
+        },
+        {
+          "text": "不用",
+          "startMs": 2172,
+          "endMs": 2408
+        },
+        {
+          "text": "等邀",
+          "startMs": 2418,
+          "endMs": 2643
+        },
+        {
+          "text": "请码",
+          "startMs": 2643,
+          "endMs": 3012
+        },
+        {
+          "text": "免费",
+          "startMs": 3330,
+          "endMs": 3607
+        },
+        {
+          "text": "开源",
+          "startMs": 3617,
+          "endMs": 3924
+        },
+        {
+          "text": "就",
+          "startMs": 3945,
+          "endMs": 4027
+        },
+        {
+          "text": "能",
+          "startMs": 4027,
+          "endMs": 4119
+        },
+        {
+          "text": "让",
+          "startMs": 4119,
+          "endMs": 4365
+        },
+        {
+          "text": "AI",
+          "startMs": 4457,
+          "endMs": 4857
+        },
+        {
+          "text": "像",
+          "startMs": 4867,
+          "endMs": 5010
+        },
+        {
+          "text": "真人",
+          "startMs": 5020,
+          "endMs": 5256
+        },
+        {
+          "text": "一样",
+          "startMs": 5266,
+          "endMs": 5532
+        },
+        {
+          "text": "从头",
+          "startMs": 5615,
+          "endMs": 5933
+        },
+        {
+          "text": "干",
+          "startMs": 5943,
+          "endMs": 6056
+        },
+        {
+          "text": "到",
+          "startMs": 6055,
+          "endMs": 6157
+        },
+        {
+          "text": "尾",
+          "startMs": 6158,
+          "endMs": 6342
+        },
+        {
+          "text": "直接",
+          "startMs": 6598,
+          "endMs": 6885
+        },
+        {
+          "text": "给",
+          "startMs": 6896,
+          "endMs": 6988
+        },
+        {
+          "text": "你",
+          "startMs": 6988,
+          "endMs": 7060
+        },
+        {
+          "text": "交",
+          "startMs": 7070,
+          "endMs": 7203
+        },
+        {
+          "text": "成品",
+          "startMs": 7203,
+          "endMs": 7510
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-case1",
+      "type": "media",
+      "narration": "直接看官方交付成品！丢给它一个旅行规划需求，它自己上网查路线、排日程、算预算，直接生成一整套图文网页！",
+      "visual": {
+        "kicker": "官方真实交付案例",
+        "title": "查路线 · 排日程 · 算预算，一键出成品网页",
+        "titleAt": "官方交付成品",
+        "bgImage": "episodes/openmanus-ai-agent/images/case_2.png",
+        "emphasis": [
+          "官方交付成品",
+          "自己上网查路线",
+          "一整套图文网页"
+        ],
+        "redWords": [
+          "一整套图文网页"
+        ],
+        "media": {
+          "src": "episodes/openmanus-ai-agent/images/case_1.png",
+          "aspect": "16:9",
+          "badge": "🗺️ OpenManus 实测交付",
+          "caption": "FoundationAgents/OpenManus · 自动联网调研并生成完整行程方案",
+          "pan": "zoom-in",
+          "at": "官方交付成品"
+        },
+        "explain": {
+          "text": "不再只给你吐一段文字建议，而是直接交付可打开的完整成果",
+          "at": "一整套图文网页"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "官方交付成品",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/openmanus-ai-agent/scene-2-media-case1.mp3",
+      "durationInSeconds": 9.436,
+      "durationInFrames": 284,
+      "startFrame": 253,
+      "words": [
+        {
+          "text": "直接",
+          "startMs": 91,
+          "endMs": 388
+        },
+        {
+          "text": "看",
+          "startMs": 398,
+          "endMs": 572
+        },
+        {
+          "text": "官方",
+          "startMs": 593,
+          "endMs": 911
+        },
+        {
+          "text": "交付",
+          "startMs": 931,
+          "endMs": 1156
+        },
+        {
+          "text": "成品",
+          "startMs": 1167,
+          "endMs": 1536
+        },
+        {
+          "text": "丢给",
+          "startMs": 1998,
+          "endMs": 2234
+        },
+        {
+          "text": "它",
+          "startMs": 2234,
+          "endMs": 2326
+        },
+        {
+          "text": "一个",
+          "startMs": 2336,
+          "endMs": 2449
+        },
+        {
+          "text": "旅行",
+          "startMs": 2469,
+          "endMs": 2756
+        },
+        {
+          "text": "规划",
+          "startMs": 2766,
+          "endMs": 3022
+        },
+        {
+          "text": "需求",
+          "startMs": 3033,
+          "endMs": 3474
+        },
+        {
+          "text": "它",
+          "startMs": 3801,
+          "endMs": 3944
+        },
+        {
+          "text": "自己",
+          "startMs": 3955,
+          "endMs": 4150
+        },
+        {
+          "text": "上网",
+          "startMs": 4160,
+          "endMs": 4375
+        },
+        {
+          "text": "查",
+          "startMs": 4396,
+          "endMs": 4560
+        },
+        {
+          "text": "路线",
+          "startMs": 4570,
+          "endMs": 4908
+        },
+        {
+          "text": "排日程",
+          "startMs": 5154,
+          "endMs": 5738
+        },
+        {
+          "text": "算",
+          "startMs": 5943,
+          "endMs": 6158
+        },
+        {
+          "text": "预算",
+          "startMs": 6158,
+          "endMs": 6517
+        },
+        {
+          "text": "直接",
+          "startMs": 6742,
+          "endMs": 6998
+        },
+        {
+          "text": "生成",
+          "startMs": 7008,
+          "endMs": 7305
+        },
+        {
+          "text": "一",
+          "startMs": 7326,
+          "endMs": 7459
+        },
+        {
+          "text": "整套",
+          "startMs": 7459,
+          "endMs": 7848
+        },
+        {
+          "text": "图文",
+          "startMs": 7869,
+          "endMs": 8146
+        },
+        {
+          "text": "网页",
+          "startMs": 8156,
+          "endMs": 8474
+        }
+      ]
+    },
+    {
+      "id": "scene-3-media-case2",
+      "type": "media",
+      "narration": "更厉害的是默认内置浏览器自动化引擎！不管是做网站审计、写研报还是整理竞品数据，全程自主拆解步骤跑完！",
+      "visual": {
+        "kicker": "内置浏览器与工具调用",
+        "title": "自动拆解多步任务，全程无需你盯盘",
+        "titleAt": "浏览器自动化引擎",
+        "bgImage": "episodes/openmanus-ai-agent/images/case_1.png",
+        "emphasis": [
+          "浏览器自动化引擎",
+          "写研报",
+          "自主拆解步骤"
+        ],
+        "redWords": [
+          "自主拆解步骤"
+        ],
+        "media": {
+          "src": "episodes/openmanus-ai-agent/images/case_2.png",
+          "aspect": "16:9",
+          "badge": "⚡ 全自主执行链",
+          "caption": "默认挂载 Browser Use 浏览器能力，自动搜索、截图并生成交付文档",
+          "pan": "zoom-in",
+          "at": "浏览器自动化引擎"
+        },
+        "explain": {
+          "text": "任务拆解、上网检索、写代码、出成品全部在一个框架里打通",
+          "at": "自主拆解步骤"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "自主拆解步骤",
+            "volume": 0.65
+          }
+        ]
+      },
+      "audioFile": "episodes/openmanus-ai-agent/scene-3-media-case2.mp3",
+      "durationInSeconds": 9.316,
+      "durationInFrames": 280,
+      "startFrame": 537,
+      "words": [
+        {
+          "text": "更",
+          "startMs": 91,
+          "endMs": 265
+        },
+        {
+          "text": "厉害",
+          "startMs": 265,
+          "endMs": 449
+        },
+        {
+          "text": "的",
+          "startMs": 450,
+          "endMs": 522
+        },
+        {
+          "text": "是",
+          "startMs": 521,
+          "endMs": 818
+        },
+        {
+          "text": "默认",
+          "startMs": 911,
+          "endMs": 1300
+        },
+        {
+          "text": "内置",
+          "startMs": 1310,
+          "endMs": 1525
+        },
+        {
+          "text": "浏览器",
+          "startMs": 1536,
+          "endMs": 1925
+        },
+        {
+          "text": "自动化",
+          "startMs": 1946,
+          "endMs": 2284
+        },
+        {
+          "text": "引擎",
+          "startMs": 2294,
+          "endMs": 2683
+        },
+        {
+          "text": "不管",
+          "startMs": 3135,
+          "endMs": 3371
+        },
+        {
+          "text": "是",
+          "startMs": 3371,
+          "endMs": 3463
+        },
+        {
+          "text": "做",
+          "startMs": 3473,
+          "endMs": 3545
+        },
+        {
+          "text": "网站",
+          "startMs": 3566,
+          "endMs": 3812
+        },
+        {
+          "text": "审计",
+          "startMs": 3822,
+          "endMs": 4242
+        },
+        {
+          "text": "写",
+          "startMs": 4611,
+          "endMs": 4795
+        },
+        {
+          "text": "研报",
+          "startMs": 4795,
+          "endMs": 5164
+        },
+        {
+          "text": "还是",
+          "startMs": 5256,
+          "endMs": 5492
+        },
+        {
+          "text": "整理",
+          "startMs": 5502,
+          "endMs": 5697
+        },
+        {
+          "text": "竞品",
+          "startMs": 5717,
+          "endMs": 5942
+        },
+        {
+          "text": "数据",
+          "startMs": 5953,
+          "endMs": 6271
+        },
+        {
+          "text": "全程",
+          "startMs": 6568,
+          "endMs": 6937
+        },
+        {
+          "text": "自主",
+          "startMs": 6947,
+          "endMs": 7316
+        },
+        {
+          "text": "拆解",
+          "startMs": 7408,
+          "endMs": 7797
+        },
+        {
+          "text": "步骤",
+          "startMs": 7807,
+          "endMs": 8012
+        },
+        {
+          "text": "跑完",
+          "startMs": 8023,
+          "endMs": 8361
+        }
+      ]
+    },
+    {
+      "id": "scene-4-diagram-agent",
+      "type": "diagram",
+      "narration": "闭源平台既要抢邀请码又限制额度，而这款开源通用智能体不仅零门槛本地部署，还能自由接入你手头的任意大模型！",
+      "visual": {
+        "kicker": "闭源排队 vs 开源自建",
+        "title": "零邀请码 · 自由换模型 · 真正归你所有",
+        "titleAt": "抢邀请码",
+        "emphasis": [
+          "抢邀请码",
+          "零门槛本地部署",
+          "任意大模型"
+        ],
+        "redWords": [
+          "零门槛本地部署"
+        ],
+        "diagram": {
+          "stageTag": "OPEN GENERAL AI AGENT",
+          "lanes": [
+            {
+              "label": "闭源通用智能体",
+              "status": "一码难求 · 高价限额",
+              "tone": "red",
+              "at": "抢邀请码",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🎫",
+                  "label": "苦等邀请码",
+                  "sub": "排队门槛极高"
+                },
+                {
+                  "icon": "💸",
+                  "label": "额度按次扣",
+                  "sub": "跑几次就见底"
+                },
+                {
+                  "icon": "🔒",
+                  "label": "黑盒不可改",
+                  "sub": "无法接本地数据"
+                }
+              ],
+              "metrics": [
+                "❌ 看得见用不上，想定制更是没门"
+              ]
+            },
+            {
+              "label": "OpenManus 开源版",
+              "status": "MIT 开源 · 随装随跑",
+              "tone": "green",
+              "at": "零门槛本地部署",
+              "nodes": [
+                {
+                  "icon": "🔓",
+                  "label": "零邀请码",
+                  "sub": "克隆代码立刻用"
+                },
+                {
+                  "icon": "🔌",
+                  "label": "任意模型接",
+                  "sub": "自由配 API 控成本"
+                },
+                {
+                  "icon": "🛠️",
+                  "label": "自带工具链",
+                  "sub": "浏览器+代码全打通"
+                }
+              ],
+              "metrics": [
+                "✅ 5.9 万星现象级项目，人人拥有专属 AI 员工"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "MIT 协议免费开源 · 把通用 AI 员工装进自己电脑",
+            "tone": "green",
+            "at": "任意大模型"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "任意大模型",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/openmanus-ai-agent/scene-4-diagram-agent.mp3",
+      "durationInSeconds": 9.292,
+      "durationInFrames": 279,
+      "startFrame": 817,
+      "words": [
+        {
+          "text": "闭源",
+          "startMs": 91,
+          "endMs": 316
+        },
+        {
+          "text": "平台",
+          "startMs": 327,
+          "endMs": 747
+        },
+        {
+          "text": "既要",
+          "startMs": 829,
+          "endMs": 1065
+        },
+        {
+          "text": "抢邀",
+          "startMs": 1064,
+          "endMs": 1361
+        },
+        {
+          "text": "请码",
+          "startMs": 1372,
+          "endMs": 1741
+        },
+        {
+          "text": "又",
+          "startMs": 1823,
+          "endMs": 1925
+        },
+        {
+          "text": "限制",
+          "startMs": 1935,
+          "endMs": 2212
+        },
+        {
+          "text": "额度",
+          "startMs": 2222,
+          "endMs": 2499
+        },
+        {
+          "text": "而",
+          "startMs": 2765,
+          "endMs": 3165
+        },
+        {
+          "text": "这",
+          "startMs": 3175,
+          "endMs": 3277
+        },
+        {
+          "text": "款",
+          "startMs": 3277,
+          "endMs": 3390
+        },
+        {
+          "text": "开源通",
+          "startMs": 3411,
+          "endMs": 3913
+        },
+        {
+          "text": "用",
+          "startMs": 3923,
+          "endMs": 4107
+        },
+        {
+          "text": "智能体",
+          "startMs": 4118,
+          "endMs": 4600
+        },
+        {
+          "text": "不仅",
+          "startMs": 4681,
+          "endMs": 4927
+        },
+        {
+          "text": "零",
+          "startMs": 4948,
+          "endMs": 5050
+        },
+        {
+          "text": "门槛",
+          "startMs": 5050,
+          "endMs": 5388
+        },
+        {
+          "text": "本地",
+          "startMs": 5409,
+          "endMs": 5686
+        },
+        {
+          "text": "部署",
+          "startMs": 5696,
+          "endMs": 6024
+        },
+        {
+          "text": "还",
+          "startMs": 6300,
+          "endMs": 6433
+        },
+        {
+          "text": "能",
+          "startMs": 6433,
+          "endMs": 6556
+        },
+        {
+          "text": "自由",
+          "startMs": 6577,
+          "endMs": 6864
+        },
+        {
+          "text": "接入",
+          "startMs": 6874,
+          "endMs": 7069
+        },
+        {
+          "text": "你",
+          "startMs": 7089,
+          "endMs": 7171
+        },
+        {
+          "text": "手头",
+          "startMs": 7171,
+          "endMs": 7458
+        },
+        {
+          "text": "的",
+          "startMs": 7458,
+          "endMs": 7591
+        },
+        {
+          "text": "任意",
+          "startMs": 7611,
+          "endMs": 7847
+        },
+        {
+          "text": "大",
+          "startMs": 7857,
+          "endMs": 7990
+        },
+        {
+          "text": "模型",
+          "startMs": 7991,
+          "endMs": 8360
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 OpenManus，克隆仓库装完依赖填上接口就能跑，怕刷走找不到赶紧先收藏！",
+      "visual": {
+        "kicker": "开源地址 · 极速启动",
+        "title": "GitHub 搜 FoundationAgents/OpenManus",
+        "titleAt": "OpenManus",
+        "bgImage": "episodes/openmanus-ai-agent/images/case_1.png",
+        "emphasis": [
+          "OpenManus",
+          "克隆仓库",
+          "赶紧先收藏"
+        ],
+        "redWords": [
+          "OpenManus"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【员工】领地址 👇",
+          "at": "赶紧先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — FoundationAgents/OpenManus (59.1K ★)",
+        "code": [
+          "# 项目仓库：github.com/FoundationAgents/OpenManus",
+          "# 开源协议：MIT（免邀请码，完全开源免费）",
+          "",
+          "git clone https://github.com/FoundationAgents/OpenManus.git",
+          "uv pip install -r requirements.txt",
+          "✓ 内置 Browser Use 自动化 | ✓ 自由接入任意大模型"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "赶紧先收藏",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/openmanus-ai-agent/scene-5-code-install.mp3",
+      "durationInSeconds": 6.988,
+      "durationInFrames": 210,
+      "startFrame": 1096,
+      "words": [
+        {
+          "text": "项目",
+          "startMs": 91,
+          "endMs": 388
+        },
+        {
+          "text": "名叫",
+          "startMs": 398,
+          "endMs": 777
+        },
+        {
+          "text": "OpenManus",
+          "startMs": 870,
+          "endMs": 1567
+        },
+        {
+          "text": "克隆",
+          "startMs": 1874,
+          "endMs": 2110
+        },
+        {
+          "text": "仓库",
+          "startMs": 2120,
+          "endMs": 2356
+        },
+        {
+          "text": "装完",
+          "startMs": 2355,
+          "endMs": 2744
+        },
+        {
+          "text": "依赖",
+          "startMs": 2827,
+          "endMs": 3032
+        },
+        {
+          "text": "填",
+          "startMs": 3042,
+          "endMs": 3175
+        },
+        {
+          "text": "上",
+          "startMs": 3175,
+          "endMs": 3288
+        },
+        {
+          "text": "接口",
+          "startMs": 3298,
+          "endMs": 3585
+        },
+        {
+          "text": "就",
+          "startMs": 3605,
+          "endMs": 3697
+        },
+        {
+          "text": "能",
+          "startMs": 3698,
+          "endMs": 3800
+        },
+        {
+          "text": "跑",
+          "startMs": 3800,
+          "endMs": 4036
+        },
+        {
+          "text": "怕",
+          "startMs": 4333,
+          "endMs": 4487
+        },
+        {
+          "text": "刷走",
+          "startMs": 4486,
+          "endMs": 4834
+        },
+        {
+          "text": "找",
+          "startMs": 4845,
+          "endMs": 5009
+        },
+        {
+          "text": "不",
+          "startMs": 5009,
+          "endMs": 5070
+        },
+        {
+          "text": "到",
+          "startMs": 5070,
+          "endMs": 5254
+        },
+        {
+          "text": "赶紧",
+          "startMs": 5337,
+          "endMs": 5573
+        },
+        {
+          "text": "先",
+          "startMs": 5583,
+          "endMs": 5716
+        },
+        {
+          "text": "收藏",
+          "startMs": 5716,
+          "endMs": 6064
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "想做调研报告扣一，想规划旅行攻略扣二，要地址评论区打员工！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "调研报告扣一",
+          "旅行攻略扣二",
+          "打员工"
+        ],
+        "engagePrompt": {
+          "text": "做研报扣 1 / 规划扣 2 · 要地址打【员工】👇",
+          "at": "调研报告扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 5.9 万星：FoundationAgents/OpenManus",
+            "tone": "yellow"
+          },
+          {
+            "text": "零邀请码自主拆解任务、联网调研并交付成品",
+            "tone": "cyan"
+          },
+          {
+            "text": "内置浏览器自动化能力，MIT 协议完全免费开源",
+            "tone": "green"
+          }
+        ],
+        "question": "你最想让这位开源 AI 员工帮你做调研报告（扣 1），还是自动规划旅行攻略（扣 2）？要地址打【员工】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/openmanus-ai-agent/scene-6-outro.mp3",
+      "durationInSeconds": 5.674,
+      "durationInFrames": 171,
+      "startFrame": 1306,
+      "words": [
+        {
+          "text": "想",
+          "startMs": 91,
+          "endMs": 327
+        },
+        {
+          "text": "做",
+          "startMs": 327,
+          "endMs": 481
+        },
+        {
+          "text": "调研",
+          "startMs": 501,
+          "endMs": 829
+        },
+        {
+          "text": "报告",
+          "startMs": 839,
+          "endMs": 1095
+        },
+        {
+          "text": "扣",
+          "startMs": 1105,
+          "endMs": 1269
+        },
+        {
+          "text": "一",
+          "startMs": 1269,
+          "endMs": 1484
+        },
+        {
+          "text": "想",
+          "startMs": 1679,
+          "endMs": 1915
+        },
+        {
+          "text": "规划",
+          "startMs": 1925,
+          "endMs": 2222
+        },
+        {
+          "text": "旅行",
+          "startMs": 2243,
+          "endMs": 2458
+        },
+        {
+          "text": "攻略",
+          "startMs": 2468,
+          "endMs": 2683
+        },
+        {
+          "text": "扣",
+          "startMs": 2693,
+          "endMs": 2877
+        },
+        {
+          "text": "二",
+          "startMs": 2878,
+          "endMs": 3062
+        },
+        {
+          "text": "要",
+          "startMs": 3318,
+          "endMs": 3492
+        },
+        {
+          "text": "地址",
+          "startMs": 3503,
+          "endMs": 3718
+        },
+        {
+          "text": "评论区",
+          "startMs": 3728,
+          "endMs": 4179
+        },
+        {
+          "text": "打",
+          "startMs": 4200,
+          "endMs": 4343
+        },
+        {
+          "text": "员工",
+          "startMs": 4353,
+          "endMs": 4691
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/agent_swarm.mp3",
+  "totalDurationInFrames": 1477
+}

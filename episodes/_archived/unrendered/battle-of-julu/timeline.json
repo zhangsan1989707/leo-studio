@@ -1,0 +1,3064 @@
+{
+  "slug": "battle-of-julu",
+  "title": "5万吃掉40万秦军！巨鹿之战真相",
+  "coverTitle": [
+    "5万生吞40万秦军",
+    "巨鹿之战",
+    "破釜沉舟的致命真相"
+  ],
+  "topic": "巨鹿之战：公元前207年项羽破釜沉舟以少胜多的真实战术与史实复盘",
+  "theme": "financial",
+  "accountName": "AI风向标",
+  "accountTag": "硬核历史科普",
+  "voice": "zh-CN-YunjianNeural",
+  "rate": "+10%",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bgm": "epic_breakthrough",
+  "bgmVolume": 0.18,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "五万楚军，竟然生吞了四十万秦军主力！很多人以为项羽靠的是蛮力拼命，其实翻开《史记》才发现，破釜沉舟背后，藏着一场算计到骨子里的绝命阳谋。",
+      "visual": {
+        "kicker": "正史复盘 · 巨鹿之战",
+        "emphasis": [
+          "五万楚军",
+          "《史记》",
+          "绝命阳谋"
+        ],
+        "redWords": [
+          "四十万秦军",
+          "破釜沉舟"
+        ],
+        "lines": [
+          {
+            "text": "5万生吞40万秦军！",
+            "tone": "yellow"
+          },
+          {
+            "text": "破釜沉舟不是蛮干",
+            "tone": "white",
+            "at": "蛮力拼命"
+          },
+          {
+            "text": "《史记》里的绝命阳谋",
+            "tone": "red",
+            "at": "绝命阳谋"
+          }
+        ],
+        "video": {
+          "src": "episodes/battle-of-julu/clips/clip1_crossing.mp4",
+          "fallbackImage": "episodes/battle-of-julu/images/hook_crossing.png",
+          "placeholderPrompt": "Ancient Chinese Chu army crossing misty Zhang River at dawn, soldiers smashing cooking cauldrons and sinking wooden boats in dramatic firelight, cinematic epic historical war documentary, 9:16 vertical",
+          "layout": "fullscreen",
+          "playbackRate": 0.65,
+          "badge": "公元前207年 · 渡漳水"
+        },
+        "sfxCues": [
+          {
+            "kind": "drum",
+            "at": "五万楚军",
+            "volume": 0.7,
+            "shake": true
+          },
+          {
+            "kind": "sword",
+            "at": "破釜沉舟",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/battle-of-julu/scene-1-video-hook.mp3",
+      "durationInSeconds": 13.544,
+      "durationInFrames": 407,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "五万",
+          "startMs": 95,
+          "endMs": 504
+        },
+        {
+          "text": "楚军",
+          "startMs": 516,
+          "endMs": 925
+        },
+        {
+          "text": "竟然",
+          "startMs": 1118,
+          "endMs": 1425
+        },
+        {
+          "text": "生吞",
+          "startMs": 1436,
+          "endMs": 1834
+        },
+        {
+          "text": "了",
+          "startMs": 1834,
+          "endMs": 1902
+        },
+        {
+          "text": "四十万",
+          "startMs": 1925,
+          "endMs": 2527
+        },
+        {
+          "text": "秦军",
+          "startMs": 2550,
+          "endMs": 2993
+        },
+        {
+          "text": "主力",
+          "startMs": 3005,
+          "endMs": 3323
+        },
+        {
+          "text": "很多",
+          "startMs": 3830,
+          "endMs": 4160
+        },
+        {
+          "text": "人",
+          "startMs": 4159,
+          "endMs": 4261
+        },
+        {
+          "text": "以为",
+          "startMs": 4273,
+          "endMs": 4625
+        },
+        {
+          "text": "项",
+          "startMs": 4727,
+          "endMs": 4988
+        },
+        {
+          "text": "羽",
+          "startMs": 4989,
+          "endMs": 5103
+        },
+        {
+          "text": "靠",
+          "startMs": 5114,
+          "endMs": 5319
+        },
+        {
+          "text": "的",
+          "startMs": 5318,
+          "endMs": 5398
+        },
+        {
+          "text": "是",
+          "startMs": 5409,
+          "endMs": 5534
+        },
+        {
+          "text": "蛮",
+          "startMs": 5557,
+          "endMs": 5762
+        },
+        {
+          "text": "力",
+          "startMs": 5761,
+          "endMs": 5875
+        },
+        {
+          "text": "拼命",
+          "startMs": 5886,
+          "endMs": 6216
+        },
+        {
+          "text": "其实",
+          "startMs": 6420,
+          "endMs": 6704
+        },
+        {
+          "text": "翻开",
+          "startMs": 6727,
+          "endMs": 7125
+        },
+        {
+          "text": "史记",
+          "startMs": 7205,
+          "endMs": 7660
+        },
+        {
+          "text": "才",
+          "startMs": 7852,
+          "endMs": 8022
+        },
+        {
+          "text": "发现",
+          "startMs": 8023,
+          "endMs": 8318
+        },
+        {
+          "text": "破釜沉舟",
+          "startMs": 8534,
+          "endMs": 9204
+        },
+        {
+          "text": "背后",
+          "startMs": 9216,
+          "endMs": 9557
+        },
+        {
+          "text": "藏",
+          "startMs": 9750,
+          "endMs": 10000
+        },
+        {
+          "text": "着",
+          "startMs": 10000,
+          "endMs": 10068
+        },
+        {
+          "text": "一",
+          "startMs": 10080,
+          "endMs": 10194
+        },
+        {
+          "text": "场",
+          "startMs": 10193,
+          "endMs": 10432
+        },
+        {
+          "text": "算计",
+          "startMs": 10455,
+          "endMs": 10785
+        },
+        {
+          "text": "到",
+          "startMs": 10784,
+          "endMs": 10954
+        },
+        {
+          "text": "骨子里",
+          "startMs": 10966,
+          "endMs": 11511
+        },
+        {
+          "text": "的",
+          "startMs": 11511,
+          "endMs": 11625
+        },
+        {
+          "text": "绝命",
+          "startMs": 11648,
+          "endMs": 12034
+        },
+        {
+          "text": "阳谋",
+          "startMs": 12045,
+          "endMs": 12409
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-siege",
+      "type": "media",
+      "narration": "时间回到秦二世三年，也就是公元前207年前后。地点在古巨鹿城，今天河北邢台平乡县西南一带。秦朝名将王离率领二十万北方长城精锐，把赵王歇和张耳死死围困在孤城之中。",
+      "visual": {
+        "kicker": "史实坐标 · 时间与地点",
+        "title": "秦军铁桶合围古巨鹿城",
+        "titleAt": "古巨鹿城",
+        "emphasis": [
+          "秦二世三年",
+          "公元前207年",
+          "河北邢台平乡县"
+        ],
+        "redWords": [
+          "王离",
+          "二十万",
+          "死死围困"
+        ],
+        "media": {
+          "src": "episodes/battle-of-julu/images/julu_siege.png",
+          "aspect": "16:9",
+          "badge": "古巨鹿城 · 今河北平乡西南",
+          "caption": "秦将王离（王翦之孙）率20万北方长城边防军围攻巨鹿",
+          "pan": "zoom-in",
+          "at": "古巨鹿城"
+        },
+        "explain": {
+          "text": "赵国危在旦夕，天下反秦大势一触即溃",
+          "tone": "yellow",
+          "at": "孤城之中"
+        },
+        "sfxCues": [
+          {
+            "kind": "drum",
+            "at": "二十万",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      },
+      "audioFile": "episodes/battle-of-julu/scene-2-media-siege.mp3",
+      "durationInSeconds": 17.36,
+      "durationInFrames": 521,
+      "startFrame": 407,
+      "words": [
+        {
+          "text": "时间",
+          "startMs": 95,
+          "endMs": 425
+        },
+        {
+          "text": "回到",
+          "startMs": 436,
+          "endMs": 766
+        },
+        {
+          "text": "秦",
+          "startMs": 789,
+          "endMs": 994
+        },
+        {
+          "text": "二",
+          "startMs": 993,
+          "endMs": 1141
+        },
+        {
+          "text": "世",
+          "startMs": 1141,
+          "endMs": 1300
+        },
+        {
+          "text": "三",
+          "startMs": 1311,
+          "endMs": 1584
+        },
+        {
+          "text": "年",
+          "startMs": 1584,
+          "endMs": 1754
+        },
+        {
+          "text": "也",
+          "startMs": 2039,
+          "endMs": 2164
+        },
+        {
+          "text": "就",
+          "startMs": 2164,
+          "endMs": 2300
+        },
+        {
+          "text": "是",
+          "startMs": 2300,
+          "endMs": 2436
+        },
+        {
+          "text": "公元前",
+          "startMs": 2459,
+          "endMs": 2970
+        },
+        {
+          "text": "207",
+          "startMs": 2993,
+          "endMs": 3743
+        },
+        {
+          "text": "年",
+          "startMs": 3743,
+          "endMs": 3879
+        },
+        {
+          "text": "前后",
+          "startMs": 3891,
+          "endMs": 4323
+        },
+        {
+          "text": "地点",
+          "startMs": 4841,
+          "endMs": 5227
+        },
+        {
+          "text": "在",
+          "startMs": 5239,
+          "endMs": 5455
+        },
+        {
+          "text": "古巨鹿城",
+          "startMs": 5477,
+          "endMs": 6159
+        },
+        {
+          "text": "今天",
+          "startMs": 6443,
+          "endMs": 6795
+        },
+        {
+          "text": "河北",
+          "startMs": 6818,
+          "endMs": 7159
+        },
+        {
+          "text": "邢台",
+          "startMs": 7170,
+          "endMs": 7590
+        },
+        {
+          "text": "平乡县",
+          "startMs": 7614,
+          "endMs": 8228
+        },
+        {
+          "text": "西南",
+          "startMs": 8250,
+          "endMs": 8602
+        },
+        {
+          "text": "一带",
+          "startMs": 8614,
+          "endMs": 8909
+        },
+        {
+          "text": "秦朝",
+          "startMs": 9432,
+          "endMs": 9841
+        },
+        {
+          "text": "名将",
+          "startMs": 9852,
+          "endMs": 10170
+        },
+        {
+          "text": "王离",
+          "startMs": 10182,
+          "endMs": 10591
+        },
+        {
+          "text": "率领",
+          "startMs": 10693,
+          "endMs": 11079
+        },
+        {
+          "text": "二十万",
+          "startMs": 11091,
+          "endMs": 11648
+        },
+        {
+          "text": "北方",
+          "startMs": 11659,
+          "endMs": 12034
+        },
+        {
+          "text": "长城",
+          "startMs": 12045,
+          "endMs": 12454
+        },
+        {
+          "text": "精锐",
+          "startMs": 12466,
+          "endMs": 12796
+        },
+        {
+          "text": "把",
+          "startMs": 13148,
+          "endMs": 13284
+        },
+        {
+          "text": "赵王歇",
+          "startMs": 13295,
+          "endMs": 13852
+        },
+        {
+          "text": "和",
+          "startMs": 13875,
+          "endMs": 14000
+        },
+        {
+          "text": "张耳",
+          "startMs": 14011,
+          "endMs": 14375
+        },
+        {
+          "text": "死死",
+          "startMs": 14477,
+          "endMs": 14932
+        },
+        {
+          "text": "围困",
+          "startMs": 14943,
+          "endMs": 15318
+        },
+        {
+          "text": "在",
+          "startMs": 15318,
+          "endMs": 15477
+        },
+        {
+          "text": "孤城",
+          "startMs": 15500,
+          "endMs": 15898
+        },
+        {
+          "text": "之中",
+          "startMs": 15909,
+          "endMs": 16227
+        }
+      ]
+    },
+    {
+      "id": "scene-3-bars-forces",
+      "type": "bars",
+      "narration": "看看当时双方悬殊到令人绝望的兵力账本。城外除了王离的二十万边防铁军，秦将章邯还带着二十万主力驻扎在南边的棘原，总计四十万秦军；而北上救赵的楚军，满打满算只有五万人。",
+      "visual": {
+        "kicker": "兵力对比 · 8比1绝境",
+        "title": "巨鹿战场双方主力规模",
+        "titleAt": "兵力账本",
+        "emphasis": [
+          "章邯",
+          "棘原",
+          "五万人"
+        ],
+        "redWords": [
+          "四十万秦军",
+          "二十万"
+        ],
+        "bars": [
+          {
+            "label": "王离围城军（长城精锐）",
+            "value": 20,
+            "suffix": "万",
+            "tone": "red",
+            "at": "王离"
+          },
+          {
+            "label": "章邯棘原主力（筑道输粮）",
+            "value": 20,
+            "suffix": "万",
+            "tone": "red",
+            "at": "章邯"
+          },
+          {
+            "label": "项羽北上救赵楚军",
+            "value": 5,
+            "suffix": "万",
+            "tone": "yellow",
+            "at": "五万人"
+          }
+        ],
+        "caption": {
+          "text": "秦军坐拥40万重兵，其余十余路诸侯援军吓得不敢出兵",
+          "tone": "yellow",
+          "at": "五万人"
+        }
+      },
+      "audioFile": "episodes/battle-of-julu/scene-3-bars-forces.mp3",
+      "durationInSeconds": 16.448,
+      "durationInFrames": 494,
+      "startFrame": 928,
+      "words": [
+        {
+          "text": "看看",
+          "startMs": 95,
+          "endMs": 345
+        },
+        {
+          "text": "当时",
+          "startMs": 357,
+          "endMs": 755
+        },
+        {
+          "text": "双方",
+          "startMs": 857,
+          "endMs": 1221
+        },
+        {
+          "text": "悬殊",
+          "startMs": 1232,
+          "endMs": 1596
+        },
+        {
+          "text": "到",
+          "startMs": 1595,
+          "endMs": 1765
+        },
+        {
+          "text": "令",
+          "startMs": 1777,
+          "endMs": 1913
+        },
+        {
+          "text": "人",
+          "startMs": 1914,
+          "endMs": 2039
+        },
+        {
+          "text": "绝望",
+          "startMs": 2050,
+          "endMs": 2527
+        },
+        {
+          "text": "的",
+          "startMs": 2527,
+          "endMs": 2629
+        },
+        {
+          "text": "兵力",
+          "startMs": 2641,
+          "endMs": 3016
+        },
+        {
+          "text": "账本",
+          "startMs": 3027,
+          "endMs": 3379
+        },
+        {
+          "text": "城外",
+          "startMs": 3898,
+          "endMs": 4216
+        },
+        {
+          "text": "除了",
+          "startMs": 4239,
+          "endMs": 4478
+        },
+        {
+          "text": "王离",
+          "startMs": 4489,
+          "endMs": 4807
+        },
+        {
+          "text": "的",
+          "startMs": 4807,
+          "endMs": 4921
+        },
+        {
+          "text": "二十万",
+          "startMs": 4932,
+          "endMs": 5432
+        },
+        {
+          "text": "边防",
+          "startMs": 5455,
+          "endMs": 5739
+        },
+        {
+          "text": "铁军",
+          "startMs": 5750,
+          "endMs": 6148
+        },
+        {
+          "text": "秦",
+          "startMs": 6443,
+          "endMs": 6636
+        },
+        {
+          "text": "将",
+          "startMs": 6636,
+          "endMs": 6772
+        },
+        {
+          "text": "章邯",
+          "startMs": 6784,
+          "endMs": 7216
+        },
+        {
+          "text": "还",
+          "startMs": 7330,
+          "endMs": 7489
+        },
+        {
+          "text": "带",
+          "startMs": 7500,
+          "endMs": 7659
+        },
+        {
+          "text": "着",
+          "startMs": 7659,
+          "endMs": 7773
+        },
+        {
+          "text": "二十万",
+          "startMs": 7784,
+          "endMs": 8273
+        },
+        {
+          "text": "主力",
+          "startMs": 8284,
+          "endMs": 8614
+        },
+        {
+          "text": "驻扎",
+          "startMs": 8739,
+          "endMs": 9103
+        },
+        {
+          "text": "在",
+          "startMs": 9102,
+          "endMs": 9238
+        },
+        {
+          "text": "南边",
+          "startMs": 9261,
+          "endMs": 9602
+        },
+        {
+          "text": "的",
+          "startMs": 9602,
+          "endMs": 9670
+        },
+        {
+          "text": "棘原",
+          "startMs": 9682,
+          "endMs": 10023
+        },
+        {
+          "text": "总计",
+          "startMs": 10261,
+          "endMs": 10613
+        },
+        {
+          "text": "四十万",
+          "startMs": 10636,
+          "endMs": 11147
+        },
+        {
+          "text": "秦军",
+          "startMs": 11159,
+          "endMs": 11568
+        },
+        {
+          "text": "而",
+          "startMs": 11898,
+          "endMs": 12080
+        },
+        {
+          "text": "北上",
+          "startMs": 12091,
+          "endMs": 12500
+        },
+        {
+          "text": "救",
+          "startMs": 12511,
+          "endMs": 12693
+        },
+        {
+          "text": "赵",
+          "startMs": 12693,
+          "endMs": 12863
+        },
+        {
+          "text": "的",
+          "startMs": 12864,
+          "endMs": 12944
+        },
+        {
+          "text": "楚军",
+          "startMs": 12955,
+          "endMs": 13353
+        },
+        {
+          "text": "满打满算",
+          "startMs": 13568,
+          "endMs": 14352
+        },
+        {
+          "text": "只有",
+          "startMs": 14455,
+          "endMs": 14716
+        },
+        {
+          "text": "五万",
+          "startMs": 14727,
+          "endMs": 15147
+        },
+        {
+          "text": "人",
+          "startMs": 15148,
+          "endMs": 15330
+        }
+      ]
+    },
+    {
+      "id": "scene-4-media-songyi",
+      "type": "media",
+      "narration": "更致命的是楚军内部先卡死了。楚怀王任命的上将军宋义，带着大军走到安阳就按兵不动，一停就是整整四十六天。当时天寒大雨，士卒冻得吃不上饭，宋义却在帐里大摆酒宴。",
+      "visual": {
+        "kicker": "危机爆发 · 停滞安阳",
+        "title": "大军停滞四十六日不前",
+        "titleAt": "按兵不动",
+        "emphasis": [
+          "楚怀王",
+          "宋义",
+          "安阳"
+        ],
+        "redWords": [
+          "四十六天",
+          "大摆酒宴"
+        ],
+        "media": {
+          "src": "episodes/battle-of-julu/images/anyang_camp.png",
+          "aspect": "16:9",
+          "badge": "《史记·项羽本纪》记载",
+          "caption": "天寒大雨，士卒冻饥，上将军宋义却屯兵安阳饮酒高会",
+          "pan": "pan-right",
+          "at": "安阳"
+        },
+        "explain": {
+          "text": "拖延46天，既消耗楚军士气，又坐视巨鹿危城陷落",
+          "tone": "red",
+          "at": "吃不上饭"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "四十六天",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/battle-of-julu/scene-4-media-songyi.mp3",
+      "durationInSeconds": 15.92,
+      "durationInFrames": 478,
+      "startFrame": 1422,
+      "words": [
+        {
+          "text": "更",
+          "startMs": 95,
+          "endMs": 334
+        },
+        {
+          "text": "致命",
+          "startMs": 345,
+          "endMs": 686
+        },
+        {
+          "text": "的",
+          "startMs": 686,
+          "endMs": 777
+        },
+        {
+          "text": "是",
+          "startMs": 789,
+          "endMs": 1016
+        },
+        {
+          "text": "楚军",
+          "startMs": 1141,
+          "endMs": 1573
+        },
+        {
+          "text": "内部",
+          "startMs": 1584,
+          "endMs": 1970
+        },
+        {
+          "text": "先",
+          "startMs": 1993,
+          "endMs": 2186
+        },
+        {
+          "text": "卡",
+          "startMs": 2186,
+          "endMs": 2391
+        },
+        {
+          "text": "死",
+          "startMs": 2402,
+          "endMs": 2607
+        },
+        {
+          "text": "了",
+          "startMs": 2607,
+          "endMs": 2777
+        },
+        {
+          "text": "楚怀王",
+          "startMs": 3273,
+          "endMs": 3818
+        },
+        {
+          "text": "任命",
+          "startMs": 3830,
+          "endMs": 4148
+        },
+        {
+          "text": "的",
+          "startMs": 4148,
+          "endMs": 4250
+        },
+        {
+          "text": "上",
+          "startMs": 4261,
+          "endMs": 4466
+        },
+        {
+          "text": "将军",
+          "startMs": 4466,
+          "endMs": 4750
+        },
+        {
+          "text": "宋义",
+          "startMs": 4761,
+          "endMs": 5159
+        },
+        {
+          "text": "带",
+          "startMs": 5466,
+          "endMs": 5636
+        },
+        {
+          "text": "着",
+          "startMs": 5636,
+          "endMs": 5727
+        },
+        {
+          "text": "大军",
+          "startMs": 5739,
+          "endMs": 6103
+        },
+        {
+          "text": "走",
+          "startMs": 6125,
+          "endMs": 6284
+        },
+        {
+          "text": "到",
+          "startMs": 6284,
+          "endMs": 6386
+        },
+        {
+          "text": "安阳",
+          "startMs": 6398,
+          "endMs": 6818
+        },
+        {
+          "text": "就",
+          "startMs": 6932,
+          "endMs": 7091
+        },
+        {
+          "text": "按兵不动",
+          "startMs": 7102,
+          "endMs": 7704
+        },
+        {
+          "text": "一停",
+          "startMs": 7932,
+          "endMs": 8307
+        },
+        {
+          "text": "就",
+          "startMs": 8318,
+          "endMs": 8477
+        },
+        {
+          "text": "是",
+          "startMs": 8477,
+          "endMs": 8613
+        },
+        {
+          "text": "整整",
+          "startMs": 8625,
+          "endMs": 9023
+        },
+        {
+          "text": "四十六",
+          "startMs": 9045,
+          "endMs": 9522
+        },
+        {
+          "text": "天",
+          "startMs": 9523,
+          "endMs": 9739
+        },
+        {
+          "text": "当时",
+          "startMs": 10239,
+          "endMs": 10534
+        },
+        {
+          "text": "天寒",
+          "startMs": 10557,
+          "endMs": 10875
+        },
+        {
+          "text": "大雨",
+          "startMs": 10886,
+          "endMs": 11238
+        },
+        {
+          "text": "士卒",
+          "startMs": 11455,
+          "endMs": 11853
+        },
+        {
+          "text": "冻",
+          "startMs": 11864,
+          "endMs": 12046
+        },
+        {
+          "text": "得",
+          "startMs": 12045,
+          "endMs": 12125
+        },
+        {
+          "text": "吃不上",
+          "startMs": 12136,
+          "endMs": 12602
+        },
+        {
+          "text": "饭",
+          "startMs": 12602,
+          "endMs": 12761
+        },
+        {
+          "text": "宋义",
+          "startMs": 13023,
+          "endMs": 13318
+        },
+        {
+          "text": "却",
+          "startMs": 13318,
+          "endMs": 13466
+        },
+        {
+          "text": "在帐",
+          "startMs": 13477,
+          "endMs": 13841
+        },
+        {
+          "text": "里",
+          "startMs": 13841,
+          "endMs": 13966
+        },
+        {
+          "text": "大摆酒宴",
+          "startMs": 13989,
+          "endMs": 14784
+        }
+      ]
+    },
+    {
+      "id": "scene-5-timeline-coup",
+      "type": "timeline",
+      "narration": "项羽看透了宋义坐山观虎斗的算盘：等秦军灭了赵国，士气更盛，楚军必败。于是他清晨入帐，当机立断斩杀宋义，以雷霆手段夺回兵权。楚怀王随即正式册封项羽为上将军，楚军终于有了主心骨。",
+      "visual": {
+        "kicker": "第一步 · 夺回战机",
+        "title": "安阳帐中雷霆夺帅",
+        "titleAt": "坐山观虎斗",
+        "emphasis": [
+          "项羽",
+          "夺回兵权",
+          "上将军"
+        ],
+        "redWords": [
+          "斩杀宋义",
+          "必败"
+        ],
+        "events": [
+          {
+            "year": "滞留46日",
+            "title": "宋义坐山观虎斗",
+            "desc": "妄想等秦赵两败俱伤，坐失救赵良机",
+            "at": "坐山观虎斗"
+          },
+          {
+            "year": "清晨入帐",
+            "title": "项羽果断斩杀宋义",
+            "desc": "以雷霆手段稳住军心，夺回全军指挥权",
+            "highlight": true,
+            "at": "斩杀宋义"
+          },
+          {
+            "year": "即拜上将",
+            "title": "楚怀王正式授印",
+            "desc": "全军统一号令，星夜兼程北上救巨鹿",
+            "at": "上将军"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "sword",
+            "at": "斩杀宋义",
+            "volume": 0.72,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/battle-of-julu/scene-5-timeline-coup.mp3",
+      "durationInSeconds": 17.696,
+      "durationInFrames": 531,
+      "startFrame": 1900,
+      "words": [
+        {
+          "text": "项羽",
+          "startMs": 95,
+          "endMs": 425
+        },
+        {
+          "text": "看透",
+          "startMs": 436,
+          "endMs": 811
+        },
+        {
+          "text": "了",
+          "startMs": 811,
+          "endMs": 879
+        },
+        {
+          "text": "宋义",
+          "startMs": 891,
+          "endMs": 1198
+        },
+        {
+          "text": "坐山观虎斗",
+          "startMs": 1209,
+          "endMs": 2129
+        },
+        {
+          "text": "的",
+          "startMs": 2130,
+          "endMs": 2198
+        },
+        {
+          "text": "算盘",
+          "startMs": 2209,
+          "endMs": 2686
+        },
+        {
+          "text": "等",
+          "startMs": 3016,
+          "endMs": 3186
+        },
+        {
+          "text": "秦",
+          "startMs": 3198,
+          "endMs": 3448
+        },
+        {
+          "text": "军",
+          "startMs": 3448,
+          "endMs": 3630
+        },
+        {
+          "text": "灭",
+          "startMs": 3652,
+          "endMs": 3766
+        },
+        {
+          "text": "了",
+          "startMs": 3766,
+          "endMs": 3834
+        },
+        {
+          "text": "赵国",
+          "startMs": 3845,
+          "endMs": 4243
+        },
+        {
+          "text": "士气",
+          "startMs": 4402,
+          "endMs": 4811
+        },
+        {
+          "text": "更",
+          "startMs": 4823,
+          "endMs": 5028
+        },
+        {
+          "text": "盛",
+          "startMs": 5027,
+          "endMs": 5197
+        },
+        {
+          "text": "楚军",
+          "startMs": 5368,
+          "endMs": 5811
+        },
+        {
+          "text": "必",
+          "startMs": 5823,
+          "endMs": 5993
+        },
+        {
+          "text": "败",
+          "startMs": 5993,
+          "endMs": 6186
+        },
+        {
+          "text": "于是",
+          "startMs": 6682,
+          "endMs": 6921
+        },
+        {
+          "text": "他",
+          "startMs": 6943,
+          "endMs": 7068
+        },
+        {
+          "text": "清晨",
+          "startMs": 7080,
+          "endMs": 7444
+        },
+        {
+          "text": "入帐",
+          "startMs": 7443,
+          "endMs": 7761
+        },
+        {
+          "text": "当机立断",
+          "startMs": 7989,
+          "endMs": 8659
+        },
+        {
+          "text": "斩杀",
+          "startMs": 8682,
+          "endMs": 9068
+        },
+        {
+          "text": "宋义",
+          "startMs": 9068,
+          "endMs": 9409
+        },
+        {
+          "text": "以",
+          "startMs": 9636,
+          "endMs": 9761
+        },
+        {
+          "text": "雷霆",
+          "startMs": 9773,
+          "endMs": 10137
+        },
+        {
+          "text": "手段",
+          "startMs": 10148,
+          "endMs": 10546
+        },
+        {
+          "text": "夺回",
+          "startMs": 10568,
+          "endMs": 10966
+        },
+        {
+          "text": "兵权",
+          "startMs": 10977,
+          "endMs": 11397
+        },
+        {
+          "text": "楚怀王",
+          "startMs": 11920,
+          "endMs": 12443
+        },
+        {
+          "text": "随即",
+          "startMs": 12466,
+          "endMs": 12796
+        },
+        {
+          "text": "正式册",
+          "startMs": 12807,
+          "endMs": 13364
+        },
+        {
+          "text": "封项羽",
+          "startMs": 13455,
+          "endMs": 13955
+        },
+        {
+          "text": "为上",
+          "startMs": 13955,
+          "endMs": 14250
+        },
+        {
+          "text": "将军",
+          "startMs": 14261,
+          "endMs": 14647
+        },
+        {
+          "text": "楚军",
+          "startMs": 14886,
+          "endMs": 15318
+        },
+        {
+          "text": "终于",
+          "startMs": 15341,
+          "endMs": 15682
+        },
+        {
+          "text": "有",
+          "startMs": 15693,
+          "endMs": 15875
+        },
+        {
+          "text": "了",
+          "startMs": 15875,
+          "endMs": 15989
+        },
+        {
+          "text": "主心骨",
+          "startMs": 16000,
+          "endMs": 16568
+        }
+      ]
+    },
+    {
+      "id": "scene-6-flow-tactics",
+      "type": "flow",
+      "narration": "很多人以为项羽接下来就是一股脑往前冲，大错特错！《史记》明确记载，项羽先派出英布和蒲将军，率领两万精兵抢先渡过漳水，直扑章邯修筑的运粮通道——“甬道”。这一招，直接掐断了王离二十万大军的命门。",
+      "visual": {
+        "kicker": "第二步 · 先断粮道",
+        "title": "教科书级的后勤斩首战",
+        "titleAt": "大错特错",
+        "emphasis": [
+          "英布",
+          "蒲将军",
+          "两万精兵",
+          "漳水"
+        ],
+        "redWords": [
+          "甬道",
+          "掐断",
+          "命门"
+        ],
+        "nodes": [
+          {
+            "icon": "⚔️",
+            "title": "先遣两万精兵渡河",
+            "desc": "英布、蒲将军抢渡漳水，直插秦军侧背",
+            "at": "两万精兵"
+          },
+          {
+            "icon": "🧱",
+            "title": "突袭章邯运粮「甬道」",
+            "desc": "章邯从棘原修筑两侧筑墙的补给生命线",
+            "at": "甬道"
+          },
+          {
+            "icon": "🔥",
+            "title": "王离20万大军断粮",
+            "desc": "围城秦军补给受阻，瞬间陷入被动与慌乱",
+            "at": "命门"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "drum",
+            "at": "渡过漳水",
+            "volume": 0.6
+          },
+          {
+            "kind": "explosion",
+            "at": "掐断",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      },
+      "audioFile": "episodes/battle-of-julu/scene-6-flow-tactics.mp3",
+      "durationInSeconds": 18.92,
+      "durationInFrames": 568,
+      "startFrame": 2431,
+      "words": [
+        {
+          "text": "很多",
+          "startMs": 95,
+          "endMs": 390
+        },
+        {
+          "text": "人",
+          "startMs": 391,
+          "endMs": 505
+        },
+        {
+          "text": "以为",
+          "startMs": 516,
+          "endMs": 857
+        },
+        {
+          "text": "项",
+          "startMs": 959,
+          "endMs": 1186
+        },
+        {
+          "text": "羽接",
+          "startMs": 1186,
+          "endMs": 1481
+        },
+        {
+          "text": "下来",
+          "startMs": 1482,
+          "endMs": 1755
+        },
+        {
+          "text": "就",
+          "startMs": 1777,
+          "endMs": 1925
+        },
+        {
+          "text": "是",
+          "startMs": 1925,
+          "endMs": 2050
+        },
+        {
+          "text": "一股脑",
+          "startMs": 2061,
+          "endMs": 2538
+        },
+        {
+          "text": "往前",
+          "startMs": 2561,
+          "endMs": 2981
+        },
+        {
+          "text": "冲",
+          "startMs": 2982,
+          "endMs": 3232
+        },
+        {
+          "text": "大错特错",
+          "startMs": 3459,
+          "endMs": 4277
+        },
+        {
+          "text": "史记",
+          "startMs": 4795,
+          "endMs": 5284
+        },
+        {
+          "text": "明确",
+          "startMs": 5330,
+          "endMs": 5625
+        },
+        {
+          "text": "记载",
+          "startMs": 5636,
+          "endMs": 6011
+        },
+        {
+          "text": "项羽先",
+          "startMs": 6318,
+          "endMs": 6773
+        },
+        {
+          "text": "派出",
+          "startMs": 6784,
+          "endMs": 7114
+        },
+        {
+          "text": "英布",
+          "startMs": 7125,
+          "endMs": 7523
+        },
+        {
+          "text": "和",
+          "startMs": 7545,
+          "endMs": 7647
+        },
+        {
+          "text": "蒲将军",
+          "startMs": 7659,
+          "endMs": 8193
+        },
+        {
+          "text": "率领",
+          "startMs": 8455,
+          "endMs": 8830
+        },
+        {
+          "text": "两万",
+          "startMs": 8852,
+          "endMs": 9193
+        },
+        {
+          "text": "精兵",
+          "startMs": 9205,
+          "endMs": 9569
+        },
+        {
+          "text": "抢先",
+          "startMs": 9682,
+          "endMs": 10205
+        },
+        {
+          "text": "渡过",
+          "startMs": 10216,
+          "endMs": 10455
+        },
+        {
+          "text": "漳水",
+          "startMs": 10466,
+          "endMs": 10864
+        },
+        {
+          "text": "直",
+          "startMs": 11170,
+          "endMs": 11386
+        },
+        {
+          "text": "扑",
+          "startMs": 11386,
+          "endMs": 11534
+        },
+        {
+          "text": "章",
+          "startMs": 11534,
+          "endMs": 11704
+        },
+        {
+          "text": "邯",
+          "startMs": 11705,
+          "endMs": 11864
+        },
+        {
+          "text": "修筑",
+          "startMs": 11875,
+          "endMs": 12295
+        },
+        {
+          "text": "的",
+          "startMs": 12295,
+          "endMs": 12397
+        },
+        {
+          "text": "运粮",
+          "startMs": 12420,
+          "endMs": 12750
+        },
+        {
+          "text": "通道",
+          "startMs": 12761,
+          "endMs": 13159
+        },
+        {
+          "text": "甬道",
+          "startMs": 13341,
+          "endMs": 13727
+        },
+        {
+          "text": "这",
+          "startMs": 14239,
+          "endMs": 14409
+        },
+        {
+          "text": "一",
+          "startMs": 14409,
+          "endMs": 14523
+        },
+        {
+          "text": "招",
+          "startMs": 14523,
+          "endMs": 14705
+        },
+        {
+          "text": "直接",
+          "startMs": 14977,
+          "endMs": 15386
+        },
+        {
+          "text": "掐断",
+          "startMs": 15398,
+          "endMs": 15853
+        },
+        {
+          "text": "了",
+          "startMs": 15852,
+          "endMs": 15966
+        },
+        {
+          "text": "王",
+          "startMs": 16045,
+          "endMs": 16250
+        },
+        {
+          "text": "离",
+          "startMs": 16250,
+          "endMs": 16375
+        },
+        {
+          "text": "二十万",
+          "startMs": 16386,
+          "endMs": 16977
+        },
+        {
+          "text": "大军",
+          "startMs": 16989,
+          "endMs": 17364
+        },
+        {
+          "text": "的",
+          "startMs": 17364,
+          "endMs": 17444
+        },
+        {
+          "text": "命门",
+          "startMs": 17455,
+          "endMs": 17796
+        }
+      ]
+    },
+    {
+      "id": "scene-7-video-charge",
+      "type": "video",
+      "narration": "等王离断了粮、军心开始动摇，项羽才打出真正的杀招。他率领主力全部渡过漳水，下令沉船、砸碎做饭的锅釜、烧毁营帐，只带三天干粮。这不是盲目送死，而是趁敌缺粮，逼出死战速度，三天内必须打崩王离！",
+      "visual": {
+        "kicker": "第三步 · 绝命速战",
+        "emphasis": [
+          "渡过漳水",
+          "三天干粮",
+          "死战速度"
+        ],
+        "redWords": [
+          "沉船",
+          "锅釜",
+          "烧毁营帐",
+          "打崩王离"
+        ],
+        "lines": [
+          {
+            "text": "沉船 · 破釜 · 烧庐舍",
+            "tone": "yellow"
+          },
+          {
+            "text": "只带三天干粮！",
+            "tone": "red",
+            "at": "三天干粮"
+          },
+          {
+            "text": "趁敌断粮 72小时绝杀",
+            "tone": "white",
+            "at": "打崩王离"
+          }
+        ],
+        "video": {
+          "src": "episodes/battle-of-julu/clips/clip2_battle.mp4",
+          "fallbackImage": "episodes/battle-of-julu/images/julu_charge.png",
+          "placeholderPrompt": "Epic ancient Chinese battlefield charge at Julu, Chu cavalry and infantry charging fiercely through swirling dust and smoke toward heavily armored Qin army formations, dramatic bronze spears and crimson banners, cinematic 9:16 vertical",
+          "layout": "fullscreen",
+          "playbackRate": 0.55,
+          "badge": "破釜沉舟 · 决战巨鹿"
+        },
+        "sfxCues": [
+          {
+            "kind": "drum",
+            "at": "渡过漳水",
+            "volume": 0.72,
+            "shake": true
+          },
+          {
+            "kind": "explosion",
+            "at": "烧毁营帐",
+            "volume": 0.68,
+            "shake": true,
+            "flash": true
+          },
+          {
+            "kind": "sword",
+            "at": "打崩王离",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      },
+      "audioFile": "episodes/battle-of-julu/scene-7-video-charge.mp3",
+      "durationInSeconds": 19.088,
+      "durationInFrames": 573,
+      "startFrame": 2999,
+      "words": [
+        {
+          "text": "等",
+          "startMs": 95,
+          "endMs": 231
+        },
+        {
+          "text": "王",
+          "startMs": 243,
+          "endMs": 413
+        },
+        {
+          "text": "离断",
+          "startMs": 414,
+          "endMs": 721
+        },
+        {
+          "text": "了",
+          "startMs": 720,
+          "endMs": 822
+        },
+        {
+          "text": "粮",
+          "startMs": 823,
+          "endMs": 1050
+        },
+        {
+          "text": "军心",
+          "startMs": 1243,
+          "endMs": 1629
+        },
+        {
+          "text": "开始",
+          "startMs": 1652,
+          "endMs": 1982
+        },
+        {
+          "text": "动摇",
+          "startMs": 1993,
+          "endMs": 2379
+        },
+        {
+          "text": "项羽",
+          "startMs": 2595,
+          "endMs": 2913
+        },
+        {
+          "text": "才",
+          "startMs": 2925,
+          "endMs": 3095
+        },
+        {
+          "text": "打出",
+          "startMs": 3095,
+          "endMs": 3413
+        },
+        {
+          "text": "真正",
+          "startMs": 3425,
+          "endMs": 3845
+        },
+        {
+          "text": "的",
+          "startMs": 3845,
+          "endMs": 3913
+        },
+        {
+          "text": "杀招",
+          "startMs": 3925,
+          "endMs": 4323
+        },
+        {
+          "text": "他",
+          "startMs": 4841,
+          "endMs": 4966
+        },
+        {
+          "text": "率领",
+          "startMs": 4977,
+          "endMs": 5295
+        },
+        {
+          "text": "主力",
+          "startMs": 5307,
+          "endMs": 5637
+        },
+        {
+          "text": "全部",
+          "startMs": 5739,
+          "endMs": 6228
+        },
+        {
+          "text": "渡过",
+          "startMs": 6239,
+          "endMs": 6512
+        },
+        {
+          "text": "漳水",
+          "startMs": 6523,
+          "endMs": 6921
+        },
+        {
+          "text": "下令",
+          "startMs": 7148,
+          "endMs": 7466
+        },
+        {
+          "text": "沉船",
+          "startMs": 7477,
+          "endMs": 7897
+        },
+        {
+          "text": "砸碎",
+          "startMs": 8136,
+          "endMs": 8534
+        },
+        {
+          "text": "做饭",
+          "startMs": 8557,
+          "endMs": 8921
+        },
+        {
+          "text": "的",
+          "startMs": 8920,
+          "endMs": 9022
+        },
+        {
+          "text": "锅",
+          "startMs": 9034,
+          "endMs": 9216
+        },
+        {
+          "text": "釜",
+          "startMs": 9216,
+          "endMs": 9455
+        },
+        {
+          "text": "烧毁",
+          "startMs": 9602,
+          "endMs": 10045
+        },
+        {
+          "text": "营帐",
+          "startMs": 10057,
+          "endMs": 10375
+        },
+        {
+          "text": "只",
+          "startMs": 10591,
+          "endMs": 10796
+        },
+        {
+          "text": "带",
+          "startMs": 10795,
+          "endMs": 10954
+        },
+        {
+          "text": "三",
+          "startMs": 10977,
+          "endMs": 11227
+        },
+        {
+          "text": "天干",
+          "startMs": 11227,
+          "endMs": 11602
+        },
+        {
+          "text": "粮",
+          "startMs": 11602,
+          "endMs": 11807
+        },
+        {
+          "text": "这",
+          "startMs": 12318,
+          "endMs": 12477
+        },
+        {
+          "text": "不是",
+          "startMs": 12477,
+          "endMs": 12818
+        },
+        {
+          "text": "盲目",
+          "startMs": 12841,
+          "endMs": 13136
+        },
+        {
+          "text": "送死",
+          "startMs": 13148,
+          "endMs": 13546
+        },
+        {
+          "text": "而是",
+          "startMs": 13693,
+          "endMs": 13966
+        },
+        {
+          "text": "趁敌",
+          "startMs": 13989,
+          "endMs": 14398
+        },
+        {
+          "text": "缺",
+          "startMs": 14409,
+          "endMs": 14636
+        },
+        {
+          "text": "粮",
+          "startMs": 14636,
+          "endMs": 14841
+        },
+        {
+          "text": "逼出",
+          "startMs": 15000,
+          "endMs": 15330
+        },
+        {
+          "text": "死战",
+          "startMs": 15352,
+          "endMs": 15727
+        },
+        {
+          "text": "速度",
+          "startMs": 15739,
+          "endMs": 16091
+        },
+        {
+          "text": "三",
+          "startMs": 16341,
+          "endMs": 16534
+        },
+        {
+          "text": "天",
+          "startMs": 16534,
+          "endMs": 16670
+        },
+        {
+          "text": "内",
+          "startMs": 16670,
+          "endMs": 16818
+        },
+        {
+          "text": "必须",
+          "startMs": 16841,
+          "endMs": 17205
+        },
+        {
+          "text": "打崩",
+          "startMs": 17216,
+          "endMs": 17602
+        },
+        {
+          "text": "王",
+          "startMs": 17614,
+          "endMs": 17807
+        },
+        {
+          "text": "离",
+          "startMs": 17807,
+          "endMs": 17977
+        }
+      ]
+    },
+    {
+      "id": "scene-8-versus-morale",
+      "type": "versus",
+      "narration": "一场极致的心理战和速度战就此爆发。王离军后路被断、饥疲交加，章邯又被牢牢牵制在南边来不及合围；而楚军无路可退，人人都以一当十，呼声震天。结果九战九捷，斩杀秦将苏角，活捉主帅王离，副将涉间不降自焚。",
+      "visual": {
+        "kicker": "决战拆解 · 九战九捷",
+        "title": "为什么40万秦军瞬间崩盘？",
+        "titleAt": "心理战",
+        "emphasis": [
+          "以一当十",
+          "呼声震天",
+          "九战九捷"
+        ],
+        "redWords": [
+          "苏角",
+          "王离",
+          "涉间"
+        ],
+        "left": {
+          "name": "王离围城秦军",
+          "tag": "20万长城精锐",
+          "badge": "粮断心溃",
+          "points": [
+            {
+              "text": "运粮甬道被绝，士卒饥疲",
+              "tone": "white",
+              "at": "后路被断"
+            },
+            {
+              "text": "章邯被牵制，来不及合围",
+              "tone": "white",
+              "at": "来不及合围"
+            },
+            {
+              "text": "苏角战死 · 王离被俘 · 涉间自焚",
+              "tone": "red",
+              "at": "苏角"
+            }
+          ],
+          "at": "王离军"
+        },
+        "right": {
+          "name": "项羽死战楚军",
+          "tag": "5万主力突击",
+          "badge": "一以当十",
+          "points": [
+            {
+              "text": "持三日粮，有进无退",
+              "tone": "yellow",
+              "at": "无路可退"
+            },
+            {
+              "text": "楚兵呼声动天，士气压顶",
+              "tone": "yellow",
+              "at": "呼声震天"
+            },
+            {
+              "text": "九战绝其甬道，大破秦军",
+              "tone": "green",
+              "at": "九战九捷"
+            }
+          ],
+          "at": "楚军"
+        },
+        "verdict": {
+          "text": "以局部绝对速度和死志，打垮兵力分散、后勤断裂的庞大秦军",
+          "tone": "yellow",
+          "at": "九战九捷"
+        },
+        "sfxCues": [
+          {
+            "kind": "sword",
+            "at": "以一当十",
+            "volume": 0.65,
+            "shake": true
+          },
+          {
+            "kind": "cannon",
+            "at": "九战九捷",
+            "volume": 0.6,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/battle-of-julu/scene-8-versus-morale.mp3",
+      "durationInSeconds": 20.528,
+      "durationInFrames": 616,
+      "startFrame": 3572,
+      "words": [
+        {
+          "text": "一",
+          "startMs": 95,
+          "endMs": 254
+        },
+        {
+          "text": "场",
+          "startMs": 255,
+          "endMs": 482
+        },
+        {
+          "text": "极致",
+          "startMs": 505,
+          "endMs": 891
+        },
+        {
+          "text": "的",
+          "startMs": 891,
+          "endMs": 993
+        },
+        {
+          "text": "心理战",
+          "startMs": 1005,
+          "endMs": 1550
+        },
+        {
+          "text": "和",
+          "startMs": 1573,
+          "endMs": 1687
+        },
+        {
+          "text": "速度",
+          "startMs": 1698,
+          "endMs": 2016
+        },
+        {
+          "text": "战",
+          "startMs": 2016,
+          "endMs": 2221
+        },
+        {
+          "text": "就此",
+          "startMs": 2311,
+          "endMs": 2754
+        },
+        {
+          "text": "爆发",
+          "startMs": 2766,
+          "endMs": 3175
+        },
+        {
+          "text": "王离军",
+          "startMs": 3682,
+          "endMs": 4171
+        },
+        {
+          "text": "后路",
+          "startMs": 4170,
+          "endMs": 4500
+        },
+        {
+          "text": "被断",
+          "startMs": 4511,
+          "endMs": 4920
+        },
+        {
+          "text": "饥疲交加",
+          "startMs": 5080,
+          "endMs": 5853
+        },
+        {
+          "text": "章邯",
+          "startMs": 6125,
+          "endMs": 6500
+        },
+        {
+          "text": "又",
+          "startMs": 6511,
+          "endMs": 6670
+        },
+        {
+          "text": "被",
+          "startMs": 6670,
+          "endMs": 6795
+        },
+        {
+          "text": "牢牢",
+          "startMs": 6818,
+          "endMs": 7091
+        },
+        {
+          "text": "牵制",
+          "startMs": 7102,
+          "endMs": 7522
+        },
+        {
+          "text": "在",
+          "startMs": 7648,
+          "endMs": 7841
+        },
+        {
+          "text": "南边",
+          "startMs": 7841,
+          "endMs": 8205
+        },
+        {
+          "text": "来不及",
+          "startMs": 8227,
+          "endMs": 8602
+        },
+        {
+          "text": "合围",
+          "startMs": 8614,
+          "endMs": 9080
+        },
+        {
+          "text": "而",
+          "startMs": 9375,
+          "endMs": 9557
+        },
+        {
+          "text": "楚",
+          "startMs": 9568,
+          "endMs": 9795
+        },
+        {
+          "text": "军",
+          "startMs": 9795,
+          "endMs": 9977
+        },
+        {
+          "text": "无路可退",
+          "startMs": 10000,
+          "endMs": 10727
+        },
+        {
+          "text": "人人",
+          "startMs": 11000,
+          "endMs": 11284
+        },
+        {
+          "text": "都",
+          "startMs": 11295,
+          "endMs": 11465
+        },
+        {
+          "text": "以一当十",
+          "startMs": 11489,
+          "endMs": 12205
+        },
+        {
+          "text": "呼声",
+          "startMs": 12398,
+          "endMs": 12830
+        },
+        {
+          "text": "震天",
+          "startMs": 12841,
+          "endMs": 13307
+        },
+        {
+          "text": "结果",
+          "startMs": 13830,
+          "endMs": 14194
+        },
+        {
+          "text": "九",
+          "startMs": 14216,
+          "endMs": 14398
+        },
+        {
+          "text": "战",
+          "startMs": 14398,
+          "endMs": 14557
+        },
+        {
+          "text": "九捷",
+          "startMs": 14557,
+          "endMs": 14943
+        },
+        {
+          "text": "斩杀",
+          "startMs": 15159,
+          "endMs": 15545
+        },
+        {
+          "text": "秦",
+          "startMs": 15545,
+          "endMs": 15784
+        },
+        {
+          "text": "将",
+          "startMs": 15875,
+          "endMs": 16068
+        },
+        {
+          "text": "苏角",
+          "startMs": 16080,
+          "endMs": 16478
+        },
+        {
+          "text": "活捉",
+          "startMs": 16705,
+          "endMs": 17035
+        },
+        {
+          "text": "主帅",
+          "startMs": 17045,
+          "endMs": 17363
+        },
+        {
+          "text": "王离",
+          "startMs": 17375,
+          "endMs": 17739
+        },
+        {
+          "text": "副将",
+          "startMs": 17943,
+          "endMs": 18273
+        },
+        {
+          "text": "涉间",
+          "startMs": 18284,
+          "endMs": 18659
+        },
+        {
+          "text": "不",
+          "startMs": 18682,
+          "endMs": 18830
+        },
+        {
+          "text": "降",
+          "startMs": 18830,
+          "endMs": 18989
+        },
+        {
+          "text": "自焚",
+          "startMs": 19000,
+          "endMs": 19398
+        }
+      ]
+    },
+    {
+      "id": "scene-9-quote-kneel",
+      "type": "quote",
+      "narration": "最震撼的一幕发生了。此前齐、燕、赵等十余路诸侯援军，全都躲在壁垒里“作壁上观”，不敢出兵。等项羽大破秦军后，他召见诸侯将领，所有将军进辕门时竟然全部“膝行而前，莫敢仰视”。",
+      "visual": {
+        "kicker": "名场面 · 威震天下",
+        "emphasis": [
+          "作壁上观",
+          "膝行而前",
+          "莫敢仰视"
+        ],
+        "redWords": [
+          "大破秦军"
+        ],
+        "quote": {
+          "text": "诸侯军救巨鹿下者十余壁，莫敢纵兵……诸侯将入辕门，无不膝行而前，莫敢仰视。",
+          "author": "司马迁",
+          "role": "《史记·项羽本纪》",
+          "badge": "权威正史原典",
+          "at": "作壁上观"
+        },
+        "explain": {
+          "text": "此战之后，项羽正式成为反秦诸侯联军最高统帅",
+          "tone": "yellow",
+          "at": "膝行而前"
+        },
+        "sfxCues": [
+          {
+            "kind": "drum",
+            "at": "最震撼",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/battle-of-julu/scene-9-quote-kneel.mp3",
+      "durationInSeconds": 17.336,
+      "durationInFrames": 521,
+      "startFrame": 4188,
+      "words": [
+        {
+          "text": "最",
+          "startMs": 95,
+          "endMs": 402
+        },
+        {
+          "text": "震撼",
+          "startMs": 402,
+          "endMs": 822
+        },
+        {
+          "text": "的",
+          "startMs": 823,
+          "endMs": 903
+        },
+        {
+          "text": "一",
+          "startMs": 914,
+          "endMs": 1062
+        },
+        {
+          "text": "幕",
+          "startMs": 1061,
+          "endMs": 1209
+        },
+        {
+          "text": "发生",
+          "startMs": 1220,
+          "endMs": 1606
+        },
+        {
+          "text": "了",
+          "startMs": 1607,
+          "endMs": 1777
+        },
+        {
+          "text": "此前",
+          "startMs": 2273,
+          "endMs": 2637
+        },
+        {
+          "text": "齐",
+          "startMs": 2727,
+          "endMs": 2920
+        },
+        {
+          "text": "燕",
+          "startMs": 3193,
+          "endMs": 3443
+        },
+        {
+          "text": "赵",
+          "startMs": 3750,
+          "endMs": 4023
+        },
+        {
+          "text": "等",
+          "startMs": 4023,
+          "endMs": 4171
+        },
+        {
+          "text": "十",
+          "startMs": 4182,
+          "endMs": 4421
+        },
+        {
+          "text": "余",
+          "startMs": 4420,
+          "endMs": 4545
+        },
+        {
+          "text": "路",
+          "startMs": 4545,
+          "endMs": 4738
+        },
+        {
+          "text": "诸侯",
+          "startMs": 4750,
+          "endMs": 5091
+        },
+        {
+          "text": "援军",
+          "startMs": 5102,
+          "endMs": 5488
+        },
+        {
+          "text": "全都",
+          "startMs": 5659,
+          "endMs": 6079
+        },
+        {
+          "text": "躲",
+          "startMs": 6091,
+          "endMs": 6250
+        },
+        {
+          "text": "在",
+          "startMs": 6250,
+          "endMs": 6398
+        },
+        {
+          "text": "壁垒",
+          "startMs": 6420,
+          "endMs": 6761
+        },
+        {
+          "text": "里",
+          "startMs": 6761,
+          "endMs": 6909
+        },
+        {
+          "text": "作壁上观",
+          "startMs": 7000,
+          "endMs": 7830
+        },
+        {
+          "text": "不敢",
+          "startMs": 7977,
+          "endMs": 8227
+        },
+        {
+          "text": "出兵",
+          "startMs": 8239,
+          "endMs": 8614
+        },
+        {
+          "text": "等",
+          "startMs": 9136,
+          "endMs": 9329
+        },
+        {
+          "text": "项羽",
+          "startMs": 9330,
+          "endMs": 9625
+        },
+        {
+          "text": "大破",
+          "startMs": 9648,
+          "endMs": 9978
+        },
+        {
+          "text": "秦军",
+          "startMs": 9989,
+          "endMs": 10353
+        },
+        {
+          "text": "后",
+          "startMs": 10352,
+          "endMs": 10534
+        },
+        {
+          "text": "他",
+          "startMs": 10739,
+          "endMs": 10864
+        },
+        {
+          "text": "召见",
+          "startMs": 10875,
+          "endMs": 11284
+        },
+        {
+          "text": "诸侯",
+          "startMs": 11307,
+          "endMs": 11614
+        },
+        {
+          "text": "将领",
+          "startMs": 11625,
+          "endMs": 11966
+        },
+        {
+          "text": "所有",
+          "startMs": 12193,
+          "endMs": 12523
+        },
+        {
+          "text": "将军",
+          "startMs": 12534,
+          "endMs": 12864
+        },
+        {
+          "text": "进辕",
+          "startMs": 12886,
+          "endMs": 13170
+        },
+        {
+          "text": "门",
+          "startMs": 13170,
+          "endMs": 13363
+        },
+        {
+          "text": "时",
+          "startMs": 13364,
+          "endMs": 13591
+        },
+        {
+          "text": "竟然",
+          "startMs": 13705,
+          "endMs": 14012
+        },
+        {
+          "text": "全部",
+          "startMs": 14023,
+          "endMs": 14546
+        },
+        {
+          "text": "膝行",
+          "startMs": 14568,
+          "endMs": 14875
+        },
+        {
+          "text": "而前",
+          "startMs": 14886,
+          "endMs": 15250
+        },
+        {
+          "text": "莫敢",
+          "startMs": 15477,
+          "endMs": 15795
+        },
+        {
+          "text": "仰视",
+          "startMs": 15807,
+          "endMs": 16216
+        }
+      ]
+    },
+    {
+      "id": "scene-10-bignumber-surrender",
+      "type": "bignumber",
+      "narration": "巨鹿大败只是开始。项羽在漳水沿岸持续压迫章邯，而朝中赵高又不断猜忌排挤。公元前207年七月，章邯在洹水南殷墟率二十万秦军投降，大秦主力就此灰飞烟灭。",
+      "visual": {
+        "kicker": "帝国落幕 · 历史定局",
+        "title": "章邯殷墟降楚，秦军彻底覆灭",
+        "titleAt": "殷墟",
+        "emphasis": [
+          "公元前207年七月",
+          "殷墟",
+          "章邯"
+        ],
+        "redWords": [
+          "赵高",
+          "二十万秦军",
+          "灰飞烟灭"
+        ],
+        "number": {
+          "value": 20,
+          "decimals": 0,
+          "suffix": "万",
+          "label": "公元前207年七月 · 洹水南殷墟降楚秦军",
+          "ring": 100,
+          "at": "二十万秦军"
+        },
+        "caption": {
+          "text": "大秦帝国最后的军事脊梁折断，三个月后秦朝正式灭亡",
+          "tone": "red",
+          "at": "灰飞烟灭"
+        },
+        "sfxCues": [
+          {
+            "kind": "cannon",
+            "at": "灰飞烟灭",
+            "volume": 0.6,
+            "shake": true
+          }
+        ]
+      },
+      "audioFile": "episodes/battle-of-julu/scene-10-bignumber-surrender.mp3",
+      "durationInSeconds": 15.896,
+      "durationInFrames": 477,
+      "startFrame": 4709,
+      "words": [
+        {
+          "text": "巨鹿",
+          "startMs": 95,
+          "endMs": 368
+        },
+        {
+          "text": "大败",
+          "startMs": 380,
+          "endMs": 789
+        },
+        {
+          "text": "只是",
+          "startMs": 811,
+          "endMs": 1072
+        },
+        {
+          "text": "开始",
+          "startMs": 1084,
+          "endMs": 1504
+        },
+        {
+          "text": "项羽",
+          "startMs": 2023,
+          "endMs": 2387
+        },
+        {
+          "text": "在",
+          "startMs": 2398,
+          "endMs": 2523
+        },
+        {
+          "text": "漳水",
+          "startMs": 2545,
+          "endMs": 2863
+        },
+        {
+          "text": "沿岸",
+          "startMs": 2875,
+          "endMs": 3205
+        },
+        {
+          "text": "持续",
+          "startMs": 3318,
+          "endMs": 3716
+        },
+        {
+          "text": "压迫",
+          "startMs": 3727,
+          "endMs": 4068
+        },
+        {
+          "text": "章",
+          "startMs": 4080,
+          "endMs": 4285
+        },
+        {
+          "text": "邯",
+          "startMs": 4284,
+          "endMs": 4534
+        },
+        {
+          "text": "而",
+          "startMs": 4830,
+          "endMs": 5000
+        },
+        {
+          "text": "朝",
+          "startMs": 5000,
+          "endMs": 5250
+        },
+        {
+          "text": "中",
+          "startMs": 5261,
+          "endMs": 5409
+        },
+        {
+          "text": "赵高",
+          "startMs": 5409,
+          "endMs": 5784
+        },
+        {
+          "text": "又",
+          "startMs": 5886,
+          "endMs": 6045
+        },
+        {
+          "text": "不断",
+          "startMs": 6057,
+          "endMs": 6421
+        },
+        {
+          "text": "猜忌",
+          "startMs": 6432,
+          "endMs": 6841
+        },
+        {
+          "text": "排挤",
+          "startMs": 6852,
+          "endMs": 7261
+        },
+        {
+          "text": "公元前",
+          "startMs": 7784,
+          "endMs": 8273
+        },
+        {
+          "text": "207",
+          "startMs": 8284,
+          "endMs": 8864
+        },
+        {
+          "text": "年",
+          "startMs": 8864,
+          "endMs": 9000
+        },
+        {
+          "text": "七月",
+          "startMs": 9011,
+          "endMs": 9329
+        },
+        {
+          "text": "章邯",
+          "startMs": 9568,
+          "endMs": 9932
+        },
+        {
+          "text": "在",
+          "startMs": 9943,
+          "endMs": 10136
+        },
+        {
+          "text": "洹",
+          "startMs": 10159,
+          "endMs": 10398
+        },
+        {
+          "text": "水南",
+          "startMs": 10398,
+          "endMs": 10716
+        },
+        {
+          "text": "殷墟",
+          "startMs": 10727,
+          "endMs": 11045
+        },
+        {
+          "text": "率",
+          "startMs": 11045,
+          "endMs": 11193
+        },
+        {
+          "text": "二十万",
+          "startMs": 11205,
+          "endMs": 11739
+        },
+        {
+          "text": "秦军",
+          "startMs": 11750,
+          "endMs": 12091
+        },
+        {
+          "text": "投降",
+          "startMs": 12102,
+          "endMs": 12454
+        },
+        {
+          "text": "大秦",
+          "startMs": 12727,
+          "endMs": 13091
+        },
+        {
+          "text": "主力",
+          "startMs": 13102,
+          "endMs": 13409
+        },
+        {
+          "text": "就",
+          "startMs": 13523,
+          "endMs": 13750
+        },
+        {
+          "text": "此",
+          "startMs": 13750,
+          "endMs": 13943
+        },
+        {
+          "text": "灰飞烟灭",
+          "startMs": 13966,
+          "endMs": 14773
+        }
+      ]
+    },
+    {
+      "id": "scene-11-outro",
+      "type": "outro",
+      "narration": "回看巨鹿之战，破釜沉舟从来不是鲁莽赌命，而是“先断粮道、再抢战机、以死志破强敌”的顶级军事智慧。你觉得中国古代历史上，还有哪一场以少胜多的战役最让你震撼？评论区聊聊，点个关注，下期继续硬核读史。",
+      "visual": {
+        "kicker": "一分钟总结 · 巨鹿之战真相",
+        "emphasis": [
+          "先断粮道",
+          "再抢战机",
+          "以死志破强敌"
+        ],
+        "checklist": [
+          {
+            "text": "斩宋义夺兵权，抢回转瞬即逝的战机",
+            "at": "先断粮道"
+          },
+          {
+            "text": "先遣两万精兵，精准掐断秦军运粮甬道",
+            "at": "再抢战机"
+          },
+          {
+            "text": "持三日粮破釜沉舟，九战彻底击垮秦军主力",
+            "at": "以死志破强敌"
+          }
+        ],
+        "question": "中国古代历史上，还有哪场以少胜多战役最让你震撼？",
+        "cta": "关注「AI风向标」· 用正史还原硬核历史真相"
+      },
+      "audioFile": "episodes/battle-of-julu/scene-11-outro.mp3",
+      "durationInSeconds": 19.736,
+      "durationInFrames": 593,
+      "startFrame": 5186,
+      "words": [
+        {
+          "text": "回看",
+          "startMs": 95,
+          "endMs": 584
+        },
+        {
+          "text": "巨鹿",
+          "startMs": 595,
+          "endMs": 879
+        },
+        {
+          "text": "之",
+          "startMs": 891,
+          "endMs": 1050
+        },
+        {
+          "text": "战",
+          "startMs": 1050,
+          "endMs": 1266
+        },
+        {
+          "text": "破釜沉舟",
+          "startMs": 1448,
+          "endMs": 2198
+        },
+        {
+          "text": "从来",
+          "startMs": 2289,
+          "endMs": 2721
+        },
+        {
+          "text": "不是",
+          "startMs": 2732,
+          "endMs": 3027
+        },
+        {
+          "text": "鲁莽",
+          "startMs": 3050,
+          "endMs": 3391
+        },
+        {
+          "text": "赌命",
+          "startMs": 3402,
+          "endMs": 3732
+        },
+        {
+          "text": "而是",
+          "startMs": 3982,
+          "endMs": 4277
+        },
+        {
+          "text": "先",
+          "startMs": 4300,
+          "endMs": 4539
+        },
+        {
+          "text": "断",
+          "startMs": 4539,
+          "endMs": 4687
+        },
+        {
+          "text": "粮道",
+          "startMs": 4698,
+          "endMs": 5073
+        },
+        {
+          "text": "再",
+          "startMs": 5220,
+          "endMs": 5447
+        },
+        {
+          "text": "抢",
+          "startMs": 5448,
+          "endMs": 5653
+        },
+        {
+          "text": "战机",
+          "startMs": 5664,
+          "endMs": 6084
+        },
+        {
+          "text": "以",
+          "startMs": 6277,
+          "endMs": 6447
+        },
+        {
+          "text": "死志",
+          "startMs": 6459,
+          "endMs": 6823
+        },
+        {
+          "text": "破",
+          "startMs": 6834,
+          "endMs": 7050
+        },
+        {
+          "text": "强敌",
+          "startMs": 7050,
+          "endMs": 7493
+        },
+        {
+          "text": "的",
+          "startMs": 7505,
+          "endMs": 7607
+        },
+        {
+          "text": "顶级",
+          "startMs": 7630,
+          "endMs": 8050
+        },
+        {
+          "text": "军事",
+          "startMs": 8061,
+          "endMs": 8425
+        },
+        {
+          "text": "智慧",
+          "startMs": 8436,
+          "endMs": 8811
+        },
+        {
+          "text": "你",
+          "startMs": 9330,
+          "endMs": 9512
+        },
+        {
+          "text": "觉得",
+          "startMs": 9511,
+          "endMs": 9954
+        },
+        {
+          "text": "中国",
+          "startMs": 10034,
+          "endMs": 10409
+        },
+        {
+          "text": "古代",
+          "startMs": 10420,
+          "endMs": 10750
+        },
+        {
+          "text": "历史",
+          "startMs": 10761,
+          "endMs": 11102
+        },
+        {
+          "text": "上",
+          "startMs": 11102,
+          "endMs": 11284
+        },
+        {
+          "text": "还有",
+          "startMs": 11534,
+          "endMs": 11761
+        },
+        {
+          "text": "哪",
+          "startMs": 11773,
+          "endMs": 11943
+        },
+        {
+          "text": "一",
+          "startMs": 11943,
+          "endMs": 12057
+        },
+        {
+          "text": "场",
+          "startMs": 12057,
+          "endMs": 12250
+        },
+        {
+          "text": "以",
+          "startMs": 12273,
+          "endMs": 12364
+        },
+        {
+          "text": "少胜",
+          "startMs": 12375,
+          "endMs": 12830
+        },
+        {
+          "text": "多",
+          "startMs": 12830,
+          "endMs": 12966
+        },
+        {
+          "text": "的",
+          "startMs": 12966,
+          "endMs": 13046
+        },
+        {
+          "text": "战役",
+          "startMs": 13057,
+          "endMs": 13409
+        },
+        {
+          "text": "最",
+          "startMs": 13545,
+          "endMs": 13863
+        },
+        {
+          "text": "让",
+          "startMs": 13864,
+          "endMs": 14046
+        },
+        {
+          "text": "你",
+          "startMs": 14045,
+          "endMs": 14136
+        },
+        {
+          "text": "震撼",
+          "startMs": 14148,
+          "endMs": 14591
+        },
+        {
+          "text": "评论区",
+          "startMs": 15102,
+          "endMs": 15534
+        },
+        {
+          "text": "聊聊",
+          "startMs": 15545,
+          "endMs": 15909
+        },
+        {
+          "text": "点个",
+          "startMs": 16148,
+          "endMs": 16398
+        },
+        {
+          "text": "关注",
+          "startMs": 16409,
+          "endMs": 16739
+        },
+        {
+          "text": "下期",
+          "startMs": 16955,
+          "endMs": 17455
+        },
+        {
+          "text": "继续",
+          "startMs": 17466,
+          "endMs": 17886
+        },
+        {
+          "text": "硬核读史",
+          "startMs": 17909,
+          "endMs": 18602
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/epic_breakthrough.mp3",
+  "totalDurationInFrames": 5779
+}

@@ -1,0 +1,1207 @@
+{
+  "slug": "presenton-ai-ppt",
+  "title": "1.2万星神器！一句话开源做全套PPT",
+  "shortTitle": "1.2万星开源AI做PPT神器",
+  "coverTitle": [
+    "1.2万星神器",
+    "一句话做PPT"
+  ],
+  "topic": "GitHub 狂飙 1.21 万星的 Apache-2.0 开源 AI 做 PPT 神器 presenton/presenton：输一句话或丢一份文档，自动规划大纲配图生成可编辑 .pptx 和 PDF，支持自带模板与 Ollama 本地隐私离线运行！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "PPT神器",
+    "AI办公",
+    "效率神器"
+  ],
+  "pinQuestion": "你做汇报更喜欢丢文档自动排版（扣 1），还是套公司固定模板生成（扣 2）？需要 GitHub 开源地址的评论区直接打【开源】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚破一万两千星！输一句话或丢个文档，直接生成整套可编辑的幻灯片，开源免费彻底告别开会员！",
+      "visual": {
+        "kicker": "GitHub 1.21 万星开源新秀",
+        "emphasis": [
+          "一万两千星",
+          "整套可编辑的幻灯片",
+          "告别开会员"
+        ],
+        "redWords": [
+          "告别开会员"
+        ],
+        "video": {
+          "src": "episodes/presenton-ai-ppt/clips/presenton_demo.mp4",
+          "fallbackImages": [
+            "episodes/presenton-ai-ppt/images/banner.png",
+            "episodes/presenton-ai-ppt/images/features.png"
+          ],
+          "fallbackImage": "episodes/presenton-ai-ppt/images/banner.png",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 12.1K Stars",
+          "muted": true,
+          "loop": true
+        },
+        "lines": [
+          {
+            "text": "狂飙 1.2 万星开源神器！",
+            "tone": "white",
+            "at": "一万两千星"
+          },
+          {
+            "text": "一句话直出可编辑 PPT！",
+            "tone": "yellow",
+            "at": "整套可编辑的幻灯片"
+          },
+          {
+            "text": "彻底告别开会员！",
+            "tone": "red",
+            "at": "告别开会员"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "一万两千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "告别开会员",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/presenton-ai-ppt/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.06,
+      "durationInFrames": 272,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "刚刚",
+          "startMs": 91,
+          "endMs": 491
+        },
+        {
+          "text": "破",
+          "startMs": 501,
+          "endMs": 675
+        },
+        {
+          "text": "一万两千星",
+          "startMs": 675,
+          "endMs": 1607
+        },
+        {
+          "text": "输",
+          "startMs": 2070,
+          "endMs": 2316
+        },
+        {
+          "text": "一句话",
+          "startMs": 2316,
+          "endMs": 2777
+        },
+        {
+          "text": "或",
+          "startMs": 2859,
+          "endMs": 3064
+        },
+        {
+          "text": "丢",
+          "startMs": 3074,
+          "endMs": 3217
+        },
+        {
+          "text": "个",
+          "startMs": 3217,
+          "endMs": 3278
+        },
+        {
+          "text": "文档",
+          "startMs": 3289,
+          "endMs": 3648
+        },
+        {
+          "text": "直接",
+          "startMs": 3975,
+          "endMs": 4241
+        },
+        {
+          "text": "生成",
+          "startMs": 4252,
+          "endMs": 4549
+        },
+        {
+          "text": "整套",
+          "startMs": 4570,
+          "endMs": 4918
+        },
+        {
+          "text": "可",
+          "startMs": 4939,
+          "endMs": 5062
+        },
+        {
+          "text": "编辑",
+          "startMs": 5072,
+          "endMs": 5287
+        },
+        {
+          "text": "的",
+          "startMs": 5287,
+          "endMs": 5338
+        },
+        {
+          "text": "幻灯片",
+          "startMs": 5359,
+          "endMs": 5841
+        },
+        {
+          "text": "开源",
+          "startMs": 6148,
+          "endMs": 6517
+        },
+        {
+          "text": "免费",
+          "startMs": 6527,
+          "endMs": 6947
+        },
+        {
+          "text": "彻底",
+          "startMs": 7029,
+          "endMs": 7408
+        },
+        {
+          "text": "告别",
+          "startMs": 7418,
+          "endMs": 7664
+        },
+        {
+          "text": "开",
+          "startMs": 7684,
+          "endMs": 7797
+        },
+        {
+          "text": "会员",
+          "startMs": 7807,
+          "endMs": 8166
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "看这就是它的真实桌面界面，叫 Presenton！生成完不是死图片，每一页里的文字、图表和配图都能拖拽微调，直接导出原生格式！",
+      "visual": {
+        "kicker": "官方真实桌面界面",
+        "title": "Presenton：开源本地版 Gamma",
+        "titleAt": "Presenton",
+        "bgImage": "episodes/presenton-ai-ppt/images/banner.png",
+        "emphasis": [
+          "真实桌面界面",
+          "Presenton",
+          "拖拽微调",
+          "导出原生格式"
+        ],
+        "redWords": [
+          "拖拽微调"
+        ],
+        "media": {
+          "src": "episodes/presenton-ai-ppt/images/features.png",
+          "aspect": "16:9",
+          "badge": "📊 官方实景 · 支持拖拽精修与图表",
+          "caption": "上传资料或输入主题一键排版，导出完整可编辑 .pptx 与 PDF",
+          "pan": "zoom-in",
+          "at": "真实桌面界面"
+        },
+        "explain": {
+          "text": "Apache-2.0 开源免费 · 拒绝死板图片 · 微软/WPS 打开直接改",
+          "at": "导出原生格式"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "Presenton",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/presenton-ai-ppt/scene-2-media-ui.mp3",
+      "durationInSeconds": 10.252,
+      "durationInFrames": 308,
+      "startFrame": 272,
+      "words": [
+        {
+          "text": "看",
+          "startMs": 91,
+          "endMs": 286
+        },
+        {
+          "text": "这",
+          "startMs": 286,
+          "endMs": 419
+        },
+        {
+          "text": "就",
+          "startMs": 429,
+          "endMs": 511
+        },
+        {
+          "text": "是",
+          "startMs": 511,
+          "endMs": 593
+        },
+        {
+          "text": "它",
+          "startMs": 603,
+          "endMs": 705
+        },
+        {
+          "text": "的",
+          "startMs": 706,
+          "endMs": 808
+        },
+        {
+          "text": "真实",
+          "startMs": 829,
+          "endMs": 1126
+        },
+        {
+          "text": "桌面",
+          "startMs": 1136,
+          "endMs": 1382
+        },
+        {
+          "text": "界面",
+          "startMs": 1392,
+          "endMs": 1740
+        },
+        {
+          "text": "叫",
+          "startMs": 1986,
+          "endMs": 2314
+        },
+        {
+          "text": "Presenton",
+          "startMs": 2396,
+          "endMs": 3000
+        },
+        {
+          "text": "生成",
+          "startMs": 3463,
+          "endMs": 3822
+        },
+        {
+          "text": "完",
+          "startMs": 3822,
+          "endMs": 3955
+        },
+        {
+          "text": "不是",
+          "startMs": 3975,
+          "endMs": 4190
+        },
+        {
+          "text": "死",
+          "startMs": 4201,
+          "endMs": 4365
+        },
+        {
+          "text": "图片",
+          "startMs": 4365,
+          "endMs": 4724
+        },
+        {
+          "text": "每",
+          "startMs": 5010,
+          "endMs": 5164
+        },
+        {
+          "text": "一",
+          "startMs": 5164,
+          "endMs": 5246
+        },
+        {
+          "text": "页",
+          "startMs": 5246,
+          "endMs": 5348
+        },
+        {
+          "text": "里",
+          "startMs": 5348,
+          "endMs": 5409
+        },
+        {
+          "text": "的",
+          "startMs": 5410,
+          "endMs": 5471
+        },
+        {
+          "text": "文字",
+          "startMs": 5482,
+          "endMs": 5892
+        },
+        {
+          "text": "图表",
+          "startMs": 6096,
+          "endMs": 6414
+        },
+        {
+          "text": "和",
+          "startMs": 6434,
+          "endMs": 6506
+        },
+        {
+          "text": "配图",
+          "startMs": 6516,
+          "endMs": 6946
+        },
+        {
+          "text": "都",
+          "startMs": 7039,
+          "endMs": 7182
+        },
+        {
+          "text": "能",
+          "startMs": 7182,
+          "endMs": 7284
+        },
+        {
+          "text": "拖拽",
+          "startMs": 7305,
+          "endMs": 7571
+        },
+        {
+          "text": "微调",
+          "startMs": 7572,
+          "endMs": 7961
+        },
+        {
+          "text": "直接",
+          "startMs": 8156,
+          "endMs": 8463
+        },
+        {
+          "text": "导出",
+          "startMs": 8473,
+          "endMs": 8698
+        },
+        {
+          "text": "原",
+          "startMs": 8719,
+          "endMs": 8873
+        },
+        {
+          "text": "生格",
+          "startMs": 8873,
+          "endMs": 9109
+        },
+        {
+          "text": "式",
+          "startMs": 9109,
+          "endMs": 9304
+        }
+      ]
+    },
+    {
+      "id": "scene-3-diagram-compare",
+      "type": "diagram",
+      "narration": "以前用在线工具做汇报有多坑？免费版导不出文件、公司涉密材料不敢上传！而它能全部跑在你自己电脑上，甚至能直接复用公司旧模板！",
+      "visual": {
+        "kicker": "云端付费 vs 本地开源对比",
+        "title": "涉密文件不上传 · 自带旧模板直接套",
+        "titleAt": "自己电脑上",
+        "emphasis": [
+          "导不出文件",
+          "自己电脑上",
+          "复用公司旧模板"
+        ],
+        "redWords": [
+          "自己电脑上"
+        ],
+        "diagram": {
+          "stageTag": "CLOUD SAAS vs PRESENTON",
+          "lanes": [
+            {
+              "label": "国外付费在线 PPT 平台",
+              "status": "按月收费 · 涉密不敢传",
+              "tone": "red",
+              "at": "导不出文件",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "☁️",
+                  "label": "文档传云端",
+                  "sub": "涉密风险高"
+                },
+                {
+                  "icon": "🔒",
+                  "label": "导出要开会员",
+                  "sub": "按月扣积分"
+                },
+                {
+                  "icon": "🎭",
+                  "label": "模板风格死",
+                  "sub": "难改公司版式"
+                }
+              ],
+              "metrics": [
+                "💸 导出无水印 PPTX 必须开月费",
+                "🚨 内部财报/方案不敢传第三方服务器"
+              ]
+            },
+            {
+              "label": "Presenton 本地开源引擎",
+              "status": "Apache-2.0 免费 · 离线隐私",
+              "tone": "green",
+              "at": "自己电脑上",
+              "nodes": [
+                {
+                  "icon": "💻",
+                  "label": "本机离线跑",
+                  "sub": "支持 Ollama"
+                },
+                {
+                  "icon": "🧩",
+                  "label": "复用旧模板",
+                  "sub": "传PPTX即提取"
+                },
+                {
+                  "icon": "🚀",
+                  "label": "直出原生稿",
+                  "sub": "PPTX + PDF"
+                }
+              ],
+              "metrics": [
+                "⚡ 传一份公司旧 PPTX，AI 自动学会你的版式",
+                "🔒 全程本机处理 · 零云端依赖零月费"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "既能白嫖开源排版引擎，又能把公司涉密文档死守在本地硬盘",
+            "tone": "green",
+            "at": "复用公司旧模板"
+          }
+        }
+      },
+      "audioFile": "episodes/presenton-ai-ppt/scene-3-diagram-compare.mp3",
+      "durationInSeconds": 11.092,
+      "durationInFrames": 333,
+      "startFrame": 580,
+      "words": [
+        {
+          "text": "以前",
+          "startMs": 91,
+          "endMs": 480
+        },
+        {
+          "text": "用",
+          "startMs": 501,
+          "endMs": 675
+        },
+        {
+          "text": "在线",
+          "startMs": 685,
+          "endMs": 992
+        },
+        {
+          "text": "工具",
+          "startMs": 1003,
+          "endMs": 1239
+        },
+        {
+          "text": "做",
+          "startMs": 1259,
+          "endMs": 1351
+        },
+        {
+          "text": "汇报",
+          "startMs": 1351,
+          "endMs": 1730
+        },
+        {
+          "text": "有",
+          "startMs": 1812,
+          "endMs": 1966
+        },
+        {
+          "text": "多",
+          "startMs": 1976,
+          "endMs": 2140
+        },
+        {
+          "text": "坑",
+          "startMs": 2140,
+          "endMs": 2386
+        },
+        {
+          "text": "免费",
+          "startMs": 2838,
+          "endMs": 3176
+        },
+        {
+          "text": "版",
+          "startMs": 3176,
+          "endMs": 3350
+        },
+        {
+          "text": "导",
+          "startMs": 3371,
+          "endMs": 3494
+        },
+        {
+          "text": "不",
+          "startMs": 3494,
+          "endMs": 3566
+        },
+        {
+          "text": "出",
+          "startMs": 3566,
+          "endMs": 3679
+        },
+        {
+          "text": "文件",
+          "startMs": 3689,
+          "endMs": 4048
+        },
+        {
+          "text": "公司",
+          "startMs": 4354,
+          "endMs": 4672
+        },
+        {
+          "text": "涉密",
+          "startMs": 4693,
+          "endMs": 4939
+        },
+        {
+          "text": "材料",
+          "startMs": 4949,
+          "endMs": 5328
+        },
+        {
+          "text": "不敢",
+          "startMs": 5420,
+          "endMs": 5645
+        },
+        {
+          "text": "上传",
+          "startMs": 5656,
+          "endMs": 6127
+        },
+        {
+          "text": "而",
+          "startMs": 6598,
+          "endMs": 6711
+        },
+        {
+          "text": "它",
+          "startMs": 6721,
+          "endMs": 6823
+        },
+        {
+          "text": "能",
+          "startMs": 6824,
+          "endMs": 6926
+        },
+        {
+          "text": "全部",
+          "startMs": 6947,
+          "endMs": 7224
+        },
+        {
+          "text": "跑",
+          "startMs": 7234,
+          "endMs": 7357
+        },
+        {
+          "text": "在",
+          "startMs": 7357,
+          "endMs": 7429
+        },
+        {
+          "text": "你",
+          "startMs": 7449,
+          "endMs": 7500
+        },
+        {
+          "text": "自己",
+          "startMs": 7510,
+          "endMs": 7684
+        },
+        {
+          "text": "电脑",
+          "startMs": 7695,
+          "endMs": 7972
+        },
+        {
+          "text": "上",
+          "startMs": 7971,
+          "endMs": 8217
+        },
+        {
+          "text": "甚至",
+          "startMs": 8535,
+          "endMs": 8842
+        },
+        {
+          "text": "能",
+          "startMs": 8842,
+          "endMs": 8955
+        },
+        {
+          "text": "直接",
+          "startMs": 8975,
+          "endMs": 9211
+        },
+        {
+          "text": "复用",
+          "startMs": 9221,
+          "endMs": 9426
+        },
+        {
+          "text": "公司",
+          "startMs": 9447,
+          "endMs": 9652
+        },
+        {
+          "text": "旧",
+          "startMs": 9662,
+          "endMs": 9785
+        },
+        {
+          "text": "模板",
+          "startMs": 9785,
+          "endMs": 10154
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-demo",
+      "type": "video",
+      "narration": "内置商业汇报、融资路演和高管总结多套专业版式，数字表格自动转柱状图，还能根据你的现有文件自动提取专属模板！",
+      "visual": {
+        "kicker": "官方专业版式库实景",
+        "title": "商业汇报 · 融资路演 · 图表自动排版",
+        "titleAt": "商业汇报",
+        "emphasis": [
+          "商业汇报",
+          "融资路演",
+          "自动转柱状图",
+          "提取专属模板"
+        ],
+        "redWords": [
+          "自动转柱状图"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/presenton-ai-ppt/images/template_modern.png",
+            "episodes/presenton-ai-ppt/images/template_momentum.png",
+            "episodes/presenton-ai-ppt/images/template_executive.png"
+          ],
+          "fallbackImage": "episodes/presenton-ai-ppt/images/template_modern.png",
+          "motion": "cinematic",
+          "layout": "framed",
+          "badge": "🔥 官方模板库 · 数据自动转图表",
+          "caption": "支持 Modern / Momentum / Executive 等多套主题，也支持自定义 HTML 模板",
+          "muted": true
+        },
+        "explain": {
+          "text": "Markdown 表格自动识别为图表布局 · 图文混排一键对齐",
+          "at": "提取专属模板"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "自动转柱状图",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/presenton-ai-ppt/scene-4-video-demo.mp3",
+      "durationInSeconds": 9.388,
+      "durationInFrames": 282,
+      "startFrame": 913,
+      "words": [
+        {
+          "text": "内置",
+          "startMs": 91,
+          "endMs": 357
+        },
+        {
+          "text": "商业",
+          "startMs": 378,
+          "endMs": 603
+        },
+        {
+          "text": "汇报",
+          "startMs": 614,
+          "endMs": 1014
+        },
+        {
+          "text": "融资",
+          "startMs": 1331,
+          "endMs": 1618
+        },
+        {
+          "text": "路演",
+          "startMs": 1628,
+          "endMs": 2017
+        },
+        {
+          "text": "和",
+          "startMs": 2109,
+          "endMs": 2263
+        },
+        {
+          "text": "高管",
+          "startMs": 2273,
+          "endMs": 2539
+        },
+        {
+          "text": "总结",
+          "startMs": 2550,
+          "endMs": 2806
+        },
+        {
+          "text": "多",
+          "startMs": 2827,
+          "endMs": 2981
+        },
+        {
+          "text": "套",
+          "startMs": 2980,
+          "endMs": 3134
+        },
+        {
+          "text": "专业",
+          "startMs": 3154,
+          "endMs": 3379
+        },
+        {
+          "text": "版式",
+          "startMs": 3390,
+          "endMs": 3800
+        },
+        {
+          "text": "数字",
+          "startMs": 4087,
+          "endMs": 4394
+        },
+        {
+          "text": "表格",
+          "startMs": 4404,
+          "endMs": 4732
+        },
+        {
+          "text": "自动",
+          "startMs": 4753,
+          "endMs": 5019
+        },
+        {
+          "text": "转柱",
+          "startMs": 5030,
+          "endMs": 5255
+        },
+        {
+          "text": "状",
+          "startMs": 5255,
+          "endMs": 5419
+        },
+        {
+          "text": "图",
+          "startMs": 5419,
+          "endMs": 5675
+        },
+        {
+          "text": "还",
+          "startMs": 5890,
+          "endMs": 6023
+        },
+        {
+          "text": "能",
+          "startMs": 6023,
+          "endMs": 6125
+        },
+        {
+          "text": "根据",
+          "startMs": 6136,
+          "endMs": 6341
+        },
+        {
+          "text": "你",
+          "startMs": 6351,
+          "endMs": 6423
+        },
+        {
+          "text": "的",
+          "startMs": 6423,
+          "endMs": 6484
+        },
+        {
+          "text": "现有",
+          "startMs": 6495,
+          "endMs": 6741
+        },
+        {
+          "text": "文件",
+          "startMs": 6751,
+          "endMs": 7110
+        },
+        {
+          "text": "自动",
+          "startMs": 7191,
+          "endMs": 7519
+        },
+        {
+          "text": "提取",
+          "startMs": 7530,
+          "endMs": 7807
+        },
+        {
+          "text": "专属",
+          "startMs": 7827,
+          "endMs": 8134
+        },
+        {
+          "text": "模板",
+          "startMs": 8144,
+          "endMs": 8451
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "采用开源协议完全免费，苹果、微软和 Linux 桌面端直接装包，接本地大模型彻底断网可用，也能一键容器部署！",
+      "visual": {
+        "kicker": "开箱即用 · 桌面端 / 容器双支持",
+        "title": "GitHub 搜 presenton/presenton",
+        "titleAt": "开源协议",
+        "bgImage": "episodes/presenton-ai-ppt/images/template_momentum.png",
+        "emphasis": [
+          "开源协议",
+          "完全免费",
+          "直接装包",
+          "彻底断网可用"
+        ],
+        "redWords": [
+          "彻底断网可用"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "开源协议",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — presenton/presenton (Apache-2.0)",
+        "code": [
+          "# 桌面客户端：macOS (.dmg) / Windows (.exe) / Linux (.deb)",
+          "# 离线隐私：支持 Ollama / LM Studio / DeepSeek 等兼容接口",
+          "",
+          "▶ 核心导出：原生可编辑 .pptx 与 PDF（零水印）",
+          "▶ 企业扩展：支持上传旧 PPTX 自动提取自定义模板",
+          "▶ 开源协议：Apache-2.0 · 内置 MCP 服务 · 零月费"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "彻底断网可用",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/presenton-ai-ppt/scene-5-code-install.mp3",
+      "durationInSeconds": 9.508,
+      "durationInFrames": 286,
+      "startFrame": 1195,
+      "words": [
+        {
+          "text": "采用",
+          "startMs": 91,
+          "endMs": 419
+        },
+        {
+          "text": "开源",
+          "startMs": 439,
+          "endMs": 726
+        },
+        {
+          "text": "协议",
+          "startMs": 736,
+          "endMs": 1002
+        },
+        {
+          "text": "完全",
+          "startMs": 1023,
+          "endMs": 1289
+        },
+        {
+          "text": "免费",
+          "startMs": 1300,
+          "endMs": 1659
+        },
+        {
+          "text": "苹果",
+          "startMs": 1864,
+          "endMs": 2274
+        },
+        {
+          "text": "微软",
+          "startMs": 2560,
+          "endMs": 3021
+        },
+        {
+          "text": "和",
+          "startMs": 3114,
+          "endMs": 3309
+        },
+        {
+          "text": "Linux",
+          "startMs": 3318,
+          "endMs": 3759
+        },
+        {
+          "text": "桌面",
+          "startMs": 3769,
+          "endMs": 4025
+        },
+        {
+          "text": "端",
+          "startMs": 4025,
+          "endMs": 4291
+        },
+        {
+          "text": "直接",
+          "startMs": 4374,
+          "endMs": 4712
+        },
+        {
+          "text": "装包",
+          "startMs": 4722,
+          "endMs": 5060
+        },
+        {
+          "text": "接",
+          "startMs": 5316,
+          "endMs": 5531
+        },
+        {
+          "text": "本地",
+          "startMs": 5532,
+          "endMs": 5819
+        },
+        {
+          "text": "大",
+          "startMs": 5829,
+          "endMs": 5962
+        },
+        {
+          "text": "模型",
+          "startMs": 5962,
+          "endMs": 6341
+        },
+        {
+          "text": "彻底",
+          "startMs": 6423,
+          "endMs": 6761
+        },
+        {
+          "text": "断网",
+          "startMs": 6771,
+          "endMs": 6996
+        },
+        {
+          "text": "可用",
+          "startMs": 7007,
+          "endMs": 7314
+        },
+        {
+          "text": "也",
+          "startMs": 7509,
+          "endMs": 7622
+        },
+        {
+          "text": "能",
+          "startMs": 7622,
+          "endMs": 7704
+        },
+        {
+          "text": "一",
+          "startMs": 7724,
+          "endMs": 7796
+        },
+        {
+          "text": "键",
+          "startMs": 7796,
+          "endMs": 7960
+        },
+        {
+          "text": "容器",
+          "startMs": 7980,
+          "endMs": 8246
+        },
+        {
+          "text": "部署",
+          "startMs": 8257,
+          "endMs": 8554
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你做汇报喜欢丢文档排版扣一，还是套旧模板扣二？要地址打开源！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "丢文档排版扣一",
+          "套旧模板扣二",
+          "打开源"
+        ],
+        "engagePrompt": {
+          "text": "丢文档扣 1 / 套旧模板扣 2 · 要地址打【开源】👇",
+          "at": "丢文档排版扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 1.21 万星：presenton/presenton（开源免费）",
+            "tone": "yellow"
+          },
+          {
+            "text": "一句话或上传文档，自动生成可编辑 .pptx 与图表",
+            "tone": "cyan"
+          },
+          {
+            "text": "支持本地 Ollama 断网运行 + 复用公司现有 PPT 模板",
+            "tone": "green"
+          }
+        ],
+        "question": "你做汇报更喜欢丢文档自动排版（扣 1），还是套公司固定模板生成（扣 2）？要项目地址评论区打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/presenton-ai-ppt/scene-6-outro.mp3",
+      "durationInSeconds": 6.25,
+      "durationInFrames": 188,
+      "startFrame": 1481,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 265
+        },
+        {
+          "text": "做",
+          "startMs": 265,
+          "endMs": 337
+        },
+        {
+          "text": "汇报",
+          "startMs": 347,
+          "endMs": 788
+        },
+        {
+          "text": "喜欢",
+          "startMs": 880,
+          "endMs": 1177
+        },
+        {
+          "text": "丢",
+          "startMs": 1187,
+          "endMs": 1310
+        },
+        {
+          "text": "文档",
+          "startMs": 1310,
+          "endMs": 1628
+        },
+        {
+          "text": "排版",
+          "startMs": 1648,
+          "endMs": 1914
+        },
+        {
+          "text": "扣",
+          "startMs": 1925,
+          "endMs": 2089
+        },
+        {
+          "text": "一",
+          "startMs": 2089,
+          "endMs": 2284
+        },
+        {
+          "text": "还是",
+          "startMs": 2673,
+          "endMs": 2919
+        },
+        {
+          "text": "套旧",
+          "startMs": 2929,
+          "endMs": 3165
+        },
+        {
+          "text": "模板",
+          "startMs": 3175,
+          "endMs": 3380
+        },
+        {
+          "text": "扣",
+          "startMs": 3390,
+          "endMs": 3564
+        },
+        {
+          "text": "二",
+          "startMs": 3564,
+          "endMs": 3728
+        },
+        {
+          "text": "要",
+          "startMs": 4180,
+          "endMs": 4344
+        },
+        {
+          "text": "地址",
+          "startMs": 4354,
+          "endMs": 4641
+        },
+        {
+          "text": "打开源",
+          "startMs": 4662,
+          "endMs": 5256
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cyber_drive.mp3",
+  "totalDurationInFrames": 1669
+}

@@ -1,0 +1,1739 @@
+{
+  "slug": "brain-saccade-illusion",
+  "title": "照镜子为什么看不见眼球在动？",
+  "coverTitle": [
+    "照镜子时",
+    "你永远看不见",
+    "自己的眼球在动！"
+  ],
+  "topic": "你的大脑每天都在剪辑造假！",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "mystery_code",
+  "bgmVolume": 0.38,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "hook",
+      "narration": "照镜子的时候，你永远看不见自己的眼球在动！不信现在就去照镜子，轮流看自己的左眼和右眼，你自己完全看不见它在动，但旁边的人却看得一清二楚！",
+      "visual": {
+        "kicker": "细思极恐",
+        "emphasis": [
+          "照镜子的时候",
+          "左眼和右眼",
+          "一清二楚"
+        ],
+        "redWords": [
+          "永远看不见",
+          "眼球在动"
+        ],
+        "lines": [
+          {
+            "text": "照镜子永远看不见",
+            "tone": "red",
+            "at": "永远看不见"
+          },
+          {
+            "text": "自己的眼球在动！",
+            "tone": "yellow",
+            "at": "眼球在动"
+          },
+          {
+            "text": "旁人却看得一清二楚",
+            "tone": "white",
+            "at": "一清二楚"
+          }
+        ],
+        "stat": {
+          "value": 900,
+          "suffix": "°/秒",
+          "label": "人类眼球扫视时的恐怖转速（比眨眼还快）",
+          "at": "左眼和右眼"
+        },
+        "sticker": {
+          "emoji": "👁️",
+          "text": "大脑在撒谎",
+          "at": "一清二楚"
+        }
+      },
+      "audioFile": "episodes/brain-saccade-illusion/scene-1-hook.mp3",
+      "durationInSeconds": 11.768,
+      "durationInFrames": 354,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "照",
+          "startMs": 92,
+          "endMs": 314
+        },
+        {
+          "text": "镜子",
+          "startMs": 315,
+          "endMs": 548
+        },
+        {
+          "text": "的",
+          "startMs": 548,
+          "endMs": 601
+        },
+        {
+          "text": "时候",
+          "startMs": 611,
+          "endMs": 1077
+        },
+        {
+          "text": "你",
+          "startMs": 1279,
+          "endMs": 1893
+        },
+        {
+          "text": "永远",
+          "startMs": 1893,
+          "endMs": 2168
+        },
+        {
+          "text": "看",
+          "startMs": 2179,
+          "endMs": 2359
+        },
+        {
+          "text": "不见",
+          "startMs": 2359,
+          "endMs": 2719
+        },
+        {
+          "text": "自己",
+          "startMs": 2804,
+          "endMs": 3037
+        },
+        {
+          "text": "的",
+          "startMs": 3037,
+          "endMs": 3101
+        },
+        {
+          "text": "眼球",
+          "startMs": 3111,
+          "endMs": 3355
+        },
+        {
+          "text": "在",
+          "startMs": 3366,
+          "endMs": 3493
+        },
+        {
+          "text": "动",
+          "startMs": 3493,
+          "endMs": 3641
+        },
+        {
+          "text": "不",
+          "startMs": 4110,
+          "endMs": 4237
+        },
+        {
+          "text": "信",
+          "startMs": 4237,
+          "endMs": 4354
+        },
+        {
+          "text": "现在",
+          "startMs": 4375,
+          "endMs": 4672
+        },
+        {
+          "text": "就",
+          "startMs": 4682,
+          "endMs": 4767
+        },
+        {
+          "text": "去",
+          "startMs": 4767,
+          "endMs": 4841
+        },
+        {
+          "text": "照镜子",
+          "startMs": 4852,
+          "endMs": 5371
+        },
+        {
+          "text": "轮流",
+          "startMs": 5614,
+          "endMs": 5889
+        },
+        {
+          "text": "看",
+          "startMs": 5900,
+          "endMs": 6059
+        },
+        {
+          "text": "自己",
+          "startMs": 6080,
+          "endMs": 6218
+        },
+        {
+          "text": "的",
+          "startMs": 6218,
+          "endMs": 6282
+        },
+        {
+          "text": "左眼",
+          "startMs": 6292,
+          "endMs": 6567
+        },
+        {
+          "text": "和",
+          "startMs": 6589,
+          "endMs": 6663
+        },
+        {
+          "text": "右眼",
+          "startMs": 6674,
+          "endMs": 7066
+        },
+        {
+          "text": "你",
+          "startMs": 7352,
+          "endMs": 7638
+        },
+        {
+          "text": "自己",
+          "startMs": 7648,
+          "endMs": 7818
+        },
+        {
+          "text": "完全",
+          "startMs": 7839,
+          "endMs": 8125
+        },
+        {
+          "text": "看",
+          "startMs": 8136,
+          "endMs": 8295
+        },
+        {
+          "text": "不见",
+          "startMs": 8294,
+          "endMs": 8453
+        },
+        {
+          "text": "它",
+          "startMs": 8453,
+          "endMs": 8538
+        },
+        {
+          "text": "在",
+          "startMs": 8549,
+          "endMs": 8676
+        },
+        {
+          "text": "动",
+          "startMs": 8676,
+          "endMs": 8824
+        },
+        {
+          "text": "但",
+          "startMs": 9100,
+          "endMs": 9238
+        },
+        {
+          "text": "旁边",
+          "startMs": 9248,
+          "endMs": 9481
+        },
+        {
+          "text": "的",
+          "startMs": 9481,
+          "endMs": 9555
+        },
+        {
+          "text": "人",
+          "startMs": 9555,
+          "endMs": 9756
+        },
+        {
+          "text": "却",
+          "startMs": 9778,
+          "endMs": 9884
+        },
+        {
+          "text": "看",
+          "startMs": 9894,
+          "endMs": 10032
+        },
+        {
+          "text": "得",
+          "startMs": 10032,
+          "endMs": 10096
+        },
+        {
+          "text": "一清二楚",
+          "startMs": 10117,
+          "endMs": 10700
+        }
+      ]
+    },
+    {
+      "id": "scene-2-flow",
+      "type": "flow",
+      "narration": "其实不是镜子坏了，而是你的大脑在偷偷篡改记忆！医学上这叫扫视抑制。眼球每次快速转动时，画面其实会糊成马赛克，大脑为了不让你头晕，直接切断了视觉信号！",
+      "visual": {
+        "kicker": "底层黑幕",
+        "title": "大脑的 3 步「剪辑造假」",
+        "titleAt": "大脑",
+        "emphasis": [
+          "篡改记忆",
+          "扫视抑制",
+          "切断了视觉信号"
+        ],
+        "redWords": [
+          "糊成马赛克"
+        ],
+        "nodes": [
+          {
+            "icon": "⚡",
+            "title": "1. 眼球高速扫视",
+            "desc": "每秒900度急转，画面瞬间糊成残影",
+            "at": "快速转动"
+          },
+          {
+            "icon": "✂️",
+            "title": "2. 强行切断信号",
+            "desc": "大脑直接屏蔽转动过程中的所有图像",
+            "at": "切断了视觉"
+          },
+          {
+            "icon": "🎞️",
+            "title": "3. 伪造时间记忆",
+            "desc": "把终点清晰画面往前倒贴，填补空白",
+            "at": "偷偷篡改"
+          }
+        ],
+        "sticker": {
+          "emoji": "🧠",
+          "text": "物理外挂",
+          "at": "切断"
+        }
+      },
+      "audioFile": "episodes/brain-saccade-illusion/scene-2-flow.mp3",
+      "durationInSeconds": 14.024,
+      "durationInFrames": 421,
+      "startFrame": 354,
+      "words": [
+        {
+          "text": "其实",
+          "startMs": 92,
+          "endMs": 367
+        },
+        {
+          "text": "不是",
+          "startMs": 389,
+          "endMs": 580
+        },
+        {
+          "text": "镜子",
+          "startMs": 590,
+          "endMs": 770
+        },
+        {
+          "text": "坏",
+          "startMs": 781,
+          "endMs": 993
+        },
+        {
+          "text": "了",
+          "startMs": 993,
+          "endMs": 1184
+        },
+        {
+          "text": "而是",
+          "startMs": 1385,
+          "endMs": 2190
+        },
+        {
+          "text": "你",
+          "startMs": 2200,
+          "endMs": 2274
+        },
+        {
+          "text": "的",
+          "startMs": 2275,
+          "endMs": 2339
+        },
+        {
+          "text": "大脑",
+          "startMs": 2349,
+          "endMs": 2847
+        },
+        {
+          "text": "在",
+          "startMs": 2942,
+          "endMs": 3080
+        },
+        {
+          "text": "偷偷",
+          "startMs": 3090,
+          "endMs": 3334
+        },
+        {
+          "text": "篡改",
+          "startMs": 3344,
+          "endMs": 3651
+        },
+        {
+          "text": "记忆",
+          "startMs": 3662,
+          "endMs": 4001
+        },
+        {
+          "text": "医学",
+          "startMs": 4481,
+          "endMs": 4756
+        },
+        {
+          "text": "上",
+          "startMs": 4756,
+          "endMs": 5053
+        },
+        {
+          "text": "这",
+          "startMs": 5138,
+          "endMs": 5308
+        },
+        {
+          "text": "叫",
+          "startMs": 5307,
+          "endMs": 5477
+        },
+        {
+          "text": "扫视",
+          "startMs": 5498,
+          "endMs": 5858
+        },
+        {
+          "text": "抑制",
+          "startMs": 5869,
+          "endMs": 6261
+        },
+        {
+          "text": "眼球",
+          "startMs": 6748,
+          "endMs": 7087
+        },
+        {
+          "text": "每次",
+          "startMs": 7097,
+          "endMs": 7383
+        },
+        {
+          "text": "快速",
+          "startMs": 7405,
+          "endMs": 7680
+        },
+        {
+          "text": "转动",
+          "startMs": 7691,
+          "endMs": 7966
+        },
+        {
+          "text": "时",
+          "startMs": 7966,
+          "endMs": 8263
+        },
+        {
+          "text": "画面",
+          "startMs": 8443,
+          "endMs": 8750
+        },
+        {
+          "text": "其实",
+          "startMs": 8771,
+          "endMs": 8951
+        },
+        {
+          "text": "会",
+          "startMs": 8962,
+          "endMs": 9078
+        },
+        {
+          "text": "糊成",
+          "startMs": 9078,
+          "endMs": 9353
+        },
+        {
+          "text": "马赛克",
+          "startMs": 9375,
+          "endMs": 9862
+        },
+        {
+          "text": "大脑",
+          "startMs": 10180,
+          "endMs": 10508
+        },
+        {
+          "text": "为了",
+          "startMs": 10530,
+          "endMs": 10689
+        },
+        {
+          "text": "不",
+          "startMs": 10699,
+          "endMs": 10805
+        },
+        {
+          "text": "让",
+          "startMs": 10805,
+          "endMs": 10900
+        },
+        {
+          "text": "你",
+          "startMs": 10900,
+          "endMs": 10964
+        },
+        {
+          "text": "头晕",
+          "startMs": 10975,
+          "endMs": 11367
+        },
+        {
+          "text": "直接",
+          "startMs": 11663,
+          "endMs": 11970
+        },
+        {
+          "text": "切断",
+          "startMs": 11981,
+          "endMs": 12256
+        },
+        {
+          "text": "了",
+          "startMs": 12256,
+          "endMs": 12320
+        },
+        {
+          "text": "视觉",
+          "startMs": 12341,
+          "endMs": 12585
+        },
+        {
+          "text": "信号",
+          "startMs": 12595,
+          "endMs": 12945
+        }
+      ]
+    },
+    {
+      "id": "scene-3-bignumber",
+      "type": "bignumber",
+      "narration": "更吓人的是，把每天眨眼加上眼球扫视的盲区全部算起来，你每天其实有将近四十分钟处于完全失明的状态，只是大脑把这四十分钟完美剪掉了！",
+      "visual": {
+        "kicker": "惊人真相",
+        "title": "你每天到底「瞎」了多久？",
+        "titleAt": "更吓人",
+        "emphasis": [
+          "每天",
+          "剪掉了"
+        ],
+        "redWords": [
+          "四十分钟",
+          "完全失明"
+        ],
+        "number": {
+          "value": 40,
+          "suffix": "分钟",
+          "label": "每天因扫视抑制与眨眼丢失的视觉时间",
+          "ring": 78,
+          "at": "四十分钟"
+        },
+        "caption": {
+          "text": "大脑用「无痕剪辑」骗过了你的意识",
+          "at": "完美剪掉了"
+        }
+      },
+      "audioFile": "episodes/brain-saccade-illusion/scene-3-bignumber.mp3",
+      "durationInSeconds": 11.432,
+      "durationInFrames": 343,
+      "startFrame": 775,
+      "words": [
+        {
+          "text": "更",
+          "startMs": 92,
+          "endMs": 262
+        },
+        {
+          "text": "吓人",
+          "startMs": 262,
+          "endMs": 463
+        },
+        {
+          "text": "的",
+          "startMs": 463,
+          "endMs": 537
+        },
+        {
+          "text": "是",
+          "startMs": 537,
+          "endMs": 812
+        },
+        {
+          "text": "把",
+          "startMs": 1099,
+          "endMs": 1216
+        },
+        {
+          "text": "每天",
+          "startMs": 1226,
+          "endMs": 1512
+        },
+        {
+          "text": "眨眼",
+          "startMs": 1522,
+          "endMs": 1872
+        },
+        {
+          "text": "加上",
+          "startMs": 1893,
+          "endMs": 2126
+        },
+        {
+          "text": "眼球",
+          "startMs": 2147,
+          "endMs": 2433
+        },
+        {
+          "text": "扫视",
+          "startMs": 2444,
+          "endMs": 2719
+        },
+        {
+          "text": "的",
+          "startMs": 2720,
+          "endMs": 2773
+        },
+        {
+          "text": "盲区",
+          "startMs": 2783,
+          "endMs": 3207
+        },
+        {
+          "text": "全部",
+          "startMs": 3302,
+          "endMs": 3662
+        },
+        {
+          "text": "算",
+          "startMs": 3673,
+          "endMs": 3843
+        },
+        {
+          "text": "起来",
+          "startMs": 3842,
+          "endMs": 4160
+        },
+        {
+          "text": "你",
+          "startMs": 4478,
+          "endMs": 4690
+        },
+        {
+          "text": "每天",
+          "startMs": 4700,
+          "endMs": 5018
+        },
+        {
+          "text": "其实",
+          "startMs": 5029,
+          "endMs": 5220
+        },
+        {
+          "text": "有",
+          "startMs": 5230,
+          "endMs": 5325
+        },
+        {
+          "text": "将近",
+          "startMs": 5336,
+          "endMs": 5601
+        },
+        {
+          "text": "四十分钟",
+          "startMs": 5622,
+          "endMs": 6268
+        },
+        {
+          "text": "处于",
+          "startMs": 6364,
+          "endMs": 6608
+        },
+        {
+          "text": "完全",
+          "startMs": 6628,
+          "endMs": 6925
+        },
+        {
+          "text": "失明",
+          "startMs": 6936,
+          "endMs": 7211
+        },
+        {
+          "text": "的",
+          "startMs": 7211,
+          "endMs": 7264
+        },
+        {
+          "text": "状态",
+          "startMs": 7275,
+          "endMs": 7625
+        },
+        {
+          "text": "只是",
+          "startMs": 7974,
+          "endMs": 8207
+        },
+        {
+          "text": "大脑",
+          "startMs": 8217,
+          "endMs": 8620
+        },
+        {
+          "text": "把",
+          "startMs": 8641,
+          "endMs": 8758
+        },
+        {
+          "text": "这",
+          "startMs": 8758,
+          "endMs": 8822
+        },
+        {
+          "text": "四十分钟",
+          "startMs": 8832,
+          "endMs": 9478
+        },
+        {
+          "text": "完美",
+          "startMs": 9573,
+          "endMs": 9912
+        },
+        {
+          "text": "剪掉",
+          "startMs": 9923,
+          "endMs": 10241
+        },
+        {
+          "text": "了",
+          "startMs": 10241,
+          "endMs": 10379
+        }
+      ]
+    },
+    {
+      "id": "scene-4-timeline",
+      "type": "timeline",
+      "narration": "这也能解释另一个诡异现象：为什么突然抬头看时钟，第一秒总觉得走得特别慢？其实在短短零点一秒里，大脑先经历了盲区，拿到新画面后又强行把时钟画面往前覆盖，硬生生拉长了你的第一秒！",
+      "visual": {
+        "kicker": "钟表停止错觉",
+        "title": "0.1 秒内的时间窃案",
+        "titleAt": "时钟",
+        "emphasis": [
+          "抬头看时钟",
+          "强行",
+          "拉长了"
+        ],
+        "redWords": [
+          "走得特别慢",
+          "盲区"
+        ],
+        "events": [
+          {
+            "year": "0 ms",
+            "title": "视线跳转触发盲区",
+            "desc": "眼球转向时钟，大脑暂时屏蔽动态残影",
+            "at": "零点一秒"
+          },
+          {
+            "year": "45 ms",
+            "title": "大脑捕获静止表盘",
+            "desc": "视线落定，第一帧清晰的秒针画面传入",
+            "at": "新画面"
+          },
+          {
+            "year": "90 ms",
+            "title": "倒贴填补时间空洞",
+            "desc": "大脑把新画面往前覆盖，第一秒瞬间变长",
+            "highlight": true,
+            "at": "拉长了"
+          }
+        ]
+      },
+      "audioFile": "episodes/brain-saccade-illusion/scene-4-timeline.mp3",
+      "durationInSeconds": 14.72,
+      "durationInFrames": 442,
+      "startFrame": 1118,
+      "words": [
+        {
+          "text": "这",
+          "startMs": 92,
+          "endMs": 209
+        },
+        {
+          "text": "也",
+          "startMs": 209,
+          "endMs": 304
+        },
+        {
+          "text": "能",
+          "startMs": 304,
+          "endMs": 431
+        },
+        {
+          "text": "解释",
+          "startMs": 442,
+          "endMs": 760
+        },
+        {
+          "text": "另",
+          "startMs": 781,
+          "endMs": 876
+        },
+        {
+          "text": "一个",
+          "startMs": 876,
+          "endMs": 1024
+        },
+        {
+          "text": "诡异",
+          "startMs": 1046,
+          "endMs": 1258
+        },
+        {
+          "text": "现象",
+          "startMs": 1268,
+          "endMs": 1660
+        },
+        {
+          "text": "为什么",
+          "startMs": 2020,
+          "endMs": 2359
+        },
+        {
+          "text": "突然",
+          "startMs": 2380,
+          "endMs": 2602
+        },
+        {
+          "text": "抬头",
+          "startMs": 2614,
+          "endMs": 2847
+        },
+        {
+          "text": "看时钟",
+          "startMs": 2868,
+          "endMs": 3366
+        },
+        {
+          "text": "第一",
+          "startMs": 3662,
+          "endMs": 3874
+        },
+        {
+          "text": "秒",
+          "startMs": 3874,
+          "endMs": 4086
+        },
+        {
+          "text": "总",
+          "startMs": 4107,
+          "endMs": 4277
+        },
+        {
+          "text": "觉得",
+          "startMs": 4277,
+          "endMs": 4447
+        },
+        {
+          "text": "走",
+          "startMs": 4467,
+          "endMs": 4584
+        },
+        {
+          "text": "得",
+          "startMs": 4584,
+          "endMs": 4658
+        },
+        {
+          "text": "特别",
+          "startMs": 4679,
+          "endMs": 4933
+        },
+        {
+          "text": "慢",
+          "startMs": 4933,
+          "endMs": 5134
+        },
+        {
+          "text": "其实",
+          "startMs": 5604,
+          "endMs": 5858
+        },
+        {
+          "text": "在",
+          "startMs": 5879,
+          "endMs": 5974
+        },
+        {
+          "text": "短短",
+          "startMs": 5985,
+          "endMs": 6250
+        },
+        {
+          "text": "零点一",
+          "startMs": 6271,
+          "endMs": 6621
+        },
+        {
+          "text": "秒",
+          "startMs": 6621,
+          "endMs": 6780
+        },
+        {
+          "text": "里",
+          "startMs": 6780,
+          "endMs": 6992
+        },
+        {
+          "text": "大脑",
+          "startMs": 7299,
+          "endMs": 7596
+        },
+        {
+          "text": "先",
+          "startMs": 7617,
+          "endMs": 7755
+        },
+        {
+          "text": "经历",
+          "startMs": 7765,
+          "endMs": 7977
+        },
+        {
+          "text": "了",
+          "startMs": 7977,
+          "endMs": 8041
+        },
+        {
+          "text": "盲区",
+          "startMs": 8051,
+          "endMs": 8464
+        },
+        {
+          "text": "拿到",
+          "startMs": 8824,
+          "endMs": 9195
+        },
+        {
+          "text": "新",
+          "startMs": 9206,
+          "endMs": 9386
+        },
+        {
+          "text": "画面",
+          "startMs": 9386,
+          "endMs": 9672
+        },
+        {
+          "text": "后",
+          "startMs": 9672,
+          "endMs": 10000
+        },
+        {
+          "text": "又",
+          "startMs": 10095,
+          "endMs": 10222
+        },
+        {
+          "text": "强行",
+          "startMs": 10233,
+          "endMs": 10625
+        },
+        {
+          "text": "把",
+          "startMs": 10636,
+          "endMs": 10721
+        },
+        {
+          "text": "时钟",
+          "startMs": 10731,
+          "endMs": 10975
+        },
+        {
+          "text": "画面",
+          "startMs": 10985,
+          "endMs": 11250
+        },
+        {
+          "text": "往前",
+          "startMs": 11271,
+          "endMs": 11536
+        },
+        {
+          "text": "覆盖",
+          "startMs": 11547,
+          "endMs": 11875
+        },
+        {
+          "text": "硬生生",
+          "startMs": 12161,
+          "endMs": 12680
+        },
+        {
+          "text": "拉长",
+          "startMs": 12701,
+          "endMs": 12987
+        },
+        {
+          "text": "了",
+          "startMs": 12987,
+          "endMs": 13040
+        },
+        {
+          "text": "你的第一",
+          "startMs": 13061,
+          "endMs": 13442
+        },
+        {
+          "text": "秒",
+          "startMs": 13443,
+          "endMs": 13655
+        }
+      ]
+    },
+    {
+      "id": "scene-5-versus",
+      "type": "versus",
+      "narration": "如果把人眼换成普通手机摄像头，快速左右甩动时画面会剧烈抖动根本没法看；而大脑自带超级防抖剪辑师，把原本破碎的画面缝合得像电影一样丝滑！",
+      "visual": {
+        "kicker": "硬核对比",
+        "title": "手机镜头 vs 人类大脑",
+        "titleAt": "普通手机",
+        "emphasis": [
+          "超级防抖",
+          "像电影一样丝滑"
+        ],
+        "redWords": [
+          "剧烈抖动"
+        ],
+        "left": {
+          "name": "普通摄像头",
+          "tag": "如实记录光影",
+          "badge": "无剪辑",
+          "at": "普通手机",
+          "points": [
+            {
+              "text": "快速转头立刻糊成一团",
+              "at": "剧烈抖动"
+            },
+            {
+              "text": "每一帧抖动都忠实保留",
+              "at": "根本没法看"
+            }
+          ]
+        },
+        "right": {
+          "name": "人类大脑",
+          "tag": "自带后期剪辑",
+          "badge": "防抖天花板",
+          "at": "超级防抖",
+          "points": [
+            {
+              "text": "转眼瞬间自动黑屏静音",
+              "at": "超级防抖"
+            },
+            {
+              "text": "用未来画面倒贴填补空白",
+              "at": "像电影一样丝滑"
+            }
+          ]
+        },
+        "verdict": {
+          "text": "我们从来没看过「真实卡顿」的世界",
+          "at": "丝滑"
+        }
+      },
+      "audioFile": "episodes/brain-saccade-illusion/scene-5-versus.mp3",
+      "durationInSeconds": 11.912,
+      "durationInFrames": 358,
+      "startFrame": 1560,
+      "words": [
+        {
+          "text": "如果",
+          "startMs": 92,
+          "endMs": 314
+        },
+        {
+          "text": "把",
+          "startMs": 325,
+          "endMs": 442
+        },
+        {
+          "text": "人",
+          "startMs": 442,
+          "endMs": 590
+        },
+        {
+          "text": "眼",
+          "startMs": 601,
+          "endMs": 749
+        },
+        {
+          "text": "换成",
+          "startMs": 749,
+          "endMs": 1035
+        },
+        {
+          "text": "普通",
+          "startMs": 1056,
+          "endMs": 1331
+        },
+        {
+          "text": "手机",
+          "startMs": 1342,
+          "endMs": 1575
+        },
+        {
+          "text": "摄像头",
+          "startMs": 1586,
+          "endMs": 2147
+        },
+        {
+          "text": "快速",
+          "startMs": 2391,
+          "endMs": 2751
+        },
+        {
+          "text": "左右",
+          "startMs": 2762,
+          "endMs": 2984
+        },
+        {
+          "text": "甩动",
+          "startMs": 2995,
+          "endMs": 3313
+        },
+        {
+          "text": "时",
+          "startMs": 3313,
+          "endMs": 3588
+        },
+        {
+          "text": "画面",
+          "startMs": 3683,
+          "endMs": 4011
+        },
+        {
+          "text": "会",
+          "startMs": 4022,
+          "endMs": 4128
+        },
+        {
+          "text": "剧烈",
+          "startMs": 4150,
+          "endMs": 4362
+        },
+        {
+          "text": "抖动",
+          "startMs": 4372,
+          "endMs": 4743
+        },
+        {
+          "text": "根本",
+          "startMs": 4828,
+          "endMs": 5082
+        },
+        {
+          "text": "没法",
+          "startMs": 5092,
+          "endMs": 5325
+        },
+        {
+          "text": "看",
+          "startMs": 5325,
+          "endMs": 5526
+        },
+        {
+          "text": "而",
+          "startMs": 5802,
+          "endMs": 6162
+        },
+        {
+          "text": "大脑",
+          "startMs": 6173,
+          "endMs": 6470
+        },
+        {
+          "text": "自带",
+          "startMs": 6480,
+          "endMs": 6734
+        },
+        {
+          "text": "超级",
+          "startMs": 6756,
+          "endMs": 7053
+        },
+        {
+          "text": "防抖",
+          "startMs": 7063,
+          "endMs": 7296
+        },
+        {
+          "text": "剪辑师",
+          "startMs": 7306,
+          "endMs": 7825
+        },
+        {
+          "text": "把",
+          "startMs": 8101,
+          "endMs": 8207
+        },
+        {
+          "text": "原本",
+          "startMs": 8217,
+          "endMs": 8535
+        },
+        {
+          "text": "破碎",
+          "startMs": 8556,
+          "endMs": 8800
+        },
+        {
+          "text": "的",
+          "startMs": 8800,
+          "endMs": 8864
+        },
+        {
+          "text": "画面",
+          "startMs": 8874,
+          "endMs": 9287
+        },
+        {
+          "text": "缝合",
+          "startMs": 9383,
+          "endMs": 9722
+        },
+        {
+          "text": "得",
+          "startMs": 9722,
+          "endMs": 9775
+        },
+        {
+          "text": "像电影一样",
+          "startMs": 9796,
+          "endMs": 10410
+        },
+        {
+          "text": "丝滑",
+          "startMs": 10421,
+          "endMs": 10845
+        }
+      ]
+    },
+    {
+      "id": "scene-6-quote",
+      "type": "quote",
+      "narration": "神经科学早就给出了扎心结论：我们以为自己活在现实的实时直播里，其实我们看到的永远是大脑延迟八十毫秒后，剪辑好的高清录播！",
+      "visual": {
+        "kicker": "认知颠覆",
+        "title": "你看到的世界其实是「录播」",
+        "titleAt": "神经科学",
+        "emphasis": [
+          "实时直播",
+          "高清录播"
+        ],
+        "redWords": [
+          "延迟八十毫秒"
+        ],
+        "quote": {
+          "badge": "神经科学真相",
+          "text": "人类从未真正看过实时直播的现实；我们感知到的每一秒，都是大脑延迟 80 毫秒后精心剪辑的高清录播。",
+          "author": "认知神经科学共识",
+          "role": "Saccadic Masking 扫视抑制",
+          "at": "实时直播"
+        },
+        "explain": {
+          "text": "大脑宁愿骗你，也不想让你看清世界的破绽",
+          "at": "高清录播"
+        }
+      },
+      "audioFile": "episodes/brain-saccade-illusion/scene-6-quote.mp3",
+      "durationInSeconds": 10.472,
+      "durationInFrames": 315,
+      "startFrame": 1918,
+      "words": [
+        {
+          "text": "神经",
+          "startMs": 92,
+          "endMs": 463
+        },
+        {
+          "text": "科学",
+          "startMs": 474,
+          "endMs": 866
+        },
+        {
+          "text": "早就",
+          "startMs": 887,
+          "endMs": 1152
+        },
+        {
+          "text": "给出",
+          "startMs": 1162,
+          "endMs": 1353
+        },
+        {
+          "text": "了",
+          "startMs": 1353,
+          "endMs": 1427
+        },
+        {
+          "text": "扎心",
+          "startMs": 1448,
+          "endMs": 1734
+        },
+        {
+          "text": "结论",
+          "startMs": 1745,
+          "endMs": 2063
+        },
+        {
+          "text": "我们",
+          "startMs": 2380,
+          "endMs": 2571
+        },
+        {
+          "text": "以为",
+          "startMs": 2582,
+          "endMs": 2762
+        },
+        {
+          "text": "自己",
+          "startMs": 2772,
+          "endMs": 3164
+        },
+        {
+          "text": "活",
+          "startMs": 3260,
+          "endMs": 3451
+        },
+        {
+          "text": "在",
+          "startMs": 3450,
+          "endMs": 3545
+        },
+        {
+          "text": "现实",
+          "startMs": 3567,
+          "endMs": 3895
+        },
+        {
+          "text": "的",
+          "startMs": 3895,
+          "endMs": 3980
+        },
+        {
+          "text": "实时",
+          "startMs": 4001,
+          "endMs": 4245
+        },
+        {
+          "text": "直播",
+          "startMs": 4256,
+          "endMs": 4521
+        },
+        {
+          "text": "里",
+          "startMs": 4520,
+          "endMs": 4679
+        },
+        {
+          "text": "其实",
+          "startMs": 5039,
+          "endMs": 5293
+        },
+        {
+          "text": "我们",
+          "startMs": 5304,
+          "endMs": 5431
+        },
+        {
+          "text": "看到",
+          "startMs": 5442,
+          "endMs": 5749
+        },
+        {
+          "text": "的",
+          "startMs": 5749,
+          "endMs": 5971
+        },
+        {
+          "text": "永远",
+          "startMs": 6056,
+          "endMs": 6406
+        },
+        {
+          "text": "是",
+          "startMs": 6406,
+          "endMs": 6512
+        },
+        {
+          "text": "大脑",
+          "startMs": 6533,
+          "endMs": 6787
+        },
+        {
+          "text": "延迟",
+          "startMs": 6798,
+          "endMs": 7116
+        },
+        {
+          "text": "八十",
+          "startMs": 7137,
+          "endMs": 7391
+        },
+        {
+          "text": "毫秒",
+          "startMs": 7402,
+          "endMs": 7667
+        },
+        {
+          "text": "后",
+          "startMs": 7667,
+          "endMs": 7900
+        },
+        {
+          "text": "剪辑",
+          "startMs": 8069,
+          "endMs": 8408
+        },
+        {
+          "text": "好",
+          "startMs": 8419,
+          "endMs": 8578
+        },
+        {
+          "text": "的",
+          "startMs": 8578,
+          "endMs": 8716
+        },
+        {
+          "text": "高清",
+          "startMs": 8736,
+          "endMs": 9054
+        },
+        {
+          "text": "录播",
+          "startMs": 9065,
+          "endMs": 9393
+        }
+      ]
+    },
+    {
+      "id": "scene-7-outro",
+      "type": "outro",
+      "narration": "总结三条冷知识：第一，扫视抑制让你看不见眼球转动；第二，大脑每天剪掉你四十分钟盲区；第三，挂钟第一秒变慢也是大脑倒贴画面。现在就去照镜子试试，你在镜子里看到眼球动了吗？评论区告诉我！",
+      "visual": {
+        "kicker": "一键三连",
+        "title": "3 条颠覆认知的视觉真相",
+        "titleAt": "总结三条",
+        "emphasis": [
+          "扫视抑制",
+          "照镜子试试",
+          "评论区"
+        ],
+        "redWords": [
+          "四十分钟盲区"
+        ],
+        "checklist": [
+          {
+            "text": "扫视抑制：转眼瞬间大脑直接断电屏蔽",
+            "at": "扫视抑制"
+          },
+          {
+            "text": "无痕剪辑：每天 40 分钟失明被无缝抹除",
+            "at": "四十分钟盲区"
+          },
+          {
+            "text": "钟表错觉：新画面倒贴让第一秒凭空变长",
+            "at": "挂钟第一秒"
+          }
+        ],
+        "question": "照镜子测试一下：你真的完全看不见自己眼球在动吗？",
+        "cta": "关注@AI风向标 每天解锁一个硬核冷知识"
+      },
+      "audioFile": "episodes/brain-saccade-illusion/scene-7-outro.mp3",
+      "durationInSeconds": 16.928,
+      "durationInFrames": 508,
+      "startFrame": 2233,
+      "words": [
+        {
+          "text": "总结",
+          "startMs": 92,
+          "endMs": 378
+        },
+        {
+          "text": "三",
+          "startMs": 389,
+          "endMs": 537
+        },
+        {
+          "text": "条",
+          "startMs": 537,
+          "endMs": 654
+        },
+        {
+          "text": "冷",
+          "startMs": 664,
+          "endMs": 823
+        },
+        {
+          "text": "知识",
+          "startMs": 834,
+          "endMs": 1258
+        },
+        {
+          "text": "第一",
+          "startMs": 1491,
+          "endMs": 1841
+        },
+        {
+          "text": "扫视",
+          "startMs": 2147,
+          "endMs": 2507
+        },
+        {
+          "text": "抑制",
+          "startMs": 2518,
+          "endMs": 2931
+        },
+        {
+          "text": "让",
+          "startMs": 3016,
+          "endMs": 3154
+        },
+        {
+          "text": "你",
+          "startMs": 3154,
+          "endMs": 3207
+        },
+        {
+          "text": "看",
+          "startMs": 3217,
+          "endMs": 3365
+        },
+        {
+          "text": "不见",
+          "startMs": 3366,
+          "endMs": 3536
+        },
+        {
+          "text": "眼球",
+          "startMs": 3556,
+          "endMs": 3810
+        },
+        {
+          "text": "转动",
+          "startMs": 3821,
+          "endMs": 4139
+        },
+        {
+          "text": "第二",
+          "startMs": 4467,
+          "endMs": 4827
+        },
+        {
+          "text": "大脑",
+          "startMs": 5114,
+          "endMs": 5389
+        },
+        {
+          "text": "每天",
+          "startMs": 5400,
+          "endMs": 5845
+        },
+        {
+          "text": "剪掉",
+          "startMs": 5929,
+          "endMs": 6194
+        },
+        {
+          "text": "你",
+          "startMs": 6194,
+          "endMs": 6279
+        },
+        {
+          "text": "四十分钟",
+          "startMs": 6300,
+          "endMs": 6766
+        },
+        {
+          "text": "盲区",
+          "startMs": 6777,
+          "endMs": 7190
+        },
+        {
+          "text": "第三",
+          "startMs": 7497,
+          "endMs": 7878
+        },
+        {
+          "text": "挂钟",
+          "startMs": 8143,
+          "endMs": 8450
+        },
+        {
+          "text": "第一",
+          "startMs": 8472,
+          "endMs": 8642
+        },
+        {
+          "text": "秒变",
+          "startMs": 8652,
+          "endMs": 8896
+        },
+        {
+          "text": "慢",
+          "startMs": 8895,
+          "endMs": 9160
+        },
+        {
+          "text": "也",
+          "startMs": 9245,
+          "endMs": 9340
+        },
+        {
+          "text": "是",
+          "startMs": 9340,
+          "endMs": 9425
+        },
+        {
+          "text": "大脑",
+          "startMs": 9436,
+          "endMs": 9754
+        },
+        {
+          "text": "倒贴",
+          "startMs": 9775,
+          "endMs": 10040
+        },
+        {
+          "text": "画面",
+          "startMs": 10050,
+          "endMs": 10378
+        },
+        {
+          "text": "现在",
+          "startMs": 10858,
+          "endMs": 11208
+        },
+        {
+          "text": "就",
+          "startMs": 11218,
+          "endMs": 11303
+        },
+        {
+          "text": "去",
+          "startMs": 11303,
+          "endMs": 11377
+        },
+        {
+          "text": "照",
+          "startMs": 11377,
+          "endMs": 11515
+        },
+        {
+          "text": "镜子",
+          "startMs": 11515,
+          "endMs": 11695
+        },
+        {
+          "text": "试试",
+          "startMs": 11706,
+          "endMs": 12109
+        },
+        {
+          "text": "你",
+          "startMs": 12383,
+          "endMs": 12722
+        },
+        {
+          "text": "在",
+          "startMs": 12722,
+          "endMs": 12817
+        },
+        {
+          "text": "镜子",
+          "startMs": 12828,
+          "endMs": 13072
+        },
+        {
+          "text": "里",
+          "startMs": 13072,
+          "endMs": 13379
+        },
+        {
+          "text": "看到",
+          "startMs": 13475,
+          "endMs": 13697
+        },
+        {
+          "text": "眼球",
+          "startMs": 13708,
+          "endMs": 13941
+        },
+        {
+          "text": "动",
+          "startMs": 13941,
+          "endMs": 14058
+        },
+        {
+          "text": "了",
+          "startMs": 14057,
+          "endMs": 14121
+        },
+        {
+          "text": "吗",
+          "startMs": 14121,
+          "endMs": 14343
+        },
+        {
+          "text": "评论区",
+          "startMs": 14820,
+          "endMs": 15254
+        },
+        {
+          "text": "告诉",
+          "startMs": 15275,
+          "endMs": 15529
+        },
+        {
+          "text": "我",
+          "startMs": 15530,
+          "endMs": 15858
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav"
+  },
+  "bgmFile": "bgm/mystery_code.mp3",
+  "totalDurationInFrames": 2741
+}

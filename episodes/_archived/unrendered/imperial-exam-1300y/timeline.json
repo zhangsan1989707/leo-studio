@@ -1,0 +1,2089 @@
+{
+  "slug": "imperial-exam-1300y",
+  "title": "古代状元考的题，和你想象的完全不一样！",
+  "shortTitle": "古代状元考什么？一千年试卷演变",
+  "coverTitle": [
+    "古代状元",
+    "竟考这些题！"
+  ],
+  "topic": "从605年隋炀帝设进士科到1905年废科举，拆解帖经、诗赋、策论、经义到明清八股的试卷演变与贡院四级考场流程",
+  "tags": [
+    "历史科普",
+    "科举制度",
+    "古代状元",
+    "中国古代史",
+    "涨知识"
+  ],
+  "pinQuestion": "如果穿越回古代考科举，你更敢挑战唐朝「写诗赋」、宋朝「写策论」，还是明清「写八股」？评论区扣 1 / 2 / 3！",
+  "contentTrack": "history_deep",
+  "contentFormat": "deep",
+  "theme": "claude",
+  "accountName": "AI风向标",
+  "accountTag": "硬核历史科普",
+  "voice": "zh-CN-YunjianNeural",
+  "rate": "+16%",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.16,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "古代状元考的内容，可能和你想象的完全不一样！很多人以为科举一千年都在考死板的八股文，其实前八百年根本不考八股！",
+      "visual": {
+        "kicker": "正史复盘 · 科举1300年",
+        "emphasis": [
+          "古代状元",
+          "完全不一样",
+          "前八百年"
+        ],
+        "redWords": [
+          "根本不考八股"
+        ],
+        "lines": [
+          {
+            "text": "古代状元考什么？",
+            "tone": "white"
+          },
+          {
+            "text": "前800年根本不考八股！",
+            "tone": "yellow",
+            "at": "根本不考八股"
+          },
+          {
+            "text": "一千年试卷全揭秘",
+            "tone": "red",
+            "at": "完全不一样"
+          }
+        ],
+        "video": {
+          "src": "episodes/imperial-exam-1300y/clips/clip1_exam_hall.mp4",
+          "fallbackImage": "episodes/imperial-exam-1300y/images/hook_exam_hall.png",
+          "placeholderPrompt": "Ancient Chinese imperial examination hall (Gongyuan) at dawn, scholar brushing calligraphy on exam scroll by candlelight, 9:16",
+          "layout": "fullscreen",
+          "playbackRate": 0.78,
+          "badge": "605年—1905年 · 科举真相"
+        },
+        "sfxCues": [
+          {
+            "kind": "drum",
+            "at": "完全不一样",
+            "volume": 0.55,
+            "shake": true
+          }
+        ]
+      },
+      "audioFile": "episodes/imperial-exam-1300y/scene-1-video-hook.mp3",
+      "durationInSeconds": 10.644,
+      "durationInFrames": 320,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "古代",
+          "startMs": 93,
+          "endMs": 459
+        },
+        {
+          "text": "状元",
+          "startMs": 470,
+          "endMs": 804
+        },
+        {
+          "text": "考",
+          "startMs": 815,
+          "endMs": 1009
+        },
+        {
+          "text": "的",
+          "startMs": 1009,
+          "endMs": 1084
+        },
+        {
+          "text": "内容",
+          "startMs": 1095,
+          "endMs": 1472
+        },
+        {
+          "text": "可能",
+          "startMs": 1645,
+          "endMs": 1861
+        },
+        {
+          "text": "和",
+          "startMs": 1871,
+          "endMs": 2000
+        },
+        {
+          "text": "你",
+          "startMs": 2000,
+          "endMs": 2097
+        },
+        {
+          "text": "想象",
+          "startMs": 2108,
+          "endMs": 2550
+        },
+        {
+          "text": "的",
+          "startMs": 2550,
+          "endMs": 2658
+        },
+        {
+          "text": "完全",
+          "startMs": 2679,
+          "endMs": 3110
+        },
+        {
+          "text": "不",
+          "startMs": 3121,
+          "endMs": 3240
+        },
+        {
+          "text": "一样",
+          "startMs": 3240,
+          "endMs": 3563
+        },
+        {
+          "text": "很多",
+          "startMs": 4041,
+          "endMs": 4353
+        },
+        {
+          "text": "人",
+          "startMs": 4353,
+          "endMs": 4450
+        },
+        {
+          "text": "以为",
+          "startMs": 4461,
+          "endMs": 4773
+        },
+        {
+          "text": "科举",
+          "startMs": 4860,
+          "endMs": 5216
+        },
+        {
+          "text": "一千",
+          "startMs": 5226,
+          "endMs": 5614
+        },
+        {
+          "text": "年",
+          "startMs": 5614,
+          "endMs": 5808
+        },
+        {
+          "text": "都",
+          "startMs": 5873,
+          "endMs": 6067
+        },
+        {
+          "text": "在",
+          "startMs": 6067,
+          "endMs": 6186
+        },
+        {
+          "text": "考",
+          "startMs": 6196,
+          "endMs": 6401
+        },
+        {
+          "text": "死板",
+          "startMs": 6401,
+          "endMs": 6735
+        },
+        {
+          "text": "的",
+          "startMs": 6735,
+          "endMs": 6821
+        },
+        {
+          "text": "八股文",
+          "startMs": 6832,
+          "endMs": 7328
+        },
+        {
+          "text": "其实",
+          "startMs": 7565,
+          "endMs": 7845
+        },
+        {
+          "text": "前",
+          "startMs": 7866,
+          "endMs": 8060
+        },
+        {
+          "text": "八百年",
+          "startMs": 8060,
+          "endMs": 8513
+        },
+        {
+          "text": "根本",
+          "startMs": 8631,
+          "endMs": 9030
+        },
+        {
+          "text": "不",
+          "startMs": 9041,
+          "endMs": 9138
+        },
+        {
+          "text": "考",
+          "startMs": 9138,
+          "endMs": 9310
+        },
+        {
+          "text": "八股",
+          "startMs": 9321,
+          "endMs": 9687
+        }
+      ]
+    },
+    {
+      "id": "scene-2-timeline-1300y",
+      "type": "timeline",
+      "narration": "先看时间轴。公元605年隋炀帝大业元年正式设立进士科，打破魏晋门阀垄断；直到1905年清廷下诏废除，科举整整运行了一千三百年。但每个朝代缺什么官，试卷就立刻改考什么题！",
+      "visual": {
+        "kicker": "千年脉络 · 选官即治国",
+        "title": "科举1300年：试卷跟着帝国需求变",
+        "titleAt": "605年",
+        "bgImage": "episodes/imperial-exam-1300y/images/exam_papers_compare.png",
+        "emphasis": [
+          "605年",
+          "隋炀帝",
+          "进士科",
+          "1905年"
+        ],
+        "redWords": [
+          "一千三百年",
+          "立刻改考"
+        ],
+        "events": [
+          {
+            "year": "605年 · 隋唐",
+            "title": "设进士科：帖经 + 诗赋 + 策论",
+            "desc": "打破九品中正制门阀垄断，重才华与时政视野",
+            "at": "605年"
+          },
+          {
+            "year": "1071年 · 北宋",
+            "title": "熙宁变法：废诗赋，改考经义策论",
+            "desc": "王安石力推务实文官，配套糊名誊录防作弊",
+            "highlight": true,
+            "at": "一千三百年"
+          },
+          {
+            "year": "明清至1905年",
+            "title": "四书五经 + 八股文定型",
+            "desc": "标准化阅卷与思想统一，最终于1905年废除",
+            "at": "1905年"
+          }
+        ]
+      },
+      "audioFile": "episodes/imperial-exam-1300y/scene-2-timeline-1300y.mp3",
+      "durationInSeconds": 16.708,
+      "durationInFrames": 502,
+      "startFrame": 320,
+      "words": [
+        {
+          "text": "先",
+          "startMs": 93,
+          "endMs": 373
+        },
+        {
+          "text": "看",
+          "startMs": 373,
+          "endMs": 556
+        },
+        {
+          "text": "时间",
+          "startMs": 567,
+          "endMs": 944
+        },
+        {
+          "text": "轴",
+          "startMs": 944,
+          "endMs": 1149
+        },
+        {
+          "text": "公元",
+          "startMs": 1616,
+          "endMs": 1928
+        },
+        {
+          "text": "605",
+          "startMs": 1950,
+          "endMs": 2467
+        },
+        {
+          "text": "年",
+          "startMs": 2468,
+          "endMs": 2662
+        },
+        {
+          "text": "隋炀帝",
+          "startMs": 2759,
+          "endMs": 3212
+        },
+        {
+          "text": "大业",
+          "startMs": 3233,
+          "endMs": 3513
+        },
+        {
+          "text": "元年",
+          "startMs": 3524,
+          "endMs": 3901
+        },
+        {
+          "text": "正式",
+          "startMs": 3987,
+          "endMs": 4353
+        },
+        {
+          "text": "设立",
+          "startMs": 4364,
+          "endMs": 4676
+        },
+        {
+          "text": "进士科",
+          "startMs": 4698,
+          "endMs": 5183
+        },
+        {
+          "text": "打破",
+          "startMs": 5463,
+          "endMs": 5894
+        },
+        {
+          "text": "魏",
+          "startMs": 5916,
+          "endMs": 6121
+        },
+        {
+          "text": "晋门",
+          "startMs": 6121,
+          "endMs": 6444
+        },
+        {
+          "text": "阀",
+          "startMs": 6444,
+          "endMs": 6595
+        },
+        {
+          "text": "垄断",
+          "startMs": 6606,
+          "endMs": 6940
+        },
+        {
+          "text": "直到",
+          "startMs": 7220,
+          "endMs": 7543
+        },
+        {
+          "text": "1905",
+          "startMs": 7554,
+          "endMs": 8201
+        },
+        {
+          "text": "年",
+          "startMs": 8200,
+          "endMs": 8383
+        },
+        {
+          "text": "清廷",
+          "startMs": 8481,
+          "endMs": 8934
+        },
+        {
+          "text": "下诏",
+          "startMs": 8955,
+          "endMs": 9332
+        },
+        {
+          "text": "废除",
+          "startMs": 9343,
+          "endMs": 9731
+        },
+        {
+          "text": "科举",
+          "startMs": 9935,
+          "endMs": 10312
+        },
+        {
+          "text": "整整",
+          "startMs": 10334,
+          "endMs": 10711
+        },
+        {
+          "text": "运行",
+          "startMs": 10722,
+          "endMs": 11024
+        },
+        {
+          "text": "了",
+          "startMs": 11024,
+          "endMs": 11110
+        },
+        {
+          "text": "一千三百",
+          "startMs": 11131,
+          "endMs": 11788
+        },
+        {
+          "text": "年",
+          "startMs": 11789,
+          "endMs": 11972
+        },
+        {
+          "text": "但",
+          "startMs": 12457,
+          "endMs": 12576
+        },
+        {
+          "text": "每个",
+          "startMs": 12586,
+          "endMs": 12845
+        },
+        {
+          "text": "朝代",
+          "startMs": 12856,
+          "endMs": 13255
+        },
+        {
+          "text": "缺",
+          "startMs": 13276,
+          "endMs": 13459
+        },
+        {
+          "text": "什么",
+          "startMs": 13459,
+          "endMs": 13642
+        },
+        {
+          "text": "官",
+          "startMs": 13653,
+          "endMs": 13858
+        },
+        {
+          "text": "试卷",
+          "startMs": 14116,
+          "endMs": 14515
+        },
+        {
+          "text": "就",
+          "startMs": 14526,
+          "endMs": 14666
+        },
+        {
+          "text": "立刻",
+          "startMs": 14666,
+          "endMs": 14989
+        },
+        {
+          "text": "改考",
+          "startMs": 15000,
+          "endMs": 15323
+        },
+        {
+          "text": "什么",
+          "startMs": 15345,
+          "endMs": 15528
+        },
+        {
+          "text": "题",
+          "startMs": 15528,
+          "endMs": 15722
+        }
+      ]
+    },
+    {
+      "id": "scene-3-media-tang-song",
+      "type": "media",
+      "narration": "先看唐朝试卷长啥样。明经科考“帖经”，就像今天的古文默写填空，把经书遮住一行让你背；最难的进士科却考“诗赋”和“时务策论”，既要写得一手惊艳诗文，又要能当场给朝廷写治国方案！",
+      "visual": {
+        "kicker": "第一阶段 · 盛唐试卷面",
+        "title": "唐朝：默写「帖经」+ 诗赋与治国策论",
+        "titleAt": "唐朝试卷",
+        "bgImage": "episodes/imperial-exam-1300y/images/exam_papers_compare.png",
+        "emphasis": [
+          "帖经",
+          "默写填空",
+          "诗赋",
+          "时务策论"
+        ],
+        "redWords": [
+          "最难的进士科",
+          "治国方案"
+        ],
+        "media": {
+          "src": "episodes/imperial-exam-1300y/images/exam_papers_compare.png",
+          "aspect": "16:9",
+          "badge": "唐代进士科 · 诗赋策论",
+          "caption": "唐人称「三十老明经，五十少进士」，考进士拼的是文学才华与政论眼光",
+          "pan": "zoom-in",
+          "at": "唐朝试卷"
+        },
+        "explain": {
+          "text": "盛唐气象开放，朝廷要的是才思敏捷、有大局观的通才",
+          "tone": "yellow",
+          "at": "治国方案"
+        }
+      },
+      "audioFile": "episodes/imperial-exam-1300y/scene-3-media-tang-song.mp3",
+      "durationInSeconds": 15.436,
+      "durationInFrames": 464,
+      "startFrame": 822,
+      "words": [
+        {
+          "text": "先",
+          "startMs": 93,
+          "endMs": 319
+        },
+        {
+          "text": "看",
+          "startMs": 319,
+          "endMs": 481
+        },
+        {
+          "text": "唐朝",
+          "startMs": 492,
+          "endMs": 858
+        },
+        {
+          "text": "试卷",
+          "startMs": 869,
+          "endMs": 1268
+        },
+        {
+          "text": "长",
+          "startMs": 1289,
+          "endMs": 1451
+        },
+        {
+          "text": "啥样",
+          "startMs": 1451,
+          "endMs": 1882
+        },
+        {
+          "text": "明经",
+          "startMs": 2360,
+          "endMs": 2662
+        },
+        {
+          "text": "科考",
+          "startMs": 2672,
+          "endMs": 2974
+        },
+        {
+          "text": "帖经",
+          "startMs": 2985,
+          "endMs": 3416
+        },
+        {
+          "text": "就",
+          "startMs": 3621,
+          "endMs": 3772
+        },
+        {
+          "text": "像",
+          "startMs": 3772,
+          "endMs": 3912
+        },
+        {
+          "text": "今天",
+          "startMs": 3933,
+          "endMs": 4235
+        },
+        {
+          "text": "的",
+          "startMs": 4235,
+          "endMs": 4332
+        },
+        {
+          "text": "古文默",
+          "startMs": 4343,
+          "endMs": 4806
+        },
+        {
+          "text": "写",
+          "startMs": 4903,
+          "endMs": 5086
+        },
+        {
+          "text": "填空",
+          "startMs": 5086,
+          "endMs": 5452
+        },
+        {
+          "text": "把",
+          "startMs": 5700,
+          "endMs": 5819
+        },
+        {
+          "text": "经书",
+          "startMs": 5830,
+          "endMs": 6164
+        },
+        {
+          "text": "遮住",
+          "startMs": 6185,
+          "endMs": 6487
+        },
+        {
+          "text": "一",
+          "startMs": 6498,
+          "endMs": 6606
+        },
+        {
+          "text": "行",
+          "startMs": 6606,
+          "endMs": 6768
+        },
+        {
+          "text": "让",
+          "startMs": 6789,
+          "endMs": 6918
+        },
+        {
+          "text": "你",
+          "startMs": 6918,
+          "endMs": 7026
+        },
+        {
+          "text": "背",
+          "startMs": 7026,
+          "endMs": 7166
+        },
+        {
+          "text": "最",
+          "startMs": 7446,
+          "endMs": 7705
+        },
+        {
+          "text": "难",
+          "startMs": 7705,
+          "endMs": 7867
+        },
+        {
+          "text": "的",
+          "startMs": 7866,
+          "endMs": 7941
+        },
+        {
+          "text": "进士科",
+          "startMs": 7953,
+          "endMs": 8427
+        },
+        {
+          "text": "却",
+          "startMs": 8534,
+          "endMs": 8750
+        },
+        {
+          "text": "考",
+          "startMs": 8750,
+          "endMs": 8933
+        },
+        {
+          "text": "诗",
+          "startMs": 8955,
+          "endMs": 9160
+        },
+        {
+          "text": "赋",
+          "startMs": 9160,
+          "endMs": 9332
+        },
+        {
+          "text": "和",
+          "startMs": 9450,
+          "endMs": 9601
+        },
+        {
+          "text": "时务",
+          "startMs": 9612,
+          "endMs": 9935
+        },
+        {
+          "text": "策论",
+          "startMs": 9946,
+          "endMs": 10291
+        },
+        {
+          "text": "既要",
+          "startMs": 10506,
+          "endMs": 10775
+        },
+        {
+          "text": "写",
+          "startMs": 10787,
+          "endMs": 10981
+        },
+        {
+          "text": "得",
+          "startMs": 10981,
+          "endMs": 11078
+        },
+        {
+          "text": "一手",
+          "startMs": 11088,
+          "endMs": 11400
+        },
+        {
+          "text": "惊艳",
+          "startMs": 11422,
+          "endMs": 11734
+        },
+        {
+          "text": "诗文",
+          "startMs": 11735,
+          "endMs": 12080
+        },
+        {
+          "text": "又要",
+          "startMs": 12317,
+          "endMs": 12576
+        },
+        {
+          "text": "能",
+          "startMs": 12586,
+          "endMs": 12705
+        },
+        {
+          "text": "当场",
+          "startMs": 12726,
+          "endMs": 13082
+        },
+        {
+          "text": "给",
+          "startMs": 13093,
+          "endMs": 13201
+        },
+        {
+          "text": "朝廷",
+          "startMs": 13211,
+          "endMs": 13621
+        },
+        {
+          "text": "写",
+          "startMs": 13642,
+          "endMs": 13836
+        },
+        {
+          "text": "治国",
+          "startMs": 13836,
+          "endMs": 14127
+        },
+        {
+          "text": "方案",
+          "startMs": 14138,
+          "endMs": 14440
+        }
+      ]
+    },
+    {
+      "id": "scene-4-versus-song-ming",
+      "type": "versus",
+      "narration": "但到了北宋，画风突变！王安石在熙宁变法中直接喊停诗赋，认为写诗救不了财政和边防，改考“经义”与“策论”选拔实干文官。可到了明清，朝廷又锁死《四书五经》，发明了严格对偶、分八段作答的“八股文”。",
+      "visual": {
+        "kicker": "试卷大对比 · 宋代 vs 明清",
+        "title": "为什么从「务实策论」变成了「八股文」？",
+        "titleAt": "画风突变",
+        "bgImage": "episodes/imperial-exam-1300y/images/song_grading_hall.png",
+        "emphasis": [
+          "王安石",
+          "熙宁变法",
+          "经义",
+          "四书五经"
+        ],
+        "redWords": [
+          "喊停诗赋",
+          "八股文"
+        ],
+        "left": {
+          "name": "北宋 · 经义与策论",
+          "tag": "王安石熙宁变法",
+          "badge": "务实治国",
+          "points": [
+            {
+              "text": "废诗赋，专考财政、边防等时务策论",
+              "tone": "white",
+              "at": "熙宁变法"
+            },
+            {
+              "text": "推行糊名、誊录制度，大幅提升寒门公平",
+              "tone": "green",
+              "at": "实干文官"
+            }
+          ],
+          "at": "王安石"
+        },
+        "right": {
+          "name": "明清 · 四书八股文",
+          "tag": "朱熹注本为唯一标准",
+          "badge": "高度标准化",
+          "points": [
+            {
+              "text": "破题承题到束股，严守八段对偶格式",
+              "tone": "white",
+              "at": "四书五经"
+            },
+            {
+              "text": "百万考生流水线客观阅卷，却越考越僵化",
+              "tone": "red",
+              "at": "八股文"
+            }
+          ],
+          "at": "明清"
+        },
+        "verdict": {
+          "text": "八股文最初是为了「百万考生统一标准防舞弊」，后期才沦为思想牢笼",
+          "tone": "yellow",
+          "at": "八股文"
+        },
+        "engagePrompt": {
+          "text": "唐诗赋 / 宋策论 / 明清八股，你敢考哪种？评论区选！",
+          "at": "八股文",
+          "tone": "yellow"
+        }
+      },
+      "audioFile": "episodes/imperial-exam-1300y/scene-4-versus-song-ming.mp3",
+      "durationInSeconds": 17.14,
+      "durationInFrames": 515,
+      "startFrame": 1286,
+      "words": [
+        {
+          "text": "但",
+          "startMs": 93,
+          "endMs": 298
+        },
+        {
+          "text": "到",
+          "startMs": 298,
+          "endMs": 417
+        },
+        {
+          "text": "了",
+          "startMs": 416,
+          "endMs": 502
+        },
+        {
+          "text": "北宋",
+          "startMs": 513,
+          "endMs": 912
+        },
+        {
+          "text": "画风",
+          "startMs": 1128,
+          "endMs": 1559
+        },
+        {
+          "text": "突变",
+          "startMs": 1569,
+          "endMs": 1946
+        },
+        {
+          "text": "王安石",
+          "startMs": 2435,
+          "endMs": 2920
+        },
+        {
+          "text": "在",
+          "startMs": 2931,
+          "endMs": 3093
+        },
+        {
+          "text": "熙宁",
+          "startMs": 3093,
+          "endMs": 3405
+        },
+        {
+          "text": "变法",
+          "startMs": 3416,
+          "endMs": 3718
+        },
+        {
+          "text": "中",
+          "startMs": 3718,
+          "endMs": 3901
+        },
+        {
+          "text": "直接",
+          "startMs": 4009,
+          "endMs": 4332
+        },
+        {
+          "text": "喊",
+          "startMs": 4343,
+          "endMs": 4548
+        },
+        {
+          "text": "停",
+          "startMs": 4547,
+          "endMs": 4709
+        },
+        {
+          "text": "诗",
+          "startMs": 4709,
+          "endMs": 4871
+        },
+        {
+          "text": "赋",
+          "startMs": 4871,
+          "endMs": 5022
+        },
+        {
+          "text": "认为",
+          "startMs": 5269,
+          "endMs": 5463
+        },
+        {
+          "text": "写诗",
+          "startMs": 5474,
+          "endMs": 5884
+        },
+        {
+          "text": "救",
+          "startMs": 5905,
+          "endMs": 6067
+        },
+        {
+          "text": "不了",
+          "startMs": 6067,
+          "endMs": 6272
+        },
+        {
+          "text": "财政",
+          "startMs": 6293,
+          "endMs": 6670
+        },
+        {
+          "text": "和",
+          "startMs": 6692,
+          "endMs": 6800
+        },
+        {
+          "text": "边防",
+          "startMs": 6810,
+          "endMs": 7187
+        },
+        {
+          "text": "改考",
+          "startMs": 7360,
+          "endMs": 7705
+        },
+        {
+          "text": "经义",
+          "startMs": 7705,
+          "endMs": 8039
+        },
+        {
+          "text": "与",
+          "startMs": 8125,
+          "endMs": 8244
+        },
+        {
+          "text": "策论",
+          "startMs": 8254,
+          "endMs": 8620
+        },
+        {
+          "text": "选拔",
+          "startMs": 8707,
+          "endMs": 9063
+        },
+        {
+          "text": "实干",
+          "startMs": 9084,
+          "endMs": 9504
+        },
+        {
+          "text": "文官",
+          "startMs": 9515,
+          "endMs": 9849
+        },
+        {
+          "text": "可到",
+          "startMs": 10345,
+          "endMs": 10647
+        },
+        {
+          "text": "了",
+          "startMs": 10647,
+          "endMs": 10712
+        },
+        {
+          "text": "明清",
+          "startMs": 10722,
+          "endMs": 11099
+        },
+        {
+          "text": "朝廷",
+          "startMs": 11369,
+          "endMs": 11746
+        },
+        {
+          "text": "又",
+          "startMs": 11756,
+          "endMs": 11928
+        },
+        {
+          "text": "锁",
+          "startMs": 11929,
+          "endMs": 12123
+        },
+        {
+          "text": "死",
+          "startMs": 12123,
+          "endMs": 12360
+        },
+        {
+          "text": "四书五经",
+          "startMs": 12392,
+          "endMs": 13125
+        },
+        {
+          "text": "发明",
+          "startMs": 13319,
+          "endMs": 13664
+        },
+        {
+          "text": "了",
+          "startMs": 13664,
+          "endMs": 13750
+        },
+        {
+          "text": "严格",
+          "startMs": 13772,
+          "endMs": 14117
+        },
+        {
+          "text": "对偶",
+          "startMs": 14127,
+          "endMs": 14407
+        },
+        {
+          "text": "分",
+          "startMs": 14644,
+          "endMs": 14860
+        },
+        {
+          "text": "八段",
+          "startMs": 14860,
+          "endMs": 15194
+        },
+        {
+          "text": "作答",
+          "startMs": 15205,
+          "endMs": 15539
+        },
+        {
+          "text": "的",
+          "startMs": 15539,
+          "endMs": 15625
+        },
+        {
+          "text": "八股文",
+          "startMs": 15636,
+          "endMs": 16142
+        }
+      ]
+    },
+    {
+      "id": "scene-5-media-gongyuan",
+      "type": "media",
+      "narration": "不仅题型变，考场本身也是一场极限生存赛。明清乡试和会试都在戒备森严的“贡院”举行，考生独自关在巴掌大的“号舍”单间里，连考三场整整九天！白天在木板上答题，晚上把木板拼起来当床睡。",
+      "visual": {
+        "kicker": "考场实景 · 贡院号舍剖面",
+        "title": "关在单间连考九天：古代高考有多狠？",
+        "titleAt": "贡院",
+        "bgImage": "episodes/imperial-exam-1300y/images/gongyuan_booths.png",
+        "emphasis": [
+          "贡院",
+          "号舍",
+          "连考三场"
+        ],
+        "redWords": [
+          "整整九天",
+          "极限生存赛"
+        ],
+        "media": {
+          "src": "episodes/imperial-exam-1300y/images/gongyuan_booths.png",
+          "aspect": "16:9",
+          "badge": "江南贡院 · 号舍剖面示意",
+          "caption": "一人一间号舍，吃喝拉撒睡全在里面，拼的不仅是才学更是体魄",
+          "pan": "pan-right",
+          "at": "贡院"
+        },
+        "explain": {
+          "text": "三场九天七夜，从经义到策论全靠手写毛笔完成",
+          "tone": "yellow",
+          "at": "整整九天"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "整整九天",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/imperial-exam-1300y/scene-5-media-gongyuan.mp3",
+      "durationInSeconds": 16.132,
+      "durationInFrames": 484,
+      "startFrame": 1801,
+      "words": [
+        {
+          "text": "不仅",
+          "startMs": 93,
+          "endMs": 330
+        },
+        {
+          "text": "题",
+          "startMs": 352,
+          "endMs": 514
+        },
+        {
+          "text": "型变",
+          "startMs": 513,
+          "endMs": 815
+        },
+        {
+          "text": "考场",
+          "startMs": 988,
+          "endMs": 1344
+        },
+        {
+          "text": "本身",
+          "startMs": 1354,
+          "endMs": 1720
+        },
+        {
+          "text": "也",
+          "startMs": 1806,
+          "endMs": 1957
+        },
+        {
+          "text": "是",
+          "startMs": 1957,
+          "endMs": 2043
+        },
+        {
+          "text": "一",
+          "startMs": 2054,
+          "endMs": 2140
+        },
+        {
+          "text": "场",
+          "startMs": 2140,
+          "endMs": 2377
+        },
+        {
+          "text": "极限",
+          "startMs": 2399,
+          "endMs": 2841
+        },
+        {
+          "text": "生存",
+          "startMs": 2852,
+          "endMs": 3175
+        },
+        {
+          "text": "赛",
+          "startMs": 3175,
+          "endMs": 3337
+        },
+        {
+          "text": "明清乡试",
+          "startMs": 3815,
+          "endMs": 4408
+        },
+        {
+          "text": "和",
+          "startMs": 4418,
+          "endMs": 4515
+        },
+        {
+          "text": "会试",
+          "startMs": 4526,
+          "endMs": 4914
+        },
+        {
+          "text": "都",
+          "startMs": 5022,
+          "endMs": 5194
+        },
+        {
+          "text": "在",
+          "startMs": 5194,
+          "endMs": 5345
+        },
+        {
+          "text": "戒备森严",
+          "startMs": 5366,
+          "endMs": 6023
+        },
+        {
+          "text": "的",
+          "startMs": 6024,
+          "endMs": 6132
+        },
+        {
+          "text": "贡院",
+          "startMs": 6142,
+          "endMs": 6444
+        },
+        {
+          "text": "举行",
+          "startMs": 6455,
+          "endMs": 6821
+        },
+        {
+          "text": "考生",
+          "startMs": 7123,
+          "endMs": 7489
+        },
+        {
+          "text": "独自",
+          "startMs": 7511,
+          "endMs": 7802
+        },
+        {
+          "text": "关",
+          "startMs": 7812,
+          "endMs": 7963
+        },
+        {
+          "text": "在",
+          "startMs": 7963,
+          "endMs": 8114
+        },
+        {
+          "text": "巴",
+          "startMs": 8125,
+          "endMs": 8330
+        },
+        {
+          "text": "掌大",
+          "startMs": 8330,
+          "endMs": 8653
+        },
+        {
+          "text": "的",
+          "startMs": 8653,
+          "endMs": 8728
+        },
+        {
+          "text": "号",
+          "startMs": 8750,
+          "endMs": 8955
+        },
+        {
+          "text": "舍",
+          "startMs": 8955,
+          "endMs": 9095
+        },
+        {
+          "text": "单间",
+          "startMs": 9106,
+          "endMs": 9451
+        },
+        {
+          "text": "里",
+          "startMs": 9450,
+          "endMs": 9579
+        },
+        {
+          "text": "连",
+          "startMs": 9860,
+          "endMs": 10032
+        },
+        {
+          "text": "考",
+          "startMs": 10032,
+          "endMs": 10194
+        },
+        {
+          "text": "三",
+          "startMs": 10205,
+          "endMs": 10410
+        },
+        {
+          "text": "场",
+          "startMs": 10410,
+          "endMs": 10615
+        },
+        {
+          "text": "整整",
+          "startMs": 10636,
+          "endMs": 11056
+        },
+        {
+          "text": "九天",
+          "startMs": 11067,
+          "endMs": 11477
+        },
+        {
+          "text": "白天",
+          "startMs": 11972,
+          "endMs": 12295
+        },
+        {
+          "text": "在",
+          "startMs": 12306,
+          "endMs": 12425
+        },
+        {
+          "text": "木板",
+          "startMs": 12435,
+          "endMs": 12704
+        },
+        {
+          "text": "上",
+          "startMs": 12705,
+          "endMs": 12824
+        },
+        {
+          "text": "答题",
+          "startMs": 12834,
+          "endMs": 13233
+        },
+        {
+          "text": "晚上",
+          "startMs": 13491,
+          "endMs": 13760
+        },
+        {
+          "text": "把",
+          "startMs": 13772,
+          "endMs": 13880
+        },
+        {
+          "text": "木板",
+          "startMs": 13890,
+          "endMs": 14224
+        },
+        {
+          "text": "拼",
+          "startMs": 14246,
+          "endMs": 14418
+        },
+        {
+          "text": "起来",
+          "startMs": 14418,
+          "endMs": 14623
+        },
+        {
+          "text": "当",
+          "startMs": 14644,
+          "endMs": 14795
+        },
+        {
+          "text": "床睡",
+          "startMs": 14795,
+          "endMs": 15161
+        }
+      ]
+    },
+    {
+      "id": "scene-6-video-palace",
+      "type": "video",
+      "narration": "撑过九天号舍，才算拿到最高舞台的入场券。明清科举要连闯四关：先考院试中秀才，再过乡试中举人，接着进京会试中贡士，最后走进皇宫参加皇帝亲自主持的“殿试”，一甲前三名就是状元、榜眼、探花！",
+      "visual": {
+        "kicker": "终极晋升 · 皇宫殿试",
+        "emphasis": [
+          "院试",
+          "乡试",
+          "会试",
+          "殿试"
+        ],
+        "redWords": [
+          "皇帝亲自主持",
+          "状元、榜眼、探花"
+        ],
+        "lines": [
+          {
+            "text": "院试 → 乡试 → 会试",
+            "tone": "white"
+          },
+          {
+            "text": "皇帝亲自主持殿试！",
+            "tone": "yellow",
+            "at": "皇帝亲自主持"
+          },
+          {
+            "text": "一甲状元 · 榜眼 · 探花",
+            "tone": "red",
+            "at": "状元、榜眼、探花"
+          }
+        ],
+        "explain": {
+          "text": "殿试只排三甲名次不淘汰人，考题依然是皇帝亲出的「时务策问」",
+          "tone": "yellow",
+          "at": "殿试"
+        },
+        "video": {
+          "src": "episodes/imperial-exam-1300y/clips/clip2_palace_exam.mp4",
+          "fallbackImage": "episodes/imperial-exam-1300y/images/palace_exam.png",
+          "placeholderPrompt": "Ming Dynasty Palace Examination inside grand imperial courtyard, scholars writing calligraphy scrolls in morning sunbeams, 9:16",
+          "layout": "fullscreen",
+          "playbackRate": 0.58,
+          "badge": "皇宫殿试 · 一甲及第"
+        },
+        "sfxCues": [
+          {
+            "kind": "drum",
+            "at": "皇帝亲自主持",
+            "volume": 0.65,
+            "shake": true
+          },
+          {
+            "kind": "ding",
+            "at": "状元、榜眼、探花",
+            "volume": 0.65,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/imperial-exam-1300y/scene-6-video-palace.mp3",
+      "durationInSeconds": 17.26,
+      "durationInFrames": 518,
+      "startFrame": 2285,
+      "words": [
+        {
+          "text": "撑",
+          "startMs": 93,
+          "endMs": 287
+        },
+        {
+          "text": "过",
+          "startMs": 287,
+          "endMs": 459
+        },
+        {
+          "text": "九天",
+          "startMs": 470,
+          "endMs": 815
+        },
+        {
+          "text": "号",
+          "startMs": 815,
+          "endMs": 987
+        },
+        {
+          "text": "舍",
+          "startMs": 988,
+          "endMs": 1171
+        },
+        {
+          "text": "才",
+          "startMs": 1462,
+          "endMs": 1656
+        },
+        {
+          "text": "算",
+          "startMs": 1656,
+          "endMs": 1796
+        },
+        {
+          "text": "拿到",
+          "startMs": 1796,
+          "endMs": 2098
+        },
+        {
+          "text": "最高",
+          "startMs": 2108,
+          "endMs": 2474
+        },
+        {
+          "text": "舞台",
+          "startMs": 2485,
+          "endMs": 2851
+        },
+        {
+          "text": "的",
+          "startMs": 2852,
+          "endMs": 2917
+        },
+        {
+          "text": "入场券",
+          "startMs": 2927,
+          "endMs": 3466
+        },
+        {
+          "text": "明清科",
+          "startMs": 3955,
+          "endMs": 4386
+        },
+        {
+          "text": "举要",
+          "startMs": 4397,
+          "endMs": 4720
+        },
+        {
+          "text": "连",
+          "startMs": 4795,
+          "endMs": 4935
+        },
+        {
+          "text": "闯",
+          "startMs": 4946,
+          "endMs": 5162
+        },
+        {
+          "text": "四关",
+          "startMs": 5162,
+          "endMs": 5474
+        },
+        {
+          "text": "先考院",
+          "startMs": 5733,
+          "endMs": 6207
+        },
+        {
+          "text": "试中秀",
+          "startMs": 6218,
+          "endMs": 6724
+        },
+        {
+          "text": "才",
+          "startMs": 6724,
+          "endMs": 6983
+        },
+        {
+          "text": "再",
+          "startMs": 7134,
+          "endMs": 7317
+        },
+        {
+          "text": "过乡",
+          "startMs": 7328,
+          "endMs": 7651
+        },
+        {
+          "text": "试",
+          "startMs": 7651,
+          "endMs": 7802
+        },
+        {
+          "text": "中",
+          "startMs": 7802,
+          "endMs": 7953
+        },
+        {
+          "text": "举人",
+          "startMs": 7963,
+          "endMs": 8286
+        },
+        {
+          "text": "接着",
+          "startMs": 8448,
+          "endMs": 8696
+        },
+        {
+          "text": "进京会",
+          "startMs": 8707,
+          "endMs": 9192
+        },
+        {
+          "text": "试",
+          "startMs": 9203,
+          "endMs": 9365
+        },
+        {
+          "text": "中",
+          "startMs": 9364,
+          "endMs": 9547
+        },
+        {
+          "text": "贡士",
+          "startMs": 9558,
+          "endMs": 9881
+        },
+        {
+          "text": "最后",
+          "startMs": 10097,
+          "endMs": 10442
+        },
+        {
+          "text": "走进",
+          "startMs": 10453,
+          "endMs": 10755
+        },
+        {
+          "text": "皇宫",
+          "startMs": 10765,
+          "endMs": 11153
+        },
+        {
+          "text": "参加",
+          "startMs": 11250,
+          "endMs": 11562
+        },
+        {
+          "text": "皇帝",
+          "startMs": 11573,
+          "endMs": 11950
+        },
+        {
+          "text": "亲自",
+          "startMs": 11972,
+          "endMs": 12360
+        },
+        {
+          "text": "主持",
+          "startMs": 12371,
+          "endMs": 12683
+        },
+        {
+          "text": "的",
+          "startMs": 12683,
+          "endMs": 12758
+        },
+        {
+          "text": "殿试",
+          "startMs": 12769,
+          "endMs": 13081
+        },
+        {
+          "text": "一",
+          "startMs": 13330,
+          "endMs": 13535
+        },
+        {
+          "text": "甲",
+          "startMs": 13534,
+          "endMs": 13696
+        },
+        {
+          "text": "前三名",
+          "startMs": 13707,
+          "endMs": 14332
+        },
+        {
+          "text": "就",
+          "startMs": 14418,
+          "endMs": 14612
+        },
+        {
+          "text": "是",
+          "startMs": 14612,
+          "endMs": 14709
+        },
+        {
+          "text": "状元",
+          "startMs": 14720,
+          "endMs": 15065
+        },
+        {
+          "text": "榜眼",
+          "startMs": 15226,
+          "endMs": 15646
+        },
+        {
+          "text": "探花",
+          "startMs": 15819,
+          "endMs": 16293
+        }
+      ]
+    },
+    {
+      "id": "scene-7-flow-ladder",
+      "type": "flow",
+      "narration": "回头看科举一千三百年，它从来不是一成不变的死记硬背。从唐朝重文采、宋朝重实干到明清重标准，每一张试卷背后，都是古代帝国在「公平防弊」与「选拔治国人才」之间反复权衡的真实缩影。",
+      "visual": {
+        "kicker": "底层逻辑 · 试卷即国策",
+        "title": "四级考场流程图解：寒门跃迁的唯一阶梯",
+        "titleAt": "一千三百年",
+        "bgImage": "episodes/imperial-exam-1300y/images/palace_exam.png",
+        "emphasis": [
+          "唐朝重文采",
+          "宋朝重实干",
+          "明清重标准"
+        ],
+        "redWords": [
+          "公平防弊",
+          "治国人才"
+        ],
+        "nodes": [
+          {
+            "icon": "📜",
+            "title": "院试 → 秀才 / 乡试 → 举人",
+            "desc": "地方县府起步，三年一次省城秋闱过关才算踏入仕途",
+            "at": "唐朝重文采"
+          },
+          {
+            "icon": "🏛️",
+            "title": "会试 → 贡士 / 殿试 → 进士",
+            "desc": "京城春闱层层筛选，最终皇宫策问定状元榜眼探花",
+            "at": "宋朝重实干"
+          },
+          {
+            "icon": "⚖️",
+            "title": "核心权衡：公平 vs 活力",
+            "desc": "糊名誊录守住了公平，过度八股却锁死了近代转型",
+            "at": "公平防弊"
+          }
+        ]
+      },
+      "audioFile": "episodes/imperial-exam-1300y/scene-7-flow-ladder.mp3",
+      "durationInSeconds": 16.108,
+      "durationInFrames": 484,
+      "startFrame": 2803,
+      "words": [
+        {
+          "text": "回头",
+          "startMs": 93,
+          "endMs": 492
+        },
+        {
+          "text": "看",
+          "startMs": 600,
+          "endMs": 783
+        },
+        {
+          "text": "科举",
+          "startMs": 783,
+          "endMs": 1095
+        },
+        {
+          "text": "一千三百",
+          "startMs": 1117,
+          "endMs": 1774
+        },
+        {
+          "text": "年",
+          "startMs": 1774,
+          "endMs": 1936
+        },
+        {
+          "text": "它",
+          "startMs": 2162,
+          "endMs": 2259
+        },
+        {
+          "text": "从来",
+          "startMs": 2270,
+          "endMs": 2658
+        },
+        {
+          "text": "不是",
+          "startMs": 2669,
+          "endMs": 2906
+        },
+        {
+          "text": "一成不变",
+          "startMs": 2927,
+          "endMs": 3584
+        },
+        {
+          "text": "的",
+          "startMs": 3584,
+          "endMs": 3681
+        },
+        {
+          "text": "死记硬背",
+          "startMs": 3703,
+          "endMs": 4414
+        },
+        {
+          "text": "从",
+          "startMs": 4892,
+          "endMs": 5129
+        },
+        {
+          "text": "唐朝",
+          "startMs": 5140,
+          "endMs": 5560
+        },
+        {
+          "text": "重文采",
+          "startMs": 5571,
+          "endMs": 6056
+        },
+        {
+          "text": "宋朝",
+          "startMs": 6293,
+          "endMs": 6659
+        },
+        {
+          "text": "重实",
+          "startMs": 6670,
+          "endMs": 6972
+        },
+        {
+          "text": "干",
+          "startMs": 6983,
+          "endMs": 7145
+        },
+        {
+          "text": "到",
+          "startMs": 7144,
+          "endMs": 7295
+        },
+        {
+          "text": "明",
+          "startMs": 7317,
+          "endMs": 7500
+        },
+        {
+          "text": "清重",
+          "startMs": 7500,
+          "endMs": 7812
+        },
+        {
+          "text": "标准",
+          "startMs": 7823,
+          "endMs": 8179
+        },
+        {
+          "text": "每",
+          "startMs": 8438,
+          "endMs": 8589
+        },
+        {
+          "text": "一",
+          "startMs": 8588,
+          "endMs": 8739
+        },
+        {
+          "text": "张",
+          "startMs": 8739,
+          "endMs": 8890
+        },
+        {
+          "text": "试卷",
+          "startMs": 8912,
+          "endMs": 9192
+        },
+        {
+          "text": "背后",
+          "startMs": 9203,
+          "endMs": 9515
+        },
+        {
+          "text": "都",
+          "startMs": 9677,
+          "endMs": 9871
+        },
+        {
+          "text": "是",
+          "startMs": 9871,
+          "endMs": 10022
+        },
+        {
+          "text": "古代",
+          "startMs": 10032,
+          "endMs": 10334
+        },
+        {
+          "text": "帝国",
+          "startMs": 10345,
+          "endMs": 10690
+        },
+        {
+          "text": "在",
+          "startMs": 10797,
+          "endMs": 10991
+        },
+        {
+          "text": "公平",
+          "startMs": 11013,
+          "endMs": 11358
+        },
+        {
+          "text": "防弊",
+          "startMs": 11369,
+          "endMs": 11735
+        },
+        {
+          "text": "与",
+          "startMs": 11756,
+          "endMs": 11896
+        },
+        {
+          "text": "选拔",
+          "startMs": 11907,
+          "endMs": 12295
+        },
+        {
+          "text": "治国",
+          "startMs": 12317,
+          "endMs": 12694
+        },
+        {
+          "text": "人才",
+          "startMs": 12705,
+          "endMs": 13039
+        },
+        {
+          "text": "之间",
+          "startMs": 13060,
+          "endMs": 13372
+        },
+        {
+          "text": "反复",
+          "startMs": 13459,
+          "endMs": 13847
+        },
+        {
+          "text": "权衡",
+          "startMs": 13858,
+          "endMs": 14332
+        },
+        {
+          "text": "的",
+          "startMs": 14332,
+          "endMs": 14440
+        },
+        {
+          "text": "真实",
+          "startMs": 14450,
+          "endMs": 14806
+        },
+        {
+          "text": "缩影",
+          "startMs": 14817,
+          "endMs": 15129
+        }
+      ]
+    },
+    {
+      "id": "scene-8-outro",
+      "type": "outro",
+      "narration": "穿越回去考科举，你选唐朝写诗还是宋朝写策论？评论区扣 1 或 2！",
+      "visual": {
+        "kicker": "互动站队 · 古代科举",
+        "bgImage": "episodes/imperial-exam-1300y/images/hook_exam_hall.png",
+        "emphasis": [
+          "唐朝写诗",
+          "宋朝写策论"
+        ],
+        "checklist": [
+          {
+            "text": "唐考诗赋策论，宋改经义实干，明清定型八股",
+            "at": "唐朝写诗"
+          },
+          {
+            "text": "院试→乡试→会试→殿试，九天号舍闯四关",
+            "at": "宋朝写策论"
+          }
+        ],
+        "question": "穿越考科举：扣 1 选唐朝写诗赋，扣 2 选宋朝写策论，扣 3 挑战明清八股！",
+        "cta": "关注「AI风向标」· 用正史拆解硬核中国史",
+        "engagePrompt": {
+          "text": "扣 1 唐朝写诗 ｜ 扣 2 宋朝策论 👇",
+          "at": "扣 1 或 2",
+          "tone": "yellow"
+        }
+      },
+      "audioFile": "episodes/imperial-exam-1300y/scene-8-outro.mp3",
+      "durationInSeconds": 6.922,
+      "durationInFrames": 208,
+      "startFrame": 3287,
+      "words": [
+        {
+          "text": "穿越",
+          "startMs": 93,
+          "endMs": 438
+        },
+        {
+          "text": "回去",
+          "startMs": 449,
+          "endMs": 772
+        },
+        {
+          "text": "考科",
+          "startMs": 794,
+          "endMs": 1128
+        },
+        {
+          "text": "举",
+          "startMs": 1128,
+          "endMs": 1311
+        },
+        {
+          "text": "你",
+          "startMs": 1602,
+          "endMs": 1742
+        },
+        {
+          "text": "选",
+          "startMs": 1742,
+          "endMs": 1914
+        },
+        {
+          "text": "唐朝",
+          "startMs": 1936,
+          "endMs": 2281
+        },
+        {
+          "text": "写诗",
+          "startMs": 2291,
+          "endMs": 2690
+        },
+        {
+          "text": "还是",
+          "startMs": 2798,
+          "endMs": 3132
+        },
+        {
+          "text": "宋朝",
+          "startMs": 3143,
+          "endMs": 3553
+        },
+        {
+          "text": "写策论",
+          "startMs": 3563,
+          "endMs": 4069
+        },
+        {
+          "text": "评论",
+          "startMs": 4558,
+          "endMs": 4903
+        },
+        {
+          "text": "区",
+          "startMs": 4903,
+          "endMs": 5119
+        },
+        {
+          "text": "扣",
+          "startMs": 5129,
+          "endMs": 5355
+        },
+        {
+          "text": "1",
+          "startMs": 5356,
+          "endMs": 5485
+        },
+        {
+          "text": "或",
+          "startMs": 5496,
+          "endMs": 5712
+        },
+        {
+          "text": "2",
+          "startMs": 5722,
+          "endMs": 5905
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/suspense_reveal.mp3",
+  "totalDurationInFrames": 3495
+}

@@ -1,0 +1,1227 @@
+{
+  "slug": "muse-ai-agent-zero-cost",
+  "title": "手机AI太离谱！躺着白嫖200刀服务器建站",
+  "shortTitle": "手机AI躺着白嫖服务器和免费域名",
+  "coverTitle": [
+    "手机AI疯了！",
+    "0元白嫖建站！"
+  ],
+  "topic": "实测手机端 AI Agent（Muse）：免绑卡白嫖 AWS 200 美元赠金开服务器、睡醒一句指令全自动部署网站、拍张照自己操控浏览器申请 eu.org 免费域名！",
+  "contentTrack": "ai_frontier",
+  "contentFormat": "short",
+  "theme": "dark_yellow",
+  "tags": [
+    "人工智能",
+    "AI智能体",
+    "硬核科普",
+    "程序员",
+    "科技前沿"
+  ],
+  "pinQuestion": "你现在还自己花钱买服务器写代码吗？想白嫖试玩这个手机AI的扣1，还在观望的扣2！",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+20%",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.24,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "video",
+      "narration": "花钱买服务器写代码建站？彻底过时了！我昨晚躺床上跟手机里的AI聊了会儿天，它居然直接帮我全套白嫖了！",
+      "visual": {
+        "kicker": "全网实测",
+        "emphasis": [
+          "彻底过时",
+          "手机里的AI",
+          "全套白嫖"
+        ],
+        "redWords": [
+          "花钱买服务器"
+        ],
+        "video": {
+          "src": "episodes/muse-ai-agent-zero-cost/assets/clip_aws_chat.mp4",
+          "fallbackImage": "episodes/muse-ai-agent-zero-cost/assets/aws_free.png",
+          "layout": "fullscreen",
+          "badge": "实机录屏 · 全程0代码",
+          "loop": true
+        },
+        "lines": [
+          {
+            "text": "手机AI太离谱！",
+            "tone": "yellow",
+            "at": "花钱"
+          },
+          {
+            "text": "躺着聊天全套白嫖建站",
+            "tone": "red",
+            "at": "全套白嫖"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "彻底过时",
+            "shake": true,
+            "volume": 0.65
+          }
+        ]
+      },
+      "audioFile": "episodes/muse-ai-agent-zero-cost/scene-1-hook.mp3",
+      "durationInSeconds": 9.396,
+      "durationInFrames": 282,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "花钱",
+          "startMs": 92,
+          "endMs": 446
+        },
+        {
+          "text": "买",
+          "startMs": 467,
+          "endMs": 592
+        },
+        {
+          "text": "服务器",
+          "startMs": 602,
+          "endMs": 1112
+        },
+        {
+          "text": "写",
+          "startMs": 1206,
+          "endMs": 1394
+        },
+        {
+          "text": "代码",
+          "startMs": 1394,
+          "endMs": 1592
+        },
+        {
+          "text": "建",
+          "startMs": 1602,
+          "endMs": 1748
+        },
+        {
+          "text": "站",
+          "startMs": 1748,
+          "endMs": 1988
+        },
+        {
+          "text": "彻底",
+          "startMs": 2448,
+          "endMs": 2813
+        },
+        {
+          "text": "过时",
+          "startMs": 2823,
+          "endMs": 3135
+        },
+        {
+          "text": "了",
+          "startMs": 3135,
+          "endMs": 3343
+        },
+        {
+          "text": "我",
+          "startMs": 3812,
+          "endMs": 3947
+        },
+        {
+          "text": "昨晚",
+          "startMs": 3958,
+          "endMs": 4187
+        },
+        {
+          "text": "躺",
+          "startMs": 4208,
+          "endMs": 4364
+        },
+        {
+          "text": "床",
+          "startMs": 4365,
+          "endMs": 4511
+        },
+        {
+          "text": "上",
+          "startMs": 4510,
+          "endMs": 4604
+        },
+        {
+          "text": "跟",
+          "startMs": 4625,
+          "endMs": 4698
+        },
+        {
+          "text": "手机",
+          "startMs": 4708,
+          "endMs": 4948
+        },
+        {
+          "text": "里",
+          "startMs": 4948,
+          "endMs": 5042
+        },
+        {
+          "text": "的",
+          "startMs": 5042,
+          "endMs": 5261
+        },
+        {
+          "text": "AI",
+          "startMs": 5365,
+          "endMs": 5771
+        },
+        {
+          "text": "聊",
+          "startMs": 5781,
+          "endMs": 5896
+        },
+        {
+          "text": "了",
+          "startMs": 5896,
+          "endMs": 5948
+        },
+        {
+          "text": "会",
+          "startMs": 5958,
+          "endMs": 6052
+        },
+        {
+          "text": "儿天",
+          "startMs": 6052,
+          "endMs": 6354
+        },
+        {
+          "text": "它",
+          "startMs": 6719,
+          "endMs": 6854
+        },
+        {
+          "text": "居然",
+          "startMs": 6865,
+          "endMs": 7073
+        },
+        {
+          "text": "直接",
+          "startMs": 7083,
+          "endMs": 7437
+        },
+        {
+          "text": "帮",
+          "startMs": 7521,
+          "endMs": 7636
+        },
+        {
+          "text": "我",
+          "startMs": 7635,
+          "endMs": 7697
+        },
+        {
+          "text": "全套",
+          "startMs": 7719,
+          "endMs": 8011
+        },
+        {
+          "text": "白嫖",
+          "startMs": 8021,
+          "endMs": 8323
+        },
+        {
+          "text": "了",
+          "startMs": 8323,
+          "endMs": 8479
+        }
+      ]
+    },
+    {
+      "id": "scene-2-aws-free",
+      "type": "video",
+      "narration": "先看第一步有多离谱：它自己查完海外云厂商规则，发现不用绑信用卡就能白嫖两百美元赠金，顺手就在悉尼给我开了台两核服务器。",
+      "visual": {
+        "kicker": "第1步 · 白嫖云主机",
+        "emphasis": [
+          "不用绑信用卡",
+          "两百美元",
+          "两核服务器"
+        ],
+        "redWords": [
+          "离谱"
+        ],
+        "video": {
+          "fallbackImage": "episodes/muse-ai-agent-zero-cost/assets/aws_free.png",
+          "layout": "fullscreen",
+          "badge": "聊天实录 · 免绑卡"
+        },
+        "stat": {
+          "value": 200,
+          "prefix": "$",
+          "suffix": "",
+          "label": "免绑卡白嫖 AWS 赠金",
+          "at": "两百美元"
+        },
+        "newsCard": {
+          "source": "实测记录 · AWS 悉尼节点",
+          "headline": "2核 1G Ubuntu 服务器自动开通",
+          "subline": "100美元注册赠金 + 100美元任务金，0元白嫖",
+          "status": "免绑卡 ✓",
+          "at": "悉尼"
+        }
+      },
+      "audioFile": "episodes/muse-ai-agent-zero-cost/scene-2-aws-free.mp3",
+      "durationInSeconds": 9.94,
+      "durationInFrames": 299,
+      "startFrame": 282,
+      "words": [
+        {
+          "text": "先",
+          "startMs": 92,
+          "endMs": 300
+        },
+        {
+          "text": "看",
+          "startMs": 300,
+          "endMs": 467
+        },
+        {
+          "text": "第一",
+          "startMs": 488,
+          "endMs": 676
+        },
+        {
+          "text": "步",
+          "startMs": 675,
+          "endMs": 800
+        },
+        {
+          "text": "有",
+          "startMs": 821,
+          "endMs": 936
+        },
+        {
+          "text": "多",
+          "startMs": 935,
+          "endMs": 1060
+        },
+        {
+          "text": "离谱",
+          "startMs": 1071,
+          "endMs": 1436
+        },
+        {
+          "text": "它",
+          "startMs": 1748,
+          "endMs": 1883
+        },
+        {
+          "text": "自己",
+          "startMs": 1894,
+          "endMs": 2082
+        },
+        {
+          "text": "查完",
+          "startMs": 2092,
+          "endMs": 2394
+        },
+        {
+          "text": "海外云",
+          "startMs": 2415,
+          "endMs": 2811
+        },
+        {
+          "text": "厂商",
+          "startMs": 2821,
+          "endMs": 3144
+        },
+        {
+          "text": "规则",
+          "startMs": 3154,
+          "endMs": 3550
+        },
+        {
+          "text": "发现",
+          "startMs": 3790,
+          "endMs": 4102
+        },
+        {
+          "text": "不用",
+          "startMs": 4123,
+          "endMs": 4331
+        },
+        {
+          "text": "绑",
+          "startMs": 4331,
+          "endMs": 4446
+        },
+        {
+          "text": "信用卡",
+          "startMs": 4456,
+          "endMs": 4935
+        },
+        {
+          "text": "就",
+          "startMs": 5019,
+          "endMs": 5154
+        },
+        {
+          "text": "能",
+          "startMs": 5154,
+          "endMs": 5248
+        },
+        {
+          "text": "白嫖",
+          "startMs": 5258,
+          "endMs": 5539
+        },
+        {
+          "text": "两百",
+          "startMs": 5560,
+          "endMs": 5810
+        },
+        {
+          "text": "美元",
+          "startMs": 5821,
+          "endMs": 6029
+        },
+        {
+          "text": "赠金",
+          "startMs": 6040,
+          "endMs": 6425
+        },
+        {
+          "text": "顺手",
+          "startMs": 6696,
+          "endMs": 7165
+        },
+        {
+          "text": "就",
+          "startMs": 7175,
+          "endMs": 7279
+        },
+        {
+          "text": "在",
+          "startMs": 7279,
+          "endMs": 7362
+        },
+        {
+          "text": "悉尼",
+          "startMs": 7373,
+          "endMs": 7706
+        },
+        {
+          "text": "给",
+          "startMs": 7727,
+          "endMs": 7831
+        },
+        {
+          "text": "我",
+          "startMs": 7831,
+          "endMs": 7904
+        },
+        {
+          "text": "开",
+          "startMs": 7915,
+          "endMs": 8040
+        },
+        {
+          "text": "了",
+          "startMs": 8040,
+          "endMs": 8113
+        },
+        {
+          "text": "台",
+          "startMs": 8112,
+          "endMs": 8289
+        },
+        {
+          "text": "两",
+          "startMs": 8310,
+          "endMs": 8456
+        },
+        {
+          "text": "核",
+          "startMs": 8456,
+          "endMs": 8581
+        },
+        {
+          "text": "服务器",
+          "startMs": 8592,
+          "endMs": 8988
+        }
+      ]
+    },
+    {
+      "id": "scene-3-auto-deploy",
+      "type": "video",
+      "narration": "但接下来这步，九成程序员看完都坐不住了！睡前我让它写完导航网站先关机省钱，第二天早上一句开始部署，它自己登控制台敲脚本直接上线！",
+      "visual": {
+        "kicker": "第2步 · 睡后自动部署",
+        "emphasis": [
+          "坐不住了",
+          "先关机省钱",
+          "开始部署",
+          "直接上线"
+        ],
+        "redWords": [
+          "九成程序员"
+        ],
+        "video": {
+          "src": "episodes/muse-ai-agent-zero-cost/assets/clip_auto_deploy.mp4",
+          "fallbackImage": "episodes/muse-ai-agent-zero-cost/assets/deploy_masked.jpg",
+          "layout": "fullscreen",
+          "badge": "实机录屏 · 定时任务上线",
+          "loop": true
+        },
+        "lines": [
+          {
+            "text": "睡前写代码+关机省钱",
+            "tone": "white",
+            "at": "睡前"
+          },
+          {
+            "text": "睡醒1句话全自动上线！",
+            "tone": "yellow",
+            "at": "开始部署"
+          }
+        ],
+        "engagePrompt": {
+          "text": "敢把服务器交给AI管吗？扣1敢 扣2不敢 👇",
+          "at": "坐不住了",
+          "icon": "🔥",
+          "tone": "yellow"
+        }
+      },
+      "audioFile": "episodes/muse-ai-agent-zero-cost/scene-3-auto-deploy.mp3",
+      "durationInSeconds": 11.596,
+      "durationInFrames": 348,
+      "startFrame": 581,
+      "words": [
+        {
+          "text": "但",
+          "startMs": 92,
+          "endMs": 259
+        },
+        {
+          "text": "接下来",
+          "startMs": 279,
+          "endMs": 591
+        },
+        {
+          "text": "这",
+          "startMs": 602,
+          "endMs": 727
+        },
+        {
+          "text": "步",
+          "startMs": 727,
+          "endMs": 967
+        },
+        {
+          "text": "九成",
+          "startMs": 1279,
+          "endMs": 1685
+        },
+        {
+          "text": "程序员",
+          "startMs": 1685,
+          "endMs": 2112
+        },
+        {
+          "text": "看完",
+          "startMs": 2133,
+          "endMs": 2435
+        },
+        {
+          "text": "都",
+          "startMs": 2456,
+          "endMs": 2529
+        },
+        {
+          "text": "坐",
+          "startMs": 2540,
+          "endMs": 2644
+        },
+        {
+          "text": "不",
+          "startMs": 2644,
+          "endMs": 2727
+        },
+        {
+          "text": "住",
+          "startMs": 2727,
+          "endMs": 2883
+        },
+        {
+          "text": "了",
+          "startMs": 2883,
+          "endMs": 3039
+        },
+        {
+          "text": "睡前",
+          "startMs": 3500,
+          "endMs": 3854
+        },
+        {
+          "text": "我",
+          "startMs": 3854,
+          "endMs": 3906
+        },
+        {
+          "text": "让",
+          "startMs": 3917,
+          "endMs": 4000
+        },
+        {
+          "text": "它",
+          "startMs": 4000,
+          "endMs": 4062
+        },
+        {
+          "text": "写完",
+          "startMs": 4073,
+          "endMs": 4344
+        },
+        {
+          "text": "导航",
+          "startMs": 4365,
+          "endMs": 4605
+        },
+        {
+          "text": "网站",
+          "startMs": 4615,
+          "endMs": 5011
+        },
+        {
+          "text": "先",
+          "startMs": 5094,
+          "endMs": 5313
+        },
+        {
+          "text": "关机",
+          "startMs": 5312,
+          "endMs": 5552
+        },
+        {
+          "text": "省钱",
+          "startMs": 5562,
+          "endMs": 6052
+        },
+        {
+          "text": "第二",
+          "startMs": 6469,
+          "endMs": 6657
+        },
+        {
+          "text": "天",
+          "startMs": 6656,
+          "endMs": 6791
+        },
+        {
+          "text": "早上",
+          "startMs": 6802,
+          "endMs": 7062
+        },
+        {
+          "text": "一",
+          "startMs": 7073,
+          "endMs": 7156
+        },
+        {
+          "text": "句",
+          "startMs": 7156,
+          "endMs": 7218
+        },
+        {
+          "text": "开始",
+          "startMs": 7240,
+          "endMs": 7438
+        },
+        {
+          "text": "部署",
+          "startMs": 7448,
+          "endMs": 7802
+        },
+        {
+          "text": "它",
+          "startMs": 8167,
+          "endMs": 8302
+        },
+        {
+          "text": "自己",
+          "startMs": 8312,
+          "endMs": 8510
+        },
+        {
+          "text": "登控",
+          "startMs": 8521,
+          "endMs": 8938
+        },
+        {
+          "text": "制台",
+          "startMs": 9031,
+          "endMs": 9354
+        },
+        {
+          "text": "敲脚本",
+          "startMs": 9354,
+          "endMs": 9864
+        },
+        {
+          "text": "直接",
+          "startMs": 9948,
+          "endMs": 10292
+        },
+        {
+          "text": "上线",
+          "startMs": 10302,
+          "endMs": 10635
+        }
+      ]
+    },
+    {
+      "id": "scene-4-free-domain",
+      "type": "video",
+      "narration": "更离谱的是连域名都没花钱！我拍张后台照片发过去，它自己打开浏览器填表、配解析、过验证，直接帮我把永久免费顶级域名申请通过了！",
+      "visual": {
+        "kicker": "第3步 · 自动接管浏览器",
+        "emphasis": [
+          "没花钱",
+          "打开浏览器",
+          "永久免费顶级域名",
+          "申请通过"
+        ],
+        "redWords": [
+          "更离谱"
+        ],
+        "video": {
+          "fallbackImage": "episodes/muse-ai-agent-zero-cost/assets/euorg_done_masked.png",
+          "layout": "fullscreen",
+          "badge": "AI 接管浏览器实录"
+        },
+        "newsCard": {
+          "source": "EU.ORG 免费域名 · 自动提交",
+          "headline": "永久免费顶级域名申请受理成功！",
+          "subline": "拍张照发给AI → 自动配 DNS 解析 → 一次通过验证",
+          "status": "NO ERROR ✓",
+          "at": "永久免费"
+        }
+      },
+      "audioFile": "episodes/muse-ai-agent-zero-cost/scene-4-free-domain.mp3",
+      "durationInSeconds": 10.948,
+      "durationInFrames": 329,
+      "startFrame": 929,
+      "words": [
+        {
+          "text": "更",
+          "startMs": 92,
+          "endMs": 290
+        },
+        {
+          "text": "离谱",
+          "startMs": 290,
+          "endMs": 498
+        },
+        {
+          "text": "的",
+          "startMs": 498,
+          "endMs": 571
+        },
+        {
+          "text": "是",
+          "startMs": 581,
+          "endMs": 925
+        },
+        {
+          "text": "连",
+          "startMs": 1019,
+          "endMs": 1217
+        },
+        {
+          "text": "域名",
+          "startMs": 1217,
+          "endMs": 1498
+        },
+        {
+          "text": "都",
+          "startMs": 1508,
+          "endMs": 1591
+        },
+        {
+          "text": "没",
+          "startMs": 1592,
+          "endMs": 1675
+        },
+        {
+          "text": "花钱",
+          "startMs": 1685,
+          "endMs": 2070
+        },
+        {
+          "text": "我",
+          "startMs": 2542,
+          "endMs": 2667
+        },
+        {
+          "text": "拍张",
+          "startMs": 2667,
+          "endMs": 2917
+        },
+        {
+          "text": "后台",
+          "startMs": 2938,
+          "endMs": 3126
+        },
+        {
+          "text": "照片",
+          "startMs": 3135,
+          "endMs": 3364
+        },
+        {
+          "text": "发",
+          "startMs": 3385,
+          "endMs": 3541
+        },
+        {
+          "text": "过去",
+          "startMs": 3542,
+          "endMs": 3865
+        },
+        {
+          "text": "它",
+          "startMs": 4198,
+          "endMs": 4323
+        },
+        {
+          "text": "自己",
+          "startMs": 4333,
+          "endMs": 4521
+        },
+        {
+          "text": "打开",
+          "startMs": 4531,
+          "endMs": 4760
+        },
+        {
+          "text": "浏览器",
+          "startMs": 4781,
+          "endMs": 5093
+        },
+        {
+          "text": "填表",
+          "startMs": 5104,
+          "endMs": 5458
+        },
+        {
+          "text": "配",
+          "startMs": 5646,
+          "endMs": 5781
+        },
+        {
+          "text": "解析",
+          "startMs": 5781,
+          "endMs": 6125
+        },
+        {
+          "text": "过",
+          "startMs": 6438,
+          "endMs": 6542
+        },
+        {
+          "text": "验证",
+          "startMs": 6552,
+          "endMs": 6958
+        },
+        {
+          "text": "直接",
+          "startMs": 7302,
+          "endMs": 7552
+        },
+        {
+          "text": "帮",
+          "startMs": 7562,
+          "endMs": 7666
+        },
+        {
+          "text": "我",
+          "startMs": 7667,
+          "endMs": 7750
+        },
+        {
+          "text": "把",
+          "startMs": 7750,
+          "endMs": 7844
+        },
+        {
+          "text": "永久",
+          "startMs": 7865,
+          "endMs": 8136
+        },
+        {
+          "text": "免费",
+          "startMs": 8146,
+          "endMs": 8521
+        },
+        {
+          "text": "顶级",
+          "startMs": 8542,
+          "endMs": 8792
+        },
+        {
+          "text": "域名",
+          "startMs": 8802,
+          "endMs": 9167
+        },
+        {
+          "text": "申请",
+          "startMs": 9250,
+          "endMs": 9583
+        },
+        {
+          "text": "通过",
+          "startMs": 9594,
+          "endMs": 9865
+        },
+        {
+          "text": "了",
+          "startMs": 9865,
+          "endMs": 10000
+        }
+      ]
+    },
+    {
+      "id": "scene-5-muse-reveal",
+      "type": "media",
+      "narration": "这个能自己操作电脑干活的手机AI叫Muse，现在用屏幕这个邀请码注册，双方还能白领十亿词元额度，零成本直接玩起来！",
+      "visual": {
+        "kicker": "工具揭晓 · 福利彩蛋",
+        "title": "Muse 手机端 AI 智能体",
+        "titleAt": "Muse",
+        "emphasis": [
+          "操作电脑干活",
+          "Muse",
+          "邀请码",
+          "十亿词元",
+          "零成本"
+        ],
+        "redWords": [
+          "白领"
+        ],
+        "bgImage": "episodes/muse-ai-agent-zero-cost/assets/invite.png",
+        "media": {
+          "src": "episodes/muse-ai-agent-zero-cost/assets/invite.png",
+          "aspect": "1:1",
+          "badge": "邀请码：20CMHZ",
+          "caption": "48小时内兑换 · 双方各领 10 亿个 Muse 词元",
+          "pan": "zoom-in",
+          "at": "Muse"
+        },
+        "explain": {
+          "text": "🎁 邀请码 20CMHZ → 免费领 10 亿词元，躺着让 AI 替你干活！",
+          "at": "十亿词元"
+        }
+      },
+      "audioFile": "episodes/muse-ai-agent-zero-cost/scene-5-muse-reveal.mp3",
+      "durationInSeconds": 8.956,
+      "durationInFrames": 269,
+      "startFrame": 1258,
+      "words": [
+        {
+          "text": "这个",
+          "startMs": 92,
+          "endMs": 290
+        },
+        {
+          "text": "能",
+          "startMs": 300,
+          "endMs": 404
+        },
+        {
+          "text": "自己",
+          "startMs": 415,
+          "endMs": 603
+        },
+        {
+          "text": "操作",
+          "startMs": 612,
+          "endMs": 862
+        },
+        {
+          "text": "电脑",
+          "startMs": 883,
+          "endMs": 1123
+        },
+        {
+          "text": "干活",
+          "startMs": 1133,
+          "endMs": 1331
+        },
+        {
+          "text": "的",
+          "startMs": 1331,
+          "endMs": 1383
+        },
+        {
+          "text": "手机",
+          "startMs": 1394,
+          "endMs": 1769
+        },
+        {
+          "text": "AI",
+          "startMs": 1862,
+          "endMs": 2247
+        },
+        {
+          "text": "叫",
+          "startMs": 2258,
+          "endMs": 2404
+        },
+        {
+          "text": "Muse",
+          "startMs": 2404,
+          "endMs": 2758
+        },
+        {
+          "text": "现在",
+          "startMs": 2988,
+          "endMs": 3269
+        },
+        {
+          "text": "用",
+          "startMs": 3279,
+          "endMs": 3404
+        },
+        {
+          "text": "屏幕",
+          "startMs": 3404,
+          "endMs": 3675
+        },
+        {
+          "text": "这个",
+          "startMs": 3685,
+          "endMs": 3831
+        },
+        {
+          "text": "邀请码",
+          "startMs": 3852,
+          "endMs": 4185
+        },
+        {
+          "text": "注册",
+          "startMs": 4196,
+          "endMs": 4561
+        },
+        {
+          "text": "双方",
+          "startMs": 4790,
+          "endMs": 5228
+        },
+        {
+          "text": "还",
+          "startMs": 5238,
+          "endMs": 5394
+        },
+        {
+          "text": "能",
+          "startMs": 5394,
+          "endMs": 5488
+        },
+        {
+          "text": "白领",
+          "startMs": 5498,
+          "endMs": 5769
+        },
+        {
+          "text": "十亿",
+          "startMs": 5790,
+          "endMs": 6050
+        },
+        {
+          "text": "词元",
+          "startMs": 6060,
+          "endMs": 6289
+        },
+        {
+          "text": "额度",
+          "startMs": 6300,
+          "endMs": 6571
+        },
+        {
+          "text": "零",
+          "startMs": 6738,
+          "endMs": 6905
+        },
+        {
+          "text": "成本",
+          "startMs": 6904,
+          "endMs": 7258
+        },
+        {
+          "text": "直接",
+          "startMs": 7279,
+          "endMs": 7560
+        },
+        {
+          "text": "玩",
+          "startMs": 7571,
+          "endMs": 7738
+        },
+        {
+          "text": "起来",
+          "startMs": 7738,
+          "endMs": 8019
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "全自动干活的AI真的来了！你想让它帮你干啥？评论区扣1聊聊！",
+      "visual": {
+        "kicker": "太炸裂了",
+        "title": "0元白嫖全套建站实测",
+        "emphasis": [
+          "全自动干活",
+          "评论区扣1"
+        ],
+        "bgImage": "episodes/muse-ai-agent-zero-cost/assets/euorg_done_masked.png",
+        "checklist": [
+          {
+            "text": "免绑卡白嫖 AWS 200 美元云主机",
+            "at": "全自动"
+          },
+          {
+            "text": "一句语音定时部署网站 + 免费域名",
+            "at": "干活"
+          },
+          {
+            "text": "Muse 邀请码 20CMHZ 白领 10 亿词元",
+            "at": "帮你"
+          }
+        ],
+        "question": "想白嫖试玩这个手机AI的扣1，想让它帮你干啥写评论区！",
+        "cta": "关注@AI风向标 每天挖一个炸裂AI工具"
+      },
+      "audioFile": "episodes/muse-ai-agent-zero-cost/scene-6-outro.mp3",
+      "durationInSeconds": 6.322,
+      "durationInFrames": 190,
+      "startFrame": 1527,
+      "words": [
+        {
+          "text": "全自动",
+          "startMs": 92,
+          "endMs": 602
+        },
+        {
+          "text": "干活",
+          "startMs": 612,
+          "endMs": 904
+        },
+        {
+          "text": "的",
+          "startMs": 904,
+          "endMs": 1060
+        },
+        {
+          "text": "AI",
+          "startMs": 1165,
+          "endMs": 1665
+        },
+        {
+          "text": "真的",
+          "startMs": 1675,
+          "endMs": 1883
+        },
+        {
+          "text": "来",
+          "startMs": 1894,
+          "endMs": 2029
+        },
+        {
+          "text": "了",
+          "startMs": 2029,
+          "endMs": 2185
+        },
+        {
+          "text": "你",
+          "startMs": 2646,
+          "endMs": 2875
+        },
+        {
+          "text": "想",
+          "startMs": 2875,
+          "endMs": 2979
+        },
+        {
+          "text": "让",
+          "startMs": 2990,
+          "endMs": 3073
+        },
+        {
+          "text": "它",
+          "startMs": 3073,
+          "endMs": 3135
+        },
+        {
+          "text": "帮",
+          "startMs": 3156,
+          "endMs": 3281
+        },
+        {
+          "text": "你",
+          "startMs": 3281,
+          "endMs": 3333
+        },
+        {
+          "text": "干",
+          "startMs": 3344,
+          "endMs": 3448
+        },
+        {
+          "text": "啥",
+          "startMs": 3448,
+          "endMs": 3740
+        },
+        {
+          "text": "评论",
+          "startMs": 4208,
+          "endMs": 4510
+        },
+        {
+          "text": "区",
+          "startMs": 4510,
+          "endMs": 4708
+        },
+        {
+          "text": "扣",
+          "startMs": 4729,
+          "endMs": 4917
+        },
+        {
+          "text": "1",
+          "startMs": 4917,
+          "endMs": 4990
+        },
+        {
+          "text": "聊聊",
+          "startMs": 4990,
+          "endMs": 5334
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/tech_pulse.mp3",
+  "totalDurationInFrames": 1717
+}

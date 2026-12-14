@@ -19,6 +19,28 @@
         "comment": "想要这个 GitHub 开源项目地址和部署指南的，评论区直接打【开源】或软件名，我发给你！顺便说说你最想免费平替哪款付费软件？",
         "autoArchive": true
       }
+    },
+    {
+      "id": "v2oss20261214",
+      "slug": "v2-sample-5-oss-alts",
+      "scheduledAt": "2026-12-14 18:00",
+      "scheduledTs": 1797242400.0,
+      "status": "cancelled",
+      "createdAt": "2026-12-14 10:29:00",
+      "taskId": "",
+      "error": "已改走 ego lite UI 定时，本地队列取消防双发 2026-12-14",
+      "payload": {
+        "text": "【4个开源平替】免费替掉电脑里4款最贵的收费软件！\n开源平替·第01期！不吹不黑，用4个GitHub高星开源软件直接替掉电脑里最贵的4款年费软件：PhotoCraft、Filee、PdfCraft、Concat，每款讲清适用场景和真实边界！\n\n#GitHub #开源项目 #免费软件 #效率神器 #AI工具 ",
+        "useCover": true,
+        "coverName": "cover.png",
+        "coverTsp": null,
+        "privateStatus": 0,
+        "sendComment": true,
+        "comment": "这4个开源平替里你最想先替掉哪款？下一期想拆哪款收费软件的开源平替，评论区留名字，下期就测它！要4合1清单直接打【开源】",
+        "commentText": "这4个开源平替里你最想先替掉哪款？下一期想拆哪款收费软件的开源平替，评论区留名字，下期就测它！要4合1清单直接打【开源】",
+        "autoArchive": true,
+        "dryRun": false
+      }
     }
   ]
 }

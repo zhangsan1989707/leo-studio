@@ -1,0 +1,1905 @@
+{
+  "slug": "claude-riemann",
+  "title": "Claude证明黎曼猜想！全人类却看不懂？",
+  "shortTitle": "Claude证明黎曼猜想",
+  "coverTitle": [
+    "Claude证明",
+    "黎曼猜想?!",
+    "1740万行代码"
+  ],
+  "topic": "11月20日Anthropic数学家×Claude宣布攻克167年黎曼猜想，机器核验通过却无人能看懂！",
+  "tags": [
+    "Claude",
+    "黎曼猜想",
+    "人工智能",
+    "硬核科普",
+    "数学",
+    "Anthropic",
+    "AI风向标"
+  ],
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS · 热点硬核速递",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+20%",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bgm": "epic_breakthrough",
+  "bgmVolume": 0.22,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "media",
+      "narration": "AI刚刚干了一件吓坏数学界的事：Claude居然证明了困扰人类167年的黎曼猜想！",
+      "visual": {
+        "kicker": "突发核爆 · 全网热议",
+        "title": "Claude 居然证明了黎曼猜想？！",
+        "titleAt": "AI",
+        "emphasis": [
+          "AI",
+          "Claude",
+          "黎曼猜想"
+        ],
+        "redWords": [
+          "吓坏数学界",
+          "167年"
+        ],
+        "media": {
+          "src": "episodes/claude-riemann/media/news_xinhua_clean.png",
+          "badge": "新华网实时报道 · 149.9万阅读",
+          "caption": "2026年11月22日 · 困扰数学界 167 年的终极难题震动全球",
+          "aspect": "4:3",
+          "pan": "zoom-in",
+          "at": "AI"
+        },
+        "explain": {
+          "text": "167 年无人攻克的数学皇冠明珠，真被 AI 拿下了？",
+          "at": "167年"
+        },
+        "sfxCues": [
+          {
+            "kind": "drum",
+            "at": "吓坏",
+            "volume": 0.7,
+            "shake": true
+          },
+          {
+            "kind": "hit",
+            "at": "黎曼猜想",
+            "volume": 0.75
+          }
+        ]
+      },
+      "audioFile": "episodes/claude-riemann/scene-1-hook.mp3",
+      "durationInSeconds": 6.944,
+      "durationInFrames": 209,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "AI",
+          "startMs": 92,
+          "endMs": 613
+        },
+        {
+          "text": "刚刚",
+          "startMs": 623,
+          "endMs": 873
+        },
+        {
+          "text": "干",
+          "startMs": 883,
+          "endMs": 1008
+        },
+        {
+          "text": "了",
+          "startMs": 1008,
+          "endMs": 1070
+        },
+        {
+          "text": "一",
+          "startMs": 1081,
+          "endMs": 1143
+        },
+        {
+          "text": "件",
+          "startMs": 1144,
+          "endMs": 1259
+        },
+        {
+          "text": "吓坏",
+          "startMs": 1279,
+          "endMs": 1550
+        },
+        {
+          "text": "数学",
+          "startMs": 1560,
+          "endMs": 1789
+        },
+        {
+          "text": "界",
+          "startMs": 1790,
+          "endMs": 1884
+        },
+        {
+          "text": "的",
+          "startMs": 1883,
+          "endMs": 1956
+        },
+        {
+          "text": "事",
+          "startMs": 1956,
+          "endMs": 2227
+        },
+        {
+          "text": "Claude",
+          "startMs": 2571,
+          "endMs": 3113
+        },
+        {
+          "text": "居然",
+          "startMs": 3206,
+          "endMs": 3446
+        },
+        {
+          "text": "证明",
+          "startMs": 3456,
+          "endMs": 3685
+        },
+        {
+          "text": "了",
+          "startMs": 3685,
+          "endMs": 3852
+        },
+        {
+          "text": "困扰",
+          "startMs": 3946,
+          "endMs": 4227
+        },
+        {
+          "text": "人类",
+          "startMs": 4238,
+          "endMs": 4498
+        },
+        {
+          "text": "167",
+          "startMs": 4519,
+          "endMs": 5061
+        },
+        {
+          "text": "年",
+          "startMs": 5060,
+          "endMs": 5175
+        },
+        {
+          "text": "的",
+          "startMs": 5175,
+          "endMs": 5279
+        },
+        {
+          "text": "黎曼",
+          "startMs": 5300,
+          "endMs": 5529
+        },
+        {
+          "text": "猜想",
+          "startMs": 5540,
+          "endMs": 5894
+        }
+      ]
+    },
+    {
+      "id": "scene-2-news",
+      "type": "media",
+      "narration": "11月20日，Anthropic数学家阿尔波格公开宣布，他和Claude联手攻克了这座悬赏一百万美元的数学圣杯。他甚至坦言：冲刺阶段，Claude直接甩开了我。",
+      "visual": {
+        "kicker": "当事数学家本尊",
+        "title": "Anthropic 数论学家官宣突破",
+        "titleAt": "11月20日",
+        "emphasis": [
+          "11月20日",
+          "Anthropic",
+          "Claude",
+          "一百万美元"
+        ],
+        "redWords": [
+          "直接甩开了我"
+        ],
+        "media": {
+          "src": "episodes/claude-riemann/media/alpoge_portrait.jpg",
+          "badge": "实拍人物 · Levent Alpöge",
+          "caption": "Anthropic 数论学家 Levent Alpöge（哈佛学会研究员）",
+          "aspect": "4:3",
+          "pan": "zoom-in",
+          "at": "11月20日"
+        },
+        "explain": {
+          "text": "本人原话：「在终点线前，Claude 远远甩开了我」",
+          "at": "冲刺阶段"
+        }
+      },
+      "audioFile": "episodes/claude-riemann/scene-2-news.mp3",
+      "durationInSeconds": 12.056,
+      "durationInFrames": 362,
+      "startFrame": 209,
+      "words": [
+        {
+          "text": "11月20日",
+          "startMs": 92,
+          "endMs": 957
+        },
+        {
+          "text": "Anthropic",
+          "startMs": 1248,
+          "endMs": 1800
+        },
+        {
+          "text": "数学家",
+          "startMs": 1810,
+          "endMs": 2248
+        },
+        {
+          "text": "阿尔波格",
+          "startMs": 2269,
+          "endMs": 2800
+        },
+        {
+          "text": "公开",
+          "startMs": 2821,
+          "endMs": 3019
+        },
+        {
+          "text": "宣布",
+          "startMs": 3029,
+          "endMs": 3362
+        },
+        {
+          "text": "他",
+          "startMs": 3675,
+          "endMs": 3810
+        },
+        {
+          "text": "和",
+          "startMs": 3821,
+          "endMs": 3936
+        },
+        {
+          "text": "Claude",
+          "startMs": 3935,
+          "endMs": 4383
+        },
+        {
+          "text": "联手",
+          "startMs": 4467,
+          "endMs": 4811
+        },
+        {
+          "text": "攻克",
+          "startMs": 4821,
+          "endMs": 5040
+        },
+        {
+          "text": "了",
+          "startMs": 5040,
+          "endMs": 5092
+        },
+        {
+          "text": "这",
+          "startMs": 5102,
+          "endMs": 5206
+        },
+        {
+          "text": "座",
+          "startMs": 5206,
+          "endMs": 5425
+        },
+        {
+          "text": "悬赏",
+          "startMs": 5508,
+          "endMs": 5873
+        },
+        {
+          "text": "一百万",
+          "startMs": 5894,
+          "endMs": 6238
+        },
+        {
+          "text": "美元",
+          "startMs": 6248,
+          "endMs": 6436
+        },
+        {
+          "text": "的",
+          "startMs": 6435,
+          "endMs": 6487
+        },
+        {
+          "text": "数学",
+          "startMs": 6508,
+          "endMs": 6789
+        },
+        {
+          "text": "圣",
+          "startMs": 6800,
+          "endMs": 6988
+        },
+        {
+          "text": "杯",
+          "startMs": 6988,
+          "endMs": 7196
+        },
+        {
+          "text": "他",
+          "startMs": 7656,
+          "endMs": 7781
+        },
+        {
+          "text": "甚至",
+          "startMs": 7792,
+          "endMs": 8011
+        },
+        {
+          "text": "坦言",
+          "startMs": 8021,
+          "endMs": 8459
+        },
+        {
+          "text": "冲刺",
+          "startMs": 8760,
+          "endMs": 9083
+        },
+        {
+          "text": "阶段",
+          "startMs": 9094,
+          "endMs": 9406
+        },
+        {
+          "text": "Claude",
+          "startMs": 9635,
+          "endMs": 10135
+        },
+        {
+          "text": "直接",
+          "startMs": 10219,
+          "endMs": 10469
+        },
+        {
+          "text": "甩开",
+          "startMs": 10479,
+          "endMs": 10781
+        },
+        {
+          "text": "了",
+          "startMs": 10781,
+          "endMs": 10854
+        },
+        {
+          "text": "我",
+          "startMs": 10854,
+          "endMs": 11010
+        }
+      ]
+    },
+    {
+      "id": "scene-3-code-waterfall",
+      "type": "media",
+      "narration": "但最魔幻的不是它证出来了，而是全世界没有一个人类能看懂！如果印成论文超过25万页，他们直接丢出了1740万行Lean代码，结果机器独立核验居然全部通过！",
+      "visual": {
+        "kicker": "第一个神反转",
+        "title": "25万页！1740万行代码无人看懂",
+        "titleAt": "最魔幻",
+        "emphasis": [
+          "25万页",
+          "1740万行",
+          "Lean代码",
+          "全部通过"
+        ],
+        "redWords": [
+          "没有一个人类能看懂"
+        ],
+        "media": {
+          "src": "episodes/claude-riemann/media/news_36kr_clean.png",
+          "badge": "36氪 × 果壳 · 2026.11.21 报道",
+          "caption": "「25万页证明，黎曼猜想被AI解决了吗？然而人类数学家看不懂」",
+          "aspect": "4:3",
+          "pan": "zoom-in",
+          "at": "看不懂"
+        },
+        "explain": {
+          "text": "Lean & Mathlib 社区独立编译核验：逻辑零漏洞 PASS ✓",
+          "at": "通过"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "1740万行",
+            "volume": 0.7,
+            "shake": true
+          },
+          {
+            "kind": "ding",
+            "at": "通过",
+            "volume": 0.65
+          }
+        ]
+      },
+      "audioFile": "episodes/claude-riemann/scene-3-code-waterfall.mp3",
+      "durationInSeconds": 13.4,
+      "durationInFrames": 402,
+      "startFrame": 571,
+      "words": [
+        {
+          "text": "但",
+          "startMs": 92,
+          "endMs": 248
+        },
+        {
+          "text": "最",
+          "startMs": 269,
+          "endMs": 457
+        },
+        {
+          "text": "魔幻",
+          "startMs": 456,
+          "endMs": 800
+        },
+        {
+          "text": "的",
+          "startMs": 800,
+          "endMs": 1071
+        },
+        {
+          "text": "不是",
+          "startMs": 1165,
+          "endMs": 1415
+        },
+        {
+          "text": "它",
+          "startMs": 1425,
+          "endMs": 1529
+        },
+        {
+          "text": "证",
+          "startMs": 1529,
+          "endMs": 1685
+        },
+        {
+          "text": "出来",
+          "startMs": 1696,
+          "endMs": 1946
+        },
+        {
+          "text": "了",
+          "startMs": 1946,
+          "endMs": 2123
+        },
+        {
+          "text": "而是",
+          "startMs": 2373,
+          "endMs": 2904
+        },
+        {
+          "text": "全世界",
+          "startMs": 2915,
+          "endMs": 3415
+        },
+        {
+          "text": "没有",
+          "startMs": 3435,
+          "endMs": 3623
+        },
+        {
+          "text": "一个",
+          "startMs": 3633,
+          "endMs": 3831
+        },
+        {
+          "text": "人类",
+          "startMs": 3852,
+          "endMs": 4019
+        },
+        {
+          "text": "能",
+          "startMs": 4029,
+          "endMs": 4133
+        },
+        {
+          "text": "看懂",
+          "startMs": 4133,
+          "endMs": 4487
+        },
+        {
+          "text": "如果",
+          "startMs": 4948,
+          "endMs": 5156
+        },
+        {
+          "text": "印成",
+          "startMs": 5156,
+          "endMs": 5448
+        },
+        {
+          "text": "论文",
+          "startMs": 5458,
+          "endMs": 5833
+        },
+        {
+          "text": "超过",
+          "startMs": 5927,
+          "endMs": 6229
+        },
+        {
+          "text": "25万",
+          "startMs": 6250,
+          "endMs": 6729
+        },
+        {
+          "text": "页",
+          "startMs": 6729,
+          "endMs": 6948
+        },
+        {
+          "text": "他们",
+          "startMs": 7146,
+          "endMs": 7375
+        },
+        {
+          "text": "直接",
+          "startMs": 7385,
+          "endMs": 7604
+        },
+        {
+          "text": "丢出",
+          "startMs": 7615,
+          "endMs": 7865
+        },
+        {
+          "text": "了",
+          "startMs": 7865,
+          "endMs": 7948
+        },
+        {
+          "text": "1740万",
+          "startMs": 7969,
+          "endMs": 8875
+        },
+        {
+          "text": "行",
+          "startMs": 8875,
+          "endMs": 9156
+        },
+        {
+          "text": "Lean",
+          "startMs": 9240,
+          "endMs": 9552
+        },
+        {
+          "text": "代码",
+          "startMs": 9552,
+          "endMs": 9906
+        },
+        {
+          "text": "结果",
+          "startMs": 10188,
+          "endMs": 10490
+        },
+        {
+          "text": "机器",
+          "startMs": 10510,
+          "endMs": 10760
+        },
+        {
+          "text": "独立",
+          "startMs": 10771,
+          "endMs": 10948
+        },
+        {
+          "text": "核验",
+          "startMs": 10958,
+          "endMs": 11302
+        },
+        {
+          "text": "居然",
+          "startMs": 11385,
+          "endMs": 11656
+        },
+        {
+          "text": "全部",
+          "startMs": 11677,
+          "endMs": 12010
+        },
+        {
+          "text": "通过",
+          "startMs": 12021,
+          "endMs": 12333
+        }
+      ]
+    },
+    {
+      "id": "scene-4-primes-intro",
+      "type": "media",
+      "narration": "先用十秒钟看懂，黎曼猜想到底是什么？我们手机里的银行密码和网购加密，底层全靠素数撑着。素数就像数字世界的原子，表面看完全杂乱无章。",
+      "visual": {
+        "kicker": "10秒硬核秒懂",
+        "title": "黎曼猜想 = 银行密码的底层命门",
+        "titleAt": "十秒钟",
+        "emphasis": [
+          "十秒钟",
+          "黎曼猜想",
+          "银行密码",
+          "素数"
+        ],
+        "redWords": [
+          "杂乱无章"
+        ],
+        "media": {
+          "src": "episodes/claude-riemann/media/riemann_1859_paper.jpg",
+          "badge": "1859年 · 黎曼原版论文真迹",
+          "caption": "《论小于给定数值的素数个数》—— 首次提出 ζ(s) 猜想",
+          "aspect": "4:3",
+          "pan": "zoom-in",
+          "at": "十秒钟"
+        },
+        "explain": {
+          "text": "素数（2, 3, 5, 7, 11…）= 数字世界的「原子」与加密基石",
+          "at": "原子"
+        }
+      },
+      "audioFile": "episodes/claude-riemann/scene-4-primes-intro.mp3",
+      "durationInSeconds": 12.296,
+      "durationInFrames": 369,
+      "startFrame": 973,
+      "words": [
+        {
+          "text": "先",
+          "startMs": 92,
+          "endMs": 300
+        },
+        {
+          "text": "用",
+          "startMs": 300,
+          "endMs": 394
+        },
+        {
+          "text": "十秒钟",
+          "startMs": 404,
+          "endMs": 883
+        },
+        {
+          "text": "看懂",
+          "startMs": 883,
+          "endMs": 1289
+        },
+        {
+          "text": "黎曼猜",
+          "startMs": 1644,
+          "endMs": 2113
+        },
+        {
+          "text": "想",
+          "startMs": 2112,
+          "endMs": 2424
+        },
+        {
+          "text": "到底",
+          "startMs": 2508,
+          "endMs": 2706
+        },
+        {
+          "text": "是",
+          "startMs": 2717,
+          "endMs": 2800
+        },
+        {
+          "text": "什么",
+          "startMs": 2800,
+          "endMs": 3071
+        },
+        {
+          "text": "我们",
+          "startMs": 3531,
+          "endMs": 3729
+        },
+        {
+          "text": "手机",
+          "startMs": 3740,
+          "endMs": 4000
+        },
+        {
+          "text": "里",
+          "startMs": 4000,
+          "endMs": 4062
+        },
+        {
+          "text": "的",
+          "startMs": 4062,
+          "endMs": 4145
+        },
+        {
+          "text": "银行",
+          "startMs": 4167,
+          "endMs": 4427
+        },
+        {
+          "text": "密码",
+          "startMs": 4438,
+          "endMs": 4813
+        },
+        {
+          "text": "和",
+          "startMs": 4896,
+          "endMs": 5042
+        },
+        {
+          "text": "网购",
+          "startMs": 5052,
+          "endMs": 5281
+        },
+        {
+          "text": "加密",
+          "startMs": 5292,
+          "endMs": 5636
+        },
+        {
+          "text": "底层",
+          "startMs": 6000,
+          "endMs": 6292
+        },
+        {
+          "text": "全",
+          "startMs": 6312,
+          "endMs": 6541
+        },
+        {
+          "text": "靠",
+          "startMs": 6542,
+          "endMs": 6698
+        },
+        {
+          "text": "素数",
+          "startMs": 6708,
+          "endMs": 6958
+        },
+        {
+          "text": "撑",
+          "startMs": 6969,
+          "endMs": 7146
+        },
+        {
+          "text": "着",
+          "startMs": 7146,
+          "endMs": 7292
+        },
+        {
+          "text": "素数",
+          "startMs": 7760,
+          "endMs": 8218
+        },
+        {
+          "text": "就",
+          "startMs": 8240,
+          "endMs": 8323
+        },
+        {
+          "text": "像",
+          "startMs": 8323,
+          "endMs": 8438
+        },
+        {
+          "text": "数字世界",
+          "startMs": 8458,
+          "endMs": 8989
+        },
+        {
+          "text": "的",
+          "startMs": 8990,
+          "endMs": 9052
+        },
+        {
+          "text": "原子",
+          "startMs": 9062,
+          "endMs": 9447
+        },
+        {
+          "text": "表面",
+          "startMs": 9750,
+          "endMs": 10073
+        },
+        {
+          "text": "看",
+          "startMs": 10073,
+          "endMs": 10240
+        },
+        {
+          "text": "完全",
+          "startMs": 10260,
+          "endMs": 10572
+        },
+        {
+          "text": "杂乱无章",
+          "startMs": 10583,
+          "endMs": 11239
+        }
+      ]
+    },
+    {
+      "id": "scene-5-riemann-demo",
+      "type": "riemann",
+      "narration": "1859年，黎曼把杂乱的素数变成了一道数学波浪，惊奇地发现：波浪所有归零的神秘零点，竟像被磁铁吸住一样，全部精准排在二分之一这条直线上！人类用超算验算了十万亿个零点，居然没有一个跑偏！",
+      "visual": {
+        "kicker": "动效拆解 · 黎曼猜想",
+        "title": "所有零点，全锁死在 1/2 直线上",
+        "titleAt": "1859年",
+        "emphasis": [
+          "素数",
+          "波浪",
+          "零点",
+          "二分之一",
+          "十万亿"
+        ],
+        "redWords": [
+          "没有一个跑偏"
+        ],
+        "riemann": {
+          "primesAt": "素数",
+          "waveAt": "波浪",
+          "lineAt": "磁铁",
+          "zerosAt": "精准",
+          "counterAt": "十万亿",
+          "counterLabel": "10 万亿+ 零点 · 全部精准落线！"
+        }
+      },
+      "audioFile": "episodes/claude-riemann/scene-5-riemann-demo.mp3",
+      "durationInSeconds": 14.744,
+      "durationInFrames": 443,
+      "startFrame": 1342,
+      "words": [
+        {
+          "text": "1859年",
+          "startMs": 92,
+          "endMs": 894
+        },
+        {
+          "text": "黎曼",
+          "startMs": 1165,
+          "endMs": 1425
+        },
+        {
+          "text": "把",
+          "startMs": 1435,
+          "endMs": 1529
+        },
+        {
+          "text": "杂乱",
+          "startMs": 1550,
+          "endMs": 1810
+        },
+        {
+          "text": "的",
+          "startMs": 1810,
+          "endMs": 1862
+        },
+        {
+          "text": "素数",
+          "startMs": 1873,
+          "endMs": 2311
+        },
+        {
+          "text": "变成",
+          "startMs": 2404,
+          "endMs": 2644
+        },
+        {
+          "text": "了",
+          "startMs": 2644,
+          "endMs": 2706
+        },
+        {
+          "text": "一",
+          "startMs": 2717,
+          "endMs": 2779
+        },
+        {
+          "text": "道",
+          "startMs": 2779,
+          "endMs": 2894
+        },
+        {
+          "text": "数学",
+          "startMs": 2915,
+          "endMs": 3227
+        },
+        {
+          "text": "波浪",
+          "startMs": 3238,
+          "endMs": 3561
+        },
+        {
+          "text": "惊奇",
+          "startMs": 3790,
+          "endMs": 4082
+        },
+        {
+          "text": "地",
+          "startMs": 4081,
+          "endMs": 4133
+        },
+        {
+          "text": "发现",
+          "startMs": 4144,
+          "endMs": 4509
+        },
+        {
+          "text": "波浪",
+          "startMs": 4790,
+          "endMs": 5082
+        },
+        {
+          "text": "所有",
+          "startMs": 5102,
+          "endMs": 5394
+        },
+        {
+          "text": "归零",
+          "startMs": 5404,
+          "endMs": 5612
+        },
+        {
+          "text": "的",
+          "startMs": 5612,
+          "endMs": 5674
+        },
+        {
+          "text": "神秘",
+          "startMs": 5696,
+          "endMs": 5915
+        },
+        {
+          "text": "零点",
+          "startMs": 5925,
+          "endMs": 6279
+        },
+        {
+          "text": "竟",
+          "startMs": 6508,
+          "endMs": 6675
+        },
+        {
+          "text": "像",
+          "startMs": 6675,
+          "endMs": 6769
+        },
+        {
+          "text": "被",
+          "startMs": 6790,
+          "endMs": 6873
+        },
+        {
+          "text": "磁铁",
+          "startMs": 6883,
+          "endMs": 7164
+        },
+        {
+          "text": "吸住",
+          "startMs": 7165,
+          "endMs": 7467
+        },
+        {
+          "text": "一样",
+          "startMs": 7477,
+          "endMs": 7717
+        },
+        {
+          "text": "全部",
+          "startMs": 7862,
+          "endMs": 8216
+        },
+        {
+          "text": "精准排",
+          "startMs": 8227,
+          "endMs": 8685
+        },
+        {
+          "text": "在",
+          "startMs": 8696,
+          "endMs": 8779
+        },
+        {
+          "text": "二分之一",
+          "startMs": 8800,
+          "endMs": 9258
+        },
+        {
+          "text": "这",
+          "startMs": 9269,
+          "endMs": 9363
+        },
+        {
+          "text": "条",
+          "startMs": 9362,
+          "endMs": 9487
+        },
+        {
+          "text": "直线",
+          "startMs": 9498,
+          "endMs": 9821
+        },
+        {
+          "text": "上",
+          "startMs": 9821,
+          "endMs": 9998
+        },
+        {
+          "text": "人类",
+          "startMs": 10458,
+          "endMs": 10750
+        },
+        {
+          "text": "用",
+          "startMs": 10771,
+          "endMs": 10875
+        },
+        {
+          "text": "超算验",
+          "startMs": 10875,
+          "endMs": 11375
+        },
+        {
+          "text": "算了",
+          "startMs": 11385,
+          "endMs": 11583
+        },
+        {
+          "text": "十万亿",
+          "startMs": 11604,
+          "endMs": 11989
+        },
+        {
+          "text": "个",
+          "startMs": 11990,
+          "endMs": 12052
+        },
+        {
+          "text": "零点",
+          "startMs": 12062,
+          "endMs": 12437
+        },
+        {
+          "text": "居然",
+          "startMs": 12740,
+          "endMs": 12959
+        },
+        {
+          "text": "没有",
+          "startMs": 12969,
+          "endMs": 13104
+        },
+        {
+          "text": "一个",
+          "startMs": 13115,
+          "endMs": 13313
+        },
+        {
+          "text": "跑偏",
+          "startMs": 13323,
+          "endMs": 13688
+        }
+      ]
+    },
+    {
+      "id": "scene-6-human-12years",
+      "type": "video",
+      "narration": "更戏剧的是，就在Claude官宣的同一天，人类数学家马苏洛也公开了自己苦算十二年的纯手工证明草稿。一边是孤灯下十二年的人生，",
+      "visual": {
+        "kicker": "神级戏剧撞车",
+        "title": "同日撞车：人类 12 年纯手工稿",
+        "titleAt": "同一天",
+        "emphasis": [
+          "同一天",
+          "马苏洛",
+          "十二年"
+        ],
+        "redWords": [
+          "纯手工",
+          "十二年的人生"
+        ],
+        "video": {
+          "src": "episodes/claude-riemann/clips/clip5_human_12years.mp4",
+          "layout": "framed",
+          "badge": "2026.11.20 同日撞车",
+          "caption": "人类数学家 Alessandro Masullo 历时 12 年独立推导草稿",
+          "playbackRate": 0.65,
+          "loop": true
+        },
+        "explain": {
+          "text": "整整 12 年青春，只为独自攀登一座百年数学巅峰",
+          "at": "十二年"
+        }
+      },
+      "audioFile": "episodes/claude-riemann/scene-6-human-12years.mp3",
+      "durationInSeconds": 9.464,
+      "durationInFrames": 284,
+      "startFrame": 1785,
+      "words": [
+        {
+          "text": "更",
+          "startMs": 92,
+          "endMs": 269
+        },
+        {
+          "text": "戏剧",
+          "startMs": 279,
+          "endMs": 477
+        },
+        {
+          "text": "的",
+          "startMs": 477,
+          "endMs": 550
+        },
+        {
+          "text": "是",
+          "startMs": 550,
+          "endMs": 821
+        },
+        {
+          "text": "就",
+          "startMs": 977,
+          "endMs": 1102
+        },
+        {
+          "text": "在",
+          "startMs": 1102,
+          "endMs": 1206
+        },
+        {
+          "text": "Claude",
+          "startMs": 1227,
+          "endMs": 1581
+        },
+        {
+          "text": "官宣",
+          "startMs": 1581,
+          "endMs": 1821
+        },
+        {
+          "text": "的",
+          "startMs": 1821,
+          "endMs": 1883
+        },
+        {
+          "text": "同",
+          "startMs": 1894,
+          "endMs": 2050
+        },
+        {
+          "text": "一天",
+          "startMs": 2050,
+          "endMs": 2373
+        },
+        {
+          "text": "人类",
+          "startMs": 2717,
+          "endMs": 2936
+        },
+        {
+          "text": "数学家",
+          "startMs": 2946,
+          "endMs": 3342
+        },
+        {
+          "text": "马苏洛",
+          "startMs": 3362,
+          "endMs": 3831
+        },
+        {
+          "text": "也",
+          "startMs": 3915,
+          "endMs": 4030
+        },
+        {
+          "text": "公开",
+          "startMs": 4040,
+          "endMs": 4269
+        },
+        {
+          "text": "了",
+          "startMs": 4269,
+          "endMs": 4331
+        },
+        {
+          "text": "自己",
+          "startMs": 4352,
+          "endMs": 4519
+        },
+        {
+          "text": "苦算",
+          "startMs": 4529,
+          "endMs": 4800
+        },
+        {
+          "text": "十二",
+          "startMs": 4821,
+          "endMs": 5029
+        },
+        {
+          "text": "年",
+          "startMs": 5029,
+          "endMs": 5164
+        },
+        {
+          "text": "的",
+          "startMs": 5165,
+          "endMs": 5290
+        },
+        {
+          "text": "纯",
+          "startMs": 5310,
+          "endMs": 5508
+        },
+        {
+          "text": "手工",
+          "startMs": 5508,
+          "endMs": 5779
+        },
+        {
+          "text": "证明",
+          "startMs": 5790,
+          "endMs": 5988
+        },
+        {
+          "text": "草稿",
+          "startMs": 5998,
+          "endMs": 6321
+        },
+        {
+          "text": "一边",
+          "startMs": 6792,
+          "endMs": 7032
+        },
+        {
+          "text": "是",
+          "startMs": 7031,
+          "endMs": 7125
+        },
+        {
+          "text": "孤灯",
+          "startMs": 7146,
+          "endMs": 7417
+        },
+        {
+          "text": "下",
+          "startMs": 7417,
+          "endMs": 7552
+        },
+        {
+          "text": "十二",
+          "startMs": 7573,
+          "endMs": 7854
+        },
+        {
+          "text": "年",
+          "startMs": 7854,
+          "endMs": 7958
+        },
+        {
+          "text": "的",
+          "startMs": 7958,
+          "endMs": 8020
+        },
+        {
+          "text": "人生",
+          "startMs": 8031,
+          "endMs": 8396
+        }
+      ]
+    },
+    {
+      "id": "scene-7-ai-lightning",
+      "type": "versus",
+      "narration": "另一边是AI几个月就掀翻百年高峰的算力闪电战。同一道千古难题，碳基大脑与硅基智能，在这一天迎头相撞！",
+      "visual": {
+        "kicker": "碳基 VS 硅基",
+        "title": "同一天，两种文明迎头相撞",
+        "emphasis": [
+          "AI",
+          "算力闪电战",
+          "碳基大脑",
+          "硅基智能"
+        ],
+        "redWords": [
+          "迎头相撞"
+        ],
+        "left": {
+          "name": "人类纯手工苦修",
+          "tag": "Masullo · 碳基大脑",
+          "badge": "12 年",
+          "points": [
+            {
+              "text": "孤灯下 12 年逐行手推",
+              "at": "AI"
+            },
+            {
+              "text": "人类可读、追求直觉理解",
+              "at": "碳基"
+            }
+          ],
+          "at": "AI"
+        },
+        "right": {
+          "name": "Claude 算力闪电战",
+          "tag": "Anthropic · 硅基智能",
+          "badge": "数周",
+          "points": [
+            {
+              "text": "1740 万行 Lean 形式化代码",
+              "at": "闪电战"
+            },
+            {
+              "text": "机器核验通过，但无人能读完",
+              "at": "硅基"
+            }
+          ],
+          "at": "闪电战"
+        },
+        "verdict": {
+          "text": "百年数学史，从此进入「人机分水岭」",
+          "at": "相撞"
+        }
+      },
+      "audioFile": "episodes/claude-riemann/scene-7-ai-lightning.mp3",
+      "durationInSeconds": 9.584,
+      "durationInFrames": 288,
+      "startFrame": 2069,
+      "words": [
+        {
+          "text": "另",
+          "startMs": 92,
+          "endMs": 269
+        },
+        {
+          "text": "一边",
+          "startMs": 269,
+          "endMs": 498
+        },
+        {
+          "text": "是",
+          "startMs": 508,
+          "endMs": 841
+        },
+        {
+          "text": "AI",
+          "startMs": 935,
+          "endMs": 1425
+        },
+        {
+          "text": "几个",
+          "startMs": 1435,
+          "endMs": 1612
+        },
+        {
+          "text": "月",
+          "startMs": 1612,
+          "endMs": 1852
+        },
+        {
+          "text": "就",
+          "startMs": 1873,
+          "endMs": 2040
+        },
+        {
+          "text": "掀翻",
+          "startMs": 2040,
+          "endMs": 2373
+        },
+        {
+          "text": "百年",
+          "startMs": 2394,
+          "endMs": 2686
+        },
+        {
+          "text": "高峰",
+          "startMs": 2696,
+          "endMs": 2956
+        },
+        {
+          "text": "的",
+          "startMs": 2956,
+          "endMs": 3029
+        },
+        {
+          "text": "算力",
+          "startMs": 3050,
+          "endMs": 3331
+        },
+        {
+          "text": "闪电战",
+          "startMs": 3342,
+          "endMs": 3832
+        },
+        {
+          "text": "同一",
+          "startMs": 4302,
+          "endMs": 4531
+        },
+        {
+          "text": "道",
+          "startMs": 4542,
+          "endMs": 4657
+        },
+        {
+          "text": "千古",
+          "startMs": 4656,
+          "endMs": 4979
+        },
+        {
+          "text": "难题",
+          "startMs": 4990,
+          "endMs": 5448
+        },
+        {
+          "text": "碳基",
+          "startMs": 5719,
+          "endMs": 6073
+        },
+        {
+          "text": "大脑",
+          "startMs": 6083,
+          "endMs": 6375
+        },
+        {
+          "text": "与",
+          "startMs": 6396,
+          "endMs": 6469
+        },
+        {
+          "text": "硅基",
+          "startMs": 6479,
+          "endMs": 6791
+        },
+        {
+          "text": "智能",
+          "startMs": 6802,
+          "endMs": 7177
+        },
+        {
+          "text": "在",
+          "startMs": 7427,
+          "endMs": 7542
+        },
+        {
+          "text": "这",
+          "startMs": 7552,
+          "endMs": 7635
+        },
+        {
+          "text": "一天",
+          "startMs": 7635,
+          "endMs": 7875
+        },
+        {
+          "text": "迎头",
+          "startMs": 7896,
+          "endMs": 8146
+        },
+        {
+          "text": "相撞",
+          "startMs": 8156,
+          "endMs": 8510
+        }
+      ]
+    },
+    {
+      "id": "scene-8-fields-quote",
+      "type": "quote",
+      "narration": "菲尔兹奖得主詹姆斯梅纳德泼了一盆冷水：理解一个定理为什么成立，远比仅仅证明它成立更重要。",
+      "visual": {
+        "kicker": "数学界的灵魂拷问",
+        "title": "大佬浇下的一盆冷水",
+        "emphasis": [
+          "菲尔兹奖",
+          "理解",
+          "为什么成立"
+        ],
+        "redWords": [
+          "泼了一盆冷水",
+          "更重要"
+        ],
+        "quote": {
+          "text": "理解一个定理为什么成立，远比仅仅证明它成立更重要。",
+          "author": "James Maynard（詹姆斯·梅纳德）",
+          "role": "2022 年菲尔兹奖得主 · 素数领域泰斗",
+          "badge": "数学界警钟",
+          "at": "理解"
+        },
+        "explain": {
+          "text": "如果真理全变成千万行人类看不懂的代码，人类还是科学的主角吗？",
+          "at": "重要"
+        }
+      },
+      "audioFile": "episodes/claude-riemann/scene-8-fields-quote.mp3",
+      "durationInSeconds": 8.216,
+      "durationInFrames": 247,
+      "startFrame": 2357,
+      "words": [
+        {
+          "text": "菲尔",
+          "startMs": 92,
+          "endMs": 352
+        },
+        {
+          "text": "兹",
+          "startMs": 352,
+          "endMs": 508
+        },
+        {
+          "text": "奖",
+          "startMs": 508,
+          "endMs": 675
+        },
+        {
+          "text": "得主",
+          "startMs": 685,
+          "endMs": 1050
+        },
+        {
+          "text": "詹姆斯梅纳德",
+          "startMs": 1144,
+          "endMs": 2092
+        },
+        {
+          "text": "泼",
+          "startMs": 2185,
+          "endMs": 2352
+        },
+        {
+          "text": "了",
+          "startMs": 2352,
+          "endMs": 2414
+        },
+        {
+          "text": "一",
+          "startMs": 2425,
+          "endMs": 2487
+        },
+        {
+          "text": "盆",
+          "startMs": 2488,
+          "endMs": 2613
+        },
+        {
+          "text": "冷水",
+          "startMs": 2623,
+          "endMs": 3040
+        },
+        {
+          "text": "理解",
+          "startMs": 3300,
+          "endMs": 3581
+        },
+        {
+          "text": "一个",
+          "startMs": 3592,
+          "endMs": 3717
+        },
+        {
+          "text": "定理",
+          "startMs": 3727,
+          "endMs": 4144
+        },
+        {
+          "text": "为什么",
+          "startMs": 4227,
+          "endMs": 4571
+        },
+        {
+          "text": "成立",
+          "startMs": 4581,
+          "endMs": 4946
+        },
+        {
+          "text": "远比",
+          "startMs": 5185,
+          "endMs": 5487
+        },
+        {
+          "text": "仅仅",
+          "startMs": 5508,
+          "endMs": 5758
+        },
+        {
+          "text": "证明",
+          "startMs": 5769,
+          "endMs": 6175
+        },
+        {
+          "text": "它",
+          "startMs": 6258,
+          "endMs": 6414
+        },
+        {
+          "text": "成立",
+          "startMs": 6425,
+          "endMs": 6696
+        },
+        {
+          "text": "更",
+          "startMs": 6717,
+          "endMs": 6842
+        },
+        {
+          "text": "重要",
+          "startMs": 6842,
+          "endMs": 7175
+        }
+      ]
+    },
+    {
+      "id": "scene-9-outro",
+      "type": "video",
+      "narration": "最后问你一个扎心的问题：如果一个证明，机器验证百分之百正确，但全人类都看不懂，你觉得这算不算真正的证明？评论区告诉我，关注AI风向标，紧盯每一次颠覆时刻！",
+      "visual": {
+        "kicker": "评论区大讨论",
+        "emphasis": [
+          "百分之百正确",
+          "评论区",
+          "AI风向标"
+        ],
+        "redWords": [
+          "全人类都看不懂",
+          "算不算"
+        ],
+        "video": {
+          "src": "episodes/claude-riemann/clips/clip7_outro_gate.mp4",
+          "layout": "fullscreen",
+          "badge": "AI风向标 · 每日硬核前沿",
+          "playbackRate": 0.6,
+          "loop": true
+        },
+        "lines": [
+          {
+            "text": "机器验证 100% 正确",
+            "tone": "yellow",
+            "at": "百分之百"
+          },
+          {
+            "text": "但全人类都看不懂",
+            "tone": "red",
+            "at": "看不懂"
+          },
+          {
+            "text": "这算不算真正的证明？",
+            "tone": "white",
+            "at": "算不算"
+          }
+        ],
+        "explain": {
+          "text": "💬 评论区投票：算 or 不算？点个关注不迷路！",
+          "at": "评论区"
+        }
+      },
+      "audioFile": "episodes/claude-riemann/scene-9-outro.mp3",
+      "durationInSeconds": 13.4,
+      "durationInFrames": 402,
+      "startFrame": 2604,
+      "words": [
+        {
+          "text": "最后",
+          "startMs": 92,
+          "endMs": 332
+        },
+        {
+          "text": "问",
+          "startMs": 342,
+          "endMs": 436
+        },
+        {
+          "text": "你",
+          "startMs": 435,
+          "endMs": 497
+        },
+        {
+          "text": "一个",
+          "startMs": 508,
+          "endMs": 633
+        },
+        {
+          "text": "扎心",
+          "startMs": 654,
+          "endMs": 935
+        },
+        {
+          "text": "的",
+          "startMs": 935,
+          "endMs": 997
+        },
+        {
+          "text": "问题",
+          "startMs": 1008,
+          "endMs": 1383
+        },
+        {
+          "text": "如果",
+          "startMs": 1665,
+          "endMs": 1853
+        },
+        {
+          "text": "一个",
+          "startMs": 1862,
+          "endMs": 1997
+        },
+        {
+          "text": "证明",
+          "startMs": 2008,
+          "endMs": 2498
+        },
+        {
+          "text": "机器",
+          "startMs": 2654,
+          "endMs": 2966
+        },
+        {
+          "text": "验证",
+          "startMs": 2977,
+          "endMs": 3248
+        },
+        {
+          "text": "百分之百",
+          "startMs": 3269,
+          "endMs": 3759
+        },
+        {
+          "text": "正确",
+          "startMs": 3769,
+          "endMs": 4154
+        },
+        {
+          "text": "但",
+          "startMs": 4425,
+          "endMs": 4571
+        },
+        {
+          "text": "全人类",
+          "startMs": 4581,
+          "endMs": 5102
+        },
+        {
+          "text": "都",
+          "startMs": 5185,
+          "endMs": 5289
+        },
+        {
+          "text": "看",
+          "startMs": 5300,
+          "endMs": 5456
+        },
+        {
+          "text": "不",
+          "startMs": 5456,
+          "endMs": 5518
+        },
+        {
+          "text": "懂",
+          "startMs": 5519,
+          "endMs": 5686
+        },
+        {
+          "text": "你",
+          "startMs": 5873,
+          "endMs": 6581
+        },
+        {
+          "text": "觉得",
+          "startMs": 6592,
+          "endMs": 7019
+        },
+        {
+          "text": "这",
+          "startMs": 7112,
+          "endMs": 7268
+        },
+        {
+          "text": "算",
+          "startMs": 7269,
+          "endMs": 7436
+        },
+        {
+          "text": "不",
+          "startMs": 7435,
+          "endMs": 7497
+        },
+        {
+          "text": "算",
+          "startMs": 7498,
+          "endMs": 7623
+        },
+        {
+          "text": "真正",
+          "startMs": 7644,
+          "endMs": 7915
+        },
+        {
+          "text": "的",
+          "startMs": 7915,
+          "endMs": 7967
+        },
+        {
+          "text": "证明",
+          "startMs": 7977,
+          "endMs": 8321
+        },
+        {
+          "text": "评论区",
+          "startMs": 8792,
+          "endMs": 9136
+        },
+        {
+          "text": "告诉",
+          "startMs": 9146,
+          "endMs": 9375
+        },
+        {
+          "text": "我",
+          "startMs": 9375,
+          "endMs": 9594
+        },
+        {
+          "text": "关注",
+          "startMs": 9844,
+          "endMs": 10198
+        },
+        {
+          "text": "AI",
+          "startMs": 10219,
+          "endMs": 10448
+        },
+        {
+          "text": "风向标",
+          "startMs": 10458,
+          "endMs": 10927
+        },
+        {
+          "text": "紧",
+          "startMs": 11115,
+          "endMs": 11334
+        },
+        {
+          "text": "盯",
+          "startMs": 11333,
+          "endMs": 11458
+        },
+        {
+          "text": "每",
+          "startMs": 11479,
+          "endMs": 11552
+        },
+        {
+          "text": "一次",
+          "startMs": 11552,
+          "endMs": 11740
+        },
+        {
+          "text": "颠覆",
+          "startMs": 11760,
+          "endMs": 11968
+        },
+        {
+          "text": "时刻",
+          "startMs": 11979,
+          "endMs": 12333
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/epic_breakthrough.mp3",
+  "totalDurationInFrames": 3006
+}

@@ -1,0 +1,1094 @@
+{
+  "slug": "gpu-unlock-rtx",
+  "title": "RTX显卡跑AI被锁了一半性能？2.1万星神器一键解锁翻倍！",
+  "shortTitle": "RTX显卡跑AI算力一键翻倍",
+  "coverTitle": [
+    "RTX显卡解锁",
+    "AI算力翻倍!"
+  ],
+  "topic": "2026年10月中刚开源就狂飙 2.1 万星的硬核神器 Zagitta/gpu-unlock！解决老黄给 RTX 20/30/40 系游戏卡强行锁死一半 FP16/BF16 张量算力的限制，不刷 BIOS 不改驱动，Linux 开机前释放最高 2 倍 AI 算力！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "显卡",
+    "AI工具",
+    "硬核科技"
+  ],
+  "pinQuestion": "你现在用的是 RTX 哪一代显卡？30 系扣 1，40 系扣 2，其他显卡扣 3！要这个 2.1 万星开源地址的评论区直接打【开源】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "你的 RTX 显卡跑本地 AI，出厂就被锁死了一半性能！刚开源狂飙两万一千星的神器，一键把算力直接拉满翻倍！",
+      "visual": {
+        "kicker": "1个月 · 2.1万星硬核爆款",
+        "emphasis": [
+          "锁死了一半性能",
+          "两万一千星",
+          "拉满翻倍"
+        ],
+        "redWords": [
+          "锁死了一半性能",
+          "拉满翻倍"
+        ],
+        "video": {
+          "src": "episodes/gpu-unlock-rtx/clips/clip1_gpu_chain.mp4",
+          "fallbackImage": "episodes/gpu-unlock-rtx/images/hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑微距特写一块高端黑色 GPU 显卡核心，缠绕在芯片上的发光红色数字枷锁轰然碎裂，瞬间爆发出耀眼的翠绿与金色超频算力光流",
+          "layout": "fullscreen",
+          "badge": "⚡ 1个月狂飙 21.3K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "RTX 显卡出厂被锁一半算力！",
+            "tone": "white",
+            "at": "锁死了一半性能"
+          },
+          {
+            "text": "1 个月狂飙 2.1 万星神器！",
+            "tone": "yellow",
+            "at": "两万一千星"
+          },
+          {
+            "text": "AI 张量算力直接翻倍！",
+            "tone": "red",
+            "at": "拉满翻倍"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "锁死了一半性能",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "拉满翻倍",
+            "volume": 0.75,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/gpu-unlock-rtx/scene-1-video-hook.mp3",
+      "durationInSeconds": 10.068,
+      "durationInFrames": 303,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 265
+        },
+        {
+          "text": "的",
+          "startMs": 265,
+          "endMs": 490
+        },
+        {
+          "text": "RTX",
+          "startMs": 583,
+          "endMs": 1177
+        },
+        {
+          "text": "显卡",
+          "startMs": 1187,
+          "endMs": 1484
+        },
+        {
+          "text": "跑",
+          "startMs": 1505,
+          "endMs": 1648
+        },
+        {
+          "text": "本地",
+          "startMs": 1648,
+          "endMs": 1976
+        },
+        {
+          "text": "AI",
+          "startMs": 2068,
+          "endMs": 2662
+        },
+        {
+          "text": "出厂",
+          "startMs": 2929,
+          "endMs": 3298
+        },
+        {
+          "text": "就",
+          "startMs": 3318,
+          "endMs": 3400
+        },
+        {
+          "text": "被",
+          "startMs": 3400,
+          "endMs": 3482
+        },
+        {
+          "text": "锁",
+          "startMs": 3493,
+          "endMs": 3636
+        },
+        {
+          "text": "死",
+          "startMs": 3636,
+          "endMs": 3738
+        },
+        {
+          "text": "了",
+          "startMs": 3739,
+          "endMs": 3800
+        },
+        {
+          "text": "一半",
+          "startMs": 3820,
+          "endMs": 4076
+        },
+        {
+          "text": "性能",
+          "startMs": 4087,
+          "endMs": 4384
+        },
+        {
+          "text": "刚",
+          "startMs": 4846,
+          "endMs": 5020
+        },
+        {
+          "text": "开源",
+          "startMs": 5031,
+          "endMs": 5451
+        },
+        {
+          "text": "狂飙",
+          "startMs": 5543,
+          "endMs": 5881
+        },
+        {
+          "text": "两万一千星",
+          "startMs": 5902,
+          "endMs": 6558
+        },
+        {
+          "text": "的",
+          "startMs": 6557,
+          "endMs": 6608
+        },
+        {
+          "text": "神器",
+          "startMs": 6619,
+          "endMs": 6988
+        },
+        {
+          "text": "一键",
+          "startMs": 7326,
+          "endMs": 7623
+        },
+        {
+          "text": "把",
+          "startMs": 7633,
+          "endMs": 7725
+        },
+        {
+          "text": "算力",
+          "startMs": 7725,
+          "endMs": 8114
+        },
+        {
+          "text": "直接",
+          "startMs": 8207,
+          "endMs": 8607
+        },
+        {
+          "text": "拉满",
+          "startMs": 8617,
+          "endMs": 8853
+        },
+        {
+          "text": "翻倍",
+          "startMs": 8852,
+          "endMs": 9170
+        }
+      ]
+    },
+    {
+      "id": "scene-2-bars-bench",
+      "type": "bars",
+      "narration": "看官方实测数据！解锁后 RTX 3060 暴涨百分之八十七，4080 飙到一百九十三，4090 直接翻倍飙到三百二十九！",
+      "visual": {
+        "kicker": "官方实测 BF16 算力（TFLOPS）",
+        "title": "同一块显卡，解锁前后算力直接翻倍！",
+        "titleAt": "官方实测数据",
+        "bgImage": "episodes/gpu-unlock-rtx/images/github_card.png",
+        "emphasis": [
+          "官方实测数据",
+          "RTX 3060"
+        ],
+        "redWords": [
+          "直接翻倍"
+        ],
+        "bars": [
+          {
+            "label": "RTX 3060 12G（原 27 → 51）",
+            "value": 51,
+            "display": "+87% (51 TF)",
+            "tone": "cyan",
+            "at": "RTX 3060"
+          },
+          {
+            "label": "RTX 3090（原 75 → 125）",
+            "value": 125,
+            "display": "+65% (125 TF)",
+            "tone": "cyan"
+          },
+          {
+            "label": "RTX 4080（原 104 → 193）",
+            "value": 193,
+            "display": "+87% (193 TF)",
+            "tone": "yellow"
+          },
+          {
+            "label": "RTX 4090（原 165 → 329）",
+            "value": 329,
+            "display": "+99% 翻倍!",
+            "tone": "red"
+          }
+        ],
+        "caption": {
+          "text": "实测大模型预填充提速 25%~55% · 生图提速 30%~55%"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "4090",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/gpu-unlock-rtx/scene-2-bars-bench.mp3",
+      "durationInSeconds": 10.228,
+      "durationInFrames": 307,
+      "startFrame": 303,
+      "words": [
+        {
+          "text": "看",
+          "startMs": 91,
+          "endMs": 296
+        },
+        {
+          "text": "官方",
+          "startMs": 306,
+          "endMs": 613
+        },
+        {
+          "text": "实测",
+          "startMs": 634,
+          "endMs": 921
+        },
+        {
+          "text": "数据",
+          "startMs": 931,
+          "endMs": 1279
+        },
+        {
+          "text": "解锁",
+          "startMs": 1742,
+          "endMs": 2019
+        },
+        {
+          "text": "后",
+          "startMs": 2018,
+          "endMs": 2264
+        },
+        {
+          "text": "RTX",
+          "startMs": 2357,
+          "endMs": 2931
+        },
+        {
+          "text": "3060",
+          "startMs": 2941,
+          "endMs": 3689
+        },
+        {
+          "text": "暴涨",
+          "startMs": 3770,
+          "endMs": 4088
+        },
+        {
+          "text": "百分之八十七",
+          "startMs": 4109,
+          "endMs": 4857
+        },
+        {
+          "text": "4080",
+          "startMs": 5133,
+          "endMs": 5737
+        },
+        {
+          "text": "飙",
+          "startMs": 5738,
+          "endMs": 5943
+        },
+        {
+          "text": "到",
+          "startMs": 5953,
+          "endMs": 6127
+        },
+        {
+          "text": "一百九十三",
+          "startMs": 6148,
+          "endMs": 6763
+        },
+        {
+          "text": "4090",
+          "startMs": 6988,
+          "endMs": 7818
+        },
+        {
+          "text": "直接",
+          "startMs": 7910,
+          "endMs": 8166
+        },
+        {
+          "text": "翻倍",
+          "startMs": 8176,
+          "endMs": 8412
+        },
+        {
+          "text": "飙",
+          "startMs": 8412,
+          "endMs": 8576
+        },
+        {
+          "text": "到",
+          "startMs": 8576,
+          "endMs": 8709
+        },
+        {
+          "text": "三百二十九",
+          "startMs": 8730,
+          "endMs": 9283
+        }
+      ]
+    },
+    {
+      "id": "scene-3-stickman-why",
+      "type": "diagram",
+      "narration": "消费卡和几万块专业卡本是同一颗芯片，只是被精准刀法限成半速！它不刷 BIOS 不改驱动，开机加载前自动解除封印！",
+      "visual": {
+        "kicker": "硬核原理解密",
+        "title": "同一颗芯片被精准刀法限速，开机前无损解锁！",
+        "titleAt": "同一颗芯片",
+        "emphasis": [
+          "同一颗芯片",
+          "精准刀法",
+          "解除封印"
+        ],
+        "redWords": [
+          "精准刀法",
+          "解除封印"
+        ],
+        "diagram": {
+          "stageTag": "LOCKED vs UNLOCKED",
+          "lanes": [
+            {
+              "label": "出厂默认驱动状态",
+              "status": "精准刀法 · 仅开半速",
+              "tone": "red",
+              "at": "精准刀法",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🧩",
+                  "label": "同款核心",
+                  "sub": "RTX 20/30/40"
+                },
+                {
+                  "icon": "🔪",
+                  "label": "驱动限速",
+                  "sub": "FP16/BF16半速"
+                },
+                {
+                  "icon": "🐌",
+                  "label": "AI 算力",
+                  "sub": "白白浪费一半"
+                }
+              ],
+              "metrics": [
+                "🔪 消费卡算力封印",
+                "⚠️ 高价买卡只跑半速"
+              ]
+            },
+            {
+              "label": "gpu-unlock 无损解锁",
+              "status": "不刷 BIOS · 算力翻倍",
+              "tone": "green",
+              "at": "解除封印",
+              "nodes": [
+                {
+                  "icon": "⚙️",
+                  "label": "内核模块",
+                  "sub": "加载前介入"
+                },
+                {
+                  "icon": "🛡️",
+                  "label": "原版驱动",
+                  "sub": "免魔改不失效"
+                },
+                {
+                  "icon": "🚀",
+                  "label": "满血算力",
+                  "sub": "最高直接翻倍"
+                }
+              ],
+              "metrics": [
+                "🚀 更新驱动不怕失效",
+                "🐧 支持 Linux 全系 RTX"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "不刷 VBIOS · 不改官方驱动 · 无损释放满血算力",
+            "tone": "green",
+            "at": "解除封印"
+          }
+        }
+      },
+      "audioFile": "episodes/gpu-unlock-rtx/scene-3-stickman-why.mp3",
+      "durationInSeconds": 9.844,
+      "durationInFrames": 296,
+      "startFrame": 610,
+      "words": [
+        {
+          "text": "消费卡",
+          "startMs": 91,
+          "endMs": 675
+        },
+        {
+          "text": "和",
+          "startMs": 696,
+          "endMs": 798
+        },
+        {
+          "text": "几万",
+          "startMs": 808,
+          "endMs": 1044
+        },
+        {
+          "text": "块",
+          "startMs": 1044,
+          "endMs": 1177
+        },
+        {
+          "text": "专业",
+          "startMs": 1198,
+          "endMs": 1434
+        },
+        {
+          "text": "卡本",
+          "startMs": 1443,
+          "endMs": 1832
+        },
+        {
+          "text": "是",
+          "startMs": 1915,
+          "endMs": 2089
+        },
+        {
+          "text": "同",
+          "startMs": 2089,
+          "endMs": 2273
+        },
+        {
+          "text": "一",
+          "startMs": 2284,
+          "endMs": 2345
+        },
+        {
+          "text": "颗",
+          "startMs": 2345,
+          "endMs": 2417
+        },
+        {
+          "text": "芯片",
+          "startMs": 2427,
+          "endMs": 2786
+        },
+        {
+          "text": "只是",
+          "startMs": 3083,
+          "endMs": 3298
+        },
+        {
+          "text": "被",
+          "startMs": 3308,
+          "endMs": 3421
+        },
+        {
+          "text": "精准",
+          "startMs": 3441,
+          "endMs": 3748
+        },
+        {
+          "text": "刀法",
+          "startMs": 3759,
+          "endMs": 4087
+        },
+        {
+          "text": "限成",
+          "startMs": 4107,
+          "endMs": 4455
+        },
+        {
+          "text": "半速",
+          "startMs": 4456,
+          "endMs": 4794
+        },
+        {
+          "text": "它",
+          "startMs": 5246,
+          "endMs": 5400
+        },
+        {
+          "text": "不",
+          "startMs": 5400,
+          "endMs": 5523
+        },
+        {
+          "text": "刷",
+          "startMs": 5523,
+          "endMs": 5759
+        },
+        {
+          "text": "BIOS",
+          "startMs": 5840,
+          "endMs": 6322
+        },
+        {
+          "text": "不",
+          "startMs": 6332,
+          "endMs": 6445
+        },
+        {
+          "text": "改",
+          "startMs": 6445,
+          "endMs": 6547
+        },
+        {
+          "text": "驱动",
+          "startMs": 6557,
+          "endMs": 6834
+        },
+        {
+          "text": "开机",
+          "startMs": 7049,
+          "endMs": 7428
+        },
+        {
+          "text": "加载",
+          "startMs": 7439,
+          "endMs": 7685
+        },
+        {
+          "text": "前",
+          "startMs": 7684,
+          "endMs": 7971
+        },
+        {
+          "text": "自动",
+          "startMs": 8053,
+          "endMs": 8381
+        },
+        {
+          "text": "解除",
+          "startMs": 8391,
+          "endMs": 8627
+        },
+        {
+          "text": "封印",
+          "startMs": 8637,
+          "endMs": 8903
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-speed",
+      "type": "video",
+      "narration": "无论是本地微调大模型、跑生图还是高负载推理，都能实打实白嫖百分之三十到五十以上的提速，老卡直接再战三年！",
+      "visual": {
+        "kicker": "本地 AI 全面提速",
+        "title": "大模型推理 · 微调 · 生图白嫖 +30%~55% 提速",
+        "titleAt": "再战三年",
+        "emphasis": [
+          "微调大模型",
+          "跑生图",
+          "白嫖",
+          "再战三年"
+        ],
+        "redWords": [
+          "再战三年"
+        ],
+        "video": {
+          "src": "episodes/gpu-unlock-rtx/clips/clip2_tensor_surge.mp4",
+          "fallbackImage": "episodes/gpu-unlock-rtx/images/demo_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：俯拍极具科技感的黑色微芯片矩阵阵列，原本只亮起一半的矩阵核心瞬间全部点亮，金色与翠绿光线以两倍速度奔涌推进",
+          "layout": "framed",
+          "badge": "🔥 Tensor Core 全速释放",
+          "caption": "支持 RTX 20 / 30 / 40 系 · 无需魔改驱动",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "再战三年",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/gpu-unlock-rtx/scene-4-video-speed.mp3",
+      "durationInSeconds": 9.22,
+      "durationInFrames": 277,
+      "startFrame": 906,
+      "words": [
+        {
+          "text": "无论",
+          "startMs": 91,
+          "endMs": 337
+        },
+        {
+          "text": "是",
+          "startMs": 337,
+          "endMs": 460
+        },
+        {
+          "text": "本地",
+          "startMs": 480,
+          "endMs": 746
+        },
+        {
+          "text": "微调",
+          "startMs": 757,
+          "endMs": 1023
+        },
+        {
+          "text": "大",
+          "startMs": 1044,
+          "endMs": 1177
+        },
+        {
+          "text": "模型",
+          "startMs": 1177,
+          "endMs": 1607
+        },
+        {
+          "text": "跑生图",
+          "startMs": 1915,
+          "endMs": 2530
+        },
+        {
+          "text": "还是",
+          "startMs": 2622,
+          "endMs": 2847
+        },
+        {
+          "text": "高负载",
+          "startMs": 2868,
+          "endMs": 3186
+        },
+        {
+          "text": "推理",
+          "startMs": 3196,
+          "endMs": 3575
+        },
+        {
+          "text": "都",
+          "startMs": 3820,
+          "endMs": 3953
+        },
+        {
+          "text": "能",
+          "startMs": 3954,
+          "endMs": 4056
+        },
+        {
+          "text": "实打实",
+          "startMs": 4077,
+          "endMs": 4497
+        },
+        {
+          "text": "白嫖",
+          "startMs": 4507,
+          "endMs": 4825
+        },
+        {
+          "text": "百分之三十",
+          "startMs": 4835,
+          "endMs": 5603
+        },
+        {
+          "text": "到",
+          "startMs": 5696,
+          "endMs": 5829
+        },
+        {
+          "text": "五十",
+          "startMs": 5839,
+          "endMs": 6064
+        },
+        {
+          "text": "以上",
+          "startMs": 6075,
+          "endMs": 6300
+        },
+        {
+          "text": "的",
+          "startMs": 6300,
+          "endMs": 6351
+        },
+        {
+          "text": "提速",
+          "startMs": 6361,
+          "endMs": 6709
+        },
+        {
+          "text": "老卡",
+          "startMs": 6976,
+          "endMs": 7304
+        },
+        {
+          "text": "直接",
+          "startMs": 7325,
+          "endMs": 7612
+        },
+        {
+          "text": "再",
+          "startMs": 7622,
+          "endMs": 7755
+        },
+        {
+          "text": "战",
+          "startMs": 7755,
+          "endMs": 7878
+        },
+        {
+          "text": "三",
+          "startMs": 7888,
+          "endMs": 8083
+        },
+        {
+          "text": "年",
+          "startMs": 8083,
+          "endMs": 8278
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "支持 Linux 下的 RTX 20、30 和 40 系显卡，开源免费，去 GitHub 搜仓库名就能看完整教程！",
+      "visual": {
+        "kicker": "开源地址与支持范围",
+        "title": "GitHub 搜 Zagitta/gpu-unlock",
+        "titleAt": "完整教程",
+        "bgImage": "episodes/gpu-unlock-rtx/images/github_card.png",
+        "emphasis": [
+          "开源免费",
+          "完整教程"
+        ],
+        "redWords": [
+          "开源免费"
+        ],
+        "file": "GitHub — Zagitta/gpu-unlock (21.3K+ ★)",
+        "code": [
+          "# 2026年10月刚开源 · 1个月狂飙 2.1 万星",
+          "github.com/Zagitta/gpu-unlock",
+          "",
+          "# 支持与特性（GPL-2.0 免费开源）",
+          "✓ RTX 30系（稳定） / RTX 40系 & 20系（实验支持）",
+          "✓ 最高 2× FP16 / BF16 / TF32 张量算力释放",
+          "✓ 仅需 Linux，不刷 VBIOS、不改官方驱动"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "GitHub",
+            "volume": 0.55
+          }
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "GitHub",
+          "icon": "⭐",
+          "tone": "yellow"
+        }
+      },
+      "audioFile": "episodes/gpu-unlock-rtx/scene-5-code-install.mp3",
+      "durationInSeconds": 8.524,
+      "durationInFrames": 256,
+      "startFrame": 1183,
+      "words": [
+        {
+          "text": "支持",
+          "startMs": 91,
+          "endMs": 450
+        },
+        {
+          "text": "Linux",
+          "startMs": 470,
+          "endMs": 818
+        },
+        {
+          "text": "下",
+          "startMs": 818,
+          "endMs": 992
+        },
+        {
+          "text": "的",
+          "startMs": 993,
+          "endMs": 1147
+        },
+        {
+          "text": "RTX",
+          "startMs": 1239,
+          "endMs": 1874
+        },
+        {
+          "text": "20",
+          "startMs": 1884,
+          "endMs": 2355
+        },
+        {
+          "text": "30",
+          "startMs": 2519,
+          "endMs": 3031
+        },
+        {
+          "text": "和",
+          "startMs": 3052,
+          "endMs": 3175
+        },
+        {
+          "text": "40",
+          "startMs": 3185,
+          "endMs": 3421
+        },
+        {
+          "text": "系",
+          "startMs": 3421,
+          "endMs": 3534
+        },
+        {
+          "text": "显卡",
+          "startMs": 3544,
+          "endMs": 3923
+        },
+        {
+          "text": "开源",
+          "startMs": 4128,
+          "endMs": 4435
+        },
+        {
+          "text": "免费",
+          "startMs": 4446,
+          "endMs": 4825
+        },
+        {
+          "text": "去",
+          "startMs": 5009,
+          "endMs": 5245
+        },
+        {
+          "text": "GitHub",
+          "startMs": 5245,
+          "endMs": 5696
+        },
+        {
+          "text": "搜仓",
+          "startMs": 5716,
+          "endMs": 5993
+        },
+        {
+          "text": "库名",
+          "startMs": 5993,
+          "endMs": 6413
+        },
+        {
+          "text": "就",
+          "startMs": 6495,
+          "endMs": 6638
+        },
+        {
+          "text": "能",
+          "startMs": 6638,
+          "endMs": 6720
+        },
+        {
+          "text": "看",
+          "startMs": 6730,
+          "endMs": 6925
+        },
+        {
+          "text": "完整",
+          "startMs": 6946,
+          "endMs": 7223
+        },
+        {
+          "text": "教程",
+          "startMs": 7232,
+          "endMs": 7580
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你用 RTX 哪代显卡？30系扣一，40系扣二，要地址打开源！",
+      "visual": {
+        "kicker": "AI风向标 · 硬核解锁",
+        "emphasis": [
+          "哪代显卡"
+        ],
+        "engagePrompt": {
+          "text": "30系扣 1 / 40系扣 2 · 要地址打【开源】👇",
+          "at": "扣一",
+          "icon": "🚀",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "1 个月 2.1 万星：Zagitta/gpu-unlock",
+            "tone": "yellow"
+          },
+          {
+            "text": "RTX 20/30/40 系解除半速封印，4090 算力直翻 2 倍",
+            "tone": "cyan"
+          },
+          {
+            "text": "Linux 免刷 BIOS 免改驱动，免费开源",
+            "tone": "green"
+          }
+        ],
+        "question": "你用 RTX 哪代显卡？30 系扣 1，40 系扣 2；要项目地址打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/gpu-unlock-rtx/scene-6-outro.mp3",
+      "durationInSeconds": 6.49,
+      "durationInFrames": 195,
+      "startFrame": 1439,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 234
+        },
+        {
+          "text": "用",
+          "startMs": 234,
+          "endMs": 459
+        },
+        {
+          "text": "RTX",
+          "startMs": 542,
+          "endMs": 1198
+        },
+        {
+          "text": "哪",
+          "startMs": 1208,
+          "endMs": 1403
+        },
+        {
+          "text": "代",
+          "startMs": 1402,
+          "endMs": 1494
+        },
+        {
+          "text": "显卡",
+          "startMs": 1505,
+          "endMs": 1925
+        },
+        {
+          "text": "30",
+          "startMs": 2387,
+          "endMs": 2735
+        },
+        {
+          "text": "系",
+          "startMs": 2746,
+          "endMs": 2889
+        },
+        {
+          "text": "扣",
+          "startMs": 2889,
+          "endMs": 3043
+        },
+        {
+          "text": "一",
+          "startMs": 3053,
+          "endMs": 3299
+        },
+        {
+          "text": "40",
+          "startMs": 3545,
+          "endMs": 3883
+        },
+        {
+          "text": "系",
+          "startMs": 3893,
+          "endMs": 4006
+        },
+        {
+          "text": "扣",
+          "startMs": 4006,
+          "endMs": 4149
+        },
+        {
+          "text": "二",
+          "startMs": 4150,
+          "endMs": 4345
+        },
+        {
+          "text": "要",
+          "startMs": 4539,
+          "endMs": 4693
+        },
+        {
+          "text": "地址",
+          "startMs": 4703,
+          "endMs": 4990
+        },
+        {
+          "text": "打开源",
+          "startMs": 5010,
+          "endMs": 5502
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/tech_pulse.mp3",
+  "totalDurationInFrames": 1634
+}

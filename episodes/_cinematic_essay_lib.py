@@ -422,6 +422,11 @@ def render_cinematic_essay(
     originality_md: str,
     bgm_key_shift: int = 0,
     bgm_tempo_bpm: float = 75.0,
+    share_cta: str = "",
+    vertical_ratios: tuple[str, ...] = (),
+    vertical_header: str = "",
+    vertical_quote: str = "",
+    sunrise_start_s: float = 38.5,
 ) -> Path:
     """Single-call end-to-end production pipeline for the solidified cinematic-essay style."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -445,7 +450,10 @@ def render_cinematic_essay(
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     assert proc.stdin is not None
     for idx in range(n_frames):
-        proc.stdin.write(render_frame_fn(idx, True).tobytes())
+        frame = render_frame_fn(idx, True)
+        if share_cta:
+            frame = draw_end_share_cta_on_frame(frame, share_cta, idx / FPS, duration)
+        proc.stdin.write(frame.tobytes())
     proc.stdin.close()
     if proc.wait() != 0:
         raise RuntimeError(f"FFmpeg failed for {slug}")
@@ -453,6 +461,265 @@ def render_cinematic_essay(
     clean_hero = render_frame_fn(int(hero_time_s * FPS), False)
     build_seamless_covers(clean_hero, out_dir, badge_text, title_16x9, title_3x4, bottom_pill)
     write_cinematic_publish_docs(out_dir, short_title, desc_body, tags, pinned_comment, followup_comment, originality_md)
+
+    for ratio in vertical_ratios:
+        tag = ratio.replace(":", "x")
+        export_vertical_from_mp4(
+            src_mp4=out_mp4,
+            out_mp4=out_dir / f"{slug}_{tag}.mp4",
+            ratio=ratio,
+            badge_text=badge_text,
+            header_title=vertical_header or short_title,
+            bottom_quote=vertical_quote or bottom_pill,
+            share_cta=share_cta,
+            sunrise_start_s=sunrise_start_s,
+        )
+    return out_mp4
+
+
+# ---------------------------------------------------------------------------
+# 4. Vertical 3:4 / 9:16 Native Wrapper & End-Frame Directed Share CTA
+# ---------------------------------------------------------------------------
+VERTICAL_PRESETS: dict[str, tuple[int, int]] = {
+    "3:4": (1080, 1440),
+    "9:16": (1080, 1920),
+}
+
+_VERT_BG_CACHE: dict[tuple[str, str], np.ndarray] = {}
+_FEATHER_MASK_CACHE: dict[tuple[int, int, int], Image.Image] = {}
+
+
+def _make_vertical_bg(w: int, h: int, top_rgb: tuple[int, int, int], mid_rgb: tuple[int, int, int], bot_rgb: tuple[int, int, int]) -> np.ndarray:
+    ys = np.linspace(0.0, 1.0, h, dtype=np.float32)[:, None]
+    arr = np.zeros((h, w, 3), dtype=np.float32)
+    hy = 0.56
+    t1 = np.clip(ys / hy, 0.0, 1.0)
+    t2 = np.clip((ys - hy) / (1.0 - hy), 0.0, 1.0)
+    mask_top = ys <= hy
+    for c in range(3):
+        arr[:, :, c] = np.where(
+            mask_top,
+            top_rgb[c] * (1.0 - t1) + mid_rgb[c] * t1,
+            mid_rgb[c] * (1.0 - t2) + bot_rgb[c] * t2,
+        )
+    return arr
+
+
+def _get_vertical_bgs(ratio: str) -> tuple[np.ndarray, np.ndarray]:
+    vw, vh = VERTICAL_PRESETS[ratio]
+    if (ratio, "night") not in _VERT_BG_CACHE:
+        _VERT_BG_CACHE[(ratio, "night")] = _make_vertical_bg(vw, vh, (5, 9, 18), (11, 20, 36), (5, 9, 16))
+        _VERT_BG_CACHE[(ratio, "dawn")] = _make_vertical_bg(vw, vh, (20, 14, 19), (72, 42, 27), (19, 14, 15))
+    return _VERT_BG_CACHE[(ratio, "night")], _VERT_BG_CACHE[(ratio, "dawn")]
+
+
+def _get_feather_mask(w: int, h: int, feather: int = 40) -> Image.Image:
+    key = (w, h, feather)
+    if key not in _FEATHER_MASK_CACHE:
+        ys = np.ones((h, 1), dtype=np.float32)
+        if feather > 0:
+            ramp = np.linspace(0.0, 1.0, feather, dtype=np.float32)[:, None] ** 1.4
+            ys[:feather] = ramp
+            ys[-feather:] = ramp[::-1]
+        alpha = np.repeat((ys * 255.0).astype(np.uint8), w, axis=1)
+        _FEATHER_MASK_CACHE[key] = Image.fromarray(alpha, mode="L")
+    return _FEATHER_MASK_CACHE[key]
+
+
+def draw_end_share_cta_on_frame(
+    frame: Image.Image,
+    share_cta: str,
+    t: float,
+    duration: float,
+    lead_sec: float = 6.5,
+) -> Image.Image:
+    """Subtle warm-gold directed share prompt during the final seconds of a 16:9 frame."""
+    if not share_cta or t < duration - lead_sec:
+        return frame
+    fade_in = ease_out((t - (duration - lead_sec)) / 0.85)
+    fade_out = clamp((duration - t) / 0.35)
+    alpha = int(235 * min(fade_in, fade_out))
+    if alpha <= 4:
+        return frame
+    out = frame.convert("RGBA")
+    d = ImageDraw.Draw(out, "RGBA")
+    f_cta = font("zh", 22)
+    tw = d.textlength(share_cta, font=f_cta)
+    w, h = out.size
+    px = (w - tw) * 0.5
+    py = h - 56
+    d.rounded_rectangle(
+        (px - 24, py - 8, px + tw + 24, py + 32),
+        radius=20,
+        fill=(14, 18, 28, int(alpha * 0.78)),
+        outline=(*GOLD, int(alpha * 0.85)),
+        width=2,
+    )
+    d.text((px, py), share_cta, font=f_cta, fill=(*GOLD, alpha))
+    return out.convert("RGB")
+
+
+def compose_vertical_frame(
+    frame_16x9: Image.Image,
+    ratio: str = "3:4",
+    t: float = 0.0,
+    duration: float = 54.0,
+    badge_text: str = "",
+    header_title: str = "",
+    bottom_quote: str = "",
+    share_cta: str = "",
+    sunrise_start_s: float = 38.5,
+) -> Image.Image:
+    """Wrap a 1280x720 cinematic-essay frame into a zero-black-bar 3:4 or 9:16 WeChat Channels canvas."""
+    if ratio not in VERTICAL_PRESETS:
+        raise ValueError(f"Unsupported ratio {ratio}; choose from {list(VERTICAL_PRESETS)}")
+    vw, vh = VERTICAL_PRESETS[ratio]
+    bg_night, bg_dawn = _get_vertical_bgs(ratio)
+    warm_mix = ease_io((t - sunrise_start_s) / 2.6) if t > sunrise_start_s else 0.0
+    bg_arr = (bg_night * (1.0 - warm_mix) + bg_dawn * warm_mix).astype(np.uint8)
+    canvas = Image.fromarray(bg_arr, mode="RGB").convert("RGBA")
+
+    # Scale 16:9 cinema strip to full 1080px width (1080x608) with seamless top/bottom feathering
+    scaled_w = vw
+    scaled_h = int(round(vw * frame_16x9.height / frame_16x9.width))
+    cinema = frame_16x9.resize((scaled_w, scaled_h), Image.Resampling.LANCZOS).convert("RGBA")
+    mask = _get_feather_mask(scaled_w, scaled_h, feather=38)
+    cinema_y = (vh - scaled_h) // 2 + (10 if ratio == "3:4" else -40)
+    canvas.paste(cinema, (0, cinema_y), mask)
+
+    d = ImageDraw.Draw(canvas, "RGBA")
+    accent = lerp_rgb(SILVER, GOLD, 0.35 + 0.65 * warm_mix)
+
+    # Upper safe zone: subtle series pill + clean title (keeps clear of top 10% WeChat HUD)
+    top_y = 148 if ratio == "3:4" else 230
+    if badge_text:
+        fb = font("zh", 26)
+        bw = d.textlength(badge_text, font=fb)
+        d.rounded_rectangle(
+            ((vw - bw) * 0.5 - 24, top_y, (vw + bw) * 0.5 + 24, top_y + 44),
+            radius=22,
+            fill=(16, 24, 38, 210),
+            outline=(*GOLD, 195),
+            width=2,
+        )
+        d.text(((vw - bw) * 0.5, top_y + 8), badge_text, font=fb, fill=(*GOLD, 245))
+        top_y += 66
+
+    if header_title:
+        f_size = 48 if len(header_title) <= 13 else 40
+        fh = font("cover", f_size)
+        hw = d.textlength(header_title, font=fh)
+        d.text(((vw - hw) * 0.5 + 3, top_y + 3), header_title, font=fh, fill=(0, 0, 0, 160))
+        d.text(((vw - hw) * 0.5, top_y), header_title, font=fh, fill=(*WHITE, 245))
+        # Subtle hairline divider
+        d.line(((vw * 0.5 - 88, top_y + f_size + 22), (vw * 0.5 + 88, top_y + f_size + 22)), fill=(*accent, 120), width=2)
+
+    # Lower safe zone (above WeChat Channels bottom ~240px description HUD)
+    bot_anchor = cinema_y + scaled_h + (86 if ratio == "3:4" else 118)
+    cta_start = max(duration - 6.8, sunrise_start_s + 2.0)
+    cta_mix = ease_out((t - cta_start) / 0.9) if (share_cta and t >= cta_start) else 0.0
+
+    if bottom_quote and cta_mix < 0.98:
+        qa = int(215 * (1.0 - cta_mix))
+        fq = font("zh", 28)
+        qw = d.textlength(bottom_quote, font=fq)
+        qcol = lerp_rgb(SILVER, WARM_SUB, warm_mix)
+        d.text(((vw - qw) * 0.5, bot_anchor), bottom_quote, font=fq, fill=(*qcol, qa))
+
+    if share_cta and cta_mix > 0.02:
+        ca = int(250 * cta_mix)
+        fc = font("zh", 30 if len(share_cta) <= 22 else 26)
+        cw = d.textlength(share_cta, font=fc)
+        pad_x = 34
+        box_y = bot_anchor - 12
+        d.rounded_rectangle(
+            ((vw - cw) * 0.5 - pad_x, box_y, (vw + cw) * 0.5 + pad_x, box_y + 62),
+            radius=31,
+            fill=(18, 22, 34, int(ca * 0.88)),
+            outline=(*GOLD, ca),
+            width=3,
+        )
+        d.text(((vw - cw) * 0.5, box_y + 14), share_cta, font=fc, fill=(*GOLD, ca))
+
+    return canvas.convert("RGB")
+
+
+def export_vertical_from_mp4(
+    src_mp4: Path,
+    out_mp4: Path,
+    ratio: str = "3:4",
+    badge_text: str = "",
+    header_title: str = "",
+    bottom_quote: str = "",
+    share_cta: str = "",
+    sunrise_start_s: float = 38.5,
+) -> Path:
+    """Convert any existing 16:9 cinematic-essay MP4 into a native 3:4 or 9:16 WeChat Channels MP4."""
+    import json as _json
+
+    probe = subprocess.check_output(
+        [
+            "/opt/homebrew/bin/ffprobe", "-v", "error",
+            "-show_entries", "format=duration:stream=width,height,r_frame_rate,codec_type",
+            "-of", "json", str(src_mp4),
+        ]
+    ).decode("utf-8")
+    info = _json.loads(probe)
+    duration = float(info["format"]["duration"])
+    vstream = next(s for s in info["streams"] if s["codec_type"] == "video")
+    sw, sh = int(vstream["width"]), int(vstream["height"])
+    fps_parts = str(vstream["r_frame_rate"]).split("/")
+    fps = float(fps_parts[0]) / float(fps_parts[1]) if len(fps_parts) == 2 else float(fps_parts[0])
+    vw, vh = VERTICAL_PRESETS[ratio]
+
+    dec_cmd = [
+        "/opt/homebrew/bin/ffmpeg", "-v", "error",
+        "-i", str(src_mp4),
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
+    ]
+    enc_cmd = [
+        "/opt/homebrew/bin/ffmpeg", "-y", "-v", "error",
+        "-f", "rawvideo", "-vcodec", "rawvideo",
+        "-s", f"{vw}x{vh}", "-pix_fmt", "rgb24", "-r", f"{fps:.3f}",
+        "-i", "-",
+        "-i", str(src_mp4),
+        "-map", "0:v:0", "-map", "1:a:0?",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+        "-c:a", "copy",
+        "-shortest", "-movflags", "+faststart",
+        str(out_mp4),
+    ]
+    dec = subprocess.Popen(dec_cmd, stdout=subprocess.PIPE)
+    enc = subprocess.Popen(enc_cmd, stdin=subprocess.PIPE)
+    assert dec.stdout is not None and enc.stdin is not None
+    frame_bytes = sw * sh * 3
+    idx = 0
+    try:
+        while True:
+            buf = dec.stdout.read(frame_bytes)
+            if len(buf) < frame_bytes:
+                break
+            src_img = Image.frombytes("RGB", (sw, sh), buf)
+            vert_img = compose_vertical_frame(
+                src_img,
+                ratio=ratio,
+                t=idx / fps,
+                duration=duration,
+                badge_text=badge_text,
+                header_title=header_title,
+                bottom_quote=bottom_quote,
+                share_cta=share_cta,
+                sunrise_start_s=sunrise_start_s,
+            )
+            enc.stdin.write(vert_img.tobytes())
+            idx += 1
+    finally:
+        dec.stdout.close()
+        enc.stdin.close()
+        dec_rc = dec.wait()
+        enc_rc = enc.wait()
+    if dec_rc != 0 or enc_rc != 0:
+        raise RuntimeError(f"Vertical export failed ({ratio}): dec={dec_rc}, enc={enc_rc}")
     return out_mp4
 
 
@@ -479,3 +746,29 @@ def load_hook_frames_from_mp4(mp4_path: Path) -> list[Image.Image]:
         Image.frombytes("RGB", (W, H), raw[i * frame_bytes : (i + 1) * frame_bytes])
         for i in range(count)
     ]
+
+
+if __name__ == "__main__":
+    import argparse
+
+    ap = argparse.ArgumentParser(description="Cinematic Essay vertical exporter for WeChat Channels")
+    ap.add_argument("src_mp4", type=Path)
+    ap.add_argument("out_mp4", type=Path)
+    ap.add_argument("--ratio", choices=list(VERTICAL_PRESETS.keys()), default="3:4")
+    ap.add_argument("--badge", default="")
+    ap.add_argument("--title", default="")
+    ap.add_argument("--quote", default="")
+    ap.add_argument("--share-cta", default="")
+    ap.add_argument("--sunrise", type=float, default=38.5)
+    args = ap.parse_args()
+    out_p = export_vertical_from_mp4(
+        src_mp4=args.src_mp4,
+        out_mp4=args.out_mp4,
+        ratio=args.ratio,
+        badge_text=args.badge,
+        header_title=args.title,
+        bottom_quote=args.quote,
+        share_cta=args.share_cta,
+        sunrise_start_s=args.sunrise,
+    )
+    print(f"Exported vertical video: {out_p}")

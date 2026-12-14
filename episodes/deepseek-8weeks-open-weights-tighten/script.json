@@ -1,0 +1,218 @@
+{
+  "slug": "deepseek-8weeks-open-weights-tighten",
+  "title": "DeepSeek连霸8周全球第一！但国产大模型开源正在悄悄收紧",
+  "shortTitle": "DeepSeek八连冠开源收紧",
+  "coverTitle": [
+    "连霸8周全球第一",
+    "开源却收紧"
+  ],
+  "coverImage": "episodes/deepseek-8weeks-open-weights-tighten/images/photo-01-ai-conference.jpg",
+  "brollQueries": [
+    "server room",
+    "data center",
+    "microchip",
+    "code screen",
+    "technology"
+  ],
+  "topic": "OpenRouter最新周榜显示全球AI调用量破250万亿Token，前五占三席中国模型、DeepSeek连续8周第一、智谱升第二；但权威机构同日指出多家国产旗舰正推迟开放权重并收紧开源协议。",
+  "tags": [
+    "DeepSeek",
+    "国产大模型",
+    "AI开源",
+    "智谱GLM",
+    "科技热点"
+  ],
+  "pinQuestion": "国产大模型一边登顶一边收紧旗舰开源，你站哪边？理解商业化扣1，力挺MIT死磕开源扣2，评论区表态！",
+  "contentTrack": "ai_frontier",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+20%",
+  "bgm": "douyin:013",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "media",
+      "narration": "全球大模型流量彻底变天！最新周榜刚冲破两百五十万亿，前五里三席都是中国模型，深度求索连霸八周第一，可开源规矩却悄悄变了！",
+      "visual": {
+        "kicker": "突发榜单 · 250万亿 Token",
+        "title": "前五占三席！DeepSeek连霸8周第一",
+        "titleAt": "两百五十万亿",
+        "bgImage": "episodes/deepseek-8weeks-open-weights-tighten/images/photo-01-ai-conference.jpg",
+        "emphasis": [
+          "两百五十万亿",
+          "前五里三席都是中国模型",
+          "开源规矩却悄悄变了"
+        ],
+        "redWords": [
+          "连霸八周第一",
+          "悄悄变了"
+        ],
+        "media": {
+          "src": "episodes/deepseek-8weeks-open-weights-tighten/images/chart-01-openrouter-250t-rank.png",
+          "aspect": "16:9",
+          "badge": "OpenRouter 12月7-13日周榜",
+          "caption": "DeepSeek 第一与第四 · 智谱 GLM 5.3 暴涨 23% 升至第二",
+          "pan": "zoom-in",
+          "at": "周榜"
+        },
+        "explain": {
+          "text": "三款中国模型合计 111 万亿 Token，一口气吃下全球 44.4% 流量",
+          "at": "中国模型"
+        },
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "周榜",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "连霸八周第一",
+            "volume": 0.7,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-tighten",
+      "type": "media",
+      "narration": "就在全网欢呼的同一天，权威机构泼来一盆冷水：过去中国旗舰都是发布当天立刻开源，如今多家大厂开始延迟十天到三周，甚至收紧协议！",
+      "visual": {
+        "kicker": "行业风向突变",
+        "title": "国产旗舰不再首发即开源？",
+        "titleAt": "权威机构",
+        "bgImage": "episodes/deepseek-8weeks-open-weights-tighten/images/photo-02-server-rack.jpg",
+        "emphasis": [
+          "发布当天立刻开源",
+          "延迟十天到三周",
+          "收紧协议"
+        ],
+        "redWords": [
+          "延迟十天到三周",
+          "收紧协议"
+        ],
+        "media": {
+          "src": "episodes/deepseek-8weeks-open-weights-tighten/images/chart-02-open-weights-shift.png",
+          "aspect": "16:9",
+          "badge": "Artificial Analysis 12月核查",
+          "caption": "Kimi 延迟12天 · MiniMax 权重待定 · 阿里 2.4T 旗舰仅 API 闭源",
+          "pan": "zoom-in",
+          "at": "延迟"
+        },
+        "explain": {
+          "text": "中小尺寸模型仍保持开放，但顶配旗舰已转向分级发布与定制商用条款",
+          "at": "收紧协议"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "收紧协议",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-why",
+      "type": "collage",
+      "narration": "为什么登顶后反而踩刹车？两大现实摆在桌面：一是开源模型攻防能力已追平海外闭源，必须先过安全评审；二是防止劣质托管商白嫖砸招牌！",
+      "visual": {
+        "kicker": "登顶背后两大真相",
+        "bgImage": "episodes/deepseek-8weeks-open-weights-tighten/images/photo-03-gpu-chip.jpg",
+        "emphasis": [
+          "攻防能力已追平海外闭源",
+          "必须先过安全评审",
+          "防止劣质托管商白嫖"
+        ],
+        "redWords": [
+          "安全评审",
+          "防止劣质托管商白嫖"
+        ],
+        "collage": {
+          "masthead": "开源红利期分水岭",
+          "issue": "AI INDUSTRY 2026",
+          "headline": "安全红线 + 商业化双轨并行",
+          "subhead": "唯有 DeepSeek 仍死磕 MIT 宽松开源",
+          "palette": "dark",
+          "stamp": {
+            "text": "规则重塑",
+            "at": "安全评审"
+          },
+          "items": [
+            {
+              "tag": "动因 01 · 安全红线逼近",
+              "title": "英国 AI 安全所实测，国产开源权重在网络攻防靶场已追平海外顶配闭源。",
+              "stat": "追平闭源",
+              "src": "episodes/deepseek-8weeks-open-weights-tighten/images/photo-02-server-rack.jpg",
+              "at": "安全评审"
+            },
+            {
+              "tag": "动因 02 · 守住商业分发权",
+              "title": "多家厂商从 MIT 转向定制授权，杜绝劣质套壳低价接单并收回算力投入。",
+              "stat": "协议收紧",
+              "src": "episodes/deepseek-8weeks-open-weights-tighten/images/photo-03-gpu-chip.jpg",
+              "at": "白嫖"
+            }
+          ],
+          "summary": {
+            "text": "开发者提醒：升级模型前务必核对新版开源协议与商用授权条款",
+            "at": "白嫖"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "安全评审",
+            "volume": 0.55
+          },
+          {
+            "kind": "ding",
+            "at": "白嫖",
+            "volume": 0.58
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-outro",
+      "type": "outro",
+      "narration": "国产大模型一边登顶一边收紧协议，你站哪边？转给做AI的朋友，点个推荐关注我！",
+      "visual": {
+        "kicker": "核心复盘 · 评论区表态",
+        "bgImage": "episodes/deepseek-8weeks-open-weights-tighten/images/photo-01-ai-conference.jpg",
+        "emphasis": [
+          "一边登顶一边收紧",
+          "点个推荐"
+        ],
+        "redWords": [
+          "收紧协议"
+        ],
+        "checklist": [
+          {
+            "text": "OpenRouter 周调用破 250 万亿：DeepSeek 连霸 8 周，智谱升第 2",
+            "tone": "yellow"
+          },
+          {
+            "text": "多家国产旗舰不再首发即开源，延迟 10 天至 3.5 周并收紧协议",
+            "tone": "cyan"
+          },
+          {
+            "text": "中小尺寸继续开源抢生态，顶配靠 API 与安全合规守护城河",
+            "tone": "green"
+          }
+        ],
+        "question": "国产顶配收紧开源，你理解商业化还是更挺MIT死磕？",
+        "cta": "点个「推荐」 · 关注我"
+      }
+    }
+  ]
+}

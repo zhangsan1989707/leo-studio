@@ -1,0 +1,1242 @@
+{
+  "slug": "nvidia-cuda",
+  "title": "英伟达凭什么躺赚全世界的钱？",
+  "coverTitle": [
+    "不靠卖显卡",
+    "躺赚几万亿！"
+  ],
+  "topic": "60秒扒光英伟达 CUDA 护城河的底层阳谋",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.38,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "hook",
+      "narration": "英伟达狂赚几万亿靠的根本不是卖显卡，而是锁死全行业的隐形枷锁：CUDA！对手算力追平，为何巨头还排队送钱？",
+      "visual": {
+        "kicker": "千亿阳谋",
+        "bgImage": "episodes/nvidia-cuda/images/gpu_chip.jpg",
+        "emphasis": [
+          "不是卖显卡",
+          "CUDA"
+        ],
+        "redWords": [
+          "锁死全行业",
+          "隐形枷锁"
+        ],
+        "lines": [
+          {
+            "text": "赚钱靠的根本不是卖显卡！",
+            "tone": "red",
+            "at": "卖显卡"
+          },
+          {
+            "text": "CUDA 才是隐形枷锁",
+            "tone": "yellow",
+            "at": "CUDA"
+          },
+          {
+            "text": "死死锁住全球 AI 巨头",
+            "tone": "white",
+            "at": "排队"
+          }
+        ],
+        "stat": {
+          "value": 90,
+          "suffix": "%+",
+          "label": "全球 AI 算力生态被 CUDA 独家锁死",
+          "at": "排队"
+        },
+        "sticker": {
+          "emoji": "🔒",
+          "text": "生态霸权",
+          "at": "隐形枷锁"
+        }
+      },
+      "audioFile": "episodes/nvidia-cuda/scene-1-hook.mp3",
+      "durationInSeconds": 9.708,
+      "durationInFrames": 292,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "英伟",
+          "startMs": 91,
+          "endMs": 473
+        },
+        {
+          "text": "达狂",
+          "startMs": 484,
+          "endMs": 773
+        },
+        {
+          "text": "赚",
+          "startMs": 773,
+          "endMs": 928
+        },
+        {
+          "text": "几万亿",
+          "startMs": 938,
+          "endMs": 1413
+        },
+        {
+          "text": "靠",
+          "startMs": 1507,
+          "endMs": 1703
+        },
+        {
+          "text": "的",
+          "startMs": 1703,
+          "endMs": 1775
+        },
+        {
+          "text": "根本",
+          "startMs": 1796,
+          "endMs": 2044
+        },
+        {
+          "text": "不是",
+          "startMs": 2054,
+          "endMs": 2240
+        },
+        {
+          "text": "卖",
+          "startMs": 2250,
+          "endMs": 2364
+        },
+        {
+          "text": "显卡",
+          "startMs": 2364,
+          "endMs": 2757
+        },
+        {
+          "text": "而是",
+          "startMs": 3046,
+          "endMs": 3387
+        },
+        {
+          "text": "锁死",
+          "startMs": 3397,
+          "endMs": 3707
+        },
+        {
+          "text": "全",
+          "startMs": 3728,
+          "endMs": 3914
+        },
+        {
+          "text": "行业",
+          "startMs": 3914,
+          "endMs": 4121
+        },
+        {
+          "text": "的",
+          "startMs": 4120,
+          "endMs": 4182
+        },
+        {
+          "text": "隐形",
+          "startMs": 4203,
+          "endMs": 4420
+        },
+        {
+          "text": "枷锁",
+          "startMs": 4430,
+          "endMs": 4792
+        },
+        {
+          "text": "CUDA",
+          "startMs": 5029,
+          "endMs": 5442
+        },
+        {
+          "text": "对手",
+          "startMs": 5909,
+          "endMs": 6198
+        },
+        {
+          "text": "算",
+          "startMs": 6219,
+          "endMs": 6374
+        },
+        {
+          "text": "力",
+          "startMs": 6374,
+          "endMs": 6457
+        },
+        {
+          "text": "追",
+          "startMs": 6467,
+          "endMs": 6622
+        },
+        {
+          "text": "平",
+          "startMs": 6622,
+          "endMs": 6922
+        },
+        {
+          "text": "为何",
+          "startMs": 7242,
+          "endMs": 7562
+        },
+        {
+          "text": "巨头",
+          "startMs": 7572,
+          "endMs": 7944
+        },
+        {
+          "text": "还",
+          "startMs": 7965,
+          "endMs": 8141
+        },
+        {
+          "text": "排队",
+          "startMs": 8151,
+          "endMs": 8399
+        },
+        {
+          "text": "送",
+          "startMs": 8409,
+          "endMs": 8533
+        },
+        {
+          "text": "钱",
+          "startMs": 8533,
+          "endMs": 8802
+        }
+      ]
+    },
+    {
+      "id": "scene-1b-media",
+      "type": "media",
+      "narration": "剥开显卡看核心，硬件参数对手早能追上，但英伟达用二十年把全球代码和开发者全绑死在自己生态里！",
+      "visual": {
+        "kicker": "硬件与生态",
+        "title": "芯片能追平，生态最难破",
+        "emphasis": [
+          "二十年",
+          "绑死"
+        ],
+        "redWords": [
+          "硬件参数"
+        ],
+        "media": {
+          "src": "episodes/nvidia-cuda/images/gpu_chip.jpg",
+          "aspect": "16:9",
+          "badge": "英伟达 GPU 实拍",
+          "caption": "NVIDIA GPU 核心硬件与背后长达近 20 年的 CUDA 软件护城河",
+          "pan": "pan-left"
+        },
+        "explain": {
+          "text": "买芯片只是入场券，真正让人离不开的是整套软件工具链",
+          "at": "生态里"
+        }
+      },
+      "audioFile": "episodes/nvidia-cuda/scene-1b-media.mp3",
+      "durationInSeconds": 8.5,
+      "durationInFrames": 255,
+      "startFrame": 292,
+      "words": [
+        {
+          "text": "剥开",
+          "startMs": 91,
+          "endMs": 391
+        },
+        {
+          "text": "显卡",
+          "startMs": 401,
+          "endMs": 763
+        },
+        {
+          "text": "看",
+          "startMs": 783,
+          "endMs": 917
+        },
+        {
+          "text": "核心",
+          "startMs": 928,
+          "endMs": 1341
+        },
+        {
+          "text": "硬件",
+          "startMs": 1651,
+          "endMs": 1940
+        },
+        {
+          "text": "参数",
+          "startMs": 1951,
+          "endMs": 2251
+        },
+        {
+          "text": "对手",
+          "startMs": 2261,
+          "endMs": 2550
+        },
+        {
+          "text": "早",
+          "startMs": 2571,
+          "endMs": 2736
+        },
+        {
+          "text": "能",
+          "startMs": 2736,
+          "endMs": 2850
+        },
+        {
+          "text": "追",
+          "startMs": 2860,
+          "endMs": 3005
+        },
+        {
+          "text": "上",
+          "startMs": 3005,
+          "endMs": 3222
+        },
+        {
+          "text": "但",
+          "startMs": 3500,
+          "endMs": 3655
+        },
+        {
+          "text": "英伟达",
+          "startMs": 3655,
+          "endMs": 4068
+        },
+        {
+          "text": "用",
+          "startMs": 4089,
+          "endMs": 4213
+        },
+        {
+          "text": "二十",
+          "startMs": 4224,
+          "endMs": 4513
+        },
+        {
+          "text": "年",
+          "startMs": 4513,
+          "endMs": 4782
+        },
+        {
+          "text": "把",
+          "startMs": 4874,
+          "endMs": 5008
+        },
+        {
+          "text": "全球",
+          "startMs": 5019,
+          "endMs": 5339
+        },
+        {
+          "text": "代码",
+          "startMs": 5350,
+          "endMs": 5598
+        },
+        {
+          "text": "和",
+          "startMs": 5618,
+          "endMs": 5690
+        },
+        {
+          "text": "开发者",
+          "startMs": 5701,
+          "endMs": 6166
+        },
+        {
+          "text": "全绑",
+          "startMs": 6259,
+          "endMs": 6662
+        },
+        {
+          "text": "死",
+          "startMs": 6672,
+          "endMs": 6837
+        },
+        {
+          "text": "在",
+          "startMs": 6837,
+          "endMs": 6940
+        },
+        {
+          "text": "自己",
+          "startMs": 6961,
+          "endMs": 7106
+        },
+        {
+          "text": "生态",
+          "startMs": 7116,
+          "endMs": 7436
+        },
+        {
+          "text": "里",
+          "startMs": 7436,
+          "endMs": 7570
+        }
+      ]
+    },
+    {
+      "id": "scene-2-analogy",
+      "type": "analogy",
+      "narration": "AI为何非用GPU？CPU像一名微积分教授，GPU像一万名小学生同时算加减法，大模型训练靠的就是人海战术暴力破局！",
+      "visual": {
+        "kicker": "第1层真相 // 算力人海战术",
+        "title": "1名大学教授 vs 1万名小学生",
+        "emphasis": [
+          "一万名小学生",
+          "人海战术",
+          "暴力破局"
+        ],
+        "redWords": [],
+        "from": {
+          "emoji": "👨‍🏫",
+          "label": "CPU：1 名大学教授，算难题强但分身乏术"
+        },
+        "to": {
+          "emoji": "⚡",
+          "label": "GPU：10000 名小学生，并行秒杀海量乘法",
+          "at": "小学生"
+        },
+        "explain": {
+          "text": "核心真相：AI 大模型底层是百亿次枯燥的矩阵乘法，不需要微积分大师，只需要上万个核心同时并行暴力计算！"
+        },
+        "sticker": {
+          "emoji": "💥",
+          "text": "人海战术",
+          "at": "人海战术"
+        },
+        "bgImage": "episodes/nvidia-cuda/images/gpu_chip.jpg"
+      },
+      "audioFile": "episodes/nvidia-cuda/scene-2-analogy.mp3",
+      "durationInSeconds": 10.924,
+      "durationInFrames": 328,
+      "startFrame": 547,
+      "words": [
+        {
+          "text": "AI",
+          "startMs": 91,
+          "endMs": 525
+        },
+        {
+          "text": "为何",
+          "startMs": 536,
+          "endMs": 815
+        },
+        {
+          "text": "非用",
+          "startMs": 825,
+          "endMs": 1207
+        },
+        {
+          "text": "GPU",
+          "startMs": 1290,
+          "endMs": 1796
+        },
+        {
+          "text": "CPU",
+          "startMs": 2252,
+          "endMs": 2748
+        },
+        {
+          "text": "像",
+          "startMs": 2748,
+          "endMs": 2913
+        },
+        {
+          "text": "一",
+          "startMs": 2924,
+          "endMs": 2986
+        },
+        {
+          "text": "名",
+          "startMs": 2986,
+          "endMs": 3120
+        },
+        {
+          "text": "微积分",
+          "startMs": 3140,
+          "endMs": 3491
+        },
+        {
+          "text": "教授",
+          "startMs": 3502,
+          "endMs": 3874
+        },
+        {
+          "text": "GPU",
+          "startMs": 4174,
+          "endMs": 4691
+        },
+        {
+          "text": "像",
+          "startMs": 4773,
+          "endMs": 4980
+        },
+        {
+          "text": "一万",
+          "startMs": 4990,
+          "endMs": 5238
+        },
+        {
+          "text": "名",
+          "startMs": 5238,
+          "endMs": 5331
+        },
+        {
+          "text": "小学生",
+          "startMs": 5341,
+          "endMs": 5847
+        },
+        {
+          "text": "同时",
+          "startMs": 5930,
+          "endMs": 6281
+        },
+        {
+          "text": "算",
+          "startMs": 6291,
+          "endMs": 6487
+        },
+        {
+          "text": "加减法",
+          "startMs": 6488,
+          "endMs": 6974
+        },
+        {
+          "text": "大",
+          "startMs": 7314,
+          "endMs": 7469
+        },
+        {
+          "text": "模型",
+          "startMs": 7469,
+          "endMs": 7655
+        },
+        {
+          "text": "训练",
+          "startMs": 7665,
+          "endMs": 8027
+        },
+        {
+          "text": "靠",
+          "startMs": 8110,
+          "endMs": 8327
+        },
+        {
+          "text": "的",
+          "startMs": 8326,
+          "endMs": 8429
+        },
+        {
+          "text": "就",
+          "startMs": 8450,
+          "endMs": 8564
+        },
+        {
+          "text": "是",
+          "startMs": 8564,
+          "endMs": 8729
+        },
+        {
+          "text": "人海战术",
+          "startMs": 8750,
+          "endMs": 9360
+        },
+        {
+          "text": "暴力",
+          "startMs": 9380,
+          "endMs": 9576
+        },
+        {
+          "text": "破局",
+          "startMs": 9587,
+          "endMs": 9969
+        }
+      ]
+    },
+    {
+      "id": "scene-3-versus",
+      "type": "versus",
+      "narration": "光有一万小学生没用！没有CUDA前指挥显卡犹如天书；老黄在一千八百多万开发者脑里种下CUDA，几行代码瞬间调动万核！",
+      "visual": {
+        "kicker": "第2层真相 // 降维指挥官",
+        "title": "图形天书 vs CUDA 一键指挥",
+        "emphasis": [
+          "CUDA"
+        ],
+        "redWords": [
+          "犹如天书"
+        ],
+        "left": {
+          "name": "无 CUDA 的裸显卡",
+          "tag": "硬件再强也白搭",
+          "badge": "开发地狱",
+          "points": [
+            {
+              "text": "必须把数学题伪装成 3D 像素渲染指令"
+            },
+            {
+              "text": "代码犹如天书，99% 算法工程师寸步难行",
+              "at": "天书"
+            }
+          ]
+        },
+        "right": {
+          "name": "英伟达 CUDA 平台",
+          "tag": "2006年埋下的草蛇灰线",
+          "badge": "全行业标配",
+          "at": "开发者",
+          "points": [
+            {
+              "text": "直接用熟悉的 C/C++ 和 Python 指挥显卡",
+              "at": "开发者"
+            },
+            {
+              "text": "几行代码瞬间唤醒上万核心，效率暴涨百倍"
+            }
+          ]
+        },
+        "verdict": {
+          "text": "别的芯片输的不是算力，而是没人会写它的代码！"
+        },
+        "sticker": {
+          "emoji": "🧠",
+          "text": "400万开发者",
+          "at": "开发者"
+        },
+        "bgImage": "episodes/nvidia-cuda/images/gpu_chip.jpg"
+      },
+      "audioFile": "episodes/nvidia-cuda/scene-3-versus.mp3",
+      "durationInSeconds": 10.204,
+      "durationInFrames": 307,
+      "startFrame": 875,
+      "words": [
+        {
+          "text": "光",
+          "startMs": 91,
+          "endMs": 318
+        },
+        {
+          "text": "有",
+          "startMs": 319,
+          "endMs": 422
+        },
+        {
+          "text": "一万",
+          "startMs": 432,
+          "endMs": 690
+        },
+        {
+          "text": "小学生",
+          "startMs": 690,
+          "endMs": 1031
+        },
+        {
+          "text": "没用",
+          "startMs": 1042,
+          "endMs": 1321
+        },
+        {
+          "text": "没有",
+          "startMs": 1787,
+          "endMs": 2169
+        },
+        {
+          "text": "CUDA",
+          "startMs": 2262,
+          "endMs": 2613
+        },
+        {
+          "text": "前",
+          "startMs": 2614,
+          "endMs": 2955
+        },
+        {
+          "text": "指挥",
+          "startMs": 3048,
+          "endMs": 3358
+        },
+        {
+          "text": "显卡",
+          "startMs": 3368,
+          "endMs": 3709
+        },
+        {
+          "text": "犹如",
+          "startMs": 3729,
+          "endMs": 3884
+        },
+        {
+          "text": "天书",
+          "startMs": 3895,
+          "endMs": 4277
+        },
+        {
+          "text": "老黄",
+          "startMs": 4566,
+          "endMs": 4948
+        },
+        {
+          "text": "在",
+          "startMs": 4959,
+          "endMs": 5073
+        },
+        {
+          "text": "一千八百多万",
+          "startMs": 5093,
+          "endMs": 5785
+        },
+        {
+          "text": "开发",
+          "startMs": 5795,
+          "endMs": 6053
+        },
+        {
+          "text": "者",
+          "startMs": 6054,
+          "endMs": 6188
+        },
+        {
+          "text": "脑",
+          "startMs": 6198,
+          "endMs": 6363
+        },
+        {
+          "text": "里",
+          "startMs": 6364,
+          "endMs": 6447
+        },
+        {
+          "text": "种",
+          "startMs": 6457,
+          "endMs": 6591
+        },
+        {
+          "text": "下",
+          "startMs": 6591,
+          "endMs": 6798
+        },
+        {
+          "text": "CUDA",
+          "startMs": 6880,
+          "endMs": 7252
+        },
+        {
+          "text": "几行",
+          "startMs": 7490,
+          "endMs": 7759
+        },
+        {
+          "text": "代码",
+          "startMs": 7769,
+          "endMs": 8120
+        },
+        {
+          "text": "瞬间",
+          "startMs": 8202,
+          "endMs": 8646
+        },
+        {
+          "text": "调动",
+          "startMs": 8657,
+          "endMs": 8874
+        },
+        {
+          "text": "万",
+          "startMs": 8884,
+          "endMs": 9008
+        },
+        {
+          "text": "核",
+          "startMs": 9008,
+          "endMs": 9256
+        }
+      ]
+    },
+    {
+      "id": "scene-4-flow",
+      "type": "flow",
+      "narration": "更狠的是二十年织成的三层生态铁幕：底层显卡，中间CUDA和三百多加速库，顶层焊死PyTorch等主流AI框架！",
+      "visual": {
+        "kicker": "20年护城河",
+        "title": "英伟达的「三层生态铁幕」",
+        "titleAt": "生态铁幕",
+        "emphasis": [
+          "三层生态铁幕"
+        ],
+        "redWords": [
+          "焊死"
+        ],
+        "nodes": [
+          {
+            "icon": "🔲",
+            "title": "01. 底层：GPU 算力底座",
+            "desc": "每一代架构都与自家软件指令集深度咬合"
+          },
+          {
+            "icon": "⚙️",
+            "title": "02. 中层：CUDA + 300+ 加速库",
+            "desc": "cuDNN / TensorRT 把所有行业算法封装成黑盒"
+          },
+          {
+            "icon": "🔗",
+            "title": "03. 顶层：焊死 PyTorch 主流框架",
+            "desc": "全世界的论文与开源模型默认都在 CUDA 上跑",
+            "at": "主流AI框架"
+          }
+        ],
+        "sticker": {
+          "emoji": "🏰",
+          "text": "铁桶江山"
+        },
+        "bgImage": "episodes/nvidia-cuda/images/gpu_chip.jpg"
+      },
+      "audioFile": "episodes/nvidia-cuda/scene-4-flow.mp3",
+      "durationInSeconds": 9.628,
+      "durationInFrames": 289,
+      "startFrame": 1182,
+      "words": [
+        {
+          "text": "更",
+          "startMs": 91,
+          "endMs": 267
+        },
+        {
+          "text": "狠",
+          "startMs": 267,
+          "endMs": 360
+        },
+        {
+          "text": "的",
+          "startMs": 360,
+          "endMs": 422
+        },
+        {
+          "text": "是",
+          "startMs": 432,
+          "endMs": 732
+        },
+        {
+          "text": "二十",
+          "startMs": 804,
+          "endMs": 1217
+        },
+        {
+          "text": "年",
+          "startMs": 1217,
+          "endMs": 1351
+        },
+        {
+          "text": "织成",
+          "startMs": 1362,
+          "endMs": 1589
+        },
+        {
+          "text": "的",
+          "startMs": 1589,
+          "endMs": 1672
+        },
+        {
+          "text": "三",
+          "startMs": 1693,
+          "endMs": 1889
+        },
+        {
+          "text": "层",
+          "startMs": 1889,
+          "endMs": 2023
+        },
+        {
+          "text": "生态",
+          "startMs": 2044,
+          "endMs": 2282
+        },
+        {
+          "text": "铁幕",
+          "startMs": 2292,
+          "endMs": 2633
+        },
+        {
+          "text": "底层",
+          "startMs": 2953,
+          "endMs": 3222
+        },
+        {
+          "text": "显卡",
+          "startMs": 3232,
+          "endMs": 3645
+        },
+        {
+          "text": "中间",
+          "startMs": 3862,
+          "endMs": 4203
+        },
+        {
+          "text": "CUDA",
+          "startMs": 4213,
+          "endMs": 4637
+        },
+        {
+          "text": "和",
+          "startMs": 4730,
+          "endMs": 4864
+        },
+        {
+          "text": "三百多",
+          "startMs": 4874,
+          "endMs": 5236
+        },
+        {
+          "text": "加速库",
+          "startMs": 5236,
+          "endMs": 5701
+        },
+        {
+          "text": "顶层",
+          "startMs": 5949,
+          "endMs": 6238
+        },
+        {
+          "text": "焊死",
+          "startMs": 6238,
+          "endMs": 6651
+        },
+        {
+          "text": "PyTorch",
+          "startMs": 6734,
+          "endMs": 7240
+        },
+        {
+          "text": "等",
+          "startMs": 7240,
+          "endMs": 7385
+        },
+        {
+          "text": "主流",
+          "startMs": 7395,
+          "endMs": 7777
+        },
+        {
+          "text": "AI",
+          "startMs": 7870,
+          "endMs": 8263
+        },
+        {
+          "text": "框架",
+          "startMs": 8273,
+          "endMs": 8676
+        }
+      ]
+    },
+    {
+      "id": "scene-5-bignumber",
+      "type": "bignumber",
+      "narration": "全球超百分之九十的AI代码深度绑定CUDA。换别的显卡？哪怕硬件白送，重写代码和停机成本足以让公司当场掉队！",
+      "visual": {
+        "kicker": "致命转换成本",
+        "title": "为什么硬件白送也没人敢换？",
+        "emphasis": [
+          "百分之九十",
+          "深度绑定"
+        ],
+        "redWords": [
+          "当场掉队"
+        ],
+        "number": {
+          "value": 92,
+          "suffix": "%",
+          "ring": 92,
+          "label": "全球 AI 开发者与算力集群绑定率",
+          "at": "百分之九十"
+        },
+        "caption": {
+          "text": "省下的显卡钱，根本不够赔停机改代码的损失！",
+          "at": "当场掉队"
+        },
+        "sticker": {
+          "emoji": "💸",
+          "text": "换卡=掉队",
+          "at": "当场掉队"
+        },
+        "bgImage": "episodes/nvidia-cuda/images/gpu_chip.jpg"
+      },
+      "audioFile": "episodes/nvidia-cuda/scene-5-bignumber.mp3",
+      "durationInSeconds": 10.54,
+      "durationInFrames": 317,
+      "startFrame": 1471,
+      "words": [
+        {
+          "text": "全球",
+          "startMs": 91,
+          "endMs": 515
+        },
+        {
+          "text": "超",
+          "startMs": 536,
+          "endMs": 743
+        },
+        {
+          "text": "百分之九十",
+          "startMs": 752,
+          "endMs": 1413
+        },
+        {
+          "text": "的",
+          "startMs": 1414,
+          "endMs": 1600
+        },
+        {
+          "text": "AI",
+          "startMs": 1703,
+          "endMs": 2158
+        },
+        {
+          "text": "代码",
+          "startMs": 2168,
+          "endMs": 2416
+        },
+        {
+          "text": "深度",
+          "startMs": 2436,
+          "endMs": 2694
+        },
+        {
+          "text": "绑定",
+          "startMs": 2705,
+          "endMs": 3067
+        },
+        {
+          "text": "CUDA",
+          "startMs": 3149,
+          "endMs": 3521
+        },
+        {
+          "text": "换别",
+          "startMs": 3977,
+          "endMs": 4339
+        },
+        {
+          "text": "的",
+          "startMs": 4339,
+          "endMs": 4411
+        },
+        {
+          "text": "显卡",
+          "startMs": 4422,
+          "endMs": 4970
+        },
+        {
+          "text": "哪怕",
+          "startMs": 5444,
+          "endMs": 5744
+        },
+        {
+          "text": "硬件",
+          "startMs": 5764,
+          "endMs": 6043
+        },
+        {
+          "text": "白送",
+          "startMs": 6054,
+          "endMs": 6498
+        },
+        {
+          "text": "重写",
+          "startMs": 6684,
+          "endMs": 7004
+        },
+        {
+          "text": "代码",
+          "startMs": 7014,
+          "endMs": 7314
+        },
+        {
+          "text": "和",
+          "startMs": 7335,
+          "endMs": 7438
+        },
+        {
+          "text": "停机",
+          "startMs": 7448,
+          "endMs": 7696
+        },
+        {
+          "text": "成本",
+          "startMs": 7707,
+          "endMs": 8100
+        },
+        {
+          "text": "足以",
+          "startMs": 8192,
+          "endMs": 8430
+        },
+        {
+          "text": "让",
+          "startMs": 8440,
+          "endMs": 8554
+        },
+        {
+          "text": "公司",
+          "startMs": 8564,
+          "endMs": 8895
+        },
+        {
+          "text": "当场",
+          "startMs": 8915,
+          "endMs": 9235
+        },
+        {
+          "text": "掉队",
+          "startMs": 9246,
+          "endMs": 9577
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "国产芯片能打破CUDA垄断吗？能扣一，很难扣二，评论区见！",
+      "visual": {
+        "kicker": "3秒划重点",
+        "title": "看懂英伟达的真正底牌",
+        "emphasis": [],
+        "redWords": [
+          "CUDA垄断"
+        ],
+        "checklist": [
+          {
+            "text": "GPU 人海战术：上万核心并行秒杀矩阵乘法"
+          },
+          {
+            "text": "CUDA 生态税：20 年绑定全球主流 AI 框架"
+          },
+          {
+            "text": "破局信号：DeepSeek 直写底层 PTX 撕开裂缝"
+          }
+        ],
+        "question": "你觉得国产芯片能彻底打破 CUDA 垄断吗？能扣 1，很难扣 2！",
+        "cta": "关注 @AI风向标 · 每天60秒看懂一个AI真相",
+        "engagePrompt": {
+          "text": "能打破垄断扣 1 / 很难扣 2 👇",
+          "at": "能扣一",
+          "icon": "💻",
+          "tone": "yellow"
+        }
+      },
+      "audioFile": "episodes/nvidia-cuda/scene-6-outro.mp3",
+      "durationInSeconds": 6.058,
+      "durationInFrames": 182,
+      "startFrame": 1788,
+      "words": [
+        {
+          "text": "国产",
+          "startMs": 91,
+          "endMs": 401
+        },
+        {
+          "text": "芯片",
+          "startMs": 412,
+          "endMs": 794
+        },
+        {
+          "text": "能",
+          "startMs": 814,
+          "endMs": 928
+        },
+        {
+          "text": "打破",
+          "startMs": 938,
+          "endMs": 1351
+        },
+        {
+          "text": "CUDA",
+          "startMs": 1445,
+          "endMs": 1838
+        },
+        {
+          "text": "垄断",
+          "startMs": 1848,
+          "endMs": 2148
+        },
+        {
+          "text": "吗",
+          "startMs": 2147,
+          "endMs": 2323
+        },
+        {
+          "text": "能",
+          "startMs": 2779,
+          "endMs": 2955
+        },
+        {
+          "text": "扣",
+          "startMs": 2955,
+          "endMs": 3151
+        },
+        {
+          "text": "一",
+          "startMs": 3151,
+          "endMs": 3378
+        },
+        {
+          "text": "很",
+          "startMs": 3595,
+          "endMs": 3781
+        },
+        {
+          "text": "难",
+          "startMs": 3781,
+          "endMs": 3936
+        },
+        {
+          "text": "扣",
+          "startMs": 3946,
+          "endMs": 4132
+        },
+        {
+          "text": "二",
+          "startMs": 4132,
+          "endMs": 4287
+        },
+        {
+          "text": "评论",
+          "startMs": 4535,
+          "endMs": 4762
+        },
+        {
+          "text": "区见",
+          "startMs": 4773,
+          "endMs": 5073
+        }
+      ]
+    }
+  ],
+  "shortTitle": "英伟达靠CUDA躺赚万亿真相",
+  "tags": [
+    "英伟达",
+    "算力芯片",
+    "人工智能",
+    "科技前沿",
+    "硬核科普"
+  ],
+  "pinQuestion": "你觉得国产芯片五年内能打破英伟达 CUDA 生态垄断吗？能扣 1，很难扣 2！",
+  "contentFormat": "short",
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/tech_pulse.mp3",
+  "totalDurationInFrames": 1970
+}

@@ -1,0 +1,1207 @@
+{
+  "slug": "dsh-go-mobile",
+  "title": "3.8万星神器！把AI智能体装进口袋",
+  "shortTitle": "近4万星手机本地跑AI智能体",
+  "coverTitle": [
+    "3.8万星神器",
+    "手机跑智能体"
+  ],
+  "coverImage": "episodes/dsh-go-mobile/media/f-web-zh-dark_2.webp",
+  "coverChips": [
+    {
+      "icon": "📱",
+      "label": "免Root直装",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🐧",
+      "label": "内置Linux环境",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🖥️",
+      "label": "远程控电脑",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "AGPL纯开源",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 狂飙 3.8 万星的口袋级 AI 智能体工具：安卓手机免 Root、免折腾终端，直接内置完整开发运行环境，躺着就能本地跑 AI 智能体，还能随时遥控家里的电脑干活！项目名放视频结尾，要地址评论区打【口袋】。",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI智能体",
+    "手机神器",
+    "DeepSeek"
+  ],
+  "pinQuestion": "想要这个 GitHub 开源项目地址和部署指南的，评论区直接打【开源】或软件名，我发给你！顺便说说你最想免费平替哪款付费软件？",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "silicon_storm",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "直接炸破三万七千星！一款把 AI 智能体装进口袋的开源神器火了，安卓手机免 Root 直接开跑，还能随时遥控电脑干活！",
+      "visual": {
+        "kicker": "GitHub 狂飙 3.8 万星 · 口袋智能体",
+        "emphasis": [
+          "三万七千星",
+          "装进口袋",
+          "免 Root 直接开跑",
+          "遥控电脑干活"
+        ],
+        "redWords": [
+          "三万七千星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/dsh-go-mobile/media/f-web-zh-dark_2.webp",
+            "episodes/dsh-go-mobile/media/f-web-en-dark_2.webp"
+          ],
+          "fallbackImage": "episodes/dsh-go-mobile/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 37.8K Stars · AGPL-3.0",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 飙破 3.8 万星！",
+            "tone": "yellow",
+            "at": "三万七千星"
+          },
+          {
+            "text": "把 AI 智能体装进口袋！",
+            "tone": "white",
+            "at": "装进口袋"
+          },
+          {
+            "text": "手机直跑 + 遥控电脑干活！",
+            "tone": "red",
+            "at": "遥控电脑干活"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "三万七千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "遥控电脑干活",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/dsh-go-mobile/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.012,
+      "durationInFrames": 271,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "直接",
+          "startMs": 91,
+          "endMs": 439
+        },
+        {
+          "text": "炸破",
+          "startMs": 450,
+          "endMs": 839
+        },
+        {
+          "text": "三万七千星",
+          "startMs": 859,
+          "endMs": 1761
+        },
+        {
+          "text": "一",
+          "startMs": 2223,
+          "endMs": 2336
+        },
+        {
+          "text": "款",
+          "startMs": 2336,
+          "endMs": 2479
+        },
+        {
+          "text": "把",
+          "startMs": 2490,
+          "endMs": 2592
+        },
+        {
+          "text": "AI",
+          "startMs": 2602,
+          "endMs": 2920
+        },
+        {
+          "text": "智能",
+          "startMs": 2930,
+          "endMs": 3155
+        },
+        {
+          "text": "体装",
+          "startMs": 3166,
+          "endMs": 3422
+        },
+        {
+          "text": "进",
+          "startMs": 3422,
+          "endMs": 3514
+        },
+        {
+          "text": "口袋",
+          "startMs": 3525,
+          "endMs": 3771
+        },
+        {
+          "text": "的",
+          "startMs": 3770,
+          "endMs": 3842
+        },
+        {
+          "text": "开源",
+          "startMs": 3863,
+          "endMs": 4078
+        },
+        {
+          "text": "神器",
+          "startMs": 4088,
+          "endMs": 4324
+        },
+        {
+          "text": "火",
+          "startMs": 4334,
+          "endMs": 4518
+        },
+        {
+          "text": "了",
+          "startMs": 4518,
+          "endMs": 4692
+        },
+        {
+          "text": "安卓",
+          "startMs": 4939,
+          "endMs": 5318
+        },
+        {
+          "text": "手机",
+          "startMs": 5328,
+          "endMs": 5605
+        },
+        {
+          "text": "免",
+          "startMs": 5625,
+          "endMs": 5768
+        },
+        {
+          "text": "Root",
+          "startMs": 5768,
+          "endMs": 6045
+        },
+        {
+          "text": "直接",
+          "startMs": 6066,
+          "endMs": 6302
+        },
+        {
+          "text": "开跑",
+          "startMs": 6311,
+          "endMs": 6649
+        },
+        {
+          "text": "还",
+          "startMs": 6803,
+          "endMs": 6946
+        },
+        {
+          "text": "能",
+          "startMs": 6947,
+          "endMs": 7039
+        },
+        {
+          "text": "随时",
+          "startMs": 7049,
+          "endMs": 7326
+        },
+        {
+          "text": "遥控",
+          "startMs": 7336,
+          "endMs": 7541
+        },
+        {
+          "text": "电脑",
+          "startMs": 7551,
+          "endMs": 7735
+        },
+        {
+          "text": "干活",
+          "startMs": 7746,
+          "endMs": 8105
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "以前想在手机上折腾开源智能体，光配置环境就能劝退九成人！它把完整运行环境打包进安装包，装完点开就能对话执行！",
+      "visual": {
+        "kicker": "开箱即用 · 告别繁琐配置",
+        "title": "内置完整运行环境，手机秒变随身工作站",
+        "titleAt": "打包进安装包",
+        "bgImage": "episodes/dsh-go-mobile/images/arch_bg.jpg",
+        "emphasis": [
+          "劝退九成人",
+          "打包进安装包",
+          "点开就能对话执行"
+        ],
+        "redWords": [
+          "打包进安装包"
+        ],
+        "media": {
+          "src": "episodes/dsh-go-mobile/media/f-web-en-dark_2.webp",
+          "aspect": "16:9",
+          "badge": "📱 Pocket AI Harness · 本地 + 遥控双模式",
+          "caption": "不用折腾 Termux 或 Root 权限，装好即可随时派发任务",
+          "pan": "zoom-in",
+          "at": "劝退九成人",
+          "spotlight": {
+            "x": 58,
+            "y": 46,
+            "size": 210,
+            "label": "内置运行环境免配置",
+            "at": "打包进安装包"
+          }
+        },
+        "explain": {
+          "text": "支持手机本机独立执行，也能一键连接家里电脑远程干活",
+          "at": "点开就能对话执行"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "打包进安装包",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/dsh-go-mobile/scene-2-media-ui.mp3",
+      "durationInSeconds": 10.396,
+      "durationInFrames": 312,
+      "startFrame": 271,
+      "words": [
+        {
+          "text": "以前",
+          "startMs": 91,
+          "endMs": 357
+        },
+        {
+          "text": "想",
+          "startMs": 378,
+          "endMs": 491
+        },
+        {
+          "text": "在",
+          "startMs": 491,
+          "endMs": 563
+        },
+        {
+          "text": "手机",
+          "startMs": 573,
+          "endMs": 839
+        },
+        {
+          "text": "上",
+          "startMs": 839,
+          "endMs": 1105
+        },
+        {
+          "text": "折腾",
+          "startMs": 1198,
+          "endMs": 1536
+        },
+        {
+          "text": "开源",
+          "startMs": 1556,
+          "endMs": 1833
+        },
+        {
+          "text": "智能体",
+          "startMs": 1833,
+          "endMs": 2274
+        },
+        {
+          "text": "光",
+          "startMs": 2622,
+          "endMs": 2806
+        },
+        {
+          "text": "配置",
+          "startMs": 2816,
+          "endMs": 3011
+        },
+        {
+          "text": "环境",
+          "startMs": 3021,
+          "endMs": 3441
+        },
+        {
+          "text": "就",
+          "startMs": 3534,
+          "endMs": 3688
+        },
+        {
+          "text": "能",
+          "startMs": 3687,
+          "endMs": 3789
+        },
+        {
+          "text": "劝退",
+          "startMs": 3800,
+          "endMs": 4128
+        },
+        {
+          "text": "九成人",
+          "startMs": 4148,
+          "endMs": 4599
+        },
+        {
+          "text": "它",
+          "startMs": 5061,
+          "endMs": 5194
+        },
+        {
+          "text": "把",
+          "startMs": 5195,
+          "endMs": 5287
+        },
+        {
+          "text": "完整",
+          "startMs": 5307,
+          "endMs": 5614
+        },
+        {
+          "text": "运行",
+          "startMs": 5625,
+          "endMs": 5861
+        },
+        {
+          "text": "环境",
+          "startMs": 5871,
+          "endMs": 6271
+        },
+        {
+          "text": "打包",
+          "startMs": 6363,
+          "endMs": 6650
+        },
+        {
+          "text": "进",
+          "startMs": 6660,
+          "endMs": 6773
+        },
+        {
+          "text": "安装包",
+          "startMs": 6793,
+          "endMs": 7244
+        },
+        {
+          "text": "装",
+          "startMs": 7613,
+          "endMs": 7818
+        },
+        {
+          "text": "完",
+          "startMs": 7818,
+          "endMs": 7951
+        },
+        {
+          "text": "点",
+          "startMs": 7961,
+          "endMs": 8094
+        },
+        {
+          "text": "开",
+          "startMs": 8094,
+          "endMs": 8360
+        },
+        {
+          "text": "就",
+          "startMs": 8453,
+          "endMs": 8617
+        },
+        {
+          "text": "能",
+          "startMs": 8617,
+          "endMs": 8719
+        },
+        {
+          "text": "对话",
+          "startMs": 8730,
+          "endMs": 9027
+        },
+        {
+          "text": "执行",
+          "startMs": 9037,
+          "endMs": 9437
+        }
+      ]
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "出门坐地铁突然要改代码、查日志、跑脚本，没带笔记本只能干瞪眼！现在掏出手机发一句话，家里电脑自动帮你干完！",
+      "visual": {
+        "kicker": "移动办公痛点破局",
+        "emphasis": [
+          "没带笔记本",
+          "干瞪眼",
+          "发一句话",
+          "自动帮你干完"
+        ],
+        "redWords": [
+          "自动帮你干完"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 开源特刊",
+          "issue": "GITHUB REPORT 2026",
+          "headline": "出门没带电脑，怎么远程让 AI 替你干活？",
+          "subhead": "传统折腾方案 vs 3.8 万星口袋开源神器",
+          "palette": "yellow",
+          "stamp": {
+            "text": "免Root直装",
+            "at": "自动帮你干完"
+          },
+          "items": [
+            {
+              "tag": "环境劝退",
+              "title": "手机配终端和依赖报错一整晚",
+              "text": "动不动要 Root 或手敲几十行命令，普通人根本玩不转",
+              "stat": "门槛太高",
+              "at": "没带笔记本"
+            },
+            {
+              "tag": "远程受限",
+              "title": "手机小屏戳远程桌面太反人类",
+              "text": "在地铁上双指放大点按钮，改一行字能急出一身汗",
+              "stat": "操作崩溃",
+              "at": "干瞪眼"
+            }
+          ],
+          "summary": {
+            "text": "发句自然语言，手机或电脑直接跑",
+            "at": "自动帮你干完"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "自动帮你干完",
+            "volume": 0.65
+          }
+        ]
+      },
+      "audioFile": "episodes/dsh-go-mobile/scene-3-collage-cost.mp3",
+      "durationInSeconds": 9.244,
+      "durationInFrames": 278,
+      "startFrame": 583,
+      "words": [
+        {
+          "text": "出门",
+          "startMs": 91,
+          "endMs": 409
+        },
+        {
+          "text": "坐",
+          "startMs": 419,
+          "endMs": 521
+        },
+        {
+          "text": "地铁",
+          "startMs": 521,
+          "endMs": 859
+        },
+        {
+          "text": "突然",
+          "startMs": 952,
+          "endMs": 1177
+        },
+        {
+          "text": "要",
+          "startMs": 1187,
+          "endMs": 1279
+        },
+        {
+          "text": "改代",
+          "startMs": 1290,
+          "endMs": 1505
+        },
+        {
+          "text": "码",
+          "startMs": 1505,
+          "endMs": 1741
+        },
+        {
+          "text": "查",
+          "startMs": 1915,
+          "endMs": 2192
+        },
+        {
+          "text": "日志",
+          "startMs": 2191,
+          "endMs": 2488
+        },
+        {
+          "text": "跑",
+          "startMs": 2693,
+          "endMs": 2836
+        },
+        {
+          "text": "脚本",
+          "startMs": 2837,
+          "endMs": 3144
+        },
+        {
+          "text": "没",
+          "startMs": 3462,
+          "endMs": 3646
+        },
+        {
+          "text": "带",
+          "startMs": 3646,
+          "endMs": 3759
+        },
+        {
+          "text": "笔记本",
+          "startMs": 3769,
+          "endMs": 4210
+        },
+        {
+          "text": "只能",
+          "startMs": 4302,
+          "endMs": 4599
+        },
+        {
+          "text": "干瞪眼",
+          "startMs": 4609,
+          "endMs": 5060
+        },
+        {
+          "text": "现在",
+          "startMs": 5523,
+          "endMs": 5810
+        },
+        {
+          "text": "掏",
+          "startMs": 5830,
+          "endMs": 5943
+        },
+        {
+          "text": "出",
+          "startMs": 5943,
+          "endMs": 6004
+        },
+        {
+          "text": "手机",
+          "startMs": 6014,
+          "endMs": 6209
+        },
+        {
+          "text": "发",
+          "startMs": 6230,
+          "endMs": 6322
+        },
+        {
+          "text": "一句话",
+          "startMs": 6322,
+          "endMs": 6711
+        },
+        {
+          "text": "家里",
+          "startMs": 7059,
+          "endMs": 7325
+        },
+        {
+          "text": "电脑",
+          "startMs": 7336,
+          "endMs": 7592
+        },
+        {
+          "text": "自动",
+          "startMs": 7613,
+          "endMs": 7838
+        },
+        {
+          "text": "帮",
+          "startMs": 7848,
+          "endMs": 7930
+        },
+        {
+          "text": "你",
+          "startMs": 7930,
+          "endMs": 7981
+        },
+        {
+          "text": "干完",
+          "startMs": 7992,
+          "endMs": 8289
+        }
+      ]
+    },
+    {
+      "id": "scene-4-diagram-engine",
+      "type": "diagram",
+      "narration": "它的双引擎设计非常聪明：轻任务直接在手机内置沙盒里本地消化，重计算和大项目直接下发给家里电脑，进度实时回传！",
+      "visual": {
+        "kicker": "本地运行 + 远程桌面双引擎",
+        "title": "轻任务手机跑，重任务遥控电脑跑",
+        "titleAt": "双引擎设计",
+        "emphasis": [
+          "双引擎设计",
+          "内置沙盒",
+          "下发给家里电脑",
+          "进度实时回传"
+        ],
+        "redWords": [
+          "进度实时回传"
+        ],
+        "diagram": {
+          "stageTag": "LOCAL + REMOTE AGENT",
+          "lanes": [
+            {
+              "label": "传统手机远程操作",
+              "status": "配置复杂 · 小屏难操作",
+              "tone": "red",
+              "at": "双引擎设计",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🔧",
+                  "label": "手配终端",
+                  "sub": "依赖疯狂报错"
+                },
+                {
+                  "icon": "🔍",
+                  "label": "小屏戳按钮",
+                  "sub": "打字改码痛苦"
+                },
+                {
+                  "icon": "📶",
+                  "label": "断网即停",
+                  "sub": "无本地能力"
+                }
+              ],
+              "metrics": [
+                "❌ 折腾半天，出门依然干不了活"
+              ]
+            },
+            {
+              "label": "dsh-Go 口袋双模式",
+              "status": "免配置 · 语音对话驱动",
+              "tone": "green",
+              "at": "进度实时回传",
+              "nodes": [
+                {
+                  "icon": "📱",
+                  "label": "手机本地跑",
+                  "sub": "内置沙盒免 Root"
+                },
+                {
+                  "icon": "🖥️",
+                  "label": "遥控桌面端",
+                  "sub": "调用电脑全算力"
+                },
+                {
+                  "icon": "⚡",
+                  "label": "实时回传",
+                  "sub": "地铁上验收成果"
+                }
+              ],
+              "metrics": [
+                "✅ 真正把 24 小时 AI 助手装进口袋"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "随时随地一句指令调度本地与桌面算力，效率直接翻倍",
+            "tone": "green",
+            "at": "进度实时回传"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "进度实时回传",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/dsh-go-mobile/scene-4-diagram-engine.mp3",
+      "durationInSeconds": 9.58,
+      "durationInFrames": 288,
+      "startFrame": 861,
+      "words": [
+        {
+          "text": "它",
+          "startMs": 91,
+          "endMs": 214
+        },
+        {
+          "text": "的",
+          "startMs": 214,
+          "endMs": 286
+        },
+        {
+          "text": "双引擎",
+          "startMs": 306,
+          "endMs": 695
+        },
+        {
+          "text": "设计",
+          "startMs": 706,
+          "endMs": 983
+        },
+        {
+          "text": "非常",
+          "startMs": 1003,
+          "endMs": 1259
+        },
+        {
+          "text": "聪明",
+          "startMs": 1269,
+          "endMs": 1576
+        },
+        {
+          "text": "轻",
+          "startMs": 1833,
+          "endMs": 2110
+        },
+        {
+          "text": "任务",
+          "startMs": 2109,
+          "endMs": 2457
+        },
+        {
+          "text": "直接",
+          "startMs": 2550,
+          "endMs": 2857
+        },
+        {
+          "text": "在",
+          "startMs": 2857,
+          "endMs": 2949
+        },
+        {
+          "text": "手机",
+          "startMs": 2970,
+          "endMs": 3247
+        },
+        {
+          "text": "内置",
+          "startMs": 3257,
+          "endMs": 3493
+        },
+        {
+          "text": "沙",
+          "startMs": 3503,
+          "endMs": 3698
+        },
+        {
+          "text": "盒",
+          "startMs": 3698,
+          "endMs": 3821
+        },
+        {
+          "text": "里",
+          "startMs": 3820,
+          "endMs": 3933
+        },
+        {
+          "text": "本地",
+          "startMs": 3954,
+          "endMs": 4210
+        },
+        {
+          "text": "消化",
+          "startMs": 4210,
+          "endMs": 4558
+        },
+        {
+          "text": "重",
+          "startMs": 4866,
+          "endMs": 5050
+        },
+        {
+          "text": "计算",
+          "startMs": 5050,
+          "endMs": 5337
+        },
+        {
+          "text": "和",
+          "startMs": 5357,
+          "endMs": 5429
+        },
+        {
+          "text": "大",
+          "startMs": 5439,
+          "endMs": 5582
+        },
+        {
+          "text": "项目",
+          "startMs": 5583,
+          "endMs": 5972
+        },
+        {
+          "text": "直接",
+          "startMs": 6054,
+          "endMs": 6433
+        },
+        {
+          "text": "下",
+          "startMs": 6433,
+          "endMs": 6607
+        },
+        {
+          "text": "发给",
+          "startMs": 6618,
+          "endMs": 6854
+        },
+        {
+          "text": "家里",
+          "startMs": 6874,
+          "endMs": 7058
+        },
+        {
+          "text": "电脑",
+          "startMs": 7068,
+          "endMs": 7375
+        },
+        {
+          "text": "进度",
+          "startMs": 7540,
+          "endMs": 7888
+        },
+        {
+          "text": "实时",
+          "startMs": 7909,
+          "endMs": 8237
+        },
+        {
+          "text": "回传",
+          "startMs": 8247,
+          "endMs": 8647
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 dsh-Go，AGPL 开源协议已在 GitHub 狂飙三万七千多星，开发者和极客赶紧先收藏备用！",
+      "visual": {
+        "kicker": "开源仓库 · 开箱即用",
+        "title": "GitHub 搜 ccch1mneyyy/dsh-Go",
+        "titleAt": "dsh-Go",
+        "bgImage": "episodes/dsh-go-mobile/images/arch_bg.jpg",
+        "emphasis": [
+          "dsh-Go",
+          "三万七千多星",
+          "先收藏备用"
+        ],
+        "redWords": [
+          "dsh-Go"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【口袋】领地址 👇",
+          "at": "先收藏备用",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — ccch1mneyyy/dsh-Go",
+        "code": [
+          "# 项目仓库：ccch1mneyyy/dsh-Go (37.8K Stars)",
+          "# 开源协议：AGPL-3.0 · DeepSeek Harness 装进口袋",
+          "",
+          "▶ 手机本地：免 Root / 免 Termux，内置完整运行环境",
+          "▶ 遥控电脑：随时连接桌面端跑重型开发与自动化任务",
+          "▶ 适用人群：开发者 / 极客 / 移动办公效率党"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "先收藏备用",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/dsh-go-mobile/scene-5-code-install.mp3",
+      "durationInSeconds": 8.284,
+      "durationInFrames": 249,
+      "startFrame": 1149,
+      "words": [
+        {
+          "text": "项目",
+          "startMs": 91,
+          "endMs": 398
+        },
+        {
+          "text": "名叫",
+          "startMs": 409,
+          "endMs": 757
+        },
+        {
+          "text": "dsh-Go",
+          "startMs": 757,
+          "endMs": 1515
+        },
+        {
+          "text": "AGPL",
+          "startMs": 1730,
+          "endMs": 2263
+        },
+        {
+          "text": "开源",
+          "startMs": 2263,
+          "endMs": 2509
+        },
+        {
+          "text": "协议",
+          "startMs": 2519,
+          "endMs": 2847
+        },
+        {
+          "text": "已",
+          "startMs": 2929,
+          "endMs": 3052
+        },
+        {
+          "text": "在",
+          "startMs": 3052,
+          "endMs": 3195
+        },
+        {
+          "text": "GitHub",
+          "startMs": 3216,
+          "endMs": 3677
+        },
+        {
+          "text": "狂飙",
+          "startMs": 3769,
+          "endMs": 4128
+        },
+        {
+          "text": "三万七千",
+          "startMs": 4148,
+          "endMs": 4701
+        },
+        {
+          "text": "多",
+          "startMs": 4712,
+          "endMs": 4814
+        },
+        {
+          "text": "星",
+          "startMs": 4814,
+          "endMs": 5080
+        },
+        {
+          "text": "开发者",
+          "startMs": 5316,
+          "endMs": 5798
+        },
+        {
+          "text": "和",
+          "startMs": 5818,
+          "endMs": 5931
+        },
+        {
+          "text": "极",
+          "startMs": 5941,
+          "endMs": 6074
+        },
+        {
+          "text": "客",
+          "startMs": 6075,
+          "endMs": 6300
+        },
+        {
+          "text": "赶紧",
+          "startMs": 6382,
+          "endMs": 6628
+        },
+        {
+          "text": "先",
+          "startMs": 6638,
+          "endMs": 6781
+        },
+        {
+          "text": "收藏",
+          "startMs": 6792,
+          "endMs": 7110
+        },
+        {
+          "text": "备用",
+          "startMs": 7120,
+          "endMs": 7345
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你觉得手机遥控电脑跑 AI 刚需扣一，想尝鲜扣二，要地址打口袋！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "刚需扣一",
+          "想尝鲜扣二",
+          "打口袋"
+        ],
+        "engagePrompt": {
+          "text": "刚需扣 1 / 尝鲜扣 2 · 要地址打【口袋】👇",
+          "at": "刚需扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 3.8 万星：ccch1mneyyy/dsh-Go",
+            "tone": "yellow"
+          },
+          {
+            "text": "手机免 Root 内置运行环境，开箱直跑 AI 智能体",
+            "tone": "cyan"
+          },
+          {
+            "text": "支持远程遥控电脑干活，通勤也能随时调度任务",
+            "tone": "green"
+          }
+        ],
+        "question": "手机遥控电脑跑 AI 对你是刚需（扣 1）还是尝鲜（扣 2）？要开源地址评论区打【口袋】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/dsh-go-mobile/scene-6-outro.mp3",
+      "durationInSeconds": 5.914,
+      "durationInFrames": 178,
+      "startFrame": 1398,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 214
+        },
+        {
+          "text": "觉得",
+          "startMs": 224,
+          "endMs": 388
+        },
+        {
+          "text": "手机",
+          "startMs": 409,
+          "endMs": 727
+        },
+        {
+          "text": "遥控",
+          "startMs": 736,
+          "endMs": 1002
+        },
+        {
+          "text": "电脑",
+          "startMs": 1013,
+          "endMs": 1259
+        },
+        {
+          "text": "跑",
+          "startMs": 1269,
+          "endMs": 1546
+        },
+        {
+          "text": "AI",
+          "startMs": 1628,
+          "endMs": 2099
+        },
+        {
+          "text": "刚需",
+          "startMs": 2109,
+          "endMs": 2375
+        },
+        {
+          "text": "扣",
+          "startMs": 2376,
+          "endMs": 2550
+        },
+        {
+          "text": "一",
+          "startMs": 2550,
+          "endMs": 2786
+        },
+        {
+          "text": "想",
+          "startMs": 3032,
+          "endMs": 3247
+        },
+        {
+          "text": "尝鲜",
+          "startMs": 3257,
+          "endMs": 3544
+        },
+        {
+          "text": "扣",
+          "startMs": 3554,
+          "endMs": 3718
+        },
+        {
+          "text": "二",
+          "startMs": 3718,
+          "endMs": 3902
+        },
+        {
+          "text": "要",
+          "startMs": 4097,
+          "endMs": 4240
+        },
+        {
+          "text": "地址",
+          "startMs": 4251,
+          "endMs": 4497
+        },
+        {
+          "text": "打",
+          "startMs": 4517,
+          "endMs": 4630
+        },
+        {
+          "text": "口袋",
+          "startMs": 4630,
+          "endMs": 4958
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/silicon_storm.mp3",
+  "totalDurationInFrames": 1576
+}

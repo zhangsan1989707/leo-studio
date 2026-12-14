@@ -1,0 +1,1217 @@
+{
+  "slug": "watermarks-remover-ai",
+  "title": "3.0万星神器！开源一键清除隐形水印",
+  "shortTitle": "3万星开源清理隐形水印",
+  "coverTitle": [
+    "3.0万星神器",
+    "隐形水印秒清！"
+  ],
+  "coverImage": "episodes/watermarks-remover-ai/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "🛡️",
+      "label": "隐私优先本地",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🧹",
+      "label": "清零隐形字符",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "📦",
+      "label": "图音文全格式",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "MIT纯开源",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 飙破 2.96 万星的隐私优先开源工具：一键扫描并清理自己原创内容里的 AI 隐形水印、零宽字符与 C2PA/EXIF 元数据，覆盖文本、图片、PDF、Office 与音视频，纯本地处理保护隐私！项目名放视频结尾，要地址评论区打【清理】。",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "隐私保护",
+    "AI工具",
+    "效率工具"
+  ],
+  "pinQuestion": "想要这个 GitHub 开源项目地址和部署指南的，评论区直接打【开源】或软件名，我发给你！顺便说说你最想免费平替哪款付费软件？",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "dark_matrix",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "直接冲破三万星！你知道自己导出的图文和文档里，藏着肉眼看不见的隐形水印和元数据吗？这款开源工具一键扫净！",
+      "visual": {
+        "kicker": "GitHub 狂飙 3.0 万星 · MIT 开源",
+        "emphasis": [
+          "三万星",
+          "隐形水印",
+          "元数据",
+          "一键扫净"
+        ],
+        "redWords": [
+          "隐形水印"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/watermarks-remover-ai/images/hero.jpg",
+            "episodes/watermarks-remover-ai/images/ui_demo.jpg"
+          ],
+          "fallbackImage": "episodes/watermarks-remover-ai/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 29.6K Stars · MIT",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 飙破 3.0 万星！",
+            "tone": "yellow",
+            "at": "三万星"
+          },
+          {
+            "text": "专清肉眼看不见的隐形标记！",
+            "tone": "white",
+            "at": "隐形水印"
+          },
+          {
+            "text": "隐私元数据一键扫干净！",
+            "tone": "red",
+            "at": "一键扫净"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "三万星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "一键扫净",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/watermarks-remover-ai/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.588,
+      "durationInFrames": 288,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "直接",
+          "startMs": 91,
+          "endMs": 429
+        },
+        {
+          "text": "冲破",
+          "startMs": 439,
+          "endMs": 787
+        },
+        {
+          "text": "三万星",
+          "startMs": 808,
+          "endMs": 1433
+        },
+        {
+          "text": "你",
+          "startMs": 1896,
+          "endMs": 2070
+        },
+        {
+          "text": "知道",
+          "startMs": 2070,
+          "endMs": 2275
+        },
+        {
+          "text": "自己",
+          "startMs": 2295,
+          "endMs": 2469
+        },
+        {
+          "text": "导出",
+          "startMs": 2480,
+          "endMs": 2695
+        },
+        {
+          "text": "的",
+          "startMs": 2695,
+          "endMs": 2767
+        },
+        {
+          "text": "图文",
+          "startMs": 2777,
+          "endMs": 3013
+        },
+        {
+          "text": "和",
+          "startMs": 3033,
+          "endMs": 3094
+        },
+        {
+          "text": "文档",
+          "startMs": 3104,
+          "endMs": 3411
+        },
+        {
+          "text": "里",
+          "startMs": 3412,
+          "endMs": 3586
+        },
+        {
+          "text": "藏",
+          "startMs": 3883,
+          "endMs": 4088
+        },
+        {
+          "text": "着",
+          "startMs": 4088,
+          "endMs": 4149
+        },
+        {
+          "text": "肉眼",
+          "startMs": 4160,
+          "endMs": 4457
+        },
+        {
+          "text": "看",
+          "startMs": 4477,
+          "endMs": 4641
+        },
+        {
+          "text": "不见",
+          "startMs": 4641,
+          "endMs": 4815
+        },
+        {
+          "text": "的",
+          "startMs": 4816,
+          "endMs": 4867
+        },
+        {
+          "text": "隐形",
+          "startMs": 4887,
+          "endMs": 5092
+        },
+        {
+          "text": "水印",
+          "startMs": 5102,
+          "endMs": 5502
+        },
+        {
+          "text": "和",
+          "startMs": 5523,
+          "endMs": 5666
+        },
+        {
+          "text": "元数据",
+          "startMs": 5676,
+          "endMs": 6065
+        },
+        {
+          "text": "吗",
+          "startMs": 6066,
+          "endMs": 6312
+        },
+        {
+          "text": "这",
+          "startMs": 6773,
+          "endMs": 6957
+        },
+        {
+          "text": "款",
+          "startMs": 6957,
+          "endMs": 7100
+        },
+        {
+          "text": "开源",
+          "startMs": 7121,
+          "endMs": 7377
+        },
+        {
+          "text": "工具",
+          "startMs": 7387,
+          "endMs": 7817
+        },
+        {
+          "text": "一",
+          "startMs": 7910,
+          "endMs": 8135
+        },
+        {
+          "text": "键",
+          "startMs": 8135,
+          "endMs": 8268
+        },
+        {
+          "text": "扫",
+          "startMs": 8279,
+          "endMs": 8474
+        },
+        {
+          "text": "净",
+          "startMs": 8473,
+          "endMs": 8698
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "不管是文档里的不可见零宽字符，还是图片、PDF 和音视频里附带的设备信息与隐形标记，拖进去就能扫描并清理干净！",
+      "visual": {
+        "kicker": "全格式隐私元数据清理",
+        "title": "文本 / 图片 / PDF / 音视频一站洗净",
+        "titleAt": "不可见零宽字符",
+        "bgImage": "episodes/watermarks-remover-ai/images/arch_bg.jpg",
+        "emphasis": [
+          "不可见零宽字符",
+          "设备信息",
+          "隐形标记",
+          "清理干净"
+        ],
+        "redWords": [
+          "不可见零宽字符"
+        ],
+        "media": {
+          "src": "episodes/watermarks-remover-ai/images/ui_demo.jpg",
+          "aspect": "16:9",
+          "badge": "🛡️ Privacy-First Watermark & Metadata Stripper",
+          "caption": "支持清洗零宽字符、EXIF/XMP 与 C2PA 隐藏标记，发原图发文档更安心",
+          "pan": "zoom-in",
+          "at": "不可见零宽字符",
+          "spotlight": {
+            "x": 58,
+            "y": 46,
+            "size": 210,
+            "label": "精准定位隐藏字符与元数据",
+            "at": "隐形标记"
+          }
+        },
+        "explain": {
+          "text": "专为清理自己拥有版权的文件隐私而设计，不损原画质",
+          "at": "清理干净"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "不可见零宽字符",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/watermarks-remover-ai/scene-2-media-ui.mp3",
+      "durationInSeconds": 8.788,
+      "durationInFrames": 264,
+      "startFrame": 288,
+      "words": [
+        {
+          "text": "不管",
+          "startMs": 91,
+          "endMs": 347
+        },
+        {
+          "text": "是",
+          "startMs": 347,
+          "endMs": 449
+        },
+        {
+          "text": "文档",
+          "startMs": 470,
+          "endMs": 706
+        },
+        {
+          "text": "里",
+          "startMs": 706,
+          "endMs": 767
+        },
+        {
+          "text": "的",
+          "startMs": 767,
+          "endMs": 839
+        },
+        {
+          "text": "不可见",
+          "startMs": 859,
+          "endMs": 1218
+        },
+        {
+          "text": "零宽",
+          "startMs": 1239,
+          "endMs": 1526
+        },
+        {
+          "text": "字符",
+          "startMs": 1525,
+          "endMs": 1966
+        },
+        {
+          "text": "还是",
+          "startMs": 2109,
+          "endMs": 2355
+        },
+        {
+          "text": "图片",
+          "startMs": 2366,
+          "endMs": 2704
+        },
+        {
+          "text": "PDF",
+          "startMs": 3021,
+          "endMs": 3503
+        },
+        {
+          "text": "和音",
+          "startMs": 3513,
+          "endMs": 3800
+        },
+        {
+          "text": "视频",
+          "startMs": 3810,
+          "endMs": 4066
+        },
+        {
+          "text": "里",
+          "startMs": 4066,
+          "endMs": 4158
+        },
+        {
+          "text": "附带",
+          "startMs": 4179,
+          "endMs": 4415
+        },
+        {
+          "text": "的",
+          "startMs": 4415,
+          "endMs": 4487
+        },
+        {
+          "text": "设备",
+          "startMs": 4507,
+          "endMs": 4722
+        },
+        {
+          "text": "信息",
+          "startMs": 4732,
+          "endMs": 5101
+        },
+        {
+          "text": "与",
+          "startMs": 5183,
+          "endMs": 5316
+        },
+        {
+          "text": "隐形",
+          "startMs": 5327,
+          "endMs": 5563
+        },
+        {
+          "text": "标记",
+          "startMs": 5573,
+          "endMs": 5901
+        },
+        {
+          "text": "拖",
+          "startMs": 6167,
+          "endMs": 6331
+        },
+        {
+          "text": "进去",
+          "startMs": 6331,
+          "endMs": 6608
+        },
+        {
+          "text": "就",
+          "startMs": 6628,
+          "endMs": 6710
+        },
+        {
+          "text": "能",
+          "startMs": 6710,
+          "endMs": 6802
+        },
+        {
+          "text": "扫描",
+          "startMs": 6812,
+          "endMs": 7171
+        },
+        {
+          "text": "并",
+          "startMs": 7191,
+          "endMs": 7314
+        },
+        {
+          "text": "清理",
+          "startMs": 7325,
+          "endMs": 7540
+        },
+        {
+          "text": "干净",
+          "startMs": 7550,
+          "endMs": 7837
+        }
+      ]
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "很多人把原图或文档传到陌生在线网站去水印，结果反而泄露了拍摄定位、设备型号和机密文件！开源本地跑才真安全！",
+      "visual": {
+        "kicker": "在线工具隐私陷阱",
+        "emphasis": [
+          "陌生在线网站",
+          "拍摄定位",
+          "机密文件",
+          "本地跑才真安全"
+        ],
+        "redWords": [
+          "拍摄定位"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 开源特刊",
+          "issue": "GITHUB REPORT 2026",
+          "headline": "把私人文件传到陌生网站清理？太危险！",
+          "subhead": "在线去水印网站 vs 3.0 万星隐私开源工具",
+          "palette": "yellow",
+          "stamp": {
+            "text": "本地隐私",
+            "at": "本地跑才真安全"
+          },
+          "items": [
+            {
+              "tag": "隐形泄露",
+              "title": "原图文档自带定位与隐形字符",
+              "text": "直接外发容易暴露设备型号、软件痕迹甚至拍摄坐标",
+              "stat": "隐私裸奔",
+              "at": "拍摄定位"
+            },
+            {
+              "tag": "上传风险",
+              "title": "在线清理网站暗中留存你的文件",
+              "text": "合同、照片传上陌生服务器，隐私反而二次泄露",
+              "stat": "二次泄露",
+              "at": "陌生在线网站"
+            }
+          ],
+          "summary": {
+            "text": "纯开源本地脱敏，零文件上传",
+            "at": "本地跑才真安全"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "本地跑才真安全",
+            "volume": 0.65
+          }
+        ]
+      },
+      "audioFile": "episodes/watermarks-remover-ai/scene-3-collage-cost.mp3",
+      "durationInSeconds": 9.604,
+      "durationInFrames": 289,
+      "startFrame": 552,
+      "words": [
+        {
+          "text": "很多",
+          "startMs": 91,
+          "endMs": 378
+        },
+        {
+          "text": "人",
+          "startMs": 378,
+          "endMs": 583
+        },
+        {
+          "text": "把",
+          "startMs": 603,
+          "endMs": 705
+        },
+        {
+          "text": "原图",
+          "startMs": 716,
+          "endMs": 1126
+        },
+        {
+          "text": "或",
+          "startMs": 1146,
+          "endMs": 1259
+        },
+        {
+          "text": "文档",
+          "startMs": 1269,
+          "endMs": 1535
+        },
+        {
+          "text": "传到",
+          "startMs": 1536,
+          "endMs": 1751
+        },
+        {
+          "text": "陌生",
+          "startMs": 1771,
+          "endMs": 2089
+        },
+        {
+          "text": "在线",
+          "startMs": 2099,
+          "endMs": 2365
+        },
+        {
+          "text": "网站",
+          "startMs": 2376,
+          "endMs": 2622
+        },
+        {
+          "text": "去",
+          "startMs": 2642,
+          "endMs": 2724
+        },
+        {
+          "text": "水印",
+          "startMs": 2724,
+          "endMs": 3052
+        },
+        {
+          "text": "结果",
+          "startMs": 3400,
+          "endMs": 3656
+        },
+        {
+          "text": "反而",
+          "startMs": 3677,
+          "endMs": 3872
+        },
+        {
+          "text": "泄露",
+          "startMs": 3882,
+          "endMs": 4138
+        },
+        {
+          "text": "了",
+          "startMs": 4138,
+          "endMs": 4199
+        },
+        {
+          "text": "拍摄",
+          "startMs": 4220,
+          "endMs": 4466
+        },
+        {
+          "text": "定位",
+          "startMs": 4476,
+          "endMs": 4794
+        },
+        {
+          "text": "设备",
+          "startMs": 5030,
+          "endMs": 5358
+        },
+        {
+          "text": "型号",
+          "startMs": 5368,
+          "endMs": 5757
+        },
+        {
+          "text": "和",
+          "startMs": 5859,
+          "endMs": 5992
+        },
+        {
+          "text": "机密",
+          "startMs": 6003,
+          "endMs": 6249
+        },
+        {
+          "text": "文件",
+          "startMs": 6259,
+          "endMs": 6546
+        },
+        {
+          "text": "开源",
+          "startMs": 7008,
+          "endMs": 7356
+        },
+        {
+          "text": "本地",
+          "startMs": 7367,
+          "endMs": 7644
+        },
+        {
+          "text": "跑",
+          "startMs": 7643,
+          "endMs": 7879
+        },
+        {
+          "text": "才",
+          "startMs": 7971,
+          "endMs": 8166
+        },
+        {
+          "text": "真",
+          "startMs": 8166,
+          "endMs": 8309
+        },
+        {
+          "text": "安全",
+          "startMs": 8320,
+          "endMs": 8658
+        }
+      ]
+    },
+    {
+      "id": "scene-4-diagram-engine",
+      "type": "diagram",
+      "narration": "它把文本字符清洗、图片元数据剥离和文档脱敏合进同一套流水线，不压缩画质、不改排版，只把多余的隐藏追踪字段拿掉！",
+      "visual": {
+        "kicker": "无损脱敏流水线",
+        "title": "只清隐藏追踪字段，保留原稿质量",
+        "titleAt": "同一套流水线",
+        "emphasis": [
+          "同一套流水线",
+          "不压缩画质",
+          "隐藏追踪字段"
+        ],
+        "redWords": [
+          "不压缩画质"
+        ],
+        "diagram": {
+          "stageTag": "ZERO-UPLOAD PRIVACY",
+          "lanes": [
+            {
+              "label": "第三方在线清理网站",
+              "status": "强制上传 · 压缩画质",
+              "tone": "red",
+              "at": "同一套流水线",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "☁️",
+                  "label": "上传云端",
+                  "sub": "隐私文件外泄"
+                },
+                {
+                  "icon": "📉",
+                  "label": "二次压缩",
+                  "sub": "图片变糊失真"
+                },
+                {
+                  "icon": "💳",
+                  "label": "限制次数",
+                  "sub": "批量要充会员"
+                }
+              ],
+              "metrics": [
+                "❌ 既不安全，还限大小限次数"
+              ]
+            },
+            {
+              "label": "watermarks-remover 开源版",
+              "status": "隐私优先 · 全格式无损",
+              "tone": "green",
+              "at": "隐藏追踪字段",
+              "nodes": [
+                {
+                  "icon": "🔍",
+                  "label": "深度扫描",
+                  "sub": "零宽字符/EXIF/C2PA"
+                },
+                {
+                  "icon": "🧹",
+                  "label": "精准剥离",
+                  "sub": "无损保留原内容"
+                },
+                {
+                  "icon": "🔐",
+                  "label": "本地开源",
+                  "sub": "MIT 协议零上传"
+                }
+              ],
+              "metrics": [
+                "✅ 保护个人与工作文件隐私的随身利器"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "文本、图片、PDF、Office、音视频全覆盖，干净省心",
+            "tone": "green",
+            "at": "隐藏追踪字段"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "隐藏追踪字段",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/watermarks-remover-ai/scene-4-diagram-engine.mp3",
+      "durationInSeconds": 9.628,
+      "durationInFrames": 289,
+      "startFrame": 841,
+      "words": [
+        {
+          "text": "它",
+          "startMs": 91,
+          "endMs": 224
+        },
+        {
+          "text": "把",
+          "startMs": 224,
+          "endMs": 316
+        },
+        {
+          "text": "文本",
+          "startMs": 337,
+          "endMs": 614
+        },
+        {
+          "text": "字符",
+          "startMs": 624,
+          "endMs": 911
+        },
+        {
+          "text": "清洗",
+          "startMs": 921,
+          "endMs": 1331
+        },
+        {
+          "text": "图片",
+          "startMs": 1638,
+          "endMs": 1884
+        },
+        {
+          "text": "元",
+          "startMs": 1884,
+          "endMs": 2007
+        },
+        {
+          "text": "数据",
+          "startMs": 2027,
+          "endMs": 2263
+        },
+        {
+          "text": "剥离",
+          "startMs": 2273,
+          "endMs": 2642
+        },
+        {
+          "text": "和",
+          "startMs": 2734,
+          "endMs": 2877
+        },
+        {
+          "text": "文档",
+          "startMs": 2888,
+          "endMs": 3277
+        },
+        {
+          "text": "脱敏合",
+          "startMs": 3370,
+          "endMs": 3790
+        },
+        {
+          "text": "进同",
+          "startMs": 3790,
+          "endMs": 4087
+        },
+        {
+          "text": "一套",
+          "startMs": 4097,
+          "endMs": 4281
+        },
+        {
+          "text": "流水线",
+          "startMs": 4292,
+          "endMs": 4712
+        },
+        {
+          "text": "不",
+          "startMs": 5040,
+          "endMs": 5173
+        },
+        {
+          "text": "压缩",
+          "startMs": 5173,
+          "endMs": 5450
+        },
+        {
+          "text": "画质",
+          "startMs": 5460,
+          "endMs": 5829
+        },
+        {
+          "text": "不",
+          "startMs": 5993,
+          "endMs": 6106
+        },
+        {
+          "text": "改排版",
+          "startMs": 6105,
+          "endMs": 6556
+        },
+        {
+          "text": "只",
+          "startMs": 6884,
+          "endMs": 7027
+        },
+        {
+          "text": "把",
+          "startMs": 7027,
+          "endMs": 7129
+        },
+        {
+          "text": "多余",
+          "startMs": 7150,
+          "endMs": 7365
+        },
+        {
+          "text": "的",
+          "startMs": 7366,
+          "endMs": 7427
+        },
+        {
+          "text": "隐藏",
+          "startMs": 7448,
+          "endMs": 7714
+        },
+        {
+          "text": "追踪",
+          "startMs": 7724,
+          "endMs": 8011
+        },
+        {
+          "text": "字段",
+          "startMs": 8021,
+          "endMs": 8359
+        },
+        {
+          "text": "拿掉",
+          "startMs": 8370,
+          "endMs": 8688
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 watermarks-remover，MIT 开源协议已在 GitHub 狂飙近三万星，保护个人文件隐私必备，先收藏起来！",
+      "visual": {
+        "kicker": "开源仓库 · 开箱即用",
+        "title": "GitHub 搜 guillaumemeyer/watermarks-remover",
+        "titleAt": "watermarks-remover",
+        "bgImage": "episodes/watermarks-remover-ai/images/arch_bg.jpg",
+        "emphasis": [
+          "watermarks-remover",
+          "MIT 开源协议",
+          "先收藏起来"
+        ],
+        "redWords": [
+          "watermarks-remover"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【清理】领地址 👇",
+          "at": "先收藏起来",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — guillaumemeyer/watermarks-remover",
+        "code": [
+          "# 项目仓库：guillaumemeyer/watermarks-remover (29.6K Stars)",
+          "# 开源协议：MIT License · 隐私优先零上传",
+          "",
+          "▶ 清理范围：零宽隐形字符 / EXIF / XMP / C2PA 元数据",
+          "▶ 支持格式：文本 / 图片 / PDF / Office / 音视频",
+          "▶ 合规说明：仅用于清理个人自有版权内容的隐私痕迹"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "先收藏起来",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/watermarks-remover-ai/scene-5-code-install.mp3",
+      "durationInSeconds": 8.524,
+      "durationInFrames": 256,
+      "startFrame": 1130,
+      "words": [
+        {
+          "text": "项目",
+          "startMs": 91,
+          "endMs": 357
+        },
+        {
+          "text": "名叫",
+          "startMs": 368,
+          "endMs": 747
+        },
+        {
+          "text": "watermarks-remover",
+          "startMs": 829,
+          "endMs": 1813
+        },
+        {
+          "text": "MIT",
+          "startMs": 2109,
+          "endMs": 2632
+        },
+        {
+          "text": "开源",
+          "startMs": 2642,
+          "endMs": 2898
+        },
+        {
+          "text": "协议",
+          "startMs": 2909,
+          "endMs": 3247
+        },
+        {
+          "text": "已",
+          "startMs": 3267,
+          "endMs": 3380
+        },
+        {
+          "text": "在",
+          "startMs": 3380,
+          "endMs": 3503
+        },
+        {
+          "text": "GitHub",
+          "startMs": 3523,
+          "endMs": 3974
+        },
+        {
+          "text": "狂飙",
+          "startMs": 4056,
+          "endMs": 4404
+        },
+        {
+          "text": "近",
+          "startMs": 4425,
+          "endMs": 4548
+        },
+        {
+          "text": "三万星",
+          "startMs": 4558,
+          "endMs": 5111
+        },
+        {
+          "text": "保护",
+          "startMs": 5409,
+          "endMs": 5686
+        },
+        {
+          "text": "个人",
+          "startMs": 5706,
+          "endMs": 5880
+        },
+        {
+          "text": "文件",
+          "startMs": 5890,
+          "endMs": 6115
+        },
+        {
+          "text": "隐私",
+          "startMs": 6136,
+          "endMs": 6331
+        },
+        {
+          "text": "必备",
+          "startMs": 6341,
+          "endMs": 6628
+        },
+        {
+          "text": "先",
+          "startMs": 6771,
+          "endMs": 7007
+        },
+        {
+          "text": "收藏",
+          "startMs": 7007,
+          "endMs": 7314
+        },
+        {
+          "text": "起来",
+          "startMs": 7325,
+          "endMs": 7591
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你之前知道文档里藏着隐形字符吗？知道扣一，刚知道扣二，要地址打清理！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "知道扣一",
+          "刚知道扣二",
+          "打清理"
+        ],
+        "engagePrompt": {
+          "text": "知道扣 1 / 刚知道扣 2 · 要地址打【清理】👇",
+          "at": "知道扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 3.0 万星：guillaumemeyer/watermarks-remover",
+            "tone": "yellow"
+          },
+          {
+            "text": "一键清除文本、图片、PDF 隐形字符与敏感元数据",
+            "tone": "cyan"
+          },
+          {
+            "text": "MIT 开源本地处理，不上传文件不损原画质",
+            "tone": "green"
+          }
+        ],
+        "question": "你之前知道文件里藏着隐形字符与元数据吗？知道扣 1，刚知道扣 2，要开源地址打【清理】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/watermarks-remover-ai/scene-6-outro.mp3",
+      "durationInSeconds": 6.97,
+      "durationInFrames": 210,
+      "startFrame": 1386,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 337
+        },
+        {
+          "text": "之前",
+          "startMs": 347,
+          "endMs": 613
+        },
+        {
+          "text": "知道",
+          "startMs": 624,
+          "endMs": 1054
+        },
+        {
+          "text": "文档",
+          "startMs": 1146,
+          "endMs": 1484
+        },
+        {
+          "text": "里",
+          "startMs": 1484,
+          "endMs": 1566
+        },
+        {
+          "text": "藏",
+          "startMs": 1587,
+          "endMs": 1741
+        },
+        {
+          "text": "着",
+          "startMs": 1741,
+          "endMs": 1792
+        },
+        {
+          "text": "隐形",
+          "startMs": 1812,
+          "endMs": 2017
+        },
+        {
+          "text": "字符",
+          "startMs": 2027,
+          "endMs": 2324
+        },
+        {
+          "text": "吗",
+          "startMs": 2325,
+          "endMs": 2612
+        },
+        {
+          "text": "知道",
+          "startMs": 3064,
+          "endMs": 3341
+        },
+        {
+          "text": "扣",
+          "startMs": 3350,
+          "endMs": 3534
+        },
+        {
+          "text": "一",
+          "startMs": 3535,
+          "endMs": 3781
+        },
+        {
+          "text": "刚",
+          "startMs": 4078,
+          "endMs": 4303
+        },
+        {
+          "text": "知道",
+          "startMs": 4303,
+          "endMs": 4487
+        },
+        {
+          "text": "扣",
+          "startMs": 4498,
+          "endMs": 4682
+        },
+        {
+          "text": "二",
+          "startMs": 4682,
+          "endMs": 4877
+        },
+        {
+          "text": "要",
+          "startMs": 5092,
+          "endMs": 5246
+        },
+        {
+          "text": "地址",
+          "startMs": 5256,
+          "endMs": 5512
+        },
+        {
+          "text": "打",
+          "startMs": 5533,
+          "endMs": 5646
+        },
+        {
+          "text": "清理",
+          "startMs": 5646,
+          "endMs": 6005
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/dark_matrix.mp3",
+  "totalDurationInFrames": 1596
+}

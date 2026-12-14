@@ -33,6 +33,8 @@ function syncStatusBadge(status: string): { text: string; cls: string } {
   switch (status) {
     case 'ok':
       return { text: '已同步', cls: 'badge-ok' };
+    case 'local_only':
+      return { text: '仅本地数据', cls: 'badge-warn' };
     case 'limited':
       return { text: '部分受限', cls: 'badge-warn' };
     case 'auth_required':
@@ -44,7 +46,7 @@ function syncStatusBadge(status: string): { text: string; cls: string } {
     case 'network_error':
       return { text: '同步异常', cls: 'badge-err' };
     default:
-      return { text: '本地基准', cls: 'badge-neutral' };
+      return { text: '仅本地数据', cls: 'badge-neutral' };
   }
 }
 
@@ -74,6 +76,8 @@ export const DataDashboard: React.FC<Props> = ({
   const [savingEdit, setSavingEdit] = useState(false);
 
   const [modalTab, setModalTab] = useState<'ingest' | 'add_platform' | 'api_guide' | null>(null);
+  const [recBusyKey, setRecBusyKey] = useState<string | null>(null);
+  const [confirmArchiveKey, setConfirmArchiveKey] = useState<string | null>(null);
 
   const episodeRefreshSignal = useStore((s) => s.episodeRefreshSignal);
 
@@ -236,6 +240,117 @@ export const DataDashboard: React.FC<Props> = ({
     }
   };
 
+  const candidateKey = (platformId: string, c: DashboardTomorrowCandidate) => `${platformId}:${c.kind}:${c.slug || c.title}`;
+
+  const handleDismissCandidate = async (c: DashboardTomorrowCandidate, platformId: string) => {
+    const key = candidateKey(platformId, c);
+    setRecBusyKey(key);
+    setConfirmArchiveKey(null);
+    try {
+      await api.dismissDashboardRecommendation({
+        platform: platformId,
+        kind: c.kind,
+        slug: c.slug || '',
+        title: c.title || '',
+      });
+      onToast(`⏭️ 已跳过「${c.title.slice(0, 18)}」，已自动换下一条`);
+      await loadDashboard(platform);
+    } catch (e: any) {
+      onToast(`❌ 跳过失败：${e?.message || '未知错误'}`);
+    } finally {
+      setRecBusyKey(null);
+    }
+  };
+
+  const handleArchiveCandidate = async (c: DashboardTomorrowCandidate, platformId: string) => {
+    if (!c.slug) return;
+    const key = candidateKey(platformId, c);
+    setRecBusyKey(key);
+    setConfirmArchiveKey(null);
+    try {
+      if (c.kind === 'article') {
+        await api.saveArticleMeta(c.slug, { status: 'archived' });
+        onToast(`📦 已归档文章「${c.title.slice(0, 18)}」`);
+      } else {
+        await api.archiveEpisode(c.slug);
+        onToast(`📦 已归档视频「${c.title.slice(0, 18)}」至 out/归档/`);
+      }
+      await loadDashboard(platform);
+    } catch (e: any) {
+      onToast(`❌ 归档失败：${e?.message || '未知错误'}`);
+    } finally {
+      setRecBusyKey(null);
+    }
+  };
+
+  const handleRestoreDismissed = async (platformId: string) => {
+    setRecBusyKey(`restore:${platformId}`);
+    try {
+      const res = await api.restoreDashboardRecommendations(platformId);
+      onToast(`↩️ 已恢复 ${res.restoredCount} 条跳过的推荐`);
+      await loadDashboard(platform);
+    } catch (e: any) {
+      onToast(`❌ 恢复失败：${e?.message || '未知错误'}`);
+    } finally {
+      setRecBusyKey(null);
+    }
+  };
+
+  const renderCandidateControls = (c: DashboardTomorrowCandidate, platformId: string, compact = false) => {
+    const key = candidateKey(platformId, c);
+    const busy = recBusyKey === key;
+    const canArchive = (c.kind === 'episode' || c.kind === 'article') && Boolean(c.slug);
+    if (confirmArchiveKey === key) {
+      return (
+        <div className="confirm-inline">
+          <button
+            className="btn btn-sm btn-danger-solid"
+            disabled={busy}
+            onClick={() => handleArchiveCandidate(c, platformId)}
+          >
+            确认归档
+          </button>
+          <button
+            className="btn btn-sm btn-ghost"
+            disabled={busy}
+            onClick={() => setConfirmArchiveKey(null)}
+          >
+            取消
+          </button>
+        </div>
+      );
+    }
+    return (
+      <div className="flex items-center gap-4 nowrap">
+        <button
+          className={`btn btn-sm ${compact ? 'btn-ghost' : 'btn-primary'}`}
+          disabled={busy}
+          onClick={() => handleCandidateAction(c, platformId)}
+        >
+          {compact ? `${c.actionLabel} →` : c.actionLabel}
+        </button>
+        <button
+          className="btn btn-sm btn-ghost"
+          disabled={busy}
+          onClick={() => handleDismissCandidate(c, platformId)}
+          title="不想发这条？跳过并自动换下一条推荐"
+        >
+          {busy ? '...' : '换一条'}
+        </button>
+        {canArchive && (
+          <button
+            className="btn btn-sm btn-ghost-danger"
+            disabled={busy}
+            onClick={() => setConfirmArchiveKey(key)}
+            title="彻底不发了，直接归档"
+          >
+            归档
+          </button>
+        )}
+      </div>
+    );
+  };
+
   return (
     <div className="dash-root">
       {/* Header */}
@@ -247,7 +362,7 @@ export const DataDashboard: React.FC<Props> = ({
           </div>
           <h1 className="page-title">多平台数据看板</h1>
           <p className="page-subtitle">
-            一屏掌握今日已发、明日发什么，以及抖音开放平台、微信视频号、微信公众号与扩展平台的每日数据诊断
+            一屏掌握今日已发、今日/明日发什么，以及抖音开放平台、微信视频号、微信公众号与扩展平台的每日数据诊断
           </p>
         </div>
         <div className="header-actions">
@@ -382,15 +497,15 @@ export const DataDashboard: React.FC<Props> = ({
                 </div>
               )}
 
-              {/* 明天发什么 */}
+              {/* 下一步发什么（今日未发优先 / 已发切明日） */}
               {dash.tomorrowPlan && dash.tomorrowPlan.platforms.length > 0 && (
                 <div className="flex-col gap-10">
                   <div className="flex justify-between items-center flex-wrap gap-8">
                     <div className="flex items-center gap-8 flex-wrap">
-                      <span className="fw-strong text-md">🚀 明天发什么（按平台推荐）</span>
+                      <span className="fw-strong text-md">{dash.tomorrowPlan.sectionTitle || '🚀 明天发什么（按平台推荐）'}</span>
                       <span className="text-xs text-muted">{dash.tomorrowPlan.dateLabel}</span>
                     </div>
-                    <span className="text-xs text-muted">综合排期、成片/排版就绪度、爆款权重与历史类目效率自动排序</span>
+                    <span className="text-xs text-muted">综合排期、成片/排版就绪度、新鲜度、爆款权重与历史类目效率自动排序</span>
                   </div>
                   <div className="dash-tomorrow-grid">
                     {dash.tomorrowPlan.platforms.map((tp) => (
@@ -400,10 +515,26 @@ export const DataDashboard: React.FC<Props> = ({
                         style={{ borderTopColor: tp.color }}
                       >
                         <div className="flex justify-between items-center gap-8">
-                          <div className="flex items-center gap-6">
+                          <div className="flex items-center gap-6 flex-wrap">
                             <span className="dash-color-dot" style={{ background: tp.color }} />
                             <span className="fw-strong text-md">{tp.name}</span>
+                            {tp.targetDateLabel && (
+                              <span className={`badge ${tp.targetDay === 'today' ? 'badge-ok' : 'badge-neutral'}`}>
+                                {tp.targetDateLabel}
+                              </span>
+                            )}
                             <span className="text-xs text-muted">就绪 {tp.pendingReadyCount}</span>
+                            {(tp.dismissedCount || 0) > 0 && (
+                              <button
+                                className="btn btn-sm btn-ghost"
+                                style={{ height: 22, padding: '0 6px', fontSize: 11 }}
+                                disabled={recBusyKey === `restore:${tp.platform}`}
+                                onClick={() => handleRestoreDismissed(tp.platform)}
+                                title="恢复该平台被跳过的推荐"
+                              >
+                                ↩️ 恢复已跳过 ({tp.dismissedCount})
+                              </button>
+                            )}
                           </div>
                           <span className="text-xs text-muted font-mono">{tp.recommendedWindow}</span>
                         </div>
@@ -414,11 +545,64 @@ export const DataDashboard: React.FC<Props> = ({
                           <div className="alert-item alert-warn">{tp.warning}</div>
                         )}
 
-                        {tp.primary ? (
+                        {tp.slots && tp.slots.length > 0 ? (
+                          <div className="flex-col gap-10">
+                            {tp.slots.map((slot) => (
+                              <div key={slot.slotId} className="dash-rec-hero">
+                                <div className="flex justify-between items-center gap-6 flex-wrap">
+                                  <div className="flex items-center gap-6 flex-wrap">
+                                    <span className={`badge ${slot.done ? 'badge-ok' : 'badge-accent'}`}>
+                                      {slot.slotLabel}
+                                    </span>
+                                    <span className="text-xs text-muted font-mono">{slot.timeWindow}</span>
+                                    {slot.candidate && (
+                                      <span className={`badge ${readinessBadgeClass(slot.candidate.readiness)}`}>
+                                        {slot.candidate.readinessLabel}
+                                      </span>
+                                    )}
+                                  </div>
+                                  {slot.candidate && !slot.done && renderCandidateControls(slot.candidate, tp.platform)}
+                                </div>
+                                {slot.done ? (
+                                  <div className="dash-slot-done">✅ {slot.doneLabel || '本槽位今日已完成'}</div>
+                                ) : slot.candidate ? (
+                                  <>
+                                    <div className="dash-rec-hero-top">
+                                      <div className="dash-rec-thumb">
+                                        {slot.candidate.coverUrl ? (
+                                          <img src={slot.candidate.coverUrl} alt={slot.candidate.title} />
+                                        ) : (
+                                          tp.name
+                                        )}
+                                      </div>
+                                      <div className="flex-1 min-w-0 flex-col gap-4">
+                                        <div className="dash-rec-title" title={slot.candidate.title}>{slot.candidate.title}</div>
+                                        <div className="dash-rec-reasons">
+                                          {slot.candidate.reasons.map((r, idx) => (
+                                            <div key={idx}>• {r}</div>
+                                          ))}
+                                        </div>
+                                      </div>
+                                    </div>
+                                    {slot.candidate.tip && (
+                                      <div className="dash-rec-tip">💡 {slot.candidate.tip}</div>
+                                    )}
+                                  </>
+                                ) : (
+                                  <div className="text-xs text-muted">
+                                    {slot.emptyHint || '暂无待发候选，建议前往「事件与观点」新建内容。'}
+                                  </div>
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                        ) : tp.primary ? (
                           <div className="dash-rec-hero">
                             <div className="flex justify-between items-center gap-6">
                               <div className="flex items-center gap-6 flex-wrap">
-                                <span className="badge badge-accent">明日首推</span>
+                                <span className={`badge ${tp.targetDay === 'today' ? 'badge-ok' : 'badge-accent'}`}>
+                                  {tp.primaryBadge || '明日首推'}
+                                </span>
                                 <span className={`badge ${readinessBadgeClass(tp.primary.readiness)}`}>
                                   {tp.primary.readinessLabel}
                                 </span>
@@ -427,12 +611,7 @@ export const DataDashboard: React.FC<Props> = ({
                                   {tp.primary.category}
                                 </span>
                               </div>
-                              <button
-                                className="btn btn-sm btn-primary"
-                                onClick={() => handleCandidateAction(tp.primary!, tp.platform)}
-                              >
-                                {tp.primary.actionLabel}
-                              </button>
+                              {renderCandidateControls(tp.primary, tp.platform)}
                             </div>
                             <div className="dash-rec-hero-top">
                               <div className="dash-rec-thumb">
@@ -451,6 +630,9 @@ export const DataDashboard: React.FC<Props> = ({
                                 </div>
                               </div>
                             </div>
+                            {tp.primary.tip && (
+                              <div className="dash-rec-tip">💡 {tp.primary.tip}</div>
+                            )}
                           </div>
                         ) : (
                           <div className="card-subtle text-sm text-muted">
@@ -469,12 +651,7 @@ export const DataDashboard: React.FC<Props> = ({
                                   </span>
                                   <span className="truncate" title={bk.title}>{bk.title}</span>
                                 </div>
-                                <button
-                                  className="btn btn-sm btn-ghost nowrap"
-                                  onClick={() => handleCandidateAction(bk, tp.platform)}
-                                >
-                                  {bk.actionLabel} →
-                                </button>
+                                {renderCandidateControls(bk, tp.platform, true)}
                               </div>
                             ))}
                           </div>
@@ -484,6 +661,41 @@ export const DataDashboard: React.FC<Props> = ({
                   </div>
                 </div>
               )}
+            </div>
+          )}
+
+          {/* 分平台增长杠杆洞察（基于实测数据动态计算） */}
+          {dash.platformInsights && dash.platformInsights.length > 0 && (
+            <div className="flex-col gap-10">
+              <div className="flex justify-between items-center flex-wrap gap-8">
+                <span className="fw-strong text-md">📊 各平台实测增长杠杆（动态计算）</span>
+                <span className="text-xs text-muted">基于账号真实历史数据自动提炼，直接驱动上方推荐权重与单条诊断</span>
+              </div>
+              <div className="dash-insights-grid">
+                {dash.platformInsights.map((ins) => (
+                  <div
+                    key={ins.platform}
+                    className="dash-insight-card"
+                    style={{ borderTopColor: ins.color }}
+                  >
+                    <div className="flex justify-between items-center gap-8">
+                      <div className="flex items-center gap-6">
+                        <span className="dash-color-dot" style={{ background: ins.color }} />
+                        <span className="fw-strong text-base">{ins.name}</span>
+                      </div>
+                      <span
+                        className="badge font-mono"
+                        style={{ borderColor: ins.color, color: ins.color }}
+                      >
+                        {ins.metricTag}
+                      </span>
+                    </div>
+                    <div className="dash-insight-headline">{ins.headline}</div>
+                    <div className="dash-insight-finding">{ins.finding}</div>
+                    <div className="dash-insight-action">→ {ins.action}</div>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 
@@ -595,7 +807,41 @@ export const DataDashboard: React.FC<Props> = ({
                         <div className="text-xs text-muted">总互动</div>
                         <div className="text-lg fw-medium">{formatCompact(p.stats.interactions)}</div>
                       </div>
+                      {p.stats.account?.followers != null && (
+                        <div>
+                          <div className="text-xs text-muted">总粉丝</div>
+                          <div className="text-lg fw-medium">
+                            {formatCompact(p.stats.account.followers)}
+                            {p.stats.account.followersGain != null && (
+                              <span className="text-xs text-muted"> ({fmtDelta(p.stats.account.followersGain)})</span>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                      {p.stats.account?.indexValue != null && (
+                        <div>
+                          <div className="text-xs text-muted">粉丝指数</div>
+                          <div className="text-lg fw-medium">{formatCompact(p.stats.account.indexValue)}</div>
+                        </div>
+                      )}
+                      {p.stats.account?.yesterdayViews != null && (
+                        <div>
+                          <div className="text-xs text-muted">昨日阅读</div>
+                          <div className="text-lg fw-medium">{formatCompact(p.stats.account.yesterdayViews)}</div>
+                        </div>
+                      )}
+                      {p.stats.account?.totalFavorited != null && (
+                        <div>
+                          <div className="text-xs text-muted">账号获赞</div>
+                          <div className="text-lg fw-medium">{formatCompact(p.stats.account.totalFavorited)}</div>
+                        </div>
+                      )}
                     </div>
+                    {p.stats.account?.updatedAt && (
+                      <div className="text-xs text-muted mt-10" title={p.stats.account.notes || ''}>
+                        {p.stats.account.manual ? '账号数据手动补录' : '创作者后台实时同步'} · {p.stats.account.updatedAt}
+                      </div>
+                    )}
                     <div className="text-xs text-muted mt-10 truncate" title={p.sync.message}>
                       {p.sync.message}
                     </div>
@@ -641,13 +887,24 @@ export const DataDashboard: React.FC<Props> = ({
             <div className="card">
               <div className="card-title">
                 <span>🎯 今日选题建议（3–4 条）</span>
-                <span className="text-xs text-muted">基于分类效率 + 爆款选题库</span>
+                <span className="text-xs text-muted">按平台分发路由 + 实测增长杠杆</span>
               </div>
               <div className="flex-col gap-10">
                 {dash.topicSuggestions.map((t, i) => (
                   <div key={`${t.slug}-${i}`} className="card-subtle flex-col gap-6">
                     <div className="flex justify-between items-center gap-8">
-                      <div className="flex items-center gap-6">
+                      <div className="flex items-center gap-6 flex-wrap">
+                        {t.targetPlatformName && (
+                          <span
+                            className="badge"
+                            style={{
+                              borderColor: t.targetPlatformColor || 'var(--border-strong)',
+                              color: t.targetPlatformColor || 'var(--text)',
+                            }}
+                          >
+                            发{t.targetPlatformName}
+                          </span>
+                        )}
                         <span className="dash-color-dot" style={{ background: t.categoryColor }} />
                         <span className="badge badge-neutral">{t.category}</span>
                         <span className="fw-medium">{t.title}</span>
@@ -659,6 +916,7 @@ export const DataDashboard: React.FC<Props> = ({
                             slug: t.slug || undefined,
                             title: t.title,
                             topic: t.why,
+                            contentTrack: t.targetPlatform === 'douyin' ? 'ai_tools' : 'extreme_science',
                           })
                         }
                       >

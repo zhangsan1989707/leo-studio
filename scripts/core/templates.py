@@ -123,7 +123,7 @@ def build_script_from_template(
 
     if tpl["id"] == "channels_science_hook":
         base["tags"] = ["硬核科普", "涨知识", "反常识", "科学原理", "冷知识"]
-        base["pinQuestion"] = f"关于「{st}」，你之前是不是也猜反了？猜对扣 1，猜反扣 2！"
+        base["pinQuestion"] = f"关于「{st}」，你之前是不是也猜反了？评论区聊聊你的第一反应！"
         base["scenes"] = [
             {
                 "id": "scene-1-hook",
@@ -189,10 +189,10 @@ def build_script_from_template(
                 "id": "scene-5-outro",
                 "type": "outro",
                 "tensionLevel": "release",
-                "narration": "你之前猜对了吗？评论区扣 1 或 2，关注我，每天看清一个反常识真相。",
+                "narration": "你之前猜对了吗？评论区聊聊你的第一反应，关注我，每天看清一个反常识真相。",
                 "visual": {
-                    "kicker": "互动投票",
-                    "question": "你之前猜对了吗？猜对扣 1，猜反扣 2",
+                    "kicker": "互动讨论",
+                    "question": "你之前猜对了吗？评论区聊聊你的第一反应",
                     "cta": "关注我 · 每天看清一个反常识真相",
                     "sfxCues": [{"kind": "ding", "at": "关注", "volume": 0.55}],
                 },
@@ -204,7 +204,7 @@ def build_script_from_template(
         base["tags"] = ["人性心理", "认知觉醒", "深度思考", "底层逻辑"]
         base["minimalChannelsMode"] = True
         base["hideBrandLogo"] = True
-        base["pinQuestion"] = "你现在正卡在哪个阶段？评论区扣 1（看清了）或 2（还在挣扎）。"
+        base["pinQuestion"] = "你现在正处在哪个阶段？是已经看清了，还是还在纠结？评论区聊聊。"
         base["scenes"] = [
             {
                 "id": "scene-1-psych-buildup",
@@ -245,9 +245,9 @@ def build_script_from_template(
                 "id": "scene-3-outro",
                 "type": "outro",
                 "tensionLevel": "release",
-                "narration": "你现在看清了吗？评论区扣 1 或 2，关注我。",
+                "narration": "你现在看清了吗？评论区留下你的想法，关注我。",
                 "visual": {
-                    "question": "看清扣 1，还在挣扎扣 2",
+                    "question": "你现在是看清了，还是还在挣扎？",
                     "cta": "关注我",
                     "sfxCues": [{"kind": "ding", "at": "关注", "volume": 0.5}],
                 },
@@ -257,7 +257,7 @@ def build_script_from_template(
 
     if tpl["id"] == "myth_buster_versus":
         base["tags"] = ["硬核实测", "AI前沿", "避坑指南", "真相拆解"]
-        base["pinQuestion"] = "方案 A 和方案 B，你实际用下来更站哪一边？评论区扣 1 或 2！"
+        base["pinQuestion"] = "方案 A 和方案 B，你实际用下来更站哪一边？评论区说说你的选择！"
         base["scenes"] = [
             {
                 "id": "scene-1-hook",
@@ -308,7 +308,7 @@ def build_script_from_template(
                             {"title": "真实局限", "text": "复杂边界仍需人工复核", "tone": "red", "at": "人工把关"},
                         ],
                     },
-                    "engagePrompt": {"text": "⭐ 收藏避坑清单 · 评论区站队扣 1 或 2 👇", "at": "人工把关", "tone": "yellow"},
+                    "engagePrompt": {"text": "⭐ 收藏避坑清单 · 评论区聊聊你更看好哪一边 👇", "at": "人工把关", "tone": "yellow"},
                     "sfxCues": [{"kind": "pop", "at": "真实边界", "volume": 0.6}],
                 },
             },

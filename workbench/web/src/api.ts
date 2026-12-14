@@ -228,4 +228,8 @@ export const api = {
       `/api/dashboard/items/${enc(platformId)}/${enc(itemId)}`,
       patch
     ),
+  dismissDashboardRecommendation: (payload: { platform: string; kind?: string; slug?: string; title?: string }) =>
+    post<{ ok: boolean; dismissedTotal: number }>('/api/dashboard/recommendations/dismiss', payload),
+  restoreDashboardRecommendations: (platform?: string) =>
+    post<{ ok: boolean; restoredCount: number }>('/api/dashboard/recommendations/restore', platform ? { platform } : {}),
 };

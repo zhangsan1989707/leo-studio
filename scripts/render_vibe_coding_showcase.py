@@ -216,8 +216,9 @@ def mix_audio_with_sfx(
     duration_sec: float,
     sfx_events: list[tuple[float, str, float]],
     out_wav: Path,
+    vo_cues: list[dict[str, Any]] | None = None,
 ) -> None:
-    """Slice exact continuous music span, overlay SFX on drops/slams, apply clean fade-out."""
+    """Slice exact continuous music span, overlay SFX, duck music smoothly under voiceover, and fade out."""
     sr = 44100
     tmp_music = out_wav.with_name("_music_slice.wav")
     subprocess.run(
@@ -240,8 +241,8 @@ def mix_audio_with_sfx(
     else:
         y = y[:n_samples]
 
-    # Slight headroom before layering SFX
-    mix = y * 0.90
+    # Build music + SFX bed
+    bgm = y * 0.88
     sfx_dir = ROOT / "public/sfx"
     for t_sec, name, gain in sfx_events:
         sfx_path = sfx_dir / f"{name}.wav"
@@ -251,28 +252,71 @@ def mix_audio_with_sfx(
         if sy.ndim == 1:
             sy = np.stack([sy, sy], axis=1)
         if ssr != sr:
-            # Simple linear resample if needed
             idx = np.linspace(0, len(sy) - 1, int(len(sy) * sr / ssr))
             sy = np.stack([np.interp(idx, np.arange(len(sy)), sy[:, c]) for c in range(2)], axis=1)
         pos = int(round(t_sec * sr))
         if pos < 0 or pos >= n_samples:
             continue
         end = min(n_samples, pos + len(sy))
-        mix[pos:end] += sy[: end - pos] * gain
+        bgm[pos:end] += sy[: end - pos] * gain
 
-    # Smooth 0.15s fade-in and 2.5s musical fade-out
+    # Smooth 0.15s fade-in and 2.6s musical fade-out on BGM
     fin = int(0.15 * sr)
-    mix[:fin] *= np.linspace(0.0, 1.0, fin, dtype=np.float32)[:, None]
+    bgm[:fin] *= np.linspace(0.0, 1.0, fin, dtype=np.float32)[:, None]
     fout = int(2.6 * sr)
     fade_curve = np.linspace(1.0, 0.0, fout, dtype=np.float32) ** 1.6
-    mix[-fout:] *= fade_curve[:, None]
+    bgm[-fout:] *= fade_curve[:, None]
 
-    # Soft peak limiter before FFmpeg loudnorm
-    peak = float(np.max(np.abs(mix)))
-    if peak > 0.96:
-        mix = np.tanh(mix / peak * 1.15) * 0.94
+    if vo_cues:
+        # Assemble aligned stereo voiceover track
+        vo_buf = np.zeros((n_samples, 2), dtype=np.float32)
+        for c in vo_cues:
+            vp = Path(c["wav"])
+            if not vp.exists():
+                continue
+            vy, vsr = sf.read(str(vp), dtype="float32")
+            if vy.ndim == 1:
+                vy = np.stack([vy, vy], axis=1)
+            if vsr != sr:
+                idx = np.linspace(0, len(vy) - 1, int(len(vy) * sr / vsr))
+                vy = np.stack([np.interp(idx, np.arange(len(vy)), vy[:, ch]) for ch in range(2)], axis=1)
+            pos = int(round(float(c["start"]) * sr))
+            if pos < 0 or pos >= n_samples:
+                continue
+            end = min(n_samples, pos + len(vy))
+            vo_buf[pos:end] += vy[: end - pos]
 
-    sf.write(str(out_wav), mix, sr, subtype="PCM_16")
+        bgm_wav = out_wav.with_name("_bgm_sfx.wav")
+        vo_raw_wav = out_wav.with_name("_vo_raw.wav")
+        sf.write(str(bgm_wav), np.clip(bgm, -0.98, 0.98), sr, subtype="PCM_16")
+        sf.write(str(vo_raw_wav), np.clip(vo_buf, -0.98, 0.98), sr, subtype="PCM_16")
+
+        # Studio voice EQ + smooth sidechain ducking so music stays punchy between phrases & clear under speech
+        fc = (
+            "[1:a]highpass=f=80,equalizer=f=2800:t=q:w=1.2:g=2.4,equalizer=f=180:t=q:w=1.0:g=1.4,"
+            "acompressor=threshold=-16dB:ratio=2.8:attack=8:release=120:makeup=2.2dB,volume=1.35,asplit=2[vo_main][vo_sc];"
+            "[0:a]volume=0.82[bgm_in];"
+            "[bgm_in][vo_sc]sidechaincompress=threshold=0.018:ratio=5.2:attack=14:release=260:makeup=1[bgm_duck];"
+            "[vo_main][bgm_duck]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,"
+            "alimiter=limit=0.95[aout]"
+        )
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error",
+                "-i", str(bgm_wav), "-i", str(vo_raw_wav),
+                "-filter_complex", fc, "-map", "[aout]",
+                "-ar", str(sr), "-ac", "2", str(out_wav),
+            ],
+            check=True,
+        )
+        bgm_wav.unlink(missing_ok=True)
+        vo_raw_wav.unlink(missing_ok=True)
+    else:
+        peak = float(np.max(np.abs(bgm)))
+        if peak > 0.96:
+            bgm = np.tanh(bgm / peak * 1.15) * 0.94
+        sf.write(str(out_wav), bgm, sr, subtype="PCM_16")
+
     tmp_music.unlink(missing_ok=True)
 
 
@@ -284,6 +328,8 @@ def render_hud_overlay(
     total_frames: int,
     spec_bars: np.ndarray,
     bass_val: float,
+    active_sub: str = "",
+    watermark: str = "AI MODEL  //  VIBE CODING",
 ) -> Image.Image:
     """Create RGBA overlay layer with Apple/Cinema-grade typography, HUD pills, and FFT spectrum."""
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -300,9 +346,9 @@ def render_hud_overlay(
         draw.rectangle([0, H - bar_h, W, H], fill=(5, 7, 11, 235))
 
     # 2. Top-right minimalist series watermark (always subtle, clean)
-    if mode != "outro":
+    if mode != "outro" and watermark:
         f_wm = get_font(FONT_MONO, 20)
-        wm_text = "GPT-6.3 ASTRA  //  VIBE CODING"
+        wm_text = watermark
         bbox = draw.textbbox((0, 0), wm_text, font=f_wm)
         tw = bbox[2] - bbox[0]
         rx = W - 64 - tw
@@ -341,8 +387,8 @@ def render_hud_overlay(
             draw.rounded_rectangle(
                 [ex - 26, ey - 10, ex + ew + 26, ey + 42],
                 radius=22,
-                fill=(accent_rgb[0], accent_rgb[1], accent_rgb[2], int(42 * t_in * t_out)),
-                outline=(accent_rgb[0], accent_rgb[1], accent_rgb[2], int(210 * t_in * t_out)),
+                fill=(10, 12, 20, int(195 * t_in * t_out)),
+                outline=(accent_rgb[0], accent_rgb[1], accent_rgb[2], int(225 * t_in * t_out)),
                 width=2,
             )
             draw.text((ex, ey), eyebrow, font=f_eb, fill=(*accent_rgb, alpha))
@@ -406,36 +452,58 @@ def render_hud_overlay(
             draw.ellipse([px + 18 - dot_r, py + 15 - dot_r, px + 18 + dot_r, py + 15 + dot_r], fill=(*accent_rgb, alpha))
             draw.text((px + 38, py), badge, font=f_bg, fill=(248, 250, 255, alpha))
 
-        # Bottom-left sleek lower-third showcase card
+        # Top-left sleek showcase card (positioned below index badge so bottom-center stays clean for subtitles!)
         title = seg.get("title", "")
         meta = seg.get("meta", "")
         if title:
-            f_t = get_font(FONT_HEAVY, 36)
-            f_m = get_font(FONT_PINGFANG, 22)
+            f_t = get_font(FONT_HEAVY, 32)
+            f_m = get_font(FONT_PINGFANG, 20)
             bbt = draw.textbbox((0, 0), title, font=f_t)
             bbm = draw.textbbox((0, 0), meta, font=f_m) if meta else (0, 0, 0, 0)
-            card_w = max(bbt[2] - bbt[0], bbm[2] - bbm[0]) + 68
-            card_h = 104 if meta else 66
+            card_w = max(bbt[2] - bbt[0], bbm[2] - bbm[0]) + 60
+            card_h = 92 if meta else 58
             cx0 = 60 + slide_x
-            cy0 = H - max(54, bar_h + 36) - card_h
+            cy0 = max(36, bar_h + 22) + (50 if badge else 0)
 
-            # Subtle frosted dark glass card
             draw.rounded_rectangle(
                 [cx0, cy0, cx0 + card_w, cy0 + card_h],
-                radius=16,
+                radius=14,
                 fill=(8, 10, 18, int(186 * t_in)),
                 outline=(255, 255, 255, int(44 * t_in)),
                 width=1,
             )
-            # Glowing left vertical accent bar
             draw.rounded_rectangle(
-                [cx0 + 14, cy0 + 16, cx0 + 21, cy0 + card_h - 16],
+                [cx0 + 13, cy0 + 14, cx0 + 20, cy0 + card_h - 14],
                 radius=4,
                 fill=(*accent_rgb, alpha),
             )
-            draw.text((cx0 + 38, cy0 + 14), title, font=f_t, fill=(255, 255, 255, alpha))
+            draw.text((cx0 + 34, cy0 + 12), title, font=f_t, fill=(255, 255, 255, alpha))
             if meta:
-                draw.text((cx0 + 38, cy0 + 62), meta, font=f_m, fill=(200, 212, 232, int(alpha * 0.90)))
+                draw.text((cx0 + 34, cy0 + 54), meta, font=f_m, fill=(200, 212, 232, int(alpha * 0.90)))
+
+    # 3.5. Cinema-grade centered narrator subtitle bar (strictly bounded within x=[340..1540] so zero overlap with FFT!)
+    if active_sub:
+        f_sub_vo = get_font(FONT_HEAVY, 36)
+        bbv = draw.textbbox((0, 0), active_sub, font=f_sub_vo)
+        vw = bbv[2] - bbv[0]
+        vh = bbv[3] - bbv[1]
+        if vw > 1120:
+            f_sub_vo = get_font(FONT_HEAVY, 30)
+            bbv = draw.textbbox((0, 0), active_sub, font=f_sub_vo)
+            vw = bbv[2] - bbv[0]
+            vh = bbv[3] - bbv[1]
+        vx = (W - vw) // 2
+        vy = H - max(92, bar_h + 76)
+        pad_x, pad_y = 28, 12
+        draw.rounded_rectangle(
+            [vx - pad_x, vy - pad_y, vx + vw + pad_x, vy + vh + pad_y + 6],
+            radius=14,
+            fill=(6, 8, 15, 198),
+            outline=(*accent_rgb, 130),
+            width=2,
+        )
+        draw.text((vx + 2, vy + 3), active_sub, font=f_sub_vo, fill=(0, 0, 0, 210))
+        draw.text((vx, vy), active_sub, font=f_sub_vo, fill=(255, 255, 255, 252))
 
     # 4. Bottom-right real-time FFT audio spectrum visualizer + full-width thin progress bar
     if mode != "outro":
@@ -471,10 +539,15 @@ def composite_rgba_onto_rgb(base_rgb: np.ndarray, overlay_rgba: Image.Image) -> 
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
-def render_cover_poster(hero_frame: np.ndarray, out_path: Path) -> None:
-    """Generate a crisp 1920x1080 16:9 viral cover poster."""
+def render_cover_poster(hero_frame: np.ndarray, out_path: Path, cover_cfg: dict[str, Any] | None = None) -> None:
+    """Generate a crisp 1920x1080 16:9 viral cover poster driven by plan['cover'] config."""
+    cfg = cover_cfg or {}
+    pill = str(cfg.get("pill") or "AI NEW MODEL · 全网实测大赏")
+    l1 = str(cfg.get("line1") or "0 视频模型 · 纯代码造世界")
+    l2 = str(cfg.get("line2") or "VIBE CODING 封神大赏")
+    sub = str(cfg.get("sub") or "全网精选高燃实机案例 · 精准踩点混剪")
+
     img = Image.fromarray(hero_frame).convert("RGBA")
-    # Dark dramatic gradient wash on left/center for bold headline readability
     grad = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     gd = ImageDraw.Draw(grad)
     for y in range(H):
@@ -484,31 +557,33 @@ def render_cover_poster(hero_frame: np.ndarray, out_path: Path) -> None:
     img = Image.alpha_composite(img, grad)
     draw = ImageDraw.Draw(img)
 
-    # Top pill
     f_pill = get_font(FONT_HEAVY, 34)
-    pill = "GPT-6.3 ASTRA · 2026.12 全网实测大赏"
     bbp = draw.textbbox((0, 0), pill, font=f_pill)
     pw = bbp[2] - bbp[0]
     px = (W - pw) // 2
     draw.rounded_rectangle([px - 34, 150, px + pw + 34, 218], radius=32, fill=(255, 212, 59, 235))
     draw.text((px, 162), pill, font=f_pill, fill=(10, 12, 18, 255))
 
-    # Giant 2-line poster headline
     f_big = get_font(FONT_HEAVY, 142)
-    l1 = "0 视频模型 · 纯代码造世界"
-    l2 = "VIBE CODING 封神大赏"
-    for idx, (txt, col, y) in enumerate([(l1, (255, 255, 255, 255), 310), (l2, (255, 218, 45, 255), 500)]):
-        bb = draw.textbbox((0, 0), txt, font=f_big)
+    for txt, col, y in [(l1, (255, 255, 255, 255), 310), (l2, (255, 218, 45, 255), 500)]:
+        f_cur = f_big
+        bb = draw.textbbox((0, 0), txt, font=f_cur)
         tw = bb[2] - bb[0]
+        if tw > 1760:
+            f_cur = get_font(FONT_HEAVY, max(96, int(142 * 1740 / tw)))
+            bb = draw.textbbox((0, 0), txt, font=f_cur)
+            tw = bb[2] - bb[0]
         x = (W - tw) // 2
-        draw.text((x + 6, y + 8), txt, font=f_big, fill=(0, 0, 0, 220))
-        draw.text((x, y), txt, font=f_big, fill=col)
+        draw.text((x + 6, y + 8), txt, font=f_cur, fill=(0, 0, 0, 220))
+        draw.text((x, y), txt, font=f_cur, fill=col)
 
-    # Bottom tags
     f_sub = get_font(FONT_HEAVY, 40)
-    sub = "清明上河图3D · F1赛车 · 4K60航拍 · 法拉利V8 · 圆明园复原 · 16大名场面高燃卡点"
     bbs = draw.textbbox((0, 0), sub, font=f_sub)
     sw = bbs[2] - bbs[0]
+    if sw > 1720:
+        f_sub = get_font(FONT_HEAVY, max(28, int(40 * 1700 / sw)))
+        bbs = draw.textbbox((0, 0), sub, font=f_sub)
+        sw = bbs[2] - bbs[0]
     sx = (W - sw) // 2
     draw.rounded_rectangle([sx - 30, 748, sx + sw + 30, 818], radius=16, fill=(8, 10, 18, 195), outline=(255, 212, 59, 180), width=2)
     draw.text((sx, 760), sub, font=f_sub, fill=(242, 246, 255, 255))
@@ -538,11 +613,16 @@ def render_montage(plan_path: Path) -> None:
     total_sec = total_frames / FPS
     print(f"🎬 Rendering {slug}: {total_frames} frames ({total_sec:.2f}s @ {FPS}fps, {W}x{H})", flush=True)
 
-    # Step 1: Audio mix + SFX
+    # Step 1: Load optional voiceover cues + mix audio with sidechain ducking & SFX
+    vo_cues: list[dict[str, Any]] = []
+    if plan.get("voCuesFile") and Path(plan["voCuesFile"]).is_file():
+        vo_cues = json.loads(Path(plan["voCuesFile"]).read_text(encoding="utf-8"))
+        print(f"🎙️ Loaded {len(vo_cues)} voiceover narration cues!", flush=True)
+
     mixed_wav = out_dir / f"{slug}_audio_mix.wav"
     sfx_events = [(float(e["t"]), str(e["sfx"]), float(e.get("gain", 0.55))) for e in plan.get("sfxEvents", [])]
-    print("🎧 Mixing Royalty NCS track + precision drop SFX...", flush=True)
-    mix_audio_with_sfx(music_wav, music_start, total_sec, sfx_events, mixed_wav)
+    print("🎧 Mixing Royalty NCS + voiceover sidechain ducking + precision drop SFX...", flush=True)
+    mix_audio_with_sfx(music_wav, music_start, total_sec, sfx_events, mixed_wav, vo_cues=vo_cues)
 
     # Step 2: Audio FFT & bass features for beat-reactive motion + live spectrum
     print("📊 Computing per-frame FFT spectrum & bass pulse envelope...", flush=True)
@@ -569,6 +649,10 @@ def render_montage(plan_path: Path) -> None:
     enc = subprocess.Popen(ff_cmd, stdin=subprocess.PIPE)
     assert enc.stdin is not None
 
+    watermark = str(plan.get("watermark") or f"{slug.upper()}  //  VIBE CODING")
+    cover_cfg = plan.get("cover") or {}
+    hero_clips = set(cover_cfg.get("heroClips") or [])
+    beat_frames = max(1, int(round((60.0 / float(plan.get("bpm", 120.0))) * FPS)))
     hero_frame: np.ndarray | None = None
     qc_samples: list[tuple[str, np.ndarray]] = []
     qc_targets = {int(total_frames * r) for r in (0.03, 0.08, 0.22, 0.38, 0.55, 0.72, 0.86, 0.96)}
@@ -593,9 +677,10 @@ def render_montage(plan_path: Path) -> None:
                 gf = g_start + lf
                 frame = reader.read(code, clip_ss)
 
-                # Save clean hero frame from Qingming or Crystal Palace or 4K Aerial for cover poster
-                if hero_frame is None and code in ("02_qingming_world", "06_planet_earth_4k", "01_crystal_palace") and lf == min(15, df - 1):
-                    hero_frame = frame.copy()
+                # Save clean hero frame from preferred cover clips (or first showcase clip)
+                if hero_frame is None and lf == min(15, df - 1):
+                    if (hero_clips and code in hero_clips) or (not hero_clips and mode == "showcase"):
+                        hero_frame = frame.copy()
 
                 # Compute dynamic scale: slow cinematic drift + cut-entry slam + live bass kick punch
                 prog = lf / max(1, df - 1)
@@ -617,8 +702,8 @@ def render_montage(plan_path: Path) -> None:
 
                 # Subtle live bass-reactive beat pump (stronger in high-energy acts)
                 pump_amt = 0.022 if seg.get("pump", True) else 0.006
-                # Beat phase pulse every 15 frames (120 BPM)
-                beat_f = gf % 15
+                # Beat phase pulse locked to plan BPM
+                beat_f = gf % beat_frames
                 beat_kick = math.exp(-beat_f * 0.45) * bass_env[gf]
                 scale += pump_amt * beat_kick
 
@@ -647,8 +732,14 @@ def render_montage(plan_path: Path) -> None:
 
                 frame = np.clip(f_flt, 0, 255).astype(np.uint8)
 
-                # Composite crisp HUD / kinetic typography / real-time FFT visualizer
-                ov = render_hud_overlay(seg, lf, df, gf, total_frames, spec_mat[gf], float(bass_env[gf]))
+                # Composite crisp HUD / kinetic typography / narrator subtitles / real-time FFT visualizer
+                t_sec = gf / FPS
+                active_sub = ""
+                for vc in vo_cues:
+                    if float(vc["start"]) - 0.06 <= t_sec <= float(vc["end"]) + 0.14:
+                        active_sub = str(vc.get("subtitle", ""))
+                        break
+                ov = render_hud_overlay(seg, lf, df, gf, total_frames, spec_mat[gf], float(bass_env[gf]), active_sub=active_sub, watermark=watermark)
                 frame = composite_rgba_onto_rgb(frame, ov)
 
                 if gf in qc_targets:
@@ -686,7 +777,7 @@ def render_montage(plan_path: Path) -> None:
     # Step 6: Generate 16:9 cover poster + QC contact sheet
     if hero_frame is not None:
         cover_path = out_dir / f"{slug}_cover_16x9.jpg"
-        render_cover_poster(hero_frame, cover_path)
+        render_cover_poster(hero_frame, cover_path, cover_cfg=cover_cfg)
         print(f"🖼️ Cover saved: {cover_path}", flush=True)
 
     if qc_samples:

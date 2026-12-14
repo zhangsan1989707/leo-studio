@@ -1,0 +1,1051 @@
+{
+  "slug": "coffee-nap-science",
+  "title": "喝完咖啡马上睡20分钟，醒来比睡2小时还精神？",
+  "shortTitle": "喝完咖啡马上睡竟更提神",
+  "coverTitle": [
+    "喝咖啡立刻睡",
+    "醒来精神翻倍"
+  ],
+  "topic": "神经科学实测神技「咖啡盹 Coffee Nap」：咖啡因需 20 分钟才到达大脑，先喝咖啡再小睡 20 分钟清光疲劳分子，醒来刚好无缝衔接双倍提神！",
+  "tags": [
+    "脑科学",
+    "咖啡科普",
+    "提神技巧",
+    "生活冷知识",
+    "涨知识"
+  ],
+  "pinQuestion": "你试过“喝完咖啡立刻睡 20 分钟”这个反常识提神法吗？试过扣 1，没试过准备明天试试扣 2！转给天天犯困的同事！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "下午困到睁不开眼，喝完咖啡千万别硬撑！立刻趴下睡二十分钟，醒来居然比单纯睡两小时还要清醒一倍！这背后藏着一个绝妙的时间差！",
+      "visual": {
+        "kicker": "神经科学提神神技",
+        "emphasis": [
+          "喝完咖啡",
+          "睡二十分钟",
+          "清醒一倍",
+          "绝妙的时间差"
+        ],
+        "redWords": [
+          "千万别硬撑",
+          "清醒一倍"
+        ],
+        "video": {
+          "src": "episodes/coffee-nap-science/clips/clip1_coffee_nap.mp4",
+          "fallbackImage": "episodes/coffee-nap-science/images/coffee_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗调高级慢动作，滚烫浓郁的琥珀色浓缩咖啡倾注入玻璃杯泛起金色油脂，随后化作闪耀的金色分子星流向上涌入发光大脑轮廓",
+          "layout": "fullscreen",
+          "badge": "☕ 咖啡盹黑科技",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "喝完咖啡立刻睡 20 分钟？",
+            "tone": "white",
+            "at": "睡二十分钟"
+          },
+          {
+            "text": "醒来比睡 2 小时还精神！",
+            "tone": "yellow",
+            "at": "清醒一倍"
+          },
+          {
+            "text": "竟藏着绝妙时间差！",
+            "tone": "red",
+            "at": "绝妙的时间差"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "喝完咖啡",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "清醒一倍",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/coffee-nap-science/scene-1-video-hook.mp3",
+      "durationInSeconds": 11.268,
+      "durationInFrames": 339,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "下午",
+          "startMs": 91,
+          "endMs": 401
+        },
+        {
+          "text": "困到",
+          "startMs": 412,
+          "endMs": 588
+        },
+        {
+          "text": "睁",
+          "startMs": 608,
+          "endMs": 722
+        },
+        {
+          "text": "不",
+          "startMs": 722,
+          "endMs": 784
+        },
+        {
+          "text": "开眼",
+          "startMs": 783,
+          "endMs": 1134
+        },
+        {
+          "text": "喝",
+          "startMs": 1414,
+          "endMs": 1569
+        },
+        {
+          "text": "完",
+          "startMs": 1569,
+          "endMs": 1662
+        },
+        {
+          "text": "咖啡",
+          "startMs": 1672,
+          "endMs": 2065
+        },
+        {
+          "text": "千万",
+          "startMs": 2157,
+          "endMs": 2498
+        },
+        {
+          "text": "别",
+          "startMs": 2509,
+          "endMs": 2602
+        },
+        {
+          "text": "硬撑",
+          "startMs": 2602,
+          "endMs": 2912
+        },
+        {
+          "text": "立刻",
+          "startMs": 3368,
+          "endMs": 3688
+        },
+        {
+          "text": "趴下",
+          "startMs": 3698,
+          "endMs": 3956
+        },
+        {
+          "text": "睡",
+          "startMs": 3977,
+          "endMs": 4101
+        },
+        {
+          "text": "二十",
+          "startMs": 4101,
+          "endMs": 4308
+        },
+        {
+          "text": "分钟",
+          "startMs": 4318,
+          "endMs": 4700
+        },
+        {
+          "text": "醒来",
+          "startMs": 5052,
+          "endMs": 5393
+        },
+        {
+          "text": "居然",
+          "startMs": 5413,
+          "endMs": 5589
+        },
+        {
+          "text": "比",
+          "startMs": 5599,
+          "endMs": 5692
+        },
+        {
+          "text": "单纯",
+          "startMs": 5713,
+          "endMs": 5982
+        },
+        {
+          "text": "睡",
+          "startMs": 5992,
+          "endMs": 6126
+        },
+        {
+          "text": "两小时",
+          "startMs": 6126,
+          "endMs": 6643
+        },
+        {
+          "text": "还要",
+          "startMs": 6736,
+          "endMs": 7036
+        },
+        {
+          "text": "清醒",
+          "startMs": 7045,
+          "endMs": 7407
+        },
+        {
+          "text": "一",
+          "startMs": 7417,
+          "endMs": 7500
+        },
+        {
+          "text": "倍",
+          "startMs": 7500,
+          "endMs": 7665
+        },
+        {
+          "text": "这",
+          "startMs": 8130,
+          "endMs": 8244
+        },
+        {
+          "text": "背后",
+          "startMs": 8254,
+          "endMs": 8812
+        },
+        {
+          "text": "藏",
+          "startMs": 8905,
+          "endMs": 9163
+        },
+        {
+          "text": "着",
+          "startMs": 9163,
+          "endMs": 9225
+        },
+        {
+          "text": "一个",
+          "startMs": 9236,
+          "endMs": 9360
+        },
+        {
+          "text": "绝妙",
+          "startMs": 9380,
+          "endMs": 9731
+        },
+        {
+          "text": "的",
+          "startMs": 9731,
+          "endMs": 9783
+        },
+        {
+          "text": "时间差",
+          "startMs": 9793,
+          "endMs": 10341
+        }
+      ]
+    },
+    {
+      "id": "scene-2-stickman-adenosine",
+      "type": "stickman",
+      "narration": "你试过喝完咖啡直接睡吗？试过扣一，没试过扣二！人之所以犯困，是因为大脑里堆满了叫「腺苷」的疲劳分子，死死占住了清醒座位！",
+      "visual": {
+        "kicker": "为什么你会犯困",
+        "title": "「腺苷」占满大脑座位 → 疯狂犯困",
+        "titleAt": "腺苷",
+        "emphasis": [
+          "试过扣一",
+          "没试过扣二",
+          "腺苷",
+          "疲劳分子"
+        ],
+        "redWords": [
+          "死死占住"
+        ],
+        "engagePrompt": {
+          "text": "试过咖啡盹扣 1 / 没试过扣 2 👇",
+          "at": "试过扣一",
+          "icon": "☕",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "犯困打工人",
+          "stageTag": "犯困真相",
+          "beats": [
+            {
+              "at": "试过扣一",
+              "speaker": "guest",
+              "pose": "facepalm",
+              "face": "sweat",
+              "bubble": "喝完咖啡还睡觉，这不是白喝了吗？",
+              "prop": "card",
+              "propEmoji": "😴",
+              "propTitle": "直觉反差",
+              "propText": "99% 的人都以为咖啡和午睡互相冲突"
+            },
+            {
+              "at": "腺苷",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "腺苷就像占座的疲劳分子，咖啡因其实是在跟它抢座位！",
+              "prop": "blackboard",
+              "propEmoji": "🧬",
+              "propTitle": "大脑受体抢座战",
+              "propText": "只喝咖啡不睡觉，咖啡因得硬挤，效果大打折扣",
+              "tone": "yellow"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/coffee-nap-science/scene-2-stickman-adenosine.mp3",
+      "durationInSeconds": 10.876,
+      "durationInFrames": 327,
+      "startFrame": 339,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 267
+        },
+        {
+          "text": "试",
+          "startMs": 267,
+          "endMs": 412
+        },
+        {
+          "text": "过",
+          "startMs": 412,
+          "endMs": 484
+        },
+        {
+          "text": "喝",
+          "startMs": 505,
+          "endMs": 598
+        },
+        {
+          "text": "完",
+          "startMs": 598,
+          "endMs": 681
+        },
+        {
+          "text": "咖啡",
+          "startMs": 690,
+          "endMs": 1124
+        },
+        {
+          "text": "直接",
+          "startMs": 1217,
+          "endMs": 1527
+        },
+        {
+          "text": "睡",
+          "startMs": 1538,
+          "endMs": 1714
+        },
+        {
+          "text": "吗",
+          "startMs": 1713,
+          "endMs": 1930
+        },
+        {
+          "text": "试过扣",
+          "startMs": 2386,
+          "endMs": 2964
+        },
+        {
+          "text": "一",
+          "startMs": 2965,
+          "endMs": 3172
+        },
+        {
+          "text": "没",
+          "startMs": 3430,
+          "endMs": 3616
+        },
+        {
+          "text": "试",
+          "startMs": 3616,
+          "endMs": 3761
+        },
+        {
+          "text": "过",
+          "startMs": 3760,
+          "endMs": 3853
+        },
+        {
+          "text": "扣",
+          "startMs": 3864,
+          "endMs": 4029
+        },
+        {
+          "text": "二",
+          "startMs": 4029,
+          "endMs": 4194
+        },
+        {
+          "text": "人",
+          "startMs": 4659,
+          "endMs": 4886
+        },
+        {
+          "text": "之所以",
+          "startMs": 4907,
+          "endMs": 5248
+        },
+        {
+          "text": "犯困",
+          "startMs": 5258,
+          "endMs": 5713
+        },
+        {
+          "text": "是",
+          "startMs": 5919,
+          "endMs": 6084
+        },
+        {
+          "text": "因为",
+          "startMs": 6085,
+          "endMs": 6271
+        },
+        {
+          "text": "大脑",
+          "startMs": 6291,
+          "endMs": 6570
+        },
+        {
+          "text": "里",
+          "startMs": 6570,
+          "endMs": 6756
+        },
+        {
+          "text": "堆",
+          "startMs": 6777,
+          "endMs": 6953
+        },
+        {
+          "text": "满",
+          "startMs": 6952,
+          "endMs": 7086
+        },
+        {
+          "text": "了",
+          "startMs": 7087,
+          "endMs": 7159
+        },
+        {
+          "text": "叫",
+          "startMs": 7159,
+          "endMs": 7252
+        },
+        {
+          "text": "腺",
+          "startMs": 7273,
+          "endMs": 7480
+        },
+        {
+          "text": "苷",
+          "startMs": 7479,
+          "endMs": 7582
+        },
+        {
+          "text": "的",
+          "startMs": 7583,
+          "endMs": 7645
+        },
+        {
+          "text": "疲劳",
+          "startMs": 7665,
+          "endMs": 7934
+        },
+        {
+          "text": "分子",
+          "startMs": 7944,
+          "endMs": 8275
+        },
+        {
+          "text": "死死",
+          "startMs": 8533,
+          "endMs": 9008
+        },
+        {
+          "text": "占住",
+          "startMs": 9019,
+          "endMs": 9236
+        },
+        {
+          "text": "了",
+          "startMs": 9236,
+          "endMs": 9298
+        },
+        {
+          "text": "清醒",
+          "startMs": 9318,
+          "endMs": 9618
+        },
+        {
+          "text": "座位",
+          "startMs": 9628,
+          "endMs": 9917
+        }
+      ]
+    },
+    {
+      "id": "scene-3-stickman-timing",
+      "type": "stickman",
+      "narration": "绝妙的地方来了：咖啡喝下去要经过胃肠吸收，整整二十分钟后才能到达大脑！趁这二十分钟打个盹，睡眠刚好把旧腺苷全部清空让出空位！",
+      "visual": {
+        "kicker": "卡准 20 分钟时间差",
+        "title": "先清场再占座 · 双倍提神闭环！",
+        "titleAt": "整整二十分钟",
+        "emphasis": [
+          "整整二十分钟",
+          "打个盹",
+          "全部清空",
+          "让出空位"
+        ],
+        "redWords": [
+          "全部清空"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "stageTag": "黄金配合",
+          "beats": [
+            {
+              "at": "整整二十分钟",
+              "speaker": "host",
+              "pose": "point",
+              "face": "shock",
+              "bubble": "0~20 分钟：咖啡因还在路上，小睡先把腺苷清场！",
+              "prop": "lightbulb",
+              "propEmoji": "⏱️",
+              "propTitle": "精准卡点",
+              "propText": "浅睡 20 分钟既能清掉疲劳，又不会掉进深睡起床气",
+              "tone": "cyan"
+            },
+            {
+              "at": "让出空位",
+              "speaker": "host",
+              "pose": "celebrate",
+              "face": "happy",
+              "bubble": "第 20 分钟闹钟响：咖啡因准时抵达，直接锁死全部空位！",
+              "prop": "card",
+              "propEmoji": "⚡",
+              "propTitle": "实测效果翻倍",
+              "propText": "英国拉夫堡与日本广岛大学实验均证实反应力暴涨",
+              "tone": "green"
+            }
+          ]
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "让出空位",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/coffee-nap-science/scene-3-stickman-timing.mp3",
+      "durationInSeconds": 11.284,
+      "durationInFrames": 339,
+      "startFrame": 666,
+      "words": [
+        {
+          "text": "绝妙",
+          "startMs": 91,
+          "endMs": 453
+        },
+        {
+          "text": "的",
+          "startMs": 453,
+          "endMs": 515
+        },
+        {
+          "text": "地方",
+          "startMs": 525,
+          "endMs": 721
+        },
+        {
+          "text": "来",
+          "startMs": 732,
+          "endMs": 887
+        },
+        {
+          "text": "了",
+          "startMs": 887,
+          "endMs": 1073
+        },
+        {
+          "text": "咖啡",
+          "startMs": 1362,
+          "endMs": 1682
+        },
+        {
+          "text": "喝",
+          "startMs": 1693,
+          "endMs": 1817
+        },
+        {
+          "text": "下去",
+          "startMs": 1817,
+          "endMs": 2323
+        },
+        {
+          "text": "要",
+          "startMs": 2416,
+          "endMs": 2571
+        },
+        {
+          "text": "经过",
+          "startMs": 2581,
+          "endMs": 2777
+        },
+        {
+          "text": "胃肠",
+          "startMs": 2798,
+          "endMs": 3046
+        },
+        {
+          "text": "吸收",
+          "startMs": 3056,
+          "endMs": 3418
+        },
+        {
+          "text": "整整",
+          "startMs": 3717,
+          "endMs": 3986
+        },
+        {
+          "text": "二十",
+          "startMs": 4007,
+          "endMs": 4245
+        },
+        {
+          "text": "分钟",
+          "startMs": 4244,
+          "endMs": 4513
+        },
+        {
+          "text": "后",
+          "startMs": 4513,
+          "endMs": 4761
+        },
+        {
+          "text": "才能",
+          "startMs": 4854,
+          "endMs": 5123
+        },
+        {
+          "text": "到达",
+          "startMs": 5133,
+          "endMs": 5350
+        },
+        {
+          "text": "大脑",
+          "startMs": 5360,
+          "endMs": 5701
+        },
+        {
+          "text": "趁",
+          "startMs": 6167,
+          "endMs": 6353
+        },
+        {
+          "text": "这",
+          "startMs": 6353,
+          "endMs": 6415
+        },
+        {
+          "text": "二十",
+          "startMs": 6426,
+          "endMs": 6674
+        },
+        {
+          "text": "分钟",
+          "startMs": 6674,
+          "endMs": 6922
+        },
+        {
+          "text": "打",
+          "startMs": 6942,
+          "endMs": 7066
+        },
+        {
+          "text": "个",
+          "startMs": 7066,
+          "endMs": 7149
+        },
+        {
+          "text": "盹",
+          "startMs": 7149,
+          "endMs": 7387
+        },
+        {
+          "text": "睡眠",
+          "startMs": 7696,
+          "endMs": 8089
+        },
+        {
+          "text": "刚好",
+          "startMs": 8110,
+          "endMs": 8410
+        },
+        {
+          "text": "把",
+          "startMs": 8419,
+          "endMs": 8512
+        },
+        {
+          "text": "旧腺苷",
+          "startMs": 8533,
+          "endMs": 9050
+        },
+        {
+          "text": "全部",
+          "startMs": 9070,
+          "endMs": 9442
+        },
+        {
+          "text": "清空",
+          "startMs": 9452,
+          "endMs": 9772
+        },
+        {
+          "text": "让出",
+          "startMs": 9793,
+          "endMs": 10000
+        },
+        {
+          "text": "空位",
+          "startMs": 10010,
+          "endMs": 10320
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-rules",
+      "type": "video",
+      "narration": "记住两个秘诀：一口快速喝完冰美式或浓缩，立刻定好二十分钟闹钟，千万别超半小时，不然进入深睡反而越睡越晕！",
+      "visual": {
+        "kicker": "实操两大秘诀",
+        "title": "速喝咖啡 + 定 20 分钟闹钟（绝不超 30 分）",
+        "titleAt": "定好二十分钟闹钟",
+        "emphasis": [
+          "快速喝完",
+          "定好二十分钟闹钟",
+          "千万别超半小时"
+        ],
+        "redWords": [
+          "越睡越晕"
+        ],
+        "video": {
+          "src": "episodes/coffee-nap-science/clips/clip2_receptor_lock.mp4",
+          "fallbackImage": "episodes/coffee-nap-science/images/coffee_lock_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：微观神经科学动画，暗淡的蓝色疲劳微粒迅速退散清空发光受体槽位，紧接着璀璨的金色咖啡因光粒精准落入并点亮整片清醒电脉冲",
+          "layout": "framed",
+          "badge": "⚡ 双倍清醒机制",
+          "caption": "睡前速饮 + 20 分钟浅睡清场 = 醒来瞬间满血复活",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "定好二十分钟闹钟",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/coffee-nap-science/scene-4-video-rules.mp3",
+      "durationInSeconds": 9.556,
+      "durationInFrames": 287,
+      "startFrame": 1005,
+      "words": [
+        {
+          "text": "记住",
+          "startMs": 91,
+          "endMs": 329
+        },
+        {
+          "text": "两个",
+          "startMs": 350,
+          "endMs": 557
+        },
+        {
+          "text": "秘诀",
+          "startMs": 567,
+          "endMs": 960
+        },
+        {
+          "text": "一口",
+          "startMs": 1279,
+          "endMs": 1589
+        },
+        {
+          "text": "快速",
+          "startMs": 1610,
+          "endMs": 1910
+        },
+        {
+          "text": "喝",
+          "startMs": 1920,
+          "endMs": 2034
+        },
+        {
+          "text": "完",
+          "startMs": 2033,
+          "endMs": 2157
+        },
+        {
+          "text": "冰美式",
+          "startMs": 2178,
+          "endMs": 2705
+        },
+        {
+          "text": "或",
+          "startMs": 2726,
+          "endMs": 2860
+        },
+        {
+          "text": "浓缩",
+          "startMs": 2870,
+          "endMs": 3242
+        },
+        {
+          "text": "立刻",
+          "startMs": 3438,
+          "endMs": 3748
+        },
+        {
+          "text": "定好",
+          "startMs": 3759,
+          "endMs": 4017
+        },
+        {
+          "text": "二十",
+          "startMs": 4038,
+          "endMs": 4265
+        },
+        {
+          "text": "分钟",
+          "startMs": 4265,
+          "endMs": 4461
+        },
+        {
+          "text": "闹钟",
+          "startMs": 4472,
+          "endMs": 4865
+        },
+        {
+          "text": "千万",
+          "startMs": 5143,
+          "endMs": 5546
+        },
+        {
+          "text": "别",
+          "startMs": 5556,
+          "endMs": 5649
+        },
+        {
+          "text": "超",
+          "startMs": 5649,
+          "endMs": 5783
+        },
+        {
+          "text": "半",
+          "startMs": 5794,
+          "endMs": 5918
+        },
+        {
+          "text": "小时",
+          "startMs": 5918,
+          "endMs": 6311
+        },
+        {
+          "text": "不然",
+          "startMs": 6589,
+          "endMs": 6827
+        },
+        {
+          "text": "进入",
+          "startMs": 6848,
+          "endMs": 7044
+        },
+        {
+          "text": "深睡",
+          "startMs": 7054,
+          "endMs": 7529
+        },
+        {
+          "text": "反而",
+          "startMs": 7622,
+          "endMs": 7932
+        },
+        {
+          "text": "越",
+          "startMs": 7953,
+          "endMs": 8149
+        },
+        {
+          "text": "睡",
+          "startMs": 8149,
+          "endMs": 8283
+        },
+        {
+          "text": "越",
+          "startMs": 8294,
+          "endMs": 8408
+        },
+        {
+          "text": "晕",
+          "startMs": 8407,
+          "endMs": 8624
+        }
+      ]
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "明天午休就亲测一下吧！点个推荐，转给天天下午打瞌睡的同事！",
+      "visual": {
+        "kicker": "硬核生活科普",
+        "emphasis": [
+          "明天午休",
+          "点个推荐",
+          "打瞌睡的同事"
+        ],
+        "engagePrompt": {
+          "text": "👍 点个推荐 · 转给爱打瞌睡的同事！",
+          "at": "点个推荐",
+          "icon": "❤️",
+          "tone": "red"
+        },
+        "checklist": [
+          {
+            "text": "咖啡因需约 20 分钟才到达大脑，先喝后睡不冲突",
+            "tone": "yellow"
+          },
+          {
+            "text": "20 分钟浅睡清光疲劳腺苷，咖啡因准时锁死空位",
+            "tone": "cyan"
+          },
+          {
+            "text": "秘诀：速饮美式 + 定 20 分钟闹钟（别超 30 分）",
+            "tone": "green"
+          }
+        ],
+        "question": "你试过喝完咖啡马上睡 20 分钟吗？试过扣 1，准备明天亲测扣 2！转给爱犯困的同事！",
+        "cta": "点个推荐 · 转给同事"
+      },
+      "audioFile": "episodes/coffee-nap-science/scene-5-outro.mp3",
+      "durationInSeconds": 5.386,
+      "durationInFrames": 162,
+      "startFrame": 1292,
+      "words": [
+        {
+          "text": "明天",
+          "startMs": 91,
+          "endMs": 442
+        },
+        {
+          "text": "午休",
+          "startMs": 453,
+          "endMs": 680
+        },
+        {
+          "text": "就",
+          "startMs": 701,
+          "endMs": 773
+        },
+        {
+          "text": "亲测",
+          "startMs": 773,
+          "endMs": 1000
+        },
+        {
+          "text": "一下",
+          "startMs": 1011,
+          "endMs": 1176
+        },
+        {
+          "text": "吧",
+          "startMs": 1176,
+          "endMs": 1476
+        },
+        {
+          "text": "点",
+          "startMs": 1932,
+          "endMs": 2087
+        },
+        {
+          "text": "个",
+          "startMs": 2087,
+          "endMs": 2149
+        },
+        {
+          "text": "推荐",
+          "startMs": 2159,
+          "endMs": 2541
+        },
+        {
+          "text": "转给",
+          "startMs": 2831,
+          "endMs": 3089
+        },
+        {
+          "text": "天天",
+          "startMs": 3110,
+          "endMs": 3337
+        },
+        {
+          "text": "下午",
+          "startMs": 3347,
+          "endMs": 3574
+        },
+        {
+          "text": "打瞌睡",
+          "startMs": 3595,
+          "endMs": 3957
+        },
+        {
+          "text": "的",
+          "startMs": 3957,
+          "endMs": 4009
+        },
+        {
+          "text": "同事",
+          "startMs": 4019,
+          "endMs": 4401
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/tech_pulse.mp3",
+  "totalDurationInFrames": 1454
+}

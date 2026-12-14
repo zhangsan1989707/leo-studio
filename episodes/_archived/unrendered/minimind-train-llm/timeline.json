@@ -1,0 +1,1141 @@
+{
+  "slug": "minimind-train-llm",
+  "title": "6.8万星国产神器！2小时3块钱从零手搓大模型",
+  "shortTitle": "3块钱2小时从零手搓大模型",
+  "coverTitle": [
+    "6.8万星神器",
+    "3元搓大模型！"
+  ],
+  "topic": "GitHub 爆火 6.8 万星国产开源项目 jingyaogong/minimind！纯 PyTorch 从零手写，单张消费级显卡 2 小时、仅花约 3 块钱算力费，跑通预训练到对齐全流程！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "大模型",
+    "人工智能"
+  ],
+  "pinQuestion": "只花 3 块钱就能从零手搓一个自己的大模型！你是想拿它学底层原理（扣 1），还是微调专属私人助手（扣 2）？要项目名扣 1！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "训练一个大模型要花几千万美金？GitHub 上一个狂飙六万八千星的国产开源神器告诉你：只要两小时、三块钱就能从零手搓出来！",
+      "visual": {
+        "kicker": "GitHub 6.8万星国产神作",
+        "emphasis": [
+          "六万八千星",
+          "两小时",
+          "三块钱",
+          "从零手搓"
+        ],
+        "redWords": [
+          "几千万美金",
+          "三块钱"
+        ],
+        "video": {
+          "src": "episodes/minimind-train-llm/clips/clip1_minimind_hook.mp4",
+          "fallbackImage": "episodes/minimind-train-llm/images/minimind_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑科技桌面，单张发光消费级显卡高速运转，无数金色神经网络光点从芯片中涌出并汇聚成一颗精致发光的迷你大脑晶体",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 68K+ Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "训练大模型要几千万？",
+            "tone": "white",
+            "at": "几千万美金"
+          },
+          {
+            "text": "6.8万星国产开源神器！",
+            "tone": "yellow",
+            "at": "六万八千星"
+          },
+          {
+            "text": "2小时3块钱从零手搓！",
+            "tone": "red",
+            "at": "三块钱"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "六万八千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "三块钱",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/minimind-train-llm/scene-1-video-hook.mp3",
+      "durationInSeconds": 10.092,
+      "durationInFrames": 303,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "训练",
+          "startMs": 91,
+          "endMs": 409
+        },
+        {
+          "text": "一个",
+          "startMs": 419,
+          "endMs": 532
+        },
+        {
+          "text": "大",
+          "startMs": 552,
+          "endMs": 706
+        },
+        {
+          "text": "模型",
+          "startMs": 706,
+          "endMs": 1147
+        },
+        {
+          "text": "要",
+          "startMs": 1218,
+          "endMs": 1372
+        },
+        {
+          "text": "花",
+          "startMs": 1372,
+          "endMs": 1546
+        },
+        {
+          "text": "几千万",
+          "startMs": 1566,
+          "endMs": 1935
+        },
+        {
+          "text": "美金",
+          "startMs": 1946,
+          "endMs": 2294
+        },
+        {
+          "text": "GitHub",
+          "startMs": 2756,
+          "endMs": 3238
+        },
+        {
+          "text": "上",
+          "startMs": 3238,
+          "endMs": 3422
+        },
+        {
+          "text": "一个",
+          "startMs": 3432,
+          "endMs": 3586
+        },
+        {
+          "text": "狂飙",
+          "startMs": 3607,
+          "endMs": 3945
+        },
+        {
+          "text": "六万八千星",
+          "startMs": 3965,
+          "endMs": 4651
+        },
+        {
+          "text": "的",
+          "startMs": 4652,
+          "endMs": 4765
+        },
+        {
+          "text": "国产",
+          "startMs": 4785,
+          "endMs": 5103
+        },
+        {
+          "text": "开源",
+          "startMs": 5113,
+          "endMs": 5349
+        },
+        {
+          "text": "神器",
+          "startMs": 5359,
+          "endMs": 5615
+        },
+        {
+          "text": "告诉",
+          "startMs": 5635,
+          "endMs": 5840
+        },
+        {
+          "text": "你",
+          "startMs": 5840,
+          "endMs": 6014
+        },
+        {
+          "text": "只要",
+          "startMs": 6363,
+          "endMs": 6588
+        },
+        {
+          "text": "两小时",
+          "startMs": 6598,
+          "endMs": 7162
+        },
+        {
+          "text": "三",
+          "startMs": 7377,
+          "endMs": 7592
+        },
+        {
+          "text": "块",
+          "startMs": 7592,
+          "endMs": 7715
+        },
+        {
+          "text": "钱",
+          "startMs": 7715,
+          "endMs": 8002
+        },
+        {
+          "text": "就",
+          "startMs": 8084,
+          "endMs": 8217
+        },
+        {
+          "text": "能",
+          "startMs": 8217,
+          "endMs": 8319
+        },
+        {
+          "text": "从",
+          "startMs": 8320,
+          "endMs": 8453
+        },
+        {
+          "text": "零手",
+          "startMs": 8473,
+          "endMs": 8750
+        },
+        {
+          "text": "搓",
+          "startMs": 8760,
+          "endMs": 8944
+        },
+        {
+          "text": "出来",
+          "startMs": 8945,
+          "endMs": 9191
+        }
+      ]
+    },
+    {
+      "id": "scene-2-stickman-pain",
+      "type": "stickman",
+      "narration": "以前普通人想学大模型有多难？动辄几百张顶级算力卡，代码还被大框架层层黑盒包死！先点赞收藏，这个项目直接掀翻高墙！",
+      "visual": {
+        "kicker": "打破算力垄断",
+        "title": "告别百卡集群 · 彻底拆开黑盒！",
+        "titleAt": "层层黑盒",
+        "emphasis": [
+          "顶级算力卡",
+          "层层黑盒",
+          "点赞收藏"
+        ],
+        "redWords": [
+          "掀翻高墙"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先点赞收藏，需要项目名扣 1 👇",
+          "at": "点赞收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "AI初学者",
+          "stageTag": "门槛粉碎",
+          "beats": [
+            {
+              "at": "顶级算力卡",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "动不动就要千卡集群，普通人连训练门都摸不着！",
+              "prop": "warning",
+              "propEmoji": "🧱",
+              "propTitle": "传统学习死穴",
+              "propText": "买不起算力 + 调包看不懂底层 + 教程全是纸上谈兵",
+              "tone": "red"
+            },
+            {
+              "at": "点赞收藏",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "MiniMind 用纯 PyTorch 从零手写，拒绝任何黑盒封装！",
+              "prop": "lightbulb",
+              "propEmoji": "🔥",
+              "propTitle": "单卡消费级可跑",
+              "propText": "RTX 3090 租两小时仅约 3 块钱，亲手跑完整个训练",
+              "tone": "yellow"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/minimind-train-llm/scene-2-stickman-pain.mp3",
+      "durationInSeconds": 10.804,
+      "durationInFrames": 325,
+      "startFrame": 303,
+      "words": [
+        {
+          "text": "以前",
+          "startMs": 91,
+          "endMs": 357
+        },
+        {
+          "text": "普通人",
+          "startMs": 378,
+          "endMs": 716
+        },
+        {
+          "text": "想",
+          "startMs": 736,
+          "endMs": 869
+        },
+        {
+          "text": "学",
+          "startMs": 870,
+          "endMs": 972
+        },
+        {
+          "text": "大",
+          "startMs": 982,
+          "endMs": 1115
+        },
+        {
+          "text": "模型",
+          "startMs": 1116,
+          "endMs": 1536
+        },
+        {
+          "text": "有",
+          "startMs": 1618,
+          "endMs": 1741
+        },
+        {
+          "text": "多难",
+          "startMs": 1751,
+          "endMs": 2110
+        },
+        {
+          "text": "动辄",
+          "startMs": 2572,
+          "endMs": 2910
+        },
+        {
+          "text": "几百",
+          "startMs": 2930,
+          "endMs": 3166
+        },
+        {
+          "text": "张",
+          "startMs": 3166,
+          "endMs": 3330
+        },
+        {
+          "text": "顶级",
+          "startMs": 3350,
+          "endMs": 3606
+        },
+        {
+          "text": "算力",
+          "startMs": 3617,
+          "endMs": 3832
+        },
+        {
+          "text": "卡",
+          "startMs": 3832,
+          "endMs": 4057
+        },
+        {
+          "text": "代码",
+          "startMs": 4354,
+          "endMs": 4620
+        },
+        {
+          "text": "还",
+          "startMs": 4631,
+          "endMs": 4754
+        },
+        {
+          "text": "被",
+          "startMs": 4754,
+          "endMs": 4836
+        },
+        {
+          "text": "大",
+          "startMs": 4857,
+          "endMs": 5000
+        },
+        {
+          "text": "框架",
+          "startMs": 5000,
+          "endMs": 5420
+        },
+        {
+          "text": "层层",
+          "startMs": 5441,
+          "endMs": 5861
+        },
+        {
+          "text": "黑盒",
+          "startMs": 5871,
+          "endMs": 6209
+        },
+        {
+          "text": "包死",
+          "startMs": 6209,
+          "endMs": 6557
+        },
+        {
+          "text": "先",
+          "startMs": 7018,
+          "endMs": 7284
+        },
+        {
+          "text": "点赞",
+          "startMs": 7285,
+          "endMs": 7521
+        },
+        {
+          "text": "收藏",
+          "startMs": 7531,
+          "endMs": 7982
+        },
+        {
+          "text": "这个",
+          "startMs": 8248,
+          "endMs": 8463
+        },
+        {
+          "text": "项目",
+          "startMs": 8473,
+          "endMs": 8852
+        },
+        {
+          "text": "直接",
+          "startMs": 8873,
+          "endMs": 9160
+        },
+        {
+          "text": "掀翻",
+          "startMs": 9170,
+          "endMs": 9467
+        },
+        {
+          "text": "高墙",
+          "startMs": 9477,
+          "endMs": 9846
+        }
+      ]
+    },
+    {
+      "id": "scene-3-stickman-how",
+      "type": "stickman",
+      "narration": "别看它体积小巧、只有几千万参数，五脏却全到离谱：从分词器、预训练、指令微调到强化对齐甚至多模态，现代大模型全套工艺一步不落！",
+      "visual": {
+        "kicker": "麻雀虽小 · 五脏俱全",
+        "title": "预训练 → 微调 → 强化对齐全打通！",
+        "titleAt": "五脏却全",
+        "emphasis": [
+          "几千万参数",
+          "预训练",
+          "指令微调",
+          "强化对齐",
+          "多模态"
+        ],
+        "redWords": [
+          "一步不落"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "stageTag": "全链路揭秘",
+          "beats": [
+            {
+              "at": "预训练",
+              "speaker": "host",
+              "pose": "typing",
+              "face": "smug",
+              "bubble": "Tokenizer → 预训练 → SFT 微调 → LoRA 全套源码！",
+              "prop": "blackboard",
+              "propEmoji": "🧬",
+              "propTitle": "完整 LLM 生命周期",
+              "propText": "连 MoE 混合专家架构和知识蒸馏都给你写透了",
+              "tone": "cyan"
+            },
+            {
+              "at": "强化对齐",
+              "speaker": "host",
+              "pose": "celebrate",
+              "face": "happy",
+              "bubble": "DPO / PPO / GRPO 对齐算法 + 视觉多模态全开源！",
+              "prop": "card",
+              "propEmoji": "🎓",
+              "propTitle": "全网最强实战教材",
+              "propText": "跑完一遍，大厂面试问大模型原理直接降维打击",
+              "tone": "green"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/minimind-train-llm/scene-3-stickman-how.mp3",
+      "durationInSeconds": 11.332,
+      "durationInFrames": 340,
+      "startFrame": 628,
+      "words": [
+        {
+          "text": "别看",
+          "startMs": 91,
+          "endMs": 357
+        },
+        {
+          "text": "它",
+          "startMs": 368,
+          "endMs": 460
+        },
+        {
+          "text": "体积",
+          "startMs": 480,
+          "endMs": 705
+        },
+        {
+          "text": "小巧",
+          "startMs": 716,
+          "endMs": 1136
+        },
+        {
+          "text": "只有",
+          "startMs": 1320,
+          "endMs": 1525
+        },
+        {
+          "text": "几千万",
+          "startMs": 1546,
+          "endMs": 1935
+        },
+        {
+          "text": "参数",
+          "startMs": 1946,
+          "endMs": 2325
+        },
+        {
+          "text": "五脏",
+          "startMs": 2560,
+          "endMs": 2878
+        },
+        {
+          "text": "却",
+          "startMs": 2898,
+          "endMs": 3000
+        },
+        {
+          "text": "全",
+          "startMs": 3011,
+          "endMs": 3165
+        },
+        {
+          "text": "到",
+          "startMs": 3165,
+          "endMs": 3267
+        },
+        {
+          "text": "离谱",
+          "startMs": 3277,
+          "endMs": 3595
+        },
+        {
+          "text": "从分",
+          "startMs": 3831,
+          "endMs": 4159
+        },
+        {
+          "text": "词器",
+          "startMs": 4169,
+          "endMs": 4589
+        },
+        {
+          "text": "预训练",
+          "startMs": 4804,
+          "endMs": 5275
+        },
+        {
+          "text": "指令",
+          "startMs": 5491,
+          "endMs": 5757
+        },
+        {
+          "text": "微调",
+          "startMs": 5767,
+          "endMs": 6228
+        },
+        {
+          "text": "到",
+          "startMs": 6310,
+          "endMs": 6453
+        },
+        {
+          "text": "强化",
+          "startMs": 6464,
+          "endMs": 6782
+        },
+        {
+          "text": "对齐",
+          "startMs": 6792,
+          "endMs": 7233
+        },
+        {
+          "text": "甚至",
+          "startMs": 7325,
+          "endMs": 7602
+        },
+        {
+          "text": "多模态",
+          "startMs": 7611,
+          "endMs": 8093
+        },
+        {
+          "text": "现代",
+          "startMs": 8339,
+          "endMs": 8739
+        },
+        {
+          "text": "大",
+          "startMs": 8749,
+          "endMs": 8903
+        },
+        {
+          "text": "模型",
+          "startMs": 8902,
+          "endMs": 9168
+        },
+        {
+          "text": "全套",
+          "startMs": 9189,
+          "endMs": 9507
+        },
+        {
+          "text": "工艺",
+          "startMs": 9517,
+          "endMs": 9835
+        },
+        {
+          "text": "一",
+          "startMs": 9855,
+          "endMs": 10019
+        },
+        {
+          "text": "步",
+          "startMs": 10019,
+          "endMs": 10121
+        },
+        {
+          "text": "不",
+          "startMs": 10132,
+          "endMs": 10245
+        },
+        {
+          "text": "落",
+          "startMs": 10245,
+          "endMs": 10409
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-demo",
+      "type": "video",
+      "narration": "最爽的是每一行代码都极简透明，连刚入门的大学生也能看懂注意力机制怎么算、权重怎么一步步学会说人话！",
+      "visual": {
+        "kicker": "零黑盒 · 极简透明",
+        "title": "亲眼看 AI 从乱码一步步学会说人话",
+        "titleAt": "学会说人话",
+        "emphasis": [
+          "极简透明",
+          "注意力机制",
+          "学会说人话"
+        ],
+        "redWords": [
+          "极简透明"
+        ],
+        "video": {
+          "src": "episodes/minimind-train-llm/clips/clip2_llm_training.mp4",
+          "fallbackImage": "episodes/minimind-train-llm/images/minimind_demo_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：发光多层神经网络层层点亮，原本混乱散落的粒子脉冲在训练迭代中迅速对齐成清晰明亮的金色能量波束",
+          "layout": "framed",
+          "badge": "🧠 从零训练可视化",
+          "caption": "纯 PyTorch 极简源码 · 零第三方黑盒依赖",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "学会说人话",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/minimind-train-llm/scene-4-video-demo.mp3",
+      "durationInSeconds": 8.14,
+      "durationInFrames": 245,
+      "startFrame": 968,
+      "words": [
+        {
+          "text": "最",
+          "startMs": 91,
+          "endMs": 286
+        },
+        {
+          "text": "爽",
+          "startMs": 286,
+          "endMs": 429
+        },
+        {
+          "text": "的",
+          "startMs": 429,
+          "endMs": 501
+        },
+        {
+          "text": "是",
+          "startMs": 501,
+          "endMs": 778
+        },
+        {
+          "text": "每",
+          "startMs": 870,
+          "endMs": 1085
+        },
+        {
+          "text": "一",
+          "startMs": 1085,
+          "endMs": 1177
+        },
+        {
+          "text": "行",
+          "startMs": 1177,
+          "endMs": 1331
+        },
+        {
+          "text": "代码",
+          "startMs": 1341,
+          "endMs": 1587
+        },
+        {
+          "text": "都",
+          "startMs": 1607,
+          "endMs": 1720
+        },
+        {
+          "text": "极",
+          "startMs": 1720,
+          "endMs": 1863
+        },
+        {
+          "text": "简透明",
+          "startMs": 1864,
+          "endMs": 2387
+        },
+        {
+          "text": "连",
+          "startMs": 2642,
+          "endMs": 2837
+        },
+        {
+          "text": "刚",
+          "startMs": 2837,
+          "endMs": 3011
+        },
+        {
+          "text": "入门",
+          "startMs": 3021,
+          "endMs": 3226
+        },
+        {
+          "text": "的",
+          "startMs": 3226,
+          "endMs": 3277
+        },
+        {
+          "text": "大学生",
+          "startMs": 3288,
+          "endMs": 3841
+        },
+        {
+          "text": "也",
+          "startMs": 3923,
+          "endMs": 4036
+        },
+        {
+          "text": "能",
+          "startMs": 4036,
+          "endMs": 4128
+        },
+        {
+          "text": "看懂",
+          "startMs": 4138,
+          "endMs": 4456
+        },
+        {
+          "text": "注意力",
+          "startMs": 4456,
+          "endMs": 4753
+        },
+        {
+          "text": "机制",
+          "startMs": 4763,
+          "endMs": 5019
+        },
+        {
+          "text": "怎么",
+          "startMs": 5040,
+          "endMs": 5173
+        },
+        {
+          "text": "算",
+          "startMs": 5173,
+          "endMs": 5378
+        },
+        {
+          "text": "权重",
+          "startMs": 5634,
+          "endMs": 6075
+        },
+        {
+          "text": "怎么",
+          "startMs": 6085,
+          "endMs": 6249
+        },
+        {
+          "text": "一",
+          "startMs": 6259,
+          "endMs": 6361
+        },
+        {
+          "text": "步步",
+          "startMs": 6361,
+          "endMs": 6576
+        },
+        {
+          "text": "学会",
+          "startMs": 6587,
+          "endMs": 6802
+        },
+        {
+          "text": "说",
+          "startMs": 6802,
+          "endMs": 6894
+        },
+        {
+          "text": "人话",
+          "startMs": 6904,
+          "endMs": 7201
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "代码完全开源免费，拉下仓库跑两行命令，今晚就能在自己电脑上养出第一个专属大模型！",
+      "visual": {
+        "kicker": "今晚就上手",
+        "title": "GitHub 搜 jingyaogong/minimind",
+        "titleAt": "两行命令",
+        "bgImage": "episodes/minimind-train-llm/images/minimind_demo_9x16.jpg",
+        "emphasis": [
+          "开源免费",
+          "两行命令",
+          "专属大模型"
+        ],
+        "redWords": [
+          "今晚就能"
+        ],
+        "file": "terminal — jingyaogong/minimind (68K+ ★)",
+        "code": [
+          "# 1. 克隆国产 6.8 万星开源项目",
+          "git clone https://github.com/jingyaogong/minimind",
+          "",
+          "# 2. 单卡从零启动预训练 & 指令微调",
+          "python train_pretrain.py",
+          "python train_full_sft.py",
+          "",
+          "✓ 纯 PyTorch 零黑盒 | ✓ 约 2 小时 3 块钱跑通"
+        ]
+      },
+      "audioFile": "episodes/minimind-train-llm/scene-5-code-install.mp3",
+      "durationInSeconds": 7.132,
+      "durationInFrames": 214,
+      "startFrame": 1213,
+      "words": [
+        {
+          "text": "代码",
+          "startMs": 91,
+          "endMs": 409
+        },
+        {
+          "text": "完全",
+          "startMs": 429,
+          "endMs": 726
+        },
+        {
+          "text": "开源",
+          "startMs": 736,
+          "endMs": 992
+        },
+        {
+          "text": "免费",
+          "startMs": 1003,
+          "endMs": 1392
+        },
+        {
+          "text": "拉下",
+          "startMs": 1618,
+          "endMs": 1977
+        },
+        {
+          "text": "仓库",
+          "startMs": 1986,
+          "endMs": 2324
+        },
+        {
+          "text": "跑",
+          "startMs": 2345,
+          "endMs": 2468
+        },
+        {
+          "text": "两",
+          "startMs": 2478,
+          "endMs": 2601
+        },
+        {
+          "text": "行",
+          "startMs": 2601,
+          "endMs": 2755
+        },
+        {
+          "text": "命令",
+          "startMs": 2765,
+          "endMs": 3031
+        },
+        {
+          "text": "今晚",
+          "startMs": 3359,
+          "endMs": 3687
+        },
+        {
+          "text": "就",
+          "startMs": 3708,
+          "endMs": 3780
+        },
+        {
+          "text": "能",
+          "startMs": 3780,
+          "endMs": 3872
+        },
+        {
+          "text": "在",
+          "startMs": 3872,
+          "endMs": 3974
+        },
+        {
+          "text": "自己",
+          "startMs": 3995,
+          "endMs": 4169
+        },
+        {
+          "text": "电脑",
+          "startMs": 4179,
+          "endMs": 4445
+        },
+        {
+          "text": "上",
+          "startMs": 4446,
+          "endMs": 4692
+        },
+        {
+          "text": "养出",
+          "startMs": 4773,
+          "endMs": 5091
+        },
+        {
+          "text": "第一个",
+          "startMs": 5111,
+          "endMs": 5377
+        },
+        {
+          "text": "专属",
+          "startMs": 5398,
+          "endMs": 5685
+        },
+        {
+          "text": "大",
+          "startMs": 5696,
+          "endMs": 5850
+        },
+        {
+          "text": "模型",
+          "startMs": 5849,
+          "endMs": 6197
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "想拿它学底层原理扣一，微调私人助手扣二！要项目名扣一！",
+      "visual": {
+        "kicker": "AI风向标 · 开源神器",
+        "emphasis": [
+          "底层原理扣一",
+          "私人助手扣二",
+          "项目名扣一"
+        ],
+        "engagePrompt": {
+          "text": "需要 GitHub 项目名的评论区扣 1 👇",
+          "at": "项目名",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 6.8 万星：jingyaogong/minimind（纯开源）",
+            "tone": "yellow"
+          },
+          {
+            "text": "单张消费级显卡约 2 小时 3 块钱，亲手搓出大模型",
+            "tone": "cyan"
+          },
+          {
+            "text": "覆盖预训练、SFT、LoRA、DPO/GRPO 与多模态",
+            "tone": "green"
+          }
+        ],
+        "question": "只花 3 块钱就能从零手搓大模型！学底层原理扣 1，微调私人助手扣 2！要项目名扣 1！",
+        "cta": "点赞收藏 · 关注不迷路"
+      },
+      "audioFile": "episodes/minimind-train-llm/scene-6-outro.mp3",
+      "durationInSeconds": 5.482,
+      "durationInFrames": 165,
+      "startFrame": 1427,
+      "words": [
+        {
+          "text": "想",
+          "startMs": 91,
+          "endMs": 327
+        },
+        {
+          "text": "拿",
+          "startMs": 327,
+          "endMs": 409
+        },
+        {
+          "text": "它",
+          "startMs": 409,
+          "endMs": 481
+        },
+        {
+          "text": "学",
+          "startMs": 491,
+          "endMs": 675
+        },
+        {
+          "text": "底层",
+          "startMs": 675,
+          "endMs": 931
+        },
+        {
+          "text": "原理",
+          "startMs": 941,
+          "endMs": 1146
+        },
+        {
+          "text": "扣",
+          "startMs": 1157,
+          "endMs": 1352
+        },
+        {
+          "text": "一",
+          "startMs": 1351,
+          "endMs": 1556
+        },
+        {
+          "text": "微调",
+          "startMs": 1874,
+          "endMs": 2202
+        },
+        {
+          "text": "私人",
+          "startMs": 2222,
+          "endMs": 2499
+        },
+        {
+          "text": "助手",
+          "startMs": 2509,
+          "endMs": 2755
+        },
+        {
+          "text": "扣",
+          "startMs": 2765,
+          "endMs": 2939
+        },
+        {
+          "text": "二",
+          "startMs": 2939,
+          "endMs": 3093
+        },
+        {
+          "text": "要项",
+          "startMs": 3545,
+          "endMs": 3822
+        },
+        {
+          "text": "目名",
+          "startMs": 3832,
+          "endMs": 4088
+        },
+        {
+          "text": "扣",
+          "startMs": 4088,
+          "endMs": 4262
+        },
+        {
+          "text": "一",
+          "startMs": 4262,
+          "endMs": 4498
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cyber_drive.mp3",
+  "totalDurationInFrames": 1592
+}

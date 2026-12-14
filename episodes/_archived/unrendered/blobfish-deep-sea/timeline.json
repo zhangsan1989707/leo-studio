@@ -1,0 +1,1050 @@
+{
+  "slug": "blobfish-deep-sea",
+  "title": "深海11000米的鱼，捞上来为何「原地解体」？",
+  "coverTitle": [
+    "全网最丑鱼",
+    "竟是爆裂惨状"
+  ],
+  "topic": "被人类冤枉了 20 年的深海减压惨案！",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "apple",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "cosmic_voyage",
+  "bgmVolume": 0.38,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "hook",
+      "narration": "全网嘲笑最丑的水滴鱼，其实是它被拖上岸后爆裂解体的惨状！人类冤枉了它二十年，深海里它根本不长这样！",
+      "visual": {
+        "kicker": "深海冤案",
+        "bgImage": "episodes/blobfish-deep-sea/images/blobfish_surface.jpg",
+        "emphasis": [
+          "水滴鱼",
+          "冤枉",
+          "深海里"
+        ],
+        "redWords": [
+          "惨状"
+        ],
+        "lines": [
+          {
+            "text": "最丑水滴鱼竟是爆裂惨状！",
+            "tone": "red",
+            "at": "水滴鱼"
+          },
+          {
+            "text": "被人类冤枉了 20 年",
+            "tone": "white",
+            "at": "冤枉"
+          },
+          {
+            "text": "深海里根本不长这样！",
+            "tone": "yellow",
+            "at": "深海里"
+          }
+        ],
+        "stat": {
+          "value": 120,
+          "suffix": "倍气压",
+          "label": "水滴鱼日常栖息在 1000 米深海的恐怖水压",
+          "at": "解体"
+        },
+        "sticker": {
+          "emoji": "🐟",
+          "text": "冤枉啊",
+          "at": "冤枉"
+        }
+      },
+      "audioFile": "episodes/blobfish-deep-sea/scene-1-hook.mp3",
+      "durationInSeconds": 9.492,
+      "durationInFrames": 285,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "全",
+          "startMs": 91,
+          "endMs": 329
+        },
+        {
+          "text": "网",
+          "startMs": 329,
+          "endMs": 443
+        },
+        {
+          "text": "嘲笑",
+          "startMs": 453,
+          "endMs": 773
+        },
+        {
+          "text": "最",
+          "startMs": 794,
+          "endMs": 990
+        },
+        {
+          "text": "丑",
+          "startMs": 990,
+          "endMs": 1114
+        },
+        {
+          "text": "的",
+          "startMs": 1114,
+          "endMs": 1166
+        },
+        {
+          "text": "水滴鱼",
+          "startMs": 1176,
+          "endMs": 1827
+        },
+        {
+          "text": "其实",
+          "startMs": 2168,
+          "endMs": 2447
+        },
+        {
+          "text": "是",
+          "startMs": 2457,
+          "endMs": 2560
+        },
+        {
+          "text": "它",
+          "startMs": 2560,
+          "endMs": 2653
+        },
+        {
+          "text": "被",
+          "startMs": 2664,
+          "endMs": 2757
+        },
+        {
+          "text": "拖",
+          "startMs": 2777,
+          "endMs": 2922
+        },
+        {
+          "text": "上岸",
+          "startMs": 2922,
+          "endMs": 3191
+        },
+        {
+          "text": "后",
+          "startMs": 3190,
+          "endMs": 3448
+        },
+        {
+          "text": "爆裂",
+          "startMs": 3542,
+          "endMs": 3862
+        },
+        {
+          "text": "解体",
+          "startMs": 3872,
+          "endMs": 4151
+        },
+        {
+          "text": "的",
+          "startMs": 4151,
+          "endMs": 4203
+        },
+        {
+          "text": "惨状",
+          "startMs": 4213,
+          "endMs": 4606
+        },
+        {
+          "text": "人类",
+          "startMs": 5072,
+          "endMs": 5382
+        },
+        {
+          "text": "冤枉",
+          "startMs": 5403,
+          "endMs": 5744
+        },
+        {
+          "text": "了",
+          "startMs": 5744,
+          "endMs": 5951
+        },
+        {
+          "text": "它",
+          "startMs": 6043,
+          "endMs": 6198
+        },
+        {
+          "text": "二十",
+          "startMs": 6209,
+          "endMs": 6509
+        },
+        {
+          "text": "年",
+          "startMs": 6508,
+          "endMs": 6766
+        },
+        {
+          "text": "深海",
+          "startMs": 7045,
+          "endMs": 7448
+        },
+        {
+          "text": "里",
+          "startMs": 7448,
+          "endMs": 7531
+        },
+        {
+          "text": "它",
+          "startMs": 7531,
+          "endMs": 7738
+        },
+        {
+          "text": "根本",
+          "startMs": 7820,
+          "endMs": 8068
+        },
+        {
+          "text": "不",
+          "startMs": 8078,
+          "endMs": 8181
+        },
+        {
+          "text": "长",
+          "startMs": 8182,
+          "endMs": 8296
+        },
+        {
+          "text": "这样",
+          "startMs": 8306,
+          "endMs": 8575
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-surface",
+      "type": "media",
+      "narration": "看这张火遍全网的实拍图：粉红烂泥配大鼻子，其实是渔网从一千米深海强行拉上岸，剧烈减压导致的组织崩坏！",
+      "visual": {
+        "kicker": "误解来源",
+        "title": "全网疯传的「丑照」真相",
+        "titleAt": "实拍图",
+        "emphasis": [],
+        "redWords": [
+          "剧烈减压"
+        ],
+        "media": {
+          "src": "episodes/blobfish-deep-sea/images/blobfish_surface.jpg",
+          "aspect": "16:9",
+          "badge": "离水减压后实拍",
+          "caption": "2003年被拖网捞出水面的水滴鱼标本（因失压严重变形）",
+          "pan": "zoom-in",
+          "at": "实拍图"
+        },
+        "explain": {
+          "text": "相当于把人类直接扔进太空真空，谁来都得肿成一团",
+          "at": "崩坏"
+        }
+      },
+      "audioFile": "episodes/blobfish-deep-sea/scene-2-media-surface.mp3",
+      "durationInSeconds": 8.788,
+      "durationInFrames": 264,
+      "startFrame": 285,
+      "words": [
+        {
+          "text": "看",
+          "startMs": 91,
+          "endMs": 256
+        },
+        {
+          "text": "这",
+          "startMs": 267,
+          "endMs": 339
+        },
+        {
+          "text": "张",
+          "startMs": 339,
+          "endMs": 484
+        },
+        {
+          "text": "火遍",
+          "startMs": 484,
+          "endMs": 804
+        },
+        {
+          "text": "全",
+          "startMs": 814,
+          "endMs": 990
+        },
+        {
+          "text": "网",
+          "startMs": 990,
+          "endMs": 1083
+        },
+        {
+          "text": "的",
+          "startMs": 1083,
+          "endMs": 1135
+        },
+        {
+          "text": "实拍",
+          "startMs": 1145,
+          "endMs": 1403
+        },
+        {
+          "text": "图",
+          "startMs": 1403,
+          "endMs": 1661
+        },
+        {
+          "text": "粉红",
+          "startMs": 1951,
+          "endMs": 2302
+        },
+        {
+          "text": "烂泥",
+          "startMs": 2312,
+          "endMs": 2643
+        },
+        {
+          "text": "配",
+          "startMs": 2664,
+          "endMs": 2798
+        },
+        {
+          "text": "大",
+          "startMs": 2808,
+          "endMs": 2953
+        },
+        {
+          "text": "鼻子",
+          "startMs": 2953,
+          "endMs": 3304
+        },
+        {
+          "text": "其实",
+          "startMs": 3655,
+          "endMs": 3955
+        },
+        {
+          "text": "是",
+          "startMs": 3955,
+          "endMs": 4048
+        },
+        {
+          "text": "渔网",
+          "startMs": 4058,
+          "endMs": 4358
+        },
+        {
+          "text": "从",
+          "startMs": 4378,
+          "endMs": 4543
+        },
+        {
+          "text": "一千",
+          "startMs": 4564,
+          "endMs": 4843
+        },
+        {
+          "text": "米",
+          "startMs": 4843,
+          "endMs": 4926
+        },
+        {
+          "text": "深海",
+          "startMs": 4936,
+          "endMs": 5267
+        },
+        {
+          "text": "强行",
+          "startMs": 5288,
+          "endMs": 5629
+        },
+        {
+          "text": "拉",
+          "startMs": 5639,
+          "endMs": 5753
+        },
+        {
+          "text": "上岸",
+          "startMs": 5752,
+          "endMs": 6041
+        },
+        {
+          "text": "剧烈",
+          "startMs": 6331,
+          "endMs": 6631
+        },
+        {
+          "text": "减压",
+          "startMs": 6641,
+          "endMs": 6930
+        },
+        {
+          "text": "导致",
+          "startMs": 6951,
+          "endMs": 7199
+        },
+        {
+          "text": "的",
+          "startMs": 7199,
+          "endMs": 7292
+        },
+        {
+          "text": "组织",
+          "startMs": 7312,
+          "endMs": 7508
+        },
+        {
+          "text": "崩坏",
+          "startMs": 7509,
+          "endMs": 7850
+        }
+      ]
+    },
+    {
+      "id": "scene-3-media-deep",
+      "type": "media",
+      "narration": "它在深海高压下的真实长相其实是这样：线条流畅、肌肉紧致，完全是一条很正常的深海鱼，甚至还有点酷！",
+      "visual": {
+        "kicker": "真容还原",
+        "title": "深海高压下的正常「颜值」",
+        "titleAt": "真实长相",
+        "emphasis": [
+          "深海高压",
+          "线条流畅",
+          "正常的深海鱼"
+        ],
+        "redWords": [
+          "真实长相"
+        ],
+        "media": {
+          "src": "episodes/blobfish-deep-sea/images/blobfish_deep.jpg",
+          "aspect": "16:9",
+          "badge": "深海原生态实拍",
+          "caption": "高压环境下体态紧致完整的深海杜父鱼科真容",
+          "pan": "zoom-out",
+          "at": "真实长相"
+        },
+        "explain": {
+          "text": "高压海水就像它的「塑身衣」，一离开深海就泄气",
+          "at": "正常的深海鱼"
+        }
+      },
+      "audioFile": "episodes/blobfish-deep-sea/scene-3-media-deep.mp3",
+      "durationInSeconds": 8.812,
+      "durationInFrames": 265,
+      "startFrame": 549,
+      "words": [
+        {
+          "text": "它",
+          "startMs": 91,
+          "endMs": 246
+        },
+        {
+          "text": "在",
+          "startMs": 246,
+          "endMs": 339
+        },
+        {
+          "text": "深海",
+          "startMs": 360,
+          "endMs": 701
+        },
+        {
+          "text": "高压",
+          "startMs": 711,
+          "endMs": 980
+        },
+        {
+          "text": "下",
+          "startMs": 980,
+          "endMs": 1114
+        },
+        {
+          "text": "的",
+          "startMs": 1114,
+          "endMs": 1207
+        },
+        {
+          "text": "真实",
+          "startMs": 1228,
+          "endMs": 1528
+        },
+        {
+          "text": "长相",
+          "startMs": 1538,
+          "endMs": 1941
+        },
+        {
+          "text": "其实",
+          "startMs": 2023,
+          "endMs": 2292
+        },
+        {
+          "text": "是",
+          "startMs": 2292,
+          "endMs": 2375
+        },
+        {
+          "text": "这样",
+          "startMs": 2385,
+          "endMs": 2695
+        },
+        {
+          "text": "线条",
+          "startMs": 2953,
+          "endMs": 3387
+        },
+        {
+          "text": "流畅",
+          "startMs": 3397,
+          "endMs": 3821
+        },
+        {
+          "text": "肌肉",
+          "startMs": 3986,
+          "endMs": 4317
+        },
+        {
+          "text": "紧致",
+          "startMs": 4327,
+          "endMs": 4782
+        },
+        {
+          "text": "完全",
+          "startMs": 5009,
+          "endMs": 5350
+        },
+        {
+          "text": "是",
+          "startMs": 5350,
+          "endMs": 5443
+        },
+        {
+          "text": "一条",
+          "startMs": 5453,
+          "endMs": 5660
+        },
+        {
+          "text": "很",
+          "startMs": 5680,
+          "endMs": 5856
+        },
+        {
+          "text": "正常",
+          "startMs": 5856,
+          "endMs": 6135
+        },
+        {
+          "text": "的",
+          "startMs": 6135,
+          "endMs": 6187
+        },
+        {
+          "text": "深海鱼",
+          "startMs": 6197,
+          "endMs": 6765
+        },
+        {
+          "text": "甚至",
+          "startMs": 6961,
+          "endMs": 7261
+        },
+        {
+          "text": "还有",
+          "startMs": 7281,
+          "endMs": 7467
+        },
+        {
+          "text": "点酷",
+          "startMs": 7478,
+          "endMs": 7871
+        }
+      ]
+    },
+    {
+      "id": "scene-4-bignumber",
+      "type": "bignumber",
+      "narration": "深海压力有多恐怖？马里亚纳海沟一万一千米处超过一千一百个大气压，每平方厘米压着一吨重物，普通潜艇瞬间压扁！",
+      "visual": {
+        "kicker": "极端物理",
+        "title": "马里亚纳海沟的恐怖水压",
+        "titleAt": "马里亚纳",
+        "emphasis": [
+          "一万一千米",
+          "一吨重物"
+        ],
+        "redWords": [
+          "一千一百个大气压"
+        ],
+        "number": {
+          "value": 1100,
+          "suffix": "倍",
+          "label": "马里亚纳海沟 11000 米深处的标准大气压倍数",
+          "ring": 92,
+          "at": "一千一百"
+        },
+        "caption": {
+          "text": "相当于指尖上顶着一辆家用小汽车",
+          "at": "一吨重物"
+        },
+        "bgImage": "episodes/blobfish-deep-sea/images/blobfish_deep.jpg"
+      },
+      "audioFile": "episodes/blobfish-deep-sea/scene-4-bignumber.mp3",
+      "durationInSeconds": 9.916,
+      "durationInFrames": 298,
+      "startFrame": 814,
+      "words": [
+        {
+          "text": "深海",
+          "startMs": 91,
+          "endMs": 515
+        },
+        {
+          "text": "压力",
+          "startMs": 525,
+          "endMs": 959
+        },
+        {
+          "text": "有",
+          "startMs": 980,
+          "endMs": 1125
+        },
+        {
+          "text": "多",
+          "startMs": 1124,
+          "endMs": 1258
+        },
+        {
+          "text": "恐怖",
+          "startMs": 1269,
+          "endMs": 1662
+        },
+        {
+          "text": "马里亚纳",
+          "startMs": 2118,
+          "endMs": 2521
+        },
+        {
+          "text": "海沟",
+          "startMs": 2531,
+          "endMs": 2955
+        },
+        {
+          "text": "一万一千",
+          "startMs": 3048,
+          "endMs": 3606
+        },
+        {
+          "text": "米",
+          "startMs": 3605,
+          "endMs": 3698
+        },
+        {
+          "text": "处",
+          "startMs": 3698,
+          "endMs": 3946
+        },
+        {
+          "text": "超过",
+          "startMs": 4039,
+          "endMs": 4328
+        },
+        {
+          "text": "一千一百",
+          "startMs": 4349,
+          "endMs": 4855
+        },
+        {
+          "text": "个",
+          "startMs": 4855,
+          "endMs": 4917
+        },
+        {
+          "text": "大气压",
+          "startMs": 4928,
+          "endMs": 5331
+        },
+        {
+          "text": "每",
+          "startMs": 5640,
+          "endMs": 5836
+        },
+        {
+          "text": "平方厘米",
+          "startMs": 5837,
+          "endMs": 6395
+        },
+        {
+          "text": "压",
+          "startMs": 6477,
+          "endMs": 6642
+        },
+        {
+          "text": "着",
+          "startMs": 6643,
+          "endMs": 6715
+        },
+        {
+          "text": "一吨",
+          "startMs": 6725,
+          "endMs": 6973
+        },
+        {
+          "text": "重物",
+          "startMs": 6973,
+          "endMs": 7273
+        },
+        {
+          "text": "普通",
+          "startMs": 7490,
+          "endMs": 7759
+        },
+        {
+          "text": "潜艇",
+          "startMs": 7769,
+          "endMs": 8172
+        },
+        {
+          "text": "瞬间",
+          "startMs": 8192,
+          "endMs": 8626
+        },
+        {
+          "text": "压",
+          "startMs": 8636,
+          "endMs": 8781
+        },
+        {
+          "text": "扁",
+          "startMs": 8781,
+          "endMs": 8967
+        }
+      ]
+    },
+    {
+      "id": "scene-5-flow",
+      "type": "flow",
+      "narration": "深海鱼靠三招抗压：舍弃易爆的鱼鳔，用凝胶状软组织平衡内外压，细胞里塞满TMAO稳定分子防止蛋白质变形！",
+      "visual": {
+        "kicker": "演化外挂",
+        "title": "深海鱼不被压扁的 3 大秘密",
+        "emphasis": [
+          "鱼鳔",
+          "凝胶状软组织",
+          "稳定分子"
+        ],
+        "redWords": [],
+        "nodes": [
+          {
+            "icon": "🎈",
+            "title": "1. 彻底舍弃鱼鳔",
+            "desc": "体内没有空气腔，就不存在被外部水压挤爆的风险",
+            "at": "鱼鳔"
+          },
+          {
+            "icon": "🧪",
+            "title": "2. 凝胶化骨骼与肌肉",
+            "desc": "密度与海水几乎一致，靠外部高压撑起体态",
+            "at": "凝胶状"
+          },
+          {
+            "icon": "🧬",
+            "title": "3. 细胞塞满 TMAO 分子",
+            "desc": "像分子支架一样顶住细胞，防止蛋白质在高压下失活",
+            "at": "稳定分子"
+          }
+        ],
+        "bgImage": "episodes/blobfish-deep-sea/images/blobfish_deep.jpg"
+      },
+      "audioFile": "episodes/blobfish-deep-sea/scene-5-flow.mp3",
+      "durationInSeconds": 9.58,
+      "durationInFrames": 288,
+      "startFrame": 1112,
+      "words": [
+        {
+          "text": "深",
+          "startMs": 91,
+          "endMs": 349
+        },
+        {
+          "text": "海鱼",
+          "startMs": 350,
+          "endMs": 681
+        },
+        {
+          "text": "靠",
+          "startMs": 701,
+          "endMs": 897
+        },
+        {
+          "text": "三",
+          "startMs": 907,
+          "endMs": 1103
+        },
+        {
+          "text": "招",
+          "startMs": 1104,
+          "endMs": 1207
+        },
+        {
+          "text": "抗压",
+          "startMs": 1217,
+          "endMs": 1610
+        },
+        {
+          "text": "舍弃易爆",
+          "startMs": 1920,
+          "endMs": 2457
+        },
+        {
+          "text": "的",
+          "startMs": 2457,
+          "endMs": 2509
+        },
+        {
+          "text": "鱼鳔",
+          "startMs": 2519,
+          "endMs": 2829
+        },
+        {
+          "text": "用",
+          "startMs": 2984,
+          "endMs": 3253
+        },
+        {
+          "text": "凝胶",
+          "startMs": 3273,
+          "endMs": 3604
+        },
+        {
+          "text": "状",
+          "startMs": 3604,
+          "endMs": 3738
+        },
+        {
+          "text": "软组织",
+          "startMs": 3748,
+          "endMs": 4244
+        },
+        {
+          "text": "平衡",
+          "startMs": 4337,
+          "endMs": 4647
+        },
+        {
+          "text": "内外",
+          "startMs": 4668,
+          "endMs": 4844
+        },
+        {
+          "text": "压",
+          "startMs": 4854,
+          "endMs": 5081
+        },
+        {
+          "text": "细胞",
+          "startMs": 5391,
+          "endMs": 5701
+        },
+        {
+          "text": "里",
+          "startMs": 5701,
+          "endMs": 5773
+        },
+        {
+          "text": "塞满",
+          "startMs": 5783,
+          "endMs": 6134
+        },
+        {
+          "text": "TMAO",
+          "startMs": 6217,
+          "endMs": 6734
+        },
+        {
+          "text": "稳定",
+          "startMs": 6744,
+          "endMs": 7054
+        },
+        {
+          "text": "分子",
+          "startMs": 7064,
+          "endMs": 7384
+        },
+        {
+          "text": "防止",
+          "startMs": 7478,
+          "endMs": 7850
+        },
+        {
+          "text": "蛋白质",
+          "startMs": 7870,
+          "endMs": 8221
+        },
+        {
+          "text": "变形",
+          "startMs": 8232,
+          "endMs": 8635
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "以前以为它天生就丑的扣一！点个推荐，转给朋友替它平个反！",
+      "visual": {
+        "kicker": "替它平反",
+        "title": "深海生物的 3 个反直觉真相",
+        "emphasis": [],
+        "redWords": [],
+        "checklist": [
+          {
+            "text": "水滴鱼网图其实是强行拖上岸后的减压惨状"
+          },
+          {
+            "text": "深海鱼无鱼鳔 + 凝胶躯体，靠高压维持形态"
+          },
+          {
+            "text": "细胞内 TMAO 分子是抵抗 1100 倍水压的关键"
+          }
+        ],
+        "question": "以前以为水滴鱼天生就丑的扣 1，早知道真相的扣 2！",
+        "cta": "关注@AI风向标 每天揭秘一个自然界硬核真相",
+        "engagePrompt": {
+          "text": "以前以为它天生丑的扣 1 👇",
+          "at": "扣一",
+          "icon": "🐟",
+          "tone": "yellow"
+        }
+      },
+      "audioFile": "episodes/blobfish-deep-sea/scene-6-outro.mp3",
+      "durationInSeconds": 5.53,
+      "durationInFrames": 166,
+      "startFrame": 1400,
+      "words": [
+        {
+          "text": "以前",
+          "startMs": 91,
+          "endMs": 391
+        },
+        {
+          "text": "以为",
+          "startMs": 401,
+          "endMs": 566
+        },
+        {
+          "text": "它",
+          "startMs": 567,
+          "endMs": 846
+        },
+        {
+          "text": "天生",
+          "startMs": 938,
+          "endMs": 1310
+        },
+        {
+          "text": "就",
+          "startMs": 1321,
+          "endMs": 1435
+        },
+        {
+          "text": "丑",
+          "startMs": 1434,
+          "endMs": 1558
+        },
+        {
+          "text": "的",
+          "startMs": 1558,
+          "endMs": 1610
+        },
+        {
+          "text": "扣",
+          "startMs": 1620,
+          "endMs": 1765
+        },
+        {
+          "text": "一",
+          "startMs": 1765,
+          "endMs": 1941
+        },
+        {
+          "text": "点",
+          "startMs": 2397,
+          "endMs": 2521
+        },
+        {
+          "text": "个",
+          "startMs": 2521,
+          "endMs": 2573
+        },
+        {
+          "text": "推荐",
+          "startMs": 2583,
+          "endMs": 2914
+        },
+        {
+          "text": "转给",
+          "startMs": 3213,
+          "endMs": 3440
+        },
+        {
+          "text": "朋友",
+          "startMs": 3450,
+          "endMs": 3822
+        },
+        {
+          "text": "替",
+          "startMs": 3915,
+          "endMs": 4049
+        },
+        {
+          "text": "它",
+          "startMs": 4050,
+          "endMs": 4122
+        },
+        {
+          "text": "平",
+          "startMs": 4132,
+          "endMs": 4266
+        },
+        {
+          "text": "个",
+          "startMs": 4267,
+          "endMs": 4339
+        },
+        {
+          "text": "反",
+          "startMs": 4339,
+          "endMs": 4556
+        }
+      ]
+    }
+  ],
+  "shortTitle": "深海水滴鱼为何捞上来解体",
+  "tags": [
+    "深海生物",
+    "硬核科普",
+    "冷知识",
+    "自然奇观",
+    "涨知识"
+  ],
+  "pinQuestion": "以前以为水滴鱼天生就这么丑的扣 1，早就知道真相的扣 2！转给朋友看看！",
+  "contentFormat": "short",
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cosmic_voyage.mp3",
+  "totalDurationInFrames": 1566
+}

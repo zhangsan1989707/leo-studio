@@ -1,0 +1,1416 @@
+{
+  "slug": "poteto-lauren-prompts",
+  "title": "497万围观！土豆姐4句AI狠话提示词，实测省41%额度",
+  "shortTitle": "土豆姐四句AI神级提示词",
+  "coverTitle": [
+    "497万围观！",
+    "AI狠话提示词"
+  ],
+  "coverImage": "episodes/poteto-lauren-prompts/assets/yt_talk_thumb.jpg",
+  "coverChips": [
+    {
+      "icon": "🚀",
+      "label": "提速100倍",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "💰",
+      "label": "省41%额度",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🔁",
+      "label": "复述防跑偏",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🔬",
+      "label": "实证防瞎编",
+      "color": "#A78BFA"
+    }
+  ],
+  "listicleCover": {
+    "variant": "dark",
+    "headlineTop": "土豆姐爆火497万",
+    "headlineMain": "4句AI狠话",
+    "stamp": "直接抄作业",
+    "seriesLabel": "AI风向标 · 顶流提示词心法",
+    "mascotImage": "episodes/poteto-lauren-prompts/assets/lauren_badge.png",
+    "items": [
+      {
+        "name": "妄想症狠话",
+        "stars": "497万看",
+        "desc": "提速100倍 · 删半代码不报错",
+        "emoji": "🚀",
+        "accent": "yellow"
+      },
+      {
+        "name": "复述对齐法",
+        "stars": "87万看",
+        "desc": "动手前先让AI复述你的目标",
+        "emoji": "🔁",
+        "accent": "cyan"
+      },
+      {
+        "name": "实证作弊码",
+        "stars": "47万看",
+        "desc": "加讲实证逼AI拿真实数据说话",
+        "emoji": "🔬",
+        "accent": "purple"
+      },
+      {
+        "name": "删冗余规则",
+        "stars": "省41%额度",
+        "desc": "先裸跑 错两次再固化成硬检查",
+        "emoji": "🧹",
+        "accent": "green"
+      }
+    ]
+  },
+  "topic": "马斯克旗下 xAI Grok Bot 核心负责人土豆姐 Lauren Tan（@poteto）全网爆火的 4 句 AI 狠话提示词与反常识工程心法，附真实 18 轮盲测省 41% Token 提速 1.63 倍实证",
+  "tags": [
+    "AI提示词",
+    "人工智能",
+    "AI编程",
+    "效率神器",
+    "马斯克"
+  ],
+  "pinQuestion": "这4句里你最想立刻试哪一句？试【提速100倍狠话】扣1，试【先复述目标】扣2！想要土豆姐4句中英原话+12套大白话提示词清单，评论区打【提示词】，我挨个发👇",
+  "contentTrack": "ai_frontier",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "马斯克旗下爆火的土豆姐，单月狂交一万一千份代码！她公开四句狠话提示词，全网四百九十七万围观，实测提速百倍还省四成额度！",
+      "visual": {
+        "kicker": "全网刷屏 · SpaceX / Grok Bot 核心负责人",
+        "emphasis": [
+          "土豆姐",
+          "一万一千份",
+          "四句狠话",
+          "四百九十七万",
+          "提速百倍",
+          "省四成额度"
+        ],
+        "redWords": [
+          "一万一千份",
+          "四百九十七万",
+          "提速百倍"
+        ],
+        "video": {
+          "src": "episodes/poteto-lauren-prompts/assets/lauren_stage_hook.mp4",
+          "fallbackImage": "episodes/poteto-lauren-prompts/assets/yt_talk_thumb.jpg",
+          "layout": "fullscreen",
+          "badge": "🎤 Lauren Tan (@poteto) · AI Engineer 峰会现场",
+          "muted": true,
+          "loop": true,
+          "sourceDurationSec": 12.012
+        },
+        "stat": {
+          "value": 497,
+          "decimals": 0,
+          "suffix": " 万浏览",
+          "label": "单条提示词原帖全网爆火",
+          "at": "四百九十七万"
+        },
+        "lines": [
+          {
+            "text": "金融转行 · 单月狂交 1.1 万份代码",
+            "tone": "white",
+            "at": "一万一千份"
+          },
+          {
+            "text": "4 句狠话提示词：提速百倍 + 省 41% 额度！",
+            "tone": "yellow",
+            "at": "提速百倍"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "土豆姐",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "四百九十七万",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      },
+      "audioFile": "episodes/poteto-lauren-prompts/scene-1-video-hook.mp3",
+      "durationInSeconds": 10.332,
+      "durationInFrames": 310,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "马斯克",
+          "startMs": 91,
+          "endMs": 460
+        },
+        {
+          "text": "旗下",
+          "startMs": 470,
+          "endMs": 726
+        },
+        {
+          "text": "爆火",
+          "startMs": 747,
+          "endMs": 993
+        },
+        {
+          "text": "的",
+          "startMs": 993,
+          "endMs": 1065
+        },
+        {
+          "text": "土豆姐",
+          "startMs": 1075,
+          "endMs": 1577
+        },
+        {
+          "text": "单月",
+          "startMs": 1884,
+          "endMs": 2130
+        },
+        {
+          "text": "狂交",
+          "startMs": 2140,
+          "endMs": 2519
+        },
+        {
+          "text": "一万一千",
+          "startMs": 2540,
+          "endMs": 3042
+        },
+        {
+          "text": "份",
+          "startMs": 3042,
+          "endMs": 3124
+        },
+        {
+          "text": "代码",
+          "startMs": 3134,
+          "endMs": 3462
+        },
+        {
+          "text": "她",
+          "startMs": 3924,
+          "endMs": 4078
+        },
+        {
+          "text": "公开",
+          "startMs": 4078,
+          "endMs": 4365
+        },
+        {
+          "text": "四句",
+          "startMs": 4375,
+          "endMs": 4652
+        },
+        {
+          "text": "狠话",
+          "startMs": 4652,
+          "endMs": 4918
+        },
+        {
+          "text": "提示",
+          "startMs": 4928,
+          "endMs": 5153
+        },
+        {
+          "text": "词",
+          "startMs": 5154,
+          "endMs": 5441
+        },
+        {
+          "text": "全",
+          "startMs": 5686,
+          "endMs": 5891
+        },
+        {
+          "text": "网",
+          "startMs": 5891,
+          "endMs": 6024
+        },
+        {
+          "text": "四百九十七万",
+          "startMs": 6045,
+          "endMs": 6731
+        },
+        {
+          "text": "围观",
+          "startMs": 6742,
+          "endMs": 7090
+        },
+        {
+          "text": "实测",
+          "startMs": 7387,
+          "endMs": 7715
+        },
+        {
+          "text": "提速",
+          "startMs": 7725,
+          "endMs": 8012
+        },
+        {
+          "text": "百",
+          "startMs": 8023,
+          "endMs": 8207
+        },
+        {
+          "text": "倍",
+          "startMs": 8207,
+          "endMs": 8432
+        },
+        {
+          "text": "还",
+          "startMs": 8514,
+          "endMs": 8709
+        },
+        {
+          "text": "省",
+          "startMs": 8709,
+          "endMs": 8863
+        },
+        {
+          "text": "四成",
+          "startMs": 8863,
+          "endMs": 9160
+        },
+        {
+          "text": "额度",
+          "startMs": 9170,
+          "endMs": 9426
+        }
+      ]
+    },
+    {
+      "id": "scene-2-collage-prompts-1-2",
+      "type": "collage",
+      "narration": "第一句，别客气说帮我优化，直接下狠话：提速一百倍，删掉一半代码还不许报错！第二句，动工前先让它用自己的话复述目标，专治听偏白干！",
+      "visual": {
+        "kicker": "土豆姐核心提示词 · 上篇",
+        "bgImage": "episodes/poteto-lauren-prompts/assets/lauren_stage_1.jpg",
+        "emphasis": [
+          "提速一百倍",
+          "删掉一半代码",
+          "用自己的话复述",
+          "听偏白干"
+        ],
+        "redWords": [
+          "提速一百倍",
+          "听偏白干"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 顶流提示词拆解",
+          "issue": "X 爆款原帖核验",
+          "headline": "别客气！给 AI 下「妄想级」狠话",
+          "subhead": "客气只会换来小修小补，极端目标才能逼出底层重构",
+          "palette": "yellow",
+          "stamp": {
+            "text": "直接抄作业",
+            "at": "提速一百倍"
+          },
+          "items": [
+            {
+              "tag": "第 1 句 · 妄想症式提需求",
+              "stat": "497万浏览",
+              "title": "提速 100 倍，删一半代码不报错",
+              "text": "别说“帮我优化一下”，直接提极端目标，逼模型跳出局部凑合，实测有人跑出 552 倍提速。",
+              "src": "episodes/poteto-lauren-prompts/assets/lauren_stage_1.jpg",
+              "tone": "red"
+            },
+            {
+              "tag": "第 2 句 · 动工前先对齐",
+              "stat": "87万浏览",
+              "title": "用你自己的话复述我的目标",
+              "text": "写代码或做方案前先让它复述目标与问题，一条消息就能拦住理解跑偏、白干一小时。",
+              "src": "episodes/poteto-lauren-prompts/assets/lauren_stage_2.jpg",
+              "tone": "cyan",
+              "at": "第二句"
+            }
+          ],
+          "summary": {
+            "text": "狠话拉高上限 + 复述堵死跑偏 = 省下 80% 返工时间",
+            "tone": "yellow",
+            "at": "听偏白干"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "提速一百倍",
+            "volume": 0.6
+          },
+          {
+            "kind": "pop",
+            "at": "复述目标",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/poteto-lauren-prompts/scene-2-collage-prompts-1-2.mp3",
+      "durationInSeconds": 11.092,
+      "durationInFrames": 333,
+      "startFrame": 310,
+      "words": [
+        {
+          "text": "第一句",
+          "startMs": 91,
+          "endMs": 521
+        },
+        {
+          "text": "别",
+          "startMs": 757,
+          "endMs": 870
+        },
+        {
+          "text": "客气",
+          "startMs": 880,
+          "endMs": 1054
+        },
+        {
+          "text": "说",
+          "startMs": 1054,
+          "endMs": 1167
+        },
+        {
+          "text": "帮",
+          "startMs": 1187,
+          "endMs": 1279
+        },
+        {
+          "text": "我",
+          "startMs": 1280,
+          "endMs": 1341
+        },
+        {
+          "text": "优化",
+          "startMs": 1351,
+          "endMs": 1730
+        },
+        {
+          "text": "直接",
+          "startMs": 1946,
+          "endMs": 2182
+        },
+        {
+          "text": "下",
+          "startMs": 2191,
+          "endMs": 2334
+        },
+        {
+          "text": "狠话",
+          "startMs": 2335,
+          "endMs": 2683
+        },
+        {
+          "text": "提速",
+          "startMs": 3001,
+          "endMs": 3257
+        },
+        {
+          "text": "一百",
+          "startMs": 3277,
+          "endMs": 3502
+        },
+        {
+          "text": "倍",
+          "startMs": 3503,
+          "endMs": 3728
+        },
+        {
+          "text": "删掉",
+          "startMs": 3974,
+          "endMs": 4292
+        },
+        {
+          "text": "一半",
+          "startMs": 4302,
+          "endMs": 4527
+        },
+        {
+          "text": "代码",
+          "startMs": 4538,
+          "endMs": 4927
+        },
+        {
+          "text": "还",
+          "startMs": 5009,
+          "endMs": 5173
+        },
+        {
+          "text": "不许",
+          "startMs": 5173,
+          "endMs": 5357
+        },
+        {
+          "text": "报错",
+          "startMs": 5368,
+          "endMs": 5675
+        },
+        {
+          "text": "第二",
+          "startMs": 6137,
+          "endMs": 6352
+        },
+        {
+          "text": "句",
+          "startMs": 6352,
+          "endMs": 6608
+        },
+        {
+          "text": "动工",
+          "startMs": 6926,
+          "endMs": 7213
+        },
+        {
+          "text": "前",
+          "startMs": 7213,
+          "endMs": 7490
+        },
+        {
+          "text": "先",
+          "startMs": 7510,
+          "endMs": 7643
+        },
+        {
+          "text": "让",
+          "startMs": 7643,
+          "endMs": 7745
+        },
+        {
+          "text": "它",
+          "startMs": 7746,
+          "endMs": 7828
+        },
+        {
+          "text": "用",
+          "startMs": 7838,
+          "endMs": 7951
+        },
+        {
+          "text": "自己",
+          "startMs": 7971,
+          "endMs": 8135
+        },
+        {
+          "text": "的话",
+          "startMs": 8146,
+          "endMs": 8341
+        },
+        {
+          "text": "复述",
+          "startMs": 8361,
+          "endMs": 8597
+        },
+        {
+          "text": "目标",
+          "startMs": 8607,
+          "endMs": 8966
+        },
+        {
+          "text": "专治",
+          "startMs": 9191,
+          "endMs": 9529
+        },
+        {
+          "text": "听",
+          "startMs": 9539,
+          "endMs": 9682
+        },
+        {
+          "text": "偏",
+          "startMs": 9682,
+          "endMs": 9805
+        },
+        {
+          "text": "白干",
+          "startMs": 9816,
+          "endMs": 10144
+        }
+      ]
+    },
+    {
+      "id": "scene-3-collage-prompts-3-4",
+      "type": "collage",
+      "narration": "第三句，顺手加上讲实证、用数据证明，逼它真跑测试，彻底治好一本正经胡说八道！第四句最扎心：叫不出专业词，你就只能要到大路货！",
+      "visual": {
+        "kicker": "土豆姐核心提示词 · 下篇",
+        "bgImage": "episodes/poteto-lauren-prompts/assets/lauren_stage_3.jpg",
+        "emphasis": [
+          "讲实证",
+          "用数据证明",
+          "胡说八道",
+          "专业词",
+          "大路货"
+        ],
+        "redWords": [
+          "胡说八道",
+          "大路货"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 防幻觉与认知上限",
+          "issue": "196万浏览原帖",
+          "headline": "治好 AI 瞎编的 2 句终极咒语",
+          "subhead": "“所有人学了十年写代码，终极技能其实是写作文”",
+          "palette": "dark",
+          "stamp": {
+            "text": "反常识金句",
+            "at": "专业词"
+          },
+          "items": [
+            {
+              "tag": "第 3 句 · 实证作弊码",
+              "stat": "47万浏览",
+              "title": "be empirical · 用实跑数据证明",
+              "text": "别让它口头宣称“已修好”，强制跑测试、抓日志、拿真实数据说话，专治一本正经瞎编。",
+              "src": "episodes/poteto-lauren-prompts/assets/lauren_stage_3.jpg",
+              "tone": "green"
+            },
+            {
+              "tag": "第 4 句 · 词汇即天花板",
+              "stat": "149万浏览",
+              "title": "多学专业词，想不到就问不出",
+              "text": "说“做得丝滑点”没用；抛出渐进披露、乐观更新、土狼时间等精确术语，瞬间调出顶级方案。",
+              "src": "episodes/poteto-lauren-prompts/assets/yt_talk_thumb.jpg",
+              "tone": "yellow",
+              "at": "第四句"
+            }
+          ],
+          "summary": {
+            "text": "先让 AI 帮你把大白话翻译成行业专业词，再下达指令",
+            "tone": "yellow",
+            "at": "大路货"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "讲实证",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "专业词",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/poteto-lauren-prompts/scene-3-collage-prompts-3-4.mp3",
+      "durationInSeconds": 11.548,
+      "durationInFrames": 347,
+      "startFrame": 643,
+      "words": [
+        {
+          "text": "第三",
+          "startMs": 91,
+          "endMs": 388
+        },
+        {
+          "text": "句",
+          "startMs": 388,
+          "endMs": 634
+        },
+        {
+          "text": "顺手",
+          "startMs": 849,
+          "endMs": 1259
+        },
+        {
+          "text": "加上",
+          "startMs": 1269,
+          "endMs": 1535
+        },
+        {
+          "text": "讲",
+          "startMs": 1556,
+          "endMs": 1679
+        },
+        {
+          "text": "实证",
+          "startMs": 1689,
+          "endMs": 2048
+        },
+        {
+          "text": "用",
+          "startMs": 2284,
+          "endMs": 2458
+        },
+        {
+          "text": "数据",
+          "startMs": 2468,
+          "endMs": 2775
+        },
+        {
+          "text": "证明",
+          "startMs": 2786,
+          "endMs": 3186
+        },
+        {
+          "text": "逼",
+          "startMs": 3411,
+          "endMs": 3534
+        },
+        {
+          "text": "它",
+          "startMs": 3534,
+          "endMs": 3636
+        },
+        {
+          "text": "真",
+          "startMs": 3657,
+          "endMs": 3841
+        },
+        {
+          "text": "跑",
+          "startMs": 3841,
+          "endMs": 3974
+        },
+        {
+          "text": "测试",
+          "startMs": 3984,
+          "endMs": 4373
+        },
+        {
+          "text": "彻底",
+          "startMs": 4568,
+          "endMs": 4916
+        },
+        {
+          "text": "治好",
+          "startMs": 4927,
+          "endMs": 5173
+        },
+        {
+          "text": "一本正经",
+          "startMs": 5193,
+          "endMs": 5797
+        },
+        {
+          "text": "胡说八道",
+          "startMs": 5880,
+          "endMs": 6597
+        },
+        {
+          "text": "第",
+          "startMs": 7059,
+          "endMs": 7202
+        },
+        {
+          "text": "四",
+          "startMs": 7203,
+          "endMs": 7367
+        },
+        {
+          "text": "句",
+          "startMs": 7367,
+          "endMs": 7480
+        },
+        {
+          "text": "最",
+          "startMs": 7500,
+          "endMs": 7623
+        },
+        {
+          "text": "扎心",
+          "startMs": 7623,
+          "endMs": 8043
+        },
+        {
+          "text": "叫",
+          "startMs": 8350,
+          "endMs": 8534
+        },
+        {
+          "text": "不",
+          "startMs": 8535,
+          "endMs": 8617
+        },
+        {
+          "text": "出",
+          "startMs": 8617,
+          "endMs": 8740
+        },
+        {
+          "text": "专业词",
+          "startMs": 8760,
+          "endMs": 9252
+        },
+        {
+          "text": "你",
+          "startMs": 9508,
+          "endMs": 9600
+        },
+        {
+          "text": "就",
+          "startMs": 9611,
+          "endMs": 9693
+        },
+        {
+          "text": "只能",
+          "startMs": 9703,
+          "endMs": 9898
+        },
+        {
+          "text": "要",
+          "startMs": 9908,
+          "endMs": 10010
+        },
+        {
+          "text": "到",
+          "startMs": 10010,
+          "endMs": 10102
+        },
+        {
+          "text": "大路货",
+          "startMs": 10123,
+          "endMs": 10584
+        }
+      ]
+    },
+    {
+      "id": "scene-4-diagram-pyramid",
+      "type": "diagram",
+      "narration": "最反常识的是，她建议先删掉几万字的规则文档！别一上来堆插件，先裸跑，同一个错犯两次，再固化成自动检查卡死！",
+      "visual": {
+        "kicker": "核心工程观 · 倒金字塔法则",
+        "title": "为什么越写长规则，AI 越容易降智？",
+        "bgImage": "episodes/poteto-lauren-prompts/assets/yt_talk_thumb.jpg",
+        "emphasis": [
+          "删掉几万字",
+          "先裸跑",
+          "错犯两次",
+          "自动检查卡死"
+        ],
+        "redWords": [
+          "删掉几万字",
+          "自动检查卡死"
+        ],
+        "diagram": {
+          "stageTag": "THE POTETO PYRAMID",
+          "lanes": [
+            {
+              "label": "❌ 传统堆长文档（90%人踩坑）",
+              "status": "占满上下文 · 越写越笨",
+              "tone": "red",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "📄",
+                  "label": "几万字规则",
+                  "sub": "口头叮嘱易失效"
+                },
+                {
+                  "icon": "🔌",
+                  "label": "狂装插件包",
+                  "sub": "79/81 份从未打开"
+                },
+                {
+                  "icon": "😵",
+                  "label": "AI 降智跑偏",
+                  "sub": "Token 白白烧光"
+                }
+              ]
+            },
+            {
+              "label": "✅ 土豆姐倒金字塔（高信任工程）",
+              "status": "硬约束 · 省额度提速",
+              "tone": "green",
+              "at": "先裸跑",
+              "nodes": [
+                {
+                  "icon": "🏃",
+                  "label": "极简裸跑",
+                  "sub": "观察真实翻车点"
+                },
+                {
+                  "icon": "🛡️",
+                  "label": "错两次固化",
+                  "sub": "转成类型/Lint/测试"
+                },
+                {
+                  "icon": "⚡",
+                  "label": "机器自动卡错",
+                  "sub": "不靠嘴说靠代码拦"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "text": "能用代码和测试自动拦住的错，绝不写进提示词废话里",
+            "tone": "yellow",
+            "at": "自动检查卡死"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "删掉几万字",
+            "volume": 0.55
+          },
+          {
+            "kind": "ding",
+            "at": "先裸跑",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/poteto-lauren-prompts/scene-4-diagram-pyramid.mp3",
+      "durationInSeconds": 9.436,
+      "durationInFrames": 284,
+      "startFrame": 990,
+      "words": [
+        {
+          "text": "最",
+          "startMs": 91,
+          "endMs": 316
+        },
+        {
+          "text": "反常识",
+          "startMs": 316,
+          "endMs": 767
+        },
+        {
+          "text": "的",
+          "startMs": 767,
+          "endMs": 859
+        },
+        {
+          "text": "是",
+          "startMs": 859,
+          "endMs": 1125
+        },
+        {
+          "text": "她",
+          "startMs": 1392,
+          "endMs": 1525
+        },
+        {
+          "text": "建议",
+          "startMs": 1536,
+          "endMs": 1741
+        },
+        {
+          "text": "先",
+          "startMs": 1761,
+          "endMs": 1904
+        },
+        {
+          "text": "删掉",
+          "startMs": 1904,
+          "endMs": 2201
+        },
+        {
+          "text": "几万",
+          "startMs": 2222,
+          "endMs": 2581
+        },
+        {
+          "text": "字",
+          "startMs": 2581,
+          "endMs": 2663
+        },
+        {
+          "text": "的",
+          "startMs": 2663,
+          "endMs": 2735
+        },
+        {
+          "text": "规则",
+          "startMs": 2755,
+          "endMs": 3083
+        },
+        {
+          "text": "文档",
+          "startMs": 3093,
+          "endMs": 3400
+        },
+        {
+          "text": "别",
+          "startMs": 3863,
+          "endMs": 3996
+        },
+        {
+          "text": "一",
+          "startMs": 3996,
+          "endMs": 4068
+        },
+        {
+          "text": "上来",
+          "startMs": 4068,
+          "endMs": 4263
+        },
+        {
+          "text": "堆",
+          "startMs": 4283,
+          "endMs": 4365
+        },
+        {
+          "text": "插件",
+          "startMs": 4365,
+          "endMs": 4754
+        },
+        {
+          "text": "先",
+          "startMs": 4980,
+          "endMs": 5164
+        },
+        {
+          "text": "裸跑",
+          "startMs": 5164,
+          "endMs": 5523
+        },
+        {
+          "text": "同",
+          "startMs": 5809,
+          "endMs": 5983
+        },
+        {
+          "text": "一个",
+          "startMs": 5984,
+          "endMs": 6127
+        },
+        {
+          "text": "错犯",
+          "startMs": 6148,
+          "endMs": 6425
+        },
+        {
+          "text": "两次",
+          "startMs": 6434,
+          "endMs": 6854
+        },
+        {
+          "text": "再",
+          "startMs": 7070,
+          "endMs": 7254
+        },
+        {
+          "text": "固",
+          "startMs": 7254,
+          "endMs": 7346
+        },
+        {
+          "text": "化成",
+          "startMs": 7357,
+          "endMs": 7634
+        },
+        {
+          "text": "自动",
+          "startMs": 7654,
+          "endMs": 7890
+        },
+        {
+          "text": "检查",
+          "startMs": 7900,
+          "endMs": 8146
+        },
+        {
+          "text": "卡",
+          "startMs": 8156,
+          "endMs": 8320
+        },
+        {
+          "text": "死",
+          "startMs": 8320,
+          "endMs": 8504
+        }
+      ]
+    },
+    {
+      "id": "scene-5-media-benchmark",
+      "type": "media",
+      "narration": "有开发者按这套提示词跑了十八轮盲测：砍掉九成废话文档后，额度直省四成一，干活快了一点六倍！原话我都整理好了，先收藏防走丢！",
+      "visual": {
+        "kicker": "真实盲测实证 · 18 轮对比数据",
+        "title": "砍掉 88.9% 废话文档：省 41% 额度、快 1.63 倍",
+        "bgImage": "episodes/poteto-lauren-prompts/assets/benchmark_lawrence.jpg",
+        "emphasis": [
+          "十八轮盲测",
+          "九成废话",
+          "直省四成一",
+          "一点六倍",
+          "先收藏"
+        ],
+        "redWords": [
+          "直省四成一",
+          "一点六倍"
+        ],
+        "media": {
+          "src": "episodes/poteto-lauren-prompts/assets/benchmark_lawrence.jpg",
+          "aspect": "4:3",
+          "badge": "📊 @LawrenceW_Zen 18 轮盲测实录",
+          "caption": "提示词体积 -88.9% · 输入省 41% Token（桌面端省 68%）· 速度暴涨 1.63 倍",
+          "pan": "zoom-in"
+        },
+        "explain": {
+          "text": "模型越强，提示词越短：目标明确 + 实跑验收才是王道",
+          "at": "一点六倍"
+        },
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【提示词】领全套原话 👇",
+          "at": "先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "直省四成一",
+            "volume": 0.6
+          },
+          {
+            "kind": "ding",
+            "at": "先收藏",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/poteto-lauren-prompts/scene-5-media-benchmark.mp3",
+      "durationInSeconds": 11.26,
+      "durationInFrames": 338,
+      "startFrame": 1274,
+      "words": [
+        {
+          "text": "有",
+          "startMs": 91,
+          "endMs": 234
+        },
+        {
+          "text": "开发者",
+          "startMs": 245,
+          "endMs": 706
+        },
+        {
+          "text": "按",
+          "startMs": 706,
+          "endMs": 870
+        },
+        {
+          "text": "这",
+          "startMs": 890,
+          "endMs": 951
+        },
+        {
+          "text": "套",
+          "startMs": 952,
+          "endMs": 1054
+        },
+        {
+          "text": "提示",
+          "startMs": 1064,
+          "endMs": 1474
+        },
+        {
+          "text": "词跑",
+          "startMs": 1566,
+          "endMs": 1853
+        },
+        {
+          "text": "了",
+          "startMs": 1853,
+          "endMs": 1925
+        },
+        {
+          "text": "十八",
+          "startMs": 1935,
+          "endMs": 2171
+        },
+        {
+          "text": "轮",
+          "startMs": 2171,
+          "endMs": 2263
+        },
+        {
+          "text": "盲测",
+          "startMs": 2273,
+          "endMs": 2662
+        },
+        {
+          "text": "砍掉",
+          "startMs": 2991,
+          "endMs": 3370
+        },
+        {
+          "text": "九成",
+          "startMs": 3390,
+          "endMs": 3697
+        },
+        {
+          "text": "废",
+          "startMs": 3698,
+          "endMs": 3852
+        },
+        {
+          "text": "话文",
+          "startMs": 3861,
+          "endMs": 4117
+        },
+        {
+          "text": "档",
+          "startMs": 4118,
+          "endMs": 4251
+        },
+        {
+          "text": "后",
+          "startMs": 4251,
+          "endMs": 4507
+        },
+        {
+          "text": "额度",
+          "startMs": 4835,
+          "endMs": 5101
+        },
+        {
+          "text": "直",
+          "startMs": 5111,
+          "endMs": 5244
+        },
+        {
+          "text": "省",
+          "startMs": 5245,
+          "endMs": 5399
+        },
+        {
+          "text": "四成一",
+          "startMs": 5419,
+          "endMs": 5921
+        },
+        {
+          "text": "干活",
+          "startMs": 6085,
+          "endMs": 6382
+        },
+        {
+          "text": "快",
+          "startMs": 6392,
+          "endMs": 6515
+        },
+        {
+          "text": "了",
+          "startMs": 6515,
+          "endMs": 6566
+        },
+        {
+          "text": "一点六",
+          "startMs": 6587,
+          "endMs": 6925
+        },
+        {
+          "text": "倍",
+          "startMs": 6925,
+          "endMs": 7109
+        },
+        {
+          "text": "原话",
+          "startMs": 7561,
+          "endMs": 8227
+        },
+        {
+          "text": "我",
+          "startMs": 8309,
+          "endMs": 8422
+        },
+        {
+          "text": "都",
+          "startMs": 8422,
+          "endMs": 8483
+        },
+        {
+          "text": "整理",
+          "startMs": 8494,
+          "endMs": 8678
+        },
+        {
+          "text": "好",
+          "startMs": 8689,
+          "endMs": 8832
+        },
+        {
+          "text": "了",
+          "startMs": 8832,
+          "endMs": 9016
+        },
+        {
+          "text": "先",
+          "startMs": 9365,
+          "endMs": 9560
+        },
+        {
+          "text": "收藏",
+          "startMs": 9570,
+          "endMs": 9836
+        },
+        {
+          "text": "防",
+          "startMs": 9857,
+          "endMs": 9980
+        },
+        {
+          "text": "走丢",
+          "startMs": 9980,
+          "endMs": 10318
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "想要全套中英原话清单，评论区打提示词！关注我，每天拆一个顶级实战技巧！",
+      "visual": {
+        "kicker": "一键抄作业 · 土豆姐四步法",
+        "bgImage": "episodes/poteto-lauren-prompts/assets/yt_talk_thumb.jpg",
+        "emphasis": [
+          "原话清单",
+          "打提示词",
+          "关注我"
+        ],
+        "checklist": [
+          {
+            "text": "① 提妄想级大目标（提速100倍 / 删半代码）",
+            "tone": "yellow"
+          },
+          {
+            "text": "② 动工前先复述目标 + 验收加【讲实证】",
+            "tone": "cyan"
+          },
+          {
+            "text": "③ 删冗余规则文档，错两次直接写硬检查",
+            "tone": "green"
+          }
+        ],
+        "question": "评论区打【提示词】领 4 句原话 + 12 套大白话模板 👇",
+        "cta": "关注 AI风向标 · 每天拆 1 个顶流 AI 实战技巧",
+        "engagePrompt": {
+          "text": "💬 评论区打【提示词】领全套清单 · 站队扣 1 或 2 👇",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "打提示词",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/poteto-lauren-prompts/scene-6-outro.mp3",
+      "durationInSeconds": 6.888,
+      "durationInFrames": 207,
+      "startFrame": 1612,
+      "words": [
+        {
+          "text": "想要",
+          "startMs": 91,
+          "endMs": 398
+        },
+        {
+          "text": "全套",
+          "startMs": 409,
+          "endMs": 768
+        },
+        {
+          "text": "中",
+          "startMs": 788,
+          "endMs": 952
+        },
+        {
+          "text": "英",
+          "startMs": 952,
+          "endMs": 1085
+        },
+        {
+          "text": "原话",
+          "startMs": 1095,
+          "endMs": 1341
+        },
+        {
+          "text": "清单",
+          "startMs": 1351,
+          "endMs": 1710
+        },
+        {
+          "text": "评论区",
+          "startMs": 1966,
+          "endMs": 2448
+        },
+        {
+          "text": "打",
+          "startMs": 2468,
+          "endMs": 2652
+        },
+        {
+          "text": "提示词",
+          "startMs": 2652,
+          "endMs": 3154
+        },
+        {
+          "text": "关注",
+          "startMs": 3617,
+          "endMs": 3945
+        },
+        {
+          "text": "我",
+          "startMs": 3945,
+          "endMs": 4242
+        },
+        {
+          "text": "每天",
+          "startMs": 4529,
+          "endMs": 4847
+        },
+        {
+          "text": "拆",
+          "startMs": 4857,
+          "endMs": 4980
+        },
+        {
+          "text": "一个",
+          "startMs": 4980,
+          "endMs": 5103
+        },
+        {
+          "text": "顶级",
+          "startMs": 5123,
+          "endMs": 5359
+        },
+        {
+          "text": "实战",
+          "startMs": 5369,
+          "endMs": 5707
+        },
+        {
+          "text": "技巧",
+          "startMs": 5717,
+          "endMs": 6045
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cyber_drive.mp3",
+  "totalDurationInFrames": 1819
+}

@@ -1,0 +1,1119 @@
+{
+  "slug": "trendradar-finance-monitor",
+  "title": "4.5万星神器！财联社加全网热搜自动盯盘推微信",
+  "shortTitle": "4万星全网热点财经监控神器",
+  "coverTitle": [
+    "4.5万星",
+    "AI帮你盯热搜"
+  ],
+  "coverImage": "episodes/trendradar-finance-monitor/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "📡",
+      "label": "盯35个平台",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "📈",
+      "label": "财联社快讯",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "💬",
+      "label": "1分钟推微信",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "免编程开源",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "GitHub 4.5 万星开源舆情与热点雷达 sansan0/TrendRadar：24 小时自动监控财联社、华尔街见闻、抖音、知乎、B站等 35 个平台，关键词命中 1 分钟推送到微信/飞书/钉钉，还能用 AI 对话做趋势和情感分析，无需编程！",
+  "tags": [
+    "GitHub",
+    "开源神器",
+    "财经资讯",
+    "信息差",
+    "效率工具"
+  ],
+  "pinQuestion": "想要这个 4.5 万星全网热点与财经盯盘神器的 GitHub 地址和零代码配置法，评论区直接打【开源】或【盯盘】！你最想监控哪个行业或关键词？",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "capital_game",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破四点五万星！还在十几个软件里来回刷财经快讯和热搜？这款免编程开源雷达，帮你二十四小时全自动盯盘，一有异动一分钟直接推到微信！",
+      "visual": {
+        "kicker": "打工人信息差武器 · 4.5 万星",
+        "emphasis": [
+          "四点五万星",
+          "全自动盯盘",
+          "一分钟直接推到微信"
+        ],
+        "redWords": [
+          "四点五万星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/trendradar-finance-monitor/images/hero.jpg",
+            "episodes/trendradar-finance-monitor/images/ui_1.jpg",
+            "episodes/trendradar-finance-monitor/images/ui_2.jpg"
+          ],
+          "fallbackImage": "episodes/trendradar-finance-monitor/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "📡 sansan0/TrendRadar · 45.2k ⭐",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "每天刷 10 个软件还是慢人一步？",
+            "tone": "white",
+            "at": "全自动盯盘"
+          },
+          {
+            "text": "4.5万星雷达：35大平台异动秒推微信！",
+            "tone": "yellow",
+            "at": "一分钟直接推到微信"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "四点五万星",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "一分钟直接推到微信",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/trendradar-finance-monitor/scene-1-video-hook.mp3",
+      "durationInSeconds": 12.012,
+      "durationInFrames": 361,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "刚刚",
+          "startMs": 91,
+          "endMs": 411
+        },
+        {
+          "text": "飙破",
+          "startMs": 422,
+          "endMs": 763
+        },
+        {
+          "text": "四点五万星",
+          "startMs": 783,
+          "endMs": 1620
+        },
+        {
+          "text": "还",
+          "startMs": 2087,
+          "endMs": 2294
+        },
+        {
+          "text": "在",
+          "startMs": 2293,
+          "endMs": 2376
+        },
+        {
+          "text": "十几",
+          "startMs": 2397,
+          "endMs": 2655
+        },
+        {
+          "text": "个",
+          "startMs": 2655,
+          "endMs": 2707
+        },
+        {
+          "text": "软件",
+          "startMs": 2717,
+          "endMs": 3027
+        },
+        {
+          "text": "里",
+          "startMs": 3027,
+          "endMs": 3275
+        },
+        {
+          "text": "来",
+          "startMs": 3368,
+          "endMs": 3513
+        },
+        {
+          "text": "回刷",
+          "startMs": 3512,
+          "endMs": 3843
+        },
+        {
+          "text": "财经",
+          "startMs": 3864,
+          "endMs": 4143
+        },
+        {
+          "text": "快讯",
+          "startMs": 4153,
+          "endMs": 4463
+        },
+        {
+          "text": "和",
+          "startMs": 4483,
+          "endMs": 4555
+        },
+        {
+          "text": "热搜",
+          "startMs": 4566,
+          "endMs": 4938
+        },
+        {
+          "text": "这",
+          "startMs": 5413,
+          "endMs": 5578
+        },
+        {
+          "text": "款",
+          "startMs": 5578,
+          "endMs": 5743
+        },
+        {
+          "text": "免",
+          "startMs": 5764,
+          "endMs": 5898
+        },
+        {
+          "text": "编程",
+          "startMs": 5899,
+          "endMs": 6281
+        },
+        {
+          "text": "开源",
+          "startMs": 6302,
+          "endMs": 6550
+        },
+        {
+          "text": "雷达",
+          "startMs": 6560,
+          "endMs": 6932
+        },
+        {
+          "text": "帮",
+          "startMs": 7231,
+          "endMs": 7376
+        },
+        {
+          "text": "你",
+          "startMs": 7376,
+          "endMs": 7459
+        },
+        {
+          "text": "二十四小时",
+          "startMs": 7479,
+          "endMs": 8057
+        },
+        {
+          "text": "全自动",
+          "startMs": 8078,
+          "endMs": 8522
+        },
+        {
+          "text": "盯",
+          "startMs": 8533,
+          "endMs": 8688
+        },
+        {
+          "text": "盘",
+          "startMs": 8688,
+          "endMs": 8967
+        },
+        {
+          "text": "一",
+          "startMs": 9287,
+          "endMs": 9390
+        },
+        {
+          "text": "有",
+          "startMs": 9390,
+          "endMs": 9493
+        },
+        {
+          "text": "异动",
+          "startMs": 9504,
+          "endMs": 9752
+        },
+        {
+          "text": "一分钟",
+          "startMs": 9752,
+          "endMs": 10165
+        },
+        {
+          "text": "直接",
+          "startMs": 10186,
+          "endMs": 10548
+        },
+        {
+          "text": "推",
+          "startMs": 10558,
+          "endMs": 10682
+        },
+        {
+          "text": "到",
+          "startMs": 10682,
+          "endMs": 10754
+        },
+        {
+          "text": "微信",
+          "startMs": 10764,
+          "endMs": 11095
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "它叫 TrendRadar，一口气接通财联社、华尔街见闻、知乎、抖音等三十五个主流平台。你只管填上关心的板块、公司或行业词，垃圾八卦自动过滤！",
+      "visual": {
+        "kicker": "官方界面实拍 · 精准去噪",
+        "title": "同时盯紧 35 个平台，只推你关心的真情报",
+        "titleAt": "三十五个主流平台",
+        "bgImage": "episodes/trendradar-finance-monitor/images/ui_1.jpg",
+        "emphasis": [
+          "财联社、华尔街见闻",
+          "三十五个主流平台",
+          "垃圾八卦自动过滤"
+        ],
+        "redWords": [
+          "垃圾八卦自动过滤"
+        ],
+        "media": {
+          "src": "episodes/trendradar-finance-monitor/images/ui_1.jpg",
+          "aspect": "16:9",
+          "badge": "📈 财联社 + 华尔街见闻 + 全网热榜",
+          "caption": "按自定义关键词实时筛选，支持个人微信、企微、飞书、钉钉与邮件推送",
+          "pan": "zoom-in",
+          "at": "财联社、华尔街见闻"
+        },
+        "explain": {
+          "text": "告别算法喂垃圾信息，让工具反过来替你筛选高价值行业信号",
+          "at": "垃圾八卦自动过滤"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "垃圾八卦自动过滤",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/trendradar-finance-monitor/scene-2-media-ui.mp3",
+      "durationInSeconds": 11.692,
+      "durationInFrames": 351,
+      "startFrame": 361,
+      "words": [
+        {
+          "text": "它",
+          "startMs": 91,
+          "endMs": 256
+        },
+        {
+          "text": "叫",
+          "startMs": 257,
+          "endMs": 443
+        },
+        {
+          "text": "TrendRadar",
+          "startMs": 463,
+          "endMs": 1083
+        },
+        {
+          "text": "一口气",
+          "startMs": 1352,
+          "endMs": 1807
+        },
+        {
+          "text": "接通",
+          "startMs": 1817,
+          "endMs": 2055
+        },
+        {
+          "text": "财联社",
+          "startMs": 2075,
+          "endMs": 2561
+        },
+        {
+          "text": "华尔街",
+          "startMs": 2715,
+          "endMs": 3128
+        },
+        {
+          "text": "见闻",
+          "startMs": 3139,
+          "endMs": 3532
+        },
+        {
+          "text": "知乎",
+          "startMs": 3686,
+          "endMs": 4099
+        },
+        {
+          "text": "抖音",
+          "startMs": 4327,
+          "endMs": 4678
+        },
+        {
+          "text": "等",
+          "startMs": 4678,
+          "endMs": 4833
+        },
+        {
+          "text": "三十五",
+          "startMs": 4854,
+          "endMs": 5247
+        },
+        {
+          "text": "个",
+          "startMs": 5246,
+          "endMs": 5370
+        },
+        {
+          "text": "主流",
+          "startMs": 5391,
+          "endMs": 5618
+        },
+        {
+          "text": "平台",
+          "startMs": 5628,
+          "endMs": 5959
+        },
+        {
+          "text": "你",
+          "startMs": 6426,
+          "endMs": 6581
+        },
+        {
+          "text": "只管",
+          "startMs": 6591,
+          "endMs": 6808
+        },
+        {
+          "text": "填",
+          "startMs": 6818,
+          "endMs": 6963
+        },
+        {
+          "text": "上",
+          "startMs": 6963,
+          "endMs": 7108
+        },
+        {
+          "text": "关心",
+          "startMs": 7128,
+          "endMs": 7366
+        },
+        {
+          "text": "的",
+          "startMs": 7366,
+          "endMs": 7418
+        },
+        {
+          "text": "板块",
+          "startMs": 7428,
+          "endMs": 7821
+        },
+        {
+          "text": "公司",
+          "startMs": 8151,
+          "endMs": 8606
+        },
+        {
+          "text": "或",
+          "startMs": 8698,
+          "endMs": 8832
+        },
+        {
+          "text": "行业",
+          "startMs": 8843,
+          "endMs": 9101
+        },
+        {
+          "text": "词",
+          "startMs": 9101,
+          "endMs": 9380
+        },
+        {
+          "text": "垃圾",
+          "startMs": 9638,
+          "endMs": 9927
+        },
+        {
+          "text": "八卦",
+          "startMs": 9938,
+          "endMs": 10207
+        },
+        {
+          "text": "自动",
+          "startMs": 10227,
+          "endMs": 10465
+        },
+        {
+          "text": "过滤",
+          "startMs": 10475,
+          "endMs": 10723
+        }
+      ]
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "更绝的是它内置了十三款智能分析工具，你可以直接用大白话问它：过去一周黄金或芯片舆情是偏多还是偏空，几秒给你拉出完整趋势复盘！",
+      "visual": {
+        "kicker": "为什么职场和投资人都在用？",
+        "bgImage": "episodes/trendradar-finance-monitor/images/ui_2.jpg",
+        "emphasis": [
+          "十三款智能分析工具",
+          "偏多还是偏空",
+          "完整趋势复盘"
+        ],
+        "redWords": [
+          "完整趋势复盘"
+        ],
+        "collage": {
+          "masthead": "信息差提效工具实测",
+          "issue": "45.2K STARS",
+          "headline": "把每天 1 小时刷资讯，压成 1 分钟看简报",
+          "subhead": "免写代码 · 支持一键云端托管或本地容器",
+          "palette": "dark",
+          "stamp": {
+            "text": "职场必藏",
+            "at": "完整趋势复盘"
+          },
+          "items": [
+            {
+              "tag": "能力 01 · 全天候盯盘",
+              "title": "财联社、华尔街见闻与热搜同步扫，命中关键词 1 分钟推微信。",
+              "stat": "35平台",
+              "src": "episodes/trendradar-finance-monitor/images/hero.jpg",
+              "at": "十三款智能分析工具"
+            },
+            {
+              "tag": "能力 02 · AI 深度复盘",
+              "title": "内置 13 种趋势与情感分析工具，大白话追问立马出总结。",
+              "stat": "13工具",
+              "src": "episodes/trendradar-finance-monitor/images/ui_2.jpg",
+              "at": "完整趋势复盘"
+            }
+          ],
+          "summary": {
+            "text": "盯财经、追竞品、做自媒体找选题，一套开源雷达全包圆",
+            "at": "完整趋势复盘"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "完整趋势复盘",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/trendradar-finance-monitor/scene-3-collage-cost.mp3",
+      "durationInSeconds": 10.396,
+      "durationInFrames": 312,
+      "startFrame": 712,
+      "words": [
+        {
+          "text": "更",
+          "startMs": 91,
+          "endMs": 267
+        },
+        {
+          "text": "绝",
+          "startMs": 267,
+          "endMs": 370
+        },
+        {
+          "text": "的",
+          "startMs": 370,
+          "endMs": 442
+        },
+        {
+          "text": "是",
+          "startMs": 453,
+          "endMs": 546
+        },
+        {
+          "text": "它",
+          "startMs": 546,
+          "endMs": 649
+        },
+        {
+          "text": "内置",
+          "startMs": 660,
+          "endMs": 867
+        },
+        {
+          "text": "了",
+          "startMs": 866,
+          "endMs": 949
+        },
+        {
+          "text": "十三",
+          "startMs": 969,
+          "endMs": 1248
+        },
+        {
+          "text": "款",
+          "startMs": 1248,
+          "endMs": 1413
+        },
+        {
+          "text": "智能",
+          "startMs": 1434,
+          "endMs": 1620
+        },
+        {
+          "text": "分析",
+          "startMs": 1631,
+          "endMs": 1838
+        },
+        {
+          "text": "工具",
+          "startMs": 1848,
+          "endMs": 2148
+        },
+        {
+          "text": "你",
+          "startMs": 2436,
+          "endMs": 2570
+        },
+        {
+          "text": "可以",
+          "startMs": 2581,
+          "endMs": 2736
+        },
+        {
+          "text": "直接",
+          "startMs": 2746,
+          "endMs": 2942
+        },
+        {
+          "text": "用",
+          "startMs": 2953,
+          "endMs": 3087
+        },
+        {
+          "text": "大白话",
+          "startMs": 3087,
+          "endMs": 3428
+        },
+        {
+          "text": "问",
+          "startMs": 3438,
+          "endMs": 3562
+        },
+        {
+          "text": "它",
+          "startMs": 3562,
+          "endMs": 3841
+        },
+        {
+          "text": "过去",
+          "startMs": 4120,
+          "endMs": 4420
+        },
+        {
+          "text": "一",
+          "startMs": 4430,
+          "endMs": 4575
+        },
+        {
+          "text": "周",
+          "startMs": 4575,
+          "endMs": 4823
+        },
+        {
+          "text": "黄金",
+          "startMs": 4916,
+          "endMs": 5391
+        },
+        {
+          "text": "或",
+          "startMs": 5412,
+          "endMs": 5526
+        },
+        {
+          "text": "芯片",
+          "startMs": 5536,
+          "endMs": 5815
+        },
+        {
+          "text": "舆情",
+          "startMs": 5825,
+          "endMs": 6197
+        },
+        {
+          "text": "是",
+          "startMs": 6217,
+          "endMs": 6331
+        },
+        {
+          "text": "偏",
+          "startMs": 6341,
+          "endMs": 6568
+        },
+        {
+          "text": "多",
+          "startMs": 6569,
+          "endMs": 6745
+        },
+        {
+          "text": "还是",
+          "startMs": 6765,
+          "endMs": 7034
+        },
+        {
+          "text": "偏空",
+          "startMs": 7044,
+          "endMs": 7416
+        },
+        {
+          "text": "几",
+          "startMs": 7746,
+          "endMs": 7922
+        },
+        {
+          "text": "秒",
+          "startMs": 7922,
+          "endMs": 8046
+        },
+        {
+          "text": "给",
+          "startMs": 8067,
+          "endMs": 8129
+        },
+        {
+          "text": "你",
+          "startMs": 8128,
+          "endMs": 8190
+        },
+        {
+          "text": "拉出",
+          "startMs": 8201,
+          "endMs": 8490
+        },
+        {
+          "text": "完整",
+          "startMs": 8511,
+          "endMs": 8811
+        },
+        {
+          "text": "趋势",
+          "startMs": 8831,
+          "endMs": 9069
+        },
+        {
+          "text": "复盘",
+          "startMs": 9079,
+          "endMs": 9441
+        }
+      ]
+    },
+    {
+      "id": "scene-4-diagram-flow",
+      "type": "diagram",
+      "narration": "全程不需要懂代码，照着中文文档填好关键词和推送通道，一分钟就能在手机上收到专属早晚报，真正把算法变成替你打工的情报员！",
+      "visual": {
+        "kicker": "零代码运行链路",
+        "bgImage": "episodes/trendradar-finance-monitor/images/hero.jpg",
+        "emphasis": [
+          "不需要懂代码",
+          "专属早晚报",
+          "替你打工的情报员"
+        ],
+        "redWords": [
+          "不需要懂代码"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领配置地址 👇",
+          "at": "替你打工的情报员",
+          "icon": "📡",
+          "tone": "yellow"
+        },
+        "diagram": {
+          "stageTag": "24 小时自动化舆情雷达",
+          "lanes": [
+            {
+              "label": "多源采集",
+              "nodes": [
+                {
+                  "sub": "财联社 / 华尔街见闻 / 抖音知乎",
+                  "label": "35 个主流平台",
+                  "icon": "⚡"
+                },
+                {
+                  "sub": "只抓自选股、行业与竞品动态",
+                  "label": "关键词智能降噪",
+                  "icon": "🚀"
+                }
+              ],
+              "tone": "cyan"
+            },
+            {
+              "label": "触达与分析",
+              "nodes": [
+                {
+                  "sub": "微信 / 飞书 / 钉钉 / 邮件",
+                  "label": "1 分钟直推手机",
+                  "icon": "🔧"
+                },
+                {
+                  "sub": "趋势追踪 + 情感分析一键出图",
+                  "label": "MCP 对话深挖",
+                  "icon": "✨"
+                }
+              ],
+              "tone": "green"
+            }
+          ],
+          "summary": {
+            "text": "纯中文保姆级文档，免费开源零订阅费",
+            "tone": "yellow"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "不需要懂代码",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/trendradar-finance-monitor/scene-4-diagram-flow.mp3",
+      "durationInSeconds": 10.108,
+      "durationInFrames": 304,
+      "startFrame": 1024,
+      "words": [
+        {
+          "text": "全程",
+          "startMs": 91,
+          "endMs": 463
+        },
+        {
+          "text": "不",
+          "startMs": 484,
+          "endMs": 567
+        },
+        {
+          "text": "需要",
+          "startMs": 567,
+          "endMs": 732
+        },
+        {
+          "text": "懂",
+          "startMs": 752,
+          "endMs": 855
+        },
+        {
+          "text": "代码",
+          "startMs": 866,
+          "endMs": 1238
+        },
+        {
+          "text": "照着",
+          "startMs": 1414,
+          "endMs": 1652
+        },
+        {
+          "text": "中文",
+          "startMs": 1662,
+          "endMs": 2137
+        },
+        {
+          "text": "文档",
+          "startMs": 2219,
+          "endMs": 2550
+        },
+        {
+          "text": "填好",
+          "startMs": 2550,
+          "endMs": 2798
+        },
+        {
+          "text": "关键词",
+          "startMs": 2808,
+          "endMs": 3325
+        },
+        {
+          "text": "和",
+          "startMs": 3345,
+          "endMs": 3428
+        },
+        {
+          "text": "推送",
+          "startMs": 3438,
+          "endMs": 3676
+        },
+        {
+          "text": "通道",
+          "startMs": 3686,
+          "endMs": 4017
+        },
+        {
+          "text": "一分钟",
+          "startMs": 4296,
+          "endMs": 4720
+        },
+        {
+          "text": "就",
+          "startMs": 4740,
+          "endMs": 4843
+        },
+        {
+          "text": "能",
+          "startMs": 4843,
+          "endMs": 4926
+        },
+        {
+          "text": "在",
+          "startMs": 4926,
+          "endMs": 5009
+        },
+        {
+          "text": "手机",
+          "startMs": 5019,
+          "endMs": 5298
+        },
+        {
+          "text": "上",
+          "startMs": 5298,
+          "endMs": 5556
+        },
+        {
+          "text": "收到",
+          "startMs": 5649,
+          "endMs": 5959
+        },
+        {
+          "text": "专属",
+          "startMs": 5980,
+          "endMs": 6269
+        },
+        {
+          "text": "早晚",
+          "startMs": 6279,
+          "endMs": 6568
+        },
+        {
+          "text": "报",
+          "startMs": 6569,
+          "endMs": 6776
+        },
+        {
+          "text": "真正",
+          "startMs": 7013,
+          "endMs": 7354
+        },
+        {
+          "text": "把",
+          "startMs": 7364,
+          "endMs": 7447
+        },
+        {
+          "text": "算法",
+          "startMs": 7457,
+          "endMs": 7839
+        },
+        {
+          "text": "变成",
+          "startMs": 7850,
+          "endMs": 8098
+        },
+        {
+          "text": "替",
+          "startMs": 8118,
+          "endMs": 8232
+        },
+        {
+          "text": "你",
+          "startMs": 8232,
+          "endMs": 8304
+        },
+        {
+          "text": "打工",
+          "startMs": 8314,
+          "endMs": 8572
+        },
+        {
+          "text": "的",
+          "startMs": 8573,
+          "endMs": 8635
+        },
+        {
+          "text": "情报员",
+          "startMs": 8645,
+          "endMs": 9151
+        }
+      ]
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你会用它盯财经快讯扣一，还是抓行业热点扣二？关注每天扒神器！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "bgImage": "episodes/trendradar-finance-monitor/images/hero.jpg",
+        "emphasis": [
+          "财经快讯扣一",
+          "行业热点扣二",
+          "扒神器"
+        ],
+        "engagePrompt": {
+          "text": "盯财经扣 1 / 抓热点扣 2 · 打【开源】领地址 📡",
+          "at": "财经快讯扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "4.5 万星开源热点雷达，24 小时盯 35 个财经与热搜平台",
+            "tone": "yellow"
+          },
+          {
+            "text": "关键词触发 1 分钟直推微信/飞书/钉钉，告别刷屏焦虑",
+            "tone": "cyan"
+          },
+          {
+            "text": "内置 13 种 AI 情感与趋势分析工具，免写代码上手",
+            "tone": "green"
+          }
+        ],
+        "question": "你会拿它盯财经快讯（扣 1），还是追行业热点找选题（扣 2）？",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/trendradar-finance-monitor/scene-5-outro.mp3",
+      "durationInSeconds": 5.688,
+      "durationInFrames": 171,
+      "startFrame": 1328,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 267
+        },
+        {
+          "text": "会",
+          "startMs": 267,
+          "endMs": 370
+        },
+        {
+          "text": "用",
+          "startMs": 381,
+          "endMs": 484
+        },
+        {
+          "text": "它",
+          "startMs": 484,
+          "endMs": 598
+        },
+        {
+          "text": "盯",
+          "startMs": 618,
+          "endMs": 783
+        },
+        {
+          "text": "财经",
+          "startMs": 783,
+          "endMs": 1052
+        },
+        {
+          "text": "快讯",
+          "startMs": 1062,
+          "endMs": 1331
+        },
+        {
+          "text": "扣",
+          "startMs": 1341,
+          "endMs": 1517
+        },
+        {
+          "text": "一",
+          "startMs": 1517,
+          "endMs": 1724
+        },
+        {
+          "text": "还是",
+          "startMs": 2044,
+          "endMs": 2292
+        },
+        {
+          "text": "抓",
+          "startMs": 2302,
+          "endMs": 2416
+        },
+        {
+          "text": "行业",
+          "startMs": 2416,
+          "endMs": 2612
+        },
+        {
+          "text": "热点",
+          "startMs": 2622,
+          "endMs": 2818
+        },
+        {
+          "text": "扣",
+          "startMs": 2829,
+          "endMs": 3015
+        },
+        {
+          "text": "二",
+          "startMs": 3015,
+          "endMs": 3180
+        },
+        {
+          "text": "关注",
+          "startMs": 3636,
+          "endMs": 3987
+        },
+        {
+          "text": "每天",
+          "startMs": 4008,
+          "endMs": 4277
+        },
+        {
+          "text": "扒神器",
+          "startMs": 4298,
+          "endMs": 4835
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/capital_game.mp3",
+  "totalDurationInFrames": 1499
+}

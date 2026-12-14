@@ -46,6 +46,7 @@ const TRACK_LABELS: Record<string, string> = {
 
 export type EpisodeSort =
   | 'render_newest'
+  | 'priority_first'
   | 'script_newest'
   | 'publish_newest'
   | 'duration_desc'
@@ -78,6 +79,7 @@ export const OverviewBoard: React.FC<Props> = ({
       const saved = localStorage.getItem(EPISODE_SORT_KEY);
       if (
         saved === 'render_newest' ||
+        saved === 'priority_first' ||
         saved === 'script_newest' ||
         saved === 'publish_newest' ||
         saved === 'duration_desc' ||
@@ -204,6 +206,12 @@ export const OverviewBoard: React.FC<Props> = ({
       .sort((a, b) => {
         const durA = a.render.actualDurationSec ?? a.estDurationSec ?? 0;
         const durB = b.render.actualDurationSec ?? b.estDurationSec ?? 0;
+        if (sortBy === 'priority_first') {
+          const rank = (p?: string) => (p === 'S' ? 0 : p === 'A' ? 1 : p === 'B' ? 2 : 3);
+          const diff = rank(a.meta.recommendation?.priority) - rank(b.meta.recommendation?.priority);
+          if (diff !== 0) return diff;
+          return (b.render.finalMtime || b.render.scriptMtime || 0) - (a.render.finalMtime || a.render.scriptMtime || 0);
+        }
         if (sortBy === 'script_newest') {
           return (b.render.scriptMtime || 0) - (a.render.scriptMtime || 0);
         }
@@ -418,6 +426,7 @@ export const OverviewBoard: React.FC<Props> = ({
             onChange={(e) => handleSortChange(e.target.value as EpisodeSort)}
           >
             <option value="render_newest">最新渲染优先</option>
+            <option value="priority_first">推荐优先级 S→B</option>
             <option value="script_newest">最近编辑脚本</option>
             <option value="publish_newest">最近发布优先</option>
             <option value="duration_desc">时长从长到短</option>
@@ -557,6 +566,33 @@ export const OverviewBoard: React.FC<Props> = ({
                     </div>
                   </div>
                 </div>
+
+                {ep.meta.recommendation && (ep.meta.recommendation.reason || ep.meta.recommendation.benefit) && (() => {
+                  const rec = ep.meta.recommendation!;
+                  const p = (rec.priority || 'A').toUpperCase();
+                  const pCls = p === 'S' ? 'rec-priority-s' : p === 'B' ? 'rec-priority-b' : 'rec-priority-a';
+                  const pLabel = p === 'S' ? '🔥 S 级优先发' : p === 'B' ? '📌 B 级备选' : '✨ A 级推荐发';
+                  return (
+                    <div className={`rec-box ${pCls}`}>
+                      <div className="rec-box-head">
+                        <span className="rec-priority-tag">{pLabel}</span>
+                        {rec.timing && <span className="rec-timing">⏰ {rec.timing}</span>}
+                      </div>
+                      {rec.reason && (
+                        <div className="rec-row">
+                          <span className="rec-label">为什么发</span>
+                          <span>{rec.reason}</span>
+                        </div>
+                      )}
+                      {rec.benefit && (
+                        <div className="rec-row">
+                          <span className="rec-label rec-label-benefit">带来什么</span>
+                          <span>{rec.benefit}</span>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
 
                 <div className="ep-card-footer">
                   <div className="ep-card-utils">

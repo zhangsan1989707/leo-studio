@@ -926,6 +926,84 @@ input[type='range'] {
   align-items: center;
 }
 
+/* ---------- Publish Recommendation Box (Why + Benefit) ---------- */
+.rec-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rec-box.rec-priority-s {
+  border-left-color: var(--accent);
+}
+
+.rec-box.rec-priority-a {
+  border-left-color: var(--wechat);
+}
+
+.rec-box.rec-priority-b {
+  border-left-color: var(--muted-2);
+}
+
+.rec-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rec-priority-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  background: var(--accent-dim);
+  color: var(--accent-text);
+}
+
+.rec-box.rec-priority-a .rec-priority-tag {
+  background: var(--wechat-dim);
+  color: var(--wechat);
+}
+
+.rec-box.rec-priority-b .rec-priority-tag {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.rec-timing {
+  font-size: 11px;
+  color: var(--amber);
+  font-weight: 500;
+}
+
+.rec-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--text-soft);
+}
+
+.rec-label {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.rec-label-benefit {
+  color: var(--accent-text);
+}
+
 .ep-card-footer {
   display: flex;
   align-items: center;
@@ -2620,4 +2698,68 @@ input[type='range'] {
   border: 1px solid var(--border);
   font-size: 12px;
 }
+
+.dash-rec-tip {
+  margin-top: 2px;
+  padding: 7px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+.dash-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.dash-insight-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top-width: 2px;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dash-insight-headline {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.dash-insight-finding {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.dash-insight-action {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-text);
+  line-height: 1.45;
+}
+
+.dash-today-pill.status-partial {
+  border-color: rgba(245, 197, 24, 0.45);
+  color: var(--accent-text);
+}
+
+.dash-slot-done {
+  font-size: 12.5px;
+  color: var(--green);
+  padding: 4px 2px;
+}
+
 

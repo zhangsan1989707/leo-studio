@@ -1,0 +1,1071 @@
+{
+  "slug": "feynman-learning-method",
+  "title": "诺奖得主费曼：90%的努力都在假装学习",
+  "shortTitle": "费曼学习法：4步彻底学会",
+  "coverTitle": [
+    "费曼学习法",
+    "4步告别假努力！"
+  ],
+  "coverImage": "episodes/feynman-learning-method/images/feynman_los_alamos_badge.jpg",
+  "coverChips": [
+    {
+      "icon": "🧠",
+      "label": "诺奖亲授",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "📝",
+      "label": "以教代学",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "💡",
+      "label": "讲透才算懂",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⭐",
+      "label": "家长必藏",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "为什么看书画满重点、记完三大本笔记，合上书脑子还是一片空白？诺贝尔物理学奖得主理查德·费曼留下的 4 步学习法，把被动输入变成主动输出，大人考证、孩子读书都适用！",
+  "tags": [
+    "费曼学习法",
+    "认知提升",
+    "学习方法",
+    "亲子教育",
+    "底层逻辑"
+  ],
+  "pinQuestion": "你准备先拿哪门课或哪本书试一遍费曼学习法？评论区写下来，收藏转给家里正在读书的人！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "math_beauty",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "为什么很多人笔记记满三大本，合上书还是啥都想不起来？诺贝尔奖得主费曼一针见血：那全是在假装学习！",
+      "visual": {
+        "kicker": "诺奖得主的底层心法",
+        "emphasis": [
+          "笔记记满三大本",
+          "一针见血",
+          "假装学习"
+        ],
+        "redWords": [
+          "假装学习"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/feynman-learning-method/images/feynman_los_alamos_badge.jpg",
+            "episodes/feynman-learning-method/images/feynman_1984_portrait.jpg",
+            "episodes/feynman-learning-method/images/feynman_1960_caltech.jpg",
+            "episodes/feynman-learning-method/images/feynman_oppenheimer_1946.jpg"
+          ],
+          "fallbackImage": "episodes/feynman-learning-method/images/feynman_los_alamos_badge.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🧠 理查德·费曼 · 诺贝尔物理学奖",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "记满三大本笔记，合上书就忘？",
+            "tone": "white",
+            "at": "笔记记满三大本"
+          },
+          {
+            "text": "费曼戳破：90% 都在假装学习！",
+            "tone": "yellow",
+            "at": "假装学习"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "假装学习",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/feynman-learning-method/scene-1-video-hook.mp3",
+      "durationInSeconds": 8.724,
+      "durationInFrames": 262,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "为什么",
+          "startMs": 92,
+          "endMs": 389
+        },
+        {
+          "text": "很多",
+          "startMs": 410,
+          "endMs": 643
+        },
+        {
+          "text": "人",
+          "startMs": 643,
+          "endMs": 770
+        },
+        {
+          "text": "笔记",
+          "startMs": 792,
+          "endMs": 993
+        },
+        {
+          "text": "记",
+          "startMs": 1003,
+          "endMs": 1109
+        },
+        {
+          "text": "满",
+          "startMs": 1109,
+          "endMs": 1226
+        },
+        {
+          "text": "三",
+          "startMs": 1247,
+          "endMs": 1427
+        },
+        {
+          "text": "大",
+          "startMs": 1427,
+          "endMs": 1586
+        },
+        {
+          "text": "本",
+          "startMs": 1586,
+          "endMs": 1830
+        },
+        {
+          "text": "合",
+          "startMs": 2137,
+          "endMs": 2285
+        },
+        {
+          "text": "上书",
+          "startMs": 2285,
+          "endMs": 2804
+        },
+        {
+          "text": "还是",
+          "startMs": 2910,
+          "endMs": 3175
+        },
+        {
+          "text": "啥",
+          "startMs": 3186,
+          "endMs": 3398
+        },
+        {
+          "text": "都",
+          "startMs": 3397,
+          "endMs": 3461
+        },
+        {
+          "text": "想",
+          "startMs": 3472,
+          "endMs": 3610
+        },
+        {
+          "text": "不",
+          "startMs": 3609,
+          "endMs": 3662
+        },
+        {
+          "text": "起来",
+          "startMs": 3673,
+          "endMs": 3970
+        },
+        {
+          "text": "诺贝尔",
+          "startMs": 4449,
+          "endMs": 4799
+        },
+        {
+          "text": "奖得",
+          "startMs": 4799,
+          "endMs": 5021
+        },
+        {
+          "text": "主费",
+          "startMs": 5032,
+          "endMs": 5276
+        },
+        {
+          "text": "曼",
+          "startMs": 5275,
+          "endMs": 5434
+        },
+        {
+          "text": "一针见血",
+          "startMs": 5456,
+          "endMs": 6155
+        },
+        {
+          "text": "那",
+          "startMs": 6451,
+          "endMs": 6599
+        },
+        {
+          "text": "全",
+          "startMs": 6610,
+          "endMs": 6822
+        },
+        {
+          "text": "是",
+          "startMs": 6822,
+          "endMs": 6938
+        },
+        {
+          "text": "在",
+          "startMs": 6939,
+          "endMs": 7066
+        },
+        {
+          "text": "假装",
+          "startMs": 7087,
+          "endMs": 7384
+        },
+        {
+          "text": "学习",
+          "startMs": 7394,
+          "endMs": 7786
+        }
+      ]
+    },
+    {
+      "id": "scene-2-collage-steps",
+      "type": "collage",
+      "narration": "费曼把真正学会任何知识拆成四步！第一步，选定一个概念写在白纸最上面。第二步，假装对面坐着一个十岁孩子，用最直白的大白话把它讲清楚。",
+      "visual": {
+        "kicker": "费曼学习法 · 第 1—2 步",
+        "bgImage": "episodes/feynman-learning-method/images/feynman_1984_portrait.jpg",
+        "emphasis": [
+          "拆成四步",
+          "十岁孩子",
+          "最直白的大白话"
+        ],
+        "redWords": [
+          "最直白的大白话"
+        ],
+        "collage": {
+          "masthead": "认知方法论特刊 · 上篇",
+          "issue": "STEPS 01 — 02",
+          "headline": "讲不清，就说明你根本没懂",
+          "subhead": "把模糊的熟悉感，逼成清晰的表达",
+          "palette": "dark",
+          "stamp": {
+            "text": "以教代学",
+            "at": "最直白的大白话"
+          },
+          "items": [
+            {
+              "tag": "STEP 01 · 锁定目标",
+              "title": "白纸顶部写下你要搞懂的核心概念。",
+              "stat": "01",
+              "src": "episodes/feynman-learning-method/images/feynman_los_alamos_badge.jpg",
+              "at": "拆成四步"
+            },
+            {
+              "tag": "STEP 02 · 大白话复述",
+              "title": "假装讲给 10 岁孩子听，禁用专业黑话。",
+              "stat": "02",
+              "src": "episodes/feynman-learning-method/images/feynman_1984_portrait.jpg",
+              "at": "最直白的大白话"
+            }
+          ],
+          "summary": {
+            "text": "反复划线只是眼熟，脱稿讲通才是真懂",
+            "at": "最直白的大白话"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "十岁孩子",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/feynman-learning-method/scene-2-collage-steps.mp3",
+      "durationInSeconds": 12.58,
+      "durationInFrames": 378,
+      "startFrame": 262,
+      "words": [
+        {
+          "text": "费曼",
+          "startMs": 92,
+          "endMs": 452
+        },
+        {
+          "text": "把",
+          "startMs": 463,
+          "endMs": 558
+        },
+        {
+          "text": "真正",
+          "startMs": 580,
+          "endMs": 866
+        },
+        {
+          "text": "学会",
+          "startMs": 876,
+          "endMs": 1183
+        },
+        {
+          "text": "任何",
+          "startMs": 1205,
+          "endMs": 1491
+        },
+        {
+          "text": "知识",
+          "startMs": 1501,
+          "endMs": 1925
+        },
+        {
+          "text": "拆成",
+          "startMs": 2020,
+          "endMs": 2423
+        },
+        {
+          "text": "四步",
+          "startMs": 2423,
+          "endMs": 2836
+        },
+        {
+          "text": "第一",
+          "startMs": 3305,
+          "endMs": 3506
+        },
+        {
+          "text": "步",
+          "startMs": 3506,
+          "endMs": 3739
+        },
+        {
+          "text": "选定",
+          "startMs": 4004,
+          "endMs": 4311
+        },
+        {
+          "text": "一个",
+          "startMs": 4322,
+          "endMs": 4449
+        },
+        {
+          "text": "概念",
+          "startMs": 4460,
+          "endMs": 4926
+        },
+        {
+          "text": "写",
+          "startMs": 5011,
+          "endMs": 5170
+        },
+        {
+          "text": "在",
+          "startMs": 5170,
+          "endMs": 5255
+        },
+        {
+          "text": "白纸",
+          "startMs": 5265,
+          "endMs": 5551
+        },
+        {
+          "text": "最",
+          "startMs": 5572,
+          "endMs": 5710
+        },
+        {
+          "text": "上面",
+          "startMs": 5710,
+          "endMs": 6038
+        },
+        {
+          "text": "第二",
+          "startMs": 6504,
+          "endMs": 6758
+        },
+        {
+          "text": "步",
+          "startMs": 6758,
+          "endMs": 6991
+        },
+        {
+          "text": "假装",
+          "startMs": 7288,
+          "endMs": 7648
+        },
+        {
+          "text": "对面",
+          "startMs": 7659,
+          "endMs": 8062
+        },
+        {
+          "text": "坐",
+          "startMs": 8146,
+          "endMs": 8294
+        },
+        {
+          "text": "着",
+          "startMs": 8294,
+          "endMs": 8368
+        },
+        {
+          "text": "一个",
+          "startMs": 8379,
+          "endMs": 8506
+        },
+        {
+          "text": "十",
+          "startMs": 8528,
+          "endMs": 8772
+        },
+        {
+          "text": "岁",
+          "startMs": 8771,
+          "endMs": 8909
+        },
+        {
+          "text": "孩子",
+          "startMs": 8920,
+          "endMs": 9354
+        },
+        {
+          "text": "用",
+          "startMs": 9544,
+          "endMs": 9724
+        },
+        {
+          "text": "最",
+          "startMs": 9746,
+          "endMs": 9958
+        },
+        {
+          "text": "直白",
+          "startMs": 9958,
+          "endMs": 10180
+        },
+        {
+          "text": "的",
+          "startMs": 10180,
+          "endMs": 10244
+        },
+        {
+          "text": "大白话",
+          "startMs": 10254,
+          "endMs": 10762
+        },
+        {
+          "text": "把",
+          "startMs": 10847,
+          "endMs": 10964
+        },
+        {
+          "text": "它",
+          "startMs": 10964,
+          "endMs": 11059
+        },
+        {
+          "text": "讲",
+          "startMs": 11070,
+          "endMs": 11240
+        },
+        {
+          "text": "清楚",
+          "startMs": 11239,
+          "endMs": 11620
+        }
+      ]
+    },
+    {
+      "id": "scene-3-collage-fix",
+      "type": "collage",
+      "narration": "第三步最关键，讲到哪儿卡壳了、结巴了，立刻标出来回去翻书死磕！第四步，把卡壳补齐后再讲一遍，直到用生活类比也能一口气讲透！",
+      "visual": {
+        "kicker": "费曼学习法 · 第 3—4 步",
+        "bgImage": "episodes/feynman-learning-method/images/feynman_oppenheimer_1946.jpg",
+        "emphasis": [
+          "讲到哪儿卡壳了",
+          "回去翻书死磕",
+          "生活类比",
+          "一口气讲透"
+        ],
+        "redWords": [
+          "讲到哪儿卡壳了"
+        ],
+        "collage": {
+          "masthead": "认知方法论特刊 · 下篇",
+          "issue": "STEPS 03 — 04",
+          "headline": "卡壳的地方，就是提分最快的金矿",
+          "subhead": "精准定位知识盲区，拒绝无效刷时间",
+          "palette": "cream",
+          "stamp": {
+            "text": "精准补漏",
+            "at": "回去翻书死磕"
+          },
+          "items": [
+            {
+              "tag": "STEP 03 · 暴露盲区",
+              "title": "一卡壳就停下，立刻回查原始资料。",
+              "stat": "03",
+              "src": "episodes/feynman-learning-method/images/feynman_1960_caltech.jpg",
+              "at": "讲到哪儿卡壳了"
+            },
+            {
+              "tag": "STEP 04 · 简化类比",
+              "title": "提炼生活比喻，删繁就简一口气讲顺。",
+              "stat": "04",
+              "src": "episodes/feynman-learning-method/images/feynman_oppenheimer_1946.jpg",
+              "at": "一口气讲透"
+            }
+          ],
+          "summary": {
+            "text": "被动听讲忘得快，主动教人记得最牢（留存高达 90%）",
+            "at": "一口气讲透"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "讲到哪儿卡壳了",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/feynman-learning-method/scene-3-collage-fix.mp3",
+      "durationInSeconds": 11.044,
+      "durationInFrames": 332,
+      "startFrame": 640,
+      "words": [
+        {
+          "text": "第三步",
+          "startMs": 92,
+          "endMs": 463
+        },
+        {
+          "text": "最",
+          "startMs": 484,
+          "endMs": 611
+        },
+        {
+          "text": "关键",
+          "startMs": 611,
+          "endMs": 961
+        },
+        {
+          "text": "讲到",
+          "startMs": 1162,
+          "endMs": 1416
+        },
+        {
+          "text": "哪儿",
+          "startMs": 1417,
+          "endMs": 1555
+        },
+        {
+          "text": "卡壳",
+          "startMs": 1575,
+          "endMs": 1903
+        },
+        {
+          "text": "了",
+          "startMs": 1904,
+          "endMs": 2105
+        },
+        {
+          "text": "结巴",
+          "startMs": 2359,
+          "endMs": 2656
+        },
+        {
+          "text": "了",
+          "startMs": 2656,
+          "endMs": 2836
+        },
+        {
+          "text": "立刻",
+          "startMs": 3048,
+          "endMs": 3334
+        },
+        {
+          "text": "标",
+          "startMs": 3344,
+          "endMs": 3482
+        },
+        {
+          "text": "出来",
+          "startMs": 3482,
+          "endMs": 3715
+        },
+        {
+          "text": "回去",
+          "startMs": 3811,
+          "endMs": 4076
+        },
+        {
+          "text": "翻书",
+          "startMs": 4086,
+          "endMs": 4361
+        },
+        {
+          "text": "死磕",
+          "startMs": 4372,
+          "endMs": 4722
+        },
+        {
+          "text": "第四",
+          "startMs": 5201,
+          "endMs": 5508
+        },
+        {
+          "text": "步",
+          "startMs": 5508,
+          "endMs": 5720
+        },
+        {
+          "text": "把",
+          "startMs": 5996,
+          "endMs": 6113
+        },
+        {
+          "text": "卡壳",
+          "startMs": 6123,
+          "endMs": 6483
+        },
+        {
+          "text": "补齐",
+          "startMs": 6494,
+          "endMs": 6738
+        },
+        {
+          "text": "后",
+          "startMs": 6737,
+          "endMs": 6938
+        },
+        {
+          "text": "再",
+          "startMs": 6960,
+          "endMs": 7172
+        },
+        {
+          "text": "讲",
+          "startMs": 7172,
+          "endMs": 7299
+        },
+        {
+          "text": "一",
+          "startMs": 7309,
+          "endMs": 7394
+        },
+        {
+          "text": "遍",
+          "startMs": 7394,
+          "endMs": 7616
+        },
+        {
+          "text": "直到",
+          "startMs": 7924,
+          "endMs": 8168
+        },
+        {
+          "text": "用",
+          "startMs": 8178,
+          "endMs": 8305
+        },
+        {
+          "text": "生活",
+          "startMs": 8326,
+          "endMs": 8612
+        },
+        {
+          "text": "类比",
+          "startMs": 8623,
+          "endMs": 9015
+        },
+        {
+          "text": "也",
+          "startMs": 9110,
+          "endMs": 9248
+        },
+        {
+          "text": "能",
+          "startMs": 9248,
+          "endMs": 9333
+        },
+        {
+          "text": "一口气",
+          "startMs": 9354,
+          "endMs": 9714
+        },
+        {
+          "text": "讲透",
+          "startMs": 9725,
+          "endMs": 10064
+        }
+      ]
+    },
+    {
+      "id": "scene-4-media-proof",
+      "type": "media",
+      "narration": "费曼说过，知道一只鸟的名字，和真正了解这只鸟是两码事！别再靠背名词安慰自己，试着关掉书本讲给家人听！",
+      "visual": {
+        "kicker": "名言点醒",
+        "title": "记住名字 ≠ 真正理解底层逻辑",
+        "titleAt": "真正了解",
+        "bgImage": "episodes/feynman-learning-method/images/feynman_1960_caltech.jpg",
+        "emphasis": [
+          "知道一只鸟的名字",
+          "真正了解",
+          "讲给家人听"
+        ],
+        "redWords": [
+          "真正了解"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 收藏这 4 步 · 转发给家里正在读书考证的人 👇",
+          "at": "讲给家人听",
+          "icon": "🧠",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/feynman-learning-method/images/feynman_1960_caltech.jpg",
+          "aspect": "16:9",
+          "badge": "🏛️ 理查德·费曼 · Caltech 档案",
+          "caption": "能把复杂道理讲给外行听懂，才算真正放进了自己脑子",
+          "pan": "zoom-in",
+          "at": "真正了解"
+        },
+        "explain": {
+          "text": "今天学完任何新知识，花 3 分钟录段语音讲给自己听，效果翻倍",
+          "at": "讲给家人听"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "讲给家人听",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/feynman-learning-method/scene-4-media-proof.mp3",
+      "durationInSeconds": 9.1,
+      "durationInFrames": 274,
+      "startFrame": 972,
+      "words": [
+        {
+          "text": "费曼",
+          "startMs": 92,
+          "endMs": 399
+        },
+        {
+          "text": "说",
+          "startMs": 410,
+          "endMs": 611
+        },
+        {
+          "text": "过",
+          "startMs": 611,
+          "endMs": 812
+        },
+        {
+          "text": "知道",
+          "startMs": 1099,
+          "endMs": 1374
+        },
+        {
+          "text": "一",
+          "startMs": 1385,
+          "endMs": 1480
+        },
+        {
+          "text": "只",
+          "startMs": 1480,
+          "endMs": 1575
+        },
+        {
+          "text": "鸟",
+          "startMs": 1575,
+          "endMs": 1723
+        },
+        {
+          "text": "的",
+          "startMs": 1724,
+          "endMs": 1788
+        },
+        {
+          "text": "名字",
+          "startMs": 1798,
+          "endMs": 2232
+        },
+        {
+          "text": "和",
+          "startMs": 2412,
+          "endMs": 2550
+        },
+        {
+          "text": "真正",
+          "startMs": 2561,
+          "endMs": 2900
+        },
+        {
+          "text": "了解",
+          "startMs": 2910,
+          "endMs": 3132
+        },
+        {
+          "text": "这",
+          "startMs": 3154,
+          "endMs": 3249
+        },
+        {
+          "text": "只",
+          "startMs": 3249,
+          "endMs": 3334
+        },
+        {
+          "text": "鸟",
+          "startMs": 3334,
+          "endMs": 3609
+        },
+        {
+          "text": "是",
+          "startMs": 3630,
+          "endMs": 3736
+        },
+        {
+          "text": "两码事",
+          "startMs": 3747,
+          "endMs": 4213
+        },
+        {
+          "text": "别",
+          "startMs": 4693,
+          "endMs": 4863
+        },
+        {
+          "text": "再",
+          "startMs": 4862,
+          "endMs": 4957
+        },
+        {
+          "text": "靠背",
+          "startMs": 4968,
+          "endMs": 5222
+        },
+        {
+          "text": "名词",
+          "startMs": 5233,
+          "endMs": 5445
+        },
+        {
+          "text": "安慰",
+          "startMs": 5466,
+          "endMs": 5657
+        },
+        {
+          "text": "自己",
+          "startMs": 5667,
+          "endMs": 6059
+        },
+        {
+          "text": "试",
+          "startMs": 6377,
+          "endMs": 6589
+        },
+        {
+          "text": "着",
+          "startMs": 6589,
+          "endMs": 6674
+        },
+        {
+          "text": "关掉",
+          "startMs": 6684,
+          "endMs": 6896
+        },
+        {
+          "text": "书本",
+          "startMs": 6907,
+          "endMs": 7341
+        },
+        {
+          "text": "讲",
+          "startMs": 7436,
+          "endMs": 7627
+        },
+        {
+          "text": "给",
+          "startMs": 7627,
+          "endMs": 7691
+        },
+        {
+          "text": "家人",
+          "startMs": 7701,
+          "endMs": 7923
+        },
+        {
+          "text": "听",
+          "startMs": 7924,
+          "endMs": 8125
+        }
+      ]
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你平时习惯划线扣一，还是讲出来扣二？收藏转给家里正在读书的人！",
+      "visual": {
+        "kicker": "AI风向标 · 顶级学习心法",
+        "bgImage": "episodes/feynman-learning-method/images/feynman_los_alamos_badge.jpg",
+        "emphasis": [
+          "划线扣一",
+          "讲出来扣二",
+          "正在读书的人"
+        ],
+        "engagePrompt": {
+          "text": "划线扣 1 / 讲出来扣 2 · 收藏转发给读书人 🧠",
+          "at": "划线扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "1—2 步：锁定概念 + 用大白话讲给 10 岁孩子听",
+            "tone": "yellow"
+          },
+          {
+            "text": "3—4 步：卡壳处立刻回查补漏 + 提炼生活类比",
+            "tone": "cyan"
+          },
+          {
+            "text": "核心原则：能脱稿讲通，才算真正学会",
+            "tone": "green"
+          }
+        ],
+        "question": "你平时学习习惯反复划线（扣 1），还是试着讲出来（扣 2）？转给家里读书考证的人！",
+        "cta": "点个「推荐」👍 · 关注 AI风向标"
+      },
+      "audioFile": "episodes/feynman-learning-method/scene-5-outro.mp3",
+      "durationInSeconds": 5.842,
+      "durationInFrames": 176,
+      "startFrame": 1246,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 92,
+          "endMs": 240
+        },
+        {
+          "text": "平时",
+          "startMs": 251,
+          "endMs": 537
+        },
+        {
+          "text": "习惯",
+          "startMs": 548,
+          "endMs": 898
+        },
+        {
+          "text": "划线",
+          "startMs": 919,
+          "endMs": 1152
+        },
+        {
+          "text": "扣",
+          "startMs": 1162,
+          "endMs": 1342
+        },
+        {
+          "text": "一",
+          "startMs": 1342,
+          "endMs": 1586
+        },
+        {
+          "text": "还是",
+          "startMs": 1819,
+          "endMs": 2073
+        },
+        {
+          "text": "讲",
+          "startMs": 2084,
+          "endMs": 2243
+        },
+        {
+          "text": "出来",
+          "startMs": 2243,
+          "endMs": 2381
+        },
+        {
+          "text": "扣",
+          "startMs": 2391,
+          "endMs": 2582
+        },
+        {
+          "text": "二",
+          "startMs": 2582,
+          "endMs": 2752
+        },
+        {
+          "text": "收藏",
+          "startMs": 3220,
+          "endMs": 3676
+        },
+        {
+          "text": "转给",
+          "startMs": 3686,
+          "endMs": 3887
+        },
+        {
+          "text": "家里",
+          "startMs": 3898,
+          "endMs": 4099
+        },
+        {
+          "text": "正在",
+          "startMs": 4121,
+          "endMs": 4291
+        },
+        {
+          "text": "读书",
+          "startMs": 4301,
+          "endMs": 4587
+        },
+        {
+          "text": "的",
+          "startMs": 4587,
+          "endMs": 4661
+        },
+        {
+          "text": "人",
+          "startMs": 4661,
+          "endMs": 4852
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/math_beauty.mp3",
+  "totalDurationInFrames": 1422
+}

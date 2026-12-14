@@ -23,7 +23,24 @@ pid_etime() { ps -o etime= -p "$1" 2>/dev/null | tr -d '[:space:]' || true; }
 
 is_workbench_cmd() {
   local cmd="${1:-}"
-  [[ "$cmd" == *workbench/server.py* || "$cmd" == *workbench/start.mjs* ]]
+  [[ "$cmd" == *workbench/server.py* || "$cmd" == *workbench/start.mjs* || "$cmd" == *workbench.server* ]]
+}
+
+is_workbench_pid() {
+  local p="${1:-}"
+  [[ -n "$p" ]] || return 1
+  local cmd; cmd="$(pid_cmd "$p")"
+  if is_workbench_cmd "$cmd"; then
+    return 0
+  fi
+  # 兼容在 workbench/ 目录下直接启动 `python3 server.py` 或 `node start.mjs`
+  if [[ "$cmd" == *server.py* || "$cmd" == *start.mjs* ]]; then
+    local cwd; cwd="$(lsof -a -p "$p" -d cwd -Fn 2>/dev/null | sed -n 's/^n//p' | head -n 1)"
+    if [[ -z "$cwd" || "$cwd" == "$ROOT"* ]]; then
+      return 0
+    fi
+  fi
+  return 1
 }
 
 pick_python() {
@@ -70,10 +87,9 @@ do_start() {
 
   local occupied; occupied="$(port_pids)"
   if [[ -n "$occupied" ]]; then
-    local p cmd is_wb=0
+    local p is_wb=0
     for p in $occupied; do
-      cmd="$(pid_cmd "$p")"
-      if is_workbench_cmd "$cmd"; then is_wb=1; fi
+      if is_workbench_pid "$p"; then is_wb=1; fi
     done
     if [[ "$is_wb" == "1" ]]; then
       echo "⚠️  端口 $PORT 已被非本脚本启动的工作台进程占用 (PID: $(echo "$occupied" | tr '\n' ' '))"
@@ -128,17 +144,13 @@ do_stop() {
   fi
   rm -f "$PID_FILE"
 
-  # 兜底：清理占用端口且属于本工作台的进程（包括外部 npm run workbench 启动的 start.mjs + server.py）
-  local p cmd ppid pcmd
+  # 兜底：清理占用端口且属于本工作台的进程（包括外部 npm run workbench 或直接启动的 start.mjs / server.py）
+  local p ppid
   for p in $(port_pids); do
-    cmd="$(pid_cmd "$p")"
-    if is_workbench_cmd "$cmd"; then
+    if is_workbench_pid "$p"; then
       ppid="$(pid_ppid "$p")"
-      if [[ -n "$ppid" ]] && is_alive "$ppid"; then
-        pcmd="$(pid_cmd "$ppid")"
-        if is_workbench_cmd "$pcmd"; then
-          terminate_pid "$ppid" 0
-        fi
+      if [[ -n "$ppid" ]] && is_alive "$ppid" && is_workbench_pid "$ppid"; then
+        terminate_pid "$ppid" 0
       fi
       terminate_pid "$p" 0
       stopped_any=1
@@ -184,10 +196,9 @@ do_status() {
   fi
 
   if [[ -n "$occupied" ]]; then
-    local p cmd is_wb=0
+    local p is_wb=0
     for p in $occupied; do
-      cmd="$(pid_cmd "$p")"
-      if is_workbench_cmd "$cmd"; then is_wb=1; fi
+      if is_workbench_pid "$p"; then is_wb=1; fi
     done
     if [[ "$is_wb" == "1" ]]; then
       echo "🟡 运行中（非本脚本启动，可执行 restart 接管）"

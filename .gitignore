@@ -53,6 +53,8 @@ public/bgm/*.mp3
 public/bgm/*.wav
 public/bgm/catalog.json
 public/sfx/*.wav
+# 抖音收藏音乐本地下载目录（大体积音频素材，严禁入库）
+public/douyin_bgm/
 # 剧集目录下生成的本地配音与合成 BGM 音频（体积大且可再生成）
 episodes/*/*.wav
 episodes/*/*.mp3
@@ -99,3 +101,10 @@ config/douyin_ref_cookie.json
 trials/**/.hyperframes/
 trials/**/*.mp4
 
+
+# ---------- 公众号大体积视频附件、嵌套剧集音频缓存与临时备份 ----------
+articles/**/*.mp4
+episodes/**/*.wav
+episodes/**/*.mp3
+episodes/**/_audio_cache/
+*.bak-*

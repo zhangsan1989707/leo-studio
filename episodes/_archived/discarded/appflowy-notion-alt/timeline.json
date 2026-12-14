@@ -1,0 +1,1202 @@
+{
+  "slug": "appflowy-notion-alt",
+  "title": "8.0万星神器！开源免费平替Notion",
+  "shortTitle": "8万星开源平替Notion",
+  "coverTitle": [
+    "8.0万星神器",
+    "免费平替笔记"
+  ],
+  "coverImage": "episodes/appflowy-notion-alt/media/m_cover_image_1_2.png",
+  "coverChips": [
+    {
+      "icon": "📝",
+      "label": "文档+看板+表格",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🔐",
+      "label": "数据100%本地",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🤖",
+      "label": "内置AI助手",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "开源无订阅墙",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 狂飙 8.0 万星的开源 AI 协作知识库：直接平替昂贵的海外笔记软件 Notion，文档、多维表格、项目看板与 AI 写作全齐，核心数据完全掌握在自己本机，断网秒开不卡顿！项目名放视频结尾，要地址评论区打【笔记】。",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "笔记软件",
+    "知识库",
+    "效率工具"
+  ],
+  "pinQuestion": "想要这个 GitHub 开源项目地址和部署指南的，评论区直接打【开源】或软件名，我发给你！顺便说说你最想免费平替哪款付费软件？",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "future_minimal",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "直接飙破八万星！全网最火的开源 AI 知识库工作台，直接免费平替海外笔记巨头，断网秒开、数据百分之百归你自己！",
+      "visual": {
+        "kicker": "GitHub 狂飙 8.0 万星 · 开源知识库",
+        "emphasis": [
+          "八万星",
+          "开源 AI 知识库",
+          "免费平替",
+          "归你自己"
+        ],
+        "redWords": [
+          "八万星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/appflowy-notion-alt/media/m_cover_image_1_2.png",
+            "episodes/appflowy-notion-alt/media/m_cover_image_4_2.png"
+          ],
+          "fallbackImage": "episodes/appflowy-notion-alt/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 79.9K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 狂飙 8.0 万星！",
+            "tone": "yellow",
+            "at": "八万星"
+          },
+          {
+            "text": "免费开源平替 Notion！",
+            "tone": "white",
+            "at": "免费平替"
+          },
+          {
+            "text": "断网秒开 + 数据100%自有！",
+            "tone": "red",
+            "at": "归你自己"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "八万星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "归你自己",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/appflowy-notion-alt/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.612,
+      "durationInFrames": 289,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "直接",
+          "startMs": 91,
+          "endMs": 409
+        },
+        {
+          "text": "飙破",
+          "startMs": 419,
+          "endMs": 757
+        },
+        {
+          "text": "八万星",
+          "startMs": 757,
+          "endMs": 1321
+        },
+        {
+          "text": "全",
+          "startMs": 1783,
+          "endMs": 1978
+        },
+        {
+          "text": "网",
+          "startMs": 1977,
+          "endMs": 2100
+        },
+        {
+          "text": "最",
+          "startMs": 2121,
+          "endMs": 2264
+        },
+        {
+          "text": "火",
+          "startMs": 2264,
+          "endMs": 2377
+        },
+        {
+          "text": "的",
+          "startMs": 2377,
+          "endMs": 2428
+        },
+        {
+          "text": "开源",
+          "startMs": 2439,
+          "endMs": 2869
+        },
+        {
+          "text": "AI",
+          "startMs": 2941,
+          "endMs": 3361
+        },
+        {
+          "text": "知识库",
+          "startMs": 3371,
+          "endMs": 3689
+        },
+        {
+          "text": "工作台",
+          "startMs": 3699,
+          "endMs": 4232
+        },
+        {
+          "text": "直接",
+          "startMs": 4447,
+          "endMs": 4744
+        },
+        {
+          "text": "免费",
+          "startMs": 4754,
+          "endMs": 5061
+        },
+        {
+          "text": "平替",
+          "startMs": 5072,
+          "endMs": 5318
+        },
+        {
+          "text": "海外",
+          "startMs": 5318,
+          "endMs": 5677
+        },
+        {
+          "text": "笔记",
+          "startMs": 5686,
+          "endMs": 5881
+        },
+        {
+          "text": "巨头",
+          "startMs": 5891,
+          "endMs": 6270
+        },
+        {
+          "text": "断网",
+          "startMs": 6475,
+          "endMs": 6741
+        },
+        {
+          "text": "秒开",
+          "startMs": 6742,
+          "endMs": 7111
+        },
+        {
+          "text": "数据",
+          "startMs": 7336,
+          "endMs": 7684
+        },
+        {
+          "text": "百分之百",
+          "startMs": 7705,
+          "endMs": 8156
+        },
+        {
+          "text": "归",
+          "startMs": 8176,
+          "endMs": 8319
+        },
+        {
+          "text": "你",
+          "startMs": 8320,
+          "endMs": 8392
+        },
+        {
+          "text": "自己",
+          "startMs": 8402,
+          "endMs": 8699
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "斜杠唤起排版、多维数据库、项目看板、日历视图加 AI 写作全套拉满，老用户打开几乎零学习成本，写文档丝滑到飞起！",
+      "visual": {
+        "kicker": "全能协作工作台 · 熟悉手感",
+        "title": "文档 + 多维表格 + 看板 + AI 写作一体",
+        "titleAt": "多维数据库",
+        "bgImage": "episodes/appflowy-notion-alt/images/arch_bg.jpg",
+        "emphasis": [
+          "多维数据库",
+          "项目看板",
+          "零学习成本",
+          "丝滑到飞起"
+        ],
+        "redWords": [
+          "零学习成本"
+        ],
+        "media": {
+          "src": "episodes/appflowy-notion-alt/media/m_cover_image_4_2.png",
+          "aspect": "16:9",
+          "badge": "📝 Docs + Wiki + Projects + AI",
+          "caption": "兼容熟悉的块级编辑与快捷键，个人笔记和团队协作全搞定",
+          "pan": "zoom-in",
+          "at": "多维数据库",
+          "spotlight": {
+            "x": 58,
+            "y": 46,
+            "size": 210,
+            "label": "内置 AI 写作与知识库问答",
+            "at": "零学习成本"
+          }
+        },
+        "explain": {
+          "text": "支持全平台桌面与移动端，随时随地打开秒同步",
+          "at": "丝滑到飞起"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "多维数据库",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/appflowy-notion-alt/scene-2-media-ui.mp3",
+      "durationInSeconds": 9.676,
+      "durationInFrames": 291,
+      "startFrame": 289,
+      "words": [
+        {
+          "text": "斜杠",
+          "startMs": 91,
+          "endMs": 501
+        },
+        {
+          "text": "唤起",
+          "startMs": 521,
+          "endMs": 736
+        },
+        {
+          "text": "排版",
+          "startMs": 747,
+          "endMs": 1075
+        },
+        {
+          "text": "多维",
+          "startMs": 1228,
+          "endMs": 1464
+        },
+        {
+          "text": "数据库",
+          "startMs": 1474,
+          "endMs": 1904
+        },
+        {
+          "text": "项目",
+          "startMs": 2171,
+          "endMs": 2417
+        },
+        {
+          "text": "看板",
+          "startMs": 2427,
+          "endMs": 2796
+        },
+        {
+          "text": "日历",
+          "startMs": 3114,
+          "endMs": 3298
+        },
+        {
+          "text": "视图",
+          "startMs": 3308,
+          "endMs": 3544
+        },
+        {
+          "text": "加",
+          "startMs": 3554,
+          "endMs": 3800
+        },
+        {
+          "text": "AI",
+          "startMs": 3892,
+          "endMs": 4322
+        },
+        {
+          "text": "写作",
+          "startMs": 4333,
+          "endMs": 4630
+        },
+        {
+          "text": "全套",
+          "startMs": 4650,
+          "endMs": 4957
+        },
+        {
+          "text": "拉满",
+          "startMs": 4968,
+          "endMs": 5275
+        },
+        {
+          "text": "老",
+          "startMs": 5552,
+          "endMs": 5747
+        },
+        {
+          "text": "用户",
+          "startMs": 5747,
+          "endMs": 6095
+        },
+        {
+          "text": "打开",
+          "startMs": 6105,
+          "endMs": 6433
+        },
+        {
+          "text": "几乎",
+          "startMs": 6454,
+          "endMs": 6700
+        },
+        {
+          "text": "零",
+          "startMs": 6710,
+          "endMs": 6853
+        },
+        {
+          "text": "学习",
+          "startMs": 6874,
+          "endMs": 7079
+        },
+        {
+          "text": "成本",
+          "startMs": 7089,
+          "endMs": 7417
+        },
+        {
+          "text": "写",
+          "startMs": 7591,
+          "endMs": 7796
+        },
+        {
+          "text": "文档",
+          "startMs": 7796,
+          "endMs": 8052
+        },
+        {
+          "text": "丝滑",
+          "startMs": 8062,
+          "endMs": 8328
+        },
+        {
+          "text": "到",
+          "startMs": 8329,
+          "endMs": 8401
+        },
+        {
+          "text": "飞起",
+          "startMs": 8411,
+          "endMs": 8729
+        }
+      ]
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "用海外在线笔记最扎心的三大痛点：一断网直接打不开、AI 功能每月单独加钱、辛辛苦苦写几年的笔记全锁在别人云端！开源版一次性全解决！",
+      "visual": {
+        "kicker": "云端笔记三大痛点",
+        "emphasis": [
+          "一断网直接打不开",
+          "每月单独加钱",
+          "锁在别人云端",
+          "一次性全解决"
+        ],
+        "redWords": [
+          "锁在别人云端"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 开源特刊",
+          "issue": "WORKSPACE 2026",
+          "headline": "辛辛苦苦写的笔记，为什么要锁在别人服务器？",
+          "subhead": "海外云端订阅笔记 vs 8.0 万星开源本地工作台",
+          "palette": "yellow",
+          "stamp": {
+            "text": "数据自有",
+            "at": "一次性全解决"
+          },
+          "items": [
+            {
+              "tag": "网络卡顿",
+              "title": "纯云端加载转圈，断网直接歇菜",
+              "text": "高铁飞机上想翻个笔记查个资料，页面半天刷不出来",
+              "stat": "必须联网",
+              "at": "一断网直接打不开"
+            },
+            {
+              "tag": "订阅叠加",
+              "title": "高级版加 AI 功能月月扣美元",
+              "text": "协作人数一多账单翻倍，停续费高级权限直接收回",
+              "stat": "$20+/月",
+              "at": "每月单独加钱"
+            }
+          ],
+          "summary": {
+            "text": "原生极速本地优先，支持私有部署",
+            "at": "一次性全解决"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "一次性全解决",
+            "volume": 0.65
+          }
+        ]
+      },
+      "audioFile": "episodes/appflowy-notion-alt/scene-3-collage-cost.mp3",
+      "durationInSeconds": 11.596,
+      "durationInFrames": 348,
+      "startFrame": 580,
+      "words": [
+        {
+          "text": "用",
+          "startMs": 91,
+          "endMs": 296
+        },
+        {
+          "text": "海外",
+          "startMs": 316,
+          "endMs": 623
+        },
+        {
+          "text": "在线",
+          "startMs": 634,
+          "endMs": 921
+        },
+        {
+          "text": "笔记",
+          "startMs": 931,
+          "endMs": 1269
+        },
+        {
+          "text": "最",
+          "startMs": 1351,
+          "endMs": 1587
+        },
+        {
+          "text": "扎心",
+          "startMs": 1587,
+          "endMs": 1833
+        },
+        {
+          "text": "的",
+          "startMs": 1833,
+          "endMs": 1915
+        },
+        {
+          "text": "三",
+          "startMs": 1935,
+          "endMs": 2109
+        },
+        {
+          "text": "大",
+          "startMs": 2109,
+          "endMs": 2201
+        },
+        {
+          "text": "痛点",
+          "startMs": 2212,
+          "endMs": 2560
+        },
+        {
+          "text": "一断",
+          "startMs": 2857,
+          "endMs": 3123
+        },
+        {
+          "text": "网",
+          "startMs": 3124,
+          "endMs": 3298
+        },
+        {
+          "text": "直接",
+          "startMs": 3318,
+          "endMs": 3564
+        },
+        {
+          "text": "打",
+          "startMs": 3575,
+          "endMs": 3688
+        },
+        {
+          "text": "不",
+          "startMs": 3687,
+          "endMs": 3759
+        },
+        {
+          "text": "开",
+          "startMs": 3759,
+          "endMs": 4005
+        },
+        {
+          "text": "AI",
+          "startMs": 4282,
+          "endMs": 4651
+        },
+        {
+          "text": "功能",
+          "startMs": 4661,
+          "endMs": 4927
+        },
+        {
+          "text": "每月",
+          "startMs": 4937,
+          "endMs": 5162
+        },
+        {
+          "text": "单独",
+          "startMs": 5183,
+          "endMs": 5419
+        },
+        {
+          "text": "加",
+          "startMs": 5429,
+          "endMs": 5572
+        },
+        {
+          "text": "钱",
+          "startMs": 5573,
+          "endMs": 5880
+        },
+        {
+          "text": "辛辛苦苦",
+          "startMs": 6136,
+          "endMs": 6782
+        },
+        {
+          "text": "写",
+          "startMs": 6802,
+          "endMs": 6997
+        },
+        {
+          "text": "几年",
+          "startMs": 6997,
+          "endMs": 7171
+        },
+        {
+          "text": "的",
+          "startMs": 7171,
+          "endMs": 7232
+        },
+        {
+          "text": "笔记",
+          "startMs": 7243,
+          "endMs": 7602
+        },
+        {
+          "text": "全锁",
+          "startMs": 7693,
+          "endMs": 8062
+        },
+        {
+          "text": "在",
+          "startMs": 8073,
+          "endMs": 8186
+        },
+        {
+          "text": "别人",
+          "startMs": 8206,
+          "endMs": 8411
+        },
+        {
+          "text": "云端",
+          "startMs": 8421,
+          "endMs": 8759
+        },
+        {
+          "text": "开源版",
+          "startMs": 9221,
+          "endMs": 9682
+        },
+        {
+          "text": "一次性",
+          "startMs": 9703,
+          "endMs": 10051
+        },
+        {
+          "text": "全",
+          "startMs": 10072,
+          "endMs": 10256
+        },
+        {
+          "text": "解决",
+          "startMs": 10256,
+          "endMs": 10645
+        }
+      ]
+    },
+    {
+      "id": "scene-4-diagram-engine",
+      "type": "diagram",
+      "narration": "底层基于高性能原生引擎打造，响应速度远超网页套壳软件！既能单机离线当私人第二大脑，也能对接私有服务实现全家和团队同步！",
+      "visual": {
+        "kicker": "原生极速 + 数据主权",
+        "title": "本地优先极速引擎，告别网页转圈",
+        "titleAt": "高性能原生引擎",
+        "emphasis": [
+          "高性能原生引擎",
+          "远超网页套壳",
+          "私人第二大脑"
+        ],
+        "redWords": [
+          "私人第二大脑"
+        ],
+        "diagram": {
+          "stageTag": "LOCAL-FIRST WORKSPACE",
+          "lanes": [
+            {
+              "label": "传统海外云端笔记",
+              "status": "强依赖网络 · 隐私不可控",
+              "tone": "red",
+              "at": "远超网页套壳",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🌐",
+                  "label": "网页套壳",
+                  "sub": "加载转圈卡顿"
+                },
+                {
+                  "icon": "☁️",
+                  "label": "云端锁定",
+                  "sub": "怕封号停服"
+                },
+                {
+                  "icon": "💳",
+                  "label": "AI 另收费",
+                  "sub": "叠加扣月费"
+                }
+              ],
+              "metrics": [
+                "❌ 自己的知识库却没有最终控制权"
+              ]
+            },
+            {
+              "label": "AppFlowy 开源工作台",
+              "status": "本地优先 · 8万星验证",
+              "tone": "green",
+              "at": "私人第二大脑",
+              "nodes": [
+                {
+                  "icon": "⚡",
+                  "label": "原生极速",
+                  "sub": "离线秒开编辑"
+                },
+                {
+                  "icon": "🔐",
+                  "label": "数据自有",
+                  "sub": "支持私有自托管"
+                },
+                {
+                  "icon": "🤖",
+                  "label": "开放 AI",
+                  "sub": "文档看板全能"
+                }
+              ],
+              "metrics": [
+                "✅ 个人知识库与团队 Wiki 的顶级开源平替"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "兼顾高颜值协作体验与 100% 本地数据主权",
+            "tone": "green",
+            "at": "私人第二大脑"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "私人第二大脑",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/appflowy-notion-alt/scene-4-diagram-engine.mp3",
+      "durationInSeconds": 10.564,
+      "durationInFrames": 317,
+      "startFrame": 928,
+      "words": [
+        {
+          "text": "底层",
+          "startMs": 91,
+          "endMs": 368
+        },
+        {
+          "text": "基于",
+          "startMs": 378,
+          "endMs": 624
+        },
+        {
+          "text": "高性能",
+          "startMs": 644,
+          "endMs": 1013
+        },
+        {
+          "text": "原生",
+          "startMs": 1034,
+          "endMs": 1341
+        },
+        {
+          "text": "引擎",
+          "startMs": 1351,
+          "endMs": 1628
+        },
+        {
+          "text": "打造",
+          "startMs": 1638,
+          "endMs": 1976
+        },
+        {
+          "text": "响应",
+          "startMs": 2294,
+          "endMs": 2622
+        },
+        {
+          "text": "速度",
+          "startMs": 2632,
+          "endMs": 3001
+        },
+        {
+          "text": "远超",
+          "startMs": 3021,
+          "endMs": 3349
+        },
+        {
+          "text": "网页",
+          "startMs": 3359,
+          "endMs": 3595
+        },
+        {
+          "text": "套壳",
+          "startMs": 3616,
+          "endMs": 3852
+        },
+        {
+          "text": "软件",
+          "startMs": 3861,
+          "endMs": 4199
+        },
+        {
+          "text": "既",
+          "startMs": 4662,
+          "endMs": 4805
+        },
+        {
+          "text": "能",
+          "startMs": 4805,
+          "endMs": 4918
+        },
+        {
+          "text": "单机",
+          "startMs": 4939,
+          "endMs": 5185
+        },
+        {
+          "text": "离线",
+          "startMs": 5195,
+          "endMs": 5595
+        },
+        {
+          "text": "当",
+          "startMs": 5676,
+          "endMs": 5819
+        },
+        {
+          "text": "私人",
+          "startMs": 5830,
+          "endMs": 6148
+        },
+        {
+          "text": "第二",
+          "startMs": 6158,
+          "endMs": 6342
+        },
+        {
+          "text": "大脑",
+          "startMs": 6342,
+          "endMs": 6660
+        },
+        {
+          "text": "也",
+          "startMs": 6906,
+          "endMs": 7019
+        },
+        {
+          "text": "能",
+          "startMs": 7018,
+          "endMs": 7120
+        },
+        {
+          "text": "对接",
+          "startMs": 7131,
+          "endMs": 7387
+        },
+        {
+          "text": "私有",
+          "startMs": 7408,
+          "endMs": 7685
+        },
+        {
+          "text": "服务",
+          "startMs": 7695,
+          "endMs": 8136
+        },
+        {
+          "text": "实现",
+          "startMs": 8227,
+          "endMs": 8575
+        },
+        {
+          "text": "全家",
+          "startMs": 8596,
+          "endMs": 8934
+        },
+        {
+          "text": "和",
+          "startMs": 8945,
+          "endMs": 9027
+        },
+        {
+          "text": "团队",
+          "startMs": 9037,
+          "endMs": 9293
+        },
+        {
+          "text": "同步",
+          "startMs": 9303,
+          "endMs": 9610
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 AppFlowy，已在 GitHub 狂揽近八万星，全平台直接免费装，想搭私人知识库的赶紧先收藏！",
+      "visual": {
+        "kicker": "开源仓库 · 开箱即用",
+        "title": "GitHub 搜 AppFlowy-IO/AppFlowy",
+        "titleAt": "AppFlowy",
+        "bgImage": "episodes/appflowy-notion-alt/images/arch_bg.jpg",
+        "emphasis": [
+          "AppFlowy",
+          "近八万星",
+          "赶紧先收藏"
+        ],
+        "redWords": [
+          "AppFlowy"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【笔记】领地址 👇",
+          "at": "赶紧先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — AppFlowy-IO/AppFlowy",
+        "code": [
+          "# 项目仓库：AppFlowy-IO/AppFlowy (79.9K Stars)",
+          "# 开源定位：顶级开源 Notion 平替 · AI 协作工作台",
+          "",
+          "▶ 核心模块：块级文档 / 多维表格 / 项目看板 / AI 助手",
+          "▶ 覆盖平台：Windows / macOS / Linux / iOS / Android",
+          "▶ 数据主权：本地优先离线可用，支持私有服务器自托管"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "赶紧先收藏",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/appflowy-notion-alt/scene-5-code-install.mp3",
+      "durationInSeconds": 7.972,
+      "durationInFrames": 240,
+      "startFrame": 1245,
+      "words": [
+        {
+          "text": "项目",
+          "startMs": 91,
+          "endMs": 378
+        },
+        {
+          "text": "名叫",
+          "startMs": 388,
+          "endMs": 695
+        },
+        {
+          "text": "AppFlowy",
+          "startMs": 716,
+          "endMs": 1331
+        },
+        {
+          "text": "已",
+          "startMs": 1587,
+          "endMs": 1710
+        },
+        {
+          "text": "在",
+          "startMs": 1710,
+          "endMs": 1853
+        },
+        {
+          "text": "GitHub",
+          "startMs": 1874,
+          "endMs": 2263
+        },
+        {
+          "text": "狂揽",
+          "startMs": 2263,
+          "endMs": 2632
+        },
+        {
+          "text": "近",
+          "startMs": 2652,
+          "endMs": 2816
+        },
+        {
+          "text": "八万星",
+          "startMs": 2816,
+          "endMs": 3349
+        },
+        {
+          "text": "全",
+          "startMs": 3595,
+          "endMs": 3779
+        },
+        {
+          "text": "平台",
+          "startMs": 3780,
+          "endMs": 4067
+        },
+        {
+          "text": "直接",
+          "startMs": 4087,
+          "endMs": 4333
+        },
+        {
+          "text": "免费",
+          "startMs": 4343,
+          "endMs": 4620
+        },
+        {
+          "text": "装",
+          "startMs": 4630,
+          "endMs": 4866
+        },
+        {
+          "text": "想",
+          "startMs": 5009,
+          "endMs": 5234
+        },
+        {
+          "text": "搭",
+          "startMs": 5234,
+          "endMs": 5357
+        },
+        {
+          "text": "私人",
+          "startMs": 5378,
+          "endMs": 5644
+        },
+        {
+          "text": "知识库",
+          "startMs": 5654,
+          "endMs": 5982
+        },
+        {
+          "text": "的",
+          "startMs": 5982,
+          "endMs": 6156
+        },
+        {
+          "text": "赶紧",
+          "startMs": 6239,
+          "endMs": 6505
+        },
+        {
+          "text": "先",
+          "startMs": 6515,
+          "endMs": 6658
+        },
+        {
+          "text": "收藏",
+          "startMs": 6659,
+          "endMs": 7048
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你搭知识库用 Notion 扣一，偏爱本地开源扣二，要地址评论区打笔记！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "用 Notion 扣一",
+          "本地开源扣二",
+          "打笔记"
+        ],
+        "engagePrompt": {
+          "text": "用 Notion 扣 1 / 爱开源扣 2 · 要地址打【笔记】👇",
+          "at": "用 Notion 扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 8.0 万星：AppFlowy-IO/AppFlowy",
+            "tone": "yellow"
+          },
+          {
+            "text": "文档 + 表格 + 看板 + AI 写作，无缝平替 Notion",
+            "tone": "cyan"
+          },
+          {
+            "text": "断网秒开、数据 100% 本地掌握，全平台免费",
+            "tone": "green"
+          }
+        ],
+        "question": "你搭知识库在用 Notion（扣 1），还是准备换本地开源平替（扣 2）？要地址打【笔记】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/appflowy-notion-alt/scene-6-outro.mp3",
+      "durationInSeconds": 5.722,
+      "durationInFrames": 172,
+      "startFrame": 1485,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 245
+        },
+        {
+          "text": "搭",
+          "startMs": 245,
+          "endMs": 358
+        },
+        {
+          "text": "知识",
+          "startMs": 368,
+          "endMs": 573
+        },
+        {
+          "text": "库用",
+          "startMs": 583,
+          "endMs": 993
+        },
+        {
+          "text": "Notion",
+          "startMs": 1085,
+          "endMs": 1495
+        },
+        {
+          "text": "扣",
+          "startMs": 1505,
+          "endMs": 1700
+        },
+        {
+          "text": "一",
+          "startMs": 1700,
+          "endMs": 1905
+        },
+        {
+          "text": "偏爱",
+          "startMs": 2099,
+          "endMs": 2386
+        },
+        {
+          "text": "本地",
+          "startMs": 2396,
+          "endMs": 2652
+        },
+        {
+          "text": "开源",
+          "startMs": 2663,
+          "endMs": 2878
+        },
+        {
+          "text": "扣",
+          "startMs": 2888,
+          "endMs": 3062
+        },
+        {
+          "text": "二",
+          "startMs": 3062,
+          "endMs": 3236
+        },
+        {
+          "text": "要",
+          "startMs": 3462,
+          "endMs": 3626
+        },
+        {
+          "text": "地址",
+          "startMs": 3636,
+          "endMs": 3841
+        },
+        {
+          "text": "评论区",
+          "startMs": 3851,
+          "endMs": 4281
+        },
+        {
+          "text": "打",
+          "startMs": 4302,
+          "endMs": 4456
+        },
+        {
+          "text": "笔记",
+          "startMs": 4456,
+          "endMs": 4753
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/future_minimal.mp3",
+  "totalDurationInFrames": 1657
+}

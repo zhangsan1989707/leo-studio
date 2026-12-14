@@ -371,6 +371,33 @@ export const ArticlesBoard: React.FC<Props> = ({
                     )}
                     {art.meta.pushedAtBjt && <span>推送于 {art.meta.pushedAtBjt}</span>}
                   </div>
+
+                  {art.meta.recommendation && (art.meta.recommendation.reason || art.meta.recommendation.benefit) && (() => {
+                    const rec = art.meta.recommendation!;
+                    const p = (rec.priority || 'A').toUpperCase();
+                    const pCls = p === 'S' ? 'rec-priority-s' : p === 'B' ? 'rec-priority-b' : 'rec-priority-a';
+                    const pLabel = p === 'S' ? '🔥 S 级优先发' : p === 'B' ? '📌 B 级备选' : '✨ A 级推荐发';
+                    return (
+                      <div className={`rec-box ${pCls}`} style={{ marginTop: 4 }}>
+                        <div className="rec-box-head">
+                          <span className="rec-priority-tag">{pLabel}</span>
+                          {rec.timing && <span className="rec-timing">⏰ {rec.timing}</span>}
+                        </div>
+                        {rec.reason && (
+                          <div className="rec-row">
+                            <span className="rec-label">为什么发</span>
+                            <span>{rec.reason}</span>
+                          </div>
+                        )}
+                        {rec.benefit && (
+                          <div className="rec-row">
+                            <span className="rec-label rec-label-benefit">带来什么</span>
+                            <span>{rec.benefit}</span>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {/* 右侧快捷操作 */}

@@ -1,0 +1,1222 @@
+{
+  "slug": "hypit-viral-cloner",
+  "title": "3.2万星神器！一键复刻全网爆款视频",
+  "shortTitle": "3万星一键复刻爆款视频",
+  "coverTitle": [
+    "3.2万星神器",
+    "复刻爆款片！"
+  ],
+  "coverImage": "episodes/hypit-viral-cloner/images/hypit_preview.png",
+  "coverChips": [
+    {
+      "icon": "🎬",
+      "label": "爆款复刻",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "⚡",
+      "label": "1令出百版",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🎯",
+      "label": "逐词卡点",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "开源免费",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 日榜第一、飙破 3.2 万星的开源 AI 爆款视频复刻引擎 hypit-ai/hypit：给它一条参考爆款视频，AI 自动拆成逐词锚定的完整 SVML 工作流，画面、字幕、B-roll 与特效全自动编排，一条命令批量裂变出 100 个变体成片。",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI视频",
+    "自媒体神器",
+    "效率工具"
+  ],
+  "pinQuestion": "想要这个 GitHub 开源项目地址和部署指南的，评论区直接打【开源】或软件名，我发给你！顺便说说你最想免费平替哪款付费软件？",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚冲上日榜第一、飙破三万两千星！丢一条爆款视频进去，直接帮你复刻整套剪辑流程，一条命令裂变一百版！",
+      "visual": {
+        "kicker": "GitHub 日榜第一 · 3.2 万星",
+        "emphasis": [
+          "三万两千星",
+          "复刻整套剪辑流程",
+          "一条命令裂变一百版"
+        ],
+        "redWords": [
+          "一条命令裂变一百版"
+        ],
+        "video": {
+          "src": "episodes/hypit-viral-cloner/clips/hypit_preview.mp4",
+          "fallbackImages": [
+            "episodes/hypit-viral-cloner/images/hypit_preview.png",
+            "episodes/hypit-viral-cloner/images/hypit_demo.png"
+          ],
+          "fallbackImage": "episodes/hypit-viral-cloner/images/hypit_preview.png",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 32.0K Stars",
+          "muted": true,
+          "loop": true
+        },
+        "lines": [
+          {
+            "text": "日榜第一 · 3.2 万星！",
+            "tone": "yellow",
+            "at": "三万两千星"
+          },
+          {
+            "text": "AI 复刻整套爆款流程！",
+            "tone": "white",
+            "at": "复刻整套剪辑流程"
+          },
+          {
+            "text": "1 条命令裂变 100 版！",
+            "tone": "red",
+            "at": "一条命令裂变一百版"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "三万两千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "一条命令裂变一百版",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/hypit-viral-cloner/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.132,
+      "durationInFrames": 274,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "刚刚",
+          "startMs": 91,
+          "endMs": 409
+        },
+        {
+          "text": "冲",
+          "startMs": 419,
+          "endMs": 583
+        },
+        {
+          "text": "上",
+          "startMs": 583,
+          "endMs": 716
+        },
+        {
+          "text": "日",
+          "startMs": 736,
+          "endMs": 828
+        },
+        {
+          "text": "榜",
+          "startMs": 829,
+          "endMs": 942
+        },
+        {
+          "text": "第一",
+          "startMs": 952,
+          "endMs": 1300
+        },
+        {
+          "text": "飙破",
+          "startMs": 1556,
+          "endMs": 1966
+        },
+        {
+          "text": "三万两",
+          "startMs": 1986,
+          "endMs": 2457
+        },
+        {
+          "text": "千星",
+          "startMs": 2468,
+          "endMs": 2878
+        },
+        {
+          "text": "丢",
+          "startMs": 3340,
+          "endMs": 3514
+        },
+        {
+          "text": "一条",
+          "startMs": 3514,
+          "endMs": 3709
+        },
+        {
+          "text": "爆款",
+          "startMs": 3730,
+          "endMs": 3976
+        },
+        {
+          "text": "视频",
+          "startMs": 3986,
+          "endMs": 4232
+        },
+        {
+          "text": "进去",
+          "startMs": 4242,
+          "endMs": 4621
+        },
+        {
+          "text": "直接",
+          "startMs": 4969,
+          "endMs": 5225
+        },
+        {
+          "text": "帮",
+          "startMs": 5236,
+          "endMs": 5359
+        },
+        {
+          "text": "你",
+          "startMs": 5359,
+          "endMs": 5431
+        },
+        {
+          "text": "复刻",
+          "startMs": 5441,
+          "endMs": 5707
+        },
+        {
+          "text": "整套",
+          "startMs": 5707,
+          "endMs": 6096
+        },
+        {
+          "text": "剪辑",
+          "startMs": 6117,
+          "endMs": 6404
+        },
+        {
+          "text": "流程",
+          "startMs": 6414,
+          "endMs": 6814
+        },
+        {
+          "text": "一条",
+          "startMs": 7131,
+          "endMs": 7397
+        },
+        {
+          "text": "命令",
+          "startMs": 7408,
+          "endMs": 7603
+        },
+        {
+          "text": "裂变",
+          "startMs": 7613,
+          "endMs": 7828
+        },
+        {
+          "text": "一百",
+          "startMs": 7848,
+          "endMs": 8073
+        },
+        {
+          "text": "版",
+          "startMs": 8074,
+          "endMs": 8238
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "看这就是它的官方实时编译界面，叫 Hypit！左边写视频结构源码，右边实时预览成片，换文案换人物都自动重排！",
+      "visual": {
+        "kicker": "官方实时编译预览",
+        "title": "Hypit：像写代码一样量产爆款视频",
+        "titleAt": "Hypit",
+        "bgImage": "episodes/hypit-viral-cloner/images/hypit_demo.png",
+        "emphasis": [
+          "官方实时编译界面",
+          "Hypit",
+          "实时预览成片",
+          "自动重排"
+        ],
+        "redWords": [
+          "自动重排"
+        ],
+        "media": {
+          "src": "episodes/hypit-viral-cloner/images/hypit_preview.png",
+          "aspect": "16:9",
+          "badge": "🎬 官方实景 · 左源码右成片实时同步",
+          "caption": "SVML 视频语言：画面、字幕、插画与特效全部自动对齐",
+          "pan": "zoom-in",
+          "at": "官方实时编译界面",
+          "spotlight": {
+            "x": 72,
+            "y": 50,
+            "size": 215,
+            "label": "右侧实时生成成片",
+            "at": "实时预览成片"
+          }
+        },
+        "explain": {
+          "text": "不局限于单条模仿 · 支持从零描述直接编译完整视频",
+          "at": "自动重排"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "Hypit",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/hypit-viral-cloner/scene-2-media-ui.mp3",
+      "durationInSeconds": 9.844,
+      "durationInFrames": 296,
+      "startFrame": 274,
+      "words": [
+        {
+          "text": "看",
+          "startMs": 91,
+          "endMs": 286
+        },
+        {
+          "text": "这",
+          "startMs": 286,
+          "endMs": 419
+        },
+        {
+          "text": "就",
+          "startMs": 429,
+          "endMs": 511
+        },
+        {
+          "text": "是",
+          "startMs": 511,
+          "endMs": 572
+        },
+        {
+          "text": "它",
+          "startMs": 583,
+          "endMs": 665
+        },
+        {
+          "text": "的",
+          "startMs": 665,
+          "endMs": 726
+        },
+        {
+          "text": "官方",
+          "startMs": 747,
+          "endMs": 1157
+        },
+        {
+          "text": "实时",
+          "startMs": 1177,
+          "endMs": 1515
+        },
+        {
+          "text": "编译",
+          "startMs": 1525,
+          "endMs": 1771
+        },
+        {
+          "text": "界面",
+          "startMs": 1782,
+          "endMs": 2120
+        },
+        {
+          "text": "叫",
+          "startMs": 2325,
+          "endMs": 2632
+        },
+        {
+          "text": "Hypit",
+          "startMs": 2714,
+          "endMs": 3411
+        },
+        {
+          "text": "左边",
+          "startMs": 3873,
+          "endMs": 4211
+        },
+        {
+          "text": "写",
+          "startMs": 4221,
+          "endMs": 4354
+        },
+        {
+          "text": "视频",
+          "startMs": 4375,
+          "endMs": 4652
+        },
+        {
+          "text": "结构",
+          "startMs": 4662,
+          "endMs": 4867
+        },
+        {
+          "text": "源码",
+          "startMs": 4877,
+          "endMs": 5246
+        },
+        {
+          "text": "右边",
+          "startMs": 5502,
+          "endMs": 5850
+        },
+        {
+          "text": "实时",
+          "startMs": 5871,
+          "endMs": 6137
+        },
+        {
+          "text": "预览",
+          "startMs": 6148,
+          "endMs": 6353
+        },
+        {
+          "text": "成片",
+          "startMs": 6363,
+          "endMs": 6742
+        },
+        {
+          "text": "换",
+          "startMs": 7070,
+          "endMs": 7275
+        },
+        {
+          "text": "文案",
+          "startMs": 7275,
+          "endMs": 7470
+        },
+        {
+          "text": "换",
+          "startMs": 7490,
+          "endMs": 7644
+        },
+        {
+          "text": "人物",
+          "startMs": 7643,
+          "endMs": 7981
+        },
+        {
+          "text": "都",
+          "startMs": 8074,
+          "endMs": 8217
+        },
+        {
+          "text": "自动",
+          "startMs": 8227,
+          "endMs": 8493
+        },
+        {
+          "text": "重排",
+          "startMs": 8504,
+          "endMs": 8883
+        }
+      ]
+    },
+    {
+      "id": "scene-3-collage-why",
+      "type": "collage",
+      "narration": "为什么它比传统剪辑快十倍？传统拉时间轴改一句台词，后面字幕特效全错位！而它把所有画面直接锚定在词上，改词不串轨！",
+      "visual": {
+        "kicker": "短视频量产革命特刊",
+        "emphasis": [
+          "快十倍",
+          "字幕特效全错位",
+          "锚定在词上",
+          "改词不串轨"
+        ],
+        "redWords": [
+          "锚定在词上"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 创作效率特刊",
+          "issue": "CREATOR REPORT 2026",
+          "headline": "一条命令裂变 100 条爆款怎么做到？",
+          "subhead": "传统按秒拉轨道 vs 逐词锚定全自动工作流",
+          "palette": "yellow",
+          "stamp": {
+            "text": "逐词锚定",
+            "at": "锚定在词上"
+          },
+          "items": [
+            {
+              "tag": "传统噩梦",
+              "title": "手动拉轨道，改一句台词全片崩盘",
+              "text": "剪一条 30 秒爆款动辄耗掉两小时，想批量测素材根本忙不过来",
+              "stat": "2小时/条",
+              "at": "字幕特效全错位"
+            },
+            {
+              "tag": "核心黑科技",
+              "title": "画面、字幕、特效全部绑定在词上",
+              "text": "不再死绑第几秒！替换文案或配音语速，整条时间轴自动精准卡点",
+              "stat": "零串轨",
+              "at": "锚定在词上"
+            },
+            {
+              "tag": "零费直出",
+              "title": "动效与字幕片不调收费模型也能编",
+              "text": "支持对接自有或本地模型，纯动效字幕成片甚至不产生模型费",
+              "stat": "1令100版",
+              "src": "episodes/hypit-viral-cloner/images/hypit_demo.png",
+              "at": "改词不串轨"
+            }
+          ],
+          "summary": {
+            "text": "拆解爆款结构一次成型 · 批量换品换词极速测爆款",
+            "at": "改词不串轨"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "锚定在词上",
+            "volume": 0.65
+          }
+        ]
+      },
+      "audioFile": "episodes/hypit-viral-cloner/scene-3-collage-why.mp3",
+      "durationInSeconds": 10.828,
+      "durationInFrames": 325,
+      "startFrame": 570,
+      "words": [
+        {
+          "text": "为什么",
+          "startMs": 91,
+          "endMs": 378
+        },
+        {
+          "text": "它",
+          "startMs": 398,
+          "endMs": 490
+        },
+        {
+          "text": "比",
+          "startMs": 491,
+          "endMs": 552
+        },
+        {
+          "text": "传统",
+          "startMs": 562,
+          "endMs": 849
+        },
+        {
+          "text": "剪辑",
+          "startMs": 859,
+          "endMs": 1105
+        },
+        {
+          "text": "快",
+          "startMs": 1126,
+          "endMs": 1218
+        },
+        {
+          "text": "十",
+          "startMs": 1228,
+          "endMs": 1474
+        },
+        {
+          "text": "倍",
+          "startMs": 1474,
+          "endMs": 1720
+        },
+        {
+          "text": "传统",
+          "startMs": 2172,
+          "endMs": 2469
+        },
+        {
+          "text": "拉",
+          "startMs": 2490,
+          "endMs": 2582
+        },
+        {
+          "text": "时间",
+          "startMs": 2582,
+          "endMs": 2951
+        },
+        {
+          "text": "轴",
+          "startMs": 3043,
+          "endMs": 3258
+        },
+        {
+          "text": "改",
+          "startMs": 3258,
+          "endMs": 3360
+        },
+        {
+          "text": "一",
+          "startMs": 3371,
+          "endMs": 3443
+        },
+        {
+          "text": "句",
+          "startMs": 3443,
+          "endMs": 3525
+        },
+        {
+          "text": "台词",
+          "startMs": 3535,
+          "endMs": 3945
+        },
+        {
+          "text": "后面",
+          "startMs": 4273,
+          "endMs": 4591
+        },
+        {
+          "text": "字幕",
+          "startMs": 4600,
+          "endMs": 4836
+        },
+        {
+          "text": "特效",
+          "startMs": 4846,
+          "endMs": 5194
+        },
+        {
+          "text": "全",
+          "startMs": 5215,
+          "endMs": 5440
+        },
+        {
+          "text": "错位",
+          "startMs": 5441,
+          "endMs": 5759
+        },
+        {
+          "text": "而",
+          "startMs": 6219,
+          "endMs": 6352
+        },
+        {
+          "text": "它",
+          "startMs": 6363,
+          "endMs": 6465
+        },
+        {
+          "text": "把",
+          "startMs": 6465,
+          "endMs": 6547
+        },
+        {
+          "text": "所有",
+          "startMs": 6568,
+          "endMs": 6875
+        },
+        {
+          "text": "画面",
+          "startMs": 6885,
+          "endMs": 7295
+        },
+        {
+          "text": "直接",
+          "startMs": 7387,
+          "endMs": 7776
+        },
+        {
+          "text": "锚定",
+          "startMs": 7787,
+          "endMs": 8094
+        },
+        {
+          "text": "在",
+          "startMs": 8094,
+          "endMs": 8176
+        },
+        {
+          "text": "词",
+          "startMs": 8186,
+          "endMs": 8411
+        },
+        {
+          "text": "上",
+          "startMs": 8412,
+          "endMs": 8637
+        },
+        {
+          "text": "改词",
+          "startMs": 8924,
+          "endMs": 9324
+        },
+        {
+          "text": "不",
+          "startMs": 9324,
+          "endMs": 9426
+        },
+        {
+          "text": "串轨",
+          "startMs": 9426,
+          "endMs": 9877
+        }
+      ]
+    },
+    {
+      "id": "scene-4-diagram-workflow",
+      "type": "diagram",
+      "narration": "整个链路全自动：丢进参考视频，AI 自动拆出脚本、镜头与节奏，换上你的产品和台词，一键编译输出高清竖屏成片！",
+      "visual": {
+        "kicker": "全自动复刻流水线",
+        "title": "参考爆款 → 源码拆解 → 批量出片",
+        "titleAt": "参考视频",
+        "emphasis": [
+          "参考视频",
+          "拆出脚本",
+          "换上你的产品和台词",
+          "输出高清竖屏成片"
+        ],
+        "redWords": [
+          "输出高清竖屏成片"
+        ],
+        "diagram": {
+          "stageTag": "HYPIT AGENT WORKFLOW",
+          "lanes": [
+            {
+              "label": "第 1 步：AI 深度拆解爆款结构",
+              "status": "自动编译 SVML",
+              "tone": "cyan",
+              "at": "拆出脚本",
+              "nodes": [
+                {
+                  "icon": "🎞️",
+                  "label": "丢参考片",
+                  "sub": "识别镜头节奏"
+                },
+                {
+                  "icon": "🧠",
+                  "label": "拆解工作流",
+                  "sub": "提取画面字幕"
+                },
+                {
+                  "icon": "🎯",
+                  "label": "词级锚点",
+                  "sub": "精准卡点绑定"
+                }
+              ],
+              "metrics": [
+                "⚡ 保留原片高完播节奏骨架"
+              ]
+            },
+            {
+              "label": "第 2 步：批量换品裂变出成片",
+              "status": "一键量产",
+              "tone": "green",
+              "at": "换上你的产品和台词",
+              "nodes": [
+                {
+                  "icon": "🔄",
+                  "label": "换人换品",
+                  "sub": "替换脚本素材"
+                },
+                {
+                  "icon": "✨",
+                  "label": "渲染特效",
+                  "sub": "自动补齐字幕"
+                },
+                {
+                  "icon": "🚀",
+                  "label": "批量交付",
+                  "sub": "100版测爆款"
+                }
+              ],
+              "metrics": [
+                "🔥 开源本体免费 · 支持自带 API 或本地模型"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "自媒体矩阵与电商测品利器 · 把爆款剪辑变成可复用资产",
+            "tone": "green",
+            "at": "输出高清竖屏成片"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "输出高清竖屏成片",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/hypit-viral-cloner/scene-4-diagram-workflow.mp3",
+      "durationInSeconds": 9.964,
+      "durationInFrames": 299,
+      "startFrame": 895,
+      "words": [
+        {
+          "text": "整个",
+          "startMs": 91,
+          "endMs": 357
+        },
+        {
+          "text": "链路",
+          "startMs": 368,
+          "endMs": 604
+        },
+        {
+          "text": "全自动",
+          "startMs": 624,
+          "endMs": 1116
+        },
+        {
+          "text": "丢进",
+          "startMs": 1351,
+          "endMs": 1638
+        },
+        {
+          "text": "参考",
+          "startMs": 1659,
+          "endMs": 1905
+        },
+        {
+          "text": "视频",
+          "startMs": 1915,
+          "endMs": 2345
+        },
+        {
+          "text": "AI",
+          "startMs": 2540,
+          "endMs": 2919
+        },
+        {
+          "text": "自动",
+          "startMs": 2929,
+          "endMs": 3216
+        },
+        {
+          "text": "拆出",
+          "startMs": 3226,
+          "endMs": 3472
+        },
+        {
+          "text": "脚本",
+          "startMs": 3482,
+          "endMs": 3820
+        },
+        {
+          "text": "镜头",
+          "startMs": 4025,
+          "endMs": 4394
+        },
+        {
+          "text": "与",
+          "startMs": 4415,
+          "endMs": 4476
+        },
+        {
+          "text": "节奏",
+          "startMs": 4486,
+          "endMs": 4824
+        },
+        {
+          "text": "换",
+          "startMs": 5152,
+          "endMs": 5347
+        },
+        {
+          "text": "上",
+          "startMs": 5347,
+          "endMs": 5429
+        },
+        {
+          "text": "你",
+          "startMs": 5439,
+          "endMs": 5500
+        },
+        {
+          "text": "的",
+          "startMs": 5501,
+          "endMs": 5552
+        },
+        {
+          "text": "产品",
+          "startMs": 5562,
+          "endMs": 5921
+        },
+        {
+          "text": "和",
+          "startMs": 5941,
+          "endMs": 6013
+        },
+        {
+          "text": "台词",
+          "startMs": 6023,
+          "endMs": 6464
+        },
+        {
+          "text": "一键",
+          "startMs": 6741,
+          "endMs": 7007
+        },
+        {
+          "text": "编译",
+          "startMs": 7017,
+          "endMs": 7417
+        },
+        {
+          "text": "输出",
+          "startMs": 7509,
+          "endMs": 7847
+        },
+        {
+          "text": "高",
+          "startMs": 7868,
+          "endMs": 8032
+        },
+        {
+          "text": "清竖",
+          "startMs": 8032,
+          "endMs": 8432
+        },
+        {
+          "text": "屏",
+          "startMs": 8523,
+          "endMs": 8666
+        },
+        {
+          "text": "成片",
+          "startMs": 8677,
+          "endMs": 9015
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "开源本体完全免费，一行命令装进主流编程助手就能跑，仓库自带简体中文文档，先收藏防走丢！",
+      "visual": {
+        "kicker": "一行命令接入 · 自带中文文档",
+        "title": "GitHub 搜 hypit-ai/hypit",
+        "titleAt": "一行命令",
+        "bgImage": "episodes/hypit-viral-cloner/images/hypit_preview.png",
+        "emphasis": [
+          "完全免费",
+          "一行命令",
+          "简体中文文档",
+          "先收藏防走丢"
+        ],
+        "redWords": [
+          "先收藏防走丢"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "先收藏防走丢",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — hypit-ai/hypit",
+        "code": [
+          "# 一行命令全局安装 Hypit Agent Skill：",
+          "npx skills add hypit-ai/hypit -g",
+          "",
+          "# 1 条命令，100 个变体，逐词锚定不串轨",
+          "▶ 核心特性：纯动效字幕片可零模型费编译",
+          "▶ 中文支持：仓库内置 README.zh-CN 完整指南"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "先收藏防走丢",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/hypit-viral-cloner/scene-5-code-install.mp3",
+      "durationInSeconds": 7.852,
+      "durationInFrames": 236,
+      "startFrame": 1194,
+      "words": [
+        {
+          "text": "开源",
+          "startMs": 91,
+          "endMs": 439
+        },
+        {
+          "text": "本体",
+          "startMs": 450,
+          "endMs": 716
+        },
+        {
+          "text": "完全",
+          "startMs": 736,
+          "endMs": 1002
+        },
+        {
+          "text": "免费",
+          "startMs": 1013,
+          "endMs": 1392
+        },
+        {
+          "text": "一",
+          "startMs": 1720,
+          "endMs": 1863
+        },
+        {
+          "text": "行",
+          "startMs": 1864,
+          "endMs": 2018
+        },
+        {
+          "text": "命令",
+          "startMs": 2027,
+          "endMs": 2293
+        },
+        {
+          "text": "装进",
+          "startMs": 2314,
+          "endMs": 2570
+        },
+        {
+          "text": "主流",
+          "startMs": 2591,
+          "endMs": 2827
+        },
+        {
+          "text": "编程",
+          "startMs": 2837,
+          "endMs": 3103
+        },
+        {
+          "text": "助手",
+          "startMs": 3114,
+          "endMs": 3391
+        },
+        {
+          "text": "就",
+          "startMs": 3411,
+          "endMs": 3493
+        },
+        {
+          "text": "能",
+          "startMs": 3493,
+          "endMs": 3606
+        },
+        {
+          "text": "跑",
+          "startMs": 3605,
+          "endMs": 3820
+        },
+        {
+          "text": "仓库",
+          "startMs": 4107,
+          "endMs": 4496
+        },
+        {
+          "text": "自",
+          "startMs": 4507,
+          "endMs": 4630
+        },
+        {
+          "text": "带",
+          "startMs": 4630,
+          "endMs": 4773
+        },
+        {
+          "text": "简体",
+          "startMs": 4794,
+          "endMs": 5101
+        },
+        {
+          "text": "中文",
+          "startMs": 5111,
+          "endMs": 5357
+        },
+        {
+          "text": "文档",
+          "startMs": 5368,
+          "endMs": 5686
+        },
+        {
+          "text": "先",
+          "startMs": 5839,
+          "endMs": 6064
+        },
+        {
+          "text": "收藏",
+          "startMs": 6075,
+          "endMs": 6403
+        },
+        {
+          "text": "防",
+          "startMs": 6423,
+          "endMs": 6556
+        },
+        {
+          "text": "走丢",
+          "startMs": 6556,
+          "endMs": 6904
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你会拿它做带货短视频扣一，做知识科普扣二，要地址打开源！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "带货短视频扣一",
+          "知识科普扣二",
+          "打开源"
+        ],
+        "engagePrompt": {
+          "text": "带货扣 1 / 科普扣 2 · 要地址打【开源】👇",
+          "at": "带货短视频扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 3.2 万星：hypit-ai/hypit（日榜第一）",
+            "tone": "yellow"
+          },
+          {
+            "text": "逐词锚定视频工作流，1 条命令裂变 100 变体",
+            "tone": "cyan"
+          },
+          {
+            "text": "开源本体免费，自带简体中文完整教程",
+            "tone": "green"
+          }
+        ],
+        "question": "你会拿它做带货短视频（扣 1），还是做知识科普账号（扣 2）？要地址打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/hypit-viral-cloner/scene-6-outro.mp3",
+      "durationInSeconds": 5.05,
+      "durationInFrames": 152,
+      "startFrame": 1430,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 255
+        },
+        {
+          "text": "会",
+          "startMs": 255,
+          "endMs": 337
+        },
+        {
+          "text": "拿",
+          "startMs": 347,
+          "endMs": 439
+        },
+        {
+          "text": "它",
+          "startMs": 439,
+          "endMs": 521
+        },
+        {
+          "text": "做",
+          "startMs": 532,
+          "endMs": 634
+        },
+        {
+          "text": "带货",
+          "startMs": 634,
+          "endMs": 931
+        },
+        {
+          "text": "短",
+          "startMs": 941,
+          "endMs": 1146
+        },
+        {
+          "text": "视频",
+          "startMs": 1146,
+          "endMs": 1402
+        },
+        {
+          "text": "扣",
+          "startMs": 1413,
+          "endMs": 1556
+        },
+        {
+          "text": "一",
+          "startMs": 1556,
+          "endMs": 1761
+        },
+        {
+          "text": "做",
+          "startMs": 2068,
+          "endMs": 2211
+        },
+        {
+          "text": "知识",
+          "startMs": 2222,
+          "endMs": 2447
+        },
+        {
+          "text": "科普",
+          "startMs": 2448,
+          "endMs": 2714
+        },
+        {
+          "text": "扣",
+          "startMs": 2724,
+          "endMs": 2888
+        },
+        {
+          "text": "二",
+          "startMs": 2888,
+          "endMs": 3052
+        },
+        {
+          "text": "要",
+          "startMs": 3277,
+          "endMs": 3410
+        },
+        {
+          "text": "地址",
+          "startMs": 3421,
+          "endMs": 3646
+        },
+        {
+          "text": "打开源",
+          "startMs": 3667,
+          "endMs": 4077
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cyber_drive.mp3",
+  "totalDurationInFrames": 1582
+}

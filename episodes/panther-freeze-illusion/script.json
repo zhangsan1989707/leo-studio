@@ -1,0 +1,33 @@
+{
+  "slug": "panther-freeze-illusion",
+  "title": "别眨眼：黑豹的“假静止”视错觉",
+  "shortTitle": "别眨眼黑豹假静止骗过大脑",
+  "coverTitle": [
+    "别眨眼",
+    "黑豹假静止"
+  ],
+  "topic": "黑豹潜伏时的绝对静止利用了视网膜与大脑的神经适应机制：运动消失2秒后大脑将其当成背景忽略，随后0.3秒爆发超越0.1秒视觉延迟，制造极强预测误差。",
+  "tags": [
+    "视觉错觉",
+    "冷知识",
+    "科普",
+    "大脑科学",
+    "自然奇观"
+  ],
+  "pinQuestion": "刚才前2秒，你真的以为视频卡住了吗？A：真以为卡了，差点划走 B：看出来在蓄力，但没想到这么快 C：瞬间被黑豹惊艳到",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "none",
+  "rate": "+0%",
+  "bgm": "custom_procedural",
+  "bgmVolume": 1.0,
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "standaloneRendered": true,
+  "scenes": [],
+  "durationSec": 52.0
+}

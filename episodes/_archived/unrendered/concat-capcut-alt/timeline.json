@@ -1,0 +1,1095 @@
+{
+  "slug": "concat-capcut-alt",
+  "title": "还在每月给剪映充会员？2.2万星开源免费平替终于来了！",
+  "shortTitle": "剪映开源免费平替2.2万星",
+  "coverTitle": [
+    "剪映免费平替",
+    "2.2万星开源"
+  ],
+  "topic": "GitHub 三个月狂飙 2.2 万星的跨平台免费开源视频剪辑神器 jub0t/Concat！号称开源版剪映平替，无 VIP 会员墙、无弹窗广告、全平台本地流畅剪辑！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "视频剪辑",
+    "效率神器",
+    "免费软件"
+  ],
+  "pinQuestion": "你剪视频最烦剪映的哪一点？会员越来越贵扣 1，导出水印/限制多扣 2！需要这个 2.2 万星开源地址的评论区直接打【开源】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "还在每个月给剪映充昂贵的超级会员？GitHub 三个月狂飙两万两千星的开源剪辑平替来了，完全免费，还不弹广告！",
+      "visual": {
+        "kicker": "3个月 · 2.2万星爆火平替",
+        "emphasis": [
+          "超级会员",
+          "两万两千星",
+          "完全免费"
+        ],
+        "redWords": [
+          "超级会员",
+          "完全免费"
+        ],
+        "video": {
+          "src": "episodes/concat-capcut-alt/clips/clip1_timeline_free.mp4",
+          "fallbackImage": "episodes/concat-capcut-alt/images/hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑电影级剪辑工作台，悬浮发光的多轨道视频时间轴在空中流畅切割拼接，一把象征会员付费墙的金色锁链被光刃瞬间斩断，画面绽放璀璨蓝金流光",
+          "layout": "fullscreen",
+          "badge": "✂️ 3个月狂飙 22.7K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "告别剪映昂贵 VIP 会员墙！",
+            "tone": "white",
+            "at": "超级会员"
+          },
+          {
+            "text": "GitHub 狂飙 2.2 万星平替！",
+            "tone": "yellow",
+            "at": "两万两千星"
+          },
+          {
+            "text": "全开源免费 · 零广告！",
+            "tone": "red",
+            "at": "完全免费"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "超级会员",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "完全免费",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/concat-capcut-alt/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.42,
+      "durationInFrames": 283,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "还",
+          "startMs": 91,
+          "endMs": 265
+        },
+        {
+          "text": "在",
+          "startMs": 265,
+          "endMs": 357
+        },
+        {
+          "text": "每",
+          "startMs": 368,
+          "endMs": 522
+        },
+        {
+          "text": "个",
+          "startMs": 521,
+          "endMs": 603
+        },
+        {
+          "text": "月",
+          "startMs": 603,
+          "endMs": 910
+        },
+        {
+          "text": "给",
+          "startMs": 993,
+          "endMs": 1136
+        },
+        {
+          "text": "剪映",
+          "startMs": 1146,
+          "endMs": 1382
+        },
+        {
+          "text": "充",
+          "startMs": 1382,
+          "endMs": 1536
+        },
+        {
+          "text": "昂贵",
+          "startMs": 1556,
+          "endMs": 1833
+        },
+        {
+          "text": "的",
+          "startMs": 1833,
+          "endMs": 1905
+        },
+        {
+          "text": "超级",
+          "startMs": 1925,
+          "endMs": 2263
+        },
+        {
+          "text": "会员",
+          "startMs": 2273,
+          "endMs": 2703
+        },
+        {
+          "text": "GitHub",
+          "startMs": 3166,
+          "endMs": 3699
+        },
+        {
+          "text": "三",
+          "startMs": 3781,
+          "endMs": 4027
+        },
+        {
+          "text": "个",
+          "startMs": 4027,
+          "endMs": 4088
+        },
+        {
+          "text": "月",
+          "startMs": 4088,
+          "endMs": 4201
+        },
+        {
+          "text": "狂飙",
+          "startMs": 4211,
+          "endMs": 4570
+        },
+        {
+          "text": "两万两千星",
+          "startMs": 4590,
+          "endMs": 5338
+        },
+        {
+          "text": "的",
+          "startMs": 5338,
+          "endMs": 5410
+        },
+        {
+          "text": "开源",
+          "startMs": 5430,
+          "endMs": 5758
+        },
+        {
+          "text": "剪辑",
+          "startMs": 5768,
+          "endMs": 6045
+        },
+        {
+          "text": "平替",
+          "startMs": 6066,
+          "endMs": 6332
+        },
+        {
+          "text": "来",
+          "startMs": 6332,
+          "endMs": 6455
+        },
+        {
+          "text": "了",
+          "startMs": 6455,
+          "endMs": 6619
+        },
+        {
+          "text": "完全",
+          "startMs": 6926,
+          "endMs": 7233
+        },
+        {
+          "text": "免费",
+          "startMs": 7244,
+          "endMs": 7592
+        },
+        {
+          "text": "还",
+          "startMs": 7787,
+          "endMs": 7982
+        },
+        {
+          "text": "不",
+          "startMs": 7982,
+          "endMs": 8064
+        },
+        {
+          "text": "弹",
+          "startMs": 8064,
+          "endMs": 8177
+        },
+        {
+          "text": "广告",
+          "startMs": 8186,
+          "endMs": 8514
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-real",
+      "type": "media",
+      "narration": "直接看官方真实剪辑界面！它叫 Concat，界面清爽得像原生旗舰软件，多轨时间轴、素材库、实时预览一应俱全，打开就能零门槛直接上手！",
+      "visual": {
+        "kicker": "GitHub 官方真实界面",
+        "title": "极简多轨剪辑台：无广告、无会员弹窗！",
+        "titleAt": "官方真实剪辑界面",
+        "emphasis": [
+          "官方真实剪辑界面",
+          "Concat",
+          "多轨时间轴",
+          "零门槛直接上手"
+        ],
+        "redWords": [
+          "零门槛直接上手"
+        ],
+        "media": {
+          "src": "episodes/concat-capcut-alt/images/ui_real.png",
+          "badge": "📸 GitHub 官方实拍",
+          "caption": "jub0t/Concat · 跨平台开源视频剪辑工作台",
+          "aspect": "16:9",
+          "pan": "zoom-in",
+          "at": "官方真实剪辑界面"
+        },
+        "explain": {
+          "text": "所见即所得 · 没有诱导充会员的角标，导出干净无水印",
+          "at": "零门槛直接上手"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "Concat",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/concat-capcut-alt/scene-2-media-real.mp3",
+      "durationInSeconds": 10.9,
+      "durationInFrames": 327,
+      "startFrame": 283,
+      "words": [
+        {
+          "text": "直接",
+          "startMs": 91,
+          "endMs": 347
+        },
+        {
+          "text": "看",
+          "startMs": 357,
+          "endMs": 511
+        },
+        {
+          "text": "官方",
+          "startMs": 532,
+          "endMs": 839
+        },
+        {
+          "text": "真实",
+          "startMs": 859,
+          "endMs": 1187
+        },
+        {
+          "text": "剪辑",
+          "startMs": 1198,
+          "endMs": 1464
+        },
+        {
+          "text": "界面",
+          "startMs": 1474,
+          "endMs": 1802
+        },
+        {
+          "text": "它",
+          "startMs": 2264,
+          "endMs": 2397
+        },
+        {
+          "text": "叫",
+          "startMs": 2398,
+          "endMs": 2552
+        },
+        {
+          "text": "Concat",
+          "startMs": 2572,
+          "endMs": 3115
+        },
+        {
+          "text": "界面",
+          "startMs": 3309,
+          "endMs": 3616
+        },
+        {
+          "text": "清爽",
+          "startMs": 3627,
+          "endMs": 3965
+        },
+        {
+          "text": "得",
+          "startMs": 3965,
+          "endMs": 4026
+        },
+        {
+          "text": "像",
+          "startMs": 4047,
+          "endMs": 4180
+        },
+        {
+          "text": "原生",
+          "startMs": 4180,
+          "endMs": 4477
+        },
+        {
+          "text": "旗舰",
+          "startMs": 4488,
+          "endMs": 4785
+        },
+        {
+          "text": "软件",
+          "startMs": 4795,
+          "endMs": 5133
+        },
+        {
+          "text": "多轨",
+          "startMs": 5297,
+          "endMs": 5563
+        },
+        {
+          "text": "时间",
+          "startMs": 5574,
+          "endMs": 5830
+        },
+        {
+          "text": "轴",
+          "startMs": 5830,
+          "endMs": 6086
+        },
+        {
+          "text": "素材库",
+          "startMs": 6270,
+          "endMs": 6854
+        },
+        {
+          "text": "实时",
+          "startMs": 7039,
+          "endMs": 7346
+        },
+        {
+          "text": "预览",
+          "startMs": 7357,
+          "endMs": 7634
+        },
+        {
+          "text": "一应俱全",
+          "startMs": 7654,
+          "endMs": 8258
+        },
+        {
+          "text": "打开",
+          "startMs": 8402,
+          "endMs": 8668
+        },
+        {
+          "text": "就",
+          "startMs": 8678,
+          "endMs": 8770
+        },
+        {
+          "text": "能",
+          "startMs": 8770,
+          "endMs": 8862
+        },
+        {
+          "text": "零",
+          "startMs": 8883,
+          "endMs": 8975
+        },
+        {
+          "text": "门槛",
+          "startMs": 8975,
+          "endMs": 9313
+        },
+        {
+          "text": "直接",
+          "startMs": 9334,
+          "endMs": 9611
+        },
+        {
+          "text": "上手",
+          "startMs": 9621,
+          "endMs": 9949
+        }
+      ]
+    },
+    {
+      "id": "scene-3-stickman-pain",
+      "type": "diagram",
+      "narration": "很多剪辑软件越来越离谱，加字幕要会员、导出高清还要二次收费！而 Concat 走纯开源路线，核心功能全白给，素材本地处理绝不上传云端！",
+      "visual": {
+        "kicker": "为什么全网疯传",
+        "title": "告别步步 VIP：本地免费导出无水印！",
+        "emphasis": [
+          "二次收费",
+          "绝不上传云端"
+        ],
+        "redWords": [
+          "二次收费"
+        ],
+        "diagram": {
+          "stageTag": "VIP vs OPEN SOURCE",
+          "lanes": [
+            {
+              "label": "商业剪辑软件",
+              "status": "处处 VIP · 二次收费",
+              "tone": "red",
+              "at": "二次收费",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🔤",
+                  "label": "加字幕",
+                  "sub": "开会员"
+                },
+                {
+                  "icon": "⏩",
+                  "label": "调变速",
+                  "sub": "开会员"
+                },
+                {
+                  "icon": "💸",
+                  "label": "导高清",
+                  "sub": "二次收费"
+                }
+              ],
+              "metrics": [
+                "💸 续费越来越贵",
+                "🔒 处处付费锁"
+              ]
+            },
+            {
+              "label": "Concat 纯开源平替",
+              "status": "AGPLv3 · 永久免费",
+              "tone": "green",
+              "at": "纯开源",
+              "nodes": [
+                {
+                  "icon": "🎬",
+                  "label": "多轨剪辑",
+                  "sub": "全功能白给"
+                },
+                {
+                  "icon": "💻",
+                  "label": "本地处理",
+                  "sub": "绝不上传"
+                },
+                {
+                  "icon": "✅",
+                  "label": "无水印导出",
+                  "sub": "零广告免费"
+                }
+              ],
+              "metrics": [
+                "🎬 零广告零强制登录",
+                "🔒 本地隐私安全"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "核心剪辑全免费 · 彻底告别年费捆绑",
+            "tone": "green",
+            "at": "绝不上传云端"
+          }
+        }
+      },
+      "audioFile": "episodes/concat-capcut-alt/scene-3-stickman-pain.mp3",
+      "durationInSeconds": 11.524,
+      "durationInFrames": 346,
+      "startFrame": 610,
+      "words": [
+        {
+          "text": "很多",
+          "startMs": 91,
+          "endMs": 398
+        },
+        {
+          "text": "剪辑",
+          "startMs": 409,
+          "endMs": 675
+        },
+        {
+          "text": "软件",
+          "startMs": 685,
+          "endMs": 1074
+        },
+        {
+          "text": "越来越",
+          "startMs": 1095,
+          "endMs": 1382
+        },
+        {
+          "text": "离谱",
+          "startMs": 1392,
+          "endMs": 1771
+        },
+        {
+          "text": "加",
+          "startMs": 2089,
+          "endMs": 2304
+        },
+        {
+          "text": "字幕",
+          "startMs": 2304,
+          "endMs": 2550
+        },
+        {
+          "text": "要",
+          "startMs": 2570,
+          "endMs": 2662
+        },
+        {
+          "text": "会员",
+          "startMs": 2673,
+          "endMs": 3073
+        },
+        {
+          "text": "导出",
+          "startMs": 3298,
+          "endMs": 3544
+        },
+        {
+          "text": "高清",
+          "startMs": 3554,
+          "endMs": 3964
+        },
+        {
+          "text": "还要",
+          "startMs": 4046,
+          "endMs": 4292
+        },
+        {
+          "text": "二次",
+          "startMs": 4312,
+          "endMs": 4548
+        },
+        {
+          "text": "收费",
+          "startMs": 4558,
+          "endMs": 4896
+        },
+        {
+          "text": "而",
+          "startMs": 5359,
+          "endMs": 5513
+        },
+        {
+          "text": "Concat",
+          "startMs": 5533,
+          "endMs": 6066
+        },
+        {
+          "text": "走纯",
+          "startMs": 6066,
+          "endMs": 6404
+        },
+        {
+          "text": "开源",
+          "startMs": 6414,
+          "endMs": 6660
+        },
+        {
+          "text": "路线",
+          "startMs": 6670,
+          "endMs": 7018
+        },
+        {
+          "text": "核心",
+          "startMs": 7295,
+          "endMs": 7582
+        },
+        {
+          "text": "功能",
+          "startMs": 7592,
+          "endMs": 7848
+        },
+        {
+          "text": "全",
+          "startMs": 7869,
+          "endMs": 8064
+        },
+        {
+          "text": "白给",
+          "startMs": 8064,
+          "endMs": 8392
+        },
+        {
+          "text": "素材",
+          "startMs": 8596,
+          "endMs": 8955
+        },
+        {
+          "text": "本地",
+          "startMs": 8965,
+          "endMs": 9190
+        },
+        {
+          "text": "处理",
+          "startMs": 9201,
+          "endMs": 9519
+        },
+        {
+          "text": "绝不",
+          "startMs": 9611,
+          "endMs": 9959
+        },
+        {
+          "text": "上传云端",
+          "startMs": 9969,
+          "endMs": 10563
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-export",
+      "type": "video",
+      "narration": "不管是日常剪口播、做自媒体短视频，还是给团队快速拼片，装上它就能摆脱年费捆绑，轻装上阵！",
+      "visual": {
+        "kicker": "自媒体人福音",
+        "title": "口播 · 短视频 · 拼片轻装上阵",
+        "titleAt": "轻装上阵",
+        "emphasis": [
+          "剪口播",
+          "自媒体短视频",
+          "摆脱年费捆绑",
+          "轻装上阵"
+        ],
+        "redWords": [
+          "摆脱年费捆绑"
+        ],
+        "video": {
+          "src": "episodes/concat-capcut-alt/clips/clip2_fast_render.mp4",
+          "fallbackImage": "episodes/concat-capcut-alt/images/demo_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：暗黑未来感电影渲染进度条飞速推进至100%，一束耀眼青蓝色全息胶片光柱冲出屏幕，呈现出4K极清质感画面",
+          "layout": "framed",
+          "badge": "🚀 本地高清导出",
+          "caption": "跨平台支持 · 持续高频更新的开源剪辑新星",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "轻装上阵",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/concat-capcut-alt/scene-4-video-export.mp3",
+      "durationInSeconds": 7.996,
+      "durationInFrames": 240,
+      "startFrame": 956,
+      "words": [
+        {
+          "text": "不管",
+          "startMs": 91,
+          "endMs": 347
+        },
+        {
+          "text": "是",
+          "startMs": 347,
+          "endMs": 439
+        },
+        {
+          "text": "日常",
+          "startMs": 460,
+          "endMs": 675
+        },
+        {
+          "text": "剪口",
+          "startMs": 685,
+          "endMs": 931
+        },
+        {
+          "text": "播",
+          "startMs": 931,
+          "endMs": 1167
+        },
+        {
+          "text": "做自",
+          "startMs": 1402,
+          "endMs": 1648
+        },
+        {
+          "text": "媒体",
+          "startMs": 1648,
+          "endMs": 1904
+        },
+        {
+          "text": "短视频",
+          "startMs": 1915,
+          "endMs": 2458
+        },
+        {
+          "text": "还是",
+          "startMs": 2632,
+          "endMs": 2868
+        },
+        {
+          "text": "给",
+          "startMs": 2878,
+          "endMs": 2950
+        },
+        {
+          "text": "团队",
+          "startMs": 2960,
+          "endMs": 3216
+        },
+        {
+          "text": "快速",
+          "startMs": 3236,
+          "endMs": 3482
+        },
+        {
+          "text": "拼片",
+          "startMs": 3493,
+          "endMs": 3831
+        },
+        {
+          "text": "装",
+          "startMs": 4200,
+          "endMs": 4436
+        },
+        {
+          "text": "上",
+          "startMs": 4435,
+          "endMs": 4568
+        },
+        {
+          "text": "它",
+          "startMs": 4568,
+          "endMs": 4845
+        },
+        {
+          "text": "就",
+          "startMs": 4937,
+          "endMs": 5091
+        },
+        {
+          "text": "能",
+          "startMs": 5091,
+          "endMs": 5183
+        },
+        {
+          "text": "摆脱",
+          "startMs": 5193,
+          "endMs": 5459
+        },
+        {
+          "text": "年费",
+          "startMs": 5480,
+          "endMs": 5736
+        },
+        {
+          "text": "捆绑",
+          "startMs": 5747,
+          "endMs": 6106
+        },
+        {
+          "text": "轻装上阵",
+          "startMs": 6259,
+          "endMs": 7048
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目在 GitHub 完全开源免费下载，直接搜仓库名进 Releases 页面就能找到对应系统的安装包！",
+      "visual": {
+        "kicker": "开源地址与下载",
+        "title": "GitHub 搜 jub0t/Concat",
+        "titleAt": "安装包",
+        "bgImage": "episodes/concat-capcut-alt/images/github_card.png",
+        "emphasis": [
+          "完全开源免费",
+          "Releases",
+          "安装包"
+        ],
+        "redWords": [
+          "完全开源免费"
+        ],
+        "file": "GitHub — jub0t/Concat (22.7K+ ★)",
+        "code": [
+          "# 3个月狂飙 2.2 万星 · 开源剪映平替",
+          "github.com/jub0t/Concat",
+          "",
+          "# 核心亮点（AGPL-3.0 完全开源免费）",
+          "✓ 清爽现代多轨时间轴，零广告、无 VIP 会员墙",
+          "✓ 纯本地剪辑处理，隐私安全不强绑云端",
+          "✓ 前往 Releases 页面一键下载跨平台客户端"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "GitHub",
+            "volume": 0.55
+          }
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "GitHub",
+          "icon": "⭐",
+          "tone": "yellow"
+        }
+      },
+      "audioFile": "episodes/concat-capcut-alt/scene-5-code-install.mp3",
+      "durationInSeconds": 7.132,
+      "durationInFrames": 214,
+      "startFrame": 1196,
+      "words": [
+        {
+          "text": "项目",
+          "startMs": 91,
+          "endMs": 429
+        },
+        {
+          "text": "在",
+          "startMs": 439,
+          "endMs": 593
+        },
+        {
+          "text": "GitHub",
+          "startMs": 593,
+          "endMs": 1054
+        },
+        {
+          "text": "完全",
+          "startMs": 1136,
+          "endMs": 1423
+        },
+        {
+          "text": "开源",
+          "startMs": 1433,
+          "endMs": 1699
+        },
+        {
+          "text": "免费",
+          "startMs": 1720,
+          "endMs": 1976
+        },
+        {
+          "text": "下载",
+          "startMs": 1986,
+          "endMs": 2304
+        },
+        {
+          "text": "直接",
+          "startMs": 2632,
+          "endMs": 2919
+        },
+        {
+          "text": "搜",
+          "startMs": 2929,
+          "endMs": 3072
+        },
+        {
+          "text": "仓库",
+          "startMs": 3083,
+          "endMs": 3360
+        },
+        {
+          "text": "名进",
+          "startMs": 3359,
+          "endMs": 3738
+        },
+        {
+          "text": "Releases",
+          "startMs": 3820,
+          "endMs": 4261
+        },
+        {
+          "text": "页面",
+          "startMs": 4271,
+          "endMs": 4640
+        },
+        {
+          "text": "就",
+          "startMs": 4722,
+          "endMs": 4855
+        },
+        {
+          "text": "能",
+          "startMs": 4855,
+          "endMs": 4947
+        },
+        {
+          "text": "找到",
+          "startMs": 4958,
+          "endMs": 5224
+        },
+        {
+          "text": "对应",
+          "startMs": 5245,
+          "endMs": 5429
+        },
+        {
+          "text": "系统",
+          "startMs": 5439,
+          "endMs": 5685
+        },
+        {
+          "text": "的",
+          "startMs": 5685,
+          "endMs": 5746
+        },
+        {
+          "text": "安装包",
+          "startMs": 5757,
+          "endMs": 6198
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "受够剪映涨价的扣一！需要开源地址评论区打开源，关注我每天省会员费！",
+      "visual": {
+        "kicker": "AI风向标 · 免费平替",
+        "emphasis": [
+          "剪映涨价"
+        ],
+        "engagePrompt": {
+          "text": "受够涨价扣 1 · 要地址打【开源】👇",
+          "at": "扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "3 个月 2.2 万星：jub0t/Concat（开源剪映平替）",
+            "tone": "yellow"
+          },
+          {
+            "text": "无广告、无 VIP 会员墙、无导出套路",
+            "tone": "cyan"
+          },
+          {
+            "text": "跨平台本地运行，GitHub Releases 免费下载",
+            "tone": "green"
+          }
+        ],
+        "question": "受够剪映涨价扣 1，觉得无所谓扣 2；要项目地址评论区打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/concat-capcut-alt/scene-6-outro.mp3",
+      "durationInSeconds": 6.322,
+      "durationInFrames": 190,
+      "startFrame": 1410,
+      "words": [
+        {
+          "text": "受够",
+          "startMs": 91,
+          "endMs": 501
+        },
+        {
+          "text": "剪映",
+          "startMs": 501,
+          "endMs": 778
+        },
+        {
+          "text": "涨价",
+          "startMs": 788,
+          "endMs": 1044
+        },
+        {
+          "text": "的",
+          "startMs": 1044,
+          "endMs": 1095
+        },
+        {
+          "text": "扣",
+          "startMs": 1105,
+          "endMs": 1259
+        },
+        {
+          "text": "一",
+          "startMs": 1259,
+          "endMs": 1515
+        },
+        {
+          "text": "需要",
+          "startMs": 1967,
+          "endMs": 2285
+        },
+        {
+          "text": "开源",
+          "startMs": 2305,
+          "endMs": 2602
+        },
+        {
+          "text": "地址",
+          "startMs": 2613,
+          "endMs": 2818
+        },
+        {
+          "text": "评论区",
+          "startMs": 2838,
+          "endMs": 3258
+        },
+        {
+          "text": "打开源",
+          "startMs": 3279,
+          "endMs": 3771
+        },
+        {
+          "text": "关注",
+          "startMs": 4068,
+          "endMs": 4345
+        },
+        {
+          "text": "我",
+          "startMs": 4344,
+          "endMs": 4426
+        },
+        {
+          "text": "每天",
+          "startMs": 4447,
+          "endMs": 4744
+        },
+        {
+          "text": "省",
+          "startMs": 4744,
+          "endMs": 4898
+        },
+        {
+          "text": "会员费",
+          "startMs": 4898,
+          "endMs": 5339
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cyber_drive.mp3",
+  "totalDurationInFrames": 1600
+}

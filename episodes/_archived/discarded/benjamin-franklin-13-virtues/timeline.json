@@ -1,0 +1,1114 @@
+{
+  "slug": "benjamin-franklin-13-virtues",
+  "title": "富兰克林20岁写下的自律清单，300年后照样封神",
+  "shortTitle": "富兰克林20岁的自律清单",
+  "coverTitle": [
+    "300年自律表",
+    "治好内耗！"
+  ],
+  "coverImage": "episodes/benjamin-franklin-13-virtues/images/franklin_duplessis_1778.jpg",
+  "coverChips": [
+    {
+      "icon": "📜",
+      "label": "每周练1项",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "⏰",
+      "label": "早晚两问",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🔥",
+      "label": "反人性自律",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⭐",
+      "label": "受益终身",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "只读过两年书的印刷厂学徒，如何逆袭成印在百元美钞上的科学家、外交家与企业家？20 岁时本杰明·富兰克林给自己写下一张十三项美德清单，每周只攻克一项，普通人今天抄作业照样管用！",
+  "tags": [
+    "富兰克林",
+    "自律习惯",
+    "认知提升",
+    "时间管理",
+    "人物智慧"
+  ],
+  "pinQuestion": "富兰克林这几条习惯里，你本周最想先攻克哪一项？在评论区写下习惯名称，给自己立个小目标！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "capital_game",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "只上过两年学、十二岁就去印刷厂当学徒，却逆袭成科学家和开国元勋！富兰克林二十岁写下的自律清单，三百年后依然封神！",
+      "visual": {
+        "kicker": "跨越 300 年的自我升级手册",
+        "emphasis": [
+          "只上过两年学",
+          "二十岁写下的自律清单",
+          "依然封神"
+        ],
+        "redWords": [
+          "依然封神"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/benjamin-franklin-13-virtues/images/franklin_duplessis_1778.jpg",
+            "episodes/benjamin-franklin-13-virtues/images/franklin_martin_1767.jpg",
+            "episodes/benjamin-franklin-13-virtues/images/franklin_wilson_1759.jpg",
+            "episodes/benjamin-franklin-13-virtues/images/franklin_met_portrait.jpg"
+          ],
+          "fallbackImage": "episodes/benjamin-franklin-13-virtues/images/franklin_duplessis_1778.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "📜 本杰明·富兰克林 · 13 美德打卡表",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "小学徒逆袭成百科全书式传奇",
+            "tone": "white",
+            "at": "只上过两年学"
+          },
+          {
+            "text": "靠的竟是 20 岁写下的自律表格！",
+            "tone": "yellow",
+            "at": "二十岁写下的自律清单"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "依然封神",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/benjamin-franklin-13-virtues/scene-1-video-hook.mp3",
+      "durationInSeconds": 10.524,
+      "durationInFrames": 316,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "只",
+          "startMs": 92,
+          "endMs": 251
+        },
+        {
+          "text": "上",
+          "startMs": 251,
+          "endMs": 442
+        },
+        {
+          "text": "过",
+          "startMs": 442,
+          "endMs": 516
+        },
+        {
+          "text": "两年",
+          "startMs": 537,
+          "endMs": 834
+        },
+        {
+          "text": "学",
+          "startMs": 834,
+          "endMs": 1162
+        },
+        {
+          "text": "十二",
+          "startMs": 1353,
+          "endMs": 1692
+        },
+        {
+          "text": "岁",
+          "startMs": 1692,
+          "endMs": 1925
+        },
+        {
+          "text": "就",
+          "startMs": 1946,
+          "endMs": 2052
+        },
+        {
+          "text": "去",
+          "startMs": 2052,
+          "endMs": 2158
+        },
+        {
+          "text": "印刷厂",
+          "startMs": 2169,
+          "endMs": 2582
+        },
+        {
+          "text": "当",
+          "startMs": 2582,
+          "endMs": 2688
+        },
+        {
+          "text": "学徒",
+          "startMs": 2698,
+          "endMs": 3154
+        },
+        {
+          "text": "却",
+          "startMs": 3344,
+          "endMs": 3503
+        },
+        {
+          "text": "逆袭",
+          "startMs": 3514,
+          "endMs": 3758
+        },
+        {
+          "text": "成",
+          "startMs": 3758,
+          "endMs": 3928
+        },
+        {
+          "text": "科学家",
+          "startMs": 3948,
+          "endMs": 4456
+        },
+        {
+          "text": "和",
+          "startMs": 4478,
+          "endMs": 4616
+        },
+        {
+          "text": "开国元勋",
+          "startMs": 4626,
+          "endMs": 5315
+        },
+        {
+          "text": "富兰克林",
+          "startMs": 5794,
+          "endMs": 6408
+        },
+        {
+          "text": "二十",
+          "startMs": 6430,
+          "endMs": 6727
+        },
+        {
+          "text": "岁",
+          "startMs": 6727,
+          "endMs": 6886
+        },
+        {
+          "text": "写",
+          "startMs": 6896,
+          "endMs": 7044
+        },
+        {
+          "text": "下",
+          "startMs": 7044,
+          "endMs": 7150
+        },
+        {
+          "text": "的",
+          "startMs": 7150,
+          "endMs": 7224
+        },
+        {
+          "text": "自律",
+          "startMs": 7246,
+          "endMs": 7468
+        },
+        {
+          "text": "清单",
+          "startMs": 7479,
+          "endMs": 7871
+        },
+        {
+          "text": "三百",
+          "startMs": 8178,
+          "endMs": 8506
+        },
+        {
+          "text": "年",
+          "startMs": 8517,
+          "endMs": 8665
+        },
+        {
+          "text": "后",
+          "startMs": 8665,
+          "endMs": 8909
+        },
+        {
+          "text": "依然",
+          "startMs": 8930,
+          "endMs": 9258
+        },
+        {
+          "text": "封神",
+          "startMs": 9269,
+          "endMs": 9597
+        }
+      ]
+    },
+    {
+      "id": "scene-2-collage-method",
+      "type": "collage",
+      "narration": "普通人立计划总想一夜脱胎换骨，结果三天就放弃。富兰克林聪明得多：他列了十三条习惯，每周只盯一条，做不到就画黑点，一年正好复盘四轮！",
+      "visual": {
+        "kicker": "反人性微习惯打法",
+        "bgImage": "episodes/benjamin-franklin-13-virtues/images/franklin_martin_1767.jpg",
+        "emphasis": [
+          "三天就放弃",
+          "每周只盯一条",
+          "画黑点",
+          "一年正好复盘四轮"
+        ],
+        "redWords": [
+          "每周只盯一条"
+        ],
+        "collage": {
+          "masthead": "人物自律档案 · 方法篇",
+          "issue": "HABIT SYSTEM 1726",
+          "headline": "别同时改十个毛病，每周只赢这一项",
+          "subhead": "富兰克林用笨办法把自律变成肌肉记忆",
+          "palette": "dark",
+          "stamp": {
+            "text": "单点突破",
+            "at": "每周只盯一条"
+          },
+          "items": [
+            {
+              "tag": "第一招 · 拒绝贪多",
+              "title": "13 条习惯排好队，每周只专攻 1 项。",
+              "stat": "1/周",
+              "src": "episodes/benjamin-franklin-13-virtues/images/franklin_duplessis_1778.jpg",
+              "at": "每周只盯一条"
+            },
+            {
+              "tag": "第二招 · 黑点复盘",
+              "title": "睡前自查，破戒就在小本子上点黑点。",
+              "stat": "4轮/年",
+              "src": "episodes/benjamin-franklin-13-virtues/images/franklin_martin_1767.jpg",
+              "at": "画黑点"
+            }
+          ],
+          "summary": {
+            "text": "13 周滚完一轮，一年稳定升级四次，普通人也能坚持",
+            "at": "一年正好复盘四轮"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "每周只盯一条",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/benjamin-franklin-13-virtues/scene-2-collage-method.mp3",
+      "durationInSeconds": 11.716,
+      "durationInFrames": 352,
+      "startFrame": 316,
+      "words": [
+        {
+          "text": "普通人",
+          "startMs": 92,
+          "endMs": 484
+        },
+        {
+          "text": "立",
+          "startMs": 495,
+          "endMs": 633
+        },
+        {
+          "text": "计划",
+          "startMs": 643,
+          "endMs": 1099
+        },
+        {
+          "text": "总",
+          "startMs": 1183,
+          "endMs": 1384
+        },
+        {
+          "text": "想",
+          "startMs": 1385,
+          "endMs": 1502
+        },
+        {
+          "text": "一",
+          "startMs": 1522,
+          "endMs": 1617
+        },
+        {
+          "text": "夜",
+          "startMs": 1618,
+          "endMs": 1756
+        },
+        {
+          "text": "脱胎换骨",
+          "startMs": 1777,
+          "endMs": 2466
+        },
+        {
+          "text": "结果",
+          "startMs": 2667,
+          "endMs": 2953
+        },
+        {
+          "text": "三",
+          "startMs": 2974,
+          "endMs": 3175
+        },
+        {
+          "text": "天",
+          "startMs": 3175,
+          "endMs": 3302
+        },
+        {
+          "text": "就",
+          "startMs": 3313,
+          "endMs": 3387
+        },
+        {
+          "text": "放弃",
+          "startMs": 3397,
+          "endMs": 3747
+        },
+        {
+          "text": "富兰克林",
+          "startMs": 4227,
+          "endMs": 4746
+        },
+        {
+          "text": "聪明",
+          "startMs": 4767,
+          "endMs": 4947
+        },
+        {
+          "text": "得",
+          "startMs": 4947,
+          "endMs": 5021
+        },
+        {
+          "text": "多",
+          "startMs": 5021,
+          "endMs": 5265
+        },
+        {
+          "text": "他",
+          "startMs": 5477,
+          "endMs": 5625
+        },
+        {
+          "text": "列",
+          "startMs": 5625,
+          "endMs": 5731
+        },
+        {
+          "text": "了",
+          "startMs": 5731,
+          "endMs": 5805
+        },
+        {
+          "text": "十三",
+          "startMs": 5826,
+          "endMs": 6144
+        },
+        {
+          "text": "条",
+          "startMs": 6144,
+          "endMs": 6271
+        },
+        {
+          "text": "习惯",
+          "startMs": 6282,
+          "endMs": 6674
+        },
+        {
+          "text": "每周",
+          "startMs": 6949,
+          "endMs": 7373
+        },
+        {
+          "text": "只",
+          "startMs": 7394,
+          "endMs": 7532
+        },
+        {
+          "text": "盯",
+          "startMs": 7532,
+          "endMs": 7670
+        },
+        {
+          "text": "一条",
+          "startMs": 7680,
+          "endMs": 8061
+        },
+        {
+          "text": "做",
+          "startMs": 8316,
+          "endMs": 8475
+        },
+        {
+          "text": "不",
+          "startMs": 8475,
+          "endMs": 8539
+        },
+        {
+          "text": "到",
+          "startMs": 8538,
+          "endMs": 8633
+        },
+        {
+          "text": "就",
+          "startMs": 8655,
+          "endMs": 8740
+        },
+        {
+          "text": "画",
+          "startMs": 8739,
+          "endMs": 8824
+        },
+        {
+          "text": "黑点",
+          "startMs": 8835,
+          "endMs": 9174
+        },
+        {
+          "text": "一",
+          "startMs": 9449,
+          "endMs": 9576
+        },
+        {
+          "text": "年",
+          "startMs": 9576,
+          "endMs": 9746
+        },
+        {
+          "text": "正好",
+          "startMs": 9756,
+          "endMs": 10074
+        },
+        {
+          "text": "复盘",
+          "startMs": 10095,
+          "endMs": 10370
+        },
+        {
+          "text": "四轮",
+          "startMs": 10371,
+          "endMs": 10742
+        }
+      ]
+    },
+    {
+      "id": "scene-3-collage-core-1",
+      "type": "collage",
+      "narration": "其中最值得现代人直接抄作业的四条：第一，节制，食不过饱，欲不过度；第二，缄默，只说对人对己有益的话，彻底戒掉闲聊内耗！",
+      "visual": {
+        "kicker": "核心精华 · 第 1—2 项",
+        "bgImage": "episodes/benjamin-franklin-13-virtues/images/franklin_wilson_1759.jpg",
+        "emphasis": [
+          "节制",
+          "缄默",
+          "戒掉闲聊内耗"
+        ],
+        "redWords": [
+          "戒掉闲聊内耗"
+        ],
+        "collage": {
+          "masthead": "人物自律档案 · 精华上篇",
+          "issue": "VIRTUES 01 — 02",
+          "headline": "先收住欲望与嘴，精力立刻翻倍",
+          "subhead": "三百年前写下，专治今天的焦虑和浮躁",
+          "palette": "cream",
+          "stamp": {
+            "text": "直接抄作业",
+            "at": "戒掉闲聊内耗"
+          },
+          "items": [
+            {
+              "tag": "01 · 节制",
+              "title": "饮食与欲望留三分余地，头脑才清醒。",
+              "stat": "01",
+              "src": "episodes/benjamin-franklin-13-virtues/images/franklin_wilson_1759.jpg",
+              "at": "节制"
+            },
+            {
+              "tag": "02 · 缄默",
+              "title": "少说无意义闲话，省下精力做正事。",
+              "stat": "02",
+              "src": "episodes/benjamin-franklin-13-virtues/images/franklin_met_portrait.jpg",
+              "at": "戒掉闲聊内耗"
+            }
+          ],
+          "summary": {
+            "text": "管住嘴、留余地，先砍掉消耗你注意力的杂音",
+            "at": "戒掉闲聊内耗"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "戒掉闲聊内耗",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/benjamin-franklin-13-virtues/scene-3-collage-core-1.mp3",
+      "durationInSeconds": 10.756,
+      "durationInFrames": 323,
+      "startFrame": 668,
+      "words": [
+        {
+          "text": "其中",
+          "startMs": 92,
+          "endMs": 410
+        },
+        {
+          "text": "最",
+          "startMs": 431,
+          "endMs": 611
+        },
+        {
+          "text": "值得",
+          "startMs": 611,
+          "endMs": 781
+        },
+        {
+          "text": "现代人",
+          "startMs": 802,
+          "endMs": 1279
+        },
+        {
+          "text": "直接",
+          "startMs": 1300,
+          "endMs": 1533
+        },
+        {
+          "text": "抄",
+          "startMs": 1544,
+          "endMs": 1756
+        },
+        {
+          "text": "作业",
+          "startMs": 1756,
+          "endMs": 1915
+        },
+        {
+          "text": "的",
+          "startMs": 1914,
+          "endMs": 1967
+        },
+        {
+          "text": "四",
+          "startMs": 1978,
+          "endMs": 2137
+        },
+        {
+          "text": "条",
+          "startMs": 2137,
+          "endMs": 2423
+        },
+        {
+          "text": "第一",
+          "startMs": 2645,
+          "endMs": 2973
+        },
+        {
+          "text": "节制",
+          "startMs": 3270,
+          "endMs": 3726
+        },
+        {
+          "text": "食",
+          "startMs": 3927,
+          "endMs": 4213
+        },
+        {
+          "text": "不过",
+          "startMs": 4224,
+          "endMs": 4468
+        },
+        {
+          "text": "饱",
+          "startMs": 4467,
+          "endMs": 4679
+        },
+        {
+          "text": "欲",
+          "startMs": 4912,
+          "endMs": 5039
+        },
+        {
+          "text": "不过",
+          "startMs": 5039,
+          "endMs": 5261
+        },
+        {
+          "text": "度",
+          "startMs": 5262,
+          "endMs": 5410
+        },
+        {
+          "text": "第二",
+          "startMs": 5717,
+          "endMs": 6003
+        },
+        {
+          "text": "缄默",
+          "startMs": 6205,
+          "endMs": 6671
+        },
+        {
+          "text": "只",
+          "startMs": 6936,
+          "endMs": 7084
+        },
+        {
+          "text": "说",
+          "startMs": 7084,
+          "endMs": 7201
+        },
+        {
+          "text": "对",
+          "startMs": 7222,
+          "endMs": 7307
+        },
+        {
+          "text": "人",
+          "startMs": 7306,
+          "endMs": 7423
+        },
+        {
+          "text": "对",
+          "startMs": 7433,
+          "endMs": 7560
+        },
+        {
+          "text": "己",
+          "startMs": 7561,
+          "endMs": 7678
+        },
+        {
+          "text": "有益",
+          "startMs": 7688,
+          "endMs": 7900
+        },
+        {
+          "text": "的话",
+          "startMs": 7910,
+          "endMs": 8291
+        },
+        {
+          "text": "彻底",
+          "startMs": 8472,
+          "endMs": 8864
+        },
+        {
+          "text": "戒掉闲",
+          "startMs": 8874,
+          "endMs": 9287
+        },
+        {
+          "text": "聊内耗",
+          "startMs": 9298,
+          "endMs": 9785
+        }
+      ]
+    },
+    {
+      "id": "scene-4-collage-core-2",
+      "type": "collage",
+      "narration": "第三，秩序，每件物品放回原位，每件事留出专属时间。第四，早晚两问：早起问今天要做什么好事，睡前问今天做好了什么！",
+      "visual": {
+        "kicker": "核心精华 · 第 3—4 项",
+        "bgImage": "episodes/benjamin-franklin-13-virtues/images/franklin_met_portrait.jpg",
+        "emphasis": [
+          "秩序",
+          "早晚两问",
+          "今天做好了什么"
+        ],
+        "redWords": [
+          "早晚两问"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 收藏这张清单 · 评论区选出你本周要攻克的第 1 项 👇",
+          "at": "早晚两问",
+          "icon": "📜",
+          "tone": "yellow"
+        },
+        "collage": {
+          "masthead": "人物自律档案 · 精华下篇",
+          "issue": "VIRTUES 03 — 04",
+          "headline": "秩序治混乱，早晚两问清杂念",
+          "subhead": "自律不是追求完美，而是每天进步一点",
+          "palette": "dark",
+          "stamp": {
+            "text": "受益终身",
+            "at": "今天做好了什么"
+          },
+          "items": [
+            {
+              "tag": "03 · 秩序",
+              "title": "物归原处、事有定时，告别手忙脚乱。",
+              "stat": "03",
+              "src": "episodes/benjamin-franklin-13-virtues/images/franklin_duplessis_1778.jpg",
+              "at": "秩序"
+            },
+            {
+              "tag": "04 · 早晚两问",
+              "title": "早定当日要事，睡前复盘今日得失。",
+              "stat": "04",
+              "src": "episodes/benjamin-franklin-13-virtues/images/franklin_martin_1767.jpg",
+              "at": "早晚两问"
+            }
+          ],
+          "summary": {
+            "text": "富兰克林晚年坦言黑点从未清零，但每天自省让他更幸福",
+            "at": "今天做好了什么"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "早晚两问",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/benjamin-franklin-13-virtues/scene-4-collage-core-2.mp3",
+      "durationInSeconds": 11.26,
+      "durationInFrames": 338,
+      "startFrame": 991,
+      "words": [
+        {
+          "text": "第",
+          "startMs": 92,
+          "endMs": 219
+        },
+        {
+          "text": "三",
+          "startMs": 220,
+          "endMs": 495
+        },
+        {
+          "text": "秩序",
+          "startMs": 739,
+          "endMs": 1184
+        },
+        {
+          "text": "每",
+          "startMs": 1438,
+          "endMs": 1650
+        },
+        {
+          "text": "件",
+          "startMs": 1650,
+          "endMs": 1788
+        },
+        {
+          "text": "物品",
+          "startMs": 1798,
+          "endMs": 2084
+        },
+        {
+          "text": "放",
+          "startMs": 2105,
+          "endMs": 2253
+        },
+        {
+          "text": "回",
+          "startMs": 2253,
+          "endMs": 2348
+        },
+        {
+          "text": "原位",
+          "startMs": 2359,
+          "endMs": 2698
+        },
+        {
+          "text": "每",
+          "startMs": 2963,
+          "endMs": 3164
+        },
+        {
+          "text": "件",
+          "startMs": 3164,
+          "endMs": 3323
+        },
+        {
+          "text": "事",
+          "startMs": 3323,
+          "endMs": 3588
+        },
+        {
+          "text": "留出",
+          "startMs": 3609,
+          "endMs": 3884
+        },
+        {
+          "text": "专属",
+          "startMs": 3885,
+          "endMs": 4182
+        },
+        {
+          "text": "时间",
+          "startMs": 4192,
+          "endMs": 4563
+        },
+        {
+          "text": "第",
+          "startMs": 5042,
+          "endMs": 5169
+        },
+        {
+          "text": "四",
+          "startMs": 5170,
+          "endMs": 5424
+        },
+        {
+          "text": "早晚",
+          "startMs": 5784,
+          "endMs": 6049
+        },
+        {
+          "text": "两",
+          "startMs": 6059,
+          "endMs": 6197
+        },
+        {
+          "text": "问",
+          "startMs": 6197,
+          "endMs": 6441
+        },
+        {
+          "text": "早起",
+          "startMs": 6727,
+          "endMs": 7002
+        },
+        {
+          "text": "问",
+          "startMs": 7002,
+          "endMs": 7352
+        },
+        {
+          "text": "今天",
+          "startMs": 7436,
+          "endMs": 7669
+        },
+        {
+          "text": "要",
+          "startMs": 7680,
+          "endMs": 7797
+        },
+        {
+          "text": "做",
+          "startMs": 7797,
+          "endMs": 7882
+        },
+        {
+          "text": "什么",
+          "startMs": 7892,
+          "endMs": 8062
+        },
+        {
+          "text": "好事",
+          "startMs": 8061,
+          "endMs": 8442
+        },
+        {
+          "text": "睡前",
+          "startMs": 8739,
+          "endMs": 9110
+        },
+        {
+          "text": "问",
+          "startMs": 9110,
+          "endMs": 9417
+        },
+        {
+          "text": "今天",
+          "startMs": 9502,
+          "endMs": 9756
+        },
+        {
+          "text": "做好",
+          "startMs": 9778,
+          "endMs": 10000
+        },
+        {
+          "text": "了",
+          "startMs": 10000,
+          "endMs": 10053
+        },
+        {
+          "text": "什么",
+          "startMs": 10064,
+          "endMs": 10276
+        }
+      ]
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "本周只挑一条先练，节制扣一、缄默扣二、秩序扣三，评论区立个目标！",
+      "visual": {
+        "kicker": "AI风向标 · 每日认知升级",
+        "bgImage": "episodes/benjamin-franklin-13-virtues/images/franklin_duplessis_1778.jpg",
+        "emphasis": [
+          "节制扣一",
+          "缄默扣二",
+          "秩序扣三",
+          "立个目标"
+        ],
+        "engagePrompt": {
+          "text": "节制扣 1 / 缄默扣 2 / 秩序扣 3 · 立下本周目标 📜",
+          "at": "节制扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "核心方法：每周只攻克 1 条习惯，绝不贪多",
+            "tone": "yellow"
+          },
+          {
+            "text": "三大精华：节制欲望、缄默省力、秩序治乱",
+            "tone": "cyan"
+          },
+          {
+            "text": "早晚两问：早定当日目标，晚做黑点复盘",
+            "tone": "green"
+          }
+        ],
+        "question": "本周只选 1 项开始练：节制（扣 1）、缄默（扣 2）还是秩序（扣 3）？评论区立个小目标！",
+        "cta": "点个「推荐」👍 · 关注 AI风向标"
+      },
+      "audioFile": "episodes/benjamin-franklin-13-virtues/scene-5-outro.mp3",
+      "durationInSeconds": 6.514,
+      "durationInFrames": 196,
+      "startFrame": 1329,
+      "words": [
+        {
+          "text": "本周",
+          "startMs": 92,
+          "endMs": 505
+        },
+        {
+          "text": "只",
+          "startMs": 527,
+          "endMs": 633
+        },
+        {
+          "text": "挑",
+          "startMs": 633,
+          "endMs": 750
+        },
+        {
+          "text": "一条",
+          "startMs": 760,
+          "endMs": 940
+        },
+        {
+          "text": "先练",
+          "startMs": 940,
+          "endMs": 1311
+        },
+        {
+          "text": "节制",
+          "startMs": 1554,
+          "endMs": 1851
+        },
+        {
+          "text": "扣",
+          "startMs": 1861,
+          "endMs": 2062
+        },
+        {
+          "text": "一",
+          "startMs": 2063,
+          "endMs": 2307
+        },
+        {
+          "text": "缄默",
+          "startMs": 2582,
+          "endMs": 2910
+        },
+        {
+          "text": "扣",
+          "startMs": 2921,
+          "endMs": 3133
+        },
+        {
+          "text": "二",
+          "startMs": 3133,
+          "endMs": 3303
+        },
+        {
+          "text": "秩序",
+          "startMs": 3482,
+          "endMs": 3779
+        },
+        {
+          "text": "扣",
+          "startMs": 3789,
+          "endMs": 3959
+        },
+        {
+          "text": "三",
+          "startMs": 3959,
+          "endMs": 4234
+        },
+        {
+          "text": "评论",
+          "startMs": 4457,
+          "endMs": 4732
+        },
+        {
+          "text": "区",
+          "startMs": 4732,
+          "endMs": 4965
+        },
+        {
+          "text": "立",
+          "startMs": 4986,
+          "endMs": 5124
+        },
+        {
+          "text": "个",
+          "startMs": 5124,
+          "endMs": 5177
+        },
+        {
+          "text": "目标",
+          "startMs": 5188,
+          "endMs": 5516
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/capital_game.mp3",
+  "totalDurationInFrames": 1525
+}

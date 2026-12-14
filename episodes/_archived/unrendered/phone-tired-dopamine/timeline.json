@@ -1,0 +1,1087 @@
+{
+  "slug": "phone-tired-dopamine",
+  "title": "为什么越刷手机越累，停下来反而更焦虑？",
+  "shortTitle": "为何越刷手机越累越焦虑",
+  "coverTitle": [
+    "越刷手机越累",
+    "真相细思极恐"
+  ],
+  "topic": "脑科学揭秘「假性休息」陷阱：刷短视频时大脑根本没在休息，反而因高频切换和过山车式多巴胺消耗更多能量，一放下手机立刻跌进戒断焦虑！",
+  "tags": [
+    "脑科学",
+    "心理科普",
+    "手机焦虑",
+    "反常识科普",
+    "涨知识"
+  ],
+  "pinQuestion": "老实交代，你是不是经常一边觉得累想休息，一边躺床上狂刷两小时手机停不下来？中招扣 1，自律扣 2！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "为什么你躺床上刷了两小时手机，不仅一点没解乏，反而感觉脑子发木、一放下手机就心慌焦虑？因为你掉进了大脑的「假性休息」陷阱！",
+      "visual": {
+        "kicker": "脑科学揭秘",
+        "emphasis": [
+          "刷了两小时手机",
+          "脑子发木",
+          "假性休息"
+        ],
+        "redWords": [
+          "心慌焦虑",
+          "假性休息"
+        ],
+        "video": {
+          "src": "episodes/phone-tired-dopamine/clips/clip1_phone_fatigue.mp4",
+          "fallbackImage": "episodes/phone-tired-dopamine/images/phone_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：深夜暗调卧室，发光手机屏幕射出眩目高频彩光闪过，镜头切入发光大脑内部，神经回路过载红光频闪仿佛超速运转的引擎",
+          "layout": "fullscreen",
+          "badge": "🧠 脑科学真相",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "躺着刷两小时手机？",
+            "tone": "white",
+            "at": "刷了两小时手机"
+          },
+          {
+            "text": "越刷越累越焦虑！",
+            "tone": "yellow",
+            "at": "心慌焦虑"
+          },
+          {
+            "text": "竟是「假性休息」陷阱！",
+            "tone": "red",
+            "at": "假性休息"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "刷了两小时手机",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "假性休息",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/phone-tired-dopamine/scene-1-video-hook.mp3",
+      "durationInSeconds": 10.38,
+      "durationInFrames": 312,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "为什么",
+          "startMs": 91,
+          "endMs": 391
+        },
+        {
+          "text": "你",
+          "startMs": 412,
+          "endMs": 484
+        },
+        {
+          "text": "躺床",
+          "startMs": 484,
+          "endMs": 825
+        },
+        {
+          "text": "上",
+          "startMs": 825,
+          "endMs": 1001
+        },
+        {
+          "text": "刷",
+          "startMs": 1021,
+          "endMs": 1197
+        },
+        {
+          "text": "了",
+          "startMs": 1197,
+          "endMs": 1259
+        },
+        {
+          "text": "两小时",
+          "startMs": 1269,
+          "endMs": 1600
+        },
+        {
+          "text": "手机",
+          "startMs": 1610,
+          "endMs": 1982
+        },
+        {
+          "text": "不仅",
+          "startMs": 2271,
+          "endMs": 2498
+        },
+        {
+          "text": "一点",
+          "startMs": 2519,
+          "endMs": 2726
+        },
+        {
+          "text": "没",
+          "startMs": 2736,
+          "endMs": 2860
+        },
+        {
+          "text": "解乏",
+          "startMs": 2860,
+          "endMs": 3242
+        },
+        {
+          "text": "反而",
+          "startMs": 3573,
+          "endMs": 3811
+        },
+        {
+          "text": "感觉",
+          "startMs": 3821,
+          "endMs": 4028
+        },
+        {
+          "text": "脑子",
+          "startMs": 4048,
+          "endMs": 4244
+        },
+        {
+          "text": "发木",
+          "startMs": 4255,
+          "endMs": 4606
+        },
+        {
+          "text": "一",
+          "startMs": 4823,
+          "endMs": 4937
+        },
+        {
+          "text": "放下",
+          "startMs": 4947,
+          "endMs": 5164
+        },
+        {
+          "text": "手机",
+          "startMs": 5174,
+          "endMs": 5608
+        },
+        {
+          "text": "就",
+          "startMs": 5701,
+          "endMs": 5815
+        },
+        {
+          "text": "心慌",
+          "startMs": 5825,
+          "endMs": 6083
+        },
+        {
+          "text": "焦虑",
+          "startMs": 6093,
+          "endMs": 6382
+        },
+        {
+          "text": "因为",
+          "startMs": 6849,
+          "endMs": 7304
+        },
+        {
+          "text": "你",
+          "startMs": 7386,
+          "endMs": 7727
+        },
+        {
+          "text": "掉进",
+          "startMs": 7738,
+          "endMs": 8007
+        },
+        {
+          "text": "了",
+          "startMs": 8006,
+          "endMs": 8078
+        },
+        {
+          "text": "大脑",
+          "startMs": 8099,
+          "endMs": 8368
+        },
+        {
+          "text": "的",
+          "startMs": 8368,
+          "endMs": 8451
+        },
+        {
+          "text": "假性",
+          "startMs": 8471,
+          "endMs": 8802
+        },
+        {
+          "text": "休息",
+          "startMs": 8812,
+          "endMs": 9060
+        },
+        {
+          "text": "陷阱",
+          "startMs": 9081,
+          "endMs": 9474
+        }
+      ]
+    },
+    {
+      "id": "scene-2-stickman-switch",
+      "type": "stickman",
+      "narration": "中招的先扣一！你以为躺着不动就是在休息，其实每十秒刷过一条新视频，大脑就被迫疯狂切换情绪和场景，耗能比安静看书还高！",
+      "visual": {
+        "kicker": "身体躺平 · 大脑狂奔",
+        "title": "10 秒切换一次情绪，大脑根本没休息！",
+        "titleAt": "疯狂切换",
+        "emphasis": [
+          "中招的先扣一",
+          "疯狂切换",
+          "耗能"
+        ],
+        "redWords": [
+          "耗能比安静看书还高"
+        ],
+        "engagePrompt": {
+          "text": "经常越刷越累的评论区扣 1 👇",
+          "at": "中招的先扣一",
+          "icon": "🙋",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "刷屏党",
+          "stageTag": "隐形过载",
+          "beats": [
+            {
+              "at": "中招的先扣一",
+              "speaker": "guest",
+              "pose": "typing",
+              "face": "sweat",
+              "bubble": "上一秒搞笑、下一秒悲剧、再下一秒美食……脑子嗡嗡的！",
+              "prop": "warning",
+              "propEmoji": "📱",
+              "propTitle": "高频信息轰炸",
+              "propText": "前额叶被迫不停重新加载上下文，消耗大量葡萄糖",
+              "tone": "red"
+            },
+            {
+              "at": "耗能",
+              "speaker": "host",
+              "pose": "point",
+              "face": "shock",
+              "bubble": "肉体虽然躺平了，大脑却在连续跑百米冲刺！",
+              "prop": "chart",
+              "propEmoji": "🔋",
+              "propTitle": "假性休息真相",
+              "propText": "大脑真正修复靠的是发呆与放空，而不是刷信息流",
+              "tone": "yellow"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/phone-tired-dopamine/scene-2-stickman-switch.mp3",
+      "durationInSeconds": 10.132,
+      "durationInFrames": 304,
+      "startFrame": 312,
+      "words": [
+        {
+          "text": "中招",
+          "startMs": 91,
+          "endMs": 484
+        },
+        {
+          "text": "的",
+          "startMs": 484,
+          "endMs": 546
+        },
+        {
+          "text": "先",
+          "startMs": 567,
+          "endMs": 784
+        },
+        {
+          "text": "扣",
+          "startMs": 783,
+          "endMs": 948
+        },
+        {
+          "text": "一",
+          "startMs": 949,
+          "endMs": 1207
+        },
+        {
+          "text": "你",
+          "startMs": 1663,
+          "endMs": 1756
+        },
+        {
+          "text": "以为",
+          "startMs": 1767,
+          "endMs": 1932
+        },
+        {
+          "text": "躺",
+          "startMs": 1952,
+          "endMs": 2107
+        },
+        {
+          "text": "着",
+          "startMs": 2107,
+          "endMs": 2159
+        },
+        {
+          "text": "不",
+          "startMs": 2169,
+          "endMs": 2272
+        },
+        {
+          "text": "动",
+          "startMs": 2273,
+          "endMs": 2407
+        },
+        {
+          "text": "就",
+          "startMs": 2428,
+          "endMs": 2500
+        },
+        {
+          "text": "是",
+          "startMs": 2500,
+          "endMs": 2572
+        },
+        {
+          "text": "在",
+          "startMs": 2572,
+          "endMs": 2655
+        },
+        {
+          "text": "休息",
+          "startMs": 2665,
+          "endMs": 3099
+        },
+        {
+          "text": "其实",
+          "startMs": 3492,
+          "endMs": 3750
+        },
+        {
+          "text": "每",
+          "startMs": 3771,
+          "endMs": 3916
+        },
+        {
+          "text": "十",
+          "startMs": 3915,
+          "endMs": 4060
+        },
+        {
+          "text": "秒",
+          "startMs": 4060,
+          "endMs": 4236
+        },
+        {
+          "text": "刷",
+          "startMs": 4256,
+          "endMs": 4421
+        },
+        {
+          "text": "过",
+          "startMs": 4422,
+          "endMs": 4484
+        },
+        {
+          "text": "一条",
+          "startMs": 4494,
+          "endMs": 4670
+        },
+        {
+          "text": "新",
+          "startMs": 4690,
+          "endMs": 4845
+        },
+        {
+          "text": "视频",
+          "startMs": 4845,
+          "endMs": 5258
+        },
+        {
+          "text": "大脑",
+          "startMs": 5548,
+          "endMs": 5868
+        },
+        {
+          "text": "就",
+          "startMs": 5878,
+          "endMs": 5950
+        },
+        {
+          "text": "被迫",
+          "startMs": 5961,
+          "endMs": 6199
+        },
+        {
+          "text": "疯狂",
+          "startMs": 6219,
+          "endMs": 6498
+        },
+        {
+          "text": "切换",
+          "startMs": 6508,
+          "endMs": 6756
+        },
+        {
+          "text": "情绪",
+          "startMs": 6777,
+          "endMs": 7077
+        },
+        {
+          "text": "和",
+          "startMs": 7097,
+          "endMs": 7149
+        },
+        {
+          "text": "场景",
+          "startMs": 7159,
+          "endMs": 7510
+        },
+        {
+          "text": "耗能",
+          "startMs": 7841,
+          "endMs": 8223
+        },
+        {
+          "text": "比",
+          "startMs": 8244,
+          "endMs": 8306
+        },
+        {
+          "text": "安静",
+          "startMs": 8316,
+          "endMs": 8543
+        },
+        {
+          "text": "看书",
+          "startMs": 8554,
+          "endMs": 8823
+        },
+        {
+          "text": "还",
+          "startMs": 8833,
+          "endMs": 8957
+        },
+        {
+          "text": "高",
+          "startMs": 8957,
+          "endMs": 9174
+        }
+      ]
+    },
+    {
+      "id": "scene-3-stickman-dopamine",
+      "type": "stickman",
+      "narration": "更狠的是多巴胺过山车！每次上划都有未知惊喜，多巴胺被反复拉高又瞬间跌破基线，一旦放下手机，大脑就会立刻陷入空虚和戒断焦虑！",
+      "visual": {
+        "kicker": "多巴胺过山车",
+        "title": "峰值过后跌破基线 → 放下就心慌！",
+        "titleAt": "跌破基线",
+        "emphasis": [
+          "多巴胺过山车",
+          "未知惊喜",
+          "跌破基线",
+          "戒断焦虑"
+        ],
+        "redWords": [
+          "戒断焦虑"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "刷屏党",
+          "stageTag": "奖赏劫持",
+          "beats": [
+            {
+              "at": "未知惊喜",
+              "speaker": "host",
+              "pose": "point",
+              "face": "shock",
+              "bubble": "随机奖赏机制就像老虎机，逼你忍不住再刷下一条！",
+              "prop": "chart",
+              "propEmoji": "📉",
+              "propTitle": "多巴胺反噬曲线",
+              "propText": "刺激越密集，停下来时情绪跌落得越深",
+              "tone": "red"
+            },
+            {
+              "at": "戒断焦虑",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "难怪一锁屏就浑身难受，忍不住又点亮屏幕！",
+              "prop": "warning",
+              "propEmoji": "😵",
+              "propTitle": "越焦虑越想刷",
+              "propText": "形成死循环：越累越刷 → 越刷越空虚",
+              "tone": "red"
+            }
+          ]
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "戒断焦虑",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      },
+      "audioFile": "episodes/phone-tired-dopamine/scene-3-stickman-dopamine.mp3",
+      "durationInSeconds": 10.564,
+      "durationInFrames": 317,
+      "startFrame": 616,
+      "words": [
+        {
+          "text": "更",
+          "startMs": 91,
+          "endMs": 267
+        },
+        {
+          "text": "狠",
+          "startMs": 267,
+          "endMs": 370
+        },
+        {
+          "text": "的",
+          "startMs": 370,
+          "endMs": 422
+        },
+        {
+          "text": "是",
+          "startMs": 432,
+          "endMs": 597
+        },
+        {
+          "text": "多",
+          "startMs": 680,
+          "endMs": 835
+        },
+        {
+          "text": "巴",
+          "startMs": 835,
+          "endMs": 938
+        },
+        {
+          "text": "胺",
+          "startMs": 938,
+          "endMs": 1041
+        },
+        {
+          "text": "过",
+          "startMs": 1052,
+          "endMs": 1145
+        },
+        {
+          "text": "山车",
+          "startMs": 1145,
+          "endMs": 1538
+        },
+        {
+          "text": "每",
+          "startMs": 1994,
+          "endMs": 2190
+        },
+        {
+          "text": "次",
+          "startMs": 2190,
+          "endMs": 2304
+        },
+        {
+          "text": "上",
+          "startMs": 2314,
+          "endMs": 2500
+        },
+        {
+          "text": "划都",
+          "startMs": 2500,
+          "endMs": 2851
+        },
+        {
+          "text": "有",
+          "startMs": 2862,
+          "endMs": 2945
+        },
+        {
+          "text": "未知",
+          "startMs": 2965,
+          "endMs": 3151
+        },
+        {
+          "text": "惊喜",
+          "startMs": 3161,
+          "endMs": 3543
+        },
+        {
+          "text": "多",
+          "startMs": 3843,
+          "endMs": 3967
+        },
+        {
+          "text": "巴胺",
+          "startMs": 3967,
+          "endMs": 4236
+        },
+        {
+          "text": "被",
+          "startMs": 4256,
+          "endMs": 4370
+        },
+        {
+          "text": "反复",
+          "startMs": 4380,
+          "endMs": 4628
+        },
+        {
+          "text": "拉高",
+          "startMs": 4638,
+          "endMs": 5010
+        },
+        {
+          "text": "又",
+          "startMs": 5103,
+          "endMs": 5237
+        },
+        {
+          "text": "瞬间",
+          "startMs": 5248,
+          "endMs": 5610
+        },
+        {
+          "text": "跌破",
+          "startMs": 5620,
+          "endMs": 5878
+        },
+        {
+          "text": "基线",
+          "startMs": 5888,
+          "endMs": 6219
+        },
+        {
+          "text": "一旦",
+          "startMs": 6436,
+          "endMs": 6684
+        },
+        {
+          "text": "放下",
+          "startMs": 6694,
+          "endMs": 6880
+        },
+        {
+          "text": "手机",
+          "startMs": 6890,
+          "endMs": 7262
+        },
+        {
+          "text": "大脑",
+          "startMs": 7510,
+          "endMs": 7841
+        },
+        {
+          "text": "就",
+          "startMs": 7851,
+          "endMs": 7944
+        },
+        {
+          "text": "会",
+          "startMs": 7944,
+          "endMs": 8047
+        },
+        {
+          "text": "立刻",
+          "startMs": 8058,
+          "endMs": 8265
+        },
+        {
+          "text": "陷入",
+          "startMs": 8275,
+          "endMs": 8513
+        },
+        {
+          "text": "空虚",
+          "startMs": 8533,
+          "endMs": 8915
+        },
+        {
+          "text": "和",
+          "startMs": 8936,
+          "endMs": 9070
+        },
+        {
+          "text": "戒断",
+          "startMs": 9081,
+          "endMs": 9319
+        },
+        {
+          "text": "焦虑",
+          "startMs": 9328,
+          "endMs": 9607
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-reset",
+      "type": "video",
+      "narration": "真正能给大脑充电的办法简单到离谱：放下手机闭眼发呆十分钟，或者出门散步看远处，让大脑切回默认模式网络，疲劳感立刻清零！",
+      "visual": {
+        "kicker": "真正的大脑充电法",
+        "title": "闭眼发呆 10 分钟 · 切回默认模式网络",
+        "titleAt": "闭眼发呆",
+        "emphasis": [
+          "闭眼发呆十分钟",
+          "默认模式网络",
+          "疲劳感立刻清零"
+        ],
+        "redWords": [
+          "真正能给大脑充电"
+        ],
+        "video": {
+          "src": "episodes/phone-tired-dopamine/clips/clip2_brain_calm.mp4",
+          "fallbackImage": "episodes/phone-tired-dopamine/images/phone_calm_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：过载闪烁的红光大脑回路逐渐安静下来，化作柔和舒缓的蓝金色星海光波缓缓流动，充满宁静修复感",
+          "layout": "framed",
+          "badge": "🔋 真·大脑充电",
+          "caption": "发呆、散步、远眺才能激活大脑真正修复模式",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "疲劳感立刻清零",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/phone-tired-dopamine/scene-4-video-reset.mp3",
+      "durationInSeconds": 10.108,
+      "durationInFrames": 304,
+      "startFrame": 933,
+      "words": [
+        {
+          "text": "真正",
+          "startMs": 91,
+          "endMs": 442
+        },
+        {
+          "text": "能",
+          "startMs": 453,
+          "endMs": 567
+        },
+        {
+          "text": "给",
+          "startMs": 567,
+          "endMs": 650
+        },
+        {
+          "text": "大脑",
+          "startMs": 660,
+          "endMs": 918
+        },
+        {
+          "text": "充电",
+          "startMs": 938,
+          "endMs": 1165
+        },
+        {
+          "text": "的",
+          "startMs": 1166,
+          "endMs": 1218
+        },
+        {
+          "text": "办法",
+          "startMs": 1228,
+          "endMs": 1621
+        },
+        {
+          "text": "简单",
+          "startMs": 1703,
+          "endMs": 2085
+        },
+        {
+          "text": "到",
+          "startMs": 2085,
+          "endMs": 2178
+        },
+        {
+          "text": "离谱",
+          "startMs": 2188,
+          "endMs": 2539
+        },
+        {
+          "text": "放下",
+          "startMs": 2850,
+          "endMs": 3129
+        },
+        {
+          "text": "手机",
+          "startMs": 3139,
+          "endMs": 3459
+        },
+        {
+          "text": "闭眼",
+          "startMs": 3480,
+          "endMs": 3676
+        },
+        {
+          "text": "发呆",
+          "startMs": 3686,
+          "endMs": 3903
+        },
+        {
+          "text": "十分钟",
+          "startMs": 3914,
+          "endMs": 4451
+        },
+        {
+          "text": "或者",
+          "startMs": 4688,
+          "endMs": 4864
+        },
+        {
+          "text": "出门",
+          "startMs": 4885,
+          "endMs": 5112
+        },
+        {
+          "text": "散步",
+          "startMs": 5122,
+          "endMs": 5380
+        },
+        {
+          "text": "看",
+          "startMs": 5401,
+          "endMs": 5525
+        },
+        {
+          "text": "远处",
+          "startMs": 5525,
+          "endMs": 5876
+        },
+        {
+          "text": "让",
+          "startMs": 6135,
+          "endMs": 6280
+        },
+        {
+          "text": "大脑",
+          "startMs": 6290,
+          "endMs": 6621
+        },
+        {
+          "text": "切",
+          "startMs": 6631,
+          "endMs": 6827
+        },
+        {
+          "text": "回默",
+          "startMs": 6827,
+          "endMs": 7075
+        },
+        {
+          "text": "认",
+          "startMs": 7075,
+          "endMs": 7178
+        },
+        {
+          "text": "模式",
+          "startMs": 7188,
+          "endMs": 7405
+        },
+        {
+          "text": "网络",
+          "startMs": 7416,
+          "endMs": 7767
+        },
+        {
+          "text": "疲劳",
+          "startMs": 8036,
+          "endMs": 8284
+        },
+        {
+          "text": "感",
+          "startMs": 8283,
+          "endMs": 8459
+        },
+        {
+          "text": "立刻",
+          "startMs": 8480,
+          "endMs": 8769
+        },
+        {
+          "text": "清零",
+          "startMs": 8779,
+          "endMs": 9151
+        }
+      ]
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "看完这条就放下手机歇五分钟吧！点个推荐，转给天天喊累的 TA！",
+      "visual": {
+        "kicker": "硬核脑科学",
+        "emphasis": [
+          "放下手机",
+          "点个推荐",
+          "天天喊累"
+        ],
+        "engagePrompt": {
+          "text": "👍 点个推荐 · 转给总喊累的 TA！",
+          "at": "点个推荐",
+          "icon": "❤️",
+          "tone": "red"
+        },
+        "checklist": [
+          {
+            "text": "刷手机高频切换场景，大脑耗能比看书还高",
+            "tone": "red"
+          },
+          {
+            "text": "多巴胺过山车跌破基线，放下手机立刻戒断焦虑",
+            "tone": "yellow"
+          },
+          {
+            "text": "闭眼发呆 10 分钟或散步远眺，才是真·大脑充电",
+            "tone": "green"
+          }
+        ],
+        "question": "你是不是经常躺着狂刷手机结果越刷越累？中招扣 1，自律扣 2！转给朋友看看！",
+        "cta": "点个推荐 · 转给关心的人"
+      },
+      "audioFile": "episodes/phone-tired-dopamine/scene-5-outro.mp3",
+      "durationInSeconds": 5.962,
+      "durationInFrames": 179,
+      "startFrame": 1237,
+      "words": [
+        {
+          "text": "看完",
+          "startMs": 91,
+          "endMs": 401
+        },
+        {
+          "text": "这",
+          "startMs": 412,
+          "endMs": 536
+        },
+        {
+          "text": "条",
+          "startMs": 536,
+          "endMs": 949
+        },
+        {
+          "text": "就",
+          "startMs": 1042,
+          "endMs": 1156
+        },
+        {
+          "text": "放下",
+          "startMs": 1166,
+          "endMs": 1352
+        },
+        {
+          "text": "手机",
+          "startMs": 1362,
+          "endMs": 1548
+        },
+        {
+          "text": "歇",
+          "startMs": 1569,
+          "endMs": 1641
+        },
+        {
+          "text": "五分钟",
+          "startMs": 1651,
+          "endMs": 1982
+        },
+        {
+          "text": "吧",
+          "startMs": 1982,
+          "endMs": 2261
+        },
+        {
+          "text": "点",
+          "startMs": 2717,
+          "endMs": 2872
+        },
+        {
+          "text": "个",
+          "startMs": 2872,
+          "endMs": 2934
+        },
+        {
+          "text": "推荐",
+          "startMs": 2944,
+          "endMs": 3326
+        },
+        {
+          "text": "转给",
+          "startMs": 3605,
+          "endMs": 3853
+        },
+        {
+          "text": "天天",
+          "startMs": 3874,
+          "endMs": 4163
+        },
+        {
+          "text": "喊",
+          "startMs": 4174,
+          "endMs": 4339
+        },
+        {
+          "text": "累",
+          "startMs": 4339,
+          "endMs": 4494
+        },
+        {
+          "text": "的",
+          "startMs": 4494,
+          "endMs": 4649
+        },
+        {
+          "text": "TA",
+          "startMs": 4731,
+          "endMs": 4979
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/suspense_reveal.mp3",
+  "totalDurationInFrames": 1416
+}

@@ -1,0 +1,2024 @@
+{
+  "slug": "wang-yangming-longchang",
+  "title": "被贬蛮荒绝境，王阳明在龙场悟出了什么？",
+  "shortTitle": "王阳明龙场到底悟出了什么？",
+  "coverTitle": [
+    "被放逐到蛮荒驿站",
+    "王阳明在龙场",
+    "到底悟出了什么？"
+  ],
+  "topic": "从明武宗正德元年廷杖贬谪到贵州修文龙场驿绝境破局，去玄学化讲透「心即理」与「知行合一」的真实形成脉络",
+  "tags": [
+    "历史科普",
+    "王阳明",
+    "阳明心学",
+    "知行合一",
+    "明朝历史"
+  ],
+  "pinQuestion": "你觉得王阳明的「心即理」和「知行合一」，哪一句对现代人打击和启发最大？",
+  "contentTrack": "history_deep",
+  "contentFormat": "deep",
+  "theme": "claude",
+  "accountName": "AI风向标",
+  "accountTag": "硬核历史科普",
+  "voice": "zh-CN-YunjianNeural",
+  "rate": "+16%",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bgm": "neural_flow",
+  "bgmVolume": 0.16,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "一个被放逐到蛮荒驿站的人，后来竟影响了几百年！1508年的王阳明在龙场绝境中，到底悟出了什么？",
+      "visual": {
+        "kicker": "明史正史 · 龙场悟道",
+        "emphasis": [
+          "蛮荒驿站",
+          "影响了几百年",
+          "王阳明"
+        ],
+        "redWords": [
+          "龙场绝境",
+          "悟出了什么"
+        ],
+        "lines": [
+          {
+            "text": "被放逐到蛮荒驿站",
+            "tone": "white"
+          },
+          {
+            "text": "竟影响中国500年！",
+            "tone": "yellow",
+            "at": "影响了几百年"
+          },
+          {
+            "text": "王阳明到底悟了什么？",
+            "tone": "red",
+            "at": "悟出了什么"
+          }
+        ],
+        "video": {
+          "src": "episodes/wang-yangming-longchang/clips/clip1_longchang_cave.mp4",
+          "fallbackImage": "episodes/wang-yangming-longchang/images/hook_longchang_cave.png",
+          "placeholderPrompt": "Ming Dynasty scholar Wang Yangming in misty Guizhou limestone cave at midnight beside flickering oil lamp and stone coffin, 9:16",
+          "layout": "fullscreen",
+          "playbackRate": 0.8,
+          "badge": "1508年 · 贵州修文龙场驿"
+        },
+        "sfxCues": [
+          {
+            "kind": "drum",
+            "at": "影响了几百年",
+            "volume": 0.6,
+            "shake": true
+          }
+        ]
+      },
+      "audioFile": "episodes/wang-yangming-longchang/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.324,
+      "durationInFrames": 280,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "一个",
+          "startMs": 93,
+          "endMs": 373
+        },
+        {
+          "text": "被",
+          "startMs": 384,
+          "endMs": 524
+        },
+        {
+          "text": "放逐",
+          "startMs": 535,
+          "endMs": 869
+        },
+        {
+          "text": "到",
+          "startMs": 869,
+          "endMs": 1009
+        },
+        {
+          "text": "蛮荒",
+          "startMs": 1031,
+          "endMs": 1408
+        },
+        {
+          "text": "驿站",
+          "startMs": 1419,
+          "endMs": 1731
+        },
+        {
+          "text": "的",
+          "startMs": 1731,
+          "endMs": 1806
+        },
+        {
+          "text": "人",
+          "startMs": 1806,
+          "endMs": 1946
+        },
+        {
+          "text": "后来",
+          "startMs": 2227,
+          "endMs": 2518
+        },
+        {
+          "text": "竟",
+          "startMs": 2528,
+          "endMs": 2690
+        },
+        {
+          "text": "影响",
+          "startMs": 2701,
+          "endMs": 3078
+        },
+        {
+          "text": "了",
+          "startMs": 3078,
+          "endMs": 3143
+        },
+        {
+          "text": "几百",
+          "startMs": 3153,
+          "endMs": 3595
+        },
+        {
+          "text": "年",
+          "startMs": 3595,
+          "endMs": 3832
+        },
+        {
+          "text": "1508年",
+          "startMs": 4300,
+          "endMs": 5097
+        },
+        {
+          "text": "的",
+          "startMs": 5097,
+          "endMs": 5194
+        },
+        {
+          "text": "王阳明",
+          "startMs": 5205,
+          "endMs": 5733
+        },
+        {
+          "text": "在",
+          "startMs": 5830,
+          "endMs": 6002
+        },
+        {
+          "text": "龙场",
+          "startMs": 6013,
+          "endMs": 6412
+        },
+        {
+          "text": "绝境",
+          "startMs": 6422,
+          "endMs": 6778
+        },
+        {
+          "text": "中",
+          "startMs": 6778,
+          "endMs": 6961
+        },
+        {
+          "text": "到底",
+          "startMs": 7198,
+          "endMs": 7608
+        },
+        {
+          "text": "悟出",
+          "startMs": 7619,
+          "endMs": 7985
+        },
+        {
+          "text": "了",
+          "startMs": 7985,
+          "endMs": 8060
+        },
+        {
+          "text": "什么",
+          "startMs": 8071,
+          "endMs": 8373
+        }
+      ]
+    },
+    {
+      "id": "scene-2-timeline-exile",
+      "type": "timeline",
+      "narration": "先把背景交代清楚。1506年明武宗正德元年，大宦官刘瑾专权。时任兵部主事的王阳明上疏营救直谏的戴铣等人，结果惨遭廷杖四十，被贬到贵州龙场，也就是今天贵阳市修文县，当一个九品驿丞。",
+      "visual": {
+        "kicker": "贬谪始末 · 从京官到驿丞",
+        "title": "1506至1508年：一场九死一生的放逐",
+        "titleAt": "1506年",
+        "bgImage": "episodes/wang-yangming-longchang/images/exile_road.png",
+        "emphasis": [
+          "1506年",
+          "戴铣",
+          "贵州龙场",
+          "修文县"
+        ],
+        "redWords": [
+          "刘瑾",
+          "廷杖四十",
+          "九品驿丞"
+        ],
+        "events": [
+          {
+            "year": "1506年冬",
+            "title": "上疏救戴铣，触怒刘瑾",
+            "desc": "被下诏狱并施以廷杖四十，险些丧命",
+            "at": "刘瑾"
+          },
+          {
+            "year": "1507年",
+            "title": "贬谪贵州龙场驿丞",
+            "desc": "远赴西南边陲九品小驿，沿途险遭刺杀",
+            "at": "廷杖四十"
+          },
+          {
+            "year": "1508年春",
+            "title": "抵达龙场（今贵州修文）",
+            "desc": "万山丛薄、无屋可居，正式陷入生存绝境",
+            "highlight": true,
+            "at": "贵州龙场"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "廷杖四十",
+            "volume": 0.6,
+            "shake": true
+          }
+        ]
+      },
+      "audioFile": "episodes/wang-yangming-longchang/scene-2-timeline-exile.mp3",
+      "durationInSeconds": 17.14,
+      "durationInFrames": 515,
+      "startFrame": 280,
+      "words": [
+        {
+          "text": "先",
+          "startMs": 93,
+          "endMs": 309
+        },
+        {
+          "text": "把",
+          "startMs": 309,
+          "endMs": 417
+        },
+        {
+          "text": "背景",
+          "startMs": 427,
+          "endMs": 815
+        },
+        {
+          "text": "交代",
+          "startMs": 837,
+          "endMs": 1117
+        },
+        {
+          "text": "清楚",
+          "startMs": 1128,
+          "endMs": 1527
+        },
+        {
+          "text": "1506年",
+          "startMs": 2015,
+          "endMs": 2769
+        },
+        {
+          "text": "明",
+          "startMs": 2769,
+          "endMs": 2909
+        },
+        {
+          "text": "武宗",
+          "startMs": 2920,
+          "endMs": 3243
+        },
+        {
+          "text": "正德",
+          "startMs": 3244,
+          "endMs": 3513
+        },
+        {
+          "text": "元年",
+          "startMs": 3524,
+          "endMs": 3890
+        },
+        {
+          "text": "大宦官",
+          "startMs": 4127,
+          "endMs": 4720
+        },
+        {
+          "text": "刘瑾",
+          "startMs": 4741,
+          "endMs": 5086
+        },
+        {
+          "text": "专权",
+          "startMs": 5097,
+          "endMs": 5507
+        },
+        {
+          "text": "时任",
+          "startMs": 6002,
+          "endMs": 6390
+        },
+        {
+          "text": "兵部",
+          "startMs": 6412,
+          "endMs": 6703
+        },
+        {
+          "text": "主事",
+          "startMs": 6713,
+          "endMs": 7047
+        },
+        {
+          "text": "的",
+          "startMs": 7047,
+          "endMs": 7155
+        },
+        {
+          "text": "王阳明",
+          "startMs": 7177,
+          "endMs": 7673
+        },
+        {
+          "text": "上",
+          "startMs": 7769,
+          "endMs": 8038
+        },
+        {
+          "text": "疏营救",
+          "startMs": 8039,
+          "endMs": 8535
+        },
+        {
+          "text": "直谏",
+          "startMs": 8556,
+          "endMs": 8944
+        },
+        {
+          "text": "的",
+          "startMs": 8944,
+          "endMs": 9041
+        },
+        {
+          "text": "戴铣",
+          "startMs": 9062,
+          "endMs": 9374
+        },
+        {
+          "text": "等",
+          "startMs": 9386,
+          "endMs": 9526
+        },
+        {
+          "text": "人",
+          "startMs": 9526,
+          "endMs": 9666
+        },
+        {
+          "text": "结果",
+          "startMs": 10011,
+          "endMs": 10270
+        },
+        {
+          "text": "惨遭",
+          "startMs": 10280,
+          "endMs": 10657
+        },
+        {
+          "text": "廷杖",
+          "startMs": 10679,
+          "endMs": 11078
+        },
+        {
+          "text": "四十",
+          "startMs": 11088,
+          "endMs": 11487
+        },
+        {
+          "text": "被",
+          "startMs": 11735,
+          "endMs": 11907
+        },
+        {
+          "text": "贬到",
+          "startMs": 11907,
+          "endMs": 12187
+        },
+        {
+          "text": "贵州",
+          "startMs": 12198,
+          "endMs": 12478
+        },
+        {
+          "text": "龙场",
+          "startMs": 12489,
+          "endMs": 12845
+        },
+        {
+          "text": "也",
+          "startMs": 13082,
+          "endMs": 13211
+        },
+        {
+          "text": "就",
+          "startMs": 13211,
+          "endMs": 13340
+        },
+        {
+          "text": "是",
+          "startMs": 13340,
+          "endMs": 13480
+        },
+        {
+          "text": "今天",
+          "startMs": 13491,
+          "endMs": 13836
+        },
+        {
+          "text": "贵阳市",
+          "startMs": 13858,
+          "endMs": 14278
+        },
+        {
+          "text": "修文县",
+          "startMs": 14300,
+          "endMs": 14774
+        },
+        {
+          "text": "当",
+          "startMs": 14989,
+          "endMs": 15140
+        },
+        {
+          "text": "一个",
+          "startMs": 15151,
+          "endMs": 15399
+        },
+        {
+          "text": "九品",
+          "startMs": 15420,
+          "endMs": 15830
+        },
+        {
+          "text": "驿",
+          "startMs": 15830,
+          "endMs": 15959
+        },
+        {
+          "text": "丞",
+          "startMs": 15959,
+          "endMs": 16175
+        }
+      ]
+    },
+    {
+      "id": "scene-3-media-longchang",
+      "type": "media",
+      "narration": "《明史》记载，当时的龙场万山丛薄、瘴疠横行、语言不通，连住的地方都没有。王阳明带着随从伐木搭草庐，钻进石洞避风，自己开荒种地。更要命的是随从接连病倒，生死随时悬在一线，他甚至给自己凿了一口石棺，日夜静坐反思。",
+      "visual": {
+        "kicker": "真实处境 · 生死边缘",
+        "title": "无书无援无退路，靠什么撑下去？",
+        "titleAt": "龙场",
+        "bgImage": "episodes/wang-yangming-longchang/images/longchang_exile_hut.png",
+        "emphasis": [
+          "《明史》",
+          "石洞",
+          "开荒种地",
+          "静坐反思"
+        ],
+        "redWords": [
+          "万山丛薄",
+          "瘴疠横行",
+          "石棺"
+        ],
+        "media": {
+          "src": "episodes/wang-yangming-longchang/images/longchang_exile_hut.png",
+          "aspect": "16:9",
+          "badge": "正德三年 · 龙场玩易窝",
+          "caption": "在荒山石洞中伐木筑室、自耕自食，剥离了所有官场与社会头衔",
+          "pan": "zoom-in",
+          "at": "万山丛薄"
+        },
+        "explain": {
+          "text": "当身份、书本和外援全部归零，传统学问突然失灵了",
+          "tone": "yellow",
+          "at": "石棺"
+        }
+      },
+      "audioFile": "episodes/wang-yangming-longchang/scene-3-media-longchang.mp3",
+      "durationInSeconds": 19.54,
+      "durationInFrames": 587,
+      "startFrame": 795,
+      "words": [
+        {
+          "text": "明史",
+          "startMs": 93,
+          "endMs": 449
+        },
+        {
+          "text": "记载",
+          "startMs": 503,
+          "endMs": 815
+        },
+        {
+          "text": "当时",
+          "startMs": 1084,
+          "endMs": 1440
+        },
+        {
+          "text": "的",
+          "startMs": 1440,
+          "endMs": 1526
+        },
+        {
+          "text": "龙场",
+          "startMs": 1537,
+          "endMs": 1968
+        },
+        {
+          "text": "万山",
+          "startMs": 1990,
+          "endMs": 2346
+        },
+        {
+          "text": "丛薄",
+          "startMs": 2356,
+          "endMs": 2755
+        },
+        {
+          "text": "瘴疠",
+          "startMs": 2938,
+          "endMs": 3304
+        },
+        {
+          "text": "横行",
+          "startMs": 3315,
+          "endMs": 3768
+        },
+        {
+          "text": "语言",
+          "startMs": 4005,
+          "endMs": 4253
+        },
+        {
+          "text": "不",
+          "startMs": 4263,
+          "endMs": 4371
+        },
+        {
+          "text": "通",
+          "startMs": 4371,
+          "endMs": 4597
+        },
+        {
+          "text": "连",
+          "startMs": 4802,
+          "endMs": 5007
+        },
+        {
+          "text": "住",
+          "startMs": 5007,
+          "endMs": 5212
+        },
+        {
+          "text": "的",
+          "startMs": 5212,
+          "endMs": 5309
+        },
+        {
+          "text": "地方",
+          "startMs": 5319,
+          "endMs": 5675
+        },
+        {
+          "text": "都",
+          "startMs": 5761,
+          "endMs": 5933
+        },
+        {
+          "text": "没有",
+          "startMs": 5934,
+          "endMs": 6246
+        },
+        {
+          "text": "王阳明",
+          "startMs": 6713,
+          "endMs": 7198
+        },
+        {
+          "text": "带",
+          "startMs": 7220,
+          "endMs": 7392
+        },
+        {
+          "text": "着",
+          "startMs": 7392,
+          "endMs": 7489
+        },
+        {
+          "text": "随从",
+          "startMs": 7500,
+          "endMs": 7899
+        },
+        {
+          "text": "伐木",
+          "startMs": 7910,
+          "endMs": 8222
+        },
+        {
+          "text": "搭",
+          "startMs": 8244,
+          "endMs": 8395
+        },
+        {
+          "text": "草庐",
+          "startMs": 8394,
+          "endMs": 8804
+        },
+        {
+          "text": "钻进",
+          "startMs": 8966,
+          "endMs": 9300
+        },
+        {
+          "text": "石洞",
+          "startMs": 9310,
+          "endMs": 9612
+        },
+        {
+          "text": "避风",
+          "startMs": 9623,
+          "endMs": 9925
+        },
+        {
+          "text": "自己",
+          "startMs": 10119,
+          "endMs": 10399
+        },
+        {
+          "text": "开荒",
+          "startMs": 10420,
+          "endMs": 10808
+        },
+        {
+          "text": "种地",
+          "startMs": 10819,
+          "endMs": 11121
+        },
+        {
+          "text": "更",
+          "startMs": 11616,
+          "endMs": 11842
+        },
+        {
+          "text": "要命",
+          "startMs": 11843,
+          "endMs": 12177
+        },
+        {
+          "text": "的",
+          "startMs": 12177,
+          "endMs": 12263
+        },
+        {
+          "text": "是",
+          "startMs": 12274,
+          "endMs": 12468
+        },
+        {
+          "text": "随从",
+          "startMs": 12575,
+          "endMs": 12995
+        },
+        {
+          "text": "接连",
+          "startMs": 13006,
+          "endMs": 13297
+        },
+        {
+          "text": "病倒",
+          "startMs": 13308,
+          "endMs": 13653
+        },
+        {
+          "text": "生死",
+          "startMs": 13815,
+          "endMs": 14138
+        },
+        {
+          "text": "随时",
+          "startMs": 14160,
+          "endMs": 14526
+        },
+        {
+          "text": "悬",
+          "startMs": 14537,
+          "endMs": 14720
+        },
+        {
+          "text": "在",
+          "startMs": 14720,
+          "endMs": 14828
+        },
+        {
+          "text": "一线",
+          "startMs": 14838,
+          "endMs": 15118
+        },
+        {
+          "text": "他",
+          "startMs": 15410,
+          "endMs": 15529
+        },
+        {
+          "text": "甚至",
+          "startMs": 15539,
+          "endMs": 15819
+        },
+        {
+          "text": "给",
+          "startMs": 15830,
+          "endMs": 15959
+        },
+        {
+          "text": "自己",
+          "startMs": 15970,
+          "endMs": 16229
+        },
+        {
+          "text": "凿",
+          "startMs": 16239,
+          "endMs": 16433
+        },
+        {
+          "text": "了",
+          "startMs": 16433,
+          "endMs": 16487
+        },
+        {
+          "text": "一口",
+          "startMs": 16498,
+          "endMs": 16757
+        },
+        {
+          "text": "石",
+          "startMs": 16767,
+          "endMs": 17004
+        },
+        {
+          "text": "棺",
+          "startMs": 17004,
+          "endMs": 17187
+        },
+        {
+          "text": "日夜",
+          "startMs": 17403,
+          "endMs": 17715
+        },
+        {
+          "text": "静坐",
+          "startMs": 17737,
+          "endMs": 18071
+        },
+        {
+          "text": "反思",
+          "startMs": 18082,
+          "endMs": 18556
+        }
+      ]
+    },
+    {
+      "id": "scene-4-versus-gezhu",
+      "type": "versus",
+      "narration": "为什么传统学问失灵了？王阳明早年笃信朱熹的“格物致知”，认为真理藏在外界的一草一木里，他曾盯着竹子格了七天七夜，结果悟不出道理反而大病一场。到了龙场，他没有书也没有老师，彻底走投无路，才发现以前的方向全反了。",
+      "visual": {
+        "kicker": "思想转折 · 打破旧框架",
+        "title": "向外求理 vs 向内求心",
+        "titleAt": "朱熹",
+        "bgImage": "episodes/wang-yangming-longchang/images/ge_bamboo.png",
+        "emphasis": [
+          "朱熹",
+          "格物致知",
+          "竹子",
+          "大病一场"
+        ],
+        "redWords": [
+          "失灵了",
+          "走投无路",
+          "全反了"
+        ],
+        "left": {
+          "name": "早年「格竹」困局",
+          "tag": "向外穷究事物之理",
+          "badge": "依赖外物",
+          "points": [
+            {
+              "text": "认为真理在竹子、书本等外物上",
+              "tone": "white",
+              "at": "格物致知"
+            },
+            {
+              "text": "格竹七天七夜一无所获反致重病",
+              "tone": "red",
+              "at": "大病一场"
+            }
+          ],
+          "at": "格物致知"
+        },
+        "right": {
+          "name": "龙场绝境倒逼",
+          "tag": "外在一切条件归零",
+          "badge": "破局契机",
+          "points": [
+            {
+              "text": "蛮荒之地无书可读、无人可问",
+              "tone": "white",
+              "at": "没有书"
+            },
+            {
+              "text": "如果真理靠外物，绝境中人就没救了",
+              "tone": "yellow",
+              "at": "全反了"
+            }
+          ],
+          "at": "龙场"
+        },
+        "verdict": {
+          "text": "绝境逼出了核心追问：人如果不依赖外在标准，还能凭什么安身立命？",
+          "tone": "yellow",
+          "at": "全反了"
+        }
+      },
+      "audioFile": "episodes/wang-yangming-longchang/scene-4-versus-gezhu.mp3",
+      "durationInSeconds": 18.556,
+      "durationInFrames": 557,
+      "startFrame": 1382,
+      "words": [
+        {
+          "text": "为什么",
+          "startMs": 93,
+          "endMs": 470
+        },
+        {
+          "text": "传统",
+          "startMs": 481,
+          "endMs": 912
+        },
+        {
+          "text": "学问",
+          "startMs": 923,
+          "endMs": 1257
+        },
+        {
+          "text": "失灵",
+          "startMs": 1278,
+          "endMs": 1634
+        },
+        {
+          "text": "了",
+          "startMs": 1634,
+          "endMs": 1828
+        },
+        {
+          "text": "王阳明",
+          "startMs": 2306,
+          "endMs": 2780
+        },
+        {
+          "text": "早年",
+          "startMs": 2802,
+          "endMs": 3114
+        },
+        {
+          "text": "笃信",
+          "startMs": 3125,
+          "endMs": 3448
+        },
+        {
+          "text": "朱熹",
+          "startMs": 3470,
+          "endMs": 3772
+        },
+        {
+          "text": "的",
+          "startMs": 3772,
+          "endMs": 3880
+        },
+        {
+          "text": "格物致知",
+          "startMs": 3901,
+          "endMs": 4483
+        },
+        {
+          "text": "认为",
+          "startMs": 4774,
+          "endMs": 4979
+        },
+        {
+          "text": "真理",
+          "startMs": 4989,
+          "endMs": 5269
+        },
+        {
+          "text": "藏",
+          "startMs": 5291,
+          "endMs": 5485
+        },
+        {
+          "text": "在",
+          "startMs": 5485,
+          "endMs": 5582
+        },
+        {
+          "text": "外界",
+          "startMs": 5593,
+          "endMs": 5916
+        },
+        {
+          "text": "的",
+          "startMs": 5916,
+          "endMs": 5991
+        },
+        {
+          "text": "一草一木",
+          "startMs": 6024,
+          "endMs": 6671
+        },
+        {
+          "text": "里",
+          "startMs": 6670,
+          "endMs": 6821
+        },
+        {
+          "text": "他",
+          "startMs": 7015,
+          "endMs": 7155
+        },
+        {
+          "text": "曾",
+          "startMs": 7155,
+          "endMs": 7317
+        },
+        {
+          "text": "盯",
+          "startMs": 7328,
+          "endMs": 7468
+        },
+        {
+          "text": "着",
+          "startMs": 7468,
+          "endMs": 7576
+        },
+        {
+          "text": "竹子",
+          "startMs": 7586,
+          "endMs": 7952
+        },
+        {
+          "text": "格",
+          "startMs": 8050,
+          "endMs": 8212
+        },
+        {
+          "text": "了",
+          "startMs": 8211,
+          "endMs": 8297
+        },
+        {
+          "text": "七天七夜",
+          "startMs": 8308,
+          "endMs": 8955
+        },
+        {
+          "text": "结果",
+          "startMs": 9246,
+          "endMs": 9580
+        },
+        {
+          "text": "悟",
+          "startMs": 9590,
+          "endMs": 9741
+        },
+        {
+          "text": "不",
+          "startMs": 9741,
+          "endMs": 9827
+        },
+        {
+          "text": "出",
+          "startMs": 9828,
+          "endMs": 9947
+        },
+        {
+          "text": "道理",
+          "startMs": 9957,
+          "endMs": 10323
+        },
+        {
+          "text": "反而",
+          "startMs": 10420,
+          "endMs": 10679
+        },
+        {
+          "text": "大病一场",
+          "startMs": 10700,
+          "endMs": 11368
+        },
+        {
+          "text": "到",
+          "startMs": 11864,
+          "endMs": 12015
+        },
+        {
+          "text": "了",
+          "startMs": 12015,
+          "endMs": 12090
+        },
+        {
+          "text": "龙场",
+          "startMs": 12101,
+          "endMs": 12500
+        },
+        {
+          "text": "他",
+          "startMs": 12726,
+          "endMs": 12845
+        },
+        {
+          "text": "没有",
+          "startMs": 12856,
+          "endMs": 13158
+        },
+        {
+          "text": "书",
+          "startMs": 13157,
+          "endMs": 13394
+        },
+        {
+          "text": "也",
+          "startMs": 13491,
+          "endMs": 13631
+        },
+        {
+          "text": "没有",
+          "startMs": 13631,
+          "endMs": 13868
+        },
+        {
+          "text": "老师",
+          "startMs": 13879,
+          "endMs": 14245
+        },
+        {
+          "text": "彻底",
+          "startMs": 14407,
+          "endMs": 14795
+        },
+        {
+          "text": "走投无路",
+          "startMs": 14806,
+          "endMs": 15453
+        },
+        {
+          "text": "才",
+          "startMs": 15582,
+          "endMs": 15744
+        },
+        {
+          "text": "发现",
+          "startMs": 15744,
+          "endMs": 16089
+        },
+        {
+          "text": "以前",
+          "startMs": 16175,
+          "endMs": 16574
+        },
+        {
+          "text": "的",
+          "startMs": 16573,
+          "endMs": 16648
+        },
+        {
+          "text": "方向",
+          "startMs": 16660,
+          "endMs": 16994
+        },
+        {
+          "text": "全",
+          "startMs": 17015,
+          "endMs": 17263
+        },
+        {
+          "text": "反",
+          "startMs": 17263,
+          "endMs": 17435
+        },
+        {
+          "text": "了",
+          "startMs": 17435,
+          "endMs": 17586
+        }
+      ]
+    },
+    {
+      "id": "scene-5-video-awakening",
+      "type": "video",
+      "narration": "1508年一个深夜，王阳明突然大呼跃起，悟出心学基石：“圣人之道，吾性自足，向之求理于事物者误也”。大白话就是：是非准则和行动底气不在外境，而在你自己的良知里。",
+      "visual": {
+        "kicker": "核心命题一 · 心即理",
+        "emphasis": [
+          "1508年",
+          "心学",
+          "行动底气"
+        ],
+        "redWords": [
+          "吾性自足",
+          "大呼跃起"
+        ],
+        "lines": [
+          {
+            "text": "1508年深夜 大呼跃起！",
+            "tone": "white"
+          },
+          {
+            "text": "圣人之道，吾性自足",
+            "tone": "yellow",
+            "at": "圣人之道"
+          },
+          {
+            "text": "是非底气就在自己心中",
+            "tone": "red",
+            "at": "行动底气"
+          }
+        ],
+        "explain": {
+          "text": "去玄学化翻译：外境顺逆决定不了你，判断是非的主动权在「本心良知」",
+          "tone": "yellow",
+          "at": "良知"
+        },
+        "video": {
+          "src": "episodes/wang-yangming-longchang/clips/clip2_midnight_awakening.mp4",
+          "fallbackImage": "episodes/wang-yangming-longchang/images/midnight_awakening.png",
+          "placeholderPrompt": "Wang Yangming leaping up in sudden enlightenment inside a dark stone cavern at night as warm golden lantern light illuminates the walls, 9:16",
+          "layout": "fullscreen",
+          "playbackRate": 0.58,
+          "badge": "《王阳明年谱》· 龙场悟道"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "大呼跃起",
+            "volume": 0.7,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/wang-yangming-longchang/scene-5-video-awakening.mp3",
+      "durationInSeconds": 14.74,
+      "durationInFrames": 443,
+      "startFrame": 1939,
+      "words": [
+        {
+          "text": "1508年",
+          "startMs": 93,
+          "endMs": 869
+        },
+        {
+          "text": "一个",
+          "startMs": 890,
+          "endMs": 1062
+        },
+        {
+          "text": "深夜",
+          "startMs": 1074,
+          "endMs": 1430
+        },
+        {
+          "text": "王阳明",
+          "startMs": 1710,
+          "endMs": 2184
+        },
+        {
+          "text": "突然",
+          "startMs": 2205,
+          "endMs": 2496
+        },
+        {
+          "text": "大",
+          "startMs": 2507,
+          "endMs": 2712
+        },
+        {
+          "text": "呼跃",
+          "startMs": 2712,
+          "endMs": 3014
+        },
+        {
+          "text": "起",
+          "startMs": 3013,
+          "endMs": 3229
+        },
+        {
+          "text": "悟",
+          "startMs": 3423,
+          "endMs": 3574
+        },
+        {
+          "text": "出心",
+          "startMs": 3574,
+          "endMs": 3940
+        },
+        {
+          "text": "学",
+          "startMs": 3940,
+          "endMs": 4102
+        },
+        {
+          "text": "基石",
+          "startMs": 4112,
+          "endMs": 4500
+        },
+        {
+          "text": "圣人",
+          "startMs": 4738,
+          "endMs": 5050
+        },
+        {
+          "text": "之",
+          "startMs": 5061,
+          "endMs": 5190
+        },
+        {
+          "text": "道",
+          "startMs": 5190,
+          "endMs": 5341
+        },
+        {
+          "text": "吾",
+          "startMs": 5513,
+          "endMs": 5718
+        },
+        {
+          "text": "性",
+          "startMs": 5718,
+          "endMs": 5912
+        },
+        {
+          "text": "自足",
+          "startMs": 5923,
+          "endMs": 6333
+        },
+        {
+          "text": "向",
+          "startMs": 6494,
+          "endMs": 6720
+        },
+        {
+          "text": "之",
+          "startMs": 6720,
+          "endMs": 6849
+        },
+        {
+          "text": "求理",
+          "startMs": 6860,
+          "endMs": 7205
+        },
+        {
+          "text": "于",
+          "startMs": 7205,
+          "endMs": 7313
+        },
+        {
+          "text": "事物",
+          "startMs": 7324,
+          "endMs": 7680
+        },
+        {
+          "text": "者",
+          "startMs": 7679,
+          "endMs": 7851
+        },
+        {
+          "text": "误",
+          "startMs": 7862,
+          "endMs": 8067
+        },
+        {
+          "text": "也",
+          "startMs": 8067,
+          "endMs": 8272
+        },
+        {
+          "text": "大白话",
+          "startMs": 8750,
+          "endMs": 9235
+        },
+        {
+          "text": "就",
+          "startMs": 9246,
+          "endMs": 9386
+        },
+        {
+          "text": "是",
+          "startMs": 9386,
+          "endMs": 9558
+        },
+        {
+          "text": "是非",
+          "startMs": 9828,
+          "endMs": 10184
+        },
+        {
+          "text": "准则",
+          "startMs": 10183,
+          "endMs": 10528
+        },
+        {
+          "text": "和",
+          "startMs": 10550,
+          "endMs": 10647
+        },
+        {
+          "text": "行动",
+          "startMs": 10657,
+          "endMs": 11056
+        },
+        {
+          "text": "底气",
+          "startMs": 11067,
+          "endMs": 11423
+        },
+        {
+          "text": "不在",
+          "startMs": 11530,
+          "endMs": 11842
+        },
+        {
+          "text": "外境",
+          "startMs": 11853,
+          "endMs": 12176
+        },
+        {
+          "text": "而",
+          "startMs": 12349,
+          "endMs": 12500
+        },
+        {
+          "text": "在",
+          "startMs": 12500,
+          "endMs": 12640
+        },
+        {
+          "text": "你",
+          "startMs": 12651,
+          "endMs": 12770
+        },
+        {
+          "text": "自己",
+          "startMs": 12780,
+          "endMs": 13125
+        },
+        {
+          "text": "的",
+          "startMs": 13125,
+          "endMs": 13211
+        },
+        {
+          "text": "良知",
+          "startMs": 13222,
+          "endMs": 13599
+        },
+        {
+          "text": "里",
+          "startMs": 13599,
+          "endMs": 13750
+        }
+      ]
+    },
+    {
+      "id": "scene-6-flow-zhixing",
+      "type": "flow",
+      "narration": "紧接着他又悟出“知行合一”。光空想没用！王阳明在龙场一边教百姓烧砖盖房，一边在1509年贵阳书院明确提出：真正的“知”必须靠“行”来兑现，知道却不做，等于不知道。",
+      "visual": {
+        "kicker": "核心命题二 · 知行合一",
+        "title": "思想与现实的闭环：知是行之始，行是知之成",
+        "titleAt": "知行合一",
+        "bgImage": "episodes/wang-yangming-longchang/images/longchang_exile_hut.png",
+        "emphasis": [
+          "知行合一",
+          "烧砖盖房",
+          "1509年"
+        ],
+        "redWords": [
+          "空想没用",
+          "等于不知道"
+        ],
+        "nodes": [
+          {
+            "icon": "🧭",
+            "title": "1. 破除空谈",
+            "desc": "只读圣贤书不做事，遇事照样慌乱崩溃",
+            "at": "空想没用"
+          },
+          {
+            "icon": "🛠️",
+            "title": "2. 龙场实干",
+            "desc": "教当地人烧砖筑屋、开荒求生，在事上磨炼",
+            "at": "烧砖盖房"
+          },
+          {
+            "icon": "⚡",
+            "title": "3. 知行合一",
+            "desc": "知而不行，只是未知；行动才是检验真知的唯一标准",
+            "at": "等于不知道"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "知行合一",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/wang-yangming-longchang/scene-6-flow-zhixing.mp3",
+      "durationInSeconds": 14.668,
+      "durationInFrames": 441,
+      "startFrame": 2382,
+      "words": [
+        {
+          "text": "紧接着",
+          "startMs": 93,
+          "endMs": 578
+        },
+        {
+          "text": "他",
+          "startMs": 686,
+          "endMs": 837
+        },
+        {
+          "text": "又",
+          "startMs": 837,
+          "endMs": 945
+        },
+        {
+          "text": "悟出",
+          "startMs": 955,
+          "endMs": 1300
+        },
+        {
+          "text": "知行合一",
+          "startMs": 1408,
+          "endMs": 2141
+        },
+        {
+          "text": "光空",
+          "startMs": 2629,
+          "endMs": 3028
+        },
+        {
+          "text": "想",
+          "startMs": 3039,
+          "endMs": 3233
+        },
+        {
+          "text": "没用",
+          "startMs": 3233,
+          "endMs": 3632
+        },
+        {
+          "text": "王阳明",
+          "startMs": 4106,
+          "endMs": 4548
+        },
+        {
+          "text": "在",
+          "startMs": 4558,
+          "endMs": 4687
+        },
+        {
+          "text": "龙场",
+          "startMs": 4688,
+          "endMs": 5108
+        },
+        {
+          "text": "一边",
+          "startMs": 5194,
+          "endMs": 5463
+        },
+        {
+          "text": "教",
+          "startMs": 5463,
+          "endMs": 5646
+        },
+        {
+          "text": "百姓",
+          "startMs": 5657,
+          "endMs": 6023
+        },
+        {
+          "text": "烧砖",
+          "startMs": 6045,
+          "endMs": 6390
+        },
+        {
+          "text": "盖房",
+          "startMs": 6390,
+          "endMs": 6767
+        },
+        {
+          "text": "一边",
+          "startMs": 6961,
+          "endMs": 7220
+        },
+        {
+          "text": "在",
+          "startMs": 7231,
+          "endMs": 7414
+        },
+        {
+          "text": "1509年",
+          "startMs": 7435,
+          "endMs": 8232
+        },
+        {
+          "text": "贵阳",
+          "startMs": 8254,
+          "endMs": 8491
+        },
+        {
+          "text": "书院",
+          "startMs": 8502,
+          "endMs": 8825
+        },
+        {
+          "text": "明确",
+          "startMs": 8847,
+          "endMs": 9138
+        },
+        {
+          "text": "提出",
+          "startMs": 9149,
+          "endMs": 9537
+        },
+        {
+          "text": "真正",
+          "startMs": 9860,
+          "endMs": 10205
+        },
+        {
+          "text": "的",
+          "startMs": 10205,
+          "endMs": 10280
+        },
+        {
+          "text": "知",
+          "startMs": 10291,
+          "endMs": 10496
+        },
+        {
+          "text": "必须",
+          "startMs": 10603,
+          "endMs": 10980
+        },
+        {
+          "text": "靠",
+          "startMs": 10981,
+          "endMs": 11218
+        },
+        {
+          "text": "行",
+          "startMs": 11239,
+          "endMs": 11379
+        },
+        {
+          "text": "来",
+          "startMs": 11379,
+          "endMs": 11498
+        },
+        {
+          "text": "兑现",
+          "startMs": 11509,
+          "endMs": 11821
+        },
+        {
+          "text": "知道",
+          "startMs": 11983,
+          "endMs": 12317
+        },
+        {
+          "text": "却",
+          "startMs": 12338,
+          "endMs": 12478
+        },
+        {
+          "text": "不",
+          "startMs": 12478,
+          "endMs": 12586
+        },
+        {
+          "text": "做",
+          "startMs": 12586,
+          "endMs": 12758
+        },
+        {
+          "text": "等于",
+          "startMs": 12963,
+          "endMs": 13211
+        },
+        {
+          "text": "不",
+          "startMs": 13222,
+          "endMs": 13373
+        },
+        {
+          "text": "知道",
+          "startMs": 13373,
+          "endMs": 13696
+        }
+      ]
+    },
+    {
+      "id": "scene-7-media-legacy",
+      "type": "media",
+      "narration": "正是这两条看似朴素的思想，彻底改变了后来几百年。王阳明后来凭此平定叛乱、著成《传习录》，掀起了明代思想解放浪潮，更激励了近代无数中国仁人志士在危局中挺直脊梁、以行动破局。",
+      "visual": {
+        "kicker": "历史回响 · 影响数百年",
+        "title": "为什么绝境悟出的心学能跨越五百年？",
+        "titleAt": "几百年",
+        "bgImage": "episodes/wang-yangming-longchang/images/yangming_legacy.png",
+        "emphasis": [
+          "《传习录》",
+          "思想解放",
+          "行动破局"
+        ],
+        "redWords": [
+          "平定叛乱",
+          "挺直脊梁"
+        ],
+        "media": {
+          "src": "episodes/wang-yangming-longchang/images/yangming_legacy.png",
+          "aspect": "16:9",
+          "badge": "明代 · 贵阳文明书院讲学",
+          "caption": "龙场悟道后，王阳明在贵阳始论「知行合一」，阳明心学从此传遍天下",
+          "pan": "pan-right",
+          "at": "正是"
+        },
+        "explain": {
+          "text": "顺境时让人清醒，逆境时给人不依附外界的强悍心理定力",
+          "tone": "yellow",
+          "at": "行动破局"
+        }
+      },
+      "audioFile": "episodes/wang-yangming-longchang/scene-7-media-legacy.mp3",
+      "durationInSeconds": 15.82,
+      "durationInFrames": 475,
+      "startFrame": 2823,
+      "words": [
+        {
+          "text": "正是",
+          "startMs": 93,
+          "endMs": 416
+        },
+        {
+          "text": "这",
+          "startMs": 427,
+          "endMs": 567
+        },
+        {
+          "text": "两",
+          "startMs": 567,
+          "endMs": 739
+        },
+        {
+          "text": "条",
+          "startMs": 740,
+          "endMs": 956
+        },
+        {
+          "text": "看似",
+          "startMs": 977,
+          "endMs": 1333
+        },
+        {
+          "text": "朴素",
+          "startMs": 1343,
+          "endMs": 1753
+        },
+        {
+          "text": "的",
+          "startMs": 1753,
+          "endMs": 1828
+        },
+        {
+          "text": "思想",
+          "startMs": 1839,
+          "endMs": 2184
+        },
+        {
+          "text": "彻底",
+          "startMs": 2356,
+          "endMs": 2755
+        },
+        {
+          "text": "改变",
+          "startMs": 2766,
+          "endMs": 3122
+        },
+        {
+          "text": "了",
+          "startMs": 3121,
+          "endMs": 3186
+        },
+        {
+          "text": "后来",
+          "startMs": 3207,
+          "endMs": 3476
+        },
+        {
+          "text": "几百",
+          "startMs": 3488,
+          "endMs": 3865
+        },
+        {
+          "text": "年",
+          "startMs": 3865,
+          "endMs": 4081
+        },
+        {
+          "text": "王阳明",
+          "startMs": 4547,
+          "endMs": 4978
+        },
+        {
+          "text": "后来",
+          "startMs": 4989,
+          "endMs": 5334
+        },
+        {
+          "text": "凭",
+          "startMs": 5420,
+          "endMs": 5625
+        },
+        {
+          "text": "此",
+          "startMs": 5625,
+          "endMs": 5776
+        },
+        {
+          "text": "平定",
+          "startMs": 5797,
+          "endMs": 6109
+        },
+        {
+          "text": "叛乱",
+          "startMs": 6121,
+          "endMs": 6487
+        },
+        {
+          "text": "著成",
+          "startMs": 6724,
+          "endMs": 7123
+        },
+        {
+          "text": "传习录",
+          "startMs": 7166,
+          "endMs": 7737
+        },
+        {
+          "text": "掀起",
+          "startMs": 7877,
+          "endMs": 8222
+        },
+        {
+          "text": "了",
+          "startMs": 8222,
+          "endMs": 8308
+        },
+        {
+          "text": "明代",
+          "startMs": 8330,
+          "endMs": 8653
+        },
+        {
+          "text": "思想",
+          "startMs": 8664,
+          "endMs": 8987
+        },
+        {
+          "text": "解放",
+          "startMs": 8998,
+          "endMs": 9289
+        },
+        {
+          "text": "浪潮",
+          "startMs": 9300,
+          "endMs": 9699
+        },
+        {
+          "text": "更",
+          "startMs": 9903,
+          "endMs": 10119
+        },
+        {
+          "text": "激励",
+          "startMs": 10129,
+          "endMs": 10398
+        },
+        {
+          "text": "了",
+          "startMs": 10399,
+          "endMs": 10518
+        },
+        {
+          "text": "近代",
+          "startMs": 10539,
+          "endMs": 10841
+        },
+        {
+          "text": "无数",
+          "startMs": 10851,
+          "endMs": 11228
+        },
+        {
+          "text": "中国",
+          "startMs": 11239,
+          "endMs": 11562
+        },
+        {
+          "text": "仁人志士",
+          "startMs": 11573,
+          "endMs": 12176
+        },
+        {
+          "text": "在",
+          "startMs": 12284,
+          "endMs": 12424
+        },
+        {
+          "text": "危局",
+          "startMs": 12435,
+          "endMs": 12780
+        },
+        {
+          "text": "中",
+          "startMs": 12780,
+          "endMs": 12942
+        },
+        {
+          "text": "挺直",
+          "startMs": 12963,
+          "endMs": 13383
+        },
+        {
+          "text": "脊梁",
+          "startMs": 13394,
+          "endMs": 13696
+        },
+        {
+          "text": "以",
+          "startMs": 13879,
+          "endMs": 14008
+        },
+        {
+          "text": "行动",
+          "startMs": 14019,
+          "endMs": 14418
+        },
+        {
+          "text": "破局",
+          "startMs": 14429,
+          "endMs": 14849
+        }
+      ]
+    },
+    {
+      "id": "scene-8-outro",
+      "type": "outro",
+      "narration": "你觉得“知行合一”最难做到哪一步？评论区聊聊你的经历！",
+      "visual": {
+        "kicker": "下期继续 · 硬核读史",
+        "bgImage": "episodes/wang-yangming-longchang/images/yangming_legacy.png",
+        "emphasis": [
+          "知行合一"
+        ],
+        "checklist": [
+          {
+            "text": "心即理：外境归零时，向内找回是非锚点",
+            "at": "知行合一"
+          },
+          {
+            "text": "知行合一：不在事上磨炼，就等于没真懂",
+            "at": "经历"
+          }
+        ],
+        "question": "你觉得「心即理」和「知行合一」，哪一句对现代人最难也最有用？",
+        "cta": "关注「AI风向标」· 用正史讲清硬核思想脉络"
+      },
+      "audioFile": "episodes/wang-yangming-longchang/scene-8-outro.mp3",
+      "durationInSeconds": 5.914,
+      "durationInFrames": 178,
+      "startFrame": 3298,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 93,
+          "endMs": 276
+        },
+        {
+          "text": "觉得",
+          "startMs": 276,
+          "endMs": 696
+        },
+        {
+          "text": "知行合一",
+          "startMs": 794,
+          "endMs": 1538
+        },
+        {
+          "text": "最",
+          "startMs": 1634,
+          "endMs": 1925
+        },
+        {
+          "text": "难",
+          "startMs": 1925,
+          "endMs": 2162
+        },
+        {
+          "text": "做到",
+          "startMs": 2173,
+          "endMs": 2475
+        },
+        {
+          "text": "哪",
+          "startMs": 2496,
+          "endMs": 2647
+        },
+        {
+          "text": "一",
+          "startMs": 2647,
+          "endMs": 2755
+        },
+        {
+          "text": "步",
+          "startMs": 2755,
+          "endMs": 3024
+        },
+        {
+          "text": "评论区",
+          "startMs": 3491,
+          "endMs": 3965
+        },
+        {
+          "text": "聊聊",
+          "startMs": 3998,
+          "endMs": 4300
+        },
+        {
+          "text": "你",
+          "startMs": 4310,
+          "endMs": 4429
+        },
+        {
+          "text": "的",
+          "startMs": 4429,
+          "endMs": 4504
+        },
+        {
+          "text": "经历",
+          "startMs": 4515,
+          "endMs": 4892
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/neural_flow.mp3",
+  "totalDurationInFrames": 3476
+}

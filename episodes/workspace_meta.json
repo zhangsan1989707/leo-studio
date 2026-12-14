@@ -139,7 +139,7 @@
         },
         "wechat": {
           "published": true,
-          "publishedAt": "",
+          "publishedAt": "2026-12-03 20:00",
           "url": ""
         }
       },
@@ -182,7 +182,7 @@
         },
         "wechat": {
           "published": true,
-          "publishedAt": "2026-12-03 19:10",
+          "publishedAt": "2026-12-04 11:58",
           "url": ""
         }
       },
@@ -268,7 +268,7 @@
         },
         "wechat": {
           "published": true,
-          "publishedAt": "2026-12-05 09:00",
+          "publishedAt": "2026-12-05 12:00",
           "url": ""
         }
       },
@@ -1257,7 +1257,7 @@
         },
         "wechat": {
           "published": true,
-          "publishedAt": "",
+          "publishedAt": "2026-12-12 11:31",
           "url": ""
         }
       },
@@ -1300,7 +1300,7 @@
         },
         "wechat": {
           "published": true,
-          "publishedAt": "2026-12-12 17:05",
+          "publishedAt": "2026-12-13 10:00",
           "url": ""
         }
       },
@@ -1338,7 +1338,7 @@
       "platforms": {
         "douyin": {
           "published": true,
-          "publishedAt": "2026-12-12 18:15",
+          "publishedAt": "2026-12-12 18:06",
           "url": ""
         },
         "wechat": {
@@ -1419,134 +1419,459 @@
         }
       },
       "legacyDetected": true
+    },
+    "midnight-wakeup-trap": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": true,
+          "publishedAt": "2026-11-23",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "视频号2026-11-23同题材已发；hang 2026-12-13拍板标记为已发布，版本对应关系未逐帧核对。",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      }
+    },
+    "zz-bench": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": true,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "与yawning-contagion同题（打哈欠传染）；hang 2026-12-13拍板标记为已发布，具体平台/时间未确认。",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      }
+    },
+    "headwind-takeoff-lift": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": true,
+          "publishedAt": "2026-12-14 17:19",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
+    },
+    "last-19-days-fresh-start": {
+      "recommendation": {
+        "priority": "S",
+        "timing": "今明两天必发（过周失效）",
+        "reason": "2026 年底强日历节点 + 暗夜暖金 3D 视觉散文新样板，切中“总想等明年 1 月 1 日再开始”的全民拖延心理。",
+        "benefit": "极易触发朋友圈/好友群转发（“发给也在倒计时的人”），拉高视频号推荐权重与年底情绪共鸣涨粉。"
+      }
+    },
+    "golden-angle-1375": {
+      "recommendation": {
+        "priority": "S",
+        "timing": "21:00–22:00 视频号黄金窗",
+        "reason": "30 秒极简「星轨几何诗」代表作，137.5° 黄金角 2D→3D 升维视觉辨识度极高，零门槛一眼惊艳。",
+        "benefit": "超高完播率 + 循环播放率，能帮账号快速立住「高级治愈美学」标签，吸引高审美高净值粉丝关注。"
+      }
+    },
+    "brachistochrone-fastest-curve": {
+      "recommendation": {
+        "priority": "A",
+        "timing": "可接在黄金角后 2–3 天发",
+        "reason": "“两点之间直线不是最快”强反常识物理钩子，30 秒星轨几何诗节奏极脆，适合做系列化第二弹。",
+        "benefit": "自带评论区争论与科普收藏欲，强化「星轨几何诗」系列追更心智，拉高合集复看率。"
+      }
+    },
+    "tears-three-types-24pct": {
+      "recommendation": {
+        "priority": "S",
+        "timing": "21:00–22:00 晚间情绪窗",
+        "reason": "“情绪眼泪蛋白质多出 24%”硬核数据 + 暖心治愈收尾，完美结合科学背书与成年人情绪抚慰。",
+        "benefit": "高点赞 + 高收藏 + 强「转给最近压力大的朋友」动机，是视频号最容易出 10W+ 破圈的复合题材。"
+      }
+    },
+    "wound-healing-cells": {
+      "recommendation": {
+        "priority": "A",
+        "timing": "晚间情绪窗",
+        "reason": "把微观细胞修复拍成“数亿细胞在拼命救你”的暗夜暖金视觉散文，情绪反差大、不鸡汤但很戳人。",
+        "benefit": "提升完播与点赞率，评论区容易涌现走心故事，稳固账号的“高级科普+治愈感”粉丝黏性。"
+      }
+    },
+    "regret-pill-butterfly": {
+      "recommendation": {
+        "priority": "A",
+        "timing": "周末或晚间发",
+        "reason": "蝴蝶效应 × 人生遗憾的哲学思辨，54 秒暗夜暖金质感稳健，适合引发 30–50 岁人群代入思考。",
+        "benefit": "拉高评论区深度讨论度与停留时长，适合作为视频号日常稳定输出与主页质感背书。"
+      }
+    },
+    "panther-freeze-illusion": {
+      "recommendation": {
+        "priority": "S",
+        "timing": "12:00–12:30 午休轻娱乐窗",
+        "reason": "“别眨眼”强互动视觉错觉，前 3 秒自带停留钩子，观众会下意识重看验证自己有没有看花眼。",
+        "benefit": "极高复播率（往往 >120%）与“你看到了吗”转发互动，能快速撬动视频号冷启动大流量池。"
+      }
+    },
+    "melatonin-heart-failure-alert": {
+      "recommendation": {
+        "priority": "S",
+        "timing": "12:00–12:30 午间健康窗",
+        "reason": "13 万人研究 + “长期吃褪黑素心衰风险高 90%”强健康预警，精准命中熬夜失眠人群与中老年家庭刚需。",
+        "benefit": "视频号天然最强转发赛道（转发给家人群/朋友），同时带来高评论咨询与高关注转化。"
+      }
+    },
+    "cancer-sugar-overdrive": {
+      "recommendation": {
+        "priority": "A",
+        "timing": "午间科普窗",
+        "reason": "《自然》子刊反常识医学突破——打破“饿死癌细胞”旧认知，改成“用糖撑爆它”，标题冲击力极强。",
+        "benefit": "高点击率与专业背书感，吸引关注前沿医疗与硬核科普的优质中年人群，提升账号权威度。"
+      }
+    },
+    "brain-memory-filter-amygdala": {
+      "recommendation": {
+        "priority": "A",
+        "timing": "日常科普补位",
+        "reason": "“车停哪总忘”高频生活痛点切入，用《自然·神经科学》解释大脑过滤机制，生活场景代入感强。",
+        "benefit": "高共鸣评论（“太真实了我也总忘”）+ 稳定完播，适合作为视频号科普线的稳健日更弹药。"
+      }
+    },
+    "v2-sample-5-oss-alts": {
+      "recommendation": {
+        "priority": "S",
+        "timing": "19:00–21:00 抖音晚高峰（已排期）",
+        "reason": "「4 个免费开源平替」直击 PS/剪映/PDF 等高价年费痛点，干货密度拉满，完全契合抖音工具号主线。",
+        "benefit": "超高收藏率 + 评论区打【开源】互动暴涨，是抖音精准涨粉（效率/科技刚需粉）最强主力款。"
+      }
+    },
+    "still-taking-root": {
+      "recommendation": {
+        "priority": "A",
+        "timing": "20:00–22:00 深夜情感窗",
+        "reason": "75 秒纯本地 3D 情感大片首推，低谷期“你只是还在扎根”普适共鸣强，画面电影质感与常规口播彻底拉开差距。",
+        "benefit": "拉高抖音主页视觉格调与完播时长，测试 3D 静默情感新赛道的自然流破圈上限。"
+      }
+    },
+    "parents-never-say-miss-you": {
+      "recommendation": {
+        "priority": "S",
+        "timing": "20:30–22:00 晚间情感窗",
+        "reason": "亲情题材是抖音情感类转发与催泪评论的常青王炸，3D 电影镜头克制不煽情，更容易戳中成年人软肋。",
+        "benefit": "极高点赞/转发率与高情感密度评论，最有机会在 3D 情感系列里率先跑出爆款。"
+      }
+    },
+    "adult-silent-breakdown": {
+      "recommendation": {
+        "priority": "A",
+        "timing": "21:00–23:00 深夜窗",
+        "reason": "“成年人的崩溃都是静音的”自带高搜索与高共鸣词根，3D 静默叙事与主题气质高度贴合。",
+        "benefit": "容易引发评论区抱团倾诉与收藏，增强粉丝情感认同，适合深夜流量池发酵。"
+      }
+    },
+    "quiet-beside-you": {
+      "recommendation": {
+        "priority": "B",
+        "timing": "情感系列错峰排期",
+        "reason": "伴侣关系“能让你安静下来的人”走温柔治愈路线，画风统一，可作为 3D 情感系列的中段储备。",
+        "benefit": "吸引情侣/亲密关系互动（@另一半），丰富账号受众画像，适合系列连更保活跃。"
+      }
+    },
+    "night-train-companion": {
+      "recommendation": {
+        "priority": "B",
+        "timing": "情感系列错峰排期",
+        "reason": "“有些人只是陪你走一段夜路”偏文艺释怀风，3D 夜行列车氛围感强，适合与亲情/职场题材交替发。",
+        "benefit": "维持 3D 情感系列稳定更新节奏，沉淀喜欢慢节奏电影感的高黏性核心粉。"
+      }
+    },
+    "busy-avoidance-trap": {
+      "recommendation": {
+        "priority": "A",
+        "timing": "12:30–13:20 午休职场窗",
+        "reason": "54 秒黄金短时长，“你不是懒，是在用忙逃避”精准扎中职场/学生党痛点，前 3 秒钩子利落。",
+        "benefit": "高完播 + 强收藏反思欲，能有效承接职场自我提升人群，与工具线粉丝高度重叠。"
+      }
     }
   },
   "customIdeas": [],
   "articles": {
     "nano-banana-3-test": {
-      "status": "draft_pushed",
+      "status": "published",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED129WX6FXTAvlI2qMkh_-KqjpsIMA88Hlb99MCSvinBohQ",
       "pushedTitle": "Nano Banana 3实测：改图不重绘（附清单）",
       "pushedAtBjt": "2026-12-09 12:47 BJT",
-      "pushedAtPst": "2026-12-08 20:47 PST"
+      "pushedAtPst": "2026-12-08 20:47 PST",
+      "publishedAtBjt": "2026-12-09 12:51"
     },
     "nvidia-2t-apple-spacex": {
-      "status": "draft_pushed",
+      "status": "published",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED127MHlaukxPBtR7V6Hs-VqIsUam7uRC-Lx_wfmeuQt0jX",
       "pushedTitle": "英伟达市值蒸发2万亿！苹果与SpaceX凭什么反超它？",
       "pushedAtBjt": "2026-12-09 16:02 BJT",
-      "pushedAtPst": "2026-12-09 00:02 PST"
+      "pushedAtPst": "2026-12-09 00:02 PST",
+      "publishedAtBjt": "2026-12-10 17:23"
     },
     "github-top5-ai-tools-dec": {
-      "status": "draft_pushed",
+      "status": "published",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED12701K8oX9k8TubQuaaJI3kEGi0xnVTr4S4Y_zV0zMqEu",
       "pushedTitle": "12月GitHub最火AI开源工具榜！这5个必装（附配置）",
       "pushedAtBjt": "2026-12-09 16:02 BJT",
-      "pushedAtPst": "2026-12-09 00:02 PST"
+      "pushedAtPst": "2026-12-09 00:02 PST",
+      "publishedAtBjt": "2026-12-13 18:30"
     },
     "gemini-4-cache-savings": {
       "status": "draft_pushed",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED12_cbh-yI7rLO4DQY952pZHJZ5xJoNqoU7INRw5C_ynRr",
       "pushedTitle": "Gemini 4连发3大省钱王炸！免费12小时缓存（附配置）",
       "pushedAtBjt": "2026-12-09 16:02 BJT",
-      "pushedAtPst": "2026-12-09 00:02 PST"
+      "pushedAtPst": "2026-12-09 00:02 PST",
+      "recommendation": {
+        "priority": "B",
+        "timing": "工作日 20:00 BJT 备选",
+        "reason": "Gemini 4 免费 12 小时缓存省钱攻略（附配置），偏实用工具降本题材，随时可填晚间档空位。",
+        "benefit": "承接 Gemini 开发者搜索长尾，带来稳定的收藏与关键词回复互动。"
+      }
     },
     "claude-code-context-85": {
       "status": "draft_pushed",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED12_B1QEB2Q3kBR2qUg5Z5OrHmQBgEsZVW52F6DANnqfjD",
       "pushedTitle": "Claude Code新版指南：省85%上下文的5招（附配置）",
       "pushedAtBjt": "2026-12-09 16:02 BJT",
-      "pushedAtPst": "2026-12-09 00:02 PST"
+      "pushedAtPst": "2026-12-09 00:02 PST",
+      "recommendation": {
+        "priority": "A",
+        "timing": "工作日 20:00 BJT 技术档",
+        "reason": "“省 85% 上下文 5 招（附配置）”直击开发者烧 Token 痛点，常青不过时，且已推草稿箱随时可发。",
+        "benefit": "稳定吃搜一搜长尾流量，吸引高价值程序员/AI 工程师关注，提升账号专业口碑。"
+      }
     },
     "claude-code-3-hooks-safety": {
       "status": "draft_pushed",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED121CZpDaTPj-7npF7Xi4T1BLjTTXIUqOfHbIrLpTrtdHI",
       "pushedTitle": "Claude Code乱删文件？3个Hook强制过安检（附配置）",
       "pushedAtBjt": "2026-12-09 16:02 BJT",
-      "pushedAtPst": "2026-12-09 00:02 PST"
+      "pushedAtPst": "2026-12-09 00:02 PST",
+      "recommendation": {
+        "priority": "B",
+        "timing": "工作日 20:00 BJT 错峰发",
+        "reason": "“防 Claude Code 乱删文件 3 个 Hook”实用安检配置，适合与上下文省钱篇组成系列连发。",
+        "benefit": "强化「Claude Code 实战」合集黏性，拉高开发者收藏率与复访率。"
+      }
     },
     "coding-agent-npm-worm-defense": {
       "status": "draft_pushed",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED122edP1VGEZXJ4-5x2qLZOs_PN0abP44oRI0_GHKIKSzj",
       "pushedTitle": "别让Coding Agent自动装包！npm蠕虫爆发，3招锁死防火墙",
       "pushedAtBjt": "2026-12-09 16:03 BJT",
-      "pushedAtPst": "2026-12-09 00:03 PST"
+      "pushedAtPst": "2026-12-09 00:03 PST",
+      "recommendation": {
+        "priority": "B",
+        "timing": "工作日 20:00 BJT 错峰发",
+        "reason": "Coding Agent 自动装包安全防线教程，切中 AI 编程安全刚需，已推草稿箱零额外成本。",
+        "benefit": "补齐安全防护拼图，吸引技术团队负责人转发到内部研发群。"
+      }
     },
     "mps-ai-api-key-theft": {
-      "status": "draft_pushed",
+      "status": "published",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED124fwdBGrl93BN7LWvn0eEuv2hQV8v38U-o50bsG515CC",
       "pushedTitle": "公安部点名！黑客专偷AI算力密钥，3步锁死天价账单",
       "pushedAtBjt": "2026-12-09 16:03 BJT",
-      "pushedAtPst": "2026-12-09 00:03 PST"
+      "pushedAtPst": "2026-12-09 00:03 PST",
+      "publishedAtBjt": "2026-12-11 08:14"
     },
     "poteto-lauren-prompts": {
-      "status": "draft_pushed",
+      "status": "published",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED127d_IfDX24derekEuQyaz2o8kKd8qNguGMP8DW_OMSdg",
       "pushedTitle": "497万围观！土豆姐4句AI狠话，省41%额度（附清单）",
       "pushedAtBjt": "2026-12-09 16:17 BJT",
-      "pushedAtPst": "2026-12-09 00:17 PST"
+      "pushedAtPst": "2026-12-09 00:17 PST",
+      "publishedAtBjt": "2026-12-10 07:56"
     },
     "google-antigravity-2-full-guide": {
       "status": "draft_pushed",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED126bZ4RzxyZLnh-hZJz-_dg0W-2IMT2Xbm_79GeiAxyOw",
       "pushedTitle": "一人管十个AI？谷歌Antigravity教程（附配置）",
       "pushedAtBjt": "2026-12-11 11:15 BJT",
-      "pushedAtPst": "2026-12-10 19:15 PST"
+      "pushedAtPst": "2026-12-10 19:15 PST",
+      "recommendation": {
+        "priority": "A",
+        "timing": "工作日 20:00 BJT 晚间技术档",
+        "reason": "“一人管十个 AI”附完整配置实操教程，稀缺度高且受众精准，适合作为 30% 工具线王牌。",
+        "benefit": "超高收藏/在看比 + 关键词回复引流 + 长期搜一搜被动长尾流量。"
+      }
     },
     "nscale-anthropic-45b-crash": {
-      "status": "draft_pushed",
+      "status": "published",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED12-5o91N9b_jFXM_VF3EwvqkQ_LnyVu7FzxwWvbzx8bY5",
       "pushedTitle": "美股暴跌1586点！450亿AI算力停工，泡沫要破？",
       "pushedAtBjt": "2026-12-11 11:15 BJT",
-      "pushedAtPst": "2026-12-10 19:15 PST"
+      "pushedAtPst": "2026-12-10 19:15 PST",
+      "publishedAtBjt": "2026-12-12 10:00"
     },
     "unitree-wangxingxing-robot-gpt-moment": {
-      "status": "draft_pushed",
+      "status": "published",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED126aoG8UlfhKTkZT8Fsny2nHBW4lji4TcJJkB1yG-4Wav",
       "pushedTitle": "王兴兴突发研判！机器人GPT时刻将至，DeepSeek已入场",
       "pushedAtBjt": "2026-12-11 11:15 BJT",
-      "pushedAtPst": "2026-12-10 19:15 PST"
+      "pushedAtPst": "2026-12-10 19:15 PST",
+      "publishedAtBjt": "2026-12-13 10:02"
     },
     "huang-third-hearing-1dollar": {
-      "status": "draft_pushed",
+      "status": "published",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED124NUgwF-n7wopTPl1_LKWGS8WItGAO_-jr71JwL2SNS8",
       "pushedTitle": "黄仁勋彻底低头！年薪1美元，英伟达改写游戏规则",
       "pushedAtBjt": "2026-12-11 16:56 BJT",
-      "pushedAtPst": "2026-12-11 00:56 PST"
+      "pushedAtPst": "2026-12-11 00:56 PST",
+      "publishedAtBjt": "2026-12-11 18:37"
     },
     "ai-novel-fanqie-pipeline": {
       "status": "draft_pushed",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED12ze9z-PddUS57xt9aaTN85VGch29omUTLRwwH4-ttLQx",
       "pushedTitle": "我用AI写长篇小说的流水线，跑了几十章（附提示词）",
       "pushedAtBjt": "2026-12-11 23:17 BJT",
-      "pushedAtPst": "2026-12-11 07:17 PST"
+      "pushedAtPst": "2026-12-11 07:17 PST",
+      "recommendation": {
+        "priority": "A",
+        "timing": "周末单更或工作日 20:00 BJT",
+        "reason": "你亲跑几十章的一手 AI 写小说流水线 + 附提示词，真实实战经验在全网极具差异化。",
+        "benefit": "强个人 IP 信任感 + 极高收藏转发（AI 副业/写作人群刚需），评论区互动与私域转化率高。"
+      }
     },
     "eight-giants-pqc-2027-deadline": {
       "status": "draft_pushed",
-      "draftMediaId": "CD3ccaet3Mhj8k3ACED128jnNmfxAq2Og2-IaLu-XPYf3iPTusvzSiYBqPqBirZs",
-      "pushedTitle": "八大巨头连夜倒计时！比RSA被破更狠的2027死线来了",
-      "pushedAtBjt": "2026-12-13 10:16 BJT",
-      "pushedAtPst": "2026-12-12 18:16 PST"
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED12y1c3KfMTkaYKp1n8icTd9dQXg3OOlBLLZkB7gtRgPiY",
+      "pushedTitle": "227位泰斗逼宫OpenAI！比RSA被破更狠的局来了",
+      "pushedAtBjt": "2026-12-14 20:12 BJT",
+      "pushedAtPst": "2026-12-14 04:12 PST",
+      "recommendation": {
+        "priority": "S",
+        "timing": "今明两日早盘 08:30 BJT",
+        "reason": "“八大巨头 2027 后量子密码死线”稀缺深度热点，紧迫感强、信息差大，自带高客单科技人群关注。",
+        "benefit": "极高的行业群转发率 + 科技商业高 RPM 流量主变现，强化账号「硅谷算力与安全深度」壁垒。"
+      }
     },
     "rtx5090-6499-memory-famine": {
       "status": "draft_pushed",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED125oh68wa2P4aJE3Pde02eFv0hHORkFWx2J73kYqT1XhV",
       "pushedTitle": "5090炒到6499美元！HBM涨121%，算力失控？",
       "pushedAtBjt": "2026-12-13 10:16 BJT",
-      "pushedAtPst": "2026-12-12 18:16 PST"
+      "pushedAtPst": "2026-12-12 18:16 PST",
+      "recommendation": {
+        "priority": "A",
+        "timing": "本周早盘 08:30 BJT",
+        "reason": "“5090 炒到 6499 美元、HBM 涨 121%”具象价格冲击力极强，从硬件玩家到投资人都能一眼看懂。",
+        "benefit": "高点击率与评论区热议（硬件涨价吐槽），带动公众号推荐流量与算力赛道持续曝光。"
+      }
     },
     "big5-800b-20gw-power-crisis": {
       "status": "draft_pushed",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED12-XKP5Rn_Ix5tEQzQZXqvgezT-xdGz1UKKaU6u6Lg63H",
       "pushedTitle": "五巨头砸8000亿被卡死！比缺芯片更狠的20GW电荒来了",
       "pushedAtBjt": "2026-12-13 10:16 BJT",
-      "pushedAtPst": "2026-12-12 18:16 PST"
+      "pushedAtPst": "2026-12-12 18:16 PST",
+      "recommendation": {
+        "priority": "S",
+        "timing": "近 2 天早盘 08:30 BJT",
+        "reason": "“8000 亿被 20GW 电荒卡死”抓大厂资本开支与能源瓶颈，数据扎实、观点硬核，完美契合 70% 深度主力赛道。",
+        "benefit": "高分享率（投资/科技/能源圈层跨界转发）+ 高千次阅读收益，是稳冲 1W+ 的大题材。"
+      }
     },
     "gpt-6-3-astra-release": {
-      "status": "published",
-      "draftMediaId": "CD3ccaet3Mhj8k3ACED1268BlbstAfYpzI_PJ7zQ5mN4CTqb85TKzKMr10oJDvRt",
-      "pushedAtBjt": "2026-12-13 10:16 BJT",
-      "pushedAtPst": "2026-12-12 18:16 PST",
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED129m8lHXhfkV2u2V0HEXRfOaD42xFeVJgmNv0QdxaTxY2",
+      "pushedAtBjt": "2026-12-13 23:07 BJT",
+      "pushedAtPst": "2026-12-13 07:07 PST",
       "publishedAtBjt": "",
       "checklist": {
         "originalDeclared": false,
@@ -1565,7 +1890,60 @@
         "revenueYuan": null,
         "rpm": null
       },
-      "notes": ""
+      "notes": "已定时2026-12-14 08:14群发，核对时(2026-12-13晚)尚未发表，原published状态为误标已纠正",
+      "pushedTitle": "冯骥直呼惨绝人寰！GPT-6.3能看视频，还连干24小时",
+      "recommendation": {
+        "priority": "S",
+        "timing": "今日/明日早盘 08:30 BJT 抢发",
+        "reason": "GPT-6.3 重磅发布 + 冯骥金句借势，全网 AI 圈最高热度窗口，晚发两天红利就没了。",
+        "benefit": "抢占公众号推荐流 + 搜一搜首发词条，带来爆发式阅读量、高广告 RPM 与大批新关注。"
+      }
+    },
+    "musk-colossus-space-ai": {
+      "status": "published",
+      "publishedAtBjt": "2026-12-09 08:00"
+    },
+    "tesla-ai45-intel-rescue": {
+      "status": "published",
+      "publishedAtBjt": "2026-12-07",
+      "notes": "后台发表记录确认已发表（阅读110），精确时刻未显示，仅记日期2026-12-07"
+    },
+    "openai-anthropic-crypto-flaw": {
+      "status": "published",
+      "pushedTitle": "OpenAI与Anthropic联合摊牌！真发现了加密漏洞",
+      "publishedAtBjt": "2026-12-07",
+      "notes": "公众号后台显示 2026-12-07 已删除；hang 2026-12-13 拍板记为已发布（已删）；精确发表时刻未确认。"
+    },
+    "headroom-token-proxy": {
+      "recommendation": {
+        "priority": "B",
+        "timing": "待构建推送 · 晚间技术储备",
+        "reason": "开源压缩代理 Headroom 降 Token 消耗，和 Claude Code 省钱系列高度互补。",
+        "benefit": "储备型搜一搜长尾干货，适合作为下周晚间技术档备选。"
+      }
+    },
+    "vercel-71-multi-agent": {
+      "recommendation": {
+        "priority": "B",
+        "timing": "待构建推送 · 晚间技术储备",
+        "reason": "Vercel 7.1 多 Agent 统一调度选型拆解，偏工程架构视角，适合吸引前后端与 AI 应用开发者。",
+        "benefit": "沉淀 AI 工程架构选型口碑，适合下周技术档错峰排期。"
+      }
+    },
+    "apple-2027-mega-launch-siri": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED12zQ5kCqFdYr6uN5qe8R1kyqh8IJ4a1x_pXbCrMZ46QFA",
+      "pushedTitle": "苹果史上最大新品潮！6款iPhone加AI眼镜反攻",
+      "pushedAtBjt": "2026-12-14 19:07 BJT",
+      "pushedAtPst": "2026-12-14 03:07 PST"
+    },
+    "deepseek-8weeks-open-weights-tighten": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED122TCWhe6D_TaiTL5YskGYn2UgJ0njPE2cd6BWUte1zf4",
+      "pushedTitle": "DeepSeek连霸8周第一！国产开源却悄悄收紧",
+      "pushedAtBjt": "2026-12-14 19:07 BJT",
+      "pushedAtPst": "2026-12-14 03:07 PST"
     }
-  }
+  },
+  "dismissedRecommendations": []
 }

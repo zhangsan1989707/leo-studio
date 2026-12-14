@@ -1,135 +1,160 @@
 {
   "slug": "gpt-6-3-vibe-coding-showcase",
-  "title": "全网炸了！GPT-6.3 Astra Vibe Coding 封神大赏：0 视频模型，纯代码直出电影级世界",
+  "title": "0 视频模型！全网用 GPT-6.3 纯代码造世界，这期 Vibe Coding 大赏直接封神",
+  "watermark": "GPT-6.3 ASTRA  //  VIBE CODING",
+  "cover": {
+    "pill": "GPT-6.3 ASTRA · 2026.12 全网实测大赏",
+    "line1": "0 视频模型 · 纯代码造世界",
+    "line2": "VIBE CODING 封神大赏",
+    "sub": "清明上河图3D · F1赛车 · 4K60航拍 · 法拉利V8 · 圆明园复原 · 16大名场面高燃卡点",
+    "heroClips": ["06_planet_earth_4k", "02_qingming_world", "01_crystal_palace"]
+  },
   "musicTrack": "Egzod & Maestro Chives - Royalty (ft. Neoni) [NCS Release]",
   "musicWav": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/audio/royalty_ncs.wav",
-  "musicStartSec": 68.066,
+  "musicStartSec": 54.066,
   "bpm": 120.0,
+  "voCuesFile": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/vo/vo_cues.json",
   "rawDir": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw",
   "sfxEvents": [
-    { "t": 0.00, "sfx": "hit", "gain": 0.42 },
-    { "t": 2.45, "sfx": "whoosh", "gain": 0.50 },
-    { "t": 3.98, "sfx": "cannon", "gain": 0.58 },
-    { "t": 4.00, "sfx": "hit", "gain": 0.48 },
-    { "t": 13.95, "sfx": "whoosh", "gain": 0.44 },
-    { "t": 15.98, "sfx": "hit", "gain": 0.55 },
-    { "t": 25.95, "sfx": "whoosh", "gain": 0.48 },
-    { "t": 27.45, "sfx": "whoosh", "gain": 0.52 },
-    { "t": 27.98, "sfx": "cannon", "gain": 0.62 },
-    { "t": 28.00, "sfx": "drum", "gain": 0.52 },
-    { "t": 51.95, "sfx": "whoosh", "gain": 0.36 },
-    { "t": 63.98, "sfx": "hit", "gain": 0.58 },
-    { "t": 64.00, "sfx": "drum", "gain": 0.45 },
-    { "t": 71.98, "sfx": "drum", "gain": 0.55 }
+    { "t": 0.00, "sfx": "whoosh", "gain": 0.35 },
+    { "t": 4.00, "sfx": "hit", "gain": 0.32 },
+    { "t": 16.20, "sfx": "whoosh", "gain": 0.48 },
+    { "t": 17.98, "sfx": "cannon", "gain": 0.58 },
+    { "t": 18.00, "sfx": "hit", "gain": 0.48 },
+    { "t": 27.95, "sfx": "whoosh", "gain": 0.42 },
+    { "t": 29.98, "sfx": "hit", "gain": 0.55 },
+    { "t": 39.95, "sfx": "whoosh", "gain": 0.46 },
+    { "t": 41.45, "sfx": "whoosh", "gain": 0.50 },
+    { "t": 41.98, "sfx": "cannon", "gain": 0.62 },
+    { "t": 42.00, "sfx": "drum", "gain": 0.50 },
+    { "t": 65.95, "sfx": "whoosh", "gain": 0.36 },
+    { "t": 77.98, "sfx": "hit", "gain": 0.58 },
+    { "t": 78.00, "sfx": "drum", "gain": 0.45 },
+    { "t": 85.98, "sfx": "drum", "gain": 0.52 }
   ],
   "segments": [
     {
-      "clip": "00_openai_launch", "clipStart": 2.0, "dur": 1.0, "mode": "hook", "impact": "beat",
-      "accent": "#FFD43B", "dim": 120,
-      "eyebrow": "BREAKING · 2026.12", "line1": "昨天，OpenAI 发布了 GPT-6.3", "line2": "全网开发者彻底沸腾", "size1": 82, "size2": 78
+      "clip": "06_planet_earth_4k", "clipStart": 1.8, "dur": 2.0, "mode": "hook", "impact": "soft",
+      "accent": "#FFD43B", "dim": 95, "pump": false, "slowZoom": 0.04,
+      "eyebrow": "WAIT · READ THIS FIRST", "line1": "不是特效大片", "line2": "0 AI 视频模型", "size1": 88, "size2": 82
     },
     {
-      "clip": "02_qingming_world", "clipStart": 1.0, "dur": 0.5, "mode": "hook", "impact": "beat",
-      "accent": "#38BDF8", "dim": 110,
-      "line1": "0 视频模型 · 0 美术资产", "line2": "100% 纯代码造世界", "size1": 86, "size2": 84
+      "clip": "05_ferrari_v8", "clipStart": 2.4, "dur": 2.0, "mode": "hook", "impact": "beat",
+      "accent": "#38BDF8", "dim": 90, "pump": false, "slowZoom": 0.04,
+      "eyebrow": "ZERO 3D ARTISTS", "line1": "没有建模师 · 没有外部素材", "line2": "全靠一行行代码算出来", "size1": 78, "size2": 78
     },
     {
-      "clip": "04_threejs_f1", "clipStart": 1.0, "dur": 0.5, "mode": "hook", "impact": "beat",
-      "accent": "#38BDF8", "dim": 110,
-      "line1": "0 视频模型 · 0 美术资产", "line2": "100% 纯代码造世界", "size1": 86, "size2": 84
+      "clip": "00_openai_launch", "clipStart": 5.5, "dur": 2.0, "mode": "hook", "impact": "beat",
+      "accent": "#FFD43B", "dim": 95, "pump": false, "slowZoom": 0.04,
+      "eyebrow": "BREAKING · 2026.12", "line1": "昨天发布的 GPT-6.3 ASTRA", "line2": "彻底改写了创作规则", "size1": 80, "size2": 76
     },
     {
-      "clip": "06_planet_earth_4k", "clipStart": 1.0, "dur": 0.5, "mode": "hook", "impact": "beat",
-      "accent": "#FFD43B", "dim": 110,
-      "line1": "0 视频模型 · 0 美术资产", "line2": "100% 纯代码造世界", "size1": 86, "size2": 84
+      "clip": "01_crystal_palace", "clipStart": 2.0, "dur": 2.5, "mode": "hook", "impact": "soft",
+      "accent": "#FFD43B", "dim": 85, "pump": false, "slowZoom": 0.04,
+      "eyebrow": "100% PURE CODE", "line1": "写代码 = 造世界", "size1": 88
     },
     {
-      "clip": "01_crystal_palace", "clipStart": 1.0, "dur": 1.5, "mode": "slam", "impact": "soft",
-      "accent": "#FFD43B", "dim": 145, "letterbox": 88,
-      "eyebrow": "OPENAI GPT-6.3 ASTRA", "line1": "VIBE CODING 封神大赏", "line2": "戴好耳机 · 见证代码奇点", "size1": 96, "size2": 66
+      "clip": "02_qingming_world", "clipStart": 3.5, "dur": 3.0, "mode": "showcase", "impact": "beat",
+      "accent": "#FFD43B", "pump": false, "badge": "PREVIEW · 全网热议",
+      "title": "上线不到 24 小时 · 全网开发者疯狂实测", "meta": "清明上河图 3D  |  伦敦水晶宫  |  4K 航拍"
+    },
+    {
+      "clip": "04_threejs_f1", "clipStart": 2.0, "dur": 2.5, "mode": "showcase", "impact": "beat",
+      "accent": "#38BDF8", "pump": false, "badge": "PREVIEW · 全网热议",
+      "title": "从浏览器 F1 赛车到 10 人联机 3D 游戏", "meta": "零虚幻引擎  |  纯代码直出  |  VIBE CODING"
+    },
+    {
+      "clip": "13_flying_whale_4k", "clipStart": 2.2, "dur": 2.0, "mode": "showcase", "impact": "soft",
+      "accent": "#FFD43B", "pump": false, "badge": "HEADPHONES ON",
+      "title": "戴好耳机 · 接下来一分钟高燃直击", "meta": "18 个全网封神实机案例 · 准备进入正片"
+    },
+    {
+      "clip": "08_ink_dragon_4k", "clipStart": 1.0, "dur": 2.0, "mode": "slam", "impact": "soft",
+      "accent": "#FFD43B", "dim": 140, "letterbox": 88, "pump": false,
+      "eyebrow": "OPENAI GPT-6.3 ASTRA", "line1": "VIBE CODING 封神大赏", "line2": "见证代码奇点", "size1": 96, "size2": 74
     },
 
     {
-      "clip": "00_openai_launch", "clipStart": 5.0, "dur": 2.5, "mode": "showcase", "impact": "drop",
+      "clip": "00_openai_launch", "clipStart": 6.2, "dur": 2.5, "mode": "showcase", "impact": "drop",
       "accent": "#FFD43B", "badge": "01 · 官方发布片",
       "title": "GPT-6.3 端到端纯代码直出官方大片", "meta": "@OpenAI  |  1850万播放  |  END-TO-END BY ASTRA"
     },
     {
-      "clip": "02_qingming_world", "clipStart": 2.5, "dur": 2.5, "mode": "showcase", "impact": "beat",
+      "clip": "02_qingming_world", "clipStart": 3.2, "dur": 2.5, "mode": "showcase", "impact": "beat",
       "accent": "#FFD43B", "badge": "02 · 百万级爆款",
       "title": "3小时纯代码 · 《清明上河图》3D 世界", "meta": "@Khazix0918  |  100万+ 播放  |  PURE CODE 3D"
     },
     {
-      "clip": "01_crystal_palace", "clipStart": 3.0, "dur": 2.5, "mode": "showcase", "impact": "beat",
+      "clip": "01_crystal_palace", "clipStart": 2.2, "dur": 2.5, "mode": "showcase", "impact": "beat",
       "accent": "#FFD43B", "badge": "03 · 历史奇观重建",
       "title": "伦敦水晶宫 · 3D 历史建筑复原", "meta": "@Dimillian  |  83万播放  |  4K CINEMA"
     },
     {
-      "clip": "03_timelapse_144y", "clipStart": 2.0, "dur": 2.5, "mode": "showcase", "impact": "beat",
+      "clip": "03_timelapse_144y", "clipStart": 5.5, "dur": 2.5, "mode": "showcase", "impact": "beat",
       "accent": "#FFD43B", "badge": "04 · 史诗延时",
       "title": "一句提示词 · 144 年古建建造延时大片", "meta": "@krishnerkar  |  44万播放  |  ONE PROMPT"
     },
 
     {
       "clip": "04_threejs_f1", "clipStart": 4.0, "dur": 2.0, "mode": "slam", "impact": "soft",
-      "accent": "#38BDF8", "dim": 150, "letterbox": 96,
-      "eyebrow": "ACT II · GAMES & ENGINEERING", "line1": "你以为这只是做动画？", "line2": "下一秒 · 浏览器直跑 3D 游戏", "size1": 88, "size2": 72
+      "accent": "#38BDF8", "dim": 148, "letterbox": 96,
+      "eyebrow": "ACT II · GAMES & ENGINEERING", "line1": "你以为这只是做风景？", "line2": "下一秒 · 浏览器直跑 3D 游戏", "size1": 86, "size2": 72
     },
 
     {
-      "clip": "04_threejs_f1", "clipStart": 2.0, "dur": 2.5, "mode": "showcase", "impact": "drop",
+      "clip": "04_threejs_f1", "clipStart": 1.8, "dur": 2.5, "mode": "showcase", "impact": "drop",
       "accent": "#38BDF8", "badge": "05 · 浏览器游戏",
       "title": "零虚幻引擎 · Three.js F1 赛车游戏", "meta": "@mindblown_ai  |  32万播放  |  1-SHOT THREE.JS"
     },
     {
-      "clip": "14_destroyer_3dgame", "clipStart": 2.0, "dur": 2.5, "mode": "showcase", "impact": "beat",
+      "clip": "14_destroyer_3dgame", "clipStart": 1.0, "dur": 2.5, "mode": "showcase", "impact": "beat",
       "accent": "#38BDF8", "badge": "06 · 多人联机",
       "title": "一句话上线 · 10 人联机 3D《破坏者》", "meta": "@niandwo  |  LIVE DEPLOYED  |  3D MULTIPLAYER"
     },
     {
-      "clip": "05_ferrari_v8", "clipStart": 2.0, "dur": 2.5, "mode": "showcase", "impact": "beat",
+      "clip": "05_ferrari_v8", "clipStart": 2.2, "dur": 2.5, "mode": "showcase", "impact": "beat",
       "accent": "#FF5A5F", "badge": "07 · 硬核机械",
       "title": "2小时纯代码 · 法拉利 458 V8 发动机", "meta": "@Melothemyth777  |  30万播放  |  SINGLE PROMPT"
     },
     {
-      "clip": "16_drone_fpv_4k", "clipStart": 2.0, "dur": 2.5, "mode": "showcase", "impact": "beat",
+      "clip": "16_drone_fpv_4k", "clipStart": 4.5, "dur": 2.5, "mode": "showcase", "impact": "beat",
       "accent": "#38BDF8", "badge": "08 · 无人机穿越",
       "title": "无头 Blender 20分钟 · 3D 无人机穿越", "meta": "@cfenghub  |  4K 渲染  |  HEADLESS BLENDER"
     },
 
     {
-      "clip": "06_planet_earth_4k", "clipStart": 4.0, "dur": 2.0, "mode": "slam", "impact": "soft",
-      "accent": "#FF5A5F", "dim": 155, "letterbox": 102,
-      "eyebrow": "ACT III · MEGA DROP · PURE SHADER", "line1": "高能预警 · 核显跑出 4K60", "line2": "纯代码，正在正面击穿视频模型", "size1": 88, "size2": 72
+      "clip": "06_planet_earth_4k", "clipStart": 5.5, "dur": 2.0, "mode": "slam", "impact": "soft",
+      "accent": "#FF5A5F", "dim": 152, "letterbox": 100,
+      "eyebrow": "ACT III · MEGA DROP · PURE SHADER", "line1": "高能预警 · 核显跑出 4K60", "line2": "纯代码，正面击穿视频模型", "size1": 86, "size2": 72
     },
 
     {
-      "clip": "06_planet_earth_4k", "clipStart": 2.0, "dur": 3.0, "mode": "showcase", "impact": "drop",
+      "clip": "06_planet_earth_4k", "clipStart": 1.5, "dur": 3.0, "mode": "showcase", "impact": "drop",
       "accent": "#FF5A5F", "badge": "09 · 核显 4K60",
       "title": "ModernGL + GLSL · 《地球脉动》级航拍", "meta": "@cfenghub  |  零外部资产  |  PYTHON + GLSL"
     },
     {
-      "clip": "08_ink_dragon_4k", "clipStart": 2.0, "dur": 2.5, "mode": "showcase", "impact": "beat",
+      "clip": "08_ink_dragon_4k", "clipStart": 1.0, "dur": 2.5, "mode": "showcase", "impact": "beat",
       "accent": "#FFD43B", "badge": "10 · 东方水墨",
       "title": "零模型零 Blender · 纯代码 4K 水墨中国龙", "meta": "@j4kcdq  |  14万播放  |  100% PURE CODE"
     },
     {
-      "clip": "09_storm_harbour", "clipStart": 2.0, "dur": 2.5, "mode": "showcase", "impact": "beat",
+      "clip": "09_storm_harbour", "clipStart": 3.2, "dur": 2.5, "mode": "showcase", "impact": "beat",
       "accent": "#38BDF8", "badge": "11 · 物理仿真",
       "title": "20美元40分钟 · 暴风雨夜海渔船入港", "meta": "@prasenx  |  7.5万播放  |  OCEAN SIMULATION"
     },
     {
-      "clip": "10_kowloon_1987", "clipStart": 2.0, "dur": 3.0, "mode": "showcase", "impact": "beat",
+      "clip": "10_kowloon_1987", "clipStart": 4.2, "dur": 3.0, "mode": "showcase", "impact": "beat",
       "accent": "#FF5A5F", "badge": "12 · 赛博怀旧",
       "title": "画面配乐全由 6.3 生成 · 1987 九龙城寨", "meta": "@mizugame_22  |  ZERO VIDEO AI  |  BLENDER 3D"
     },
     {
-      "clip": "12_norio_threejs", "clipStart": 2.0, "dur": 2.5, "mode": "showcase", "impact": "beat",
+      "clip": "12_norio_threejs", "clipStart": 4.5, "dur": 2.5, "mode": "showcase", "impact": "beat",
       "accent": "#FFD43B", "badge": "13 · 实时渲染",
       "title": "33分钟直出 · Three.js 写实光影 3D 城", "meta": "@norio  |  3万播放  |  GPT-6.3 MAX"
     },
     {
-      "clip": "11_scifi_sea", "clipStart": 2.0, "dur": 3.0, "mode": "showcase", "impact": "beat",
+      "clip": "11_scifi_sea", "clipStart": 2.5, "dur": 3.0, "mode": "showcase", "impact": "beat",
       "accent": "#38BDF8", "badge": "14 · 科幻影业",
       "title": "纯代码 2 小时 · 院线级科幻《隔壁有海》", "meta": "@gengdaJ  |  5.2万播放  |  CINEMA 3D"
     },
@@ -139,53 +164,53 @@
       "title": "1-Shot 纯代码 · Kurzgesagt 矢量科普", "meta": "@finnardley  |  0 AI VIDEO  |  CODED MOTION"
     },
     {
-      "clip": "07_chinese_dreamcore", "clipStart": 2.0, "dur": 2.5, "mode": "showcase", "impact": "beat",
+      "clip": "07_chinese_dreamcore", "clipStart": 4.5, "dur": 2.5, "mode": "showcase", "impact": "beat",
       "accent": "#38BDF8", "badge": "16 · 中式梦核",
       "title": "全元素可交互 · 纯代码 3D 中式梦核岛", "meta": "@op7418  |  14.8万播放  |  INTERACTIVE 3D"
     },
 
-    { "clip": "05_ferrari_v8",      "clipStart": 6.5, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#FF5A5F", "badge": "HYPER CUT" },
-    { "clip": "04_threejs_f1",      "clipStart": 7.5, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#38BDF8", "badge": "HYPER CUT" },
-    { "clip": "06_planet_earth_4k", "clipStart": 7.0, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#FFD43B", "badge": "HYPER CUT" },
-    { "clip": "08_ink_dragon_4k",   "clipStart": 6.5, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#FF5A5F", "badge": "HYPER CUT" },
-    { "clip": "16_drone_fpv_4k",    "clipStart": 6.5, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#38BDF8", "badge": "HYPER CUT" },
+    { "clip": "05_ferrari_v8",      "clipStart": 7.5, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#FF5A5F", "badge": "HYPER CUT" },
+    { "clip": "04_threejs_f1",      "clipStart": 7.2, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#38BDF8", "badge": "HYPER CUT" },
+    { "clip": "06_planet_earth_4k", "clipStart": 6.8, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#FFD43B", "badge": "HYPER CUT" },
+    { "clip": "08_ink_dragon_4k",   "clipStart": 4.8, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#FF5A5F", "badge": "HYPER CUT" },
+    { "clip": "16_drone_fpv_4k",    "clipStart": 1.0, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#38BDF8", "badge": "HYPER CUT" },
 
     {
-      "clip": "13_flying_whale_4k", "clipStart": 2.0, "dur": 2.0, "mode": "bridge_title", "impact": "soft",
+      "clip": "13_flying_whale_4k", "clipStart": 2.2, "dur": 2.0, "mode": "bridge_title", "impact": "soft",
       "accent": "#FFD43B", "dim": 115, "letterbox": 84, "pump": false, "slowZoom": 0.03,
-      "eyebrow": "ACT IV · POETRY IN CODE", "line1": "当代码，拥有了诗意与灵魂", "sub": "禁用一切生图与外部素材 · 一镜到底", "size1": 84
+      "eyebrow": "ACT IV · POETRY IN CODE", "line1": "当代码，拥有了诗意与灵魂", "sub": "禁用一切生图与外部素材 · 一镜到底", "size1": 82
     },
     {
-      "clip": "13_flying_whale_4k", "clipStart": 4.0, "dur": 4.0, "mode": "showcase", "impact": "soft",
+      "clip": "13_flying_whale_4k", "clipStart": 4.2, "dur": 4.0, "mode": "showcase", "impact": "soft",
       "accent": "#FFD43B", "letterbox": 84, "pump": false, "slowZoom": 0.03,
       "badge": "17 · 零素材诗意", "title": "21分钟纯代码 · 一镜到底《如果鲸鱼会飞》", "meta": "@TuyetloanP81840  |  画面配乐旁白全部零素材"
     },
     {
-      "clip": "17_yuanmingyuan_4k", "clipStart": 2.0, "dur": 6.0, "mode": "showcase", "impact": "soft",
+      "clip": "17_yuanmingyuan_4k", "clipStart": 2.5, "dur": 6.0, "mode": "showcase", "impact": "soft",
       "accent": "#FFD43B", "letterbox": 84, "pump": false, "slowZoom": 0.035,
       "badge": "18 · 文明重生", "title": "查阅《圆明园四十景图》· 3D 复原圆明园", "meta": "@Delroy715  |  5.8万播放  |  4K HISTORICAL 3D"
     },
 
-    { "clip": "02_qingming_world",    "clipStart": 7.5, "dur": 1.0, "mode": "recap", "impact": "drop", "accent": "#FFD43B", "badge": "FINAL RECAP · 100% CODE" },
-    { "clip": "04_threejs_f1",        "clipStart": 9.0, "dur": 1.0, "mode": "recap", "impact": "beat", "accent": "#38BDF8", "badge": "FINAL RECAP · 100% CODE" },
-    { "clip": "06_planet_earth_4k",   "clipStart": 8.5, "dur": 1.0, "mode": "recap", "impact": "beat", "accent": "#FF5A5F", "badge": "FINAL RECAP · 100% CODE" },
-    { "clip": "10_kowloon_1987",      "clipStart": 7.5, "dur": 1.0, "mode": "recap", "impact": "beat", "accent": "#FFD43B", "badge": "FINAL RECAP · 100% CODE" },
-    { "clip": "01_crystal_palace",    "clipStart": 7.5, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#38BDF8", "badge": "FINAL RECAP · 100% CODE" },
-    { "clip": "05_ferrari_v8",        "clipStart": 8.5, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#FF5A5F", "badge": "FINAL RECAP · 100% CODE" },
-    { "clip": "08_ink_dragon_4k",     "clipStart": 8.5, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#FFD43B", "badge": "FINAL RECAP · 100% CODE" },
-    { "clip": "09_storm_harbour",     "clipStart": 7.5, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#38BDF8", "badge": "FINAL RECAP · 100% CODE" },
-    { "clip": "11_scifi_sea",         "clipStart": 7.5, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#FF5A5F", "badge": "FINAL RECAP · 100% CODE" },
-    { "clip": "12_norio_threejs",     "clipStart": 7.0, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#FFD43B", "badge": "FINAL RECAP · 100% CODE" },
-    { "clip": "14_destroyer_3dgame",  "clipStart": 7.5, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#38BDF8", "badge": "FINAL RECAP · 100% CODE" },
-    { "clip": "07_chinese_dreamcore", "clipStart": 7.0, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#FFD43B", "badge": "FINAL RECAP · 100% CODE" },
+    { "clip": "02_qingming_world",    "clipStart": 7.0, "dur": 1.0, "mode": "recap", "impact": "drop", "accent": "#FFD43B", "badge": "FINAL RECAP · 100% CODE" },
+    { "clip": "04_threejs_f1",        "clipStart": 7.5, "dur": 1.0, "mode": "recap", "impact": "beat", "accent": "#38BDF8", "badge": "FINAL RECAP · 100% CODE" },
+    { "clip": "06_planet_earth_4k",   "clipStart": 7.0, "dur": 1.0, "mode": "recap", "impact": "beat", "accent": "#FF5A5F", "badge": "FINAL RECAP · 100% CODE" },
+    { "clip": "10_kowloon_1987",      "clipStart": 2.0, "dur": 1.0, "mode": "recap", "impact": "beat", "accent": "#FFD43B", "badge": "FINAL RECAP · 100% CODE" },
+    { "clip": "01_crystal_palace",    "clipStart": 8.5, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#38BDF8", "badge": "FINAL RECAP · 100% CODE" },
+    { "clip": "05_ferrari_v8",        "clipStart": 8.0, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#FF5A5F", "badge": "FINAL RECAP · 100% CODE" },
+    { "clip": "08_ink_dragon_4k",     "clipStart": 7.8, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#FFD43B", "badge": "FINAL RECAP · 100% CODE" },
+    { "clip": "09_storm_harbour",     "clipStart": 1.2, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#38BDF8", "badge": "FINAL RECAP · 100% CODE" },
+    { "clip": "11_scifi_sea",         "clipStart": 6.0, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#FF5A5F", "badge": "FINAL RECAP · 100% CODE" },
+    { "clip": "12_norio_threejs",     "clipStart": 6.8, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#FFD43B", "badge": "FINAL RECAP · 100% CODE" },
+    { "clip": "14_destroyer_3dgame",  "clipStart": 7.0, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#38BDF8", "badge": "FINAL RECAP · 100% CODE" },
+    { "clip": "15_kurzgesagt_1shot",  "clipStart": 7.8, "dur": 0.5, "mode": "recap", "impact": "beat", "accent": "#FFD43B", "badge": "FINAL RECAP · 100% CODE" },
 
     {
-      "clip": "13_flying_whale_4k", "clipStart": 9.0, "dur": 6.0, "mode": "outro", "impact": "drop",
+      "clip": "13_flying_whale_4k", "clipStart": 4.8, "dur": 6.0, "mode": "outro", "impact": "drop",
       "accent": "#FFD43B", "dim": 175, "letterbox": 96, "pump": false, "slowZoom": 0.03,
       "eyebrow": "2026.12 · THE NEW CREATIVE ERA",
       "line1": "代码，成了新一代摄影机",
       "line2": "GPT-6.3 ASTRA",
-      "sub": "从一句提示词到一座世界  ·  你最想用它造什么？评论区聊聊",
+      "sub": "给你一句提示词，你最想造什么？评论区聊聊",
       "size1": 88, "size2": 94
     }
   ]

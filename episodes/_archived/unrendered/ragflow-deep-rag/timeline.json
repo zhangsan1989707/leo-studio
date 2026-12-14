@@ -1,0 +1,1111 @@
+{
+  "slug": "ragflow-deep-rag",
+  "title": "9.5万星开源神器！把复杂PDF表格精准喂给AI",
+  "shortTitle": "9.5万星神器精准解析PDF",
+  "coverTitle": [
+    "9万星神器",
+    "吃透PDF表！"
+  ],
+  "topic": "GitHub 爆火 9.5 万星开源知识库引擎 infiniflow/ragflow！深度文档理解引擎 DeepDoc 专治多栏排版、合并表格与扫描件，AI 每次回答都能点击定位原文档页码！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "知识库",
+    "效率神器"
+  ],
+  "pinQuestion": "把复杂 PDF 财报或合同丢给 AI 时，你最怕它胡说八道（扣 1）还是漏掉表格数据（扣 2）？需要这个 9.5 万星开源项目名的扣 1！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "GitHub 狂飙九万五千星！把几百页带复杂表格的 PDF 丢给 AI，它再也不会胡说八道，甚至每句话都能直接标出原文第几页！",
+      "visual": {
+        "kicker": "GitHub 9.5万星神作",
+        "emphasis": [
+          "九万五千星",
+          "复杂表格",
+          "胡说八道",
+          "标出原文第几页"
+        ],
+        "redWords": [
+          "再也不会胡说八道"
+        ],
+        "video": {
+          "src": "episodes/ragflow-deep-rag/clips/clip1_deepdoc_scan.mp4",
+          "fallbackImage": "episodes/ragflow-deep-rag/images/ragflow_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑科技桌面，厚重多栏PDF文档页面浮起，一道翠绿与金色精准激光扫描网格瞬间精准框选表格与段落并化作清晰知识节点",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 95K+ Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 狂飙 9.5 万星！",
+            "tone": "white",
+            "at": "九万五千星"
+          },
+          {
+            "text": "专治 AI 读不懂复杂 PDF！",
+            "tone": "yellow",
+            "at": "复杂表格"
+          },
+          {
+            "text": "每句都能精准溯源原文！",
+            "tone": "red",
+            "at": "标出原文第几页"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "九万五千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "标出原文第几页",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/ragflow-deep-rag/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.9,
+      "durationInFrames": 297,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "GitHub",
+          "startMs": 91,
+          "endMs": 614
+        },
+        {
+          "text": "狂飙",
+          "startMs": 706,
+          "endMs": 1085
+        },
+        {
+          "text": "九万五千星",
+          "startMs": 1105,
+          "endMs": 1925
+        },
+        {
+          "text": "把",
+          "startMs": 2387,
+          "endMs": 2520
+        },
+        {
+          "text": "几百",
+          "startMs": 2531,
+          "endMs": 2797
+        },
+        {
+          "text": "页",
+          "startMs": 2797,
+          "endMs": 2951
+        },
+        {
+          "text": "带",
+          "startMs": 2971,
+          "endMs": 3084
+        },
+        {
+          "text": "复杂",
+          "startMs": 3084,
+          "endMs": 3309
+        },
+        {
+          "text": "表格",
+          "startMs": 3320,
+          "endMs": 3566
+        },
+        {
+          "text": "的",
+          "startMs": 3566,
+          "endMs": 3791
+        },
+        {
+          "text": "PDF",
+          "startMs": 3883,
+          "endMs": 4354
+        },
+        {
+          "text": "丢给",
+          "startMs": 4354,
+          "endMs": 4579
+        },
+        {
+          "text": "AI",
+          "startMs": 4590,
+          "endMs": 5031
+        },
+        {
+          "text": "它",
+          "startMs": 5225,
+          "endMs": 5358
+        },
+        {
+          "text": "再",
+          "startMs": 5369,
+          "endMs": 5512
+        },
+        {
+          "text": "也",
+          "startMs": 5512,
+          "endMs": 5573
+        },
+        {
+          "text": "不会",
+          "startMs": 5584,
+          "endMs": 5768
+        },
+        {
+          "text": "胡说八道",
+          "startMs": 5789,
+          "endMs": 6322
+        },
+        {
+          "text": "甚至",
+          "startMs": 6619,
+          "endMs": 6916
+        },
+        {
+          "text": "每",
+          "startMs": 6936,
+          "endMs": 7110
+        },
+        {
+          "text": "句",
+          "startMs": 7111,
+          "endMs": 7224
+        },
+        {
+          "text": "话",
+          "startMs": 7223,
+          "endMs": 7469
+        },
+        {
+          "text": "都",
+          "startMs": 7490,
+          "endMs": 7603
+        },
+        {
+          "text": "能",
+          "startMs": 7602,
+          "endMs": 7704
+        },
+        {
+          "text": "直接",
+          "startMs": 7715,
+          "endMs": 7951
+        },
+        {
+          "text": "标出",
+          "startMs": 7961,
+          "endMs": 8238
+        },
+        {
+          "text": "原文",
+          "startMs": 8258,
+          "endMs": 8524
+        },
+        {
+          "text": "第几",
+          "startMs": 8535,
+          "endMs": 8771
+        },
+        {
+          "text": "页",
+          "startMs": 8770,
+          "endMs": 9006
+        }
+      ]
+    },
+    {
+      "id": "scene-2-stickman-pain",
+      "type": "stickman",
+      "narration": "以前搭 AI 知识库有多坑？普通工具只会把文章按字数一刀切碎，表格切稀碎、图表全丢光，AI 问啥都瞎编！先点赞收藏！",
+      "visual": {
+        "kicker": "普通 RAG 致命坑",
+        "title": "按字数硬切文档 → 表格全碎、AI 狂瞎编！",
+        "titleAt": "一刀切碎",
+        "emphasis": [
+          "一刀切碎",
+          "表格切稀碎",
+          "点赞收藏"
+        ],
+        "redWords": [
+          "问啥都瞎编"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先点赞收藏，需要项目名扣 1 👇",
+          "at": "点赞收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "办公打工人",
+          "stageTag": "痛点拆穿",
+          "beats": [
+            {
+              "at": "一刀切碎",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "丢进一份财报 PDF，AI 把表头和数字全张冠李戴了！",
+              "prop": "warning",
+              "propEmoji": "📄",
+              "propTitle": "传统切片死穴",
+              "propText": "不看版面结构硬切文本，垃圾进必然垃圾出",
+              "tone": "red"
+            },
+            {
+              "at": "点赞收藏",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "RAGFlow 内置深度视觉解析引擎 DeepDoc，先看懂版面再切片！",
+              "prop": "lightbulb",
+              "propEmoji": "🔍",
+              "propTitle": "深度文档理解",
+              "propText": "精准识别多栏排版、跨页合并表格和扫描图片",
+              "tone": "yellow"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/ragflow-deep-rag/scene-2-stickman-pain.mp3",
+      "durationInSeconds": 10.828,
+      "durationInFrames": 325,
+      "startFrame": 297,
+      "words": [
+        {
+          "text": "以前",
+          "startMs": 91,
+          "endMs": 378
+        },
+        {
+          "text": "搭",
+          "startMs": 388,
+          "endMs": 542
+        },
+        {
+          "text": "AI",
+          "startMs": 542,
+          "endMs": 839
+        },
+        {
+          "text": "知识库",
+          "startMs": 849,
+          "endMs": 1279
+        },
+        {
+          "text": "有",
+          "startMs": 1300,
+          "endMs": 1402
+        },
+        {
+          "text": "多",
+          "startMs": 1413,
+          "endMs": 1556
+        },
+        {
+          "text": "坑",
+          "startMs": 1556,
+          "endMs": 1792
+        },
+        {
+          "text": "普通",
+          "startMs": 2244,
+          "endMs": 2490
+        },
+        {
+          "text": "工具",
+          "startMs": 2500,
+          "endMs": 2889
+        },
+        {
+          "text": "只",
+          "startMs": 2971,
+          "endMs": 3125
+        },
+        {
+          "text": "会",
+          "startMs": 3125,
+          "endMs": 3217
+        },
+        {
+          "text": "把",
+          "startMs": 3227,
+          "endMs": 3309
+        },
+        {
+          "text": "文章",
+          "startMs": 3320,
+          "endMs": 3597
+        },
+        {
+          "text": "按",
+          "startMs": 3617,
+          "endMs": 3771
+        },
+        {
+          "text": "字数",
+          "startMs": 3781,
+          "endMs": 4119
+        },
+        {
+          "text": "一刀切碎",
+          "startMs": 4139,
+          "endMs": 4733
+        },
+        {
+          "text": "表格",
+          "startMs": 5000,
+          "endMs": 5297
+        },
+        {
+          "text": "切",
+          "startMs": 5318,
+          "endMs": 5461
+        },
+        {
+          "text": "稀碎",
+          "startMs": 5461,
+          "endMs": 5799
+        },
+        {
+          "text": "图表",
+          "startMs": 6127,
+          "endMs": 6445
+        },
+        {
+          "text": "全",
+          "startMs": 6465,
+          "endMs": 6639
+        },
+        {
+          "text": "丢光",
+          "startMs": 6639,
+          "endMs": 6998
+        },
+        {
+          "text": "AI",
+          "startMs": 7234,
+          "endMs": 7685
+        },
+        {
+          "text": "问",
+          "startMs": 7695,
+          "endMs": 7859
+        },
+        {
+          "text": "啥",
+          "startMs": 7859,
+          "endMs": 8023
+        },
+        {
+          "text": "都",
+          "startMs": 8033,
+          "endMs": 8105
+        },
+        {
+          "text": "瞎编",
+          "startMs": 8104,
+          "endMs": 8463
+        },
+        {
+          "text": "先",
+          "startMs": 8924,
+          "endMs": 9211
+        },
+        {
+          "text": "点赞",
+          "startMs": 9211,
+          "endMs": 9467
+        },
+        {
+          "text": "收藏",
+          "startMs": 9477,
+          "endMs": 9877
+        }
+      ]
+    },
+    {
+      "id": "scene-3-media-arch",
+      "type": "media",
+      "narration": "直接看官方真实架构图！RAGFlow 把深度文档理解、多路混合检索和可追溯引用融为一体，每条答案都能点开高亮原文对应段落！",
+      "visual": {
+        "kicker": "GitHub 官方真实架构",
+        "title": "DeepDoc 深度解析 + 原文高亮溯源",
+        "titleAt": "官方真实架构图",
+        "emphasis": [
+          "官方真实架构图",
+          "RAGFlow",
+          "混合检索",
+          "高亮原文"
+        ],
+        "redWords": [
+          "可追溯引用"
+        ],
+        "media": {
+          "src": "episodes/ragflow-deep-rag/images/ragflow_arch_real.jpg",
+          "badge": "📸 GitHub 官方架构图",
+          "caption": "infiniflow/ragflow · 94,800+ Stars 深度文档理解引擎",
+          "aspect": "16:9",
+          "pan": "zoom-in",
+          "at": "官方真实架构图"
+        },
+        "explain": {
+          "text": "支持 Word / Excel / PPT / 扫描 PDF，切片过程全程可视化可微调",
+          "at": "高亮原文"
+        }
+      },
+      "audioFile": "episodes/ragflow-deep-rag/scene-3-media-arch.mp3",
+      "durationInSeconds": 10.108,
+      "durationInFrames": 304,
+      "startFrame": 622,
+      "words": [
+        {
+          "text": "直接",
+          "startMs": 91,
+          "endMs": 357
+        },
+        {
+          "text": "看",
+          "startMs": 368,
+          "endMs": 522
+        },
+        {
+          "text": "官方",
+          "startMs": 542,
+          "endMs": 860
+        },
+        {
+          "text": "真实",
+          "startMs": 880,
+          "endMs": 1208
+        },
+        {
+          "text": "架",
+          "startMs": 1218,
+          "endMs": 1351
+        },
+        {
+          "text": "构图",
+          "startMs": 1351,
+          "endMs": 1771
+        },
+        {
+          "text": "RAGFlow",
+          "startMs": 2223,
+          "endMs": 2971
+        },
+        {
+          "text": "把",
+          "startMs": 3064,
+          "endMs": 3177
+        },
+        {
+          "text": "深度",
+          "startMs": 3186,
+          "endMs": 3442
+        },
+        {
+          "text": "文档",
+          "startMs": 3453,
+          "endMs": 3678
+        },
+        {
+          "text": "理解",
+          "startMs": 3689,
+          "endMs": 3976
+        },
+        {
+          "text": "多",
+          "startMs": 4211,
+          "endMs": 4344
+        },
+        {
+          "text": "路",
+          "startMs": 4344,
+          "endMs": 4528
+        },
+        {
+          "text": "混合",
+          "startMs": 4631,
+          "endMs": 5031
+        },
+        {
+          "text": "检索",
+          "startMs": 5041,
+          "endMs": 5420
+        },
+        {
+          "text": "和",
+          "startMs": 5512,
+          "endMs": 5635
+        },
+        {
+          "text": "可",
+          "startMs": 5646,
+          "endMs": 5759
+        },
+        {
+          "text": "追溯",
+          "startMs": 5758,
+          "endMs": 6065
+        },
+        {
+          "text": "引用",
+          "startMs": 6076,
+          "endMs": 6291
+        },
+        {
+          "text": "融为一体",
+          "startMs": 6311,
+          "endMs": 6772
+        },
+        {
+          "text": "每",
+          "startMs": 7090,
+          "endMs": 7254
+        },
+        {
+          "text": "条",
+          "startMs": 7254,
+          "endMs": 7356
+        },
+        {
+          "text": "答案",
+          "startMs": 7367,
+          "endMs": 7644
+        },
+        {
+          "text": "都",
+          "startMs": 7664,
+          "endMs": 7766
+        },
+        {
+          "text": "能",
+          "startMs": 7766,
+          "endMs": 7868
+        },
+        {
+          "text": "点开",
+          "startMs": 7879,
+          "endMs": 8135
+        },
+        {
+          "text": "高亮",
+          "startMs": 8135,
+          "endMs": 8381
+        },
+        {
+          "text": "原文",
+          "startMs": 8391,
+          "endMs": 8616
+        },
+        {
+          "text": "对应",
+          "startMs": 8637,
+          "endMs": 8821
+        },
+        {
+          "text": "段落",
+          "startMs": 8832,
+          "endMs": 9160
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-cite",
+      "type": "video",
+      "narration": "不管是法律合同、学术论文还是几百页企业手册，丢进去几秒建好知识库，AI 回答每个数字都附带精准引用锚点，彻底根治幻觉！",
+      "visual": {
+        "kicker": "有据可查 · 零幻觉",
+        "title": "每个回答自带原文定位框 · 告别 AI 瞎编",
+        "titleAt": "精准引用锚点",
+        "emphasis": [
+          "法律合同",
+          "学术论文",
+          "精准引用锚点",
+          "根治幻觉"
+        ],
+        "redWords": [
+          "彻底根治幻觉"
+        ],
+        "video": {
+          "src": "episodes/ragflow-deep-rag/clips/clip2_citation_link.mp4",
+          "fallbackImage": "episodes/ragflow-deep-rag/images/ragflow_cite_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：发光回答卡片发出一道耀眼金色射线，精准连向悬浮长文档中的某一行并亮起翠绿高亮定位框",
+          "layout": "framed",
+          "badge": "🎯 可视化原文溯源",
+          "caption": "点击引用角标直接定位原 PDF 精确坐标框",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "彻底根治幻觉",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/ragflow-deep-rag/scene-4-video-cite.mp3",
+      "durationInSeconds": 10.036,
+      "durationInFrames": 302,
+      "startFrame": 926,
+      "words": [
+        {
+          "text": "不管",
+          "startMs": 91,
+          "endMs": 327
+        },
+        {
+          "text": "是",
+          "startMs": 327,
+          "endMs": 419
+        },
+        {
+          "text": "法律",
+          "startMs": 439,
+          "endMs": 664
+        },
+        {
+          "text": "合同",
+          "startMs": 675,
+          "endMs": 1044
+        },
+        {
+          "text": "学术",
+          "startMs": 1392,
+          "endMs": 1679
+        },
+        {
+          "text": "论文",
+          "startMs": 1689,
+          "endMs": 2099
+        },
+        {
+          "text": "还是",
+          "startMs": 2191,
+          "endMs": 2457
+        },
+        {
+          "text": "几百",
+          "startMs": 2468,
+          "endMs": 2693
+        },
+        {
+          "text": "页",
+          "startMs": 2693,
+          "endMs": 2816
+        },
+        {
+          "text": "企业",
+          "startMs": 2837,
+          "endMs": 3042
+        },
+        {
+          "text": "手册",
+          "startMs": 3052,
+          "endMs": 3441
+        },
+        {
+          "text": "丢",
+          "startMs": 3646,
+          "endMs": 3820
+        },
+        {
+          "text": "进去",
+          "startMs": 3820,
+          "endMs": 4015
+        },
+        {
+          "text": "几",
+          "startMs": 4025,
+          "endMs": 4138
+        },
+        {
+          "text": "秒",
+          "startMs": 4138,
+          "endMs": 4343
+        },
+        {
+          "text": "建好",
+          "startMs": 4425,
+          "endMs": 4753
+        },
+        {
+          "text": "知识库",
+          "startMs": 4753,
+          "endMs": 5163
+        },
+        {
+          "text": "AI",
+          "startMs": 5470,
+          "endMs": 5849
+        },
+        {
+          "text": "回答",
+          "startMs": 5859,
+          "endMs": 6074
+        },
+        {
+          "text": "每个",
+          "startMs": 6095,
+          "endMs": 6290
+        },
+        {
+          "text": "数字",
+          "startMs": 6300,
+          "endMs": 6669
+        },
+        {
+          "text": "都",
+          "startMs": 6761,
+          "endMs": 6884
+        },
+        {
+          "text": "附带",
+          "startMs": 6894,
+          "endMs": 7140
+        },
+        {
+          "text": "精准",
+          "startMs": 7161,
+          "endMs": 7407
+        },
+        {
+          "text": "引用",
+          "startMs": 7417,
+          "endMs": 7612
+        },
+        {
+          "text": "锚点",
+          "startMs": 7622,
+          "endMs": 7940
+        },
+        {
+          "text": "彻底",
+          "startMs": 8103,
+          "endMs": 8472
+        },
+        {
+          "text": "根治",
+          "startMs": 8482,
+          "endMs": 8707
+        },
+        {
+          "text": "幻觉",
+          "startMs": 8718,
+          "endMs": 9097
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-deploy",
+      "type": "code",
+      "narration": "完全开源免费，Docker 一键私有部署在本地服务器，支持对接 DeepSeek、千问和本地 Ollama，公司机密绝不外泄！",
+      "visual": {
+        "kicker": "本地私有部署",
+        "title": "GitHub 搜 infiniflow/ragflow",
+        "titleAt": "一键私有部署",
+        "bgImage": "episodes/ragflow-deep-rag/images/ragflow_github_card.png",
+        "emphasis": [
+          "开源免费",
+          "Docker",
+          "一键私有部署",
+          "绝不外泄"
+        ],
+        "redWords": [
+          "绝不外泄"
+        ],
+        "file": "terminal — infiniflow/ragflow (95K+ ★)",
+        "code": [
+          "# 1. 克隆 9.5 万星开源知识库引擎",
+          "git clone https://github.com/infiniflow/ragflow",
+          "",
+          "# 2. Docker 一键本地启动",
+          "cd ragflow/docker && docker compose up -d",
+          "",
+          "✓ DeepDoc 精准识表 | ✓ 原文高亮溯源 | ✓ 开源免费"
+        ]
+      },
+      "audioFile": "episodes/ragflow-deep-rag/scene-5-code-deploy.mp3",
+      "durationInSeconds": 8.74,
+      "durationInFrames": 263,
+      "startFrame": 1228,
+      "words": [
+        {
+          "text": "完全",
+          "startMs": 91,
+          "endMs": 419
+        },
+        {
+          "text": "开源",
+          "startMs": 439,
+          "endMs": 654
+        },
+        {
+          "text": "免费",
+          "startMs": 665,
+          "endMs": 1034
+        },
+        {
+          "text": "Docker",
+          "startMs": 1249,
+          "endMs": 1669
+        },
+        {
+          "text": "一",
+          "startMs": 1751,
+          "endMs": 1874
+        },
+        {
+          "text": "键",
+          "startMs": 1874,
+          "endMs": 2089
+        },
+        {
+          "text": "私有",
+          "startMs": 2171,
+          "endMs": 2509
+        },
+        {
+          "text": "部署",
+          "startMs": 2519,
+          "endMs": 2755
+        },
+        {
+          "text": "在",
+          "startMs": 2755,
+          "endMs": 2878
+        },
+        {
+          "text": "本地",
+          "startMs": 2898,
+          "endMs": 3164
+        },
+        {
+          "text": "服务器",
+          "startMs": 3175,
+          "endMs": 3575
+        },
+        {
+          "text": "支持",
+          "startMs": 3841,
+          "endMs": 4189
+        },
+        {
+          "text": "对接",
+          "startMs": 4200,
+          "endMs": 4487
+        },
+        {
+          "text": "DeepSeek",
+          "startMs": 4507,
+          "endMs": 5040
+        },
+        {
+          "text": "千",
+          "startMs": 5214,
+          "endMs": 5470
+        },
+        {
+          "text": "问",
+          "startMs": 5470,
+          "endMs": 5644
+        },
+        {
+          "text": "和",
+          "startMs": 5665,
+          "endMs": 5808
+        },
+        {
+          "text": "本地",
+          "startMs": 5818,
+          "endMs": 6084
+        },
+        {
+          "text": "Ollama",
+          "startMs": 6085,
+          "endMs": 6485
+        },
+        {
+          "text": "公司",
+          "startMs": 6638,
+          "endMs": 6904
+        },
+        {
+          "text": "机密",
+          "startMs": 6915,
+          "endMs": 7181
+        },
+        {
+          "text": "绝不",
+          "startMs": 7202,
+          "endMs": 7479
+        },
+        {
+          "text": "外泄",
+          "startMs": 7489,
+          "endMs": 7796
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你平时最想喂给 AI 哪类文档？要开源项目名评论区扣一！",
+      "visual": {
+        "kicker": "AI风向标 · 开源神器",
+        "emphasis": [
+          "哪类文档",
+          "项目名评论区扣一"
+        ],
+        "engagePrompt": {
+          "text": "需要 GitHub 项目名的评论区扣 1 👇",
+          "at": "项目名",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 9.5 万星：infiniflow/ragflow（开源免费）",
+            "tone": "yellow"
+          },
+          {
+            "text": "DeepDoc 深度识版面/表格，彻底告别粗暴切碎",
+            "tone": "cyan"
+          },
+          {
+            "text": "每句回答精准高亮溯源原文，支持 Docker 私有部署",
+            "tone": "green"
+          }
+        ],
+        "question": "把复杂 PDF 丢给 AI 时，你最怕它胡说八道（扣 1）还是漏表格数据（扣 2）？要项目名扣 1！",
+        "cta": "点赞收藏 · 关注不迷路"
+      },
+      "audioFile": "episodes/ragflow-deep-rag/scene-6-outro.mp3",
+      "durationInSeconds": 5.602,
+      "durationInFrames": 169,
+      "startFrame": 1491,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 224
+        },
+        {
+          "text": "平时",
+          "startMs": 224,
+          "endMs": 572
+        },
+        {
+          "text": "最",
+          "startMs": 593,
+          "endMs": 726
+        },
+        {
+          "text": "想",
+          "startMs": 726,
+          "endMs": 849
+        },
+        {
+          "text": "喂",
+          "startMs": 849,
+          "endMs": 962
+        },
+        {
+          "text": "给",
+          "startMs": 962,
+          "endMs": 1208
+        },
+        {
+          "text": "AI",
+          "startMs": 1300,
+          "endMs": 1782
+        },
+        {
+          "text": "哪类",
+          "startMs": 1792,
+          "endMs": 2038
+        },
+        {
+          "text": "文档",
+          "startMs": 2048,
+          "endMs": 2396
+        },
+        {
+          "text": "要",
+          "startMs": 2859,
+          "endMs": 3023
+        },
+        {
+          "text": "开源",
+          "startMs": 3033,
+          "endMs": 3289
+        },
+        {
+          "text": "项目",
+          "startMs": 3309,
+          "endMs": 3514
+        },
+        {
+          "text": "名",
+          "startMs": 3514,
+          "endMs": 3688
+        },
+        {
+          "text": "评论",
+          "startMs": 3709,
+          "endMs": 3975
+        },
+        {
+          "text": "区",
+          "startMs": 3975,
+          "endMs": 4149
+        },
+        {
+          "text": "扣",
+          "startMs": 4160,
+          "endMs": 4365
+        },
+        {
+          "text": "一",
+          "startMs": 4365,
+          "endMs": 4631
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cyber_drive.mp3",
+  "totalDurationInFrames": 1660
+}

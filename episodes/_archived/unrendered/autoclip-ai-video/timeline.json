@@ -1,0 +1,1121 @@
+{
+  "slug": "autoclip-ai-video",
+  "title": "贴个链接自动剪10条！1.9万星开源神器",
+  "shortTitle": "贴链接自动剪10条爆款神器",
+  "coverTitle": [
+    "贴个链接",
+    "2毛钱剪10条！"
+  ],
+  "topic": "GitHub 爆火 1.88 万星的开源 AI 自动剪辑神器 zhouxiaoka/autoclip：贴一个长视频或直播回放链接，本地全自动抓高光、加字幕、出封面和发布文案，实测 2 小时 52 分长访谈出 10 条抖音切片仅需 2 毛钱！",
+  "tags": [
+    "开源项目",
+    "AI工具",
+    "AI剪辑",
+    "效率神器",
+    "人工智能"
+  ],
+  "pinQuestion": "你会拿这个自动切片神器剪播客访谈（扣 1），还是剪直播回放（扣 2）？需要 GitHub 开源地址的评论区直接打【开源】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "贴一个长视频链接，自动帮你剪出十条爆款短视频！刚刚爆火一万九千星的开源神器，连字幕封面全包圆！",
+      "visual": {
+        "kicker": "GitHub 周涨 5.7K 新星",
+        "emphasis": [
+          "贴一个长视频链接",
+          "十条爆款短视频",
+          "一万九千星",
+          "字幕封面全包圆"
+        ],
+        "redWords": [
+          "十条爆款短视频"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/autoclip-ai-video/images/dark_cards.png",
+            "episodes/autoclip-ai-video/images/zh_result.jpg"
+          ],
+          "fallbackImage": "episodes/autoclip-ai-video/images/dark_cards.png",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 18.8K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "贴一个长视频链接！",
+            "tone": "white",
+            "at": "贴一个长视频链接"
+          },
+          {
+            "text": "自动剪出 10 条爆款！",
+            "tone": "yellow",
+            "at": "十条爆款短视频"
+          },
+          {
+            "text": "字幕封面全包圆！",
+            "tone": "red",
+            "at": "字幕封面全包圆"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "贴一个长视频链接",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "十条爆款短视频",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/autoclip-ai-video/scene-1-video-hook.mp3",
+      "durationInSeconds": 8.628,
+      "durationInFrames": 259,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "贴",
+          "startMs": 91,
+          "endMs": 275
+        },
+        {
+          "text": "一个",
+          "startMs": 275,
+          "endMs": 418
+        },
+        {
+          "text": "长",
+          "startMs": 439,
+          "endMs": 623
+        },
+        {
+          "text": "视频",
+          "startMs": 624,
+          "endMs": 860
+        },
+        {
+          "text": "链接",
+          "startMs": 870,
+          "endMs": 1259
+        },
+        {
+          "text": "自动",
+          "startMs": 1515,
+          "endMs": 1792
+        },
+        {
+          "text": "帮",
+          "startMs": 1802,
+          "endMs": 1894
+        },
+        {
+          "text": "你",
+          "startMs": 1894,
+          "endMs": 1976
+        },
+        {
+          "text": "剪出",
+          "startMs": 1986,
+          "endMs": 2273
+        },
+        {
+          "text": "十",
+          "startMs": 2273,
+          "endMs": 2478
+        },
+        {
+          "text": "条",
+          "startMs": 2478,
+          "endMs": 2662
+        },
+        {
+          "text": "爆款",
+          "startMs": 2683,
+          "endMs": 2949
+        },
+        {
+          "text": "短",
+          "startMs": 2960,
+          "endMs": 3093
+        },
+        {
+          "text": "视频",
+          "startMs": 3093,
+          "endMs": 3503
+        },
+        {
+          "text": "刚刚",
+          "startMs": 3955,
+          "endMs": 4242
+        },
+        {
+          "text": "爆火",
+          "startMs": 4252,
+          "endMs": 4611
+        },
+        {
+          "text": "一万九千星",
+          "startMs": 4611,
+          "endMs": 5308
+        },
+        {
+          "text": "的",
+          "startMs": 5307,
+          "endMs": 5379
+        },
+        {
+          "text": "开源",
+          "startMs": 5400,
+          "endMs": 5677
+        },
+        {
+          "text": "神器",
+          "startMs": 5686,
+          "endMs": 6065
+        },
+        {
+          "text": "连",
+          "startMs": 6311,
+          "endMs": 6516
+        },
+        {
+          "text": "字幕",
+          "startMs": 6516,
+          "endMs": 6752
+        },
+        {
+          "text": "封面",
+          "startMs": 6762,
+          "endMs": 7100
+        },
+        {
+          "text": "全",
+          "startMs": 7121,
+          "endMs": 7387
+        },
+        {
+          "text": "包圆",
+          "startMs": 7387,
+          "endMs": 7735
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "看这就是它的真实中文桌面界面，叫 AutoClip！不管播客、访谈还是直播回放，丢进去直接全自动切片！",
+      "visual": {
+        "kicker": "官方中文实景界面",
+        "title": "AutoClip：开源本地版 OpusClip",
+        "titleAt": "AutoClip",
+        "bgImage": "episodes/autoclip-ai-video/images/dark_cards.png",
+        "emphasis": [
+          "真实中文桌面界面",
+          "AutoClip",
+          "全自动切片"
+        ],
+        "redWords": [
+          "全自动切片"
+        ],
+        "media": {
+          "src": "episodes/autoclip-ai-video/images/zh_home.jpg",
+          "aspect": "16:9",
+          "badge": "🎬 官方实景 · 支持 6 大直播回放源",
+          "caption": "贴链接 / 拖本地视频 / 接 OBS 直播回放，一键自动出片",
+          "pan": "zoom-in",
+          "at": "真实中文桌面界面"
+        },
+        "explain": {
+          "text": "MIT 开源免费 · 零订阅月费 · 本地直接剪辑渲染",
+          "at": "全自动切片"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "AutoClip",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/autoclip-ai-video/scene-2-media-ui.mp3",
+      "durationInSeconds": 9.292,
+      "durationInFrames": 279,
+      "startFrame": 259,
+      "words": [
+        {
+          "text": "看",
+          "startMs": 91,
+          "endMs": 296
+        },
+        {
+          "text": "这",
+          "startMs": 296,
+          "endMs": 439
+        },
+        {
+          "text": "就",
+          "startMs": 450,
+          "endMs": 552
+        },
+        {
+          "text": "是",
+          "startMs": 552,
+          "endMs": 624
+        },
+        {
+          "text": "它",
+          "startMs": 634,
+          "endMs": 736
+        },
+        {
+          "text": "的",
+          "startMs": 736,
+          "endMs": 838
+        },
+        {
+          "text": "真实",
+          "startMs": 859,
+          "endMs": 1177
+        },
+        {
+          "text": "中文",
+          "startMs": 1187,
+          "endMs": 1576
+        },
+        {
+          "text": "桌面",
+          "startMs": 1659,
+          "endMs": 1987
+        },
+        {
+          "text": "界面",
+          "startMs": 1997,
+          "endMs": 2325
+        },
+        {
+          "text": "叫",
+          "startMs": 2581,
+          "endMs": 2878
+        },
+        {
+          "text": "AutoClip",
+          "startMs": 2960,
+          "endMs": 3708
+        },
+        {
+          "text": "不管",
+          "startMs": 4160,
+          "endMs": 4365
+        },
+        {
+          "text": "播客",
+          "startMs": 4385,
+          "endMs": 4733
+        },
+        {
+          "text": "访谈",
+          "startMs": 5113,
+          "endMs": 5636
+        },
+        {
+          "text": "还是",
+          "startMs": 5727,
+          "endMs": 5963
+        },
+        {
+          "text": "直播",
+          "startMs": 5973,
+          "endMs": 6188
+        },
+        {
+          "text": "回放",
+          "startMs": 6199,
+          "endMs": 6568
+        },
+        {
+          "text": "丢",
+          "startMs": 6865,
+          "endMs": 7039
+        },
+        {
+          "text": "进去",
+          "startMs": 7039,
+          "endMs": 7316
+        },
+        {
+          "text": "直接",
+          "startMs": 7336,
+          "endMs": 7582
+        },
+        {
+          "text": "全自动",
+          "startMs": 7592,
+          "endMs": 8012
+        },
+        {
+          "text": "切片",
+          "startMs": 8023,
+          "endMs": 8341
+        }
+      ]
+    },
+    {
+      "id": "scene-3-diagram-compare",
+      "type": "diagram",
+      "narration": "以前剪三小时长访谈有多折磨？人工扒素材熬半天，用国外工具每月还要交几百块！而它实测剪十条爆款只要两毛钱！",
+      "visual": {
+        "kicker": "效率与成本对比",
+        "title": "告别熬夜扒素材 · 实测 10 条仅需 2 毛钱",
+        "titleAt": "两毛钱",
+        "emphasis": [
+          "人工扒素材",
+          "每月还要交几百块",
+          "只要两毛钱"
+        ],
+        "redWords": [
+          "只要两毛钱"
+        ],
+        "diagram": {
+          "stageTag": "MANUAL vs AUTOCLIP",
+          "lanes": [
+            {
+              "label": "传统人工 / 国外付费云端",
+              "status": "耗时半天 · 按月收割",
+              "tone": "red",
+              "at": "人工扒素材",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🎞️",
+                  "label": "3小时长视频",
+                  "sub": "逐帧找高光"
+                },
+                {
+                  "icon": "😫",
+                  "label": "熬夜加字幕",
+                  "sub": "排版做封面"
+                },
+                {
+                  "icon": "💸",
+                  "label": "按月扣年费",
+                  "sub": "上传排队慢"
+                }
+              ],
+              "metrics": [
+                "⏳ 耗时数小时",
+                "💸 国外订阅每月几百元"
+              ]
+            },
+            {
+              "label": "AutoClip 本地开源引擎",
+              "status": "MIT 免费 · 实测 ¥0.20",
+              "tone": "green",
+              "at": "两毛钱",
+              "nodes": [
+                {
+                  "icon": "🔗",
+                  "label": "贴一个链接",
+                  "sub": "或本地视频"
+                },
+                {
+                  "icon": "🤖",
+                  "label": "AI 抓高光",
+                  "sub": "自动追踪人像"
+                },
+                {
+                  "icon": "🚀",
+                  "label": "直出 10 条",
+                  "sub": "仅需 2 毛钱"
+                }
+              ],
+              "metrics": [
+                "⚡ 1h43m 访谈 7.5 分钟出 10 条（¥0.09）",
+                "🔒 可接本地模型彻底零费用"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "2 小时 52 分长访谈自动剪 10 条抖音切片，实测仅花 ¥0.20",
+            "tone": "green",
+            "at": "两毛钱"
+          }
+        }
+      },
+      "audioFile": "episodes/autoclip-ai-video/scene-3-diagram-compare.mp3",
+      "durationInSeconds": 10.492,
+      "durationInFrames": 315,
+      "startFrame": 538,
+      "words": [
+        {
+          "text": "以前",
+          "startMs": 91,
+          "endMs": 480
+        },
+        {
+          "text": "剪",
+          "startMs": 501,
+          "endMs": 624
+        },
+        {
+          "text": "三小时",
+          "startMs": 624,
+          "endMs": 1044
+        },
+        {
+          "text": "长访",
+          "startMs": 1054,
+          "endMs": 1320
+        },
+        {
+          "text": "谈",
+          "startMs": 1320,
+          "endMs": 1463
+        },
+        {
+          "text": "有",
+          "startMs": 1464,
+          "endMs": 1546
+        },
+        {
+          "text": "多",
+          "startMs": 1556,
+          "endMs": 1699
+        },
+        {
+          "text": "折磨",
+          "startMs": 1700,
+          "endMs": 2079
+        },
+        {
+          "text": "人工",
+          "startMs": 2531,
+          "endMs": 2869
+        },
+        {
+          "text": "扒",
+          "startMs": 2889,
+          "endMs": 3043
+        },
+        {
+          "text": "素材",
+          "startMs": 3043,
+          "endMs": 3340
+        },
+        {
+          "text": "熬",
+          "startMs": 3361,
+          "endMs": 3484
+        },
+        {
+          "text": "半天",
+          "startMs": 3484,
+          "endMs": 3884
+        },
+        {
+          "text": "用",
+          "startMs": 4170,
+          "endMs": 4354
+        },
+        {
+          "text": "国外",
+          "startMs": 4365,
+          "endMs": 4601
+        },
+        {
+          "text": "工具",
+          "startMs": 4611,
+          "endMs": 5031
+        },
+        {
+          "text": "每月",
+          "startMs": 5123,
+          "endMs": 5533
+        },
+        {
+          "text": "还要",
+          "startMs": 5553,
+          "endMs": 5778
+        },
+        {
+          "text": "交",
+          "startMs": 5789,
+          "endMs": 5922
+        },
+        {
+          "text": "几百",
+          "startMs": 5932,
+          "endMs": 6188
+        },
+        {
+          "text": "块",
+          "startMs": 6189,
+          "endMs": 6425
+        },
+        {
+          "text": "而",
+          "startMs": 6885,
+          "endMs": 7018
+        },
+        {
+          "text": "它",
+          "startMs": 7029,
+          "endMs": 7121
+        },
+        {
+          "text": "实测",
+          "startMs": 7131,
+          "endMs": 7643
+        },
+        {
+          "text": "剪",
+          "startMs": 7736,
+          "endMs": 8013
+        },
+        {
+          "text": "十",
+          "startMs": 8012,
+          "endMs": 8155
+        },
+        {
+          "text": "条",
+          "startMs": 8156,
+          "endMs": 8279
+        },
+        {
+          "text": "爆款",
+          "startMs": 8289,
+          "endMs": 8709
+        },
+        {
+          "text": "只要",
+          "startMs": 8791,
+          "endMs": 9027
+        },
+        {
+          "text": "两",
+          "startMs": 9037,
+          "endMs": 9180
+        },
+        {
+          "text": "毛",
+          "startMs": 9180,
+          "endMs": 9303
+        },
+        {
+          "text": "钱",
+          "startMs": 9303,
+          "endMs": 9559
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-demo",
+      "type": "video",
+      "narration": "内置三十四套爆款模板，甚至带本地三维景深文字穿人特效，字幕、封面和抖音发布文案一条龙全给你生成好！",
+      "visual": {
+        "kicker": "官方实机流程演示",
+        "title": "34 套爆款模板 · 3D 景深文字穿人",
+        "titleAt": "三十四套爆款模板",
+        "emphasis": [
+          "三十四套爆款模板",
+          "三维景深文字穿人",
+          "一条龙全给你生成好"
+        ],
+        "redWords": [
+          "三维景深文字穿人"
+        ],
+        "video": {
+          "src": "episodes/autoclip-ai-video/clips/autoclip_demo.mp4",
+          "fallbackImage": "episodes/autoclip-ai-video/images/zh_result.jpg",
+          "motion": "pan-up",
+          "layout": "framed",
+          "badge": "🔥 v1.6 官方实机演示",
+          "caption": "智能竖屏构图 · 3D 景深大字 · 字幕封面文案全自动",
+          "muted": true,
+          "loop": true
+        },
+        "explain": {
+          "text": "本地 ONNX 3 层景深引擎 · CPU 也能流畅跑出 119 FPS",
+          "at": "一条龙全给你生成好"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "三维景深文字穿人",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/autoclip-ai-video/scene-4-video-demo.mp3",
+      "durationInSeconds": 8.884,
+      "durationInFrames": 267,
+      "startFrame": 853,
+      "words": [
+        {
+          "text": "内置",
+          "startMs": 91,
+          "endMs": 378
+        },
+        {
+          "text": "三十四",
+          "startMs": 398,
+          "endMs": 777
+        },
+        {
+          "text": "套",
+          "startMs": 777,
+          "endMs": 920
+        },
+        {
+          "text": "爆款",
+          "startMs": 941,
+          "endMs": 1177
+        },
+        {
+          "text": "模板",
+          "startMs": 1187,
+          "endMs": 1515
+        },
+        {
+          "text": "甚至",
+          "startMs": 1812,
+          "endMs": 2089
+        },
+        {
+          "text": "带",
+          "startMs": 2099,
+          "endMs": 2232
+        },
+        {
+          "text": "本地",
+          "startMs": 2232,
+          "endMs": 2488
+        },
+        {
+          "text": "三维景",
+          "startMs": 2499,
+          "endMs": 2970
+        },
+        {
+          "text": "深",
+          "startMs": 3052,
+          "endMs": 3277
+        },
+        {
+          "text": "文字",
+          "startMs": 3277,
+          "endMs": 3584
+        },
+        {
+          "text": "穿",
+          "startMs": 3605,
+          "endMs": 3779
+        },
+        {
+          "text": "人",
+          "startMs": 3780,
+          "endMs": 3872
+        },
+        {
+          "text": "特效",
+          "startMs": 3882,
+          "endMs": 4241
+        },
+        {
+          "text": "字幕",
+          "startMs": 4527,
+          "endMs": 4886
+        },
+        {
+          "text": "封面",
+          "startMs": 5173,
+          "endMs": 5624
+        },
+        {
+          "text": "和",
+          "startMs": 5716,
+          "endMs": 5859
+        },
+        {
+          "text": "抖音",
+          "startMs": 5870,
+          "endMs": 6116
+        },
+        {
+          "text": "发布",
+          "startMs": 6126,
+          "endMs": 6341
+        },
+        {
+          "text": "文案",
+          "startMs": 6351,
+          "endMs": 6658
+        },
+        {
+          "text": "一条",
+          "startMs": 6741,
+          "endMs": 6977
+        },
+        {
+          "text": "龙",
+          "startMs": 6976,
+          "endMs": 7109
+        },
+        {
+          "text": "全",
+          "startMs": 7130,
+          "endMs": 7345
+        },
+        {
+          "text": "给",
+          "startMs": 7345,
+          "endMs": 7417
+        },
+        {
+          "text": "你",
+          "startMs": 7417,
+          "endMs": 7489
+        },
+        {
+          "text": "生成",
+          "startMs": 7499,
+          "endMs": 7745
+        },
+        {
+          "text": "好",
+          "startMs": 7745,
+          "endMs": 7940
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "采用 MIT 协议完全开源免费，苹果和微软电脑装包即用，还能接本地大模型彻底断网零费用运行！",
+      "visual": {
+        "kicker": "开箱即用 · 全平台开源",
+        "title": "GitHub 搜 zhouxiaoka/autoclip",
+        "titleAt": "开源免费",
+        "bgImage": "episodes/autoclip-ai-video/images/clips_overview.png",
+        "emphasis": [
+          "MIT 协议",
+          "开源免费",
+          "装包即用",
+          "彻底断网零费用"
+        ],
+        "redWords": [
+          "彻底断网零费用"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "开源免费",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — zhouxiaoka/autoclip (MIT)",
+        "code": [
+          "# 桌面安装包：macOS (.dmg) / Windows (.exe) 内置 FFmpeg",
+          "# 离线模式：支持 Ollama / LM Studio + 本地 Whisper",
+          "",
+          "▶ 适配平台：抖音 / 小红书 / B站 / TikTok / Shorts",
+          "▶ 实测成本：10 条爆款切片仅需 ¥0.09 ~ ¥0.20",
+          "▶ 开源协议：MIT License · 零订阅 · 零月费"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "彻底断网零费用",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/autoclip-ai-video/scene-5-code-install.mp3",
+      "durationInSeconds": 7.804,
+      "durationInFrames": 235,
+      "startFrame": 1120,
+      "words": [
+        {
+          "text": "采用",
+          "startMs": 91,
+          "endMs": 460
+        },
+        {
+          "text": "MIT",
+          "startMs": 552,
+          "endMs": 1116
+        },
+        {
+          "text": "协议",
+          "startMs": 1126,
+          "endMs": 1444
+        },
+        {
+          "text": "完全",
+          "startMs": 1464,
+          "endMs": 1730
+        },
+        {
+          "text": "开源",
+          "startMs": 1741,
+          "endMs": 1956
+        },
+        {
+          "text": "免费",
+          "startMs": 1966,
+          "endMs": 2314
+        },
+        {
+          "text": "苹果",
+          "startMs": 2560,
+          "endMs": 2949
+        },
+        {
+          "text": "和",
+          "startMs": 2960,
+          "endMs": 3083
+        },
+        {
+          "text": "微软",
+          "startMs": 3093,
+          "endMs": 3329
+        },
+        {
+          "text": "电脑",
+          "startMs": 3339,
+          "endMs": 3544
+        },
+        {
+          "text": "装包",
+          "startMs": 3564,
+          "endMs": 3779
+        },
+        {
+          "text": "即",
+          "startMs": 3790,
+          "endMs": 3903
+        },
+        {
+          "text": "用",
+          "startMs": 3902,
+          "endMs": 4056
+        },
+        {
+          "text": "还",
+          "startMs": 4302,
+          "endMs": 4445
+        },
+        {
+          "text": "能",
+          "startMs": 4446,
+          "endMs": 4538
+        },
+        {
+          "text": "接",
+          "startMs": 4548,
+          "endMs": 4681
+        },
+        {
+          "text": "本地",
+          "startMs": 4681,
+          "endMs": 4937
+        },
+        {
+          "text": "大",
+          "startMs": 4948,
+          "endMs": 5091
+        },
+        {
+          "text": "模型",
+          "startMs": 5091,
+          "endMs": 5480
+        },
+        {
+          "text": "彻底",
+          "startMs": 5562,
+          "endMs": 5880
+        },
+        {
+          "text": "断网",
+          "startMs": 5890,
+          "endMs": 6136
+        },
+        {
+          "text": "零费",
+          "startMs": 6157,
+          "endMs": 6413
+        },
+        {
+          "text": "用",
+          "startMs": 6413,
+          "endMs": 6515
+        },
+        {
+          "text": "运行",
+          "startMs": 6525,
+          "endMs": 6863
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你会拿它剪播客还是剪直播？播客扣一，直播扣二，要地址打开源！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "播客扣一",
+          "直播扣二",
+          "打开源"
+        ],
+        "engagePrompt": {
+          "text": "播客扣 1 / 直播扣 2 · 要地址打【开源】👇",
+          "at": "播客扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 1.88 万星：zhouxiaoka/autoclip（MIT 免费）",
+            "tone": "yellow"
+          },
+          {
+            "text": "贴链接自动剪 10 条爆款，实测仅需 2 毛钱",
+            "tone": "cyan"
+          },
+          {
+            "text": "内置 34 套模板与 3D 景深文字，字幕封面一条龙",
+            "tone": "green"
+          }
+        ],
+        "question": "你会拿它剪播客访谈（扣 1），还是剪直播回放（扣 2）？要项目地址评论区打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/autoclip-ai-video/scene-6-outro.mp3",
+      "durationInSeconds": 6.346,
+      "durationInFrames": 191,
+      "startFrame": 1355,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 306
+        },
+        {
+          "text": "会",
+          "startMs": 306,
+          "endMs": 408
+        },
+        {
+          "text": "拿",
+          "startMs": 419,
+          "endMs": 521
+        },
+        {
+          "text": "它",
+          "startMs": 521,
+          "endMs": 613
+        },
+        {
+          "text": "剪",
+          "startMs": 634,
+          "endMs": 788
+        },
+        {
+          "text": "播客",
+          "startMs": 788,
+          "endMs": 1341
+        },
+        {
+          "text": "还是",
+          "startMs": 1433,
+          "endMs": 1699
+        },
+        {
+          "text": "剪",
+          "startMs": 1710,
+          "endMs": 1853
+        },
+        {
+          "text": "直播",
+          "startMs": 1853,
+          "endMs": 2191
+        },
+        {
+          "text": "播客",
+          "startMs": 2643,
+          "endMs": 2920
+        },
+        {
+          "text": "扣",
+          "startMs": 2930,
+          "endMs": 3104
+        },
+        {
+          "text": "一",
+          "startMs": 3104,
+          "endMs": 3340
+        },
+        {
+          "text": "直播",
+          "startMs": 3596,
+          "endMs": 3862
+        },
+        {
+          "text": "扣",
+          "startMs": 3873,
+          "endMs": 4047
+        },
+        {
+          "text": "二",
+          "startMs": 4047,
+          "endMs": 4242
+        },
+        {
+          "text": "要",
+          "startMs": 4457,
+          "endMs": 4600
+        },
+        {
+          "text": "地址",
+          "startMs": 4611,
+          "endMs": 4888
+        },
+        {
+          "text": "打开源",
+          "startMs": 4908,
+          "endMs": 5359
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cyber_drive.mp3",
+  "totalDurationInFrames": 1546
+}

@@ -1,0 +1,1088 @@
+{
+  "slug": "eight-glasses-water-myth",
+  "title": "每天必须喝8杯水？流传80年的健康大骗局！",
+  "shortTitle": "每天8杯水竟是80年误读",
+  "coverTitle": [
+    "每天喝8杯水",
+    "竟是80年误读！"
+  ],
+  "topic": "医学史反常识真相：1945年营养报告原文早就写明大部分水分来自食物！盲目硬灌8杯水不仅不养生，还可能稀释电解质加重肾脏负担！",
+  "tags": [
+    "健康科普",
+    "喝水误区",
+    "反常识科普",
+    "冷知识",
+    "涨知识"
+  ],
+  "pinQuestion": "你平时是口渴才喝水（扣 1），还是每天掐表硬灌满 8 杯水（扣 2）？快转给爱催你多喝水的爸妈看看！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "每天必须喝够八杯水，不然就会伤肾长皱纹？醒醒吧！这个流传了整整八十年的养生铁律，从头到尾竟然是一场离谱的断章取义！",
+      "visual": {
+        "kicker": "80年健康大误读",
+        "emphasis": [
+          "每天必须喝够八杯水",
+          "整整八十年",
+          "断章取义"
+        ],
+        "redWords": [
+          "醒醒吧",
+          "断章取义"
+        ],
+        "video": {
+          "src": "episodes/eight-glasses-water-myth/clips/clip1_water_myth.mp4",
+          "fallbackImage": "episodes/eight-glasses-water-myth/images/water_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗调高级摄影，八只透明玻璃杯排成一排被慢动作注满晶莹清水，随后镜头推近水面剧烈震荡泛起金色警示涟漪",
+          "layout": "fullscreen",
+          "badge": "💧 健康反常识",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "每天必须喝 8 杯水？",
+            "tone": "white",
+            "at": "每天必须喝够八杯水"
+          },
+          {
+            "text": "流传 80 年的养生铁律！",
+            "tone": "yellow",
+            "at": "整整八十年"
+          },
+          {
+            "text": "竟然是断章取义！",
+            "tone": "red",
+            "at": "断章取义"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "每天必须喝够八杯水",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "断章取义",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/eight-glasses-water-myth/scene-1-video-hook.mp3",
+      "durationInSeconds": 10.38,
+      "durationInFrames": 312,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "每天",
+          "startMs": 91,
+          "endMs": 484
+        },
+        {
+          "text": "必须",
+          "startMs": 505,
+          "endMs": 701
+        },
+        {
+          "text": "喝",
+          "startMs": 711,
+          "endMs": 845
+        },
+        {
+          "text": "够",
+          "startMs": 845,
+          "endMs": 948
+        },
+        {
+          "text": "八",
+          "startMs": 969,
+          "endMs": 1083
+        },
+        {
+          "text": "杯",
+          "startMs": 1083,
+          "endMs": 1207
+        },
+        {
+          "text": "水",
+          "startMs": 1207,
+          "endMs": 1434
+        },
+        {
+          "text": "不然",
+          "startMs": 1848,
+          "endMs": 2065
+        },
+        {
+          "text": "就",
+          "startMs": 2075,
+          "endMs": 2147
+        },
+        {
+          "text": "会",
+          "startMs": 2147,
+          "endMs": 2219
+        },
+        {
+          "text": "伤",
+          "startMs": 2230,
+          "endMs": 2395
+        },
+        {
+          "text": "肾",
+          "startMs": 2405,
+          "endMs": 2539
+        },
+        {
+          "text": "长",
+          "startMs": 2540,
+          "endMs": 2654
+        },
+        {
+          "text": "皱纹",
+          "startMs": 2664,
+          "endMs": 2995
+        },
+        {
+          "text": "醒醒",
+          "startMs": 3461,
+          "endMs": 3812
+        },
+        {
+          "text": "吧",
+          "startMs": 3812,
+          "endMs": 4101
+        },
+        {
+          "text": "这个",
+          "startMs": 4566,
+          "endMs": 4793
+        },
+        {
+          "text": "流传",
+          "startMs": 4804,
+          "endMs": 5083
+        },
+        {
+          "text": "了",
+          "startMs": 5083,
+          "endMs": 5145
+        },
+        {
+          "text": "整整",
+          "startMs": 5165,
+          "endMs": 5403
+        },
+        {
+          "text": "八十年",
+          "startMs": 5424,
+          "endMs": 5796
+        },
+        {
+          "text": "的",
+          "startMs": 5795,
+          "endMs": 5847
+        },
+        {
+          "text": "养生",
+          "startMs": 5868,
+          "endMs": 6157
+        },
+        {
+          "text": "铁律",
+          "startMs": 6167,
+          "endMs": 6570
+        },
+        {
+          "text": "从头到尾",
+          "startMs": 6880,
+          "endMs": 7644
+        },
+        {
+          "text": "竟然",
+          "startMs": 7727,
+          "endMs": 8006
+        },
+        {
+          "text": "是",
+          "startMs": 8006,
+          "endMs": 8099
+        },
+        {
+          "text": "一",
+          "startMs": 8110,
+          "endMs": 8182
+        },
+        {
+          "text": "场",
+          "startMs": 8182,
+          "endMs": 8347
+        },
+        {
+          "text": "离谱",
+          "startMs": 8368,
+          "endMs": 8637
+        },
+        {
+          "text": "的",
+          "startMs": 8636,
+          "endMs": 8719
+        },
+        {
+          "text": "断章取义",
+          "startMs": 8740,
+          "endMs": 9473
+        }
+      ]
+    },
+    {
+      "id": "scene-2-stickman-origin",
+      "type": "stickman",
+      "narration": "先站队：你平时口渴才喝扣一，掐表硬灌八杯水扣二！真相出自一九四五年美国营养报告，原文说成年人每天总共需要约两升半水分。",
+      "visual": {
+        "kicker": "溯源 1945 年",
+        "title": "原文被截掉的最关键一句话！",
+        "titleAt": "一九四五年",
+        "emphasis": [
+          "口渴才喝",
+          "硬灌八杯水",
+          "一九四五年",
+          "两升半水分"
+        ],
+        "redWords": [
+          "硬灌八杯水"
+        ],
+        "engagePrompt": {
+          "text": "口渴才喝扣 1 / 硬灌8杯水扣 2 👇",
+          "at": "口渴才喝",
+          "icon": "💧",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "养生达人",
+          "stageTag": "史料打假",
+          "beats": [
+            {
+              "at": "口渴才喝",
+              "speaker": "guest",
+              "pose": "celebrate",
+              "face": "smug",
+              "bubble": "不喝够 8 杯水会缺水老得快，不渴我也得硬灌！",
+              "prop": "card",
+              "propEmoji": "🥤",
+              "propTitle": "全民打卡执念",
+              "propText": "每天定闹钟硬喝 2 升白开水，喝到胃胀"
+            },
+            {
+              "at": "两升半水分",
+              "speaker": "host",
+              "pose": "point",
+              "face": "shock",
+              "bubble": "1945 年原文紧跟着下一句，全被大家自动忽略了！",
+              "prop": "blackboard",
+              "propEmoji": "📜",
+              "propTitle": "1945 营养委员会原话",
+              "propText": "“每日需水约 2.5 升——但其中绝大部分都包含在日常食物里！”",
+              "tone": "yellow"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/eight-glasses-water-myth/scene-2-stickman-origin.mp3",
+      "durationInSeconds": 10.684,
+      "durationInFrames": 321,
+      "startFrame": 312,
+      "words": [
+        {
+          "text": "先",
+          "startMs": 91,
+          "endMs": 308
+        },
+        {
+          "text": "站队",
+          "startMs": 308,
+          "endMs": 670
+        },
+        {
+          "text": "你",
+          "startMs": 980,
+          "endMs": 1166
+        },
+        {
+          "text": "平时",
+          "startMs": 1166,
+          "endMs": 1393
+        },
+        {
+          "text": "口渴",
+          "startMs": 1403,
+          "endMs": 1744
+        },
+        {
+          "text": "才",
+          "startMs": 1765,
+          "endMs": 1889
+        },
+        {
+          "text": "喝",
+          "startMs": 1889,
+          "endMs": 1982
+        },
+        {
+          "text": "扣",
+          "startMs": 1992,
+          "endMs": 2157
+        },
+        {
+          "text": "一",
+          "startMs": 2157,
+          "endMs": 2374
+        },
+        {
+          "text": "掐",
+          "startMs": 2591,
+          "endMs": 2829
+        },
+        {
+          "text": "表",
+          "startMs": 2829,
+          "endMs": 2953
+        },
+        {
+          "text": "硬",
+          "startMs": 2963,
+          "endMs": 3087
+        },
+        {
+          "text": "灌",
+          "startMs": 3087,
+          "endMs": 3221
+        },
+        {
+          "text": "八",
+          "startMs": 3242,
+          "endMs": 3387
+        },
+        {
+          "text": "杯",
+          "startMs": 3387,
+          "endMs": 3511
+        },
+        {
+          "text": "水",
+          "startMs": 3521,
+          "endMs": 3707
+        },
+        {
+          "text": "扣",
+          "startMs": 3707,
+          "endMs": 3893
+        },
+        {
+          "text": "二",
+          "startMs": 3893,
+          "endMs": 4048
+        },
+        {
+          "text": "真相",
+          "startMs": 4504,
+          "endMs": 4814
+        },
+        {
+          "text": "出自",
+          "startMs": 4824,
+          "endMs": 5113
+        },
+        {
+          "text": "一九四五年",
+          "startMs": 5134,
+          "endMs": 5857
+        },
+        {
+          "text": "美国",
+          "startMs": 5878,
+          "endMs": 6095
+        },
+        {
+          "text": "营养",
+          "startMs": 6105,
+          "endMs": 6301
+        },
+        {
+          "text": "报告",
+          "startMs": 6312,
+          "endMs": 6643
+        },
+        {
+          "text": "原文",
+          "startMs": 7004,
+          "endMs": 7242
+        },
+        {
+          "text": "说",
+          "startMs": 7252,
+          "endMs": 7500
+        },
+        {
+          "text": "成年人",
+          "startMs": 7603,
+          "endMs": 8047
+        },
+        {
+          "text": "每天",
+          "startMs": 8068,
+          "endMs": 8378
+        },
+        {
+          "text": "总共",
+          "startMs": 8388,
+          "endMs": 8636
+        },
+        {
+          "text": "需要",
+          "startMs": 8647,
+          "endMs": 8833
+        },
+        {
+          "text": "约",
+          "startMs": 8853,
+          "endMs": 8946
+        },
+        {
+          "text": "两",
+          "startMs": 8957,
+          "endMs": 9133
+        },
+        {
+          "text": "升",
+          "startMs": 9132,
+          "endMs": 9277
+        },
+        {
+          "text": "半水分",
+          "startMs": 9287,
+          "endMs": 9721
+        }
+      ]
+    },
+    {
+      "id": "scene-3-stickman-food",
+      "type": "stickman",
+      "narration": "你每天吃的米饭、蔬果、汤粥、咖啡牛奶里全都是水！如果再不顾身体信号硬灌八大杯，反而会稀释血液里的钠离子，引发低钠水中毒！",
+      "visual": {
+        "kicker": "硬灌反而伤身",
+        "title": "饭菜自带大量水 · 过量猛灌反伤肾！",
+        "titleAt": "低钠水中毒",
+        "emphasis": [
+          "米饭",
+          "蔬果",
+          "稀释血液",
+          "低钠水中毒"
+        ],
+        "redWords": [
+          "硬灌八大杯",
+          "低钠水中毒"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "养生达人",
+          "stageTag": "医学真相",
+          "beats": [
+            {
+              "at": "米饭",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "蔬果含水 80%~95%，一顿汤饭就能补回近一半水！",
+              "prop": "lightbulb",
+              "propEmoji": "🍉",
+              "propTitle": "隐形补水大户",
+              "propText": "粥、汤、牛奶、茶、果蔬全算进每日总水分",
+              "tone": "cyan"
+            },
+            {
+              "at": "低钠水中毒",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "短时间猛灌水，细胞居然会吸水肿胀、头晕恶心！",
+              "prop": "warning",
+              "propEmoji": "⚠️",
+              "propTitle": "过量饮水风险",
+              "propText": "稀释血液电解质 + 加重肾脏排水负担",
+              "tone": "red"
+            }
+          ]
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "低钠水中毒",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      },
+      "audioFile": "episodes/eight-glasses-water-myth/scene-3-stickman-food.mp3",
+      "durationInSeconds": 10.804,
+      "durationInFrames": 325,
+      "startFrame": 633,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 256
+        },
+        {
+          "text": "每天",
+          "startMs": 267,
+          "endMs": 494
+        },
+        {
+          "text": "吃",
+          "startMs": 505,
+          "endMs": 598
+        },
+        {
+          "text": "的米饭",
+          "startMs": 608,
+          "endMs": 990
+        },
+        {
+          "text": "蔬果",
+          "startMs": 1238,
+          "endMs": 1641
+        },
+        {
+          "text": "汤粥",
+          "startMs": 1930,
+          "endMs": 2354
+        },
+        {
+          "text": "咖啡",
+          "startMs": 2664,
+          "endMs": 2933
+        },
+        {
+          "text": "牛奶",
+          "startMs": 2943,
+          "endMs": 3160
+        },
+        {
+          "text": "里",
+          "startMs": 3160,
+          "endMs": 3387
+        },
+        {
+          "text": "全都",
+          "startMs": 3480,
+          "endMs": 3780
+        },
+        {
+          "text": "是",
+          "startMs": 3790,
+          "endMs": 3873
+        },
+        {
+          "text": "水",
+          "startMs": 3872,
+          "endMs": 4110
+        },
+        {
+          "text": "如果",
+          "startMs": 4566,
+          "endMs": 4762
+        },
+        {
+          "text": "再",
+          "startMs": 4783,
+          "endMs": 4886
+        },
+        {
+          "text": "不顾",
+          "startMs": 4897,
+          "endMs": 5083
+        },
+        {
+          "text": "身体",
+          "startMs": 5103,
+          "endMs": 5320
+        },
+        {
+          "text": "信号",
+          "startMs": 5331,
+          "endMs": 5786
+        },
+        {
+          "text": "硬",
+          "startMs": 5868,
+          "endMs": 6033
+        },
+        {
+          "text": "灌",
+          "startMs": 6033,
+          "endMs": 6167
+        },
+        {
+          "text": "八",
+          "startMs": 6188,
+          "endMs": 6322
+        },
+        {
+          "text": "大",
+          "startMs": 6322,
+          "endMs": 6446
+        },
+        {
+          "text": "杯",
+          "startMs": 6446,
+          "endMs": 6663
+        },
+        {
+          "text": "反而",
+          "startMs": 6994,
+          "endMs": 7242
+        },
+        {
+          "text": "会",
+          "startMs": 7252,
+          "endMs": 7366
+        },
+        {
+          "text": "稀释",
+          "startMs": 7366,
+          "endMs": 7624
+        },
+        {
+          "text": "血液",
+          "startMs": 7645,
+          "endMs": 7872
+        },
+        {
+          "text": "里",
+          "startMs": 7872,
+          "endMs": 7934
+        },
+        {
+          "text": "的",
+          "startMs": 7934,
+          "endMs": 7986
+        },
+        {
+          "text": "钠",
+          "startMs": 8006,
+          "endMs": 8109
+        },
+        {
+          "text": "离子",
+          "startMs": 8110,
+          "endMs": 8461
+        },
+        {
+          "text": "引发",
+          "startMs": 8709,
+          "endMs": 8988
+        },
+        {
+          "text": "低",
+          "startMs": 9008,
+          "endMs": 9142
+        },
+        {
+          "text": "钠",
+          "startMs": 9143,
+          "endMs": 9257
+        },
+        {
+          "text": "水",
+          "startMs": 9256,
+          "endMs": 9442
+        },
+        {
+          "text": "中毒",
+          "startMs": 9452,
+          "endMs": 9834
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-body",
+      "type": "video",
+      "narration": "那到底该喝多少？其实你的大脑进化了上百万年，早就自带最精准的传感器：看尿液呈淡柠檬黄、感觉口渴就小口慢饮，完全不用死磕数字！",
+      "visual": {
+        "kicker": "最科学判断法",
+        "title": "淡柠檬黄 + 听身体信号，小口慢饮！",
+        "titleAt": "淡柠檬黄",
+        "emphasis": [
+          "最精准的传感器",
+          "淡柠檬黄",
+          "小口慢饮"
+        ],
+        "redWords": [
+          "不用死磕数字"
+        ],
+        "video": {
+          "src": "episodes/eight-glasses-water-myth/clips/clip2_hydration_balance.mp4",
+          "fallbackImage": "episodes/eight-glasses-water-myth/images/water_balance_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：晶莹清澈的慢动作水流轻轻落入发光人体水循环光影剪影中，呈现温和平衡的青蓝色水波与和谐光晕",
+          "layout": "framed",
+          "badge": "✅ 科学补水法",
+          "caption": "口渴即饮 · 小口慢喝 · 尿液淡柠檬黄就是完美状态",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "小口慢饮",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/eight-glasses-water-myth/scene-4-video-body.mp3",
+      "durationInSeconds": 10.78,
+      "durationInFrames": 324,
+      "startFrame": 958,
+      "words": [
+        {
+          "text": "那",
+          "startMs": 91,
+          "endMs": 256
+        },
+        {
+          "text": "到底",
+          "startMs": 267,
+          "endMs": 484
+        },
+        {
+          "text": "该",
+          "startMs": 505,
+          "endMs": 598
+        },
+        {
+          "text": "喝",
+          "startMs": 598,
+          "endMs": 722
+        },
+        {
+          "text": "多少",
+          "startMs": 732,
+          "endMs": 1083
+        },
+        {
+          "text": "其实",
+          "startMs": 1550,
+          "endMs": 1850
+        },
+        {
+          "text": "你",
+          "startMs": 1870,
+          "endMs": 1953
+        },
+        {
+          "text": "的",
+          "startMs": 1952,
+          "endMs": 2035
+        },
+        {
+          "text": "大脑",
+          "startMs": 2045,
+          "endMs": 2386
+        },
+        {
+          "text": "进化",
+          "startMs": 2407,
+          "endMs": 2645
+        },
+        {
+          "text": "了",
+          "startMs": 2645,
+          "endMs": 2697
+        },
+        {
+          "text": "上",
+          "startMs": 2717,
+          "endMs": 2913
+        },
+        {
+          "text": "百万年",
+          "startMs": 2913,
+          "endMs": 3419
+        },
+        {
+          "text": "早",
+          "startMs": 3657,
+          "endMs": 3864
+        },
+        {
+          "text": "就",
+          "startMs": 3864,
+          "endMs": 3957
+        },
+        {
+          "text": "自",
+          "startMs": 3967,
+          "endMs": 4081
+        },
+        {
+          "text": "带",
+          "startMs": 4081,
+          "endMs": 4205
+        },
+        {
+          "text": "最",
+          "startMs": 4225,
+          "endMs": 4401
+        },
+        {
+          "text": "精准",
+          "startMs": 4401,
+          "endMs": 4628
+        },
+        {
+          "text": "的",
+          "startMs": 4628,
+          "endMs": 4680
+        },
+        {
+          "text": "传感器",
+          "startMs": 4690,
+          "endMs": 5196
+        },
+        {
+          "text": "看",
+          "startMs": 5537,
+          "endMs": 5744
+        },
+        {
+          "text": "尿液",
+          "startMs": 5744,
+          "endMs": 6064
+        },
+        {
+          "text": "呈",
+          "startMs": 6085,
+          "endMs": 6250
+        },
+        {
+          "text": "淡",
+          "startMs": 6260,
+          "endMs": 6384
+        },
+        {
+          "text": "柠檬黄",
+          "startMs": 6384,
+          "endMs": 6911
+        },
+        {
+          "text": "感觉",
+          "startMs": 7159,
+          "endMs": 7417
+        },
+        {
+          "text": "口渴",
+          "startMs": 7428,
+          "endMs": 7707
+        },
+        {
+          "text": "就",
+          "startMs": 7727,
+          "endMs": 7799
+        },
+        {
+          "text": "小口",
+          "startMs": 7800,
+          "endMs": 8069
+        },
+        {
+          "text": "慢",
+          "startMs": 8078,
+          "endMs": 8243
+        },
+        {
+          "text": "饮",
+          "startMs": 8244,
+          "endMs": 8389
+        },
+        {
+          "text": "完全",
+          "startMs": 8636,
+          "endMs": 9008
+        },
+        {
+          "text": "不用",
+          "startMs": 9019,
+          "endMs": 9164
+        },
+        {
+          "text": "死磕",
+          "startMs": 9184,
+          "endMs": 9494
+        },
+        {
+          "text": "数字",
+          "startMs": 9504,
+          "endMs": 9814
+        }
+      ]
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "这下彻底明白了吧！点个推荐，转给天天催你喝八杯水的家人看看！",
+      "visual": {
+        "kicker": "硬核健康科普",
+        "emphasis": [
+          "点个推荐",
+          "催你喝八杯水",
+          "家人看看"
+        ],
+        "engagePrompt": {
+          "text": "👍 点个推荐 · 转给爱催喝水的家人！",
+          "at": "点个推荐",
+          "icon": "❤️",
+          "tone": "red"
+        },
+        "checklist": [
+          {
+            "text": "1945 原文说的是总需水量，饭菜果蔬已占大头",
+            "tone": "yellow"
+          },
+          {
+            "text": "不渴硬灌反而稀释血钠、加重肾脏排水负担",
+            "tone": "red"
+          },
+          {
+            "text": "记住黄金标准：感觉渴就小口喝，尿液淡柠檬黄即可",
+            "tone": "green"
+          }
+        ],
+        "question": "你平时是口渴才喝（扣 1），还是每天硬灌满 8 杯水（扣 2）？快转给家人看看！",
+        "cta": "点个推荐 · 转给家人"
+      },
+      "audioFile": "episodes/eight-glasses-water-myth/scene-5-outro.mp3",
+      "durationInSeconds": 5.434,
+      "durationInFrames": 164,
+      "startFrame": 1282,
+      "words": [
+        {
+          "text": "这",
+          "startMs": 91,
+          "endMs": 339
+        },
+        {
+          "text": "下",
+          "startMs": 339,
+          "endMs": 442
+        },
+        {
+          "text": "彻底",
+          "startMs": 463,
+          "endMs": 721
+        },
+        {
+          "text": "明白了吧",
+          "startMs": 732,
+          "endMs": 1331
+        },
+        {
+          "text": "点",
+          "startMs": 1798,
+          "endMs": 1953
+        },
+        {
+          "text": "个",
+          "startMs": 1952,
+          "endMs": 2004
+        },
+        {
+          "text": "推荐",
+          "startMs": 2014,
+          "endMs": 2386
+        },
+        {
+          "text": "转给",
+          "startMs": 2717,
+          "endMs": 2965
+        },
+        {
+          "text": "天天",
+          "startMs": 2986,
+          "endMs": 3224
+        },
+        {
+          "text": "催",
+          "startMs": 3233,
+          "endMs": 3357
+        },
+        {
+          "text": "你",
+          "startMs": 3357,
+          "endMs": 3419
+        },
+        {
+          "text": "喝",
+          "startMs": 3430,
+          "endMs": 3544
+        },
+        {
+          "text": "八",
+          "startMs": 3543,
+          "endMs": 3646
+        },
+        {
+          "text": "杯",
+          "startMs": 3647,
+          "endMs": 3750
+        },
+        {
+          "text": "水",
+          "startMs": 3750,
+          "endMs": 3874
+        },
+        {
+          "text": "的",
+          "startMs": 3874,
+          "endMs": 3926
+        },
+        {
+          "text": "家人",
+          "startMs": 3936,
+          "endMs": 4101
+        },
+        {
+          "text": "看看",
+          "startMs": 4112,
+          "endMs": 4432
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/suspense_reveal.mp3",
+  "totalDurationInFrames": 1446
+}

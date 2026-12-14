@@ -1,0 +1,1567 @@
+{
+  "slug": "airplane-window-hole",
+  "title": "飞机窗户底下为何都有小孔？堵住会怎样？",
+  "coverTitle": [
+    "飞机窗户底下",
+    "为什么都有小孔？",
+    "千万别乱堵！"
+  ],
+  "topic": "万米高空救你一命的 1 毫米保命设计！",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "apple",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "future_minimal",
+  "bgmVolume": 0.38,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "hook",
+      "narration": "飞机窗户底下那个一毫米的小孔，在万米高空其实是救你一命的保命阀！千万别以为是做工瑕疵，在零下五十度的高空里，没有它整扇窗户都可能撑不住！",
+      "visual": {
+        "kicker": "航空冷知识",
+        "bgImage": "episodes/airplane-window-hole/images/window_view.jpg",
+        "emphasis": [
+          "一毫米的小孔",
+          "万米高空",
+          "保命阀"
+        ],
+        "redWords": [
+          "做工瑕疵",
+          "救你一命"
+        ],
+        "lines": [
+          {
+            "text": "飞机窗 1 毫米保命小孔！",
+            "tone": "yellow",
+            "at": "一毫米的小孔"
+          },
+          {
+            "text": "绝不是做工瑕疵",
+            "tone": "red",
+            "at": "做工瑕疵"
+          },
+          {
+            "text": "万米高空全靠它撑住",
+            "tone": "white",
+            "at": "撑不住"
+          }
+        ],
+        "stat": {
+          "value": 3,
+          "suffix": "层玻璃",
+          "label": "民航客机舷窗其实由三层特制亚克力复合而成",
+          "at": "保命阀"
+        },
+        "sticker": {
+          "emoji": "✈️",
+          "text": "救命小孔",
+          "at": "救你一命"
+        }
+      },
+      "audioFile": "episodes/airplane-window-hole/scene-1-hook.mp3",
+      "durationInSeconds": 11.576,
+      "durationInFrames": 348,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "飞机",
+          "startMs": 92,
+          "endMs": 420
+        },
+        {
+          "text": "窗户",
+          "startMs": 431,
+          "endMs": 696
+        },
+        {
+          "text": "底下",
+          "startMs": 707,
+          "endMs": 1184
+        },
+        {
+          "text": "那个",
+          "startMs": 1279,
+          "endMs": 1523
+        },
+        {
+          "text": "一毫米",
+          "startMs": 1544,
+          "endMs": 1872
+        },
+        {
+          "text": "的",
+          "startMs": 1872,
+          "endMs": 1925
+        },
+        {
+          "text": "小孔",
+          "startMs": 1936,
+          "endMs": 2349
+        },
+        {
+          "text": "在",
+          "startMs": 2709,
+          "endMs": 2826
+        },
+        {
+          "text": "万米",
+          "startMs": 2836,
+          "endMs": 3027
+        },
+        {
+          "text": "高空",
+          "startMs": 3037,
+          "endMs": 3440
+        },
+        {
+          "text": "其实",
+          "startMs": 3535,
+          "endMs": 3821
+        },
+        {
+          "text": "是",
+          "startMs": 3832,
+          "endMs": 3938
+        },
+        {
+          "text": "救",
+          "startMs": 3938,
+          "endMs": 4150
+        },
+        {
+          "text": "你",
+          "startMs": 4150,
+          "endMs": 4235
+        },
+        {
+          "text": "一",
+          "startMs": 4245,
+          "endMs": 4330
+        },
+        {
+          "text": "命",
+          "startMs": 4330,
+          "endMs": 4415
+        },
+        {
+          "text": "的",
+          "startMs": 4414,
+          "endMs": 4478
+        },
+        {
+          "text": "保命",
+          "startMs": 4489,
+          "endMs": 4743
+        },
+        {
+          "text": "阀",
+          "startMs": 4743,
+          "endMs": 4997
+        },
+        {
+          "text": "千万",
+          "startMs": 5466,
+          "endMs": 5816
+        },
+        {
+          "text": "别",
+          "startMs": 5826,
+          "endMs": 5932
+        },
+        {
+          "text": "以为",
+          "startMs": 5932,
+          "endMs": 6102
+        },
+        {
+          "text": "是",
+          "startMs": 6123,
+          "endMs": 6208
+        },
+        {
+          "text": "做工",
+          "startMs": 6218,
+          "endMs": 6451
+        },
+        {
+          "text": "瑕疵",
+          "startMs": 6462,
+          "endMs": 6907
+        },
+        {
+          "text": "在",
+          "startMs": 7076,
+          "endMs": 7224
+        },
+        {
+          "text": "零下五十度",
+          "startMs": 7235,
+          "endMs": 7796
+        },
+        {
+          "text": "的",
+          "startMs": 7797,
+          "endMs": 7861
+        },
+        {
+          "text": "高空",
+          "startMs": 7871,
+          "endMs": 8178
+        },
+        {
+          "text": "里",
+          "startMs": 8178,
+          "endMs": 8348
+        },
+        {
+          "text": "没有",
+          "startMs": 8644,
+          "endMs": 8845
+        },
+        {
+          "text": "它",
+          "startMs": 8856,
+          "endMs": 8962
+        },
+        {
+          "text": "整",
+          "startMs": 8983,
+          "endMs": 9142
+        },
+        {
+          "text": "扇",
+          "startMs": 9142,
+          "endMs": 9290
+        },
+        {
+          "text": "窗户",
+          "startMs": 9301,
+          "endMs": 9704
+        },
+        {
+          "text": "都",
+          "startMs": 9799,
+          "endMs": 9916
+        },
+        {
+          "text": "可能",
+          "startMs": 9926,
+          "endMs": 10085
+        },
+        {
+          "text": "撑",
+          "startMs": 10095,
+          "endMs": 10254
+        },
+        {
+          "text": "不",
+          "startMs": 10254,
+          "endMs": 10328
+        },
+        {
+          "text": "住",
+          "startMs": 10328,
+          "endMs": 10498
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-cabin",
+      "type": "media",
+      "narration": "近看客机舷窗实拍，它可不是普通玻璃，而是由外、中、内三层高强度亚克力板组成。最里面你能摸到的这层其实只是防刮挡板，真正带小孔的是藏在中间的那一层！",
+      "visual": {
+        "kicker": "舷窗结构",
+        "title": "你摸到的只是「防刮壳」",
+        "titleAt": "三层",
+        "emphasis": [
+          "三层高强度",
+          "防刮挡板",
+          "中间的那一层"
+        ],
+        "redWords": [
+          "不是普通玻璃"
+        ],
+        "media": {
+          "src": "episodes/airplane-window-hole/images/window_cabin.jpg",
+          "aspect": "4:3",
+          "badge": "客机舷窗内部实拍",
+          "caption": "客机舷窗为圆角三层亚克力设计，小孔位于中层底部",
+          "pan": "zoom-in",
+          "at": "客机舷窗"
+        },
+        "explain": {
+          "text": "学名叫「呼吸孔 / 泄压孔」，专门负责气压平衡",
+          "at": "中间的那一层"
+        }
+      },
+      "audioFile": "episodes/airplane-window-hole/scene-2-media-cabin.mp3",
+      "durationInSeconds": 13.064,
+      "durationInFrames": 392,
+      "startFrame": 348,
+      "words": [
+        {
+          "text": "近",
+          "startMs": 92,
+          "endMs": 272
+        },
+        {
+          "text": "看",
+          "startMs": 272,
+          "endMs": 463
+        },
+        {
+          "text": "客机",
+          "startMs": 474,
+          "endMs": 824
+        },
+        {
+          "text": "舷窗",
+          "startMs": 844,
+          "endMs": 1141
+        },
+        {
+          "text": "实拍",
+          "startMs": 1152,
+          "endMs": 1533
+        },
+        {
+          "text": "它",
+          "startMs": 1703,
+          "endMs": 1851
+        },
+        {
+          "text": "可",
+          "startMs": 1861,
+          "endMs": 1956
+        },
+        {
+          "text": "不是",
+          "startMs": 1957,
+          "endMs": 2127
+        },
+        {
+          "text": "普通",
+          "startMs": 2147,
+          "endMs": 2412
+        },
+        {
+          "text": "玻璃",
+          "startMs": 2423,
+          "endMs": 2677
+        },
+        {
+          "text": "而是",
+          "startMs": 3006,
+          "endMs": 3292
+        },
+        {
+          "text": "由",
+          "startMs": 3302,
+          "endMs": 3429
+        },
+        {
+          "text": "外",
+          "startMs": 3429,
+          "endMs": 3651
+        },
+        {
+          "text": "中",
+          "startMs": 3895,
+          "endMs": 4213
+        },
+        {
+          "text": "内",
+          "startMs": 4531,
+          "endMs": 4690
+        },
+        {
+          "text": "三",
+          "startMs": 4700,
+          "endMs": 4922
+        },
+        {
+          "text": "层",
+          "startMs": 4923,
+          "endMs": 5093
+        },
+        {
+          "text": "高强度",
+          "startMs": 5114,
+          "endMs": 5570
+        },
+        {
+          "text": "亚克力",
+          "startMs": 5590,
+          "endMs": 5908
+        },
+        {
+          "text": "板",
+          "startMs": 5908,
+          "endMs": 6035
+        },
+        {
+          "text": "组成",
+          "startMs": 6046,
+          "endMs": 6417
+        },
+        {
+          "text": "最",
+          "startMs": 6896,
+          "endMs": 7097
+        },
+        {
+          "text": "里面",
+          "startMs": 7097,
+          "endMs": 7267
+        },
+        {
+          "text": "你",
+          "startMs": 7288,
+          "endMs": 7362
+        },
+        {
+          "text": "能",
+          "startMs": 7362,
+          "endMs": 7447
+        },
+        {
+          "text": "摸到",
+          "startMs": 7458,
+          "endMs": 7670
+        },
+        {
+          "text": "的",
+          "startMs": 7670,
+          "endMs": 7723
+        },
+        {
+          "text": "这",
+          "startMs": 7733,
+          "endMs": 7860
+        },
+        {
+          "text": "层",
+          "startMs": 7860,
+          "endMs": 8167
+        },
+        {
+          "text": "其实",
+          "startMs": 8252,
+          "endMs": 8527
+        },
+        {
+          "text": "只是",
+          "startMs": 8538,
+          "endMs": 8676
+        },
+        {
+          "text": "防刮",
+          "startMs": 8697,
+          "endMs": 8930
+        },
+        {
+          "text": "挡板",
+          "startMs": 8941,
+          "endMs": 9333
+        },
+        {
+          "text": "真正",
+          "startMs": 9703,
+          "endMs": 10106
+        },
+        {
+          "text": "带",
+          "startMs": 10117,
+          "endMs": 10223
+        },
+        {
+          "text": "小孔",
+          "startMs": 10222,
+          "endMs": 10508
+        },
+        {
+          "text": "的",
+          "startMs": 10508,
+          "endMs": 10582
+        },
+        {
+          "text": "是",
+          "startMs": 10583,
+          "endMs": 10869
+        },
+        {
+          "text": "藏",
+          "startMs": 10964,
+          "endMs": 11186
+        },
+        {
+          "text": "在",
+          "startMs": 11186,
+          "endMs": 11250
+        },
+        {
+          "text": "中间",
+          "startMs": 11261,
+          "endMs": 11568
+        },
+        {
+          "text": "的",
+          "startMs": 11568,
+          "endMs": 11632
+        },
+        {
+          "text": "那",
+          "startMs": 11642,
+          "endMs": 11716
+        },
+        {
+          "text": "一",
+          "startMs": 11716,
+          "endMs": 11780
+        },
+        {
+          "text": "层",
+          "startMs": 11780,
+          "endMs": 12002
+        }
+      ]
+    },
+    {
+      "id": "scene-3-flow",
+      "type": "flow",
+      "narration": "飞机飞到一万米高空，机舱内加压而机外极度稀薄，每扇窗户都要扛住好几吨的巨大气压差。小孔让客舱空气进入中层和外层之间，把全部气压死死压在最厚的外层板上！",
+      "visual": {
+        "kicker": "核心原理",
+        "title": "1 毫米小孔如何扛住几吨气压？",
+        "titleAt": "气压差",
+        "emphasis": [
+          "一万米高空",
+          "气压差",
+          "最厚的外层板"
+        ],
+        "redWords": [
+          "好几吨"
+        ],
+        "nodes": [
+          {
+            "icon": "🛡️",
+            "title": "1. 外层板：主力抗压盾",
+            "desc": "独扛万米高空内外数吨级气压差",
+            "at": "外层板"
+          },
+          {
+            "icon": "🔘",
+            "title": "2. 中层板 + 呼吸孔：备胎防线",
+            "desc": "靠小孔平衡气压，平时零负担；万一外层破裂立刻顶上",
+            "at": "小孔让"
+          },
+          {
+            "icon": "🪟",
+            "title": "3. 内层板：防划伤护罩",
+            "desc": "防止乘客手贱乱抠或刮花核心承压层",
+            "at": "气压差"
+          }
+        ]
+      },
+      "audioFile": "episodes/airplane-window-hole/scene-3-flow.mp3",
+      "durationInSeconds": 13.976,
+      "durationInFrames": 420,
+      "startFrame": 740,
+      "words": [
+        {
+          "text": "飞机",
+          "startMs": 92,
+          "endMs": 431
+        },
+        {
+          "text": "飞到",
+          "startMs": 442,
+          "endMs": 664
+        },
+        {
+          "text": "一万",
+          "startMs": 686,
+          "endMs": 930
+        },
+        {
+          "text": "米",
+          "startMs": 929,
+          "endMs": 1003
+        },
+        {
+          "text": "高空",
+          "startMs": 1014,
+          "endMs": 1438
+        },
+        {
+          "text": "机舱",
+          "startMs": 1734,
+          "endMs": 2052
+        },
+        {
+          "text": "内",
+          "startMs": 2052,
+          "endMs": 2169
+        },
+        {
+          "text": "加压",
+          "startMs": 2179,
+          "endMs": 2603
+        },
+        {
+          "text": "而",
+          "startMs": 2688,
+          "endMs": 2858
+        },
+        {
+          "text": "机外",
+          "startMs": 2857,
+          "endMs": 3122
+        },
+        {
+          "text": "极度",
+          "startMs": 3143,
+          "endMs": 3408
+        },
+        {
+          "text": "稀薄",
+          "startMs": 3419,
+          "endMs": 3843
+        },
+        {
+          "text": "每",
+          "startMs": 4065,
+          "endMs": 4277
+        },
+        {
+          "text": "扇",
+          "startMs": 4277,
+          "endMs": 4425
+        },
+        {
+          "text": "窗户",
+          "startMs": 4436,
+          "endMs": 4870
+        },
+        {
+          "text": "都",
+          "startMs": 4965,
+          "endMs": 5071
+        },
+        {
+          "text": "要",
+          "startMs": 5071,
+          "endMs": 5156
+        },
+        {
+          "text": "扛住",
+          "startMs": 5167,
+          "endMs": 5464
+        },
+        {
+          "text": "好几",
+          "startMs": 5484,
+          "endMs": 5749
+        },
+        {
+          "text": "吨",
+          "startMs": 5749,
+          "endMs": 5876
+        },
+        {
+          "text": "的",
+          "startMs": 5876,
+          "endMs": 6014
+        },
+        {
+          "text": "巨大",
+          "startMs": 6035,
+          "endMs": 6342
+        },
+        {
+          "text": "气",
+          "startMs": 6353,
+          "endMs": 6501
+        },
+        {
+          "text": "压差",
+          "startMs": 6501,
+          "endMs": 6861
+        },
+        {
+          "text": "小孔",
+          "startMs": 7330,
+          "endMs": 7733
+        },
+        {
+          "text": "让",
+          "startMs": 7754,
+          "endMs": 7849
+        },
+        {
+          "text": "客舱",
+          "startMs": 7860,
+          "endMs": 8135
+        },
+        {
+          "text": "空气",
+          "startMs": 8146,
+          "endMs": 8633
+        },
+        {
+          "text": "进入",
+          "startMs": 8729,
+          "endMs": 9015
+        },
+        {
+          "text": "中层",
+          "startMs": 9025,
+          "endMs": 9449
+        },
+        {
+          "text": "和",
+          "startMs": 9470,
+          "endMs": 9544
+        },
+        {
+          "text": "外层",
+          "startMs": 9555,
+          "endMs": 9809
+        },
+        {
+          "text": "之间",
+          "startMs": 9820,
+          "endMs": 10159
+        },
+        {
+          "text": "把",
+          "startMs": 10403,
+          "endMs": 10530
+        },
+        {
+          "text": "全部",
+          "startMs": 10540,
+          "endMs": 10858
+        },
+        {
+          "text": "气压",
+          "startMs": 10869,
+          "endMs": 11229
+        },
+        {
+          "text": "死死压",
+          "startMs": 11324,
+          "endMs": 11790
+        },
+        {
+          "text": "在",
+          "startMs": 11801,
+          "endMs": 11907
+        },
+        {
+          "text": "最",
+          "startMs": 11928,
+          "endMs": 12098
+        },
+        {
+          "text": "厚",
+          "startMs": 12097,
+          "endMs": 12224
+        },
+        {
+          "text": "的",
+          "startMs": 12225,
+          "endMs": 12278
+        },
+        {
+          "text": "外层",
+          "startMs": 12299,
+          "endMs": 12553
+        },
+        {
+          "text": "板",
+          "startMs": 12553,
+          "endMs": 12712
+        },
+        {
+          "text": "上",
+          "startMs": 12712,
+          "endMs": 12903
+        }
+      ]
+    },
+    {
+      "id": "scene-4-media-view",
+      "type": "media",
+      "narration": "除了保命泄压，这个小孔还有第二个神仙功能：防起雾结冰！高空机外动辄零下五十多度，如果没有这个小孔排走夹层里的湿气，窗户很快就会结满厚厚冰霜，你啥风景都看不见！",
+      "visual": {
+        "kicker": "第二功能",
+        "title": "零下 55°C 依然高清不结霜",
+        "titleAt": "防起雾",
+        "emphasis": [
+          "防起雾结冰",
+          "排走夹层里的湿气",
+          "风景"
+        ],
+        "redWords": [
+          "零下五十多度"
+        ],
+        "media": {
+          "src": "episodes/airplane-window-hole/images/window_view.jpg",
+          "aspect": "16:9",
+          "badge": "万米高空窗外实拍",
+          "caption": "呼吸孔持续排出水汽，保证云海视野清晰不起雾",
+          "pan": "pan-right",
+          "at": "风景"
+        },
+        "explain": {
+          "text": "下次看见小孔周围结出小冰花，正是它在努力除湿",
+          "at": "结满厚厚冰霜"
+        }
+      },
+      "audioFile": "episodes/airplane-window-hole/scene-4-media-view.mp3",
+      "durationInSeconds": 13.472,
+      "durationInFrames": 405,
+      "startFrame": 1160,
+      "words": [
+        {
+          "text": "除了",
+          "startMs": 92,
+          "endMs": 304
+        },
+        {
+          "text": "保命",
+          "startMs": 315,
+          "endMs": 537
+        },
+        {
+          "text": "泄压",
+          "startMs": 537,
+          "endMs": 918
+        },
+        {
+          "text": "这个",
+          "startMs": 1236,
+          "endMs": 1437
+        },
+        {
+          "text": "小孔",
+          "startMs": 1448,
+          "endMs": 1893
+        },
+        {
+          "text": "还有",
+          "startMs": 1989,
+          "endMs": 2233
+        },
+        {
+          "text": "第二个",
+          "startMs": 2243,
+          "endMs": 2550
+        },
+        {
+          "text": "神仙",
+          "startMs": 2571,
+          "endMs": 2825
+        },
+        {
+          "text": "功能",
+          "startMs": 2836,
+          "endMs": 3186
+        },
+        {
+          "text": "防",
+          "startMs": 3366,
+          "endMs": 3631
+        },
+        {
+          "text": "起",
+          "startMs": 3630,
+          "endMs": 3778
+        },
+        {
+          "text": "雾结冰",
+          "startMs": 3800,
+          "endMs": 4319
+        },
+        {
+          "text": "高空",
+          "startMs": 4799,
+          "endMs": 5117
+        },
+        {
+          "text": "机外",
+          "startMs": 5127,
+          "endMs": 5445
+        },
+        {
+          "text": "动辄",
+          "startMs": 5530,
+          "endMs": 5827
+        },
+        {
+          "text": "零下",
+          "startMs": 5837,
+          "endMs": 6091
+        },
+        {
+          "text": "五十多",
+          "startMs": 6112,
+          "endMs": 6409
+        },
+        {
+          "text": "度",
+          "startMs": 6409,
+          "endMs": 6547
+        },
+        {
+          "text": "如果",
+          "startMs": 6864,
+          "endMs": 7065
+        },
+        {
+          "text": "没有",
+          "startMs": 7076,
+          "endMs": 7256
+        },
+        {
+          "text": "这个",
+          "startMs": 7267,
+          "endMs": 7405
+        },
+        {
+          "text": "小孔",
+          "startMs": 7415,
+          "endMs": 7722
+        },
+        {
+          "text": "排走",
+          "startMs": 7722,
+          "endMs": 8019
+        },
+        {
+          "text": "夹层",
+          "startMs": 8040,
+          "endMs": 8337
+        },
+        {
+          "text": "里",
+          "startMs": 8337,
+          "endMs": 8401
+        },
+        {
+          "text": "的",
+          "startMs": 8400,
+          "endMs": 8453
+        },
+        {
+          "text": "湿气",
+          "startMs": 8464,
+          "endMs": 8877
+        },
+        {
+          "text": "窗户",
+          "startMs": 9131,
+          "endMs": 9438
+        },
+        {
+          "text": "很快",
+          "startMs": 9460,
+          "endMs": 9778
+        },
+        {
+          "text": "就",
+          "startMs": 9788,
+          "endMs": 9862
+        },
+        {
+          "text": "会",
+          "startMs": 9862,
+          "endMs": 9947
+        },
+        {
+          "text": "结满",
+          "startMs": 9958,
+          "endMs": 10170
+        },
+        {
+          "text": "厚",
+          "startMs": 10191,
+          "endMs": 10318
+        },
+        {
+          "text": "厚",
+          "startMs": 10318,
+          "endMs": 10413
+        },
+        {
+          "text": "冰霜",
+          "startMs": 10424,
+          "endMs": 10795
+        },
+        {
+          "text": "你",
+          "startMs": 11102,
+          "endMs": 11250
+        },
+        {
+          "text": "啥",
+          "startMs": 11250,
+          "endMs": 11420
+        },
+        {
+          "text": "风景",
+          "startMs": 11430,
+          "endMs": 11801
+        },
+        {
+          "text": "都",
+          "startMs": 11886,
+          "endMs": 12013
+        },
+        {
+          "text": "看",
+          "startMs": 12023,
+          "endMs": 12161
+        },
+        {
+          "text": "不见",
+          "startMs": 12161,
+          "endMs": 12405
+        }
+      ]
+    },
+    {
+      "id": "scene-5-versus",
+      "type": "versus",
+      "narration": "那如果真有人恶作剧把它堵住会怎样？虽然飞机不会立刻坠毁，但中层和外层气压失衡，夹层会疯狂起雾结冰，更会失去双保险备份，属于严重危及飞行安全的行为！",
+      "visual": {
+        "kicker": "安全红线",
+        "title": "畅通呼吸孔 vs 人为堵住",
+        "titleAt": "堵住会怎样",
+        "emphasis": [
+          "气压失衡",
+          "双保险备份"
+        ],
+        "redWords": [
+          "危及飞行安全"
+        ],
+        "left": {
+          "name": "强行堵住小孔",
+          "tag": "破坏压力平衡",
+          "badge": "危险行为",
+          "at": "堵住",
+          "points": [
+            {
+              "text": "夹层水汽排不出，瞬间起雾结冰",
+              "at": "起雾结冰"
+            },
+            {
+              "text": "中层失去零压待命的双保险状态",
+              "at": "双保险"
+            }
+          ]
+        },
+        "right": {
+          "name": "保持呼吸孔畅通",
+          "tag": "航空冗余设计",
+          "badge": "安全满分",
+          "at": "双保险",
+          "points": [
+            {
+              "text": "外层独扛气压，中层随时热备",
+              "at": "双保险"
+            },
+            {
+              "text": "自动除湿，高空大片随手拍",
+              "at": "飞行安全"
+            }
+          ]
+        },
+        "verdict": {
+          "text": "内层板其实挡着小孔，普通乘客根本抠不到中层",
+          "at": "飞行安全"
+        }
+      },
+      "audioFile": "episodes/airplane-window-hole/scene-5-versus.mp3",
+      "durationInSeconds": 12.536,
+      "durationInFrames": 377,
+      "startFrame": 1565,
+      "words": [
+        {
+          "text": "那",
+          "startMs": 92,
+          "endMs": 251
+        },
+        {
+          "text": "如果",
+          "startMs": 262,
+          "endMs": 453
+        },
+        {
+          "text": "真",
+          "startMs": 474,
+          "endMs": 633
+        },
+        {
+          "text": "有人",
+          "startMs": 633,
+          "endMs": 824
+        },
+        {
+          "text": "恶作剧",
+          "startMs": 844,
+          "endMs": 1395
+        },
+        {
+          "text": "把",
+          "startMs": 1491,
+          "endMs": 1608
+        },
+        {
+          "text": "它",
+          "startMs": 1607,
+          "endMs": 1702
+        },
+        {
+          "text": "堵住",
+          "startMs": 1713,
+          "endMs": 1967
+        },
+        {
+          "text": "会",
+          "startMs": 1967,
+          "endMs": 2052
+        },
+        {
+          "text": "怎样",
+          "startMs": 2063,
+          "endMs": 2360
+        },
+        {
+          "text": "虽然",
+          "startMs": 2839,
+          "endMs": 3114
+        },
+        {
+          "text": "飞机",
+          "startMs": 3125,
+          "endMs": 3453
+        },
+        {
+          "text": "不会",
+          "startMs": 3475,
+          "endMs": 3676
+        },
+        {
+          "text": "立刻",
+          "startMs": 3686,
+          "endMs": 3866
+        },
+        {
+          "text": "坠毁",
+          "startMs": 3877,
+          "endMs": 4280
+        },
+        {
+          "text": "但",
+          "startMs": 4513,
+          "endMs": 4672
+        },
+        {
+          "text": "中层",
+          "startMs": 4682,
+          "endMs": 5116
+        },
+        {
+          "text": "和",
+          "startMs": 5138,
+          "endMs": 5223
+        },
+        {
+          "text": "外层",
+          "startMs": 5233,
+          "endMs": 5508
+        },
+        {
+          "text": "气压",
+          "startMs": 5530,
+          "endMs": 5742
+        },
+        {
+          "text": "失衡",
+          "startMs": 5752,
+          "endMs": 6208
+        },
+        {
+          "text": "夹层会",
+          "startMs": 6441,
+          "endMs": 6875
+        },
+        {
+          "text": "疯狂",
+          "startMs": 6886,
+          "endMs": 7204
+        },
+        {
+          "text": "起",
+          "startMs": 7214,
+          "endMs": 7362
+        },
+        {
+          "text": "雾",
+          "startMs": 7362,
+          "endMs": 7468
+        },
+        {
+          "text": "结冰",
+          "startMs": 7479,
+          "endMs": 7903
+        },
+        {
+          "text": "更",
+          "startMs": 8072,
+          "endMs": 8242
+        },
+        {
+          "text": "会",
+          "startMs": 8242,
+          "endMs": 8348
+        },
+        {
+          "text": "失去",
+          "startMs": 8358,
+          "endMs": 8602
+        },
+        {
+          "text": "双保险",
+          "startMs": 8623,
+          "endMs": 9047
+        },
+        {
+          "text": "备份",
+          "startMs": 9057,
+          "endMs": 9375
+        },
+        {
+          "text": "属于",
+          "startMs": 9640,
+          "endMs": 9947
+        },
+        {
+          "text": "严重",
+          "startMs": 9968,
+          "endMs": 10265
+        },
+        {
+          "text": "危及",
+          "startMs": 10275,
+          "endMs": 10540
+        },
+        {
+          "text": "飞行",
+          "startMs": 10561,
+          "endMs": 10805
+        },
+        {
+          "text": "安全",
+          "startMs": 10816,
+          "endMs": 11060
+        },
+        {
+          "text": "的",
+          "startMs": 11059,
+          "endMs": 11123
+        },
+        {
+          "text": "行为",
+          "startMs": 11133,
+          "endMs": 11461
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "原来每一毫米航空设计背后都是硬核安全逻辑！记住三点：客机舷窗有三层，小孔在中间层平衡气压并留出安全备份，还能防止高空结霜。你坐飞机更喜欢坐靠窗还是靠过道？评论区投票！",
+      "visual": {
+        "kicker": "涨知识了",
+        "title": "飞机舷窗的 3 个硬核设计",
+        "titleAt": "记住三点",
+        "emphasis": [
+          "有三层",
+          "平衡气压",
+          "评论区"
+        ],
+        "redWords": [
+          "高空结霜"
+        ],
+        "checklist": [
+          {
+            "text": "三层亚克力复合结构，圆角设计防应力集中",
+            "at": "有三层"
+          },
+          {
+            "text": "中层呼吸孔平衡内外压，保留应急双保险",
+            "at": "平衡气压"
+          },
+          {
+            "text": "排出夹层湿气，零下 55°C 照样清晰看云海",
+            "at": "高空结霜"
+          }
+        ],
+        "question": "坐飞机你必选靠窗看风景，还是必选靠过道方便起身？",
+        "cta": "关注@AI风向标 每天看懂身边的硬核科技"
+      },
+      "audioFile": "episodes/airplane-window-hole/scene-6-outro.mp3",
+      "durationInSeconds": 15.824,
+      "durationInFrames": 475,
+      "startFrame": 1942,
+      "words": [
+        {
+          "text": "原来",
+          "startMs": 92,
+          "endMs": 304
+        },
+        {
+          "text": "每",
+          "startMs": 325,
+          "endMs": 473
+        },
+        {
+          "text": "一毫米",
+          "startMs": 474,
+          "endMs": 813
+        },
+        {
+          "text": "航空",
+          "startMs": 834,
+          "endMs": 1078
+        },
+        {
+          "text": "设计",
+          "startMs": 1088,
+          "endMs": 1300
+        },
+        {
+          "text": "背后",
+          "startMs": 1311,
+          "endMs": 1767
+        },
+        {
+          "text": "都是",
+          "startMs": 1861,
+          "endMs": 2126
+        },
+        {
+          "text": "硬核",
+          "startMs": 2147,
+          "endMs": 2454
+        },
+        {
+          "text": "安全",
+          "startMs": 2476,
+          "endMs": 2741
+        },
+        {
+          "text": "逻辑",
+          "startMs": 2751,
+          "endMs": 3101
+        },
+        {
+          "text": "记住",
+          "startMs": 3580,
+          "endMs": 3813
+        },
+        {
+          "text": "三",
+          "startMs": 3824,
+          "endMs": 4015
+        },
+        {
+          "text": "点",
+          "startMs": 4015,
+          "endMs": 4248
+        },
+        {
+          "text": "客机",
+          "startMs": 4544,
+          "endMs": 4851
+        },
+        {
+          "text": "舷窗",
+          "startMs": 4862,
+          "endMs": 5212
+        },
+        {
+          "text": "有",
+          "startMs": 5233,
+          "endMs": 5350
+        },
+        {
+          "text": "三",
+          "startMs": 5360,
+          "endMs": 5582
+        },
+        {
+          "text": "层",
+          "startMs": 5583,
+          "endMs": 5869
+        },
+        {
+          "text": "小孔",
+          "startMs": 6049,
+          "endMs": 6494
+        },
+        {
+          "text": "在",
+          "startMs": 6515,
+          "endMs": 6663
+        },
+        {
+          "text": "中间层",
+          "startMs": 6674,
+          "endMs": 7151
+        },
+        {
+          "text": "平衡",
+          "startMs": 7172,
+          "endMs": 7394
+        },
+        {
+          "text": "气压",
+          "startMs": 7405,
+          "endMs": 7765
+        },
+        {
+          "text": "并",
+          "startMs": 7850,
+          "endMs": 8020
+        },
+        {
+          "text": "留出",
+          "startMs": 8019,
+          "endMs": 8294
+        },
+        {
+          "text": "安全",
+          "startMs": 8316,
+          "endMs": 8581
+        },
+        {
+          "text": "备份",
+          "startMs": 8591,
+          "endMs": 8909
+        },
+        {
+          "text": "还",
+          "startMs": 9121,
+          "endMs": 9280
+        },
+        {
+          "text": "能",
+          "startMs": 9280,
+          "endMs": 9397
+        },
+        {
+          "text": "防止",
+          "startMs": 9407,
+          "endMs": 9757
+        },
+        {
+          "text": "高空",
+          "startMs": 9778,
+          "endMs": 10064
+        },
+        {
+          "text": "结",
+          "startMs": 10074,
+          "endMs": 10190
+        },
+        {
+          "text": "霜",
+          "startMs": 10191,
+          "endMs": 10424
+        },
+        {
+          "text": "你",
+          "startMs": 10900,
+          "endMs": 11133
+        },
+        {
+          "text": "坐",
+          "startMs": 11133,
+          "endMs": 11228
+        },
+        {
+          "text": "飞机",
+          "startMs": 11239,
+          "endMs": 11652
+        },
+        {
+          "text": "更",
+          "startMs": 11748,
+          "endMs": 11907
+        },
+        {
+          "text": "喜欢",
+          "startMs": 11907,
+          "endMs": 12119
+        },
+        {
+          "text": "坐",
+          "startMs": 12140,
+          "endMs": 12204
+        },
+        {
+          "text": "靠",
+          "startMs": 12203,
+          "endMs": 12341
+        },
+        {
+          "text": "窗",
+          "startMs": 12341,
+          "endMs": 12616
+        },
+        {
+          "text": "还是",
+          "startMs": 12701,
+          "endMs": 12913
+        },
+        {
+          "text": "靠",
+          "startMs": 12924,
+          "endMs": 13041
+        },
+        {
+          "text": "过道",
+          "startMs": 13040,
+          "endMs": 13379
+        },
+        {
+          "text": "评论区",
+          "startMs": 13856,
+          "endMs": 14333
+        },
+        {
+          "text": "投票",
+          "startMs": 14343,
+          "endMs": 14746
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav"
+  },
+  "bgmFile": "bgm/future_minimal.mp3",
+  "totalDurationInFrames": 2417
+}

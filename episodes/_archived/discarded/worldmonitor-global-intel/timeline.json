@@ -1,0 +1,1154 @@
+{
+  "slug": "worldmonitor-global-intel",
+  "title": "9.1万星神器！把全球情报中心装进浏览器",
+  "shortTitle": "浏览器打开全球实时态势大屏",
+  "coverTitle": [
+    "9万星神器",
+    "全球情报大屏"
+  ],
+  "coverImage": "episodes/worldmonitor-global-intel/images/tui_map.webp",
+  "coverChips": [
+    {
+      "icon": "🌍",
+      "label": "3D全球态势",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🚢",
+      "label": "航运与光缆",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "📈",
+      "label": "全球金融雷达",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "网页直开免费",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 狂飙 9.1 万星的现象级开源项目 koala73/worldmonitor：打开浏览器就能拥有电影级的全球实时态势感知大屏！支持 3D 地球仪与战术平面图双引擎切换，实时聚合全球海底光缆、航运咽喉、地震灾害、能源管线与美股/港股/A股/大宗商品金融雷达，还能接入本地 Ollama 自动生成每日情报简报，网页直开、桌面端与终端全支持，完全开源免费！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "黑科技",
+    "AI工具",
+    "科技前沿"
+  ],
+  "pinQuestion": "想要这个 GitHub 开源项目地址和部署指南的，评论区直接打【开源】或软件名，我发给你！顺便说说你最想免费平替哪款付费软件？",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破九点一万星！打开电脑浏览器，直接把电影里的全球实时态势大屏搬进自己桌面，而且完全免费开源！",
+      "visual": {
+        "kicker": "GitHub 飙破 9.1 万星 · 全球态势",
+        "emphasis": [
+          "九点一万星",
+          "全球实时态势大屏",
+          "完全免费开源"
+        ],
+        "redWords": [
+          "九点一万星",
+          "完全免费开源"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/worldmonitor-global-intel/images/tui_map.webp",
+            "episodes/worldmonitor-global-intel/images/tui_markets.webp"
+          ],
+          "fallbackImage": "episodes/worldmonitor-global-intel/images/tui_map.webp",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🌍 GitHub 91.5K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 飙破 9.1 万星！",
+            "tone": "yellow",
+            "at": "九点一万星"
+          },
+          {
+            "text": "浏览器里的全球情报大屏！",
+            "tone": "white",
+            "at": "全球实时态势大屏"
+          },
+          {
+            "text": "网页直开 · 完全免费开源！",
+            "tone": "red",
+            "at": "完全免费开源"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "九点一万星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "完全免费开源",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/worldmonitor-global-intel/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.228,
+      "durationInFrames": 277,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "刚刚",
+          "startMs": 91,
+          "endMs": 460
+        },
+        {
+          "text": "飙破",
+          "startMs": 470,
+          "endMs": 808
+        },
+        {
+          "text": "九点一万星",
+          "startMs": 829,
+          "endMs": 1679
+        },
+        {
+          "text": "打开",
+          "startMs": 2141,
+          "endMs": 2469
+        },
+        {
+          "text": "电脑",
+          "startMs": 2490,
+          "endMs": 2736
+        },
+        {
+          "text": "浏览器",
+          "startMs": 2746,
+          "endMs": 3238
+        },
+        {
+          "text": "直接",
+          "startMs": 3566,
+          "endMs": 3822
+        },
+        {
+          "text": "把",
+          "startMs": 3832,
+          "endMs": 3945
+        },
+        {
+          "text": "电影",
+          "startMs": 3965,
+          "endMs": 4201
+        },
+        {
+          "text": "里",
+          "startMs": 4201,
+          "endMs": 4262
+        },
+        {
+          "text": "的",
+          "startMs": 4262,
+          "endMs": 4323
+        },
+        {
+          "text": "全球",
+          "startMs": 4344,
+          "endMs": 4764
+        },
+        {
+          "text": "实时",
+          "startMs": 4785,
+          "endMs": 5062
+        },
+        {
+          "text": "态势",
+          "startMs": 5072,
+          "endMs": 5513
+        },
+        {
+          "text": "大屏",
+          "startMs": 5604,
+          "endMs": 5932
+        },
+        {
+          "text": "搬进",
+          "startMs": 5943,
+          "endMs": 6189
+        },
+        {
+          "text": "自己",
+          "startMs": 6209,
+          "endMs": 6383
+        },
+        {
+          "text": "桌面",
+          "startMs": 6393,
+          "endMs": 6731
+        },
+        {
+          "text": "而且",
+          "startMs": 7059,
+          "endMs": 7336
+        },
+        {
+          "text": "完全",
+          "startMs": 7357,
+          "endMs": 7675
+        },
+        {
+          "text": "免费",
+          "startMs": 7684,
+          "endMs": 7930
+        },
+        {
+          "text": "开源",
+          "startMs": 7941,
+          "endMs": 8320
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-map",
+      "type": "media",
+      "narration": "直接看官方实机界面！它把全球海底光缆、航运咽喉、地震气象和能源管线全部融进一张实时地图，还能一键切三维地球！",
+      "visual": {
+        "kicker": "双地图引擎 · 25+ 实时图层",
+        "title": "海底光缆 · 航运咽喉 · 气象灾害一图看穿",
+        "titleAt": "官方实机界面",
+        "bgImage": "episodes/worldmonitor-global-intel/images/tui_overview.webp",
+        "emphasis": [
+          "官方实机界面",
+          "海底光缆",
+          "航运咽喉",
+          "三维地球"
+        ],
+        "redWords": [
+          "官方实机界面"
+        ],
+        "media": {
+          "src": "episodes/worldmonitor-global-intel/images/tui_map.webp",
+          "aspect": "16:9",
+          "badge": "🛰️ World Monitor 实机态势图",
+          "caption": "koala73/worldmonitor · 91.5K Stars 实时基础设施与灾害追踪",
+          "pan": "zoom-in",
+          "at": "官方实机界面",
+          "spotlight": {
+            "x": 85,
+            "y": 42,
+            "size": 210,
+            "label": "25+ 基础设施与自然灾害图层",
+            "at": "海底光缆"
+          }
+        },
+        "explain": {
+          "text": "支持 3D 地球仪与 WebGL 平面图一键切换，全网公开态势实时刷新",
+          "at": "三维地球"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "官方实机界面",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/worldmonitor-global-intel/scene-2-media-map.mp3",
+      "durationInSeconds": 9.868,
+      "durationInFrames": 297,
+      "startFrame": 277,
+      "words": [
+        {
+          "text": "直接",
+          "startMs": 91,
+          "endMs": 347
+        },
+        {
+          "text": "看",
+          "startMs": 357,
+          "endMs": 500
+        },
+        {
+          "text": "官方",
+          "startMs": 521,
+          "endMs": 798
+        },
+        {
+          "text": "实机",
+          "startMs": 808,
+          "endMs": 1095
+        },
+        {
+          "text": "界面",
+          "startMs": 1105,
+          "endMs": 1412
+        },
+        {
+          "text": "它",
+          "startMs": 1875,
+          "endMs": 1998
+        },
+        {
+          "text": "把",
+          "startMs": 1998,
+          "endMs": 2080
+        },
+        {
+          "text": "全球",
+          "startMs": 2100,
+          "endMs": 2469
+        },
+        {
+          "text": "海底",
+          "startMs": 2490,
+          "endMs": 2756
+        },
+        {
+          "text": "光缆",
+          "startMs": 2766,
+          "endMs": 3114
+        },
+        {
+          "text": "航运",
+          "startMs": 3391,
+          "endMs": 3719
+        },
+        {
+          "text": "咽喉",
+          "startMs": 3730,
+          "endMs": 4201
+        },
+        {
+          "text": "地震",
+          "startMs": 4467,
+          "endMs": 4733
+        },
+        {
+          "text": "气象",
+          "startMs": 4744,
+          "endMs": 5082
+        },
+        {
+          "text": "和",
+          "startMs": 5102,
+          "endMs": 5174
+        },
+        {
+          "text": "能源",
+          "startMs": 5184,
+          "endMs": 5399
+        },
+        {
+          "text": "管线",
+          "startMs": 5410,
+          "endMs": 5799
+        },
+        {
+          "text": "全部",
+          "startMs": 5881,
+          "endMs": 6229
+        },
+        {
+          "text": "融",
+          "startMs": 6240,
+          "endMs": 6373
+        },
+        {
+          "text": "进",
+          "startMs": 6373,
+          "endMs": 6455
+        },
+        {
+          "text": "一",
+          "startMs": 6465,
+          "endMs": 6547
+        },
+        {
+          "text": "张",
+          "startMs": 6547,
+          "endMs": 6670
+        },
+        {
+          "text": "实时",
+          "startMs": 6691,
+          "endMs": 7009
+        },
+        {
+          "text": "地图",
+          "startMs": 7018,
+          "endMs": 7407
+        },
+        {
+          "text": "还",
+          "startMs": 7613,
+          "endMs": 7767
+        },
+        {
+          "text": "能",
+          "startMs": 7766,
+          "endMs": 7838
+        },
+        {
+          "text": "一",
+          "startMs": 7859,
+          "endMs": 7972
+        },
+        {
+          "text": "键",
+          "startMs": 7971,
+          "endMs": 8114
+        },
+        {
+          "text": "切",
+          "startMs": 8115,
+          "endMs": 8269
+        },
+        {
+          "text": "三维",
+          "startMs": 8289,
+          "endMs": 8555
+        },
+        {
+          "text": "地球",
+          "startMs": 8566,
+          "endMs": 8914
+        }
+      ]
+    },
+    {
+      "id": "scene-3-media-markets",
+      "type": "media",
+      "narration": "更狠的是内置全球金融雷达！美股、港股、A股核心资产和大宗商品异动一屏全盯住，还带宏观情绪热力图！",
+      "visual": {
+        "kicker": "全球金融与大宗商品雷达",
+        "title": "股市 · 大宗商品 · 宏观热力图一屏盯紧",
+        "titleAt": "全球金融雷达",
+        "bgImage": "episodes/worldmonitor-global-intel/images/tui_airsea.webp",
+        "emphasis": [
+          "全球金融雷达",
+          "一屏全盯住",
+          "宏观情绪热力图"
+        ],
+        "redWords": [
+          "全球金融雷达"
+        ],
+        "media": {
+          "src": "episodes/worldmonitor-global-intel/images/tui_markets.webp",
+          "aspect": "16:9",
+          "badge": "📈 Finance Monitor 金融专版",
+          "caption": "跨市场行情、板块热力图与资金流向实时聚合",
+          "pan": "zoom-in",
+          "at": "全球金融雷达",
+          "spotlight": {
+            "x": 58,
+            "y": 66,
+            "size": 220,
+            "label": "板块热力图 + 宏观情绪仪表",
+            "at": "宏观情绪热力图"
+          }
+        },
+        "explain": {
+          "text": "同一套代码自带全球、科技、金融、能源、大宗商品等 6 大专版",
+          "at": "一屏全盯住"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "全球金融雷达",
+            "volume": 0.65
+          }
+        ]
+      },
+      "audioFile": "episodes/worldmonitor-global-intel/scene-3-media-markets.mp3",
+      "durationInSeconds": 9.772,
+      "durationInFrames": 294,
+      "startFrame": 574,
+      "words": [
+        {
+          "text": "更",
+          "startMs": 91,
+          "endMs": 286
+        },
+        {
+          "text": "狠",
+          "startMs": 286,
+          "endMs": 419
+        },
+        {
+          "text": "的",
+          "startMs": 419,
+          "endMs": 501
+        },
+        {
+          "text": "是",
+          "startMs": 501,
+          "endMs": 839
+        },
+        {
+          "text": "内置",
+          "startMs": 931,
+          "endMs": 1351
+        },
+        {
+          "text": "全球",
+          "startMs": 1372,
+          "endMs": 1731
+        },
+        {
+          "text": "金融",
+          "startMs": 1741,
+          "endMs": 1987
+        },
+        {
+          "text": "雷达",
+          "startMs": 1997,
+          "endMs": 2376
+        },
+        {
+          "text": "美股",
+          "startMs": 2838,
+          "endMs": 3217
+        },
+        {
+          "text": "港股",
+          "startMs": 3412,
+          "endMs": 3801
+        },
+        {
+          "text": "A",
+          "startMs": 4109,
+          "endMs": 4304
+        },
+        {
+          "text": "股",
+          "startMs": 4303,
+          "endMs": 4446
+        },
+        {
+          "text": "核心",
+          "startMs": 4467,
+          "endMs": 4764
+        },
+        {
+          "text": "资产",
+          "startMs": 4775,
+          "endMs": 5175
+        },
+        {
+          "text": "和",
+          "startMs": 5266,
+          "endMs": 5461
+        },
+        {
+          "text": "大宗",
+          "startMs": 5471,
+          "endMs": 5748
+        },
+        {
+          "text": "商品",
+          "startMs": 5758,
+          "endMs": 6035
+        },
+        {
+          "text": "异动",
+          "startMs": 6035,
+          "endMs": 6383
+        },
+        {
+          "text": "一屏",
+          "startMs": 6465,
+          "endMs": 6731
+        },
+        {
+          "text": "全",
+          "startMs": 6742,
+          "endMs": 6937
+        },
+        {
+          "text": "盯住",
+          "startMs": 6936,
+          "endMs": 7254
+        },
+        {
+          "text": "还",
+          "startMs": 7520,
+          "endMs": 7674
+        },
+        {
+          "text": "带",
+          "startMs": 7674,
+          "endMs": 7766
+        },
+        {
+          "text": "宏观",
+          "startMs": 7787,
+          "endMs": 8074
+        },
+        {
+          "text": "情绪",
+          "startMs": 8084,
+          "endMs": 8391
+        },
+        {
+          "text": "热力图",
+          "startMs": 8412,
+          "endMs": 8822
+        }
+      ]
+    },
+    {
+      "id": "scene-4-diagram-engine",
+      "type": "diagram",
+      "narration": "传统机构终端一年收费几十万，这款开源神器不仅网页点开就用，还能直连本地大模型自动生成每日情报简报！",
+      "visual": {
+        "kicker": "本地 AI 情报简报 · 零门槛",
+        "title": "省下几十万年费，本地 AI 自动写简报",
+        "titleAt": "传统机构终端",
+        "emphasis": [
+          "传统机构终端",
+          "网页点开就用",
+          "本地大模型",
+          "每日情报简报"
+        ],
+        "redWords": [
+          "一年收费几十万",
+          "本地大模型"
+        ],
+        "diagram": {
+          "stageTag": "OPEN GLOBAL INTELLIGENCE",
+          "lanes": [
+            {
+              "label": "传统商业情报终端",
+              "status": "天价年费 · 信息割裂",
+              "tone": "red",
+              "at": "传统机构终端",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "💸",
+                  "label": "几十万年费",
+                  "sub": "普通人用不起"
+                },
+                {
+                  "icon": "🧩",
+                  "label": "多平台切换",
+                  "sub": "航运金融全分散"
+                },
+                {
+                  "icon": "⏳",
+                  "label": "人工刷新闻",
+                  "sub": "海量噪音难汇总"
+                }
+              ],
+              "metrics": [
+                "❌ 门槛极高，个人投资者和极客根本摸不到"
+              ]
+            },
+            {
+              "label": "World Monitor 开源大屏",
+              "status": "免费直开 · 本地 AI",
+              "tone": "green",
+              "at": "本地大模型",
+              "nodes": [
+                {
+                  "icon": "🌐",
+                  "label": "网页/桌面直开",
+                  "sub": "6大专版随心切"
+                },
+                {
+                  "icon": "🤖",
+                  "label": "Ollama 本地AI",
+                  "sub": "免密钥自动写简报"
+                },
+                {
+                  "icon": "📡",
+                  "label": "全源实时关联",
+                  "sub": "航运/能源/股市"
+                }
+              ],
+              "metrics": [
+                "✅ 9.1 万星认证，浏览器 1 秒拥有机构级视野"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "免密钥接本地 AI · 6 大主题大屏免费开源",
+            "tone": "green",
+            "at": "本地大模型"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "本地大模型",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/worldmonitor-global-intel/scene-4-diagram-engine.mp3",
+      "durationInSeconds": 8.884,
+      "durationInFrames": 267,
+      "startFrame": 868,
+      "words": [
+        {
+          "text": "传统",
+          "startMs": 91,
+          "endMs": 429
+        },
+        {
+          "text": "机构",
+          "startMs": 439,
+          "endMs": 634
+        },
+        {
+          "text": "终端",
+          "startMs": 644,
+          "endMs": 1033
+        },
+        {
+          "text": "一",
+          "startMs": 1105,
+          "endMs": 1238
+        },
+        {
+          "text": "年",
+          "startMs": 1239,
+          "endMs": 1362
+        },
+        {
+          "text": "收费",
+          "startMs": 1372,
+          "endMs": 1669
+        },
+        {
+          "text": "几十万",
+          "startMs": 1689,
+          "endMs": 2140
+        },
+        {
+          "text": "这",
+          "startMs": 2468,
+          "endMs": 2622
+        },
+        {
+          "text": "款",
+          "startMs": 2622,
+          "endMs": 2765
+        },
+        {
+          "text": "开源",
+          "startMs": 2786,
+          "endMs": 3052
+        },
+        {
+          "text": "神器",
+          "startMs": 3062,
+          "endMs": 3472
+        },
+        {
+          "text": "不仅",
+          "startMs": 3564,
+          "endMs": 3789
+        },
+        {
+          "text": "网页",
+          "startMs": 3800,
+          "endMs": 4056
+        },
+        {
+          "text": "点",
+          "startMs": 4056,
+          "endMs": 4179
+        },
+        {
+          "text": "开",
+          "startMs": 4179,
+          "endMs": 4322
+        },
+        {
+          "text": "就",
+          "startMs": 4333,
+          "endMs": 4446
+        },
+        {
+          "text": "用",
+          "startMs": 4446,
+          "endMs": 4630
+        },
+        {
+          "text": "还",
+          "startMs": 4927,
+          "endMs": 5081
+        },
+        {
+          "text": "能",
+          "startMs": 5081,
+          "endMs": 5194
+        },
+        {
+          "text": "直",
+          "startMs": 5204,
+          "endMs": 5317
+        },
+        {
+          "text": "连",
+          "startMs": 5316,
+          "endMs": 5449
+        },
+        {
+          "text": "本地",
+          "startMs": 5470,
+          "endMs": 5747
+        },
+        {
+          "text": "大",
+          "startMs": 5757,
+          "endMs": 5900
+        },
+        {
+          "text": "模型",
+          "startMs": 5900,
+          "endMs": 6320
+        },
+        {
+          "text": "自动",
+          "startMs": 6402,
+          "endMs": 6689
+        },
+        {
+          "text": "生成",
+          "startMs": 6700,
+          "endMs": 7028
+        },
+        {
+          "text": "每日",
+          "startMs": 7048,
+          "endMs": 7294
+        },
+        {
+          "text": "情报",
+          "startMs": 7304,
+          "endMs": 7601
+        },
+        {
+          "text": "简报",
+          "startMs": 7611,
+          "endMs": 7929
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 World Monitor，支持网页直开、桌面端安装和命令行启动，怕刷走找不到赶紧先收藏！",
+      "visual": {
+        "kicker": "开源地址 · 三端直达",
+        "title": "GitHub 搜 koala73/worldmonitor",
+        "titleAt": "World Monitor",
+        "bgImage": "episodes/worldmonitor-global-intel/images/tui_overview.webp",
+        "emphasis": [
+          "World Monitor",
+          "网页直开",
+          "赶紧先收藏"
+        ],
+        "redWords": [
+          "World Monitor"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【情报】领直达地址 👇",
+          "at": "赶紧先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — koala73/worldmonitor (91.5K ★)",
+        "code": [
+          "# 项目仓库：github.com/koala73/worldmonitor",
+          "# 在线体验：worldmonitor.app（无需部署）",
+          "",
+          "# 命令行极速启动（或下载 Mac/Win 桌面客户端）",
+          "npx worldmonitor",
+          "✓ 3D地球仪 + 全球金融雷达 | ✓ 支持本地 Ollama"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "赶紧先收藏",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/worldmonitor-global-intel/scene-5-code-install.mp3",
+      "durationInSeconds": 7.18,
+      "durationInFrames": 216,
+      "startFrame": 1135,
+      "words": [
+        {
+          "text": "项目",
+          "startMs": 91,
+          "endMs": 388
+        },
+        {
+          "text": "名叫",
+          "startMs": 398,
+          "endMs": 716
+        },
+        {
+          "text": "World",
+          "startMs": 716,
+          "endMs": 921
+        },
+        {
+          "text": "Monitor",
+          "startMs": 931,
+          "endMs": 1351
+        },
+        {
+          "text": "支持",
+          "startMs": 1484,
+          "endMs": 1740
+        },
+        {
+          "text": "网页",
+          "startMs": 1761,
+          "endMs": 1966
+        },
+        {
+          "text": "直",
+          "startMs": 1976,
+          "endMs": 2099
+        },
+        {
+          "text": "开",
+          "startMs": 2099,
+          "endMs": 2324
+        },
+        {
+          "text": "桌面",
+          "startMs": 2581,
+          "endMs": 2899
+        },
+        {
+          "text": "端",
+          "startMs": 2909,
+          "endMs": 3052
+        },
+        {
+          "text": "安装",
+          "startMs": 3052,
+          "endMs": 3411
+        },
+        {
+          "text": "和",
+          "startMs": 3493,
+          "endMs": 3616
+        },
+        {
+          "text": "命令",
+          "startMs": 3626,
+          "endMs": 3821
+        },
+        {
+          "text": "行启动",
+          "startMs": 3820,
+          "endMs": 4220
+        },
+        {
+          "text": "怕",
+          "startMs": 4486,
+          "endMs": 4619
+        },
+        {
+          "text": "刷走",
+          "startMs": 4620,
+          "endMs": 4979
+        },
+        {
+          "text": "找",
+          "startMs": 4989,
+          "endMs": 5163
+        },
+        {
+          "text": "不",
+          "startMs": 5163,
+          "endMs": 5224
+        },
+        {
+          "text": "到",
+          "startMs": 5224,
+          "endMs": 5408
+        },
+        {
+          "text": "赶紧",
+          "startMs": 5491,
+          "endMs": 5737
+        },
+        {
+          "text": "先",
+          "startMs": 5747,
+          "endMs": 5880
+        },
+        {
+          "text": "收藏",
+          "startMs": 5880,
+          "endMs": 6249
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "先看全球航运扣一，先盯金融雷达扣二，要地址评论区打情报！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "全球航运扣一",
+          "金融雷达扣二",
+          "打情报"
+        ],
+        "engagePrompt": {
+          "text": "看航运扣 1 / 盯金融扣 2 · 要地址打【情报】👇",
+          "at": "全球航运扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 9.1 万星：koala73/worldmonitor",
+            "tone": "yellow"
+          },
+          {
+            "text": "浏览器直开 3D 全球态势 + 25 项实时基础设施图层",
+            "tone": "cyan"
+          },
+          {
+            "text": "内置全球金融雷达 + 本地 Ollama 每日情报简报",
+            "tone": "green"
+          }
+        ],
+        "question": "打开这个开源全球态势大屏，你最想先看全球航运与海底光缆（扣 1），还是盯全球金融与大宗商品异动（扣 2）？要地址打【情报】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/worldmonitor-global-intel/scene-6-outro.mp3",
+      "durationInSeconds": 5.53,
+      "durationInFrames": 166,
+      "startFrame": 1351,
+      "words": [
+        {
+          "text": "先",
+          "startMs": 91,
+          "endMs": 296
+        },
+        {
+          "text": "看",
+          "startMs": 296,
+          "endMs": 491
+        },
+        {
+          "text": "全球",
+          "startMs": 511,
+          "endMs": 777
+        },
+        {
+          "text": "航运",
+          "startMs": 788,
+          "endMs": 1054
+        },
+        {
+          "text": "扣",
+          "startMs": 1064,
+          "endMs": 1238
+        },
+        {
+          "text": "一",
+          "startMs": 1239,
+          "endMs": 1475
+        },
+        {
+          "text": "先",
+          "startMs": 1761,
+          "endMs": 2007
+        },
+        {
+          "text": "盯",
+          "startMs": 2007,
+          "endMs": 2140
+        },
+        {
+          "text": "金融",
+          "startMs": 2161,
+          "endMs": 2366
+        },
+        {
+          "text": "雷达",
+          "startMs": 2376,
+          "endMs": 2601
+        },
+        {
+          "text": "扣",
+          "startMs": 2611,
+          "endMs": 2795
+        },
+        {
+          "text": "二",
+          "startMs": 2796,
+          "endMs": 2980
+        },
+        {
+          "text": "要",
+          "startMs": 3185,
+          "endMs": 3349
+        },
+        {
+          "text": "地址",
+          "startMs": 3359,
+          "endMs": 3554
+        },
+        {
+          "text": "评论区",
+          "startMs": 3564,
+          "endMs": 4025
+        },
+        {
+          "text": "打",
+          "startMs": 4046,
+          "endMs": 4200
+        },
+        {
+          "text": "情报",
+          "startMs": 4210,
+          "endMs": 4548
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/suspense_reveal.mp3",
+  "totalDurationInFrames": 1517
+}

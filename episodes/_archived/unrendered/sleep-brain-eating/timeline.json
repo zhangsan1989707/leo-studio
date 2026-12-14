@@ -1,0 +1,1012 @@
+{
+  "slug": "sleep-brain-eating",
+  "title": "连续熬夜3天，大脑居然开始「自己吃自己」？",
+  "shortTitle": "熬夜大脑竟会自己吃自己",
+  "coverTitle": [
+    "连续熬夜3天",
+    "大脑吃自己！"
+  ],
+  "topic": "顶级神经科学实锤：长期睡眠不足会让大脑里的星形胶质细胞失控，从清理垃圾变成吞噬健康神经突触！而且周末狂补觉根本立刻救不回来！",
+  "tags": [
+    "脑科学",
+    "熬夜危害",
+    "健康科普",
+    "冷知识",
+    "涨知识"
+  ],
+  "pinQuestion": "老实说，你昨晚是几点睡的？12点前睡的扣 1，凌晨还在刷手机的扣 2！转给爱熬夜的家人朋友看看！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "你知道吗？只要连续熬夜不睡，你的大脑就会彻底失控，居然开始一口一口「自己吃自己」！这不是吓唬你，而是神经科学实锤！",
+      "visual": {
+        "kicker": "细思极恐 · 脑科学真相",
+        "emphasis": [
+          "连续熬夜",
+          "自己吃自己",
+          "神经科学实锤"
+        ],
+        "redWords": [
+          "彻底失控",
+          "自己吃自己"
+        ],
+        "video": {
+          "src": "episodes/sleep-brain-eating/clips/clip1_brain_synapse.mp4",
+          "fallbackImage": "episodes/sleep-brain-eating/images/brain_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：微观视角发光神经元网络，原本温和清扫的胶质细胞突然泛起警告红光，开始吞噬发光的神经突触连接",
+          "layout": "fullscreen",
+          "badge": "🧠 神经科学实锤",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "连续熬夜不睡？",
+            "tone": "white",
+            "at": "连续熬夜"
+          },
+          {
+            "text": "大脑开始「自己吃自己」！",
+            "tone": "yellow",
+            "at": "自己吃自己"
+          },
+          {
+            "text": "顶级期刊真实发现！",
+            "tone": "red",
+            "at": "神经科学实锤"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "连续熬夜",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "自己吃自己",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/sleep-brain-eating/scene-1-video-hook.mp3",
+      "durationInSeconds": 10.116,
+      "durationInFrames": 304,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 215
+        },
+        {
+          "text": "知道",
+          "startMs": 226,
+          "endMs": 515
+        },
+        {
+          "text": "吗",
+          "startMs": 515,
+          "endMs": 825
+        },
+        {
+          "text": "只要",
+          "startMs": 1281,
+          "endMs": 1550
+        },
+        {
+          "text": "连续",
+          "startMs": 1570,
+          "endMs": 1818
+        },
+        {
+          "text": "熬夜",
+          "startMs": 1828,
+          "endMs": 2066
+        },
+        {
+          "text": "不",
+          "startMs": 2076,
+          "endMs": 2210
+        },
+        {
+          "text": "睡",
+          "startMs": 2211,
+          "endMs": 2531
+        },
+        {
+          "text": "你",
+          "startMs": 2851,
+          "endMs": 3058
+        },
+        {
+          "text": "的",
+          "startMs": 3058,
+          "endMs": 3120
+        },
+        {
+          "text": "大脑",
+          "startMs": 3130,
+          "endMs": 3399
+        },
+        {
+          "text": "就",
+          "startMs": 3419,
+          "endMs": 3502
+        },
+        {
+          "text": "会",
+          "startMs": 3502,
+          "endMs": 3574
+        },
+        {
+          "text": "彻底",
+          "startMs": 3585,
+          "endMs": 3874
+        },
+        {
+          "text": "失控",
+          "startMs": 3884,
+          "endMs": 4235
+        },
+        {
+          "text": "居然",
+          "startMs": 4607,
+          "endMs": 4855
+        },
+        {
+          "text": "开始",
+          "startMs": 4866,
+          "endMs": 5093
+        },
+        {
+          "text": "一口一口",
+          "startMs": 5114,
+          "endMs": 5517
+        },
+        {
+          "text": "自己",
+          "startMs": 5537,
+          "endMs": 5682
+        },
+        {
+          "text": "吃",
+          "startMs": 5692,
+          "endMs": 5826
+        },
+        {
+          "text": "自己",
+          "startMs": 5826,
+          "endMs": 6188
+        },
+        {
+          "text": "这",
+          "startMs": 6653,
+          "endMs": 6818
+        },
+        {
+          "text": "不是",
+          "startMs": 6818,
+          "endMs": 6983
+        },
+        {
+          "text": "吓唬",
+          "startMs": 6994,
+          "endMs": 7294
+        },
+        {
+          "text": "你",
+          "startMs": 7293,
+          "endMs": 7541
+        },
+        {
+          "text": "而是",
+          "startMs": 7800,
+          "endMs": 8193
+        },
+        {
+          "text": "神经",
+          "startMs": 8213,
+          "endMs": 8492
+        },
+        {
+          "text": "科学",
+          "startMs": 8502,
+          "endMs": 8802
+        },
+        {
+          "text": "实锤",
+          "startMs": 8812,
+          "endMs": 9205
+        }
+      ]
+    },
+    {
+      "id": "scene-2-stickman-clean",
+      "type": "stickman",
+      "narration": "先自查：昨晚超过十二点才睡的扣二！正常睡觉时，大脑里的星形胶质细胞就像夜班清洁工，专门把白天的老化碎片扫干净。",
+      "visual": {
+        "kicker": "大脑夜班清洁工",
+        "title": "正常睡眠：温柔清扫脑内垃圾",
+        "titleAt": "星形胶质细胞",
+        "emphasis": [
+          "超过十二点",
+          "星形胶质细胞",
+          "夜班清洁工"
+        ],
+        "redWords": [
+          "扣二"
+        ],
+        "engagePrompt": {
+          "text": "昨晚 12 点后才睡的评论区扣 2 👇",
+          "at": "超过十二点",
+          "icon": "🌙",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "熬夜党",
+          "stageTag": "夜班机制",
+          "beats": [
+            {
+              "at": "超过十二点",
+              "speaker": "guest",
+              "pose": "typing",
+              "face": "smug",
+              "bubble": "才凌晨两点，再刷最后一条视频就睡！",
+              "prop": "card",
+              "propEmoji": "📱",
+              "propTitle": "当代熬夜实录",
+              "propText": "以为少睡几小时，明天喝杯咖啡就补回来了"
+            },
+            {
+              "at": "夜班清洁工",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "大脑有专属清洁队：星形胶质细胞！",
+              "prop": "lightbulb",
+              "propEmoji": "🧹",
+              "propTitle": "正常睡眠模式",
+              "propText": "只清理磨损的老旧碎片，保护记忆与神经连接",
+              "tone": "cyan"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/sleep-brain-eating/scene-2-stickman-clean.mp3",
+      "durationInSeconds": 10.108,
+      "durationInFrames": 304,
+      "startFrame": 304,
+      "words": [
+        {
+          "text": "先",
+          "startMs": 91,
+          "endMs": 318
+        },
+        {
+          "text": "自查",
+          "startMs": 319,
+          "endMs": 743
+        },
+        {
+          "text": "昨晚",
+          "startMs": 1011,
+          "endMs": 1269
+        },
+        {
+          "text": "超过",
+          "startMs": 1279,
+          "endMs": 1496
+        },
+        {
+          "text": "十二点",
+          "startMs": 1517,
+          "endMs": 1972
+        },
+        {
+          "text": "才",
+          "startMs": 2054,
+          "endMs": 2230
+        },
+        {
+          "text": "睡",
+          "startMs": 2230,
+          "endMs": 2344
+        },
+        {
+          "text": "的",
+          "startMs": 2343,
+          "endMs": 2395
+        },
+        {
+          "text": "扣",
+          "startMs": 2405,
+          "endMs": 2570
+        },
+        {
+          "text": "二",
+          "startMs": 2571,
+          "endMs": 2747
+        },
+        {
+          "text": "正常",
+          "startMs": 3202,
+          "endMs": 3543
+        },
+        {
+          "text": "睡觉",
+          "startMs": 3554,
+          "endMs": 3823
+        },
+        {
+          "text": "时",
+          "startMs": 3822,
+          "endMs": 4163
+        },
+        {
+          "text": "大脑",
+          "startMs": 4422,
+          "endMs": 4711
+        },
+        {
+          "text": "里",
+          "startMs": 4711,
+          "endMs": 4783
+        },
+        {
+          "text": "的",
+          "startMs": 4783,
+          "endMs": 4855
+        },
+        {
+          "text": "星形",
+          "startMs": 4876,
+          "endMs": 5196
+        },
+        {
+          "text": "胶质",
+          "startMs": 5207,
+          "endMs": 5455
+        },
+        {
+          "text": "细胞",
+          "startMs": 5465,
+          "endMs": 5837
+        },
+        {
+          "text": "就",
+          "startMs": 5919,
+          "endMs": 6064
+        },
+        {
+          "text": "像",
+          "startMs": 6064,
+          "endMs": 6178
+        },
+        {
+          "text": "夜班",
+          "startMs": 6198,
+          "endMs": 6498
+        },
+        {
+          "text": "清洁工",
+          "startMs": 6508,
+          "endMs": 6994
+        },
+        {
+          "text": "专门",
+          "startMs": 7324,
+          "endMs": 7613
+        },
+        {
+          "text": "把",
+          "startMs": 7624,
+          "endMs": 7727
+        },
+        {
+          "text": "白天",
+          "startMs": 7748,
+          "endMs": 7996
+        },
+        {
+          "text": "的",
+          "startMs": 7996,
+          "endMs": 8058
+        },
+        {
+          "text": "老化",
+          "startMs": 8068,
+          "endMs": 8306
+        },
+        {
+          "text": "碎片",
+          "startMs": 8316,
+          "endMs": 8657
+        },
+        {
+          "text": "扫",
+          "startMs": 8678,
+          "endMs": 8843
+        },
+        {
+          "text": "干净",
+          "startMs": 8843,
+          "endMs": 9153
+        }
+      ]
+    },
+    {
+      "id": "scene-3-stickman-eat",
+      "type": "stickman",
+      "narration": "但意大利神经科学团队发现：一旦长期熬夜缺觉，这群清洁工就会直接暴走，连负责记忆和思考的健康神经突触都一起吞掉！",
+      "visual": {
+        "kicker": "高能反转 · 清洁工暴走",
+        "title": "熬夜缺觉 → 误吞健康神经突触！",
+        "titleAt": "直接暴走",
+        "emphasis": [
+          "神经科学团队",
+          "长期熬夜缺觉",
+          "健康神经突触"
+        ],
+        "redWords": [
+          "直接暴走",
+          "一起吞掉"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "熬夜党",
+          "stageTag": "实验实锤",
+          "beats": [
+            {
+              "at": "直接暴走",
+              "speaker": "host",
+              "pose": "shock",
+              "face": "shock",
+              "bubble": "发表于《神经科学杂志》：缺觉让吞噬活性暴增！",
+              "prop": "warning",
+              "propEmoji": "⚠️",
+              "propTitle": "清理变「拆家」",
+              "propText": "星形胶质细胞过度活跃，开始修剪原本健康的突触",
+              "tone": "red"
+            },
+            {
+              "at": "一起吞掉",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "难怪熬完夜脑子像浆糊，转头就忘刚想干啥！",
+              "prop": "warning",
+              "propEmoji": "🧠",
+              "propTitle": "长期隐患",
+              "propText": "小胶质细胞同时被激活，还会拉高神经退行风险",
+              "tone": "red"
+            }
+          ]
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "直接暴走",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      },
+      "audioFile": "episodes/sleep-brain-eating/scene-3-stickman-eat.mp3",
+      "durationInSeconds": 9.532,
+      "durationInFrames": 286,
+      "startFrame": 608,
+      "words": [
+        {
+          "text": "但",
+          "startMs": 91,
+          "endMs": 287
+        },
+        {
+          "text": "意大利",
+          "startMs": 308,
+          "endMs": 680
+        },
+        {
+          "text": "神经",
+          "startMs": 701,
+          "endMs": 1001
+        },
+        {
+          "text": "科学",
+          "startMs": 1011,
+          "endMs": 1269
+        },
+        {
+          "text": "团队",
+          "startMs": 1279,
+          "endMs": 1475
+        },
+        {
+          "text": "发现",
+          "startMs": 1486,
+          "endMs": 1848
+        },
+        {
+          "text": "一旦",
+          "startMs": 2147,
+          "endMs": 2385
+        },
+        {
+          "text": "长期",
+          "startMs": 2405,
+          "endMs": 2725
+        },
+        {
+          "text": "熬夜",
+          "startMs": 2736,
+          "endMs": 2963
+        },
+        {
+          "text": "缺",
+          "startMs": 2974,
+          "endMs": 3160
+        },
+        {
+          "text": "觉",
+          "startMs": 3160,
+          "endMs": 3387
+        },
+        {
+          "text": "这",
+          "startMs": 3593,
+          "endMs": 3748
+        },
+        {
+          "text": "群",
+          "startMs": 3748,
+          "endMs": 3872
+        },
+        {
+          "text": "清洁工",
+          "startMs": 3883,
+          "endMs": 4420
+        },
+        {
+          "text": "就",
+          "startMs": 4513,
+          "endMs": 4647
+        },
+        {
+          "text": "会",
+          "startMs": 4647,
+          "endMs": 4740
+        },
+        {
+          "text": "直接",
+          "startMs": 4750,
+          "endMs": 4998
+        },
+        {
+          "text": "暴走",
+          "startMs": 5009,
+          "endMs": 5350
+        },
+        {
+          "text": "连",
+          "startMs": 5515,
+          "endMs": 5680
+        },
+        {
+          "text": "负责",
+          "startMs": 5690,
+          "endMs": 5917
+        },
+        {
+          "text": "记忆",
+          "startMs": 5928,
+          "endMs": 6331
+        },
+        {
+          "text": "和",
+          "startMs": 6352,
+          "endMs": 6486
+        },
+        {
+          "text": "思考",
+          "startMs": 6496,
+          "endMs": 6775
+        },
+        {
+          "text": "的",
+          "startMs": 6775,
+          "endMs": 6837
+        },
+        {
+          "text": "健康",
+          "startMs": 6858,
+          "endMs": 7168
+        },
+        {
+          "text": "神经",
+          "startMs": 7178,
+          "endMs": 7457
+        },
+        {
+          "text": "突触",
+          "startMs": 7457,
+          "endMs": 7839
+        },
+        {
+          "text": "都",
+          "startMs": 7932,
+          "endMs": 8046
+        },
+        {
+          "text": "一起",
+          "startMs": 8056,
+          "endMs": 8242
+        },
+        {
+          "text": "吞掉",
+          "startMs": 8252,
+          "endMs": 8583
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-recover",
+      "type": "video",
+      "narration": "更扎心的是，很多人指望周末睡到中午补觉！可实验证明，一次周末狂睡根本追不回被吞噬的神经连接，规律作息才是唯一解药！",
+      "visual": {
+        "kicker": "打破补觉幻想",
+        "title": "周末狂补觉 ≠ 立刻修好大脑",
+        "titleAt": "周末狂睡",
+        "emphasis": [
+          "周末睡到中午",
+          "追不回",
+          "规律作息"
+        ],
+        "redWords": [
+          "根本追不回",
+          "唯一解药"
+        ],
+        "video": {
+          "src": "episodes/sleep-brain-eating/clips/clip2_brain_heal.mp4",
+          "fallbackImage": "episodes/sleep-brain-eating/images/brain_heal_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：深度睡眠中温和的蓝金色脑脊液波浪缓缓冲刷发光神经元网络，受损暗淡的突触逐渐恢复平静而稳定的金色电脉冲",
+          "layout": "framed",
+          "badge": "💤 深度睡眠修复",
+          "caption": "只有稳定规律的 7~8 小时睡眠才能让脑内清洁回归正常",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "唯一解药",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/sleep-brain-eating/scene-4-video-recover.mp3",
+      "durationInSeconds": 10.708,
+      "durationInFrames": 322,
+      "startFrame": 894,
+      "words": [
+        {
+          "text": "更",
+          "startMs": 91,
+          "endMs": 267
+        },
+        {
+          "text": "扎心",
+          "startMs": 267,
+          "endMs": 515
+        },
+        {
+          "text": "的",
+          "startMs": 515,
+          "endMs": 587
+        },
+        {
+          "text": "是",
+          "startMs": 587,
+          "endMs": 876
+        },
+        {
+          "text": "很多",
+          "startMs": 1259,
+          "endMs": 1538
+        },
+        {
+          "text": "人",
+          "startMs": 1538,
+          "endMs": 1652
+        },
+        {
+          "text": "指望",
+          "startMs": 1662,
+          "endMs": 1889
+        },
+        {
+          "text": "周末",
+          "startMs": 1899,
+          "endMs": 2343
+        },
+        {
+          "text": "睡",
+          "startMs": 2436,
+          "endMs": 2632
+        },
+        {
+          "text": "到",
+          "startMs": 2633,
+          "endMs": 2716
+        },
+        {
+          "text": "中午",
+          "startMs": 2726,
+          "endMs": 2984
+        },
+        {
+          "text": "补觉",
+          "startMs": 2994,
+          "endMs": 3304
+        },
+        {
+          "text": "可",
+          "startMs": 3771,
+          "endMs": 3885
+        },
+        {
+          "text": "实验",
+          "startMs": 3895,
+          "endMs": 4153
+        },
+        {
+          "text": "证明",
+          "startMs": 4163,
+          "endMs": 4566
+        },
+        {
+          "text": "一次",
+          "startMs": 4886,
+          "endMs": 5113
+        },
+        {
+          "text": "周末",
+          "startMs": 5124,
+          "endMs": 5382
+        },
+        {
+          "text": "狂睡",
+          "startMs": 5393,
+          "endMs": 5848
+        },
+        {
+          "text": "根本",
+          "startMs": 5940,
+          "endMs": 6240
+        },
+        {
+          "text": "追",
+          "startMs": 6250,
+          "endMs": 6374
+        },
+        {
+          "text": "不",
+          "startMs": 6374,
+          "endMs": 6477
+        },
+        {
+          "text": "回",
+          "startMs": 6477,
+          "endMs": 6642
+        },
+        {
+          "text": "被",
+          "startMs": 6663,
+          "endMs": 6756
+        },
+        {
+          "text": "吞噬",
+          "startMs": 6767,
+          "endMs": 7036
+        },
+        {
+          "text": "的",
+          "startMs": 7035,
+          "endMs": 7087
+        },
+        {
+          "text": "神经",
+          "startMs": 7107,
+          "endMs": 7386
+        },
+        {
+          "text": "连接",
+          "startMs": 7397,
+          "endMs": 7769
+        },
+        {
+          "text": "规律",
+          "startMs": 8068,
+          "endMs": 8357
+        },
+        {
+          "text": "作息",
+          "startMs": 8368,
+          "endMs": 8781
+        },
+        {
+          "text": "才是",
+          "startMs": 8874,
+          "endMs": 9163
+        },
+        {
+          "text": "唯一",
+          "startMs": 9174,
+          "endMs": 9453
+        },
+        {
+          "text": "解药",
+          "startMs": 9463,
+          "endMs": 9752
+        }
+      ]
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "今晚别再拿大脑当夜宵了！点个推荐，立刻转给那个总熬夜的人！",
+      "visual": {
+        "kicker": "硬核健康科普",
+        "emphasis": [
+          "别再拿大脑当夜宵",
+          "点个推荐",
+          "总熬夜的人"
+        ],
+        "engagePrompt": {
+          "text": "👍 点个推荐 · 转给总熬夜的 TA！",
+          "at": "点个推荐",
+          "icon": "❤️",
+          "tone": "red"
+        },
+        "checklist": [
+          {
+            "text": "熬夜缺觉会让星形胶质细胞暴走，吞噬健康神经突触",
+            "tone": "red"
+          },
+          {
+            "text": "周末狂补觉无法立刻逆转被过度修剪的神经连接",
+            "tone": "yellow"
+          },
+          {
+            "text": "每天固定时间睡够 7~8 小时，才是大脑唯一解药",
+            "tone": "green"
+          }
+        ],
+        "question": "老实说，你昨晚几点睡的？12点前扣 1，凌晨还在刷手机扣 2！转给爱熬夜的朋友看看！",
+        "cta": "点个推荐 · 转给关心的人"
+      },
+      "audioFile": "episodes/sleep-brain-eating/scene-5-outro.mp3",
+      "durationInSeconds": 5.122,
+      "durationInFrames": 154,
+      "startFrame": 1216,
+      "words": [
+        {
+          "text": "今晚",
+          "startMs": 91,
+          "endMs": 401
+        },
+        {
+          "text": "别",
+          "startMs": 422,
+          "endMs": 546
+        },
+        {
+          "text": "再",
+          "startMs": 546,
+          "endMs": 639
+        },
+        {
+          "text": "拿",
+          "startMs": 639,
+          "endMs": 732
+        },
+        {
+          "text": "大脑",
+          "startMs": 742,
+          "endMs": 969
+        },
+        {
+          "text": "当",
+          "startMs": 990,
+          "endMs": 1073
+        },
+        {
+          "text": "夜宵",
+          "startMs": 1083,
+          "endMs": 1362
+        },
+        {
+          "text": "了",
+          "startMs": 1362,
+          "endMs": 1548
+        },
+        {
+          "text": "点",
+          "startMs": 2004,
+          "endMs": 2169
+        },
+        {
+          "text": "个",
+          "startMs": 2169,
+          "endMs": 2221
+        },
+        {
+          "text": "推荐",
+          "startMs": 2231,
+          "endMs": 2593
+        },
+        {
+          "text": "立刻",
+          "startMs": 2924,
+          "endMs": 3234
+        },
+        {
+          "text": "转给",
+          "startMs": 3244,
+          "endMs": 3420
+        },
+        {
+          "text": "那个",
+          "startMs": 3430,
+          "endMs": 3554
+        },
+        {
+          "text": "总",
+          "startMs": 3574,
+          "endMs": 3698
+        },
+        {
+          "text": "熬夜",
+          "startMs": 3698,
+          "endMs": 3915
+        },
+        {
+          "text": "的",
+          "startMs": 3915,
+          "endMs": 3987
+        },
+        {
+          "text": "人",
+          "startMs": 3988,
+          "endMs": 4153
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/suspense_reveal.mp3",
+  "totalDurationInFrames": 1370
+}

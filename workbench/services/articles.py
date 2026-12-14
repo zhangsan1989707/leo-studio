@@ -65,20 +65,43 @@ def default_article_meta() -> dict[str, Any]:
             "rpm": None,
         },
         "notes": "",
+        "recommendation": None,
     }
 
 
-def merge_article_meta(stored: dict[str, Any] | None) -> dict[str, Any]:
+def _normalize_article_recommendation(raw: Any) -> dict[str, str] | None:
+    if not isinstance(raw, dict):
+        return None
+    reason = str(raw.get("reason") or "").strip()
+    benefit = str(raw.get("benefit") or "").strip()
+    if not reason and not benefit:
+        return None
+    out: dict[str, str] = {
+        "priority": str(raw.get("priority") or "A").strip().upper() or "A",
+        "reason": reason,
+        "benefit": benefit,
+    }
+    timing = str(raw.get("timing") or "").strip()
+    if timing:
+        out["timing"] = timing
+    return out
+
+
+def merge_article_meta(stored: dict[str, Any] | None, fallback_rec: Any = None) -> dict[str, Any]:
     base = default_article_meta()
-    if not isinstance(stored, dict):
-        return base
-    for k in ("status", "draftMediaId", "pushedAtBjt", "pushedAtPst", "publishedAtBjt", "notes"):
-        if isinstance(stored.get(k), str):
-            base[k] = stored[k]
-    if isinstance(stored.get("checklist"), dict):
-        base["checklist"].update(stored["checklist"])
-    if isinstance(stored.get("metrics"), dict):
-        base["metrics"].update(stored["metrics"])
+    if isinstance(stored, dict):
+        for k in ("status", "draftMediaId", "pushedAtBjt", "pushedAtPst", "publishedAtBjt", "notes"):
+            if isinstance(stored.get(k), str):
+                base[k] = stored[k]
+        if isinstance(stored.get("checklist"), dict):
+            base["checklist"].update(stored["checklist"])
+        if isinstance(stored.get("metrics"), dict):
+            base["metrics"].update(stored["metrics"])
+        rec = _normalize_article_recommendation(stored.get("recommendation"))
+        if rec is not None:
+            base["recommendation"] = rec
+    if base["recommendation"] is None:
+        base["recommendation"] = _normalize_article_recommendation(fallback_rec)
     # 自动计算 RPM（元 / 千读）
     rev = base["metrics"].get("revenueYuan")
     views = base["metrics"].get("views7d") or base["metrics"].get("views48h")
@@ -229,7 +252,7 @@ def summarize_article(art_json: Path, ws_meta: dict[str, Any]) -> dict[str, Any]
         "validation": {"errors": errs, "warnings": warns, "status": val_status},
         "build": _get_article_build_info(slug, art_dir),
         "assets": _scan_article_assets(slug, art_dir, topic_id=topic_id),
-        "meta": merge_article_meta(ws_meta.get("articles", {}).get(slug)),
+        "meta": merge_article_meta(ws_meta.get("articles", {}).get(slug), fallback_rec=data.get("recommendation")),
     }
 
 

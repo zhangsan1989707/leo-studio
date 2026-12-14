@@ -1,0 +1,1137 @@
+{
+  "slug": "screenpipe-pc-memory",
+  "title": "2.2万星神器！给电脑装上24小时全息记忆",
+  "shortTitle": "给电脑装上24小时全息记忆",
+  "coverTitle": [
+    "2.2万星",
+    "电脑全息记忆"
+  ],
+  "coverImage": "episodes/screenpipe-pc-memory/images/workflow.png",
+  "coverChips": [
+    {
+      "icon": "⏪",
+      "label": "时间轴回放",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🎙️",
+      "label": "会议录音转字",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🔒",
+      "label": "数据纯本地存",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⚡",
+      "label": "自动发现流程",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 狂飙 2.2 万星的 YC 孵化开源神器 screenpipe/screenpipe！纯本地 24 小时低耗记录你的电脑画面与会议音频，支持像录像机一样拖动时间轴回溯，用自然语言一秒搜出几天前看过的任何页面和对话，还能自动发现重复工作交给 AI 接管！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "效率神器",
+    "办公提效"
+  ],
+  "pinQuestion": "想要这个 2.2 万星电脑全息记忆神器的直达地址和桌面安装包，评论区直接打【记忆】我发你！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破两点二万星！你在电脑上看过什么、开过什么会，全能像倒带一样一秒搜出来，而且数据纯本地保存！",
+      "visual": {
+        "kicker": "GitHub 飙破 2.2 万星 · 电脑全息记忆",
+        "emphasis": [
+          "两点二万星",
+          "像倒带一样一秒搜出来",
+          "纯本地保存"
+        ],
+        "redWords": [
+          "两点二万星",
+          "纯本地保存"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/screenpipe-pc-memory/images/workflow.png",
+            "episodes/screenpipe-pc-memory/images/hero_dark.png"
+          ],
+          "fallbackImage": "episodes/screenpipe-pc-memory/images/workflow.png",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⏪ GitHub 22.6K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 飙破 2.2 万星！",
+            "tone": "yellow",
+            "at": "两点二万星"
+          },
+          {
+            "text": "屏幕与会议像倒带一样秒搜！",
+            "tone": "white",
+            "at": "像倒带一样一秒搜出来"
+          },
+          {
+            "text": "默认纯本地存 · 不传云端！",
+            "tone": "red",
+            "at": "纯本地保存"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "两点二万星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "纯本地保存",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/screenpipe-pc-memory/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.132,
+      "durationInFrames": 274,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "刚刚",
+          "startMs": 91,
+          "endMs": 439
+        },
+        {
+          "text": "飙破",
+          "startMs": 450,
+          "endMs": 788
+        },
+        {
+          "text": "两点二万星",
+          "startMs": 808,
+          "endMs": 1597
+        },
+        {
+          "text": "你",
+          "startMs": 2059,
+          "endMs": 2182
+        },
+        {
+          "text": "在",
+          "startMs": 2182,
+          "endMs": 2264
+        },
+        {
+          "text": "电脑",
+          "startMs": 2275,
+          "endMs": 2511
+        },
+        {
+          "text": "上",
+          "startMs": 2510,
+          "endMs": 2612
+        },
+        {
+          "text": "看",
+          "startMs": 2633,
+          "endMs": 2787
+        },
+        {
+          "text": "过",
+          "startMs": 2787,
+          "endMs": 2848
+        },
+        {
+          "text": "什么",
+          "startMs": 2859,
+          "endMs": 3146
+        },
+        {
+          "text": "开",
+          "startMs": 3422,
+          "endMs": 3627
+        },
+        {
+          "text": "过",
+          "startMs": 3627,
+          "endMs": 3688
+        },
+        {
+          "text": "什么",
+          "startMs": 3699,
+          "endMs": 3863
+        },
+        {
+          "text": "会",
+          "startMs": 3863,
+          "endMs": 4109
+        },
+        {
+          "text": "全能",
+          "startMs": 4385,
+          "endMs": 4682
+        },
+        {
+          "text": "像",
+          "startMs": 4682,
+          "endMs": 4795
+        },
+        {
+          "text": "倒带",
+          "startMs": 4816,
+          "endMs": 5052
+        },
+        {
+          "text": "一样",
+          "startMs": 5061,
+          "endMs": 5338
+        },
+        {
+          "text": "一秒",
+          "startMs": 5420,
+          "endMs": 5656
+        },
+        {
+          "text": "搜",
+          "startMs": 5666,
+          "endMs": 5830
+        },
+        {
+          "text": "出来",
+          "startMs": 5830,
+          "endMs": 6066
+        },
+        {
+          "text": "而且",
+          "startMs": 6373,
+          "endMs": 7019
+        },
+        {
+          "text": "数据",
+          "startMs": 7111,
+          "endMs": 7480
+        },
+        {
+          "text": "纯",
+          "startMs": 7500,
+          "endMs": 7684
+        },
+        {
+          "text": "本地",
+          "startMs": 7684,
+          "endMs": 7889
+        },
+        {
+          "text": "保存",
+          "startMs": 7900,
+          "endMs": 8238
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-workflow",
+      "type": "media",
+      "narration": "直接看官方界面！它用事件驱动只在画面变化时轻量抓取，还能自动发现你每天重复干的琐事，直接打包成自动化流程！",
+      "visual": {
+        "kicker": "自动发现可替代的重复工作",
+        "title": "不仅记得住画面，还能把重复活交给 AI",
+        "titleAt": "官方界面",
+        "bgImage": "episodes/screenpipe-pc-memory/images/hero_dark.png",
+        "emphasis": [
+          "官方界面",
+          "轻量抓取",
+          "自动化流程"
+        ],
+        "redWords": [
+          "自动化流程"
+        ],
+        "media": {
+          "src": "episodes/screenpipe-pc-memory/images/workflow.png",
+          "aspect": "16:9",
+          "badge": "⚡ Screenpipe 实机界面",
+          "caption": "screenpipe/screenpipe · 自动沉淀工作流并移交给任意 AI 智能体",
+          "pan": "zoom-in",
+          "at": "官方界面"
+        },
+        "explain": {
+          "text": "支持导出给本地大模型或主流智能体，把每天重复点击彻底解放",
+          "at": "自动化流程"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "官方界面",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/screenpipe-pc-memory/scene-2-media-workflow.mp3",
+      "durationInSeconds": 9.868,
+      "durationInFrames": 297,
+      "startFrame": 274,
+      "words": [
+        {
+          "text": "直接",
+          "startMs": 91,
+          "endMs": 368
+        },
+        {
+          "text": "看",
+          "startMs": 378,
+          "endMs": 521
+        },
+        {
+          "text": "官方",
+          "startMs": 542,
+          "endMs": 839
+        },
+        {
+          "text": "界面",
+          "startMs": 849,
+          "endMs": 1177
+        },
+        {
+          "text": "它",
+          "startMs": 1639,
+          "endMs": 1782
+        },
+        {
+          "text": "用",
+          "startMs": 1783,
+          "endMs": 1916
+        },
+        {
+          "text": "事件",
+          "startMs": 1936,
+          "endMs": 2233
+        },
+        {
+          "text": "驱动",
+          "startMs": 2244,
+          "endMs": 2623
+        },
+        {
+          "text": "只",
+          "startMs": 2715,
+          "endMs": 2869
+        },
+        {
+          "text": "在",
+          "startMs": 2869,
+          "endMs": 2951
+        },
+        {
+          "text": "画面",
+          "startMs": 2971,
+          "endMs": 3278
+        },
+        {
+          "text": "变化",
+          "startMs": 3289,
+          "endMs": 3586
+        },
+        {
+          "text": "时",
+          "startMs": 3586,
+          "endMs": 3801
+        },
+        {
+          "text": "轻量",
+          "startMs": 3822,
+          "endMs": 4109
+        },
+        {
+          "text": "抓取",
+          "startMs": 4119,
+          "endMs": 4529
+        },
+        {
+          "text": "还",
+          "startMs": 4857,
+          "endMs": 4990
+        },
+        {
+          "text": "能",
+          "startMs": 4990,
+          "endMs": 5092
+        },
+        {
+          "text": "自动",
+          "startMs": 5113,
+          "endMs": 5359
+        },
+        {
+          "text": "发现",
+          "startMs": 5369,
+          "endMs": 5646
+        },
+        {
+          "text": "你",
+          "startMs": 5646,
+          "endMs": 5882
+        },
+        {
+          "text": "每天",
+          "startMs": 5973,
+          "endMs": 6352
+        },
+        {
+          "text": "重复",
+          "startMs": 6363,
+          "endMs": 6609
+        },
+        {
+          "text": "干",
+          "startMs": 6619,
+          "endMs": 6721
+        },
+        {
+          "text": "的",
+          "startMs": 6721,
+          "endMs": 6772
+        },
+        {
+          "text": "琐事",
+          "startMs": 6783,
+          "endMs": 7183
+        },
+        {
+          "text": "直接",
+          "startMs": 7387,
+          "endMs": 7664
+        },
+        {
+          "text": "打包",
+          "startMs": 7674,
+          "endMs": 7940
+        },
+        {
+          "text": "成",
+          "startMs": 7941,
+          "endMs": 8136
+        },
+        {
+          "text": "自动化",
+          "startMs": 8156,
+          "endMs": 8525
+        },
+        {
+          "text": "流程",
+          "startMs": 8535,
+          "endMs": 8914
+        }
+      ]
+    },
+    {
+      "id": "scene-3-media-search",
+      "type": "media",
+      "narration": "上周开会老板说过哪句话、前天关掉的网页写了啥数字，用大白话一问就能直达当时截图和原声转文字！",
+      "visual": {
+        "kicker": "自然语言秒搜全天记忆",
+        "title": "屏幕文字 + 会议语音，大白话一秒直达",
+        "titleAt": "上周开会",
+        "bgImage": "episodes/screenpipe-pc-memory/images/workflow.png",
+        "emphasis": [
+          "上周开会",
+          "大白话一问",
+          "原声转文字"
+        ],
+        "redWords": [
+          "大白话一问"
+        ],
+        "media": {
+          "src": "episodes/screenpipe-pc-memory/images/hero_dark.png",
+          "aspect": "16:9",
+          "badge": "🔍 AI 全息检索",
+          "caption": "内置本地语音转写与全文检索，支持按应用、时间段精准过滤",
+          "pan": "zoom-in",
+          "at": "上周开会"
+        },
+        "explain": {
+          "text": "可设置隐私黑名单自动排除指定软件，安全感拉满",
+          "at": "原声转文字"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "大白话一问",
+            "volume": 0.65
+          }
+        ]
+      },
+      "audioFile": "episodes/screenpipe-pc-memory/scene-3-media-search.mp3",
+      "durationInSeconds": 8.212,
+      "durationInFrames": 247,
+      "startFrame": 571,
+      "words": [
+        {
+          "text": "上周",
+          "startMs": 91,
+          "endMs": 460
+        },
+        {
+          "text": "开会",
+          "startMs": 470,
+          "endMs": 880
+        },
+        {
+          "text": "老板",
+          "startMs": 972,
+          "endMs": 1279
+        },
+        {
+          "text": "说",
+          "startMs": 1290,
+          "endMs": 1413
+        },
+        {
+          "text": "过",
+          "startMs": 1413,
+          "endMs": 1474
+        },
+        {
+          "text": "哪",
+          "startMs": 1484,
+          "endMs": 1597
+        },
+        {
+          "text": "句",
+          "startMs": 1597,
+          "endMs": 1689
+        },
+        {
+          "text": "话",
+          "startMs": 1689,
+          "endMs": 1904
+        },
+        {
+          "text": "前天",
+          "startMs": 2150,
+          "endMs": 2457
+        },
+        {
+          "text": "关掉",
+          "startMs": 2468,
+          "endMs": 2663
+        },
+        {
+          "text": "的",
+          "startMs": 2663,
+          "endMs": 2714
+        },
+        {
+          "text": "网页",
+          "startMs": 2724,
+          "endMs": 3072
+        },
+        {
+          "text": "写",
+          "startMs": 3154,
+          "endMs": 3349
+        },
+        {
+          "text": "了",
+          "startMs": 3349,
+          "endMs": 3410
+        },
+        {
+          "text": "啥",
+          "startMs": 3421,
+          "endMs": 3595
+        },
+        {
+          "text": "数字",
+          "startMs": 3595,
+          "endMs": 3892
+        },
+        {
+          "text": "用",
+          "startMs": 4118,
+          "endMs": 4272
+        },
+        {
+          "text": "大白话",
+          "startMs": 4282,
+          "endMs": 4692
+        },
+        {
+          "text": "一",
+          "startMs": 4702,
+          "endMs": 4815
+        },
+        {
+          "text": "问",
+          "startMs": 4814,
+          "endMs": 5060
+        },
+        {
+          "text": "就",
+          "startMs": 5163,
+          "endMs": 5317
+        },
+        {
+          "text": "能",
+          "startMs": 5316,
+          "endMs": 5418
+        },
+        {
+          "text": "直达",
+          "startMs": 5429,
+          "endMs": 5665
+        },
+        {
+          "text": "当时",
+          "startMs": 5685,
+          "endMs": 5951
+        },
+        {
+          "text": "截图",
+          "startMs": 5962,
+          "endMs": 6392
+        },
+        {
+          "text": "和",
+          "startMs": 6413,
+          "endMs": 6495
+        },
+        {
+          "text": "原声",
+          "startMs": 6505,
+          "endMs": 6802
+        },
+        {
+          "text": "转",
+          "startMs": 6812,
+          "endMs": 6966
+        },
+        {
+          "text": "文字",
+          "startMs": 6966,
+          "endMs": 7273
+        }
+      ]
+    },
+    {
+      "id": "scene-4-diagram-local",
+      "type": "diagram",
+      "narration": "全套底层用 Rust 写成，不卡电脑、不挑系统，默认所有录屏和录音都锁在自己硬盘里，还能零门槛接本地模型！",
+      "visual": {
+        "kicker": "Rust 打造 · 隐私优先",
+        "title": "本地硬盘全掌控，告别遗忘与云端泄密",
+        "titleAt": "不卡电脑",
+        "emphasis": [
+          "不卡电脑",
+          "锁在自己硬盘里",
+          "本地模型"
+        ],
+        "redWords": [
+          "锁在自己硬盘里"
+        ],
+        "diagram": {
+          "stageTag": "LOCAL-FIRST MEMORY",
+          "lanes": [
+            {
+              "label": "传统人工翻记录",
+              "status": "翻半小时找不到 · 隐私存云端",
+              "tone": "red",
+              "at": "不卡电脑",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🧠",
+                  "label": "全靠脑子记",
+                  "sub": "关掉网页就忘"
+                },
+                {
+                  "icon": "📂",
+                  "label": "到处翻聊天",
+                  "sub": "会议重点漏记"
+                },
+                {
+                  "icon": "☁️",
+                  "label": "云端工具贵",
+                  "sub": "屏幕上传不放心"
+                }
+              ],
+              "metrics": [
+                "❌ 找一条旧资料比重新做还费时间"
+              ]
+            },
+            {
+              "label": "Screenpipe 全息记忆",
+              "status": "纯本地存 · 时间轴秒搜",
+              "tone": "green",
+              "at": "锁在自己硬盘里",
+              "nodes": [
+                {
+                  "icon": "🦀",
+                  "label": "Rust 轻量引擎",
+                  "sub": "仅画面变化抓取"
+                },
+                {
+                  "icon": "🔒",
+                  "label": "默认纯本地",
+                  "sub": "敏感应用可排除"
+                },
+                {
+                  "icon": "🤖",
+                  "label": "直连本地 AI",
+                  "sub": "自动提炼工作流"
+                }
+              ],
+              "metrics": [
+                "✅ 2.2 万星认证，Mac/Win/Linux 全端开源"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "24 小时屏幕与会议记忆 · 全部锁在自己硬盘",
+            "tone": "green",
+            "at": "本地模型"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "本地模型",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/screenpipe-pc-memory/scene-4-diagram-local.mp3",
+      "durationInSeconds": 8.428,
+      "durationInFrames": 253,
+      "startFrame": 818,
+      "words": [
+        {
+          "text": "全",
+          "startMs": 91,
+          "endMs": 306
+        },
+        {
+          "text": "套底",
+          "startMs": 306,
+          "endMs": 521
+        },
+        {
+          "text": "层用",
+          "startMs": 532,
+          "endMs": 829
+        },
+        {
+          "text": "Rust",
+          "startMs": 829,
+          "endMs": 1157
+        },
+        {
+          "text": "写成",
+          "startMs": 1157,
+          "endMs": 1577
+        },
+        {
+          "text": "不卡",
+          "startMs": 1730,
+          "endMs": 1966
+        },
+        {
+          "text": "电脑",
+          "startMs": 1976,
+          "endMs": 2304
+        },
+        {
+          "text": "不",
+          "startMs": 2499,
+          "endMs": 2612
+        },
+        {
+          "text": "挑",
+          "startMs": 2611,
+          "endMs": 2724
+        },
+        {
+          "text": "系统",
+          "startMs": 2734,
+          "endMs": 3052
+        },
+        {
+          "text": "默认",
+          "startMs": 3329,
+          "endMs": 3626
+        },
+        {
+          "text": "所有",
+          "startMs": 3646,
+          "endMs": 3892
+        },
+        {
+          "text": "录屏",
+          "startMs": 3902,
+          "endMs": 4250
+        },
+        {
+          "text": "和",
+          "startMs": 4271,
+          "endMs": 4363
+        },
+        {
+          "text": "录音",
+          "startMs": 4374,
+          "endMs": 4753
+        },
+        {
+          "text": "都",
+          "startMs": 4835,
+          "endMs": 4968
+        },
+        {
+          "text": "锁",
+          "startMs": 4968,
+          "endMs": 5070
+        },
+        {
+          "text": "在",
+          "startMs": 5070,
+          "endMs": 5162
+        },
+        {
+          "text": "自己",
+          "startMs": 5183,
+          "endMs": 5326
+        },
+        {
+          "text": "硬盘",
+          "startMs": 5337,
+          "endMs": 5603
+        },
+        {
+          "text": "里",
+          "startMs": 5603,
+          "endMs": 5746
+        },
+        {
+          "text": "还",
+          "startMs": 5911,
+          "endMs": 6054
+        },
+        {
+          "text": "能",
+          "startMs": 6054,
+          "endMs": 6146
+        },
+        {
+          "text": "零",
+          "startMs": 6167,
+          "endMs": 6269
+        },
+        {
+          "text": "门槛",
+          "startMs": 6269,
+          "endMs": 6628
+        },
+        {
+          "text": "接",
+          "startMs": 6648,
+          "endMs": 6822
+        },
+        {
+          "text": "本地",
+          "startMs": 6823,
+          "endMs": 7120
+        },
+        {
+          "text": "模型",
+          "startMs": 7130,
+          "endMs": 7478
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 Screenpipe，直接下载桌面安装包就能用，怕刷走找不到赶紧先收藏！",
+      "visual": {
+        "kicker": "开源地址 · 三端桌面版",
+        "title": "GitHub 搜 screenpipe/screenpipe",
+        "titleAt": "Screenpipe",
+        "bgImage": "episodes/screenpipe-pc-memory/images/workflow.png",
+        "emphasis": [
+          "Screenpipe",
+          "桌面安装包",
+          "赶紧先收藏"
+        ],
+        "redWords": [
+          "Screenpipe"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【记忆】领地址 👇",
+          "at": "赶紧先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — screenpipe/screenpipe (22.6K ★)",
+        "code": [
+          "# 项目仓库：github.com/screenpipe/screenpipe",
+          "# 桌面客户端：支持 macOS / Windows / Linux",
+          "",
+          "▶ 核心能力：时间轴屏幕回溯 + 本地会议语音转写",
+          "▶ 隐私保护：默认纯本地存储 + 支持指定软件排除",
+          "✓ 接 Ollama 本地搜 | ✓ 自动发现重复流程交给 AI"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "赶紧先收藏",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/screenpipe-pc-memory/scene-5-code-install.mp3",
+      "durationInSeconds": 5.86,
+      "durationInFrames": 176,
+      "startFrame": 1071,
+      "words": [
+        {
+          "text": "项目",
+          "startMs": 91,
+          "endMs": 368
+        },
+        {
+          "text": "名叫",
+          "startMs": 378,
+          "endMs": 675
+        },
+        {
+          "text": "Screenpipe",
+          "startMs": 675,
+          "endMs": 1310
+        },
+        {
+          "text": "直接",
+          "startMs": 1597,
+          "endMs": 1833
+        },
+        {
+          "text": "下载",
+          "startMs": 1843,
+          "endMs": 2027
+        },
+        {
+          "text": "桌面",
+          "startMs": 2048,
+          "endMs": 2253
+        },
+        {
+          "text": "安装包",
+          "startMs": 2263,
+          "endMs": 2622
+        },
+        {
+          "text": "就",
+          "startMs": 2642,
+          "endMs": 2724
+        },
+        {
+          "text": "能",
+          "startMs": 2734,
+          "endMs": 2836
+        },
+        {
+          "text": "用",
+          "startMs": 2837,
+          "endMs": 2991
+        },
+        {
+          "text": "怕",
+          "startMs": 3226,
+          "endMs": 3380
+        },
+        {
+          "text": "刷走",
+          "startMs": 3380,
+          "endMs": 3749
+        },
+        {
+          "text": "找",
+          "startMs": 3759,
+          "endMs": 3913
+        },
+        {
+          "text": "不",
+          "startMs": 3913,
+          "endMs": 3974
+        },
+        {
+          "text": "到",
+          "startMs": 3974,
+          "endMs": 4158
+        },
+        {
+          "text": "赶紧",
+          "startMs": 4241,
+          "endMs": 4456
+        },
+        {
+          "text": "先",
+          "startMs": 4466,
+          "endMs": 4599
+        },
+        {
+          "text": "收藏",
+          "startMs": 4599,
+          "endMs": 4927
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "想秒找历史资料扣一，想自动记会议扣二，要地址打记忆！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "历史资料扣一",
+          "记会议扣二",
+          "打记忆"
+        ],
+        "engagePrompt": {
+          "text": "找资料扣 1 / 记会议扣 2 · 要地址打【记忆】👇",
+          "at": "历史资料扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 2.2 万星：screenpipe/screenpipe",
+            "tone": "yellow"
+          },
+          {
+            "text": "24 小时本地记录屏幕与会议音频，大白话一秒回溯",
+            "tone": "cyan"
+          },
+          {
+            "text": "Rust 轻量引擎，支持自动发现重复工作流并交给 AI",
+            "tone": "green"
+          }
+        ],
+        "question": "给电脑装上 24 小时记忆，你最想一秒找回看过的资料（扣 1），还是自动整理会议纪要（扣 2）？要地址打【记忆】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/screenpipe-pc-memory/scene-6-outro.mp3",
+      "durationInSeconds": 5.074,
+      "durationInFrames": 153,
+      "startFrame": 1247,
+      "words": [
+        {
+          "text": "想",
+          "startMs": 91,
+          "endMs": 296
+        },
+        {
+          "text": "秒找",
+          "startMs": 296,
+          "endMs": 593
+        },
+        {
+          "text": "历史",
+          "startMs": 614,
+          "endMs": 860
+        },
+        {
+          "text": "资料",
+          "startMs": 870,
+          "endMs": 1085
+        },
+        {
+          "text": "扣",
+          "startMs": 1095,
+          "endMs": 1279
+        },
+        {
+          "text": "一",
+          "startMs": 1280,
+          "endMs": 1516
+        },
+        {
+          "text": "想",
+          "startMs": 1730,
+          "endMs": 1976
+        },
+        {
+          "text": "自动",
+          "startMs": 1986,
+          "endMs": 2263
+        },
+        {
+          "text": "记",
+          "startMs": 2273,
+          "endMs": 2396
+        },
+        {
+          "text": "会议",
+          "startMs": 2396,
+          "endMs": 2580
+        },
+        {
+          "text": "扣",
+          "startMs": 2601,
+          "endMs": 2755
+        },
+        {
+          "text": "二",
+          "startMs": 2755,
+          "endMs": 2939
+        },
+        {
+          "text": "要",
+          "startMs": 3154,
+          "endMs": 3308
+        },
+        {
+          "text": "地址",
+          "startMs": 3318,
+          "endMs": 3595
+        },
+        {
+          "text": "打",
+          "startMs": 3616,
+          "endMs": 3749
+        },
+        {
+          "text": "记忆",
+          "startMs": 3759,
+          "endMs": 4097
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cyber_drive.mp3",
+  "totalDurationInFrames": 1400
+}

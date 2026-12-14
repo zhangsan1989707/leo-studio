@@ -1,0 +1,1127 @@
+{
+  "slug": "fish-speech-voice-clone",
+  "title": "3.4万星神器！10秒录音免费克隆任何声音",
+  "shortTitle": "10秒录音免费克隆任何声音",
+  "coverTitle": [
+    "3.4万星",
+    "10秒克隆声音"
+  ],
+  "coverImage": "episodes/fish-speech-voice-clone/images/totalability.png",
+  "coverChips": [
+    {
+      "icon": "🎙️",
+      "label": "10秒克隆音色",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "😂",
+      "label": "大笑耳语可控",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🌍",
+      "label": "跨语种零口音",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "本地开源部署",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 狂飙 3.4 万星的顶级开源语音大模型 fishaudio/fish-speech！只需 10 秒参考音频就能高保真克隆音色，支持多角色长对话和跨语种无缝朗读，还能直接用标签精准控制大笑、耳语、愤怒等真实情绪，本地免费可部署！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI配音",
+    "黑科技",
+    "自媒体神器"
+  ],
+  "pinQuestion": "想要这个 3.4 万星开源语音克隆神器的项目地址和部署清单，评论区直接打【声音】我发你！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破三点四万星！只要十秒钟录音，开源免费就能复刻声音，还能精准控制大笑、耳语和多角色演戏！",
+      "visual": {
+        "kicker": "GitHub 飙破 3.4 万星 · 语音克隆",
+        "emphasis": [
+          "三点四万星",
+          "十秒钟录音",
+          "大笑、耳语"
+        ],
+        "redWords": [
+          "三点四万星",
+          "十秒钟录音"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/fish-speech-voice-clone/images/totalability.png",
+            "episodes/fish-speech-voice-clone/images/chattemplate.png"
+          ],
+          "fallbackImage": "episodes/fish-speech-voice-clone/images/totalability.png",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🎙️ GitHub 34K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 飙破 3.4 万星！",
+            "tone": "yellow",
+            "at": "三点四万星"
+          },
+          {
+            "text": "10 秒录音复刻高保真音色！",
+            "tone": "white",
+            "at": "十秒钟录音"
+          },
+          {
+            "text": "大笑 · 耳语 · 多角色全拿捏！",
+            "tone": "red",
+            "at": "大笑、耳语"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "三点四万星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "大笑、耳语",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/fish-speech-voice-clone/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.3,
+      "durationInFrames": 279,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "刚刚",
+          "startMs": 91,
+          "endMs": 450
+        },
+        {
+          "text": "飙破",
+          "startMs": 460,
+          "endMs": 798
+        },
+        {
+          "text": "三点四万星",
+          "startMs": 818,
+          "endMs": 1730
+        },
+        {
+          "text": "只要",
+          "startMs": 2182,
+          "endMs": 2407
+        },
+        {
+          "text": "十秒钟",
+          "startMs": 2428,
+          "endMs": 2879
+        },
+        {
+          "text": "录音",
+          "startMs": 2889,
+          "endMs": 3268
+        },
+        {
+          "text": "开源",
+          "startMs": 3555,
+          "endMs": 3903
+        },
+        {
+          "text": "免费",
+          "startMs": 3914,
+          "endMs": 4355
+        },
+        {
+          "text": "就",
+          "startMs": 4436,
+          "endMs": 4579
+        },
+        {
+          "text": "能",
+          "startMs": 4580,
+          "endMs": 4672
+        },
+        {
+          "text": "复刻",
+          "startMs": 4693,
+          "endMs": 4929
+        },
+        {
+          "text": "声音",
+          "startMs": 4928,
+          "endMs": 5287
+        },
+        {
+          "text": "还",
+          "startMs": 5430,
+          "endMs": 5584
+        },
+        {
+          "text": "能",
+          "startMs": 5584,
+          "endMs": 5686
+        },
+        {
+          "text": "精准",
+          "startMs": 5707,
+          "endMs": 6025
+        },
+        {
+          "text": "控制",
+          "startMs": 6025,
+          "endMs": 6271
+        },
+        {
+          "text": "大笑",
+          "startMs": 6291,
+          "endMs": 6629
+        },
+        {
+          "text": "耳语",
+          "startMs": 6926,
+          "endMs": 7326
+        },
+        {
+          "text": "和",
+          "startMs": 7408,
+          "endMs": 7603
+        },
+        {
+          "text": "多",
+          "startMs": 7613,
+          "endMs": 7828
+        },
+        {
+          "text": "角色",
+          "startMs": 7828,
+          "endMs": 8043
+        },
+        {
+          "text": "演戏",
+          "startMs": 8053,
+          "endMs": 8391
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-ability",
+      "type": "media",
+      "narration": "直接看官方全能架构！它不仅把中文错字率压到惊人的零点五四个百分点，还支持二十多种语言无缝跨语种克隆！",
+      "visual": {
+        "kicker": "开源语音榜顶流实力",
+        "title": "0.54% 超低错字率 · 跨语种无缝克隆",
+        "titleAt": "官方全能架构",
+        "bgImage": "episodes/fish-speech-voice-clone/images/chattemplate.png",
+        "emphasis": [
+          "官方全能架构",
+          "零点五四个百分点",
+          "无缝跨语种克隆"
+        ],
+        "redWords": [
+          "零点五四个百分点"
+        ],
+        "media": {
+          "src": "episodes/fish-speech-voice-clone/images/totalability.png",
+          "aspect": "16:9",
+          "badge": "🔥 Fish Speech 官方能力图",
+          "caption": "fishaudio/fish-speech · 34K Stars 开源 SOTA 语音合成与克隆",
+          "pan": "zoom-in",
+          "at": "官方全能架构"
+        },
+        "explain": {
+          "text": "中文英文日文自由混读不卡壳，听感几乎分不出真人还是 AI",
+          "at": "无缝跨语种克隆"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "官方全能架构",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/fish-speech-voice-clone/scene-2-media-ability.mp3",
+      "durationInSeconds": 8.428,
+      "durationInFrames": 253,
+      "startFrame": 279,
+      "words": [
+        {
+          "text": "直接",
+          "startMs": 91,
+          "endMs": 368
+        },
+        {
+          "text": "看",
+          "startMs": 378,
+          "endMs": 552
+        },
+        {
+          "text": "官方",
+          "startMs": 573,
+          "endMs": 891
+        },
+        {
+          "text": "全能",
+          "startMs": 911,
+          "endMs": 1198
+        },
+        {
+          "text": "架构",
+          "startMs": 1208,
+          "endMs": 1546
+        },
+        {
+          "text": "它",
+          "startMs": 2008,
+          "endMs": 2131
+        },
+        {
+          "text": "不仅",
+          "startMs": 2141,
+          "endMs": 2356
+        },
+        {
+          "text": "把",
+          "startMs": 2357,
+          "endMs": 2470
+        },
+        {
+          "text": "中文",
+          "startMs": 2490,
+          "endMs": 2746
+        },
+        {
+          "text": "错字率",
+          "startMs": 2756,
+          "endMs": 3186
+        },
+        {
+          "text": "压",
+          "startMs": 3186,
+          "endMs": 3340
+        },
+        {
+          "text": "到",
+          "startMs": 3340,
+          "endMs": 3453
+        },
+        {
+          "text": "惊人",
+          "startMs": 3473,
+          "endMs": 3698
+        },
+        {
+          "text": "的",
+          "startMs": 3699,
+          "endMs": 3771
+        },
+        {
+          "text": "零点五",
+          "startMs": 3791,
+          "endMs": 4139
+        },
+        {
+          "text": "四个百分点",
+          "startMs": 4150,
+          "endMs": 4775
+        },
+        {
+          "text": "还",
+          "startMs": 5164,
+          "endMs": 5328
+        },
+        {
+          "text": "支持",
+          "startMs": 5338,
+          "endMs": 5543
+        },
+        {
+          "text": "二十多",
+          "startMs": 5564,
+          "endMs": 5882
+        },
+        {
+          "text": "种",
+          "startMs": 5881,
+          "endMs": 5994
+        },
+        {
+          "text": "语言",
+          "startMs": 6004,
+          "endMs": 6342
+        },
+        {
+          "text": "无",
+          "startMs": 6363,
+          "endMs": 6588
+        },
+        {
+          "text": "缝",
+          "startMs": 6588,
+          "endMs": 6711
+        },
+        {
+          "text": "跨",
+          "startMs": 6721,
+          "endMs": 6895
+        },
+        {
+          "text": "语种",
+          "startMs": 6896,
+          "endMs": 7132
+        },
+        {
+          "text": "克隆",
+          "startMs": 7141,
+          "endMs": 7469
+        }
+      ]
+    },
+    {
+      "id": "scene-3-media-emotion",
+      "type": "media",
+      "narration": "最绝的是情绪指令控制！只要在文案里插个标签，就能让声音瞬间切换成窃窃私语、爆笑甚至带哭腔，彻底告别机械腔！",
+      "visual": {
+        "kicker": "自然语言情绪控制",
+        "title": "插个标签就能大笑、耳语、多角色飙戏",
+        "titleAt": "情绪指令控制",
+        "bgImage": "episodes/fish-speech-voice-clone/images/totalability.png",
+        "emphasis": [
+          "情绪指令控制",
+          "窃窃私语",
+          "告别机械腔"
+        ],
+        "redWords": [
+          "告别机械腔"
+        ],
+        "media": {
+          "src": "episodes/fish-speech-voice-clone/images/chattemplate.png",
+          "aspect": "16:9",
+          "badge": "🎭 情绪与多角色控制",
+          "caption": "支持内联情绪标签与长文本流式输出，播客和短剧直接拉满",
+          "pan": "zoom-in",
+          "at": "情绪指令控制"
+        },
+        "explain": {
+          "text": "首字延迟低至百毫秒级，长对话、有声书和短视频配音一步到位",
+          "at": "告别机械腔"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "告别机械腔",
+            "volume": 0.65
+          }
+        ]
+      },
+      "audioFile": "episodes/fish-speech-voice-clone/scene-3-media-emotion.mp3",
+      "durationInSeconds": 9.22,
+      "durationInFrames": 277,
+      "startFrame": 532,
+      "words": [
+        {
+          "text": "最",
+          "startMs": 91,
+          "endMs": 316
+        },
+        {
+          "text": "绝",
+          "startMs": 316,
+          "endMs": 418
+        },
+        {
+          "text": "的",
+          "startMs": 419,
+          "endMs": 511
+        },
+        {
+          "text": "是",
+          "startMs": 521,
+          "endMs": 613
+        },
+        {
+          "text": "情绪",
+          "startMs": 624,
+          "endMs": 911
+        },
+        {
+          "text": "指令",
+          "startMs": 921,
+          "endMs": 1105
+        },
+        {
+          "text": "控制",
+          "startMs": 1116,
+          "endMs": 1464
+        },
+        {
+          "text": "只要",
+          "startMs": 1926,
+          "endMs": 2100
+        },
+        {
+          "text": "在",
+          "startMs": 2111,
+          "endMs": 2193
+        },
+        {
+          "text": "文案",
+          "startMs": 2203,
+          "endMs": 2439
+        },
+        {
+          "text": "里",
+          "startMs": 2439,
+          "endMs": 2500
+        },
+        {
+          "text": "插",
+          "startMs": 2520,
+          "endMs": 2663
+        },
+        {
+          "text": "个",
+          "startMs": 2664,
+          "endMs": 2715
+        },
+        {
+          "text": "标签",
+          "startMs": 2725,
+          "endMs": 3145
+        },
+        {
+          "text": "就",
+          "startMs": 3309,
+          "endMs": 3442
+        },
+        {
+          "text": "能",
+          "startMs": 3443,
+          "endMs": 3515
+        },
+        {
+          "text": "让",
+          "startMs": 3514,
+          "endMs": 3596
+        },
+        {
+          "text": "声音",
+          "startMs": 3607,
+          "endMs": 3976
+        },
+        {
+          "text": "瞬间",
+          "startMs": 3996,
+          "endMs": 4396
+        },
+        {
+          "text": "切换",
+          "startMs": 4406,
+          "endMs": 4662
+        },
+        {
+          "text": "成",
+          "startMs": 4662,
+          "endMs": 4785
+        },
+        {
+          "text": "窃窃私语",
+          "startMs": 4805,
+          "endMs": 5430
+        },
+        {
+          "text": "爆笑",
+          "startMs": 5707,
+          "endMs": 6178
+        },
+        {
+          "text": "甚至",
+          "startMs": 6270,
+          "endMs": 6557
+        },
+        {
+          "text": "带",
+          "startMs": 6568,
+          "endMs": 6681
+        },
+        {
+          "text": "哭腔",
+          "startMs": 6680,
+          "endMs": 7090
+        },
+        {
+          "text": "彻底",
+          "startMs": 7244,
+          "endMs": 7603
+        },
+        {
+          "text": "告别",
+          "startMs": 7613,
+          "endMs": 7849
+        },
+        {
+          "text": "机械腔",
+          "startMs": 7869,
+          "endMs": 8269
+        }
+      ]
+    },
+    {
+      "id": "scene-4-diagram-voice",
+      "type": "diagram",
+      "narration": "以前买商业配音会员按字扣费还一股机器人味，现在本地部署开源语音模型，自媒体配音和做播客直接省下大笔预算！",
+      "visual": {
+        "kicker": "商业配音 vs 开源语音大模型",
+        "title": "告别按字收费机械腔，本地自由出大片",
+        "titleAt": "商业配音会员",
+        "emphasis": [
+          "商业配音会员",
+          "本地部署",
+          "省下大笔预算"
+        ],
+        "redWords": [
+          "省下大笔预算"
+        ],
+        "diagram": {
+          "stageTag": "SOTA OPEN VOICE ENGINE",
+          "lanes": [
+            {
+              "label": "传统商业配音平台",
+              "status": "按字扣费 · 情绪死板",
+              "tone": "red",
+              "at": "商业配音会员",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "💳",
+                  "label": "高价充会员",
+                  "sub": "克隆音色另加钱"
+                },
+                {
+                  "icon": "🤖",
+                  "label": "播音机械腔",
+                  "sub": "演不出笑声耳语"
+                },
+                {
+                  "icon": "🔒",
+                  "label": "字数受限制",
+                  "sub": "长播客成本暴涨"
+                }
+              ],
+              "metrics": [
+                "❌ 贵且假，一听就是流水线配音"
+              ]
+            },
+            {
+              "label": "Fish Speech 开源部署",
+              "status": "10秒克隆 · 情绪拉满",
+              "tone": "green",
+              "at": "本地部署",
+              "nodes": [
+                {
+                  "icon": "🎙️",
+                  "label": "10-30秒克隆",
+                  "sub": "快速复刻专属音色"
+                },
+                {
+                  "icon": "🎭",
+                  "label": "标签控情绪",
+                  "sub": "大笑/耳语/多角色"
+                },
+                {
+                  "icon": "💻",
+                  "label": "本地 WebUI",
+                  "sub": "长文本流式生成"
+                }
+              ],
+              "metrics": [
+                "✅ 3.4 万星认证，开源配音界天花板"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "本地免费跑出真人级情绪配音 · 播客短剧通吃",
+            "tone": "green",
+            "at": "省下大笔预算"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "省下大笔预算",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/fish-speech-voice-clone/scene-4-diagram-voice.mp3",
+      "durationInSeconds": 9.1,
+      "durationInFrames": 274,
+      "startFrame": 809,
+      "words": [
+        {
+          "text": "以前",
+          "startMs": 91,
+          "endMs": 368
+        },
+        {
+          "text": "买",
+          "startMs": 388,
+          "endMs": 521
+        },
+        {
+          "text": "商业",
+          "startMs": 521,
+          "endMs": 757
+        },
+        {
+          "text": "配音",
+          "startMs": 767,
+          "endMs": 962
+        },
+        {
+          "text": "会员",
+          "startMs": 972,
+          "endMs": 1361
+        },
+        {
+          "text": "按",
+          "startMs": 1443,
+          "endMs": 1617
+        },
+        {
+          "text": "字",
+          "startMs": 1618,
+          "endMs": 1710
+        },
+        {
+          "text": "扣费",
+          "startMs": 1720,
+          "endMs": 2120
+        },
+        {
+          "text": "还",
+          "startMs": 2202,
+          "endMs": 2356
+        },
+        {
+          "text": "一",
+          "startMs": 2366,
+          "endMs": 2427
+        },
+        {
+          "text": "股",
+          "startMs": 2427,
+          "endMs": 2519
+        },
+        {
+          "text": "机器人",
+          "startMs": 2540,
+          "endMs": 2909
+        },
+        {
+          "text": "味",
+          "startMs": 2909,
+          "endMs": 3083
+        },
+        {
+          "text": "现在",
+          "startMs": 3411,
+          "endMs": 3718
+        },
+        {
+          "text": "本地",
+          "startMs": 3728,
+          "endMs": 4005
+        },
+        {
+          "text": "部署",
+          "startMs": 4015,
+          "endMs": 4281
+        },
+        {
+          "text": "开源",
+          "startMs": 4302,
+          "endMs": 4538
+        },
+        {
+          "text": "语音",
+          "startMs": 4548,
+          "endMs": 4732
+        },
+        {
+          "text": "模型",
+          "startMs": 4743,
+          "endMs": 5153
+        },
+        {
+          "text": "自",
+          "startMs": 5388,
+          "endMs": 5521
+        },
+        {
+          "text": "媒体",
+          "startMs": 5532,
+          "endMs": 5768
+        },
+        {
+          "text": "配音",
+          "startMs": 5777,
+          "endMs": 6146
+        },
+        {
+          "text": "和",
+          "startMs": 6167,
+          "endMs": 6331
+        },
+        {
+          "text": "做",
+          "startMs": 6341,
+          "endMs": 6454
+        },
+        {
+          "text": "播客",
+          "startMs": 6454,
+          "endMs": 6823
+        },
+        {
+          "text": "直接",
+          "startMs": 6915,
+          "endMs": 7294
+        },
+        {
+          "text": "省下",
+          "startMs": 7304,
+          "endMs": 7591
+        },
+        {
+          "text": "大笔",
+          "startMs": 7611,
+          "endMs": 7857
+        },
+        {
+          "text": "预算",
+          "startMs": 7868,
+          "endMs": 8165
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 Fish Speech，自带网页界面和接口，支持一键容器部署，怕刷走找不到赶紧先收藏！",
+      "visual": {
+        "kicker": "开源地址 · 本地开箱",
+        "title": "GitHub 搜 fishaudio/fish-speech",
+        "titleAt": "Fish Speech",
+        "bgImage": "episodes/fish-speech-voice-clone/images/totalability.png",
+        "emphasis": [
+          "Fish Speech",
+          "网页界面",
+          "赶紧先收藏"
+        ],
+        "redWords": [
+          "Fish Speech"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【声音】领地址 👇",
+          "at": "赶紧先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — fishaudio/fish-speech (34K ★)",
+        "code": [
+          "# 项目仓库：github.com/fishaudio/fish-speech",
+          "# 最新旗舰：Fish Audio Drama 3 / S2-Pro",
+          "",
+          "▶ 极速克隆：10~30 秒参考音频即可复刻高保真音色",
+          "▶ 情绪控制：支持 [laughing] / [whisper] 等自然标签",
+          "✓ WebUI + API 一体化 | ✓ Docker 本地免费部署"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "赶紧先收藏",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/fish-speech-voice-clone/scene-5-code-install.mp3",
+      "durationInSeconds": 7.084,
+      "durationInFrames": 213,
+      "startFrame": 1083,
+      "words": [
+        {
+          "text": "项目",
+          "startMs": 91,
+          "endMs": 378
+        },
+        {
+          "text": "名叫",
+          "startMs": 388,
+          "endMs": 706
+        },
+        {
+          "text": "Fish",
+          "startMs": 706,
+          "endMs": 911
+        },
+        {
+          "text": "Speech",
+          "startMs": 921,
+          "endMs": 1403
+        },
+        {
+          "text": "自",
+          "startMs": 1566,
+          "endMs": 1720
+        },
+        {
+          "text": "带",
+          "startMs": 1720,
+          "endMs": 1812
+        },
+        {
+          "text": "网页",
+          "startMs": 1833,
+          "endMs": 2058
+        },
+        {
+          "text": "界面",
+          "startMs": 2068,
+          "endMs": 2334
+        },
+        {
+          "text": "和",
+          "startMs": 2355,
+          "endMs": 2437
+        },
+        {
+          "text": "接口",
+          "startMs": 2448,
+          "endMs": 2776
+        },
+        {
+          "text": "支持",
+          "startMs": 2939,
+          "endMs": 3205
+        },
+        {
+          "text": "一键",
+          "startMs": 3226,
+          "endMs": 3431
+        },
+        {
+          "text": "容器",
+          "startMs": 3441,
+          "endMs": 3666
+        },
+        {
+          "text": "部署",
+          "startMs": 3677,
+          "endMs": 4015
+        },
+        {
+          "text": "怕",
+          "startMs": 4323,
+          "endMs": 4477
+        },
+        {
+          "text": "刷走",
+          "startMs": 4476,
+          "endMs": 4835
+        },
+        {
+          "text": "找",
+          "startMs": 4855,
+          "endMs": 5009
+        },
+        {
+          "text": "不",
+          "startMs": 5009,
+          "endMs": 5070
+        },
+        {
+          "text": "到",
+          "startMs": 5070,
+          "endMs": 5265
+        },
+        {
+          "text": "赶紧",
+          "startMs": 5347,
+          "endMs": 5603
+        },
+        {
+          "text": "先",
+          "startMs": 5614,
+          "endMs": 5757
+        },
+        {
+          "text": "收藏",
+          "startMs": 5757,
+          "endMs": 6146
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "想拿来剪短视频扣一，想做有声播客扣二，要地址评论区打声音！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "短视频扣一",
+          "有声播客扣二",
+          "打声音"
+        ],
+        "engagePrompt": {
+          "text": "配视频扣 1 / 做播客扣 2 · 要地址打【声音】👇",
+          "at": "短视频扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 3.4 万星：fishaudio/fish-speech",
+            "tone": "yellow"
+          },
+          {
+            "text": "10 秒参考音频克隆音色，跨语种低错字率",
+            "tone": "cyan"
+          },
+          {
+            "text": "支持大笑/耳语情绪标签与多角色长对话本地部署",
+            "tone": "green"
+          }
+        ],
+        "question": "你最想拿它给短视频配音（扣 1），还是做双人有声播客（扣 2）？要地址打【声音】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/fish-speech-voice-clone/scene-6-outro.mp3",
+      "durationInSeconds": 5.338,
+      "durationInFrames": 161,
+      "startFrame": 1296,
+      "words": [
+        {
+          "text": "想",
+          "startMs": 91,
+          "endMs": 306
+        },
+        {
+          "text": "拿来",
+          "startMs": 306,
+          "endMs": 490
+        },
+        {
+          "text": "剪短",
+          "startMs": 511,
+          "endMs": 788
+        },
+        {
+          "text": "视频",
+          "startMs": 798,
+          "endMs": 1054
+        },
+        {
+          "text": "扣",
+          "startMs": 1064,
+          "endMs": 1228
+        },
+        {
+          "text": "一",
+          "startMs": 1228,
+          "endMs": 1443
+        },
+        {
+          "text": "想",
+          "startMs": 1689,
+          "endMs": 1904
+        },
+        {
+          "text": "做",
+          "startMs": 1915,
+          "endMs": 1997
+        },
+        {
+          "text": "有声",
+          "startMs": 2017,
+          "endMs": 2294
+        },
+        {
+          "text": "播客",
+          "startMs": 2304,
+          "endMs": 2529
+        },
+        {
+          "text": "扣",
+          "startMs": 2540,
+          "endMs": 2714
+        },
+        {
+          "text": "二",
+          "startMs": 2714,
+          "endMs": 2888
+        },
+        {
+          "text": "要",
+          "startMs": 3134,
+          "endMs": 3288
+        },
+        {
+          "text": "地址",
+          "startMs": 3298,
+          "endMs": 3503
+        },
+        {
+          "text": "评论区",
+          "startMs": 3513,
+          "endMs": 3923
+        },
+        {
+          "text": "打",
+          "startMs": 3943,
+          "endMs": 4076
+        },
+        {
+          "text": "声音",
+          "startMs": 4087,
+          "endMs": 4364
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/tech_pulse.mp3",
+  "totalDurationInFrames": 1457
+}

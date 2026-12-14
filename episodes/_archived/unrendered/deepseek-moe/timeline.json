@@ -1,0 +1,1649 @@
+{
+  "slug": "deepseek-moe",
+  "title": "DeepSeek凭什么算力狂省90%？",
+  "coverTitle": [
+    "只花 1/10 的钱",
+    "算力狂省 90%",
+    "DeepSeek 底层揭秘"
+  ],
+  "topic": "60秒扒光 DeepSeek 掀翻硅谷的 2 大架构底牌",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "apple",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "victory_march",
+  "bgmVolume": 0.38,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "hook",
+      "narration": "DeepSeek只花不到600万美元、十分之一的算力，就直接掀翻了硅谷几百亿美金的牌桌！它到底靠什么架构做到了算力狂省百分之九十？",
+      "visual": {
+        "kicker": "颠覆认知",
+        "bgImage": "episodes/deepseek-moe/images/ai_datacenter.jpg",
+        "emphasis": [
+          "不到600万",
+          "十分之一",
+          "算力狂省百分之九十"
+        ],
+        "redWords": [
+          "几百亿美金",
+          "掀翻"
+        ],
+        "lines": [
+          {
+            "text": "花 1/10 算力掀翻硅谷牌桌！",
+            "tone": "yellow",
+            "at": "十分之一"
+          },
+          {
+            "text": "训练成本仅不到 600 万美元",
+            "tone": "white",
+            "at": "600万"
+          },
+          {
+            "text": "凭什么狂省 90% 算力？",
+            "tone": "red",
+            "at": "百分之九十"
+          }
+        ],
+        "stat": {
+          "value": 557,
+          "prefix": "$",
+          "suffix": "万",
+          "label": "DeepSeek-V3 完整训练成本（仅为硅谷 1/10）",
+          "at": "600万"
+        },
+        "sticker": {
+          "emoji": "🤯",
+          "text": "算力暴降90%",
+          "at": "掀翻"
+        }
+      },
+      "audioFile": "episodes/deepseek-moe/scene-1-hook.mp3",
+      "durationInSeconds": 9.944,
+      "durationInFrames": 299,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "DeepSeek",
+          "startMs": 92,
+          "endMs": 759
+        },
+        {
+          "text": "只",
+          "startMs": 844,
+          "endMs": 1024
+        },
+        {
+          "text": "花",
+          "startMs": 1025,
+          "endMs": 1195
+        },
+        {
+          "text": "不",
+          "startMs": 1205,
+          "endMs": 1290
+        },
+        {
+          "text": "到",
+          "startMs": 1289,
+          "endMs": 1406
+        },
+        {
+          "text": "600万",
+          "startMs": 1427,
+          "endMs": 1766
+        },
+        {
+          "text": "美元",
+          "startMs": 1777,
+          "endMs": 2137
+        },
+        {
+          "text": "十分之一",
+          "startMs": 2402,
+          "endMs": 2879
+        },
+        {
+          "text": "的",
+          "startMs": 2878,
+          "endMs": 2942
+        },
+        {
+          "text": "算力",
+          "startMs": 2953,
+          "endMs": 3345
+        },
+        {
+          "text": "就",
+          "startMs": 3472,
+          "endMs": 3610
+        },
+        {
+          "text": "直接",
+          "startMs": 3620,
+          "endMs": 3874
+        },
+        {
+          "text": "掀",
+          "startMs": 3885,
+          "endMs": 4044
+        },
+        {
+          "text": "翻",
+          "startMs": 4044,
+          "endMs": 4139
+        },
+        {
+          "text": "了",
+          "startMs": 4139,
+          "endMs": 4213
+        },
+        {
+          "text": "硅谷",
+          "startMs": 4224,
+          "endMs": 4531
+        },
+        {
+          "text": "几百亿",
+          "startMs": 4552,
+          "endMs": 4880
+        },
+        {
+          "text": "美金",
+          "startMs": 4891,
+          "endMs": 5092
+        },
+        {
+          "text": "的",
+          "startMs": 5092,
+          "endMs": 5145
+        },
+        {
+          "text": "牌",
+          "startMs": 5156,
+          "endMs": 5336
+        },
+        {
+          "text": "桌",
+          "startMs": 5336,
+          "endMs": 5537
+        },
+        {
+          "text": "它",
+          "startMs": 5996,
+          "endMs": 6113
+        },
+        {
+          "text": "到底",
+          "startMs": 6123,
+          "endMs": 6314
+        },
+        {
+          "text": "靠",
+          "startMs": 6324,
+          "endMs": 6441
+        },
+        {
+          "text": "什么",
+          "startMs": 6451,
+          "endMs": 6652
+        },
+        {
+          "text": "架构",
+          "startMs": 6663,
+          "endMs": 7108
+        },
+        {
+          "text": "做到",
+          "startMs": 7203,
+          "endMs": 7447
+        },
+        {
+          "text": "了",
+          "startMs": 7447,
+          "endMs": 7521
+        },
+        {
+          "text": "算力",
+          "startMs": 7542,
+          "endMs": 7817
+        },
+        {
+          "text": "狂省",
+          "startMs": 7828,
+          "endMs": 8125
+        },
+        {
+          "text": "百分之九十",
+          "startMs": 8146,
+          "endMs": 8877
+        }
+      ]
+    },
+    {
+      "id": "scene-1b-media",
+      "type": "media",
+      "narration": "看看传统超算集群实拍：为了堆出大模型智能，硅谷动辄买上万张顶级显卡24小时烧电，而架构创新直接改写了游戏规则！",
+      "visual": {
+        "kicker": "算力现场",
+        "title": "告别「堆显卡」暴力美学",
+        "titleAt": "超算集群",
+        "emphasis": [
+          "超算集群",
+          "架构创新"
+        ],
+        "redWords": [
+          "上万张顶级显卡"
+        ],
+        "media": {
+          "src": "episodes/deepseek-moe/images/ai_datacenter.jpg",
+          "aspect": "16:9",
+          "badge": "高性能计算中心实拍",
+          "caption": "动辄耗资数十亿美元的万卡超算集群，正是传统训练成本的源头",
+          "pan": "zoom-in",
+          "at": "超算集群"
+        },
+        "explain": {
+          "text": "不再靠无脑烧钱堆卡，而是从算法底层把算力榨干",
+          "at": "游戏规则"
+        }
+      },
+      "audioFile": "episodes/deepseek-moe/scene-1b-media.mp3",
+      "durationInSeconds": 10.352,
+      "durationInFrames": 311,
+      "startFrame": 299,
+      "words": [
+        {
+          "text": "看看",
+          "startMs": 92,
+          "endMs": 452
+        },
+        {
+          "text": "传统",
+          "startMs": 474,
+          "endMs": 771
+        },
+        {
+          "text": "超算",
+          "startMs": 792,
+          "endMs": 1089
+        },
+        {
+          "text": "集群",
+          "startMs": 1099,
+          "endMs": 1332
+        },
+        {
+          "text": "实拍",
+          "startMs": 1342,
+          "endMs": 1755
+        },
+        {
+          "text": "为了",
+          "startMs": 2105,
+          "endMs": 2306
+        },
+        {
+          "text": "堆",
+          "startMs": 2317,
+          "endMs": 2444
+        },
+        {
+          "text": "出",
+          "startMs": 2444,
+          "endMs": 2582
+        },
+        {
+          "text": "大",
+          "startMs": 2603,
+          "endMs": 2751
+        },
+        {
+          "text": "模型",
+          "startMs": 2751,
+          "endMs": 3026
+        },
+        {
+          "text": "智能",
+          "startMs": 3037,
+          "endMs": 3418
+        },
+        {
+          "text": "硅谷",
+          "startMs": 3630,
+          "endMs": 3937
+        },
+        {
+          "text": "动辄",
+          "startMs": 3959,
+          "endMs": 4234
+        },
+        {
+          "text": "买",
+          "startMs": 4245,
+          "endMs": 4404
+        },
+        {
+          "text": "上万",
+          "startMs": 4425,
+          "endMs": 4785
+        },
+        {
+          "text": "张",
+          "startMs": 4796,
+          "endMs": 4955
+        },
+        {
+          "text": "顶级",
+          "startMs": 4955,
+          "endMs": 5188
+        },
+        {
+          "text": "显卡",
+          "startMs": 5198,
+          "endMs": 5622
+        },
+        {
+          "text": "24小时",
+          "startMs": 5707,
+          "endMs": 6279
+        },
+        {
+          "text": "烧",
+          "startMs": 6289,
+          "endMs": 6459
+        },
+        {
+          "text": "电",
+          "startMs": 6459,
+          "endMs": 6639
+        },
+        {
+          "text": "而",
+          "startMs": 6978,
+          "endMs": 7126
+        },
+        {
+          "text": "架构",
+          "startMs": 7137,
+          "endMs": 7381
+        },
+        {
+          "text": "创新",
+          "startMs": 7391,
+          "endMs": 7836
+        },
+        {
+          "text": "直接",
+          "startMs": 7921,
+          "endMs": 8271
+        },
+        {
+          "text": "改写",
+          "startMs": 8281,
+          "endMs": 8535
+        },
+        {
+          "text": "了",
+          "startMs": 8535,
+          "endMs": 8609
+        },
+        {
+          "text": "游戏规则",
+          "startMs": 8630,
+          "endMs": 9287
+        }
+      ]
+    },
+    {
+      "id": "scene-2-versus",
+      "type": "versus",
+      "narration": "第一张底牌叫细粒度MoE。传统大模型就像全公司开大会，哪怕你只问个一加一等于几，几千亿参数也要全部通电陪跑，电费原地爆炸！而DeepSeek像顶级专科医院，每次只精准唤醒最懂行的少数专家！",
+      "visual": {
+        "kicker": "底牌 01 // MoE 混合专家",
+        "title": "全员陪跑 vs 专科急诊",
+        "titleAt": "第一张底牌",
+        "emphasis": [
+          "细粒度MoE",
+          "顶级专科医院",
+          "精准唤醒",
+          "少数专家"
+        ],
+        "redWords": [
+          "全公司开大会",
+          "全部通电陪跑",
+          "原地爆炸"
+        ],
+        "left": {
+          "name": "传统稠密大模型",
+          "tag": "老派大力出奇迹",
+          "badge": "100% 激活",
+          "at": "传统大模型",
+          "points": [
+            {
+              "text": "问 1+1=2 也要全量千亿参数同时通电",
+              "at": "一加一"
+            },
+            {
+              "text": "90% 算力都在无效陪跑，成本高到离谱",
+              "at": "电费"
+            }
+          ]
+        },
+        "right": {
+          "name": "DeepSeek 细粒度 MoE",
+          "tag": "按需唤醒精准计算",
+          "badge": "仅 5.5% 激活",
+          "at": "专科医院",
+          "points": [
+            {
+              "text": "总参数 6710 亿，知识储备顶满",
+              "at": "专科医院"
+            },
+            {
+              "text": "每次仅激活 370 亿参数，算力狂省 90%",
+              "at": "精准唤醒"
+            }
+          ]
+        },
+        "verdict": {
+          "text": "671B 的顶级大脑，只付 37B 的电费！",
+          "at": "少数专家"
+        },
+        "sticker": {
+          "emoji": "⚡",
+          "text": "好钢用在刀刃",
+          "at": "精准唤醒"
+        }
+      },
+      "audioFile": "episodes/deepseek-moe/scene-2-versus.mp3",
+      "durationInSeconds": 16.304,
+      "durationInFrames": 490,
+      "startFrame": 610,
+      "words": [
+        {
+          "text": "第一张",
+          "startMs": 92,
+          "endMs": 420
+        },
+        {
+          "text": "底牌",
+          "startMs": 431,
+          "endMs": 834
+        },
+        {
+          "text": "叫细",
+          "startMs": 919,
+          "endMs": 1290
+        },
+        {
+          "text": "粒度",
+          "startMs": 1300,
+          "endMs": 1512
+        },
+        {
+          "text": "MoE",
+          "startMs": 1512,
+          "endMs": 1713
+        },
+        {
+          "text": "传统",
+          "startMs": 2172,
+          "endMs": 2511
+        },
+        {
+          "text": "大",
+          "startMs": 2521,
+          "endMs": 2648
+        },
+        {
+          "text": "模型",
+          "startMs": 2648,
+          "endMs": 3072
+        },
+        {
+          "text": "就",
+          "startMs": 3157,
+          "endMs": 3295
+        },
+        {
+          "text": "像",
+          "startMs": 3294,
+          "endMs": 3421
+        },
+        {
+          "text": "全",
+          "startMs": 3443,
+          "endMs": 3655
+        },
+        {
+          "text": "公司",
+          "startMs": 3655,
+          "endMs": 3877
+        },
+        {
+          "text": "开",
+          "startMs": 3898,
+          "endMs": 4004
+        },
+        {
+          "text": "大会",
+          "startMs": 4015,
+          "endMs": 4354
+        },
+        {
+          "text": "哪怕",
+          "startMs": 4693,
+          "endMs": 5053
+        },
+        {
+          "text": "你",
+          "startMs": 5064,
+          "endMs": 5181
+        },
+        {
+          "text": "只",
+          "startMs": 5191,
+          "endMs": 5297
+        },
+        {
+          "text": "问",
+          "startMs": 5297,
+          "endMs": 5424
+        },
+        {
+          "text": "个",
+          "startMs": 5424,
+          "endMs": 5477
+        },
+        {
+          "text": "一",
+          "startMs": 5498,
+          "endMs": 5593
+        },
+        {
+          "text": "加",
+          "startMs": 5593,
+          "endMs": 5720
+        },
+        {
+          "text": "一",
+          "startMs": 5720,
+          "endMs": 5879
+        },
+        {
+          "text": "等于",
+          "startMs": 5900,
+          "endMs": 6101
+        },
+        {
+          "text": "几",
+          "startMs": 6112,
+          "endMs": 6356
+        },
+        {
+          "text": "几千亿",
+          "startMs": 6727,
+          "endMs": 7193
+        },
+        {
+          "text": "参数",
+          "startMs": 7203,
+          "endMs": 7659
+        },
+        {
+          "text": "也",
+          "startMs": 7754,
+          "endMs": 7839
+        },
+        {
+          "text": "要",
+          "startMs": 7839,
+          "endMs": 7924
+        },
+        {
+          "text": "全部",
+          "startMs": 7934,
+          "endMs": 8241
+        },
+        {
+          "text": "通电",
+          "startMs": 8263,
+          "endMs": 8507
+        },
+        {
+          "text": "陪跑",
+          "startMs": 8517,
+          "endMs": 8898
+        },
+        {
+          "text": "电费",
+          "startMs": 9142,
+          "endMs": 9492
+        },
+        {
+          "text": "原地",
+          "startMs": 9513,
+          "endMs": 9746
+        },
+        {
+          "text": "爆炸",
+          "startMs": 9756,
+          "endMs": 10095
+        },
+        {
+          "text": "而",
+          "startMs": 10583,
+          "endMs": 10742
+        },
+        {
+          "text": "DeepSeek",
+          "startMs": 10763,
+          "endMs": 11388
+        },
+        {
+          "text": "像",
+          "startMs": 11388,
+          "endMs": 11653
+        },
+        {
+          "text": "顶级",
+          "startMs": 11674,
+          "endMs": 11928
+        },
+        {
+          "text": "专科",
+          "startMs": 11939,
+          "endMs": 12183
+        },
+        {
+          "text": "医院",
+          "startMs": 12193,
+          "endMs": 12521
+        },
+        {
+          "text": "每次",
+          "startMs": 12775,
+          "endMs": 13231
+        },
+        {
+          "text": "只",
+          "startMs": 13242,
+          "endMs": 13390
+        },
+        {
+          "text": "精准",
+          "startMs": 13400,
+          "endMs": 13665
+        },
+        {
+          "text": "唤醒",
+          "startMs": 13676,
+          "endMs": 13994
+        },
+        {
+          "text": "最",
+          "startMs": 14015,
+          "endMs": 14206
+        },
+        {
+          "text": "懂行",
+          "startMs": 14206,
+          "endMs": 14450
+        },
+        {
+          "text": "的",
+          "startMs": 14449,
+          "endMs": 14544
+        },
+        {
+          "text": "少数",
+          "startMs": 14566,
+          "endMs": 14852
+        },
+        {
+          "text": "专家",
+          "startMs": 14862,
+          "endMs": 15233
+        }
+      ]
+    },
+    {
+      "id": "scene-3-flow",
+      "type": "flow",
+      "narration": "这套分诊机制有多快？当你输入一个问题，智能门控路由在毫秒间完成语义扫描，从256位细分专家里挑出最强的8位会诊，最后由共享专家一键汇总答案！",
+      "visual": {
+        "kicker": "毫秒级分诊流程",
+        "title": "一句话如何穿过 256 位专家？",
+        "titleAt": "分诊机制",
+        "emphasis": [
+          "智能门控路由",
+          "256位",
+          "最强的8位",
+          "一键汇总"
+        ],
+        "redWords": [],
+        "nodes": [
+          {
+            "icon": "💬",
+            "title": "01. 提问语义扫描",
+            "desc": "将你的问题实时拆解为高维特征向量",
+            "at": "输入一个问题"
+          },
+          {
+            "icon": "🧭",
+            "title": "02. 门控路由精准派单",
+            "desc": "256 位专职专家中，毫秒级锁定 Top-8",
+            "at": "智能门控路由"
+          },
+          {
+            "icon": "🧠",
+            "title": "03. 专科+通识专家合体",
+            "desc": "仅用 37B 活跃参数，输出满血推理结果",
+            "at": "共享专家"
+          }
+        ],
+        "sticker": {
+          "emoji": "🎯",
+          "text": "256选8",
+          "at": "256位"
+        }
+      },
+      "audioFile": "episodes/deepseek-moe/scene-3-flow.mp3",
+      "durationInSeconds": 12.92,
+      "durationInFrames": 388,
+      "startFrame": 1100,
+      "words": [
+        {
+          "text": "这",
+          "startMs": 92,
+          "endMs": 367
+        },
+        {
+          "text": "套",
+          "startMs": 368,
+          "endMs": 485
+        },
+        {
+          "text": "分诊",
+          "startMs": 484,
+          "endMs": 759
+        },
+        {
+          "text": "机制",
+          "startMs": 770,
+          "endMs": 1130
+        },
+        {
+          "text": "有",
+          "startMs": 1152,
+          "endMs": 1258
+        },
+        {
+          "text": "多快",
+          "startMs": 1268,
+          "endMs": 1713
+        },
+        {
+          "text": "当",
+          "startMs": 2193,
+          "endMs": 2363
+        },
+        {
+          "text": "你",
+          "startMs": 2362,
+          "endMs": 2426
+        },
+        {
+          "text": "输入",
+          "startMs": 2436,
+          "endMs": 2627
+        },
+        {
+          "text": "一个",
+          "startMs": 2638,
+          "endMs": 2755
+        },
+        {
+          "text": "问题",
+          "startMs": 2765,
+          "endMs": 3178
+        },
+        {
+          "text": "智能",
+          "startMs": 3517,
+          "endMs": 3782
+        },
+        {
+          "text": "门控",
+          "startMs": 3792,
+          "endMs": 4046
+        },
+        {
+          "text": "路由",
+          "startMs": 4057,
+          "endMs": 4449
+        },
+        {
+          "text": "在",
+          "startMs": 4544,
+          "endMs": 4682
+        },
+        {
+          "text": "毫秒",
+          "startMs": 4693,
+          "endMs": 5000
+        },
+        {
+          "text": "间",
+          "startMs": 5000,
+          "endMs": 5265
+        },
+        {
+          "text": "完成",
+          "startMs": 5350,
+          "endMs": 5647
+        },
+        {
+          "text": "语义",
+          "startMs": 5667,
+          "endMs": 5858
+        },
+        {
+          "text": "扫描",
+          "startMs": 5869,
+          "endMs": 6314
+        },
+        {
+          "text": "从",
+          "startMs": 6589,
+          "endMs": 6769
+        },
+        {
+          "text": "256位",
+          "startMs": 6790,
+          "endMs": 7457
+        },
+        {
+          "text": "细分",
+          "startMs": 7479,
+          "endMs": 7723
+        },
+        {
+          "text": "专家",
+          "startMs": 7733,
+          "endMs": 8008
+        },
+        {
+          "text": "里",
+          "startMs": 8008,
+          "endMs": 8230
+        },
+        {
+          "text": "挑",
+          "startMs": 8326,
+          "endMs": 8527
+        },
+        {
+          "text": "出",
+          "startMs": 8528,
+          "endMs": 8645
+        },
+        {
+          "text": "最",
+          "startMs": 8665,
+          "endMs": 8835
+        },
+        {
+          "text": "强",
+          "startMs": 8835,
+          "endMs": 8983
+        },
+        {
+          "text": "的",
+          "startMs": 8983,
+          "endMs": 9047
+        },
+        {
+          "text": "8位",
+          "startMs": 9068,
+          "endMs": 9312
+        },
+        {
+          "text": "会诊",
+          "startMs": 9322,
+          "endMs": 9650
+        },
+        {
+          "text": "最后",
+          "startMs": 9915,
+          "endMs": 10180
+        },
+        {
+          "text": "由",
+          "startMs": 10191,
+          "endMs": 10318
+        },
+        {
+          "text": "共享",
+          "startMs": 10328,
+          "endMs": 10593
+        },
+        {
+          "text": "专家",
+          "startMs": 10604,
+          "endMs": 10954
+        },
+        {
+          "text": "一键",
+          "startMs": 10975,
+          "endMs": 11250
+        },
+        {
+          "text": "汇总",
+          "startMs": 11261,
+          "endMs": 11494
+        },
+        {
+          "text": "答案",
+          "startMs": 11504,
+          "endMs": 11843
+        }
+      ]
+    },
+    {
+      "id": "scene-4-analogy",
+      "type": "analogy",
+      "narration": "第二张底牌更狠，叫MLA潜在注意力机制。以前大模型读长文章，就像搬家时把蓬松的羽绒服原样塞进后备箱，显存瞬间塞爆；而MLA直接给数据抽真空压成薄片，用的时候再一秒还原！",
+      "visual": {
+        "kicker": "底牌 02 // MLA 显存压缩",
+        "title": "一句话看懂 MLA 降维打击",
+        "titleAt": "第二张底牌",
+        "emphasis": [
+          "MLA",
+          "抽真空",
+          "压成薄片",
+          "一秒还原"
+        ],
+        "redWords": [
+          "显存瞬间塞爆",
+          "蓬松的羽绒服"
+        ],
+        "from": {
+          "emoji": "🧥",
+          "label": "传统 KV 缓存：蓬松羽绒服直塞，显存塞爆",
+          "at": "羽绒服"
+        },
+        "to": {
+          "emoji": "📦",
+          "label": "MLA 低秩压缩：抽真空压成薄片，体积暴降",
+          "at": "抽真空"
+        },
+        "explain": {
+          "text": "核心原理：把庞大的键值缓存投影压缩为超小潜在向量，推理时按需解压，显存占用直降 93.3%！",
+          "at": "一秒还原"
+        },
+        "sticker": {
+          "emoji": "🔥",
+          "text": "显存救星",
+          "at": "抽真空"
+        }
+      },
+      "audioFile": "episodes/deepseek-moe/scene-4-analogy.mp3",
+      "durationInSeconds": 15.872,
+      "durationInFrames": 477,
+      "startFrame": 1488,
+      "words": [
+        {
+          "text": "第二",
+          "startMs": 92,
+          "endMs": 293
+        },
+        {
+          "text": "张",
+          "startMs": 294,
+          "endMs": 432
+        },
+        {
+          "text": "底牌",
+          "startMs": 442,
+          "endMs": 739
+        },
+        {
+          "text": "更",
+          "startMs": 749,
+          "endMs": 897
+        },
+        {
+          "text": "狠",
+          "startMs": 897,
+          "endMs": 1130
+        },
+        {
+          "text": "叫",
+          "startMs": 1406,
+          "endMs": 1734
+        },
+        {
+          "text": "MLA",
+          "startMs": 1819,
+          "endMs": 2285
+        },
+        {
+          "text": "潜在",
+          "startMs": 2296,
+          "endMs": 2699
+        },
+        {
+          "text": "注意力",
+          "startMs": 2709,
+          "endMs": 2995
+        },
+        {
+          "text": "机制",
+          "startMs": 3006,
+          "endMs": 3324
+        },
+        {
+          "text": "以前",
+          "startMs": 3803,
+          "endMs": 4110
+        },
+        {
+          "text": "大",
+          "startMs": 4131,
+          "endMs": 4279
+        },
+        {
+          "text": "模型",
+          "startMs": 4280,
+          "endMs": 4587
+        },
+        {
+          "text": "读长",
+          "startMs": 4608,
+          "endMs": 4873
+        },
+        {
+          "text": "文章",
+          "startMs": 4883,
+          "endMs": 5275
+        },
+        {
+          "text": "就",
+          "startMs": 5477,
+          "endMs": 5604
+        },
+        {
+          "text": "像",
+          "startMs": 5604,
+          "endMs": 5721
+        },
+        {
+          "text": "搬家",
+          "startMs": 5742,
+          "endMs": 5986
+        },
+        {
+          "text": "时",
+          "startMs": 5985,
+          "endMs": 6292
+        },
+        {
+          "text": "把",
+          "startMs": 6388,
+          "endMs": 6547
+        },
+        {
+          "text": "蓬松",
+          "startMs": 6557,
+          "endMs": 6843
+        },
+        {
+          "text": "的",
+          "startMs": 6843,
+          "endMs": 6896
+        },
+        {
+          "text": "羽绒服",
+          "startMs": 6907,
+          "endMs": 7267
+        },
+        {
+          "text": "原样",
+          "startMs": 7278,
+          "endMs": 7638
+        },
+        {
+          "text": "塞进",
+          "startMs": 7722,
+          "endMs": 8072
+        },
+        {
+          "text": "后备箱",
+          "startMs": 8072,
+          "endMs": 8570
+        },
+        {
+          "text": "显存",
+          "startMs": 8739,
+          "endMs": 9173
+        },
+        {
+          "text": "瞬间",
+          "startMs": 9195,
+          "endMs": 9545
+        },
+        {
+          "text": "塞爆",
+          "startMs": 9555,
+          "endMs": 9852
+        },
+        {
+          "text": "而",
+          "startMs": 10138,
+          "endMs": 10774
+        },
+        {
+          "text": "MLA",
+          "startMs": 10879,
+          "endMs": 11409
+        },
+        {
+          "text": "直接",
+          "startMs": 11420,
+          "endMs": 11664
+        },
+        {
+          "text": "给",
+          "startMs": 11674,
+          "endMs": 11791
+        },
+        {
+          "text": "数据",
+          "startMs": 11801,
+          "endMs": 12087
+        },
+        {
+          "text": "抽真",
+          "startMs": 12087,
+          "endMs": 12415
+        },
+        {
+          "text": "空压",
+          "startMs": 12426,
+          "endMs": 12680
+        },
+        {
+          "text": "成",
+          "startMs": 12680,
+          "endMs": 12828
+        },
+        {
+          "text": "薄片",
+          "startMs": 12839,
+          "endMs": 13167
+        },
+        {
+          "text": "用",
+          "startMs": 13464,
+          "endMs": 13612
+        },
+        {
+          "text": "的",
+          "startMs": 13612,
+          "endMs": 13665
+        },
+        {
+          "text": "时候",
+          "startMs": 13676,
+          "endMs": 14079
+        },
+        {
+          "text": "再",
+          "startMs": 14100,
+          "endMs": 14238
+        },
+        {
+          "text": "一秒",
+          "startMs": 14237,
+          "endMs": 14407
+        },
+        {
+          "text": "还原",
+          "startMs": 14417,
+          "endMs": 14788
+        }
+      ]
+    },
+    {
+      "id": "scene-5-bars",
+      "type": "bars",
+      "narration": "这两张底牌叠在一起，数据有多炸裂？相比传统千亿模型，KV显存占用从百分之百暴降到百分之六点七，单机推理吞吐量狂飙五点七倍！",
+      "visual": {
+        "kicker": "硬核实测数据",
+        "title": "架构革命带来的降维打击",
+        "titleAt": "底牌叠在一起",
+        "emphasis": [
+          "百分之六点七",
+          "五点七倍",
+          "炸裂"
+        ],
+        "redWords": [
+          "百分之百"
+        ],
+        "bars": [
+          {
+            "label": "传统大模型 KV 显存占用",
+            "value": 100,
+            "suffix": "%",
+            "tone": "red",
+            "at": "百分之百"
+          },
+          {
+            "label": "DeepSeek MLA 显存占用",
+            "value": 6.7,
+            "decimals": 1,
+            "suffix": "%",
+            "tone": "yellow",
+            "at": "百分之六点七"
+          },
+          {
+            "label": "单机并发推理吞吐量提升",
+            "value": 570,
+            "display": "5.7x 狂飙",
+            "tone": "green",
+            "at": "五点七倍"
+          }
+        ],
+        "caption": {
+          "text": "用算法巧劲破算力蛮力，终结无脑堆显卡时代！",
+          "at": "五点七倍"
+        },
+        "sticker": {
+          "emoji": "🚀",
+          "text": "吞吐量5.7倍",
+          "at": "五点七倍"
+        }
+      },
+      "audioFile": "episodes/deepseek-moe/scene-5-bars.mp3",
+      "durationInSeconds": 11.624,
+      "durationInFrames": 349,
+      "startFrame": 1965,
+      "words": [
+        {
+          "text": "这",
+          "startMs": 92,
+          "endMs": 219
+        },
+        {
+          "text": "两张",
+          "startMs": 220,
+          "endMs": 517
+        },
+        {
+          "text": "底牌",
+          "startMs": 527,
+          "endMs": 792
+        },
+        {
+          "text": "叠",
+          "startMs": 813,
+          "endMs": 919
+        },
+        {
+          "text": "在",
+          "startMs": 919,
+          "endMs": 1004
+        },
+        {
+          "text": "一起",
+          "startMs": 1014,
+          "endMs": 1417
+        },
+        {
+          "text": "数据",
+          "startMs": 1734,
+          "endMs": 2137
+        },
+        {
+          "text": "有",
+          "startMs": 2158,
+          "endMs": 2275
+        },
+        {
+          "text": "多",
+          "startMs": 2275,
+          "endMs": 2413
+        },
+        {
+          "text": "炸裂",
+          "startMs": 2423,
+          "endMs": 2773
+        },
+        {
+          "text": "相比",
+          "startMs": 3252,
+          "endMs": 3570
+        },
+        {
+          "text": "传统",
+          "startMs": 3580,
+          "endMs": 3898
+        },
+        {
+          "text": "千亿",
+          "startMs": 3920,
+          "endMs": 4142
+        },
+        {
+          "text": "模型",
+          "startMs": 4153,
+          "endMs": 4598
+        },
+        {
+          "text": "KV",
+          "startMs": 4883,
+          "endMs": 5264
+        },
+        {
+          "text": "显存",
+          "startMs": 5275,
+          "endMs": 5582
+        },
+        {
+          "text": "占用",
+          "startMs": 5593,
+          "endMs": 5921
+        },
+        {
+          "text": "从",
+          "startMs": 6006,
+          "endMs": 6239
+        },
+        {
+          "text": "百分之百",
+          "startMs": 6250,
+          "endMs": 6833
+        },
+        {
+          "text": "暴降",
+          "startMs": 6917,
+          "endMs": 7214
+        },
+        {
+          "text": "到",
+          "startMs": 7214,
+          "endMs": 7362
+        },
+        {
+          "text": "百分之六点七",
+          "startMs": 7383,
+          "endMs": 8188
+        },
+        {
+          "text": "单机",
+          "startMs": 8538,
+          "endMs": 8813
+        },
+        {
+          "text": "推理",
+          "startMs": 8824,
+          "endMs": 9036
+        },
+        {
+          "text": "吞吐量",
+          "startMs": 9047,
+          "endMs": 9513
+        },
+        {
+          "text": "狂飙",
+          "startMs": 9597,
+          "endMs": 9968
+        },
+        {
+          "text": "五点七",
+          "startMs": 9989,
+          "endMs": 10402
+        },
+        {
+          "text": "倍",
+          "startMs": 10403,
+          "endMs": 10562
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "记住这两个核心密码：MoE负责省算力，MLA负责省显存。你觉得未来AI竞争，是拼显卡数量还是拼算法架构？评论区聊聊，关注AI风向标，下期继续扒硬核AI真相！",
+      "visual": {
+        "kicker": "3秒划重点",
+        "title": "DeepSeek 破局两大杀招",
+        "titleAt": "核心密码",
+        "emphasis": [
+          "MoE负责省算力",
+          "MLA负责省显存",
+          "AI风向标"
+        ],
+        "redWords": [],
+        "checklist": [
+          {
+            "text": "细粒度 MoE：671B 总参数仅激活 37B，算力省 90%",
+            "at": "省算力"
+          },
+          {
+            "text": "MLA 潜在注意力：KV 显存抽真空压缩 93.3%",
+            "at": "省显存"
+          },
+          {
+            "text": "算法效率革命：让顶级大模型成本击穿底线",
+            "at": "算法架构"
+          }
+        ],
+        "question": "你认为未来 AI 是拼显卡数量，还是拼算法架构？",
+        "cta": "关注 @AI风向标 · 每天60秒看懂一个AI真相"
+      },
+      "audioFile": "episodes/deepseek-moe/scene-6-outro.mp3",
+      "durationInSeconds": 15.392,
+      "durationInFrames": 462,
+      "startFrame": 2314,
+      "words": [
+        {
+          "text": "记住",
+          "startMs": 92,
+          "endMs": 431
+        },
+        {
+          "text": "这",
+          "startMs": 453,
+          "endMs": 538
+        },
+        {
+          "text": "两",
+          "startMs": 537,
+          "endMs": 675
+        },
+        {
+          "text": "个",
+          "startMs": 675,
+          "endMs": 760
+        },
+        {
+          "text": "核心",
+          "startMs": 781,
+          "endMs": 1056
+        },
+        {
+          "text": "密码",
+          "startMs": 1067,
+          "endMs": 1364
+        },
+        {
+          "text": "MoE",
+          "startMs": 1607,
+          "endMs": 1840
+        },
+        {
+          "text": "负责省",
+          "startMs": 1861,
+          "endMs": 2211
+        },
+        {
+          "text": "算力",
+          "startMs": 2211,
+          "endMs": 2582
+        },
+        {
+          "text": "MLA",
+          "startMs": 2857,
+          "endMs": 3397
+        },
+        {
+          "text": "负责省",
+          "startMs": 3408,
+          "endMs": 3789
+        },
+        {
+          "text": "显存",
+          "startMs": 3800,
+          "endMs": 4287
+        },
+        {
+          "text": "你",
+          "startMs": 4767,
+          "endMs": 4894
+        },
+        {
+          "text": "觉得",
+          "startMs": 4905,
+          "endMs": 5053
+        },
+        {
+          "text": "未来",
+          "startMs": 5064,
+          "endMs": 5445
+        },
+        {
+          "text": "AI",
+          "startMs": 5540,
+          "endMs": 6027
+        },
+        {
+          "text": "竞争",
+          "startMs": 6038,
+          "endMs": 6494
+        },
+        {
+          "text": "是",
+          "startMs": 6706,
+          "endMs": 6950
+        },
+        {
+          "text": "拼",
+          "startMs": 6949,
+          "endMs": 7097
+        },
+        {
+          "text": "显卡",
+          "startMs": 7119,
+          "endMs": 7416
+        },
+        {
+          "text": "数量",
+          "startMs": 7426,
+          "endMs": 7818
+        },
+        {
+          "text": "还是",
+          "startMs": 7903,
+          "endMs": 8178
+        },
+        {
+          "text": "拼算",
+          "startMs": 8189,
+          "endMs": 8486
+        },
+        {
+          "text": "法",
+          "startMs": 8485,
+          "endMs": 8570
+        },
+        {
+          "text": "架构",
+          "startMs": 8580,
+          "endMs": 8908
+        },
+        {
+          "text": "评论区",
+          "startMs": 9396,
+          "endMs": 9777
+        },
+        {
+          "text": "聊聊",
+          "startMs": 9788,
+          "endMs": 10159
+        },
+        {
+          "text": "关注",
+          "startMs": 10392,
+          "endMs": 10805
+        },
+        {
+          "text": "AI",
+          "startMs": 10900,
+          "endMs": 11334
+        },
+        {
+          "text": "风向标",
+          "startMs": 11345,
+          "endMs": 11853
+        },
+        {
+          "text": "下期",
+          "startMs": 12002,
+          "endMs": 12532
+        },
+        {
+          "text": "继续",
+          "startMs": 12553,
+          "endMs": 12860
+        },
+        {
+          "text": "扒",
+          "startMs": 12871,
+          "endMs": 13062
+        },
+        {
+          "text": "硬核",
+          "startMs": 13061,
+          "endMs": 13432
+        },
+        {
+          "text": "AI",
+          "startMs": 13528,
+          "endMs": 13952
+        },
+        {
+          "text": "真相",
+          "startMs": 13962,
+          "endMs": 14312
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav"
+  },
+  "bgmFile": "bgm/victory_march.mp3",
+  "totalDurationInFrames": 2776
+}

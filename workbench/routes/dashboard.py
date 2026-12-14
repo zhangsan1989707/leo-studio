@@ -100,6 +100,35 @@ async def put_dashboard_item(request: web.Request) -> web.Response:
         return json_err(f"更新单条作品指标失败: {exc}", 500)
 
 
+async def post_dashboard_rec_dismiss(request: web.Request) -> web.Response:
+    try:
+        body = await read_json_body(request)
+        res = await asyncio.to_thread(
+            dash_svc.dismiss_recommendation,
+            str(body.get("platform") or ""),
+            str(body.get("kind") or ""),
+            str(body.get("slug") or ""),
+            str(body.get("title") or ""),
+        )
+        ev.emit("dashboard.updated", {"platform": body.get("platform")})
+        return json_ok(res)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except Exception as exc:
+        return json_err(f"跳过推荐失败: {exc}", 500)
+
+
+async def post_dashboard_rec_restore(request: web.Request) -> web.Response:
+    try:
+        body = await read_json_body(request)
+        plat = str(body.get("platform") or "").strip() or None
+        res = await asyncio.to_thread(dash_svc.restore_dismissed_recommendations, plat)
+        ev.emit("dashboard.updated", {"platform": plat or "all"})
+        return json_ok(res)
+    except Exception as exc:
+        return json_err(f"恢复跳过推荐失败: {exc}", 500)
+
+
 def setup_dashboard_routes(app: web.Application) -> None:
     app.router.add_get("/api/dashboard", get_dashboard)
     app.router.add_post("/api/dashboard/sync", post_dashboard_sync)
@@ -109,3 +138,5 @@ def setup_dashboard_routes(app: web.Application) -> None:
     app.router.add_delete(r"/api/dashboard/platforms/{platform_id:[a-z0-9_-]+}", delete_dashboard_platform)
     app.router.add_get("/api/dashboard/snapshots", get_dashboard_snapshots)
     app.router.add_put(r"/api/dashboard/items/{platform_id:[a-z0-9_-]+}/{item_id:.+}", put_dashboard_item)
+    app.router.add_post("/api/dashboard/recommendations/dismiss", post_dashboard_rec_dismiss)
+    app.router.add_post("/api/dashboard/recommendations/restore", post_dashboard_rec_restore)

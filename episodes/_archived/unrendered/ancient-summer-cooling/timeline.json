@@ -1,0 +1,2164 @@
+{
+  "slug": "ancient-summer-cooling",
+  "title": "3000年前古人竟在喝冰饮！古代冰箱真相",
+  "shortTitle": "3000年前古人竟在喝冰饮！",
+  "coverTitle": [
+    "三千年前有冰箱？",
+    "古人夏天降温",
+    "黑科技有多离谱"
+  ],
+  "topic": "没有电没有冰箱，从秦雍城冰窖、曾侯乙铜冰鉴到唐代含凉殿与宋代冷饮，看古人硬核避暑智慧",
+  "tags": [
+    "历史科普",
+    "古代黑科技",
+    "铜冰鉴",
+    "中国古代智慧",
+    "传统文化"
+  ],
+  "theme": "claude",
+  "accountName": "AI风向标",
+  "accountTag": "硬核历史科普",
+  "voice": "zh-CN-YunjianNeural",
+  "rate": "+16%",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.18,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "三千年前的人，夏天竟然就在喝冰镇饮料了！没有电、没有冰箱，古人是怎么把寒冬的冰块存到三伏天，甚至造出古代空调房的？",
+      "visual": {
+        "kicker": "古代制冷黑科技 · 正史考证",
+        "emphasis": [
+          "三千年前",
+          "冰镇饮料",
+          "空调房"
+        ],
+        "redWords": [
+          "没有电",
+          "没有冰箱"
+        ],
+        "lines": [
+          {
+            "text": "3000年前就在喝冰饮？",
+            "tone": "yellow"
+          },
+          {
+            "text": "没电没冰箱",
+            "tone": "red",
+            "at": "没有电"
+          },
+          {
+            "text": "古人怎么做到的？",
+            "tone": "white",
+            "at": "空调房"
+          }
+        ],
+        "video": {
+          "src": "episodes/ancient-summer-cooling/clips/clip1_bingjian_hook.mp4",
+          "fallbackImage": "episodes/ancient-summer-cooling/images/hook_bingjian.png",
+          "placeholderPrompt": "Ancient Chinese royal summer pavilion, servant opening an ornate Warring States bronze ice-chiller (Tong Bingjian) releasing swirling cold white mist, lifting a frosted wine goblet beside fresh melons and blooming lotus pond outside, cinematic 9:16",
+          "layout": "fullscreen",
+          "playbackRate": 0.72,
+          "badge": "3000年前 · 夏日冰饮"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "冰镇饮料",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/ancient-summer-cooling/scene-1-video-hook.mp3",
+      "durationInSeconds": 11.148,
+      "durationInFrames": 335,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "三千",
+          "startMs": 93,
+          "endMs": 492
+        },
+        {
+          "text": "年",
+          "startMs": 492,
+          "endMs": 654
+        },
+        {
+          "text": "前",
+          "startMs": 653,
+          "endMs": 804
+        },
+        {
+          "text": "的",
+          "startMs": 804,
+          "endMs": 879
+        },
+        {
+          "text": "人",
+          "startMs": 880,
+          "endMs": 1031
+        },
+        {
+          "text": "夏天",
+          "startMs": 1278,
+          "endMs": 1634
+        },
+        {
+          "text": "竟然",
+          "startMs": 1656,
+          "endMs": 1925
+        },
+        {
+          "text": "就",
+          "startMs": 1936,
+          "endMs": 2076
+        },
+        {
+          "text": "在",
+          "startMs": 2076,
+          "endMs": 2173
+        },
+        {
+          "text": "喝冰镇",
+          "startMs": 2184,
+          "endMs": 2766
+        },
+        {
+          "text": "饮料",
+          "startMs": 2776,
+          "endMs": 3175
+        },
+        {
+          "text": "了",
+          "startMs": 3175,
+          "endMs": 3315
+        },
+        {
+          "text": "没有",
+          "startMs": 3793,
+          "endMs": 4105
+        },
+        {
+          "text": "电",
+          "startMs": 4106,
+          "endMs": 4343
+        },
+        {
+          "text": "没有",
+          "startMs": 4666,
+          "endMs": 4903
+        },
+        {
+          "text": "冰箱",
+          "startMs": 4914,
+          "endMs": 5280
+        },
+        {
+          "text": "古人",
+          "startMs": 5582,
+          "endMs": 5894
+        },
+        {
+          "text": "是",
+          "startMs": 5905,
+          "endMs": 6045
+        },
+        {
+          "text": "怎么",
+          "startMs": 6045,
+          "endMs": 6293
+        },
+        {
+          "text": "把",
+          "startMs": 6304,
+          "endMs": 6412
+        },
+        {
+          "text": "寒冬",
+          "startMs": 6422,
+          "endMs": 6799
+        },
+        {
+          "text": "的",
+          "startMs": 6800,
+          "endMs": 6886
+        },
+        {
+          "text": "冰块",
+          "startMs": 6897,
+          "endMs": 7307
+        },
+        {
+          "text": "存到",
+          "startMs": 7403,
+          "endMs": 7769
+        },
+        {
+          "text": "三伏天",
+          "startMs": 7769,
+          "endMs": 8243
+        },
+        {
+          "text": "甚至",
+          "startMs": 8491,
+          "endMs": 8771
+        },
+        {
+          "text": "造出",
+          "startMs": 8782,
+          "endMs": 9116
+        },
+        {
+          "text": "古代",
+          "startMs": 9127,
+          "endMs": 9429
+        },
+        {
+          "text": "空调",
+          "startMs": 9440,
+          "endMs": 9796
+        },
+        {
+          "text": "房",
+          "startMs": 9795,
+          "endMs": 10043
+        },
+        {
+          "text": "的",
+          "startMs": 10043,
+          "endMs": 10215
+        }
+      ]
+    },
+    {
+      "id": "scene-2-video-harvest",
+      "type": "video",
+      "narration": "古人夏天用冰，第一招叫“冬冰夏用”。近三千年前的《诗经·七月》就写过：“二之日凿冰冲冲，三之日纳于凌阴”。《周礼》更记载，周王室专设“凌人”官职，腊月专门采集三倍用量的厚冰，抵消春夏融化。",
+      "visual": {
+        "kicker": "第一招 · 冬季采冰制度",
+        "emphasis": [
+          "冬冰夏用",
+          "《诗经·七月》",
+          "《周礼》",
+          "凌人"
+        ],
+        "redWords": [
+          "凿冰冲冲",
+          "三倍用量"
+        ],
+        "lines": [
+          {
+            "text": "第一招：冬冰夏用",
+            "tone": "yellow"
+          },
+          {
+            "text": "《周礼》专设「凌人」官",
+            "tone": "white",
+            "at": "凌人"
+          },
+          {
+            "text": "腊月采冰「三其凌」",
+            "tone": "red",
+            "at": "三倍用量"
+          }
+        ],
+        "video": {
+          "src": "episodes/ancient-summer-cooling/clips/clip2_ice_harvest.mp4",
+          "fallbackImage": "episodes/ancient-summer-cooling/images/ice_harvest.png",
+          "placeholderPrompt": "Ancient Chinese winter workers in thick hemp coats chiseling and pulling huge translucent crystalline ice blocks from a frozen northern river at snowy dawn, steam rising from breath, cinematic historical documentary, 9:16",
+          "layout": "fullscreen",
+          "playbackRate": 0.55,
+          "badge": "《诗经》· 二之日凿冰冲冲"
+        },
+        "sfxCues": [
+          {
+            "kind": "drum",
+            "at": "凿冰冲冲",
+            "volume": 0.55,
+            "shake": true
+          }
+        ]
+      },
+      "audioFile": "episodes/ancient-summer-cooling/scene-2-video-harvest.mp3",
+      "durationInSeconds": 16.612,
+      "durationInFrames": 499,
+      "startFrame": 335,
+      "words": [
+        {
+          "text": "古人",
+          "startMs": 93,
+          "endMs": 384
+        },
+        {
+          "text": "夏天",
+          "startMs": 406,
+          "endMs": 783
+        },
+        {
+          "text": "用",
+          "startMs": 794,
+          "endMs": 977
+        },
+        {
+          "text": "冰",
+          "startMs": 977,
+          "endMs": 1149
+        },
+        {
+          "text": "第一",
+          "startMs": 1354,
+          "endMs": 1580
+        },
+        {
+          "text": "招叫",
+          "startMs": 1580,
+          "endMs": 2000
+        },
+        {
+          "text": "冬",
+          "startMs": 2011,
+          "endMs": 2237
+        },
+        {
+          "text": "冰夏",
+          "startMs": 2238,
+          "endMs": 2561
+        },
+        {
+          "text": "用",
+          "startMs": 2561,
+          "endMs": 2712
+        },
+        {
+          "text": "近",
+          "startMs": 3179,
+          "endMs": 3405
+        },
+        {
+          "text": "三千",
+          "startMs": 3416,
+          "endMs": 3750
+        },
+        {
+          "text": "年",
+          "startMs": 3750,
+          "endMs": 3869
+        },
+        {
+          "text": "前",
+          "startMs": 3879,
+          "endMs": 4084
+        },
+        {
+          "text": "的",
+          "startMs": 4084,
+          "endMs": 4235
+        },
+        {
+          "text": "诗经",
+          "startMs": 4278,
+          "endMs": 4644
+        },
+        {
+          "text": "七月",
+          "startMs": 4828,
+          "endMs": 5184
+        },
+        {
+          "text": "就",
+          "startMs": 5248,
+          "endMs": 5399
+        },
+        {
+          "text": "写",
+          "startMs": 5410,
+          "endMs": 5604
+        },
+        {
+          "text": "过",
+          "startMs": 5603,
+          "endMs": 5765
+        },
+        {
+          "text": "二",
+          "startMs": 6045,
+          "endMs": 6282
+        },
+        {
+          "text": "之",
+          "startMs": 6282,
+          "endMs": 6422
+        },
+        {
+          "text": "日凿",
+          "startMs": 6433,
+          "endMs": 6713
+        },
+        {
+          "text": "冰",
+          "startMs": 6713,
+          "endMs": 6842
+        },
+        {
+          "text": "冲冲",
+          "startMs": 6853,
+          "endMs": 7209
+        },
+        {
+          "text": "三",
+          "startMs": 7425,
+          "endMs": 7716
+        },
+        {
+          "text": "之",
+          "startMs": 7716,
+          "endMs": 7867
+        },
+        {
+          "text": "日",
+          "startMs": 7866,
+          "endMs": 7995
+        },
+        {
+          "text": "纳于",
+          "startMs": 7996,
+          "endMs": 8276
+        },
+        {
+          "text": "凌阴",
+          "startMs": 8287,
+          "endMs": 8610
+        },
+        {
+          "text": "周礼",
+          "startMs": 9106,
+          "endMs": 9494
+        },
+        {
+          "text": "更",
+          "startMs": 9515,
+          "endMs": 9677
+        },
+        {
+          "text": "记载",
+          "startMs": 9677,
+          "endMs": 9968
+        },
+        {
+          "text": "周",
+          "startMs": 10205,
+          "endMs": 10367
+        },
+        {
+          "text": "王室",
+          "startMs": 10366,
+          "endMs": 10754
+        },
+        {
+          "text": "专设",
+          "startMs": 10765,
+          "endMs": 11142
+        },
+        {
+          "text": "凌",
+          "startMs": 11153,
+          "endMs": 11293
+        },
+        {
+          "text": "人",
+          "startMs": 11293,
+          "endMs": 11422
+        },
+        {
+          "text": "官职",
+          "startMs": 11433,
+          "endMs": 11778
+        },
+        {
+          "text": "腊月",
+          "startMs": 12112,
+          "endMs": 12403
+        },
+        {
+          "text": "专门",
+          "startMs": 12425,
+          "endMs": 12705
+        },
+        {
+          "text": "采集",
+          "startMs": 12716,
+          "endMs": 13082
+        },
+        {
+          "text": "三",
+          "startMs": 13103,
+          "endMs": 13372
+        },
+        {
+          "text": "倍",
+          "startMs": 13373,
+          "endMs": 13492
+        },
+        {
+          "text": "用量",
+          "startMs": 13502,
+          "endMs": 13825
+        },
+        {
+          "text": "的",
+          "startMs": 13825,
+          "endMs": 13900
+        },
+        {
+          "text": "厚",
+          "startMs": 13912,
+          "endMs": 14106
+        },
+        {
+          "text": "冰",
+          "startMs": 14106,
+          "endMs": 14278
+        },
+        {
+          "text": "抵消",
+          "startMs": 14472,
+          "endMs": 14881
+        },
+        {
+          "text": "春夏",
+          "startMs": 14881,
+          "endMs": 15247
+        },
+        {
+          "text": "融化",
+          "startMs": 15259,
+          "endMs": 15625
+        }
+      ]
+    },
+    {
+      "id": "scene-3-media-cellar",
+      "type": "media",
+      "narration": "冰采好了，怎么撑过半年不化？靠的就是地下冰窖“凌阴”。考古学家在陕西宝鸡凤翔发掘的春秋战国秦雍城凌阴遗址，单座储冰容积高达一百九十立方米！深挖地下配厚夯土墙、稻草芦席隔热，底部还修排水井防积水溶冰。",
+      "visual": {
+        "kicker": "考古实证 · 地下冰窖剖面",
+        "title": "秦雍城凌阴：能藏冰半年的地下冷库",
+        "titleAt": "凌阴",
+        "emphasis": [
+          "陕西宝鸡凤翔",
+          "秦雍城凌阴遗址",
+          "稻草芦席",
+          "排水井"
+        ],
+        "redWords": [
+          "一百九十立方米",
+          "厚夯土墙"
+        ],
+        "media": {
+          "src": "episodes/ancient-summer-cooling/images/ice_cellar_cutaway.png",
+          "aspect": "16:9",
+          "badge": "秦雍城凌阴遗址 · 190m³",
+          "caption": "深挖地下 + 厚夯土隔热 + 稻草芦席包裹 + 底部渗水排水井",
+          "pan": "zoom-in",
+          "at": "凌阴"
+        },
+        "explain": {
+          "text": "隔绝地热与积水，天然冰块能稳稳撑到次年三伏天",
+          "tone": "yellow",
+          "at": "排水井"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "一百九十立方米",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/ancient-summer-cooling/scene-3-media-cellar.mp3",
+      "durationInSeconds": 19.108,
+      "durationInFrames": 574,
+      "startFrame": 834,
+      "words": [
+        {
+          "text": "冰采",
+          "startMs": 93,
+          "endMs": 459
+        },
+        {
+          "text": "好",
+          "startMs": 470,
+          "endMs": 653
+        },
+        {
+          "text": "了",
+          "startMs": 653,
+          "endMs": 782
+        },
+        {
+          "text": "怎么",
+          "startMs": 1041,
+          "endMs": 1224
+        },
+        {
+          "text": "撑",
+          "startMs": 1235,
+          "endMs": 1418
+        },
+        {
+          "text": "过半",
+          "startMs": 1429,
+          "endMs": 1774
+        },
+        {
+          "text": "年",
+          "startMs": 1774,
+          "endMs": 1903
+        },
+        {
+          "text": "不",
+          "startMs": 1914,
+          "endMs": 2076
+        },
+        {
+          "text": "化",
+          "startMs": 2076,
+          "endMs": 2367
+        },
+        {
+          "text": "靠",
+          "startMs": 2845,
+          "endMs": 3061
+        },
+        {
+          "text": "的",
+          "startMs": 3060,
+          "endMs": 3135
+        },
+        {
+          "text": "就",
+          "startMs": 3147,
+          "endMs": 3287
+        },
+        {
+          "text": "是",
+          "startMs": 3287,
+          "endMs": 3427
+        },
+        {
+          "text": "地下",
+          "startMs": 3448,
+          "endMs": 3804
+        },
+        {
+          "text": "冰窖",
+          "startMs": 3815,
+          "endMs": 4160
+        },
+        {
+          "text": "凌阴",
+          "startMs": 4181,
+          "endMs": 4472
+        },
+        {
+          "text": "考古学",
+          "startMs": 4968,
+          "endMs": 5367
+        },
+        {
+          "text": "家",
+          "startMs": 5366,
+          "endMs": 5517
+        },
+        {
+          "text": "在",
+          "startMs": 5528,
+          "endMs": 5744
+        },
+        {
+          "text": "陕西",
+          "startMs": 5754,
+          "endMs": 6120
+        },
+        {
+          "text": "宝鸡",
+          "startMs": 6131,
+          "endMs": 6433
+        },
+        {
+          "text": "凤翔",
+          "startMs": 6444,
+          "endMs": 6778
+        },
+        {
+          "text": "发掘",
+          "startMs": 6789,
+          "endMs": 7101
+        },
+        {
+          "text": "的",
+          "startMs": 7101,
+          "endMs": 7209
+        },
+        {
+          "text": "春秋",
+          "startMs": 7231,
+          "endMs": 7565
+        },
+        {
+          "text": "战国",
+          "startMs": 7575,
+          "endMs": 7941
+        },
+        {
+          "text": "秦雍城",
+          "startMs": 7963,
+          "endMs": 8513
+        },
+        {
+          "text": "凌阴",
+          "startMs": 8524,
+          "endMs": 8804
+        },
+        {
+          "text": "遗址",
+          "startMs": 8815,
+          "endMs": 9192
+        },
+        {
+          "text": "单座",
+          "startMs": 9494,
+          "endMs": 9828
+        },
+        {
+          "text": "储",
+          "startMs": 9838,
+          "endMs": 10043
+        },
+        {
+          "text": "冰容积",
+          "startMs": 10043,
+          "endMs": 10485
+        },
+        {
+          "text": "高",
+          "startMs": 10582,
+          "endMs": 10776
+        },
+        {
+          "text": "达",
+          "startMs": 10776,
+          "endMs": 10948
+        },
+        {
+          "text": "一百九十",
+          "startMs": 10970,
+          "endMs": 11681
+        },
+        {
+          "text": "立方米",
+          "startMs": 11692,
+          "endMs": 12112
+        },
+        {
+          "text": "深",
+          "startMs": 12608,
+          "endMs": 12791
+        },
+        {
+          "text": "挖",
+          "startMs": 12791,
+          "endMs": 12920
+        },
+        {
+          "text": "地下",
+          "startMs": 12931,
+          "endMs": 13297
+        },
+        {
+          "text": "配",
+          "startMs": 13384,
+          "endMs": 13567
+        },
+        {
+          "text": "厚",
+          "startMs": 13567,
+          "endMs": 13718
+        },
+        {
+          "text": "夯土",
+          "startMs": 13728,
+          "endMs": 14051
+        },
+        {
+          "text": "墙",
+          "startMs": 14052,
+          "endMs": 14289
+        },
+        {
+          "text": "稻草",
+          "startMs": 14472,
+          "endMs": 14892
+        },
+        {
+          "text": "芦",
+          "startMs": 14903,
+          "endMs": 15054
+        },
+        {
+          "text": "席隔热",
+          "startMs": 15054,
+          "endMs": 15517
+        },
+        {
+          "text": "底部",
+          "startMs": 15808,
+          "endMs": 16153
+        },
+        {
+          "text": "还",
+          "startMs": 16164,
+          "endMs": 16304
+        },
+        {
+          "text": "修排",
+          "startMs": 16304,
+          "endMs": 16670
+        },
+        {
+          "text": "水井防",
+          "startMs": 16681,
+          "endMs": 17284
+        },
+        {
+          "text": "积水",
+          "startMs": 17381,
+          "endMs": 17780
+        },
+        {
+          "text": "溶",
+          "startMs": 17791,
+          "endMs": 17963
+        },
+        {
+          "text": "冰",
+          "startMs": 17963,
+          "endMs": 18146
+        }
+      ]
+    },
+    {
+      "id": "scene-4-media-bingjian",
+      "type": "media",
+      "narration": "到了夏天，冰块放进什么里最绝？看这件国宝——1978年湖北随州出土的战国曾侯乙铜冰鉴，距今两千四百多年，重达一百七十公斤！外层方鉴装碎冰，内层方缶冰镇美酒；冬天换热水还能温酒，堪称世界最早的冷暖双用冰箱。",
+      "visual": {
+        "kicker": "国宝实物 · 曾侯乙铜冰鉴",
+        "title": "2400年前的「冷暖双用青铜冰箱」",
+        "titleAt": "曾侯乙铜冰鉴",
+        "emphasis": [
+          "1978年",
+          "湖北随州",
+          "曾侯乙铜冰鉴",
+          "方鉴",
+          "方缶"
+        ],
+        "redWords": [
+          "一百七十公斤",
+          "冷暖双用冰箱"
+        ],
+        "media": {
+          "src": "episodes/ancient-summer-cooling/images/bingjian_diagram.png",
+          "aspect": "16:9",
+          "badge": "中国国家博物馆 · 战国国宝",
+          "caption": "双层套合结构：外鉴夹层置冰（或热水），内缶盛酒冰镇保鲜",
+          "pan": "pan-right",
+          "at": "曾侯乙铜冰鉴"
+        },
+        "explain": {
+          "text": "夏装冰块冰镇美酒，冬注热水温酒，冷气外溢还能顺便降室温",
+          "tone": "yellow",
+          "at": "冷暖双用冰箱"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "冷暖双用冰箱",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/ancient-summer-cooling/scene-4-media-bingjian.mp3",
+      "durationInSeconds": 19.132,
+      "durationInFrames": 574,
+      "startFrame": 1408,
+      "words": [
+        {
+          "text": "到",
+          "startMs": 93,
+          "endMs": 222
+        },
+        {
+          "text": "了",
+          "startMs": 222,
+          "endMs": 276
+        },
+        {
+          "text": "夏天",
+          "startMs": 287,
+          "endMs": 632
+        },
+        {
+          "text": "冰块",
+          "startMs": 837,
+          "endMs": 1225
+        },
+        {
+          "text": "放进",
+          "startMs": 1235,
+          "endMs": 1515
+        },
+        {
+          "text": "什么",
+          "startMs": 1526,
+          "endMs": 1774
+        },
+        {
+          "text": "里",
+          "startMs": 1774,
+          "endMs": 1893
+        },
+        {
+          "text": "最",
+          "startMs": 1903,
+          "endMs": 2119
+        },
+        {
+          "text": "绝",
+          "startMs": 2119,
+          "endMs": 2345
+        },
+        {
+          "text": "看",
+          "startMs": 2823,
+          "endMs": 2995
+        },
+        {
+          "text": "这",
+          "startMs": 3006,
+          "endMs": 3103
+        },
+        {
+          "text": "件",
+          "startMs": 3103,
+          "endMs": 3222
+        },
+        {
+          "text": "国宝",
+          "startMs": 3233,
+          "endMs": 3632
+        },
+        {
+          "text": "1978",
+          "startMs": 3869,
+          "endMs": 4505
+        },
+        {
+          "text": "年",
+          "startMs": 4504,
+          "endMs": 4655
+        },
+        {
+          "text": "湖北",
+          "startMs": 4677,
+          "endMs": 5011
+        },
+        {
+          "text": "随州",
+          "startMs": 5022,
+          "endMs": 5367
+        },
+        {
+          "text": "出土",
+          "startMs": 5377,
+          "endMs": 5754
+        },
+        {
+          "text": "的",
+          "startMs": 5754,
+          "endMs": 5840
+        },
+        {
+          "text": "战国",
+          "startMs": 5862,
+          "endMs": 6218
+        },
+        {
+          "text": "曾侯乙",
+          "startMs": 6218,
+          "endMs": 6714
+        },
+        {
+          "text": "铜",
+          "startMs": 6724,
+          "endMs": 6907
+        },
+        {
+          "text": "冰鉴",
+          "startMs": 6907,
+          "endMs": 7230
+        },
+        {
+          "text": "距今",
+          "startMs": 7478,
+          "endMs": 7780
+        },
+        {
+          "text": "两千四百多",
+          "startMs": 7802,
+          "endMs": 8632
+        },
+        {
+          "text": "年",
+          "startMs": 8631,
+          "endMs": 8782
+        },
+        {
+          "text": "重",
+          "startMs": 9009,
+          "endMs": 9203
+        },
+        {
+          "text": "达",
+          "startMs": 9203,
+          "endMs": 9354
+        },
+        {
+          "text": "一百七十",
+          "startMs": 9375,
+          "endMs": 10086
+        },
+        {
+          "text": "公斤",
+          "startMs": 10097,
+          "endMs": 10388
+        },
+        {
+          "text": "外",
+          "startMs": 10873,
+          "endMs": 11045
+        },
+        {
+          "text": "层方",
+          "startMs": 11045,
+          "endMs": 11401
+        },
+        {
+          "text": "鉴装",
+          "startMs": 11422,
+          "endMs": 11713
+        },
+        {
+          "text": "碎",
+          "startMs": 11713,
+          "endMs": 11896
+        },
+        {
+          "text": "冰",
+          "startMs": 11897,
+          "endMs": 12059
+        },
+        {
+          "text": "内",
+          "startMs": 12317,
+          "endMs": 12436
+        },
+        {
+          "text": "层方",
+          "startMs": 12446,
+          "endMs": 12823
+        },
+        {
+          "text": "缶冰镇",
+          "startMs": 12910,
+          "endMs": 13460
+        },
+        {
+          "text": "美酒",
+          "startMs": 13470,
+          "endMs": 13826
+        },
+        {
+          "text": "冬天",
+          "startMs": 14127,
+          "endMs": 14429
+        },
+        {
+          "text": "换",
+          "startMs": 14440,
+          "endMs": 14591
+        },
+        {
+          "text": "热水",
+          "startMs": 14590,
+          "endMs": 14935
+        },
+        {
+          "text": "还",
+          "startMs": 14957,
+          "endMs": 15086
+        },
+        {
+          "text": "能",
+          "startMs": 15086,
+          "endMs": 15183
+        },
+        {
+          "text": "温酒",
+          "startMs": 15194,
+          "endMs": 15550
+        },
+        {
+          "text": "堪称",
+          "startMs": 15765,
+          "endMs": 16067
+        },
+        {
+          "text": "世界",
+          "startMs": 16078,
+          "endMs": 16380
+        },
+        {
+          "text": "最早",
+          "startMs": 16466,
+          "endMs": 16929
+        },
+        {
+          "text": "的",
+          "startMs": 16929,
+          "endMs": 17004
+        },
+        {
+          "text": "冷暖",
+          "startMs": 17026,
+          "endMs": 17425
+        },
+        {
+          "text": "双",
+          "startMs": 17446,
+          "endMs": 17662
+        },
+        {
+          "text": "用",
+          "startMs": 17662,
+          "endMs": 17802
+        },
+        {
+          "text": "冰箱",
+          "startMs": 17812,
+          "endMs": 18157
+        }
+      ]
+    },
+    {
+      "id": "scene-5-flow-saltpeter",
+      "type": "flow",
+      "narration": "可天然藏冰太贵，普通老百姓怎么吃上冰？转折出现在唐末！古人在炼丹与火药实验中意外发现，硝石溶于水会剧烈吸热，能把周边清水直接冻成冰块。人类从此打破自然垄断，第一次掌握人工制冰。",
+      "visual": {
+        "kicker": "技术飞跃 · 化学制冰",
+        "title": "唐末硝石制冰：人类最早人工制冷",
+        "titleAt": "唐末",
+        "emphasis": [
+          "唐末",
+          "硝石溶于水",
+          "人工制冰"
+        ],
+        "redWords": [
+          "剧烈吸热",
+          "冻成冰块"
+        ],
+        "nodes": [
+          {
+            "icon": "🧪",
+            "title": "硝石（硝酸钾）溶于水",
+            "desc": "炼丹与火药工艺中发现强吸热反应",
+            "at": "硝石溶于水"
+          },
+          {
+            "icon": "❄️",
+            "title": "盆中清水骤降结冰",
+            "desc": "大盆置硝石水，小盆盛清水直接结冰",
+            "at": "冻成冰块"
+          },
+          {
+            "icon": "🍧",
+            "title": "打破王室藏冰垄断",
+            "desc": "冰块走向民间，彻底引爆宋代冷饮经济",
+            "at": "人工制冰"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "冻成冰块",
+            "volume": 0.65
+          }
+        ]
+      },
+      "audioFile": "episodes/ancient-summer-cooling/scene-5-flow-saltpeter.mp3",
+      "durationInSeconds": 16.948,
+      "durationInFrames": 509,
+      "startFrame": 1982,
+      "words": [
+        {
+          "text": "可",
+          "startMs": 93,
+          "endMs": 233
+        },
+        {
+          "text": "天然",
+          "startMs": 233,
+          "endMs": 578
+        },
+        {
+          "text": "藏",
+          "startMs": 589,
+          "endMs": 826
+        },
+        {
+          "text": "冰太贵",
+          "startMs": 826,
+          "endMs": 1343
+        },
+        {
+          "text": "普通",
+          "startMs": 1526,
+          "endMs": 1838
+        },
+        {
+          "text": "老百姓",
+          "startMs": 1850,
+          "endMs": 2356
+        },
+        {
+          "text": "怎么",
+          "startMs": 2464,
+          "endMs": 2680
+        },
+        {
+          "text": "吃",
+          "startMs": 2690,
+          "endMs": 2873
+        },
+        {
+          "text": "上",
+          "startMs": 2873,
+          "endMs": 3045
+        },
+        {
+          "text": "冰",
+          "startMs": 3046,
+          "endMs": 3251
+        },
+        {
+          "text": "转折",
+          "startMs": 3728,
+          "endMs": 4094
+        },
+        {
+          "text": "出现",
+          "startMs": 4106,
+          "endMs": 4451
+        },
+        {
+          "text": "在",
+          "startMs": 4450,
+          "endMs": 4558
+        },
+        {
+          "text": "唐末",
+          "startMs": 4569,
+          "endMs": 5032
+        },
+        {
+          "text": "古人",
+          "startMs": 5528,
+          "endMs": 5808
+        },
+        {
+          "text": "在",
+          "startMs": 5819,
+          "endMs": 5981
+        },
+        {
+          "text": "炼丹",
+          "startMs": 6002,
+          "endMs": 6314
+        },
+        {
+          "text": "与",
+          "startMs": 6336,
+          "endMs": 6433
+        },
+        {
+          "text": "火药",
+          "startMs": 6444,
+          "endMs": 6767
+        },
+        {
+          "text": "实验",
+          "startMs": 6778,
+          "endMs": 7047
+        },
+        {
+          "text": "中",
+          "startMs": 7047,
+          "endMs": 7198
+        },
+        {
+          "text": "意外",
+          "startMs": 7220,
+          "endMs": 7468
+        },
+        {
+          "text": "发现",
+          "startMs": 7478,
+          "endMs": 7801
+        },
+        {
+          "text": "硝石",
+          "startMs": 8103,
+          "endMs": 8426
+        },
+        {
+          "text": "溶",
+          "startMs": 8438,
+          "endMs": 8600
+        },
+        {
+          "text": "于",
+          "startMs": 8599,
+          "endMs": 8707
+        },
+        {
+          "text": "水会",
+          "startMs": 8718,
+          "endMs": 9160
+        },
+        {
+          "text": "剧烈",
+          "startMs": 9170,
+          "endMs": 9418
+        },
+        {
+          "text": "吸热",
+          "startMs": 9429,
+          "endMs": 9763
+        },
+        {
+          "text": "能",
+          "startMs": 10032,
+          "endMs": 10151
+        },
+        {
+          "text": "把",
+          "startMs": 10151,
+          "endMs": 10270
+        },
+        {
+          "text": "周边",
+          "startMs": 10280,
+          "endMs": 10560
+        },
+        {
+          "text": "清水",
+          "startMs": 10571,
+          "endMs": 11002
+        },
+        {
+          "text": "直接",
+          "startMs": 11099,
+          "endMs": 11509
+        },
+        {
+          "text": "冻",
+          "startMs": 11519,
+          "endMs": 11681
+        },
+        {
+          "text": "成",
+          "startMs": 11681,
+          "endMs": 11843
+        },
+        {
+          "text": "冰块",
+          "startMs": 11853,
+          "endMs": 12219
+        },
+        {
+          "text": "人类",
+          "startMs": 12716,
+          "endMs": 12996
+        },
+        {
+          "text": "从此",
+          "startMs": 13017,
+          "endMs": 13329
+        },
+        {
+          "text": "打破",
+          "startMs": 13340,
+          "endMs": 13728
+        },
+        {
+          "text": "自然",
+          "startMs": 13750,
+          "endMs": 14009
+        },
+        {
+          "text": "垄断",
+          "startMs": 14019,
+          "endMs": 14385
+        },
+        {
+          "text": "第一次",
+          "startMs": 14601,
+          "endMs": 14935
+        },
+        {
+          "text": "掌握",
+          "startMs": 14946,
+          "endMs": 15248
+        },
+        {
+          "text": "人工制",
+          "startMs": 15269,
+          "endMs": 15775
+        },
+        {
+          "text": "冰",
+          "startMs": 15776,
+          "endMs": 15981
+        }
+      ]
+    },
+    {
+      "id": "scene-6-media-palace",
+      "type": "media",
+      "narration": "不止吃冰，古人还把建筑做成了天然空调。据《唐语林》记载，唐代皇宫的“含凉殿”用水车把冰凉井水抽上屋顶，顺着屋檐倾泻成水帘，再用水力带动机械扇轮送风；民间老宅则靠深挑檐遮阳、天井拔风，把热空气自然抽走。",
+      "visual": {
+        "kicker": "建筑智慧 · 水冷与拔风",
+        "title": "唐代「含凉殿」：水力循环空调房",
+        "titleAt": "含凉殿",
+        "emphasis": [
+          "《唐语林》",
+          "含凉殿",
+          "机械扇轮",
+          "深挑檐",
+          "天井拔风"
+        ],
+        "redWords": [
+          "倾泻成水帘",
+          "天然空调"
+        ],
+        "media": {
+          "src": "episodes/ancient-summer-cooling/images/hanliang_palace.png",
+          "aspect": "16:9",
+          "badge": "《唐语林》· 唐代含凉殿",
+          "caption": "水车提井水沿檐垂下水帘 + 水力扇轮送风，盛夏座中寒意袭人",
+          "pan": "zoom-out",
+          "at": "含凉殿"
+        },
+        "explain": {
+          "text": "蒸发吸热 + 机械送风 + 穿堂拔风，零耗电打造古建筑微气候",
+          "tone": "yellow",
+          "at": "天井拔风"
+        }
+      },
+      "audioFile": "episodes/ancient-summer-cooling/scene-6-media-palace.mp3",
+      "durationInSeconds": 18.34,
+      "durationInFrames": 551,
+      "startFrame": 2491,
+      "words": [
+        {
+          "text": "不止",
+          "startMs": 93,
+          "endMs": 330
+        },
+        {
+          "text": "吃冰",
+          "startMs": 341,
+          "endMs": 697
+        },
+        {
+          "text": "古人",
+          "startMs": 998,
+          "endMs": 1267
+        },
+        {
+          "text": "还",
+          "startMs": 1289,
+          "endMs": 1429
+        },
+        {
+          "text": "把",
+          "startMs": 1429,
+          "endMs": 1537
+        },
+        {
+          "text": "建筑",
+          "startMs": 1548,
+          "endMs": 1914
+        },
+        {
+          "text": "做成",
+          "startMs": 1936,
+          "endMs": 2259
+        },
+        {
+          "text": "了",
+          "startMs": 2259,
+          "endMs": 2356
+        },
+        {
+          "text": "天然",
+          "startMs": 2378,
+          "endMs": 2690
+        },
+        {
+          "text": "空调",
+          "startMs": 2701,
+          "endMs": 3121
+        },
+        {
+          "text": "据",
+          "startMs": 3599,
+          "endMs": 3836
+        },
+        {
+          "text": "唐",
+          "startMs": 3879,
+          "endMs": 4051
+        },
+        {
+          "text": "语林",
+          "startMs": 4052,
+          "endMs": 4311
+        },
+        {
+          "text": "记载",
+          "startMs": 4418,
+          "endMs": 4720
+        },
+        {
+          "text": "唐代",
+          "startMs": 5011,
+          "endMs": 5377
+        },
+        {
+          "text": "皇宫",
+          "startMs": 5388,
+          "endMs": 5733
+        },
+        {
+          "text": "的",
+          "startMs": 5733,
+          "endMs": 5819
+        },
+        {
+          "text": "含",
+          "startMs": 5840,
+          "endMs": 5991
+        },
+        {
+          "text": "凉",
+          "startMs": 5991,
+          "endMs": 6131
+        },
+        {
+          "text": "殿",
+          "startMs": 6131,
+          "endMs": 6314
+        },
+        {
+          "text": "用",
+          "startMs": 6401,
+          "endMs": 6563
+        },
+        {
+          "text": "水车",
+          "startMs": 6573,
+          "endMs": 6918
+        },
+        {
+          "text": "把",
+          "startMs": 6940,
+          "endMs": 7091
+        },
+        {
+          "text": "冰凉",
+          "startMs": 7101,
+          "endMs": 7392
+        },
+        {
+          "text": "井水",
+          "startMs": 7403,
+          "endMs": 7813
+        },
+        {
+          "text": "抽上",
+          "startMs": 7834,
+          "endMs": 8168
+        },
+        {
+          "text": "屋顶",
+          "startMs": 8179,
+          "endMs": 8502
+        },
+        {
+          "text": "顺着",
+          "startMs": 8750,
+          "endMs": 9019
+        },
+        {
+          "text": "屋檐",
+          "startMs": 9030,
+          "endMs": 9342
+        },
+        {
+          "text": "倾泻",
+          "startMs": 9364,
+          "endMs": 9676
+        },
+        {
+          "text": "成",
+          "startMs": 9677,
+          "endMs": 9828
+        },
+        {
+          "text": "水帘",
+          "startMs": 9838,
+          "endMs": 10183
+        },
+        {
+          "text": "再",
+          "startMs": 10442,
+          "endMs": 10582
+        },
+        {
+          "text": "用",
+          "startMs": 10582,
+          "endMs": 10711
+        },
+        {
+          "text": "水力",
+          "startMs": 10722,
+          "endMs": 11099
+        },
+        {
+          "text": "带动",
+          "startMs": 11121,
+          "endMs": 11466
+        },
+        {
+          "text": "机械扇",
+          "startMs": 11487,
+          "endMs": 11972
+        },
+        {
+          "text": "轮",
+          "startMs": 11983,
+          "endMs": 12123
+        },
+        {
+          "text": "送风",
+          "startMs": 12123,
+          "endMs": 12489
+        },
+        {
+          "text": "民间",
+          "startMs": 12823,
+          "endMs": 13082
+        },
+        {
+          "text": "老宅",
+          "startMs": 13093,
+          "endMs": 13481
+        },
+        {
+          "text": "则",
+          "startMs": 13578,
+          "endMs": 13783
+        },
+        {
+          "text": "靠",
+          "startMs": 13782,
+          "endMs": 13987
+        },
+        {
+          "text": "深",
+          "startMs": 14009,
+          "endMs": 14214
+        },
+        {
+          "text": "挑",
+          "startMs": 14213,
+          "endMs": 14407
+        },
+        {
+          "text": "檐",
+          "startMs": 14407,
+          "endMs": 14558
+        },
+        {
+          "text": "遮阳",
+          "startMs": 14569,
+          "endMs": 14957
+        },
+        {
+          "text": "天井拔风",
+          "startMs": 15086,
+          "endMs": 15733
+        },
+        {
+          "text": "把",
+          "startMs": 15959,
+          "endMs": 16099
+        },
+        {
+          "text": "热空气",
+          "startMs": 16110,
+          "endMs": 16638
+        },
+        {
+          "text": "自然",
+          "startMs": 16660,
+          "endMs": 16962
+        },
+        {
+          "text": "抽",
+          "startMs": 16972,
+          "endMs": 17198
+        },
+        {
+          "text": "走",
+          "startMs": 17198,
+          "endMs": 17370
+        }
+      ]
+    },
+    {
+      "id": "scene-7-timeline-drinks",
+      "type": "timeline",
+      "narration": "到了宋代，夏日冷饮直接卷出新高度！北宋孟元老在《东京梦华录》里写到，开封夜市随处可见“冰雪冷元子”、“冰雪甘草汤”，还有加了奶酪与果酱的冰激凌鼻祖“酥山”，普通人花几文钱就能实现冰饮自由。",
+      "visual": {
+        "kicker": "冷饮进化史 · 烟火大宋",
+        "title": "从王室专享到宋代街头冰饮自由",
+        "titleAt": "宋代",
+        "emphasis": [
+          "《东京梦华录》",
+          "冰雪冷元子",
+          "酥山"
+        ],
+        "redWords": [
+          "冰激凌鼻祖",
+          "冰饮自由"
+        ],
+        "events": [
+          {
+            "year": "周 · 秦",
+            "title": "凌阴藏冰 + 曾侯乙铜冰鉴",
+            "desc": "《诗经》《周礼》冰政，贵族夏享冰镇美酒",
+            "at": "宋代"
+          },
+          {
+            "year": "唐代",
+            "title": "含凉殿水冷 + 硝石人工制冰",
+            "desc": "水帘扇轮消暑，化学制冰打破季节限制",
+            "at": "东京梦华录"
+          },
+          {
+            "year": "北宋汴京",
+            "title": "冰雪冷元子 · 酥山夜市",
+            "desc": "《东京梦华录》记载，百姓数文钱畅吃冷饮",
+            "highlight": true,
+            "at": "酥山"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "酥山",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/ancient-summer-cooling/scene-7-timeline-drinks.mp3",
+      "durationInSeconds": 16.132,
+      "durationInFrames": 484,
+      "startFrame": 3042,
+      "words": [
+        {
+          "text": "到",
+          "startMs": 93,
+          "endMs": 255
+        },
+        {
+          "text": "了",
+          "startMs": 255,
+          "endMs": 309
+        },
+        {
+          "text": "宋代",
+          "startMs": 319,
+          "endMs": 653
+        },
+        {
+          "text": "夏日",
+          "startMs": 923,
+          "endMs": 1279
+        },
+        {
+          "text": "冷饮",
+          "startMs": 1289,
+          "endMs": 1645
+        },
+        {
+          "text": "直接",
+          "startMs": 1731,
+          "endMs": 2119
+        },
+        {
+          "text": "卷出",
+          "startMs": 2130,
+          "endMs": 2442
+        },
+        {
+          "text": "新",
+          "startMs": 2464,
+          "endMs": 2733
+        },
+        {
+          "text": "高度",
+          "startMs": 2733,
+          "endMs": 3078
+        },
+        {
+          "text": "北宋",
+          "startMs": 3545,
+          "endMs": 3890
+        },
+        {
+          "text": "孟元",
+          "startMs": 3901,
+          "endMs": 4160
+        },
+        {
+          "text": "老在",
+          "startMs": 4170,
+          "endMs": 4515
+        },
+        {
+          "text": "东京梦华录",
+          "startMs": 4698,
+          "endMs": 5506
+        },
+        {
+          "text": "里",
+          "startMs": 5506,
+          "endMs": 5581
+        },
+        {
+          "text": "写",
+          "startMs": 5593,
+          "endMs": 5755
+        },
+        {
+          "text": "到",
+          "startMs": 5754,
+          "endMs": 5916
+        },
+        {
+          "text": "开封夜市",
+          "startMs": 6185,
+          "endMs": 6885
+        },
+        {
+          "text": "随处可见",
+          "startMs": 6907,
+          "endMs": 7607
+        },
+        {
+          "text": "冰雪",
+          "startMs": 7629,
+          "endMs": 7985
+        },
+        {
+          "text": "冷元子",
+          "startMs": 7996,
+          "endMs": 8502
+        },
+        {
+          "text": "冰雪",
+          "startMs": 8653,
+          "endMs": 9019
+        },
+        {
+          "text": "甘草汤",
+          "startMs": 9019,
+          "endMs": 9525
+        },
+        {
+          "text": "还有",
+          "startMs": 9784,
+          "endMs": 10010
+        },
+        {
+          "text": "加",
+          "startMs": 10022,
+          "endMs": 10173
+        },
+        {
+          "text": "了",
+          "startMs": 10172,
+          "endMs": 10269
+        },
+        {
+          "text": "奶酪",
+          "startMs": 10280,
+          "endMs": 10625
+        },
+        {
+          "text": "与",
+          "startMs": 10636,
+          "endMs": 10765
+        },
+        {
+          "text": "果酱",
+          "startMs": 10776,
+          "endMs": 11175
+        },
+        {
+          "text": "的",
+          "startMs": 11175,
+          "endMs": 11261
+        },
+        {
+          "text": "冰激凌",
+          "startMs": 11272,
+          "endMs": 11682
+        },
+        {
+          "text": "鼻祖",
+          "startMs": 11692,
+          "endMs": 12004
+        },
+        {
+          "text": "酥山",
+          "startMs": 12026,
+          "endMs": 12382
+        },
+        {
+          "text": "普通人",
+          "startMs": 12651,
+          "endMs": 13061
+        },
+        {
+          "text": "花",
+          "startMs": 13082,
+          "endMs": 13265
+        },
+        {
+          "text": "几",
+          "startMs": 13276,
+          "endMs": 13373
+        },
+        {
+          "text": "文",
+          "startMs": 13373,
+          "endMs": 13502
+        },
+        {
+          "text": "钱",
+          "startMs": 13502,
+          "endMs": 13728
+        },
+        {
+          "text": "就",
+          "startMs": 13847,
+          "endMs": 13998
+        },
+        {
+          "text": "能",
+          "startMs": 13998,
+          "endMs": 14084
+        },
+        {
+          "text": "实现",
+          "startMs": 14095,
+          "endMs": 14429
+        },
+        {
+          "text": "冰饮",
+          "startMs": 14450,
+          "endMs": 14795
+        },
+        {
+          "text": "自由",
+          "startMs": 14806,
+          "endMs": 15151
+        }
+      ]
+    },
+    {
+      "id": "scene-8-outro",
+      "type": "outro",
+      "narration": "三千年前的古人防暑智慧是不是彻底颠覆认知？评论区说说你最想尝哪款古代冷饮！",
+      "visual": {
+        "kicker": "古人降温三绝",
+        "emphasis": [
+          "防暑智慧",
+          "古代冷饮"
+        ],
+        "checklist": [
+          {
+            "text": "冬冰夏用：190m³地下凌阴 + 三倍采冰制",
+            "at": "三千年前"
+          },
+          {
+            "text": "青铜冰箱：曾侯乙铜冰鉴冷暖双用",
+            "at": "防暑智慧"
+          },
+          {
+            "text": "建筑与冷饮：含凉殿水帘空调 + 宋代酥山",
+            "at": "古代冷饮"
+          }
+        ],
+        "question": "如果穿越回宋代夏天，你最想尝「冰雪冷元子」还是「酥山」？",
+        "cta": "关注「AI风向标」· 用文物与正史解锁硬核历史"
+      },
+      "audioFile": "episodes/ancient-summer-cooling/scene-8-outro.mp3",
+      "durationInSeconds": 8.026,
+      "durationInFrames": 241,
+      "startFrame": 3526,
+      "words": [
+        {
+          "text": "三千",
+          "startMs": 93,
+          "endMs": 503
+        },
+        {
+          "text": "年",
+          "startMs": 503,
+          "endMs": 675
+        },
+        {
+          "text": "前",
+          "startMs": 675,
+          "endMs": 858
+        },
+        {
+          "text": "的",
+          "startMs": 858,
+          "endMs": 1020
+        },
+        {
+          "text": "古人",
+          "startMs": 1031,
+          "endMs": 1322
+        },
+        {
+          "text": "防暑",
+          "startMs": 1343,
+          "endMs": 1688
+        },
+        {
+          "text": "智慧",
+          "startMs": 1699,
+          "endMs": 2055
+        },
+        {
+          "text": "是不是",
+          "startMs": 2151,
+          "endMs": 2582
+        },
+        {
+          "text": "彻底",
+          "startMs": 2604,
+          "endMs": 3014
+        },
+        {
+          "text": "颠覆认知",
+          "startMs": 3024,
+          "endMs": 3692
+        },
+        {
+          "text": "评论区",
+          "startMs": 4181,
+          "endMs": 4569
+        },
+        {
+          "text": "说说",
+          "startMs": 4580,
+          "endMs": 4849
+        },
+        {
+          "text": "你",
+          "startMs": 4849,
+          "endMs": 4989
+        },
+        {
+          "text": "最",
+          "startMs": 5086,
+          "endMs": 5302
+        },
+        {
+          "text": "想",
+          "startMs": 5302,
+          "endMs": 5474
+        },
+        {
+          "text": "尝",
+          "startMs": 5474,
+          "endMs": 5733
+        },
+        {
+          "text": "哪",
+          "startMs": 5840,
+          "endMs": 6045
+        },
+        {
+          "text": "款",
+          "startMs": 6045,
+          "endMs": 6282
+        },
+        {
+          "text": "古代",
+          "startMs": 6304,
+          "endMs": 6681
+        },
+        {
+          "text": "冷饮",
+          "startMs": 6692,
+          "endMs": 7004
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/suspense_reveal.mp3",
+  "totalDurationInFrames": 3767
+}

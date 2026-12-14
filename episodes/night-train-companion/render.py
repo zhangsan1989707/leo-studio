@@ -1,308 +1,545 @@
 #!/opt/homebrew/bin/python3.13
 """
-Episode 2: 《有些人的出现，只是陪你走一段夜路》 (75.0s, 1280x720, 30fps, Silent -an)
-Style: 复古绿皮夜车 × 50mm 车厢纵深透视 + 雨夜站台离别 + 真3D SDF双人立体人物
+Standalone Cinematic Essay Renderer:
+《有些人的出现，只是陪你走一段夜路》(night-train-companion)
+
+Style: 暗夜暖金·纯中文对比视觉散文 (1280x720, 30fps, 54.0s, Silent -an output)
+Features:
+- 0.0-5.2s Left-vs-Right instant contrast hook (执着同行到底 vs 珍惜同程夜路)
+- 5.2-17.5s Vintage green night-train curved window + rushing starlight & town lights + warm tea steam + route pill
+- 17.5-28.5s Rainy small-town station platform + glowing amber platform lamps + two silhouettes parting
+- 28.5-38.5s Train restarting down converging dual perspective rails + receding lamp into golden star + lone silhouette
+- 38.5-54.0s Midnight -> Golden Dawn sunrise illuminating rails in warm gold + floating fireflies
+- Outputs silent MP4 (night-train-companion_silent.mp4) + seamless covers + publish info
 """
+
 from __future__ import annotations
 
 import math
+import shutil
+import subprocess
 import sys
 from pathlib import Path
-from typing import Any
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path("/Users/USER/project/kepu-video")
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "episodes"))
 
-from scripts.core.cinema3d_lib import (
-    Camera3D, H, SDFCharacterBank, W,
-    composite_layer, draw_3d_box, render_5shot_episode,
+from _cinematic_essay_lib import (  # noqa: E402
+    BG_DAWN,
+    BG_NIGHT,
+    CORAL,
+    FPS,
+    GOLD,
+    H,
+    SILVER,
+    TEAL,
+    W,
+    WARM_SUB,
+    WHITE,
+    build_seamless_covers,
+    clamp,
+    draw_pure_zh_captions,
+    draw_split_hook_chrome,
+    ease_io,
+    ease_out,
+    font,
+    lerp,
+    lerp_rgb,
 )
 
 SLUG = "night-train-companion"
-BANK = SDFCharacterBank()
+DURATION = 54.0
+EP_DIR = ROOT / "episodes" / SLUG
+OUT_DIR = ROOT / "out" / SLUG
 
-
-def _draw_train_interior(cam: Camera3D, t: float, *, speed: float = 2.8) -> Image.Image:
-    img = Image.new("RGBA", (W, H), (8, 16, 15, 255))
-    draw = ImageDraw.Draw(img)
-    tw, th = 2.9, 2.75
-    zs = np.linspace(18.5, 0.2, 20)
-    for i in range(len(zs) - 1):
-        z1, z0 = float(zs[i]), float(zs[i + 1])
-        fog = math.exp(-z1 * 0.085)
-        p_fl = cam.project_poly([(-tw / 2, 0, z0), (tw / 2, 0, z0), (tw / 2, 0, z1), (-tw / 2, 0, z1)])
-        if p_fl:
-            draw.polygon(p_fl[0], fill=(int(18 + 20 * fog), int(26 + 24 * fog), int(22 + 16 * fog), 255), outline=(14, 22, 18, 255))
-        p_ce = cam.project_poly([(-tw / 2, th, z0), (tw / 2, th, z0), (tw / 2, th, z1), (-tw / 2, th, z1)])
-        if p_ce:
-            draw.polygon(p_ce[0], fill=(int(28 + 36 * fog), int(44 + 42 * fog), int(36 + 32 * fog), 255))
-        for s in (-1, 1):
-            x = s * tw / 2
-            p_w = cam.project_poly([(x, 0, z0), (x, th, z0), (x, th, z1), (x, 0, z1)])
-            if p_w:
-                draw.polygon(p_w[0], fill=(int(14 + 26 * fog), int(38 + 46 * fog), int(30 + 34 * fog), 255), outline=(8, 22, 18, 255))
-
-    # Overhead luggage racks
-    for s in (-1, 1):
-        p1, p2 = cam.project((s * 1.05, 2.22, 0.5)), cam.project((s * 1.05, 2.22, 17.5))
-        if p1 and p2:
-            draw.line([(p1[0], p1[1]), (p2[0], p2[1])], fill=(115, 132, 118, 220), width=3)
-
-    # Night windows with rushing city/town bokeh lights
-    for zw in [2.2, 5.0, 7.8, 10.6, 13.4]:
-        for s in (-1, 1):
-            x = s * (tw / 2 - 0.02)
-            p_win = cam.project_poly([(x, 0.95, zw - 0.85), (x, 2.05, zw - 0.85), (x, 2.05, zw + 0.85), (x, 0.95, zw + 0.85)])
-            if p_win:
-                draw.polygon(p_win[0], fill=(8, 15, 30, 255), outline=(44, 66, 54, 255))
-                for k in range(3):
-                    lz = zw - 0.7 + ((k * 0.65 - t * speed) % 1.4)
-                    ly = 1.25 + (k % 2) * 0.38
-                    pl = cam.project((x, ly, lz))
-                    if pl:
-                        rad = max(3, int(36 / max(1.0, pl[2])))
-                        col = (255, 195, 95, 255) if (k + int(zw)) % 2 == 0 else (120, 210, 255, 255)
-                        draw.ellipse([pl[0] - rad * 2.4, pl[1] - rad * 0.55, pl[0] + rad * 2.4, pl[1] + rad * 0.55], fill=col)
-
-    faces: list[Any] = []
-    for zb in [12.5, 9.7, 6.9, 4.1, 1.8]:
-        for s in (-1, 1):
-            draw_3d_box(cam, faces, s * 0.92, 0.45, zb, 0.95, 0.90, 0.48, (22, 64, 48, 255), (14, 44, 34, 255), (34, 88, 64, 255), (10, 30, 22, 255))
-            draw_3d_box(cam, faces, s * 1.12, 0.76, zb + 0.72, 0.55, 0.06, 0.52, (98, 68, 42, 255), (72, 48, 30, 255), (125, 88, 52, 255))
-    faces.sort(key=lambda f: f[0], reverse=True)
-    for _, poly, col, outl in faces:
-        draw.polygon(poly, fill=col, outline=outl)
-
-    for zl in [3.2, 6.4, 9.6, 12.8, 16.0]:
-        pg = cam.project((0.0, th - 0.12, zl))
-        if pg:
-            r = max(4, int(52 / max(1.0, pg[2])))
-            draw.ellipse([pg[0] - r, pg[1] - r * 0.65, pg[0] + r, pg[1] + r * 0.65], fill=(255, 232, 165, 255))
-
-    def _lights(ld: ImageDraw.ImageDraw) -> None:
-        for zl in [3.2, 6.4, 9.6, 12.8]:
-            pc = cam.project_poly([(-0.28, th - 0.12, zl), (0.28, th - 0.12, zl), (1.35, 0.0, zl), (-1.35, 0.0, zl)])
-            if pc:
-                ld.polygon(pc[0], fill=(255, 200, 108, 24))
-            pp = cam.project_poly([(-0.85, 0.02, zl - 0.9), (0.85, 0.02, zl - 0.9), (0.85, 0.02, zl + 0.9), (-0.85, 0.02, zl + 0.9)])
-            if pp:
-                ld.polygon(pp[0], fill=(255, 195, 95, 34))
-    return composite_layer(img, _lights, blur_radius=18)
-
-
-# Shot 1 (0-15s): 50mm 车厢纵深推进，两人在摇晃的绿皮夜车里并肩同行
-def shot_1_train_aisle(u: float, t: float) -> Image.Image:
-    cam = Camera3D(
-        eye=(0.05 * math.sin(t * 2.1), 1.38 + 0.025 * math.cos(t * 4.2), -0.9 + u * 2.2),
-        target=(0.0, 1.24, 15.0),
-        fov_deg=46.0,
+_RNG = np.random.default_rng(2026121402)
+STARS = [
+    (
+        float(_RNG.uniform(20, W - 20)),
+        float(_RNG.uniform(18, H * 0.58)),
+        float(_RNG.uniform(1.0, 2.2)),
+        float(_RNG.uniform(0.0, 6.28)),
+        float(_RNG.uniform(0.4, 1.0)),
     )
-    img = _draw_train_interior(cam, t, speed=3.2)
-    img = BANK.place(img, cam, -0.36, 0.0, 6.8, char_id="B", height=1.74, yaw=24, pitch=5, pose="idle", phase=t * 0.28, n_buckets=8, tint_rgb=(1.08, 1.00, 0.88))
-    img = BANK.place(img, cam, 0.36, 0.0, 7.05, char_id="A", height=1.52, yaw=-28, pitch=6, pose="idle", phase=t * 0.32 + 0.3, n_buckets=8, tint_rgb=(1.08, 1.00, 0.88))
-    return img
-
-
-# Shot 2 (15-30s): 35mm 窗边小桌对坐，热茶冒着白气，窗外夜色掠过
-def shot_2_window_table(u: float, t: float) -> Image.Image:
-    cam = Camera3D(
-        eye=(-0.55 + u * 0.35, 1.35 + 0.02 * math.sin(t * 3.8), 2.1 + u * 0.9),
-        target=(1.2, 1.18, 5.2),
-        fov_deg=50.0,
+    for _ in range(95)
+]
+RAIN_DROPS = [
+    (
+        float(_RNG.uniform(0.0, 1.0)),
+        float(_RNG.uniform(0.0, 1.0)),
+        float(_RNG.uniform(0.75, 1.3)),
+        int(_RNG.integers(14, 24)),
+        int(_RNG.integers(50, 115)),
     )
-    img = _draw_train_interior(cam, t, speed=4.0)
-    # Two characters seated across the wooden window table (z ~ 4.8)
-    img = BANK.place(img, cam, 0.72, 0.12, 4.35, char_id="B", height=1.50, yaw=45, pitch=5, pose="idle", phase=t * 0.25, n_buckets=8, tint_rgb=(1.08, 1.00, 0.88))
-    img = BANK.place(img, cam, 0.76, 0.12, 5.45, char_id="A", height=1.36, yaw=-135, pitch=5, pose="think", phase=t * 0.25, n_buckets=8, tint_rgb=(1.08, 1.00, 0.88))
-    # Steaming teacup on the wooden table
-    def _steam(sd: ImageDraw.ImageDraw) -> None:
-        pt = cam.project((1.08, 0.85, 4.82))
-        if pt:
-            sd.rounded_rectangle([pt[0] - 9, pt[1] - 12, pt[0] + 9, pt[1] + 6], radius=3, fill=(235, 228, 212, 240))
-        for k in range(6):
-            p = (k * 0.17 + t * 0.40) % 1.0
-            ps = cam.project((1.08 + math.sin(p * 6 + k) * 0.08, 0.92 + p * 0.65, 4.82))
-            if ps:
-                r = int(8 + p * 18)
-                sd.ellipse([ps[0] - r, ps[1] - r, ps[0] + r, ps[1] + r], fill=(255, 244, 222, int(105 * (1.0 - p))))
-    return composite_layer(img, _steam, blur_radius=5)
-
-
-# Shot 3 (30-45s): 28mm 雨夜小站站台，列车停靠，暖黄站灯穿透薄雾
-def shot_3_station_platform(u: float, t: float) -> Image.Image:
-    cam = Camera3D(
-        eye=(-2.6 + u * 1.1, 1.42, -3.5 + u * 1.8),
-        target=(0.6, 1.35, 11.0),
-        fov_deg=60.0,
+    for _ in range(105)
+]
+FIREFLIES = [
+    (
+        float(_RNG.uniform(0.08, 0.92)),
+        float(_RNG.uniform(0.24, 0.88)),
+        float(_RNG.uniform(2.0, 4.8)),
+        float(_RNG.uniform(0.0, 6.28)),
+        float(_RNG.uniform(0.03, 0.08)),
     )
-    img = Image.new("RGBA", (W, H), (7, 13, 20, 255))
-    draw = ImageDraw.Draw(img)
-    for y in range(int(H * 0.55)):
-        k = y / (H * 0.55)
-        draw.line([(0, y), (W, y)], fill=(int(7 + 12 * k), int(14 + 22 * k), int(24 + 26 * k), 255))
-
-    # Wet concrete platform + train track
-    plat = cam.project_poly([(-6.5, 0, -4), (1.4, 0, -4), (1.4, 0, 28), (-6.5, 0, 28)])
-    if plat:
-        draw.polygon(plat[0], fill=(22, 28, 32, 255))
-    yellow_line = cam.project_poly([(1.05, 0.01, -4), (1.28, 0.01, -4), (1.28, 0.01, 28), (1.05, 0.01, 28)])
-    if yellow_line:
-        draw.polygon(yellow_line[0], fill=(210, 168, 52, 235))
-
-    # Parked vintage green train cars along right side (x = 2.8)
-    faces: list[Any] = []
-    for zc in [2.5, 11.5, 20.5]:
-        draw_3d_box(cam, faces, 3.2, 1.65, zc, 2.8, 3.3, 8.4, (20, 58, 44, 255), (15, 46, 36, 255), (28, 68, 52, 255), (10, 28, 22, 255))
-        # Warm glowing train windows facing platform
-        for wz in (zc - 2.4, zc, zc + 2.4):
-            draw_3d_box(cam, faces, 1.76, 1.85, wz, 0.06, 0.95, 1.45, (255, 212, 128, 255), (255, 212, 128, 255), (255, 228, 160, 255))
-    # Platform canopy roof & vintage lamp posts
-    for zp in [3.5, 10.5, 17.5]:
-        draw_3d_box(cam, faces, -2.2, 2.1, zp, 0.16, 4.2, 0.16, (44, 52, 56, 255), (34, 42, 46, 255), (52, 60, 64, 255))
-    faces.sort(key=lambda f: f[0], reverse=True)
-    for _, poly, col, outl in faces:
-        draw.polygon(poly, fill=col, outline=outl)
-
-    # Volumetric warm station lamp cones + wet platform reflections
-    def _lamps(ld: ImageDraw.ImageDraw) -> None:
-        for zp in [3.5, 10.5, 17.5]:
-            pl = cam.project((-2.2, 4.15, zp))
-            if pl:
-                r = max(5, int(48 / max(1.0, pl[2])))
-                ld.ellipse([pl[0] - r, pl[1] - r, pl[0] + r, pl[1] + r], fill=(255, 224, 145, 245))
-            pc = cam.project_poly([(-2.5, 4.1, zp), (-1.9, 4.1, zp), (0.4, 0.0, zp), (-4.6, 0.0, zp)])
-            if pc:
-                ld.polygon(pc[0], fill=(255, 198, 102, 28))
-        # Warm window glow spilled onto wet platform
-        ps = cam.project_poly([(1.6, 0.02, -1), (1.6, 0.02, 24), (-0.8, 0.02, 24), (-0.8, 0.02, -1)])
-        if ps:
-            ld.polygon(ps[0], fill=(255, 188, 92, 48))
-    img = composite_layer(img, _lamps, blur_radius=16)
-
-    # Character A stepping out onto the misty platform while Character B pauses by the train door
-    step_x = 0.65 - u * 1.45
-    img = BANK.place(img, cam, step_x, 0.0, 5.2, char_id="A", height=1.56, yaw=-74, pitch=5, pose="walk", phase=t * 0.55, n_buckets=10, tint_rgb=(1.08, 1.00, 0.88))
-    img = BANK.place(img, cam, 1.05, 0.0, 5.8, char_id="B", height=1.74, yaw=-34, pitch=5, pose="idle", phase=t * 0.25, n_buckets=8, tint_rgb=(1.08, 1.00, 0.88))
-
-    # Fine night mist & gentle rain streaks
-    def _mist(md: ImageDraw.ImageDraw) -> None:
-        rng = np.random.default_rng(203)
-        for i in range(85):
-            x = int((float(rng.random()) * W - t * 48) % (W + 40)) - 20
-            y = int((float(rng.random()) * H + t * 260) % (H + 60)) - 30
-            md.line([(x, y), (x - 2, y + 14)], fill=(195, 224, 226, 52), width=1)
-    return composite_layer(img, _mist, blur_radius=0)
-
-
-# Shot 4 (45-60s): 50mm 站台目送，绿皮列车在3D景深中缓缓驶离
-def shot_4_train_departing(u: float, t: float) -> Image.Image:
-    cam = Camera3D(
-        eye=(-2.0, 1.35, -2.5 - u * 1.1),
-        target=(0.8, 1.35, 11.0),
-        fov_deg=48.0,
-    )
-    img = Image.new("RGBA", (W, H), (7, 13, 20, 255))
-    draw = ImageDraw.Draw(img)
-    plat = cam.project_poly([(-6.5, 0, -5), (1.4, 0, -5), (1.4, 0, 32), (-6.5, 0, 32)])
-    if plat:
-        draw.polygon(plat[0], fill=(22, 28, 32, 255))
-    yl = cam.project_poly([(1.05, 0.01, -5), (1.28, 0.01, -5), (1.28, 0.01, 32), (1.05, 0.01, 32)])
-    if yl:
-        draw.polygon(yl[0], fill=(210, 168, 52, 235))
-
-    # Smoothly accelerating green train gliding forward into the night!
-    shift_z = (u ** 1.5) * 18.0
-    faces: list[Any] = []
-    for base_z in [-4.5, 4.5, 13.5, 22.5]:
-        zc = base_z + shift_z
-        if zc > 36.0 or zc < -6.0:
-            continue
-        draw_3d_box(cam, faces, 3.2, 1.65, zc, 2.8, 3.3, 8.4, (20, 58, 44, 255), (15, 46, 36, 255), (28, 68, 52, 255), (10, 28, 22, 255))
-        for wz in (zc - 2.4, zc, zc + 2.4):
-            draw_3d_box(cam, faces, 1.76, 1.85, wz, 0.06, 0.95, 1.45, (255, 212, 128, 255), (255, 212, 128, 255), (255, 228, 160, 255))
-    # Tail car red glowing rear lights
-    tail_z = -4.5 + shift_z - 4.25
-    faces.sort(key=lambda f: f[0], reverse=True)
-    for _, poly, col, outl in faces:
-        draw.polygon(poly, fill=col, outline=outl)
-
-    def _glow(gd: ImageDraw.ImageDraw) -> None:
-        if tail_z > 0.5:
-            for dx in (2.4, 3.8):
-                pt = cam.project((dx, 1.15, tail_z))
-                if pt:
-                    r = max(4, int(52 / max(1.0, pt[2])))
-                    gd.ellipse([pt[0] - r, pt[1] - r, pt[0] + r, pt[1] + r], fill=(255, 68, 58, 240))
-        pc = cam.project_poly([(-1.6, 4.2, 5.0), (-0.8, 4.2, 5.0), (1.0, 0.0, 5.0), (-3.6, 0.0, 5.0)])
-        if pc:
-            gd.polygon(pc[0], fill=(255, 200, 108, 32))
-    img = composite_layer(img, _glow, blur_radius=15)
-
-    # Character A standing calmly on platform watching the train depart
-    img = BANK.place(img, cam, -0.55, 0.0, 5.0, char_id="A", height=1.60, yaw=135, pitch=5, pose="idle", phase=t * 0.25, n_buckets=8, tint_rgb=(1.08, 1.00, 0.88))
-    return img
-
-
-# Shot 5 (60-75s): 24mm 车厢恢复安静，一人继续前行，对面空座洒满暖光与金尘
-def shot_5_quiet_continuation(u: float, t: float) -> Image.Image:
-    cam = Camera3D(
-        eye=(0.04 * math.sin(t * 2.0), 1.32 + 0.02 * math.cos(t * 4.0), 0.2 + u * 1.4),
-        target=(0.0, 1.22, 16.0),
-        fov_deg=54.0,
-    )
-    img = _draw_train_interior(cam, t, speed=3.0)
-    img = BANK.place(img, cam, -0.45, 0.0, 6.8, char_id="B", height=1.74, yaw=24, pitch=5, pose="idle", phase=t * 0.26, n_buckets=8, tint_rgb=(1.10, 1.02, 0.86))
-    # Floating golden dust motes in the quiet carriage
-    def _dust(dd: ImageDraw.ImageDraw) -> None:
-        rng = np.random.default_rng(205)
-        for i in range(44):
-            dx = float(rng.uniform(-1.1, 1.1))
-            dy = (float(rng.uniform(0.3, 2.4)) + t * 0.06) % 2.4
-            dz = float(rng.uniform(2.5, 11.0))
-            pd = cam.project((dx + math.sin(t * 0.7 + i) * 0.08, dy, dz))
-            if pd:
-                r = max(1, int(2 + (i % 3)))
-                dd.ellipse([pd[0] - r, pd[1] - r, pd[0] + r, pd[1] + r], fill=(255, 228, 155, 165))
-    return composite_layer(img, _dust, blur_radius=0)
-
+    for _ in range(48)
+]
 
 CAPTIONS = [
-    {"start": 0.6, "end": 5.2, "isTitle": True, "lines": ["有些人的出现", "只是陪你走一段夜路"]},
-    {"start": 6.0, "end": 13.8, "lines": ["人生就像一趟绿皮夜车", "沿途会有人上车，陪你并肩坐一会儿"]},
-    {"start": 15.8, "end": 22.0, "lines": ["你们聊过天，分过一杯热茶", "窗外漆黑的夜，突然就不那么难熬了"]},
-    {"start": 23.0, "end": 29.0, "lines": ["你以为这一段路可以一直走下去", "直到广播响起，报出对方的站名"]},
-    {"start": 30.8, "end": 37.2, "lines": ["车门打开，站台的晚风吹进来", "有些人到站了，不得不先下车"]},
-    {"start": 38.2, "end": 44.0, "lines": ["没有争吵，也没有谁亏欠谁", "只是彼此的终点，本来就不同"]},
-    {"start": 45.8, "end": 52.2, "lines": ["列车重新启动，站台慢慢退远", "心里空了一块，却也多了一份温柔"]},
-    {"start": 53.2, "end": 59.0, "lines": ["不必遗憾没能走到最后", "在最黑的那段夜路里，他们照亮过你"]},
-    {"start": 60.8, "end": 67.8, "lines": ["谢谢每一段短暂却真诚的同行", "车厢安静下来，而你已经更有力量"]},
-    {"start": 68.6, "end": 73.8, "lines": ["祝你前路灯火长明", "也祝下车的人，一路平安"]},
+    (0.0, 5.2, "有些人的出现，只是陪你走一段夜路", ["陪你走一段夜路"], "越执着同行到底越容易拉扯受伤，学会温柔释怀才算长大"),
+    (5.2, 11.2, "人生就像一趟穿行在长夜里的绿皮火车", ["绿皮火车"], "沿途总有人上车，坐在你对面分一杯冒热气的清茶"),
+    (11.2, 17.5, "车窗外星光和远镇灯火掠过，黑夜忽然就不难熬了", ["远镇灯火"], "你以为这一段路会一直走下去，直到广播报出对方的站名"),
+    (17.5, 23.0, "雨夜小站的暖灯亮起，车门打开，晚风轻轻吹进车厢", ["雨夜小站"], "有些人到站了，不得不先下车去奔赴自己的下一程"),
+    (23.0, 28.5, "没有争吵，也没有谁亏欠谁，只是彼此终点本来就不同", ["终点本来就不同"], "站台上的金色虚线，温柔地道出这一次体面告别"),
+    (28.5, 33.5, "列车重新启动，两道铁轨在夜色里向远方缓缓交汇", ["列车重新启动"], "站台上那盏暖黄的灯越退越远，缩成黑夜里一颗金星"),
+    (33.5, 38.5, "站在窗边的你比从前更稳了，眼神不再轻易被夜色动摇", ["更稳了"], "不必遗憾没能走到最后，在最黑的那段夜路里，他们照亮过你"),
+    (38.5, 46.0, "谢谢每一段短暂却真诚的同行，你已经更有力量", ["短暂却真诚", "更有力量"], "清晨金光正把整条铁轨点亮，所有陪伴都变成了前行的底气"),
+    (46.0, 54.0, "祝你前路灯火长明，也祝下车的人一路平安", ["灯火长明", "一路平安"], "愿我们都在各自的轨道上，继续奔赴下一场天亮"),
 ]
 
 
-def main() -> None:
-    BANK.prebake([
-        ("B", 24, 5, "idle", 8),
-        ("A", -28, 6, "idle", 8),
-        ("B", 45, 5, "idle", 8),
-        ("A", -135, 5, "think", 8),
-        ("A", -74, 5, "walk", 10),
-        ("B", -34, 5, "idle", 8),
-        ("A", 135, 5, "idle", 8),
-    ])
-    render_5shot_episode(
-        slug=SLUG,
-        shot_fns=[shot_1_train_aisle, shot_2_window_table, shot_3_station_platform, shot_4_train_departing, shot_5_quiet_continuation],
-        captions=CAPTIONS,
-        cover_title_lines=["有些人的出现", "只是陪你走一段夜路"],
-        cover_subtitle="不必遗憾到站告别，那段路曾被温柔照亮",
-        hero_shot_idx=0,
+def _draw_glow_circle(
+    overlay: Image.Image,
+    cx: float,
+    cy: float,
+    radius: float,
+    color: tuple[int, int, int],
+    alpha: int,
+) -> None:
+    if alpha <= 2 or radius <= 1:
+        return
+    r = int(radius)
+    size = r * 2 + 4
+    patch = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(patch, "RGBA")
+    for k in range(5, 0, -1):
+        rk = int(r * k / 5.0)
+        ak = int(alpha * (1.0 - (k - 1) / 5.0) * 0.45)
+        pd.ellipse((r + 2 - rk, r + 2 - rk, r + 2 + rk, r + 2 + rk), fill=(*color, ak))
+    patch = patch.filter(ImageFilter.GaussianBlur(radius=max(2, r // 5)))
+    overlay.alpha_composite(patch, (int(cx - r - 2), int(cy - r - 2)))
+
+
+def _draw_person(
+    overlay: Image.Image,
+    d: ImageDraw.ImageDraw,
+    fx: float,
+    fy: float,
+    scale: float,
+    rim_col: tuple[int, int, int],
+    alpha: int = 255,
+    facing: int = 1,
+    lantern: bool = False,
+    lantern_phase: float = 0.0,
+    warm_mix: float = 0.0,
+) -> None:
+    if alpha <= 2:
+        return
+    s = scale
+    body = lerp_rgb((10, 16, 26), (24, 17, 14), warm_mix)
+    d.ellipse((fx - 26 * s, fy - 5 * s, fx + 26 * s, fy + 6 * s), fill=(3, 5, 10, int(alpha * 0.58)))
+    d.line((fx - 5 * s, fy - 38 * s, fx - 6 * s, fy), fill=(*body, alpha), width=max(2, int(6.5 * s)))
+    d.line((fx + 5 * s, fy - 38 * s, fx + 6 * s, fy), fill=(*body, alpha), width=max(2, int(6.5 * s)))
+    coat = [
+        (fx - 13 * s, fy - 24 * s),
+        (fx + 13 * s, fy - 24 * s),
+        (fx + 15 * s, fy - 74 * s),
+        (fx - 14 * s, fy - 74 * s),
+    ]
+    d.polygon(coat, fill=(*body, alpha))
+    rx = fx + (14 if facing >= 0 else -14) * s
+    d.line([(rx, fy - 24 * s), (rx + facing * 1 * s, fy - 74 * s)], fill=(*rim_col, int(alpha * 0.9)), width=max(2, int(2.4 * s)))
+    hx, hy = fx, fy - 87 * s
+    hr = 11.0 * s
+    d.ellipse((hx - hr, hy - hr, hx + hr, hy + hr), fill=(*body, alpha))
+    if facing >= 0:
+        d.arc((hx - hr, hy - hr, hx + hr, hy + hr), start=-60, end=65, fill=(*rim_col, int(alpha * 0.9)), width=max(2, int(2.2 * s)))
+    else:
+        d.arc((hx - hr, hy - hr, hx + hr, hy + hr), start=115, end=240, fill=(*rim_col, int(alpha * 0.9)), width=max(2, int(2.2 * s)))
+
+    if lantern:
+        hand_x, hand_y = fx + facing * 22 * s, fy - 50 * s
+        d.line((fx + facing * 10 * s, fy - 66 * s, hand_x, hand_y), fill=(*body, alpha), width=max(2, int(4 * s)))
+        lx = hand_x + math.sin(lantern_phase) * 2.0 * s
+        ly = hand_y + 11 * s
+        d.line((hand_x, hand_y, lx, ly - 5 * s), fill=(*GOLD, int(alpha * 0.88)), width=max(1, int(1.6 * s)))
+        _draw_glow_circle(overlay, lx, ly, 28 * s, GOLD, int(alpha * 0.85))
+        d.rounded_rectangle((lx - 4 * s, ly - 5.5 * s, lx + 4 * s, ly + 5.5 * s), radius=max(1, int(2 * s)), fill=(255, 232, 168, alpha), outline=(*GOLD, alpha))
+
+
+def _draw_act1_split_hook(overlay: Image.Image, d: ImageDraw.ImageDraw, t: float) -> None:
+    draw_split_hook_chrome(
+        d,
+        left_pill="执着同行到底",
+        left_val="越拉扯越痛",
+        left_sub="总怕离别 · 困在告别那一刻",
+        right_pill="珍惜同程夜路",
+        right_badge="温柔释怀",
+        right_val="曾照亮黑夜",
+        right_sub="不必遗憾 · 感谢真诚陪过一程",
     )
+
+    # Left panel: broken dashed cold rail + pulling apart
+    pull = math.sin(t * 2.4) * 6.0
+    for k in range(5):
+        x0 = 132 + k * 42
+        y0 = 468 - k * 14
+        d.line((x0, y0, x0 + 26, y0 - 9), fill=(*SILVER, 190), width=4)
+    # Jagged snap gap in middle, then dropping broken cold rail on right half
+    for k in range(5):
+        x0 = 368 + k * 42
+        y0 = 408 + k * 14
+        d.line((x0, y0, x0 + 26, y0 + 9), fill=(*CORAL, 180), width=4)
+    # Coral spark / tension cross at break
+    d.line((336, 376, 356, 396), fill=(*CORAL, 220), width=3)
+    d.line((356, 376, 336, 396), fill=(*CORAL, 220), width=3)
+
+    _draw_person(overlay, d, 250 - pull, 494, scale=0.92, rim_col=SILVER, alpha=230, facing=-1)
+    _draw_person(overlay, d, 442 + pull, 494, scale=0.92, rim_col=CORAL, alpha=230, facing=1)
+
+    # Right panel: continuous golden glowing track + two silhouettes with lantern
+    pts_top, pts_bot = [], []
+    for i in range(36):
+        u = i / 35.0
+        px = lerp(708, 1164, u)
+        py = 465 - math.sin(u * math.pi * 0.65) * 42
+        pts_top.append((px, py - 4))
+        pts_bot.append((px, py + 4))
+    _draw_glow_circle(overlay, 934, 435, 85, GOLD, 65)
+    d.line(pts_top, fill=(*GOLD, 245), width=3)
+    d.line(pts_bot, fill=(*GOLD, 185), width=2)
+    for k in range(10):
+        u = k / 9.0
+        px = lerp(724, 1148, u)
+        py = 465 - math.sin(u * math.pi * 0.65) * 42
+        d.line((px - 4, py - 9, px + 4, py + 9), fill=(*GOLD, 165), width=3)
+
+    _draw_person(overlay, d, 886, 488, scale=0.96, rim_col=GOLD, alpha=250, facing=1, lantern=True, lantern_phase=t * 2.5, warm_mix=0.5)
+    _draw_person(overlay, d, 974, 488, scale=0.92, rim_col=GOLD, alpha=245, facing=-1, warm_mix=0.5)
+
+
+def _draw_act2_train_window(overlay: Image.Image, d: ImageDraw.ImageDraw, t: float, alpha: int) -> None:
+    if alpha <= 2:
+        return
+    p2 = clamp((t - 5.2) / 12.3)
+
+    # Vintage dark-green train wall framing a large curved panoramic night window
+    d.rectangle((0, 128, W, H), fill=(11, 24, 21, alpha))
+    wx0, wy0, wx1, wy1 = 230, 152, 1050, 520
+    # Outer brass/wood window frame
+    d.rounded_rectangle((wx0 - 16, wy0 - 16, wx1 + 16, wy1 + 16), radius=42, fill=(28, 46, 38, alpha), outline=(*GOLD, int(alpha * 0.62)), width=3)
+    # Night sky inside curved window
+    d.rounded_rectangle((wx0, wy0, wx1, wy1), radius=32, fill=(5, 10, 20, alpha), outline=(66, 92, 78, alpha), width=2)
+
+    # Distant rolling hill silhouettes rushing past inside window
+    hill_pts = [(wx0 + 4, wy1 - 4)]
+    for i in range(42):
+        u = i / 41.0
+        hx = lerp(wx0 + 4, wx1 - 4, u)
+        hy_h = wy1 - 68 - 28 * math.sin(u * 5.2 + t * 1.1) - 14 * math.cos(u * 11.0 + t * 2.1)
+        hill_pts.append((hx, hy_h))
+    hill_pts.append((wx1 - 4, wy1 - 4))
+    d.polygon(hill_pts, fill=(11, 19, 32, alpha))
+
+    # Streaming starlight & distant warm town lights rushing past (right -> left)
+    for k in range(18):
+        spd = 190.0 + (k % 4) * 85.0
+        sx = wx1 - 16 - ((t * spd + k * 78.0) % (wx1 - wx0 - 40))
+        sy = wy0 + 36 + (k * 43) % 210
+        streak = 18 + (k % 3) * 14
+        col = GOLD if k % 3 == 0 else WHITE
+        d.line((sx, sy, min(wx1 - 8, sx + streak), sy), fill=(*col, int(alpha * 0.78)), width=2)
+
+    for k in range(11):
+        spd = 260.0 + (k % 3) * 70.0
+        tx = wx1 - 24 - ((t * spd + k * 115.0) % (wx1 - wx0 - 48))
+        ty = wy1 - 36 - (k % 4) * 14
+        _draw_glow_circle(overlay, tx, ty, 14, GOLD, int(alpha * 0.62))
+        d.ellipse((tx - 4, ty - 4, tx + 4, ty + 4), fill=(255, 224, 142, alpha))
+
+    # Window center horizontal bar & faint diagonal glass reflection
+    d.line((wx0 + 6, wy0 + 130, wx1 - 6, wy0 + 130), fill=(36, 56, 46, alpha), width=6)
+    d.line((340, wy0 + 28, 445, wy1 - 24), fill=(195, 228, 232, int(alpha * 0.12)), width=12)
+    d.line((375, wy0 + 28, 480, wy1 - 24), fill=(195, 228, 232, int(alpha * 0.08)), width=6)
+
+    # Wooden window table & warm seats in foreground
+    d.polygon([(0, 520), (W, 520), (W, H), (0, H)], fill=(18, 32, 26, alpha))
+    d.rounded_rectangle((360, 504, 920, 536), radius=10, fill=(84, 56, 34, alpha), outline=(*GOLD, int(alpha * 0.55)), width=2)
+
+    # Two silhouettes seated softly on left & right of window table
+    _draw_glow_circle(overlay, 640, 485, 85, GOLD, int(alpha * 0.42))
+    _draw_person(overlay, d, 305, 610, scale=1.22, rim_col=GOLD, alpha=alpha, facing=1, warm_mix=0.45)
+    _draw_person(overlay, d, 975, 610, scale=1.18, rim_col=GOLD, alpha=alpha, facing=-1, warm_mix=0.45)
+
+    # Warm teacup on table + rising smooth steam curves
+    d.rounded_rectangle((618, 476, 662, 504), radius=6, fill=(242, 234, 218, alpha), outline=(*GOLD, alpha), width=2)
+    for k in range(4):
+        pts = []
+        for j in range(18):
+            u = j / 17.0
+            sx = 628 + k * 7 + math.sin(u * 5.2 - t * 3.0 + k * 1.3) * (5.0 + u * 8.0)
+            sy = 472 - u * 78
+            pts.append((sx, sy))
+        d.line(pts, fill=(255, 242, 218, int(alpha * 0.62)), width=2)
+
+    # Live route progress pill: 旅途进度：第 1 站 -> 第 3 站
+    station = 1 + int(clamp(p2 * 2.99))
+    d.rounded_rectangle((845, 585, 1218, 668), radius=16, fill=(10, 18, 24, int(alpha * 0.88)), outline=(*GOLD, int(alpha * 0.82)), width=2)
+    d.text((868, 598), "旅途进度：第 1 站 → 第 3 站", font=font("zh", 22), fill=(*GOLD, alpha))
+    # Mini station dots
+    for idx_s in range(3):
+        dx = 882 + idx_s * 52
+        dy = 644
+        active = (idx_s + 1) <= station
+        if idx_s < 2:
+            d.line((dx, dy, dx + 52, dy), fill=(*(GOLD if active else SILVER), int(alpha * 0.7)), width=2)
+        d.ellipse((dx - 6, dy - 6, dx + 6, dy + 6), fill=(*(GOLD if active else (46, 62, 74)), alpha))
+    d.text((1038, 632), f"当前第 {station} 站", font=font("zh", 20), fill=(*SILVER, alpha))
+
+
+def _draw_act3_station_platform(overlay: Image.Image, d: ImageDraw.ImageDraw, t: float, alpha: int) -> None:
+    if alpha <= 2:
+        return
+    p3 = clamp((t - 17.5) / 11.0)
+    hy = int(H * 0.67)
+
+    # Rainy small-town station platform deck & yellow safety line
+    d.rectangle((0, hy, W, H), fill=(15, 21, 30, alpha))
+    d.line((0, hy, W, hy), fill=(62, 78, 94, alpha), width=3)
+    d.rectangle((0, hy + 24, W, hy + 34), fill=(212, 168, 56, int(alpha * 0.85)))
+
+    # Parked vintage green train carriage on right edge
+    tx0 = lerp(740, 810, p3 * 0.25)
+    d.rounded_rectangle((tx0, 210, W + 40, hy + 6), radius=12, fill=(18, 52, 42, alpha), outline=(64, 102, 86, alpha), width=2)
+    for kx in (tx0 + 48, tx0 + 210, tx0 + 372):
+        d.rounded_rectangle((kx, 265, kx + 125, 365), radius=8, fill=(255, 210, 128, int(alpha * 0.88)), outline=(48, 72, 62, alpha), width=2)
+
+    # Platform steel canopy pillars & glowing amber platform lamps with soft halo
+    for lx in (250, 610):
+        d.line((lx, 175, lx, hy), fill=(42, 54, 64, alpha), width=8)
+        d.polygon([(lx - 32, 225), (lx + 32, 225), (lx + 18, 198), (lx - 18, 198)], fill=(54, 68, 78, alpha))
+        _draw_glow_circle(overlay, lx, 232, 145, (255, 198, 96), int(alpha * 0.56))
+        d.ellipse((lx - 14, 224, lx + 14, 244), fill=(255, 232, 168, alpha))
+        # Soft light cone onto wet platform
+        d.polygon([(lx - 22, 240), (lx + 22, 240), (lx + 150, hy + 45), (lx - 150, hy + 45)], fill=(255, 198, 96, int(alpha * 0.14)))
+
+    # Gentle puddle ripples on wet platform
+    for k in range(9):
+        ph = (t * 0.8 + k * 0.27) % 1.0
+        rx = 130 + (k * 105) % 920
+        ry = hy + 52 + (k * 29) % 130
+        rad = lerp(6, 38, ph)
+        col_r = GOLD if rx < 700 else SILVER
+        d.ellipse((rx - rad, ry - rad * 0.28, rx + rad, ry + rad * 0.28), outline=(*col_r, int(alpha * (1.0 - ph) * 0.52)), width=2)
+
+    # Two silhouettes parting gently on platform with soft golden distance line
+    x_left = lerp(520, 385, ease_io(p3))
+    x_right = lerp(640, 725, ease_io(p3))
+    _draw_person(overlay, d, x_left, hy + 28, scale=1.24, rim_col=GOLD, alpha=alpha, facing=1, warm_mix=0.45)
+    _draw_person(overlay, d, x_right, hy + 28, scale=1.28, rim_col=GOLD, alpha=alpha, facing=-1, warm_mix=0.45)
+
+    # Soft golden dashed distance line between them
+    ly_mid = hy - 35
+    x_a, x_b = x_left + 32, x_right - 32
+    if x_b > x_a + 18:
+        step = 18
+        cur = x_a
+        while cur < x_b:
+            d.line((cur, ly_mid, min(x_b, cur + 10), ly_mid), fill=(*GOLD, int(alpha * 0.85)), width=3)
+            cur += step
+
+    # Gentle diagonal rain streaks
+    for px, py, spd, ln, ra in RAIN_DROPS:
+        x = ((px * W - t * spd * 62.0) % (W + 60)) - 30
+        y = ((py * H + t * spd * 320.0) % (H + 60)) - 30
+        d.line((x, y, x - 3, y + ln), fill=(188, 224, 232, int(ra * alpha / 255.0)), width=1)
+
+
+def _draw_act4_departing_rails(overlay: Image.Image, d: ImageDraw.ImageDraw, t: float, alpha: int) -> None:
+    if alpha <= 2:
+        return
+    p4 = clamp((t - 28.5) / 10.0)
+    hy = int(H * 0.56)
+    vp_x = W * 0.52
+
+    # Dark ground below horizon
+    d.polygon([(0, hy), (W, hy), (W, H), (0, H)], fill=(8, 13, 22, alpha))
+    d.line((0, hy, W, hy), fill=(*GOLD, int(alpha * 0.35)), width=2)
+
+    # Converging dual perspective rails with animated rushing wooden sleepers
+    speed = lerp(0.8, 3.2, ease_io(p4))
+    for k in range(16):
+        z = ((k / 16.0) + (t * speed) * 0.25) % 1.0
+        z_p = z ** 1.85
+        sy = lerp(hy + 4, H - 6, z_p)
+        sw = lerp(18, 430, z_p)
+        d.line((vp_x - sw, sy, vp_x + sw, sy), fill=(48, 56, 68, int(alpha * (0.35 + 0.65 * z_p))), width=max(1, int(lerp(1, 8, z_p))))
+
+    for side in (-1, 1):
+        d.line((vp_x + side * 8, hy, vp_x + side * 365, H), fill=(*SILVER, int(alpha * 0.85)), width=4)
+        d.line((vp_x + side * 6, hy, vp_x + side * 361, H), fill=(*GOLD, int(alpha * 0.45)), width=2)
+
+    # Receding warm amber platform lamp shrinking into a bright golden star
+    lamp_u = ease_out(p4)
+    lx = lerp(vp_x + 150, vp_x + 12, lamp_u)
+    ly = lerp(hy - 22, hy - 10, lamp_u)
+    glow_r = lerp(120, 26, lamp_u)
+    _draw_glow_circle(overlay, lx, ly, glow_r, GOLD, int(alpha * 0.85))
+    star_r = lerp(12, 4, lamp_u)
+    d.ellipse((lx - star_r, ly - star_r, lx + star_r, ly + star_r), fill=(255, 240, 188, alpha))
+    # Subtle star cross glint as it shrinks into a golden star
+    glint = lerp(8, 22, lamp_u)
+    d.line((lx - glint, ly, lx + glint, ly), fill=(255, 238, 180, int(alpha * 0.85)), width=2)
+    d.line((lx, ly - glint, lx, ly + glint), fill=(255, 238, 180, int(alpha * 0.85)), width=2)
+
+    # Foreground train window frame on left + lone silhouette standing steadier
+    d.rectangle((0, 120, 310, H), fill=(12, 24, 21, int(alpha * 0.92)))
+    d.rounded_rectangle((46, 165, 275, 540), radius=24, fill=(7, 13, 22, alpha), outline=(*GOLD, int(alpha * 0.55)), width=3)
+    _draw_glow_circle(overlay, 178, 435, 65, GOLD, int(alpha * 0.45))
+    _draw_person(overlay, d, 182, 535, scale=1.28, rim_col=GOLD, alpha=alpha, facing=1, warm_mix=lerp(0.35, 0.75, p4))
+
+
+def _draw_act5_dawn_rails(overlay: Image.Image, d: ImageDraw.ImageDraw, t: float, warm_mix: float, alpha: int) -> None:
+    if alpha <= 2:
+        return
+    hy = int(H * 0.60)
+    vp_x = W * 0.58
+
+    # Rising golden sun directly above the converging rails horizon
+    sun_y = lerp(hy + 45, hy - 42, ease_out(warm_mix))
+    _draw_glow_circle(overlay, vp_x, sun_y, 300 * warm_mix + 75, (245, 168, 76), int(alpha * (0.35 + 0.55 * warm_mix)))
+    _draw_glow_circle(overlay, vp_x, sun_y, 130 * warm_mix + 35, (255, 228, 158), int(alpha * (0.45 + 0.5 * warm_mix)))
+    r_sun = 44 * warm_mix + 16
+    d.ellipse((vp_x - r_sun, sun_y - r_sun, vp_x + r_sun, sun_y + r_sun), fill=(255, 238, 188, int(alpha * (0.45 + 0.55 * warm_mix))))
+
+    # Morning earth ground & golden horizon glow
+    d.polygon([(0, hy), (W, hy), (W, H), (0, H)], fill=(*lerp_rgb((9, 14, 24), (32, 21, 16), warm_mix), alpha))
+    d.line((0, hy, W, hy), fill=(*GOLD, int(alpha * (0.4 + 0.55 * warm_mix))), width=2)
+
+    # Converging perspective rails gleaming in warm golden dawn light
+    for k in range(14):
+        z = (k / 13.0) ** 1.7
+        sy = lerp(hy + 6, H - 8, z)
+        sw = lerp(16, 440, z)
+        col_sl = lerp_rgb((46, 56, 72), (105, 72, 42), warm_mix)
+        d.line((vp_x - sw, sy, vp_x + sw, sy), fill=(*col_sl, int(alpha * (0.4 + 0.55 * z))), width=max(1, int(lerp(1, 7, z))))
+
+    rail_col = lerp_rgb(SILVER, GOLD, warm_mix)
+    for side in (-1, 1):
+        d.line((vp_x + side * 8, hy, vp_x + side * 380, H), fill=(*rail_col, int(alpha * 0.92)), width=5)
+
+    # Foreground dark overlook ridge on left + traveler standing steady with lantern
+    d.polygon([(0, H), (0, hy + 68), (295, hy + 52), (480, H)], fill=(*lerp_rgb((7, 11, 20), (20, 14, 12), warm_mix), alpha))
+    _draw_person(overlay, d, 220, hy + 60, scale=1.22, rim_col=GOLD, alpha=alpha, facing=1, lantern=True, lantern_phase=t * 2.2, warm_mix=warm_mix)
+
+    # Floating golden fireflies
+    for fx, fy, fr, ph, spd in FIREFLIES:
+        mx = fx * W + math.sin(t * 0.9 + ph) * 20.0
+        my = ((fy * H - t * spd * 130.0) % (H - 120)) + 100
+        a_f = int(alpha * (0.35 + 0.65 * (0.5 + 0.5 * math.sin(t * 2.8 + ph))))
+        _draw_glow_circle(overlay, mx, my, fr * 2.6, GOLD, int(a_f * 0.4))
+        d.ellipse((mx - fr, my - fr, mx + fr, my + fr), fill=(255, 232, 165, a_f))
+
+
+def render_frame(idx: int, with_captions: bool = True) -> Image.Image:
+    t = idx / float(FPS)
+    warm_mix = ease_io(clamp((t - 38.0) / 4.2))
+
+    bg_arr = BG_NIGHT * (1.0 - warm_mix) + BG_DAWN * warm_mix
+    img = Image.fromarray(np.clip(bg_arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(overlay, "RGBA")
+
+    star_vis = clamp(1.0 - warm_mix * 0.78)
+    for sx, sy, sr, ph, br in STARS:
+        tw = 0.55 + 0.45 * math.sin(t * 2.1 + ph)
+        a = int(210 * br * tw * star_vis)
+        if a > 8:
+            col = GOLD if ph > 4.6 else WHITE
+            d.ellipse((sx - sr, sy - sr, sx + sr, sy + sr), fill=(*col, a))
+
+    if t < 5.2:
+        _draw_act1_split_hook(overlay, d, t)
+    elif t < 17.5:
+        a = int(255 * min(clamp((t - 5.2) / 0.40), clamp((17.5 - t) / 0.40)))
+        _draw_act2_train_window(overlay, d, t, a)
+    elif t < 28.5:
+        a = int(255 * min(clamp((t - 17.5) / 0.40), clamp((28.5 - t) / 0.40)))
+        _draw_act3_station_platform(overlay, d, t, a)
+    elif t < 38.5:
+        a = int(255 * min(clamp((t - 28.5) / 0.40), clamp((38.5 - t) / 0.40)))
+        _draw_act4_departing_rails(overlay, d, t, a)
+    else:
+        a = int(255 * clamp((t - 38.5) / 0.45))
+        _draw_act5_dawn_rails(overlay, d, t, warm_mix, a)
+
+    if with_captions:
+        draw_pure_zh_captions(d, CAPTIONS, t, warm_mix)
+
+    img.alpha_composite(overlay)
+    rgb = img.convert("RGB")
+    fade = min(clamp(t / 0.15), clamp((DURATION - t) / 0.8))
+    if fade < 0.999:
+        arr = (np.asarray(rgb, dtype=np.float32) * fade).astype(np.uint8)
+        return Image.fromarray(arr, "RGB")
+    return rgb
+
+
+def main() -> int:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_mp4 = OUT_DIR / f"{SLUG}_silent.mp4"
+    n_frames = int(DURATION * FPS)
+
+    cmd = [
+        "/opt/homebrew/bin/ffmpeg", "-y", "-v", "error",
+        "-f", "rawvideo", "-vcodec", "rawvideo",
+        "-s", f"{W}x{H}", "-pix_fmt", "rgb24", "-r", str(FPS),
+        "-i", "-",
+        "-an",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+        "-movflags", "+faststart",
+        str(out_mp4),
+    ]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    assert proc.stdin is not None
+    for idx in range(n_frames):
+        proc.stdin.write(render_frame(idx, True).tobytes())
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise RuntimeError(f"FFmpeg failed for {SLUG}")
+
+    clean_hero = render_frame(int(46.0 * FPS), False)
+    build_seamless_covers(
+        clean_hero,
+        OUT_DIR,
+        badge_text="人生感悟",
+        title_16x9=("有些人的出现", "只陪你走一段夜路"),
+        title_3x4=("有些人的出现", "只陪你走夜路"),
+        bottom_pill="不必遗憾到站告别 · 曾被温柔照亮",
+    )
+    shutil.copy2(OUT_DIR / "cover_shipinhao_3x4.png", OUT_DIR / "cover_3x4.png")
+    shutil.copy2(OUT_DIR / "cover_shipinhao_3x4.png", OUT_DIR / "cover.png")
+
+    tags = ["人生感悟", "治愈系", "情感共鸣", "夜路同行", "视觉散文"]
+    tag_line = "".join(f"#{t} " for t in tags)
+    pub_txt = (
+        "========================================\n"
+        "抖音 / 视频号发布文案（暗夜暖金·54秒精炼版）\n"
+        "========================================\n\n"
+        "【主标题】\n"
+        "有些人的出现，只是陪你走一段夜路\n\n"
+        "【正文 + 标签】\n"
+        "人生就像一趟穿行在长夜里的绿皮火车，有人陪你聊过天、分过热茶，到站时挥挥手先下了车。不必遗憾没能走到最后，在最黑的那段夜路里，他们曾真诚地照亮过你。\n\n"
+        f"{tag_line}\n\n"
+        "【置顶首评】\n"
+        "你生命里有没有这样一位已经下车、但曾经照亮过你的同行者？\n"
+    )
+    (OUT_DIR / "douyin_publish_info.txt").write_text(pub_txt, encoding="utf-8")
+    print(f"Rendered silent video: {out_mp4} ({out_mp4.stat().st_size / 1e6:.2f} MB, {DURATION:.1f}s)")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

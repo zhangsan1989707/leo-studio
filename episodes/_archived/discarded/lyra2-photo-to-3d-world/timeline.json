@@ -1,0 +1,1154 @@
+{
+  "slug": "lyra2-photo-to-3d-world",
+  "title": "英伟达开源神作！一张普通照片秒变可走进的3D世界",
+  "shortTitle": "英伟达开源照片秒变3D世界",
+  "coverTitle": [
+    "英伟达开源",
+    "照片变3D世界"
+  ],
+  "coverImage": "episodes/lyra2-photo-to-3d-world/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "🌍",
+      "label": "单图建世界",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🚶",
+      "label": "自由漫游",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🤖",
+      "label": "机器人仿真",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⚡",
+      "label": "英伟达开源",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "英伟达重磅开源 3D 世界模型 Lyra 2.0（nv-tlabs/lyra）：只要丢进去一张普通平面照片，就能生成一个能走进去自由探索、回头看风景不变形、甚至能放进机器人仿真的持久 3D 世界！",
+  "tags": [
+    "英伟达",
+    "AI黑科技",
+    "3D世界",
+    "GitHub",
+    "前沿科技"
+  ],
+  "pinQuestion": "如果能把你手机里的一张照片变成可以走进去的 3D 世界，你最想走进哪张照片？想要英伟达 Lyra 开源地址评论区打【3D】！",
+  "contentTrack": "ai_frontier",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "太科幻了！英伟达刚刚把这套三维世界模型直接开源：随便丢进去一张普通照片，你能直接迈步走进去看风景，连回头看都不会穿帮！",
+      "visual": {
+        "kicker": "AI 前沿奇观 · 英伟达开源",
+        "emphasis": [
+          "太科幻了",
+          "普通照片",
+          "迈步走进去"
+        ],
+        "redWords": [
+          "迈步走进去"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/lyra2-photo-to-3d-world/images/hero.jpg",
+            "episodes/lyra2-photo-to-3d-world/images/ui_1.jpg",
+            "episodes/lyra2-photo-to-3d-world/images/ui_2.jpg"
+          ],
+          "fallbackImage": "episodes/lyra2-photo-to-3d-world/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🌍 NVIDIA Project Lyra 2.0 · 开源代码",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "只给 AI 一张普通平面照片？",
+            "tone": "white",
+            "at": "普通照片"
+          },
+          {
+            "text": "英伟达开源：秒变可走进漫游的 3D 世界！",
+            "tone": "yellow",
+            "at": "迈步走进去"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "太科幻了",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "迈步走进去",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/lyra2-photo-to-3d-world/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.78,
+      "durationInFrames": 294,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "太",
+          "startMs": 91,
+          "endMs": 349
+        },
+        {
+          "text": "科幻",
+          "startMs": 350,
+          "endMs": 660
+        },
+        {
+          "text": "了",
+          "startMs": 660,
+          "endMs": 877
+        },
+        {
+          "text": "英伟达",
+          "startMs": 1333,
+          "endMs": 1819
+        },
+        {
+          "text": "刚刚",
+          "startMs": 1839,
+          "endMs": 2097
+        },
+        {
+          "text": "把",
+          "startMs": 2107,
+          "endMs": 2200
+        },
+        {
+          "text": "这",
+          "startMs": 2211,
+          "endMs": 2314
+        },
+        {
+          "text": "套",
+          "startMs": 2314,
+          "endMs": 2428
+        },
+        {
+          "text": "三维",
+          "startMs": 2448,
+          "endMs": 2686
+        },
+        {
+          "text": "世界",
+          "startMs": 2696,
+          "endMs": 2923
+        },
+        {
+          "text": "模型",
+          "startMs": 2934,
+          "endMs": 3296
+        },
+        {
+          "text": "直接",
+          "startMs": 3316,
+          "endMs": 3533
+        },
+        {
+          "text": "开源",
+          "startMs": 3543,
+          "endMs": 3925
+        },
+        {
+          "text": "随便",
+          "startMs": 4205,
+          "endMs": 4546
+        },
+        {
+          "text": "丢",
+          "startMs": 4556,
+          "endMs": 4690
+        },
+        {
+          "text": "进去",
+          "startMs": 4690,
+          "endMs": 4876
+        },
+        {
+          "text": "一",
+          "startMs": 4886,
+          "endMs": 4958
+        },
+        {
+          "text": "张",
+          "startMs": 4959,
+          "endMs": 5083
+        },
+        {
+          "text": "普通",
+          "startMs": 5103,
+          "endMs": 5341
+        },
+        {
+          "text": "照片",
+          "startMs": 5351,
+          "endMs": 5692
+        },
+        {
+          "text": "你",
+          "startMs": 5961,
+          "endMs": 6137
+        },
+        {
+          "text": "能",
+          "startMs": 6136,
+          "endMs": 6260
+        },
+        {
+          "text": "直接",
+          "startMs": 6271,
+          "endMs": 6478
+        },
+        {
+          "text": "迈步",
+          "startMs": 6488,
+          "endMs": 6746
+        },
+        {
+          "text": "走",
+          "startMs": 6767,
+          "endMs": 6881
+        },
+        {
+          "text": "进去",
+          "startMs": 6880,
+          "endMs": 7035
+        },
+        {
+          "text": "看",
+          "startMs": 7056,
+          "endMs": 7211
+        },
+        {
+          "text": "风景",
+          "startMs": 7211,
+          "endMs": 7542
+        },
+        {
+          "text": "连",
+          "startMs": 7717,
+          "endMs": 7882
+        },
+        {
+          "text": "回头",
+          "startMs": 7893,
+          "endMs": 8151
+        },
+        {
+          "text": "看",
+          "startMs": 8151,
+          "endMs": 8306
+        },
+        {
+          "text": "都",
+          "startMs": 8326,
+          "endMs": 8378
+        },
+        {
+          "text": "不会",
+          "startMs": 8378,
+          "endMs": 8523
+        },
+        {
+          "text": "穿",
+          "startMs": 8533,
+          "endMs": 8688
+        },
+        {
+          "text": "帮",
+          "startMs": 8688,
+          "endMs": 8864
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "这套项目叫 Lyra 二代，不仅开源了核心代码，还放出了可视化交互界面。以前视频模型镜头一转，身后的房子就变样，它却能死死记住空间几何！",
+      "visual": {
+        "kicker": "核心突破 · 告别空间遗忘",
+        "title": "走过一条街再回头，建筑和光影依然严丝合缝",
+        "titleAt": "死死记住空间几何",
+        "bgImage": "episodes/lyra2-photo-to-3d-world/images/ui_1.jpg",
+        "emphasis": [
+          "可视化交互界面",
+          "房子就变样",
+          "死死记住空间几何"
+        ],
+        "redWords": [
+          "死死记住空间几何"
+        ],
+        "media": {
+          "src": "episodes/lyra2-photo-to-3d-world/images/ui_1.jpg",
+          "aspect": "16:9",
+          "badge": "🎥 长距离空间一致 + 实时 3D 渲染",
+          "caption": "先生成全局几何一致的长程漫游视频，再一键重建为显式 3D 场景",
+          "pan": "zoom-in",
+          "at": "可视化交互界面"
+        },
+        "explain": {
+          "text": "不再是“只能看不能动”的假动画，而是真正可实时交互的三维空间",
+          "at": "死死记住空间几何"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "死死记住空间几何",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/lyra2-photo-to-3d-world/scene-2-media-ui.mp3",
+      "durationInSeconds": 10.708,
+      "durationInFrames": 322,
+      "startFrame": 294,
+      "words": [
+        {
+          "text": "这",
+          "startMs": 91,
+          "endMs": 236
+        },
+        {
+          "text": "套",
+          "startMs": 236,
+          "endMs": 329
+        },
+        {
+          "text": "项目",
+          "startMs": 339,
+          "endMs": 608
+        },
+        {
+          "text": "叫",
+          "startMs": 618,
+          "endMs": 804
+        },
+        {
+          "text": "Lyra",
+          "startMs": 825,
+          "endMs": 1176
+        },
+        {
+          "text": "二代",
+          "startMs": 1186,
+          "endMs": 1568
+        },
+        {
+          "text": "不仅",
+          "startMs": 1796,
+          "endMs": 2013
+        },
+        {
+          "text": "开源",
+          "startMs": 2023,
+          "endMs": 2271
+        },
+        {
+          "text": "了",
+          "startMs": 2271,
+          "endMs": 2354
+        },
+        {
+          "text": "核心",
+          "startMs": 2374,
+          "endMs": 2632
+        },
+        {
+          "text": "代码",
+          "startMs": 2643,
+          "endMs": 2974
+        },
+        {
+          "text": "还",
+          "startMs": 3118,
+          "endMs": 3273
+        },
+        {
+          "text": "放出",
+          "startMs": 3283,
+          "endMs": 3521
+        },
+        {
+          "text": "了",
+          "startMs": 3521,
+          "endMs": 3635
+        },
+        {
+          "text": "可视化",
+          "startMs": 3655,
+          "endMs": 4048
+        },
+        {
+          "text": "交互",
+          "startMs": 4069,
+          "endMs": 4317
+        },
+        {
+          "text": "界面",
+          "startMs": 4327,
+          "endMs": 4596
+        },
+        {
+          "text": "以前",
+          "startMs": 5062,
+          "endMs": 5331
+        },
+        {
+          "text": "视频",
+          "startMs": 5351,
+          "endMs": 5609
+        },
+        {
+          "text": "模型",
+          "startMs": 5620,
+          "endMs": 5889
+        },
+        {
+          "text": "镜头",
+          "startMs": 5909,
+          "endMs": 6147
+        },
+        {
+          "text": "一",
+          "startMs": 6157,
+          "endMs": 6250
+        },
+        {
+          "text": "转",
+          "startMs": 6250,
+          "endMs": 6488
+        },
+        {
+          "text": "身后",
+          "startMs": 6828,
+          "endMs": 7138
+        },
+        {
+          "text": "的",
+          "startMs": 7138,
+          "endMs": 7190
+        },
+        {
+          "text": "房子",
+          "startMs": 7200,
+          "endMs": 7407
+        },
+        {
+          "text": "就",
+          "startMs": 7428,
+          "endMs": 7500
+        },
+        {
+          "text": "变样",
+          "startMs": 7510,
+          "endMs": 7872
+        },
+        {
+          "text": "它",
+          "startMs": 8130,
+          "endMs": 8285
+        },
+        {
+          "text": "却",
+          "startMs": 8295,
+          "endMs": 8388
+        },
+        {
+          "text": "能",
+          "startMs": 8388,
+          "endMs": 8491
+        },
+        {
+          "text": "死死",
+          "startMs": 8512,
+          "endMs": 8822
+        },
+        {
+          "text": "记住",
+          "startMs": 8833,
+          "endMs": 9050
+        },
+        {
+          "text": "空间",
+          "startMs": 9070,
+          "endMs": 9370
+        },
+        {
+          "text": "几何",
+          "startMs": 9380,
+          "endMs": 9752
+        }
+      ]
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "它到底能颠覆什么？第一，游戏和影视团队以前建一座虚拟城要几周，现在一张概念图几分钟出场景；第二，还能把机器人直接放进去做低成本物理训练！",
+      "visual": {
+        "kicker": "两大落地引爆点",
+        "bgImage": "episodes/lyra2-photo-to-3d-world/images/ui_2.jpg",
+        "emphasis": [
+          "几周",
+          "几分钟出场景",
+          "机器人"
+        ],
+        "redWords": [
+          "几分钟出场景"
+        ],
+        "collage": {
+          "masthead": "三维世界模型前沿拆解",
+          "issue": "NVIDIA LYRA 2.0",
+          "headline": "从单张照片，直接长出可交互数字世界",
+          "subhead": "源码采用 Apache 2.0 协议 · 已开放交互界面",
+          "palette": "dark",
+          "stamp": {
+            "text": "次元破壁",
+            "at": "几分钟出场景"
+          },
+          "items": [
+            {
+              "tag": "应用 01 · 影视与游戏",
+              "title": "一张实景或概念图直接生成可漫游 3D 舞台，省掉数周建模。",
+              "stat": "分钟级",
+              "src": "episodes/lyra2-photo-to-3d-world/images/hero.jpg",
+              "at": "几分钟出场景"
+            },
+            {
+              "tag": "应用 02 · 具身智能仿真",
+              "title": "把实体机器人模型丢进生成的 3D 房间里提前练走路和避障。",
+              "stat": "真仿真",
+              "src": "episodes/lyra2-photo-to-3d-world/images/ui_2.jpg",
+              "at": "机器人"
+            }
+          ],
+          "summary": {
+            "text": "老照片复原故乡街景、装修样板间漫游，正在变成普通人随手能玩的事",
+            "at": "机器人"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "几分钟出场景",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/lyra2-photo-to-3d-world/scene-3-collage-cost.mp3",
+      "durationInSeconds": 11.404,
+      "durationInFrames": 343,
+      "startFrame": 616,
+      "words": [
+        {
+          "text": "它",
+          "startMs": 91,
+          "endMs": 215
+        },
+        {
+          "text": "到底",
+          "startMs": 226,
+          "endMs": 402
+        },
+        {
+          "text": "能",
+          "startMs": 412,
+          "endMs": 515
+        },
+        {
+          "text": "颠覆",
+          "startMs": 536,
+          "endMs": 732
+        },
+        {
+          "text": "什么",
+          "startMs": 742,
+          "endMs": 1073
+        },
+        {
+          "text": "第一",
+          "startMs": 1539,
+          "endMs": 1870
+        },
+        {
+          "text": "游戏",
+          "startMs": 2231,
+          "endMs": 2500
+        },
+        {
+          "text": "和",
+          "startMs": 2510,
+          "endMs": 2582
+        },
+        {
+          "text": "影视",
+          "startMs": 2593,
+          "endMs": 2810
+        },
+        {
+          "text": "团队",
+          "startMs": 2820,
+          "endMs": 3223
+        },
+        {
+          "text": "以前",
+          "startMs": 3306,
+          "endMs": 3564
+        },
+        {
+          "text": "建一",
+          "startMs": 3574,
+          "endMs": 3770
+        },
+        {
+          "text": "座",
+          "startMs": 3771,
+          "endMs": 3895
+        },
+        {
+          "text": "虚拟",
+          "startMs": 3915,
+          "endMs": 4194
+        },
+        {
+          "text": "城",
+          "startMs": 4194,
+          "endMs": 4318
+        },
+        {
+          "text": "要",
+          "startMs": 4339,
+          "endMs": 4432
+        },
+        {
+          "text": "几",
+          "startMs": 4442,
+          "endMs": 4607
+        },
+        {
+          "text": "周",
+          "startMs": 4607,
+          "endMs": 4824
+        },
+        {
+          "text": "现在",
+          "startMs": 5072,
+          "endMs": 5351
+        },
+        {
+          "text": "一",
+          "startMs": 5362,
+          "endMs": 5434
+        },
+        {
+          "text": "张",
+          "startMs": 5434,
+          "endMs": 5548
+        },
+        {
+          "text": "概念",
+          "startMs": 5558,
+          "endMs": 5796
+        },
+        {
+          "text": "图",
+          "startMs": 5795,
+          "endMs": 6022
+        },
+        {
+          "text": "几",
+          "startMs": 6043,
+          "endMs": 6188
+        },
+        {
+          "text": "分钟",
+          "startMs": 6188,
+          "endMs": 6405
+        },
+        {
+          "text": "出",
+          "startMs": 6426,
+          "endMs": 6498
+        },
+        {
+          "text": "场景",
+          "startMs": 6508,
+          "endMs": 6839
+        },
+        {
+          "text": "第二",
+          "startMs": 7159,
+          "endMs": 7479
+        },
+        {
+          "text": "还",
+          "startMs": 7748,
+          "endMs": 7872
+        },
+        {
+          "text": "能",
+          "startMs": 7872,
+          "endMs": 7944
+        },
+        {
+          "text": "把",
+          "startMs": 7955,
+          "endMs": 8048
+        },
+        {
+          "text": "机器人",
+          "startMs": 8058,
+          "endMs": 8420
+        },
+        {
+          "text": "直接",
+          "startMs": 8440,
+          "endMs": 8719
+        },
+        {
+          "text": "放",
+          "startMs": 8729,
+          "endMs": 8884
+        },
+        {
+          "text": "进去",
+          "startMs": 8884,
+          "endMs": 9235
+        },
+        {
+          "text": "做",
+          "startMs": 9328,
+          "endMs": 9514
+        },
+        {
+          "text": "低",
+          "startMs": 9514,
+          "endMs": 9648
+        },
+        {
+          "text": "成本",
+          "startMs": 9659,
+          "endMs": 9928
+        },
+        {
+          "text": "物理",
+          "startMs": 9948,
+          "endMs": 10134
+        },
+        {
+          "text": "训练",
+          "startMs": 10145,
+          "endMs": 10455
+        }
+      ]
+    },
+    {
+      "id": "scene-4-diagram-flow",
+      "type": "diagram",
+      "narration": "核心秘密在于两阶段架构：它给每一帧绑定三维坐标做记忆检索，同时用自增强训练自动纠正画面漂移，难怪走再远也不崩！",
+      "visual": {
+        "kicker": "底层黑科技原理",
+        "bgImage": "episodes/lyra2-photo-to-3d-world/images/hero.jpg",
+        "emphasis": [
+          "两阶段架构",
+          "记忆检索",
+          "走再远也不崩"
+        ],
+        "redWords": [
+          "走再远也不崩"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 收藏这条前沿突破 · 评论区打【3D】领开源地址 👇",
+          "at": "走再远也不崩",
+          "icon": "🌍",
+          "tone": "yellow"
+        },
+        "diagram": {
+          "stageTag": "Lyra 2.0 两阶段世界重建",
+          "lanes": [
+            {
+              "label": "阶段一 · 记忆漫游",
+              "nodes": [
+                {
+                  "sub": "支持实拍图 / 概念画",
+                  "label": "单张输入照片",
+                  "icon": "⚡"
+                },
+                {
+                  "sub": "回头自动检索历史画面防遗忘",
+                  "label": "逐帧 3D 几何路由",
+                  "icon": "🚀"
+                }
+              ],
+              "tone": "cyan"
+            },
+            {
+              "label": "阶段二 · 实时交互",
+              "nodes": [
+                {
+                  "sub": "长距离探索画质不糊不崩",
+                  "label": "自增强抗漂移",
+                  "icon": "🔧"
+                },
+                {
+                  "sub": "支持自由漫游与机器人仿真",
+                  "label": "显式 3D 世界输出",
+                  "icon": "✨"
+                }
+              ],
+              "tone": "green"
+            }
+          ],
+          "summary": {
+            "text": "注：代码 Apache 2.0 开源，模型权重目前供科研与开发学习使用",
+            "tone": "yellow"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "记忆检索",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/lyra2-photo-to-3d-world/scene-4-diagram-flow.mp3",
+      "durationInSeconds": 10.348,
+      "durationInFrames": 311,
+      "startFrame": 959,
+      "words": [
+        {
+          "text": "核心",
+          "startMs": 91,
+          "endMs": 411
+        },
+        {
+          "text": "秘密",
+          "startMs": 422,
+          "endMs": 763
+        },
+        {
+          "text": "在于",
+          "startMs": 845,
+          "endMs": 1083
+        },
+        {
+          "text": "两",
+          "startMs": 1104,
+          "endMs": 1280
+        },
+        {
+          "text": "阶段",
+          "startMs": 1279,
+          "endMs": 1496
+        },
+        {
+          "text": "架构",
+          "startMs": 1507,
+          "endMs": 1838
+        },
+        {
+          "text": "它",
+          "startMs": 2157,
+          "endMs": 2291
+        },
+        {
+          "text": "给",
+          "startMs": 2292,
+          "endMs": 2385
+        },
+        {
+          "text": "每",
+          "startMs": 2405,
+          "endMs": 2519
+        },
+        {
+          "text": "一",
+          "startMs": 2519,
+          "endMs": 2612
+        },
+        {
+          "text": "帧",
+          "startMs": 2612,
+          "endMs": 2839
+        },
+        {
+          "text": "绑定",
+          "startMs": 2860,
+          "endMs": 3139
+        },
+        {
+          "text": "三维",
+          "startMs": 3160,
+          "endMs": 3439
+        },
+        {
+          "text": "坐标",
+          "startMs": 3449,
+          "endMs": 3800
+        },
+        {
+          "text": "做",
+          "startMs": 3883,
+          "endMs": 4100
+        },
+        {
+          "text": "记忆",
+          "startMs": 4110,
+          "endMs": 4368
+        },
+        {
+          "text": "检索",
+          "startMs": 4378,
+          "endMs": 4760
+        },
+        {
+          "text": "同时",
+          "startMs": 5019,
+          "endMs": 5298
+        },
+        {
+          "text": "用自",
+          "startMs": 5308,
+          "endMs": 5701
+        },
+        {
+          "text": "增强",
+          "startMs": 5783,
+          "endMs": 6072
+        },
+        {
+          "text": "训练",
+          "startMs": 6083,
+          "endMs": 6455
+        },
+        {
+          "text": "自动",
+          "startMs": 6538,
+          "endMs": 6879
+        },
+        {
+          "text": "纠正",
+          "startMs": 6889,
+          "endMs": 7158
+        },
+        {
+          "text": "画面",
+          "startMs": 7178,
+          "endMs": 7405
+        },
+        {
+          "text": "漂移",
+          "startMs": 7416,
+          "endMs": 7819
+        },
+        {
+          "text": "难怪",
+          "startMs": 8128,
+          "endMs": 8521
+        },
+        {
+          "text": "走",
+          "startMs": 8542,
+          "endMs": 8687
+        },
+        {
+          "text": "再",
+          "startMs": 8697,
+          "endMs": 8873
+        },
+        {
+          "text": "远",
+          "startMs": 8872,
+          "endMs": 9006
+        },
+        {
+          "text": "也",
+          "startMs": 9027,
+          "endMs": 9099
+        },
+        {
+          "text": "不",
+          "startMs": 9100,
+          "endMs": 9203
+        },
+        {
+          "text": "崩",
+          "startMs": 9203,
+          "endMs": 9410
+        }
+      ]
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你最想走进童年老照片扣一，还是科幻游戏世界扣二？关注看前沿科技！",
+      "visual": {
+        "kicker": "AI风向标 · 前沿科技奇观",
+        "bgImage": "episodes/lyra2-photo-to-3d-world/images/hero.jpg",
+        "emphasis": [
+          "老照片扣一",
+          "游戏世界扣二",
+          "前沿科技"
+        ],
+        "engagePrompt": {
+          "text": "童年老照片扣 1 / 科幻世界扣 2 · 打【3D】领地址 🌍",
+          "at": "老照片扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "英伟达开源 Lyra 2.0：单张照片秒变可漫游 3D 世界",
+            "tone": "yellow"
+          },
+          {
+            "text": "逐帧几何记忆路由，走远回头看风景依然不穿帮",
+            "tone": "cyan"
+          },
+          {
+            "text": "已开放源码与交互界面，赋能游戏建模与机器人仿真",
+            "tone": "green"
+          }
+        ],
+        "question": "如果能走进一张照片，你选童年老照片（扣 1），还是科幻世界（扣 2）？",
+        "cta": "关注 AI风向标 · 每天带你开眼界"
+      },
+      "audioFile": "episodes/lyra2-photo-to-3d-world/scene-5-outro.mp3",
+      "durationInSeconds": 6.624,
+      "durationInFrames": 199,
+      "startFrame": 1270,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 267
+        },
+        {
+          "text": "最",
+          "startMs": 277,
+          "endMs": 411
+        },
+        {
+          "text": "想",
+          "startMs": 412,
+          "endMs": 557
+        },
+        {
+          "text": "走进",
+          "startMs": 567,
+          "endMs": 805
+        },
+        {
+          "text": "童年",
+          "startMs": 825,
+          "endMs": 1042
+        },
+        {
+          "text": "老",
+          "startMs": 1052,
+          "endMs": 1186
+        },
+        {
+          "text": "照片",
+          "startMs": 1186,
+          "endMs": 1465
+        },
+        {
+          "text": "扣",
+          "startMs": 1476,
+          "endMs": 1662
+        },
+        {
+          "text": "一",
+          "startMs": 1662,
+          "endMs": 1900
+        },
+        {
+          "text": "还是",
+          "startMs": 2281,
+          "endMs": 2539
+        },
+        {
+          "text": "科幻",
+          "startMs": 2560,
+          "endMs": 2818
+        },
+        {
+          "text": "游戏",
+          "startMs": 2829,
+          "endMs": 3242
+        },
+        {
+          "text": "世界",
+          "startMs": 3335,
+          "endMs": 3655
+        },
+        {
+          "text": "扣",
+          "startMs": 3666,
+          "endMs": 3852
+        },
+        {
+          "text": "二",
+          "startMs": 3852,
+          "endMs": 4048
+        },
+        {
+          "text": "关注",
+          "startMs": 4504,
+          "endMs": 4855
+        },
+        {
+          "text": "看",
+          "startMs": 4855,
+          "endMs": 5031
+        },
+        {
+          "text": "前沿",
+          "startMs": 5052,
+          "endMs": 5352
+        },
+        {
+          "text": "科技",
+          "startMs": 5362,
+          "endMs": 5765
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cyber_drive.mp3",
+  "totalDurationInFrames": 1469
+}

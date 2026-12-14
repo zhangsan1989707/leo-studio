@@ -5,14 +5,14 @@
   "kind": "article",
   "tier": "A",
   "track": "bigtech_capital",
-  "title": "GPT-6.3来了！原生音视频+24小时干活，真不一样",
+  "title": "冯骥直呼惨绝人寰！GPT-6.3能看视频，还连干24小时",
   "author": "Leohang",
-  "digest": "被吐槽的6.2上线仅24天就被换下场，OpenAI火速端出GPT-6.3 Astra：ChatGPT额度直接翻3倍、编程任务账单砍到对手十分之一、1小时视频分析只要0.26美元，更放出最长连干24小时的持续模式。附打工人与开发者可直接抄的实操提示词与避坑清单。",
+  "digest": "《黑神话》冯骥实测53分钟一键跑出Blender 3D动画直呼“惨绝人寰”！OpenAI火速端出GPT-6.3 Astra：原生听懂看懂视频、1小时分析仅2块钱、通宵自主干活24小时、单任务账单砍到对手十分之一。内含6组实测动图截图与可抄清单。",
   "template": "modern_minimal",
   "collectionTag": "#AI与硅谷算力深度",
   "ctaKeyword": "GPT63",
   "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
-  "score": 96,
+  "score": 98,
   "scheduleDateBjt": "2026-12-14",
   "scheduleSlotBjt": "20:30",
   "hasRealPersonOrEvent": true,
@@ -23,10 +23,10 @@
     "fgImage": "assets/official-astra-hero.jpg",
     "focusX": 0.65,
     "focusY": 0.45,
-    "badge": "重磅旗舰 · GPT-6.3 Astra",
-    "h1": "GPT-6.3来了！",
-    "h2": "音视频+24小时干活",
-    "sub": "额度翻3倍 · 成本砍90% · 附实操提示词"
+    "badge": "全网刷屏 · GPT-6.3 实测",
+    "h1": "冯骥直呼惨绝人寰",
+    "h2": "GPT-6.3连干24小时",
+    "sub": "6组实测动图 · 账单砍90% · 附可抄提示词"
   },
   "photos": [
     {

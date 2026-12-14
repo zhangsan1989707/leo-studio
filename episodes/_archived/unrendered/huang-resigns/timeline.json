@@ -1,0 +1,1507 @@
+{
+  "slug": "huang-resigns",
+  "title": "黄仁勋闪辞，1万亿美金蒸发",
+  "coverTitle": [
+    "掌舵 33 年",
+    "一周蒸发 1 万亿",
+    "英伟达权力游戏"
+  ],
+  "topic": "扒开英伟达换帅冲击背后的算力权力游戏",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "silicon_storm",
+  "bgmVolume": 0.38,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "hook",
+      "narration": "黄仁勋传出闪辞风波，英伟达盘中暴跌百分之十四、全球市值蒸发一万亿美元！掌舵三十三年的灵魂人物一旦离开，为什么全世界的AI巨头瞬间慌了？",
+      "visual": {
+        "kicker": "华尔街地震",
+        "bgImage": "episodes/huang-resigns/images/nvidia_hq.jpg",
+        "emphasis": [
+          "黄仁勋",
+          "一万亿美元",
+          "三十三年"
+        ],
+        "redWords": [
+          "闪辞风波",
+          "暴跌百分之十四"
+        ],
+        "lines": [
+          {
+            "text": "黄仁勋传出闪辞风波！",
+            "tone": "red",
+            "at": "黄仁勋"
+          },
+          {
+            "text": "全球市值蒸发 1 万亿",
+            "tone": "yellow",
+            "at": "一万亿"
+          },
+          {
+            "text": "盘中一度暴跌 14%！",
+            "tone": "white",
+            "at": "百分之十四"
+          }
+        ],
+        "stat": {
+          "value": 1.0,
+          "decimals": 1,
+          "prefix": "$",
+          "suffix": "万亿",
+          "label": "市场震荡波及的市值蒸发规模",
+          "at": "一万亿"
+        },
+        "sticker": {
+          "emoji": "📉",
+          "text": "盘中大跌14%",
+          "at": "百分之十四"
+        }
+      },
+      "audioFile": "episodes/huang-resigns/scene-1-hook.mp3",
+      "durationInSeconds": 13.088,
+      "durationInFrames": 393,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "黄仁勋",
+          "startMs": 92,
+          "endMs": 664
+        },
+        {
+          "text": "传出",
+          "startMs": 686,
+          "endMs": 951
+        },
+        {
+          "text": "闪辞",
+          "startMs": 972,
+          "endMs": 1226
+        },
+        {
+          "text": "风波",
+          "startMs": 1236,
+          "endMs": 1628
+        },
+        {
+          "text": "英伟",
+          "startMs": 1967,
+          "endMs": 2232
+        },
+        {
+          "text": "达盘",
+          "startMs": 2243,
+          "endMs": 2487
+        },
+        {
+          "text": "中",
+          "startMs": 2486,
+          "endMs": 2719
+        },
+        {
+          "text": "暴跌",
+          "startMs": 2730,
+          "endMs": 3037
+        },
+        {
+          "text": "百分之十四",
+          "startMs": 3058,
+          "endMs": 3757
+        },
+        {
+          "text": "全球",
+          "startMs": 4075,
+          "endMs": 4446
+        },
+        {
+          "text": "市值",
+          "startMs": 4457,
+          "endMs": 4817
+        },
+        {
+          "text": "蒸发",
+          "startMs": 4838,
+          "endMs": 5198
+        },
+        {
+          "text": "一万亿",
+          "startMs": 5220,
+          "endMs": 5580
+        },
+        {
+          "text": "美元",
+          "startMs": 5590,
+          "endMs": 5940
+        },
+        {
+          "text": "掌舵",
+          "startMs": 6420,
+          "endMs": 6791
+        },
+        {
+          "text": "三十三",
+          "startMs": 6811,
+          "endMs": 7214
+        },
+        {
+          "text": "年",
+          "startMs": 7214,
+          "endMs": 7330
+        },
+        {
+          "text": "的",
+          "startMs": 7330,
+          "endMs": 7468
+        },
+        {
+          "text": "灵魂人物",
+          "startMs": 7489,
+          "endMs": 8114
+        },
+        {
+          "text": "一旦",
+          "startMs": 8199,
+          "endMs": 8496
+        },
+        {
+          "text": "离开",
+          "startMs": 8506,
+          "endMs": 8898
+        },
+        {
+          "text": "为什么",
+          "startMs": 9280,
+          "endMs": 9587
+        },
+        {
+          "text": "全世界",
+          "startMs": 9608,
+          "endMs": 10032
+        },
+        {
+          "text": "的",
+          "startMs": 10032,
+          "endMs": 10223
+        },
+        {
+          "text": "AI",
+          "startMs": 10328,
+          "endMs": 10815
+        },
+        {
+          "text": "巨头",
+          "startMs": 10826,
+          "endMs": 11271
+        },
+        {
+          "text": "瞬间",
+          "startMs": 11292,
+          "endMs": 11673
+        },
+        {
+          "text": "慌",
+          "startMs": 11684,
+          "endMs": 11864
+        },
+        {
+          "text": "了",
+          "startMs": 11864,
+          "endMs": 12012
+        }
+      ]
+    },
+    {
+      "id": "scene-1b-media",
+      "type": "media",
+      "narration": "标志性的黑皮衣、三十三年掌舵英伟达从显卡小厂一路狂飙成AI算力帝国，黄仁勋早已成了算力时代的定海神针！",
+      "visual": {
+        "kicker": "人物特写",
+        "title": "一人撑起 4 万亿算力帝国",
+        "titleAt": "黑皮衣",
+        "emphasis": [
+          "黑皮衣",
+          "定海神针"
+        ],
+        "redWords": [
+          "AI算力帝国"
+        ],
+        "media": {
+          "src": "episodes/huang-resigns/images/nvidia_hq.jpg",
+          "aspect": "4:3",
+          "badge": "黄仁勋现场实拍",
+          "caption": "NVIDIA 创始人黄仁勋（Jensen Huang）在 CES 发布会现场",
+          "pan": "zoom-in",
+          "at": "黑皮衣"
+        },
+        "explain": {
+          "text": "市场恐慌的背后，是全行业对英伟达下一代架构走向的焦虑",
+          "at": "定海神针"
+        }
+      },
+      "audioFile": "episodes/huang-resigns/scene-1b-media.mp3",
+      "durationInSeconds": 9.752,
+      "durationInFrames": 293,
+      "startFrame": 393,
+      "words": [
+        {
+          "text": "标志性",
+          "startMs": 92,
+          "endMs": 505
+        },
+        {
+          "text": "的",
+          "startMs": 506,
+          "endMs": 559
+        },
+        {
+          "text": "黑皮衣",
+          "startMs": 569,
+          "endMs": 1025
+        },
+        {
+          "text": "三十三",
+          "startMs": 1289,
+          "endMs": 1755
+        },
+        {
+          "text": "年",
+          "startMs": 1756,
+          "endMs": 2021
+        },
+        {
+          "text": "掌舵",
+          "startMs": 2105,
+          "endMs": 2402
+        },
+        {
+          "text": "英伟达",
+          "startMs": 2412,
+          "endMs": 2920
+        },
+        {
+          "text": "从",
+          "startMs": 3006,
+          "endMs": 3207
+        },
+        {
+          "text": "显卡",
+          "startMs": 3217,
+          "endMs": 3567
+        },
+        {
+          "text": "小",
+          "startMs": 3578,
+          "endMs": 3748
+        },
+        {
+          "text": "厂",
+          "startMs": 3747,
+          "endMs": 3959
+        },
+        {
+          "text": "一路",
+          "startMs": 3980,
+          "endMs": 4224
+        },
+        {
+          "text": "狂飙",
+          "startMs": 4234,
+          "endMs": 4488
+        },
+        {
+          "text": "成",
+          "startMs": 4489,
+          "endMs": 4786
+        },
+        {
+          "text": "AI",
+          "startMs": 4880,
+          "endMs": 5304
+        },
+        {
+          "text": "算力",
+          "startMs": 5315,
+          "endMs": 5559
+        },
+        {
+          "text": "帝国",
+          "startMs": 5569,
+          "endMs": 5972
+        },
+        {
+          "text": "黄仁勋",
+          "startMs": 6279,
+          "endMs": 6872
+        },
+        {
+          "text": "早已",
+          "startMs": 6893,
+          "endMs": 7137
+        },
+        {
+          "text": "成",
+          "startMs": 7147,
+          "endMs": 7264
+        },
+        {
+          "text": "了",
+          "startMs": 7264,
+          "endMs": 7338
+        },
+        {
+          "text": "算力",
+          "startMs": 7359,
+          "endMs": 7645
+        },
+        {
+          "text": "时代",
+          "startMs": 7656,
+          "endMs": 7910
+        },
+        {
+          "text": "的",
+          "startMs": 7910,
+          "endMs": 8027
+        },
+        {
+          "text": "定海神针",
+          "startMs": 8048,
+          "endMs": 8684
+        }
+      ]
+    },
+    {
+      "id": "scene-2-bignumber",
+      "type": "bignumber",
+      "narration": "更罕见的是内部震动！据报道，高达百分之九十七的核心工程师联名请愿呼吁回归。一家四万亿级别的芯片帝国，为什么命脉竟然如此高度绑定在一位灵魂人物身上？",
+      "visual": {
+        "kicker": "灵魂人物绑定",
+        "title": "为什么 97% 员工集体请愿？",
+        "titleAt": "内部震动",
+        "emphasis": [
+          "百分之九十七",
+          "联名请愿",
+          "灵魂人物"
+        ],
+        "redWords": [
+          "高度绑定"
+        ],
+        "number": {
+          "value": 97,
+          "suffix": "%",
+          "ring": 97,
+          "label": "核心工程师与员工联名请愿回归比例",
+          "at": "百分之九十七"
+        },
+        "caption": {
+          "text": "华尔街买的从来不只是芯片，而是老黄的战略直觉！",
+          "at": "灵魂人物"
+        },
+        "sticker": {
+          "emoji": "✍️",
+          "text": "97%联名",
+          "at": "联名请愿"
+        }
+      },
+      "audioFile": "episodes/huang-resigns/scene-2-bignumber.mp3",
+      "durationInSeconds": 13.904,
+      "durationInFrames": 418,
+      "startFrame": 686,
+      "words": [
+        {
+          "text": "更",
+          "startMs": 92,
+          "endMs": 262
+        },
+        {
+          "text": "罕见",
+          "startMs": 272,
+          "endMs": 685
+        },
+        {
+          "text": "的",
+          "startMs": 686,
+          "endMs": 1046
+        },
+        {
+          "text": "是",
+          "startMs": 1141,
+          "endMs": 1427
+        },
+        {
+          "text": "内部",
+          "startMs": 1533,
+          "endMs": 1967
+        },
+        {
+          "text": "震动",
+          "startMs": 1978,
+          "endMs": 2296
+        },
+        {
+          "text": "据",
+          "startMs": 2775,
+          "endMs": 2881
+        },
+        {
+          "text": "报道",
+          "startMs": 2892,
+          "endMs": 3316
+        },
+        {
+          "text": "高达",
+          "startMs": 3644,
+          "endMs": 3962
+        },
+        {
+          "text": "百分之九十七",
+          "startMs": 3983,
+          "endMs": 4703
+        },
+        {
+          "text": "的",
+          "startMs": 4703,
+          "endMs": 4809
+        },
+        {
+          "text": "核心",
+          "startMs": 4830,
+          "endMs": 5105
+        },
+        {
+          "text": "工程师",
+          "startMs": 5117,
+          "endMs": 5604
+        },
+        {
+          "text": "联名",
+          "startMs": 5699,
+          "endMs": 5996
+        },
+        {
+          "text": "请愿",
+          "startMs": 6006,
+          "endMs": 6324
+        },
+        {
+          "text": "呼吁",
+          "startMs": 6345,
+          "endMs": 6557
+        },
+        {
+          "text": "回归",
+          "startMs": 6568,
+          "endMs": 6939
+        },
+        {
+          "text": "一家",
+          "startMs": 7426,
+          "endMs": 7680
+        },
+        {
+          "text": "四万亿",
+          "startMs": 7701,
+          "endMs": 8114
+        },
+        {
+          "text": "级别",
+          "startMs": 8125,
+          "endMs": 8316
+        },
+        {
+          "text": "的",
+          "startMs": 8316,
+          "endMs": 8380
+        },
+        {
+          "text": "芯片",
+          "startMs": 8400,
+          "endMs": 8686
+        },
+        {
+          "text": "帝国",
+          "startMs": 8697,
+          "endMs": 9142
+        },
+        {
+          "text": "为什么",
+          "startMs": 9555,
+          "endMs": 9894
+        },
+        {
+          "text": "命脉",
+          "startMs": 9905,
+          "endMs": 10286
+        },
+        {
+          "text": "竟然",
+          "startMs": 10307,
+          "endMs": 10551
+        },
+        {
+          "text": "如此",
+          "startMs": 10561,
+          "endMs": 10847
+        },
+        {
+          "text": "高度",
+          "startMs": 10869,
+          "endMs": 11070
+        },
+        {
+          "text": "绑定",
+          "startMs": 11080,
+          "endMs": 11493
+        },
+        {
+          "text": "在",
+          "startMs": 11589,
+          "endMs": 11748
+        },
+        {
+          "text": "一",
+          "startMs": 11758,
+          "endMs": 11832
+        },
+        {
+          "text": "位",
+          "startMs": 11833,
+          "endMs": 11939
+        },
+        {
+          "text": "灵魂人物",
+          "startMs": 11960,
+          "endMs": 12458
+        },
+        {
+          "text": "身上",
+          "startMs": 12468,
+          "endMs": 12818
+        }
+      ]
+    },
+    {
+      "id": "scene-3-versus",
+      "type": "versus",
+      "narration": "这就是科技巨头最致命的接班难题：创始人掌舵时，敢提前十年押注CUDA这种短期亏钱的豪赌；而职业经理人上台，往往优先保住下季度财报利润，错失下一个十年！",
+      "visual": {
+        "kicker": "权力交接困局",
+        "title": "创始人豪赌 vs 职业经理人守成",
+        "titleAt": "接班难题",
+        "emphasis": [
+          "提前十年",
+          "押注CUDA",
+          "下一个十年"
+        ],
+        "redWords": [
+          "职业经理人",
+          "短期亏钱",
+          "下季度财报"
+        ],
+        "left": {
+          "name": "职业经理人模式",
+          "tag": "追求稳健与季报",
+          "badge": "易失先机",
+          "at": "职业经理人",
+          "points": [
+            {
+              "text": "紧盯华尔街下季度利润，不敢做十年期豪赌",
+              "at": "下季度财报"
+            },
+            {
+              "text": "内部山头林立，难以强推跨部门架构革命",
+              "at": "下一个十年"
+            }
+          ]
+        },
+        "right": {
+          "name": "创始人极权远见",
+          "tag": "33年扁平铁腕治理",
+          "badge": "造就帝国",
+          "at": "创始人",
+          "points": [
+            {
+              "text": "2006年顶着股价腰斩强推 CUDA 生态",
+              "at": "押注CUDA"
+            },
+            {
+              "text": "直管数十位高管，把芯片迭代压缩到一年一代",
+              "at": "提前十年"
+            }
+          ]
+        },
+        "verdict": {
+          "text": "能复制的是流水线，无法复制的是孤注一掷的魄力！",
+          "at": "下一个十年"
+        },
+        "sticker": {
+          "emoji": "♟️",
+          "text": "战略豪赌",
+          "at": "豪赌"
+        }
+      },
+      "audioFile": "episodes/huang-resigns/scene-3-versus.mp3",
+      "durationInSeconds": 12.992,
+      "durationInFrames": 390,
+      "startFrame": 1104,
+      "words": [
+        {
+          "text": "这",
+          "startMs": 92,
+          "endMs": 262
+        },
+        {
+          "text": "就",
+          "startMs": 262,
+          "endMs": 357
+        },
+        {
+          "text": "是",
+          "startMs": 357,
+          "endMs": 537
+        },
+        {
+          "text": "科技",
+          "startMs": 558,
+          "endMs": 865
+        },
+        {
+          "text": "巨头",
+          "startMs": 876,
+          "endMs": 1173
+        },
+        {
+          "text": "最",
+          "startMs": 1194,
+          "endMs": 1374
+        },
+        {
+          "text": "致命",
+          "startMs": 1374,
+          "endMs": 1596
+        },
+        {
+          "text": "的",
+          "startMs": 1597,
+          "endMs": 1703
+        },
+        {
+          "text": "接班",
+          "startMs": 1724,
+          "endMs": 1936
+        },
+        {
+          "text": "难题",
+          "startMs": 1946,
+          "endMs": 2359
+        },
+        {
+          "text": "创始人",
+          "startMs": 2656,
+          "endMs": 3122
+        },
+        {
+          "text": "掌舵",
+          "startMs": 3133,
+          "endMs": 3398
+        },
+        {
+          "text": "时",
+          "startMs": 3397,
+          "endMs": 3704
+        },
+        {
+          "text": "敢",
+          "startMs": 3874,
+          "endMs": 4033
+        },
+        {
+          "text": "提前",
+          "startMs": 4044,
+          "endMs": 4319
+        },
+        {
+          "text": "十",
+          "startMs": 4330,
+          "endMs": 4542
+        },
+        {
+          "text": "年",
+          "startMs": 4542,
+          "endMs": 4690
+        },
+        {
+          "text": "押注",
+          "startMs": 4700,
+          "endMs": 5050
+        },
+        {
+          "text": "CUDA",
+          "startMs": 5145,
+          "endMs": 5495
+        },
+        {
+          "text": "这种",
+          "startMs": 5516,
+          "endMs": 5738
+        },
+        {
+          "text": "短期",
+          "startMs": 5760,
+          "endMs": 6131
+        },
+        {
+          "text": "亏钱",
+          "startMs": 6141,
+          "endMs": 6427
+        },
+        {
+          "text": "的",
+          "startMs": 6427,
+          "endMs": 6480
+        },
+        {
+          "text": "豪赌",
+          "startMs": 6491,
+          "endMs": 6809
+        },
+        {
+          "text": "而",
+          "startMs": 7126,
+          "endMs": 7317
+        },
+        {
+          "text": "职业",
+          "startMs": 7338,
+          "endMs": 7550
+        },
+        {
+          "text": "经理人",
+          "startMs": 7561,
+          "endMs": 7858
+        },
+        {
+          "text": "上台",
+          "startMs": 7868,
+          "endMs": 8366
+        },
+        {
+          "text": "往往",
+          "startMs": 8609,
+          "endMs": 8853
+        },
+        {
+          "text": "优先",
+          "startMs": 8874,
+          "endMs": 9181
+        },
+        {
+          "text": "保住",
+          "startMs": 9192,
+          "endMs": 9404
+        },
+        {
+          "text": "下",
+          "startMs": 9404,
+          "endMs": 9531
+        },
+        {
+          "text": "季度",
+          "startMs": 9542,
+          "endMs": 9817
+        },
+        {
+          "text": "财报",
+          "startMs": 9838,
+          "endMs": 10177
+        },
+        {
+          "text": "利润",
+          "startMs": 10188,
+          "endMs": 10495
+        },
+        {
+          "text": "错失",
+          "startMs": 10696,
+          "endMs": 11120
+        },
+        {
+          "text": "下",
+          "startMs": 11141,
+          "endMs": 11353
+        },
+        {
+          "text": "一个",
+          "startMs": 11353,
+          "endMs": 11480
+        },
+        {
+          "text": "十",
+          "startMs": 11491,
+          "endMs": 11703
+        },
+        {
+          "text": "年",
+          "startMs": 11703,
+          "endMs": 11925
+        }
+      ]
+    },
+    {
+      "id": "scene-4-flow",
+      "type": "flow",
+      "narration": "一旦巨头权力出现真空，算力产业链立刻引发三连击：先是云厂商加速自研专用芯片去依赖，接着台积电先进封装产能重新洗牌，最终全球算力定价权迎来松动！",
+      "visual": {
+        "kicker": "产业链冲击波",
+        "title": "换帅震荡如何传导全行业？",
+        "titleAt": "三连击",
+        "emphasis": [
+          "自研专用芯片",
+          "重新洗牌",
+          "定价权"
+        ],
+        "redWords": [
+          "权力出现真空",
+          "松动"
+        ],
+        "nodes": [
+          {
+            "icon": "☁️",
+            "title": "01. 云巨头加速去依赖",
+            "desc": "谷歌、微软、亚马逊全力加码自研 ASIC 算力",
+            "at": "自研专用芯片"
+          },
+          {
+            "icon": "🏭",
+            "title": "02. 先进封装产能重分配",
+            "desc": "台积电 CoWoS 稀缺产能不再被单一霸主锁死",
+            "at": "台积电"
+          },
+          {
+            "icon": "⚡",
+            "title": "03. 算力毛利与定价权松动",
+            "desc": "持续数年的 75% 暴利显卡税迎来历史拐点",
+            "at": "定价权"
+          }
+        ],
+        "sticker": {
+          "emoji": "🌊",
+          "text": "行业洗牌",
+          "at": "重新洗牌"
+        }
+      },
+      "audioFile": "episodes/huang-resigns/scene-4-flow.mp3",
+      "durationInSeconds": 13.088,
+      "durationInFrames": 393,
+      "startFrame": 1494,
+      "words": [
+        {
+          "text": "一旦",
+          "startMs": 92,
+          "endMs": 399
+        },
+        {
+          "text": "巨头",
+          "startMs": 421,
+          "endMs": 665
+        },
+        {
+          "text": "权力",
+          "startMs": 675,
+          "endMs": 961
+        },
+        {
+          "text": "出现",
+          "startMs": 982,
+          "endMs": 1204
+        },
+        {
+          "text": "真空",
+          "startMs": 1215,
+          "endMs": 1607
+        },
+        {
+          "text": "算力",
+          "startMs": 1861,
+          "endMs": 2179
+        },
+        {
+          "text": "产业链",
+          "startMs": 2179,
+          "endMs": 2645
+        },
+        {
+          "text": "立刻",
+          "startMs": 2730,
+          "endMs": 3037
+        },
+        {
+          "text": "引发",
+          "startMs": 3048,
+          "endMs": 3270
+        },
+        {
+          "text": "三",
+          "startMs": 3292,
+          "endMs": 3419
+        },
+        {
+          "text": "连击",
+          "startMs": 3419,
+          "endMs": 3737
+        },
+        {
+          "text": "先是",
+          "startMs": 4044,
+          "endMs": 4436
+        },
+        {
+          "text": "云",
+          "startMs": 4436,
+          "endMs": 4563
+        },
+        {
+          "text": "厂商",
+          "startMs": 4573,
+          "endMs": 5039
+        },
+        {
+          "text": "加速",
+          "startMs": 5135,
+          "endMs": 5569
+        },
+        {
+          "text": "自研",
+          "startMs": 5580,
+          "endMs": 5866
+        },
+        {
+          "text": "专用",
+          "startMs": 5887,
+          "endMs": 6120
+        },
+        {
+          "text": "芯片",
+          "startMs": 6130,
+          "endMs": 6458
+        },
+        {
+          "text": "去",
+          "startMs": 6480,
+          "endMs": 6586
+        },
+        {
+          "text": "依赖",
+          "startMs": 6597,
+          "endMs": 6883
+        },
+        {
+          "text": "接着",
+          "startMs": 7222,
+          "endMs": 7476
+        },
+        {
+          "text": "台积电",
+          "startMs": 7497,
+          "endMs": 7963
+        },
+        {
+          "text": "先进",
+          "startMs": 7984,
+          "endMs": 8365
+        },
+        {
+          "text": "封装产能",
+          "startMs": 8376,
+          "endMs": 8927
+        },
+        {
+          "text": "重新",
+          "startMs": 8948,
+          "endMs": 9245
+        },
+        {
+          "text": "洗牌",
+          "startMs": 9256,
+          "endMs": 9690
+        },
+        {
+          "text": "最终",
+          "startMs": 9933,
+          "endMs": 10251
+        },
+        {
+          "text": "全球",
+          "startMs": 10272,
+          "endMs": 10547
+        },
+        {
+          "text": "算力",
+          "startMs": 10558,
+          "endMs": 10876
+        },
+        {
+          "text": "定价",
+          "startMs": 10887,
+          "endMs": 11237
+        },
+        {
+          "text": "权",
+          "startMs": 11247,
+          "endMs": 11469
+        },
+        {
+          "text": "迎来",
+          "startMs": 11491,
+          "endMs": 11671
+        },
+        {
+          "text": "松动",
+          "startMs": 11681,
+          "endMs": 12009
+        }
+      ]
+    },
+    {
+      "id": "scene-5-bars",
+      "type": "bars",
+      "narration": "资本市场已经用真金白银投票！震荡窗口期内，除老牌对手之外，国产算力与专用推理芯片阵营顺势迎来补位窗口，产业链多元化替代明显提速！",
+      "visual": {
+        "kicker": "替代窗口打开",
+        "title": "谁在承接外溢的算力需求？",
+        "titleAt": "真金白银",
+        "emphasis": [
+          "国产算力",
+          "专用推理芯片",
+          "多元化替代"
+        ],
+        "redWords": [
+          "震荡窗口期"
+        ],
+        "bars": [
+          {
+            "label": "英伟达传统通用 GPU 独占度",
+            "value": 80,
+            "display": "高位承压",
+            "tone": "red",
+            "at": "震荡"
+          },
+          {
+            "label": "云厂商自研 ASIC 推理芯片",
+            "value": 65,
+            "display": "高速扩容",
+            "tone": "yellow",
+            "at": "专用推理芯片"
+          },
+          {
+            "label": "国产智算芯片生态补位动能",
+            "value": 72,
+            "display": "加速上位",
+            "tone": "green",
+            "at": "国产算力"
+          }
+        ],
+        "caption": {
+          "text": "没有永远的独家垄断，只有永远迭代的算力格局！",
+          "at": "多元化替代"
+        },
+        "sticker": {
+          "emoji": "🔥",
+          "text": "变天信号",
+          "at": "国产算力"
+        }
+      },
+      "audioFile": "episodes/huang-resigns/scene-5-bars.mp3",
+      "durationInSeconds": 11.936,
+      "durationInFrames": 359,
+      "startFrame": 1887,
+      "words": [
+        {
+          "text": "资本市场",
+          "startMs": 92,
+          "endMs": 865
+        },
+        {
+          "text": "已经",
+          "startMs": 950,
+          "endMs": 1120
+        },
+        {
+          "text": "用",
+          "startMs": 1120,
+          "endMs": 1237
+        },
+        {
+          "text": "真",
+          "startMs": 1258,
+          "endMs": 1470
+        },
+        {
+          "text": "金白银",
+          "startMs": 1470,
+          "endMs": 1809
+        },
+        {
+          "text": "投票",
+          "startMs": 1819,
+          "endMs": 2243
+        },
+        {
+          "text": "震荡",
+          "startMs": 2722,
+          "endMs": 3040
+        },
+        {
+          "text": "窗口",
+          "startMs": 3051,
+          "endMs": 3295
+        },
+        {
+          "text": "期",
+          "startMs": 3294,
+          "endMs": 3464
+        },
+        {
+          "text": "内",
+          "startMs": 3464,
+          "endMs": 3665
+        },
+        {
+          "text": "除",
+          "startMs": 3962,
+          "endMs": 4132
+        },
+        {
+          "text": "老牌",
+          "startMs": 4142,
+          "endMs": 4407
+        },
+        {
+          "text": "对手",
+          "startMs": 4417,
+          "endMs": 4639
+        },
+        {
+          "text": "之外",
+          "startMs": 4650,
+          "endMs": 4947
+        },
+        {
+          "text": "国产",
+          "startMs": 5180,
+          "endMs": 5519
+        },
+        {
+          "text": "算力",
+          "startMs": 5530,
+          "endMs": 5901
+        },
+        {
+          "text": "与",
+          "startMs": 5985,
+          "endMs": 6112
+        },
+        {
+          "text": "专用",
+          "startMs": 6123,
+          "endMs": 6409
+        },
+        {
+          "text": "推理",
+          "startMs": 6430,
+          "endMs": 6684
+        },
+        {
+          "text": "芯片",
+          "startMs": 6695,
+          "endMs": 7013
+        },
+        {
+          "text": "阵营",
+          "startMs": 7023,
+          "endMs": 7404
+        },
+        {
+          "text": "顺势",
+          "startMs": 7489,
+          "endMs": 7945
+        },
+        {
+          "text": "迎来",
+          "startMs": 7956,
+          "endMs": 8157
+        },
+        {
+          "text": "补位",
+          "startMs": 8178,
+          "endMs": 8390
+        },
+        {
+          "text": "窗口",
+          "startMs": 8390,
+          "endMs": 8750
+        },
+        {
+          "text": "产业链",
+          "startMs": 9047,
+          "endMs": 9492
+        },
+        {
+          "text": "多元化",
+          "startMs": 9513,
+          "endMs": 9926
+        },
+        {
+          "text": "替代",
+          "startMs": 9936,
+          "endMs": 10233
+        },
+        {
+          "text": "明显",
+          "startMs": 10254,
+          "endMs": 10519
+        },
+        {
+          "text": "提速",
+          "startMs": 10530,
+          "endMs": 10869
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "说到底，一万亿市值震荡背后，是华尔街对单人神话的焦虑，也是全球算力格局重构的预演。你觉得离开灵魂创始人的英伟达还能称霸十年吗？评论区押注，关注AI风向标！",
+      "visual": {
+        "kicker": "3秒划重点",
+        "title": "看懂万亿震荡的 3 层逻辑",
+        "titleAt": "说到底",
+        "emphasis": [
+          "单人神话",
+          "格局重构",
+          "AI风向标"
+        ],
+        "redWords": [
+          "焦虑"
+        ],
+        "checklist": [
+          {
+            "text": "极度绑定：33 年灵魂掌舵造就帝国，也埋下接班溢价",
+            "at": "单人神话"
+          },
+          {
+            "text": "资本焦虑：1 万亿波动折射出市场对长期战略的担忧",
+            "at": "焦虑"
+          },
+          {
+            "text": "破局窗口：自研 ASIC 与国产算力迎来多元化替代契机",
+            "at": "格局重构"
+          }
+        ],
+        "question": "离开灵魂创始人的芯片帝国，还能继续称霸下一个十年吗？",
+        "cta": "关注 @AI风向标 · 每天60秒看懂一个AI真相"
+      },
+      "audioFile": "episodes/huang-resigns/scene-6-outro.mp3",
+      "durationInSeconds": 14.456,
+      "durationInFrames": 434,
+      "startFrame": 2246,
+      "words": [
+        {
+          "text": "说到底",
+          "startMs": 92,
+          "endMs": 643
+        },
+        {
+          "text": "一万亿",
+          "startMs": 972,
+          "endMs": 1343
+        },
+        {
+          "text": "市值",
+          "startMs": 1353,
+          "endMs": 1650
+        },
+        {
+          "text": "震荡",
+          "startMs": 1671,
+          "endMs": 1946
+        },
+        {
+          "text": "背后",
+          "startMs": 1957,
+          "endMs": 2338
+        },
+        {
+          "text": "是",
+          "startMs": 2518,
+          "endMs": 2688
+        },
+        {
+          "text": "华尔街",
+          "startMs": 2698,
+          "endMs": 3143
+        },
+        {
+          "text": "对",
+          "startMs": 3164,
+          "endMs": 3281
+        },
+        {
+          "text": "单人",
+          "startMs": 3292,
+          "endMs": 3546
+        },
+        {
+          "text": "神话",
+          "startMs": 3556,
+          "endMs": 3789
+        },
+        {
+          "text": "的",
+          "startMs": 3789,
+          "endMs": 3853
+        },
+        {
+          "text": "焦虑",
+          "startMs": 3864,
+          "endMs": 4235
+        },
+        {
+          "text": "也是",
+          "startMs": 4478,
+          "endMs": 4732
+        },
+        {
+          "text": "全球",
+          "startMs": 4743,
+          "endMs": 5093
+        },
+        {
+          "text": "算力",
+          "startMs": 5114,
+          "endMs": 5347
+        },
+        {
+          "text": "格局",
+          "startMs": 5357,
+          "endMs": 5601
+        },
+        {
+          "text": "重构",
+          "startMs": 5622,
+          "endMs": 5919
+        },
+        {
+          "text": "的",
+          "startMs": 5919,
+          "endMs": 5983
+        },
+        {
+          "text": "预演",
+          "startMs": 5993,
+          "endMs": 6300
+        },
+        {
+          "text": "你",
+          "startMs": 6780,
+          "endMs": 7055
+        },
+        {
+          "text": "觉得",
+          "startMs": 7055,
+          "endMs": 7479
+        },
+        {
+          "text": "离开",
+          "startMs": 7574,
+          "endMs": 7881
+        },
+        {
+          "text": "灵魂",
+          "startMs": 7903,
+          "endMs": 8147
+        },
+        {
+          "text": "创始人",
+          "startMs": 8157,
+          "endMs": 8496
+        },
+        {
+          "text": "的",
+          "startMs": 8496,
+          "endMs": 8560
+        },
+        {
+          "text": "英伟达",
+          "startMs": 8570,
+          "endMs": 9142
+        },
+        {
+          "text": "还",
+          "startMs": 9237,
+          "endMs": 9407
+        },
+        {
+          "text": "能",
+          "startMs": 9407,
+          "endMs": 9471
+        },
+        {
+          "text": "称霸",
+          "startMs": 9481,
+          "endMs": 9672
+        },
+        {
+          "text": "十年",
+          "startMs": 9682,
+          "endMs": 10000
+        },
+        {
+          "text": "吗",
+          "startMs": 10000,
+          "endMs": 10275
+        },
+        {
+          "text": "评论区",
+          "startMs": 10752,
+          "endMs": 11176
+        },
+        {
+          "text": "押注",
+          "startMs": 11186,
+          "endMs": 11557
+        },
+        {
+          "text": "关注",
+          "startMs": 11822,
+          "endMs": 12256
+        },
+        {
+          "text": "AI",
+          "startMs": 12352,
+          "endMs": 12839
+        },
+        {
+          "text": "风向标",
+          "startMs": 12850,
+          "endMs": 13390
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav"
+  },
+  "bgmFile": "bgm/silicon_storm.mp3",
+  "totalDurationInFrames": 2680
+}

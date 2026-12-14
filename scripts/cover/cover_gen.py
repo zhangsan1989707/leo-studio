@@ -338,15 +338,48 @@ def channels_news(cfg):
     return canvas
 
 if __name__=="__main__":
-    ap=argparse.ArgumentParser(); ap.add_argument("--config",required=True); ap.add_argument("--out",required=True)
-    a=ap.parse_args(); cfg=json.load(open(a.config,encoding="utf-8"))
-    fn={
-        "stars":stars,
-        "vs":vs,
-        "hook":hook,
-        "result":result,
-        "channels_science":channels_science,
-        "channels_psych":channels_psych,
-        "channels_news":channels_news,
-    }[cfg["template"]]
-    fn(cfg).save(a.out); print("saved",a.out)
+    import sys
+    sys.path.insert(0, BASE)
+    from style_engine import render_style, convert_3x4_to_6x7, convert_3x4_to_4x3
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--template", default="", help="Override template (auto | S01..S20 | legacy)")
+    ap.add_argument("--genre", default="", help="Override genre for auto randomizer")
+    ap.add_argument("--all-ratios", action="store_true", help="Emit 3:4, 6:7, and 4:3 sibling covers")
+    a = ap.parse_args()
+    cfg = json.load(open(a.config, encoding="utf-8"))
+    if a.template:
+        cfg["template"] = a.template
+    if a.genre:
+        cfg["genre"] = a.genre
+
+    legacy = {
+        "stars": stars,
+        "vs": vs,
+        "hook": hook,
+        "result": result,
+        "channels_science": channels_science,
+        "channels_psych": channels_psych,
+        "channels_news": channels_news,
+    }
+    tpl = str(cfg.get("template") or "auto").strip()
+    if tpl in legacy:
+        img = legacy[tpl](cfg)
+        chosen = tpl
+    else:
+        chosen, img = render_style(cfg)
+
+    out_dir = os.path.dirname(os.path.abspath(a.out))
+    os.makedirs(out_dir, exist_ok=True)
+    img.save(a.out, "PNG", optimize=True)
+    print(f"saved {a.out} (style={chosen})")
+    if a.all_ratios and img.size == (W, H):
+        img.save(os.path.join(out_dir, "cover_shipinhao_3x4.png"), "PNG", optimize=True)
+        c34 = os.path.join(out_dir, "cover_3x4.png")
+        if os.path.exists(c34):
+            img.save(c34, "PNG", optimize=True)
+        convert_3x4_to_6x7(img).save(os.path.join(out_dir, "cover_shipinhao_6x7.png"), "PNG", optimize=True)
+        convert_3x4_to_4x3(img).save(os.path.join(out_dir, "cover_shipinhao_4x3.png"), "PNG", optimize=True)
+        print(f"saved multi-ratio covers in {out_dir}")

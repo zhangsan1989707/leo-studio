@@ -1,0 +1,1068 @@
+{
+  "slug": "cli-anything-github",
+  "title": "6.1万星神器！让AI直接接管电脑所有软件",
+  "shortTitle": "6万星神器让AI接管所有软件",
+  "coverTitle": [
+    "6万星神器",
+    "接管全软件！"
+  ],
+  "topic": "港大开源 HKUDS/CLI-Anything 暴涨 6.1 万星！把 Blender、CAD、Office 等传统软件一键翻译成 AI 原生命令行，Claude/Codex 告别截图盲点直接干活！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "效率神器",
+    "人工智能"
+  ],
+  "pinQuestion": "如果 AI 能直接命令行接管你电脑里的软件，你最想让它帮你干掉哪一个？评论区打出软件名，需要 GitHub 项目名的扣 1！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "GitHub 刚刚爆火六万一千星！港大开源了一个逆天神工具，不用点一下鼠标，直接让 AI 接管你电脑里所有软件！",
+      "visual": {
+        "kicker": "GitHub 6.1万星爆款",
+        "emphasis": [
+          "六万一千星",
+          "不用点一下鼠标",
+          "接管你电脑里所有软件"
+        ],
+        "redWords": [
+          "逆天神工具"
+        ],
+        "video": {
+          "src": "episodes/cli-anything-github/clips/clip1_cli_anything_hook.mp4",
+          "fallbackImage": "episodes/cli-anything-github/images/cli_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑极客桌面，AI 终端光流自动接管悬浮的 3D 建模、文档与剪辑软件界面，无鼠标自动高速运作",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 61K+ Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 暴涨 6.1 万星！",
+            "tone": "white",
+            "at": "六万一千星"
+          },
+          {
+            "text": "不用点一下鼠标！",
+            "tone": "yellow",
+            "at": "不用点一下鼠标"
+          },
+          {
+            "text": "AI 直接接管全电脑软件！",
+            "tone": "red",
+            "at": "接管你电脑里所有软件"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "六万一千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "接管你电脑里所有软件",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/cli-anything-github/scene-1-video-hook.mp3",
+      "durationInSeconds": 8.892,
+      "durationInFrames": 267,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "GitHub",
+          "startMs": 91,
+          "endMs": 644
+        },
+        {
+          "text": "刚刚",
+          "startMs": 726,
+          "endMs": 992
+        },
+        {
+          "text": "爆火",
+          "startMs": 1003,
+          "endMs": 1392
+        },
+        {
+          "text": "六万一千星",
+          "startMs": 1413,
+          "endMs": 2202
+        },
+        {
+          "text": "港",
+          "startMs": 2664,
+          "endMs": 2848
+        },
+        {
+          "text": "大",
+          "startMs": 2848,
+          "endMs": 2971
+        },
+        {
+          "text": "开源",
+          "startMs": 2971,
+          "endMs": 3207
+        },
+        {
+          "text": "了",
+          "startMs": 3207,
+          "endMs": 3268
+        },
+        {
+          "text": "一个",
+          "startMs": 3279,
+          "endMs": 3433
+        },
+        {
+          "text": "逆天",
+          "startMs": 3453,
+          "endMs": 3699
+        },
+        {
+          "text": "神工具",
+          "startMs": 3699,
+          "endMs": 4150
+        },
+        {
+          "text": "不用",
+          "startMs": 4334,
+          "endMs": 4559
+        },
+        {
+          "text": "点",
+          "startMs": 4559,
+          "endMs": 4620
+        },
+        {
+          "text": "一下",
+          "startMs": 4631,
+          "endMs": 4795
+        },
+        {
+          "text": "鼠标",
+          "startMs": 4805,
+          "endMs": 5194
+        },
+        {
+          "text": "直接",
+          "startMs": 5502,
+          "endMs": 5738
+        },
+        {
+          "text": "让",
+          "startMs": 5748,
+          "endMs": 5973
+        },
+        {
+          "text": "AI",
+          "startMs": 6066,
+          "endMs": 6507
+        },
+        {
+          "text": "接管",
+          "startMs": 6516,
+          "endMs": 6885
+        },
+        {
+          "text": "你",
+          "startMs": 6967,
+          "endMs": 7080
+        },
+        {
+          "text": "电脑",
+          "startMs": 7090,
+          "endMs": 7326
+        },
+        {
+          "text": "里",
+          "startMs": 7326,
+          "endMs": 7387
+        },
+        {
+          "text": "所有",
+          "startMs": 7408,
+          "endMs": 7633
+        },
+        {
+          "text": "软件",
+          "startMs": 7643,
+          "endMs": 7971
+        }
+      ]
+    },
+    {
+      "id": "scene-2-stickman-pain",
+      "type": "stickman",
+      "narration": "以前让 AI 操作电脑有多离谱？全靠截图猜按钮位置，弹窗一挡就报错死机！先点赞收藏，今天这个神器彻底换了玩法！",
+      "visual": {
+        "kicker": "痛点暴击",
+        "title": "告别截图盲点 · 彻底告别报错死机",
+        "titleAt": "截图猜按钮",
+        "emphasis": [
+          "截图猜按钮",
+          "弹窗一挡",
+          "点赞收藏"
+        ],
+        "redWords": [
+          "报错死机"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先点赞收藏，需要项目名扣 1 👇",
+          "at": "点赞收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "打工人",
+          "stageTag": "旧方案翻车",
+          "beats": [
+            {
+              "at": "截图猜按钮",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "AI 靠截图找按钮，弹窗一出来直接点歪死机！",
+              "prop": "warning",
+              "propEmoji": "💥",
+              "propTitle": "GUI 视觉操作痛点",
+              "propText": "慢、费 Token、分辨率一变就失灵",
+              "tone": "red"
+            },
+            {
+              "at": "点赞收藏",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "港大 HKUDS 换了个降维思路：直接去掉图形界面！",
+              "prop": "lightbulb",
+              "propEmoji": "⚡",
+              "propTitle": "降维打击",
+              "propText": "让所有传统软件原生支持纯文字命令行",
+              "tone": "yellow"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/cli-anything-github/scene-2-stickman-pain.mp3",
+      "durationInSeconds": 10.684,
+      "durationInFrames": 321,
+      "startFrame": 267,
+      "words": [
+        {
+          "text": "以前",
+          "startMs": 91,
+          "endMs": 337
+        },
+        {
+          "text": "让",
+          "startMs": 347,
+          "endMs": 624
+        },
+        {
+          "text": "AI",
+          "startMs": 716,
+          "endMs": 1126
+        },
+        {
+          "text": "操作",
+          "startMs": 1136,
+          "endMs": 1351
+        },
+        {
+          "text": "电脑",
+          "startMs": 1361,
+          "endMs": 1709
+        },
+        {
+          "text": "有",
+          "startMs": 1730,
+          "endMs": 1873
+        },
+        {
+          "text": "多",
+          "startMs": 1884,
+          "endMs": 2038
+        },
+        {
+          "text": "离谱",
+          "startMs": 2038,
+          "endMs": 2386
+        },
+        {
+          "text": "全",
+          "startMs": 2838,
+          "endMs": 3104
+        },
+        {
+          "text": "靠",
+          "startMs": 3104,
+          "endMs": 3258
+        },
+        {
+          "text": "截图猜",
+          "startMs": 3279,
+          "endMs": 3658
+        },
+        {
+          "text": "按钮",
+          "startMs": 3668,
+          "endMs": 3914
+        },
+        {
+          "text": "位置",
+          "startMs": 3924,
+          "endMs": 4272
+        },
+        {
+          "text": "弹窗",
+          "startMs": 4508,
+          "endMs": 4887
+        },
+        {
+          "text": "一",
+          "startMs": 4898,
+          "endMs": 5021
+        },
+        {
+          "text": "挡",
+          "startMs": 5020,
+          "endMs": 5245
+        },
+        {
+          "text": "就",
+          "startMs": 5328,
+          "endMs": 5482
+        },
+        {
+          "text": "报错",
+          "startMs": 5482,
+          "endMs": 5738
+        },
+        {
+          "text": "死机",
+          "startMs": 5748,
+          "endMs": 6127
+        },
+        {
+          "text": "先",
+          "startMs": 6598,
+          "endMs": 6854
+        },
+        {
+          "text": "点赞",
+          "startMs": 6854,
+          "endMs": 7079
+        },
+        {
+          "text": "收藏",
+          "startMs": 7090,
+          "endMs": 7531
+        },
+        {
+          "text": "今天",
+          "startMs": 7879,
+          "endMs": 8145
+        },
+        {
+          "text": "这个",
+          "startMs": 8156,
+          "endMs": 8269
+        },
+        {
+          "text": "神器",
+          "startMs": 8279,
+          "endMs": 8740
+        },
+        {
+          "text": "彻底",
+          "startMs": 8832,
+          "endMs": 9201
+        },
+        {
+          "text": "换",
+          "startMs": 9211,
+          "endMs": 9344
+        },
+        {
+          "text": "了",
+          "startMs": 9344,
+          "endMs": 9395
+        },
+        {
+          "text": "玩法",
+          "startMs": 9406,
+          "endMs": 9724
+        }
+      ]
+    },
+    {
+      "id": "scene-3-stickman-how",
+      "type": "stickman",
+      "narration": "它叫 CLI-Anything，直接把传统软件翻译成 AI 最爱的纯文字命令行！不用看屏幕、不怕点歪，直连软件底层内核！",
+      "visual": {
+        "kicker": "核心原理",
+        "title": "HKUDS / CLI-Anything：万物皆可命令行",
+        "titleAt": "CLI-Anything",
+        "emphasis": [
+          "CLI-Anything",
+          "纯文字命令行",
+          "直连软件底层内核"
+        ],
+        "redWords": [
+          "不怕点歪"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "stageTag": "底层拆解",
+          "beats": [
+            {
+              "at": "纯文字命令行",
+              "speaker": "host",
+              "pose": "typing",
+              "face": "smug",
+              "bubble": "7 步流水线自动读源码，一键生成专属 CLI！",
+              "prop": "blackboard",
+              "propEmoji": "🧠",
+              "propTitle": "AI 原生三件套",
+              "propText": "1. 自动映射软件全部功能\n2. 统一 --json 结构化返回\n3. 内置状态追踪与撤销重做",
+              "tone": "cyan"
+            },
+            {
+              "at": "直连软件底层内核",
+              "speaker": "host",
+              "pose": "celebrate",
+              "face": "happy",
+              "bubble": "不是玩具壳子，调的就是电脑里的真实软件引擎！",
+              "prop": "card",
+              "propEmoji": "⚙️",
+              "propTitle": "速度暴涨 10 倍",
+              "propText": "零视觉误差，Token 成本暴跌",
+              "tone": "green"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/cli-anything-github/scene-3-stickman-how.mp3",
+      "durationInSeconds": 9.388,
+      "durationInFrames": 282,
+      "startFrame": 588,
+      "words": [
+        {
+          "text": "它",
+          "startMs": 91,
+          "endMs": 245
+        },
+        {
+          "text": "叫",
+          "startMs": 245,
+          "endMs": 532
+        },
+        {
+          "text": "CLI-Anything",
+          "startMs": 624,
+          "endMs": 1485
+        },
+        {
+          "text": "直接",
+          "startMs": 1771,
+          "endMs": 2027
+        },
+        {
+          "text": "把",
+          "startMs": 2038,
+          "endMs": 2130
+        },
+        {
+          "text": "传统",
+          "startMs": 2150,
+          "endMs": 2406
+        },
+        {
+          "text": "软件",
+          "startMs": 2417,
+          "endMs": 2704
+        },
+        {
+          "text": "翻译",
+          "startMs": 2724,
+          "endMs": 2898
+        },
+        {
+          "text": "成",
+          "startMs": 2898,
+          "endMs": 3154
+        },
+        {
+          "text": "AI",
+          "startMs": 3247,
+          "endMs": 3677
+        },
+        {
+          "text": "最爱",
+          "startMs": 3687,
+          "endMs": 3923
+        },
+        {
+          "text": "的",
+          "startMs": 3923,
+          "endMs": 4036
+        },
+        {
+          "text": "纯",
+          "startMs": 4056,
+          "endMs": 4240
+        },
+        {
+          "text": "文字",
+          "startMs": 4241,
+          "endMs": 4466
+        },
+        {
+          "text": "命令行",
+          "startMs": 4476,
+          "endMs": 4937
+        },
+        {
+          "text": "不用",
+          "startMs": 5389,
+          "endMs": 5594
+        },
+        {
+          "text": "看",
+          "startMs": 5594,
+          "endMs": 5727
+        },
+        {
+          "text": "屏幕",
+          "startMs": 5738,
+          "endMs": 6097
+        },
+        {
+          "text": "不怕",
+          "startMs": 6342,
+          "endMs": 6578
+        },
+        {
+          "text": "点",
+          "startMs": 6588,
+          "endMs": 6711
+        },
+        {
+          "text": "歪",
+          "startMs": 6711,
+          "endMs": 6916
+        },
+        {
+          "text": "直",
+          "startMs": 7213,
+          "endMs": 7377
+        },
+        {
+          "text": "连",
+          "startMs": 7377,
+          "endMs": 7479
+        },
+        {
+          "text": "软件",
+          "startMs": 7490,
+          "endMs": 7818
+        },
+        {
+          "text": "底层",
+          "startMs": 7828,
+          "endMs": 8074
+        },
+        {
+          "text": "内核",
+          "startMs": 8084,
+          "endMs": 8422
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-demo",
+      "type": "video",
+      "narration": "不管是三维建模 Blender、修图、CAD 还是办公全家桶，一行命令直接调用真实软件干活，自带撤销记录和结构化输出！",
+      "visual": {
+        "kicker": "全软件通吃",
+        "title": "Blender · GIMP · CAD · 办公全家桶全接管",
+        "titleAt": "Blender",
+        "emphasis": [
+          "Blender",
+          "CAD",
+          "办公全家桶",
+          "真实软件干活"
+        ],
+        "redWords": [
+          "一行命令"
+        ],
+        "video": {
+          "src": "episodes/cli-anything-github/clips/clip2_agent_control_apps.mp4",
+          "fallbackImage": "episodes/cli-anything-github/images/cli_demo_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：发光命令行代码流同步驱动 3D 机械模型自动装配、图像滤镜渲染与表格文档批量生成",
+          "layout": "framed",
+          "badge": "🚀 全栈软件自动化",
+          "caption": "真实后台引擎渲染 · 自带 REPL 状态与撤销重做",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "一行命令",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/cli-anything-github/scene-4-video-demo.mp3",
+      "durationInSeconds": 9.34,
+      "durationInFrames": 281,
+      "startFrame": 870,
+      "words": [
+        {
+          "text": "不管是",
+          "startMs": 91,
+          "endMs": 501
+        },
+        {
+          "text": "三维",
+          "startMs": 521,
+          "endMs": 736
+        },
+        {
+          "text": "建模",
+          "startMs": 747,
+          "endMs": 1095
+        },
+        {
+          "text": "Blender",
+          "startMs": 1177,
+          "endMs": 1607
+        },
+        {
+          "text": "修图",
+          "startMs": 1751,
+          "endMs": 2233
+        },
+        {
+          "text": "CAD",
+          "startMs": 2376,
+          "endMs": 2796
+        },
+        {
+          "text": "还是",
+          "startMs": 2878,
+          "endMs": 3175
+        },
+        {
+          "text": "办公",
+          "startMs": 3185,
+          "endMs": 3441
+        },
+        {
+          "text": "全家桶",
+          "startMs": 3452,
+          "endMs": 3882
+        },
+        {
+          "text": "一",
+          "startMs": 4138,
+          "endMs": 4271
+        },
+        {
+          "text": "行",
+          "startMs": 4271,
+          "endMs": 4414
+        },
+        {
+          "text": "命令",
+          "startMs": 4425,
+          "endMs": 4712
+        },
+        {
+          "text": "直接",
+          "startMs": 4732,
+          "endMs": 5029
+        },
+        {
+          "text": "调用",
+          "startMs": 5040,
+          "endMs": 5327
+        },
+        {
+          "text": "真实",
+          "startMs": 5347,
+          "endMs": 5654
+        },
+        {
+          "text": "软件",
+          "startMs": 5665,
+          "endMs": 5911
+        },
+        {
+          "text": "干活",
+          "startMs": 5921,
+          "endMs": 6321
+        },
+        {
+          "text": "自",
+          "startMs": 6495,
+          "endMs": 6659
+        },
+        {
+          "text": "带",
+          "startMs": 6659,
+          "endMs": 6792
+        },
+        {
+          "text": "撤销",
+          "startMs": 6812,
+          "endMs": 7119
+        },
+        {
+          "text": "记录",
+          "startMs": 7130,
+          "endMs": 7427
+        },
+        {
+          "text": "和",
+          "startMs": 7509,
+          "endMs": 7663
+        },
+        {
+          "text": "结构",
+          "startMs": 7673,
+          "endMs": 7939
+        },
+        {
+          "text": "化",
+          "startMs": 7939,
+          "endMs": 8052
+        },
+        {
+          "text": "输出",
+          "startMs": 8062,
+          "endMs": 8400
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-hub",
+      "type": "code",
+      "narration": "更爽的是，社区已经打包好一百多款现成软件接口，自动生成技能说明书，Claude 和 Codex 装上就能直接开干！",
+      "visual": {
+        "kicker": "开箱即用 · CLI-Hub",
+        "title": "100+ 现成软件接口 · 装上就用",
+        "titleAt": "一百多款",
+        "bgImage": "episodes/cli-anything-github/images/cli_demo_9x16.jpg",
+        "emphasis": [
+          "一百多款",
+          "技能说明书",
+          "Claude",
+          "Codex"
+        ],
+        "redWords": [
+          "装上就能直接开干"
+        ],
+        "file": "terminal — HKUDS/CLI-Anything",
+        "code": [
+          "# 1. 一键安装 CLI-Hub（100+ 现成软件接口）",
+          "pip install cli-anything-hub",
+          "",
+          "# 2. 装上 Blender / LibreOffice / FreeCAD 接口",
+          "cli-hub install blender libreoffice freecad",
+          "",
+          "# 3. 自动生成 SKILL.md -> 接入 Claude / Codex",
+          "✓ JSON 输出就绪 | ✓ 支持撤销重做 | ✓ 开源免费"
+        ]
+      },
+      "audioFile": "episodes/cli-anything-github/scene-5-code-hub.mp3",
+      "durationInSeconds": 8.764,
+      "durationInFrames": 263,
+      "startFrame": 1151,
+      "words": [
+        {
+          "text": "更",
+          "startMs": 91,
+          "endMs": 255
+        },
+        {
+          "text": "爽",
+          "startMs": 255,
+          "endMs": 388
+        },
+        {
+          "text": "的",
+          "startMs": 388,
+          "endMs": 460
+        },
+        {
+          "text": "是",
+          "startMs": 460,
+          "endMs": 716
+        },
+        {
+          "text": "社区",
+          "startMs": 1013,
+          "endMs": 1392
+        },
+        {
+          "text": "已经",
+          "startMs": 1402,
+          "endMs": 1566
+        },
+        {
+          "text": "打包",
+          "startMs": 1577,
+          "endMs": 1802
+        },
+        {
+          "text": "好",
+          "startMs": 1802,
+          "endMs": 2017
+        },
+        {
+          "text": "一百多",
+          "startMs": 2038,
+          "endMs": 2345
+        },
+        {
+          "text": "款",
+          "startMs": 2345,
+          "endMs": 2529
+        },
+        {
+          "text": "现成",
+          "startMs": 2550,
+          "endMs": 2847
+        },
+        {
+          "text": "软件",
+          "startMs": 2857,
+          "endMs": 3103
+        },
+        {
+          "text": "接口",
+          "startMs": 3114,
+          "endMs": 3421
+        },
+        {
+          "text": "自动",
+          "startMs": 3646,
+          "endMs": 3943
+        },
+        {
+          "text": "生成",
+          "startMs": 3954,
+          "endMs": 4292
+        },
+        {
+          "text": "技能",
+          "startMs": 4312,
+          "endMs": 4496
+        },
+        {
+          "text": "说明书",
+          "startMs": 4507,
+          "endMs": 4958
+        },
+        {
+          "text": "Claude",
+          "startMs": 5204,
+          "endMs": 5634
+        },
+        {
+          "text": "和",
+          "startMs": 5726,
+          "endMs": 5859
+        },
+        {
+          "text": "Codex",
+          "startMs": 5870,
+          "endMs": 6423
+        },
+        {
+          "text": "装",
+          "startMs": 6505,
+          "endMs": 6710
+        },
+        {
+          "text": "上",
+          "startMs": 6710,
+          "endMs": 6925
+        },
+        {
+          "text": "就",
+          "startMs": 7007,
+          "endMs": 7140
+        },
+        {
+          "text": "能",
+          "startMs": 7140,
+          "endMs": 7242
+        },
+        {
+          "text": "直接",
+          "startMs": 7263,
+          "endMs": 7499
+        },
+        {
+          "text": "开干",
+          "startMs": 7509,
+          "endMs": 7827
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你最想让 AI 接管哪个软件？评论区打出来，需要项目名扣一！",
+      "visual": {
+        "kicker": "AI风向标 · 开源神器",
+        "emphasis": [
+          "接管哪个软件",
+          "项目名扣一"
+        ],
+        "engagePrompt": {
+          "text": "需要 GitHub 项目名的评论区扣 1 👇",
+          "at": "项目名",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 6.1 万星：HKUDS/CLI-Anything（开源免费）",
+            "tone": "yellow"
+          },
+          {
+            "text": "把桌面软件变成纯文字 CLI，告别截图盲点与死机",
+            "tone": "cyan"
+          },
+          {
+            "text": "自带 100+ 软件接口，Claude / Codex / Cursor 直连",
+            "tone": "green"
+          }
+        ],
+        "question": "你最想让 AI 接管你电脑里的哪个软件？评论区打出名字，需要开源地址的扣 1！",
+        "cta": "点赞收藏 · 关注不迷路"
+      },
+      "audioFile": "episodes/cli-anything-github/scene-6-outro.mp3",
+      "durationInSeconds": 5.602,
+      "durationInFrames": 169,
+      "startFrame": 1414,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 224
+        },
+        {
+          "text": "最",
+          "startMs": 234,
+          "endMs": 367
+        },
+        {
+          "text": "想",
+          "startMs": 368,
+          "endMs": 501
+        },
+        {
+          "text": "让",
+          "startMs": 501,
+          "endMs": 778
+        },
+        {
+          "text": "AI",
+          "startMs": 870,
+          "endMs": 1352
+        },
+        {
+          "text": "接管",
+          "startMs": 1361,
+          "endMs": 1607
+        },
+        {
+          "text": "哪个",
+          "startMs": 1628,
+          "endMs": 1771
+        },
+        {
+          "text": "软件",
+          "startMs": 1782,
+          "endMs": 2120
+        },
+        {
+          "text": "评论区",
+          "startMs": 2582,
+          "endMs": 2971
+        },
+        {
+          "text": "打",
+          "startMs": 2982,
+          "endMs": 3115
+        },
+        {
+          "text": "出来",
+          "startMs": 3115,
+          "endMs": 3392
+        },
+        {
+          "text": "需要",
+          "startMs": 3658,
+          "endMs": 3894
+        },
+        {
+          "text": "项目",
+          "startMs": 3904,
+          "endMs": 4140
+        },
+        {
+          "text": "名",
+          "startMs": 4150,
+          "endMs": 4283
+        },
+        {
+          "text": "扣",
+          "startMs": 4283,
+          "endMs": 4426
+        },
+        {
+          "text": "一",
+          "startMs": 4426,
+          "endMs": 4621
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cyber_drive.mp3",
+  "totalDurationInFrames": 1583
+}

@@ -62,6 +62,63 @@ export const DashboardIngestModal: React.FC<Props> = ({
       }
     }
     const lines = trimmed.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+
+    // 1. 智能识别微信视频号助手（channels.weixin.qq.com）整页复制文本（含「2026年12月13日 10:00」日期行）
+    const cnDateRe = /^(\d{4})年(\d{1,2})月(\d{1,2})日(?:\s+(\d{1,2}:\d{2}))?/;
+    const hasCnDates = lines.some((l) => cnDateRe.test(l));
+    if (hasCnDates) {
+      const wxOut: Array<Record<string, unknown>> = [];
+      for (let i = 0; i < lines.length; i++) {
+        const dm = lines[i].match(cnDateRe);
+        if (!dm) continue;
+        // 标题通常在日期行的上一行
+        let title = '';
+        for (let back = i - 1; back >= Math.max(0, i - 3); back--) {
+          const cand = lines[back];
+          if (!cand || cand === '已声明原创' || cand === '最近视频' || cand === '发表视频' || /^[0-9万千wWkK.,\s]+$/.test(cand)) {
+            continue;
+          }
+          title = cand.slice(0, 60);
+          break;
+        }
+        if (!title) continue;
+        const pubDate = `${dm[1]}-${dm[2].padStart(2, '0')}-${dm[3].padStart(2, '0')}`;
+        const pubAt = dm[4] ? `${pubDate} ${dm[4]}` : pubDate;
+        // 向下收集紧随的 2~5 个指标数字（视频号顺序：播放、喜欢♡、评论、转发、点赞👍）
+        const nums: number[] = [];
+        for (let fwd = i + 1; fwd < Math.min(lines.length, i + 10); fwd++) {
+          const l = lines[fwd];
+          if (cnDateRe.test(l)) break;
+          if (l === '已声明原创') continue;
+          const parts = l.split(/\s+/).filter(Boolean);
+          const allNum = parts.length > 0 && parts.every((p) => parseNum(p) !== undefined);
+          if (allNum) {
+            for (const p of parts) {
+              const n = parseNum(p);
+              if (n !== undefined) nums.push(n);
+            }
+            if (nums.length >= 5) break;
+          } else if (nums.length > 0) {
+            break;
+          }
+        }
+        if (nums.length >= 1) {
+          wxOut.push({
+            title,
+            publishedDate: pubDate,
+            publishedAt: pubAt,
+            views: nums[0],
+            collects: nums[1],
+            comments: nums[2],
+            shares: nums[3],
+            likes: nums[4],
+          });
+        }
+      }
+      if (wxOut.length > 0) return wxOut;
+    }
+
+    // 2. 标准表格（Tab / 逗号分隔）
     const out: Array<Record<string, unknown>> = [];
     for (const line of lines) {
       const cols = line.includes('\t')
@@ -185,8 +242,7 @@ export const DashboardIngestModal: React.FC<Props> = ({
               </select>
             </div>
             <div className="text-xs text-muted lh-normal">
-              支持直接粘贴表格（逗号或 Tab 分隔）或 JSON 数组。表格列顺序：<br />
-              <code className="inline-code">标题, 播放/阅读, 涨粉, 点赞, 收藏, 评论, 转发, 完播率%, 发布日期, 分类</code>（后列可省略，自动识别「万」和「%」）
+              支持 <strong>3 种格式自动识别</strong>：① 直接在「视频号助手」首页/内容管理页 <code className="inline-code">Cmd+A → Cmd+C</code> 整页粘贴；② 表格（逗号或 Tab 分隔：<code className="inline-code">标题, 播放/阅读, 涨粉, 点赞, 收藏, 评论, 转发, 完播率%, 发布日期, 分类</code>）；③ JSON 数组。导入时会自动按标题匹配本地剧集/文章并覆盖旧数字。
             </div>
             <textarea
               className="textarea textarea-mono"

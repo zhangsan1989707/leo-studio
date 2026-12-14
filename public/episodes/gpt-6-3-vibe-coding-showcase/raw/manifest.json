@@ -1,0 +1,182 @@
+[
+  {
+    "code": "00_openai_launch",
+    "file": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw/00_openai_launch.mp4",
+    "title": "官方发布片 · GPT-6.3 端到端生成",
+    "author": "@OpenAI",
+    "tweet_url": "https://x.com/OpenAI/status/2131466959531442389",
+    "likes": 89800,
+    "views": 18501697,
+    "src_res": "1280x720"
+  },
+  {
+    "code": "01_crystal_palace",
+    "file": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw/01_crystal_palace.mp4",
+    "title": "3D 历史重建 · 伦敦水晶宫",
+    "author": "@Dimillian",
+    "tweet_url": "https://x.com/Dimillian/status/2131468152685121921",
+    "likes": 6967,
+    "views": 839337,
+    "src_res": "cached"
+  },
+  {
+    "code": "02_qingming_world",
+    "file": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw/02_qingming_world.mp4",
+    "title": "3小时纯代码 · 《清明上河图》3D世界",
+    "author": "@Khazix0918",
+    "tweet_url": "https://x.com/Khazix0918/status/2131535183144996911",
+    "likes": 5826,
+    "views": 1006952,
+    "src_res": "1280x720"
+  },
+  {
+    "code": "03_timelapse_144y",
+    "file": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw/03_timelapse_144y.mp4",
+    "title": "一句话生成 · 144年古建建造延时",
+    "author": "@krishnerkar",
+    "tweet_url": "https://x.com/krishnerkar/status/2131877531280347304",
+    "likes": 3909,
+    "views": 441481,
+    "src_res": "1280x720"
+  },
+  {
+    "code": "04_threejs_f1",
+    "file": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw/04_threejs_f1.mp4",
+    "title": "零虚幻引擎 · 浏览器 Three.js F1赛车",
+    "author": "@mindblown_ai",
+    "tweet_url": "https://x.com/mindblown_ai/status/2131832153688113499",
+    "likes": 1850,
+    "views": 328754,
+    "src_res": "1280x720"
+  },
+  {
+    "code": "05_ferrari_v8",
+    "file": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw/05_ferrari_v8.mp4",
+    "title": "2小时纯代码 · 法拉利 458 V8 发动机",
+    "author": "@Melothemyth777",
+    "tweet_url": "https://x.com/Melothemyth777/status/2131670599596650608",
+    "likes": 1378,
+    "views": 308010,
+    "src_res": "1280x720"
+  },
+  {
+    "code": "06_planet_earth_4k",
+    "file": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw/06_planet_earth_4k.mp4",
+    "title": "核显纯代码 4K60 · ModernGL 航拍纪录片",
+    "author": "@cfenghub",
+    "tweet_url": "https://x.com/cfenghub/status/2131912233974223012",
+    "likes": 1009,
+    "views": 72861,
+    "src_res": "cached"
+  },
+  {
+    "code": "07_chinese_dreamcore",
+    "file": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw/07_chinese_dreamcore.mp4",
+    "title": "纯代码可交互 · 中式唯美梦核 3D 岛屿",
+    "author": "@op7418",
+    "tweet_url": "https://x.com/op7418/status/2131590027503436112",
+    "likes": 1400,
+    "views": 148491,
+    "src_res": "1280x720"
+  },
+  {
+    "code": "08_ink_dragon_4k",
+    "file": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw/08_ink_dragon_4k.mp4",
+    "title": "纯代码零模型 · 东方水墨中国龙",
+    "author": "@j4kcdq",
+    "tweet_url": "https://x.com/j4kcdq/status/2131519395314925694",
+    "likes": 1228,
+    "views": 141585,
+    "src_res": "1280x720"
+  },
+  {
+    "code": "09_storm_harbour",
+    "file": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw/09_storm_harbour.mp4",
+    "title": "20美元40分钟 · 暴风雨夜海渔船入港",
+    "author": "@prasenx",
+    "tweet_url": "https://x.com/prasenx/status/2131815679796052441",
+    "likes": 1151,
+    "views": 75865,
+    "src_res": "1280x720"
+  },
+  {
+    "code": "10_kowloon_1987",
+    "file": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw/10_kowloon_1987.mp4",
+    "title": "画面配乐全6.3 · 重现1987九龙城寨",
+    "author": "@mizugame_22",
+    "tweet_url": "https://x.com/mizugame_22/status/2131902869825888407",
+    "likes": 442,
+    "views": 27553,
+    "src_res": "1280x720"
+  },
+  {
+    "code": "11_scifi_sea",
+    "file": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw/11_scifi_sea.mp4",
+    "title": "纯代码2小时 · 科幻3D大片《隔壁有海》",
+    "author": "@gengdaJ",
+    "tweet_url": "https://x.com/gengdaJ/status/2131622534596718738",
+    "likes": 419,
+    "views": 52380,
+    "src_res": "1718x720"
+  },
+  {
+    "code": "12_norio_threejs",
+    "file": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw/12_norio_threejs.mp4",
+    "title": "33分钟直出 · Three.js 电影级光影城",
+    "author": "@norio",
+    "tweet_url": "https://x.com/norio/status/2132064425373016086",
+    "likes": 483,
+    "views": 31094,
+    "src_res": "1280x720"
+  },
+  {
+    "code": "13_flying_whale_4k",
+    "file": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw/13_flying_whale_4k.mp4",
+    "title": "禁用一切素材 · 纯代码《如果鲸鱼会飞》",
+    "author": "@TuyetloanP81840",
+    "tweet_url": "https://x.com/TuyetloanP81840/status/2131968360615125440",
+    "likes": 90,
+    "views": 12009,
+    "src_res": "1718x720"
+  },
+  {
+    "code": "14_destroyer_3dgame",
+    "file": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw/14_destroyer_3dgame.mp4",
+    "title": "一句话部署 · 10人联机 3D《破坏者》",
+    "author": "@niandwo",
+    "tweet_url": "https://x.com/niandwo/status/2131639968095518923",
+    "likes": 10,
+    "views": 929,
+    "src_res": "1370x720"
+  },
+  {
+    "code": "15_kurzgesagt_1shot",
+    "file": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw/15_kurzgesagt_1shot.mp4",
+    "title": "1-Shot纯代码 · Kurzgesagt 矢量科普",
+    "author": "@finnardley",
+    "tweet_url": "https://x.com/aronhouyu/status/2132049303669801366",
+    "likes": 4,
+    "views": 695,
+    "src_res": "1280x720"
+  },
+  {
+    "code": "16_drone_fpv_4k",
+    "file": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw/16_drone_fpv_4k.mp4",
+    "title": "无头 Blender 20分钟 · 3D 无人机穿越",
+    "author": "@cfenghub",
+    "tweet_url": "https://x.com/cfenghub/status/2131588853458755916",
+    "likes": 417,
+    "views": 42844,
+    "src_res": "1280x720"
+  },
+  {
+    "code": "17_yuanmingyuan_4k",
+    "file": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw/17_yuanmingyuan_4k.mp4",
+    "title": "查阅史料复原 · 被毁前的圆明园 3D",
+    "author": "@Delroy715",
+    "tweet_url": "https://x.com/Delroy715/status/2131678339857625329",
+    "likes": 507,
+    "views": 58614,
+    "src_res": "1280x720"
+  }
+]

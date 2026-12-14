@@ -1,0 +1,1107 @@
+{
+  "slug": "openclaw-ai-butler",
+  "title": "30万星封神！开源AI管家接管你的电脑和聊天软件",
+  "shortTitle": "30万星开源AI本地私人管家",
+  "coverTitle": [
+    "30万星封神",
+    "本地AI管家！"
+  ],
+  "topic": "GitHub 狂飙 30 万星开源新王 openclaw/openclaw！完全本地运行、无订阅抽成，直接接入手机聊天软件，发句话自动帮你操控电脑干活，还能自己写技能进化！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "效率神器",
+    "人工智能"
+  ],
+  "pinQuestion": "如果电脑里住进一个 24 小时免费干活的本地 AI 管家，你最想让它先接管什么活？评论区打出来，需要 GitHub 项目名的扣 1！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "GitHub 彻底杀疯了！一个叫 OpenClaw 的开源神器狂飙三十万星，把你的旧电脑直接变成二十四小时私人 AI 管家！",
+      "visual": {
+        "kicker": "GitHub 30万星新王",
+        "emphasis": [
+          "OpenClaw",
+          "三十万星",
+          "私人 AI 管家"
+        ],
+        "redWords": [
+          "彻底杀疯了"
+        ],
+        "video": {
+          "src": "episodes/openclaw-ai-butler/clips/clip1_openclaw_hook.mp4",
+          "fallbackImage": "episodes/openclaw-ai-butler/images/openclaw_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑科技桌面，智能手机发出一道金色指令光束直连家中主机，全息AI核心苏醒并自动操控屏幕整理文件与日程",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 300K+ Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 狂飙 30 万星！",
+            "tone": "white",
+            "at": "三十万星"
+          },
+          {
+            "text": "开源新王 OpenClaw！",
+            "tone": "yellow",
+            "at": "OpenClaw"
+          },
+          {
+            "text": "24小时本地AI管家！",
+            "tone": "red",
+            "at": "私人 AI 管家"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "OpenClaw",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "三十万星",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/openclaw-ai-butler/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.42,
+      "durationInFrames": 283,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "GitHub",
+          "startMs": 91,
+          "endMs": 665
+        },
+        {
+          "text": "彻底",
+          "startMs": 757,
+          "endMs": 1064
+        },
+        {
+          "text": "杀",
+          "startMs": 1075,
+          "endMs": 1229
+        },
+        {
+          "text": "疯",
+          "startMs": 1228,
+          "endMs": 1382
+        },
+        {
+          "text": "了",
+          "startMs": 1382,
+          "endMs": 1566
+        },
+        {
+          "text": "一个",
+          "startMs": 2008,
+          "endMs": 2192
+        },
+        {
+          "text": "叫",
+          "startMs": 2203,
+          "endMs": 2398
+        },
+        {
+          "text": "OpenClaw",
+          "startMs": 2418,
+          "endMs": 3002
+        },
+        {
+          "text": "的",
+          "startMs": 3002,
+          "endMs": 3115
+        },
+        {
+          "text": "开源",
+          "startMs": 3135,
+          "endMs": 3412
+        },
+        {
+          "text": "神器",
+          "startMs": 3422,
+          "endMs": 3822
+        },
+        {
+          "text": "狂飙",
+          "startMs": 3904,
+          "endMs": 4211
+        },
+        {
+          "text": "三十万",
+          "startMs": 4232,
+          "endMs": 4642
+        },
+        {
+          "text": "星",
+          "startMs": 4641,
+          "endMs": 4918
+        },
+        {
+          "text": "把",
+          "startMs": 5225,
+          "endMs": 5348
+        },
+        {
+          "text": "你",
+          "startMs": 5348,
+          "endMs": 5420
+        },
+        {
+          "text": "的",
+          "startMs": 5420,
+          "endMs": 5481
+        },
+        {
+          "text": "旧",
+          "startMs": 5492,
+          "endMs": 5594
+        },
+        {
+          "text": "电脑",
+          "startMs": 5594,
+          "endMs": 5942
+        },
+        {
+          "text": "直接",
+          "startMs": 6025,
+          "endMs": 6291
+        },
+        {
+          "text": "变成",
+          "startMs": 6301,
+          "endMs": 6639
+        },
+        {
+          "text": "二十四小时",
+          "startMs": 6660,
+          "endMs": 7264
+        },
+        {
+          "text": "私人",
+          "startMs": 7275,
+          "endMs": 7654
+        },
+        {
+          "text": "AI",
+          "startMs": 7746,
+          "endMs": 8115
+        },
+        {
+          "text": "管家",
+          "startMs": 8125,
+          "endMs": 8514
+        }
+      ]
+    },
+    {
+      "id": "scene-2-stickman-pain",
+      "type": "stickman",
+      "narration": "以前用 AI 还得守着网页来回复制粘贴，云端按月收费还怕泄露隐私！先点赞收藏，今天这个神器直接把规矩掀了！",
+      "visual": {
+        "kicker": "告别云端套壳",
+        "title": "不交月费 · 隐私全在自己电脑里！",
+        "titleAt": "泄露隐私",
+        "emphasis": [
+          "复制粘贴",
+          "泄露隐私",
+          "点赞收藏"
+        ],
+        "redWords": [
+          "按月收费"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先点赞收藏，需要项目名扣 1 👇",
+          "at": "点赞收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "打工人",
+          "stageTag": "痛点拆解",
+          "beats": [
+            {
+              "at": "复制粘贴",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "天天开十个网页当复制粘贴侠，月费还贵得离谱！",
+              "prop": "warning",
+              "propEmoji": "💸",
+              "propTitle": "传统 AI 三大痛点",
+              "propText": "只聊不干活 + 数据上云端 + 订阅费叠加",
+              "tone": "red"
+            },
+            {
+              "at": "点赞收藏",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "OpenClaw 100% 本地优先，完全开源零抽成！",
+              "prop": "lightbulb",
+              "propEmoji": "🛡️",
+              "propTitle": "非营利开源托管",
+              "propText": "记忆、凭证、执行全留在你自己设备上",
+              "tone": "green"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/openclaw-ai-butler/scene-2-stickman-pain.mp3",
+      "durationInSeconds": 9.508,
+      "durationInFrames": 286,
+      "startFrame": 283,
+      "words": [
+        {
+          "text": "以前",
+          "startMs": 91,
+          "endMs": 316
+        },
+        {
+          "text": "用",
+          "startMs": 327,
+          "endMs": 440
+        },
+        {
+          "text": "AI",
+          "startMs": 439,
+          "endMs": 982
+        },
+        {
+          "text": "还",
+          "startMs": 1064,
+          "endMs": 1238
+        },
+        {
+          "text": "得",
+          "startMs": 1239,
+          "endMs": 1300
+        },
+        {
+          "text": "守",
+          "startMs": 1310,
+          "endMs": 1464
+        },
+        {
+          "text": "着",
+          "startMs": 1464,
+          "endMs": 1546
+        },
+        {
+          "text": "网页",
+          "startMs": 1556,
+          "endMs": 1925
+        },
+        {
+          "text": "来回",
+          "startMs": 2007,
+          "endMs": 2314
+        },
+        {
+          "text": "复制粘贴",
+          "startMs": 2325,
+          "endMs": 2929
+        },
+        {
+          "text": "云端",
+          "startMs": 3206,
+          "endMs": 3472
+        },
+        {
+          "text": "按",
+          "startMs": 3493,
+          "endMs": 3595
+        },
+        {
+          "text": "月",
+          "startMs": 3595,
+          "endMs": 3677
+        },
+        {
+          "text": "收费",
+          "startMs": 3687,
+          "endMs": 4097
+        },
+        {
+          "text": "还",
+          "startMs": 4179,
+          "endMs": 4343
+        },
+        {
+          "text": "怕",
+          "startMs": 4343,
+          "endMs": 4425
+        },
+        {
+          "text": "泄露",
+          "startMs": 4435,
+          "endMs": 4691
+        },
+        {
+          "text": "隐私",
+          "startMs": 4702,
+          "endMs": 5009
+        },
+        {
+          "text": "先",
+          "startMs": 5471,
+          "endMs": 5717
+        },
+        {
+          "text": "点赞",
+          "startMs": 5717,
+          "endMs": 5922
+        },
+        {
+          "text": "收藏",
+          "startMs": 5932,
+          "endMs": 6352
+        },
+        {
+          "text": "今天",
+          "startMs": 6701,
+          "endMs": 6937
+        },
+        {
+          "text": "这个",
+          "startMs": 6947,
+          "endMs": 7060
+        },
+        {
+          "text": "神器",
+          "startMs": 7070,
+          "endMs": 7572
+        },
+        {
+          "text": "直接",
+          "startMs": 7664,
+          "endMs": 7961
+        },
+        {
+          "text": "把",
+          "startMs": 7971,
+          "endMs": 8063
+        },
+        {
+          "text": "规矩",
+          "startMs": 8064,
+          "endMs": 8259
+        },
+        {
+          "text": "掀",
+          "startMs": 8268,
+          "endMs": 8401
+        },
+        {
+          "text": "了",
+          "startMs": 8402,
+          "endMs": 8566
+        }
+      ]
+    },
+    {
+      "id": "scene-3-stickman-how",
+      "type": "stickman",
+      "narration": "最爽的是，它直接接进你天天用的聊天软件！你在外边手机发条消息，家里的电脑立刻自动跑命令、理文件、回邮件、刷网页！",
+      "visual": {
+        "kicker": "发消息就干活",
+        "title": "手机发句话 · 家里电脑自动执行",
+        "titleAt": "聊天软件",
+        "emphasis": [
+          "聊天软件",
+          "手机发条消息",
+          "自动跑命令"
+        ],
+        "redWords": [
+          "立刻自动"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "stageTag": "远程调度",
+          "beats": [
+            {
+              "at": "聊天软件",
+              "speaker": "host",
+              "pose": "typing",
+              "face": "smug",
+              "bubble": "直连 Telegram / Slack / iMessage / WhatsApp！",
+              "prop": "blackboard",
+              "propEmoji": "📱",
+              "propTitle": "告别专用客户端",
+              "propText": "就像给真人助理发微信一样下达任务",
+              "tone": "cyan"
+            },
+            {
+              "at": "自动跑命令",
+              "speaker": "host",
+              "pose": "celebrate",
+              "face": "happy",
+              "bubble": "浏览器自动化 + 文件管理 + 日程汇总一条龙！",
+              "prop": "card",
+              "propEmoji": "⚡",
+              "propTitle": "真·动手执行",
+              "propText": "Claude / Codex / 本地模型随便热插拔切换",
+              "tone": "yellow"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/openclaw-ai-butler/scene-3-stickman-how.mp3",
+      "durationInSeconds": 9.988,
+      "durationInFrames": 300,
+      "startFrame": 569,
+      "words": [
+        {
+          "text": "最",
+          "startMs": 91,
+          "endMs": 316
+        },
+        {
+          "text": "爽",
+          "startMs": 316,
+          "endMs": 490
+        },
+        {
+          "text": "的",
+          "startMs": 491,
+          "endMs": 563
+        },
+        {
+          "text": "是",
+          "startMs": 562,
+          "endMs": 849
+        },
+        {
+          "text": "它",
+          "startMs": 1208,
+          "endMs": 1341
+        },
+        {
+          "text": "直接",
+          "startMs": 1351,
+          "endMs": 1607
+        },
+        {
+          "text": "接进",
+          "startMs": 1618,
+          "endMs": 1884
+        },
+        {
+          "text": "你",
+          "startMs": 1884,
+          "endMs": 2120
+        },
+        {
+          "text": "天天",
+          "startMs": 2202,
+          "endMs": 2520
+        },
+        {
+          "text": "用",
+          "startMs": 2530,
+          "endMs": 2622
+        },
+        {
+          "text": "的",
+          "startMs": 2622,
+          "endMs": 2673
+        },
+        {
+          "text": "聊天",
+          "startMs": 2693,
+          "endMs": 2949
+        },
+        {
+          "text": "软件",
+          "startMs": 2960,
+          "endMs": 3319
+        },
+        {
+          "text": "你",
+          "startMs": 3781,
+          "endMs": 3986
+        },
+        {
+          "text": "在",
+          "startMs": 3986,
+          "endMs": 4068
+        },
+        {
+          "text": "外边",
+          "startMs": 4078,
+          "endMs": 4262
+        },
+        {
+          "text": "手机",
+          "startMs": 4273,
+          "endMs": 4447
+        },
+        {
+          "text": "发条",
+          "startMs": 4467,
+          "endMs": 4621
+        },
+        {
+          "text": "消息",
+          "startMs": 4631,
+          "endMs": 5010
+        },
+        {
+          "text": "家里",
+          "startMs": 5348,
+          "endMs": 5594
+        },
+        {
+          "text": "的",
+          "startMs": 5594,
+          "endMs": 5645
+        },
+        {
+          "text": "电脑",
+          "startMs": 5656,
+          "endMs": 6035
+        },
+        {
+          "text": "立刻",
+          "startMs": 6117,
+          "endMs": 6394
+        },
+        {
+          "text": "自动",
+          "startMs": 6404,
+          "endMs": 6588
+        },
+        {
+          "text": "跑",
+          "startMs": 6598,
+          "endMs": 6721
+        },
+        {
+          "text": "命令",
+          "startMs": 6732,
+          "endMs": 6968
+        },
+        {
+          "text": "理",
+          "startMs": 7234,
+          "endMs": 7357
+        },
+        {
+          "text": "文件",
+          "startMs": 7357,
+          "endMs": 7644
+        },
+        {
+          "text": "回",
+          "startMs": 7920,
+          "endMs": 8053
+        },
+        {
+          "text": "邮件",
+          "startMs": 8053,
+          "endMs": 8330
+        },
+        {
+          "text": "刷网",
+          "startMs": 8555,
+          "endMs": 8852
+        },
+        {
+          "text": "页",
+          "startMs": 8852,
+          "endMs": 9047
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-demo",
+      "type": "video",
+      "narration": "甚至连模型都不绑定，Claude、Codex 或本地开源大模型随便插拔，装在 Mac、Windows 甚至旧笔记本上都能全天候替你打工！",
+      "visual": {
+        "kicker": "全平台 · 模型自由",
+        "title": "任意大模型热插拔 · 全天候替你打工",
+        "titleAt": "全天候",
+        "emphasis": [
+          "Claude",
+          "Codex",
+          "本地开源大模型",
+          "全天候替你打工"
+        ],
+        "redWords": [
+          "不绑定"
+        ],
+        "video": {
+          "src": "episodes/openclaw-ai-butler/clips/clip2_openclaw_hub.mp4",
+          "fallbackImage": "episodes/openclaw-ai-butler/images/openclaw_demo_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：中心发光的本地AI核心连接周围悬浮的邮件、代码终端、日历和文件模块，多条青金色神经数据流自动流转处理任务",
+          "layout": "framed",
+          "badge": "🤖 本地 AI 网关",
+          "caption": "全平台本地运行 · 模型自由切换 · 零商业套路",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "全天候替你打工",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/openclaw-ai-butler/scene-4-video-demo.mp3",
+      "durationInSeconds": 10.42,
+      "durationInFrames": 313,
+      "startFrame": 869,
+      "words": [
+        {
+          "text": "甚至",
+          "startMs": 91,
+          "endMs": 398
+        },
+        {
+          "text": "连",
+          "startMs": 409,
+          "endMs": 522
+        },
+        {
+          "text": "模型",
+          "startMs": 521,
+          "endMs": 962
+        },
+        {
+          "text": "都",
+          "startMs": 1044,
+          "endMs": 1146
+        },
+        {
+          "text": "不",
+          "startMs": 1146,
+          "endMs": 1218
+        },
+        {
+          "text": "绑定",
+          "startMs": 1228,
+          "endMs": 1556
+        },
+        {
+          "text": "Claude",
+          "startMs": 1823,
+          "endMs": 2305
+        },
+        {
+          "text": "Codex",
+          "startMs": 2478,
+          "endMs": 3093
+        },
+        {
+          "text": "或",
+          "startMs": 3175,
+          "endMs": 3349
+        },
+        {
+          "text": "本地",
+          "startMs": 3359,
+          "endMs": 3615
+        },
+        {
+          "text": "开源",
+          "startMs": 3626,
+          "endMs": 3985
+        },
+        {
+          "text": "大",
+          "startMs": 4056,
+          "endMs": 4230
+        },
+        {
+          "text": "模型",
+          "startMs": 4230,
+          "endMs": 4599
+        },
+        {
+          "text": "随便",
+          "startMs": 4620,
+          "endMs": 4907
+        },
+        {
+          "text": "插拔",
+          "startMs": 4917,
+          "endMs": 5286
+        },
+        {
+          "text": "装",
+          "startMs": 5634,
+          "endMs": 5808
+        },
+        {
+          "text": "在",
+          "startMs": 5808,
+          "endMs": 5910
+        },
+        {
+          "text": "Mac",
+          "startMs": 5931,
+          "endMs": 6300
+        },
+        {
+          "text": "Windows",
+          "startMs": 6566,
+          "endMs": 7068
+        },
+        {
+          "text": "甚至",
+          "startMs": 7150,
+          "endMs": 7437
+        },
+        {
+          "text": "旧",
+          "startMs": 7458,
+          "endMs": 7560
+        },
+        {
+          "text": "笔记",
+          "startMs": 7560,
+          "endMs": 7744
+        },
+        {
+          "text": "本上",
+          "startMs": 7755,
+          "endMs": 8124
+        },
+        {
+          "text": "都",
+          "startMs": 8206,
+          "endMs": 8319
+        },
+        {
+          "text": "能",
+          "startMs": 8318,
+          "endMs": 8431
+        },
+        {
+          "text": "全天候",
+          "startMs": 8452,
+          "endMs": 8934
+        },
+        {
+          "text": "替",
+          "startMs": 8954,
+          "endMs": 9087
+        },
+        {
+          "text": "你",
+          "startMs": 9087,
+          "endMs": 9159
+        },
+        {
+          "text": "打工",
+          "startMs": 9169,
+          "endMs": 9476
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-deploy",
+      "type": "code",
+      "narration": "由非营利基金会维护，代码完全开源免费，一行命令拉起本地网关，立刻拥有专属数字员工！",
+      "visual": {
+        "kicker": "开源免费 · 零套路",
+        "title": "GitHub 搜 openclaw/openclaw",
+        "titleAt": "完全开源免费",
+        "bgImage": "episodes/openclaw-ai-butler/images/openclaw_demo_9x16.jpg",
+        "emphasis": [
+          "完全开源免费",
+          "一行命令",
+          "专属数字员工"
+        ],
+        "redWords": [
+          "非营利基金会"
+        ],
+        "file": "terminal — openclaw/openclaw (300K+ ★)",
+        "code": [
+          "# 1. GitHub 仓库（300,000+ Stars · 免费开源）",
+          "github.com/openclaw/openclaw",
+          "",
+          "# 2. 核心特性一览",
+          "✓ Local-First：数据与凭证 100% 留本地",
+          "✓ Chat-Native：直连主流聊天软件远程派活",
+          "✓ Model-Agnostic：Claude / Codex / 本地模型任选",
+          "✓ Real Actions：文件 / 终端 / 浏览器全自动执行"
+        ]
+      },
+      "audioFile": "episodes/openclaw-ai-butler/scene-5-code-deploy.mp3",
+      "durationInSeconds": 7.468,
+      "durationInFrames": 225,
+      "startFrame": 1182,
+      "words": [
+        {
+          "text": "由",
+          "startMs": 91,
+          "endMs": 275
+        },
+        {
+          "text": "非营利",
+          "startMs": 296,
+          "endMs": 675
+        },
+        {
+          "text": "基金会",
+          "startMs": 685,
+          "endMs": 992
+        },
+        {
+          "text": "维护",
+          "startMs": 1003,
+          "endMs": 1403
+        },
+        {
+          "text": "代码",
+          "startMs": 1618,
+          "endMs": 1864
+        },
+        {
+          "text": "完全",
+          "startMs": 1884,
+          "endMs": 2171
+        },
+        {
+          "text": "开源",
+          "startMs": 2181,
+          "endMs": 2427
+        },
+        {
+          "text": "免费",
+          "startMs": 2437,
+          "endMs": 2806
+        },
+        {
+          "text": "一",
+          "startMs": 3114,
+          "endMs": 3257
+        },
+        {
+          "text": "行",
+          "startMs": 3257,
+          "endMs": 3411
+        },
+        {
+          "text": "命令",
+          "startMs": 3421,
+          "endMs": 3790
+        },
+        {
+          "text": "拉",
+          "startMs": 3810,
+          "endMs": 3994
+        },
+        {
+          "text": "起",
+          "startMs": 3995,
+          "endMs": 4159
+        },
+        {
+          "text": "本地网",
+          "startMs": 4179,
+          "endMs": 4599
+        },
+        {
+          "text": "关",
+          "startMs": 4599,
+          "endMs": 4855
+        },
+        {
+          "text": "立刻",
+          "startMs": 5009,
+          "endMs": 5306
+        },
+        {
+          "text": "拥有",
+          "startMs": 5316,
+          "endMs": 5572
+        },
+        {
+          "text": "专属",
+          "startMs": 5593,
+          "endMs": 5921
+        },
+        {
+          "text": "数字",
+          "startMs": 5931,
+          "endMs": 6177
+        },
+        {
+          "text": "员工",
+          "startMs": 6187,
+          "endMs": 6525
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你最想让这个本地 AI 管家帮你干啥活？要项目名评论区扣一！",
+      "visual": {
+        "kicker": "AI风向标 · 开源神器",
+        "emphasis": [
+          "本地 AI 管家",
+          "项目名评论区扣一"
+        ],
+        "engagePrompt": {
+          "text": "需要 GitHub 项目名的评论区扣 1 👇",
+          "at": "项目名",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 30 万星：openclaw/openclaw（完全开源免费）",
+            "tone": "yellow"
+          },
+          {
+            "text": "100% 本地运行保护隐私，直连聊天软件远程派活",
+            "tone": "cyan"
+          },
+          {
+            "text": "模型自由切换，文件/邮件/浏览器 24 小时自动干活",
+            "tone": "green"
+          }
+        ],
+        "question": "如果电脑里住进一个 24 小时免费干活的 AI 管家，你最想让它先接管什么活？要项目名扣 1！",
+        "cta": "点赞收藏 · 关注不迷路"
+      },
+      "audioFile": "episodes/openclaw-ai-butler/scene-6-outro.mp3",
+      "durationInSeconds": 5.698,
+      "durationInFrames": 171,
+      "startFrame": 1407,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 245
+        },
+        {
+          "text": "最",
+          "startMs": 255,
+          "endMs": 398
+        },
+        {
+          "text": "想",
+          "startMs": 398,
+          "endMs": 490
+        },
+        {
+          "text": "让",
+          "startMs": 491,
+          "endMs": 573
+        },
+        {
+          "text": "这个",
+          "startMs": 583,
+          "endMs": 716
+        },
+        {
+          "text": "本地",
+          "startMs": 726,
+          "endMs": 1105
+        },
+        {
+          "text": "AI",
+          "startMs": 1198,
+          "endMs": 1628
+        },
+        {
+          "text": "管家",
+          "startMs": 1638,
+          "endMs": 2079
+        },
+        {
+          "text": "帮",
+          "startMs": 2171,
+          "endMs": 2325
+        },
+        {
+          "text": "你",
+          "startMs": 2325,
+          "endMs": 2376
+        },
+        {
+          "text": "干",
+          "startMs": 2386,
+          "endMs": 2499
+        },
+        {
+          "text": "啥",
+          "startMs": 2499,
+          "endMs": 2653
+        },
+        {
+          "text": "活",
+          "startMs": 2652,
+          "endMs": 2929
+        },
+        {
+          "text": "要项",
+          "startMs": 3381,
+          "endMs": 3658
+        },
+        {
+          "text": "目名",
+          "startMs": 3658,
+          "endMs": 3894
+        },
+        {
+          "text": "评论",
+          "startMs": 3914,
+          "endMs": 4180
+        },
+        {
+          "text": "区",
+          "startMs": 4180,
+          "endMs": 4323
+        },
+        {
+          "text": "扣",
+          "startMs": 4334,
+          "endMs": 4518
+        },
+        {
+          "text": "一",
+          "startMs": 4518,
+          "endMs": 4723
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cyber_drive.mp3",
+  "totalDurationInFrames": 1578
+}

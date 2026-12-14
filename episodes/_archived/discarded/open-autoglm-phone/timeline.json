@@ -1,0 +1,1018 @@
+{
+  "slug": "open-autoglm-phone",
+  "title": "2.7万星神器！一句话让AI自动操控你的手机",
+  "shortTitle": "一句话让AI自动操控手机",
+  "coverTitle": [
+    "2.7万星",
+    "AI自动控手机"
+  ],
+  "coverImage": "episodes/open-autoglm-phone/images/demo_2.png",
+  "coverChips": [
+    {
+      "icon": "📱",
+      "label": "看屏自动点",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🗣️",
+      "label": "中文嘴炮下令",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🛡️",
+      "label": "敏感步人工接管",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "国产免费开源",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 飙破 2.7 万星的国产开源手机智能体框架 zai-org/Open-AutoGLM！只要说一句中文指令，AI 就能看懂手机屏幕内容并自动跳转应用完成操作，内置登录与验证码人工接管安全机制，Apache-2.0 完全开源免费！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI手机",
+    "效率神器",
+    "黑科技"
+  ],
+  "pinQuestion": "想要这个 2.7 万星国产开源手机智能体的项目直达地址和连接教程，评论区直接打【手机】我发你！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破两点七万星！动动嘴说句话，AI直接接管手机帮你点完所有操作，还是国产免费开源神器！",
+      "visual": {
+        "kicker": "GitHub 飙破 2.7 万星 · 手机智能体",
+        "emphasis": [
+          "两点七万星",
+          "直接接管手机",
+          "国产免费开源"
+        ],
+        "redWords": [
+          "两点七万星",
+          "直接接管手机"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/open-autoglm-phone/images/demo_1.png",
+            "episodes/open-autoglm-phone/images/demo_2.png"
+          ],
+          "fallbackImage": "episodes/open-autoglm-phone/images/demo_1.png",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "📱 GitHub 27K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 飙破 2.7 万星！",
+            "tone": "yellow",
+            "at": "两点七万星"
+          },
+          {
+            "text": "动动嘴让 AI 自动点手机！",
+            "tone": "white",
+            "at": "直接接管手机"
+          },
+          {
+            "text": "国产开源 · 免费本地部署！",
+            "tone": "red",
+            "at": "国产免费开源"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "两点七万星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "直接接管手机",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/open-autoglm-phone/scene-1-video-hook.mp3",
+      "durationInSeconds": 8.412,
+      "durationInFrames": 253,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "刚刚",
+          "startMs": 91,
+          "endMs": 409
+        },
+        {
+          "text": "飙破",
+          "startMs": 419,
+          "endMs": 757
+        },
+        {
+          "text": "两点七万星",
+          "startMs": 777,
+          "endMs": 1597
+        },
+        {
+          "text": "动动",
+          "startMs": 2059,
+          "endMs": 2346
+        },
+        {
+          "text": "嘴",
+          "startMs": 2346,
+          "endMs": 2459
+        },
+        {
+          "text": "说",
+          "startMs": 2480,
+          "endMs": 2613
+        },
+        {
+          "text": "句",
+          "startMs": 2613,
+          "endMs": 2685
+        },
+        {
+          "text": "话",
+          "startMs": 2684,
+          "endMs": 2940
+        },
+        {
+          "text": "AI",
+          "startMs": 3248,
+          "endMs": 3668
+        },
+        {
+          "text": "直接",
+          "startMs": 3678,
+          "endMs": 3924
+        },
+        {
+          "text": "接管",
+          "startMs": 3934,
+          "endMs": 4159
+        },
+        {
+          "text": "手机",
+          "startMs": 4170,
+          "endMs": 4549
+        },
+        {
+          "text": "帮",
+          "startMs": 4631,
+          "endMs": 4764
+        },
+        {
+          "text": "你",
+          "startMs": 4764,
+          "endMs": 4836
+        },
+        {
+          "text": "点",
+          "startMs": 4846,
+          "endMs": 4959
+        },
+        {
+          "text": "完",
+          "startMs": 4959,
+          "endMs": 5092
+        },
+        {
+          "text": "所有",
+          "startMs": 5113,
+          "endMs": 5349
+        },
+        {
+          "text": "操作",
+          "startMs": 5359,
+          "endMs": 5728
+        },
+        {
+          "text": "还是",
+          "startMs": 5912,
+          "endMs": 6209
+        },
+        {
+          "text": "国产",
+          "startMs": 6219,
+          "endMs": 6588
+        },
+        {
+          "text": "免费",
+          "startMs": 6609,
+          "endMs": 6886
+        },
+        {
+          "text": "开源",
+          "startMs": 6896,
+          "endMs": 7152
+        },
+        {
+          "text": "神器",
+          "startMs": 7162,
+          "endMs": 7500
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-demo1",
+      "type": "media",
+      "narration": "直接看官方真实画面！只要说一句打开小红书搜美食，它自己看懂手机屏幕，自动点击、输入、翻页一气呵成！",
+      "visual": {
+        "kicker": "视觉看屏 · 自动规划点击",
+        "title": "说句中文指令，自动打开应用跑完全程",
+        "titleAt": "官方真实画面",
+        "bgImage": "episodes/open-autoglm-phone/images/demo_3.png",
+        "emphasis": [
+          "官方真实画面",
+          "打开小红书搜美食",
+          "一气呵成"
+        ],
+        "redWords": [
+          "一气呵成"
+        ],
+        "media": {
+          "src": "episodes/open-autoglm-phone/images/demo_2.png",
+          "aspect": "16:9",
+          "badge": "📲 Open-AutoGLM 实机演示",
+          "caption": "zai-org/Open-AutoGLM · 视觉语言模型精准识别中文应用界面",
+          "pan": "zoom-in",
+          "at": "官方真实画面"
+        },
+        "explain": {
+          "text": "专门针对中文手机应用深度优化，无需繁琐脚本直接理解屏幕",
+          "at": "一气呵成"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "官方真实画面",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/open-autoglm-phone/scene-2-media-demo1.mp3",
+      "durationInSeconds": 9.628,
+      "durationInFrames": 289,
+      "startFrame": 253,
+      "words": [
+        {
+          "text": "直接",
+          "startMs": 91,
+          "endMs": 357
+        },
+        {
+          "text": "看",
+          "startMs": 368,
+          "endMs": 511
+        },
+        {
+          "text": "官方",
+          "startMs": 532,
+          "endMs": 798
+        },
+        {
+          "text": "真实",
+          "startMs": 818,
+          "endMs": 1105
+        },
+        {
+          "text": "画面",
+          "startMs": 1116,
+          "endMs": 1454
+        },
+        {
+          "text": "只要",
+          "startMs": 1916,
+          "endMs": 2141
+        },
+        {
+          "text": "说",
+          "startMs": 2152,
+          "endMs": 2275
+        },
+        {
+          "text": "一",
+          "startMs": 2275,
+          "endMs": 2408
+        },
+        {
+          "text": "句",
+          "startMs": 2408,
+          "endMs": 2695
+        },
+        {
+          "text": "打开",
+          "startMs": 2787,
+          "endMs": 3043
+        },
+        {
+          "text": "小红",
+          "startMs": 3053,
+          "endMs": 3340
+        },
+        {
+          "text": "书",
+          "startMs": 3340,
+          "endMs": 3442
+        },
+        {
+          "text": "搜",
+          "startMs": 3463,
+          "endMs": 3617
+        },
+        {
+          "text": "美食",
+          "startMs": 3617,
+          "endMs": 4068
+        },
+        {
+          "text": "它",
+          "startMs": 4354,
+          "endMs": 4487
+        },
+        {
+          "text": "自己",
+          "startMs": 4498,
+          "endMs": 4662
+        },
+        {
+          "text": "看懂",
+          "startMs": 4672,
+          "endMs": 4897
+        },
+        {
+          "text": "手机",
+          "startMs": 4918,
+          "endMs": 5133
+        },
+        {
+          "text": "屏幕",
+          "startMs": 5143,
+          "endMs": 5471
+        },
+        {
+          "text": "自动",
+          "startMs": 5676,
+          "endMs": 6004
+        },
+        {
+          "text": "点击",
+          "startMs": 6014,
+          "endMs": 6414
+        },
+        {
+          "text": "输入",
+          "startMs": 6680,
+          "endMs": 7100
+        },
+        {
+          "text": "翻",
+          "startMs": 7326,
+          "endMs": 7592
+        },
+        {
+          "text": "页",
+          "startMs": 7592,
+          "endMs": 7828
+        },
+        {
+          "text": "一气呵成",
+          "startMs": 7920,
+          "endMs": 8678
+        }
+      ]
+    },
+    {
+      "id": "scene-3-media-safe",
+      "type": "media",
+      "narration": "最贴心的是内置安全防线！一旦遇到支付、登录或短信验证码，系统自动暂停交给你人工接管，绝不乱点！",
+      "visual": {
+        "kicker": "敏感操作安全确认",
+        "title": "遇支付与验证码自动暂停，绝不越权乱点",
+        "titleAt": "内置安全防线",
+        "bgImage": "episodes/open-autoglm-phone/images/demo_1.png",
+        "emphasis": [
+          "内置安全防线",
+          "短信验证码",
+          "人工接管",
+          "绝不乱点"
+        ],
+        "redWords": [
+          "人工接管"
+        ],
+        "media": {
+          "src": "episodes/open-autoglm-phone/images/demo_3.png",
+          "aspect": "16:9",
+          "badge": "🛡️ 安全确认机制",
+          "caption": "支持无线远程调试连接，安卓与主流中文应用全适配",
+          "pan": "zoom-in",
+          "at": "内置安全防线"
+        },
+        "explain": {
+          "text": "关键一步始终由你拍板，兼顾自动化爽感与账号资金安全",
+          "at": "绝不乱点"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "人工接管",
+            "volume": 0.65
+          }
+        ]
+      },
+      "audioFile": "episodes/open-autoglm-phone/scene-3-media-safe.mp3",
+      "durationInSeconds": 8.812,
+      "durationInFrames": 265,
+      "startFrame": 542,
+      "words": [
+        {
+          "text": "最",
+          "startMs": 91,
+          "endMs": 316
+        },
+        {
+          "text": "贴心",
+          "startMs": 316,
+          "endMs": 572
+        },
+        {
+          "text": "的",
+          "startMs": 573,
+          "endMs": 634
+        },
+        {
+          "text": "是",
+          "startMs": 634,
+          "endMs": 726
+        },
+        {
+          "text": "内置",
+          "startMs": 736,
+          "endMs": 920
+        },
+        {
+          "text": "安全",
+          "startMs": 941,
+          "endMs": 1177
+        },
+        {
+          "text": "防线",
+          "startMs": 1187,
+          "endMs": 1535
+        },
+        {
+          "text": "一旦",
+          "startMs": 1998,
+          "endMs": 2223
+        },
+        {
+          "text": "遇到",
+          "startMs": 2234,
+          "endMs": 2398
+        },
+        {
+          "text": "支付",
+          "startMs": 2418,
+          "endMs": 2787
+        },
+        {
+          "text": "登录",
+          "startMs": 3074,
+          "endMs": 3474
+        },
+        {
+          "text": "或",
+          "startMs": 3566,
+          "endMs": 3730
+        },
+        {
+          "text": "短信",
+          "startMs": 3740,
+          "endMs": 4058
+        },
+        {
+          "text": "验证码",
+          "startMs": 4057,
+          "endMs": 4549
+        },
+        {
+          "text": "系统",
+          "startMs": 4846,
+          "endMs": 5246
+        },
+        {
+          "text": "自动",
+          "startMs": 5266,
+          "endMs": 5512
+        },
+        {
+          "text": "暂停",
+          "startMs": 5523,
+          "endMs": 5974
+        },
+        {
+          "text": "交给",
+          "startMs": 6055,
+          "endMs": 6332
+        },
+        {
+          "text": "你",
+          "startMs": 6332,
+          "endMs": 6414
+        },
+        {
+          "text": "人工",
+          "startMs": 6434,
+          "endMs": 6649
+        },
+        {
+          "text": "接管",
+          "startMs": 6660,
+          "endMs": 6988
+        },
+        {
+          "text": "绝不",
+          "startMs": 7213,
+          "endMs": 7541
+        },
+        {
+          "text": "乱",
+          "startMs": 7551,
+          "endMs": 7694
+        },
+        {
+          "text": "点",
+          "startMs": 7695,
+          "endMs": 7890
+        }
+      ]
+    },
+    {
+      "id": "scene-4-diagram-phone",
+      "type": "diagram",
+      "narration": "不用买高价旗舰机，普通手机连上开源视觉模型框架，立刻变身能听懂人话的随身智能助理！",
+      "visual": {
+        "kicker": "普通手机秒变 AI 手机",
+        "title": "开源视觉框架，人人免费解锁手机自动化",
+        "titleAt": "普通手机",
+        "emphasis": [
+          "普通手机",
+          "视觉模型框架",
+          "随身智能助理"
+        ],
+        "redWords": [
+          "随身智能助理"
+        ],
+        "diagram": {
+          "stageTag": "OPEN PHONE AGENT",
+          "lanes": [
+            {
+              "label": "传统语音助手",
+              "status": "听不懂复杂指令 · 跨不了应用",
+              "tone": "red",
+              "at": "普通手机",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "⏰",
+                  "label": "只会定闹钟",
+                  "sub": "进不了第三方App"
+                },
+                {
+                  "icon": "🧱",
+                  "label": "生态壁垒死",
+                  "sub": "不能跨步连点"
+                },
+                {
+                  "icon": "💸",
+                  "label": "捆绑新机",
+                  "sub": "老手机用不上"
+                }
+              ],
+              "metrics": [
+                "❌ 喊完还得自己手动点十几次屏幕"
+              ]
+            },
+            {
+              "label": "Open-AutoGLM 开源框架",
+              "status": "视觉看屏 · 跨App连跑",
+              "tone": "green",
+              "at": "视觉模型框架",
+              "nodes": [
+                {
+                  "icon": "👁️",
+                  "label": "多模态看屏",
+                  "sub": "中文App精准识别"
+                },
+                {
+                  "icon": "🤖",
+                  "label": "自动规划点击",
+                  "sub": "支持WiFi远程控"
+                },
+                {
+                  "icon": "🛡️",
+                  "label": "敏感步人工确认",
+                  "sub": "安全可控不越权"
+                }
+              ],
+              "metrics": [
+                "✅ 2.7 万星开源方案，普通手机直接上车"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "模型与代码全开源 · 中文手机场景深度优化",
+            "tone": "green",
+            "at": "随身智能助理"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "随身智能助理",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/open-autoglm-phone/scene-4-diagram-phone.mp3",
+      "durationInSeconds": 7.372,
+      "durationInFrames": 222,
+      "startFrame": 807,
+      "words": [
+        {
+          "text": "不用",
+          "startMs": 91,
+          "endMs": 327
+        },
+        {
+          "text": "买高",
+          "startMs": 337,
+          "endMs": 573
+        },
+        {
+          "text": "价旗",
+          "startMs": 583,
+          "endMs": 860
+        },
+        {
+          "text": "舰机",
+          "startMs": 859,
+          "endMs": 1238
+        },
+        {
+          "text": "普通",
+          "startMs": 1536,
+          "endMs": 1823
+        },
+        {
+          "text": "手机",
+          "startMs": 1833,
+          "endMs": 2130
+        },
+        {
+          "text": "连上",
+          "startMs": 2150,
+          "endMs": 2406
+        },
+        {
+          "text": "开源",
+          "startMs": 2427,
+          "endMs": 2673
+        },
+        {
+          "text": "视觉",
+          "startMs": 2683,
+          "endMs": 3113
+        },
+        {
+          "text": "模型",
+          "startMs": 3196,
+          "endMs": 3565
+        },
+        {
+          "text": "框架",
+          "startMs": 3575,
+          "endMs": 3964
+        },
+        {
+          "text": "立刻",
+          "startMs": 4179,
+          "endMs": 4507
+        },
+        {
+          "text": "变身",
+          "startMs": 4517,
+          "endMs": 4835
+        },
+        {
+          "text": "能",
+          "startMs": 4855,
+          "endMs": 4957
+        },
+        {
+          "text": "听",
+          "startMs": 4958,
+          "endMs": 5091
+        },
+        {
+          "text": "懂人话",
+          "startMs": 5101,
+          "endMs": 5460
+        },
+        {
+          "text": "的",
+          "startMs": 5460,
+          "endMs": 5552
+        },
+        {
+          "text": "随身",
+          "startMs": 5573,
+          "endMs": 5901
+        },
+        {
+          "text": "智能",
+          "startMs": 5911,
+          "endMs": 6136
+        },
+        {
+          "text": "助理",
+          "startMs": 6146,
+          "endMs": 6433
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 Open-AutoGLM，已经在 GitHub 狂飙两万七千星，支持无线连接手机，赶紧先收藏！",
+      "visual": {
+        "kicker": "开源地址 · 快速上手",
+        "title": "GitHub 搜 zai-org/Open-AutoGLM",
+        "titleAt": "Open-AutoGLM",
+        "bgImage": "episodes/open-autoglm-phone/images/demo_1.png",
+        "emphasis": [
+          "Open-AutoGLM",
+          "两万七千星",
+          "赶紧先收藏"
+        ],
+        "redWords": [
+          "Open-AutoGLM"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【手机】领地址 👇",
+          "at": "赶紧先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — zai-org/Open-AutoGLM (27K ★)",
+        "code": [
+          "# 项目仓库：github.com/zai-org/Open-AutoGLM",
+          "# 开源协议：Apache-2.0（模型与框架全开源）",
+          "",
+          "▶ 专属模型：AutoGLM-Phone-9B（中文应用深度优化）",
+          "▶ 连接方式：支持 USB 与 WiFi 远程调试接管",
+          "✓ 跨应用自动执行 | ✓ 登录/验证码自动人工接管"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "赶紧先收藏",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/open-autoglm-phone/scene-5-code-install.mp3",
+      "durationInSeconds": 7.396,
+      "durationInFrames": 222,
+      "startFrame": 1029,
+      "words": [
+        {
+          "text": "项目",
+          "startMs": 91,
+          "endMs": 378
+        },
+        {
+          "text": "名叫",
+          "startMs": 388,
+          "endMs": 757
+        },
+        {
+          "text": "Open-AutoGLM",
+          "startMs": 839,
+          "endMs": 1618
+        },
+        {
+          "text": "已经",
+          "startMs": 1864,
+          "endMs": 2089
+        },
+        {
+          "text": "在",
+          "startMs": 2089,
+          "endMs": 2232
+        },
+        {
+          "text": "GitHub",
+          "startMs": 2253,
+          "endMs": 2714
+        },
+        {
+          "text": "狂飙",
+          "startMs": 2796,
+          "endMs": 3155
+        },
+        {
+          "text": "两万七千星",
+          "startMs": 3175,
+          "endMs": 4015
+        },
+        {
+          "text": "支持",
+          "startMs": 4312,
+          "endMs": 4619
+        },
+        {
+          "text": "无线",
+          "startMs": 4640,
+          "endMs": 4886
+        },
+        {
+          "text": "连接",
+          "startMs": 4896,
+          "endMs": 5101
+        },
+        {
+          "text": "手机",
+          "startMs": 5111,
+          "endMs": 5480
+        },
+        {
+          "text": "赶紧",
+          "startMs": 5634,
+          "endMs": 5911
+        },
+        {
+          "text": "先",
+          "startMs": 5921,
+          "endMs": 6064
+        },
+        {
+          "text": "收藏",
+          "startMs": 6064,
+          "endMs": 6464
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "想自动搜攻略扣一，想自动打卡领券扣二，要地址评论区打手机！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "搜攻略扣一",
+          "打卡领券扣二",
+          "打手机"
+        ],
+        "engagePrompt": {
+          "text": "搜攻略扣 1 / 领券扣 2 · 要地址打【手机】👇",
+          "at": "搜攻略扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 2.7 万星：zai-org/Open-AutoGLM",
+            "tone": "yellow"
+          },
+          {
+            "text": "自然语言驱动手机自动操作，中文应用深度优化",
+            "tone": "cyan"
+          },
+          {
+            "text": "内置敏感操作人工接管机制，Apache-2.0 免费开源",
+            "tone": "green"
+          }
+        ],
+        "question": "你最想让 AI 帮你自动搜攻略比价（扣 1），还是自动打卡领券（扣 2）？要地址打【手机】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/open-autoglm-phone/scene-6-outro.mp3",
+      "durationInSeconds": 5.65,
+      "durationInFrames": 170,
+      "startFrame": 1251,
+      "words": [
+        {
+          "text": "想",
+          "startMs": 91,
+          "endMs": 368
+        },
+        {
+          "text": "自动",
+          "startMs": 388,
+          "endMs": 654
+        },
+        {
+          "text": "搜攻",
+          "startMs": 665,
+          "endMs": 972
+        },
+        {
+          "text": "略",
+          "startMs": 982,
+          "endMs": 1095
+        },
+        {
+          "text": "扣",
+          "startMs": 1095,
+          "endMs": 1269
+        },
+        {
+          "text": "一",
+          "startMs": 1269,
+          "endMs": 1484
+        },
+        {
+          "text": "想",
+          "startMs": 1669,
+          "endMs": 1915
+        },
+        {
+          "text": "自动",
+          "startMs": 1925,
+          "endMs": 2191
+        },
+        {
+          "text": "打卡",
+          "startMs": 2202,
+          "endMs": 2458
+        },
+        {
+          "text": "领券",
+          "startMs": 2478,
+          "endMs": 2724
+        },
+        {
+          "text": "扣",
+          "startMs": 2724,
+          "endMs": 2888
+        },
+        {
+          "text": "二",
+          "startMs": 2888,
+          "endMs": 3072
+        },
+        {
+          "text": "要",
+          "startMs": 3349,
+          "endMs": 3513
+        },
+        {
+          "text": "地址",
+          "startMs": 3523,
+          "endMs": 3728
+        },
+        {
+          "text": "评论区",
+          "startMs": 3739,
+          "endMs": 4180
+        },
+        {
+          "text": "打手机",
+          "startMs": 4200,
+          "endMs": 4671
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/tech_pulse.mp3",
+  "totalDurationInFrames": 1421
+}

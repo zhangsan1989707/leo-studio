@@ -1,0 +1,2122 @@
+{
+  "slug": "refuse-qr-ordering-psychology",
+  "title": "为什么高段位的人，吃饭总拒绝扫码点餐？背后藏着3个心理真相",
+  "shortTitle": "高段位的人为什么拒绝扫码点餐",
+  "coverTitle": [
+    "拒绝扫码点餐",
+    "背后的心理真相"
+  ],
+  "coverImage": "episodes/refuse-qr-ordering-psychology/images/paper-menu-cafe.jpg",
+  "coverChips": [
+    {
+      "icon": "🧠",
+      "label": "认知带宽保护",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🛡️",
+      "label": "微边界感测试",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "📱",
+      "label": "拒绝隐性剥削",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "生活中你会发现，越是内心强大、认知段位高的人，进餐厅越习惯温和地要一份纸质菜单，而不是乖乖扫码关注公众号授权手机号。这根本不是矫情或不懂科技，而是背后藏着三个极深的心理学底层逻辑。",
+  "tags": [
+    "人性心理",
+    "心理学",
+    "认知觉醒",
+    "生活洞察",
+    "边界感"
+  ],
+  "pinQuestion": "你去餐厅遇到过最离谱的强制扫码套路是什么？评论区晒出来避避雷！",
+  "contentTrack": "psychology_insight",
+  "contentFormat": "deep",
+  "accountName": "AI风向标",
+  "accountTag": "PSYCHOLOGY",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+14%",
+  "bgm": "cosmic_voyage",
+  "bgmVolume": 0.2,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "你有没有发现一个特别扎心的现象？现在走进餐厅，服务员第一句话永远是桌上有码自己扫。但真正段位高、内心极其稳的人，往往会温和地说一句：麻烦拿份纸质菜单。他们真不是不会用手机，而是早就看穿了背后的三个心理陷阱！",
+      "visual": {
+        "kicker": "生活心理学深度洞察",
+        "emphasis": [
+          "桌上有码自己扫",
+          "麻烦拿份纸质菜单",
+          "三个心理陷阱"
+        ],
+        "redWords": [
+          "三个心理陷阱"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/refuse-qr-ordering-psychology/images/paper-menu-cafe.jpg",
+            "episodes/refuse-qr-ordering-psychology/images/smartphone-privacy.jpg"
+          ],
+          "fallbackImage": "episodes/refuse-qr-ordering-psychology/images/paper-menu-cafe.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🧠 为什么越清醒的人越反感强制扫码",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "进餐厅总要纸质菜单的人",
+            "tone": "white",
+            "at": "纸质菜单"
+          },
+          {
+            "text": "早就看穿了背后的 3 个心理陷阱",
+            "tone": "yellow",
+            "at": "三个心理陷阱"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "纸质菜单",
+            "volume": 0.45
+          },
+          {
+            "kind": "hit",
+            "at": "三个心理陷阱",
+            "volume": 0.6,
+            "shake": true
+          }
+        ]
+      },
+      "audioFile": "episodes/refuse-qr-ordering-psychology/scene-1-video-hook.mp3",
+      "durationInSeconds": 18.324,
+      "durationInFrames": 550,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 94,
+          "endMs": 357
+        },
+        {
+          "text": "有没有",
+          "startMs": 368,
+          "endMs": 598
+        },
+        {
+          "text": "发现",
+          "startMs": 609,
+          "endMs": 1168
+        },
+        {
+          "text": "一个",
+          "startMs": 1256,
+          "endMs": 1399
+        },
+        {
+          "text": "特别",
+          "startMs": 1421,
+          "endMs": 1673
+        },
+        {
+          "text": "扎心",
+          "startMs": 1684,
+          "endMs": 1925
+        },
+        {
+          "text": "的",
+          "startMs": 1925,
+          "endMs": 1980
+        },
+        {
+          "text": "现象",
+          "startMs": 1991,
+          "endMs": 2375
+        },
+        {
+          "text": "现在",
+          "startMs": 2873,
+          "endMs": 3257
+        },
+        {
+          "text": "走进",
+          "startMs": 3278,
+          "endMs": 3475
+        },
+        {
+          "text": "餐厅",
+          "startMs": 3487,
+          "endMs": 3937
+        },
+        {
+          "text": "服务员",
+          "startMs": 4243,
+          "endMs": 4704
+        },
+        {
+          "text": "第一",
+          "startMs": 4726,
+          "endMs": 4934
+        },
+        {
+          "text": "句",
+          "startMs": 4934,
+          "endMs": 5033
+        },
+        {
+          "text": "话",
+          "startMs": 5033,
+          "endMs": 5329
+        },
+        {
+          "text": "永远",
+          "startMs": 5406,
+          "endMs": 5735
+        },
+        {
+          "text": "是",
+          "startMs": 5735,
+          "endMs": 5910
+        },
+        {
+          "text": "桌",
+          "startMs": 5932,
+          "endMs": 6064
+        },
+        {
+          "text": "上",
+          "startMs": 6064,
+          "endMs": 6228
+        },
+        {
+          "text": "有码",
+          "startMs": 6239,
+          "endMs": 6513
+        },
+        {
+          "text": "自己",
+          "startMs": 6535,
+          "endMs": 6754
+        },
+        {
+          "text": "扫",
+          "startMs": 6754,
+          "endMs": 6973
+        },
+        {
+          "text": "但",
+          "startMs": 7467,
+          "endMs": 7642
+        },
+        {
+          "text": "真正",
+          "startMs": 7654,
+          "endMs": 7994
+        },
+        {
+          "text": "段位",
+          "startMs": 8015,
+          "endMs": 8256
+        },
+        {
+          "text": "高",
+          "startMs": 8257,
+          "endMs": 8531
+        },
+        {
+          "text": "内心",
+          "startMs": 8871,
+          "endMs": 9222
+        },
+        {
+          "text": "极其",
+          "startMs": 9243,
+          "endMs": 9429
+        },
+        {
+          "text": "稳",
+          "startMs": 9441,
+          "endMs": 9551
+        },
+        {
+          "text": "的",
+          "startMs": 9550,
+          "endMs": 9638
+        },
+        {
+          "text": "人",
+          "startMs": 9638,
+          "endMs": 9923
+        },
+        {
+          "text": "往往",
+          "startMs": 10143,
+          "endMs": 10384
+        },
+        {
+          "text": "会",
+          "startMs": 10384,
+          "endMs": 10494
+        },
+        {
+          "text": "温和",
+          "startMs": 10515,
+          "endMs": 10778
+        },
+        {
+          "text": "地",
+          "startMs": 10778,
+          "endMs": 10833
+        },
+        {
+          "text": "说",
+          "startMs": 10844,
+          "endMs": 10954
+        },
+        {
+          "text": "一",
+          "startMs": 10954,
+          "endMs": 11053
+        },
+        {
+          "text": "句",
+          "startMs": 11053,
+          "endMs": 11283
+        },
+        {
+          "text": "麻烦",
+          "startMs": 11535,
+          "endMs": 11875
+        },
+        {
+          "text": "拿",
+          "startMs": 11886,
+          "endMs": 12018
+        },
+        {
+          "text": "份",
+          "startMs": 12018,
+          "endMs": 12226
+        },
+        {
+          "text": "纸质",
+          "startMs": 12248,
+          "endMs": 12599
+        },
+        {
+          "text": "菜单",
+          "startMs": 12599,
+          "endMs": 12972
+        },
+        {
+          "text": "他们",
+          "startMs": 13465,
+          "endMs": 13706
+        },
+        {
+          "text": "真",
+          "startMs": 13728,
+          "endMs": 13936
+        },
+        {
+          "text": "不是",
+          "startMs": 13936,
+          "endMs": 14100
+        },
+        {
+          "text": "不会",
+          "startMs": 14123,
+          "endMs": 14287
+        },
+        {
+          "text": "用",
+          "startMs": 14298,
+          "endMs": 14375
+        },
+        {
+          "text": "手机",
+          "startMs": 14386,
+          "endMs": 14814
+        },
+        {
+          "text": "而是",
+          "startMs": 15099,
+          "endMs": 15581
+        },
+        {
+          "text": "早",
+          "startMs": 15592,
+          "endMs": 15778
+        },
+        {
+          "text": "就",
+          "startMs": 15778,
+          "endMs": 15866
+        },
+        {
+          "text": "看穿",
+          "startMs": 15877,
+          "endMs": 16129
+        },
+        {
+          "text": "了",
+          "startMs": 16129,
+          "endMs": 16195
+        },
+        {
+          "text": "背后",
+          "startMs": 16217,
+          "endMs": 16458
+        },
+        {
+          "text": "的",
+          "startMs": 16458,
+          "endMs": 16513
+        },
+        {
+          "text": "三",
+          "startMs": 16535,
+          "endMs": 16699
+        },
+        {
+          "text": "个",
+          "startMs": 16700,
+          "endMs": 16755
+        },
+        {
+          "text": "心理",
+          "startMs": 16776,
+          "endMs": 16973
+        },
+        {
+          "text": "陷阱",
+          "startMs": 16985,
+          "endMs": 17358
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-bandwidth",
+      "type": "media",
+      "narration": "第一个真相，叫保护注意力的认知带宽！你仔细回想一下：你只是想吃碗面，结果一扫码，先弹授权手机号，再弹关注公众号，接着跳出储值三百送五十的弹窗，点个菜像在拆炸弹！心理学研究早就证明，每一次无关的弹窗和权限索取，都在悄悄消耗你的决策意志力。清醒的人非常清楚，吃饭是为了放松回血，绝不把宝贵的专注力浪费在跟小程序斗智斗勇上！",
+      "visual": {
+        "kicker": "第一层真相 · 注意力劫持",
+        "title": "每一次冗余弹窗，都在偷走你的决策带宽",
+        "titleAt": "决策意志力",
+        "bgImage": "episodes/refuse-qr-ordering-psychology/images/smartphone-privacy.jpg",
+        "emphasis": [
+          "保护注意力的认知带宽",
+          "像在拆炸弹",
+          "消耗你的决策意志力"
+        ],
+        "redWords": [
+          "消耗你的决策意志力"
+        ],
+        "media": {
+          "src": "episodes/refuse-qr-ordering-psychology/images/smartphone-privacy.jpg",
+          "aspect": "16:9",
+          "badge": "📱 认知负荷与微损耗",
+          "caption": "从扫码授权到广告弹窗，你的放松时间被悄悄切碎",
+          "pan": "zoom-in",
+          "at": "授权手机号"
+        },
+        "explain": {
+          "text": "高精力者的共性：在琐事上极力减少无意义的摩擦与信息噪音",
+          "at": "专注力"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "决策意志力",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/refuse-qr-ordering-psychology/scene-2-media-bandwidth.mp3",
+      "durationInSeconds": 28.252,
+      "durationInFrames": 848,
+      "startFrame": 550,
+      "words": [
+        {
+          "text": "第一个",
+          "startMs": 94,
+          "endMs": 346
+        },
+        {
+          "text": "真相",
+          "startMs": 357,
+          "endMs": 785
+        },
+        {
+          "text": "叫",
+          "startMs": 1103,
+          "endMs": 1300
+        },
+        {
+          "text": "保护",
+          "startMs": 1300,
+          "endMs": 1563
+        },
+        {
+          "text": "注意力",
+          "startMs": 1574,
+          "endMs": 1848
+        },
+        {
+          "text": "的",
+          "startMs": 1848,
+          "endMs": 1925
+        },
+        {
+          "text": "认知",
+          "startMs": 1947,
+          "endMs": 2155
+        },
+        {
+          "text": "带宽",
+          "startMs": 2166,
+          "endMs": 2517
+        },
+        {
+          "text": "你",
+          "startMs": 3015,
+          "endMs": 3169
+        },
+        {
+          "text": "仔细",
+          "startMs": 3180,
+          "endMs": 3410
+        },
+        {
+          "text": "回想",
+          "startMs": 3421,
+          "endMs": 3706
+        },
+        {
+          "text": "一下",
+          "startMs": 3717,
+          "endMs": 4068
+        },
+        {
+          "text": "你",
+          "startMs": 4408,
+          "endMs": 4627
+        },
+        {
+          "text": "只是",
+          "startMs": 4638,
+          "endMs": 4802
+        },
+        {
+          "text": "想",
+          "startMs": 4814,
+          "endMs": 4989
+        },
+        {
+          "text": "吃",
+          "startMs": 4989,
+          "endMs": 5153
+        },
+        {
+          "text": "碗",
+          "startMs": 5154,
+          "endMs": 5308
+        },
+        {
+          "text": "面",
+          "startMs": 5307,
+          "endMs": 5537
+        },
+        {
+          "text": "结果",
+          "startMs": 5778,
+          "endMs": 6008
+        },
+        {
+          "text": "一",
+          "startMs": 6020,
+          "endMs": 6119
+        },
+        {
+          "text": "扫码",
+          "startMs": 6118,
+          "endMs": 6579
+        },
+        {
+          "text": "先弹",
+          "startMs": 6776,
+          "endMs": 7215
+        },
+        {
+          "text": "授权",
+          "startMs": 7237,
+          "endMs": 7533
+        },
+        {
+          "text": "手机",
+          "startMs": 7544,
+          "endMs": 7785
+        },
+        {
+          "text": "号",
+          "startMs": 7785,
+          "endMs": 8048
+        },
+        {
+          "text": "再弹",
+          "startMs": 8268,
+          "endMs": 8663
+        },
+        {
+          "text": "关注",
+          "startMs": 8684,
+          "endMs": 8925
+        },
+        {
+          "text": "公众号",
+          "startMs": 8936,
+          "endMs": 9462
+        },
+        {
+          "text": "接着",
+          "startMs": 9759,
+          "endMs": 10033
+        },
+        {
+          "text": "跳出",
+          "startMs": 10044,
+          "endMs": 10450
+        },
+        {
+          "text": "储值",
+          "startMs": 10472,
+          "endMs": 10757
+        },
+        {
+          "text": "三百",
+          "startMs": 10768,
+          "endMs": 11119
+        },
+        {
+          "text": "送",
+          "startMs": 11140,
+          "endMs": 11272
+        },
+        {
+          "text": "五十",
+          "startMs": 11283,
+          "endMs": 11524
+        },
+        {
+          "text": "的",
+          "startMs": 11524,
+          "endMs": 11601
+        },
+        {
+          "text": "弹窗",
+          "startMs": 11612,
+          "endMs": 12062
+        },
+        {
+          "text": "点个",
+          "startMs": 12270,
+          "endMs": 12511
+        },
+        {
+          "text": "菜像",
+          "startMs": 12522,
+          "endMs": 12983
+        },
+        {
+          "text": "在",
+          "startMs": 13081,
+          "endMs": 13256
+        },
+        {
+          "text": "拆炸弹",
+          "startMs": 13257,
+          "endMs": 13761
+        },
+        {
+          "text": "心理学",
+          "startMs": 14265,
+          "endMs": 14693
+        },
+        {
+          "text": "研究",
+          "startMs": 14704,
+          "endMs": 15022
+        },
+        {
+          "text": "早就",
+          "startMs": 15044,
+          "endMs": 15296
+        },
+        {
+          "text": "证明",
+          "startMs": 15307,
+          "endMs": 15724
+        },
+        {
+          "text": "每",
+          "startMs": 15987,
+          "endMs": 16162
+        },
+        {
+          "text": "一次",
+          "startMs": 16162,
+          "endMs": 16370
+        },
+        {
+          "text": "无关",
+          "startMs": 16393,
+          "endMs": 16645
+        },
+        {
+          "text": "的",
+          "startMs": 16645,
+          "endMs": 16711
+        },
+        {
+          "text": "弹窗",
+          "startMs": 16722,
+          "endMs": 17172
+        },
+        {
+          "text": "和",
+          "startMs": 17193,
+          "endMs": 17281
+        },
+        {
+          "text": "权限",
+          "startMs": 17292,
+          "endMs": 17632
+        },
+        {
+          "text": "索取",
+          "startMs": 17643,
+          "endMs": 18082
+        },
+        {
+          "text": "都",
+          "startMs": 18300,
+          "endMs": 18432
+        },
+        {
+          "text": "在",
+          "startMs": 18432,
+          "endMs": 18531
+        },
+        {
+          "text": "悄悄",
+          "startMs": 18542,
+          "endMs": 18871
+        },
+        {
+          "text": "消耗",
+          "startMs": 18882,
+          "endMs": 19145
+        },
+        {
+          "text": "你",
+          "startMs": 19167,
+          "endMs": 19222
+        },
+        {
+          "text": "的",
+          "startMs": 19222,
+          "endMs": 19288
+        },
+        {
+          "text": "决策",
+          "startMs": 19298,
+          "endMs": 19627
+        },
+        {
+          "text": "意志力",
+          "startMs": 19638,
+          "endMs": 20022
+        },
+        {
+          "text": "清醒",
+          "startMs": 20526,
+          "endMs": 20910
+        },
+        {
+          "text": "的",
+          "startMs": 20910,
+          "endMs": 20987
+        },
+        {
+          "text": "人",
+          "startMs": 20987,
+          "endMs": 21075
+        },
+        {
+          "text": "非常",
+          "startMs": 21096,
+          "endMs": 21392
+        },
+        {
+          "text": "清楚",
+          "startMs": 21404,
+          "endMs": 21799
+        },
+        {
+          "text": "吃饭",
+          "startMs": 22127,
+          "endMs": 22599
+        },
+        {
+          "text": "是",
+          "startMs": 22621,
+          "endMs": 22731
+        },
+        {
+          "text": "为了",
+          "startMs": 22730,
+          "endMs": 22873
+        },
+        {
+          "text": "放松",
+          "startMs": 22895,
+          "endMs": 23202
+        },
+        {
+          "text": "回血",
+          "startMs": 23213,
+          "endMs": 23641
+        },
+        {
+          "text": "绝不",
+          "startMs": 23958,
+          "endMs": 24276
+        },
+        {
+          "text": "把",
+          "startMs": 24287,
+          "endMs": 24408
+        },
+        {
+          "text": "宝贵",
+          "startMs": 24430,
+          "endMs": 24693
+        },
+        {
+          "text": "的",
+          "startMs": 24693,
+          "endMs": 24759
+        },
+        {
+          "text": "专注力",
+          "startMs": 24770,
+          "endMs": 25307
+        },
+        {
+          "text": "浪费",
+          "startMs": 25406,
+          "endMs": 25779
+        },
+        {
+          "text": "在",
+          "startMs": 25789,
+          "endMs": 25899
+        },
+        {
+          "text": "跟",
+          "startMs": 25899,
+          "endMs": 25998
+        },
+        {
+          "text": "小",
+          "startMs": 26009,
+          "endMs": 26195
+        },
+        {
+          "text": "程序",
+          "startMs": 26195,
+          "endMs": 26480
+        },
+        {
+          "text": "斗智",
+          "startMs": 26502,
+          "endMs": 26754
+        },
+        {
+          "text": "斗",
+          "startMs": 26765,
+          "endMs": 26919
+        },
+        {
+          "text": "勇",
+          "startMs": 26919,
+          "endMs": 27062
+        },
+        {
+          "text": "上",
+          "startMs": 27061,
+          "endMs": 27258
+        }
+      ]
+    },
+    {
+      "id": "scene-3-collage-boundary",
+      "type": "collage",
+      "narration": "第二个真相，是对隐性成本转嫁的敏锐边界感！行为经济学里有个概念叫影子劳动。本来介绍菜品、记录下单是商家该提供的服务，但强制扫码把所有操作成本全甩给了顾客，顺手还免费收割了你的隐私数据和精准推送权！很多普通人怕麻烦、怕显得自己不合群，只能憋着气默默顺从；而真正有边界感的人，会在小事上温和而坚定地说不，因为你每一次无底线退让，都在训练环境继续压榨你！",
+      "visual": {
+        "kicker": "第二层真相 · 心理边界感",
+        "bgImage": "episodes/refuse-qr-ordering-psychology/images/paper-menu-cafe.jpg",
+        "emphasis": [
+          "影子劳动",
+          "温和而坚定地说不",
+          "训练环境继续压榨你"
+        ],
+        "redWords": [
+          "温和而坚定地说不"
+        ],
+        "collage": {
+          "masthead": "人性心理洞察 · 边界篇",
+          "issue": "PSYCHOLOGY INSIGHT",
+          "headline": "怕显得不合群，才是最昂贵的顺从成本",
+          "subhead": "小事上的温和拒绝，是一个人心理主权的试金石",
+          "palette": "dark",
+          "stamp": {
+            "text": "守住边界",
+            "at": "温和而坚定地说不"
+          },
+          "items": [
+            {
+              "tag": "陷阱 01 · 影子劳动",
+              "title": "把服务员的活转嫁给顾客，还顺走你的隐私权限。",
+              "stat": "转嫁",
+              "src": "episodes/refuse-qr-ordering-psychology/images/smartphone-privacy.jpg",
+              "at": "影子劳动"
+            },
+            {
+              "tag": "破局 02 · 温和说不",
+              "title": "不发火也不讨好，平静提出合理诉求就是最高级的气场。",
+              "stat": "清醒",
+              "src": "episodes/refuse-qr-ordering-psychology/images/paper-menu-cafe.jpg",
+              "at": "温和而坚定"
+            }
+          ],
+          "summary": {
+            "text": "边界感不是吵架，而是平静地拒绝不合理的默认选项",
+            "at": "训练环境"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "温和而坚定地说不",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/refuse-qr-ordering-psychology/scene-3-collage-boundary.mp3",
+      "durationInSeconds": 31.636,
+      "durationInFrames": 950,
+      "startFrame": 1398,
+      "words": [
+        {
+          "text": "第二个",
+          "startMs": 94,
+          "endMs": 379
+        },
+        {
+          "text": "真相",
+          "startMs": 390,
+          "endMs": 829
+        },
+        {
+          "text": "是",
+          "startMs": 1125,
+          "endMs": 1311
+        },
+        {
+          "text": "对",
+          "startMs": 1311,
+          "endMs": 1421
+        },
+        {
+          "text": "隐性",
+          "startMs": 1443,
+          "endMs": 1739
+        },
+        {
+          "text": "成本",
+          "startMs": 1750,
+          "endMs": 2178
+        },
+        {
+          "text": "转嫁",
+          "startMs": 2265,
+          "endMs": 2660
+        },
+        {
+          "text": "的",
+          "startMs": 2660,
+          "endMs": 2770
+        },
+        {
+          "text": "敏锐",
+          "startMs": 2791,
+          "endMs": 3120
+        },
+        {
+          "text": "边界",
+          "startMs": 3131,
+          "endMs": 3460
+        },
+        {
+          "text": "感",
+          "startMs": 3460,
+          "endMs": 3690
+        },
+        {
+          "text": "行为",
+          "startMs": 4178,
+          "endMs": 4485
+        },
+        {
+          "text": "经济学",
+          "startMs": 4496,
+          "endMs": 4913
+        },
+        {
+          "text": "里",
+          "startMs": 4912,
+          "endMs": 5164
+        },
+        {
+          "text": "有",
+          "startMs": 5263,
+          "endMs": 5427
+        },
+        {
+          "text": "个",
+          "startMs": 5428,
+          "endMs": 5483
+        },
+        {
+          "text": "概念",
+          "startMs": 5493,
+          "endMs": 5921
+        },
+        {
+          "text": "叫",
+          "startMs": 6020,
+          "endMs": 6184
+        },
+        {
+          "text": "影子",
+          "startMs": 6195,
+          "endMs": 6425
+        },
+        {
+          "text": "劳动",
+          "startMs": 6436,
+          "endMs": 6765
+        },
+        {
+          "text": "本来",
+          "startMs": 7270,
+          "endMs": 7489
+        },
+        {
+          "text": "介绍",
+          "startMs": 7511,
+          "endMs": 7697
+        },
+        {
+          "text": "菜品",
+          "startMs": 7708,
+          "endMs": 8158
+        },
+        {
+          "text": "记录",
+          "startMs": 8421,
+          "endMs": 8662
+        },
+        {
+          "text": "下单",
+          "startMs": 8673,
+          "endMs": 9134
+        },
+        {
+          "text": "是",
+          "startMs": 9232,
+          "endMs": 9396
+        },
+        {
+          "text": "商家",
+          "startMs": 9408,
+          "endMs": 9759
+        },
+        {
+          "text": "该",
+          "startMs": 9781,
+          "endMs": 9924
+        },
+        {
+          "text": "提供",
+          "startMs": 9934,
+          "endMs": 10175
+        },
+        {
+          "text": "的",
+          "startMs": 10175,
+          "endMs": 10230
+        },
+        {
+          "text": "服务",
+          "startMs": 10241,
+          "endMs": 10680
+        },
+        {
+          "text": "但",
+          "startMs": 10965,
+          "endMs": 11129
+        },
+        {
+          "text": "强制",
+          "startMs": 11151,
+          "endMs": 11436
+        },
+        {
+          "text": "扫码",
+          "startMs": 11447,
+          "endMs": 11886
+        },
+        {
+          "text": "把",
+          "startMs": 11974,
+          "endMs": 12128
+        },
+        {
+          "text": "所有",
+          "startMs": 12138,
+          "endMs": 12434
+        },
+        {
+          "text": "操作",
+          "startMs": 12445,
+          "endMs": 12697
+        },
+        {
+          "text": "成本",
+          "startMs": 12708,
+          "endMs": 13070
+        },
+        {
+          "text": "全",
+          "startMs": 13158,
+          "endMs": 13443
+        },
+        {
+          "text": "甩",
+          "startMs": 13443,
+          "endMs": 13586
+        },
+        {
+          "text": "给",
+          "startMs": 13586,
+          "endMs": 13663
+        },
+        {
+          "text": "了",
+          "startMs": 13662,
+          "endMs": 13728
+        },
+        {
+          "text": "顾客",
+          "startMs": 13739,
+          "endMs": 14112
+        },
+        {
+          "text": "顺手",
+          "startMs": 14375,
+          "endMs": 14836
+        },
+        {
+          "text": "还",
+          "startMs": 14846,
+          "endMs": 14978
+        },
+        {
+          "text": "免费",
+          "startMs": 14989,
+          "endMs": 15296
+        },
+        {
+          "text": "收割",
+          "startMs": 15307,
+          "endMs": 15548
+        },
+        {
+          "text": "了",
+          "startMs": 15548,
+          "endMs": 15603
+        },
+        {
+          "text": "你",
+          "startMs": 15614,
+          "endMs": 15691
+        },
+        {
+          "text": "的",
+          "startMs": 15691,
+          "endMs": 15757
+        },
+        {
+          "text": "隐私",
+          "startMs": 15778,
+          "endMs": 16019
+        },
+        {
+          "text": "数据",
+          "startMs": 16031,
+          "endMs": 16437
+        },
+        {
+          "text": "和",
+          "startMs": 16535,
+          "endMs": 16710
+        },
+        {
+          "text": "精",
+          "startMs": 16722,
+          "endMs": 16919
+        },
+        {
+          "text": "准",
+          "startMs": 16919,
+          "endMs": 17051
+        },
+        {
+          "text": "推送权",
+          "startMs": 17061,
+          "endMs": 17653
+        },
+        {
+          "text": "很多",
+          "startMs": 18158,
+          "endMs": 18454
+        },
+        {
+          "text": "普通人",
+          "startMs": 18465,
+          "endMs": 18816
+        },
+        {
+          "text": "怕",
+          "startMs": 18838,
+          "endMs": 18959
+        },
+        {
+          "text": "麻烦",
+          "startMs": 18969,
+          "endMs": 19342
+        },
+        {
+          "text": "怕",
+          "startMs": 19616,
+          "endMs": 19770
+        },
+        {
+          "text": "显得",
+          "startMs": 19770,
+          "endMs": 19956
+        },
+        {
+          "text": "自己",
+          "startMs": 19967,
+          "endMs": 20142
+        },
+        {
+          "text": "不",
+          "startMs": 20154,
+          "endMs": 20275
+        },
+        {
+          "text": "合群",
+          "startMs": 20274,
+          "endMs": 20746
+        },
+        {
+          "text": "只能",
+          "startMs": 20921,
+          "endMs": 21173
+        },
+        {
+          "text": "憋着气",
+          "startMs": 21184,
+          "endMs": 21612
+        },
+        {
+          "text": "默默顺",
+          "startMs": 21612,
+          "endMs": 22029
+        },
+        {
+          "text": "从",
+          "startMs": 22039,
+          "endMs": 22335
+        },
+        {
+          "text": "而",
+          "startMs": 22621,
+          "endMs": 23125
+        },
+        {
+          "text": "真正",
+          "startMs": 23125,
+          "endMs": 23410
+        },
+        {
+          "text": "有",
+          "startMs": 23421,
+          "endMs": 23542
+        },
+        {
+          "text": "边界",
+          "startMs": 23553,
+          "endMs": 23860
+        },
+        {
+          "text": "感",
+          "startMs": 23860,
+          "endMs": 24003
+        },
+        {
+          "text": "的",
+          "startMs": 24002,
+          "endMs": 24090
+        },
+        {
+          "text": "人",
+          "startMs": 24090,
+          "endMs": 24375
+        },
+        {
+          "text": "会",
+          "startMs": 24550,
+          "endMs": 24693
+        },
+        {
+          "text": "在",
+          "startMs": 24693,
+          "endMs": 24781
+        },
+        {
+          "text": "小事",
+          "startMs": 24792,
+          "endMs": 25165
+        },
+        {
+          "text": "上",
+          "startMs": 25164,
+          "endMs": 25416
+        },
+        {
+          "text": "温和",
+          "startMs": 25504,
+          "endMs": 25932
+        },
+        {
+          "text": "而",
+          "startMs": 25954,
+          "endMs": 26075
+        },
+        {
+          "text": "坚定",
+          "startMs": 26086,
+          "endMs": 26360
+        },
+        {
+          "text": "地",
+          "startMs": 26360,
+          "endMs": 26415
+        },
+        {
+          "text": "说",
+          "startMs": 26425,
+          "endMs": 26600
+        },
+        {
+          "text": "不",
+          "startMs": 26601,
+          "endMs": 26755
+        },
+        {
+          "text": "因为",
+          "startMs": 27083,
+          "endMs": 27269
+        },
+        {
+          "text": "你",
+          "startMs": 27281,
+          "endMs": 27358
+        },
+        {
+          "text": "每",
+          "startMs": 27368,
+          "endMs": 27500
+        },
+        {
+          "text": "一次",
+          "startMs": 27500,
+          "endMs": 27697
+        },
+        {
+          "text": "无",
+          "startMs": 27719,
+          "endMs": 27851
+        },
+        {
+          "text": "底线",
+          "startMs": 27851,
+          "endMs": 28103
+        },
+        {
+          "text": "退让",
+          "startMs": 28114,
+          "endMs": 28542
+        },
+        {
+          "text": "都",
+          "startMs": 28772,
+          "endMs": 28904
+        },
+        {
+          "text": "在",
+          "startMs": 28904,
+          "endMs": 28992
+        },
+        {
+          "text": "训练",
+          "startMs": 29002,
+          "endMs": 29265
+        },
+        {
+          "text": "环境",
+          "startMs": 29276,
+          "endMs": 29715
+        },
+        {
+          "text": "继续",
+          "startMs": 29814,
+          "endMs": 30165
+        },
+        {
+          "text": "压榨",
+          "startMs": 30175,
+          "endMs": 30493
+        },
+        {
+          "text": "你",
+          "startMs": 30493,
+          "endMs": 30657
+        }
+      ]
+    },
+    {
+      "id": "scene-4-media-presence",
+      "type": "media",
+      "narration": "第三个真相最容易被忽略，叫夺回餐桌上的真实连接！你注意过没有？自从大家进店第一件事变成各自低头扫码，朋友聚会的前十分钟全在盯着发光的手机屏，抬头时彼此的热络劲儿早就凉了一半！而展开一份纸质菜单，你们会自然地指着同一张纸商量点什么菜，那一刻，你是在跟眼前真实的人相处，而不是被困在手机的推送算法里！",
+      "visual": {
+        "kicker": "第三层真相 · 真实临在感",
+        "title": "放下手机屏，才算真正开始一顿饭",
+        "titleAt": "真实连接",
+        "bgImage": "episodes/refuse-qr-ordering-psychology/images/paper-menu-cafe.jpg",
+        "emphasis": [
+          "夺回餐桌上的真实连接",
+          "各自低头扫码",
+          "跟眼前真实的人相处"
+        ],
+        "redWords": [
+          "夺回餐桌上的真实连接"
+        ],
+        "engagePrompt": {
+          "text": "🧠 认同的转发给常一起吃饭的朋友 · 下次试试放下手机 👇",
+          "at": "跟眼前真实的人相处",
+          "icon": "🍽️",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/refuse-qr-ordering-psychology/images/paper-menu-cafe.jpg",
+          "aspect": "16:9",
+          "badge": "✨ 高质量关系的微细节",
+          "caption": "同看一份纸质菜单，瞬间拉近餐桌上的互动温度",
+          "pan": "zoom-in",
+          "at": "纸质菜单"
+        },
+        "explain": {
+          "text": "心理学称手机放在桌上就会触发「在场手机效应」，悄悄降低对话深度",
+          "at": "真实的人相处"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "真实连接",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/refuse-qr-ordering-psychology/scene-4-media-presence.mp3",
+      "durationInSeconds": 26.356,
+      "durationInFrames": 791,
+      "startFrame": 2348,
+      "words": [
+        {
+          "text": "第三个",
+          "startMs": 94,
+          "endMs": 511
+        },
+        {
+          "text": "真相",
+          "startMs": 522,
+          "endMs": 972
+        },
+        {
+          "text": "最",
+          "startMs": 1059,
+          "endMs": 1333
+        },
+        {
+          "text": "容易",
+          "startMs": 1333,
+          "endMs": 1508
+        },
+        {
+          "text": "被",
+          "startMs": 1519,
+          "endMs": 1596
+        },
+        {
+          "text": "忽略",
+          "startMs": 1607,
+          "endMs": 2046
+        },
+        {
+          "text": "叫",
+          "startMs": 2342,
+          "endMs": 2550
+        },
+        {
+          "text": "夺回",
+          "startMs": 2561,
+          "endMs": 2956
+        },
+        {
+          "text": "餐桌",
+          "startMs": 2978,
+          "endMs": 3230
+        },
+        {
+          "text": "上",
+          "startMs": 3230,
+          "endMs": 3362
+        },
+        {
+          "text": "的",
+          "startMs": 3361,
+          "endMs": 3438
+        },
+        {
+          "text": "真实",
+          "startMs": 3460,
+          "endMs": 3811
+        },
+        {
+          "text": "连接",
+          "startMs": 3822,
+          "endMs": 4228
+        },
+        {
+          "text": "你",
+          "startMs": 4726,
+          "endMs": 4945
+        },
+        {
+          "text": "注意",
+          "startMs": 4956,
+          "endMs": 5153
+        },
+        {
+          "text": "过",
+          "startMs": 5154,
+          "endMs": 5242
+        },
+        {
+          "text": "没有",
+          "startMs": 5252,
+          "endMs": 5625
+        },
+        {
+          "text": "自从",
+          "startMs": 6129,
+          "endMs": 6425
+        },
+        {
+          "text": "大家",
+          "startMs": 6447,
+          "endMs": 6666
+        },
+        {
+          "text": "进店",
+          "startMs": 6678,
+          "endMs": 7007
+        },
+        {
+          "text": "第一",
+          "startMs": 7028,
+          "endMs": 7236
+        },
+        {
+          "text": "件",
+          "startMs": 7237,
+          "endMs": 7391
+        },
+        {
+          "text": "事",
+          "startMs": 7390,
+          "endMs": 7719
+        },
+        {
+          "text": "变成",
+          "startMs": 7829,
+          "endMs": 8114
+        },
+        {
+          "text": "各自",
+          "startMs": 8136,
+          "endMs": 8399
+        },
+        {
+          "text": "低头",
+          "startMs": 8410,
+          "endMs": 8618
+        },
+        {
+          "text": "扫码",
+          "startMs": 8629,
+          "endMs": 9024
+        },
+        {
+          "text": "朋友",
+          "startMs": 9276,
+          "endMs": 9506
+        },
+        {
+          "text": "聚会",
+          "startMs": 9518,
+          "endMs": 9737
+        },
+        {
+          "text": "的",
+          "startMs": 9737,
+          "endMs": 9803
+        },
+        {
+          "text": "前",
+          "startMs": 9814,
+          "endMs": 10055
+        },
+        {
+          "text": "十分钟",
+          "startMs": 10055,
+          "endMs": 10537
+        },
+        {
+          "text": "全",
+          "startMs": 10636,
+          "endMs": 10855
+        },
+        {
+          "text": "在",
+          "startMs": 10855,
+          "endMs": 10954
+        },
+        {
+          "text": "盯",
+          "startMs": 10965,
+          "endMs": 11097
+        },
+        {
+          "text": "着",
+          "startMs": 11096,
+          "endMs": 11162
+        },
+        {
+          "text": "发光",
+          "startMs": 11184,
+          "endMs": 11458
+        },
+        {
+          "text": "的",
+          "startMs": 11458,
+          "endMs": 11513
+        },
+        {
+          "text": "手机屏",
+          "startMs": 11524,
+          "endMs": 12061
+        },
+        {
+          "text": "抬头",
+          "startMs": 12368,
+          "endMs": 12697
+        },
+        {
+          "text": "时",
+          "startMs": 12697,
+          "endMs": 13015
+        },
+        {
+          "text": "彼此",
+          "startMs": 13114,
+          "endMs": 13366
+        },
+        {
+          "text": "的",
+          "startMs": 13366,
+          "endMs": 13454
+        },
+        {
+          "text": "热络",
+          "startMs": 13465,
+          "endMs": 13695
+        },
+        {
+          "text": "劲儿",
+          "startMs": 13695,
+          "endMs": 14002
+        },
+        {
+          "text": "早",
+          "startMs": 14101,
+          "endMs": 14320
+        },
+        {
+          "text": "就",
+          "startMs": 14320,
+          "endMs": 14408
+        },
+        {
+          "text": "凉",
+          "startMs": 14419,
+          "endMs": 14562
+        },
+        {
+          "text": "了",
+          "startMs": 14561,
+          "endMs": 14627
+        },
+        {
+          "text": "一半",
+          "startMs": 14638,
+          "endMs": 14901
+        },
+        {
+          "text": "而",
+          "startMs": 15406,
+          "endMs": 15560
+        },
+        {
+          "text": "展开",
+          "startMs": 15570,
+          "endMs": 15866
+        },
+        {
+          "text": "一",
+          "startMs": 15877,
+          "endMs": 15965
+        },
+        {
+          "text": "份",
+          "startMs": 15965,
+          "endMs": 16108
+        },
+        {
+          "text": "纸质",
+          "startMs": 16129,
+          "endMs": 16348
+        },
+        {
+          "text": "菜单",
+          "startMs": 16360,
+          "endMs": 16810
+        },
+        {
+          "text": "你们",
+          "startMs": 16996,
+          "endMs": 17599
+        },
+        {
+          "text": "会",
+          "startMs": 17610,
+          "endMs": 17731
+        },
+        {
+          "text": "自然",
+          "startMs": 17752,
+          "endMs": 18015
+        },
+        {
+          "text": "地",
+          "startMs": 18015,
+          "endMs": 18081
+        },
+        {
+          "text": "指",
+          "startMs": 18103,
+          "endMs": 18191
+        },
+        {
+          "text": "着",
+          "startMs": 18191,
+          "endMs": 18279
+        },
+        {
+          "text": "同",
+          "startMs": 18300,
+          "endMs": 18486
+        },
+        {
+          "text": "一",
+          "startMs": 18487,
+          "endMs": 18586
+        },
+        {
+          "text": "张",
+          "startMs": 18586,
+          "endMs": 18860
+        },
+        {
+          "text": "纸商",
+          "startMs": 18958,
+          "endMs": 19397
+        },
+        {
+          "text": "量点",
+          "startMs": 19408,
+          "endMs": 19649
+        },
+        {
+          "text": "什么",
+          "startMs": 19660,
+          "endMs": 19824
+        },
+        {
+          "text": "菜",
+          "startMs": 19825,
+          "endMs": 20077
+        },
+        {
+          "text": "那",
+          "startMs": 20384,
+          "endMs": 20570
+        },
+        {
+          "text": "一刻",
+          "startMs": 20570,
+          "endMs": 20976
+        },
+        {
+          "text": "你",
+          "startMs": 21338,
+          "endMs": 21579
+        },
+        {
+          "text": "是",
+          "startMs": 21579,
+          "endMs": 21667
+        },
+        {
+          "text": "在",
+          "startMs": 21678,
+          "endMs": 21777
+        },
+        {
+          "text": "跟",
+          "startMs": 21776,
+          "endMs": 21886
+        },
+        {
+          "text": "眼前",
+          "startMs": 21897,
+          "endMs": 22182
+        },
+        {
+          "text": "真实",
+          "startMs": 22204,
+          "endMs": 22478
+        },
+        {
+          "text": "的",
+          "startMs": 22478,
+          "endMs": 22555
+        },
+        {
+          "text": "人",
+          "startMs": 22555,
+          "endMs": 22654
+        },
+        {
+          "text": "相处",
+          "startMs": 22664,
+          "endMs": 23125
+        },
+        {
+          "text": "而",
+          "startMs": 23432,
+          "endMs": 23596
+        },
+        {
+          "text": "不是",
+          "startMs": 23596,
+          "endMs": 23782
+        },
+        {
+          "text": "被",
+          "startMs": 23805,
+          "endMs": 23882
+        },
+        {
+          "text": "困",
+          "startMs": 23893,
+          "endMs": 24047
+        },
+        {
+          "text": "在",
+          "startMs": 24046,
+          "endMs": 24134
+        },
+        {
+          "text": "手机",
+          "startMs": 24156,
+          "endMs": 24430
+        },
+        {
+          "text": "的",
+          "startMs": 24430,
+          "endMs": 24507
+        },
+        {
+          "text": "推送",
+          "startMs": 24528,
+          "endMs": 24835
+        },
+        {
+          "text": "算法",
+          "startMs": 24846,
+          "endMs": 25230
+        },
+        {
+          "text": "里",
+          "startMs": 25230,
+          "endMs": 25373
+        }
+      ]
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你出门吃饭习惯扫码点餐扣一，还是更爱纸质菜单扣二？点个推荐，关注我，评论区聊聊你的真实体验！",
+      "visual": {
+        "kicker": "人性心理洞察",
+        "bgImage": "episodes/refuse-qr-ordering-psychology/images/paper-menu-cafe.jpg",
+        "emphasis": [
+          "扫码点餐扣一",
+          "纸质菜单扣二",
+          "点个推荐"
+        ],
+        "engagePrompt": {
+          "text": "扫码点餐扣 1 / 纸质菜单扣 2 · 评论区聊聊 👇",
+          "at": "扫码点餐扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "保护注意力：拒绝无意义弹窗消耗决策带宽",
+            "tone": "yellow"
+          },
+          {
+            "text": "守住边界感：温和拒绝不合理的隐性成本转嫁",
+            "tone": "cyan"
+          },
+          {
+            "text": "夺回临在感：放下屏幕，把餐桌还给眼前的人",
+            "tone": "green"
+          }
+        ],
+        "question": "你去餐厅更习惯扫码（扣 1）还是纸质菜单（扣 2）？",
+        "cta": "点个「推荐」👍 · 关注我"
+      },
+      "audioFile": "episodes/refuse-qr-ordering-psychology/scene-5-outro.mp3",
+      "durationInSeconds": 8.952,
+      "durationInFrames": 269,
+      "startFrame": 3139,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 94,
+          "endMs": 291
+        },
+        {
+          "text": "出门",
+          "startMs": 291,
+          "endMs": 532
+        },
+        {
+          "text": "吃饭",
+          "startMs": 543,
+          "endMs": 1004
+        },
+        {
+          "text": "习惯",
+          "startMs": 1092,
+          "endMs": 1421
+        },
+        {
+          "text": "扫码",
+          "startMs": 1443,
+          "endMs": 1662
+        },
+        {
+          "text": "点",
+          "startMs": 1662,
+          "endMs": 1772
+        },
+        {
+          "text": "餐",
+          "startMs": 1782,
+          "endMs": 1957
+        },
+        {
+          "text": "扣",
+          "startMs": 1958,
+          "endMs": 2090
+        },
+        {
+          "text": "一",
+          "startMs": 2089,
+          "endMs": 2319
+        },
+        {
+          "text": "还是",
+          "startMs": 2714,
+          "endMs": 2955
+        },
+        {
+          "text": "更",
+          "startMs": 2967,
+          "endMs": 3077
+        },
+        {
+          "text": "爱",
+          "startMs": 3076,
+          "endMs": 3197
+        },
+        {
+          "text": "纸质",
+          "startMs": 3197,
+          "endMs": 3383
+        },
+        {
+          "text": "菜单",
+          "startMs": 3394,
+          "endMs": 3679
+        },
+        {
+          "text": "扣",
+          "startMs": 3690,
+          "endMs": 3865
+        },
+        {
+          "text": "二",
+          "startMs": 3866,
+          "endMs": 4041
+        },
+        {
+          "text": "点",
+          "startMs": 4528,
+          "endMs": 4660
+        },
+        {
+          "text": "个",
+          "startMs": 4660,
+          "endMs": 4715
+        },
+        {
+          "text": "推荐",
+          "startMs": 4726,
+          "endMs": 5088
+        },
+        {
+          "text": "关注",
+          "startMs": 5340,
+          "endMs": 5647
+        },
+        {
+          "text": "我",
+          "startMs": 5647,
+          "endMs": 5943
+        },
+        {
+          "text": "评论区",
+          "startMs": 6228,
+          "endMs": 6678
+        },
+        {
+          "text": "聊聊",
+          "startMs": 6689,
+          "endMs": 7084
+        },
+        {
+          "text": "你",
+          "startMs": 7182,
+          "endMs": 7368
+        },
+        {
+          "text": "的",
+          "startMs": 7368,
+          "endMs": 7445
+        },
+        {
+          "text": "真实",
+          "startMs": 7467,
+          "endMs": 7730
+        },
+        {
+          "text": "体验",
+          "startMs": 7741,
+          "endMs": 8059
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cosmic_voyage.mp3",
+  "totalDurationInFrames": 3408
+}

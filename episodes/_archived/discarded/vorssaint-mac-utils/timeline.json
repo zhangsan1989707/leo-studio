@@ -1,0 +1,1194 @@
+{
+  "slug": "vorssaint-mac-utils",
+  "title": "3.7万星神器！苹果电脑菜单栏百宝箱",
+  "shortTitle": "近4万星苹果菜单栏百宝箱",
+  "coverTitle": [
+    "3.7万星神器",
+    "Mac菜单神装"
+  ],
+  "coverImage": "episodes/vorssaint-mac-utils/media/permissions_2.png",
+  "coverChips": [
+    {
+      "icon": "🍎",
+      "label": "原生菜单栏",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🧰",
+      "label": "多合一效率",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "⚡",
+      "label": "轻量不吃内存",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "GPL纯免费",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 飙破 3.7 万星的 macOS 免费开源菜单栏工具箱：把平时要花钱买的七八个付费小工具塞进一个轻量菜单栏图标里，原生顺滑、零订阅零广告，苹果电脑用户必装！项目名放视频结尾，要地址评论区打【苹果】。",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "Mac神器",
+    "苹果电脑",
+    "效率工具"
+  ],
+  "pinQuestion": "想要这个 GitHub 开源项目地址和部署指南的，评论区直接打【开源】或软件名，我发给你！顺便说说你最想免费平替哪款付费软件？",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "future_minimal",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "苹果电脑用户别再乱花钱了！GitHub 狂飙三万七千星的开源菜单栏百宝箱，一个轻量软件直接顶替五六个付费小工具！",
+      "visual": {
+        "kicker": "GitHub 狂飙 3.7 万星 · Mac 必装",
+        "emphasis": [
+          "三万七千星",
+          "开源菜单栏百宝箱",
+          "顶替五六个付费小工具"
+        ],
+        "redWords": [
+          "三万七千星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/vorssaint-mac-utils/images/hero.jpg",
+            "episodes/vorssaint-mac-utils/images/ui_demo.jpg"
+          ],
+          "fallbackImage": "episodes/vorssaint-mac-utils/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 37.4K Stars · GPL-3.0",
+          "muted": true,
+          "src": "episodes/vorssaint-mac-utils/clips/demo_2.mp4",
+          "loop": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 狂飙 3.7 万星！",
+            "tone": "yellow",
+            "at": "三万七千星"
+          },
+          {
+            "text": "Mac 菜单栏全能百宝箱！",
+            "tone": "white",
+            "at": "开源菜单栏百宝箱"
+          },
+          {
+            "text": "1 个免费顶替 6 个付费！",
+            "tone": "red",
+            "at": "顶替五六个付费小工具"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "三万七千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "顶替五六个付费小工具",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/vorssaint-mac-utils/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.516,
+      "durationInFrames": 286,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "苹果",
+          "startMs": 91,
+          "endMs": 378
+        },
+        {
+          "text": "电脑",
+          "startMs": 398,
+          "endMs": 613
+        },
+        {
+          "text": "用户",
+          "startMs": 624,
+          "endMs": 1034
+        },
+        {
+          "text": "别",
+          "startMs": 1126,
+          "endMs": 1290
+        },
+        {
+          "text": "再",
+          "startMs": 1290,
+          "endMs": 1372
+        },
+        {
+          "text": "乱",
+          "startMs": 1382,
+          "endMs": 1495
+        },
+        {
+          "text": "花钱",
+          "startMs": 1495,
+          "endMs": 1772
+        },
+        {
+          "text": "了",
+          "startMs": 1771,
+          "endMs": 1955
+        },
+        {
+          "text": "GitHub",
+          "startMs": 2408,
+          "endMs": 2890
+        },
+        {
+          "text": "狂飙",
+          "startMs": 2971,
+          "endMs": 3319
+        },
+        {
+          "text": "三万七千星",
+          "startMs": 3340,
+          "endMs": 4078
+        },
+        {
+          "text": "的",
+          "startMs": 4078,
+          "endMs": 4170
+        },
+        {
+          "text": "开源",
+          "startMs": 4191,
+          "endMs": 4539
+        },
+        {
+          "text": "菜单",
+          "startMs": 4549,
+          "endMs": 4856
+        },
+        {
+          "text": "栏",
+          "startMs": 4857,
+          "endMs": 5041
+        },
+        {
+          "text": "百",
+          "startMs": 5061,
+          "endMs": 5194
+        },
+        {
+          "text": "宝箱",
+          "startMs": 5195,
+          "endMs": 5574
+        },
+        {
+          "text": "一个",
+          "startMs": 5912,
+          "endMs": 6117
+        },
+        {
+          "text": "轻量",
+          "startMs": 6127,
+          "endMs": 6393
+        },
+        {
+          "text": "软件",
+          "startMs": 6404,
+          "endMs": 6793
+        },
+        {
+          "text": "直接",
+          "startMs": 6875,
+          "endMs": 7193
+        },
+        {
+          "text": "顶替",
+          "startMs": 7203,
+          "endMs": 7551
+        },
+        {
+          "text": "五六个",
+          "startMs": 7572,
+          "endMs": 7951
+        },
+        {
+          "text": "付费",
+          "startMs": 7971,
+          "endMs": 8186
+        },
+        {
+          "text": "小",
+          "startMs": 8197,
+          "endMs": 8320
+        },
+        {
+          "text": "工具",
+          "startMs": 8320,
+          "endMs": 8607
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "平时在苹果电脑上，系统监控、快捷清理、剪贴板、窗口管理样样都要单独买软件，而它全收进顶部菜单栏，一点即用！",
+      "visual": {
+        "kicker": "macOS 顶部菜单栏集成",
+        "title": "常用效率功能合体，清爽不杂乱",
+        "titleAt": "顶部菜单栏",
+        "bgImage": "episodes/vorssaint-mac-utils/images/arch_bg.jpg",
+        "emphasis": [
+          "样样都要单独买软件",
+          "顶部菜单栏",
+          "一点即用"
+        ],
+        "redWords": [
+          "一点即用"
+        ],
+        "media": {
+          "src": "episodes/vorssaint-mac-utils/media/panel-mixer_2.png",
+          "aspect": "16:9",
+          "badge": "🍎 Free & Open-Source macOS Toolkit",
+          "caption": "告别菜单栏挤满十几个图标，常用工具一个入口搞定",
+          "pan": "zoom-in",
+          "at": "样样都要单独买软件",
+          "spotlight": {
+            "x": 58,
+            "y": 46,
+            "size": 210,
+            "label": "顶部菜单栏一键唤起",
+            "at": "顶部菜单栏"
+          }
+        },
+        "explain": {
+          "text": "纯开源免费无内购，省下几百块软件开销",
+          "at": "一点即用"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "顶部菜单栏",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/vorssaint-mac-utils/scene-2-media-ui.mp3",
+      "durationInSeconds": 9.796,
+      "durationInFrames": 294,
+      "startFrame": 286,
+      "words": [
+        {
+          "text": "平时",
+          "startMs": 91,
+          "endMs": 398
+        },
+        {
+          "text": "在",
+          "startMs": 419,
+          "endMs": 511
+        },
+        {
+          "text": "苹果",
+          "startMs": 521,
+          "endMs": 736
+        },
+        {
+          "text": "电脑",
+          "startMs": 747,
+          "endMs": 1003
+        },
+        {
+          "text": "上",
+          "startMs": 1003,
+          "endMs": 1239
+        },
+        {
+          "text": "系统",
+          "startMs": 1413,
+          "endMs": 1751
+        },
+        {
+          "text": "监控",
+          "startMs": 1761,
+          "endMs": 2099
+        },
+        {
+          "text": "快捷",
+          "startMs": 2284,
+          "endMs": 2632
+        },
+        {
+          "text": "清理",
+          "startMs": 2642,
+          "endMs": 3021
+        },
+        {
+          "text": "剪贴板",
+          "startMs": 3236,
+          "endMs": 3800
+        },
+        {
+          "text": "窗口",
+          "startMs": 4118,
+          "endMs": 4466
+        },
+        {
+          "text": "管理",
+          "startMs": 4476,
+          "endMs": 4865
+        },
+        {
+          "text": "样样",
+          "startMs": 4958,
+          "endMs": 5306
+        },
+        {
+          "text": "都",
+          "startMs": 5316,
+          "endMs": 5388
+        },
+        {
+          "text": "要",
+          "startMs": 5388,
+          "endMs": 5470
+        },
+        {
+          "text": "单独",
+          "startMs": 5491,
+          "endMs": 5757
+        },
+        {
+          "text": "买",
+          "startMs": 5767,
+          "endMs": 5880
+        },
+        {
+          "text": "软件",
+          "startMs": 5890,
+          "endMs": 6218
+        },
+        {
+          "text": "而",
+          "startMs": 6484,
+          "endMs": 6730
+        },
+        {
+          "text": "它",
+          "startMs": 6730,
+          "endMs": 6832
+        },
+        {
+          "text": "全",
+          "startMs": 6843,
+          "endMs": 7089
+        },
+        {
+          "text": "收",
+          "startMs": 7089,
+          "endMs": 7222
+        },
+        {
+          "text": "进",
+          "startMs": 7222,
+          "endMs": 7335
+        },
+        {
+          "text": "顶",
+          "startMs": 7355,
+          "endMs": 7509
+        },
+        {
+          "text": "部",
+          "startMs": 7509,
+          "endMs": 7601
+        },
+        {
+          "text": "菜单",
+          "startMs": 7611,
+          "endMs": 7898
+        },
+        {
+          "text": "栏",
+          "startMs": 7898,
+          "endMs": 8103
+        },
+        {
+          "text": "一点",
+          "startMs": 8308,
+          "endMs": 8574
+        },
+        {
+          "text": "即",
+          "startMs": 8585,
+          "endMs": 8718
+        },
+        {
+          "text": "用",
+          "startMs": 8718,
+          "endMs": 8861
+        }
+      ]
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "用苹果电脑最扎心的就是买完硬件还要交软件税，单个小工具动辄几十上百，装多了内存还爆表！这款开源百宝箱直接清零！",
+      "visual": {
+        "kicker": "告别苹果软件税",
+        "emphasis": [
+          "软件税",
+          "几十上百",
+          "内存还爆表",
+          "直接清零"
+        ],
+        "redWords": [
+          "软件税"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 开源特刊",
+          "issue": "GITHUB REPORT 2026",
+          "headline": "买完 Mac 还要交几百块小工具税？",
+          "subhead": "零散付费工具 vs 3.7 万星开源百宝箱",
+          "palette": "yellow",
+          "stamp": {
+            "text": "0元开源",
+            "at": "直接清零"
+          },
+          "items": [
+            {
+              "tag": "软件税贵",
+              "title": "每个小工具都要单独买断或订阅",
+              "text": "凑齐一套顺手的菜单栏工具轻松花掉三五百",
+              "stat": "¥400+",
+              "at": "几十上百"
+            },
+            {
+              "tag": "后台臃肿",
+              "title": "装七八个常驻进程，开机风扇转",
+              "text": "顶部菜单栏图标挤到被刘海挡住，内存吃紧",
+              "stat": "占内存",
+              "at": "内存还爆表"
+            }
+          ],
+          "summary": {
+            "text": "一个轻量开源工具箱全部打包",
+            "at": "直接清零"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "直接清零",
+            "volume": 0.65
+          }
+        ]
+      },
+      "audioFile": "episodes/vorssaint-mac-utils/scene-3-collage-cost.mp3",
+      "durationInSeconds": 10.924,
+      "durationInFrames": 328,
+      "startFrame": 580,
+      "words": [
+        {
+          "text": "用",
+          "startMs": 91,
+          "endMs": 296
+        },
+        {
+          "text": "苹果",
+          "startMs": 306,
+          "endMs": 572
+        },
+        {
+          "text": "电脑",
+          "startMs": 583,
+          "endMs": 849
+        },
+        {
+          "text": "最",
+          "startMs": 870,
+          "endMs": 1034
+        },
+        {
+          "text": "扎心",
+          "startMs": 1044,
+          "endMs": 1290
+        },
+        {
+          "text": "的",
+          "startMs": 1290,
+          "endMs": 1351
+        },
+        {
+          "text": "就",
+          "startMs": 1361,
+          "endMs": 1453
+        },
+        {
+          "text": "是",
+          "startMs": 1454,
+          "endMs": 1731
+        },
+        {
+          "text": "买",
+          "startMs": 1823,
+          "endMs": 2059
+        },
+        {
+          "text": "完",
+          "startMs": 2058,
+          "endMs": 2181
+        },
+        {
+          "text": "硬件",
+          "startMs": 2191,
+          "endMs": 2591
+        },
+        {
+          "text": "还要",
+          "startMs": 2683,
+          "endMs": 2919
+        },
+        {
+          "text": "交",
+          "startMs": 2919,
+          "endMs": 3062
+        },
+        {
+          "text": "软件",
+          "startMs": 3083,
+          "endMs": 3339
+        },
+        {
+          "text": "税",
+          "startMs": 3339,
+          "endMs": 3534
+        },
+        {
+          "text": "单个",
+          "startMs": 3882,
+          "endMs": 4087
+        },
+        {
+          "text": "小",
+          "startMs": 4097,
+          "endMs": 4261
+        },
+        {
+          "text": "工具",
+          "startMs": 4261,
+          "endMs": 4620
+        },
+        {
+          "text": "动辄",
+          "startMs": 4712,
+          "endMs": 5040
+        },
+        {
+          "text": "几十",
+          "startMs": 5060,
+          "endMs": 5265
+        },
+        {
+          "text": "上百",
+          "startMs": 5275,
+          "endMs": 5685
+        },
+        {
+          "text": "装",
+          "startMs": 5911,
+          "endMs": 6147
+        },
+        {
+          "text": "多",
+          "startMs": 6146,
+          "endMs": 6279
+        },
+        {
+          "text": "了",
+          "startMs": 6280,
+          "endMs": 6485
+        },
+        {
+          "text": "内存",
+          "startMs": 6577,
+          "endMs": 6854
+        },
+        {
+          "text": "还",
+          "startMs": 6864,
+          "endMs": 6966
+        },
+        {
+          "text": "爆表",
+          "startMs": 6966,
+          "endMs": 7335
+        },
+        {
+          "text": "这",
+          "startMs": 7777,
+          "endMs": 7961
+        },
+        {
+          "text": "款",
+          "startMs": 7961,
+          "endMs": 8104
+        },
+        {
+          "text": "开源",
+          "startMs": 8125,
+          "endMs": 8432
+        },
+        {
+          "text": "百宝箱",
+          "startMs": 8443,
+          "endMs": 8986
+        },
+        {
+          "text": "直接",
+          "startMs": 9078,
+          "endMs": 9539
+        },
+        {
+          "text": "清零",
+          "startMs": 9549,
+          "endMs": 9969
+        }
+      ]
+    },
+    {
+      "id": "scene-4-diagram-engine",
+      "type": "diagram",
+      "narration": "以前七八个小软件各自常驻后台抢内存，现在统一收编进一个原生轻量进程，按需开关模块，老款苹果本也丝滑省电！",
+      "visual": {
+        "kicker": "模块化轻量架构",
+        "title": "单进程按需启用，省电又省内存",
+        "titleAt": "原生轻量进程",
+        "emphasis": [
+          "各自常驻后台",
+          "原生轻量进程",
+          "按需开关模块",
+          "丝滑省电"
+        ],
+        "redWords": [
+          "按需开关模块"
+        ],
+        "diagram": {
+          "stageTag": "MACOS MENU BAR",
+          "lanes": [
+            {
+              "label": "零散安装多个付费工具",
+              "status": "进程杂乱 · 费钱费电",
+              "tone": "red",
+              "at": "各自常驻后台",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "💸",
+                  "label": "重复付费",
+                  "sub": "按个买断/订阅"
+                },
+                {
+                  "icon": "🔋",
+                  "label": "后台耗电",
+                  "sub": "多进程常驻"
+                },
+                {
+                  "icon": "🧩",
+                  "label": "图标挤爆",
+                  "sub": "顶部栏塞不下"
+                }
+              ],
+              "metrics": [
+                "❌ 花钱买罪受，电脑越装越卡"
+              ]
+            },
+            {
+              "label": "vorssaint-utils 开源百宝箱",
+              "status": "单入口 · 模块按需开",
+              "tone": "green",
+              "at": "丝滑省电",
+              "nodes": [
+                {
+                  "icon": "🧰",
+                  "label": "合体收纳",
+                  "sub": "菜单栏极简清爽"
+                },
+                {
+                  "icon": "⚡",
+                  "label": "原生轻量",
+                  "sub": "低占用更省电"
+                },
+                {
+                  "icon": "🔓",
+                  "label": "GPL 开源",
+                  "sub": "完全免费无内购"
+                }
+              ],
+              "metrics": [
+                "✅ 苹果电脑装机第一顺位免费神器"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "零订阅、低占用、源码公开，Mac 党闭眼收藏",
+            "tone": "green",
+            "at": "丝滑省电"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "丝滑省电",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/vorssaint-mac-utils/scene-4-diagram-engine.mp3",
+      "durationInSeconds": 9.388,
+      "durationInFrames": 282,
+      "startFrame": 908,
+      "words": [
+        {
+          "text": "以前",
+          "startMs": 91,
+          "endMs": 378
+        },
+        {
+          "text": "七",
+          "startMs": 398,
+          "endMs": 531
+        },
+        {
+          "text": "八",
+          "startMs": 532,
+          "endMs": 645
+        },
+        {
+          "text": "个",
+          "startMs": 644,
+          "endMs": 695
+        },
+        {
+          "text": "小",
+          "startMs": 706,
+          "endMs": 829
+        },
+        {
+          "text": "软件",
+          "startMs": 829,
+          "endMs": 1198
+        },
+        {
+          "text": "各",
+          "startMs": 1290,
+          "endMs": 1433
+        },
+        {
+          "text": "自常",
+          "startMs": 1433,
+          "endMs": 1833
+        },
+        {
+          "text": "驻",
+          "startMs": 1915,
+          "endMs": 2089
+        },
+        {
+          "text": "后台",
+          "startMs": 2099,
+          "endMs": 2365
+        },
+        {
+          "text": "抢内存",
+          "startMs": 2386,
+          "endMs": 2950
+        },
+        {
+          "text": "现在",
+          "startMs": 3226,
+          "endMs": 3523
+        },
+        {
+          "text": "统一",
+          "startMs": 3544,
+          "endMs": 3780
+        },
+        {
+          "text": "收编",
+          "startMs": 3790,
+          "endMs": 4118
+        },
+        {
+          "text": "进",
+          "startMs": 4118,
+          "endMs": 4231
+        },
+        {
+          "text": "一个",
+          "startMs": 4241,
+          "endMs": 4374
+        },
+        {
+          "text": "原",
+          "startMs": 4394,
+          "endMs": 4548
+        },
+        {
+          "text": "生轻量",
+          "startMs": 4548,
+          "endMs": 4978
+        },
+        {
+          "text": "进程",
+          "startMs": 4989,
+          "endMs": 5409
+        },
+        {
+          "text": "按",
+          "startMs": 5634,
+          "endMs": 5818
+        },
+        {
+          "text": "需",
+          "startMs": 5818,
+          "endMs": 5951
+        },
+        {
+          "text": "开关",
+          "startMs": 5972,
+          "endMs": 6208
+        },
+        {
+          "text": "模块",
+          "startMs": 6218,
+          "endMs": 6556
+        },
+        {
+          "text": "老款",
+          "startMs": 6792,
+          "endMs": 7079
+        },
+        {
+          "text": "苹果",
+          "startMs": 7089,
+          "endMs": 7468
+        },
+        {
+          "text": "本",
+          "startMs": 7560,
+          "endMs": 7724
+        },
+        {
+          "text": "也",
+          "startMs": 7724,
+          "endMs": 7816
+        },
+        {
+          "text": "丝滑",
+          "startMs": 7827,
+          "endMs": 8124
+        },
+        {
+          "text": "省电",
+          "startMs": 8134,
+          "endMs": 8441
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 vorssaint-utils，已经在 GitHub 斩获三万七千多星，GPL 协议完全免费，苹果用户赶紧先收藏！",
+      "visual": {
+        "kicker": "开源仓库 · 开箱即用",
+        "title": "GitHub 搜 vorssaint/vorssaint-utils",
+        "titleAt": "vorssaint-utils",
+        "bgImage": "episodes/vorssaint-mac-utils/images/arch_bg.jpg",
+        "emphasis": [
+          "vorssaint-utils",
+          "三万七千多星",
+          "完全免费",
+          "赶紧先收藏"
+        ],
+        "redWords": [
+          "vorssaint-utils"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【苹果】领地址 👇",
+          "at": "赶紧先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — vorssaint/vorssaint-utils",
+        "code": [
+          "# 项目仓库：vorssaint/vorssaint-utils (37.4K Stars)",
+          "# 开源协议：GPL-3.0 · 免费无内购无订阅",
+          "",
+          "▶ 适配系统：macOS 菜单栏原生轻量工具箱",
+          "▶ 核心价值：一个开源入口替代多个零散付费小工具",
+          "▶ 隐私安全：源码完全公开，零后台追踪与广告"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "赶紧先收藏",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/vorssaint-mac-utils/scene-5-code-install.mp3",
+      "durationInSeconds": 8.404,
+      "durationInFrames": 253,
+      "startFrame": 1190,
+      "words": [
+        {
+          "text": "项目",
+          "startMs": 91,
+          "endMs": 357
+        },
+        {
+          "text": "名叫",
+          "startMs": 368,
+          "endMs": 737
+        },
+        {
+          "text": "vorssaint-utils",
+          "startMs": 829,
+          "endMs": 1731
+        },
+        {
+          "text": "已经",
+          "startMs": 1997,
+          "endMs": 2222
+        },
+        {
+          "text": "在",
+          "startMs": 2222,
+          "endMs": 2355
+        },
+        {
+          "text": "GitHub",
+          "startMs": 2376,
+          "endMs": 2827
+        },
+        {
+          "text": "斩获",
+          "startMs": 2909,
+          "endMs": 3257
+        },
+        {
+          "text": "三万七千多星",
+          "startMs": 3277,
+          "endMs": 4158
+        },
+        {
+          "text": "GPL",
+          "startMs": 4456,
+          "endMs": 4907
+        },
+        {
+          "text": "协议",
+          "startMs": 4917,
+          "endMs": 5194
+        },
+        {
+          "text": "完全",
+          "startMs": 5214,
+          "endMs": 5460
+        },
+        {
+          "text": "免费",
+          "startMs": 5470,
+          "endMs": 5818
+        },
+        {
+          "text": "苹果",
+          "startMs": 6013,
+          "endMs": 6290
+        },
+        {
+          "text": "用户",
+          "startMs": 6300,
+          "endMs": 6607
+        },
+        {
+          "text": "赶紧",
+          "startMs": 6628,
+          "endMs": 6915
+        },
+        {
+          "text": "先",
+          "startMs": 6925,
+          "endMs": 7068
+        },
+        {
+          "text": "收藏",
+          "startMs": 7068,
+          "endMs": 7478
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你苹果电脑装付费软件多扣一，爱用免费开源扣二，要地址打苹果！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "付费软件多扣一",
+          "免费开源扣二",
+          "打苹果"
+        ],
+        "engagePrompt": {
+          "text": "付费多扣 1 / 爱开源扣 2 · 要地址打【苹果】👇",
+          "at": "付费软件多扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 3.7 万星：vorssaint/vorssaint-utils",
+            "tone": "yellow"
+          },
+          {
+            "text": "macOS 菜单栏轻量百宝箱，模块化按需开关",
+            "tone": "cyan"
+          },
+          {
+            "text": "GPL-3.0 开源免费，省下几百块软件税",
+            "tone": "green"
+          }
+        ],
+        "question": "你的 Mac 装付费小工具多（扣 1），还是偏爱免费开源（扣 2）？要地址评论区打【苹果】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/vorssaint-mac-utils/scene-6-outro.mp3",
+      "durationInSeconds": 5.746,
+      "durationInFrames": 173,
+      "startFrame": 1443,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 214
+        },
+        {
+          "text": "苹果",
+          "startMs": 224,
+          "endMs": 501
+        },
+        {
+          "text": "电脑",
+          "startMs": 511,
+          "endMs": 767
+        },
+        {
+          "text": "装付费",
+          "startMs": 788,
+          "endMs": 1188
+        },
+        {
+          "text": "软件",
+          "startMs": 1198,
+          "endMs": 1557
+        },
+        {
+          "text": "多",
+          "startMs": 1577,
+          "endMs": 1720
+        },
+        {
+          "text": "扣",
+          "startMs": 1720,
+          "endMs": 1874
+        },
+        {
+          "text": "一",
+          "startMs": 1874,
+          "endMs": 2099
+        },
+        {
+          "text": "爱",
+          "startMs": 2427,
+          "endMs": 2581
+        },
+        {
+          "text": "用",
+          "startMs": 2581,
+          "endMs": 2745
+        },
+        {
+          "text": "免费",
+          "startMs": 2765,
+          "endMs": 3011
+        },
+        {
+          "text": "开源",
+          "startMs": 3021,
+          "endMs": 3236
+        },
+        {
+          "text": "扣",
+          "startMs": 3247,
+          "endMs": 3421
+        },
+        {
+          "text": "二",
+          "startMs": 3421,
+          "endMs": 3605
+        },
+        {
+          "text": "要",
+          "startMs": 3831,
+          "endMs": 3964
+        },
+        {
+          "text": "地址",
+          "startMs": 3974,
+          "endMs": 4271
+        },
+        {
+          "text": "打",
+          "startMs": 4292,
+          "endMs": 4425
+        },
+        {
+          "text": "苹果",
+          "startMs": 4435,
+          "endMs": 4773
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/future_minimal.mp3",
+  "totalDurationInFrames": 1616
+}

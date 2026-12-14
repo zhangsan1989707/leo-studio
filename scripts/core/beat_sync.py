@@ -16,6 +16,8 @@ try:
 except Exception:
     bgm_library = None  # type: ignore[assignment]
 
+from .douyin_bgm import is_douyin_bgm_spec, lookup_douyin_track_by_rel, resolve_douyin_bgm
+
 
 def resolve_bgm_metadata(bgm_rel: str | None) -> dict[str, Any]:
     """Return BPM, drop_at_sec, and drums_from_bar for a BGM track."""
@@ -28,7 +30,20 @@ def resolve_bgm_metadata(bgm_rel: str | None) -> dict[str, Any]:
     }
     if not bgm_rel:
         return default_meta
-    stem = Path(str(bgm_rel).strip().removeprefix("bgm/")).stem
+    raw_str = str(bgm_rel).strip()
+    if is_douyin_bgm_spec(raw_str):
+        dy_meta = lookup_douyin_track_by_rel(raw_str)
+        if dy_meta is None:
+            _, dy_meta = resolve_douyin_bgm(raw_str)
+        if dy_meta is not None:
+            return {
+                "id": f"douyin:{int(dy_meta.get('index') or 0):03d}",
+                "bpm": float(dy_meta.get("bpm") or 112.0),
+                "dropAtSec": None,
+                "drumsFromBar": 2,
+                "beatsPerBar": 4,
+            }
+    stem = Path(raw_str.removeprefix("bgm/")).stem
     if bgm_library is not None and stem in bgm_library.TRACK_MAP:
         spec = bgm_library.TRACK_MAP[stem]
         return {

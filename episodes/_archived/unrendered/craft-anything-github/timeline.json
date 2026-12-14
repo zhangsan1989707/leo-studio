@@ -1,0 +1,1161 @@
+{
+  "slug": "craft-anything-github",
+  "title": "不到1个月狂飙4.5万星！给AI看一眼软件，直接帮你复刻一套",
+  "shortTitle": "1个月4.5万星AI复刻任何软件",
+  "coverTitle": [
+    "1月4.5万星",
+    "AI复刻全软件"
+  ],
+  "topic": "2026年10月底刚开源就狂飙 4.5 万星的纯 Rust 神器 storytold/craft-anything！指向任何网站、App 或小游戏，AI 自动研究原理并从零复刻出你的专属开源版！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "AI编程",
+    "效率神器"
+  ],
+  "pinQuestion": "如果给 AI 看一眼软件就能复刻一套免费专属版，你最想先复刻哪款？评论区打出软件名，要 GitHub 地址的直接打【开源】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "给 AI 看一眼任何网站或软件，直接从零帮你复刻一套专属版！刚开源不到三十天，GitHub 狂飙四万五千星！",
+      "visual": {
+        "kicker": "不到1个月 · 4.5万星新王",
+        "emphasis": [
+          "不到三十天",
+          "四万五千星"
+        ],
+        "redWords": [
+          "四万五千星"
+        ],
+        "video": {
+          "src": "episodes/craft-anything-github/clips/clip1_craft_clone.mp4",
+          "fallbackImage": "episodes/craft-anything-github/images/craft_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑未来感科技桌面，一只悬浮应用窗口被金色扫描光束透视拆解，瞬间在旁边重构出一套一模一样且闪耀翠绿光晕的全新独立软件界面",
+          "layout": "fullscreen",
+          "badge": "⭐ 30天狂飙 45K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "不到 1 个月狂飙 4.5 万星！",
+            "tone": "white",
+            "at": "四万五千星"
+          },
+          {
+            "text": "给 AI 看一眼任何软件！",
+            "tone": "yellow",
+            "at": "网站或软件"
+          },
+          {
+            "text": "直接从零帮你复刻一套！",
+            "tone": "red"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "网站或软件",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "四万五千星",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/craft-anything-github/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.06,
+      "durationInFrames": 272,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "给",
+          "startMs": 91,
+          "endMs": 368
+        },
+        {
+          "text": "AI",
+          "startMs": 460,
+          "endMs": 942
+        },
+        {
+          "text": "看",
+          "startMs": 952,
+          "endMs": 1116
+        },
+        {
+          "text": "一",
+          "startMs": 1116,
+          "endMs": 1188
+        },
+        {
+          "text": "眼",
+          "startMs": 1187,
+          "endMs": 1300
+        },
+        {
+          "text": "任何",
+          "startMs": 1320,
+          "endMs": 1576
+        },
+        {
+          "text": "网站",
+          "startMs": 1587,
+          "endMs": 1894
+        },
+        {
+          "text": "或",
+          "startMs": 1915,
+          "endMs": 2007
+        },
+        {
+          "text": "软件",
+          "startMs": 2017,
+          "endMs": 2365
+        },
+        {
+          "text": "直接",
+          "startMs": 2724,
+          "endMs": 2990
+        },
+        {
+          "text": "从",
+          "startMs": 3001,
+          "endMs": 3134
+        },
+        {
+          "text": "零帮",
+          "startMs": 3144,
+          "endMs": 3421
+        },
+        {
+          "text": "你",
+          "startMs": 3421,
+          "endMs": 3493
+        },
+        {
+          "text": "复刻",
+          "startMs": 3503,
+          "endMs": 3728
+        },
+        {
+          "text": "一套",
+          "startMs": 3728,
+          "endMs": 3943
+        },
+        {
+          "text": "专属版",
+          "startMs": 3964,
+          "endMs": 4415
+        },
+        {
+          "text": "刚",
+          "startMs": 4877,
+          "endMs": 5051
+        },
+        {
+          "text": "开源",
+          "startMs": 5061,
+          "endMs": 5358
+        },
+        {
+          "text": "不",
+          "startMs": 5359,
+          "endMs": 5441
+        },
+        {
+          "text": "到",
+          "startMs": 5441,
+          "endMs": 5554
+        },
+        {
+          "text": "三十",
+          "startMs": 5564,
+          "endMs": 5810
+        },
+        {
+          "text": "天",
+          "startMs": 5809,
+          "endMs": 6096
+        },
+        {
+          "text": "GitHub",
+          "startMs": 6363,
+          "endMs": 6855
+        },
+        {
+          "text": "狂飙",
+          "startMs": 6947,
+          "endMs": 7336
+        },
+        {
+          "text": "四万五千星",
+          "startMs": 7357,
+          "endMs": 8156
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-real",
+      "type": "media",
+      "narration": "直接看官方真实界面！你只要把目标网址或软件指给 Craft Anything，它先用真实工具拆解交互细节，再一步步对照原版打分验收！",
+      "visual": {
+        "kicker": "GitHub 官方真实界面",
+        "title": "自动拆解原版 → 逐页比对打分验收！",
+        "titleAt": "官方真实界面",
+        "emphasis": [
+          "官方真实界面",
+          "Craft Anything",
+          "拆解交互细节",
+          "对照原版打分"
+        ],
+        "redWords": [
+          "对照原版打分"
+        ],
+        "media": {
+          "src": "episodes/craft-anything-github/images/craft_ui_real.png",
+          "badge": "📸 GitHub 官方界面",
+          "caption": "storytold/craft-anything · 实时比对还原度与执行计划",
+          "aspect": "16:9",
+          "pan": "zoom-in",
+          "at": "官方真实界面"
+        },
+        "explain": {
+          "text": "100% 纯 Rust 引擎打造 · 自动列出哪里还没对齐，边测边修",
+          "at": "对照原版打分"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "Craft Anything",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/craft-anything-github/scene-2-media-real.mp3",
+      "durationInSeconds": 10.036,
+      "durationInFrames": 302,
+      "startFrame": 272,
+      "words": [
+        {
+          "text": "直接",
+          "startMs": 91,
+          "endMs": 357
+        },
+        {
+          "text": "看",
+          "startMs": 368,
+          "endMs": 511
+        },
+        {
+          "text": "官方",
+          "startMs": 532,
+          "endMs": 809
+        },
+        {
+          "text": "真实",
+          "startMs": 829,
+          "endMs": 1147
+        },
+        {
+          "text": "界面",
+          "startMs": 1157,
+          "endMs": 1505
+        },
+        {
+          "text": "你",
+          "startMs": 1967,
+          "endMs": 2080
+        },
+        {
+          "text": "只要",
+          "startMs": 2090,
+          "endMs": 2264
+        },
+        {
+          "text": "把",
+          "startMs": 2264,
+          "endMs": 2377
+        },
+        {
+          "text": "目标",
+          "startMs": 2398,
+          "endMs": 2634
+        },
+        {
+          "text": "网址",
+          "startMs": 2643,
+          "endMs": 3012
+        },
+        {
+          "text": "或",
+          "startMs": 3033,
+          "endMs": 3176
+        },
+        {
+          "text": "软件",
+          "startMs": 3186,
+          "endMs": 3575
+        },
+        {
+          "text": "指给",
+          "startMs": 3658,
+          "endMs": 3945
+        },
+        {
+          "text": "Craft",
+          "startMs": 3945,
+          "endMs": 4252
+        },
+        {
+          "text": "Anything",
+          "startMs": 4262,
+          "endMs": 4672
+        },
+        {
+          "text": "它",
+          "startMs": 5010,
+          "endMs": 5133
+        },
+        {
+          "text": "先",
+          "startMs": 5143,
+          "endMs": 5266
+        },
+        {
+          "text": "用",
+          "startMs": 5266,
+          "endMs": 5420
+        },
+        {
+          "text": "真实",
+          "startMs": 5441,
+          "endMs": 5718
+        },
+        {
+          "text": "工具",
+          "startMs": 5727,
+          "endMs": 6096
+        },
+        {
+          "text": "拆解",
+          "startMs": 6178,
+          "endMs": 6567
+        },
+        {
+          "text": "交互",
+          "startMs": 6588,
+          "endMs": 6813
+        },
+        {
+          "text": "细节",
+          "startMs": 6824,
+          "endMs": 7213
+        },
+        {
+          "text": "再",
+          "startMs": 7387,
+          "endMs": 7530
+        },
+        {
+          "text": "一",
+          "startMs": 7541,
+          "endMs": 7623
+        },
+        {
+          "text": "步步",
+          "startMs": 7623,
+          "endMs": 7859
+        },
+        {
+          "text": "对照",
+          "startMs": 7879,
+          "endMs": 8176
+        },
+        {
+          "text": "原版",
+          "startMs": 8186,
+          "endMs": 8514
+        },
+        {
+          "text": "打分",
+          "startMs": 8535,
+          "endMs": 8771
+        },
+        {
+          "text": "验收",
+          "startMs": 8781,
+          "endMs": 9088
+        }
+      ]
+    },
+    {
+      "id": "scene-3-stickman-how",
+      "type": "diagram",
+      "narration": "以前让 AI 仿写软件，基本都是照着截图瞎糊弄，按钮点下去全是假货！它采用干净间工程思路，不抄原码，而是看懂行为逻辑后彻底从零重写！",
+      "visual": {
+        "kicker": "核心黑科技",
+        "title": "告别假壳子：看懂逻辑后干净间重写！",
+        "titleAt": "干净间工程思路",
+        "emphasis": [
+          "照着截图瞎糊弄",
+          "干净间工程思路",
+          "彻底从零重写"
+        ],
+        "redWords": [
+          "全是假货",
+          "彻底从零重写"
+        ],
+        "diagram": {
+          "stageTag": "MOCKUP vs CLEAN-ROOM",
+          "lanes": [
+            {
+              "label": "普通 AI 截图仿写",
+              "status": "假壳子 · 一点就崩",
+              "tone": "red",
+              "at": "瞎糊弄",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🖼️",
+                  "label": "照图抄表皮",
+                  "sub": "只看静态 UI"
+                },
+                {
+                  "icon": "🎭",
+                  "label": "缺乏逻辑",
+                  "sub": "没有交互校验"
+                },
+                {
+                  "icon": "💥",
+                  "label": "按钮全假货",
+                  "sub": "一点击就报错"
+                }
+              ],
+              "metrics": [
+                "🎭 只能看不能用",
+                "💥 复杂交互全翻车"
+              ]
+            },
+            {
+              "label": "Craft Anything 工程重构",
+              "status": "干净间 · 边写边测",
+              "tone": "green",
+              "at": "彻底从零重写",
+              "nodes": [
+                {
+                  "icon": "🔍",
+                  "label": "行为探测",
+                  "sub": "拆解真实逻辑"
+                },
+                {
+                  "icon": "🦀",
+                  "label": "Agent 重写",
+                  "sub": "不抄原码从零写"
+                },
+                {
+                  "icon": "✅",
+                  "label": "逐页打分",
+                  "sub": "对照原版验收"
+                }
+              ],
+              "metrics": [
+                "🦀 MIT/Apache 双开源",
+                "✅ 跨平台真可用软件"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "看懂逻辑后干净间重写 · 边写边比对打分验收",
+            "tone": "green",
+            "at": "彻底从零重写"
+          }
+        }
+      },
+      "audioFile": "episodes/craft-anything-github/scene-3-stickman-how.mp3",
+      "durationInSeconds": 11.908,
+      "durationInFrames": 358,
+      "startFrame": 574,
+      "words": [
+        {
+          "text": "以前",
+          "startMs": 91,
+          "endMs": 347
+        },
+        {
+          "text": "让",
+          "startMs": 357,
+          "endMs": 603
+        },
+        {
+          "text": "AI",
+          "startMs": 696,
+          "endMs": 1178
+        },
+        {
+          "text": "仿写",
+          "startMs": 1177,
+          "endMs": 1413
+        },
+        {
+          "text": "软件",
+          "startMs": 1423,
+          "endMs": 1812
+        },
+        {
+          "text": "基本",
+          "startMs": 2027,
+          "endMs": 2324
+        },
+        {
+          "text": "都",
+          "startMs": 2335,
+          "endMs": 2427
+        },
+        {
+          "text": "是",
+          "startMs": 2427,
+          "endMs": 2509
+        },
+        {
+          "text": "照着",
+          "startMs": 2530,
+          "endMs": 2735
+        },
+        {
+          "text": "截图",
+          "startMs": 2745,
+          "endMs": 3011
+        },
+        {
+          "text": "瞎",
+          "startMs": 3011,
+          "endMs": 3165
+        },
+        {
+          "text": "糊弄",
+          "startMs": 3175,
+          "endMs": 3472
+        },
+        {
+          "text": "按钮",
+          "startMs": 3718,
+          "endMs": 4025
+        },
+        {
+          "text": "点",
+          "startMs": 4025,
+          "endMs": 4127
+        },
+        {
+          "text": "下去",
+          "startMs": 4138,
+          "endMs": 4527
+        },
+        {
+          "text": "全",
+          "startMs": 4620,
+          "endMs": 4927
+        },
+        {
+          "text": "是",
+          "startMs": 4927,
+          "endMs": 5040
+        },
+        {
+          "text": "假货",
+          "startMs": 5050,
+          "endMs": 5409
+        },
+        {
+          "text": "它",
+          "startMs": 5871,
+          "endMs": 6014
+        },
+        {
+          "text": "采用",
+          "startMs": 6025,
+          "endMs": 6332
+        },
+        {
+          "text": "干净",
+          "startMs": 6352,
+          "endMs": 6639
+        },
+        {
+          "text": "间",
+          "startMs": 6639,
+          "endMs": 6782
+        },
+        {
+          "text": "工程",
+          "startMs": 6803,
+          "endMs": 7059
+        },
+        {
+          "text": "思路",
+          "startMs": 7070,
+          "endMs": 7418
+        },
+        {
+          "text": "不",
+          "startMs": 7572,
+          "endMs": 7726
+        },
+        {
+          "text": "抄",
+          "startMs": 7725,
+          "endMs": 7899
+        },
+        {
+          "text": "原码",
+          "startMs": 7910,
+          "endMs": 8248
+        },
+        {
+          "text": "而是",
+          "startMs": 8535,
+          "endMs": 8842
+        },
+        {
+          "text": "看懂",
+          "startMs": 8852,
+          "endMs": 9118
+        },
+        {
+          "text": "行为",
+          "startMs": 9139,
+          "endMs": 9323
+        },
+        {
+          "text": "逻辑",
+          "startMs": 9334,
+          "endMs": 9590
+        },
+        {
+          "text": "后",
+          "startMs": 9590,
+          "endMs": 9867
+        },
+        {
+          "text": "彻底",
+          "startMs": 9959,
+          "endMs": 10348
+        },
+        {
+          "text": "从",
+          "startMs": 10369,
+          "endMs": 10502
+        },
+        {
+          "text": "零重",
+          "startMs": 10512,
+          "endMs": 10758
+        },
+        {
+          "text": "写",
+          "startMs": 10758,
+          "endMs": 10963
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-build",
+      "type": "video",
+      "narration": "每一步涉及高风险命令还会弹窗等你亲自点批准，不管是网站、桌面工具还是小游戏，都能看着它像流水线一样自动打磨成型！",
+      "visual": {
+        "kicker": "安全可控 · 边测边修",
+        "title": "网站 · 桌面软件 · 小游戏全自动打磨",
+        "titleAt": "自动打磨成型",
+        "emphasis": [
+          "亲自点批准",
+          "桌面工具",
+          "小游戏",
+          "自动打磨成型"
+        ],
+        "redWords": [
+          "亲自点批准"
+        ],
+        "video": {
+          "src": "episodes/craft-anything-github/clips/clip2_craft_engine.mp4",
+          "fallbackImage": "episodes/craft-anything-github/images/craft_demo_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：精密透明机械臂与金色数字蓝图逐层拼装出一个发光的现代软件窗口，并逐一亮起翠绿校验对勾",
+          "layout": "framed",
+          "badge": "⚙️ 纯 Rust 构建引擎",
+          "caption": "每步高亮还原进度 · 危险操作需人工审批",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "自动打磨成型",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/craft-anything-github/scene-4-video-build.mp3",
+      "durationInSeconds": 9.988,
+      "durationInFrames": 300,
+      "startFrame": 932,
+      "words": [
+        {
+          "text": "每",
+          "startMs": 91,
+          "endMs": 245
+        },
+        {
+          "text": "一",
+          "startMs": 245,
+          "endMs": 317
+        },
+        {
+          "text": "步",
+          "startMs": 316,
+          "endMs": 500
+        },
+        {
+          "text": "涉及",
+          "startMs": 521,
+          "endMs": 777
+        },
+        {
+          "text": "高",
+          "startMs": 798,
+          "endMs": 921
+        },
+        {
+          "text": "风险",
+          "startMs": 921,
+          "endMs": 1187
+        },
+        {
+          "text": "命令",
+          "startMs": 1198,
+          "endMs": 1536
+        },
+        {
+          "text": "还",
+          "startMs": 1618,
+          "endMs": 1772
+        },
+        {
+          "text": "会",
+          "startMs": 1771,
+          "endMs": 1863
+        },
+        {
+          "text": "弹窗",
+          "startMs": 1874,
+          "endMs": 2233
+        },
+        {
+          "text": "等",
+          "startMs": 2232,
+          "endMs": 2334
+        },
+        {
+          "text": "你",
+          "startMs": 2335,
+          "endMs": 2407
+        },
+        {
+          "text": "亲自",
+          "startMs": 2427,
+          "endMs": 2714
+        },
+        {
+          "text": "点",
+          "startMs": 2724,
+          "endMs": 2837
+        },
+        {
+          "text": "批准",
+          "startMs": 2837,
+          "endMs": 3165
+        },
+        {
+          "text": "不管",
+          "startMs": 3452,
+          "endMs": 3657
+        },
+        {
+          "text": "是",
+          "startMs": 3657,
+          "endMs": 3729
+        },
+        {
+          "text": "网站",
+          "startMs": 3739,
+          "endMs": 4098
+        },
+        {
+          "text": "桌面",
+          "startMs": 4446,
+          "endMs": 4712
+        },
+        {
+          "text": "工具",
+          "startMs": 4722,
+          "endMs": 5111
+        },
+        {
+          "text": "还是",
+          "startMs": 5204,
+          "endMs": 5440
+        },
+        {
+          "text": "小",
+          "startMs": 5450,
+          "endMs": 5624
+        },
+        {
+          "text": "游戏",
+          "startMs": 5624,
+          "endMs": 5942
+        },
+        {
+          "text": "都",
+          "startMs": 6228,
+          "endMs": 6351
+        },
+        {
+          "text": "能",
+          "startMs": 6351,
+          "endMs": 6433
+        },
+        {
+          "text": "看",
+          "startMs": 6443,
+          "endMs": 6638
+        },
+        {
+          "text": "着",
+          "startMs": 6638,
+          "endMs": 6884
+        },
+        {
+          "text": "它",
+          "startMs": 6976,
+          "endMs": 7140
+        },
+        {
+          "text": "像",
+          "startMs": 7140,
+          "endMs": 7253
+        },
+        {
+          "text": "流水线",
+          "startMs": 7263,
+          "endMs": 7693
+        },
+        {
+          "text": "一样",
+          "startMs": 7704,
+          "endMs": 7950
+        },
+        {
+          "text": "自动",
+          "startMs": 8032,
+          "endMs": 8360
+        },
+        {
+          "text": "打磨",
+          "startMs": 8370,
+          "endMs": 8647
+        },
+        {
+          "text": "成型",
+          "startMs": 8657,
+          "endMs": 9036
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "开源完全免费，支持 Mac、Windows 和 Linux，去 GitHub 搜仓库名就能直接下载体验！",
+      "visual": {
+        "kicker": "开源地址与安装",
+        "title": "GitHub 搜 storytold/craft-anything",
+        "titleAt": "直接下载体验",
+        "bgImage": "episodes/craft-anything-github/images/craft_github_card.png",
+        "emphasis": [
+          "开源完全免费",
+          "Mac",
+          "Windows",
+          "直接下载体验"
+        ],
+        "redWords": [
+          "开源完全免费"
+        ],
+        "file": "GitHub — storytold/craft-anything (45K+ ★)",
+        "code": [
+          "# 2026年10月底新开源 · 不到1个月暴涨 4.5 万星",
+          "github.com/storytold/craft-anything",
+          "",
+          "# 核心亮点",
+          "✓ 100% 纯 Rust 引擎，全平台客户端直接下载",
+          "✓ 自动探测目标软件行为 + 实时还原度验收",
+          "✓ MIT / Apache-2.0 双开源，免费上手"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "GitHub",
+            "volume": 0.55
+          }
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "GitHub",
+          "icon": "⭐",
+          "tone": "yellow"
+        }
+      },
+      "audioFile": "episodes/craft-anything-github/scene-5-code-install.mp3",
+      "durationInSeconds": 7.204,
+      "durationInFrames": 217,
+      "startFrame": 1232,
+      "words": [
+        {
+          "text": "开源",
+          "startMs": 91,
+          "endMs": 470
+        },
+        {
+          "text": "完全",
+          "startMs": 491,
+          "endMs": 737
+        },
+        {
+          "text": "免费",
+          "startMs": 747,
+          "endMs": 1136
+        },
+        {
+          "text": "支持",
+          "startMs": 1280,
+          "endMs": 1587
+        },
+        {
+          "text": "Mac",
+          "startMs": 1587,
+          "endMs": 1987
+        },
+        {
+          "text": "Windows",
+          "startMs": 2243,
+          "endMs": 2776
+        },
+        {
+          "text": "和",
+          "startMs": 2868,
+          "endMs": 3022
+        },
+        {
+          "text": "Linux",
+          "startMs": 3032,
+          "endMs": 3503
+        },
+        {
+          "text": "去",
+          "startMs": 3728,
+          "endMs": 3953
+        },
+        {
+          "text": "GitHub",
+          "startMs": 3954,
+          "endMs": 4415
+        },
+        {
+          "text": "搜",
+          "startMs": 4415,
+          "endMs": 4579
+        },
+        {
+          "text": "仓库",
+          "startMs": 4589,
+          "endMs": 4845
+        },
+        {
+          "text": "名",
+          "startMs": 4845,
+          "endMs": 5142
+        },
+        {
+          "text": "就",
+          "startMs": 5224,
+          "endMs": 5378
+        },
+        {
+          "text": "能",
+          "startMs": 5378,
+          "endMs": 5480
+        },
+        {
+          "text": "直接",
+          "startMs": 5491,
+          "endMs": 5716
+        },
+        {
+          "text": "下载",
+          "startMs": 5726,
+          "endMs": 5931
+        },
+        {
+          "text": "体验",
+          "startMs": 5941,
+          "endMs": 6269
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你最想复刻哪款软件？打在评论区，要地址打开源，关注省会员费！",
+      "visual": {
+        "kicker": "AI风向标 · 新星雷达",
+        "emphasis": [
+          "复刻哪款软件"
+        ],
+        "engagePrompt": {
+          "text": "打出想复刻的软件 · 要地址打【开源】👇",
+          "at": "打开源",
+          "icon": "🦀",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "不到 1 个月 4.5 万星：storytold/craft-anything",
+            "tone": "yellow"
+          },
+          {
+            "text": "纯 Rust 干净间引擎：分析原理 → 自动构建 → 逐页验收",
+            "tone": "cyan"
+          },
+          {
+            "text": "支持 Mac/Win/Linux 免费开源下载",
+            "tone": "green"
+          }
+        ],
+        "question": "你最想让 AI 帮你复刻哪款软件？评论区打出名字，要地址打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/craft-anything-github/scene-6-outro.mp3",
+      "durationInSeconds": 6.706,
+      "durationInFrames": 202,
+      "startFrame": 1449,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 327
+        },
+        {
+          "text": "最",
+          "startMs": 337,
+          "endMs": 480
+        },
+        {
+          "text": "想",
+          "startMs": 480,
+          "endMs": 623
+        },
+        {
+          "text": "复刻",
+          "startMs": 624,
+          "endMs": 1075
+        },
+        {
+          "text": "哪",
+          "startMs": 1095,
+          "endMs": 1269
+        },
+        {
+          "text": "款",
+          "startMs": 1269,
+          "endMs": 1402
+        },
+        {
+          "text": "软件",
+          "startMs": 1413,
+          "endMs": 1833
+        },
+        {
+          "text": "打",
+          "startMs": 2295,
+          "endMs": 2459
+        },
+        {
+          "text": "在",
+          "startMs": 2459,
+          "endMs": 2592
+        },
+        {
+          "text": "评论区",
+          "startMs": 2602,
+          "endMs": 3166
+        },
+        {
+          "text": "要",
+          "startMs": 3453,
+          "endMs": 3627
+        },
+        {
+          "text": "地址",
+          "startMs": 3637,
+          "endMs": 3924
+        },
+        {
+          "text": "打开源",
+          "startMs": 3945,
+          "endMs": 4447
+        },
+        {
+          "text": "关注",
+          "startMs": 4682,
+          "endMs": 5030
+        },
+        {
+          "text": "省",
+          "startMs": 5051,
+          "endMs": 5235
+        },
+        {
+          "text": "会员费",
+          "startMs": 5236,
+          "endMs": 5718
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cyber_drive.mp3",
+  "totalDurationInFrames": 1651
+}

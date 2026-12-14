@@ -320,7 +320,7 @@ def score_episode_script(ep: dict[str, Any]) -> dict[str, Any]:
         elif any(w in eff_q for w in ("你怎么看", "你觉得呢")):
             res_score += 6
             res_issues.append("互动提问为弱开放式（「你怎么看」），评论转化率偏低")
-            suggestions.append({"priority": "high", "dimension": "resonance", "text": "将「你怎么看」改为低门槛二选一/站队提问（如「A 还是 B，评论区扣 1 或 2」）"})
+            suggestions.append({"priority": "high", "dimension": "resonance", "text": "将「你怎么看」改为低门槛二选一/具体场景提问（如「A 还是 B，你更站哪一边？」）"})
         else:
             res_score += 13
             res_hl.append("已配置评论区互动提问")
@@ -394,13 +394,18 @@ def score_episode_script(ep: dict[str, Any]) -> dict[str, Any]:
     beat_hl: list[str] = []
     beat_issues: list[str] = []
 
-    raw_bgm = str(ep.get("bgm") or "").strip().removeprefix("bgm/").removesuffix(".mp3")
+    raw_bgm_orig = str(ep.get("bgm") or "").strip()
+    raw_bgm = raw_bgm_orig.removeprefix("bgm/").removesuffix(".mp3")
     preferred_bgms = _TRACK_BEST_BGM.get(track, ["tech_pulse", "suspense_reveal"])
     track_spec = bgm_library.TRACK_MAP.get(raw_bgm) if bgm_library else None
+    is_douyin_bgm = raw_bgm_orig.lower().startswith(("douyin:", "douyin_bgm/"))
 
     if raw_bgm and raw_bgm not in ("random", "auto"):
         beat_score += 14
-        if raw_bgm in preferred_bgms:
+        if is_douyin_bgm:
+            beat_score += 12
+            beat_hl.append(f"已指定抖音收藏曲库 BGM：{raw_bgm_orig}")
+        elif raw_bgm in preferred_bgms:
             beat_score += 14
             beat_hl.append(f"BGM「{raw_bgm}」与赛道 {track} 情绪高度契合")
         elif track_spec:

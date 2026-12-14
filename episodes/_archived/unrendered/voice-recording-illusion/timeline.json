@@ -1,0 +1,1085 @@
+{
+  "slug": "voice-recording-illusion",
+  "title": "为什么听录音里的自己，总觉得极其难听？",
+  "coverTitle": [
+    "自己录音巨难听",
+    "头骨骗了你！"
+  ],
+  "topic": "你的头骨一直在给你开「百万声卡」美颜！",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "claude",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "neural_flow",
+  "bgmVolume": 0.38,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "hook",
+      "narration": "每次听自己发的微信语音，是不是觉得又尖又怪、尬到脚趾抠地？不是录音机坏了，是你的头骨一直在给你开声卡美颜！",
+      "visual": {
+        "kicker": "全员社死",
+        "bgImage": "episodes/voice-recording-illusion/images/studio_mic.jpg",
+        "emphasis": [
+          "微信语音",
+          "头骨",
+          "声卡美颜"
+        ],
+        "redWords": [
+          "又尖又怪",
+          "尬到脚趾抠地"
+        ],
+        "lines": [
+          {
+            "text": "听自己语音为何极其难听？",
+            "tone": "red",
+            "at": "微信语音"
+          },
+          {
+            "text": "又尖又怪尬到抠地",
+            "tone": "white",
+            "at": "又尖又怪"
+          },
+          {
+            "text": "其实是头骨开了美颜！",
+            "tone": "yellow",
+            "at": "声卡美颜"
+          }
+        ],
+        "stat": {
+          "value": 2,
+          "suffix": "条通道",
+          "label": "平时听自己说话，声音同时走两条路进耳朵",
+          "at": "头骨"
+        },
+        "sticker": {
+          "emoji": "🎙️",
+          "text": "声卡美颜",
+          "at": "声卡美颜"
+        }
+      },
+      "audioFile": "episodes/voice-recording-illusion/scene-1-hook.mp3",
+      "durationInSeconds": 8.772,
+      "durationInFrames": 264,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "每次",
+          "startMs": 91,
+          "endMs": 401
+        },
+        {
+          "text": "听",
+          "startMs": 412,
+          "endMs": 546
+        },
+        {
+          "text": "自己",
+          "startMs": 567,
+          "endMs": 701
+        },
+        {
+          "text": "发",
+          "startMs": 711,
+          "endMs": 825
+        },
+        {
+          "text": "的",
+          "startMs": 825,
+          "endMs": 887
+        },
+        {
+          "text": "微信",
+          "startMs": 907,
+          "endMs": 1196
+        },
+        {
+          "text": "语音",
+          "startMs": 1207,
+          "endMs": 1548
+        },
+        {
+          "text": "是不是",
+          "startMs": 1817,
+          "endMs": 2158
+        },
+        {
+          "text": "觉得",
+          "startMs": 2168,
+          "endMs": 2344
+        },
+        {
+          "text": "又",
+          "startMs": 2364,
+          "endMs": 2550
+        },
+        {
+          "text": "尖",
+          "startMs": 2550,
+          "endMs": 2684
+        },
+        {
+          "text": "又",
+          "startMs": 2695,
+          "endMs": 2860
+        },
+        {
+          "text": "怪",
+          "startMs": 2860,
+          "endMs": 3129
+        },
+        {
+          "text": "尬到",
+          "startMs": 3345,
+          "endMs": 3614
+        },
+        {
+          "text": "脚趾",
+          "startMs": 3635,
+          "endMs": 3924
+        },
+        {
+          "text": "抠地",
+          "startMs": 3934,
+          "endMs": 4275
+        },
+        {
+          "text": "不是",
+          "startMs": 4742,
+          "endMs": 4959
+        },
+        {
+          "text": "录音机",
+          "startMs": 4969,
+          "endMs": 5238
+        },
+        {
+          "text": "坏",
+          "startMs": 5248,
+          "endMs": 5455
+        },
+        {
+          "text": "了",
+          "startMs": 5455,
+          "endMs": 5651
+        },
+        {
+          "text": "是",
+          "startMs": 5950,
+          "endMs": 6157
+        },
+        {
+          "text": "你",
+          "startMs": 6157,
+          "endMs": 6240
+        },
+        {
+          "text": "的",
+          "startMs": 6240,
+          "endMs": 6312
+        },
+        {
+          "text": "头骨",
+          "startMs": 6322,
+          "endMs": 6715
+        },
+        {
+          "text": "一直",
+          "startMs": 6798,
+          "endMs": 7005
+        },
+        {
+          "text": "在",
+          "startMs": 7014,
+          "endMs": 7117
+        },
+        {
+          "text": "给",
+          "startMs": 7118,
+          "endMs": 7180
+        },
+        {
+          "text": "你",
+          "startMs": 7180,
+          "endMs": 7232
+        },
+        {
+          "text": "开",
+          "startMs": 7242,
+          "endMs": 7345
+        },
+        {
+          "text": "声卡",
+          "startMs": 7345,
+          "endMs": 7541
+        },
+        {
+          "text": "美颜",
+          "startMs": 7552,
+          "endMs": 7872
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-mic",
+      "type": "media",
+      "narration": "别人听你说话或麦克风录音时，声音只走空气传播。空气是糟糕的低音导体，会滤掉低频浑厚感，听起来就单薄尖细！",
+      "visual": {
+        "kicker": "第一条路",
+        "title": "空气传导：最真实的「素颜声」",
+        "titleAt": "空气传播",
+        "emphasis": [
+          "麦克风录音",
+          "空气传播"
+        ],
+        "redWords": [],
+        "media": {
+          "src": "episodes/voice-recording-illusion/images/studio_mic.jpg",
+          "aspect": "4:3",
+          "badge": "录音室麦克风实拍",
+          "caption": "麦克风和外人一样，只能录到「空气传导」的声波",
+          "pan": "zoom-in",
+          "at": "麦克风"
+        },
+        "explain": {
+          "text": "残酷真相：录音里的声音，才是别人每天听到的你"
+        }
+      },
+      "audioFile": "episodes/voice-recording-illusion/scene-2-media-mic.mp3",
+      "durationInSeconds": 9.172,
+      "durationInFrames": 276,
+      "startFrame": 264,
+      "words": [
+        {
+          "text": "别人",
+          "startMs": 91,
+          "endMs": 308
+        },
+        {
+          "text": "听",
+          "startMs": 329,
+          "endMs": 432
+        },
+        {
+          "text": "你",
+          "startMs": 432,
+          "endMs": 494
+        },
+        {
+          "text": "说话",
+          "startMs": 505,
+          "endMs": 949
+        },
+        {
+          "text": "或",
+          "startMs": 1042,
+          "endMs": 1218
+        },
+        {
+          "text": "麦克风",
+          "startMs": 1228,
+          "endMs": 1559
+        },
+        {
+          "text": "录音",
+          "startMs": 1569,
+          "endMs": 1807
+        },
+        {
+          "text": "时",
+          "startMs": 1806,
+          "endMs": 2126
+        },
+        {
+          "text": "声音",
+          "startMs": 2292,
+          "endMs": 2633
+        },
+        {
+          "text": "只",
+          "startMs": 2643,
+          "endMs": 2788
+        },
+        {
+          "text": "走",
+          "startMs": 2788,
+          "endMs": 2902
+        },
+        {
+          "text": "空气",
+          "startMs": 2922,
+          "endMs": 3170
+        },
+        {
+          "text": "传播",
+          "startMs": 3180,
+          "endMs": 3531
+        },
+        {
+          "text": "空气",
+          "startMs": 3998,
+          "endMs": 4349
+        },
+        {
+          "text": "是",
+          "startMs": 4370,
+          "endMs": 4463
+        },
+        {
+          "text": "糟糕",
+          "startMs": 4473,
+          "endMs": 4731
+        },
+        {
+          "text": "的",
+          "startMs": 4731,
+          "endMs": 4834
+        },
+        {
+          "text": "低音",
+          "startMs": 4855,
+          "endMs": 5062
+        },
+        {
+          "text": "导体",
+          "startMs": 5072,
+          "endMs": 5465
+        },
+        {
+          "text": "会",
+          "startMs": 5651,
+          "endMs": 5806
+        },
+        {
+          "text": "滤掉",
+          "startMs": 5806,
+          "endMs": 6044
+        },
+        {
+          "text": "低频",
+          "startMs": 6064,
+          "endMs": 6312
+        },
+        {
+          "text": "浑厚感",
+          "startMs": 6312,
+          "endMs": 6777
+        },
+        {
+          "text": "听",
+          "startMs": 7014,
+          "endMs": 7210
+        },
+        {
+          "text": "起来",
+          "startMs": 7211,
+          "endMs": 7469
+        },
+        {
+          "text": "就",
+          "startMs": 7490,
+          "endMs": 7593
+        },
+        {
+          "text": "单薄",
+          "startMs": 7603,
+          "endMs": 7861
+        },
+        {
+          "text": "尖细",
+          "startMs": 7872,
+          "endMs": 8213
+        }
+      ]
+    },
+    {
+      "id": "scene-3-media-ear",
+      "type": "media",
+      "narration": "但你自己说话时，声带震动直接穿过下巴和颅骨传到内耳耳蜗！骨骼超级擅长传低频，等于免费叠加了一层低音炮混响！",
+      "visual": {
+        "kicker": "第二条路",
+        "title": "骨传导：自带「百万低音炮」",
+        "titleAt": "骨",
+        "emphasis": [
+          "下巴和颅骨",
+          "内耳耳蜗",
+          "低音炮混响"
+        ],
+        "redWords": [],
+        "media": {
+          "src": "episodes/voice-recording-illusion/images/ear_cochlea.jpg",
+          "aspect": "4:3",
+          "badge": "人耳耳蜗结构图",
+          "caption": "骨骼震动直接绕过耳膜，把低频共振送进耳蜗",
+          "pan": "pan-right",
+          "at": "耳蜗"
+        },
+        "explain": {
+          "text": "头骨自带天然低音增强，让你误以为自己声音很磁性",
+          "at": "低音炮"
+        }
+      },
+      "audioFile": "episodes/voice-recording-illusion/scene-3-media-ear.mp3",
+      "durationInSeconds": 9.676,
+      "durationInFrames": 291,
+      "startFrame": 540,
+      "words": [
+        {
+          "text": "但",
+          "startMs": 91,
+          "endMs": 225
+        },
+        {
+          "text": "你",
+          "startMs": 226,
+          "endMs": 309
+        },
+        {
+          "text": "自己",
+          "startMs": 319,
+          "endMs": 495
+        },
+        {
+          "text": "说话",
+          "startMs": 505,
+          "endMs": 825
+        },
+        {
+          "text": "时",
+          "startMs": 825,
+          "endMs": 1166
+        },
+        {
+          "text": "声带",
+          "startMs": 1372,
+          "endMs": 1713
+        },
+        {
+          "text": "震动",
+          "startMs": 1724,
+          "endMs": 2137
+        },
+        {
+          "text": "直接",
+          "startMs": 2230,
+          "endMs": 2540
+        },
+        {
+          "text": "穿过",
+          "startMs": 2550,
+          "endMs": 2777
+        },
+        {
+          "text": "下巴",
+          "startMs": 2798,
+          "endMs": 3211
+        },
+        {
+          "text": "和",
+          "startMs": 3232,
+          "endMs": 3356
+        },
+        {
+          "text": "颅骨",
+          "startMs": 3366,
+          "endMs": 3604
+        },
+        {
+          "text": "传到",
+          "startMs": 3604,
+          "endMs": 3862
+        },
+        {
+          "text": "内耳耳蜗",
+          "startMs": 3883,
+          "endMs": 4482
+        },
+        {
+          "text": "骨骼",
+          "startMs": 4938,
+          "endMs": 5269
+        },
+        {
+          "text": "超级",
+          "startMs": 5289,
+          "endMs": 5640
+        },
+        {
+          "text": "擅长",
+          "startMs": 5651,
+          "endMs": 5940
+        },
+        {
+          "text": "传",
+          "startMs": 5961,
+          "endMs": 6106
+        },
+        {
+          "text": "低频",
+          "startMs": 6105,
+          "endMs": 6487
+        },
+        {
+          "text": "等于",
+          "startMs": 6756,
+          "endMs": 6983
+        },
+        {
+          "text": "免费",
+          "startMs": 6994,
+          "endMs": 7335
+        },
+        {
+          "text": "叠加",
+          "startMs": 7345,
+          "endMs": 7593
+        },
+        {
+          "text": "了",
+          "startMs": 7593,
+          "endMs": 7655
+        },
+        {
+          "text": "一",
+          "startMs": 7665,
+          "endMs": 7737
+        },
+        {
+          "text": "层",
+          "startMs": 7738,
+          "endMs": 7976
+        },
+        {
+          "text": "低音炮",
+          "startMs": 7996,
+          "endMs": 8347
+        },
+        {
+          "text": "混响",
+          "startMs": 8357,
+          "endMs": 8708
+        }
+      ]
+    },
+    {
+      "id": "scene-4-versus",
+      "type": "versus",
+      "narration": "对比一下差距多大：脑海里的自己是空气加骨传导双重美颜；录音机只录空气声，瞬间卸掉低音滤镜，大脑自然接受不了！",
+      "visual": {
+        "kicker": "真相对比",
+        "title": "你以为的自己 vs 真实录音",
+        "emphasis": [
+          "双重美颜",
+          "低音滤镜"
+        ],
+        "redWords": [
+          "接受不了"
+        ],
+        "left": {
+          "name": "录音里的声音",
+          "tag": "纯空气传导",
+          "badge": "零滤镜素颜",
+          "at": "录音机",
+          "points": [
+            {
+              "text": "缺少颅骨共振的低频加持",
+              "at": "卸掉低音"
+            },
+            {
+              "text": "音调偏高偏薄，陌生感拉满",
+              "at": "接受不了"
+            }
+          ]
+        },
+        "right": {
+          "name": "你听到的自己",
+          "tag": "空气 + 骨传导",
+          "badge": "自带低音炮",
+          "at": "双重美颜",
+          "points": [
+            {
+              "text": "颅骨震动疯狂补足低音厚度"
+            },
+            {
+              "text": "从小听到大，早已习惯美颜版",
+              "at": "双重美颜"
+            }
+          ]
+        },
+        "verdict": {
+          "text": "其实并不难听，只是大脑触发了「陌生警报」",
+          "at": "接受不了"
+        },
+        "bgImage": "episodes/voice-recording-illusion/images/studio_mic.jpg"
+      },
+      "audioFile": "episodes/voice-recording-illusion/scene-4-versus.mp3",
+      "durationInSeconds": 9.508,
+      "durationInFrames": 286,
+      "startFrame": 831,
+      "words": [
+        {
+          "text": "对比",
+          "startMs": 91,
+          "endMs": 329
+        },
+        {
+          "text": "一下",
+          "startMs": 339,
+          "endMs": 535
+        },
+        {
+          "text": "差距",
+          "startMs": 556,
+          "endMs": 794
+        },
+        {
+          "text": "多",
+          "startMs": 804,
+          "endMs": 918
+        },
+        {
+          "text": "大",
+          "startMs": 918,
+          "endMs": 1145
+        },
+        {
+          "text": "脑海",
+          "startMs": 1476,
+          "endMs": 1817
+        },
+        {
+          "text": "里",
+          "startMs": 1817,
+          "endMs": 1879
+        },
+        {
+          "text": "的",
+          "startMs": 1878,
+          "endMs": 1940
+        },
+        {
+          "text": "自己",
+          "startMs": 1951,
+          "endMs": 2147
+        },
+        {
+          "text": "是",
+          "startMs": 2147,
+          "endMs": 2467
+        },
+        {
+          "text": "空气",
+          "startMs": 2571,
+          "endMs": 2953
+        },
+        {
+          "text": "加骨",
+          "startMs": 2953,
+          "endMs": 3211
+        },
+        {
+          "text": "传导",
+          "startMs": 3222,
+          "endMs": 3542
+        },
+        {
+          "text": "双重",
+          "startMs": 3562,
+          "endMs": 3882
+        },
+        {
+          "text": "美颜",
+          "startMs": 3893,
+          "endMs": 4244
+        },
+        {
+          "text": "录音机",
+          "startMs": 4554,
+          "endMs": 5071
+        },
+        {
+          "text": "只",
+          "startMs": 5091,
+          "endMs": 5246
+        },
+        {
+          "text": "录空",
+          "startMs": 5246,
+          "endMs": 5494
+        },
+        {
+          "text": "气声",
+          "startMs": 5505,
+          "endMs": 5918
+        },
+        {
+          "text": "瞬间",
+          "startMs": 6052,
+          "endMs": 6486
+        },
+        {
+          "text": "卸掉",
+          "startMs": 6496,
+          "endMs": 6723
+        },
+        {
+          "text": "低音",
+          "startMs": 6744,
+          "endMs": 6940
+        },
+        {
+          "text": "滤镜",
+          "startMs": 6951,
+          "endMs": 7271
+        },
+        {
+          "text": "大脑",
+          "startMs": 7488,
+          "endMs": 7777
+        },
+        {
+          "text": "自然",
+          "startMs": 7798,
+          "endMs": 8087
+        },
+        {
+          "text": "接受",
+          "startMs": 8098,
+          "endMs": 8284
+        },
+        {
+          "text": "不了",
+          "startMs": 8294,
+          "endMs": 8552
+        }
+      ]
+    },
+    {
+      "id": "scene-5-quote",
+      "type": "quote",
+      "narration": "心理学把这叫声音对抗效应。其实别人早就听习惯了，根本不觉得难听，嫌弃你的只有被低音滤镜宠坏的你自己！",
+      "visual": {
+        "kicker": "心理学解释",
+        "title": "其实别人根本不觉得难听",
+        "titleAt": "心理学",
+        "emphasis": [
+          "声音对抗效应",
+          "根本不觉得难听"
+        ],
+        "redWords": [
+          "宠坏的你自己"
+        ],
+        "quote": {
+          "badge": "心理学真相",
+          "text": "你讨厌录音里的声音，不是因为它真的难听，而是因为它打破了你大脑维持了几十年的「自我声音滤镜」。",
+          "author": "听觉心理学研究",
+          "role": "Voice Confrontation 声音对抗效应",
+          "at": "声音对抗效应"
+        },
+        "explain": {
+          "text": "多听几次自己的录音，大脑适应后尴尬感就会消失",
+          "at": "宠坏"
+        },
+        "bgImage": "episodes/voice-recording-illusion/images/studio_mic.jpg"
+      },
+      "audioFile": "episodes/voice-recording-illusion/scene-5-quote.mp3",
+      "durationInSeconds": 8.524,
+      "durationInFrames": 256,
+      "startFrame": 1117,
+      "words": [
+        {
+          "text": "心理学",
+          "startMs": 91,
+          "endMs": 680
+        },
+        {
+          "text": "把",
+          "startMs": 701,
+          "endMs": 804
+        },
+        {
+          "text": "这",
+          "startMs": 804,
+          "endMs": 887
+        },
+        {
+          "text": "叫",
+          "startMs": 897,
+          "endMs": 990
+        },
+        {
+          "text": "声音",
+          "startMs": 1011,
+          "endMs": 1300
+        },
+        {
+          "text": "对抗",
+          "startMs": 1310,
+          "endMs": 1558
+        },
+        {
+          "text": "效应",
+          "startMs": 1569,
+          "endMs": 1920
+        },
+        {
+          "text": "其实",
+          "startMs": 2386,
+          "endMs": 2665
+        },
+        {
+          "text": "别人",
+          "startMs": 2676,
+          "endMs": 2852
+        },
+        {
+          "text": "早就",
+          "startMs": 2872,
+          "endMs": 3058
+        },
+        {
+          "text": "听习惯",
+          "startMs": 3068,
+          "endMs": 3440
+        },
+        {
+          "text": "了",
+          "startMs": 3440,
+          "endMs": 3605
+        },
+        {
+          "text": "根本",
+          "startMs": 3905,
+          "endMs": 4143
+        },
+        {
+          "text": "不",
+          "startMs": 4153,
+          "endMs": 4236
+        },
+        {
+          "text": "觉得",
+          "startMs": 4236,
+          "endMs": 4370
+        },
+        {
+          "text": "难听",
+          "startMs": 4380,
+          "endMs": 4793
+        },
+        {
+          "text": "嫌弃",
+          "startMs": 5124,
+          "endMs": 5496
+        },
+        {
+          "text": "你",
+          "startMs": 5506,
+          "endMs": 5599
+        },
+        {
+          "text": "的",
+          "startMs": 5599,
+          "endMs": 5868
+        },
+        {
+          "text": "只有",
+          "startMs": 5961,
+          "endMs": 6219
+        },
+        {
+          "text": "被",
+          "startMs": 6229,
+          "endMs": 6343
+        },
+        {
+          "text": "低音",
+          "startMs": 6364,
+          "endMs": 6581
+        },
+        {
+          "text": "滤镜",
+          "startMs": 6581,
+          "endMs": 6788
+        },
+        {
+          "text": "宠坏",
+          "startMs": 6808,
+          "endMs": 7087
+        },
+        {
+          "text": "的",
+          "startMs": 7087,
+          "endMs": 7139
+        },
+        {
+          "text": "你",
+          "startMs": 7149,
+          "endMs": 7221
+        },
+        {
+          "text": "自己",
+          "startMs": 7231,
+          "endMs": 7572
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你敢点开听自己的微信语音吗？敢听扣一，社死扣二，转给朋友测！",
+      "visual": {
+        "kicker": "互动一下",
+        "title": "3 句话看懂「语音社死」",
+        "emphasis": [],
+        "redWords": [],
+        "checklist": [
+          {
+            "text": "录音 = 纯空气传导（真实素颜版）"
+          },
+          {
+            "text": "自听 = 空气 + 颅骨共振（低音美颜版）"
+          },
+          {
+            "text": "别人早就习惯你的原声，不必焦虑"
+          }
+        ],
+        "question": "你敢点开听自己的微信语音吗？敢听扣 1，一听就社死扣 2！",
+        "cta": "关注@AI风向标 每天解锁一个反直觉冷知识",
+        "engagePrompt": {
+          "text": "敢听扣 1 / 一听就社死扣 2 👇",
+          "at": "敢听扣一",
+          "icon": "🎤",
+          "tone": "yellow"
+        }
+      },
+      "audioFile": "episodes/voice-recording-illusion/scene-6-outro.mp3",
+      "durationInSeconds": 5.77,
+      "durationInFrames": 174,
+      "startFrame": 1373,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 349
+        },
+        {
+          "text": "敢",
+          "startMs": 350,
+          "endMs": 453
+        },
+        {
+          "text": "点",
+          "startMs": 453,
+          "endMs": 515
+        },
+        {
+          "text": "开听",
+          "startMs": 525,
+          "endMs": 794
+        },
+        {
+          "text": "自己",
+          "startMs": 804,
+          "endMs": 959
+        },
+        {
+          "text": "的",
+          "startMs": 959,
+          "endMs": 1021
+        },
+        {
+          "text": "微信",
+          "startMs": 1042,
+          "endMs": 1280
+        },
+        {
+          "text": "语音",
+          "startMs": 1290,
+          "endMs": 1476
+        },
+        {
+          "text": "吗",
+          "startMs": 1476,
+          "endMs": 1776
+        },
+        {
+          "text": "敢",
+          "startMs": 2221,
+          "endMs": 2428
+        },
+        {
+          "text": "听",
+          "startMs": 2428,
+          "endMs": 2583
+        },
+        {
+          "text": "扣",
+          "startMs": 2593,
+          "endMs": 2769
+        },
+        {
+          "text": "一",
+          "startMs": 2769,
+          "endMs": 2986
+        },
+        {
+          "text": "社",
+          "startMs": 3223,
+          "endMs": 3450
+        },
+        {
+          "text": "死扣",
+          "startMs": 3461,
+          "endMs": 3750
+        },
+        {
+          "text": "二",
+          "startMs": 3750,
+          "endMs": 3926
+        },
+        {
+          "text": "转给",
+          "startMs": 4122,
+          "endMs": 4380
+        },
+        {
+          "text": "朋友",
+          "startMs": 4390,
+          "endMs": 4586
+        },
+        {
+          "text": "测",
+          "startMs": 4587,
+          "endMs": 4783
+        }
+      ]
+    }
+  ],
+  "shortTitle": "为何听自己微信语音极其难听",
+  "tags": [
+    "人体冷知识",
+    "心理科普",
+    "硬核科普",
+    "反常识科普",
+    "涨知识"
+  ],
+  "pinQuestion": "老实交代，你敢不敢点开听自己刚发的微信语音？敢听扣 1，听一秒就社死扣 2！",
+  "contentFormat": "short",
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/neural_flow.mp3",
+  "totalDurationInFrames": 1547
+}

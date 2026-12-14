@@ -1,0 +1,257 @@
+{
+  "slug": "apple-2027-mega-launch-siri",
+  "title": "苹果憋出史上最大新品潮！一年6款iPhone加AI眼镜，Siri全面反攻",
+  "shortTitle": "苹果2027史上最大新品潮曝光",
+  "coverTitle": [
+    "苹果最大新品潮",
+    "Siri反攻"
+  ],
+  "coverImage": "episodes/apple-2027-mega-launch-siri/images/photo-01-apple-park.jpg",
+  "brollQueries": [
+    "smartphone",
+    "futuristic glasses",
+    "technology",
+    "microchip",
+    "city night"
+  ],
+  "topic": "彭博古尔曼重磅曝光：2027年iPhone 20周年苹果将推出史上最大规模新品潮，一年6款新iPhone、首款AI智能眼镜、摄像头AirPods、M7芯片与桌面机器人，Siri成对抗OpenAI与Meta核心。",
+  "tags": [
+    "苹果",
+    "iPhone20",
+    "AI智能眼镜",
+    "Siri",
+    "科技热点"
+  ],
+  "pinQuestion": "苹果2027年憋出6款iPhone加AI智能眼镜，你最期待哪一个？1. 等秋季四边弧形屏iPhone 20 Pro  2. 冲AI智能眼镜和摄像头AirPods  3. 先观望Siri到底能不能打过OpenAI。评论区打数字说说！",
+  "contentTrack": "ai_frontier",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "apple",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+20%",
+  "bgm": "douyin:186",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "media",
+      "narration": "难怪库克憋了一整年不急着出牌！彭博刚刚曝光，明年苹果要掀起史上最大规模新品潮，一年狂发六款手机加智能眼镜，全靠新西里反攻！",
+      "visual": {
+        "kicker": "重磅爆料 · iPhone 20周年大潮",
+        "title": "苹果史上最大新品潮！一年6款iPhone",
+        "titleAt": "史上最大规模",
+        "bgImage": "episodes/apple-2027-mega-launch-siri/images/photo-01-apple-park.jpg",
+        "emphasis": [
+          "史上最大规模新品潮",
+          "一年狂发六款手机",
+          "全靠新西里反攻"
+        ],
+        "redWords": [
+          "史上最大规模",
+          "六款手机"
+        ],
+        "media": {
+          "src": "episodes/apple-2027-mega-launch-siri/images/photo-01-apple-park.jpg",
+          "aspect": "16:9",
+          "badge": "彭博社《Power On》· 12月13日爆料",
+          "caption": "2027 年 iPhone 问世 20 周年，几乎所有主力产品线全线爆发",
+          "pan": "zoom-in",
+          "at": "彭博"
+        },
+        "explain": {
+          "text": "手机、电脑、眼镜、耳机、桌面机器人全面铺开，Siri 成唯一统一核心",
+          "at": "智能眼镜"
+        },
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "彭博",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "史上最大规模",
+            "volume": 0.68,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-roadmap",
+      "type": "media",
+      "narration": "先看时间表有多密：明年三月前先发十八和十八e，内存直接拉到九吉；秋季二十周年直接跳号发二十Pro，用上四边弧形无边框玻璃！",
+      "visual": {
+        "kicker": "全年发机数量创历史纪录",
+        "title": "3月先发18系，秋季跳号iPhone 20",
+        "titleAt": "明年三月前",
+        "bgImage": "episodes/apple-2027-mega-launch-siri/images/photo-02-apple-park-2022.jpg",
+        "emphasis": [
+          "明年三月前",
+          "内存直接拉到九吉",
+          "四边弧形无边框玻璃"
+        ],
+        "redWords": [
+          "跳号发二十Pro",
+          "无边框玻璃"
+        ],
+        "media": {
+          "src": "episodes/apple-2027-mega-launch-siri/images/chart-01-apple-2027-roadmap.png",
+          "aspect": "16:9",
+          "badge": "2027 全年新品路线图",
+          "caption": "iPhone 18/18e + Air 2 + iPhone 20 Pro/Max + 折叠屏 Duo 2",
+          "pan": "zoom-in",
+          "at": "时间表"
+        },
+        "explain": {
+          "text": "同期还将发布全新 MacBook Neo、M6 Air 与 M7 芯片家族",
+          "at": "无边框"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "九吉",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "二十Pro",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-ai-hardware",
+      "type": "collage",
+      "narration": "更狠的是冲着人工智能来的三件新武器：年中发布首款智能眼镜，耳机柄里塞进摄像头看世界，年底还要端出桌面机器人设备！",
+      "visual": {
+        "kicker": "正面迎战 OpenAI 与 Meta",
+        "bgImage": "episodes/apple-2027-mega-launch-siri/images/photo-01-apple-park.jpg",
+        "emphasis": [
+          "首款智能眼镜",
+          "耳机柄里塞进摄像头",
+          "桌面机器人设备"
+        ],
+        "redWords": [
+          "三件新武器",
+          "首款智能眼镜"
+        ],
+        "collage": {
+          "masthead": "苹果 2027 AI 硬件杀招",
+          "issue": "APPLE INTELLIGENCE",
+          "headline": "AI眼镜 + 摄像头耳机 + 桌面机器人",
+          "subhead": "用全场景硬件入口，把 Siri 变成你的眼睛和耳朵",
+          "palette": "dark",
+          "stamp": {
+            "text": "全线反攻",
+            "at": "首款智能眼镜"
+          },
+          "items": [
+            {
+              "tag": "杀招 01 · AI 智能眼镜 + 摄像头耳机",
+              "title": "WWDC 有望首秀智能眼镜，AirPods 集成摄像头支持视觉智能实时问答。",
+              "stat": "视觉AI",
+              "src": "episodes/apple-2027-mega-launch-siri/images/photo-03-iphone.jpg",
+              "at": "首款智能眼镜"
+            },
+            {
+              "tag": "杀招 02 · M7 芯片 + 桌面机器人",
+              "title": "HomeView 机器人版进军客厅，自研新服务器全面提速苹果智能响应。",
+              "stat": "M7算力",
+              "src": "episodes/apple-2027-mega-launch-siri/images/photo-02-apple-park-2022.jpg",
+              "at": "桌面机器人"
+            }
+          ],
+          "summary": {
+            "text": "OpenAI 首款硬件刚推迟到 2027，苹果直接亮出全生态王炸",
+            "at": "桌面机器人"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "首款智能眼镜",
+            "volume": 0.58
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-logic",
+      "type": "media",
+      "narration": "说白了，大模型巨头想造硬件卡在供应链，而苹果攥着二十亿台设备，只要新西里配合自研服务器真变聪明，入口优势依然无解！",
+      "visual": {
+        "kicker": "底层商业逻辑",
+        "title": "20亿设备在手，苹果打的是入口保卫战",
+        "titleAt": "二十亿台设备",
+        "bgImage": "episodes/apple-2027-mega-launch-siri/images/photo-02-apple-park-2022.jpg",
+        "emphasis": [
+          "二十亿台设备",
+          "自研服务器",
+          "入口优势依然无解"
+        ],
+        "redWords": [
+          "二十亿台设备",
+          "入口优势"
+        ],
+        "media": {
+          "src": "episodes/apple-2027-mega-launch-siri/images/photo-03-iphone.jpg",
+          "aspect": "16:9",
+          "badge": "换机避坑提醒",
+          "caption": "刚需可等明年3月 iPhone 18，追求十年大改款直接等秋季 iPhone 20 Pro",
+          "pan": "pan-right",
+          "at": "二十亿"
+        },
+        "explain": {
+          "text": "端侧 M7 芯片 + 云端新服务器，决定 2027 年 AI 终端大战胜负",
+          "at": "入口优势"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "入口优势",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你是打算等明年二十周年大改款，还是已经换机了？转给果粉朋友，点个推荐关注我！",
+      "visual": {
+        "kicker": "核心速览 · 评论区聊聊",
+        "bgImage": "episodes/apple-2027-mega-launch-siri/images/photo-01-apple-park.jpg",
+        "emphasis": [
+          "二十周年大改款",
+          "点个推荐"
+        ],
+        "redWords": [
+          "大改款"
+        ],
+        "checklist": [
+          {
+            "text": "2027年3月前：iPhone 18/18e、MacBook Neo、M6 Air 率先登场",
+            "tone": "yellow"
+          },
+          {
+            "text": "AI 新硬件：首款智能眼镜、摄像头 AirPods、桌面机器人 HomeView",
+            "tone": "cyan"
+          },
+          {
+            "text": "秋季压轴：四边弧形屏 iPhone 20 Pro + 折叠屏 Duo 2 + M7 芯片",
+            "tone": "green"
+          }
+        ],
+        "question": "苹果 2027 史上最大新品潮，你最想等哪一款？",
+        "cta": "点个「推荐」 · 关注我"
+      }
+    }
+  ]
+}

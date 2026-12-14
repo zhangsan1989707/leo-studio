@@ -1,0 +1,1241 @@
+{
+  "slug": "nuclear-fusion",
+  "title": "人造太阳成功，电费真会免费？",
+  "coverTitle": [
+    "人造太阳点亮",
+    "电费要免费？"
+  ],
+  "topic": "60秒看懂可控核聚变：人类离能源自由还有多远",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "apple",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "epic_breakthrough",
+  "bgmVolume": 0.38,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "hook",
+      "narration": "一升海水聚变能量顶三百升汽油，人造太阳一旦商用，电费真会免费？可控核聚变屡破纪录，它离现实还有多远？",
+      "visual": {
+        "kicker": "终极能源",
+        "bgImage": "episodes/nuclear-fusion/images/tokamak_fusion.jpg",
+        "emphasis": [
+          "一升海水",
+          "三百升汽油",
+          "人造太阳"
+        ],
+        "redWords": [
+          "电费真会免费"
+        ],
+        "lines": [
+          {
+            "text": "1升海水 = 300升汽油！",
+            "tone": "yellow",
+            "at": "一升海水"
+          },
+          {
+            "text": "人造太阳让电费免费？",
+            "tone": "white",
+            "at": "电费真会免费"
+          },
+          {
+            "text": "距离商用还有多远",
+            "tone": "red"
+          }
+        ],
+        "stat": {
+          "value": 300,
+          "suffix": "升",
+          "label": "1 升海水聚变能量 ≈ 300 升汽油",
+          "at": "三百升"
+        },
+        "sticker": {
+          "emoji": "☀️",
+          "text": "人造太阳",
+          "at": "人造太阳"
+        }
+      },
+      "audioFile": "episodes/nuclear-fusion/scene-1-hook.mp3",
+      "durationInSeconds": 9.204,
+      "durationInFrames": 277,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "一升",
+          "startMs": 91,
+          "endMs": 401
+        },
+        {
+          "text": "海水",
+          "startMs": 412,
+          "endMs": 784
+        },
+        {
+          "text": "聚变",
+          "startMs": 804,
+          "endMs": 1042
+        },
+        {
+          "text": "能量",
+          "startMs": 1052,
+          "endMs": 1341
+        },
+        {
+          "text": "顶",
+          "startMs": 1362,
+          "endMs": 1486
+        },
+        {
+          "text": "三百",
+          "startMs": 1496,
+          "endMs": 1796
+        },
+        {
+          "text": "升",
+          "startMs": 1796,
+          "endMs": 1930
+        },
+        {
+          "text": "汽油",
+          "startMs": 1940,
+          "endMs": 2312
+        },
+        {
+          "text": "人造",
+          "startMs": 2633,
+          "endMs": 2922
+        },
+        {
+          "text": "太阳",
+          "startMs": 2932,
+          "endMs": 3201
+        },
+        {
+          "text": "一旦",
+          "startMs": 3222,
+          "endMs": 3460
+        },
+        {
+          "text": "商用",
+          "startMs": 3469,
+          "endMs": 3831
+        },
+        {
+          "text": "电费",
+          "startMs": 4089,
+          "endMs": 4409
+        },
+        {
+          "text": "真",
+          "startMs": 4430,
+          "endMs": 4616
+        },
+        {
+          "text": "会",
+          "startMs": 4616,
+          "endMs": 4730
+        },
+        {
+          "text": "免费",
+          "startMs": 4740,
+          "endMs": 5102
+        },
+        {
+          "text": "可控",
+          "startMs": 5568,
+          "endMs": 5899
+        },
+        {
+          "text": "核聚变",
+          "startMs": 5909,
+          "endMs": 6333
+        },
+        {
+          "text": "屡",
+          "startMs": 6353,
+          "endMs": 6436
+        },
+        {
+          "text": "破",
+          "startMs": 6436,
+          "endMs": 6560
+        },
+        {
+          "text": "纪录",
+          "startMs": 6570,
+          "endMs": 6921
+        },
+        {
+          "text": "它",
+          "startMs": 7293,
+          "endMs": 7448
+        },
+        {
+          "text": "离",
+          "startMs": 7448,
+          "endMs": 7520
+        },
+        {
+          "text": "现实",
+          "startMs": 7531,
+          "endMs": 7789
+        },
+        {
+          "text": "还有",
+          "startMs": 7810,
+          "endMs": 7955
+        },
+        {
+          "text": "多",
+          "startMs": 7965,
+          "endMs": 8089
+        },
+        {
+          "text": "远",
+          "startMs": 8089,
+          "endMs": 8306
+        }
+      ]
+    },
+    {
+      "id": "scene-1b-media",
+      "type": "media",
+      "narration": "这就是磁约束核聚变装置实拍：用比地球强几十万倍的超导磁体，把上亿度等离子体悬空锁在真空腔里！",
+      "visual": {
+        "kicker": "超级工程",
+        "title": "把「太阳」装进磁笼子里",
+        "titleAt": "磁约束",
+        "emphasis": [
+          "磁约束",
+          "超导磁体"
+        ],
+        "redWords": [],
+        "media": {
+          "src": "episodes/nuclear-fusion/images/tokamak_fusion.jpg",
+          "aspect": "4:3",
+          "badge": "聚变装置工程实拍",
+          "caption": "德国 Wendelstein 7-X 仿星器核聚变实验装置超导磁体结构",
+          "pan": "zoom-out",
+          "at": "核聚变装置"
+        },
+        "explain": {
+          "text": "上亿度等离子体绝不能碰到内壁，全靠强磁场死死托住",
+          "at": "真空腔"
+        }
+      },
+      "audioFile": "episodes/nuclear-fusion/scene-1b-media.mp3",
+      "durationInSeconds": 8.116,
+      "durationInFrames": 244,
+      "startFrame": 277,
+      "words": [
+        {
+          "text": "这",
+          "startMs": 91,
+          "endMs": 256
+        },
+        {
+          "text": "就",
+          "startMs": 257,
+          "endMs": 350
+        },
+        {
+          "text": "是",
+          "startMs": 350,
+          "endMs": 453
+        },
+        {
+          "text": "磁",
+          "startMs": 474,
+          "endMs": 629
+        },
+        {
+          "text": "约束",
+          "startMs": 628,
+          "endMs": 938
+        },
+        {
+          "text": "核聚变",
+          "startMs": 959,
+          "endMs": 1362
+        },
+        {
+          "text": "装置",
+          "startMs": 1372,
+          "endMs": 1610
+        },
+        {
+          "text": "实拍",
+          "startMs": 1620,
+          "endMs": 2023
+        },
+        {
+          "text": "用",
+          "startMs": 2333,
+          "endMs": 2509
+        },
+        {
+          "text": "比",
+          "startMs": 2509,
+          "endMs": 2602
+        },
+        {
+          "text": "地球",
+          "startMs": 2612,
+          "endMs": 2922
+        },
+        {
+          "text": "强",
+          "startMs": 2943,
+          "endMs": 3150
+        },
+        {
+          "text": "几十万",
+          "startMs": 3160,
+          "endMs": 3511
+        },
+        {
+          "text": "倍",
+          "startMs": 3511,
+          "endMs": 3604
+        },
+        {
+          "text": "的",
+          "startMs": 3604,
+          "endMs": 3687
+        },
+        {
+          "text": "超导",
+          "startMs": 3707,
+          "endMs": 3965
+        },
+        {
+          "text": "磁体",
+          "startMs": 3976,
+          "endMs": 4369
+        },
+        {
+          "text": "把",
+          "startMs": 4688,
+          "endMs": 4812
+        },
+        {
+          "text": "上亿度",
+          "startMs": 4812,
+          "endMs": 5215
+        },
+        {
+          "text": "等离子体",
+          "startMs": 5236,
+          "endMs": 5825
+        },
+        {
+          "text": "悬空",
+          "startMs": 5918,
+          "endMs": 6280
+        },
+        {
+          "text": "锁",
+          "startMs": 6290,
+          "endMs": 6404
+        },
+        {
+          "text": "在",
+          "startMs": 6403,
+          "endMs": 6506
+        },
+        {
+          "text": "真空",
+          "startMs": 6527,
+          "endMs": 6827
+        },
+        {
+          "text": "腔",
+          "startMs": 6827,
+          "endMs": 7023
+        },
+        {
+          "text": "里",
+          "startMs": 7023,
+          "endMs": 7168
+        }
+      ]
+    },
+    {
+      "id": "scene-2-versus",
+      "type": "versus",
+      "narration": "现在的核电站是核裂变，像砸碎大石头，有核废料；人造太阳学太阳发光，把轻原子核聚变，干净且几乎无核泄漏！",
+      "visual": {
+        "kicker": "第1层原理 // 裂变 vs 聚变",
+        "title": "传统核电站 vs 人造太阳",
+        "titleAt": "核裂变",
+        "emphasis": [
+          "聚变"
+        ],
+        "redWords": [
+          "核裂变",
+          "核废料"
+        ],
+        "left": {
+          "name": "传统核电站（核裂变）",
+          "tag": "重原子核分裂放能",
+          "badge": "存在废料",
+          "at": "核裂变",
+          "points": [
+            {
+              "text": "大原子核砸碎后，会留下长寿命放射性核废料",
+              "at": "核废料"
+            },
+            {
+              "text": "依赖有限铀矿，极端情况下存在熔毁风险",
+              "at": "核废料"
+            }
+          ]
+        },
+        "right": {
+          "name": "人造太阳（核聚变）",
+          "tag": "模拟太阳核心发光机制",
+          "badge": "终极清洁",
+          "at": "聚变",
+          "points": [
+            {
+              "text": "轻原子核聚合放能，产物只有无害的氦气",
+              "at": "聚变"
+            },
+            {
+              "text": "原料取自海水，停止供料瞬间自动熄火"
+            }
+          ]
+        },
+        "verdict": {
+          "text": "同样叫核能，安全性和储量完全不是一个量级！"
+        },
+        "sticker": {
+          "emoji": "🌊",
+          "text": "海水当燃料",
+          "at": "聚变"
+        },
+        "bgImage": "episodes/nuclear-fusion/images/tokamak_fusion.jpg"
+      },
+      "audioFile": "episodes/nuclear-fusion/scene-2-versus.mp3",
+      "durationInSeconds": 9.34,
+      "durationInFrames": 281,
+      "startFrame": 521,
+      "words": [
+        {
+          "text": "现在",
+          "startMs": 91,
+          "endMs": 432
+        },
+        {
+          "text": "的",
+          "startMs": 432,
+          "endMs": 494
+        },
+        {
+          "text": "核电站",
+          "startMs": 505,
+          "endMs": 877
+        },
+        {
+          "text": "是",
+          "startMs": 897,
+          "endMs": 980
+        },
+        {
+          "text": "核",
+          "startMs": 990,
+          "endMs": 1104
+        },
+        {
+          "text": "裂变",
+          "startMs": 1104,
+          "endMs": 1455
+        },
+        {
+          "text": "像",
+          "startMs": 1641,
+          "endMs": 1827
+        },
+        {
+          "text": "砸碎",
+          "startMs": 1837,
+          "endMs": 2137
+        },
+        {
+          "text": "大",
+          "startMs": 2157,
+          "endMs": 2281
+        },
+        {
+          "text": "石头",
+          "startMs": 2281,
+          "endMs": 2694
+        },
+        {
+          "text": "有",
+          "startMs": 2891,
+          "endMs": 3015
+        },
+        {
+          "text": "核废料",
+          "startMs": 3025,
+          "endMs": 3490
+        },
+        {
+          "text": "人造",
+          "startMs": 3831,
+          "endMs": 4141
+        },
+        {
+          "text": "太阳学",
+          "startMs": 4151,
+          "endMs": 4709
+        },
+        {
+          "text": "太阳",
+          "startMs": 4802,
+          "endMs": 5112
+        },
+        {
+          "text": "发光",
+          "startMs": 5122,
+          "endMs": 5535
+        },
+        {
+          "text": "把",
+          "startMs": 5732,
+          "endMs": 5846
+        },
+        {
+          "text": "轻",
+          "startMs": 5856,
+          "endMs": 6083
+        },
+        {
+          "text": "原子核",
+          "startMs": 6083,
+          "endMs": 6496
+        },
+        {
+          "text": "聚变",
+          "startMs": 6507,
+          "endMs": 6848
+        },
+        {
+          "text": "干净",
+          "startMs": 7106,
+          "endMs": 7416
+        },
+        {
+          "text": "且",
+          "startMs": 7436,
+          "endMs": 7560
+        },
+        {
+          "text": "几乎",
+          "startMs": 7571,
+          "endMs": 7798
+        },
+        {
+          "text": "无核",
+          "startMs": 7808,
+          "endMs": 8066
+        },
+        {
+          "text": "泄漏",
+          "startMs": 8077,
+          "endMs": 8387
+        }
+      ]
+    },
+    {
+      "id": "scene-3-analogy",
+      "type": "analogy",
+      "narration": "为什么卡了七十年？在地球把气体烧到一亿度比太阳核心还热，没有金属锅装得住，只能靠超强磁场织成无形笼子托起！",
+      "visual": {
+        "kicker": "第2层难点 // 磁约束黑科技",
+        "title": "地球上怎么装住一亿度火球？",
+        "titleAt": "七十年",
+        "emphasis": [
+          "超强磁场"
+        ],
+        "redWords": [
+          "一亿度"
+        ],
+        "from": {
+          "emoji": "🔥",
+          "label": "1.5亿度火球：任何金属锅一碰就瞬间气化",
+          "at": "一亿度"
+        },
+        "to": {
+          "emoji": "🧲",
+          "label": "超导磁笼：用无形磁场把等离子体凌空托起",
+          "at": "超强磁场"
+        },
+        "explain": {
+          "text": "核心瓶颈：不仅要烧到一亿度，还得稳稳悬空锁住足够长时间，让输出能量大于总耗电量！"
+        },
+        "sticker": {
+          "emoji": "🌡️",
+          "text": "1.5亿度",
+          "at": "一亿度"
+        },
+        "bgImage": "episodes/nuclear-fusion/images/tokamak_fusion.jpg"
+      },
+      "audioFile": "episodes/nuclear-fusion/scene-3-analogy.mp3",
+      "durationInSeconds": 9.244,
+      "durationInFrames": 278,
+      "startFrame": 802,
+      "words": [
+        {
+          "text": "为什么",
+          "startMs": 91,
+          "endMs": 401
+        },
+        {
+          "text": "卡",
+          "startMs": 412,
+          "endMs": 546
+        },
+        {
+          "text": "了",
+          "startMs": 546,
+          "endMs": 608
+        },
+        {
+          "text": "七十",
+          "startMs": 618,
+          "endMs": 897
+        },
+        {
+          "text": "年",
+          "startMs": 897,
+          "endMs": 1186
+        },
+        {
+          "text": "在",
+          "startMs": 1643,
+          "endMs": 1788
+        },
+        {
+          "text": "地球",
+          "startMs": 1798,
+          "endMs": 2087
+        },
+        {
+          "text": "把",
+          "startMs": 2107,
+          "endMs": 2200
+        },
+        {
+          "text": "气体",
+          "startMs": 2211,
+          "endMs": 2459
+        },
+        {
+          "text": "烧到",
+          "startMs": 2459,
+          "endMs": 2676
+        },
+        {
+          "text": "一亿",
+          "startMs": 2686,
+          "endMs": 2934
+        },
+        {
+          "text": "度",
+          "startMs": 2934,
+          "endMs": 3161
+        },
+        {
+          "text": "比",
+          "startMs": 3264,
+          "endMs": 3378
+        },
+        {
+          "text": "太阳",
+          "startMs": 3388,
+          "endMs": 3615
+        },
+        {
+          "text": "核心",
+          "startMs": 3626,
+          "endMs": 3946
+        },
+        {
+          "text": "还",
+          "startMs": 3957,
+          "endMs": 4112
+        },
+        {
+          "text": "热",
+          "startMs": 4112,
+          "endMs": 4308
+        },
+        {
+          "text": "没有",
+          "startMs": 4587,
+          "endMs": 4794
+        },
+        {
+          "text": "金属锅",
+          "startMs": 4804,
+          "endMs": 5155
+        },
+        {
+          "text": "装得住",
+          "startMs": 5176,
+          "endMs": 5589
+        },
+        {
+          "text": "只能",
+          "startMs": 5878,
+          "endMs": 6126
+        },
+        {
+          "text": "靠",
+          "startMs": 6136,
+          "endMs": 6291
+        },
+        {
+          "text": "超强",
+          "startMs": 6291,
+          "endMs": 6622
+        },
+        {
+          "text": "磁场",
+          "startMs": 6632,
+          "endMs": 7045
+        },
+        {
+          "text": "织成",
+          "startMs": 7138,
+          "endMs": 7458
+        },
+        {
+          "text": "无形",
+          "startMs": 7479,
+          "endMs": 7727
+        },
+        {
+          "text": "笼子",
+          "startMs": 7738,
+          "endMs": 7934
+        },
+        {
+          "text": "托",
+          "startMs": 7944,
+          "endMs": 8109
+        },
+        {
+          "text": "起",
+          "startMs": 8110,
+          "endMs": 8296
+        }
+      ]
+    },
+    {
+      "id": "scene-4-bignumber",
+      "type": "bignumber",
+      "narration": "好消息是AI正加速破局！大模型实时预测等离子体边界抖动，控制精度达毫秒级，正不断逼近工程商用门槛！",
+      "visual": {
+        "kicker": "AI 加速破局",
+        "title": "大模型如何帮人类驯服人造太阳？",
+        "titleAt": "加速破局",
+        "emphasis": [
+          "毫秒级",
+          "商用门槛"
+        ],
+        "redWords": [
+          "边界抖动"
+        ],
+        "number": {
+          "value": 1,
+          "suffix": "毫秒",
+          "ring": 90,
+          "label": "AI 实时预测并修正磁场等离子体抖动",
+          "at": "毫秒级"
+        },
+        "caption": {
+          "text": "以前靠专家事后调参，现在 AI 提前预判锁死火球！",
+          "at": "商用门槛"
+        },
+        "sticker": {
+          "emoji": "🤖",
+          "text": "AI控火球",
+          "at": "毫秒级"
+        },
+        "bgImage": "episodes/nuclear-fusion/images/tokamak_fusion.jpg"
+      },
+      "audioFile": "episodes/nuclear-fusion/scene-4-bignumber.mp3",
+      "durationInSeconds": 9.388,
+      "durationInFrames": 282,
+      "startFrame": 1080,
+      "words": [
+        {
+          "text": "好",
+          "startMs": 91,
+          "endMs": 256
+        },
+        {
+          "text": "消息",
+          "startMs": 257,
+          "endMs": 484
+        },
+        {
+          "text": "是",
+          "startMs": 494,
+          "endMs": 742
+        },
+        {
+          "text": "AI",
+          "startMs": 825,
+          "endMs": 1331
+        },
+        {
+          "text": "正",
+          "startMs": 1341,
+          "endMs": 1527
+        },
+        {
+          "text": "加速",
+          "startMs": 1538,
+          "endMs": 1848
+        },
+        {
+          "text": "破局",
+          "startMs": 1858,
+          "endMs": 2251
+        },
+        {
+          "text": "大",
+          "startMs": 2717,
+          "endMs": 2882
+        },
+        {
+          "text": "模型",
+          "startMs": 2882,
+          "endMs": 3244
+        },
+        {
+          "text": "实时",
+          "startMs": 3264,
+          "endMs": 3553
+        },
+        {
+          "text": "预测",
+          "startMs": 3564,
+          "endMs": 3874
+        },
+        {
+          "text": "等离子体",
+          "startMs": 3895,
+          "endMs": 4432
+        },
+        {
+          "text": "边界",
+          "startMs": 4452,
+          "endMs": 4700
+        },
+        {
+          "text": "抖动",
+          "startMs": 4711,
+          "endMs": 5031
+        },
+        {
+          "text": "控制",
+          "startMs": 5362,
+          "endMs": 5641
+        },
+        {
+          "text": "精度",
+          "startMs": 5651,
+          "endMs": 5909
+        },
+        {
+          "text": "达",
+          "startMs": 5930,
+          "endMs": 6044
+        },
+        {
+          "text": "毫",
+          "startMs": 6043,
+          "endMs": 6167
+        },
+        {
+          "text": "秒级",
+          "startMs": 6178,
+          "endMs": 6581
+        },
+        {
+          "text": "正",
+          "startMs": 6818,
+          "endMs": 6983
+        },
+        {
+          "text": "不断",
+          "startMs": 6994,
+          "endMs": 7221
+        },
+        {
+          "text": "逼近",
+          "startMs": 7231,
+          "endMs": 7489
+        },
+        {
+          "text": "工程",
+          "startMs": 7510,
+          "endMs": 7830
+        },
+        {
+          "text": "商用",
+          "startMs": 7841,
+          "endMs": 8089
+        },
+        {
+          "text": "门槛",
+          "startMs": 8099,
+          "endMs": 8419
+        }
+      ]
+    },
+    {
+      "id": "scene-5-bars",
+      "type": "bars",
+      "narration": "电费真会归零吗？燃料虽几乎免费，但超导磁体、抗中子材料和建造成本极高，所以电价会大降，但绝非零元购！",
+      "visual": {
+        "kicker": "电价账本",
+        "title": "聚变发电后，电费真能免费吗？",
+        "emphasis": [],
+        "redWords": [
+          "极高",
+          "零元购"
+        ],
+        "bars": [
+          {
+            "label": "海水氘氚燃料成本占比",
+            "value": 5,
+            "suffix": "%",
+            "tone": "green"
+          },
+          {
+            "label": "超导磁体与抗辐照造价",
+            "value": 75,
+            "suffix": "%",
+            "tone": "red",
+            "at": "极高"
+          },
+          {
+            "label": "未来综合用电成本预期",
+            "value": 30,
+            "display": "大幅下降",
+            "tone": "yellow"
+          }
+        ],
+        "caption": {
+          "text": "燃料近乎免费，但电站折旧与电网输送依然要花钱！",
+          "at": "零元购"
+        },
+        "sticker": {
+          "emoji": "💡",
+          "text": "理性看电价"
+        },
+        "bgImage": "episodes/nuclear-fusion/images/tokamak_fusion.jpg"
+      },
+      "audioFile": "episodes/nuclear-fusion/scene-5-bars.mp3",
+      "durationInSeconds": 10.084,
+      "durationInFrames": 303,
+      "startFrame": 1362,
+      "words": [
+        {
+          "text": "电费",
+          "startMs": 91,
+          "endMs": 349
+        },
+        {
+          "text": "真",
+          "startMs": 370,
+          "endMs": 535
+        },
+        {
+          "text": "会",
+          "startMs": 536,
+          "endMs": 650
+        },
+        {
+          "text": "归零",
+          "startMs": 660,
+          "endMs": 918
+        },
+        {
+          "text": "吗",
+          "startMs": 918,
+          "endMs": 1218
+        },
+        {
+          "text": "燃料",
+          "startMs": 1674,
+          "endMs": 2046
+        },
+        {
+          "text": "虽",
+          "startMs": 2066,
+          "endMs": 2231
+        },
+        {
+          "text": "几乎",
+          "startMs": 2231,
+          "endMs": 2469
+        },
+        {
+          "text": "免费",
+          "startMs": 2479,
+          "endMs": 2903
+        },
+        {
+          "text": "但",
+          "startMs": 3151,
+          "endMs": 3285
+        },
+        {
+          "text": "超导",
+          "startMs": 3306,
+          "endMs": 3564
+        },
+        {
+          "text": "磁体",
+          "startMs": 3574,
+          "endMs": 4018
+        },
+        {
+          "text": "抗",
+          "startMs": 4267,
+          "endMs": 4515
+        },
+        {
+          "text": "中子",
+          "startMs": 4514,
+          "endMs": 4772
+        },
+        {
+          "text": "材料",
+          "startMs": 4783,
+          "endMs": 5217
+        },
+        {
+          "text": "和",
+          "startMs": 5320,
+          "endMs": 5444
+        },
+        {
+          "text": "建造",
+          "startMs": 5455,
+          "endMs": 5713
+        },
+        {
+          "text": "成本",
+          "startMs": 5723,
+          "endMs": 5992
+        },
+        {
+          "text": "极",
+          "startMs": 6002,
+          "endMs": 6167
+        },
+        {
+          "text": "高",
+          "startMs": 6167,
+          "endMs": 6363
+        },
+        {
+          "text": "所以",
+          "startMs": 6632,
+          "endMs": 7107
+        },
+        {
+          "text": "电价",
+          "startMs": 7200,
+          "endMs": 7510
+        },
+        {
+          "text": "会",
+          "startMs": 7521,
+          "endMs": 7635
+        },
+        {
+          "text": "大",
+          "startMs": 7645,
+          "endMs": 7810
+        },
+        {
+          "text": "降",
+          "startMs": 7810,
+          "endMs": 8006
+        },
+        {
+          "text": "但",
+          "startMs": 8182,
+          "endMs": 8337
+        },
+        {
+          "text": "绝非",
+          "startMs": 8347,
+          "endMs": 8698
+        },
+        {
+          "text": "零元",
+          "startMs": 8719,
+          "endMs": 8977
+        },
+        {
+          "text": "购",
+          "startMs": 8977,
+          "endMs": 9142
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你觉得有生之年能用上聚变发电吗？能扣一，还早扣二！",
+      "visual": {
+        "kicker": "3秒划重点",
+        "title": "人造太阳的 3 个硬核真相",
+        "emphasis": [],
+        "redWords": [],
+        "checklist": [
+          {
+            "text": "终极燃料：1升海水顶300升油，无长寿命核废料"
+          },
+          {
+            "text": "AI 驯服：毫秒级控住一亿度等离子体加速商用"
+          },
+          {
+            "text": "电价真相：燃料近乎免费，但基建折旧不会零元购"
+          }
+        ],
+        "question": "你觉得有生之年能用上聚变发电吗？能扣 1，还早扣 2！",
+        "cta": "关注 @AI风向标 · 每天60秒看懂前沿科技",
+        "engagePrompt": {
+          "text": "有生之年能用上扣 1 / 还早扣 2 👇",
+          "at": "能扣一",
+          "icon": "☀️",
+          "tone": "yellow"
+        }
+      },
+      "audioFile": "episodes/nuclear-fusion/scene-6-outro.mp3",
+      "durationInSeconds": 5.674,
+      "durationInFrames": 171,
+      "startFrame": 1665,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 277
+        },
+        {
+          "text": "觉得",
+          "startMs": 277,
+          "endMs": 659
+        },
+        {
+          "text": "有生之年",
+          "startMs": 752,
+          "endMs": 1558
+        },
+        {
+          "text": "能",
+          "startMs": 1641,
+          "endMs": 1786
+        },
+        {
+          "text": "用",
+          "startMs": 1786,
+          "endMs": 1889
+        },
+        {
+          "text": "上",
+          "startMs": 1889,
+          "endMs": 2023
+        },
+        {
+          "text": "聚变",
+          "startMs": 2044,
+          "endMs": 2220
+        },
+        {
+          "text": "发电",
+          "startMs": 2230,
+          "endMs": 2468
+        },
+        {
+          "text": "吗",
+          "startMs": 2467,
+          "endMs": 2643
+        },
+        {
+          "text": "能",
+          "startMs": 3099,
+          "endMs": 3285
+        },
+        {
+          "text": "扣",
+          "startMs": 3285,
+          "endMs": 3502
+        },
+        {
+          "text": "一",
+          "startMs": 3502,
+          "endMs": 3760
+        },
+        {
+          "text": "还",
+          "startMs": 4019,
+          "endMs": 4184
+        },
+        {
+          "text": "早",
+          "startMs": 4184,
+          "endMs": 4318
+        },
+        {
+          "text": "扣",
+          "startMs": 4328,
+          "endMs": 4514
+        },
+        {
+          "text": "二",
+          "startMs": 4514,
+          "endMs": 4690
+        }
+      ]
+    }
+  ],
+  "shortTitle": "人造太阳成功电费会免费吗",
+  "tags": [
+    "可控核聚变",
+    "人造太阳",
+    "硬核科普",
+    "前沿物理",
+    "涨知识"
+  ],
+  "pinQuestion": "你觉得有生之年能用上核聚变发的电吗？能扣 1，还早扣 2！",
+  "contentFormat": "short",
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/epic_breakthrough.mp3",
+  "totalDurationInFrames": 1836
+}

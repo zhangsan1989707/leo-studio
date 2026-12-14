@@ -1,0 +1,10 @@
+{
+  "template": "channels_news",
+  "top_bar": "突发榜单  |  全球AI周调用量突破250万亿Token",
+  "main": "DeepSeek连霸8周第一！",
+  "highlight": "国产开源却在收紧",
+  "summary": "前五占三席 · 智谱暴涨23% · 顶配旗舰转向分级发布",
+  "screenshot": "public/episodes/deepseek-8weeks-open-weights-tighten/images/photo-01-ai-conference.jpg",
+  "focus_x": 0.5,
+  "focus_y": 0.45
+}

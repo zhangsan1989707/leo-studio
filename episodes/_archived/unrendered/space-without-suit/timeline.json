@@ -1,0 +1,1216 @@
+{
+  "slug": "space-without-suit",
+  "title": "不穿宇航服掉进太空，15秒内会发生什么？",
+  "coverTitle": [
+    "不穿宇航服",
+    "掉进太空15秒",
+    "电影全骗了你！"
+  ],
+  "topic": "太空极限物理：既不会爆炸，也不会瞬间冻成冰雕！",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.32,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "科幻电影全骗了你！如果不穿宇航服掉进太空，你的身体根本不会当场爆炸，也不会瞬间冻成冰雕！真实死因比这离奇十倍！",
+      "visual": {
+        "kicker": "宇宙反常识",
+        "emphasis": [
+          "不会当场爆炸",
+          "冻成冰雕",
+          "真实死因"
+        ],
+        "redWords": [
+          "科幻电影全骗了你",
+          "离奇十倍"
+        ],
+        "video": {
+          "src": "episodes/space-without-suit/clips/clip1_space_hook.mp4",
+          "placeholderPrompt": "Veo 3 Fast 9:16 镜头 #1：深邃宇宙中宇航员漂浮在蔚蓝地球边缘，阳光刺破黑暗，微弱冰晶与失压气流从头盔边缘散开",
+          "layout": "fullscreen",
+          "badge": "🚀 极限太空实验",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "掉进太空不会爆炸！",
+            "tone": "yellow",
+            "at": "不会当场爆炸"
+          },
+          {
+            "text": "也不会瞬间冻成冰！",
+            "tone": "red",
+            "at": "冻成冰雕"
+          }
+        ],
+        "explain": {
+          "text": "NASA 真实真空舱事故，揭开了惊人真相",
+          "at": "真实死因"
+        }
+      },
+      "audioFile": "episodes/space-without-suit/scene-1-video-hook.mp3",
+      "durationInSeconds": 10.04,
+      "durationInFrames": 302,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "科幻",
+          "startMs": 91,
+          "endMs": 532
+        },
+        {
+          "text": "电影",
+          "startMs": 542,
+          "endMs": 757
+        },
+        {
+          "text": "全",
+          "startMs": 777,
+          "endMs": 1002
+        },
+        {
+          "text": "骗",
+          "startMs": 1003,
+          "endMs": 1126
+        },
+        {
+          "text": "了",
+          "startMs": 1126,
+          "endMs": 1208
+        },
+        {
+          "text": "你",
+          "startMs": 1208,
+          "endMs": 1433
+        },
+        {
+          "text": "如果",
+          "startMs": 1875,
+          "endMs": 2100
+        },
+        {
+          "text": "不",
+          "startMs": 2121,
+          "endMs": 2213
+        },
+        {
+          "text": "穿",
+          "startMs": 2213,
+          "endMs": 2346
+        },
+        {
+          "text": "宇航服",
+          "startMs": 2357,
+          "endMs": 2726
+        },
+        {
+          "text": "掉进",
+          "startMs": 2725,
+          "endMs": 2940
+        },
+        {
+          "text": "太空",
+          "startMs": 2951,
+          "endMs": 3392
+        },
+        {
+          "text": "你的身体",
+          "startMs": 3689,
+          "endMs": 4314
+        },
+        {
+          "text": "根本",
+          "startMs": 4334,
+          "endMs": 4570
+        },
+        {
+          "text": "不会",
+          "startMs": 4580,
+          "endMs": 4754
+        },
+        {
+          "text": "当场",
+          "startMs": 4775,
+          "endMs": 5000
+        },
+        {
+          "text": "爆炸",
+          "startMs": 5010,
+          "endMs": 5348
+        },
+        {
+          "text": "也",
+          "startMs": 5615,
+          "endMs": 5738
+        },
+        {
+          "text": "不会",
+          "startMs": 5738,
+          "endMs": 5892
+        },
+        {
+          "text": "瞬间",
+          "startMs": 5902,
+          "endMs": 6230
+        },
+        {
+          "text": "冻",
+          "startMs": 6250,
+          "endMs": 6363
+        },
+        {
+          "text": "成",
+          "startMs": 6363,
+          "endMs": 6486
+        },
+        {
+          "text": "冰雕",
+          "startMs": 6496,
+          "endMs": 6855
+        },
+        {
+          "text": "真实",
+          "startMs": 7326,
+          "endMs": 7674
+        },
+        {
+          "text": "死因",
+          "startMs": 7684,
+          "endMs": 8114
+        },
+        {
+          "text": "比",
+          "startMs": 8207,
+          "endMs": 8320
+        },
+        {
+          "text": "这",
+          "startMs": 8320,
+          "endMs": 8392
+        },
+        {
+          "text": "离奇",
+          "startMs": 8402,
+          "endMs": 8617
+        },
+        {
+          "text": "十",
+          "startMs": 8627,
+          "endMs": 8822
+        },
+        {
+          "text": "倍",
+          "startMs": 8822,
+          "endMs": 8996
+        }
+      ]
+    },
+    {
+      "id": "scene-2-stickman-myth",
+      "type": "stickman",
+      "narration": "很多人以为太空零下两百七十度，人一出去就会秒变冰棍。但真空里没有空气帮你散热，你降温比在冰水里慢多了！",
+      "visual": {
+        "kicker": "打脸谣言",
+        "title": "零下 270°C 为啥冻不死你？",
+        "titleAt": "秒变冰棍",
+        "emphasis": [
+          "零下两百七十度",
+          "没有空气",
+          "慢多了"
+        ],
+        "redWords": [
+          "秒变冰棍"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "影迷小王",
+          "stageTag": "谣言粉碎机",
+          "beats": [
+            {
+              "at": "很多人以为",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "shock",
+              "bubble": "太空零下270度，一秒就变冰雕了吧？",
+              "prop": "card",
+              "propEmoji": "🧊",
+              "propTitle": "影视剧经典误区",
+              "propText": "摘下头盔 3 秒全身结冰碎裂？假的！"
+            },
+            {
+              "at": "没有空气",
+              "speaker": "host",
+              "pose": "point",
+              "face": "smug",
+              "bubble": "真空就像保温杯！没有空气帮你传导热量！",
+              "prop": "lightbulb",
+              "propEmoji": "🌡️",
+              "propTitle": "真空是最强绝热体",
+              "propText": "你只能靠极慢的热辐射散热，几小时才会彻底冻僵"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/space-without-suit/scene-2-stickman-myth.mp3",
+      "durationInSeconds": 9.296,
+      "durationInFrames": 279,
+      "startFrame": 302,
+      "words": [
+        {
+          "text": "很多",
+          "startMs": 91,
+          "endMs": 347
+        },
+        {
+          "text": "人",
+          "startMs": 347,
+          "endMs": 429
+        },
+        {
+          "text": "以为",
+          "startMs": 439,
+          "endMs": 808
+        },
+        {
+          "text": "太空",
+          "startMs": 900,
+          "endMs": 1300
+        },
+        {
+          "text": "零下",
+          "startMs": 1310,
+          "endMs": 1556
+        },
+        {
+          "text": "两百",
+          "startMs": 1577,
+          "endMs": 1833
+        },
+        {
+          "text": "七十度",
+          "startMs": 1833,
+          "endMs": 2263
+        },
+        {
+          "text": "人",
+          "startMs": 2550,
+          "endMs": 2724
+        },
+        {
+          "text": "一",
+          "startMs": 2734,
+          "endMs": 2867
+        },
+        {
+          "text": "出去",
+          "startMs": 2868,
+          "endMs": 3319
+        },
+        {
+          "text": "就",
+          "startMs": 3411,
+          "endMs": 3544
+        },
+        {
+          "text": "会",
+          "startMs": 3544,
+          "endMs": 3636
+        },
+        {
+          "text": "秒变",
+          "startMs": 3646,
+          "endMs": 3943
+        },
+        {
+          "text": "冰棍",
+          "startMs": 3954,
+          "endMs": 4251
+        },
+        {
+          "text": "但",
+          "startMs": 4713,
+          "endMs": 4867
+        },
+        {
+          "text": "真空",
+          "startMs": 4877,
+          "endMs": 5195
+        },
+        {
+          "text": "里",
+          "startMs": 5195,
+          "endMs": 5400
+        },
+        {
+          "text": "没有",
+          "startMs": 5420,
+          "endMs": 5594
+        },
+        {
+          "text": "空气",
+          "startMs": 5604,
+          "endMs": 5850
+        },
+        {
+          "text": "帮",
+          "startMs": 5871,
+          "endMs": 5953
+        },
+        {
+          "text": "你",
+          "startMs": 5953,
+          "endMs": 6014
+        },
+        {
+          "text": "散热",
+          "startMs": 6025,
+          "endMs": 6404
+        },
+        {
+          "text": "你",
+          "startMs": 6650,
+          "endMs": 7050
+        },
+        {
+          "text": "降温",
+          "startMs": 7059,
+          "endMs": 7315
+        },
+        {
+          "text": "比",
+          "startMs": 7336,
+          "endMs": 7397
+        },
+        {
+          "text": "在",
+          "startMs": 7398,
+          "endMs": 7480
+        },
+        {
+          "text": "冰水",
+          "startMs": 7490,
+          "endMs": 7726
+        },
+        {
+          "text": "里",
+          "startMs": 7725,
+          "endMs": 7776
+        },
+        {
+          "text": "慢",
+          "startMs": 7797,
+          "endMs": 7940
+        },
+        {
+          "text": "多",
+          "startMs": 7941,
+          "endMs": 8105
+        },
+        {
+          "text": "了",
+          "startMs": 8104,
+          "endMs": 8247
+        }
+      ]
+    },
+    {
+      "id": "scene-3-video-boil",
+      "type": "video",
+      "narration": "第 1 秒真正发生的恐怖一幕是：失压沸腾！没了大气压，你舌头上的口水和眼泪会在常温下直接开锅冒泡！",
+      "visual": {
+        "kicker": "第 1 秒真相",
+        "title": "不热，但口水直接“煮沸”了",
+        "titleAt": "失压沸腾",
+        "emphasis": [
+          "失压沸腾",
+          "口水和眼泪",
+          "开锅冒泡"
+        ],
+        "redWords": [
+          "第 1 秒",
+          "恐怖一幕"
+        ],
+        "video": {
+          "src": "episodes/space-without-suit/clips/clip2_vacuum_boil.mp4",
+          "placeholderPrompt": "Veo 3 Fast 9:16 镜头 #2：实验室透明真空玻璃罩内，常温纯净水在抽真空瞬间剧烈翻滚沸腾起泡，水雾瞬间凝结成细小冰晶",
+          "layout": "framed",
+          "badge": "🫧 真空沸腾奇观",
+          "caption": "气压归零，液体沸点直接暴跌到人体体温以下",
+          "muted": true
+        },
+        "explain": {
+          "text": "皮肤足够结实，血管里的血不会沸腾，更不会炸开",
+          "at": "开锅冒泡"
+        }
+      },
+      "audioFile": "episodes/space-without-suit/scene-3-video-boil.mp3",
+      "durationInSeconds": 9.344,
+      "durationInFrames": 281,
+      "startFrame": 581,
+      "words": [
+        {
+          "text": "第",
+          "startMs": 91,
+          "endMs": 204
+        },
+        {
+          "text": "1 秒",
+          "startMs": 204,
+          "endMs": 491
+        },
+        {
+          "text": "真正",
+          "startMs": 511,
+          "endMs": 808
+        },
+        {
+          "text": "发生",
+          "startMs": 818,
+          "endMs": 1043
+        },
+        {
+          "text": "的",
+          "startMs": 1044,
+          "endMs": 1105
+        },
+        {
+          "text": "恐怖",
+          "startMs": 1126,
+          "endMs": 1382
+        },
+        {
+          "text": "一",
+          "startMs": 1392,
+          "endMs": 1505
+        },
+        {
+          "text": "幕",
+          "startMs": 1505,
+          "endMs": 1689
+        },
+        {
+          "text": "是",
+          "startMs": 1771,
+          "endMs": 2099
+        },
+        {
+          "text": "失压",
+          "startMs": 2345,
+          "endMs": 2827
+        },
+        {
+          "text": "沸腾",
+          "startMs": 2837,
+          "endMs": 3216
+        },
+        {
+          "text": "没",
+          "startMs": 3668,
+          "endMs": 3822
+        },
+        {
+          "text": "了",
+          "startMs": 3822,
+          "endMs": 3873
+        },
+        {
+          "text": "大气压",
+          "startMs": 3883,
+          "endMs": 4313
+        },
+        {
+          "text": "你",
+          "startMs": 4549,
+          "endMs": 5092
+        },
+        {
+          "text": "舌头上的",
+          "startMs": 5092,
+          "endMs": 5512
+        },
+        {
+          "text": "口水",
+          "startMs": 5523,
+          "endMs": 5841
+        },
+        {
+          "text": "和",
+          "startMs": 5861,
+          "endMs": 5943
+        },
+        {
+          "text": "眼泪",
+          "startMs": 5953,
+          "endMs": 6404
+        },
+        {
+          "text": "会",
+          "startMs": 6496,
+          "endMs": 6650
+        },
+        {
+          "text": "在",
+          "startMs": 6650,
+          "endMs": 6732
+        },
+        {
+          "text": "常温",
+          "startMs": 6742,
+          "endMs": 7049
+        },
+        {
+          "text": "下",
+          "startMs": 7049,
+          "endMs": 7326
+        },
+        {
+          "text": "直接",
+          "startMs": 7408,
+          "endMs": 7705
+        },
+        {
+          "text": "开锅",
+          "startMs": 7715,
+          "endMs": 7971
+        },
+        {
+          "text": "冒泡",
+          "startMs": 7982,
+          "endMs": 8300
+        }
+      ]
+    },
+    {
+      "id": "scene-4-stickman-balloon",
+      "type": "stickman",
+      "narration": "紧接着皮下气体疯狂膨胀，你会在 10 秒内肿成两倍大的气球人！更要命的是千万别憋气，否则肺泡会直接被撑爆！",
+      "visual": {
+        "kicker": "第 10 秒危机",
+        "title": "千万别憋气！否则直接肺炸",
+        "titleAt": "气球人",
+        "emphasis": [
+          "10 秒内",
+          "两倍大",
+          "千万别憋气"
+        ],
+        "redWords": [
+          "肿成",
+          "撑爆"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "stageTag": "保命细节",
+          "beats": [
+            {
+              "at": "皮下气体",
+              "pose": "shock",
+              "face": "sweat",
+              "bubble": "身体肿成两倍大，但皮肤弹力会死死兜住你！",
+              "prop": "card",
+              "propEmoji": "🎈",
+              "propTitle": "10 秒变成“气球人”",
+              "propText": "皮下水分汽化膨胀，但不会像电影里血肉横飞"
+            },
+            {
+              "at": "千万别憋气",
+              "pose": "panic",
+              "face": "angry",
+              "bubble": "死前保命第一条：张嘴吐光肺里的气！",
+              "prop": "warning",
+              "propEmoji": "🫁",
+              "propTitle": "憋气 = 肺部高压气球直接炸裂",
+              "propText": "肺内残余空气会瞬间把肺泡撕裂，必须吐空！"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/space-without-suit/scene-4-stickman-balloon.mp3",
+      "durationInSeconds": 9.896,
+      "durationInFrames": 297,
+      "startFrame": 862,
+      "words": [
+        {
+          "text": "紧接着",
+          "startMs": 91,
+          "endMs": 706
+        },
+        {
+          "text": "皮下",
+          "startMs": 798,
+          "endMs": 1146
+        },
+        {
+          "text": "气体",
+          "startMs": 1157,
+          "endMs": 1464
+        },
+        {
+          "text": "疯狂",
+          "startMs": 1484,
+          "endMs": 1771
+        },
+        {
+          "text": "膨胀",
+          "startMs": 1782,
+          "endMs": 2130
+        },
+        {
+          "text": "你",
+          "startMs": 2355,
+          "endMs": 2878
+        },
+        {
+          "text": "会",
+          "startMs": 2878,
+          "endMs": 2980
+        },
+        {
+          "text": "在",
+          "startMs": 2980,
+          "endMs": 3072
+        },
+        {
+          "text": "10 秒",
+          "startMs": 3093,
+          "endMs": 3411
+        },
+        {
+          "text": "内",
+          "startMs": 3411,
+          "endMs": 3513
+        },
+        {
+          "text": "肿成",
+          "startMs": 3513,
+          "endMs": 3820
+        },
+        {
+          "text": "两",
+          "startMs": 3841,
+          "endMs": 4025
+        },
+        {
+          "text": "倍",
+          "startMs": 4025,
+          "endMs": 4117
+        },
+        {
+          "text": "大",
+          "startMs": 4128,
+          "endMs": 4230
+        },
+        {
+          "text": "的",
+          "startMs": 4230,
+          "endMs": 4291
+        },
+        {
+          "text": "气球",
+          "startMs": 4302,
+          "endMs": 4568
+        },
+        {
+          "text": "人",
+          "startMs": 4568,
+          "endMs": 4711
+        },
+        {
+          "text": "更",
+          "startMs": 5164,
+          "endMs": 5348
+        },
+        {
+          "text": "要命",
+          "startMs": 5348,
+          "endMs": 5573
+        },
+        {
+          "text": "的",
+          "startMs": 5574,
+          "endMs": 5635
+        },
+        {
+          "text": "是",
+          "startMs": 5635,
+          "endMs": 5922
+        },
+        {
+          "text": "千万",
+          "startMs": 6014,
+          "endMs": 6475
+        },
+        {
+          "text": "别",
+          "startMs": 6486,
+          "endMs": 6599
+        },
+        {
+          "text": "憋气",
+          "startMs": 6598,
+          "endMs": 6977
+        },
+        {
+          "text": "否则",
+          "startMs": 7316,
+          "endMs": 7562
+        },
+        {
+          "text": "肺泡",
+          "startMs": 7572,
+          "endMs": 7982
+        },
+        {
+          "text": "会",
+          "startMs": 8002,
+          "endMs": 8145
+        },
+        {
+          "text": "直接",
+          "startMs": 8156,
+          "endMs": 8433
+        },
+        {
+          "text": "被",
+          "startMs": 8443,
+          "endMs": 8525
+        },
+        {
+          "text": "撑爆",
+          "startMs": 8525,
+          "endMs": 8853
+        }
+      ]
+    },
+    {
+      "id": "scene-5-stickman-rescue",
+      "type": "stickman",
+      "narration": "到了第 15 秒，缺氧的血液流进大脑，你会瞬间失去意识。但好消息是，只要 90 秒内被拉回加压舱，你还能活下来！",
+      "visual": {
+        "kicker": "生死倒计时",
+        "title": "15 秒昏迷，90 秒内还有救！",
+        "titleAt": "失去意识",
+        "emphasis": [
+          "第 15 秒",
+          "失去意识",
+          "90 秒内"
+        ],
+        "redWords": [
+          "缺氧",
+          "还能活下来"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "宇航员",
+          "stageTag": "黄金抢救期",
+          "beats": [
+            {
+              "at": "失去意识",
+              "speaker": "guest",
+              "pose": "facepalm",
+              "face": "deadpan",
+              "bubble": "撑到第 15 秒，大脑直接断电黑屏了……",
+              "prop": "warning",
+              "propEmoji": "⏱️",
+              "propTitle": "真正死因：急性缺氧窒息",
+              "propText": "1965 年 NASA 工程师真空泄漏意外昏迷，实测仅 14 秒"
+            },
+            {
+              "at": "还能活下来",
+              "speaker": "host",
+              "pose": "celebrate",
+              "face": "happy",
+              "bubble": "90 秒内拉回加压，水肿消退几乎不留后遗症！",
+              "prop": "lightbulb",
+              "propEmoji": "🛟",
+              "propTitle": "黄金 90 秒生还窗口",
+              "propText": "那位 NASA 工程师苏醒后只觉得舌头上的口水像在沸腾"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/space-without-suit/scene-5-stickman-rescue.mp3",
+      "durationInSeconds": 9.392,
+      "durationInFrames": 282,
+      "startFrame": 1159,
+      "words": [
+        {
+          "text": "到",
+          "startMs": 91,
+          "endMs": 234
+        },
+        {
+          "text": "了",
+          "startMs": 234,
+          "endMs": 295
+        },
+        {
+          "text": "第",
+          "startMs": 316,
+          "endMs": 429
+        },
+        {
+          "text": "15 秒",
+          "startMs": 429,
+          "endMs": 972
+        },
+        {
+          "text": "缺氧",
+          "startMs": 1228,
+          "endMs": 1494
+        },
+        {
+          "text": "的",
+          "startMs": 1495,
+          "endMs": 1556
+        },
+        {
+          "text": "血液",
+          "startMs": 1566,
+          "endMs": 1884
+        },
+        {
+          "text": "流进",
+          "startMs": 1904,
+          "endMs": 2129
+        },
+        {
+          "text": "大脑",
+          "startMs": 2140,
+          "endMs": 2509
+        },
+        {
+          "text": "你",
+          "startMs": 2786,
+          "endMs": 2940
+        },
+        {
+          "text": "会",
+          "startMs": 2939,
+          "endMs": 3041
+        },
+        {
+          "text": "瞬间",
+          "startMs": 3052,
+          "endMs": 3359
+        },
+        {
+          "text": "失去",
+          "startMs": 3380,
+          "endMs": 3616
+        },
+        {
+          "text": "意识",
+          "startMs": 3626,
+          "endMs": 3903
+        },
+        {
+          "text": "但",
+          "startMs": 4365,
+          "endMs": 4478
+        },
+        {
+          "text": "好消息",
+          "startMs": 4488,
+          "endMs": 4836
+        },
+        {
+          "text": "是",
+          "startMs": 4836,
+          "endMs": 5113
+        },
+        {
+          "text": "只要",
+          "startMs": 5461,
+          "endMs": 5656
+        },
+        {
+          "text": "90 秒",
+          "startMs": 5676,
+          "endMs": 6127
+        },
+        {
+          "text": "内",
+          "startMs": 6127,
+          "endMs": 6352
+        },
+        {
+          "text": "被",
+          "startMs": 6445,
+          "endMs": 6558
+        },
+        {
+          "text": "拉",
+          "startMs": 6568,
+          "endMs": 6681
+        },
+        {
+          "text": "回",
+          "startMs": 6680,
+          "endMs": 6793
+        },
+        {
+          "text": "加压",
+          "startMs": 6803,
+          "endMs": 7039
+        },
+        {
+          "text": "舱",
+          "startMs": 7039,
+          "endMs": 7264
+        },
+        {
+          "text": "你",
+          "startMs": 7582,
+          "endMs": 7725
+        },
+        {
+          "text": "还",
+          "startMs": 7736,
+          "endMs": 7859
+        },
+        {
+          "text": "能",
+          "startMs": 7859,
+          "endMs": 7931
+        },
+        {
+          "text": "活",
+          "startMs": 7941,
+          "endMs": 8084
+        },
+        {
+          "text": "下来",
+          "startMs": 8084,
+          "endMs": 8361
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "原来太空夺命靠的不是冰冻和爆炸，而是失压与缺氧！如果给你一次免费上太空的机会，但要冒千分之一的风险，你敢去吗？评论区聊聊！",
+      "visual": {
+        "kicker": "宇宙冷知识",
+        "title": "太空求生的 3 个反常识真相",
+        "titleAt": "失压与缺氧",
+        "emphasis": [
+          "失压与缺氧",
+          "免费上太空",
+          "评论区"
+        ],
+        "redWords": [
+          "冰冻和爆炸"
+        ],
+        "checklist": [
+          {
+            "text": "不会爆炸也不会秒冻：真空隔热，皮肤能兜住血压",
+            "at": "冰冻和爆炸"
+          },
+          {
+            "text": "保命要吐气：第 1 秒口水沸腾，15 秒内缺氧昏迷",
+            "at": "失压与缺氧"
+          },
+          {
+            "text": "90 秒黄金窗口：及时拉回加压舱大概率能救活",
+            "at": "免费上太空"
+          }
+        ],
+        "question": "给你一张免费太空船票，但有千分之一的风险，你敢不敢上？",
+        "cta": "关注@AI风向标 火柴人带你拆解宇宙硬核真相"
+      },
+      "audioFile": "episodes/space-without-suit/scene-6-outro.mp3",
+      "durationInSeconds": 11.0,
+      "durationInFrames": 330,
+      "startFrame": 1441,
+      "words": [
+        {
+          "text": "原来",
+          "startMs": 91,
+          "endMs": 306
+        },
+        {
+          "text": "太空",
+          "startMs": 327,
+          "endMs": 624
+        },
+        {
+          "text": "夺命",
+          "startMs": 634,
+          "endMs": 890
+        },
+        {
+          "text": "靠",
+          "startMs": 890,
+          "endMs": 1085
+        },
+        {
+          "text": "的",
+          "startMs": 1085,
+          "endMs": 1351
+        },
+        {
+          "text": "不是",
+          "startMs": 1443,
+          "endMs": 1730
+        },
+        {
+          "text": "冰冻",
+          "startMs": 1741,
+          "endMs": 2038
+        },
+        {
+          "text": "和",
+          "startMs": 2058,
+          "endMs": 2130
+        },
+        {
+          "text": "爆炸",
+          "startMs": 2140,
+          "endMs": 2488
+        },
+        {
+          "text": "而是",
+          "startMs": 2827,
+          "endMs": 3083
+        },
+        {
+          "text": "失压",
+          "startMs": 3103,
+          "endMs": 3441
+        },
+        {
+          "text": "与",
+          "startMs": 3462,
+          "endMs": 3523
+        },
+        {
+          "text": "缺氧",
+          "startMs": 3534,
+          "endMs": 3954
+        },
+        {
+          "text": "如果",
+          "startMs": 4416,
+          "endMs": 4631
+        },
+        {
+          "text": "给",
+          "startMs": 4652,
+          "endMs": 4734
+        },
+        {
+          "text": "你",
+          "startMs": 4734,
+          "endMs": 4795
+        },
+        {
+          "text": "一次",
+          "startMs": 4805,
+          "endMs": 4979
+        },
+        {
+          "text": "免费",
+          "startMs": 5000,
+          "endMs": 5277
+        },
+        {
+          "text": "上",
+          "startMs": 5287,
+          "endMs": 5410
+        },
+        {
+          "text": "太空",
+          "startMs": 5410,
+          "endMs": 5656
+        },
+        {
+          "text": "的",
+          "startMs": 5656,
+          "endMs": 5717
+        },
+        {
+          "text": "机会",
+          "startMs": 5727,
+          "endMs": 6127
+        },
+        {
+          "text": "但",
+          "startMs": 6424,
+          "endMs": 6526
+        },
+        {
+          "text": "要",
+          "startMs": 6527,
+          "endMs": 6588
+        },
+        {
+          "text": "冒",
+          "startMs": 6598,
+          "endMs": 6731
+        },
+        {
+          "text": "千分之一",
+          "startMs": 6732,
+          "endMs": 7121
+        },
+        {
+          "text": "的",
+          "startMs": 7121,
+          "endMs": 7172
+        },
+        {
+          "text": "风险",
+          "startMs": 7182,
+          "endMs": 7561
+        },
+        {
+          "text": "你",
+          "startMs": 7818,
+          "endMs": 8084
+        },
+        {
+          "text": "敢",
+          "startMs": 8084,
+          "endMs": 8227
+        },
+        {
+          "text": "去",
+          "startMs": 8227,
+          "endMs": 8350
+        },
+        {
+          "text": "吗",
+          "startMs": 8350,
+          "endMs": 8596
+        },
+        {
+          "text": "评论区",
+          "startMs": 9057,
+          "endMs": 9580
+        },
+        {
+          "text": "聊聊",
+          "startMs": 9590,
+          "endMs": 9959
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav"
+  },
+  "bgmFile": "bgm/suspense_reveal.mp3",
+  "totalDurationInFrames": 1771
+}

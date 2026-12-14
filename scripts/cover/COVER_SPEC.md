@@ -81,3 +81,59 @@
 /opt/homebrew/bin/python3.13 scripts/cover/cover_gen.py --config episodes/<slug>/cover.json --out out/<slug>/cover.png
 ```
 
+---
+
+# 20 款多风格封面库与按题材防重随机引擎 SOP（定版 2026-12-14，hang 批准）
+
+为彻底解决账号主页封面同质化问题，所有新制作视频的封面统一接入 `scripts/cover/style_engine.py`（已集成进 `scripts/cover/cover_gen.py`），共内置 **20 款全网高点击热门版型（S01–S20）**，全部使用仓库内置 100% 免费商用字体（`YouSheBiaoTiHei.ttf` / `AlibabaPuHuiTi-Heavy.ttf` / `SmileySans.ttf`），并内置自动字号缩放防裁切与「近 4 期防连续撞款」随机引擎（状态记录于 `scripts/cover/.recent_styles.json`）。
+
+## 20 款风格速查表（高清样板见 `scripts/cover/style_gallery/`）
+| ID | 风格名称 | 视觉与排版特征 |
+| :--- | :--- | :--- |
+| `S01_editorial_magazine` | 01 杂志大刊·高定大片 | 全出血人物/主图 + 刊头细线 + 左对齐暖金大字 |
+| `S02_cream_note` | 02 奶油手账·荧光干货 | 暖白方格纸底 + 荧光笔高光 + 软阴影卡片 + 彩色胶囊 |
+| `S03_breaking_alert` | 03 突发红黑·硬核快讯 | 顶部警报红条 + 现场图 + 红底黄字反转框 + 事实底条 |
+| `S04_diagonal_vs` | 04 斜切红蓝·极限对决 | 15° 动态斜切青红撞色 + 闪电白线 + 居中 VS 徽章 |
+| `S05_big_number` | 05 巨型数字·数据震撼 | 科研蓝网格底 + 超大发光数字锚点 + 横幅配图 + 双行结论 |
+| `S06_apple_bento` | 06 极简白底·Bento 卡片 | 浅灰白底 + 黑蓝极简大字 + 1+2 指标卡片网格 |
+| `S07_cinematic` | 07 电影宽银幕·暗夜情绪 | 上下纯黑电影遮幅 + 宽幅画面 + 暖金字幕式排版 |
+| `S08_acid_cyber` | 08 酸性荧光·街头潮酷 | 炭黑底 + 荧光绿倾斜贴纸 + 得意黑斜体 + 复古窗口框 |
+| `S09_newspaper` | 09 复古头版·深度揭秘 | 颗粒感做旧报纸底 + 经典报头 + 黑框图 + 红色斜盖印章 |
+| `S10_aurora_checklist` | 10 极光毛玻璃·清单痛点 | 弥散极光渐变底 + 毛玻璃卡片 + 01/02/03 彩色序号 |
+| `S11_big_char_poster` | 11 抖音大字报·白底暴击 | 纯白底 + 黑框 + 超大黑红撞色文字 + 荧光黄下划线 |
+| `S12_ios_notes` | 12 苹果备忘录·原生干货 | 拟真 iOS 备忘录 + 荧光高光 + 金色勾选清单 |
+| `S13_torn_paper` | 13 撕纸拼贴·胶带手账 | 牛皮纸底 + 锯齿撕纸白边 + 半透明胶带 + 黄色便利贴 |
+| `S14_red_yellow_viral` | 14 红黄吸睛·爆款大字人像 | 正红渐变底 + 亮黄粗描边大字 + 居中圆形人像 + 底部黄条 |
+| `S15_mac_terminal` | 15 极客终端·命令行代码 | macOS 终端窗 + 绿色命令提示行 + 暗色界面嵌图 + 双指标卡 |
+| `S16_polaroid` | 16 宝丽来拍立得·故事感 | 莫兰迪暗绿底 + 微倾拍立得相纸 + 得意黑手写感金句 |
+| `S17_popup_warning` | 17 系统弹窗·强提醒避坑 | 暗化背景 + 拟真系统警示弹窗 + 红字提醒 + 双按钮 |
+| `S18_video_frame` | 18 视频号画框·横嵌竖剧场 | 藏蓝暗金竖版外框 + 中间 16:9 宽屏视频窗 + 3 词亮点标签 |
+| `S19_book_quote` | 19 书页金句·留白高级感 | 米白书页底 + 红色印章 + 巨型淡灰引号 + 大留白金句 |
+| `S20_quad_grid` | 20 四宫格矩阵·多图盘点 | 2×2 四图网格 + 独立编号角标 + 中央悬浮黑金标题横幅 |
+
+## 按题材自动随机风格池（`GENRE_STYLE_POOLS`）
+| `genre` | 适用题材 | 随机风格池 |
+| :--- | :--- | :--- |
+| `ai_tool` | AI / GitHub 开源神器 | `S06`, `S02`, `S08`, `S15`, `S12` |
+| `science` | 好奇科普 / 生命 / 物理 | `S05`, `S18`, `S09`, `S13`, `S02` |
+| `math_geo` | 数学 / 几何奇观 | `S05`, `S18`, `S04`, `S09` |
+| `psych` | 人性心理 / 认知痛点 | `S11`, `S07`, `S19`, `S17`, `S09` |
+| `emotion` | 情感治愈 / 亲情 / 视觉散文 | `S07`, `S16`, `S19`, `S01`, `S13` |
+| `news` | 实时新闻 / 财经大事件 | `S03`, `S09`, `S14` |
+| `bio` | 人物传记 / 名人金句 | `S01`, `S14`, `S19`, `S11` |
+| `vs` | 横评对比 / 真相辟谣 | `S04`, `S11`, `S17`, `S05` |
+| `list` | 合集盘点 / 避坑清单 | `S10`, `S12`, `S20`, `S02`, `S17` |
+
+## 新剧集标准调用命令（SOP）
+```bash
+# 按题材自动随机选风格（自动避开最近 4 期用过的版型），并一键生成 3:4 + 6:7 + 4:3 全尺寸封面
+/opt/homebrew/bin/python3.13 scripts/cover/cover_gen.py \
+  --config episodes/<slug>/cover.json \
+  --out out/<slug>/cover.png \
+  --genre science \
+  --all-ratios
+```
+- `cover.json` 填 `"template": "auto"` 与 `"genre": "<题材>"` 即可自动随机；如需锁定某款版型，直接填 `"template": "S05_big_number"` 或传 `--template S05_big_number`。
+- `--all-ratios` 会同步在输出目录生成 `cover.png`（3:4 1080×1440）、`cover_shipinhao_3x4.png`、`cover_shipinhao_6x7.png`（1080×1260 无损边沿延展）与 `cover_shipinhao_4x3.png`（1440×1080 分享卡）。
+
+

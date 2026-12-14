@@ -1,0 +1,1115 @@
+{
+  "slug": "dify-ai-workflow",
+  "title": "16.2万星封神！拖拽搭AI工作流，不懂代码也能做",
+  "shortTitle": "16万星神器拖拽搭AI工作流",
+  "coverTitle": [
+    "16万星神器",
+    "拖出AI应用！"
+  ],
+  "topic": "GitHub 爆火 16.2 万星开源神作 langgenius/dify！可视化画布拖拽编排多 Agent、企业级知识库 RAG 与全模型接入，Docker 一键私有部署免费商用！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "AI工作流",
+    "效率神器"
+  ],
+  "pinQuestion": "如果不用写一行代码就能拖出专属 AI 应用，你最想先搭一个企业知识库（扣 1），还是全自动办公助手（扣 2）？要项目名扣 1！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "GitHub 狂飙十六万两千星！不用写一行代码，在画布上拖几根连线，普通人五分钟就能搭出企业级 AI 工作流！",
+      "visual": {
+        "kicker": "GitHub 16.2万星神作",
+        "emphasis": [
+          "十六万两千星",
+          "不用写一行代码",
+          "企业级 AI 工作流"
+        ],
+        "redWords": [
+          "五分钟"
+        ],
+        "video": {
+          "src": "episodes/dify-ai-workflow/clips/clip1_dify_canvas.mp4",
+          "fallbackImage": "episodes/dify-ai-workflow/images/dify_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑未来感全息画布，多个发光AI功能节点自动吸附连接，瞬间化作流畅运转的青金色智能应用流",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 162K+ Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "GitHub 狂飙 16.2 万星！",
+            "tone": "white",
+            "at": "十六万两千星"
+          },
+          {
+            "text": "不用写一行代码！",
+            "tone": "yellow",
+            "at": "不用写一行代码"
+          },
+          {
+            "text": "5 分钟拖出 AI 工作流！",
+            "tone": "red",
+            "at": "五分钟"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "十六万两千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "五分钟",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/dify-ai-workflow/scene-1-video-hook.mp3",
+      "durationInSeconds": 8.868,
+      "durationInFrames": 267,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "GitHub",
+          "startMs": 91,
+          "endMs": 603
+        },
+        {
+          "text": "狂飙",
+          "startMs": 685,
+          "endMs": 1044
+        },
+        {
+          "text": "十六万两千星",
+          "startMs": 1064,
+          "endMs": 2119
+        },
+        {
+          "text": "不用",
+          "startMs": 2582,
+          "endMs": 2807
+        },
+        {
+          "text": "写",
+          "startMs": 2818,
+          "endMs": 2961
+        },
+        {
+          "text": "一",
+          "startMs": 2961,
+          "endMs": 3033
+        },
+        {
+          "text": "行",
+          "startMs": 3033,
+          "endMs": 3166
+        },
+        {
+          "text": "代码",
+          "startMs": 3176,
+          "endMs": 3524
+        },
+        {
+          "text": "在",
+          "startMs": 3689,
+          "endMs": 3812
+        },
+        {
+          "text": "画布",
+          "startMs": 3822,
+          "endMs": 4037
+        },
+        {
+          "text": "上",
+          "startMs": 4037,
+          "endMs": 4221
+        },
+        {
+          "text": "拖",
+          "startMs": 4242,
+          "endMs": 4365
+        },
+        {
+          "text": "几",
+          "startMs": 4375,
+          "endMs": 4457
+        },
+        {
+          "text": "根",
+          "startMs": 4457,
+          "endMs": 4539
+        },
+        {
+          "text": "连线",
+          "startMs": 4549,
+          "endMs": 4908
+        },
+        {
+          "text": "普通人",
+          "startMs": 5215,
+          "endMs": 5533
+        },
+        {
+          "text": "五分钟",
+          "startMs": 5553,
+          "endMs": 6014
+        },
+        {
+          "text": "就",
+          "startMs": 6035,
+          "endMs": 6178
+        },
+        {
+          "text": "能",
+          "startMs": 6178,
+          "endMs": 6270
+        },
+        {
+          "text": "搭出",
+          "startMs": 6281,
+          "endMs": 6527
+        },
+        {
+          "text": "企业级",
+          "startMs": 6527,
+          "endMs": 7050
+        },
+        {
+          "text": "AI",
+          "startMs": 7141,
+          "endMs": 7520
+        },
+        {
+          "text": "工作流",
+          "startMs": 7531,
+          "endMs": 7951
+        }
+      ]
+    },
+    {
+      "id": "scene-2-stickman-pain",
+      "type": "stickman",
+      "narration": "以前做个 AI 应用有多劝退？写接口、调提示词、搭向量库，没半个月根本跑不起来！先点赞收藏，今天这个神器彻底把门槛打穿！",
+      "visual": {
+        "kicker": "告别手写胶水代码",
+        "title": "写接口 + 搭知识库？以前动辄半个月！",
+        "titleAt": "多劝退",
+        "emphasis": [
+          "写接口",
+          "搭向量库",
+          "点赞收藏"
+        ],
+        "redWords": [
+          "半个月"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先点赞收藏，需要项目名扣 1 👇",
+          "at": "点赞收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "开发者",
+          "stageTag": "痛点拆穿",
+          "beats": [
+            {
+              "at": "写接口",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "光接大模型、拆 PDF 和写知识库检索就秃头了！",
+              "prop": "warning",
+              "propEmoji": "🤯",
+              "propTitle": "传统开发死穴",
+              "propText": "从零手写后端、切分文档、盯 Token 账单太折磨",
+              "tone": "red"
+            },
+            {
+              "at": "点赞收藏",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "Dify 直接把整套 AI 工程打包成可视化积木！",
+              "prop": "lightbulb",
+              "propEmoji": "🧩",
+              "propTitle": "生产级开源底座",
+              "propText": "Apache 2.0 开源可私有部署，全球超 16 万星验证",
+              "tone": "yellow"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/dify-ai-workflow/scene-2-stickman-pain.mp3",
+      "durationInSeconds": 11.524,
+      "durationInFrames": 346,
+      "startFrame": 267,
+      "words": [
+        {
+          "text": "以前",
+          "startMs": 91,
+          "endMs": 357
+        },
+        {
+          "text": "做",
+          "startMs": 368,
+          "endMs": 491
+        },
+        {
+          "text": "个",
+          "startMs": 491,
+          "endMs": 706
+        },
+        {
+          "text": "AI",
+          "startMs": 808,
+          "endMs": 1249
+        },
+        {
+          "text": "应用",
+          "startMs": 1259,
+          "endMs": 1607
+        },
+        {
+          "text": "有",
+          "startMs": 1628,
+          "endMs": 1771
+        },
+        {
+          "text": "多",
+          "startMs": 1771,
+          "endMs": 1894
+        },
+        {
+          "text": "劝退",
+          "startMs": 1904,
+          "endMs": 2273
+        },
+        {
+          "text": "写",
+          "startMs": 2736,
+          "endMs": 2910
+        },
+        {
+          "text": "接口",
+          "startMs": 2920,
+          "endMs": 3258
+        },
+        {
+          "text": "调",
+          "startMs": 3443,
+          "endMs": 3597
+        },
+        {
+          "text": "提示",
+          "startMs": 3607,
+          "endMs": 3843
+        },
+        {
+          "text": "词",
+          "startMs": 3842,
+          "endMs": 4129
+        },
+        {
+          "text": "搭",
+          "startMs": 4447,
+          "endMs": 4590
+        },
+        {
+          "text": "向",
+          "startMs": 4590,
+          "endMs": 4713
+        },
+        {
+          "text": "量库",
+          "startMs": 4723,
+          "endMs": 5092
+        },
+        {
+          "text": "没",
+          "startMs": 5400,
+          "endMs": 5554
+        },
+        {
+          "text": "半个",
+          "startMs": 5564,
+          "endMs": 5769
+        },
+        {
+          "text": "月",
+          "startMs": 5768,
+          "endMs": 5983
+        },
+        {
+          "text": "根本",
+          "startMs": 6066,
+          "endMs": 6291
+        },
+        {
+          "text": "跑",
+          "startMs": 6301,
+          "endMs": 6414
+        },
+        {
+          "text": "不",
+          "startMs": 6414,
+          "endMs": 6465
+        },
+        {
+          "text": "起来",
+          "startMs": 6475,
+          "endMs": 6731
+        },
+        {
+          "text": "先",
+          "startMs": 7203,
+          "endMs": 7480
+        },
+        {
+          "text": "点赞",
+          "startMs": 7480,
+          "endMs": 7726
+        },
+        {
+          "text": "收藏",
+          "startMs": 7736,
+          "endMs": 8187
+        },
+        {
+          "text": "今天",
+          "startMs": 8535,
+          "endMs": 8791
+        },
+        {
+          "text": "这个",
+          "startMs": 8801,
+          "endMs": 8914
+        },
+        {
+          "text": "神器",
+          "startMs": 8924,
+          "endMs": 9406
+        },
+        {
+          "text": "彻底",
+          "startMs": 9498,
+          "endMs": 9846
+        },
+        {
+          "text": "把",
+          "startMs": 9857,
+          "endMs": 9939
+        },
+        {
+          "text": "门槛",
+          "startMs": 9949,
+          "endMs": 10195
+        },
+        {
+          "text": "打穿",
+          "startMs": 10205,
+          "endMs": 10564
+        }
+      ]
+    },
+    {
+      "id": "scene-3-media-real",
+      "type": "media",
+      "narration": "直接看官方真实界面！这就是 Dify 可视化编排画布，分支判断、循环执行、知识库检索和几十款主流大模型全都像搭乐高一样一拖就通！",
+      "visual": {
+        "kicker": "官方真实界面实拍",
+        "title": "GitHub 官方界面：像搭乐高一样编排 AI",
+        "titleAt": "官方真实界面",
+        "emphasis": [
+          "官方真实界面",
+          "Dify",
+          "知识库检索",
+          "主流大模型"
+        ],
+        "redWords": [
+          "一拖就通"
+        ],
+        "media": {
+          "src": "episodes/dify-ai-workflow/images/dify_workflow_real.png",
+          "badge": "📸 GitHub 官方界面",
+          "caption": "langgenius/dify · 162,000+ Stars 真实可视化画布",
+          "aspect": "16:9",
+          "pan": "zoom-in",
+          "at": "官方真实界面"
+        },
+        "explain": {
+          "text": "内置完整 RAG 知识库 + DeepSeek / Claude / 本地 Ollama 全模型无缝切换",
+          "at": "主流大模型"
+        }
+      },
+      "audioFile": "episodes/dify-ai-workflow/scene-3-media-real.mp3",
+      "durationInSeconds": 10.924,
+      "durationInFrames": 328,
+      "startFrame": 613,
+      "words": [
+        {
+          "text": "直接",
+          "startMs": 91,
+          "endMs": 357
+        },
+        {
+          "text": "看",
+          "startMs": 368,
+          "endMs": 511
+        },
+        {
+          "text": "官方",
+          "startMs": 532,
+          "endMs": 809
+        },
+        {
+          "text": "真实",
+          "startMs": 829,
+          "endMs": 1147
+        },
+        {
+          "text": "界面",
+          "startMs": 1157,
+          "endMs": 1505
+        },
+        {
+          "text": "这",
+          "startMs": 1967,
+          "endMs": 2131
+        },
+        {
+          "text": "就",
+          "startMs": 2131,
+          "endMs": 2223
+        },
+        {
+          "text": "是",
+          "startMs": 2223,
+          "endMs": 2510
+        },
+        {
+          "text": "Dify",
+          "startMs": 2602,
+          "endMs": 3012
+        },
+        {
+          "text": "可视化",
+          "startMs": 3012,
+          "endMs": 3401
+        },
+        {
+          "text": "编排",
+          "startMs": 3422,
+          "endMs": 3637
+        },
+        {
+          "text": "画布",
+          "startMs": 3648,
+          "endMs": 3986
+        },
+        {
+          "text": "分支",
+          "startMs": 4139,
+          "endMs": 4416
+        },
+        {
+          "text": "判断",
+          "startMs": 4426,
+          "endMs": 4805
+        },
+        {
+          "text": "循环",
+          "startMs": 4990,
+          "endMs": 5369
+        },
+        {
+          "text": "执行",
+          "startMs": 5379,
+          "endMs": 5799
+        },
+        {
+          "text": "知识库",
+          "startMs": 5953,
+          "endMs": 6383
+        },
+        {
+          "text": "检索",
+          "startMs": 6393,
+          "endMs": 6813
+        },
+        {
+          "text": "和",
+          "startMs": 6916,
+          "endMs": 7080
+        },
+        {
+          "text": "几十",
+          "startMs": 7090,
+          "endMs": 7285
+        },
+        {
+          "text": "款",
+          "startMs": 7285,
+          "endMs": 7459
+        },
+        {
+          "text": "主流",
+          "startMs": 7480,
+          "endMs": 7685
+        },
+        {
+          "text": "大",
+          "startMs": 7695,
+          "endMs": 7818
+        },
+        {
+          "text": "模型",
+          "startMs": 7818,
+          "endMs": 8218
+        },
+        {
+          "text": "全都",
+          "startMs": 8299,
+          "endMs": 8555
+        },
+        {
+          "text": "像",
+          "startMs": 8566,
+          "endMs": 8699
+        },
+        {
+          "text": "搭",
+          "startMs": 8719,
+          "endMs": 8852
+        },
+        {
+          "text": "乐",
+          "startMs": 8852,
+          "endMs": 8934
+        },
+        {
+          "text": "高",
+          "startMs": 8934,
+          "endMs": 9067
+        },
+        {
+          "text": "一样",
+          "startMs": 9078,
+          "endMs": 9314
+        },
+        {
+          "text": "一拖",
+          "startMs": 9396,
+          "endMs": 9632
+        },
+        {
+          "text": "就",
+          "startMs": 9641,
+          "endMs": 9754
+        },
+        {
+          "text": "通",
+          "startMs": 9754,
+          "endMs": 9979
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-rag",
+      "type": "video",
+      "narration": "把公司文档和表格直接拖进知识库，自动清洗切片建索引，还自带日志监控和 MCP 工具生态，搭完一键就能发布成网页或 API！",
+      "visual": {
+        "kicker": "开箱即用 · 生产级",
+        "title": "文档秒变知识库 · 一键发布网页或 API",
+        "titleAt": "知识库",
+        "emphasis": [
+          "公司文档",
+          "清洗切片",
+          "MCP 工具生态",
+          "一键就能发布"
+        ],
+        "redWords": [
+          "一键就能发布"
+        ],
+        "video": {
+          "src": "episodes/dify-ai-workflow/clips/clip2_rag_engine.mp4",
+          "fallbackImage": "episodes/dify-ai-workflow/images/dify_rag_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：海量立体发光文档飞入中央透明知识库矩阵，自动切分并点亮精准检索光线，输出闪耀的成品应用界面",
+          "layout": "framed",
+          "badge": "🚀 RAG + MCP 全家桶",
+          "caption": "文档清洗切片 + 混合检索 + 全链路日志追踪",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "一键就能发布",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/dify-ai-workflow/scene-4-video-rag.mp3",
+      "durationInSeconds": 10.228,
+      "durationInFrames": 307,
+      "startFrame": 941,
+      "words": [
+        {
+          "text": "把",
+          "startMs": 91,
+          "endMs": 234
+        },
+        {
+          "text": "公司",
+          "startMs": 245,
+          "endMs": 501
+        },
+        {
+          "text": "文档",
+          "startMs": 511,
+          "endMs": 798
+        },
+        {
+          "text": "和",
+          "startMs": 818,
+          "endMs": 900
+        },
+        {
+          "text": "表格",
+          "startMs": 911,
+          "endMs": 1280
+        },
+        {
+          "text": "直接",
+          "startMs": 1372,
+          "endMs": 1710
+        },
+        {
+          "text": "拖进",
+          "startMs": 1720,
+          "endMs": 2017
+        },
+        {
+          "text": "知识库",
+          "startMs": 2017,
+          "endMs": 2427
+        },
+        {
+          "text": "自动",
+          "startMs": 2632,
+          "endMs": 2898
+        },
+        {
+          "text": "清洗",
+          "startMs": 2909,
+          "endMs": 3216
+        },
+        {
+          "text": "切片",
+          "startMs": 3236,
+          "endMs": 3482
+        },
+        {
+          "text": "建",
+          "startMs": 3503,
+          "endMs": 3626
+        },
+        {
+          "text": "索引",
+          "startMs": 3626,
+          "endMs": 3944
+        },
+        {
+          "text": "还",
+          "startMs": 4189,
+          "endMs": 4363
+        },
+        {
+          "text": "自",
+          "startMs": 4374,
+          "endMs": 4497
+        },
+        {
+          "text": "带",
+          "startMs": 4497,
+          "endMs": 4651
+        },
+        {
+          "text": "日志",
+          "startMs": 4671,
+          "endMs": 4876
+        },
+        {
+          "text": "监控",
+          "startMs": 4886,
+          "endMs": 5255
+        },
+        {
+          "text": "和",
+          "startMs": 5265,
+          "endMs": 5542
+        },
+        {
+          "text": "MCP",
+          "startMs": 5624,
+          "endMs": 6065
+        },
+        {
+          "text": "工具",
+          "startMs": 6075,
+          "endMs": 6270
+        },
+        {
+          "text": "生态",
+          "startMs": 6280,
+          "endMs": 6628
+        },
+        {
+          "text": "搭完",
+          "startMs": 6864,
+          "endMs": 7089
+        },
+        {
+          "text": "一",
+          "startMs": 7099,
+          "endMs": 7191
+        },
+        {
+          "text": "键",
+          "startMs": 7191,
+          "endMs": 7416
+        },
+        {
+          "text": "就",
+          "startMs": 7499,
+          "endMs": 7632
+        },
+        {
+          "text": "能",
+          "startMs": 7632,
+          "endMs": 7724
+        },
+        {
+          "text": "发布",
+          "startMs": 7734,
+          "endMs": 7939
+        },
+        {
+          "text": "成",
+          "startMs": 7939,
+          "endMs": 8205
+        },
+        {
+          "text": "网页",
+          "startMs": 8288,
+          "endMs": 8708
+        },
+        {
+          "text": "或",
+          "startMs": 8718,
+          "endMs": 8882
+        },
+        {
+          "text": "API",
+          "startMs": 8892,
+          "endMs": 9302
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-deploy",
+      "type": "code",
+      "narration": "更狠的是支持 Docker 一行命令私有化部署在自己电脑或服务器，数据完全不出内网！",
+      "visual": {
+        "kicker": "私有化部署 · 数据安全",
+        "title": "GitHub 搜 langgenius/dify",
+        "titleAt": "一行命令",
+        "bgImage": "episodes/dify-ai-workflow/images/dify_github_card.png",
+        "emphasis": [
+          "Docker",
+          "一行命令",
+          "数据完全不出内网"
+        ],
+        "redWords": [
+          "数据完全不出内网"
+        ],
+        "file": "terminal — langgenius/dify (162K+ ★)",
+        "code": [
+          "# 1. 克隆 16.2 万星开源仓库",
+          "git clone https://github.com/langgenius/dify",
+          "",
+          "# 2. Docker 一键拉起本地可视化画布",
+          "cd dify/docker && docker compose up -d",
+          "",
+          "✓ 零代码拖拽编排 | ✓ 自带 RAG + MCP | ✓ 免费开源"
+        ]
+      },
+      "audioFile": "episodes/dify-ai-workflow/scene-5-code-deploy.mp3",
+      "durationInSeconds": 6.076,
+      "durationInFrames": 183,
+      "startFrame": 1248,
+      "words": [
+        {
+          "text": "更",
+          "startMs": 91,
+          "endMs": 265
+        },
+        {
+          "text": "狠",
+          "startMs": 265,
+          "endMs": 367
+        },
+        {
+          "text": "的",
+          "startMs": 368,
+          "endMs": 440
+        },
+        {
+          "text": "是",
+          "startMs": 439,
+          "endMs": 634
+        },
+        {
+          "text": "支持",
+          "startMs": 644,
+          "endMs": 900
+        },
+        {
+          "text": "Docker",
+          "startMs": 921,
+          "endMs": 1198
+        },
+        {
+          "text": "一",
+          "startMs": 1208,
+          "endMs": 1280
+        },
+        {
+          "text": "行",
+          "startMs": 1280,
+          "endMs": 1454
+        },
+        {
+          "text": "命令",
+          "startMs": 1474,
+          "endMs": 1689
+        },
+        {
+          "text": "私有化",
+          "startMs": 1700,
+          "endMs": 2253
+        },
+        {
+          "text": "部署",
+          "startMs": 2335,
+          "endMs": 2581
+        },
+        {
+          "text": "在",
+          "startMs": 2581,
+          "endMs": 2683
+        },
+        {
+          "text": "自己",
+          "startMs": 2704,
+          "endMs": 2868
+        },
+        {
+          "text": "电脑",
+          "startMs": 2878,
+          "endMs": 3144
+        },
+        {
+          "text": "或",
+          "startMs": 3165,
+          "endMs": 3278
+        },
+        {
+          "text": "服务器",
+          "startMs": 3288,
+          "endMs": 3667
+        },
+        {
+          "text": "数据",
+          "startMs": 3984,
+          "endMs": 4363
+        },
+        {
+          "text": "完全",
+          "startMs": 4384,
+          "endMs": 4661
+        },
+        {
+          "text": "不",
+          "startMs": 4671,
+          "endMs": 4743
+        },
+        {
+          "text": "出",
+          "startMs": 4743,
+          "endMs": 4845
+        },
+        {
+          "text": "内网",
+          "startMs": 4855,
+          "endMs": 5121
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你最想先搭知识库扣一，还是办公助手扣二？要项目名扣一！",
+      "visual": {
+        "kicker": "AI风向标 · 开源神器",
+        "emphasis": [
+          "知识库扣一",
+          "办公助手扣二",
+          "项目名扣一"
+        ],
+        "engagePrompt": {
+          "text": "需要 GitHub 项目名的评论区扣 1 👇",
+          "at": "项目名",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 16.2 万星：langgenius/dify（开源免费）",
+            "tone": "yellow"
+          },
+          {
+            "text": "零代码可视化拖拽编排，自带 RAG 知识库与 MCP",
+            "tone": "cyan"
+          },
+          {
+            "text": "Docker 一键私有化部署，主流大模型全兼容",
+            "tone": "green"
+          }
+        ],
+        "question": "想用它搭企业知识库（扣 1）还是全自动办公助手（扣 2）？要项目名评论区扣 1！",
+        "cta": "点赞收藏 · 关注不迷路"
+      },
+      "audioFile": "episodes/dify-ai-workflow/scene-6-outro.mp3",
+      "durationInSeconds": 5.506,
+      "durationInFrames": 166,
+      "startFrame": 1431,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 224
+        },
+        {
+          "text": "最",
+          "startMs": 234,
+          "endMs": 408
+        },
+        {
+          "text": "想",
+          "startMs": 409,
+          "endMs": 634
+        },
+        {
+          "text": "先",
+          "startMs": 654,
+          "endMs": 838
+        },
+        {
+          "text": "搭",
+          "startMs": 839,
+          "endMs": 952
+        },
+        {
+          "text": "知识库",
+          "startMs": 972,
+          "endMs": 1320
+        },
+        {
+          "text": "扣",
+          "startMs": 1331,
+          "endMs": 1515
+        },
+        {
+          "text": "一",
+          "startMs": 1515,
+          "endMs": 1740
+        },
+        {
+          "text": "还是",
+          "startMs": 2017,
+          "endMs": 2253
+        },
+        {
+          "text": "办公",
+          "startMs": 2263,
+          "endMs": 2529
+        },
+        {
+          "text": "助手",
+          "startMs": 2540,
+          "endMs": 2776
+        },
+        {
+          "text": "扣",
+          "startMs": 2796,
+          "endMs": 2950
+        },
+        {
+          "text": "二",
+          "startMs": 2950,
+          "endMs": 3134
+        },
+        {
+          "text": "要项",
+          "startMs": 3586,
+          "endMs": 3863
+        },
+        {
+          "text": "目名",
+          "startMs": 3873,
+          "endMs": 4129
+        },
+        {
+          "text": "扣",
+          "startMs": 4129,
+          "endMs": 4303
+        },
+        {
+          "text": "一",
+          "startMs": 4303,
+          "endMs": 4539
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cyber_drive.mp3",
+  "totalDurationInFrames": 1597
+}

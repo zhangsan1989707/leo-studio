@@ -1,0 +1,1674 @@
+{
+  "slug": "quietest-room",
+  "title": "世界最安静的房间，为何45分钟就让人崩溃？",
+  "coverTitle": [
+    "世界最安静房间",
+    "人类最多待 45 分钟",
+    "否则直接崩溃！"
+  ],
+  "topic": "负 20.6 分贝的绝对寂静有多恐怖？",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.38,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "hook",
+      "narration": "世界最安静的房间里，人类待满四十五分钟就会发疯产生幻觉！别以为极度安静很助眠，只要关掉灯待上几分钟，你甚至能听见自己的血液在流动！",
+      "visual": {
+        "kicker": "细思极恐",
+        "bgImage": "episodes/quietest-room/images/chamber_interior.jpg",
+        "emphasis": [
+          "最安静的房间",
+          "关掉灯",
+          "血液"
+        ],
+        "redWords": [
+          "发疯产生幻觉",
+          "四十五分钟"
+        ],
+        "lines": [
+          {
+            "text": "待满 45 分钟就会产生幻觉！",
+            "tone": "red",
+            "at": "产生幻觉"
+          },
+          {
+            "text": "世界最安静房间",
+            "tone": "white",
+            "at": "最安静的房间"
+          },
+          {
+            "text": "连血液流动都能听见",
+            "tone": "yellow",
+            "at": "血液"
+          }
+        ],
+        "stat": {
+          "value": 45,
+          "suffix": "分钟",
+          "label": "奥菲尔德消声室曾创下的人类忍耐纪录",
+          "at": "四十五分钟"
+        },
+        "sticker": {
+          "emoji": "🔇",
+          "text": "绝对寂静",
+          "at": "血液"
+        }
+      },
+      "audioFile": "episodes/quietest-room/scene-1-hook.mp3",
+      "durationInSeconds": 11.144,
+      "durationInFrames": 335,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "世界",
+          "startMs": 92,
+          "endMs": 463
+        },
+        {
+          "text": "最",
+          "startMs": 484,
+          "endMs": 632
+        },
+        {
+          "text": "安静",
+          "startMs": 633,
+          "endMs": 866
+        },
+        {
+          "text": "的",
+          "startMs": 866,
+          "endMs": 919
+        },
+        {
+          "text": "房间",
+          "startMs": 929,
+          "endMs": 1226
+        },
+        {
+          "text": "里",
+          "startMs": 1226,
+          "endMs": 1448
+        },
+        {
+          "text": "人类",
+          "startMs": 1777,
+          "endMs": 2031
+        },
+        {
+          "text": "待",
+          "startMs": 2042,
+          "endMs": 2158
+        },
+        {
+          "text": "满",
+          "startMs": 2158,
+          "endMs": 2285
+        },
+        {
+          "text": "四十五分钟",
+          "startMs": 2306,
+          "endMs": 3069
+        },
+        {
+          "text": "就",
+          "startMs": 3164,
+          "endMs": 3312
+        },
+        {
+          "text": "会",
+          "startMs": 3313,
+          "endMs": 3398
+        },
+        {
+          "text": "发",
+          "startMs": 3408,
+          "endMs": 3556
+        },
+        {
+          "text": "疯产生",
+          "startMs": 3556,
+          "endMs": 3937
+        },
+        {
+          "text": "幻觉",
+          "startMs": 3948,
+          "endMs": 4372
+        },
+        {
+          "text": "别",
+          "startMs": 4852,
+          "endMs": 5043
+        },
+        {
+          "text": "以为",
+          "startMs": 5042,
+          "endMs": 5233
+        },
+        {
+          "text": "极度",
+          "startMs": 5254,
+          "endMs": 5476
+        },
+        {
+          "text": "安静",
+          "startMs": 5487,
+          "endMs": 5709
+        },
+        {
+          "text": "很",
+          "startMs": 5731,
+          "endMs": 5858
+        },
+        {
+          "text": "助眠",
+          "startMs": 5858,
+          "endMs": 6271
+        },
+        {
+          "text": "只要",
+          "startMs": 6600,
+          "endMs": 6812
+        },
+        {
+          "text": "关掉",
+          "startMs": 6822,
+          "endMs": 7055
+        },
+        {
+          "text": "灯",
+          "startMs": 7055,
+          "endMs": 7182
+        },
+        {
+          "text": "待",
+          "startMs": 7203,
+          "endMs": 7298
+        },
+        {
+          "text": "上",
+          "startMs": 7299,
+          "endMs": 7426
+        },
+        {
+          "text": "几",
+          "startMs": 7436,
+          "endMs": 7552
+        },
+        {
+          "text": "分钟",
+          "startMs": 7553,
+          "endMs": 7903
+        },
+        {
+          "text": "你",
+          "startMs": 8252,
+          "endMs": 8485
+        },
+        {
+          "text": "甚至",
+          "startMs": 8496,
+          "endMs": 8718
+        },
+        {
+          "text": "能",
+          "startMs": 8729,
+          "endMs": 8845
+        },
+        {
+          "text": "听见",
+          "startMs": 8845,
+          "endMs": 9120
+        },
+        {
+          "text": "自己",
+          "startMs": 9142,
+          "endMs": 9312
+        },
+        {
+          "text": "的",
+          "startMs": 9311,
+          "endMs": 9375
+        },
+        {
+          "text": "血液",
+          "startMs": 9386,
+          "endMs": 9683
+        },
+        {
+          "text": "在",
+          "startMs": 9703,
+          "endMs": 9788
+        },
+        {
+          "text": "流动",
+          "startMs": 9799,
+          "endMs": 10074
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-chamber",
+      "type": "media",
+      "narration": "这就是传说中的全消声室实拍！它不是普通隔音房，而是用多层混凝土加钢板打造出的房间套房间，连脚底下都是悬空的钢丝网，能吞掉百分之九十九点九九的回声！",
+      "visual": {
+        "kicker": "实拍现场",
+        "title": "这就是「吞噬声音」的房间",
+        "titleAt": "全消声室",
+        "emphasis": [
+          "全消声室实拍",
+          "房间套房间",
+          "悬空的钢丝网"
+        ],
+        "redWords": [
+          "九十九点九九"
+        ],
+        "media": {
+          "src": "episodes/quietest-room/images/chamber_interior.jpg",
+          "aspect": "4:3",
+          "badge": "全消声室实拍",
+          "caption": "六面全包裹吸音结构 + 悬空钢丝网地面",
+          "zoom": true,
+          "pan": "zoom-in",
+          "at": "全消声室"
+        },
+        "explain": {
+          "text": "吸声率高达 99.99%，声音发出去就彻底消失",
+          "at": "九十九点九九"
+        }
+      },
+      "audioFile": "episodes/quietest-room/scene-2-media-chamber.mp3",
+      "durationInSeconds": 12.248,
+      "durationInFrames": 368,
+      "startFrame": 335,
+      "words": [
+        {
+          "text": "这",
+          "startMs": 92,
+          "endMs": 272
+        },
+        {
+          "text": "就",
+          "startMs": 272,
+          "endMs": 346
+        },
+        {
+          "text": "是",
+          "startMs": 347,
+          "endMs": 421
+        },
+        {
+          "text": "传说",
+          "startMs": 442,
+          "endMs": 696
+        },
+        {
+          "text": "中",
+          "startMs": 696,
+          "endMs": 813
+        },
+        {
+          "text": "的",
+          "startMs": 813,
+          "endMs": 898
+        },
+        {
+          "text": "全",
+          "startMs": 919,
+          "endMs": 1173
+        },
+        {
+          "text": "消声室",
+          "startMs": 1173,
+          "endMs": 1650
+        },
+        {
+          "text": "实拍",
+          "startMs": 1650,
+          "endMs": 2074
+        },
+        {
+          "text": "它",
+          "startMs": 2542,
+          "endMs": 2690
+        },
+        {
+          "text": "不是",
+          "startMs": 2691,
+          "endMs": 2945
+        },
+        {
+          "text": "普通",
+          "startMs": 2956,
+          "endMs": 3231
+        },
+        {
+          "text": "隔音房",
+          "startMs": 3242,
+          "endMs": 3687
+        },
+        {
+          "text": "而是",
+          "startMs": 4025,
+          "endMs": 4279
+        },
+        {
+          "text": "用",
+          "startMs": 4290,
+          "endMs": 4396
+        },
+        {
+          "text": "多",
+          "startMs": 4417,
+          "endMs": 4597
+        },
+        {
+          "text": "层",
+          "startMs": 4597,
+          "endMs": 4745
+        },
+        {
+          "text": "混凝土",
+          "startMs": 4756,
+          "endMs": 5169
+        },
+        {
+          "text": "加",
+          "startMs": 5191,
+          "endMs": 5297
+        },
+        {
+          "text": "钢板",
+          "startMs": 5307,
+          "endMs": 5699
+        },
+        {
+          "text": "打造",
+          "startMs": 5784,
+          "endMs": 6070
+        },
+        {
+          "text": "出",
+          "startMs": 6070,
+          "endMs": 6165
+        },
+        {
+          "text": "的",
+          "startMs": 6165,
+          "endMs": 6229
+        },
+        {
+          "text": "房间",
+          "startMs": 6250,
+          "endMs": 6504
+        },
+        {
+          "text": "套",
+          "startMs": 6504,
+          "endMs": 6642
+        },
+        {
+          "text": "房间",
+          "startMs": 6653,
+          "endMs": 7045
+        },
+        {
+          "text": "连",
+          "startMs": 7278,
+          "endMs": 7458
+        },
+        {
+          "text": "脚",
+          "startMs": 7458,
+          "endMs": 7659
+        },
+        {
+          "text": "底下",
+          "startMs": 7670,
+          "endMs": 7914
+        },
+        {
+          "text": "都",
+          "startMs": 7934,
+          "endMs": 7998
+        },
+        {
+          "text": "是",
+          "startMs": 7998,
+          "endMs": 8062
+        },
+        {
+          "text": "悬空",
+          "startMs": 8072,
+          "endMs": 8326
+        },
+        {
+          "text": "的",
+          "startMs": 8326,
+          "endMs": 8379
+        },
+        {
+          "text": "钢丝网",
+          "startMs": 8390,
+          "endMs": 8824
+        },
+        {
+          "text": "能",
+          "startMs": 9131,
+          "endMs": 9375
+        },
+        {
+          "text": "吞掉",
+          "startMs": 9386,
+          "endMs": 9640
+        },
+        {
+          "text": "百分之九十九点九九",
+          "startMs": 9661,
+          "endMs": 10763
+        },
+        {
+          "text": "的",
+          "startMs": 10763,
+          "endMs": 10837
+        },
+        {
+          "text": "回声",
+          "startMs": 10847,
+          "endMs": 11175
+        }
+      ]
+    },
+    {
+      "id": "scene-3-media-wedges",
+      "type": "media",
+      "narration": "放大看墙壁上这些密密麻麻的尖刺，叫做吸音尖劈。声波撞进去之后，会在缝隙里反复折射，能量瞬间被玻璃纤维榨干，一点回音都别想逃出来！",
+      "visual": {
+        "kicker": "微观细节",
+        "title": "吸音尖劈：声波的「黑洞」",
+        "titleAt": "吸音尖劈",
+        "emphasis": [
+          "吸音尖劈",
+          "反复折射",
+          "榨干"
+        ],
+        "redWords": [
+          "一点回音"
+        ],
+        "media": {
+          "src": "episodes/quietest-room/images/acoustic_wedges.jpg",
+          "aspect": "4:3",
+          "badge": "尖劈微距实拍",
+          "caption": "高达 1 米左右的楔形吸音结构，专杀一切回声",
+          "zoom": true,
+          "pan": "pan-right",
+          "at": "密密麻麻"
+        },
+        "explain": {
+          "text": "声波有去无回，室内安静到连空气分子碰撞都能测出",
+          "at": "一点回音"
+        }
+      },
+      "audioFile": "episodes/quietest-room/scene-3-media-wedges.mp3",
+      "durationInSeconds": 11.456,
+      "durationInFrames": 344,
+      "startFrame": 703,
+      "words": [
+        {
+          "text": "放大",
+          "startMs": 92,
+          "endMs": 410
+        },
+        {
+          "text": "看",
+          "startMs": 421,
+          "endMs": 559
+        },
+        {
+          "text": "墙壁",
+          "startMs": 580,
+          "endMs": 855
+        },
+        {
+          "text": "上",
+          "startMs": 855,
+          "endMs": 1152
+        },
+        {
+          "text": "这些",
+          "startMs": 1247,
+          "endMs": 1554
+        },
+        {
+          "text": "密密麻麻",
+          "startMs": 1575,
+          "endMs": 2009
+        },
+        {
+          "text": "的",
+          "startMs": 2010,
+          "endMs": 2084
+        },
+        {
+          "text": "尖刺",
+          "startMs": 2094,
+          "endMs": 2560
+        },
+        {
+          "text": "叫做",
+          "startMs": 2709,
+          "endMs": 3016
+        },
+        {
+          "text": "吸音",
+          "startMs": 3037,
+          "endMs": 3397
+        },
+        {
+          "text": "尖",
+          "startMs": 3408,
+          "endMs": 3588
+        },
+        {
+          "text": "劈",
+          "startMs": 3588,
+          "endMs": 3821
+        },
+        {
+          "text": "声波",
+          "startMs": 4290,
+          "endMs": 4650
+        },
+        {
+          "text": "撞",
+          "startMs": 4672,
+          "endMs": 4831
+        },
+        {
+          "text": "进去",
+          "startMs": 4830,
+          "endMs": 5010
+        },
+        {
+          "text": "之后",
+          "startMs": 5021,
+          "endMs": 5402
+        },
+        {
+          "text": "会",
+          "startMs": 5614,
+          "endMs": 5752
+        },
+        {
+          "text": "在",
+          "startMs": 5752,
+          "endMs": 5826
+        },
+        {
+          "text": "缝隙",
+          "startMs": 5837,
+          "endMs": 6102
+        },
+        {
+          "text": "里",
+          "startMs": 6102,
+          "endMs": 6176
+        },
+        {
+          "text": "反复",
+          "startMs": 6197,
+          "endMs": 6483
+        },
+        {
+          "text": "折射",
+          "startMs": 6494,
+          "endMs": 6865
+        },
+        {
+          "text": "能量",
+          "startMs": 7140,
+          "endMs": 7648
+        },
+        {
+          "text": "瞬间",
+          "startMs": 7670,
+          "endMs": 7988
+        },
+        {
+          "text": "被",
+          "startMs": 7998,
+          "endMs": 8083
+        },
+        {
+          "text": "玻璃纤维",
+          "startMs": 8104,
+          "endMs": 8560
+        },
+        {
+          "text": "榨干",
+          "startMs": 8570,
+          "endMs": 8930
+        },
+        {
+          "text": "一点",
+          "startMs": 9216,
+          "endMs": 9438
+        },
+        {
+          "text": "回音",
+          "startMs": 9449,
+          "endMs": 9693
+        },
+        {
+          "text": "都",
+          "startMs": 9714,
+          "endMs": 9756
+        },
+        {
+          "text": "别",
+          "startMs": 9767,
+          "endMs": 9852
+        },
+        {
+          "text": "想",
+          "startMs": 9852,
+          "endMs": 9958
+        },
+        {
+          "text": "逃",
+          "startMs": 9968,
+          "endMs": 10148
+        },
+        {
+          "text": "出来",
+          "startMs": 10148,
+          "endMs": 10392
+        }
+      ]
+    },
+    {
+      "id": "scene-4-bars",
+      "type": "bars",
+      "narration": "它到底有多安静？普通图书馆大约四十分贝，深夜卧室二十分贝，而微软打造的顶级消声室实测低至负二十点六分贝，已经突破了人类听觉的零分贝下限！",
+      "visual": {
+        "kicker": "分贝对比",
+        "title": "安静到突破「负分贝」",
+        "titleAt": "到底有多安静",
+        "emphasis": [
+          "图书馆",
+          "负二十点六分贝",
+          "零分贝下限"
+        ],
+        "redWords": [
+          "负二十点六"
+        ],
+        "bars": [
+          {
+            "label": "普通图书馆",
+            "value": 60,
+            "display": "40 dBA",
+            "tone": "white",
+            "at": "图书馆"
+          },
+          {
+            "label": "深夜安静卧室",
+            "value": 40,
+            "display": "20 dBA",
+            "tone": "cyan",
+            "at": "深夜卧室"
+          },
+          {
+            "label": "人耳听觉下限",
+            "value": 20,
+            "display": "0 dBA",
+            "tone": "yellow",
+            "at": "零分贝"
+          },
+          {
+            "label": "顶级消声室纪录",
+            "value": 5,
+            "display": "-20.6 dBA",
+            "tone": "red",
+            "at": "负二十点六"
+          }
+        ],
+        "caption": {
+          "text": "比人类能听见的极限还安静 20 分贝！",
+          "at": "零分贝下限"
+        }
+      },
+      "audioFile": "episodes/quietest-room/scene-4-bars.mp3",
+      "durationInSeconds": 12.008,
+      "durationInFrames": 361,
+      "startFrame": 1047,
+      "words": [
+        {
+          "text": "它",
+          "startMs": 92,
+          "endMs": 219
+        },
+        {
+          "text": "到底",
+          "startMs": 230,
+          "endMs": 410
+        },
+        {
+          "text": "有",
+          "startMs": 431,
+          "endMs": 526
+        },
+        {
+          "text": "多",
+          "startMs": 527,
+          "endMs": 686
+        },
+        {
+          "text": "安静",
+          "startMs": 696,
+          "endMs": 1014
+        },
+        {
+          "text": "普通",
+          "startMs": 1494,
+          "endMs": 1791
+        },
+        {
+          "text": "图书馆",
+          "startMs": 1801,
+          "endMs": 2267
+        },
+        {
+          "text": "大约",
+          "startMs": 2352,
+          "endMs": 2606
+        },
+        {
+          "text": "四十",
+          "startMs": 2627,
+          "endMs": 2892
+        },
+        {
+          "text": "分贝",
+          "startMs": 2903,
+          "endMs": 3263
+        },
+        {
+          "text": "深夜",
+          "startMs": 3517,
+          "endMs": 3856
+        },
+        {
+          "text": "卧室",
+          "startMs": 3867,
+          "endMs": 4238
+        },
+        {
+          "text": "二十",
+          "startMs": 4258,
+          "endMs": 4544
+        },
+        {
+          "text": "分贝",
+          "startMs": 4555,
+          "endMs": 4883
+        },
+        {
+          "text": "而",
+          "startMs": 5212,
+          "endMs": 5392
+        },
+        {
+          "text": "微软",
+          "startMs": 5403,
+          "endMs": 5742
+        },
+        {
+          "text": "打造",
+          "startMs": 5752,
+          "endMs": 5996
+        },
+        {
+          "text": "的",
+          "startMs": 5996,
+          "endMs": 6113
+        },
+        {
+          "text": "顶级",
+          "startMs": 6133,
+          "endMs": 6408
+        },
+        {
+          "text": "消声室",
+          "startMs": 6420,
+          "endMs": 6823
+        },
+        {
+          "text": "实测",
+          "startMs": 6833,
+          "endMs": 7289
+        },
+        {
+          "text": "低",
+          "startMs": 7373,
+          "endMs": 7543
+        },
+        {
+          "text": "至",
+          "startMs": 7542,
+          "endMs": 7680
+        },
+        {
+          "text": "负",
+          "startMs": 7701,
+          "endMs": 7860
+        },
+        {
+          "text": "二十点六分",
+          "startMs": 7871,
+          "endMs": 8485
+        },
+        {
+          "text": "贝",
+          "startMs": 8485,
+          "endMs": 8676
+        },
+        {
+          "text": "已经",
+          "startMs": 8983,
+          "endMs": 9195
+        },
+        {
+          "text": "突破",
+          "startMs": 9206,
+          "endMs": 9481
+        },
+        {
+          "text": "了",
+          "startMs": 9481,
+          "endMs": 9555
+        },
+        {
+          "text": "人类",
+          "startMs": 9576,
+          "endMs": 9788
+        },
+        {
+          "text": "听觉",
+          "startMs": 9799,
+          "endMs": 10032
+        },
+        {
+          "text": "的",
+          "startMs": 10032,
+          "endMs": 10159
+        },
+        {
+          "text": "零分贝",
+          "startMs": 10180,
+          "endMs": 10551
+        },
+        {
+          "text": "下限",
+          "startMs": 10561,
+          "endMs": 10921
+        }
+      ]
+    },
+    {
+      "id": "scene-5-flow",
+      "type": "flow",
+      "narration": "当外界彻底没了声音，恐怖的事情发生了：你的大脑会疯狂调高听觉增益，于是你开始听见心脏像打鼓一样狂跳，肺部拉风箱一样呼吸，甚至能听见血液流过耳膜的声音！",
+      "visual": {
+        "kicker": "感官失控",
+        "title": "为什么待久了会崩溃？",
+        "titleAt": "恐怖的事情",
+        "emphasis": [
+          "听觉增益",
+          "心脏",
+          "血液流过"
+        ],
+        "redWords": [
+          "恐怖的事情",
+          "打鼓"
+        ],
+        "nodes": [
+          {
+            "icon": "🔊",
+            "title": "1. 大脑疯狂拉满音量",
+            "desc": "环境失去背景音，听觉中枢自动把灵敏度调到极限",
+            "at": "听觉增益"
+          },
+          {
+            "icon": "💓",
+            "title": "2. 人体变成巨大噪声源",
+            "desc": "心跳、吞咽、呼吸、甚至血流声在脑内无限放大",
+            "at": "心脏"
+          },
+          {
+            "icon": "🌀",
+            "title": "3. 失去回声导致方向错乱",
+            "desc": "走路听不见脚步回音，失去空间感甚至必须坐着",
+            "at": "血液流过"
+          }
+        ]
+      },
+      "audioFile": "episodes/quietest-room/scene-5-flow.mp3",
+      "durationInSeconds": 12.68,
+      "durationInFrames": 381,
+      "startFrame": 1408,
+      "words": [
+        {
+          "text": "当",
+          "startMs": 92,
+          "endMs": 240
+        },
+        {
+          "text": "外界",
+          "startMs": 251,
+          "endMs": 505
+        },
+        {
+          "text": "彻底",
+          "startMs": 527,
+          "endMs": 781
+        },
+        {
+          "text": "没",
+          "startMs": 792,
+          "endMs": 887
+        },
+        {
+          "text": "了",
+          "startMs": 887,
+          "endMs": 940
+        },
+        {
+          "text": "声音",
+          "startMs": 950,
+          "endMs": 1247
+        },
+        {
+          "text": "恐怖",
+          "startMs": 1512,
+          "endMs": 1819
+        },
+        {
+          "text": "的",
+          "startMs": 1819,
+          "endMs": 1872
+        },
+        {
+          "text": "事情",
+          "startMs": 1883,
+          "endMs": 2084
+        },
+        {
+          "text": "发生",
+          "startMs": 2105,
+          "endMs": 2380
+        },
+        {
+          "text": "了",
+          "startMs": 2380,
+          "endMs": 2550
+        },
+        {
+          "text": "你",
+          "startMs": 2825,
+          "endMs": 3291
+        },
+        {
+          "text": "的",
+          "startMs": 3292,
+          "endMs": 3366
+        },
+        {
+          "text": "大脑",
+          "startMs": 3376,
+          "endMs": 3673
+        },
+        {
+          "text": "会",
+          "startMs": 3694,
+          "endMs": 3800
+        },
+        {
+          "text": "疯狂",
+          "startMs": 3811,
+          "endMs": 4097
+        },
+        {
+          "text": "调",
+          "startMs": 4107,
+          "endMs": 4277
+        },
+        {
+          "text": "高",
+          "startMs": 4277,
+          "endMs": 4393
+        },
+        {
+          "text": "听觉",
+          "startMs": 4393,
+          "endMs": 4615
+        },
+        {
+          "text": "增益",
+          "startMs": 4626,
+          "endMs": 4933
+        },
+        {
+          "text": "于是",
+          "startMs": 5241,
+          "endMs": 5485
+        },
+        {
+          "text": "你",
+          "startMs": 5495,
+          "endMs": 5580
+        },
+        {
+          "text": "开始",
+          "startMs": 5590,
+          "endMs": 5812
+        },
+        {
+          "text": "听见",
+          "startMs": 5823,
+          "endMs": 6215
+        },
+        {
+          "text": "心脏",
+          "startMs": 6300,
+          "endMs": 6703
+        },
+        {
+          "text": "像",
+          "startMs": 6724,
+          "endMs": 6841
+        },
+        {
+          "text": "打鼓",
+          "startMs": 6851,
+          "endMs": 7158
+        },
+        {
+          "text": "一样",
+          "startMs": 7169,
+          "endMs": 7328
+        },
+        {
+          "text": "狂跳",
+          "startMs": 7338,
+          "endMs": 7783
+        },
+        {
+          "text": "肺部",
+          "startMs": 8006,
+          "endMs": 8260
+        },
+        {
+          "text": "拉",
+          "startMs": 8270,
+          "endMs": 8397
+        },
+        {
+          "text": "风箱",
+          "startMs": 8397,
+          "endMs": 8672
+        },
+        {
+          "text": "一样",
+          "startMs": 8683,
+          "endMs": 8842
+        },
+        {
+          "text": "呼吸",
+          "startMs": 8853,
+          "endMs": 9266
+        },
+        {
+          "text": "甚至",
+          "startMs": 9531,
+          "endMs": 9817
+        },
+        {
+          "text": "能",
+          "startMs": 9828,
+          "endMs": 9945
+        },
+        {
+          "text": "听见",
+          "startMs": 9944,
+          "endMs": 10336
+        },
+        {
+          "text": "血液",
+          "startMs": 10431,
+          "endMs": 10791
+        },
+        {
+          "text": "流过",
+          "startMs": 10802,
+          "endMs": 11003
+        },
+        {
+          "text": "耳膜",
+          "startMs": 11014,
+          "endMs": 11268
+        },
+        {
+          "text": "的",
+          "startMs": 11268,
+          "endMs": 11321
+        },
+        {
+          "text": "声音",
+          "startMs": 11332,
+          "endMs": 11618
+        }
+      ]
+    },
+    {
+      "id": "scene-6-quote",
+      "type": "quote",
+      "narration": "奥菲尔德实验室创始人曾说过一句扎心的话：在绝对安静的房间里，你不再是听声音的人，你自己就成了唯一的声音！",
+      "visual": {
+        "kicker": "直击灵魂",
+        "title": "绝对寂静的终极反差",
+        "titleAt": "创始人",
+        "emphasis": [
+          "绝对安静",
+          "唯一的声音"
+        ],
+        "redWords": [
+          "扎心"
+        ],
+        "quote": {
+          "badge": "实验室创始人原话",
+          "text": "房间越安静，你听到的东西就越多。在绝对的寂静里，你自己就成了那台关不掉的噪声机器。",
+          "author": "Steven Orfield",
+          "role": "奥菲尔德声学实验室创始人",
+          "at": "绝对安静"
+        },
+        "explain": {
+          "text": "宇航员甚至会用它来模拟太空的极端感官剥夺",
+          "at": "唯一的声音"
+        }
+      },
+      "audioFile": "episodes/quietest-room/scene-6-quote.mp3",
+      "durationInSeconds": 9.008,
+      "durationInFrames": 271,
+      "startFrame": 1789,
+      "words": [
+        {
+          "text": "奥菲尔德",
+          "startMs": 92,
+          "endMs": 632
+        },
+        {
+          "text": "实验室",
+          "startMs": 643,
+          "endMs": 993
+        },
+        {
+          "text": "创始人",
+          "startMs": 1014,
+          "endMs": 1522
+        },
+        {
+          "text": "曾",
+          "startMs": 1618,
+          "endMs": 1840
+        },
+        {
+          "text": "说",
+          "startMs": 1840,
+          "endMs": 1957
+        },
+        {
+          "text": "过",
+          "startMs": 1957,
+          "endMs": 2021
+        },
+        {
+          "text": "一",
+          "startMs": 2031,
+          "endMs": 2126
+        },
+        {
+          "text": "句",
+          "startMs": 2126,
+          "endMs": 2221
+        },
+        {
+          "text": "扎心",
+          "startMs": 2243,
+          "endMs": 2540
+        },
+        {
+          "text": "的话",
+          "startMs": 2550,
+          "endMs": 2868
+        },
+        {
+          "text": "在",
+          "startMs": 3154,
+          "endMs": 3302
+        },
+        {
+          "text": "绝对",
+          "startMs": 3313,
+          "endMs": 3567
+        },
+        {
+          "text": "安静",
+          "startMs": 3578,
+          "endMs": 3800
+        },
+        {
+          "text": "的",
+          "startMs": 3800,
+          "endMs": 3853
+        },
+        {
+          "text": "房间",
+          "startMs": 3864,
+          "endMs": 4161
+        },
+        {
+          "text": "里",
+          "startMs": 4160,
+          "endMs": 4361
+        },
+        {
+          "text": "你",
+          "startMs": 4637,
+          "endMs": 4976
+        },
+        {
+          "text": "不再",
+          "startMs": 4986,
+          "endMs": 5187
+        },
+        {
+          "text": "是",
+          "startMs": 5188,
+          "endMs": 5262
+        },
+        {
+          "text": "听",
+          "startMs": 5283,
+          "endMs": 5410
+        },
+        {
+          "text": "声音",
+          "startMs": 5410,
+          "endMs": 5654
+        },
+        {
+          "text": "的",
+          "startMs": 5654,
+          "endMs": 5749
+        },
+        {
+          "text": "人",
+          "startMs": 5749,
+          "endMs": 5950
+        },
+        {
+          "text": "你",
+          "startMs": 6226,
+          "endMs": 6533
+        },
+        {
+          "text": "自己",
+          "startMs": 6544,
+          "endMs": 6957
+        },
+        {
+          "text": "就",
+          "startMs": 7052,
+          "endMs": 7179
+        },
+        {
+          "text": "成",
+          "startMs": 7179,
+          "endMs": 7285
+        },
+        {
+          "text": "了",
+          "startMs": 7285,
+          "endMs": 7349
+        },
+        {
+          "text": "唯一",
+          "startMs": 7370,
+          "endMs": 7582
+        },
+        {
+          "text": "的",
+          "startMs": 7582,
+          "endMs": 7635
+        },
+        {
+          "text": "声音",
+          "startMs": 7645,
+          "endMs": 7942
+        }
+      ]
+    },
+    {
+      "id": "scene-7-outro",
+      "type": "outro",
+      "narration": "原来人类天生离不开一点背景白噪音！总结一下：消声室靠尖劈吸走百分之九十九点九九的回声，把声音压到负二十点六分贝，结果放大了你身体内部的一切动静。如果给你十万块，你敢在里面关灯待满一小时吗？评论区说说！",
+      "visual": {
+        "kicker": "灵魂拷问",
+        "title": "绝对安静的 3 个冷知识",
+        "titleAt": "总结一下",
+        "emphasis": [
+          "背景白噪音",
+          "十万块",
+          "评论区"
+        ],
+        "redWords": [
+          "负二十点六分贝",
+          "一小时"
+        ],
+        "checklist": [
+          {
+            "text": "吸音尖劈结构：吞噬 99.99% 空间回声",
+            "at": "尖劈"
+          },
+          {
+            "text": "实测 -20.6 dBA：低于人类听觉零分贝下限",
+            "at": "负二十点六"
+          },
+          {
+            "text": "感官剥夺效应：听见心跳与血流，失去空间感",
+            "at": "身体内部"
+          }
+        ],
+        "question": "给你 10 万块，你敢在里面关灯待满 1 小时吗？",
+        "cta": "关注@AI风向标 每天解锁一个硬核猎奇科普"
+      },
+      "audioFile": "episodes/quietest-room/scene-7-outro.mp3",
+      "durationInSeconds": 17.864,
+      "durationInFrames": 536,
+      "startFrame": 2060,
+      "words": [
+        {
+          "text": "原来",
+          "startMs": 92,
+          "endMs": 389
+        },
+        {
+          "text": "人类",
+          "startMs": 400,
+          "endMs": 622
+        },
+        {
+          "text": "天生",
+          "startMs": 643,
+          "endMs": 982
+        },
+        {
+          "text": "离不开",
+          "startMs": 993,
+          "endMs": 1300
+        },
+        {
+          "text": "一点",
+          "startMs": 1311,
+          "endMs": 1512
+        },
+        {
+          "text": "背景",
+          "startMs": 1533,
+          "endMs": 1766
+        },
+        {
+          "text": "白",
+          "startMs": 1787,
+          "endMs": 1925
+        },
+        {
+          "text": "噪音",
+          "startMs": 1925,
+          "endMs": 2306
+        },
+        {
+          "text": "总结",
+          "startMs": 2775,
+          "endMs": 3061
+        },
+        {
+          "text": "一下",
+          "startMs": 3072,
+          "endMs": 3432
+        },
+        {
+          "text": "消声室",
+          "startMs": 3729,
+          "endMs": 4365
+        },
+        {
+          "text": "靠",
+          "startMs": 4364,
+          "endMs": 4512
+        },
+        {
+          "text": "尖",
+          "startMs": 4523,
+          "endMs": 4714
+        },
+        {
+          "text": "劈",
+          "startMs": 4714,
+          "endMs": 4968
+        },
+        {
+          "text": "吸",
+          "startMs": 5053,
+          "endMs": 5275
+        },
+        {
+          "text": "走",
+          "startMs": 5275,
+          "endMs": 5402
+        },
+        {
+          "text": "百分之九十九点九九",
+          "startMs": 5424,
+          "endMs": 6536
+        },
+        {
+          "text": "的",
+          "startMs": 6536,
+          "endMs": 6589
+        },
+        {
+          "text": "回声",
+          "startMs": 6600,
+          "endMs": 7024
+        },
+        {
+          "text": "把",
+          "startMs": 7278,
+          "endMs": 7395
+        },
+        {
+          "text": "声音",
+          "startMs": 7405,
+          "endMs": 7839
+        },
+        {
+          "text": "压",
+          "startMs": 7924,
+          "endMs": 8115
+        },
+        {
+          "text": "到",
+          "startMs": 8114,
+          "endMs": 8252
+        },
+        {
+          "text": "负",
+          "startMs": 8273,
+          "endMs": 8443
+        },
+        {
+          "text": "二十点六分",
+          "startMs": 8453,
+          "endMs": 9078
+        },
+        {
+          "text": "贝",
+          "startMs": 9078,
+          "endMs": 9258
+        },
+        {
+          "text": "结果",
+          "startMs": 9587,
+          "endMs": 9831
+        },
+        {
+          "text": "放大",
+          "startMs": 9841,
+          "endMs": 10148
+        },
+        {
+          "text": "了",
+          "startMs": 10148,
+          "endMs": 10328
+        },
+        {
+          "text": "你",
+          "startMs": 10413,
+          "endMs": 10519
+        },
+        {
+          "text": "身体",
+          "startMs": 10530,
+          "endMs": 10858
+        },
+        {
+          "text": "内部",
+          "startMs": 10869,
+          "endMs": 11081
+        },
+        {
+          "text": "的",
+          "startMs": 11080,
+          "endMs": 11144
+        },
+        {
+          "text": "一切",
+          "startMs": 11165,
+          "endMs": 11409
+        },
+        {
+          "text": "动静",
+          "startMs": 11420,
+          "endMs": 11717
+        },
+        {
+          "text": "如果",
+          "startMs": 12203,
+          "endMs": 12415
+        },
+        {
+          "text": "给",
+          "startMs": 12426,
+          "endMs": 12500
+        },
+        {
+          "text": "你",
+          "startMs": 12500,
+          "endMs": 12574
+        },
+        {
+          "text": "十万",
+          "startMs": 12585,
+          "endMs": 12871
+        },
+        {
+          "text": "块",
+          "startMs": 12871,
+          "endMs": 13146
+        },
+        {
+          "text": "你",
+          "startMs": 13358,
+          "endMs": 13866
+        },
+        {
+          "text": "敢",
+          "startMs": 13867,
+          "endMs": 13973
+        },
+        {
+          "text": "在",
+          "startMs": 13972,
+          "endMs": 14036
+        },
+        {
+          "text": "里面",
+          "startMs": 14047,
+          "endMs": 14195
+        },
+        {
+          "text": "关灯",
+          "startMs": 14206,
+          "endMs": 14534
+        },
+        {
+          "text": "待",
+          "startMs": 14555,
+          "endMs": 14693
+        },
+        {
+          "text": "满",
+          "startMs": 14693,
+          "endMs": 14778
+        },
+        {
+          "text": "一小时",
+          "startMs": 14799,
+          "endMs": 15149
+        },
+        {
+          "text": "吗",
+          "startMs": 15148,
+          "endMs": 15434
+        },
+        {
+          "text": "评论区",
+          "startMs": 15911,
+          "endMs": 16377
+        },
+        {
+          "text": "说说",
+          "startMs": 16388,
+          "endMs": 16780
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav"
+  },
+  "bgmFile": "bgm/suspense_reveal.mp3",
+  "totalDurationInFrames": 2596
+}

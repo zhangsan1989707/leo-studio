@@ -1,0 +1,1099 @@
+{
+  "slug": "wordcraft-rust-word",
+  "title": "1.9万星神器！纯Rust开源免费平替Word零广告",
+  "shortTitle": "近2万星纯Rust平替Word",
+  "coverTitle": [
+    "1.9万星",
+    "平替Word！"
+  ],
+  "coverImage": "episodes/wordcraft-rust-word/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "⚡",
+      "label": "1.4毫秒重排",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "📄",
+      "label": "原生读写docx",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🌏",
+      "label": "自带简体中文",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "0广告0订阅",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "还记得两个月狂飙 8.2 万星的纯 Rust 平替 PS 神器 PhotoCraft 吗？同团队刚刚开源的 WordCraft 一个月暴涨 498% 飙破 1.9 万星！原生读写 .docx、兼容老 .doc、支持简体中文与修订批注，188 页长文档打字仅 1.4 毫秒！",
+  "tags": [
+    "GitHub",
+    "开源神器",
+    "办公软件",
+    "效率工具",
+    "免费平替"
+  ],
+  "pinQuestion": "想要这个纯 Rust 免费平替 Word 的 GitHub 地址和安装包，评论区直接打【开源】或【Word】！你现在电脑里最想卸载哪款臃肿的付费软件？",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "一个月暴涨近五倍、刚刚冲破一点九万星！之前用纯底层代码免费平替修图软件的传奇团队，这次直接把文字办公软件给免费平替了！",
+      "visual": {
+        "kicker": "爆款 PhotoCraft 同团队新作",
+        "emphasis": [
+          "暴涨近五倍",
+          "一点九万星",
+          "免费平替了"
+        ],
+        "redWords": [
+          "暴涨近五倍"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/wordcraft-rust-word/images/hero.jpg",
+            "episodes/wordcraft-rust-word/images/ui_1.jpg",
+            "episodes/wordcraft-rust-word/images/ui_2.jpg"
+          ],
+          "fallbackImage": "episodes/wordcraft-rust-word/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⚡ storytold/wordcraft · 19.0k ⭐",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "打开文档转半天还满屏会员弹窗？",
+            "tone": "white",
+            "at": "一点九万星"
+          },
+          {
+            "text": "1.9万星纯 Rust 神作：免费平替 Word！",
+            "tone": "yellow",
+            "at": "免费平替了"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "暴涨近五倍",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "免费平替了",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/wordcraft-rust-word/scene-1-video-hook.mp3",
+      "durationInSeconds": 10.668,
+      "durationInFrames": 321,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "一个",
+          "startMs": 91,
+          "endMs": 308
+        },
+        {
+          "text": "月",
+          "startMs": 308,
+          "endMs": 401
+        },
+        {
+          "text": "暴涨",
+          "startMs": 422,
+          "endMs": 691
+        },
+        {
+          "text": "近",
+          "startMs": 711,
+          "endMs": 825
+        },
+        {
+          "text": "五",
+          "startMs": 835,
+          "endMs": 959
+        },
+        {
+          "text": "倍",
+          "startMs": 959,
+          "endMs": 1166
+        },
+        {
+          "text": "刚刚",
+          "startMs": 1476,
+          "endMs": 1734
+        },
+        {
+          "text": "冲破",
+          "startMs": 1744,
+          "endMs": 2157
+        },
+        {
+          "text": "一点九万星",
+          "startMs": 2178,
+          "endMs": 2953
+        },
+        {
+          "text": "之前",
+          "startMs": 3419,
+          "endMs": 3801
+        },
+        {
+          "text": "用",
+          "startMs": 3822,
+          "endMs": 3977
+        },
+        {
+          "text": "纯",
+          "startMs": 3977,
+          "endMs": 4184
+        },
+        {
+          "text": "底层",
+          "startMs": 4194,
+          "endMs": 4442
+        },
+        {
+          "text": "代码",
+          "startMs": 4452,
+          "endMs": 4814
+        },
+        {
+          "text": "免费",
+          "startMs": 4897,
+          "endMs": 5269
+        },
+        {
+          "text": "平替",
+          "startMs": 5279,
+          "endMs": 5558
+        },
+        {
+          "text": "修图",
+          "startMs": 5558,
+          "endMs": 5847
+        },
+        {
+          "text": "软件",
+          "startMs": 5857,
+          "endMs": 6126
+        },
+        {
+          "text": "的",
+          "startMs": 6126,
+          "endMs": 6178
+        },
+        {
+          "text": "传奇",
+          "startMs": 6198,
+          "endMs": 6456
+        },
+        {
+          "text": "团队",
+          "startMs": 6467,
+          "endMs": 6808
+        },
+        {
+          "text": "这次",
+          "startMs": 7159,
+          "endMs": 7490
+        },
+        {
+          "text": "直接",
+          "startMs": 7510,
+          "endMs": 7768
+        },
+        {
+          "text": "把",
+          "startMs": 7769,
+          "endMs": 7862
+        },
+        {
+          "text": "文字",
+          "startMs": 7882,
+          "endMs": 8120
+        },
+        {
+          "text": "办公",
+          "startMs": 8130,
+          "endMs": 8388
+        },
+        {
+          "text": "软件",
+          "startMs": 8399,
+          "endMs": 8802
+        },
+        {
+          "text": "给",
+          "startMs": 8884,
+          "endMs": 9008
+        },
+        {
+          "text": "免费",
+          "startMs": 9019,
+          "endMs": 9298
+        },
+        {
+          "text": "平替",
+          "startMs": 9308,
+          "endMs": 9628
+        },
+        {
+          "text": "了",
+          "startMs": 9628,
+          "endMs": 9752
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "它叫 WordCraft，完全不用臃肿套壳，直接原生显卡渲染。打开一百八十八页超长文档，打字重排只要一点四毫秒，熟悉的菜单栏、快捷键和简体中文全给你配齐！",
+      "visual": {
+        "kicker": "官方界面实拍 · 原生极速",
+        "title": "188 页长文档打字仅 1.4 毫秒，自带简体中文",
+        "titleAt": "一点四毫秒",
+        "bgImage": "episodes/wordcraft-rust-word/images/ui_1.jpg",
+        "emphasis": [
+          "原生显卡渲染",
+          "一点四毫秒",
+          "简体中文"
+        ],
+        "redWords": [
+          "一点四毫秒"
+        ],
+        "media": {
+          "src": "episodes/wordcraft-rust-word/images/ui_1.jpg",
+          "aspect": "16:9",
+          "badge": "📄 熟悉菜单栏 + 修订批注 + 暗黑模式",
+          "caption": "原生读写 .docx、兼容老 .doc，支持导出带书签的可选文本 PDF",
+          "pan": "zoom-in",
+          "at": "原生显卡渲染"
+        },
+        "explain": {
+          "text": "目录、脚注、参考文献、邮件合并、页眉页脚全齐，断网离线照样丝滑",
+          "at": "简体中文"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "一点四毫秒",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/wordcraft-rust-word/scene-2-media-ui.mp3",
+      "durationInSeconds": 13.372,
+      "durationInFrames": 402,
+      "startFrame": 321,
+      "words": [
+        {
+          "text": "它",
+          "startMs": 91,
+          "endMs": 236
+        },
+        {
+          "text": "叫",
+          "startMs": 236,
+          "endMs": 453
+        },
+        {
+          "text": "WordCraft",
+          "startMs": 474,
+          "endMs": 1125
+        },
+        {
+          "text": "完全",
+          "startMs": 1465,
+          "endMs": 1806
+        },
+        {
+          "text": "不用",
+          "startMs": 1817,
+          "endMs": 2013
+        },
+        {
+          "text": "臃肿",
+          "startMs": 2033,
+          "endMs": 2281
+        },
+        {
+          "text": "套壳",
+          "startMs": 2292,
+          "endMs": 2716
+        },
+        {
+          "text": "直接",
+          "startMs": 2881,
+          "endMs": 3150
+        },
+        {
+          "text": "原生",
+          "startMs": 3160,
+          "endMs": 3511
+        },
+        {
+          "text": "显卡",
+          "startMs": 3531,
+          "endMs": 3862
+        },
+        {
+          "text": "渲染",
+          "startMs": 3872,
+          "endMs": 4213
+        },
+        {
+          "text": "打开",
+          "startMs": 4680,
+          "endMs": 5083
+        },
+        {
+          "text": "一百八十八",
+          "startMs": 5103,
+          "endMs": 5640
+        },
+        {
+          "text": "页",
+          "startMs": 5640,
+          "endMs": 5836
+        },
+        {
+          "text": "超长",
+          "startMs": 5857,
+          "endMs": 6208
+        },
+        {
+          "text": "文档",
+          "startMs": 6219,
+          "endMs": 6539
+        },
+        {
+          "text": "打字",
+          "startMs": 6787,
+          "endMs": 7035
+        },
+        {
+          "text": "重排",
+          "startMs": 7045,
+          "endMs": 7531
+        },
+        {
+          "text": "只要",
+          "startMs": 7614,
+          "endMs": 7872
+        },
+        {
+          "text": "一点四",
+          "startMs": 7893,
+          "endMs": 8255
+        },
+        {
+          "text": "毫秒",
+          "startMs": 8264,
+          "endMs": 8646
+        },
+        {
+          "text": "熟悉",
+          "startMs": 8957,
+          "endMs": 9257
+        },
+        {
+          "text": "的",
+          "startMs": 9256,
+          "endMs": 9318
+        },
+        {
+          "text": "菜",
+          "startMs": 9328,
+          "endMs": 9493
+        },
+        {
+          "text": "单栏",
+          "startMs": 9494,
+          "endMs": 9856
+        },
+        {
+          "text": "快捷键",
+          "startMs": 10083,
+          "endMs": 10682
+        },
+        {
+          "text": "和",
+          "startMs": 10775,
+          "endMs": 10920
+        },
+        {
+          "text": "简体",
+          "startMs": 10930,
+          "endMs": 11209
+        },
+        {
+          "text": "中文",
+          "startMs": 11219,
+          "endMs": 11570
+        },
+        {
+          "text": "全",
+          "startMs": 11653,
+          "endMs": 11901
+        },
+        {
+          "text": "给",
+          "startMs": 11901,
+          "endMs": 11973
+        },
+        {
+          "text": "你",
+          "startMs": 11973,
+          "endMs": 12025
+        },
+        {
+          "text": "配",
+          "startMs": 12035,
+          "endMs": 12169
+        },
+        {
+          "text": "齐",
+          "startMs": 12169,
+          "endMs": 12427
+        }
+      ]
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "更绝的是全平台通吃，微软、苹果、甚至网页打开就能用，而且零广告、零云端偷传、彻底告别年年续费，还内置四百多条接口能让人工智能直接帮你改排版！",
+      "visual": {
+        "kicker": "对比传统收费办公软件",
+        "bgImage": "episodes/wordcraft-rust-word/images/ui_2.jpg",
+        "emphasis": [
+          "全平台通吃",
+          "零广告",
+          "帮你改排版"
+        ],
+        "redWords": [
+          "零广告"
+        ],
+        "collage": {
+          "masthead": "开源办公软件横评",
+          "issue": "月涨 498%",
+          "headline": "秒开不卡顿，还敢让 AI 直接接管排版",
+          "subhead": "MIT / Apache 2.0 双协议 · 纯离线守护隐私",
+          "palette": "dark",
+          "stamp": {
+            "text": "0元平替",
+            "at": "零广告"
+          },
+          "items": [
+            {
+              "tag": "传统软件痛点",
+              "title": "安装包几个 G、启动慢，导出 PDF 还要充年费会员。",
+              "stat": "臃肿",
+              "src": "episodes/wordcraft-rust-word/images/hero.jpg",
+              "at": "全平台通吃"
+            },
+            {
+              "tag": "WordCraft 方案",
+              "title": "纯 Rust 极速秒开，0 广告全离线，自带 422 条 AI 自动化指令。",
+              "stat": "1.4ms",
+              "src": "episodes/wordcraft-rust-word/images/ui_2.jpg",
+              "at": "帮你改排版"
+            }
+          ],
+          "summary": {
+            "text": "微软、苹果、Linux、浏览器全支持，安装包轻量便携免折腾",
+            "at": "帮你改排版"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "零广告",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/wordcraft-rust-word/scene-3-collage-cost.mp3",
+      "durationInSeconds": 12.916,
+      "durationInFrames": 388,
+      "startFrame": 723,
+      "words": [
+        {
+          "text": "更",
+          "startMs": 91,
+          "endMs": 277
+        },
+        {
+          "text": "绝",
+          "startMs": 277,
+          "endMs": 370
+        },
+        {
+          "text": "的",
+          "startMs": 370,
+          "endMs": 442
+        },
+        {
+          "text": "是",
+          "startMs": 453,
+          "endMs": 732
+        },
+        {
+          "text": "全",
+          "startMs": 825,
+          "endMs": 1104
+        },
+        {
+          "text": "平台",
+          "startMs": 1104,
+          "endMs": 1311
+        },
+        {
+          "text": "通吃",
+          "startMs": 1321,
+          "endMs": 1765
+        },
+        {
+          "text": "微软",
+          "startMs": 1951,
+          "endMs": 2385
+        },
+        {
+          "text": "苹果",
+          "startMs": 2591,
+          "endMs": 3035
+        },
+        {
+          "text": "甚至",
+          "startMs": 3356,
+          "endMs": 3645
+        },
+        {
+          "text": "网页",
+          "startMs": 3655,
+          "endMs": 3924
+        },
+        {
+          "text": "打开",
+          "startMs": 3934,
+          "endMs": 4192
+        },
+        {
+          "text": "就",
+          "startMs": 4213,
+          "endMs": 4285
+        },
+        {
+          "text": "能",
+          "startMs": 4296,
+          "endMs": 4430
+        },
+        {
+          "text": "用",
+          "startMs": 4430,
+          "endMs": 4616
+        },
+        {
+          "text": "而且",
+          "startMs": 4905,
+          "endMs": 5163
+        },
+        {
+          "text": "零",
+          "startMs": 5184,
+          "endMs": 5308
+        },
+        {
+          "text": "广告",
+          "startMs": 5308,
+          "endMs": 5680
+        },
+        {
+          "text": "零云",
+          "startMs": 5907,
+          "endMs": 6238
+        },
+        {
+          "text": "端",
+          "startMs": 6248,
+          "endMs": 6413
+        },
+        {
+          "text": "偷传",
+          "startMs": 6414,
+          "endMs": 6879
+        },
+        {
+          "text": "彻底",
+          "startMs": 7054,
+          "endMs": 7405
+        },
+        {
+          "text": "告别",
+          "startMs": 7416,
+          "endMs": 7685
+        },
+        {
+          "text": "年年",
+          "startMs": 7705,
+          "endMs": 7953
+        },
+        {
+          "text": "续费",
+          "startMs": 7963,
+          "endMs": 8335
+        },
+        {
+          "text": "还",
+          "startMs": 8562,
+          "endMs": 8707
+        },
+        {
+          "text": "内置",
+          "startMs": 8707,
+          "endMs": 8934
+        },
+        {
+          "text": "四百多",
+          "startMs": 8955,
+          "endMs": 9337
+        },
+        {
+          "text": "条",
+          "startMs": 9337,
+          "endMs": 9461
+        },
+        {
+          "text": "接口",
+          "startMs": 9472,
+          "endMs": 9865
+        },
+        {
+          "text": "能",
+          "startMs": 9957,
+          "endMs": 10102
+        },
+        {
+          "text": "让",
+          "startMs": 10102,
+          "endMs": 10205
+        },
+        {
+          "text": "人工智能",
+          "startMs": 10226,
+          "endMs": 10846
+        },
+        {
+          "text": "直接",
+          "startMs": 10928,
+          "endMs": 11290
+        },
+        {
+          "text": "帮",
+          "startMs": 11300,
+          "endMs": 11434
+        },
+        {
+          "text": "你",
+          "startMs": 11434,
+          "endMs": 11506
+        },
+        {
+          "text": "改排版",
+          "startMs": 11527,
+          "endMs": 11961
+        }
+      ]
+    },
+    {
+      "id": "scene-4-diagram-flow",
+      "type": "diagram",
+      "narration": "不管是写论文加目录参考文献，还是改合同开修订批注，甚至批量导出高清文档，全都可以免费离线搞定，下载便携版解压就能直接用！",
+      "visual": {
+        "kicker": "核心办公能力一览",
+        "bgImage": "episodes/wordcraft-rust-word/images/hero.jpg",
+        "emphasis": [
+          "写论文",
+          "修订批注",
+          "解压就能直接用"
+        ],
+        "redWords": [
+          "解压就能直接用"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领安装包 👇",
+          "at": "解压就能直接用",
+          "icon": "📄",
+          "tone": "yellow"
+        },
+        "diagram": {
+          "stageTag": "纯 Rust 办公全栈能力",
+          "lanes": [
+            {
+              "label": "兼容格式",
+              "nodes": [
+                {
+                  "sub": "原生无损读写不乱码",
+                  "label": ".docx / 老 .doc",
+                  "icon": "⚡"
+                },
+                {
+                  "sub": "自带书签与可选文字导出",
+                  "label": "PDF / Markdown",
+                  "icon": "🚀"
+                }
+              ],
+              "tone": "cyan"
+            },
+            {
+              "label": "高阶体验",
+              "nodes": [
+                {
+                  "sub": "目录 / 批注 / 修订追踪",
+                  "label": "学术与审阅",
+                  "icon": "🔧"
+                },
+                {
+                  "sub": "支持命令行与 MCP 批量排版",
+                  "label": "AI 自动化接口",
+                  "icon": "✨"
+                }
+              ],
+              "tone": "green"
+            }
+          ],
+          "summary": {
+            "text": "目前处于高速迭代期，日常文档与轻办公已经足够丝滑",
+            "tone": "yellow"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "修订批注",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/wordcraft-rust-word/scene-4-diagram-flow.mp3",
+      "durationInSeconds": 10.084,
+      "durationInFrames": 303,
+      "startFrame": 1111,
+      "words": [
+        {
+          "text": "不管",
+          "startMs": 91,
+          "endMs": 339
+        },
+        {
+          "text": "是",
+          "startMs": 339,
+          "endMs": 432
+        },
+        {
+          "text": "写",
+          "startMs": 443,
+          "endMs": 588
+        },
+        {
+          "text": "论文",
+          "startMs": 587,
+          "endMs": 866
+        },
+        {
+          "text": "加",
+          "startMs": 887,
+          "endMs": 1032
+        },
+        {
+          "text": "目录",
+          "startMs": 1042,
+          "endMs": 1259
+        },
+        {
+          "text": "参考",
+          "startMs": 1279,
+          "endMs": 1589
+        },
+        {
+          "text": "文献",
+          "startMs": 1600,
+          "endMs": 1972
+        },
+        {
+          "text": "还是",
+          "startMs": 2178,
+          "endMs": 2436
+        },
+        {
+          "text": "改合",
+          "startMs": 2447,
+          "endMs": 2716
+        },
+        {
+          "text": "同",
+          "startMs": 2726,
+          "endMs": 2871
+        },
+        {
+          "text": "开",
+          "startMs": 2870,
+          "endMs": 3004
+        },
+        {
+          "text": "修订",
+          "startMs": 3025,
+          "endMs": 3283
+        },
+        {
+          "text": "批注",
+          "startMs": 3294,
+          "endMs": 3625
+        },
+        {
+          "text": "甚至",
+          "startMs": 3914,
+          "endMs": 4224
+        },
+        {
+          "text": "批量",
+          "startMs": 4244,
+          "endMs": 4502
+        },
+        {
+          "text": "导出",
+          "startMs": 4513,
+          "endMs": 4792
+        },
+        {
+          "text": "高清",
+          "startMs": 4812,
+          "endMs": 5112
+        },
+        {
+          "text": "文档",
+          "startMs": 5122,
+          "endMs": 5453
+        },
+        {
+          "text": "全都可以",
+          "startMs": 5670,
+          "endMs": 6166
+        },
+        {
+          "text": "免费",
+          "startMs": 6186,
+          "endMs": 6496
+        },
+        {
+          "text": "离线",
+          "startMs": 6517,
+          "endMs": 6755
+        },
+        {
+          "text": "搞定",
+          "startMs": 6765,
+          "endMs": 7085
+        },
+        {
+          "text": "下载",
+          "startMs": 7312,
+          "endMs": 7612
+        },
+        {
+          "text": "便携",
+          "startMs": 7633,
+          "endMs": 7850
+        },
+        {
+          "text": "版",
+          "startMs": 7850,
+          "endMs": 7964
+        },
+        {
+          "text": "解压",
+          "startMs": 7974,
+          "endMs": 8336
+        },
+        {
+          "text": "就",
+          "startMs": 8428,
+          "endMs": 8583
+        },
+        {
+          "text": "能",
+          "startMs": 8583,
+          "endMs": 8686
+        },
+        {
+          "text": "直接",
+          "startMs": 8697,
+          "endMs": 8976
+        },
+        {
+          "text": "用",
+          "startMs": 8976,
+          "endMs": 9162
+        }
+      ]
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你平时写文档习惯用微软扣一，还是国产软件扣二？关注每天扒神器！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "bgImage": "episodes/wordcraft-rust-word/images/hero.jpg",
+        "emphasis": [
+          "微软扣一",
+          "国产软件扣二",
+          "扒神器"
+        ],
+        "engagePrompt": {
+          "text": "用微软扣 1 / 用国产扣 2 · 打【开源】领安装包 📄",
+          "at": "微软扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "1.9 万星纯 Rust 免费平替 Word，月暴涨 498%",
+            "tone": "yellow"
+          },
+          {
+            "text": "188 页文档重排仅 1.4ms，原生读写 .docx 带简体中文",
+            "tone": "cyan"
+          },
+          {
+            "text": "0 广告 0 订阅全离线，支持 AI 自动化批量排版",
+            "tone": "green"
+          }
+        ],
+        "question": "你平时写文档习惯用 Office（扣 1），还是 WPS（扣 2）？",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/wordcraft-rust-word/scene-5-outro.mp3",
+      "durationInSeconds": 6.504,
+      "durationInFrames": 196,
+      "startFrame": 1414,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 236
+        },
+        {
+          "text": "平时",
+          "startMs": 236,
+          "endMs": 536
+        },
+        {
+          "text": "写",
+          "startMs": 556,
+          "endMs": 680
+        },
+        {
+          "text": "文档",
+          "startMs": 680,
+          "endMs": 1062
+        },
+        {
+          "text": "习惯",
+          "startMs": 1155,
+          "endMs": 1527
+        },
+        {
+          "text": "用",
+          "startMs": 1527,
+          "endMs": 1682
+        },
+        {
+          "text": "微软",
+          "startMs": 1703,
+          "endMs": 1982
+        },
+        {
+          "text": "扣",
+          "startMs": 1992,
+          "endMs": 2199
+        },
+        {
+          "text": "一",
+          "startMs": 2199,
+          "endMs": 2416
+        },
+        {
+          "text": "还是",
+          "startMs": 2695,
+          "endMs": 3026
+        },
+        {
+          "text": "国产",
+          "startMs": 3046,
+          "endMs": 3366
+        },
+        {
+          "text": "软件",
+          "startMs": 3376,
+          "endMs": 3614
+        },
+        {
+          "text": "扣",
+          "startMs": 3624,
+          "endMs": 3800
+        },
+        {
+          "text": "二",
+          "startMs": 3800,
+          "endMs": 3986
+        },
+        {
+          "text": "关注",
+          "startMs": 4442,
+          "endMs": 4793
+        },
+        {
+          "text": "每天",
+          "startMs": 4814,
+          "endMs": 5083
+        },
+        {
+          "text": "扒神器",
+          "startMs": 5103,
+          "endMs": 5640
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cyber_drive.mp3",
+  "totalDurationInFrames": 1610
+}

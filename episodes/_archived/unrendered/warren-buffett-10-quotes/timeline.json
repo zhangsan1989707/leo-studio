@@ -1,0 +1,1379 @@
+{
+  "slug": "warren-buffett-10-quotes",
+  "title": "96岁股神巴菲特离世！留给世界的10句金言",
+  "shortTitle": "96岁巴菲特离世！10句金言",
+  "coverTitle": [
+    "96岁巴菲特",
+    "留世10金言"
+  ],
+  "coverImage": "episodes/warren-buffett-10-quotes/images/real/01_selectusa_portrait.jpg",
+  "coverChips": [
+    {
+      "icon": "🕯️",
+      "label": "1930-2026",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "📈",
+      "label": "价值投资",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "❄️",
+      "label": "人生滚雪球",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⭐",
+      "label": "值得反复藏",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "美国当地时间 2026 年 12 月 1 日，96 岁的传奇投资人、伯克希尔·哈撒韦名誉董事长沃伦·巴菲特安详离世。全片精选 10 张无版权巴菲特真实历史与近照，重温他留给世界的 10 句投资、风险、声誉、识人与人生复利金玉良言。",
+  "tags": [
+    "巴菲特",
+    "巴菲特去世",
+    "商业思维",
+    "认知提升",
+    "人生智慧"
+  ],
+  "pinQuestion": "巴菲特留给世界的这 10 句话里，哪一句最戳中现在的你？评论区打下序号 1 到 10，也送这位 96 岁传奇老人最后一程。",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "capital_game",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-tribute",
+      "type": "video",
+      "narration": "九十六岁的股神巴菲特安详离世，一个投资时代正式落幕！他留给世界的这十句金玉良言，每一句都值得反复重读！",
+      "visual": {
+        "kicker": "1930 — 2026 · 致敬传奇",
+        "emphasis": [
+          "九十六岁",
+          "巴菲特安详离世",
+          "十句金玉良言"
+        ],
+        "redWords": [
+          "巴菲特安详离世"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/warren-buffett-10-quotes/images/real/01_selectusa_portrait.jpg",
+            "episodes/warren-buffett-10-quotes/images/real/10_wallstreet_premiere2.jpg",
+            "episodes/warren-buffett-10-quotes/images/real/08_medal_freedom.jpg"
+          ],
+          "fallbackImage": "episodes/warren-buffett-10-quotes/images/real/01_selectusa_portrait.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🕯️ 1930.08.30 — 2026.12.01",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "96 岁股神巴菲特安详离世",
+            "tone": "white",
+            "at": "巴菲特安详离世"
+          },
+          {
+            "text": "留给世界的 10 句金玉良言",
+            "tone": "yellow",
+            "at": "十句金玉良言"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "九十六岁",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/warren-buffett-10-quotes/scene-1-video-tribute.mp3",
+      "durationInSeconds": 9.084,
+      "durationInFrames": 273,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "九十六",
+          "startMs": 92,
+          "endMs": 516
+        },
+        {
+          "text": "岁",
+          "startMs": 516,
+          "endMs": 611
+        },
+        {
+          "text": "的",
+          "startMs": 611,
+          "endMs": 675
+        },
+        {
+          "text": "股神",
+          "startMs": 686,
+          "endMs": 1036
+        },
+        {
+          "text": "巴菲特",
+          "startMs": 1056,
+          "endMs": 1459
+        },
+        {
+          "text": "安详",
+          "startMs": 1470,
+          "endMs": 1756
+        },
+        {
+          "text": "离世",
+          "startMs": 1766,
+          "endMs": 2147
+        },
+        {
+          "text": "一个",
+          "startMs": 2455,
+          "endMs": 2646
+        },
+        {
+          "text": "投资",
+          "startMs": 2656,
+          "endMs": 2931
+        },
+        {
+          "text": "时代",
+          "startMs": 2942,
+          "endMs": 3323
+        },
+        {
+          "text": "正式",
+          "startMs": 3344,
+          "endMs": 3715
+        },
+        {
+          "text": "落幕",
+          "startMs": 3726,
+          "endMs": 4023
+        },
+        {
+          "text": "他",
+          "startMs": 4502,
+          "endMs": 4640
+        },
+        {
+          "text": "留给",
+          "startMs": 4650,
+          "endMs": 4820
+        },
+        {
+          "text": "世界",
+          "startMs": 4830,
+          "endMs": 5105
+        },
+        {
+          "text": "的",
+          "startMs": 5106,
+          "endMs": 5170
+        },
+        {
+          "text": "这",
+          "startMs": 5191,
+          "endMs": 5276
+        },
+        {
+          "text": "十句",
+          "startMs": 5275,
+          "endMs": 5646
+        },
+        {
+          "text": "金玉良言",
+          "startMs": 5667,
+          "endMs": 6324
+        },
+        {
+          "text": "每",
+          "startMs": 6621,
+          "endMs": 6801
+        },
+        {
+          "text": "一",
+          "startMs": 6801,
+          "endMs": 6960
+        },
+        {
+          "text": "句",
+          "startMs": 6960,
+          "endMs": 7119
+        },
+        {
+          "text": "都",
+          "startMs": 7140,
+          "endMs": 7246
+        },
+        {
+          "text": "值得",
+          "startMs": 7246,
+          "endMs": 7416
+        },
+        {
+          "text": "反复",
+          "startMs": 7436,
+          "endMs": 7764
+        },
+        {
+          "text": "重读",
+          "startMs": 7775,
+          "endMs": 8156
+        }
+      ]
+    },
+    {
+      "id": "scene-2-collage-market",
+      "type": "collage",
+      "narration": "第一句，别人贪婪时恐惧，别人恐惧时贪婪。第二句，只有当潮水退去的时候，你才知道谁在裸泳。第三句，价格是你付出的，价值是你得到的。",
+      "visual": {
+        "kicker": "投资周期 · 第 1—3 句",
+        "bgImage": "episodes/warren-buffett-10-quotes/images/real/06_oval_office_pd.jpg",
+        "emphasis": [
+          "别人贪婪时恐惧",
+          "潮水退去",
+          "价格是你付出的",
+          "价值是你得到的"
+        ],
+        "redWords": [
+          "谁在裸泳"
+        ],
+        "collage": {
+          "masthead": "华尔街纪念特刊 · 投资篇",
+          "issue": "QUOTES 01 — 03",
+          "headline": "看透人性周期的三把尺子",
+          "subhead": "喧嚣市场里最难守住的常识",
+          "palette": "dark",
+          "stamp": {
+            "text": "穿越周期",
+            "at": "潮水退去"
+          },
+          "items": [
+            {
+              "tag": "NO.01 · 逆向思维",
+              "title": "别人贪婪时恐惧，别人恐惧时贪婪。",
+              "stat": "01",
+              "src": "episodes/warren-buffett-10-quotes/images/real/09_wallstreet_premiere1.jpg",
+              "at": "别人贪婪时恐惧"
+            },
+            {
+              "tag": "NO.02 · 泡沫照妖镜",
+              "title": "只有当潮水退去的时候，你才知道谁在裸泳。",
+              "stat": "02",
+              "src": "episodes/warren-buffett-10-quotes/images/photo_3_new_york_stock_exchange.jpg",
+              "at": "潮水退去"
+            },
+            {
+              "tag": "NO.03 · 价值本质",
+              "title": "价格是你付出的，价值是你得到的。",
+              "stat": "03",
+              "src": "episodes/warren-buffett-10-quotes/images/real/05_berkshire_gates_2015.jpg",
+              "at": "价格是你付出的"
+            }
+          ],
+          "summary": {
+            "text": "克制情绪、盯紧价值，是普通人最稳的护城河",
+            "at": "价值是你得到的"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "别人贪婪时恐惧",
+            "volume": 0.4
+          },
+          {
+            "kind": "ding",
+            "at": "价值是你得到的",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/warren-buffett-10-quotes/scene-2-collage-market.mp3",
+      "durationInSeconds": 12.412,
+      "durationInFrames": 373,
+      "startFrame": 273,
+      "words": [
+        {
+          "text": "第一",
+          "startMs": 92,
+          "endMs": 304
+        },
+        {
+          "text": "句",
+          "startMs": 304,
+          "endMs": 548
+        },
+        {
+          "text": "别人",
+          "startMs": 844,
+          "endMs": 1045
+        },
+        {
+          "text": "贪婪",
+          "startMs": 1056,
+          "endMs": 1342
+        },
+        {
+          "text": "时",
+          "startMs": 1342,
+          "endMs": 1448
+        },
+        {
+          "text": "恐惧",
+          "startMs": 1459,
+          "endMs": 1862
+        },
+        {
+          "text": "别人",
+          "startMs": 2158,
+          "endMs": 2359
+        },
+        {
+          "text": "恐惧",
+          "startMs": 2370,
+          "endMs": 2698
+        },
+        {
+          "text": "时",
+          "startMs": 2698,
+          "endMs": 2804
+        },
+        {
+          "text": "贪婪",
+          "startMs": 2815,
+          "endMs": 3196
+        },
+        {
+          "text": "第二",
+          "startMs": 3676,
+          "endMs": 3909
+        },
+        {
+          "text": "句",
+          "startMs": 3909,
+          "endMs": 4206
+        },
+        {
+          "text": "只有",
+          "startMs": 4555,
+          "endMs": 4756
+        },
+        {
+          "text": "当",
+          "startMs": 4767,
+          "endMs": 4905
+        },
+        {
+          "text": "潮水",
+          "startMs": 4926,
+          "endMs": 5276
+        },
+        {
+          "text": "退去",
+          "startMs": 5297,
+          "endMs": 5551
+        },
+        {
+          "text": "的",
+          "startMs": 5551,
+          "endMs": 5604
+        },
+        {
+          "text": "时候",
+          "startMs": 5614,
+          "endMs": 6070
+        },
+        {
+          "text": "你",
+          "startMs": 6388,
+          "endMs": 6642
+        },
+        {
+          "text": "才",
+          "startMs": 6642,
+          "endMs": 6769
+        },
+        {
+          "text": "知道",
+          "startMs": 6780,
+          "endMs": 7172
+        },
+        {
+          "text": "谁",
+          "startMs": 7256,
+          "endMs": 7510
+        },
+        {
+          "text": "在",
+          "startMs": 7511,
+          "endMs": 7617
+        },
+        {
+          "text": "裸泳",
+          "startMs": 7617,
+          "endMs": 7945
+        },
+        {
+          "text": "第三",
+          "startMs": 8411,
+          "endMs": 8750
+        },
+        {
+          "text": "句",
+          "startMs": 8750,
+          "endMs": 9015
+        },
+        {
+          "text": "价格",
+          "startMs": 9333,
+          "endMs": 9630
+        },
+        {
+          "text": "是",
+          "startMs": 9650,
+          "endMs": 9745
+        },
+        {
+          "text": "你",
+          "startMs": 9746,
+          "endMs": 9820
+        },
+        {
+          "text": "付出",
+          "startMs": 9830,
+          "endMs": 10127
+        },
+        {
+          "text": "的",
+          "startMs": 10127,
+          "endMs": 10339
+        },
+        {
+          "text": "价值",
+          "startMs": 10519,
+          "endMs": 10816
+        },
+        {
+          "text": "是",
+          "startMs": 10837,
+          "endMs": 10943
+        },
+        {
+          "text": "你",
+          "startMs": 10943,
+          "endMs": 11028
+        },
+        {
+          "text": "得到",
+          "startMs": 11038,
+          "endMs": 11313
+        },
+        {
+          "text": "的",
+          "startMs": 11314,
+          "endMs": 11452
+        }
+      ]
+    },
+    {
+      "id": "scene-3-video-longterm",
+      "type": "video",
+      "narration": "第四句，风险来自于你不知道自己在做什么。第五句，只买那些就算股市关闭十年，你也乐意持有的东西。",
+      "visual": {
+        "kicker": "风险与定力 · 第 4—5 句",
+        "emphasis": [
+          "不知道自己在做什么",
+          "股市关闭十年",
+          "乐意持有的东西"
+        ],
+        "redWords": [
+          "不知道自己在做什么"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/warren-buffett-10-quotes/images/real/06_oval_office_pd.jpg",
+            "episodes/warren-buffett-10-quotes/images/photo_2_berkshire_hathaway.jpg"
+          ],
+          "fallbackImage": "episodes/warren-buffett-10-quotes/images/real/06_oval_office_pd.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🏛️ 奥马哈 60 年长期主义",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "04 风险来自不知道自己在做什么",
+            "tone": "white",
+            "at": "不知道自己在做什么"
+          },
+          {
+            "text": "05 只买股市关十年也愿持有的",
+            "tone": "yellow",
+            "at": "股市关闭十年"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "不知道自己在做什么",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/warren-buffett-10-quotes/scene-3-video-longterm.mp3",
+      "durationInSeconds": 9.028,
+      "durationInFrames": 271,
+      "startFrame": 646,
+      "words": [
+        {
+          "text": "第四",
+          "startMs": 92,
+          "endMs": 410
+        },
+        {
+          "text": "句",
+          "startMs": 410,
+          "endMs": 728
+        },
+        {
+          "text": "风险",
+          "startMs": 1046,
+          "endMs": 1385
+        },
+        {
+          "text": "来自",
+          "startMs": 1395,
+          "endMs": 1628
+        },
+        {
+          "text": "于",
+          "startMs": 1628,
+          "endMs": 2031
+        },
+        {
+          "text": "你不知道",
+          "startMs": 2116,
+          "endMs": 2561
+        },
+        {
+          "text": "自己",
+          "startMs": 2582,
+          "endMs": 2762
+        },
+        {
+          "text": "在",
+          "startMs": 2772,
+          "endMs": 2878
+        },
+        {
+          "text": "做",
+          "startMs": 2878,
+          "endMs": 3005
+        },
+        {
+          "text": "什么",
+          "startMs": 3016,
+          "endMs": 3270
+        },
+        {
+          "text": "第五",
+          "startMs": 3750,
+          "endMs": 4015
+        },
+        {
+          "text": "句",
+          "startMs": 4015,
+          "endMs": 4290
+        },
+        {
+          "text": "只",
+          "startMs": 4597,
+          "endMs": 4767
+        },
+        {
+          "text": "买",
+          "startMs": 4767,
+          "endMs": 4873
+        },
+        {
+          "text": "那些",
+          "startMs": 4883,
+          "endMs": 5339
+        },
+        {
+          "text": "就算",
+          "startMs": 5434,
+          "endMs": 5741
+        },
+        {
+          "text": "股市",
+          "startMs": 5752,
+          "endMs": 6027
+        },
+        {
+          "text": "关闭",
+          "startMs": 6049,
+          "endMs": 6293
+        },
+        {
+          "text": "十",
+          "startMs": 6303,
+          "endMs": 6525
+        },
+        {
+          "text": "年",
+          "startMs": 6525,
+          "endMs": 6747
+        },
+        {
+          "text": "你",
+          "startMs": 7044,
+          "endMs": 7192
+        },
+        {
+          "text": "也",
+          "startMs": 7193,
+          "endMs": 7288
+        },
+        {
+          "text": "乐意",
+          "startMs": 7299,
+          "endMs": 7500
+        },
+        {
+          "text": "持有",
+          "startMs": 7511,
+          "endMs": 7723
+        },
+        {
+          "text": "的",
+          "startMs": 7722,
+          "endMs": 7775
+        },
+        {
+          "text": "东西",
+          "startMs": 7786,
+          "endMs": 8061
+        }
+      ]
+    },
+    {
+      "id": "scene-4-collage-character",
+      "type": "collage",
+      "narration": "第六句，建立一份好声誉需要二十年，毁掉它只需要五分钟。第七句，你永远无法和一个坏人做成一笔好交易。第八句，挑人看三条：正直、聪明、精力充沛，如果没有正直，后两条会毁了你。",
+      "visual": {
+        "kicker": "声誉与识人 · 第 6—8 句",
+        "bgImage": "episodes/warren-buffett-10-quotes/images/real/07_whitehouse_pd.jpg",
+        "emphasis": [
+          "二十年",
+          "只需要五分钟",
+          "无法和一个坏人做成一笔好交易",
+          "如果没有正直"
+        ],
+        "redWords": [
+          "后两条会毁了你"
+        ],
+        "collage": {
+          "masthead": "华尔街纪念特刊 · 处世篇",
+          "issue": "QUOTES 06 — 08",
+          "headline": "比赚钱更贵的，是声誉与正直",
+          "subhead": "做人与合伙的终极底线",
+          "palette": "cream",
+          "stamp": {
+            "text": "底线铁律",
+            "at": "如果没有正直"
+          },
+          "items": [
+            {
+              "tag": "NO.06 · 声誉复利",
+              "title": "建立好声誉要20年，毁掉只要5分钟。",
+              "stat": "20年/5分",
+              "src": "episodes/warren-buffett-10-quotes/images/real/07_whitehouse_pd.jpg",
+              "at": "二十年"
+            },
+            {
+              "tag": "NO.07 · 合伙红线",
+              "title": "你永远无法和坏人做成一笔好交易。",
+              "stat": "07",
+              "src": "episodes/warren-buffett-10-quotes/images/real/03_portrait_2021.jpg",
+              "at": "坏人"
+            },
+            {
+              "tag": "NO.08 · 识人三条",
+              "title": "正直、聪明、精力充沛；无正直必毁。",
+              "stat": "08",
+              "src": "episodes/warren-buffett-10-quotes/images/real/08_medal_freedom.jpg",
+              "at": "如果没有正直"
+            }
+          ],
+          "summary": {
+            "text": "选对同行的人，守住做人的底线，一生受益",
+            "at": "后两条会毁了你"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "后两条会毁了你",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/warren-buffett-10-quotes/scene-4-collage-character.mp3",
+      "durationInSeconds": 16.516,
+      "durationInFrames": 496,
+      "startFrame": 917,
+      "words": [
+        {
+          "text": "第六",
+          "startMs": 92,
+          "endMs": 399
+        },
+        {
+          "text": "句",
+          "startMs": 400,
+          "endMs": 665
+        },
+        {
+          "text": "建立",
+          "startMs": 982,
+          "endMs": 1236
+        },
+        {
+          "text": "一",
+          "startMs": 1247,
+          "endMs": 1332
+        },
+        {
+          "text": "份",
+          "startMs": 1332,
+          "endMs": 1449
+        },
+        {
+          "text": "好",
+          "startMs": 1470,
+          "endMs": 1650
+        },
+        {
+          "text": "声誉",
+          "startMs": 1650,
+          "endMs": 2031
+        },
+        {
+          "text": "需要",
+          "startMs": 2116,
+          "endMs": 2370
+        },
+        {
+          "text": "二十",
+          "startMs": 2391,
+          "endMs": 2666
+        },
+        {
+          "text": "年",
+          "startMs": 2667,
+          "endMs": 2911
+        },
+        {
+          "text": "毁掉",
+          "startMs": 3186,
+          "endMs": 3525
+        },
+        {
+          "text": "它",
+          "startMs": 3535,
+          "endMs": 3853
+        },
+        {
+          "text": "只",
+          "startMs": 3938,
+          "endMs": 4129
+        },
+        {
+          "text": "需要",
+          "startMs": 4128,
+          "endMs": 4298
+        },
+        {
+          "text": "五分钟",
+          "startMs": 4319,
+          "endMs": 4722
+        },
+        {
+          "text": "第七",
+          "startMs": 5201,
+          "endMs": 5487
+        },
+        {
+          "text": "句",
+          "startMs": 5487,
+          "endMs": 5720
+        },
+        {
+          "text": "你",
+          "startMs": 5964,
+          "endMs": 6430
+        },
+        {
+          "text": "永远",
+          "startMs": 6441,
+          "endMs": 6716
+        },
+        {
+          "text": "无法",
+          "startMs": 6727,
+          "endMs": 6907
+        },
+        {
+          "text": "和",
+          "startMs": 6917,
+          "endMs": 7002
+        },
+        {
+          "text": "一个",
+          "startMs": 7013,
+          "endMs": 7130
+        },
+        {
+          "text": "坏人",
+          "startMs": 7140,
+          "endMs": 7606
+        },
+        {
+          "text": "做成",
+          "startMs": 7701,
+          "endMs": 7955
+        },
+        {
+          "text": "一",
+          "startMs": 7966,
+          "endMs": 8051
+        },
+        {
+          "text": "笔",
+          "startMs": 8051,
+          "endMs": 8136
+        },
+        {
+          "text": "好",
+          "startMs": 8157,
+          "endMs": 8326
+        },
+        {
+          "text": "交易",
+          "startMs": 8326,
+          "endMs": 8665
+        },
+        {
+          "text": "第八",
+          "startMs": 9142,
+          "endMs": 9439
+        },
+        {
+          "text": "句",
+          "startMs": 9439,
+          "endMs": 9683
+        },
+        {
+          "text": "挑人",
+          "startMs": 9915,
+          "endMs": 10190
+        },
+        {
+          "text": "看",
+          "startMs": 10201,
+          "endMs": 10328
+        },
+        {
+          "text": "三条",
+          "startMs": 10339,
+          "endMs": 10816
+        },
+        {
+          "text": "正直",
+          "startMs": 11049,
+          "endMs": 11557
+        },
+        {
+          "text": "聪明",
+          "startMs": 11758,
+          "endMs": 12150
+        },
+        {
+          "text": "精力充沛",
+          "startMs": 12394,
+          "endMs": 13136
+        },
+        {
+          "text": "如果",
+          "startMs": 13538,
+          "endMs": 13718
+        },
+        {
+          "text": "没有",
+          "startMs": 13729,
+          "endMs": 13909
+        },
+        {
+          "text": "正直",
+          "startMs": 13920,
+          "endMs": 14376
+        },
+        {
+          "text": "后",
+          "startMs": 14587,
+          "endMs": 14767
+        },
+        {
+          "text": "两",
+          "startMs": 14778,
+          "endMs": 14937
+        },
+        {
+          "text": "条",
+          "startMs": 14936,
+          "endMs": 15053
+        },
+        {
+          "text": "会",
+          "startMs": 15074,
+          "endMs": 15159
+        },
+        {
+          "text": "毁",
+          "startMs": 15159,
+          "endMs": 15307
+        },
+        {
+          "text": "了",
+          "startMs": 15307,
+          "endMs": 15402
+        },
+        {
+          "text": "你",
+          "startMs": 15403,
+          "endMs": 15562
+        }
+      ]
+    },
+    {
+      "id": "scene-5-media-snowball",
+      "type": "media",
+      "narration": "第九句，人生就像滚雪球，最重要的是找到足够湿的雪，和一条足够长的坡。第十句，这辈子你只需要把极少数几件事做对，前提是别把太多事情做错。",
+      "visual": {
+        "kicker": "人生复利 · 第 9—10 句",
+        "title": "人生就像滚雪球，找湿雪与长坡",
+        "titleAt": "滚雪球",
+        "bgImage": "episodes/warren-buffett-10-quotes/images/real/10_wallstreet_premiere2.jpg",
+        "emphasis": [
+          "人生就像滚雪球",
+          "足够湿的雪",
+          "足够长的坡",
+          "把极少数几件事做对",
+          "别把太多事情做错"
+        ],
+        "redWords": [
+          "别把太多事情做错"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 收藏这 10 句话 · 评论区打下最戳你的序号 👇",
+          "at": "别把太多事情做错",
+          "icon": "🕯️",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/warren-buffett-10-quotes/images/real/05_berkshire_gates_2015.jpg",
+          "aspect": "16:9",
+          "badge": "❄️ NO.09 · 伯克希尔股东大会实拍",
+          "caption": "找到足够湿的雪，和一条足够长的坡",
+          "pan": "zoom-in",
+          "at": "人生就像滚雪球"
+        },
+        "explain": {
+          "text": "NO.10：这辈子你只需要把极少数几件事做对，前提是别把太多事情做错。",
+          "at": "把极少数几件事做对"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "把极少数几件事做对",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/warren-buffett-10-quotes/scene-5-media-snowball.mp3",
+      "durationInSeconds": 12.628,
+      "durationInFrames": 379,
+      "startFrame": 1413,
+      "words": [
+        {
+          "text": "第九",
+          "startMs": 92,
+          "endMs": 442
+        },
+        {
+          "text": "句",
+          "startMs": 442,
+          "endMs": 717
+        },
+        {
+          "text": "人生",
+          "startMs": 919,
+          "endMs": 1279
+        },
+        {
+          "text": "就",
+          "startMs": 1300,
+          "endMs": 1374
+        },
+        {
+          "text": "像",
+          "startMs": 1374,
+          "endMs": 1501
+        },
+        {
+          "text": "滚雪球",
+          "startMs": 1512,
+          "endMs": 2158
+        },
+        {
+          "text": "最",
+          "startMs": 2423,
+          "endMs": 2645
+        },
+        {
+          "text": "重要",
+          "startMs": 2645,
+          "endMs": 2867
+        },
+        {
+          "text": "的",
+          "startMs": 2868,
+          "endMs": 2953
+        },
+        {
+          "text": "是",
+          "startMs": 2953,
+          "endMs": 3250
+        },
+        {
+          "text": "找到",
+          "startMs": 3344,
+          "endMs": 3662
+        },
+        {
+          "text": "足够",
+          "startMs": 3683,
+          "endMs": 3980
+        },
+        {
+          "text": "湿",
+          "startMs": 3991,
+          "endMs": 4129
+        },
+        {
+          "text": "的",
+          "startMs": 4128,
+          "endMs": 4202
+        },
+        {
+          "text": "雪",
+          "startMs": 4203,
+          "endMs": 4468
+        },
+        {
+          "text": "和",
+          "startMs": 4679,
+          "endMs": 4774
+        },
+        {
+          "text": "一条",
+          "startMs": 4785,
+          "endMs": 4997
+        },
+        {
+          "text": "足够",
+          "startMs": 5018,
+          "endMs": 5304
+        },
+        {
+          "text": "长",
+          "startMs": 5304,
+          "endMs": 5442
+        },
+        {
+          "text": "的",
+          "startMs": 5442,
+          "endMs": 5516
+        },
+        {
+          "text": "坡",
+          "startMs": 5516,
+          "endMs": 5738
+        },
+        {
+          "text": "第十",
+          "startMs": 6208,
+          "endMs": 6494
+        },
+        {
+          "text": "句",
+          "startMs": 6494,
+          "endMs": 6769
+        },
+        {
+          "text": "这",
+          "startMs": 7076,
+          "endMs": 7256
+        },
+        {
+          "text": "辈子",
+          "startMs": 7256,
+          "endMs": 7701
+        },
+        {
+          "text": "你",
+          "startMs": 7786,
+          "endMs": 7998
+        },
+        {
+          "text": "只",
+          "startMs": 7998,
+          "endMs": 8083
+        },
+        {
+          "text": "需要",
+          "startMs": 8083,
+          "endMs": 8242
+        },
+        {
+          "text": "把",
+          "startMs": 8263,
+          "endMs": 8358
+        },
+        {
+          "text": "极",
+          "startMs": 8369,
+          "endMs": 8539
+        },
+        {
+          "text": "少数",
+          "startMs": 8538,
+          "endMs": 8835
+        },
+        {
+          "text": "几件",
+          "startMs": 8845,
+          "endMs": 9099
+        },
+        {
+          "text": "事",
+          "startMs": 9100,
+          "endMs": 9185
+        },
+        {
+          "text": "做",
+          "startMs": 9195,
+          "endMs": 9312
+        },
+        {
+          "text": "对",
+          "startMs": 9311,
+          "endMs": 9533
+        },
+        {
+          "text": "前提",
+          "startMs": 9841,
+          "endMs": 10116
+        },
+        {
+          "text": "是",
+          "startMs": 10127,
+          "endMs": 10477
+        },
+        {
+          "text": "别",
+          "startMs": 10572,
+          "endMs": 10688
+        },
+        {
+          "text": "把",
+          "startMs": 10689,
+          "endMs": 10774
+        },
+        {
+          "text": "太",
+          "startMs": 10784,
+          "endMs": 10985
+        },
+        {
+          "text": "多",
+          "startMs": 10985,
+          "endMs": 11070
+        },
+        {
+          "text": "事情",
+          "startMs": 11080,
+          "endMs": 11302
+        },
+        {
+          "text": "做错",
+          "startMs": 11314,
+          "endMs": 11653
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "这十句话里哪一句最戳中你？评论区打下序号，送股神最后一程。",
+      "visual": {
+        "kicker": "1930 — 2026 · 一路走好",
+        "bgImage": "episodes/warren-buffett-10-quotes/images/real/01_selectusa_portrait.jpg",
+        "emphasis": [
+          "哪一句最戳中你",
+          "打下序号",
+          "最后一程"
+        ],
+        "engagePrompt": {
+          "text": "评论区打下序号 1—10 · 致敬传奇股神 🕯️",
+          "at": "打下序号",
+          "icon": "🕯️",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "1—5 句：守住逆向思维、价值本质与长期能力圈",
+            "tone": "yellow"
+          },
+          {
+            "text": "6—8 句：用 20 年修声誉，绝不与坏人做交易",
+            "tone": "cyan"
+          },
+          {
+            "text": "9—10 句：找湿雪长坡，少犯大错，静待复利",
+            "tone": "green"
+          }
+        ],
+        "question": "这 10 句话里哪一句最戳中现在的你？评论区打下序号 1—10，致敬巴菲特！",
+        "cta": "关注 AI风向标 · 每天读懂改变世界的大事件"
+      },
+      "audioFile": "episodes/warren-buffett-10-quotes/scene-6-outro.mp3",
+      "durationInSeconds": 6.394,
+      "durationInFrames": 192,
+      "startFrame": 1792,
+      "words": [
+        {
+          "text": "这",
+          "startMs": 92,
+          "endMs": 219
+        },
+        {
+          "text": "十句",
+          "startMs": 230,
+          "endMs": 558
+        },
+        {
+          "text": "话",
+          "startMs": 558,
+          "endMs": 749
+        },
+        {
+          "text": "里",
+          "startMs": 749,
+          "endMs": 1099
+        },
+        {
+          "text": "哪",
+          "startMs": 1194,
+          "endMs": 1438
+        },
+        {
+          "text": "一",
+          "startMs": 1438,
+          "endMs": 1523
+        },
+        {
+          "text": "句",
+          "startMs": 1522,
+          "endMs": 1628
+        },
+        {
+          "text": "最",
+          "startMs": 1650,
+          "endMs": 1777
+        },
+        {
+          "text": "戳",
+          "startMs": 1777,
+          "endMs": 1915
+        },
+        {
+          "text": "中",
+          "startMs": 1914,
+          "endMs": 2041
+        },
+        {
+          "text": "你",
+          "startMs": 2042,
+          "endMs": 2243
+        },
+        {
+          "text": "评论区",
+          "startMs": 2712,
+          "endMs": 3220
+        },
+        {
+          "text": "打下",
+          "startMs": 3242,
+          "endMs": 3464
+        },
+        {
+          "text": "序号",
+          "startMs": 3475,
+          "endMs": 3888
+        },
+        {
+          "text": "送",
+          "startMs": 4089,
+          "endMs": 4343
+        },
+        {
+          "text": "股神",
+          "startMs": 4343,
+          "endMs": 4703
+        },
+        {
+          "text": "最后一程",
+          "startMs": 4725,
+          "endMs": 5382
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/capital_game.mp3",
+  "totalDurationInFrames": 1984
+}

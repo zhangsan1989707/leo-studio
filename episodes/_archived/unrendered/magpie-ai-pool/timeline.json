@@ -1,0 +1,1032 @@
+{
+  "slug": "magpie-ai-pool",
+  "title": "4.2万星神器！把你买的Claude和ChatGPT会员合进一个池",
+  "shortTitle": "4.2万星神器打通所有AI会员",
+  "coverTitle": [
+    "4.2万星神器",
+    "AI会员全打通"
+  ],
+  "topic": "2026年9月底刚开源就狂飙 4.2 万星的 Go 语言神器 yetone/magpie！把你花钱买的 Claude、ChatGPT、Copilot、Kimi、GLM 套餐全部装进同一个共享池，一个额度用光自动无缝切下一个！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "AI编程",
+    "效率神器"
+  ],
+  "pinQuestion": "你手里同时买了几个 AI 会员？1 个扣 1，2 个以上扣 2！需要这个 4.2 万星聚合神器地址的评论区直接打【开源】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "买的 Claude、ChatGPT 和 Kimi 会员总有额度浪费？四万两千星开源神器，把所有 AI 套餐合成一个超级池！",
+      "visual": {
+        "kicker": "2个月 · 4.2万星新爆款",
+        "emphasis": [
+          "额度浪费",
+          "四万两千星",
+          "合成一个超级池"
+        ],
+        "redWords": [
+          "额度浪费",
+          "合成一个超级池"
+        ],
+        "video": {
+          "src": "episodes/magpie-ai-pool/clips/clip1_pool_merge.mp4",
+          "fallbackImage": "episodes/magpie-ai-pool/images/hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑科幻能量核心，多道不同颜色（金、青、紫、白）的 AI 算力光流从四周汇入中央一颗发光水晶球，瞬间汇聚成稳定澎湃的金色能量束",
+          "layout": "fullscreen",
+          "badge": "⭐ 2个月狂飙 42.7K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "2 个月狂飙 4.2 万星！",
+            "tone": "white",
+            "at": "四万两千星"
+          },
+          {
+            "text": "买的 AI 会员不再浪费额度！",
+            "tone": "yellow",
+            "at": "额度浪费"
+          },
+          {
+            "text": "所有套餐合进一个超级池！",
+            "tone": "red",
+            "at": "合成一个超级池"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "额度浪费",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "合成一个超级池",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/magpie-ai-pool/scene-1-video-hook.mp3",
+      "durationInSeconds": 8.508,
+      "durationInFrames": 256,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "买",
+          "startMs": 91,
+          "endMs": 255
+        },
+        {
+          "text": "的",
+          "startMs": 255,
+          "endMs": 327
+        },
+        {
+          "text": "Claude",
+          "startMs": 327,
+          "endMs": 778
+        },
+        {
+          "text": "ChatGPT",
+          "startMs": 952,
+          "endMs": 1638
+        },
+        {
+          "text": "和",
+          "startMs": 1648,
+          "endMs": 1771
+        },
+        {
+          "text": "Kimi",
+          "startMs": 1782,
+          "endMs": 2018
+        },
+        {
+          "text": "会员",
+          "startMs": 2027,
+          "endMs": 2427
+        },
+        {
+          "text": "总",
+          "startMs": 2509,
+          "endMs": 2683
+        },
+        {
+          "text": "有",
+          "startMs": 2683,
+          "endMs": 2765
+        },
+        {
+          "text": "额度",
+          "startMs": 2775,
+          "endMs": 2939
+        },
+        {
+          "text": "浪费",
+          "startMs": 2950,
+          "endMs": 3278
+        },
+        {
+          "text": "四万两千星",
+          "startMs": 3740,
+          "endMs": 4560
+        },
+        {
+          "text": "开源",
+          "startMs": 4580,
+          "endMs": 4816
+        },
+        {
+          "text": "神器",
+          "startMs": 4826,
+          "endMs": 5185
+        },
+        {
+          "text": "把",
+          "startMs": 5492,
+          "endMs": 5605
+        },
+        {
+          "text": "所有",
+          "startMs": 5615,
+          "endMs": 5892
+        },
+        {
+          "text": "AI",
+          "startMs": 5902,
+          "endMs": 6066
+        },
+        {
+          "text": "套餐",
+          "startMs": 6076,
+          "endMs": 6527
+        },
+        {
+          "text": "合成",
+          "startMs": 6619,
+          "endMs": 6906
+        },
+        {
+          "text": "一个",
+          "startMs": 6916,
+          "endMs": 7049
+        },
+        {
+          "text": "超级池",
+          "startMs": 7070,
+          "endMs": 7603
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-real",
+      "type": "media",
+      "narration": "看官方真实界面！把已有会员接进 Magpie，就能用 ChatGPT 额度跑 Claude Code，也能拿 Claude 喂给 Codex，彻底打破锁定！",
+      "visual": {
+        "kicker": "GitHub 官方真实界面",
+        "title": "任何会员额度 → 任意 AI 客户端随便混用！",
+        "titleAt": "官方真实界面",
+        "emphasis": [
+          "官方真实界面",
+          "Magpie",
+          "Claude Code"
+        ],
+        "redWords": [],
+        "media": {
+          "src": "episodes/magpie-ai-pool/images/ui_real.png",
+          "badge": "📸 GitHub 官方界面",
+          "caption": "yetone/magpie · 统一聚合 Claude / ChatGPT / Copilot / Kimi / GLM",
+          "aspect": "16:9",
+          "pan": "zoom-in",
+          "at": "官方真实界面"
+        },
+        "explain": {
+          "text": "一次登录接入所有订阅 · 所有客户端共享同一个统一池"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "Magpie",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/magpie-ai-pool/scene-2-media-real.mp3",
+      "durationInSeconds": 8.86,
+      "durationInFrames": 266,
+      "startFrame": 256,
+      "words": [
+        {
+          "text": "看",
+          "startMs": 91,
+          "endMs": 286
+        },
+        {
+          "text": "官方",
+          "startMs": 296,
+          "endMs": 573
+        },
+        {
+          "text": "真实",
+          "startMs": 593,
+          "endMs": 890
+        },
+        {
+          "text": "界面",
+          "startMs": 900,
+          "endMs": 1269
+        },
+        {
+          "text": "把",
+          "startMs": 1732,
+          "endMs": 1855
+        },
+        {
+          "text": "已",
+          "startMs": 1875,
+          "endMs": 1936
+        },
+        {
+          "text": "有",
+          "startMs": 1936,
+          "endMs": 2049
+        },
+        {
+          "text": "会员",
+          "startMs": 2059,
+          "endMs": 2295
+        },
+        {
+          "text": "接进",
+          "startMs": 2305,
+          "endMs": 2571
+        },
+        {
+          "text": "Magpie",
+          "startMs": 2572,
+          "endMs": 3023
+        },
+        {
+          "text": "就",
+          "startMs": 3135,
+          "endMs": 3248
+        },
+        {
+          "text": "能",
+          "startMs": 3258,
+          "endMs": 3350
+        },
+        {
+          "text": "用",
+          "startMs": 3350,
+          "endMs": 3504
+        },
+        {
+          "text": "ChatGPT",
+          "startMs": 3525,
+          "endMs": 4089
+        },
+        {
+          "text": "额度",
+          "startMs": 4098,
+          "endMs": 4313
+        },
+        {
+          "text": "跑",
+          "startMs": 4324,
+          "endMs": 4508
+        },
+        {
+          "text": "Claude",
+          "startMs": 4508,
+          "endMs": 4836
+        },
+        {
+          "text": "Code",
+          "startMs": 4846,
+          "endMs": 5143
+        },
+        {
+          "text": "也",
+          "startMs": 5420,
+          "endMs": 5522
+        },
+        {
+          "text": "能",
+          "startMs": 5523,
+          "endMs": 5615
+        },
+        {
+          "text": "拿",
+          "startMs": 5615,
+          "endMs": 5707
+        },
+        {
+          "text": "Claude",
+          "startMs": 5727,
+          "endMs": 6137
+        },
+        {
+          "text": "喂给",
+          "startMs": 6137,
+          "endMs": 6393
+        },
+        {
+          "text": "Codex",
+          "startMs": 6414,
+          "endMs": 6875
+        },
+        {
+          "text": "彻底",
+          "startMs": 7049,
+          "endMs": 7377
+        },
+        {
+          "text": "打破",
+          "startMs": 7387,
+          "endMs": 7612
+        },
+        {
+          "text": "锁定",
+          "startMs": 7623,
+          "endMs": 7910
+        }
+      ]
+    },
+    {
+      "id": "scene-3-stickman-failover",
+      "type": "diagram",
+      "narration": "以前写代码正顺手突然限流，只能干瞪眼等刷新！现在触发限流，它毫秒级自动切到池子里下个会员，全程零中断！",
+      "visual": {
+        "kicker": "核心痛点解决",
+        "title": "额度用光自动接力，干活全程零中断！",
+        "titleAt": "自动切到",
+        "emphasis": [
+          "触发限流",
+          "全程零中断"
+        ],
+        "redWords": [
+          "全程零中断"
+        ],
+        "diagram": {
+          "stageTag": "SINGLE vs SUPER POOL",
+          "lanes": [
+            {
+              "label": "单平台死绑模式",
+              "status": "限流卡死 · 额度浪费",
+              "tone": "red",
+              "at": "限流",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "💻",
+                  "label": "高频写代码",
+                  "sub": "正到关键处"
+                },
+                {
+                  "icon": "🚫",
+                  "label": "触发限流",
+                  "sub": "额度用完"
+                },
+                {
+                  "icon": "⏳",
+                  "label": "干等 4 小时",
+                  "sub": "被迫停工"
+                }
+              ],
+              "metrics": [
+                "🚫 单账号一满就卡死",
+                "💸 别的会员闲置浪费"
+              ]
+            },
+            {
+              "label": "Magpie 超级额度池",
+              "status": "毫秒接力 · 全程不断",
+              "tone": "green",
+              "at": "毫秒级",
+              "nodes": [
+                {
+                  "icon": "📡",
+                  "label": "实时监测",
+                  "sub": "识别限流"
+                },
+                {
+                  "icon": "⚡",
+                  "label": "毫秒级路由",
+                  "sub": "自动无缝切换"
+                },
+                {
+                  "icon": "💎",
+                  "label": "下个会员顶上",
+                  "sub": "全程零中断"
+                }
+              ],
+              "metrics": [
+                "⚡ Claude / GPT / Kimi 混用",
+                "💎 每一分会员费榨干"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "智能故障接力 · 所有 AI 会员额度彻底榨干用满",
+            "tone": "green",
+            "at": "全程零中断"
+          }
+        }
+      },
+      "audioFile": "episodes/magpie-ai-pool/scene-3-stickman-failover.mp3",
+      "durationInSeconds": 9.508,
+      "durationInFrames": 286,
+      "startFrame": 522,
+      "words": [
+        {
+          "text": "以前",
+          "startMs": 91,
+          "endMs": 337
+        },
+        {
+          "text": "写",
+          "startMs": 357,
+          "endMs": 459
+        },
+        {
+          "text": "代码",
+          "startMs": 460,
+          "endMs": 849
+        },
+        {
+          "text": "正",
+          "startMs": 931,
+          "endMs": 1177
+        },
+        {
+          "text": "顺手",
+          "startMs": 1177,
+          "endMs": 1464
+        },
+        {
+          "text": "突然",
+          "startMs": 1484,
+          "endMs": 1699
+        },
+        {
+          "text": "限流",
+          "startMs": 1710,
+          "endMs": 2099
+        },
+        {
+          "text": "只能",
+          "startMs": 2417,
+          "endMs": 2683
+        },
+        {
+          "text": "干瞪眼",
+          "startMs": 2704,
+          "endMs": 3145
+        },
+        {
+          "text": "等",
+          "startMs": 3144,
+          "endMs": 3236
+        },
+        {
+          "text": "刷新",
+          "startMs": 3247,
+          "endMs": 3595
+        },
+        {
+          "text": "现在",
+          "startMs": 4057,
+          "endMs": 4395
+        },
+        {
+          "text": "触发",
+          "startMs": 4416,
+          "endMs": 4672
+        },
+        {
+          "text": "限流",
+          "startMs": 4682,
+          "endMs": 5112
+        },
+        {
+          "text": "它",
+          "startMs": 5420,
+          "endMs": 5533
+        },
+        {
+          "text": "毫",
+          "startMs": 5543,
+          "endMs": 5727
+        },
+        {
+          "text": "秒级",
+          "startMs": 5727,
+          "endMs": 6024
+        },
+        {
+          "text": "自动",
+          "startMs": 6045,
+          "endMs": 6311
+        },
+        {
+          "text": "切",
+          "startMs": 6322,
+          "endMs": 6435
+        },
+        {
+          "text": "到",
+          "startMs": 6434,
+          "endMs": 6526
+        },
+        {
+          "text": "池子",
+          "startMs": 6547,
+          "endMs": 6813
+        },
+        {
+          "text": "里",
+          "startMs": 6814,
+          "endMs": 6906
+        },
+        {
+          "text": "下",
+          "startMs": 6926,
+          "endMs": 7141
+        },
+        {
+          "text": "个",
+          "startMs": 7141,
+          "endMs": 7192
+        },
+        {
+          "text": "会员",
+          "startMs": 7203,
+          "endMs": 7551
+        },
+        {
+          "text": "全程",
+          "startMs": 7705,
+          "endMs": 8094
+        },
+        {
+          "text": "零中",
+          "startMs": 8115,
+          "endMs": 8361
+        },
+        {
+          "text": "断",
+          "startMs": 8361,
+          "endMs": 8566
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-flow",
+      "type": "video",
+      "narration": "不管你是用 Mac、Windows、Linux 还是 Docker，甚至安卓手机都能跑，本地运行数据完全留在你自己手里！",
+      "visual": {
+        "kicker": "全平台本地运行",
+        "title": "Mac · Win · Linux · Docker 全支持",
+        "titleAt": "本地运行",
+        "emphasis": [
+          "Mac",
+          "Windows",
+          "Docker",
+          "留在你自己手里"
+        ],
+        "redWords": [
+          "留在你自己手里"
+        ],
+        "video": {
+          "src": "episodes/magpie-ai-pool/clips/clip2_router_switch.mp4",
+          "fallbackImage": "episodes/magpie-ai-pool/images/demo_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：精密暗黑光纤路由器芯片特写，红色过载通道瞬间熄灭，金色备用通道毫秒级亮起并高速传输全息数据流",
+          "layout": "framed",
+          "badge": "🛡️ 纯 Go 本地网关",
+          "caption": "MIT 开源 · 跨平台桌面端与命令行开箱即用",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "留在你自己手里",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/magpie-ai-pool/scene-4-video-flow.mp3",
+      "durationInSeconds": 8.356,
+      "durationInFrames": 251,
+      "startFrame": 808,
+      "words": [
+        {
+          "text": "不管",
+          "startMs": 91,
+          "endMs": 316
+        },
+        {
+          "text": "你",
+          "startMs": 327,
+          "endMs": 399
+        },
+        {
+          "text": "是",
+          "startMs": 398,
+          "endMs": 490
+        },
+        {
+          "text": "用",
+          "startMs": 501,
+          "endMs": 603
+        },
+        {
+          "text": "Mac",
+          "startMs": 603,
+          "endMs": 1044
+        },
+        {
+          "text": "Windows",
+          "startMs": 1259,
+          "endMs": 1771
+        },
+        {
+          "text": "Linux",
+          "startMs": 1946,
+          "endMs": 2510
+        },
+        {
+          "text": "还是",
+          "startMs": 2591,
+          "endMs": 2847
+        },
+        {
+          "text": "Docker",
+          "startMs": 2868,
+          "endMs": 3298
+        },
+        {
+          "text": "甚至",
+          "startMs": 3657,
+          "endMs": 3923
+        },
+        {
+          "text": "安卓",
+          "startMs": 3943,
+          "endMs": 4148
+        },
+        {
+          "text": "手机",
+          "startMs": 4159,
+          "endMs": 4436
+        },
+        {
+          "text": "都",
+          "startMs": 4456,
+          "endMs": 4548
+        },
+        {
+          "text": "能",
+          "startMs": 4548,
+          "endMs": 4650
+        },
+        {
+          "text": "跑",
+          "startMs": 4650,
+          "endMs": 4865
+        },
+        {
+          "text": "本地",
+          "startMs": 5070,
+          "endMs": 5367
+        },
+        {
+          "text": "运行",
+          "startMs": 5378,
+          "endMs": 5583
+        },
+        {
+          "text": "数据",
+          "startMs": 5593,
+          "endMs": 5952
+        },
+        {
+          "text": "完全",
+          "startMs": 6044,
+          "endMs": 6362
+        },
+        {
+          "text": "留",
+          "startMs": 6372,
+          "endMs": 6495
+        },
+        {
+          "text": "在",
+          "startMs": 6495,
+          "endMs": 6720
+        },
+        {
+          "text": "你",
+          "startMs": 6802,
+          "endMs": 6915
+        },
+        {
+          "text": "自己",
+          "startMs": 6925,
+          "endMs": 7120
+        },
+        {
+          "text": "手",
+          "startMs": 7130,
+          "endMs": 7294
+        },
+        {
+          "text": "里",
+          "startMs": 7294,
+          "endMs": 7427
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目采用 MIT 协议完全开源免费，去 GitHub 搜仓库名就能直接下载客户端！",
+      "visual": {
+        "kicker": "开源地址与下载",
+        "title": "GitHub 搜 yetone/magpie",
+        "titleAt": "直接下载",
+        "bgImage": "episodes/magpie-ai-pool/images/github_card.png",
+        "emphasis": [
+          "MIT 协议",
+          "完全开源免费",
+          "直接下载"
+        ],
+        "redWords": [
+          "完全开源免费"
+        ],
+        "file": "GitHub — yetone/magpie (42.7K+ ★)",
+        "code": [
+          "# 2026年9月底开源 · 2个月狂飙 4.2 万星",
+          "github.com/yetone/magpie",
+          "",
+          "# 核心能力（MIT 完全开源免费）",
+          "✓ 聚合 Claude / ChatGPT / Copilot / Kimi / GLM 订阅",
+          "✓ 任意额度耗尽自动切换下一个，开发零中断",
+          "✓ 支持 macOS / Windows / Linux / Docker 本地运行"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "GitHub",
+            "volume": 0.55
+          }
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "GitHub",
+          "icon": "⭐",
+          "tone": "yellow"
+        }
+      },
+      "audioFile": "episodes/magpie-ai-pool/scene-5-code-install.mp3",
+      "durationInSeconds": 6.844,
+      "durationInFrames": 206,
+      "startFrame": 1059,
+      "words": [
+        {
+          "text": "项目",
+          "startMs": 91,
+          "endMs": 378
+        },
+        {
+          "text": "采用",
+          "startMs": 388,
+          "endMs": 747
+        },
+        {
+          "text": "MIT",
+          "startMs": 829,
+          "endMs": 1403
+        },
+        {
+          "text": "协议",
+          "startMs": 1413,
+          "endMs": 1751
+        },
+        {
+          "text": "完全",
+          "startMs": 1771,
+          "endMs": 2048
+        },
+        {
+          "text": "开源",
+          "startMs": 2058,
+          "endMs": 2283
+        },
+        {
+          "text": "免费",
+          "startMs": 2294,
+          "endMs": 2653
+        },
+        {
+          "text": "去",
+          "startMs": 2888,
+          "endMs": 3134
+        },
+        {
+          "text": "GitHub",
+          "startMs": 3134,
+          "endMs": 3595
+        },
+        {
+          "text": "搜",
+          "startMs": 3595,
+          "endMs": 3759
+        },
+        {
+          "text": "仓库",
+          "startMs": 3769,
+          "endMs": 4015
+        },
+        {
+          "text": "名",
+          "startMs": 4015,
+          "endMs": 4322
+        },
+        {
+          "text": "就",
+          "startMs": 4404,
+          "endMs": 4558
+        },
+        {
+          "text": "能",
+          "startMs": 4558,
+          "endMs": 4660
+        },
+        {
+          "text": "直接",
+          "startMs": 4671,
+          "endMs": 4907
+        },
+        {
+          "text": "下",
+          "startMs": 4907,
+          "endMs": 5143
+        },
+        {
+          "text": "载客",
+          "startMs": 5224,
+          "endMs": 5552
+        },
+        {
+          "text": "户端",
+          "startMs": 5562,
+          "endMs": 5890
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你买了几个 AI 会员？一个扣一，多个扣二，要地址打开源！",
+      "visual": {
+        "kicker": "AI风向标 · 效率神器",
+        "emphasis": [
+          "几个 AI 会员"
+        ],
+        "engagePrompt": {
+          "text": "1个扣 1 / 多个扣 2 · 要地址打【开源】👇",
+          "at": "扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "2 个月 4.2 万星：yetone/magpie（MIT 开源）",
+            "tone": "yellow"
+          },
+          {
+            "text": "把所有付费 AI 会员合成一个池，跨客户端混用",
+            "tone": "cyan"
+          },
+          {
+            "text": "限流自动接力切换，全平台本地安全运行",
+            "tone": "green"
+          }
+        ],
+        "question": "你手里买了几个 AI 会员？1 个扣 1，2 个以上扣 2；要地址打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/magpie-ai-pool/scene-6-outro.mp3",
+      "durationInSeconds": 5.986,
+      "durationInFrames": 180,
+      "startFrame": 1265,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 204
+        },
+        {
+          "text": "买",
+          "startMs": 214,
+          "endMs": 316
+        },
+        {
+          "text": "了",
+          "startMs": 316,
+          "endMs": 377
+        },
+        {
+          "text": "几个",
+          "startMs": 388,
+          "endMs": 767
+        },
+        {
+          "text": "AI",
+          "startMs": 859,
+          "endMs": 1341
+        },
+        {
+          "text": "会员",
+          "startMs": 1351,
+          "endMs": 1822
+        },
+        {
+          "text": "一个",
+          "startMs": 2285,
+          "endMs": 2521
+        },
+        {
+          "text": "扣",
+          "startMs": 2531,
+          "endMs": 2715
+        },
+        {
+          "text": "一",
+          "startMs": 2715,
+          "endMs": 2961
+        },
+        {
+          "text": "多个",
+          "startMs": 3197,
+          "endMs": 3402
+        },
+        {
+          "text": "扣",
+          "startMs": 3412,
+          "endMs": 3586
+        },
+        {
+          "text": "二",
+          "startMs": 3586,
+          "endMs": 3801
+        },
+        {
+          "text": "要",
+          "startMs": 4037,
+          "endMs": 4191
+        },
+        {
+          "text": "地址",
+          "startMs": 4201,
+          "endMs": 4488
+        },
+        {
+          "text": "打开源",
+          "startMs": 4508,
+          "endMs": 5000
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cyber_drive.mp3",
+  "totalDurationInFrames": 1445
+}

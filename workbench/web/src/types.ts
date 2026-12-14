@@ -67,6 +67,13 @@ export interface PlatformMetrics {
   comments: number | null;
 }
 
+export interface PublishRecommendation {
+  priority?: 'S' | 'A' | 'B' | string;
+  reason: string;
+  benefit: string;
+  timing?: string;
+}
+
 export interface EpisodeMeta {
   platforms: {
     douyin: PlatformPublish;
@@ -80,6 +87,7 @@ export interface EpisodeMeta {
     pinCommentReady: boolean;
   };
   notes: string;
+  recommendation?: PublishRecommendation | null;
   metrics: {
     douyin: PlatformMetrics;
     wechat: PlatformMetrics;
@@ -247,6 +255,7 @@ export interface ArticleMeta {
   };
   metrics: ArticleMetrics;
   notes: string;
+  recommendation?: PublishRecommendation | null;
 }
 
 export interface ArticleSummary {
@@ -678,7 +687,16 @@ export interface DashboardPlatformCard {
     medianFollowersPer1k: number | null;
     medianCompletionRate: number | null;
     medianRpm: number | null;
-    account?: Record<string, any>;
+    account?: {
+      followers?: number | null;
+      followersGain?: number | null;
+      indexValue?: number | null;
+      updatedAt?: string;
+      notes?: string;
+      source?: string;
+      manual?: boolean;
+      [key: string]: any;
+    };
   };
 }
 
@@ -751,11 +769,24 @@ export interface DashboardDailyPoint {
   deltaInteractions: number | null;
 }
 
+export interface DashboardPlatformInsight {
+  platform: string;
+  name: string;
+  color: string;
+  headline: string;
+  metricTag: string;
+  finding: string;
+  action: string;
+}
+
 export interface DashboardTopicSuggestion {
   slug: string;
   title: string;
   category: string;
   categoryColor: string;
+  targetPlatform?: string;
+  targetPlatformName?: string;
+  targetPlatformColor?: string;
   why: string;
   evidence: string;
   priority: string;
@@ -816,9 +847,20 @@ export interface DashboardTomorrowCandidate {
   readinessLabel: string;
   score: number;
   reasons: string[];
+  tip?: string;
   actionType: 'open_episode_publish' | 'open_episode_script' | 'open_article_publish' | 'open_article_edit' | 'create_episode' | string;
   actionLabel: string;
   scheduledAt: string;
+}
+
+export interface DashboardTomorrowSlot {
+  slotId: string;
+  slotLabel: string;
+  timeWindow: string;
+  done: boolean;
+  doneLabel?: string;
+  candidate: DashboardTomorrowCandidate | null;
+  emptyHint?: string;
 }
 
 export interface DashboardTomorrowPlatform {
@@ -826,15 +868,24 @@ export interface DashboardTomorrowPlatform {
   name: string;
   fullName: string;
   color: string;
+  targetDay?: 'today' | 'tomorrow' | string;
+  targetDateBjt?: string;
+  targetDateLabel?: string;
+  primaryBadge?: string;
+  dailyQuota?: number;
+  isWeekendTarget?: boolean;
   recommendedWindow: string;
   strategyHint: string;
   primary: DashboardTomorrowCandidate | null;
+  slots?: DashboardTomorrowSlot[];
   backups: DashboardTomorrowCandidate[];
   pendingReadyCount: number;
+  dismissedCount?: number;
   warning: string;
 }
 
 export interface DashboardTomorrowPlan {
+  sectionTitle?: string;
   dateBjt: string;
   dateLabel: string;
   platforms: DashboardTomorrowPlatform[];
@@ -849,6 +900,7 @@ export interface DashboardResponse {
   platforms: DashboardPlatformCard[];
   todayPublished?: DashboardTodayPublished;
   tomorrowPlan?: DashboardTomorrowPlan;
+  platformInsights?: DashboardPlatformInsight[];
   summaryLines: string[];
   kpis: {
     totalItems: number;

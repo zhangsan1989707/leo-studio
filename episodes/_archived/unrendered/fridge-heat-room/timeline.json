@@ -1,0 +1,1223 @@
+{
+  "slug": "fridge-heat-room",
+  "title": "开冰箱门降温，房间为啥越吹越热？",
+  "shortTitle": "开冰箱门为啥房间越吹越热",
+  "coverTitle": [
+    "别再干这事",
+    "开冰箱降温",
+    "屋里越吹越热"
+  ],
+  "topic": "热力学反常识：冰箱不是冷气制造机，敞开门等于在客厅开了一台电暖器！",
+  "tags": [
+    "物理科普",
+    "生活冷知识",
+    "热力学",
+    "涨知识",
+    "反常识"
+  ],
+  "pinQuestion": "说实话，你小时候有没有干过“大热天打开冰箱门吹冷风”的事？转给爱开冰箱门的朋友测测他懂不懂！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.26,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "大热天空调坏了，把冰箱门敞开当空调吹？千万别这么干！整个房间不仅不会变凉，反而会越来越热，变成一个大蒸笼！",
+      "visual": {
+        "kicker": "生活反常识",
+        "emphasis": [
+          "冰箱门敞开",
+          "不会变凉",
+          "越来越热"
+        ],
+        "redWords": [
+          "千万别这么干",
+          "大蒸笼"
+        ],
+        "video": {
+          "src": "episodes/fridge-heat-room/clips/clip1_fridge_heat.mp4",
+          "fallbackImage": "episodes/fridge-heat-room/images/fridge_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：夏日客厅敞开的冰箱先飘出蓝白冷雾，紧接着背面炽热橙红热浪狂涌吞没整个房间",
+          "layout": "fullscreen",
+          "badge": "🔥 热力学实验",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "开冰箱门降温？",
+            "tone": "white",
+            "at": "冰箱门敞开"
+          },
+          {
+            "text": "房间反而越来越热！",
+            "tone": "yellow",
+            "at": "越来越热"
+          },
+          {
+            "text": "直接变身大蒸笼！",
+            "tone": "red",
+            "at": "大蒸笼"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "冰箱门敞开",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "越来越热",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      },
+      "audioFile": "episodes/fridge-heat-room/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.732,
+      "durationInFrames": 292,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "大热",
+          "startMs": 91,
+          "endMs": 357
+        },
+        {
+          "text": "天空",
+          "startMs": 368,
+          "endMs": 604
+        },
+        {
+          "text": "调",
+          "startMs": 624,
+          "endMs": 767
+        },
+        {
+          "text": "坏",
+          "startMs": 767,
+          "endMs": 982
+        },
+        {
+          "text": "了",
+          "startMs": 982,
+          "endMs": 1177
+        },
+        {
+          "text": "把",
+          "startMs": 1433,
+          "endMs": 1566
+        },
+        {
+          "text": "冰箱",
+          "startMs": 1577,
+          "endMs": 1833
+        },
+        {
+          "text": "门",
+          "startMs": 1833,
+          "endMs": 1946
+        },
+        {
+          "text": "敞开",
+          "startMs": 1956,
+          "endMs": 2438
+        },
+        {
+          "text": "当空",
+          "startMs": 2519,
+          "endMs": 2837
+        },
+        {
+          "text": "调吹",
+          "startMs": 2847,
+          "endMs": 3226
+        },
+        {
+          "text": "千万",
+          "startMs": 3689,
+          "endMs": 4058
+        },
+        {
+          "text": "别",
+          "startMs": 4068,
+          "endMs": 4170
+        },
+        {
+          "text": "这么",
+          "startMs": 4180,
+          "endMs": 4334
+        },
+        {
+          "text": "干",
+          "startMs": 4334,
+          "endMs": 4549
+        },
+        {
+          "text": "整个",
+          "startMs": 5010,
+          "endMs": 5287
+        },
+        {
+          "text": "房间",
+          "startMs": 5297,
+          "endMs": 5635
+        },
+        {
+          "text": "不仅",
+          "startMs": 5656,
+          "endMs": 5871
+        },
+        {
+          "text": "不会",
+          "startMs": 5881,
+          "endMs": 6055
+        },
+        {
+          "text": "变凉",
+          "startMs": 6066,
+          "endMs": 6486
+        },
+        {
+          "text": "反而",
+          "startMs": 6814,
+          "endMs": 7060
+        },
+        {
+          "text": "会",
+          "startMs": 7070,
+          "endMs": 7183
+        },
+        {
+          "text": "越来越",
+          "startMs": 7203,
+          "endMs": 7541
+        },
+        {
+          "text": "热",
+          "startMs": 7541,
+          "endMs": 7777
+        },
+        {
+          "text": "变成",
+          "startMs": 7971,
+          "endMs": 8196
+        },
+        {
+          "text": "一个",
+          "startMs": 8207,
+          "endMs": 8330
+        },
+        {
+          "text": "大",
+          "startMs": 8350,
+          "endMs": 8514
+        },
+        {
+          "text": "蒸笼",
+          "startMs": 8514,
+          "endMs": 8842
+        }
+      ]
+    },
+    {
+      "id": "scene-2-stickman-myth",
+      "type": "stickman",
+      "narration": "你可能觉得不对啊，我站在冰箱门口明明凉飕飕的！没错，但冰箱根本不是冷气制造机，它只是一个辛勤的“热量搬运工”！",
+      "visual": {
+        "kicker": "打破直觉",
+        "title": "冰箱根本不会制造冷气！",
+        "titleAt": "冷气制造机",
+        "emphasis": [
+          "凉飕飕的",
+          "热量搬运工"
+        ],
+        "redWords": [
+          "不是冷气制造机"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "怕热小王",
+          "stageTag": "物理拆穿",
+          "beats": [
+            {
+              "at": "凉飕飕的",
+              "speaker": "guest",
+              "pose": "celebrate",
+              "face": "happy",
+              "bubble": "瞎说！我脸贴冰箱门明明超凉快！",
+              "prop": "card",
+              "propEmoji": "❄️",
+              "propTitle": "人类直觉陷阱",
+              "propText": "只感受到了门前的局部冷风，忽略了背后的滚烫热浪"
+            },
+            {
+              "at": "热量搬运工",
+              "speaker": "host",
+              "pose": "point",
+              "face": "smug",
+              "bubble": "冷气不是凭空变出来的，热量只能搬家不会消失！",
+              "prop": "lightbulb",
+              "propEmoji": "📦",
+              "propTitle": "热力学第一定律",
+              "propText": "冰箱 = 热量搬运工，把箱内的热搬到箱外"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/fridge-heat-room/scene-2-stickman-myth.mp3",
+      "durationInSeconds": 8.716,
+      "durationInFrames": 262,
+      "startFrame": 292,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 255
+        },
+        {
+          "text": "可能",
+          "startMs": 265,
+          "endMs": 408
+        },
+        {
+          "text": "觉得",
+          "startMs": 419,
+          "endMs": 542
+        },
+        {
+          "text": "不对",
+          "startMs": 552,
+          "endMs": 757
+        },
+        {
+          "text": "啊",
+          "startMs": 757,
+          "endMs": 931
+        },
+        {
+          "text": "我",
+          "startMs": 1239,
+          "endMs": 1362
+        },
+        {
+          "text": "站",
+          "startMs": 1361,
+          "endMs": 1463
+        },
+        {
+          "text": "在",
+          "startMs": 1464,
+          "endMs": 1525
+        },
+        {
+          "text": "冰箱",
+          "startMs": 1546,
+          "endMs": 1761
+        },
+        {
+          "text": "门口",
+          "startMs": 1771,
+          "endMs": 2130
+        },
+        {
+          "text": "明明",
+          "startMs": 2222,
+          "endMs": 2468
+        },
+        {
+          "text": "凉飕飕",
+          "startMs": 2489,
+          "endMs": 2858
+        },
+        {
+          "text": "的",
+          "startMs": 2857,
+          "endMs": 3011
+        },
+        {
+          "text": "没错",
+          "startMs": 3463,
+          "endMs": 3914
+        },
+        {
+          "text": "但",
+          "startMs": 4273,
+          "endMs": 4427
+        },
+        {
+          "text": "冰箱",
+          "startMs": 4436,
+          "endMs": 4754
+        },
+        {
+          "text": "根本",
+          "startMs": 4775,
+          "endMs": 5021
+        },
+        {
+          "text": "不是",
+          "startMs": 5031,
+          "endMs": 5195
+        },
+        {
+          "text": "冷气",
+          "startMs": 5215,
+          "endMs": 5451
+        },
+        {
+          "text": "制造机",
+          "startMs": 5461,
+          "endMs": 5891
+        },
+        {
+          "text": "它",
+          "startMs": 6209,
+          "endMs": 6342
+        },
+        {
+          "text": "只是",
+          "startMs": 6352,
+          "endMs": 6526
+        },
+        {
+          "text": "一个",
+          "startMs": 6537,
+          "endMs": 6670
+        },
+        {
+          "text": "辛勤",
+          "startMs": 6691,
+          "endMs": 6998
+        },
+        {
+          "text": "的",
+          "startMs": 6998,
+          "endMs": 7070
+        },
+        {
+          "text": "热量",
+          "startMs": 7090,
+          "endMs": 7326
+        },
+        {
+          "text": "搬运工",
+          "startMs": 7336,
+          "endMs": 7766
+        }
+      ]
+    },
+    {
+      "id": "scene-3-video-thermal",
+      "type": "video",
+      "narration": "冰箱靠里面的制冷剂把食物的热量吸走，再通过背面滚烫的散热管全排回客厅。关着门里冷外热，可门一开，全混一起了！",
+      "visual": {
+        "kicker": "红外热成像视角",
+        "title": "吸走多少热，背后就吐多少热",
+        "titleAt": "散热管",
+        "emphasis": [
+          "制冷剂",
+          "散热管",
+          "全混一起"
+        ],
+        "redWords": [
+          "滚烫",
+          "全排回客厅"
+        ],
+        "video": {
+          "src": "episodes/fridge-heat-room/clips/clip2_thermal_loop.mp4",
+          "fallbackImage": "episodes/fridge-heat-room/images/thermal_loop_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：科学热成像透视冰箱，蓝色冷气与背面炽红盘管热浪在室内对流混成一片红热",
+          "layout": "framed",
+          "badge": "🌡️ 热成像透视",
+          "caption": "箱内吸热 = 箱外放热，敞开门等于左手倒右手",
+          "muted": true
+        },
+        "explain": {
+          "text": "吸走的热量全排回了同一间屋子，一进一出直接抵消！",
+          "at": "全混一起"
+        }
+      },
+      "audioFile": "episodes/fridge-heat-room/scene-3-video-thermal.mp3",
+      "durationInSeconds": 9.604,
+      "durationInFrames": 289,
+      "startFrame": 554,
+      "words": [
+        {
+          "text": "冰箱",
+          "startMs": 91,
+          "endMs": 460
+        },
+        {
+          "text": "靠",
+          "startMs": 480,
+          "endMs": 634
+        },
+        {
+          "text": "里面",
+          "startMs": 644,
+          "endMs": 787
+        },
+        {
+          "text": "的",
+          "startMs": 788,
+          "endMs": 849
+        },
+        {
+          "text": "制冷剂",
+          "startMs": 859,
+          "endMs": 1320
+        },
+        {
+          "text": "把",
+          "startMs": 1402,
+          "endMs": 1525
+        },
+        {
+          "text": "食物",
+          "startMs": 1536,
+          "endMs": 1802
+        },
+        {
+          "text": "的",
+          "startMs": 1802,
+          "endMs": 1884
+        },
+        {
+          "text": "热量",
+          "startMs": 1894,
+          "endMs": 2078
+        },
+        {
+          "text": "吸走",
+          "startMs": 2089,
+          "endMs": 2468
+        },
+        {
+          "text": "再",
+          "startMs": 2724,
+          "endMs": 2857
+        },
+        {
+          "text": "通过",
+          "startMs": 2868,
+          "endMs": 3104
+        },
+        {
+          "text": "背面",
+          "startMs": 3114,
+          "endMs": 3391
+        },
+        {
+          "text": "滚烫",
+          "startMs": 3411,
+          "endMs": 3688
+        },
+        {
+          "text": "的",
+          "startMs": 3687,
+          "endMs": 3738
+        },
+        {
+          "text": "散热",
+          "startMs": 3749,
+          "endMs": 3995
+        },
+        {
+          "text": "管",
+          "startMs": 3995,
+          "endMs": 4200
+        },
+        {
+          "text": "全",
+          "startMs": 4282,
+          "endMs": 4528
+        },
+        {
+          "text": "排",
+          "startMs": 4527,
+          "endMs": 4681
+        },
+        {
+          "text": "回",
+          "startMs": 4681,
+          "endMs": 4794
+        },
+        {
+          "text": "客厅",
+          "startMs": 4804,
+          "endMs": 5163
+        },
+        {
+          "text": "关",
+          "startMs": 5625,
+          "endMs": 5830
+        },
+        {
+          "text": "着",
+          "startMs": 5830,
+          "endMs": 5891
+        },
+        {
+          "text": "门里",
+          "startMs": 5902,
+          "endMs": 6127
+        },
+        {
+          "text": "冷",
+          "startMs": 6127,
+          "endMs": 6240
+        },
+        {
+          "text": "外热",
+          "startMs": 6250,
+          "endMs": 6650
+        },
+        {
+          "text": "可",
+          "startMs": 6896,
+          "endMs": 7060
+        },
+        {
+          "text": "门",
+          "startMs": 7059,
+          "endMs": 7161
+        },
+        {
+          "text": "一",
+          "startMs": 7172,
+          "endMs": 7264
+        },
+        {
+          "text": "开",
+          "startMs": 7264,
+          "endMs": 7489
+        },
+        {
+          "text": "全",
+          "startMs": 7797,
+          "endMs": 8145
+        },
+        {
+          "text": "混",
+          "startMs": 8146,
+          "endMs": 8279
+        },
+        {
+          "text": "一起",
+          "startMs": 8289,
+          "endMs": 8514
+        },
+        {
+          "text": "了",
+          "startMs": 8514,
+          "endMs": 8668
+        }
+      ]
+    },
+    {
+      "id": "scene-4-stickman-compressor",
+      "type": "stickman",
+      "narration": "更绝的是，只要插着电，冰箱底部的压缩机就得拼命干活。它会把源源不断的电能变成额外热量，全排进你这间密闭屋子里！",
+      "visual": {
+        "kicker": "越吹越热的元凶",
+        "title": "压缩机 = 藏在屋里的电暖器",
+        "titleAt": "压缩机",
+        "emphasis": [
+          "压缩机",
+          "拼命干活",
+          "额外热量"
+        ],
+        "redWords": [
+          "源源不断",
+          "密闭屋子"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "stageTag": "能量算总账",
+          "beats": [
+            {
+              "at": "压缩机",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "门一直开着，压缩机以为不够冷，直接满载狂转！",
+              "prop": "warning",
+              "propEmoji": "⚡",
+              "propTitle": "额外产热 = 消耗的电能",
+              "propText": "制冷搬运一进一出抵消，但压缩机发热是纯增量！"
+            },
+            {
+              "at": "额外热量",
+              "pose": "point",
+              "face": "shock",
+              "bubble": "总排热量 > 总吸热量，房间温度一路飙升！",
+              "prop": "chart",
+              "propEmoji": "📈",
+              "propTitle": "热力学第二定律暴击",
+              "propText": "开冰箱门 = 白花电费给客厅开了一台低效电暖器"
+            }
+          ]
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "压缩机",
+            "volume": 0.55
+          },
+          {
+            "kind": "ding",
+            "at": "额外热量",
+            "volume": 0.65
+          }
+        ]
+      },
+      "audioFile": "episodes/fridge-heat-room/scene-4-stickman-compressor.mp3",
+      "durationInSeconds": 9.7,
+      "durationInFrames": 292,
+      "startFrame": 843,
+      "words": [
+        {
+          "text": "更",
+          "startMs": 91,
+          "endMs": 255
+        },
+        {
+          "text": "绝",
+          "startMs": 255,
+          "endMs": 357
+        },
+        {
+          "text": "的",
+          "startMs": 357,
+          "endMs": 429
+        },
+        {
+          "text": "是",
+          "startMs": 429,
+          "endMs": 695
+        },
+        {
+          "text": "只要",
+          "startMs": 952,
+          "endMs": 1167
+        },
+        {
+          "text": "插",
+          "startMs": 1177,
+          "endMs": 1361
+        },
+        {
+          "text": "着",
+          "startMs": 1361,
+          "endMs": 1443
+        },
+        {
+          "text": "电",
+          "startMs": 1443,
+          "endMs": 1668
+        },
+        {
+          "text": "冰箱",
+          "startMs": 1884,
+          "endMs": 2232
+        },
+        {
+          "text": "底部",
+          "startMs": 2243,
+          "endMs": 2458
+        },
+        {
+          "text": "的",
+          "startMs": 2458,
+          "endMs": 2519
+        },
+        {
+          "text": "压缩机",
+          "startMs": 2530,
+          "endMs": 3073
+        },
+        {
+          "text": "就",
+          "startMs": 3165,
+          "endMs": 3329
+        },
+        {
+          "text": "得",
+          "startMs": 3329,
+          "endMs": 3401
+        },
+        {
+          "text": "拼命",
+          "startMs": 3421,
+          "endMs": 3698
+        },
+        {
+          "text": "干活",
+          "startMs": 3708,
+          "endMs": 4097
+        },
+        {
+          "text": "它",
+          "startMs": 4559,
+          "endMs": 4692
+        },
+        {
+          "text": "会",
+          "startMs": 4693,
+          "endMs": 4795
+        },
+        {
+          "text": "把",
+          "startMs": 4795,
+          "endMs": 4877
+        },
+        {
+          "text": "源源不断",
+          "startMs": 4887,
+          "endMs": 5389
+        },
+        {
+          "text": "的",
+          "startMs": 5389,
+          "endMs": 5450
+        },
+        {
+          "text": "电能",
+          "startMs": 5461,
+          "endMs": 5902
+        },
+        {
+          "text": "变成",
+          "startMs": 5994,
+          "endMs": 6260
+        },
+        {
+          "text": "额外",
+          "startMs": 6281,
+          "endMs": 6599
+        },
+        {
+          "text": "热量",
+          "startMs": 6609,
+          "endMs": 6957
+        },
+        {
+          "text": "全排",
+          "startMs": 7244,
+          "endMs": 7664
+        },
+        {
+          "text": "进",
+          "startMs": 7674,
+          "endMs": 7787
+        },
+        {
+          "text": "你",
+          "startMs": 7787,
+          "endMs": 7859
+        },
+        {
+          "text": "这",
+          "startMs": 7869,
+          "endMs": 7971
+        },
+        {
+          "text": "间",
+          "startMs": 7971,
+          "endMs": 8104
+        },
+        {
+          "text": "密闭",
+          "startMs": 8125,
+          "endMs": 8330
+        },
+        {
+          "text": "屋子",
+          "startMs": 8340,
+          "endMs": 8617
+        },
+        {
+          "text": "里",
+          "startMs": 8617,
+          "endMs": 8771
+        }
+      ]
+    },
+    {
+      "id": "scene-5-versus",
+      "type": "versus",
+      "narration": "那为什么空调能降温呢？秘密就在墙外那台外机！空调把热量和压缩机废热全扔到了室外，而冰箱把外机直接焊在了你客厅里！",
+      "visual": {
+        "kicker": "一图秒懂",
+        "title": "冰箱 vs 空调：差就差在一堵墙",
+        "titleAt": "墙外那台外机",
+        "bgImage": "episodes/fridge-heat-room/images/ac_vs_fridge_bg.jpg",
+        "emphasis": [
+          "墙外那台外机",
+          "扔到了室外"
+        ],
+        "redWords": [
+          "焊在了你客厅里"
+        ],
+        "left": {
+          "name": "敞开的冰箱",
+          "tag": "吸热+放热全在室内",
+          "badge": "越吹越热",
+          "at": "冰箱",
+          "points": [
+            {
+              "text": "散热管和压缩机全在客厅里疯狂吐热",
+              "at": "焊在了你客厅里"
+            },
+            {
+              "text": "多花电费，屋里净增热量持续升温",
+              "at": "焊在了你客厅里"
+            }
+          ]
+        },
+        "right": {
+          "name": "分体式空调",
+          "tag": "内机吸热 · 外机排热",
+          "badge": "真正降温",
+          "at": "空调",
+          "points": [
+            {
+              "text": "把室内热量和机器废热统统甩出墙外",
+              "at": "扔到了室外"
+            },
+            {
+              "text": "房间净热量减少，整个客厅凉下来",
+              "at": "扔到了室外"
+            }
+          ]
+        },
+        "verdict": {
+          "text": "只要把冰箱屁股凿洞塞到墙外，它也能当空调使！",
+          "at": "焊在了你客厅里"
+        }
+      },
+      "audioFile": "episodes/fridge-heat-room/scene-5-versus.mp3",
+      "durationInSeconds": 10.18,
+      "durationInFrames": 306,
+      "startFrame": 1135,
+      "words": [
+        {
+          "text": "那",
+          "startMs": 91,
+          "endMs": 327
+        },
+        {
+          "text": "为什么",
+          "startMs": 337,
+          "endMs": 603
+        },
+        {
+          "text": "空调",
+          "startMs": 614,
+          "endMs": 819
+        },
+        {
+          "text": "能",
+          "startMs": 839,
+          "endMs": 931
+        },
+        {
+          "text": "降温",
+          "startMs": 941,
+          "endMs": 1187
+        },
+        {
+          "text": "呢",
+          "startMs": 1187,
+          "endMs": 1443
+        },
+        {
+          "text": "秘密",
+          "startMs": 1896,
+          "endMs": 2183
+        },
+        {
+          "text": "就",
+          "startMs": 2203,
+          "endMs": 2285
+        },
+        {
+          "text": "在",
+          "startMs": 2285,
+          "endMs": 2367
+        },
+        {
+          "text": "墙",
+          "startMs": 2377,
+          "endMs": 2582
+        },
+        {
+          "text": "外",
+          "startMs": 2582,
+          "endMs": 2654
+        },
+        {
+          "text": "那",
+          "startMs": 2664,
+          "endMs": 2746
+        },
+        {
+          "text": "台",
+          "startMs": 2746,
+          "endMs": 2828
+        },
+        {
+          "text": "外机",
+          "startMs": 2838,
+          "endMs": 3227
+        },
+        {
+          "text": "空调",
+          "startMs": 3699,
+          "endMs": 4058
+        },
+        {
+          "text": "把",
+          "startMs": 4078,
+          "endMs": 4160
+        },
+        {
+          "text": "热量",
+          "startMs": 4170,
+          "endMs": 4436
+        },
+        {
+          "text": "和",
+          "startMs": 4457,
+          "endMs": 4529
+        },
+        {
+          "text": "压缩机",
+          "startMs": 4539,
+          "endMs": 4908
+        },
+        {
+          "text": "废热",
+          "startMs": 4918,
+          "endMs": 5307
+        },
+        {
+          "text": "全",
+          "startMs": 5400,
+          "endMs": 5656
+        },
+        {
+          "text": "扔到",
+          "startMs": 5656,
+          "endMs": 5840
+        },
+        {
+          "text": "了",
+          "startMs": 5840,
+          "endMs": 5891
+        },
+        {
+          "text": "室外",
+          "startMs": 5902,
+          "endMs": 6250
+        },
+        {
+          "text": "而",
+          "startMs": 6475,
+          "endMs": 6957
+        },
+        {
+          "text": "冰箱",
+          "startMs": 6967,
+          "endMs": 7367
+        },
+        {
+          "text": "把",
+          "startMs": 7387,
+          "endMs": 7500
+        },
+        {
+          "text": "外机",
+          "startMs": 7510,
+          "endMs": 7807
+        },
+        {
+          "text": "直接",
+          "startMs": 7828,
+          "endMs": 8094
+        },
+        {
+          "text": "焊",
+          "startMs": 8104,
+          "endMs": 8288
+        },
+        {
+          "text": "在",
+          "startMs": 8289,
+          "endMs": 8381
+        },
+        {
+          "text": "了",
+          "startMs": 8381,
+          "endMs": 8565
+        },
+        {
+          "text": "你",
+          "startMs": 8648,
+          "endMs": 8771
+        },
+        {
+          "text": "客厅",
+          "startMs": 8781,
+          "endMs": 9099
+        },
+        {
+          "text": "里",
+          "startMs": 9098,
+          "endMs": 9241
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "这下懂了吧！你小时候干过开冰箱吹风的蠢事吗？转给朋友考考他！",
+      "visual": {
+        "kicker": "考考你的朋友",
+        "bgImage": "episodes/fridge-heat-room/images/fridge_hook_9x16.jpg",
+        "emphasis": [
+          "开冰箱吹风",
+          "转给朋友考考他"
+        ],
+        "redWords": [
+          "蠢事"
+        ],
+        "question": "你小时候干过开冰箱门吹冷风的事吗？",
+        "cta": "转给朋友考考他 · 关注 AI风向标"
+      },
+      "audioFile": "episodes/fridge-heat-room/scene-6-outro.mp3",
+      "durationInSeconds": 6.226,
+      "durationInFrames": 187,
+      "startFrame": 1441,
+      "words": [
+        {
+          "text": "这",
+          "startMs": 91,
+          "endMs": 296
+        },
+        {
+          "text": "下",
+          "startMs": 296,
+          "endMs": 419
+        },
+        {
+          "text": "懂",
+          "startMs": 419,
+          "endMs": 542
+        },
+        {
+          "text": "了",
+          "startMs": 542,
+          "endMs": 614
+        },
+        {
+          "text": "吧",
+          "startMs": 614,
+          "endMs": 942
+        },
+        {
+          "text": "你",
+          "startMs": 1393,
+          "endMs": 1639
+        },
+        {
+          "text": "小时候",
+          "startMs": 1650,
+          "endMs": 2224
+        },
+        {
+          "text": "干",
+          "startMs": 2316,
+          "endMs": 2480
+        },
+        {
+          "text": "过",
+          "startMs": 2480,
+          "endMs": 2562
+        },
+        {
+          "text": "开",
+          "startMs": 2582,
+          "endMs": 2725
+        },
+        {
+          "text": "冰箱",
+          "startMs": 2725,
+          "endMs": 2950
+        },
+        {
+          "text": "吹风",
+          "startMs": 2961,
+          "endMs": 3176
+        },
+        {
+          "text": "的",
+          "startMs": 3176,
+          "endMs": 3227
+        },
+        {
+          "text": "蠢事",
+          "startMs": 3238,
+          "endMs": 3535
+        },
+        {
+          "text": "吗",
+          "startMs": 3535,
+          "endMs": 3781
+        },
+        {
+          "text": "转给",
+          "startMs": 4242,
+          "endMs": 4508
+        },
+        {
+          "text": "朋友",
+          "startMs": 4518,
+          "endMs": 4713
+        },
+        {
+          "text": "考考",
+          "startMs": 4734,
+          "endMs": 5000
+        },
+        {
+          "text": "他",
+          "startMs": 5000,
+          "endMs": 5256
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/tech_pulse.mp3",
+  "totalDurationInFrames": 1628
+}

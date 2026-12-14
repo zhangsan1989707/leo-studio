@@ -1,0 +1,1392 @@
+{
+  "slug": "tardigrade-space",
+  "title": "水熊虫凭什么在太空真空里死不了？",
+  "coverTitle": [
+    "扔进太空真空",
+    "十天居然死不了",
+    "地球最强生物！"
+  ],
+  "topic": "连核辐射和沸水都杀不死的 0.5 毫米「小怪兽」",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "apple",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "bio_genesis",
+  "bgmVolume": 0.38,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "hook",
+      "narration": "有一种地球生物被扔进太空真空暴晒十天，滴一滴水居然原地复活！它就是连核辐射和沸水都杀不死的地表最强外挂：水熊虫！",
+      "visual": {
+        "kicker": "地表最强",
+        "bgImage": "episodes/tardigrade-space/images/tardigrade_micro.jpg",
+        "emphasis": [
+          "太空真空",
+          "滴一滴水",
+          "水熊虫"
+        ],
+        "redWords": [
+          "核辐射",
+          "原地复活"
+        ],
+        "lines": [
+          {
+            "text": "太空真空暴晒 10 天不死！",
+            "tone": "red",
+            "at": "太空真空"
+          },
+          {
+            "text": "滴一滴水就原地复活",
+            "tone": "white",
+            "at": "原地复活"
+          },
+          {
+            "text": "地表最强外挂：水熊虫",
+            "tone": "yellow",
+            "at": "水熊虫"
+          }
+        ],
+        "stat": {
+          "value": 5,
+          "suffix": "亿年",
+          "label": "水熊虫在地球上熬过 5 次生物大灭绝的历史",
+          "at": "水熊虫"
+        },
+        "sticker": {
+          "emoji": "🚀",
+          "text": "宇宙级外挂",
+          "at": "水熊虫"
+        }
+      },
+      "audioFile": "episodes/tardigrade-space/scene-1-hook.mp3",
+      "durationInSeconds": 11.168,
+      "durationInFrames": 336,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "有",
+          "startMs": 92,
+          "endMs": 240
+        },
+        {
+          "text": "一种",
+          "startMs": 241,
+          "endMs": 432
+        },
+        {
+          "text": "地球",
+          "startMs": 453,
+          "endMs": 675
+        },
+        {
+          "text": "生物",
+          "startMs": 686,
+          "endMs": 1099
+        },
+        {
+          "text": "被",
+          "startMs": 1194,
+          "endMs": 1363
+        },
+        {
+          "text": "扔进",
+          "startMs": 1364,
+          "endMs": 1608
+        },
+        {
+          "text": "太空",
+          "startMs": 1628,
+          "endMs": 1893
+        },
+        {
+          "text": "真空",
+          "startMs": 1904,
+          "endMs": 2148
+        },
+        {
+          "text": "暴晒",
+          "startMs": 2169,
+          "endMs": 2402
+        },
+        {
+          "text": "十",
+          "startMs": 2412,
+          "endMs": 2624
+        },
+        {
+          "text": "天",
+          "startMs": 2624,
+          "endMs": 2889
+        },
+        {
+          "text": "滴",
+          "startMs": 3239,
+          "endMs": 3356
+        },
+        {
+          "text": "一",
+          "startMs": 3355,
+          "endMs": 3493
+        },
+        {
+          "text": "滴",
+          "startMs": 3493,
+          "endMs": 3631
+        },
+        {
+          "text": "水",
+          "startMs": 3630,
+          "endMs": 3905
+        },
+        {
+          "text": "居然",
+          "startMs": 3991,
+          "endMs": 4298
+        },
+        {
+          "text": "原地",
+          "startMs": 4319,
+          "endMs": 4605
+        },
+        {
+          "text": "复活",
+          "startMs": 4616,
+          "endMs": 4987
+        },
+        {
+          "text": "它",
+          "startMs": 5466,
+          "endMs": 5604
+        },
+        {
+          "text": "就是",
+          "startMs": 5614,
+          "endMs": 5815
+        },
+        {
+          "text": "连核",
+          "startMs": 5826,
+          "endMs": 6070
+        },
+        {
+          "text": "辐射",
+          "startMs": 6080,
+          "endMs": 6419
+        },
+        {
+          "text": "和",
+          "startMs": 6441,
+          "endMs": 6526
+        },
+        {
+          "text": "沸水",
+          "startMs": 6536,
+          "endMs": 6981
+        },
+        {
+          "text": "都",
+          "startMs": 7002,
+          "endMs": 7118
+        },
+        {
+          "text": "杀",
+          "startMs": 7119,
+          "endMs": 7331
+        },
+        {
+          "text": "不",
+          "startMs": 7341,
+          "endMs": 7415
+        },
+        {
+          "text": "死",
+          "startMs": 7415,
+          "endMs": 7606
+        },
+        {
+          "text": "的",
+          "startMs": 7606,
+          "endMs": 7807
+        },
+        {
+          "text": "地表最强",
+          "startMs": 7903,
+          "endMs": 8602
+        },
+        {
+          "text": "外挂",
+          "startMs": 8612,
+          "endMs": 8972
+        },
+        {
+          "text": "水熊虫",
+          "startMs": 9290,
+          "endMs": 10084
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-sem",
+      "type": "media",
+      "narration": "这就是电子显微镜下的水熊虫实拍！别看它长着八条胖乎乎的小短腿，像一只呆萌的太空小熊，其实它身长不到半毫米，你家阳台的青苔里就藏着一堆！",
+      "visual": {
+        "kicker": "电镜实拍",
+        "title": "0.5 毫米的「八脚小怪兽」",
+        "titleAt": "电子显微镜",
+        "emphasis": [
+          "电子显微镜",
+          "八条胖乎乎",
+          "不到半毫米"
+        ],
+        "redWords": [
+          "青苔里"
+        ],
+        "media": {
+          "src": "episodes/tardigrade-space/images/tardigrade_sem.jpg",
+          "aspect": "4:3",
+          "badge": "扫描电镜实拍",
+          "caption": "缓步动物门水熊虫（Hypsibius dujardini）腹部电镜照片",
+          "pan": "zoom-in",
+          "at": "电子显微镜"
+        },
+        "explain": {
+          "text": "看着呆萌，却是人类已知最抗造的多细胞生物",
+          "at": "不到半毫米"
+        }
+      },
+      "audioFile": "episodes/tardigrade-space/scene-2-media-sem.mp3",
+      "durationInSeconds": 12.056,
+      "durationInFrames": 362,
+      "startFrame": 336,
+      "words": [
+        {
+          "text": "这",
+          "startMs": 92,
+          "endMs": 283
+        },
+        {
+          "text": "就",
+          "startMs": 283,
+          "endMs": 389
+        },
+        {
+          "text": "是",
+          "startMs": 389,
+          "endMs": 484
+        },
+        {
+          "text": "电子显微镜",
+          "startMs": 506,
+          "endMs": 1300
+        },
+        {
+          "text": "下",
+          "startMs": 1300,
+          "endMs": 1406
+        },
+        {
+          "text": "的",
+          "startMs": 1406,
+          "endMs": 1459
+        },
+        {
+          "text": "水熊虫",
+          "startMs": 1480,
+          "endMs": 2020
+        },
+        {
+          "text": "实拍",
+          "startMs": 2031,
+          "endMs": 2465
+        },
+        {
+          "text": "别看",
+          "startMs": 2945,
+          "endMs": 3263
+        },
+        {
+          "text": "它",
+          "startMs": 3263,
+          "endMs": 3348
+        },
+        {
+          "text": "长",
+          "startMs": 3358,
+          "endMs": 3517
+        },
+        {
+          "text": "着",
+          "startMs": 3517,
+          "endMs": 3591
+        },
+        {
+          "text": "八",
+          "startMs": 3602,
+          "endMs": 3782
+        },
+        {
+          "text": "条",
+          "startMs": 3782,
+          "endMs": 3983
+        },
+        {
+          "text": "胖乎乎",
+          "startMs": 4004,
+          "endMs": 4396
+        },
+        {
+          "text": "的",
+          "startMs": 4396,
+          "endMs": 4460
+        },
+        {
+          "text": "小短腿",
+          "startMs": 4470,
+          "endMs": 5063
+        },
+        {
+          "text": "像",
+          "startMs": 5286,
+          "endMs": 5466
+        },
+        {
+          "text": "一",
+          "startMs": 5466,
+          "endMs": 5551
+        },
+        {
+          "text": "只",
+          "startMs": 5551,
+          "endMs": 5646
+        },
+        {
+          "text": "呆萌",
+          "startMs": 5667,
+          "endMs": 5921
+        },
+        {
+          "text": "的",
+          "startMs": 5922,
+          "endMs": 5986
+        },
+        {
+          "text": "太空",
+          "startMs": 6006,
+          "endMs": 6292
+        },
+        {
+          "text": "小熊",
+          "startMs": 6303,
+          "endMs": 6769
+        },
+        {
+          "text": "其实",
+          "startMs": 7066,
+          "endMs": 7331
+        },
+        {
+          "text": "它",
+          "startMs": 7341,
+          "endMs": 7415
+        },
+        {
+          "text": "身长",
+          "startMs": 7426,
+          "endMs": 7733
+        },
+        {
+          "text": "不",
+          "startMs": 7754,
+          "endMs": 7807
+        },
+        {
+          "text": "到",
+          "startMs": 7807,
+          "endMs": 7881
+        },
+        {
+          "text": "半毫米",
+          "startMs": 7892,
+          "endMs": 8379
+        },
+        {
+          "text": "你家",
+          "startMs": 8686,
+          "endMs": 9173
+        },
+        {
+          "text": "阳台",
+          "startMs": 9184,
+          "endMs": 9428
+        },
+        {
+          "text": "的",
+          "startMs": 9428,
+          "endMs": 9492
+        },
+        {
+          "text": "青苔",
+          "startMs": 9502,
+          "endMs": 9852
+        },
+        {
+          "text": "里",
+          "startMs": 9852,
+          "endMs": 10149
+        },
+        {
+          "text": "就",
+          "startMs": 10244,
+          "endMs": 10403
+        },
+        {
+          "text": "藏",
+          "startMs": 10403,
+          "endMs": 10594
+        },
+        {
+          "text": "着",
+          "startMs": 10593,
+          "endMs": 10657
+        },
+        {
+          "text": "一",
+          "startMs": 10667,
+          "endMs": 10762
+        },
+        {
+          "text": "堆",
+          "startMs": 10763,
+          "endMs": 10985
+        }
+      ]
+    },
+    {
+      "id": "scene-3-bars",
+      "type": "bars",
+      "narration": "它的抗打击能力有多离谱？零下两百七十二度超低温冻不死，一百五十度高温煮不熟，承受的核辐射剂量更是人类致死量的上千倍，堪称生物界物理外挂！",
+      "visual": {
+        "kicker": "逆天属性",
+        "title": "水熊虫的极限生存面板",
+        "titleAt": "多离谱",
+        "emphasis": [
+          "超低温",
+          "一百五十度",
+          "上千倍"
+        ],
+        "redWords": [
+          "冻不死",
+          "煮不熟"
+        ],
+        "bars": [
+          {
+            "label": "超低温耐受（接近绝对零度）",
+            "value": 98,
+            "display": "-272 °C",
+            "tone": "cyan",
+            "at": "两百七十二"
+          },
+          {
+            "label": "高温耐受（远超沸水）",
+            "value": 85,
+            "display": "+150 °C",
+            "tone": "red",
+            "at": "一百五十度"
+          },
+          {
+            "label": "深海高压耐受（马里亚纳6倍）",
+            "value": 95,
+            "display": "600 MPa",
+            "tone": "yellow",
+            "at": "物理外挂"
+          },
+          {
+            "label": "辐射耐受（人类致死量倍数）",
+            "value": 100,
+            "display": "1000x",
+            "tone": "green",
+            "at": "上千倍"
+          }
+        ],
+        "caption": {
+          "text": "2007年欧洲太空实验：真空暴露10天依然产卵繁殖",
+          "at": "物理外挂"
+        }
+      },
+      "audioFile": "episodes/tardigrade-space/scene-3-bars.mp3",
+      "durationInSeconds": 12.488,
+      "durationInFrames": 375,
+      "startFrame": 698,
+      "words": [
+        {
+          "text": "它",
+          "startMs": 92,
+          "endMs": 262
+        },
+        {
+          "text": "的",
+          "startMs": 262,
+          "endMs": 347
+        },
+        {
+          "text": "抗",
+          "startMs": 368,
+          "endMs": 569
+        },
+        {
+          "text": "打击",
+          "startMs": 569,
+          "endMs": 834
+        },
+        {
+          "text": "能力",
+          "startMs": 844,
+          "endMs": 1257
+        },
+        {
+          "text": "有",
+          "startMs": 1353,
+          "endMs": 1544
+        },
+        {
+          "text": "多",
+          "startMs": 1554,
+          "endMs": 1755
+        },
+        {
+          "text": "离谱",
+          "startMs": 1756,
+          "endMs": 2169
+        },
+        {
+          "text": "零下",
+          "startMs": 2627,
+          "endMs": 2977
+        },
+        {
+          "text": "两百七",
+          "startMs": 2998,
+          "endMs": 3401
+        },
+        {
+          "text": "十二度",
+          "startMs": 3400,
+          "endMs": 3856
+        },
+        {
+          "text": "超低",
+          "startMs": 3951,
+          "endMs": 4258
+        },
+        {
+          "text": "温冻",
+          "startMs": 4269,
+          "endMs": 4513
+        },
+        {
+          "text": "不",
+          "startMs": 4523,
+          "endMs": 4640
+        },
+        {
+          "text": "死",
+          "startMs": 4640,
+          "endMs": 4926
+        },
+        {
+          "text": "一百",
+          "startMs": 5170,
+          "endMs": 5414
+        },
+        {
+          "text": "五十度",
+          "startMs": 5413,
+          "endMs": 5784
+        },
+        {
+          "text": "高温",
+          "startMs": 5805,
+          "endMs": 6070
+        },
+        {
+          "text": "煮",
+          "startMs": 6091,
+          "endMs": 6197
+        },
+        {
+          "text": "不",
+          "startMs": 6197,
+          "endMs": 6303
+        },
+        {
+          "text": "熟",
+          "startMs": 6303,
+          "endMs": 6610
+        },
+        {
+          "text": "承受",
+          "startMs": 6917,
+          "endMs": 7267
+        },
+        {
+          "text": "的",
+          "startMs": 7267,
+          "endMs": 7341
+        },
+        {
+          "text": "核辐射",
+          "startMs": 7362,
+          "endMs": 7712
+        },
+        {
+          "text": "剂量",
+          "startMs": 7722,
+          "endMs": 8061
+        },
+        {
+          "text": "更",
+          "startMs": 8146,
+          "endMs": 8305
+        },
+        {
+          "text": "是",
+          "startMs": 8305,
+          "endMs": 8432
+        },
+        {
+          "text": "人类",
+          "startMs": 8443,
+          "endMs": 8697
+        },
+        {
+          "text": "致死量",
+          "startMs": 8708,
+          "endMs": 9089
+        },
+        {
+          "text": "的",
+          "startMs": 9089,
+          "endMs": 9142
+        },
+        {
+          "text": "上千",
+          "startMs": 9163,
+          "endMs": 9544
+        },
+        {
+          "text": "倍",
+          "startMs": 9544,
+          "endMs": 9724
+        },
+        {
+          "text": "堪称",
+          "startMs": 9936,
+          "endMs": 10317
+        },
+        {
+          "text": "生物界",
+          "startMs": 10339,
+          "endMs": 10805
+        },
+        {
+          "text": "物理",
+          "startMs": 10826,
+          "endMs": 11048
+        },
+        {
+          "text": "外挂",
+          "startMs": 11059,
+          "endMs": 11419
+        }
+      ]
+    },
+    {
+      "id": "scene-4-media-micro",
+      "type": "media",
+      "narration": "它靠的不是蛮力，而是一招逆天绝技：隐生状态！一旦环境恶化，它会主动排干体内百分之九十九的水分，把身体缩成一颗干瘪的小圆桶，直接按下生命暂停键！",
+      "visual": {
+        "kicker": "保命绝技",
+        "title": "主动脱水 99%：生命「暂停键」",
+        "titleAt": "隐生状态",
+        "emphasis": [
+          "隐生状态",
+          "百分之九十九",
+          "生命暂停键"
+        ],
+        "redWords": [
+          "主动排干"
+        ],
+        "media": {
+          "src": "episodes/tardigrade-space/images/tardigrade_micro.jpg",
+          "aspect": "4:3",
+          "badge": "光学显微镜实拍",
+          "caption": "活体水熊虫半透明躯干，遇险后立刻脱水成「玻璃态」",
+          "pan": "pan-left",
+          "at": "隐生状态"
+        },
+        "explain": {
+          "text": "体内分泌特殊玻璃化蛋白，锁死细胞结构长达数十年",
+          "at": "生命暂停键"
+        }
+      },
+      "audioFile": "episodes/tardigrade-space/scene-4-media-micro.mp3",
+      "durationInSeconds": 12.68,
+      "durationInFrames": 381,
+      "startFrame": 1073,
+      "words": [
+        {
+          "text": "它",
+          "startMs": 92,
+          "endMs": 251
+        },
+        {
+          "text": "靠",
+          "startMs": 251,
+          "endMs": 399
+        },
+        {
+          "text": "的",
+          "startMs": 400,
+          "endMs": 464
+        },
+        {
+          "text": "不是",
+          "startMs": 484,
+          "endMs": 696
+        },
+        {
+          "text": "蛮力",
+          "startMs": 707,
+          "endMs": 1067
+        },
+        {
+          "text": "而是",
+          "startMs": 1395,
+          "endMs": 1681
+        },
+        {
+          "text": "一",
+          "startMs": 1692,
+          "endMs": 1777
+        },
+        {
+          "text": "招",
+          "startMs": 1777,
+          "endMs": 1904
+        },
+        {
+          "text": "逆天",
+          "startMs": 1925,
+          "endMs": 2232
+        },
+        {
+          "text": "绝技",
+          "startMs": 2243,
+          "endMs": 2656
+        },
+        {
+          "text": "隐生",
+          "startMs": 2963,
+          "endMs": 3355
+        },
+        {
+          "text": "状态",
+          "startMs": 3366,
+          "endMs": 3726
+        },
+        {
+          "text": "一旦",
+          "startMs": 4206,
+          "endMs": 4481
+        },
+        {
+          "text": "环境",
+          "startMs": 4502,
+          "endMs": 4788
+        },
+        {
+          "text": "恶化",
+          "startMs": 4799,
+          "endMs": 5202
+        },
+        {
+          "text": "它",
+          "startMs": 5477,
+          "endMs": 5615
+        },
+        {
+          "text": "会",
+          "startMs": 5614,
+          "endMs": 5731
+        },
+        {
+          "text": "主动",
+          "startMs": 5742,
+          "endMs": 6028
+        },
+        {
+          "text": "排干",
+          "startMs": 6028,
+          "endMs": 6293
+        },
+        {
+          "text": "体内",
+          "startMs": 6314,
+          "endMs": 6653
+        },
+        {
+          "text": "百分之九十九",
+          "startMs": 6674,
+          "endMs": 7373
+        },
+        {
+          "text": "的",
+          "startMs": 7373,
+          "endMs": 7437
+        },
+        {
+          "text": "水分",
+          "startMs": 7447,
+          "endMs": 7797
+        },
+        {
+          "text": "把",
+          "startMs": 8061,
+          "endMs": 8178
+        },
+        {
+          "text": "身体",
+          "startMs": 8189,
+          "endMs": 8475
+        },
+        {
+          "text": "缩成",
+          "startMs": 8496,
+          "endMs": 8718
+        },
+        {
+          "text": "一",
+          "startMs": 8729,
+          "endMs": 8814
+        },
+        {
+          "text": "颗",
+          "startMs": 8814,
+          "endMs": 8962
+        },
+        {
+          "text": "干瘪",
+          "startMs": 8983,
+          "endMs": 9227
+        },
+        {
+          "text": "的",
+          "startMs": 9227,
+          "endMs": 9301
+        },
+        {
+          "text": "小",
+          "startMs": 9311,
+          "endMs": 9491
+        },
+        {
+          "text": "圆桶",
+          "startMs": 9492,
+          "endMs": 9820
+        },
+        {
+          "text": "直接",
+          "startMs": 10032,
+          "endMs": 10350
+        },
+        {
+          "text": "按下",
+          "startMs": 10360,
+          "endMs": 10625
+        },
+        {
+          "text": "生命",
+          "startMs": 10646,
+          "endMs": 10996
+        },
+        {
+          "text": "暂",
+          "startMs": 11006,
+          "endMs": 11271
+        },
+        {
+          "text": "停键",
+          "startMs": 11271,
+          "endMs": 11621
+        }
+      ]
+    },
+    {
+      "id": "scene-5-flow",
+      "type": "flow",
+      "narration": "科学家还发现它体内有一种叫 Dsup 的防辐射护盾蛋白，能像防弹衣一样紧紧包住 DNA，把致命宇宙射线挡在门外，甚至有望未来帮人类抗辐射！",
+      "visual": {
+        "kicker": "核心黑科技",
+        "title": "水熊虫「不死身」的 3 大底牌",
+        "titleAt": "防辐射",
+        "emphasis": [
+          "护盾蛋白",
+          "防弹衣",
+          "抗辐射"
+        ],
+        "redWords": [
+          "宇宙射线"
+        ],
+        "nodes": [
+          {
+            "icon": "🧊",
+            "title": "1. 细胞玻璃化锁死",
+            "desc": "脱水 99% 后新陈代谢骤降至万分之一，不吃不喝",
+            "at": "科学家"
+          },
+          {
+            "icon": "🛡️",
+            "title": "2. Dsup 蛋白防弹衣",
+            "desc": "包裹 DNA 防止宇宙射线打断遗传密码",
+            "at": "防弹衣"
+          },
+          {
+            "icon": "💧",
+            "title": "3. 遇水秒速重启",
+            "desc": "只要重新接触液态水，几小时内满血苏醒",
+            "at": "抗辐射"
+          }
+        ]
+      },
+      "audioFile": "episodes/tardigrade-space/scene-5-flow.mp3",
+      "durationInSeconds": 10.688,
+      "durationInFrames": 321,
+      "startFrame": 1454,
+      "words": [
+        {
+          "text": "科学家",
+          "startMs": 92,
+          "endMs": 442
+        },
+        {
+          "text": "还",
+          "startMs": 453,
+          "endMs": 548
+        },
+        {
+          "text": "发现",
+          "startMs": 558,
+          "endMs": 961
+        },
+        {
+          "text": "它",
+          "startMs": 1056,
+          "endMs": 1215
+        },
+        {
+          "text": "体内",
+          "startMs": 1226,
+          "endMs": 1480
+        },
+        {
+          "text": "有",
+          "startMs": 1501,
+          "endMs": 1586
+        },
+        {
+          "text": "一种",
+          "startMs": 1586,
+          "endMs": 1777
+        },
+        {
+          "text": "叫",
+          "startMs": 1787,
+          "endMs": 1957
+        },
+        {
+          "text": "Dsup",
+          "startMs": 1957,
+          "endMs": 2296
+        },
+        {
+          "text": "的",
+          "startMs": 2296,
+          "endMs": 2381
+        },
+        {
+          "text": "防辐",
+          "startMs": 2402,
+          "endMs": 2667
+        },
+        {
+          "text": "射护盾",
+          "startMs": 2667,
+          "endMs": 2964
+        },
+        {
+          "text": "蛋白",
+          "startMs": 2974,
+          "endMs": 3398
+        },
+        {
+          "text": "能",
+          "startMs": 3641,
+          "endMs": 3779
+        },
+        {
+          "text": "像",
+          "startMs": 3779,
+          "endMs": 3906
+        },
+        {
+          "text": "防弹衣",
+          "startMs": 3927,
+          "endMs": 4266
+        },
+        {
+          "text": "一样",
+          "startMs": 4277,
+          "endMs": 4531
+        },
+        {
+          "text": "紧紧包",
+          "startMs": 4616,
+          "endMs": 5040
+        },
+        {
+          "text": "住",
+          "startMs": 5039,
+          "endMs": 5230
+        },
+        {
+          "text": "DNA",
+          "startMs": 5315,
+          "endMs": 5781
+        },
+        {
+          "text": "把",
+          "startMs": 5950,
+          "endMs": 6077
+        },
+        {
+          "text": "致命",
+          "startMs": 6088,
+          "endMs": 6406
+        },
+        {
+          "text": "宇宙射线",
+          "startMs": 6417,
+          "endMs": 6957
+        },
+        {
+          "text": "挡",
+          "startMs": 6978,
+          "endMs": 7116
+        },
+        {
+          "text": "在",
+          "startMs": 7116,
+          "endMs": 7190
+        },
+        {
+          "text": "门",
+          "startMs": 7200,
+          "endMs": 7327
+        },
+        {
+          "text": "外",
+          "startMs": 7328,
+          "endMs": 7508
+        },
+        {
+          "text": "甚至",
+          "startMs": 7698,
+          "endMs": 8026
+        },
+        {
+          "text": "有望",
+          "startMs": 8037,
+          "endMs": 8281
+        },
+        {
+          "text": "未来",
+          "startMs": 8292,
+          "endMs": 8663
+        },
+        {
+          "text": "帮",
+          "startMs": 8747,
+          "endMs": 8917
+        },
+        {
+          "text": "人类",
+          "startMs": 8927,
+          "endMs": 9118
+        },
+        {
+          "text": "抗",
+          "startMs": 9139,
+          "endMs": 9298
+        },
+        {
+          "text": "辐射",
+          "startMs": 9298,
+          "endMs": 9637
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "不过水熊虫也有反差萌弱点：它虽然扛得住太空真空，却很容易被蜗牛吃掉，或者被牙签一戳就扁。如果你能获得水熊虫的一项超能力，你最想要哪一个？评论区聊聊！",
+      "visual": {
+        "kicker": "反差冷知识",
+        "title": "水熊虫的 3 个硬核真相",
+        "titleAt": "反差萌",
+        "emphasis": [
+          "太空真空",
+          "超能力",
+          "评论区"
+        ],
+        "redWords": [
+          "一戳就扁"
+        ],
+        "checklist": [
+          {
+            "text": "耐极端：扛得住 -272°C、+150°C 与太空真空",
+            "at": "太空真空"
+          },
+          {
+            "text": "会隐生：脱水 99% 玻璃化休眠，遇水复活",
+            "at": "超能力"
+          },
+          {
+            "text": "真弱点：不耐物理碾压，日常会被蜗牛当点心",
+            "at": "一戳就扁"
+          }
+        ],
+        "question": "如果能拥有水熊虫的一项超能力，你最想要哪一个？",
+        "cta": "关注@AI风向标 每天看懂一个硬核生物奇观"
+      },
+      "audioFile": "episodes/tardigrade-space/scene-6-outro.mp3",
+      "durationInSeconds": 9.92,
+      "durationInFrames": 298,
+      "startFrame": 1775,
+      "words": [
+        {
+          "text": "不过",
+          "startMs": 92,
+          "endMs": 283
+        },
+        {
+          "text": "水熊虫",
+          "startMs": 304,
+          "endMs": 728
+        },
+        {
+          "text": "也有",
+          "startMs": 728,
+          "endMs": 876
+        },
+        {
+          "text": "反差",
+          "startMs": 887,
+          "endMs": 1194
+        },
+        {
+          "text": "萌",
+          "startMs": 1194,
+          "endMs": 1321
+        },
+        {
+          "text": "弱点",
+          "startMs": 1332,
+          "endMs": 1692
+        },
+        {
+          "text": "它",
+          "startMs": 2052,
+          "endMs": 2200
+        },
+        {
+          "text": "虽然",
+          "startMs": 2211,
+          "endMs": 2635
+        },
+        {
+          "text": "扛",
+          "startMs": 2730,
+          "endMs": 2963
+        },
+        {
+          "text": "得",
+          "startMs": 2963,
+          "endMs": 3037
+        },
+        {
+          "text": "住",
+          "startMs": 3037,
+          "endMs": 3132
+        },
+        {
+          "text": "太空",
+          "startMs": 3154,
+          "endMs": 3451
+        },
+        {
+          "text": "真空",
+          "startMs": 3461,
+          "endMs": 3842
+        },
+        {
+          "text": "却",
+          "startMs": 4054,
+          "endMs": 4202
+        },
+        {
+          "text": "很",
+          "startMs": 4213,
+          "endMs": 4361
+        },
+        {
+          "text": "容易",
+          "startMs": 4361,
+          "endMs": 4732
+        },
+        {
+          "text": "被",
+          "startMs": 4828,
+          "endMs": 4934
+        },
+        {
+          "text": "蜗牛",
+          "startMs": 4944,
+          "endMs": 5241
+        },
+        {
+          "text": "吃掉",
+          "startMs": 5251,
+          "endMs": 5643
+        },
+        {
+          "text": "或者",
+          "startMs": 5887,
+          "endMs": 6109
+        },
+        {
+          "text": "被",
+          "startMs": 6120,
+          "endMs": 6205
+        },
+        {
+          "text": "牙签",
+          "startMs": 6215,
+          "endMs": 6533
+        },
+        {
+          "text": "一",
+          "startMs": 6554,
+          "endMs": 6649
+        },
+        {
+          "text": "戳",
+          "startMs": 6650,
+          "endMs": 6809
+        },
+        {
+          "text": "就",
+          "startMs": 6819,
+          "endMs": 6935
+        },
+        {
+          "text": "扁",
+          "startMs": 6936,
+          "endMs": 7148
+        },
+        {
+          "text": "如果",
+          "startMs": 7617,
+          "endMs": 7861
+        },
+        {
+          "text": "你",
+          "startMs": 7881,
+          "endMs": 7955
+        },
+        {
+          "text": "能",
+          "startMs": 7956,
+          "endMs": 8073
+        },
+        {
+          "text": "获得",
+          "startMs": 8083,
+          "endMs": 8274
+        },
+        {
+          "text": "水熊虫",
+          "startMs": 8294,
+          "endMs": 8771
+        },
+        {
+          "text": "的",
+          "startMs": 8771,
+          "endMs": 8835
+        },
+        {
+          "text": "一",
+          "startMs": 8845,
+          "endMs": 8919
+        },
+        {
+          "text": "项",
+          "startMs": 8920,
+          "endMs": 9037
+        },
+        {
+          "text": "超",
+          "startMs": 9057,
+          "endMs": 9269
+        },
+        {
+          "text": "能力",
+          "startMs": 9269,
+          "endMs": 9566
+        },
+        {
+          "text": "你",
+          "startMs": 9830,
+          "endMs": 10222
+        },
+        {
+          "text": "最",
+          "startMs": 10233,
+          "endMs": 10360
+        },
+        {
+          "text": "想",
+          "startMs": 10360,
+          "endMs": 10455
+        },
+        {
+          "text": "要",
+          "startMs": 10456,
+          "endMs": 10520
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav"
+  },
+  "bgmFile": "bgm/bio_genesis.mp3",
+  "totalDurationInFrames": 2073
+}

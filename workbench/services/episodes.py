@@ -169,6 +169,7 @@ def _default_episode_meta(legacy_published: bool = False, target_platforms: list
             "pinCommentReady": False,
         },
         "notes": "",
+        "recommendation": None,
         "metrics": {
             "douyin": {
                 "views": None,
@@ -193,23 +194,46 @@ def _default_episode_meta(legacy_published: bool = False, target_platforms: list
     }
 
 
+def _normalize_recommendation(raw: Any) -> dict[str, str] | None:
+    if not isinstance(raw, dict):
+        return None
+    reason = str(raw.get("reason") or "").strip()
+    benefit = str(raw.get("benefit") or "").strip()
+    if not reason and not benefit:
+        return None
+    out: dict[str, str] = {
+        "priority": str(raw.get("priority") or "A").strip().upper() or "A",
+        "reason": reason,
+        "benefit": benefit,
+    }
+    timing = str(raw.get("timing") or "").strip()
+    if timing:
+        out["timing"] = timing
+    return out
+
+
 def _merge_episode_meta(
     stored: dict[str, Any] | None,
     legacy_published: bool,
     target_platforms: list[str] | None = None,
+    fallback_rec: Any = None,
 ) -> dict[str, Any]:
     base = _default_episode_meta(legacy_published, target_platforms)
-    if not isinstance(stored, dict):
-        return base
-    for plat in ("douyin", "wechat"):
-        if isinstance(stored.get("platforms", {}).get(plat), dict):
-            base["platforms"][plat].update(stored["platforms"][plat])
-        if isinstance(stored.get("metrics", {}).get(plat), dict):
-            base["metrics"][plat].update(stored["metrics"][plat])
-    if isinstance(stored.get("checklist"), dict):
-        base["checklist"].update(stored["checklist"])
-    if isinstance(stored.get("notes"), str):
-        base["notes"] = stored["notes"]
+    if isinstance(stored, dict):
+        for plat in ("douyin", "wechat"):
+            if isinstance(stored.get("platforms", {}).get(plat), dict):
+                base["platforms"][plat].update(stored["platforms"][plat])
+            if isinstance(stored.get("metrics", {}).get(plat), dict):
+                base["metrics"][plat].update(stored["metrics"][plat])
+        if isinstance(stored.get("checklist"), dict):
+            base["checklist"].update(stored["checklist"])
+        if isinstance(stored.get("notes"), str):
+            base["notes"] = stored["notes"]
+        rec = _normalize_recommendation(stored.get("recommendation"))
+        if rec is not None:
+            base["recommendation"] = rec
+    if base["recommendation"] is None:
+        base["recommendation"] = _normalize_recommendation(fallback_rec)
     base["legacyDetected"] = legacy_published
     return base
 
@@ -546,9 +570,11 @@ def _get_render_info(slug: str, script_path: Path, pipeline: str = "remotion") -
             pass
     if actual_duration is None and has_final:
         try:
+            import shutil as _shutil
             import subprocess as _sp
+            ffprobe_bin = _shutil.which("ffprobe") or "/opt/homebrew/bin/ffprobe"
             pr = _sp.run(
-                ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(final_mp4)],
+                [ffprobe_bin, "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(final_mp4)],
                 capture_output=True, text=True, timeout=5,
             )
             d_val = float((pr.stdout or "").strip() or 0)
@@ -728,7 +754,7 @@ def _summarize_episode(script_path: Path, ws_meta: dict[str, Any]) -> dict[str, 
         if render_info.get("actualDurationSec") is None and est_sec > 0:
             render_info["actualDurationSec"] = est_sec
         target_platforms = ["douyin", "wechat"]
-        meta = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), is_legacy_pub, target_platforms)
+        meta = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), is_legacy_pub, target_platforms, fallback_rec=ep.get("recommendation"))
         y2d_title = (
             str(ep.get("title") or "").strip()
             or _first_y2d_title(pub.get("douyin_titles"))
@@ -775,7 +801,7 @@ def _summarize_episode(script_path: Path, ws_meta: dict[str, Any]) -> dict[str, 
     track = ep.get("contentTrack") or kp._detect_content_track(ep)
     primary_platform, target_platforms = _infer_platform_routing(track)
     render_info, is_legacy_pub, _ = _get_render_info(slug, script_path, pipeline="remotion")
-    meta = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), is_legacy_pub, target_platforms)
+    meta = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), is_legacy_pub, target_platforms, fallback_rec=ep.get("recommendation"))
 
     return {
         "slug": ep.get("slug") or slug,

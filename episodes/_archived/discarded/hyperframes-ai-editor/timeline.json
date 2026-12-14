@@ -1,0 +1,1194 @@
+{
+  "slug": "hyperframes-ai-editor",
+  "title": "9.5万星神器！开源AI视频剪辑器直接平替收费软件",
+  "shortTitle": "9万星开源AI视频剪辑神器",
+  "coverTitle": [
+    "9.5万星",
+    "AI剪大片！"
+  ],
+  "coverImage": "episodes/hyperframes-ai-editor/images/hero.jpg",
+  "coverChips": [
+    {
+      "icon": "🎬",
+      "label": "打字就能剪",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "✨",
+      "label": "动态字幕特效",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🖥️",
+      "label": "免费桌面版",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "开源免费用",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "GitHub 月榜飙破 9.5 万星的开源 AI 视频剪辑神器 heygen-com/hyperframes：自带免费桌面版 Studio，把手机素材丢进去打字就能剪辑、加动态字幕、配乐甚至一键复刻爆款视频，彻底告别熬夜拉时间轴！",
+  "tags": [
+    "GitHub",
+    "开源神器",
+    "视频剪辑",
+    "AI工具",
+    "自媒体效率"
+  ],
+  "pinQuestion": "想要这个 9.5 万星开源 AI 视频剪辑器的项目地址和安装包，评论区直接打【开源】或【剪辑】！你平时剪一条视频最头疼哪一步？",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破九点五万星！剪视频再也不用熬夜一帧帧拉时间轴了，这款刚火遍全网的开源剪辑神器，直接靠打字就能出大片！",
+      "visual": {
+        "kicker": "GitHub 月度飙升榜 TOP 5",
+        "emphasis": [
+          "九点五万星",
+          "不用熬夜",
+          "打字就能出大片"
+        ],
+        "redWords": [
+          "九点五万星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/hyperframes-ai-editor/images/hero.jpg",
+            "episodes/hyperframes-ai-editor/images/ui_1.jpg",
+            "episodes/hyperframes-ai-editor/images/ui_2.jpg"
+          ],
+          "fallbackImage": "episodes/hyperframes-ai-editor/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🎬 heygen-com/hyperframes · 95.9k ⭐",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "还在熬夜一帧帧拉时间轴？",
+            "tone": "white",
+            "at": "不用熬夜"
+          },
+          {
+            "text": "9.5万星开源神器：打字直接剪大片！",
+            "tone": "yellow",
+            "at": "打字就能出大片"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "九点五万星",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "打字就能出大片",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/hyperframes-ai-editor/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.828,
+      "durationInFrames": 295,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "刚刚",
+          "startMs": 91,
+          "endMs": 453
+        },
+        {
+          "text": "飙破",
+          "startMs": 463,
+          "endMs": 804
+        },
+        {
+          "text": "九点五万星",
+          "startMs": 825,
+          "endMs": 1651
+        },
+        {
+          "text": "剪",
+          "startMs": 2118,
+          "endMs": 2314
+        },
+        {
+          "text": "视频",
+          "startMs": 2314,
+          "endMs": 2696
+        },
+        {
+          "text": "再",
+          "startMs": 2779,
+          "endMs": 2965
+        },
+        {
+          "text": "也",
+          "startMs": 2965,
+          "endMs": 3037
+        },
+        {
+          "text": "不用",
+          "startMs": 3048,
+          "endMs": 3193
+        },
+        {
+          "text": "熬夜",
+          "startMs": 3202,
+          "endMs": 3543
+        },
+        {
+          "text": "一",
+          "startMs": 3564,
+          "endMs": 3698
+        },
+        {
+          "text": "帧",
+          "startMs": 3698,
+          "endMs": 3822
+        },
+        {
+          "text": "帧",
+          "startMs": 3822,
+          "endMs": 3925
+        },
+        {
+          "text": "拉",
+          "startMs": 3946,
+          "endMs": 4070
+        },
+        {
+          "text": "时间",
+          "startMs": 4070,
+          "endMs": 4328
+        },
+        {
+          "text": "轴",
+          "startMs": 4339,
+          "endMs": 4504
+        },
+        {
+          "text": "了",
+          "startMs": 4504,
+          "endMs": 4659
+        },
+        {
+          "text": "这",
+          "startMs": 4938,
+          "endMs": 5103
+        },
+        {
+          "text": "款",
+          "startMs": 5103,
+          "endMs": 5248
+        },
+        {
+          "text": "刚火",
+          "startMs": 5269,
+          "endMs": 5662
+        },
+        {
+          "text": "遍",
+          "startMs": 5661,
+          "endMs": 5785
+        },
+        {
+          "text": "全",
+          "startMs": 5795,
+          "endMs": 5971
+        },
+        {
+          "text": "网",
+          "startMs": 5971,
+          "endMs": 6074
+        },
+        {
+          "text": "的",
+          "startMs": 6074,
+          "endMs": 6126
+        },
+        {
+          "text": "开源",
+          "startMs": 6147,
+          "endMs": 6416
+        },
+        {
+          "text": "剪辑",
+          "startMs": 6426,
+          "endMs": 6705
+        },
+        {
+          "text": "神器",
+          "startMs": 6715,
+          "endMs": 7066
+        },
+        {
+          "text": "直接",
+          "startMs": 7324,
+          "endMs": 7593
+        },
+        {
+          "text": "靠",
+          "startMs": 7603,
+          "endMs": 7768
+        },
+        {
+          "text": "打字",
+          "startMs": 7769,
+          "endMs": 8141
+        },
+        {
+          "text": "就",
+          "startMs": 8233,
+          "endMs": 8378
+        },
+        {
+          "text": "能",
+          "startMs": 8378,
+          "endMs": 8471
+        },
+        {
+          "text": "出",
+          "startMs": 8471,
+          "endMs": 8564
+        },
+        {
+          "text": "大片",
+          "startMs": 8574,
+          "endMs": 8905
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "它叫 HyperFrames，直接提供免费桌面端，支持苹果和微软电脑。把手机拍的素材拖进去，说一句放大标题、加快节奏、加动态字幕，它按帧精准改完导出高清视频！",
+      "visual": {
+        "kicker": "官方实机界面 · 零代码上手",
+        "title": "拖入手机素材，说句话精准改到每一帧",
+        "titleAt": "拖进去",
+        "bgImage": "episodes/hyperframes-ai-editor/images/ui_1.jpg",
+        "emphasis": [
+          "免费桌面端",
+          "加动态字幕",
+          "按帧精准改完"
+        ],
+        "redWords": [
+          "按帧精准改完"
+        ],
+        "media": {
+          "src": "episodes/hyperframes-ai-editor/images/ui_1.jpg",
+          "aspect": "16:9",
+          "badge": "🖥️ HyperFrames Studio 免费版",
+          "caption": "支持删口癖、加动态字幕、多机位播客切镜头、一键复刻爆款风格",
+          "pan": "zoom-in",
+          "at": "免费桌面端"
+        },
+        "explain": {
+          "text": "底层用网页动效直接渲染 MP4，自带 450+ 现成转场与数据图表模板",
+          "at": "按帧精准改完"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "加动态字幕",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/hyperframes-ai-editor/scene-2-media-ui.mp3",
+      "durationInSeconds": 12.628,
+      "durationInFrames": 379,
+      "startFrame": 295,
+      "words": [
+        {
+          "text": "它",
+          "startMs": 91,
+          "endMs": 246
+        },
+        {
+          "text": "叫",
+          "startMs": 246,
+          "endMs": 432
+        },
+        {
+          "text": "HyperFrames",
+          "startMs": 453,
+          "endMs": 1207
+        },
+        {
+          "text": "直接",
+          "startMs": 1341,
+          "endMs": 1579
+        },
+        {
+          "text": "提供",
+          "startMs": 1589,
+          "endMs": 1858
+        },
+        {
+          "text": "免费",
+          "startMs": 1878,
+          "endMs": 2178
+        },
+        {
+          "text": "桌面",
+          "startMs": 2188,
+          "endMs": 2415
+        },
+        {
+          "text": "端",
+          "startMs": 2416,
+          "endMs": 2643
+        },
+        {
+          "text": "支持",
+          "startMs": 2777,
+          "endMs": 3035
+        },
+        {
+          "text": "苹果",
+          "startMs": 3046,
+          "endMs": 3418
+        },
+        {
+          "text": "和",
+          "startMs": 3438,
+          "endMs": 3593
+        },
+        {
+          "text": "微软",
+          "startMs": 3604,
+          "endMs": 3821
+        },
+        {
+          "text": "电脑",
+          "startMs": 3831,
+          "endMs": 4131
+        },
+        {
+          "text": "把",
+          "startMs": 4597,
+          "endMs": 4721
+        },
+        {
+          "text": "手机",
+          "startMs": 4731,
+          "endMs": 4979
+        },
+        {
+          "text": "拍",
+          "startMs": 4990,
+          "endMs": 5114
+        },
+        {
+          "text": "的",
+          "startMs": 5114,
+          "endMs": 5166
+        },
+        {
+          "text": "素材",
+          "startMs": 5176,
+          "endMs": 5424
+        },
+        {
+          "text": "拖",
+          "startMs": 5444,
+          "endMs": 5578
+        },
+        {
+          "text": "进去",
+          "startMs": 5578,
+          "endMs": 5940
+        },
+        {
+          "text": "说",
+          "startMs": 6095,
+          "endMs": 6271
+        },
+        {
+          "text": "一",
+          "startMs": 6271,
+          "endMs": 6354
+        },
+        {
+          "text": "句",
+          "startMs": 6353,
+          "endMs": 6436
+        },
+        {
+          "text": "放大",
+          "startMs": 6457,
+          "endMs": 6726
+        },
+        {
+          "text": "标题",
+          "startMs": 6736,
+          "endMs": 7180
+        },
+        {
+          "text": "加",
+          "startMs": 7397,
+          "endMs": 7583
+        },
+        {
+          "text": "快节奏",
+          "startMs": 7593,
+          "endMs": 8120
+        },
+        {
+          "text": "加",
+          "startMs": 8388,
+          "endMs": 8584
+        },
+        {
+          "text": "动态",
+          "startMs": 8595,
+          "endMs": 8915
+        },
+        {
+          "text": "字幕",
+          "startMs": 8926,
+          "endMs": 9226
+        },
+        {
+          "text": "它",
+          "startMs": 9514,
+          "endMs": 9648
+        },
+        {
+          "text": "按帧",
+          "startMs": 9649,
+          "endMs": 9969
+        },
+        {
+          "text": "精准",
+          "startMs": 9979,
+          "endMs": 10258
+        },
+        {
+          "text": "改完",
+          "startMs": 10269,
+          "endMs": 10651
+        },
+        {
+          "text": "导出",
+          "startMs": 10733,
+          "endMs": 11012
+        },
+        {
+          "text": "高清",
+          "startMs": 11033,
+          "endMs": 11302
+        },
+        {
+          "text": "视频",
+          "startMs": 11312,
+          "endMs": 11663
+        }
+      ]
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "以前做一条带动态图表和炫酷字幕的口播视频，要么买昂贵剪辑会员，要么找后期花几百块。现在自带四百五十套专业动效组件，个人直接免费开源本地渲染！",
+      "visual": {
+        "kicker": "效率与成本实测对比",
+        "bgImage": "episodes/hyperframes-ai-editor/images/ui_2.jpg",
+        "emphasis": [
+          "昂贵剪辑会员",
+          "四百五十套",
+          "免费开源本地渲染"
+        ],
+        "redWords": [
+          "免费开源本地渲染"
+        ],
+        "collage": {
+          "masthead": "开源剪辑效率实测",
+          "issue": "95.9K STARS",
+          "headline": "告别高价会员，动效字幕一句话搞定",
+          "subhead": "Apache 2.0 开源协议 · 支持本地与云端渲染",
+          "palette": "dark",
+          "stamp": {
+            "text": "0元开源",
+            "at": "免费开源本地渲染"
+          },
+          "items": [
+            {
+              "tag": "传统剪辑痛点",
+              "title": "手动对齐字幕特效耗时数小时，模板还得年年续费。",
+              "stat": "高成本",
+              "src": "episodes/hyperframes-ai-editor/images/hero.jpg",
+              "at": "昂贵剪辑会员"
+            },
+            {
+              "tag": "HyperFrames 方案",
+              "title": "450+ 现成动效与图表组件，打字修改直接出 MP4。",
+              "stat": "450+",
+              "src": "episodes/hyperframes-ai-editor/images/ui_2.jpg",
+              "at": "四百五十套"
+            }
+          ],
+          "summary": {
+            "text": "还能把喜欢的爆款视频一键反推成可编辑工程，直接二创",
+            "at": "免费开源本地渲染"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "四百五十套",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/hyperframes-ai-editor/scene-3-collage-cost.mp3",
+      "durationInSeconds": 12.004,
+      "durationInFrames": 361,
+      "startFrame": 674,
+      "words": [
+        {
+          "text": "以前",
+          "startMs": 91,
+          "endMs": 401
+        },
+        {
+          "text": "做",
+          "startMs": 422,
+          "endMs": 515
+        },
+        {
+          "text": "一条",
+          "startMs": 515,
+          "endMs": 804
+        },
+        {
+          "text": "带",
+          "startMs": 825,
+          "endMs": 959
+        },
+        {
+          "text": "动态",
+          "startMs": 959,
+          "endMs": 1186
+        },
+        {
+          "text": "图表",
+          "startMs": 1197,
+          "endMs": 1579
+        },
+        {
+          "text": "和",
+          "startMs": 1672,
+          "endMs": 1837
+        },
+        {
+          "text": "炫酷",
+          "startMs": 1848,
+          "endMs": 2179
+        },
+        {
+          "text": "字幕",
+          "startMs": 2188,
+          "endMs": 2405
+        },
+        {
+          "text": "的",
+          "startMs": 2405,
+          "endMs": 2477
+        },
+        {
+          "text": "口播",
+          "startMs": 2498,
+          "endMs": 2746
+        },
+        {
+          "text": "视频",
+          "startMs": 2757,
+          "endMs": 3191
+        },
+        {
+          "text": "要么",
+          "startMs": 3521,
+          "endMs": 3759
+        },
+        {
+          "text": "买",
+          "startMs": 3769,
+          "endMs": 3883
+        },
+        {
+          "text": "昂贵",
+          "startMs": 3883,
+          "endMs": 4121
+        },
+        {
+          "text": "剪辑",
+          "startMs": 4131,
+          "endMs": 4358
+        },
+        {
+          "text": "会员",
+          "startMs": 4368,
+          "endMs": 4730
+        },
+        {
+          "text": "要么",
+          "startMs": 4998,
+          "endMs": 5194
+        },
+        {
+          "text": "找",
+          "startMs": 5205,
+          "endMs": 5319
+        },
+        {
+          "text": "后期",
+          "startMs": 5319,
+          "endMs": 5732
+        },
+        {
+          "text": "花",
+          "startMs": 5752,
+          "endMs": 6000
+        },
+        {
+          "text": "几百",
+          "startMs": 6011,
+          "endMs": 6249
+        },
+        {
+          "text": "块",
+          "startMs": 6248,
+          "endMs": 6465
+        },
+        {
+          "text": "现在",
+          "startMs": 6922,
+          "endMs": 7211
+        },
+        {
+          "text": "自",
+          "startMs": 7221,
+          "endMs": 7324
+        },
+        {
+          "text": "带",
+          "startMs": 7324,
+          "endMs": 7448
+        },
+        {
+          "text": "四百五十",
+          "startMs": 7469,
+          "endMs": 7934
+        },
+        {
+          "text": "套",
+          "startMs": 7934,
+          "endMs": 8099
+        },
+        {
+          "text": "专业",
+          "startMs": 8120,
+          "endMs": 8316
+        },
+        {
+          "text": "动效",
+          "startMs": 8326,
+          "endMs": 8574
+        },
+        {
+          "text": "组件",
+          "startMs": 8585,
+          "endMs": 8926
+        },
+        {
+          "text": "个人",
+          "startMs": 9267,
+          "endMs": 9525
+        },
+        {
+          "text": "直接",
+          "startMs": 9535,
+          "endMs": 9773
+        },
+        {
+          "text": "免费",
+          "startMs": 9783,
+          "endMs": 10072
+        },
+        {
+          "text": "开源",
+          "startMs": 10083,
+          "endMs": 10383
+        },
+        {
+          "text": "本地",
+          "startMs": 10403,
+          "endMs": 10703
+        },
+        {
+          "text": "渲染",
+          "startMs": 10713,
+          "endMs": 11044
+        }
+      ]
+    },
+    {
+      "id": "scene-4-diagram-flow",
+      "type": "diagram",
+      "narration": "最狠的是还能把你刷到的爆款视频丢进去，让它逐帧拆解成可修改的工程文件，换上自己的文案和素材就能直接出片，自媒体和产品演示太省事了！",
+      "visual": {
+        "kicker": "核心工作流拆解",
+        "bgImage": "episodes/hyperframes-ai-editor/images/hero.jpg",
+        "emphasis": [
+          "逐帧拆解",
+          "换上自己的文案",
+          "直接出片"
+        ],
+        "redWords": [
+          "逐帧拆解"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "直接出片",
+          "icon": "🎬",
+          "tone": "yellow"
+        },
+        "diagram": {
+          "stageTag": "AI 视频剪辑流水线",
+          "lanes": [
+            {
+              "label": "输入素材",
+              "nodes": [
+                {
+                  "sub": "支持多机位与网址链接",
+                  "label": "手机实拍 / 参考爆款",
+                  "icon": "⚡"
+                },
+                {
+                  "sub": "放大标题 / 加字幕 / 换节奏",
+                  "label": "自然语言指令",
+                  "icon": "🚀"
+                }
+              ],
+              "tone": "cyan"
+            },
+            {
+              "label": "自动输出",
+              "nodes": [
+                {
+                  "sub": "450+ 转场图表随时微调",
+                  "label": "逐帧动效工程",
+                  "icon": "🔧"
+                },
+                {
+                  "sub": "本地免费渲染无水印",
+                  "label": "高清 MP4 成片",
+                  "icon": "✨"
+                }
+              ],
+              "tone": "green"
+            }
+          ],
+          "summary": {
+            "text": "不会写代码也能直接装桌面免费版，自媒体提效 10 倍",
+            "tone": "yellow"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "逐帧拆解",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/hyperframes-ai-editor/scene-4-diagram-flow.mp3",
+      "durationInSeconds": 10.876,
+      "durationInFrames": 327,
+      "startFrame": 1035,
+      "words": [
+        {
+          "text": "最",
+          "startMs": 91,
+          "endMs": 298
+        },
+        {
+          "text": "狠",
+          "startMs": 298,
+          "endMs": 412
+        },
+        {
+          "text": "的",
+          "startMs": 412,
+          "endMs": 474
+        },
+        {
+          "text": "是",
+          "startMs": 484,
+          "endMs": 784
+        },
+        {
+          "text": "还",
+          "startMs": 876,
+          "endMs": 1062
+        },
+        {
+          "text": "能",
+          "startMs": 1062,
+          "endMs": 1124
+        },
+        {
+          "text": "把",
+          "startMs": 1135,
+          "endMs": 1228
+        },
+        {
+          "text": "你",
+          "startMs": 1228,
+          "endMs": 1300
+        },
+        {
+          "text": "刷到",
+          "startMs": 1300,
+          "endMs": 1548
+        },
+        {
+          "text": "的",
+          "startMs": 1548,
+          "endMs": 1610
+        },
+        {
+          "text": "爆款",
+          "startMs": 1631,
+          "endMs": 1869
+        },
+        {
+          "text": "视频",
+          "startMs": 1878,
+          "endMs": 2136
+        },
+        {
+          "text": "丢",
+          "startMs": 2157,
+          "endMs": 2312
+        },
+        {
+          "text": "进去",
+          "startMs": 2312,
+          "endMs": 2622
+        },
+        {
+          "text": "让",
+          "startMs": 2912,
+          "endMs": 3057
+        },
+        {
+          "text": "它",
+          "startMs": 3056,
+          "endMs": 3149
+        },
+        {
+          "text": "逐帧",
+          "startMs": 3160,
+          "endMs": 3449
+        },
+        {
+          "text": "拆解",
+          "startMs": 3449,
+          "endMs": 3749
+        },
+        {
+          "text": "成",
+          "startMs": 3748,
+          "endMs": 3893
+        },
+        {
+          "text": "可",
+          "startMs": 3914,
+          "endMs": 4038
+        },
+        {
+          "text": "修改",
+          "startMs": 4038,
+          "endMs": 4307
+        },
+        {
+          "text": "的",
+          "startMs": 4306,
+          "endMs": 4368
+        },
+        {
+          "text": "工程",
+          "startMs": 4389,
+          "endMs": 4678
+        },
+        {
+          "text": "文件",
+          "startMs": 4688,
+          "endMs": 5019
+        },
+        {
+          "text": "换",
+          "startMs": 5267,
+          "endMs": 5474
+        },
+        {
+          "text": "上",
+          "startMs": 5474,
+          "endMs": 5588
+        },
+        {
+          "text": "自己",
+          "startMs": 5608,
+          "endMs": 5784
+        },
+        {
+          "text": "的",
+          "startMs": 5783,
+          "endMs": 5845
+        },
+        {
+          "text": "文案",
+          "startMs": 5856,
+          "endMs": 6104
+        },
+        {
+          "text": "和",
+          "startMs": 6124,
+          "endMs": 6196
+        },
+        {
+          "text": "素材",
+          "startMs": 6207,
+          "endMs": 6703
+        },
+        {
+          "text": "就",
+          "startMs": 6786,
+          "endMs": 6941
+        },
+        {
+          "text": "能",
+          "startMs": 6940,
+          "endMs": 7043
+        },
+        {
+          "text": "直接",
+          "startMs": 7064,
+          "endMs": 7281
+        },
+        {
+          "text": "出片",
+          "startMs": 7292,
+          "endMs": 7612
+        },
+        {
+          "text": "自",
+          "startMs": 7850,
+          "endMs": 8015
+        },
+        {
+          "text": "媒体",
+          "startMs": 8015,
+          "endMs": 8397
+        },
+        {
+          "text": "和",
+          "startMs": 8418,
+          "endMs": 8511
+        },
+        {
+          "text": "产品",
+          "startMs": 8521,
+          "endMs": 8759
+        },
+        {
+          "text": "演示",
+          "startMs": 8769,
+          "endMs": 9141
+        },
+        {
+          "text": "太",
+          "startMs": 9234,
+          "endMs": 9472
+        },
+        {
+          "text": "省事",
+          "startMs": 9482,
+          "endMs": 9792
+        },
+        {
+          "text": "了",
+          "startMs": 9792,
+          "endMs": 9937
+        }
+      ]
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你会用它剪口播扣一，还是做产品演示扣二？关注每天扒免费神器！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "bgImage": "episodes/hyperframes-ai-editor/images/hero.jpg",
+        "emphasis": [
+          "剪口播扣一",
+          "产品演示扣二",
+          "免费神器"
+        ],
+        "engagePrompt": {
+          "text": "剪口播扣 1 / 产品演示扣 2 · 打【开源】领地址 🎬",
+          "at": "剪口播扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "9.5 万星开源 AI 剪辑器，Mac/Win/Linux 均有免费版",
+            "tone": "yellow"
+          },
+          {
+            "text": "拖入素材打字剪辑，自带 450+ 动效与爆款复刻能力",
+            "tone": "cyan"
+          },
+          {
+            "text": "Apache 2.0 协议本地渲染 MP4，告别高价会员",
+            "tone": "green"
+          }
+        ],
+        "question": "你会拿它剪口播短视频（扣 1），还是做产品宣传片（扣 2）？",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/hyperframes-ai-editor/scene-5-outro.mp3",
+      "durationInSeconds": 5.76,
+      "durationInFrames": 173,
+      "startFrame": 1362,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 225
+        },
+        {
+          "text": "会",
+          "startMs": 226,
+          "endMs": 319
+        },
+        {
+          "text": "用",
+          "startMs": 329,
+          "endMs": 422
+        },
+        {
+          "text": "它",
+          "startMs": 422,
+          "endMs": 546
+        },
+        {
+          "text": "剪口",
+          "startMs": 556,
+          "endMs": 876
+        },
+        {
+          "text": "播",
+          "startMs": 876,
+          "endMs": 979
+        },
+        {
+          "text": "扣",
+          "startMs": 990,
+          "endMs": 1155
+        },
+        {
+          "text": "一",
+          "startMs": 1155,
+          "endMs": 1382
+        },
+        {
+          "text": "还是",
+          "startMs": 1662,
+          "endMs": 1889
+        },
+        {
+          "text": "做",
+          "startMs": 1899,
+          "endMs": 1971
+        },
+        {
+          "text": "产品",
+          "startMs": 1992,
+          "endMs": 2261
+        },
+        {
+          "text": "演示",
+          "startMs": 2271,
+          "endMs": 2519
+        },
+        {
+          "text": "扣",
+          "startMs": 2529,
+          "endMs": 2694
+        },
+        {
+          "text": "二",
+          "startMs": 2695,
+          "endMs": 2881
+        },
+        {
+          "text": "关注",
+          "startMs": 3337,
+          "endMs": 3730
+        },
+        {
+          "text": "每天",
+          "startMs": 3740,
+          "endMs": 4040
+        },
+        {
+          "text": "扒免",
+          "startMs": 4050,
+          "endMs": 4329
+        },
+        {
+          "text": "费",
+          "startMs": 4328,
+          "endMs": 4452
+        },
+        {
+          "text": "神器",
+          "startMs": 4463,
+          "endMs": 4907
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/tech_pulse.mp3",
+  "totalDurationInFrames": 1535
+}

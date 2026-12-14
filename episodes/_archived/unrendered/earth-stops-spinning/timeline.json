@@ -1,0 +1,1018 @@
+{
+  "slug": "earth-stops-spinning",
+  "title": "如果地球突然停止自转 1 秒，会发生什么？",
+  "coverTitle": [
+    "地球突然停转",
+    "哪怕只有1秒",
+    "人类会怎样？"
+  ],
+  "topic": "惯性灾难模拟：每秒 465 米的末日甩飞！",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "epic_breakthrough",
+  "bgmVolume": 0.3,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "如果地球突然刹车停转哪怕一秒钟，你以为只是停电一秒吗？大错特错！所有没焊死在地上的东西，都会以超音速瞬间起飞！",
+      "visual": {
+        "kicker": "末日物理模拟",
+        "emphasis": [
+          "停转哪怕一秒钟",
+          "超音速瞬间起飞"
+        ],
+        "redWords": [
+          "大错特错",
+          "没焊死"
+        ],
+        "video": {
+          "src": "episodes/earth-stops-spinning/clips/clip1_earth_stop.mp4",
+          "placeholderPrompt": "Veo 3 Fast 9:16 镜头 #1：太空俯瞰高速旋转的蔚蓝地球突然剧烈震颤急停，大气云层被惯性撕扯成狂暴漩涡，金色阳光掠过地平线",
+          "layout": "fullscreen",
+          "badge": "🌍 地球急刹车 1 秒",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "地球急停 1 秒钟！",
+            "tone": "yellow",
+            "at": "停转哪怕一秒钟"
+          },
+          {
+            "text": "万物超音速横飞！",
+            "tone": "red",
+            "at": "超音速瞬间起飞"
+          }
+        ],
+        "explain": {
+          "text": "赤道自转线速度高达 1670 公里每小时",
+          "at": "瞬间起飞"
+        }
+      },
+      "audioFile": "episodes/earth-stops-spinning/scene-1-video-hook.mp3",
+      "durationInSeconds": 10.952,
+      "durationInFrames": 329,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "如果",
+          "startMs": 91,
+          "endMs": 296
+        },
+        {
+          "text": "地球",
+          "startMs": 306,
+          "endMs": 624
+        },
+        {
+          "text": "突然",
+          "startMs": 644,
+          "endMs": 859
+        },
+        {
+          "text": "刹车",
+          "startMs": 870,
+          "endMs": 1116
+        },
+        {
+          "text": "停转",
+          "startMs": 1126,
+          "endMs": 1587
+        },
+        {
+          "text": "哪怕",
+          "startMs": 1679,
+          "endMs": 2079
+        },
+        {
+          "text": "一秒钟",
+          "startMs": 2089,
+          "endMs": 2550
+        },
+        {
+          "text": "你",
+          "startMs": 2806,
+          "endMs": 3267
+        },
+        {
+          "text": "以为",
+          "startMs": 3267,
+          "endMs": 3441
+        },
+        {
+          "text": "只是",
+          "startMs": 3462,
+          "endMs": 3605
+        },
+        {
+          "text": "停电",
+          "startMs": 3616,
+          "endMs": 3862
+        },
+        {
+          "text": "一秒",
+          "startMs": 3872,
+          "endMs": 4087
+        },
+        {
+          "text": "吗",
+          "startMs": 4087,
+          "endMs": 4343
+        },
+        {
+          "text": "大错特错",
+          "startMs": 4785,
+          "endMs": 5564
+        },
+        {
+          "text": "所有",
+          "startMs": 6035,
+          "endMs": 6353
+        },
+        {
+          "text": "没",
+          "startMs": 6363,
+          "endMs": 6486
+        },
+        {
+          "text": "焊",
+          "startMs": 6486,
+          "endMs": 6763
+        },
+        {
+          "text": "死",
+          "startMs": 6854,
+          "endMs": 7090
+        },
+        {
+          "text": "在",
+          "startMs": 7090,
+          "endMs": 7192
+        },
+        {
+          "text": "地上",
+          "startMs": 7203,
+          "endMs": 7439
+        },
+        {
+          "text": "的",
+          "startMs": 7439,
+          "endMs": 7500
+        },
+        {
+          "text": "东西",
+          "startMs": 7510,
+          "endMs": 7930
+        },
+        {
+          "text": "都",
+          "startMs": 8146,
+          "endMs": 8269
+        },
+        {
+          "text": "会",
+          "startMs": 8268,
+          "endMs": 8370
+        },
+        {
+          "text": "以",
+          "startMs": 8381,
+          "endMs": 8473
+        },
+        {
+          "text": "超音速",
+          "startMs": 8473,
+          "endMs": 9037
+        },
+        {
+          "text": "瞬间",
+          "startMs": 9129,
+          "endMs": 9539
+        },
+        {
+          "text": "起飞",
+          "startMs": 9549,
+          "endMs": 9908
+        }
+      ]
+    },
+    {
+      "id": "scene-2-stickman-inertia",
+      "type": "stickman",
+      "narration": "为什么会飞？想想你在公交车上突然急刹车！地球平时带着你以每秒四百六十五米狂奔，它停了，但你的惯性可没停！",
+      "visual": {
+        "kicker": "火柴人剧场",
+        "title": "比战斗机还快的“急刹车”",
+        "titleAt": "急刹车",
+        "emphasis": [
+          "公交车",
+          "每秒四百六十五米",
+          "惯性"
+        ],
+        "redWords": [
+          "没停"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "倒霉路人",
+          "stageTag": "物理灾难",
+          "beats": [
+            {
+              "at": "公交车",
+              "speaker": "guest",
+              "pose": "shrug",
+              "face": "deadpan",
+              "bubble": "地球停一秒而已，我站稳不就行了吗？",
+              "prop": "card",
+              "propEmoji": "🚌",
+              "propTitle": "地球牌超级大巴",
+              "propText": "你正跟着地球以 465 米/秒的速度向东狂飙"
+            },
+            {
+              "at": "没停",
+              "speaker": "host",
+              "pose": "panic",
+              "face": "shock",
+              "bubble": "车刹住了人飞出去！你直接以 1.3 倍音速撞墙！",
+              "prop": "warning",
+              "propEmoji": "💨",
+              "propTitle": "1670 km/h 贴地飞行",
+              "propText": "比客机还快两倍，人类和建筑会瞬间向右甩飞"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/earth-stops-spinning/scene-2-stickman-inertia.mp3",
+      "durationInSeconds": 9.224,
+      "durationInFrames": 277,
+      "startFrame": 329,
+      "words": [
+        {
+          "text": "为什么",
+          "startMs": 91,
+          "endMs": 357
+        },
+        {
+          "text": "会",
+          "startMs": 368,
+          "endMs": 460
+        },
+        {
+          "text": "飞",
+          "startMs": 460,
+          "endMs": 747
+        },
+        {
+          "text": "想想",
+          "startMs": 1199,
+          "endMs": 1506
+        },
+        {
+          "text": "你",
+          "startMs": 1506,
+          "endMs": 1567
+        },
+        {
+          "text": "在",
+          "startMs": 1588,
+          "endMs": 1660
+        },
+        {
+          "text": "公交车",
+          "startMs": 1670,
+          "endMs": 2059
+        },
+        {
+          "text": "上",
+          "startMs": 2059,
+          "endMs": 2305
+        },
+        {
+          "text": "突然",
+          "startMs": 2398,
+          "endMs": 2634
+        },
+        {
+          "text": "急刹车",
+          "startMs": 2643,
+          "endMs": 3084
+        },
+        {
+          "text": "地球",
+          "startMs": 3555,
+          "endMs": 3832
+        },
+        {
+          "text": "平时",
+          "startMs": 3842,
+          "endMs": 4252
+        },
+        {
+          "text": "带",
+          "startMs": 4273,
+          "endMs": 4396
+        },
+        {
+          "text": "着",
+          "startMs": 4396,
+          "endMs": 4457
+        },
+        {
+          "text": "你",
+          "startMs": 4467,
+          "endMs": 4549
+        },
+        {
+          "text": "以",
+          "startMs": 4549,
+          "endMs": 4621
+        },
+        {
+          "text": "每",
+          "startMs": 4631,
+          "endMs": 4785
+        },
+        {
+          "text": "秒",
+          "startMs": 4785,
+          "endMs": 4980
+        },
+        {
+          "text": "四百六十五",
+          "startMs": 5000,
+          "endMs": 5615
+        },
+        {
+          "text": "米",
+          "startMs": 5615,
+          "endMs": 5697
+        },
+        {
+          "text": "狂奔",
+          "startMs": 5707,
+          "endMs": 6055
+        },
+        {
+          "text": "它",
+          "startMs": 6414,
+          "endMs": 6557
+        },
+        {
+          "text": "停",
+          "startMs": 6557,
+          "endMs": 6752
+        },
+        {
+          "text": "了",
+          "startMs": 6752,
+          "endMs": 6947
+        },
+        {
+          "text": "但",
+          "startMs": 7182,
+          "endMs": 7295
+        },
+        {
+          "text": "你",
+          "startMs": 7295,
+          "endMs": 7367
+        },
+        {
+          "text": "的",
+          "startMs": 7367,
+          "endMs": 7428
+        },
+        {
+          "text": "惯性",
+          "startMs": 7439,
+          "endMs": 7716
+        },
+        {
+          "text": "可",
+          "startMs": 7736,
+          "endMs": 7838
+        },
+        {
+          "text": "没",
+          "startMs": 7838,
+          "endMs": 7951
+        },
+        {
+          "text": "停",
+          "startMs": 7951,
+          "endMs": 8176
+        }
+      ]
+    },
+    {
+      "id": "scene-3-video-wind",
+      "type": "video",
+      "narration": "更恐怖的是大气层和海水也没刹车！超音速飓风会把摩天大楼连根拔起，几百米高的超级海啸将直接淹没沿海城市！",
+      "visual": {
+        "kicker": "连锁毁灭",
+        "title": "超音速飓风 + 百米海啸同时来袭",
+        "titleAt": "超级海啸",
+        "emphasis": [
+          "大气层和海水",
+          "超音速飓风",
+          "超级海啸"
+        ],
+        "redWords": [
+          "连根拔起",
+          "淹没"
+        ],
+        "video": {
+          "src": "episodes/earth-stops-spinning/clips/clip2_tsunami_wind.mp4",
+          "placeholderPrompt": "Veo 3 Fast 9:16 镜头 #2：末日级超级海啸如高墙般涌向海岸线，狂暴飓风卷起尘埃与云墙，电影级灾难航拍视角",
+          "layout": "framed",
+          "badge": "🌊 惯性海啸模拟",
+          "caption": "海水继续向东狂涌，陆地几乎瞬间被洗刷一遍",
+          "muted": true
+        },
+        "explain": {
+          "text": "1 秒后地球重新启动，所有东西还会再往反方向甩一次",
+          "at": "淹没"
+        }
+      },
+      "audioFile": "episodes/earth-stops-spinning/scene-3-video-wind.mp3",
+      "durationInSeconds": 10.016,
+      "durationInFrames": 301,
+      "startFrame": 606,
+      "words": [
+        {
+          "text": "更",
+          "startMs": 91,
+          "endMs": 255
+        },
+        {
+          "text": "恐怖",
+          "startMs": 265,
+          "endMs": 511
+        },
+        {
+          "text": "的",
+          "startMs": 511,
+          "endMs": 583
+        },
+        {
+          "text": "是",
+          "startMs": 593,
+          "endMs": 911
+        },
+        {
+          "text": "大气层",
+          "startMs": 1003,
+          "endMs": 1536
+        },
+        {
+          "text": "和",
+          "startMs": 1556,
+          "endMs": 1648
+        },
+        {
+          "text": "海水",
+          "startMs": 1659,
+          "endMs": 2151
+        },
+        {
+          "text": "也",
+          "startMs": 2232,
+          "endMs": 2406
+        },
+        {
+          "text": "没",
+          "startMs": 2407,
+          "endMs": 2509
+        },
+        {
+          "text": "刹车",
+          "startMs": 2519,
+          "endMs": 2919
+        },
+        {
+          "text": "超音速",
+          "startMs": 3381,
+          "endMs": 3863
+        },
+        {
+          "text": "飓风",
+          "startMs": 3873,
+          "endMs": 4262
+        },
+        {
+          "text": "会",
+          "startMs": 4354,
+          "endMs": 4508
+        },
+        {
+          "text": "把",
+          "startMs": 4508,
+          "endMs": 4600
+        },
+        {
+          "text": "摩天大楼",
+          "startMs": 4621,
+          "endMs": 5215
+        },
+        {
+          "text": "连根",
+          "startMs": 5236,
+          "endMs": 5502
+        },
+        {
+          "text": "拔",
+          "startMs": 5512,
+          "endMs": 5676
+        },
+        {
+          "text": "起",
+          "startMs": 5676,
+          "endMs": 5901
+        },
+        {
+          "text": "几百米",
+          "startMs": 6219,
+          "endMs": 6598
+        },
+        {
+          "text": "高",
+          "startMs": 6609,
+          "endMs": 6701
+        },
+        {
+          "text": "的",
+          "startMs": 6701,
+          "endMs": 6762
+        },
+        {
+          "text": "超级",
+          "startMs": 6783,
+          "endMs": 7039
+        },
+        {
+          "text": "海啸",
+          "startMs": 7049,
+          "endMs": 7459
+        },
+        {
+          "text": "将",
+          "startMs": 7541,
+          "endMs": 7756
+        },
+        {
+          "text": "直接",
+          "startMs": 7766,
+          "endMs": 8032
+        },
+        {
+          "text": "淹没",
+          "startMs": 8043,
+          "endMs": 8320
+        },
+        {
+          "text": "沿海",
+          "startMs": 8340,
+          "endMs": 8606
+        },
+        {
+          "text": "城市",
+          "startMs": 8617,
+          "endMs": 8965
+        }
+      ]
+    },
+    {
+      "id": "scene-4-stickman-safezone",
+      "type": "stickman",
+      "narration": "那全世界还有活口吗？还真有！如果你当时正好站在南极或北极点上，因为自转速度几乎为零，你只会原地懵逼一下！",
+      "visual": {
+        "kicker": "唯一安全区",
+        "title": "全地球唯一不受影响的地方",
+        "titleAt": "北极点",
+        "emphasis": [
+          "南极或北极点",
+          "几乎为零",
+          "原地懵逼"
+        ],
+        "redWords": [
+          "还有活口"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "北极企鹅人",
+          "stageTag": "幸运儿",
+          "beats": [
+            {
+              "at": "北极点",
+              "speaker": "guest",
+              "pose": "idle",
+              "face": "happy",
+              "bubble": "咦？刚才好像晃了一下？发生啥事了？",
+              "prop": "lightbulb",
+              "propEmoji": "🧭",
+              "propTitle": "两极自转线速度 ≈ 0",
+              "propText": "越靠近赤道飞得越快，两极几乎只是在原地转圈"
+            },
+            {
+              "at": "原地懵逼",
+              "speaker": "host",
+              "pose": "celebrate",
+              "face": "smug",
+              "bubble": "恭喜你，你是全地球最稳的仔，连杯水都不会洒！",
+              "prop": "card",
+              "propEmoji": "☕",
+              "propTitle": "短暂的宁静",
+              "propText": "不过几分钟后全球巨型风暴也会波及极地"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/earth-stops-spinning/scene-4-stickman-safezone.mp3",
+      "durationInSeconds": 9.704,
+      "durationInFrames": 292,
+      "startFrame": 907,
+      "words": [
+        {
+          "text": "那",
+          "startMs": 91,
+          "endMs": 255
+        },
+        {
+          "text": "全世界",
+          "startMs": 265,
+          "endMs": 736
+        },
+        {
+          "text": "还有",
+          "startMs": 757,
+          "endMs": 941
+        },
+        {
+          "text": "活口",
+          "startMs": 952,
+          "endMs": 1270
+        },
+        {
+          "text": "吗",
+          "startMs": 1269,
+          "endMs": 1556
+        },
+        {
+          "text": "还",
+          "startMs": 2008,
+          "endMs": 2213
+        },
+        {
+          "text": "真",
+          "startMs": 2223,
+          "endMs": 2438
+        },
+        {
+          "text": "有",
+          "startMs": 2439,
+          "endMs": 2757
+        },
+        {
+          "text": "如果",
+          "startMs": 3207,
+          "endMs": 3422
+        },
+        {
+          "text": "你",
+          "startMs": 3432,
+          "endMs": 3514
+        },
+        {
+          "text": "当时",
+          "startMs": 3514,
+          "endMs": 3770
+        },
+        {
+          "text": "正好",
+          "startMs": 3791,
+          "endMs": 4037
+        },
+        {
+          "text": "站",
+          "startMs": 4047,
+          "endMs": 4170
+        },
+        {
+          "text": "在",
+          "startMs": 4170,
+          "endMs": 4242
+        },
+        {
+          "text": "南极",
+          "startMs": 4262,
+          "endMs": 4621
+        },
+        {
+          "text": "或",
+          "startMs": 4641,
+          "endMs": 4754
+        },
+        {
+          "text": "北极点",
+          "startMs": 4764,
+          "endMs": 5133
+        },
+        {
+          "text": "上",
+          "startMs": 5133,
+          "endMs": 5348
+        },
+        {
+          "text": "因为",
+          "startMs": 5666,
+          "endMs": 5881
+        },
+        {
+          "text": "自转",
+          "startMs": 5902,
+          "endMs": 6179
+        },
+        {
+          "text": "速度",
+          "startMs": 6189,
+          "endMs": 6578
+        },
+        {
+          "text": "几乎",
+          "startMs": 6598,
+          "endMs": 6854
+        },
+        {
+          "text": "为",
+          "startMs": 6865,
+          "endMs": 6998
+        },
+        {
+          "text": "零",
+          "startMs": 6998,
+          "endMs": 7244
+        },
+        {
+          "text": "你",
+          "startMs": 7551,
+          "endMs": 7694
+        },
+        {
+          "text": "只",
+          "startMs": 7705,
+          "endMs": 7787
+        },
+        {
+          "text": "会",
+          "startMs": 7787,
+          "endMs": 7879
+        },
+        {
+          "text": "原地",
+          "startMs": 7900,
+          "endMs": 8115
+        },
+        {
+          "text": "懵逼",
+          "startMs": 8115,
+          "endMs": 8351
+        },
+        {
+          "text": "一下",
+          "startMs": 8361,
+          "endMs": 8648
+        }
+      ]
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "原来地球平稳旋转才是人类最大的保护伞！记住两点：停转一秒全靠惯性甩飞，只有两极暂时安全。如果现在立刻发预警，你会往哪跑？评论区见！",
+      "visual": {
+        "kicker": "涨知识了",
+        "title": "地球急停 1 秒的 3 个冷知识",
+        "titleAt": "记住两点",
+        "emphasis": [
+          "惯性甩飞",
+          "两极暂时安全",
+          "评论区"
+        ],
+        "redWords": [
+          "保护伞"
+        ],
+        "checklist": [
+          {
+            "text": "赤道线速度 1670 km/h，急停等于超音速撞墙",
+            "at": "惯性甩飞"
+          },
+          {
+            "text": "海水与大气同步惯性狂飙，引发超级海啸与飓风",
+            "at": "惯性甩飞"
+          },
+          {
+            "text": "南北极点线速度接近 0，短时间内几乎毫无感觉",
+            "at": "两极暂时安全"
+          }
+        ],
+        "question": "如果提前 10 分钟通知地球要急停 1 秒，你第一反应干嘛？",
+        "cta": "关注@AI风向标 火柴人带你脑洞大开"
+      },
+      "audioFile": "episodes/earth-stops-spinning/scene-5-outro.mp3",
+      "durationInSeconds": 12.92,
+      "durationInFrames": 388,
+      "startFrame": 1199,
+      "words": [
+        {
+          "text": "原来",
+          "startMs": 91,
+          "endMs": 306
+        },
+        {
+          "text": "地球",
+          "startMs": 316,
+          "endMs": 623
+        },
+        {
+          "text": "平稳",
+          "startMs": 644,
+          "endMs": 910
+        },
+        {
+          "text": "旋转",
+          "startMs": 921,
+          "endMs": 1403
+        },
+        {
+          "text": "才",
+          "startMs": 1484,
+          "endMs": 1730
+        },
+        {
+          "text": "是",
+          "startMs": 1730,
+          "endMs": 1843
+        },
+        {
+          "text": "人类",
+          "startMs": 1853,
+          "endMs": 2078
+        },
+        {
+          "text": "最大",
+          "startMs": 2099,
+          "endMs": 2447
+        },
+        {
+          "text": "的",
+          "startMs": 2448,
+          "endMs": 2509
+        },
+        {
+          "text": "保护伞",
+          "startMs": 2519,
+          "endMs": 2990
+        },
+        {
+          "text": "记住",
+          "startMs": 3453,
+          "endMs": 3668
+        },
+        {
+          "text": "两点",
+          "startMs": 3678,
+          "endMs": 4078
+        },
+        {
+          "text": "停转",
+          "startMs": 4375,
+          "endMs": 4682
+        },
+        {
+          "text": "一秒",
+          "startMs": 4693,
+          "endMs": 5052
+        },
+        {
+          "text": "全",
+          "startMs": 5133,
+          "endMs": 5379
+        },
+        {
+          "text": "靠",
+          "startMs": 5379,
+          "endMs": 5584
+        },
+        {
+          "text": "惯性",
+          "startMs": 5604,
+          "endMs": 5901
+        },
+        {
+          "text": "甩",
+          "startMs": 5912,
+          "endMs": 6107
+        },
+        {
+          "text": "飞",
+          "startMs": 6107,
+          "endMs": 6343
+        },
+        {
+          "text": "只有",
+          "startMs": 6578,
+          "endMs": 6783
+        },
+        {
+          "text": "两极",
+          "startMs": 6793,
+          "endMs": 7162
+        },
+        {
+          "text": "暂时",
+          "startMs": 7182,
+          "endMs": 7500
+        },
+        {
+          "text": "安全",
+          "startMs": 7510,
+          "endMs": 7869
+        },
+        {
+          "text": "如果",
+          "startMs": 8340,
+          "endMs": 8545
+        },
+        {
+          "text": "现在",
+          "startMs": 8555,
+          "endMs": 8739
+        },
+        {
+          "text": "立刻",
+          "startMs": 8760,
+          "endMs": 8965
+        },
+        {
+          "text": "发",
+          "startMs": 8975,
+          "endMs": 9108
+        },
+        {
+          "text": "预警",
+          "startMs": 9109,
+          "endMs": 9478
+        },
+        {
+          "text": "你",
+          "startMs": 9805,
+          "endMs": 10092
+        },
+        {
+          "text": "会",
+          "startMs": 10092,
+          "endMs": 10184
+        },
+        {
+          "text": "往",
+          "startMs": 10184,
+          "endMs": 10256
+        },
+        {
+          "text": "哪",
+          "startMs": 10266,
+          "endMs": 10389
+        },
+        {
+          "text": "跑",
+          "startMs": 10389,
+          "endMs": 10614
+        },
+        {
+          "text": "评论",
+          "startMs": 11076,
+          "endMs": 11435
+        },
+        {
+          "text": "区见",
+          "startMs": 11445,
+          "endMs": 11855
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav"
+  },
+  "bgmFile": "bgm/epic_breakthrough.mp3",
+  "totalDurationInFrames": 1587
+}

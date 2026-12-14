@@ -1,0 +1,1161 @@
+{
+  "slug": "decision-fatigue-trap",
+  "title": "为什么晚上特别容易冲动花钱和吵架？大脑早就没电了",
+  "shortTitle": "晚上总冲动花钱的科学真相",
+  "coverTitle": [
+    "晚上冲动花钱",
+    "大脑没电了！"
+  ],
+  "coverImage": "episodes/decision-fatigue-trap/images/brain_hero.jpg",
+  "coverChips": [
+    {
+      "icon": "🔋",
+      "label": "决策疲劳",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🧠",
+      "label": "前额叶罢工",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🛡️",
+      "label": "3招防踩坑",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⭐",
+      "label": "实用必藏",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "为什么白天冷静理智，一到晚上十点就忍不住狂下单、点夜宵，甚至为鸡毛蒜皮和家人吵架？心理学称之为“决策疲劳”：你负责理性刹车的大脑前额叶，经过一天上百次选择早就电量见底！",
+  "tags": [
+    "心理学",
+    "认知提升",
+    "决策疲劳",
+    "情绪管理",
+    "生活智慧"
+  ],
+  "pinQuestion": "看完这期你最大的感受是什么？评论区聊聊你的真实经历或看法，高赞留言我来一一回复！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "daily_hack",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "为什么白天冷静克制，一到晚上十点就管不住手狂下单、点夜宵，还特别容易跟家人拌嘴？不是你意志力差，是你大脑的理性电池早就耗光了！",
+      "visual": {
+        "kicker": "行为心理学 · 决策疲劳",
+        "emphasis": [
+          "一到晚上十点",
+          "不是你意志力差",
+          "理性电池早就耗光了"
+        ],
+        "redWords": [
+          "理性电池早就耗光了"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/decision-fatigue-trap/images/brain_hero.jpg",
+            "episodes/decision-fatigue-trap/images/fatigue_lock.jpg",
+            "episodes/decision-fatigue-trap/images/calm_mind.jpg"
+          ],
+          "fallbackImage": "episodes/decision-fatigue-trap/images/brain_hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🔋 为什么重要决定千万别在晚上做",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "晚上总忍不住乱花钱、发脾气？",
+            "tone": "white",
+            "at": "一到晚上十点"
+          },
+          {
+            "text": "不是意志力差，是大脑前额叶没电了！",
+            "tone": "yellow",
+            "at": "理性电池早就耗光了"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "理性电池早就耗光了",
+            "volume": 0.45
+          }
+        ]
+      },
+      "audioFile": "episodes/decision-fatigue-trap/scene-1-video-hook.mp3",
+      "durationInSeconds": 11.388,
+      "durationInFrames": 342,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "为什么",
+          "startMs": 92,
+          "endMs": 431
+        },
+        {
+          "text": "白天",
+          "startMs": 442,
+          "endMs": 739
+        },
+        {
+          "text": "冷静",
+          "startMs": 760,
+          "endMs": 1035
+        },
+        {
+          "text": "克制",
+          "startMs": 1046,
+          "endMs": 1470
+        },
+        {
+          "text": "一到",
+          "startMs": 1724,
+          "endMs": 1925
+        },
+        {
+          "text": "晚上",
+          "startMs": 1936,
+          "endMs": 2211
+        },
+        {
+          "text": "十点",
+          "startMs": 2222,
+          "endMs": 2730
+        },
+        {
+          "text": "就",
+          "startMs": 2825,
+          "endMs": 2984
+        },
+        {
+          "text": "管",
+          "startMs": 2984,
+          "endMs": 3111
+        },
+        {
+          "text": "不",
+          "startMs": 3122,
+          "endMs": 3196
+        },
+        {
+          "text": "住",
+          "startMs": 3196,
+          "endMs": 3281
+        },
+        {
+          "text": "手狂",
+          "startMs": 3292,
+          "endMs": 3578
+        },
+        {
+          "text": "下单",
+          "startMs": 3588,
+          "endMs": 3959
+        },
+        {
+          "text": "点",
+          "startMs": 4319,
+          "endMs": 4467
+        },
+        {
+          "text": "夜宵",
+          "startMs": 4478,
+          "endMs": 4849
+        },
+        {
+          "text": "还",
+          "startMs": 5145,
+          "endMs": 5304
+        },
+        {
+          "text": "特别",
+          "startMs": 5315,
+          "endMs": 5537
+        },
+        {
+          "text": "容易",
+          "startMs": 5548,
+          "endMs": 5718
+        },
+        {
+          "text": "跟",
+          "startMs": 5739,
+          "endMs": 5834
+        },
+        {
+          "text": "家人",
+          "startMs": 5844,
+          "endMs": 6066
+        },
+        {
+          "text": "拌嘴",
+          "startMs": 6078,
+          "endMs": 6491
+        },
+        {
+          "text": "不是",
+          "startMs": 6970,
+          "endMs": 7224
+        },
+        {
+          "text": "你",
+          "startMs": 7235,
+          "endMs": 7320
+        },
+        {
+          "text": "意志",
+          "startMs": 7320,
+          "endMs": 7500
+        },
+        {
+          "text": "力差",
+          "startMs": 7511,
+          "endMs": 7956
+        },
+        {
+          "text": "是",
+          "startMs": 8220,
+          "endMs": 8421
+        },
+        {
+          "text": "你",
+          "startMs": 8422,
+          "endMs": 8507
+        },
+        {
+          "text": "大脑",
+          "startMs": 8517,
+          "endMs": 8750
+        },
+        {
+          "text": "的",
+          "startMs": 8750,
+          "endMs": 8814
+        },
+        {
+          "text": "理性",
+          "startMs": 8835,
+          "endMs": 9068
+        },
+        {
+          "text": "电池",
+          "startMs": 9078,
+          "endMs": 9565
+        },
+        {
+          "text": "早就",
+          "startMs": 9661,
+          "endMs": 9968
+        },
+        {
+          "text": "耗光",
+          "startMs": 9979,
+          "endMs": 10276
+        },
+        {
+          "text": "了",
+          "startMs": 10275,
+          "endMs": 10455
+        }
+      ]
+    },
+    {
+      "id": "scene-2-collage-science",
+      "type": "collage",
+      "narration": "心理学有个残酷发现叫决策疲劳！从早上穿什么、吃什么、回哪条消息，你每做一次选择都在消耗前额叶能量。到了深夜，理性刹车失灵，大脑就会选最省力的冲动！",
+      "visual": {
+        "kicker": "前额叶电量告急",
+        "bgImage": "episodes/decision-fatigue-trap/images/fatigue_lock.jpg",
+        "emphasis": [
+          "决策疲劳",
+          "消耗前额叶能量",
+          "理性刹车失灵",
+          "最省力的冲动"
+        ],
+        "redWords": [
+          "理性刹车失灵"
+        ],
+        "collage": {
+          "masthead": "行为心理学特刊 · 原理篇",
+          "issue": "DECISION LAB 01",
+          "headline": "意志力不是无限的，它会像手机一样掉电",
+          "subhead": "拆解晚上疯狂踩坑的 3 个大脑瞬间",
+          "palette": "dark",
+          "stamp": {
+            "text": "电量见底",
+            "at": "理性刹车失灵"
+          },
+          "items": [
+            {
+              "tag": "耗电 01 · 琐碎选择",
+              "title": "一天上百个微小决定，悄悄抽干前额叶电量。",
+              "stat": "掉电",
+              "src": "episodes/decision-fatigue-trap/images/brain_hero.jpg",
+              "at": "消耗前额叶能量"
+            },
+            {
+              "tag": "后果 02 · 刹车失灵",
+              "title": "深夜前额叶罢工，直播间一喊倒计时立刻付款。",
+              "stat": "冲动买",
+              "src": "episodes/decision-fatigue-trap/images/fatigue_lock.jpg",
+              "at": "理性刹车失灵"
+            }
+          ],
+          "summary": {
+            "text": "没力气换位思考，一句小事就能点燃家庭吵架",
+            "at": "最省力的冲动"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "理性刹车失灵",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/decision-fatigue-trap/scene-2-collage-science.mp3",
+      "durationInSeconds": 13.684,
+      "durationInFrames": 411,
+      "startFrame": 342,
+      "words": [
+        {
+          "text": "心理学",
+          "startMs": 92,
+          "endMs": 653
+        },
+        {
+          "text": "有",
+          "startMs": 675,
+          "endMs": 760
+        },
+        {
+          "text": "个",
+          "startMs": 760,
+          "endMs": 813
+        },
+        {
+          "text": "残酷",
+          "startMs": 823,
+          "endMs": 1098
+        },
+        {
+          "text": "发现",
+          "startMs": 1109,
+          "endMs": 1586
+        },
+        {
+          "text": "叫",
+          "startMs": 1597,
+          "endMs": 1809
+        },
+        {
+          "text": "决策",
+          "startMs": 1830,
+          "endMs": 2127
+        },
+        {
+          "text": "疲劳",
+          "startMs": 2137,
+          "endMs": 2529
+        },
+        {
+          "text": "从",
+          "startMs": 3008,
+          "endMs": 3188
+        },
+        {
+          "text": "早上",
+          "startMs": 3199,
+          "endMs": 3421
+        },
+        {
+          "text": "穿",
+          "startMs": 3443,
+          "endMs": 3581
+        },
+        {
+          "text": "什么",
+          "startMs": 3580,
+          "endMs": 3887
+        },
+        {
+          "text": "吃",
+          "startMs": 4089,
+          "endMs": 4301
+        },
+        {
+          "text": "什么",
+          "startMs": 4301,
+          "endMs": 4555
+        },
+        {
+          "text": "回",
+          "startMs": 4778,
+          "endMs": 4905
+        },
+        {
+          "text": "哪",
+          "startMs": 4915,
+          "endMs": 5000
+        },
+        {
+          "text": "条",
+          "startMs": 5000,
+          "endMs": 5085
+        },
+        {
+          "text": "消息",
+          "startMs": 5095,
+          "endMs": 5434
+        },
+        {
+          "text": "你",
+          "startMs": 5699,
+          "endMs": 6441
+        },
+        {
+          "text": "每",
+          "startMs": 6451,
+          "endMs": 6610
+        },
+        {
+          "text": "做",
+          "startMs": 6610,
+          "endMs": 6684
+        },
+        {
+          "text": "一次",
+          "startMs": 6695,
+          "endMs": 6843
+        },
+        {
+          "text": "选择",
+          "startMs": 6854,
+          "endMs": 7331
+        },
+        {
+          "text": "都",
+          "startMs": 7426,
+          "endMs": 7553
+        },
+        {
+          "text": "在",
+          "startMs": 7553,
+          "endMs": 7638
+        },
+        {
+          "text": "消耗",
+          "startMs": 7648,
+          "endMs": 7902
+        },
+        {
+          "text": "前额",
+          "startMs": 7924,
+          "endMs": 8168
+        },
+        {
+          "text": "叶",
+          "startMs": 8167,
+          "endMs": 8273
+        },
+        {
+          "text": "能量",
+          "startMs": 8284,
+          "endMs": 8591
+        },
+        {
+          "text": "到",
+          "startMs": 9078,
+          "endMs": 9226
+        },
+        {
+          "text": "了",
+          "startMs": 9227,
+          "endMs": 9280
+        },
+        {
+          "text": "深夜",
+          "startMs": 9290,
+          "endMs": 9714
+        },
+        {
+          "text": "理性",
+          "startMs": 10011,
+          "endMs": 10329
+        },
+        {
+          "text": "刹车",
+          "startMs": 10339,
+          "endMs": 10583
+        },
+        {
+          "text": "失灵",
+          "startMs": 10593,
+          "endMs": 10996
+        },
+        {
+          "text": "大脑",
+          "startMs": 11261,
+          "endMs": 11568
+        },
+        {
+          "text": "就",
+          "startMs": 11578,
+          "endMs": 11673
+        },
+        {
+          "text": "会",
+          "startMs": 11674,
+          "endMs": 11748
+        },
+        {
+          "text": "选",
+          "startMs": 11758,
+          "endMs": 11906
+        },
+        {
+          "text": "最",
+          "startMs": 11928,
+          "endMs": 12108
+        },
+        {
+          "text": "省力",
+          "startMs": 12108,
+          "endMs": 12330
+        },
+        {
+          "text": "的",
+          "startMs": 12330,
+          "endMs": 12383
+        },
+        {
+          "text": "冲动",
+          "startMs": 12394,
+          "endMs": 12701
+        }
+      ]
+    },
+    {
+      "id": "scene-3-collage-tips",
+      "type": "collage",
+      "narration": "普通人怎么防踩坑？记住三条反制铁律！第一，大额消费和重大决定，绝不在晚上九点后拍板，放进购物车睡一觉再看；第二，把早饭和穿搭做成固定模板；第三，吵架放到明早聊！",
+      "visual": {
+        "kicker": "3 招保护大脑电量",
+        "bgImage": "episodes/decision-fatigue-trap/images/calm_mind.jpg",
+        "emphasis": [
+          "绝不在晚上九点后拍板",
+          "睡一觉再看",
+          "固定模板",
+          "吵架放到明早聊"
+        ],
+        "redWords": [
+          "睡一觉再看"
+        ],
+        "collage": {
+          "masthead": "行为心理学特刊 · 实战篇",
+          "issue": "DECISION LAB 02",
+          "headline": "学会这三招，省钱又省心",
+          "subhead": "把最清醒的脑力，留给真正值钱的决定",
+          "palette": "cream",
+          "stamp": {
+            "text": "睡一觉再定",
+            "at": "睡一觉再看"
+          },
+          "items": [
+            {
+              "tag": "第一招 · 24小时冷静",
+              "title": "晚上看中的东西先加购物车，明早 80% 都不想买了。",
+              "stat": "省大钱",
+              "src": "episodes/decision-fatigue-trap/images/fatigue_lock.jpg",
+              "at": "睡一觉再看"
+            },
+            {
+              "tag": "第二招 · 琐事模板化",
+              "title": "早餐穿搭流程固定下来，别在小事上浪费脑电。",
+              "stat": "省电量",
+              "src": "episodes/decision-fatigue-trap/images/brain_hero.jpg",
+              "at": "固定模板"
+            }
+          ],
+          "summary": {
+            "text": "晚上情绪上头绝不发长微信、不跟伴侣翻旧账",
+            "at": "吵架放到明早聊"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "吵架放到明早聊",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/decision-fatigue-trap/scene-3-collage-tips.mp3",
+      "durationInSeconds": 15.172,
+      "durationInFrames": 456,
+      "startFrame": 753,
+      "words": [
+        {
+          "text": "普通人",
+          "startMs": 92,
+          "endMs": 526
+        },
+        {
+          "text": "怎么",
+          "startMs": 548,
+          "endMs": 696
+        },
+        {
+          "text": "防",
+          "startMs": 707,
+          "endMs": 845
+        },
+        {
+          "text": "踩",
+          "startMs": 844,
+          "endMs": 992
+        },
+        {
+          "text": "坑",
+          "startMs": 993,
+          "endMs": 1279
+        },
+        {
+          "text": "记住",
+          "startMs": 1748,
+          "endMs": 2129
+        },
+        {
+          "text": "三",
+          "startMs": 2140,
+          "endMs": 2341
+        },
+        {
+          "text": "条",
+          "startMs": 2341,
+          "endMs": 2574
+        },
+        {
+          "text": "反制",
+          "startMs": 2595,
+          "endMs": 2828
+        },
+        {
+          "text": "铁律",
+          "startMs": 2839,
+          "endMs": 3273
+        },
+        {
+          "text": "第一",
+          "startMs": 3761,
+          "endMs": 4121
+        },
+        {
+          "text": "大额",
+          "startMs": 4481,
+          "endMs": 4778
+        },
+        {
+          "text": "消费",
+          "startMs": 4788,
+          "endMs": 5159
+        },
+        {
+          "text": "和",
+          "startMs": 5180,
+          "endMs": 5265
+        },
+        {
+          "text": "重大",
+          "startMs": 5275,
+          "endMs": 5497
+        },
+        {
+          "text": "决定",
+          "startMs": 5508,
+          "endMs": 5847
+        },
+        {
+          "text": "绝不",
+          "startMs": 6112,
+          "endMs": 6345
+        },
+        {
+          "text": "在",
+          "startMs": 6345,
+          "endMs": 6419
+        },
+        {
+          "text": "晚上",
+          "startMs": 6441,
+          "endMs": 6695
+        },
+        {
+          "text": "九点",
+          "startMs": 6706,
+          "endMs": 6939
+        },
+        {
+          "text": "后",
+          "startMs": 6939,
+          "endMs": 7045
+        },
+        {
+          "text": "拍板",
+          "startMs": 7055,
+          "endMs": 7426
+        },
+        {
+          "text": "放进",
+          "startMs": 7712,
+          "endMs": 8009
+        },
+        {
+          "text": "购物",
+          "startMs": 8019,
+          "endMs": 8422
+        },
+        {
+          "text": "车睡",
+          "startMs": 8517,
+          "endMs": 8867
+        },
+        {
+          "text": "一",
+          "startMs": 8877,
+          "endMs": 8941
+        },
+        {
+          "text": "觉",
+          "startMs": 8941,
+          "endMs": 9026
+        },
+        {
+          "text": "再",
+          "startMs": 9036,
+          "endMs": 9121
+        },
+        {
+          "text": "看",
+          "startMs": 9121,
+          "endMs": 9333
+        },
+        {
+          "text": "第二",
+          "startMs": 9650,
+          "endMs": 9989
+        },
+        {
+          "text": "把",
+          "startMs": 10233,
+          "endMs": 10350
+        },
+        {
+          "text": "早饭",
+          "startMs": 10360,
+          "endMs": 10710
+        },
+        {
+          "text": "和",
+          "startMs": 10720,
+          "endMs": 10805
+        },
+        {
+          "text": "穿",
+          "startMs": 10816,
+          "endMs": 11017
+        },
+        {
+          "text": "搭",
+          "startMs": 11017,
+          "endMs": 11261
+        },
+        {
+          "text": "做成",
+          "startMs": 11356,
+          "endMs": 11642
+        },
+        {
+          "text": "固定",
+          "startMs": 11663,
+          "endMs": 11885
+        },
+        {
+          "text": "模板",
+          "startMs": 11896,
+          "endMs": 12224
+        },
+        {
+          "text": "第三",
+          "startMs": 12521,
+          "endMs": 12913
+        },
+        {
+          "text": "吵架",
+          "startMs": 13083,
+          "endMs": 13464
+        },
+        {
+          "text": "放",
+          "startMs": 13475,
+          "endMs": 13602
+        },
+        {
+          "text": "到",
+          "startMs": 13602,
+          "endMs": 13697
+        },
+        {
+          "text": "明早",
+          "startMs": 13718,
+          "endMs": 13983
+        },
+        {
+          "text": "聊",
+          "startMs": 13983,
+          "endMs": 14216
+        }
+      ]
+    },
+    {
+      "id": "scene-4-media-summary",
+      "type": "media",
+      "narration": "很多让你后悔半年的话和花掉的冤枉钱，其实只要忍到第二天早上吃顿早饭，就全都不会发生！",
+      "visual": {
+        "kicker": "清醒忠告",
+        "title": "睡一觉，能过滤掉人生八成烂决定",
+        "titleAt": "忍到第二天早上",
+        "bgImage": "episodes/decision-fatigue-trap/images/calm_mind.jpg",
+        "emphasis": [
+          "后悔半年的话",
+          "冤枉钱",
+          "忍到第二天早上"
+        ],
+        "redWords": [
+          "忍到第二天早上"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 收藏这条护脑铁律 · 转给总在半夜下单的家人 👇",
+          "at": "忍到第二天早上",
+          "icon": "🔋",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/decision-fatigue-trap/images/calm_mind.jpg",
+          "aspect": "16:9",
+          "badge": "🔋 保护前额叶 · 拒绝深夜冲动",
+          "caption": "早上大脑满电做大事，晚上大脑没电只管早点睡觉",
+          "pan": "zoom-in",
+          "at": "忍到第二天早上"
+        },
+        "explain": {
+          "text": "给冲动加一道“过夜锁”，钱包和感情都会稳很多",
+          "at": "忍到第二天早上"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "忍到第二天早上",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/decision-fatigue-trap/scene-4-media-summary.mp3",
+      "durationInSeconds": 7.684,
+      "durationInFrames": 231,
+      "startFrame": 1209,
+      "words": [
+        {
+          "text": "很多",
+          "startMs": 92,
+          "endMs": 622
+        },
+        {
+          "text": "让",
+          "startMs": 728,
+          "endMs": 887
+        },
+        {
+          "text": "你",
+          "startMs": 887,
+          "endMs": 951
+        },
+        {
+          "text": "后悔",
+          "startMs": 972,
+          "endMs": 1258
+        },
+        {
+          "text": "半年",
+          "startMs": 1268,
+          "endMs": 1522
+        },
+        {
+          "text": "的话",
+          "startMs": 1533,
+          "endMs": 1936
+        },
+        {
+          "text": "和",
+          "startMs": 2031,
+          "endMs": 2169
+        },
+        {
+          "text": "花",
+          "startMs": 2179,
+          "endMs": 2370
+        },
+        {
+          "text": "掉",
+          "startMs": 2370,
+          "endMs": 2455
+        },
+        {
+          "text": "的",
+          "startMs": 2455,
+          "endMs": 2508
+        },
+        {
+          "text": "冤枉",
+          "startMs": 2518,
+          "endMs": 2772
+        },
+        {
+          "text": "钱",
+          "startMs": 2772,
+          "endMs": 3090
+        },
+        {
+          "text": "其实",
+          "startMs": 3493,
+          "endMs": 3779
+        },
+        {
+          "text": "只要",
+          "startMs": 3800,
+          "endMs": 3959
+        },
+        {
+          "text": "忍到",
+          "startMs": 3970,
+          "endMs": 4235
+        },
+        {
+          "text": "第二",
+          "startMs": 4256,
+          "endMs": 4447
+        },
+        {
+          "text": "天",
+          "startMs": 4446,
+          "endMs": 4616
+        },
+        {
+          "text": "早上",
+          "startMs": 4626,
+          "endMs": 4891
+        },
+        {
+          "text": "吃",
+          "startMs": 4912,
+          "endMs": 5050
+        },
+        {
+          "text": "顿",
+          "startMs": 5050,
+          "endMs": 5167
+        },
+        {
+          "text": "早饭",
+          "startMs": 5177,
+          "endMs": 5569
+        },
+        {
+          "text": "就",
+          "startMs": 5802,
+          "endMs": 5908
+        },
+        {
+          "text": "全都",
+          "startMs": 5919,
+          "endMs": 6226
+        },
+        {
+          "text": "不会",
+          "startMs": 6226,
+          "endMs": 6374
+        },
+        {
+          "text": "发生",
+          "startMs": 6385,
+          "endMs": 6713
+        }
+      ]
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你晚上冲动下单后悔过吗？中招扣一，超冷静扣二，转给爱熬夜下单的家人！",
+      "visual": {
+        "kicker": "AI风向标 · 实用心理学",
+        "bgImage": "episodes/decision-fatigue-trap/images/brain_hero.jpg",
+        "emphasis": [
+          "中招扣一",
+          "超冷静扣二",
+          "爱熬夜下单的家人"
+        ],
+        "engagePrompt": {
+          "text": "中招扣 1 / 超冷静扣 2 · 转给爱熬夜下单的家人 🔋",
+          "at": "中招扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "决策疲劳：一天琐碎选择耗光大脑前额叶电量",
+            "tone": "yellow"
+          },
+          {
+            "text": "晚上 9 点后理性刹车失灵，最易冲动花钱吵架",
+            "tone": "cyan"
+          },
+          {
+            "text": "反制铁律：大事与大额消费一律睡一觉再决定",
+            "tone": "green"
+          }
+        ],
+        "question": "你有没有晚上冲动下单第二天就后悔的经历？中招扣 1，超冷静扣 2，转给家人提醒一下！",
+        "cta": "点个「推荐」👍 · 关注 AI风向标"
+      },
+      "audioFile": "episodes/decision-fatigue-trap/scene-5-outro.mp3",
+      "durationInSeconds": 6.97,
+      "durationInFrames": 210,
+      "startFrame": 1440,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 92,
+          "endMs": 230
+        },
+        {
+          "text": "晚上",
+          "startMs": 241,
+          "endMs": 516
+        },
+        {
+          "text": "冲动",
+          "startMs": 537,
+          "endMs": 759
+        },
+        {
+          "text": "下单",
+          "startMs": 770,
+          "endMs": 1098
+        },
+        {
+          "text": "后悔",
+          "startMs": 1120,
+          "endMs": 1438
+        },
+        {
+          "text": "过",
+          "startMs": 1438,
+          "endMs": 1586
+        },
+        {
+          "text": "吗",
+          "startMs": 1586,
+          "endMs": 1808
+        },
+        {
+          "text": "中招",
+          "startMs": 2278,
+          "endMs": 2670
+        },
+        {
+          "text": "扣",
+          "startMs": 2680,
+          "endMs": 2892
+        },
+        {
+          "text": "一",
+          "startMs": 2892,
+          "endMs": 3146
+        },
+        {
+          "text": "超",
+          "startMs": 3379,
+          "endMs": 3633
+        },
+        {
+          "text": "冷",
+          "startMs": 3633,
+          "endMs": 3771
+        },
+        {
+          "text": "静扣",
+          "startMs": 3782,
+          "endMs": 4110
+        },
+        {
+          "text": "二",
+          "startMs": 4110,
+          "endMs": 4301
+        },
+        {
+          "text": "转给",
+          "startMs": 4597,
+          "endMs": 4883
+        },
+        {
+          "text": "爱熬夜",
+          "startMs": 4905,
+          "endMs": 5297
+        },
+        {
+          "text": "下单",
+          "startMs": 5307,
+          "endMs": 5582
+        },
+        {
+          "text": "的",
+          "startMs": 5583,
+          "endMs": 5647
+        },
+        {
+          "text": "家人",
+          "startMs": 5657,
+          "endMs": 5964
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/daily_hack.mp3",
+  "totalDurationInFrames": 1650
+}

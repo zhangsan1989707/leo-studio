@@ -1,0 +1,1174 @@
+{
+  "slug": "moon-footprints-forever",
+  "title": "登月57年了，月球上的脚印为何至今没消失？",
+  "shortTitle": "月球脚印57年为何不消失",
+  "coverTitle": [
+    "登月57年了",
+    "脚印竟还在！"
+  ],
+  "topic": "NASA 1969年阿波罗11号真实实拍揭秘：月球没有大气、没有风雨也没有水流，宇航员留下的脚印能完整保存上百万年！",
+  "tags": [
+    "航天科普",
+    "宇宙冷知识",
+    "NASA实拍",
+    "反常识科普",
+    "涨知识"
+  ],
+  "pinQuestion": "你觉得人类下一次重返月球时，最先去打卡 1969 年脚印（扣 1），还是直接建月球基地（扣 2）？转给航天迷朋友看看！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "五十七年前阿波罗宇航员在月球踩下的那串脚印，直到今天居然还清晰得像刚踩上去一样！而且它们还能原封不动保留上百万年！",
+      "visual": {
+        "kicker": "宇宙级时间胶囊",
+        "emphasis": [
+          "五十七年前",
+          "刚踩上去一样",
+          "上百万年"
+        ],
+        "redWords": [
+          "上百万年"
+        ],
+        "video": {
+          "src": "episodes/moon-footprints-forever/clips/clip1_moon_step.mp4",
+          "fallbackImage": "episodes/moon-footprints-forever/images/moon_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：深邃漆黑星空下的月球表面，宇航靴慢动作踩进细腻银灰月尘，留下极其清晰锐利的鞋纹印记，背景升起湛蓝地球",
+          "layout": "fullscreen",
+          "badge": "🌕 月球奇观",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "登月已经 57 年了！",
+            "tone": "white",
+            "at": "五十七年前"
+          },
+          {
+            "text": "月球脚印竟清晰如初！",
+            "tone": "yellow",
+            "at": "刚踩上去一样"
+          },
+          {
+            "text": "还能保存上百万年！",
+            "tone": "red",
+            "at": "上百万年"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "五十七年前",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "上百万年",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/moon-footprints-forever/scene-1-video-hook.mp3",
+      "durationInSeconds": 10.404,
+      "durationInFrames": 313,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "五十七",
+          "startMs": 91,
+          "endMs": 494
+        },
+        {
+          "text": "年",
+          "startMs": 494,
+          "endMs": 628
+        },
+        {
+          "text": "前",
+          "startMs": 628,
+          "endMs": 928
+        },
+        {
+          "text": "阿波罗宇航员",
+          "startMs": 1011,
+          "endMs": 1930
+        },
+        {
+          "text": "在",
+          "startMs": 2023,
+          "endMs": 2157
+        },
+        {
+          "text": "月球",
+          "startMs": 2168,
+          "endMs": 2426
+        },
+        {
+          "text": "踩下",
+          "startMs": 2436,
+          "endMs": 2736
+        },
+        {
+          "text": "的",
+          "startMs": 2736,
+          "endMs": 2788
+        },
+        {
+          "text": "那",
+          "startMs": 2808,
+          "endMs": 2880
+        },
+        {
+          "text": "串",
+          "startMs": 2881,
+          "endMs": 3015
+        },
+        {
+          "text": "脚印",
+          "startMs": 3025,
+          "endMs": 3314
+        },
+        {
+          "text": "直到",
+          "startMs": 3676,
+          "endMs": 3945
+        },
+        {
+          "text": "今天",
+          "startMs": 3955,
+          "endMs": 4348
+        },
+        {
+          "text": "居然",
+          "startMs": 4430,
+          "endMs": 4647
+        },
+        {
+          "text": "还",
+          "startMs": 4657,
+          "endMs": 4771
+        },
+        {
+          "text": "清晰",
+          "startMs": 4781,
+          "endMs": 5132
+        },
+        {
+          "text": "得",
+          "startMs": 5133,
+          "endMs": 5288
+        },
+        {
+          "text": "像",
+          "startMs": 5381,
+          "endMs": 5567
+        },
+        {
+          "text": "刚",
+          "startMs": 5577,
+          "endMs": 5742
+        },
+        {
+          "text": "踩",
+          "startMs": 5742,
+          "endMs": 5876
+        },
+        {
+          "text": "上去",
+          "startMs": 5876,
+          "endMs": 6103
+        },
+        {
+          "text": "一样",
+          "startMs": 6114,
+          "endMs": 6331
+        },
+        {
+          "text": "而且",
+          "startMs": 6798,
+          "endMs": 7294
+        },
+        {
+          "text": "它们",
+          "startMs": 7386,
+          "endMs": 7655
+        },
+        {
+          "text": "还",
+          "startMs": 7665,
+          "endMs": 7779
+        },
+        {
+          "text": "能",
+          "startMs": 7779,
+          "endMs": 7851
+        },
+        {
+          "text": "原封不动",
+          "startMs": 7872,
+          "endMs": 8440
+        },
+        {
+          "text": "保留",
+          "startMs": 8523,
+          "endMs": 8812
+        },
+        {
+          "text": "上",
+          "startMs": 8812,
+          "endMs": 8926
+        },
+        {
+          "text": "百万年",
+          "startMs": 8936,
+          "endMs": 9494
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-nasa",
+      "type": "media",
+      "narration": "看这张 1969 年 NASA 真实实拍原图！巴兹奥尔德林踩在月壤上的每一道鞋底纹路都锐利如刀刻，仿佛时间在那一刻彻底静止了！",
+      "visual": {
+        "kicker": "NASA 1969 真实原图",
+        "title": "阿波罗 11 号实拍：锐利如刀刻的脚印",
+        "titleAt": "真实实拍原图",
+        "emphasis": [
+          "1969 年",
+          "真实实拍原图",
+          "锐利如刀刻",
+          "彻底静止"
+        ],
+        "redWords": [
+          "彻底静止"
+        ],
+        "engagePrompt": {
+          "text": "你以前知道月球脚印不会消失吗？知道扣 1 / 不知道扣 2 👇",
+          "at": "彻底静止",
+          "icon": "🌕",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/moon-footprints-forever/images/nasa_bootprint_real.jpg",
+          "badge": "📸 NASA 1969 实拍原图",
+          "caption": "Apollo 11 · Buzz Aldrin 月球脚印原始档案照片",
+          "aspect": "1:1",
+          "pan": "zoom-in",
+          "at": "真实实拍原图"
+        },
+        "explain": {
+          "text": "没有任何水流、狂风或板块运动去抹平这串人类印记",
+          "at": "锐利如刀刻"
+        }
+      },
+      "audioFile": "episodes/moon-footprints-forever/scene-2-media-nasa.mp3",
+      "durationInSeconds": 10.516,
+      "durationInFrames": 316,
+      "startFrame": 313,
+      "words": [
+        {
+          "text": "看",
+          "startMs": 91,
+          "endMs": 246
+        },
+        {
+          "text": "这",
+          "startMs": 257,
+          "endMs": 350
+        },
+        {
+          "text": "张",
+          "startMs": 350,
+          "endMs": 526
+        },
+        {
+          "text": "1969",
+          "startMs": 546,
+          "endMs": 1104
+        },
+        {
+          "text": "年",
+          "startMs": 1104,
+          "endMs": 1404
+        },
+        {
+          "text": "NASA",
+          "startMs": 1486,
+          "endMs": 2003
+        },
+        {
+          "text": "真实实",
+          "startMs": 2023,
+          "endMs": 2529
+        },
+        {
+          "text": "拍",
+          "startMs": 2529,
+          "endMs": 2663
+        },
+        {
+          "text": "原图",
+          "startMs": 2674,
+          "endMs": 3036
+        },
+        {
+          "text": "巴兹奥尔德",
+          "startMs": 3502,
+          "endMs": 4173
+        },
+        {
+          "text": "林",
+          "startMs": 4174,
+          "endMs": 4432
+        },
+        {
+          "text": "踩",
+          "startMs": 4525,
+          "endMs": 4732
+        },
+        {
+          "text": "在",
+          "startMs": 4731,
+          "endMs": 4803
+        },
+        {
+          "text": "月",
+          "startMs": 4814,
+          "endMs": 4979
+        },
+        {
+          "text": "壤",
+          "startMs": 4979,
+          "endMs": 5113
+        },
+        {
+          "text": "上",
+          "startMs": 5114,
+          "endMs": 5217
+        },
+        {
+          "text": "的",
+          "startMs": 5217,
+          "endMs": 5269
+        },
+        {
+          "text": "每",
+          "startMs": 5289,
+          "endMs": 5423
+        },
+        {
+          "text": "一",
+          "startMs": 5424,
+          "endMs": 5507
+        },
+        {
+          "text": "道",
+          "startMs": 5506,
+          "endMs": 5599
+        },
+        {
+          "text": "鞋底",
+          "startMs": 5620,
+          "endMs": 5878
+        },
+        {
+          "text": "纹路",
+          "startMs": 5888,
+          "endMs": 6250
+        },
+        {
+          "text": "都",
+          "startMs": 6343,
+          "endMs": 6498
+        },
+        {
+          "text": "锐利",
+          "startMs": 6508,
+          "endMs": 6735
+        },
+        {
+          "text": "如",
+          "startMs": 6746,
+          "endMs": 6839
+        },
+        {
+          "text": "刀刻",
+          "startMs": 6839,
+          "endMs": 7211
+        },
+        {
+          "text": "仿佛",
+          "startMs": 7510,
+          "endMs": 7789
+        },
+        {
+          "text": "时间",
+          "startMs": 7800,
+          "endMs": 8100
+        },
+        {
+          "text": "在",
+          "startMs": 8120,
+          "endMs": 8192
+        },
+        {
+          "text": "那",
+          "startMs": 8202,
+          "endMs": 8285
+        },
+        {
+          "text": "一刻",
+          "startMs": 8285,
+          "endMs": 8605
+        },
+        {
+          "text": "彻底",
+          "startMs": 8698,
+          "endMs": 9111
+        },
+        {
+          "text": "静止",
+          "startMs": 9122,
+          "endMs": 9411
+        },
+        {
+          "text": "了",
+          "startMs": 9411,
+          "endMs": 9587
+        }
+      ]
+    },
+    {
+      "id": "scene-3-stickman-why",
+      "type": "stickman",
+      "narration": "为什么在地球海滩走两步脚印几秒就没了，月球却能定格百万年？因为月球几乎是纯真空，没有风、没有雨，而且月尘颗粒全是锋利锯齿，踩实就会死死咬合！",
+      "visual": {
+        "kicker": "两大物理真相",
+        "title": "无风无雨 + 锯齿状月尘死死咬合！",
+        "titleAt": "几乎是纯真空",
+        "emphasis": [
+          "几乎是纯真空",
+          "没有风",
+          "锋利锯齿",
+          "死死咬合"
+        ],
+        "redWords": [
+          "死死咬合"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "好奇路人",
+          "stageTag": "物理拆解",
+          "beats": [
+            {
+              "at": "几乎是纯真空",
+              "speaker": "guest",
+              "pose": "think",
+              "face": "think",
+              "bubble": "地球沙漠风一吹脚印就没了，月球居然没风？",
+              "prop": "card",
+              "propEmoji": "🌬️",
+              "propTitle": "地球 vs 月球",
+              "propText": "月球无大气层、无液态水、无地质板块侵蚀"
+            },
+            {
+              "at": "锋利锯齿",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "月尘没被风磨圆，像微观玻璃碎渣一样互锁成型！",
+              "prop": "lightbulb",
+              "propEmoji": "🔬",
+              "propTitle": "自带“定型胶”效果",
+              "propText": "宇航靴一踩下去，颗粒尖角彼此卡死，纹丝不动",
+              "tone": "yellow"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/moon-footprints-forever/scene-3-stickman-why.mp3",
+      "durationInSeconds": 12.916,
+      "durationInFrames": 388,
+      "startFrame": 629,
+      "words": [
+        {
+          "text": "为什么",
+          "startMs": 91,
+          "endMs": 391
+        },
+        {
+          "text": "在",
+          "startMs": 412,
+          "endMs": 495
+        },
+        {
+          "text": "地球",
+          "startMs": 505,
+          "endMs": 763
+        },
+        {
+          "text": "海滩",
+          "startMs": 773,
+          "endMs": 1197
+        },
+        {
+          "text": "走",
+          "startMs": 1217,
+          "endMs": 1351
+        },
+        {
+          "text": "两步",
+          "startMs": 1362,
+          "endMs": 1631
+        },
+        {
+          "text": "脚印",
+          "startMs": 1641,
+          "endMs": 2013
+        },
+        {
+          "text": "几",
+          "startMs": 2095,
+          "endMs": 2260
+        },
+        {
+          "text": "秒",
+          "startMs": 2261,
+          "endMs": 2385
+        },
+        {
+          "text": "就",
+          "startMs": 2395,
+          "endMs": 2498
+        },
+        {
+          "text": "没",
+          "startMs": 2498,
+          "endMs": 2684
+        },
+        {
+          "text": "了",
+          "startMs": 2684,
+          "endMs": 2849
+        },
+        {
+          "text": "月球",
+          "startMs": 3252,
+          "endMs": 3676
+        },
+        {
+          "text": "却",
+          "startMs": 3697,
+          "endMs": 3800
+        },
+        {
+          "text": "能",
+          "startMs": 3800,
+          "endMs": 3893
+        },
+        {
+          "text": "定格",
+          "startMs": 3903,
+          "endMs": 4099
+        },
+        {
+          "text": "百万年",
+          "startMs": 4120,
+          "endMs": 4678
+        },
+        {
+          "text": "因为",
+          "startMs": 5145,
+          "endMs": 5341
+        },
+        {
+          "text": "月球",
+          "startMs": 5351,
+          "endMs": 5806
+        },
+        {
+          "text": "几乎",
+          "startMs": 5826,
+          "endMs": 6115
+        },
+        {
+          "text": "是",
+          "startMs": 6116,
+          "endMs": 6199
+        },
+        {
+          "text": "纯",
+          "startMs": 6219,
+          "endMs": 6374
+        },
+        {
+          "text": "真空",
+          "startMs": 6374,
+          "endMs": 6736
+        },
+        {
+          "text": "没有",
+          "startMs": 6890,
+          "endMs": 7117
+        },
+        {
+          "text": "风",
+          "startMs": 7118,
+          "endMs": 7356
+        },
+        {
+          "text": "没有",
+          "startMs": 7552,
+          "endMs": 7800
+        },
+        {
+          "text": "雨",
+          "startMs": 7800,
+          "endMs": 8007
+        },
+        {
+          "text": "而且",
+          "startMs": 8347,
+          "endMs": 8843
+        },
+        {
+          "text": "月尘",
+          "startMs": 8936,
+          "endMs": 9267
+        },
+        {
+          "text": "颗粒",
+          "startMs": 9277,
+          "endMs": 9546
+        },
+        {
+          "text": "全",
+          "startMs": 9566,
+          "endMs": 9793
+        },
+        {
+          "text": "是",
+          "startMs": 9793,
+          "endMs": 9886
+        },
+        {
+          "text": "锋利",
+          "startMs": 9897,
+          "endMs": 10135
+        },
+        {
+          "text": "锯齿",
+          "startMs": 10145,
+          "endMs": 10538
+        },
+        {
+          "text": "踩实",
+          "startMs": 10723,
+          "endMs": 11095
+        },
+        {
+          "text": "就",
+          "startMs": 11105,
+          "endMs": 11177
+        },
+        {
+          "text": "会",
+          "startMs": 11178,
+          "endMs": 11271
+        },
+        {
+          "text": "死死咬合",
+          "startMs": 11291,
+          "endMs": 11963
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-meteor",
+      "type": "video",
+      "narration": "唯一能慢慢抹掉它们的，是宇宙深处以每秒几十公里砸下来的微陨石！科学家估算，要彻底磨平这些脚印，至少需要一百万到一千万年！",
+      "visual": {
+        "kicker": "宇宙级慢动作抹除",
+        "title": "唯一对手：高速微陨石轰击（耗时百万年）",
+        "titleAt": "微陨石",
+        "emphasis": [
+          "每秒几十公里",
+          "微陨石",
+          "一百万到一千万年"
+        ],
+        "redWords": [
+          "一百万到一千万年"
+        ],
+        "video": {
+          "src": "episodes/moon-footprints-forever/clips/clip2_micrometeorites.mp4",
+          "fallbackImage": "episodes/moon-footprints-forever/images/moon_meteor_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：月球寂静荒原上空，极细微的发光宇宙微陨石尘埃在漫长星轨流转中偶尔撞击月面激起微小尘雾",
+          "layout": "framed",
+          "badge": "☄️ 微陨石侵蚀",
+          "caption": "太阳风 + 微陨石缓慢风化，需数百万年才能抹平",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "一百万到一千万年",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/moon-footprints-forever/scene-4-video-meteor.mp3",
+      "durationInSeconds": 10.324,
+      "durationInFrames": 310,
+      "startFrame": 1017,
+      "words": [
+        {
+          "text": "唯一",
+          "startMs": 91,
+          "endMs": 380
+        },
+        {
+          "text": "能",
+          "startMs": 391,
+          "endMs": 484
+        },
+        {
+          "text": "慢慢",
+          "startMs": 505,
+          "endMs": 722
+        },
+        {
+          "text": "抹掉",
+          "startMs": 732,
+          "endMs": 1052
+        },
+        {
+          "text": "它们",
+          "startMs": 1062,
+          "endMs": 1289
+        },
+        {
+          "text": "的",
+          "startMs": 1290,
+          "endMs": 1517
+        },
+        {
+          "text": "是",
+          "startMs": 1806,
+          "endMs": 1982
+        },
+        {
+          "text": "宇宙",
+          "startMs": 1992,
+          "endMs": 2250
+        },
+        {
+          "text": "深处",
+          "startMs": 2261,
+          "endMs": 2736
+        },
+        {
+          "text": "以",
+          "startMs": 2829,
+          "endMs": 2943
+        },
+        {
+          "text": "每",
+          "startMs": 2953,
+          "endMs": 3098
+        },
+        {
+          "text": "秒",
+          "startMs": 3098,
+          "endMs": 3253
+        },
+        {
+          "text": "几十",
+          "startMs": 3273,
+          "endMs": 3552
+        },
+        {
+          "text": "公里",
+          "startMs": 3552,
+          "endMs": 3800
+        },
+        {
+          "text": "砸",
+          "startMs": 3821,
+          "endMs": 3976
+        },
+        {
+          "text": "下来",
+          "startMs": 3976,
+          "endMs": 4141
+        },
+        {
+          "text": "的",
+          "startMs": 4141,
+          "endMs": 4203
+        },
+        {
+          "text": "微陨石",
+          "startMs": 4224,
+          "endMs": 4730
+        },
+        {
+          "text": "科学家",
+          "startMs": 5196,
+          "endMs": 5599
+        },
+        {
+          "text": "估算",
+          "startMs": 5610,
+          "endMs": 5972
+        },
+        {
+          "text": "要",
+          "startMs": 6250,
+          "endMs": 6384
+        },
+        {
+          "text": "彻底",
+          "startMs": 6395,
+          "endMs": 6695
+        },
+        {
+          "text": "磨平",
+          "startMs": 6705,
+          "endMs": 6953
+        },
+        {
+          "text": "这些",
+          "startMs": 6973,
+          "endMs": 7138
+        },
+        {
+          "text": "脚印",
+          "startMs": 7149,
+          "endMs": 7500
+        },
+        {
+          "text": "至少",
+          "startMs": 7810,
+          "endMs": 8089
+        },
+        {
+          "text": "需要",
+          "startMs": 8099,
+          "endMs": 8275
+        },
+        {
+          "text": "一百万",
+          "startMs": 8295,
+          "endMs": 8667
+        },
+        {
+          "text": "到",
+          "startMs": 8667,
+          "endMs": 8770
+        },
+        {
+          "text": "一千万",
+          "startMs": 8781,
+          "endMs": 9163
+        },
+        {
+          "text": "年",
+          "startMs": 9163,
+          "endMs": 9370
+        }
+      ]
+    },
+    {
+      "id": "scene-5-media-aldrin",
+      "type": "media",
+      "narration": "换句话说，哪怕人类文明再过十万年回头看，1969 年那个夏天留下的足迹，依然静静躺在宁静海等待我们重逢！",
+      "visual": {
+        "kicker": "人类浪漫足迹",
+        "title": "跨越百万年的「宁静海」时间胶囊",
+        "titleAt": "宁静海",
+        "emphasis": [
+          "十万年",
+          "1969 年",
+          "宁静海"
+        ],
+        "redWords": [
+          "静静躺在"
+        ],
+        "media": {
+          "src": "episodes/moon-footprints-forever/images/nasa_aldrin_real.jpg",
+          "badge": "📸 NASA 阿波罗 11 号实拍",
+          "caption": "面罩中清晰倒映着阿姆斯特朗与登月舱",
+          "aspect": "1:1",
+          "pan": "zoom-out",
+          "at": "1969 年"
+        },
+        "explain": {
+          "text": "这或许是人类在宇宙中留下最持久的一封时间情书",
+          "at": "宁静海"
+        }
+      },
+      "audioFile": "episodes/moon-footprints-forever/scene-5-media-aldrin.mp3",
+      "durationInSeconds": 8.668,
+      "durationInFrames": 261,
+      "startFrame": 1327,
+      "words": [
+        {
+          "text": "换句话说",
+          "startMs": 91,
+          "endMs": 824
+        },
+        {
+          "text": "哪怕",
+          "startMs": 1176,
+          "endMs": 1476
+        },
+        {
+          "text": "人类",
+          "startMs": 1496,
+          "endMs": 1682
+        },
+        {
+          "text": "文明",
+          "startMs": 1693,
+          "endMs": 2034
+        },
+        {
+          "text": "再",
+          "startMs": 2054,
+          "endMs": 2178
+        },
+        {
+          "text": "过",
+          "startMs": 2178,
+          "endMs": 2250
+        },
+        {
+          "text": "十万",
+          "startMs": 2261,
+          "endMs": 2612
+        },
+        {
+          "text": "年",
+          "startMs": 2612,
+          "endMs": 2705
+        },
+        {
+          "text": "回头",
+          "startMs": 2726,
+          "endMs": 2943
+        },
+        {
+          "text": "看",
+          "startMs": 2943,
+          "endMs": 3160
+        },
+        {
+          "text": "1969",
+          "startMs": 3480,
+          "endMs": 4058
+        },
+        {
+          "text": "年",
+          "startMs": 4058,
+          "endMs": 4192
+        },
+        {
+          "text": "那个夏天",
+          "startMs": 4213,
+          "endMs": 4637
+        },
+        {
+          "text": "留下",
+          "startMs": 4657,
+          "endMs": 4853
+        },
+        {
+          "text": "的",
+          "startMs": 4854,
+          "endMs": 4916
+        },
+        {
+          "text": "足迹",
+          "startMs": 4926,
+          "endMs": 5298
+        },
+        {
+          "text": "依然",
+          "startMs": 5525,
+          "endMs": 5835
+        },
+        {
+          "text": "静静",
+          "startMs": 5856,
+          "endMs": 6094
+        },
+        {
+          "text": "躺",
+          "startMs": 6104,
+          "endMs": 6269
+        },
+        {
+          "text": "在",
+          "startMs": 6269,
+          "endMs": 6352
+        },
+        {
+          "text": "宁静海",
+          "startMs": 6372,
+          "endMs": 6878
+        },
+        {
+          "text": "等待",
+          "startMs": 6961,
+          "endMs": 7188
+        },
+        {
+          "text": "我们",
+          "startMs": 7199,
+          "endMs": 7323
+        },
+        {
+          "text": "重逢",
+          "startMs": 7333,
+          "endMs": 7726
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "太浪漫了吧！点个推荐，转给喜欢星辰大海的朋友一起看看！",
+      "visual": {
+        "kicker": "硬核航天科普",
+        "emphasis": [
+          "点个推荐",
+          "星辰大海"
+        ],
+        "engagePrompt": {
+          "text": "👍 点个推荐 · 转给爱看宇宙的朋友！",
+          "at": "点个推荐",
+          "icon": "❤️",
+          "tone": "red"
+        },
+        "checklist": [
+          {
+            "text": "月球无风无雨无水流，没有任何天气抹平脚印",
+            "tone": "yellow"
+          },
+          {
+            "text": "月尘微观呈锋利锯齿状，踩实后会牢牢互锁定型",
+            "tone": "cyan"
+          },
+          {
+            "text": "仅靠微陨石极慢风化，脚印能保存 100万~1000万年",
+            "tone": "green"
+          }
+        ],
+        "question": "重返月球时，你最想先去打卡 1969 年老脚印（扣 1）还是直接建基地（扣 2）？",
+        "cta": "点个推荐 · 转给朋友"
+      },
+      "audioFile": "episodes/moon-footprints-forever/scene-6-outro.mp3",
+      "durationInSeconds": 5.29,
+      "durationInFrames": 159,
+      "startFrame": 1588,
+      "words": [
+        {
+          "text": "太",
+          "startMs": 91,
+          "endMs": 318
+        },
+        {
+          "text": "浪漫",
+          "startMs": 319,
+          "endMs": 536
+        },
+        {
+          "text": "了",
+          "startMs": 536,
+          "endMs": 598
+        },
+        {
+          "text": "吧",
+          "startMs": 598,
+          "endMs": 918
+        },
+        {
+          "text": "点",
+          "startMs": 1374,
+          "endMs": 1519
+        },
+        {
+          "text": "个",
+          "startMs": 1519,
+          "endMs": 1571
+        },
+        {
+          "text": "推荐",
+          "startMs": 1581,
+          "endMs": 1974
+        },
+        {
+          "text": "转给",
+          "startMs": 2262,
+          "endMs": 2510
+        },
+        {
+          "text": "喜欢",
+          "startMs": 2521,
+          "endMs": 2738
+        },
+        {
+          "text": "星辰大海",
+          "startMs": 2758,
+          "endMs": 3264
+        },
+        {
+          "text": "的",
+          "startMs": 3264,
+          "endMs": 3316
+        },
+        {
+          "text": "朋友",
+          "startMs": 3326,
+          "endMs": 3677
+        },
+        {
+          "text": "一起",
+          "startMs": 3771,
+          "endMs": 3978
+        },
+        {
+          "text": "看看",
+          "startMs": 3988,
+          "endMs": 4308
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/suspense_reveal.mp3",
+  "totalDurationInFrames": 1747
+}

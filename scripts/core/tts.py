@@ -25,6 +25,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import audio_synth  # noqa: E402
 import bgm_library  # noqa: E402
 
+from .douyin_bgm import is_douyin_bgm_spec, resolve_douyin_bgm
 from .validator import resolve_theme, validate_script
 
 # 中文配音多音字自动纠音映射表（Edge-TTS 会转义 SSML 标签，故采用“同音等长汉字替读 + 字幕还原原字”方案）
@@ -88,12 +89,18 @@ def resolve_bgm_file(bgm_name: str | None) -> str:
     """Resolve reusable BGM from public/bgm/ (lazy-build single track when specified)."""
     BGM_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 1. 指定具体曲目：优先直接命中或按需懒生成单首，避免全量构建 24 首
+    # 1. 指定具体曲目：优先支持 douyin: / douyin_bgm/ 抖音收藏曲库，其次 public/bgm/ 或按需懒生成
     if bgm_name is not None and bgm_name.strip().lower() not in ("", "random", "auto"):
         name = bgm_name.strip()
+        if is_douyin_bgm_spec(name):
+            dy_rel, dy_meta = resolve_douyin_bgm(name)
+            if dy_rel is not None:
+                bpm_info = f" ({dy_meta['bpm']} BPM)" if dy_meta and dy_meta.get("bpm") else ""
+                print(f"  🎵 已选用抖音收藏 BGM: {Path(dy_rel).name}{bpm_info}")
+                return dy_rel
         if name.startswith("bgm/"):
             name = name[4:]
-        for cand in (BGM_DIR / name, BGM_DIR / f"{name}.mp3", BGM_DIR / f"{name}.wav"):
+        for cand in (BGM_DIR / name, BGM_DIR / f"{name}.mp3", BGM_DIR / f"{name}.m4a", BGM_DIR / f"{name}.wav"):
             if cand.exists() and cand.stat().st_size > 0:
                 return f"bgm/{cand.name}"
         stem = Path(name).stem

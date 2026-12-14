@@ -1,0 +1,1133 @@
+{
+  "slug": "unlimited-ocr-baidu",
+  "title": "3.3万星神器！百度开源长文档OCR",
+  "shortTitle": "3万星百度开源长文档OCR",
+  "coverTitle": [
+    "3.3万星神器",
+    "整本PDF秒转"
+  ],
+  "coverImage": "episodes/unlimited-ocr-baidu/media/unlimited-logo_2.jpg",
+  "coverChips": [
+    {
+      "icon": "📄",
+      "label": "长文档一次解析",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "📊",
+      "label": "公式表格还原",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "⚡",
+      "label": "百度MIT开源",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🆓",
+      "label": "可免费商用",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 飙破 3.3 万星的百度重磅 MIT 开源长文档解析引擎：告别传统逐页切图识别，超长论文、财报、扫描件一键完整解析，跨页表格与公式精准还原！项目名放视频结尾，要地址评论区打【识别】。",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "OCR",
+    "PDF神器",
+    "效率工具"
+  ],
+  "pinQuestion": "想要这个 GitHub 开源项目地址和部署指南的，评论区直接打【开源】或软件名，我发给你！顺便说说你最想免费平替哪款付费软件？",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "直接冲破三万三千星！百度刚刚开源了一款超长文档解析神器，整本扫描书和财报一次吃透，彻底告别逐页乱码！",
+      "visual": {
+        "kicker": "GitHub 飙破 3.3 万星 · MIT 开源",
+        "emphasis": [
+          "三万三千星",
+          "百度刚刚开源",
+          "超长文档解析神器",
+          "彻底告别逐页乱码"
+        ],
+        "redWords": [
+          "三万三千星"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/unlimited-ocr-baidu/media/unlimited-logo_2.jpg"
+          ],
+          "fallbackImage": "episodes/unlimited-ocr-baidu/images/hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 33.1K Stars · MIT",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "百度开源飙破 3.3 万星！",
+            "tone": "yellow",
+            "at": "三万三千星"
+          },
+          {
+            "text": "超长文档一次解析神器！",
+            "tone": "white",
+            "at": "超长文档解析神器"
+          },
+          {
+            "text": "整本财报论文不乱码！",
+            "tone": "red",
+            "at": "彻底告别逐页乱码"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "三万三千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "超长文档解析神器",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/unlimited-ocr-baidu/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.252,
+      "durationInFrames": 278,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "直接",
+          "startMs": 91,
+          "endMs": 398
+        },
+        {
+          "text": "冲破",
+          "startMs": 409,
+          "endMs": 819
+        },
+        {
+          "text": "三万三千星",
+          "startMs": 839,
+          "endMs": 1802
+        },
+        {
+          "text": "百度",
+          "startMs": 2264,
+          "endMs": 2561
+        },
+        {
+          "text": "刚刚",
+          "startMs": 2582,
+          "endMs": 2828
+        },
+        {
+          "text": "开源",
+          "startMs": 2838,
+          "endMs": 3074
+        },
+        {
+          "text": "了",
+          "startMs": 3074,
+          "endMs": 3135
+        },
+        {
+          "text": "一",
+          "startMs": 3146,
+          "endMs": 3238
+        },
+        {
+          "text": "款",
+          "startMs": 3238,
+          "endMs": 3433
+        },
+        {
+          "text": "超长",
+          "startMs": 3453,
+          "endMs": 3832
+        },
+        {
+          "text": "文档",
+          "startMs": 3842,
+          "endMs": 4119
+        },
+        {
+          "text": "解析",
+          "startMs": 4139,
+          "endMs": 4375
+        },
+        {
+          "text": "神器",
+          "startMs": 4385,
+          "endMs": 4744
+        },
+        {
+          "text": "整",
+          "startMs": 5092,
+          "endMs": 5287
+        },
+        {
+          "text": "本",
+          "startMs": 5287,
+          "endMs": 5400
+        },
+        {
+          "text": "扫描",
+          "startMs": 5410,
+          "endMs": 5697
+        },
+        {
+          "text": "书",
+          "startMs": 5697,
+          "endMs": 5902
+        },
+        {
+          "text": "和",
+          "startMs": 5922,
+          "endMs": 6014
+        },
+        {
+          "text": "财报",
+          "startMs": 6025,
+          "endMs": 6353
+        },
+        {
+          "text": "一次",
+          "startMs": 6373,
+          "endMs": 6527
+        },
+        {
+          "text": "吃透",
+          "startMs": 6537,
+          "endMs": 6916
+        },
+        {
+          "text": "彻底",
+          "startMs": 7059,
+          "endMs": 7397
+        },
+        {
+          "text": "告别",
+          "startMs": 7408,
+          "endMs": 7715
+        },
+        {
+          "text": "逐页",
+          "startMs": 7736,
+          "endMs": 7992
+        },
+        {
+          "text": "乱码",
+          "startMs": 8002,
+          "endMs": 8340
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "以前转几十页的扫描论文，跨页表格全断开、公式全变火星文！而它专门攻克长视野解析，整份文档上下文连贯还原！",
+      "visual": {
+        "kicker": "长视野一次性解析",
+        "title": "跨页表格与复杂公式，整篇精准还原",
+        "titleAt": "长视野解析",
+        "bgImage": "episodes/unlimited-ocr-baidu/images/arch_bg.jpg",
+        "emphasis": [
+          "跨页表格全断开",
+          "公式全变火星文",
+          "长视野解析",
+          "连贯还原"
+        ],
+        "redWords": [
+          "长视野解析"
+        ],
+        "media": {
+          "src": "episodes/unlimited-ocr-baidu/media/unlimited-logo_2.jpg",
+          "aspect": "16:9",
+          "badge": "📄 One-shot Long-horizon Parsing",
+          "caption": "打破传统单页孤立识别局限，长文档结构完整输出",
+          "pan": "zoom-in",
+          "at": "跨页表格全断开",
+          "spotlight": {
+            "x": 58,
+            "y": 46,
+            "size": 210,
+            "label": "长文档全局结构感知",
+            "at": "长视野解析"
+          }
+        },
+        "explain": {
+          "text": "财报、论文、合同、扫描书籍一键转为干净可编辑格式",
+          "at": "连贯还原"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "长视野解析",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/unlimited-ocr-baidu/scene-2-media-ui.mp3",
+      "durationInSeconds": 10.156,
+      "durationInFrames": 305,
+      "startFrame": 278,
+      "words": [
+        {
+          "text": "以前",
+          "startMs": 91,
+          "endMs": 470
+        },
+        {
+          "text": "转",
+          "startMs": 491,
+          "endMs": 686
+        },
+        {
+          "text": "几十页",
+          "startMs": 685,
+          "endMs": 1003
+        },
+        {
+          "text": "的",
+          "startMs": 1003,
+          "endMs": 1116
+        },
+        {
+          "text": "扫描",
+          "startMs": 1136,
+          "endMs": 1423
+        },
+        {
+          "text": "论文",
+          "startMs": 1433,
+          "endMs": 1822
+        },
+        {
+          "text": "跨页",
+          "startMs": 2109,
+          "endMs": 2437
+        },
+        {
+          "text": "表格",
+          "startMs": 2448,
+          "endMs": 2704
+        },
+        {
+          "text": "全断",
+          "startMs": 2724,
+          "endMs": 3001
+        },
+        {
+          "text": "开",
+          "startMs": 3001,
+          "endMs": 3278
+        },
+        {
+          "text": "公式",
+          "startMs": 3513,
+          "endMs": 4015
+        },
+        {
+          "text": "全",
+          "startMs": 4025,
+          "endMs": 4291
+        },
+        {
+          "text": "变",
+          "startMs": 4292,
+          "endMs": 4415
+        },
+        {
+          "text": "火星文",
+          "startMs": 4435,
+          "endMs": 4886
+        },
+        {
+          "text": "而",
+          "startMs": 5348,
+          "endMs": 5481
+        },
+        {
+          "text": "它",
+          "startMs": 5482,
+          "endMs": 5584
+        },
+        {
+          "text": "专门",
+          "startMs": 5604,
+          "endMs": 5860
+        },
+        {
+          "text": "攻克长",
+          "startMs": 5861,
+          "endMs": 6271
+        },
+        {
+          "text": "视野",
+          "startMs": 6281,
+          "endMs": 6537
+        },
+        {
+          "text": "解析",
+          "startMs": 6547,
+          "endMs": 6967
+        },
+        {
+          "text": "整份",
+          "startMs": 7223,
+          "endMs": 7592
+        },
+        {
+          "text": "文档",
+          "startMs": 7602,
+          "endMs": 7889
+        },
+        {
+          "text": "上下文",
+          "startMs": 7910,
+          "endMs": 8433
+        },
+        {
+          "text": "连贯",
+          "startMs": 8453,
+          "endMs": 8812
+        },
+        {
+          "text": "还原",
+          "startMs": 8822,
+          "endMs": 9191
+        }
+      ]
+    },
+    {
+      "id": "scene-3-collage-cost",
+      "type": "collage",
+      "narration": "花钱买各类文档转换会员，按页收费不说，遇到双栏排版还得手动重排半小时！现在大厂直接开源，MIT 协议商用免费！",
+      "visual": {
+        "kicker": "文档转换痛点",
+        "emphasis": [
+          "按页收费",
+          "手动重排半小时",
+          "大厂直接开源",
+          "商用免费"
+        ],
+        "redWords": [
+          "按页收费"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 开源特刊",
+          "issue": "GITHUB REPORT 2026",
+          "headline": "扫描 PDF 转文字，还在按页充会员？",
+          "subhead": "付费转换软件 vs 百度 3.3 万星开源引擎",
+          "palette": "yellow",
+          "stamp": {
+            "text": "MIT 开源",
+            "at": "商用免费"
+          },
+          "items": [
+            {
+              "tag": "按页收费",
+              "title": "转个百页资料动辄几十块",
+              "text": "免费版只给转前 3 页，想导出全部立刻弹窗付费",
+              "stat": "按页割韭菜",
+              "at": "按页收费"
+            },
+            {
+              "tag": "排版崩坏",
+              "title": "双栏错乱、跨页表格全碎掉",
+              "text": "转完还要人工手动改半小时格式，越用越崩溃",
+              "stat": "手动返工",
+              "at": "手动重排半小时"
+            }
+          ],
+          "summary": {
+            "text": "百度 MIT 协议开源，长文直出",
+            "at": "商用免费"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "商用免费",
+            "volume": 0.65
+          }
+        ]
+      },
+      "audioFile": "episodes/unlimited-ocr-baidu/scene-3-collage-cost.mp3",
+      "durationInSeconds": 10.54,
+      "durationInFrames": 317,
+      "startFrame": 583,
+      "words": [
+        {
+          "text": "花钱",
+          "startMs": 91,
+          "endMs": 439
+        },
+        {
+          "text": "买",
+          "startMs": 450,
+          "endMs": 593
+        },
+        {
+          "text": "各类",
+          "startMs": 614,
+          "endMs": 860
+        },
+        {
+          "text": "文档",
+          "startMs": 870,
+          "endMs": 1167
+        },
+        {
+          "text": "转换",
+          "startMs": 1187,
+          "endMs": 1412
+        },
+        {
+          "text": "会员",
+          "startMs": 1423,
+          "endMs": 1782
+        },
+        {
+          "text": "按页",
+          "startMs": 2089,
+          "endMs": 2325
+        },
+        {
+          "text": "收费",
+          "startMs": 2335,
+          "endMs": 2601
+        },
+        {
+          "text": "不",
+          "startMs": 2611,
+          "endMs": 2713
+        },
+        {
+          "text": "说",
+          "startMs": 2714,
+          "endMs": 2991
+        },
+        {
+          "text": "遇到",
+          "startMs": 3298,
+          "endMs": 3544
+        },
+        {
+          "text": "双栏",
+          "startMs": 3564,
+          "endMs": 3820
+        },
+        {
+          "text": "排版",
+          "startMs": 3831,
+          "endMs": 4220
+        },
+        {
+          "text": "还",
+          "startMs": 4312,
+          "endMs": 4476
+        },
+        {
+          "text": "得",
+          "startMs": 4476,
+          "endMs": 4537
+        },
+        {
+          "text": "手动",
+          "startMs": 4548,
+          "endMs": 4927
+        },
+        {
+          "text": "重排",
+          "startMs": 5009,
+          "endMs": 5398
+        },
+        {
+          "text": "半",
+          "startMs": 5398,
+          "endMs": 5552
+        },
+        {
+          "text": "小时",
+          "startMs": 5552,
+          "endMs": 5952
+        },
+        {
+          "text": "现在",
+          "startMs": 6404,
+          "endMs": 6681
+        },
+        {
+          "text": "大厂",
+          "startMs": 6691,
+          "endMs": 7009
+        },
+        {
+          "text": "直接",
+          "startMs": 7029,
+          "endMs": 7213
+        },
+        {
+          "text": "开源",
+          "startMs": 7223,
+          "endMs": 7643
+        },
+        {
+          "text": "MIT",
+          "startMs": 7910,
+          "endMs": 8392
+        },
+        {
+          "text": "协议",
+          "startMs": 8402,
+          "endMs": 8802
+        },
+        {
+          "text": "商用",
+          "startMs": 8893,
+          "endMs": 9231
+        },
+        {
+          "text": "免费",
+          "startMs": 9242,
+          "endMs": 9590
+        }
+      ]
+    },
+    {
+      "id": "scene-4-diagram-engine",
+      "type": "diagram",
+      "narration": "传统识别工具一页一页盲人摸象，上下文全丢；新架构把整篇文档放进长视野统一建模，标题层级和跨页逻辑一气呵成！",
+      "visual": {
+        "kicker": "单页识别 vs 长视野解析",
+        "title": "全局上下文建模，跨页不断层",
+        "titleAt": "长视野统一建模",
+        "emphasis": [
+          "盲人摸象",
+          "长视野统一建模",
+          "标题层级",
+          "一气呵成"
+        ],
+        "redWords": [
+          "长视野统一建模"
+        ],
+        "diagram": {
+          "stageTag": "LONG-HORIZON OCR",
+          "lanes": [
+            {
+              "label": "传统逐页切图 OCR",
+              "status": "上下文割裂 · 跨页错乱",
+              "tone": "red",
+              "at": "盲人摸象",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "✂️",
+                  "label": "逐页切分",
+                  "sub": "页间无关联"
+                },
+                {
+                  "icon": "💥",
+                  "label": "表格断裂",
+                  "sub": "跨页字段错位"
+                },
+                {
+                  "icon": "❓",
+                  "label": "公式乱码",
+                  "sub": "双栏阅读顺序乱"
+                }
+              ],
+              "metrics": [
+                "❌ 长文档越厚，返工修正越痛苦"
+              ]
+            },
+            {
+              "label": "Unlimited-OCR 长视野引擎",
+              "status": "一次吃透 · 结构完整",
+              "tone": "green",
+              "at": "一气呵成",
+              "nodes": [
+                {
+                  "icon": "🧠",
+                  "label": "全局视野",
+                  "sub": "长文档一次解析"
+                },
+                {
+                  "icon": "📊",
+                  "label": "跨页还原",
+                  "sub": "表格公式连贯"
+                },
+                {
+                  "icon": "📝",
+                  "label": "干净输出",
+                  "sub": "直喂大模型知识库"
+                }
+              ],
+              "metrics": [
+                "✅ 论文 / 财报 / RAG 知识库解析利器"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "长文档一次解析到位，学生党、打工人、AI 开发者全都刚需",
+            "tone": "green",
+            "at": "一气呵成"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "一气呵成",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/unlimited-ocr-baidu/scene-4-diagram-engine.mp3",
+      "durationInSeconds": 9.964,
+      "durationInFrames": 299,
+      "startFrame": 900,
+      "words": [
+        {
+          "text": "传统",
+          "startMs": 91,
+          "endMs": 439
+        },
+        {
+          "text": "识别",
+          "startMs": 450,
+          "endMs": 655
+        },
+        {
+          "text": "工具",
+          "startMs": 665,
+          "endMs": 1034
+        },
+        {
+          "text": "一",
+          "startMs": 1116,
+          "endMs": 1300
+        },
+        {
+          "text": "页",
+          "startMs": 1300,
+          "endMs": 1392
+        },
+        {
+          "text": "一",
+          "startMs": 1402,
+          "endMs": 1545
+        },
+        {
+          "text": "页",
+          "startMs": 1546,
+          "endMs": 1628
+        },
+        {
+          "text": "盲人",
+          "startMs": 1648,
+          "endMs": 1873
+        },
+        {
+          "text": "摸象",
+          "startMs": 1884,
+          "endMs": 2253
+        },
+        {
+          "text": "上下文",
+          "startMs": 2448,
+          "endMs": 2919
+        },
+        {
+          "text": "全",
+          "startMs": 2929,
+          "endMs": 3083
+        },
+        {
+          "text": "丢",
+          "startMs": 3083,
+          "endMs": 3308
+        },
+        {
+          "text": "新",
+          "startMs": 3616,
+          "endMs": 3872
+        },
+        {
+          "text": "架构",
+          "startMs": 3872,
+          "endMs": 4220
+        },
+        {
+          "text": "把",
+          "startMs": 4241,
+          "endMs": 4354
+        },
+        {
+          "text": "整",
+          "startMs": 4364,
+          "endMs": 4528
+        },
+        {
+          "text": "篇",
+          "startMs": 4527,
+          "endMs": 4660
+        },
+        {
+          "text": "文档",
+          "startMs": 4671,
+          "endMs": 5019
+        },
+        {
+          "text": "放进",
+          "startMs": 5040,
+          "endMs": 5276
+        },
+        {
+          "text": "长视",
+          "startMs": 5296,
+          "endMs": 5675
+        },
+        {
+          "text": "野",
+          "startMs": 5675,
+          "endMs": 5777
+        },
+        {
+          "text": "统一",
+          "startMs": 5798,
+          "endMs": 6064
+        },
+        {
+          "text": "建模",
+          "startMs": 6075,
+          "endMs": 6454
+        },
+        {
+          "text": "标题",
+          "startMs": 6751,
+          "endMs": 7058
+        },
+        {
+          "text": "层级",
+          "startMs": 7068,
+          "endMs": 7427
+        },
+        {
+          "text": "和",
+          "startMs": 7448,
+          "endMs": 7561
+        },
+        {
+          "text": "跨页",
+          "startMs": 7570,
+          "endMs": 7826
+        },
+        {
+          "text": "逻辑",
+          "startMs": 7837,
+          "endMs": 8196
+        },
+        {
+          "text": "一气呵成",
+          "startMs": 8288,
+          "endMs": 9026
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "项目名叫 Unlimited-OCR，由百度团队在 GitHub 正式开源，MIT 协议免费可用，赶紧先收藏备用！",
+      "visual": {
+        "kicker": "开源仓库 · 开箱即用",
+        "title": "GitHub 搜 baidu/Unlimited-OCR",
+        "titleAt": "Unlimited-OCR",
+        "bgImage": "episodes/unlimited-ocr-baidu/images/arch_bg.jpg",
+        "emphasis": [
+          "Unlimited-OCR",
+          "百度团队",
+          "MIT 协议",
+          "先收藏备用"
+        ],
+        "redWords": [
+          "Unlimited-OCR"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【识别】领地址 👇",
+          "at": "先收藏备用",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — baidu/Unlimited-OCR",
+        "code": [
+          "# 项目仓库：baidu/Unlimited-OCR (33.1K Stars)",
+          "# 开源协议：MIT License · 免费可商用",
+          "",
+          "▶ 核心突破：One-shot Long-horizon 长视野文档解析",
+          "▶ 适用场景：超长论文 / 财报合同 / 扫描书 / RAG 知识库",
+          "▶ 隐私优势：开源代码透明，支持本地私有化部署"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "先收藏备用",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/unlimited-ocr-baidu/scene-5-code-install.mp3",
+      "durationInSeconds": 9.076,
+      "durationInFrames": 273,
+      "startFrame": 1199,
+      "words": [
+        {
+          "text": "项目",
+          "startMs": 0,
+          "endMs": 355
+        },
+        {
+          "text": "名叫",
+          "startMs": 355,
+          "endMs": 710
+        },
+        {
+          "text": "Unlimited-OCR",
+          "startMs": 710,
+          "endMs": 3019
+        },
+        {
+          "text": "由百",
+          "startMs": 3019,
+          "endMs": 3374
+        },
+        {
+          "text": "度团",
+          "startMs": 3374,
+          "endMs": 3729
+        },
+        {
+          "text": "队在",
+          "startMs": 3729,
+          "endMs": 4084
+        },
+        {
+          "text": "GitHub",
+          "startMs": 4084,
+          "endMs": 5149
+        },
+        {
+          "text": "正式",
+          "startMs": 5149,
+          "endMs": 5504
+        },
+        {
+          "text": "开源",
+          "startMs": 5504,
+          "endMs": 5859
+        },
+        {
+          "text": "MIT",
+          "startMs": 5859,
+          "endMs": 6391
+        },
+        {
+          "text": "协议",
+          "startMs": 6391,
+          "endMs": 6746
+        },
+        {
+          "text": "免费",
+          "startMs": 6746,
+          "endMs": 7101
+        },
+        {
+          "text": "可用",
+          "startMs": 7101,
+          "endMs": 7456
+        },
+        {
+          "text": "赶紧",
+          "startMs": 7456,
+          "endMs": 7811
+        },
+        {
+          "text": "先收",
+          "startMs": 7811,
+          "endMs": 8166
+        },
+        {
+          "text": "藏备",
+          "startMs": 8166,
+          "endMs": 8521
+        },
+        {
+          "text": "用",
+          "startMs": 8521,
+          "endMs": 8698
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你转文档最怕表格乱扣一，公式乱扣二，要地址评论区打识别！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "表格乱扣一",
+          "公式乱扣二",
+          "打识别"
+        ],
+        "engagePrompt": {
+          "text": "表格乱扣 1 / 公式乱扣 2 · 要地址打【识别】👇",
+          "at": "表格乱扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 3.3 万星：baidu/Unlimited-OCR",
+            "tone": "yellow"
+          },
+          {
+            "text": "一次性长视野解析，告别跨页表格与公式乱码",
+            "tone": "cyan"
+          },
+          {
+            "text": "MIT 协议完全开源，科研办公与 RAG 刚需",
+            "tone": "green"
+          }
+        ],
+        "question": "转扫描 PDF 你最头疼表格错乱（扣 1）还是公式乱码（扣 2）？要地址评论区打【识别】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/unlimited-ocr-baidu/scene-6-outro.mp3",
+      "durationInSeconds": 5.65,
+      "durationInFrames": 170,
+      "startFrame": 1472,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 265
+        },
+        {
+          "text": "转",
+          "startMs": 275,
+          "endMs": 418
+        },
+        {
+          "text": "文档",
+          "startMs": 419,
+          "endMs": 767
+        },
+        {
+          "text": "最",
+          "startMs": 859,
+          "endMs": 1054
+        },
+        {
+          "text": "怕",
+          "startMs": 1054,
+          "endMs": 1167
+        },
+        {
+          "text": "表格",
+          "startMs": 1177,
+          "endMs": 1413
+        },
+        {
+          "text": "乱",
+          "startMs": 1433,
+          "endMs": 1566
+        },
+        {
+          "text": "扣",
+          "startMs": 1566,
+          "endMs": 1699
+        },
+        {
+          "text": "一",
+          "startMs": 1710,
+          "endMs": 1894
+        },
+        {
+          "text": "公式",
+          "startMs": 2202,
+          "endMs": 2591
+        },
+        {
+          "text": "乱",
+          "startMs": 2601,
+          "endMs": 2755
+        },
+        {
+          "text": "扣",
+          "startMs": 2755,
+          "endMs": 2898
+        },
+        {
+          "text": "二",
+          "startMs": 2898,
+          "endMs": 3072
+        },
+        {
+          "text": "要",
+          "startMs": 3380,
+          "endMs": 3544
+        },
+        {
+          "text": "地址",
+          "startMs": 3554,
+          "endMs": 3749
+        },
+        {
+          "text": "评论区",
+          "startMs": 3759,
+          "endMs": 4189
+        },
+        {
+          "text": "打",
+          "startMs": 4210,
+          "endMs": 4364
+        },
+        {
+          "text": "识别",
+          "startMs": 4364,
+          "endMs": 4692
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/tech_pulse.mp3",
+  "totalDurationInFrames": 1642
+}

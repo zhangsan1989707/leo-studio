@@ -61,7 +61,7 @@ async def run_smoke() -> None:
     assert r_ov.status == 200 and r_ov.headers.get("Content-Encoding") == "gzip"
     ov = json.loads(gzip.decompress(r_ov.body))
     assert isinstance(ov.get("episodes"), list) and len(ov["episodes"]) > 0
-    assert ov["episodes"][0]["assets"]["items"] == [], "Slim summary should strip assets.items"
+    assert ov["episodes"][0]["assets"]["clips"] == [], "Slim summary should strip assets.clips"
     r_ov_304 = await common.gzip_middleware(
         make_mocked_request("GET", "/api/overview?lite=1", headers={"If-None-Match": r_ov.headers["ETag"]}),
         tasks_events.get_overview,

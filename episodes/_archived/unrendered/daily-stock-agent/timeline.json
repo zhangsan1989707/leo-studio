@@ -1,0 +1,1165 @@
+{
+  "slug": "daily-stock-agent",
+  "title": "零成本！开源AI每天免费帮你盯股市！",
+  "shortTitle": "开源AI每天免费帮你盯股市",
+  "coverTitle": [
+    "零成本神器",
+    "AI帮你盯股市"
+  ],
+  "topic": "GitHub 爆火开源 AI 盯盘助手 ZhuLinsen/daily_stock_analysis！支持 A股/港股/美股，白嫖 GitHub Actions 每天定时帮你盯股市行情+新闻，分析结果直推手机！（仅供学习参考）",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI工具",
+    "效率神器",
+    "人工智能"
+  ],
+  "pinQuestion": "你平时盯盘最累的是翻财报新闻（扣 1），还是看技术指标画线（扣 2）？需要这个零服务器开源项目名的评论区扣 1！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "tech_pulse",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "不用买一台服务器！GitHub 上爆火了一个开源 AI 工具，每天定时帮你扫完 A 股、港股、美股新闻行情，直接把研报推到你手机！",
+      "visual": {
+        "kicker": "GitHub 开源效率神器",
+        "emphasis": [
+          "不用买一台服务器",
+          "A 股",
+          "港股",
+          "美股",
+          "研报推到你手机"
+        ],
+        "redWords": [
+          "不用买一台服务器"
+        ],
+        "video": {
+          "src": "episodes/daily-stock-agent/clips/clip1_stock_dashboard.mp4",
+          "fallbackImage": "episodes/daily-stock-agent/images/stock_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：暗黑华尔街风数字大厅，全息全球行情曲线与新闻光束自动汇聚进中央金色 AI 决策核心，化作清晰明亮的发光研报卡片飞向前景",
+          "layout": "fullscreen",
+          "badge": "📊 开源 AI 研报助手",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "不用买一台服务器！",
+            "tone": "white",
+            "at": "不用买一台服务器"
+          },
+          {
+            "text": "GitHub 开源 AI 盯盘神器！",
+            "tone": "yellow",
+            "at": "开源 AI 工具"
+          },
+          {
+            "text": "每天自动写研报推手机！",
+            "tone": "red",
+            "at": "研报推到你手机"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "不用买一台服务器",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "研报推到你手机",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/daily-stock-agent/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.564,
+      "durationInFrames": 287,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "不用",
+          "startMs": 91,
+          "endMs": 306
+        },
+        {
+          "text": "买",
+          "startMs": 316,
+          "endMs": 408
+        },
+        {
+          "text": "一",
+          "startMs": 409,
+          "endMs": 481
+        },
+        {
+          "text": "台",
+          "startMs": 480,
+          "endMs": 572
+        },
+        {
+          "text": "服务器",
+          "startMs": 583,
+          "endMs": 1044
+        },
+        {
+          "text": "GitHub",
+          "startMs": 1506,
+          "endMs": 1885
+        },
+        {
+          "text": "上",
+          "startMs": 1885,
+          "endMs": 2110
+        },
+        {
+          "text": "爆火",
+          "startMs": 2131,
+          "endMs": 2356
+        },
+        {
+          "text": "了",
+          "startMs": 2357,
+          "endMs": 2408
+        },
+        {
+          "text": "一个",
+          "startMs": 2418,
+          "endMs": 2531
+        },
+        {
+          "text": "开源",
+          "startMs": 2541,
+          "endMs": 2900
+        },
+        {
+          "text": "AI",
+          "startMs": 2982,
+          "endMs": 3351
+        },
+        {
+          "text": "工具",
+          "startMs": 3361,
+          "endMs": 3679
+        },
+        {
+          "text": "每天",
+          "startMs": 3904,
+          "endMs": 4191
+        },
+        {
+          "text": "定时",
+          "startMs": 4201,
+          "endMs": 4611
+        },
+        {
+          "text": "帮",
+          "startMs": 4693,
+          "endMs": 4816
+        },
+        {
+          "text": "你",
+          "startMs": 4816,
+          "endMs": 4888
+        },
+        {
+          "text": "扫完",
+          "startMs": 4898,
+          "endMs": 5164
+        },
+        {
+          "text": "A",
+          "startMs": 5164,
+          "endMs": 5328
+        },
+        {
+          "text": "股",
+          "startMs": 5328,
+          "endMs": 5502
+        },
+        {
+          "text": "港股",
+          "startMs": 5676,
+          "endMs": 6035
+        },
+        {
+          "text": "美股",
+          "startMs": 6199,
+          "endMs": 6486
+        },
+        {
+          "text": "新闻",
+          "startMs": 6506,
+          "endMs": 6711
+        },
+        {
+          "text": "行情",
+          "startMs": 6721,
+          "endMs": 7151
+        },
+        {
+          "text": "直接",
+          "startMs": 7357,
+          "endMs": 7572
+        },
+        {
+          "text": "把",
+          "startMs": 7582,
+          "endMs": 7674
+        },
+        {
+          "text": "研报",
+          "startMs": 7674,
+          "endMs": 8012
+        },
+        {
+          "text": "推",
+          "startMs": 8033,
+          "endMs": 8156
+        },
+        {
+          "text": "到",
+          "startMs": 8156,
+          "endMs": 8228
+        },
+        {
+          "text": "你",
+          "startMs": 8238,
+          "endMs": 8320
+        },
+        {
+          "text": "手机",
+          "startMs": 8330,
+          "endMs": 8658
+        }
+      ]
+    },
+    {
+      "id": "scene-2-stickman-pain",
+      "type": "stickman",
+      "narration": "平时下班哪有精力翻几百条公告和新闻？先点赞收藏，这个开源项目直接把多路行情、实时舆情和大模型分析串成一条全自动流水线！",
+      "visual": {
+        "kicker": "告别熬夜翻新闻",
+        "title": "行情 + 实时舆情 + AI 总结全自动！",
+        "titleAt": "全自动流水线",
+        "emphasis": [
+          "几百条公告",
+          "点赞收藏",
+          "全自动流水线"
+        ],
+        "redWords": [
+          "全自动流水线"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先点赞收藏，需要项目名扣 1 👇",
+          "at": "点赞收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "盯盘打工人",
+          "stageTag": "痛点终结",
+          "beats": [
+            {
+              "at": "几百条公告",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "sweat",
+              "bubble": "白天上班晚上翻财报，新闻多到根本看不完！",
+              "prop": "warning",
+              "propEmoji": "📰",
+              "propTitle": "信息过载痛点",
+              "propText": "行情分散、公告冗长、情绪噪音全混在一起",
+              "tone": "red"
+            },
+            {
+              "at": "全自动流水线",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "拉取行情 + 抓取新闻舆情 + 大模型汇总，全自动跑完！",
+              "prop": "lightbulb",
+              "propEmoji": "⚡",
+              "propTitle": "多模型自由接入",
+              "propText": "DeepSeek / Claude / 千问 / 本地模型随便填",
+              "tone": "yellow"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/daily-stock-agent/scene-2-stickman-pain.mp3",
+      "durationInSeconds": 11.044,
+      "durationInFrames": 332,
+      "startFrame": 287,
+      "words": [
+        {
+          "text": "平时",
+          "startMs": 91,
+          "endMs": 347
+        },
+        {
+          "text": "下班",
+          "startMs": 357,
+          "endMs": 777
+        },
+        {
+          "text": "哪",
+          "startMs": 859,
+          "endMs": 1013
+        },
+        {
+          "text": "有",
+          "startMs": 1013,
+          "endMs": 1105
+        },
+        {
+          "text": "精力",
+          "startMs": 1116,
+          "endMs": 1341
+        },
+        {
+          "text": "翻",
+          "startMs": 1361,
+          "endMs": 1535
+        },
+        {
+          "text": "几百",
+          "startMs": 1536,
+          "endMs": 1782
+        },
+        {
+          "text": "条",
+          "startMs": 1782,
+          "endMs": 1905
+        },
+        {
+          "text": "公告",
+          "startMs": 1915,
+          "endMs": 2171
+        },
+        {
+          "text": "和",
+          "startMs": 2191,
+          "endMs": 2273
+        },
+        {
+          "text": "新闻",
+          "startMs": 2284,
+          "endMs": 2643
+        },
+        {
+          "text": "先",
+          "startMs": 3104,
+          "endMs": 3360
+        },
+        {
+          "text": "点赞",
+          "startMs": 3361,
+          "endMs": 3617
+        },
+        {
+          "text": "收藏",
+          "startMs": 3627,
+          "endMs": 4068
+        },
+        {
+          "text": "这个",
+          "startMs": 4375,
+          "endMs": 4570
+        },
+        {
+          "text": "开源",
+          "startMs": 4580,
+          "endMs": 4826
+        },
+        {
+          "text": "项目",
+          "startMs": 4836,
+          "endMs": 5246
+        },
+        {
+          "text": "直接",
+          "startMs": 5328,
+          "endMs": 5584
+        },
+        {
+          "text": "把",
+          "startMs": 5594,
+          "endMs": 5696
+        },
+        {
+          "text": "多",
+          "startMs": 5717,
+          "endMs": 5850
+        },
+        {
+          "text": "路",
+          "startMs": 5850,
+          "endMs": 5932
+        },
+        {
+          "text": "行情",
+          "startMs": 5943,
+          "endMs": 6373
+        },
+        {
+          "text": "实时",
+          "startMs": 6598,
+          "endMs": 6936
+        },
+        {
+          "text": "舆情",
+          "startMs": 6947,
+          "endMs": 7439
+        },
+        {
+          "text": "和",
+          "startMs": 7520,
+          "endMs": 7663
+        },
+        {
+          "text": "大",
+          "startMs": 7674,
+          "endMs": 7828
+        },
+        {
+          "text": "模型",
+          "startMs": 7828,
+          "endMs": 8053
+        },
+        {
+          "text": "分析",
+          "startMs": 8064,
+          "endMs": 8474
+        },
+        {
+          "text": "串",
+          "startMs": 8576,
+          "endMs": 8781
+        },
+        {
+          "text": "成",
+          "startMs": 8781,
+          "endMs": 8873
+        },
+        {
+          "text": "一条",
+          "startMs": 8883,
+          "endMs": 9129
+        },
+        {
+          "text": "全",
+          "startMs": 9150,
+          "endMs": 9416
+        },
+        {
+          "text": "自",
+          "startMs": 9416,
+          "endMs": 9508
+        },
+        {
+          "text": "动流",
+          "startMs": 9518,
+          "endMs": 9754
+        },
+        {
+          "text": "水线",
+          "startMs": 9754,
+          "endMs": 10102
+        }
+      ]
+    },
+    {
+      "id": "scene-3-stickman-how",
+      "type": "stickman",
+      "narration": "最绝的是它支持白嫖 GitHub Actions！你连云服务器都不用租，点一下 Fork 填好自选列表，每天到点自动云端跑完，准时推到飞书、企微或邮箱！",
+      "visual": {
+        "kicker": "零服务器黑科技",
+        "title": "白嫖云端定时跑 · 准时推送到手机",
+        "titleAt": "白嫖",
+        "emphasis": [
+          "GitHub Actions",
+          "云服务器都不用租",
+          "飞书",
+          "企微"
+        ],
+        "redWords": [
+          "白嫖"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "stageTag": "零成本部署",
+          "beats": [
+            {
+              "at": "GitHub Actions",
+              "speaker": "host",
+              "pose": "typing",
+              "face": "smug",
+              "bubble": "点 Fork 配好自选清单，每天自动云端定时执行！",
+              "prop": "blackboard",
+              "propEmoji": "☁️",
+              "propTitle": "零服务器成本",
+              "propText": "支持 A 股 / 港股 / 美股 / ETF，也带本地桌面 Web 界面",
+              "tone": "cyan"
+            },
+            {
+              "at": "飞书",
+              "speaker": "host",
+              "pose": "celebrate",
+              "face": "happy",
+              "bubble": "飞书 / 企微 / 邮箱 / Telegram 全渠道自动推送简报！",
+              "prop": "card",
+              "propEmoji": "📲",
+              "propTitle": "风险提示",
+              "propText": "开源分析工具仅供学习研究，不构成任何投资建议",
+              "tone": "green"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/daily-stock-agent/scene-3-stickman-how.mp3",
+      "durationInSeconds": 11.716,
+      "durationInFrames": 352,
+      "startFrame": 619,
+      "words": [
+        {
+          "text": "最",
+          "startMs": 91,
+          "endMs": 296
+        },
+        {
+          "text": "绝",
+          "startMs": 296,
+          "endMs": 398
+        },
+        {
+          "text": "的",
+          "startMs": 398,
+          "endMs": 480
+        },
+        {
+          "text": "是",
+          "startMs": 491,
+          "endMs": 604
+        },
+        {
+          "text": "它",
+          "startMs": 603,
+          "endMs": 716
+        },
+        {
+          "text": "支持",
+          "startMs": 726,
+          "endMs": 1156
+        },
+        {
+          "text": "白嫖",
+          "startMs": 1249,
+          "endMs": 1638
+        },
+        {
+          "text": "GitHub",
+          "startMs": 1638,
+          "endMs": 2058
+        },
+        {
+          "text": "Actions",
+          "startMs": 2068,
+          "endMs": 2632
+        },
+        {
+          "text": "你",
+          "startMs": 3094,
+          "endMs": 3237
+        },
+        {
+          "text": "连云",
+          "startMs": 3238,
+          "endMs": 3443
+        },
+        {
+          "text": "服务器",
+          "startMs": 3453,
+          "endMs": 3924
+        },
+        {
+          "text": "都",
+          "startMs": 4006,
+          "endMs": 4119
+        },
+        {
+          "text": "不用",
+          "startMs": 4129,
+          "endMs": 4354
+        },
+        {
+          "text": "租",
+          "startMs": 4354,
+          "endMs": 4569
+        },
+        {
+          "text": "点",
+          "startMs": 4846,
+          "endMs": 4969
+        },
+        {
+          "text": "一下",
+          "startMs": 4980,
+          "endMs": 5339
+        },
+        {
+          "text": "Fork",
+          "startMs": 5430,
+          "endMs": 5799
+        },
+        {
+          "text": "填好",
+          "startMs": 5799,
+          "endMs": 6106
+        },
+        {
+          "text": "自选",
+          "startMs": 6127,
+          "endMs": 6383
+        },
+        {
+          "text": "列表",
+          "startMs": 6393,
+          "endMs": 6741
+        },
+        {
+          "text": "每天",
+          "startMs": 7029,
+          "endMs": 7336
+        },
+        {
+          "text": "到点",
+          "startMs": 7346,
+          "endMs": 7612
+        },
+        {
+          "text": "自动",
+          "startMs": 7633,
+          "endMs": 7889
+        },
+        {
+          "text": "云端",
+          "startMs": 7900,
+          "endMs": 8125
+        },
+        {
+          "text": "跑",
+          "startMs": 8135,
+          "endMs": 8278
+        },
+        {
+          "text": "完",
+          "startMs": 8279,
+          "endMs": 8525
+        },
+        {
+          "text": "准时",
+          "startMs": 8668,
+          "endMs": 8996
+        },
+        {
+          "text": "推到",
+          "startMs": 9006,
+          "endMs": 9201
+        },
+        {
+          "text": "飞书",
+          "startMs": 9221,
+          "endMs": 9590
+        },
+        {
+          "text": "企微",
+          "startMs": 9754,
+          "endMs": 10236
+        },
+        {
+          "text": "或",
+          "startMs": 10256,
+          "endMs": 10399
+        },
+        {
+          "text": "邮箱",
+          "startMs": 10410,
+          "endMs": 10769
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-demo",
+      "type": "video",
+      "narration": "打开简报直接是结构化决策仪表盘，均线指标、事件催化和风险提示一目了然！提醒一句，工具只做信息整理学习，不构成投资建议！",
+      "visual": {
+        "kicker": "结构化决策简报",
+        "title": "指标 + 舆情催化 + 风险提示一眼看清",
+        "titleAt": "决策仪表盘",
+        "emphasis": [
+          "决策仪表盘",
+          "事件催化",
+          "风险提示"
+        ],
+        "redWords": [
+          "不构成投资建议"
+        ],
+        "video": {
+          "src": "episodes/daily-stock-agent/clips/clip2_brief_push.mp4",
+          "fallbackImage": "episodes/daily-stock-agent/images/stock_demo_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：暗黑极简金融数据可视化面板，多个发光图表与风险预警模块自动整理成一张整洁的青金色摘要卡片并滑入智能手机屏幕",
+          "layout": "framed",
+          "badge": "🛡️ 仅供学习参考",
+          "caption": "自动汇总技术面与舆情风险 · 工具不构成投资建议",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "决策仪表盘",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/daily-stock-agent/scene-4-video-demo.mp3",
+      "durationInSeconds": 11.308,
+      "durationInFrames": 340,
+      "startFrame": 971,
+      "words": [
+        {
+          "text": "打开",
+          "startMs": 91,
+          "endMs": 347
+        },
+        {
+          "text": "简报",
+          "startMs": 357,
+          "endMs": 777
+        },
+        {
+          "text": "直接",
+          "startMs": 870,
+          "endMs": 1259
+        },
+        {
+          "text": "是",
+          "startMs": 1269,
+          "endMs": 1412
+        },
+        {
+          "text": "结构",
+          "startMs": 1433,
+          "endMs": 1720
+        },
+        {
+          "text": "化",
+          "startMs": 1720,
+          "endMs": 1884
+        },
+        {
+          "text": "决策仪",
+          "startMs": 1884,
+          "endMs": 2253
+        },
+        {
+          "text": "表盘",
+          "startMs": 2263,
+          "endMs": 2693
+        },
+        {
+          "text": "均线",
+          "startMs": 2970,
+          "endMs": 3339
+        },
+        {
+          "text": "指标",
+          "startMs": 3349,
+          "endMs": 3749
+        },
+        {
+          "text": "事件",
+          "startMs": 3943,
+          "endMs": 4312
+        },
+        {
+          "text": "催化",
+          "startMs": 4323,
+          "endMs": 4753
+        },
+        {
+          "text": "和风险",
+          "startMs": 4845,
+          "endMs": 5327
+        },
+        {
+          "text": "提示",
+          "startMs": 5337,
+          "endMs": 5737
+        },
+        {
+          "text": "一目了然",
+          "startMs": 5818,
+          "endMs": 6525
+        },
+        {
+          "text": "提醒",
+          "startMs": 6988,
+          "endMs": 7254
+        },
+        {
+          "text": "一",
+          "startMs": 7264,
+          "endMs": 7366
+        },
+        {
+          "text": "句",
+          "startMs": 7367,
+          "endMs": 7603
+        },
+        {
+          "text": "工具",
+          "startMs": 7869,
+          "endMs": 8207
+        },
+        {
+          "text": "只",
+          "startMs": 8217,
+          "endMs": 8330
+        },
+        {
+          "text": "做",
+          "startMs": 8330,
+          "endMs": 8422
+        },
+        {
+          "text": "信息",
+          "startMs": 8443,
+          "endMs": 8689
+        },
+        {
+          "text": "整理",
+          "startMs": 8699,
+          "endMs": 8863
+        },
+        {
+          "text": "学习",
+          "startMs": 8873,
+          "endMs": 9262
+        },
+        {
+          "text": "不",
+          "startMs": 9477,
+          "endMs": 9579
+        },
+        {
+          "text": "构成",
+          "startMs": 9580,
+          "endMs": 9836
+        },
+        {
+          "text": "投资",
+          "startMs": 9857,
+          "endMs": 10052
+        },
+        {
+          "text": "建议",
+          "startMs": 10061,
+          "endMs": 10348
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "开源代码完全免费，去 GitHub 搜项目名直接 Fork 就能搭起自己的每日信息雷达！",
+      "visual": {
+        "kicker": "三步零成本搭建",
+        "title": "GitHub 搜 daily_stock_analysis",
+        "titleAt": "直接 Fork",
+        "bgImage": "episodes/daily-stock-agent/images/stock_demo_9x16.jpg",
+        "emphasis": [
+          "完全免费",
+          "直接 Fork",
+          "信息雷达"
+        ],
+        "redWords": [
+          "完全免费"
+        ],
+        "file": "GitHub Actions — ZhuLinsen/daily_stock_analysis",
+        "code": [
+          "# 1. 打开 GitHub 仓库并点击 Fork",
+          "github.com/ZhuLinsen/daily_stock_analysis",
+          "",
+          "# 2. 在 Secrets 填入自选代码 + 模型 Key + 推送渠道",
+          "STOCK_LIST = [A股 / 港股 / 美股 / ETF]",
+          "PUSH_TO    = 企微 / 飞书 / 邮箱 / Telegram",
+          "",
+          "✓ 零服务器定时运行 | ⚠️ 仅供学习研究，非投资建议"
+        ]
+      },
+      "audioFile": "episodes/daily-stock-agent/scene-5-code-install.mp3",
+      "durationInSeconds": 6.34,
+      "durationInFrames": 191,
+      "startFrame": 1311,
+      "words": [
+        {
+          "text": "开",
+          "startMs": 91,
+          "endMs": 265
+        },
+        {
+          "text": "源代码",
+          "startMs": 265,
+          "endMs": 665
+        },
+        {
+          "text": "完全",
+          "startMs": 685,
+          "endMs": 931
+        },
+        {
+          "text": "免费",
+          "startMs": 941,
+          "endMs": 1330
+        },
+        {
+          "text": "去",
+          "startMs": 1536,
+          "endMs": 1782
+        },
+        {
+          "text": "GitHub",
+          "startMs": 1782,
+          "endMs": 2223
+        },
+        {
+          "text": "搜项",
+          "startMs": 2243,
+          "endMs": 2479
+        },
+        {
+          "text": "目名",
+          "startMs": 2478,
+          "endMs": 2878
+        },
+        {
+          "text": "直接",
+          "startMs": 2960,
+          "endMs": 3288
+        },
+        {
+          "text": "Fork",
+          "startMs": 3288,
+          "endMs": 3657
+        },
+        {
+          "text": "就",
+          "startMs": 3739,
+          "endMs": 3882
+        },
+        {
+          "text": "能",
+          "startMs": 3882,
+          "endMs": 3974
+        },
+        {
+          "text": "搭",
+          "startMs": 3984,
+          "endMs": 4127
+        },
+        {
+          "text": "起",
+          "startMs": 4128,
+          "endMs": 4282
+        },
+        {
+          "text": "自己",
+          "startMs": 4302,
+          "endMs": 4456
+        },
+        {
+          "text": "的",
+          "startMs": 4456,
+          "endMs": 4528
+        },
+        {
+          "text": "每日",
+          "startMs": 4548,
+          "endMs": 4763
+        },
+        {
+          "text": "信息",
+          "startMs": 4773,
+          "endMs": 5039
+        },
+        {
+          "text": "雷达",
+          "startMs": 5050,
+          "endMs": 5398
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你平时最烦翻新闻扣一，还是看指标扣二？要开源项目名扣一！",
+      "visual": {
+        "kicker": "AI风向标 · 开源神器",
+        "emphasis": [
+          "翻新闻扣一",
+          "看指标扣二",
+          "项目名扣一"
+        ],
+        "engagePrompt": {
+          "text": "需要 GitHub 项目名的评论区扣 1 👇",
+          "at": "项目名",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 开源：ZhuLinsen/daily_stock_analysis",
+            "tone": "yellow"
+          },
+          {
+            "text": "零服务器白嫖定时跑，A/港/美股新闻行情自动汇总",
+            "tone": "cyan"
+          },
+          {
+            "text": "自动推送企微/飞书/邮箱（仅供学习，非投资建议）",
+            "tone": "green"
+          }
+        ],
+        "question": "平时最累的是翻新闻公告（扣 1）还是看技术指标（扣 2）？要项目名评论区扣 1！",
+        "cta": "点赞收藏 · 关注不迷路"
+      },
+      "audioFile": "episodes/daily-stock-agent/scene-6-outro.mp3",
+      "durationInSeconds": 5.602,
+      "durationInFrames": 169,
+      "startFrame": 1502,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 275
+        },
+        {
+          "text": "平时",
+          "startMs": 275,
+          "endMs": 582
+        },
+        {
+          "text": "最",
+          "startMs": 603,
+          "endMs": 767
+        },
+        {
+          "text": "烦",
+          "startMs": 767,
+          "endMs": 921
+        },
+        {
+          "text": "翻",
+          "startMs": 921,
+          "endMs": 1054
+        },
+        {
+          "text": "新闻",
+          "startMs": 1064,
+          "endMs": 1289
+        },
+        {
+          "text": "扣",
+          "startMs": 1290,
+          "endMs": 1454
+        },
+        {
+          "text": "一",
+          "startMs": 1454,
+          "endMs": 1659
+        },
+        {
+          "text": "还是",
+          "startMs": 1986,
+          "endMs": 2232
+        },
+        {
+          "text": "看",
+          "startMs": 2243,
+          "endMs": 2376
+        },
+        {
+          "text": "指标",
+          "startMs": 2376,
+          "endMs": 2591
+        },
+        {
+          "text": "扣",
+          "startMs": 2601,
+          "endMs": 2765
+        },
+        {
+          "text": "二",
+          "startMs": 2765,
+          "endMs": 2939
+        },
+        {
+          "text": "要",
+          "startMs": 3391,
+          "endMs": 3534
+        },
+        {
+          "text": "开源",
+          "startMs": 3545,
+          "endMs": 3822
+        },
+        {
+          "text": "项目",
+          "startMs": 3842,
+          "endMs": 4088
+        },
+        {
+          "text": "名",
+          "startMs": 4098,
+          "endMs": 4241
+        },
+        {
+          "text": "扣",
+          "startMs": 4242,
+          "endMs": 4385
+        },
+        {
+          "text": "一",
+          "startMs": 4385,
+          "endMs": 4631
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/tech_pulse.mp3",
+  "totalDurationInFrames": 1671
+}

@@ -1,0 +1,1139 @@
+{
+  "slug": "cleanyourtv-adblock",
+  "title": "6.2万星神器！一键清空电视开机广告",
+  "shortTitle": "6.2万星一键清空电视广告",
+  "coverTitle": [
+    "6.2万星神器",
+    "清空电视广告！"
+  ],
+  "coverImage": "episodes/cleanyourtv-adblock/images/stock-vs-new-side.jpg",
+  "coverChips": [
+    {
+      "icon": "📺",
+      "label": "清空广告",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "📶",
+      "label": "WiFi免拆线",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🍎",
+      "label": "极简桌面",
+      "color": "#A855F7"
+    },
+    {
+      "icon": "🔄",
+      "label": "一行还原",
+      "color": "#FBBF24"
+    }
+  ],
+  "topic": "GitHub 上线一个半月飙破 6.2 万星的开源电视净化神器 Gathin23/cleanyourtv：同一 Wi-Fi 下无线连接安卓/Google TV，免 Root 免数据线停用预装广告与后台追踪，换成 Apple TV 风格极简桌面，还支持一行命令无损恢复。",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "智能电视",
+    "去广告",
+    "实用神器"
+  ],
+  "pinQuestion": "你家智能电视最让你抓狂的是开机广告（扣 1），还是桌面卡成 PPT（扣 2）？要开源项目地址评论区打【开源】！",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破六万两千星！连个无线网，几秒清空家里智能电视满屏广告，直接换成极简丝滑高级桌面！",
+      "visual": {
+        "kicker": "GitHub 45 天狂飙 6.2 万星",
+        "emphasis": [
+          "六万两千星",
+          "清空家里智能电视满屏广告",
+          "极简丝滑高级桌面"
+        ],
+        "redWords": [
+          "清空家里智能电视满屏广告"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/cleanyourtv-adblock/images/stock-vs-new-side.jpg",
+            "episodes/cleanyourtv-adblock/images/focus-2-up-netflix.png"
+          ],
+          "fallbackImage": "episodes/cleanyourtv-adblock/images/stock-vs-new-side.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 62.4K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "45天飙破 6.2 万星！",
+            "tone": "yellow",
+            "at": "六万两千星"
+          },
+          {
+            "text": "Wi-Fi 一键清空电视广告！",
+            "tone": "red",
+            "at": "清空家里智能电视满屏广告"
+          },
+          {
+            "text": "秒变极简丝滑桌面！",
+            "tone": "white",
+            "at": "极简丝滑高级桌面"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "六万两千星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "清空家里智能电视满屏广告",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/cleanyourtv-adblock/scene-1-video-hook.mp3",
+      "durationInSeconds": 8.844,
+      "durationInFrames": 266,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "刚刚",
+          "startMs": 91,
+          "endMs": 450
+        },
+        {
+          "text": "飙破",
+          "startMs": 460,
+          "endMs": 819
+        },
+        {
+          "text": "六万两千星",
+          "startMs": 839,
+          "endMs": 1751
+        },
+        {
+          "text": "连",
+          "startMs": 2213,
+          "endMs": 2397
+        },
+        {
+          "text": "个",
+          "startMs": 2398,
+          "endMs": 2470
+        },
+        {
+          "text": "无线网",
+          "startMs": 2480,
+          "endMs": 2992
+        },
+        {
+          "text": "几",
+          "startMs": 3309,
+          "endMs": 3483
+        },
+        {
+          "text": "秒",
+          "startMs": 3484,
+          "endMs": 3617
+        },
+        {
+          "text": "清空",
+          "startMs": 3617,
+          "endMs": 4058
+        },
+        {
+          "text": "家里",
+          "startMs": 4150,
+          "endMs": 4468
+        },
+        {
+          "text": "智能",
+          "startMs": 4488,
+          "endMs": 4734
+        },
+        {
+          "text": "电视",
+          "startMs": 4744,
+          "endMs": 5021
+        },
+        {
+          "text": "满屏",
+          "startMs": 5041,
+          "endMs": 5338
+        },
+        {
+          "text": "广告",
+          "startMs": 5348,
+          "endMs": 5696
+        },
+        {
+          "text": "直接",
+          "startMs": 6025,
+          "endMs": 6322
+        },
+        {
+          "text": "换成",
+          "startMs": 6332,
+          "endMs": 6752
+        },
+        {
+          "text": "极",
+          "startMs": 6752,
+          "endMs": 6926
+        },
+        {
+          "text": "简丝",
+          "startMs": 6926,
+          "endMs": 7151
+        },
+        {
+          "text": "滑",
+          "startMs": 7152,
+          "endMs": 7336
+        },
+        {
+          "text": "高级",
+          "startMs": 7357,
+          "endMs": 7634
+        },
+        {
+          "text": "桌面",
+          "startMs": 7643,
+          "endMs": 7940
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "看这张官方实拍前后对比图！左边密密麻麻全是广告推荐，右边用 CleanYourTV 清理完，干净得像换了台新电视！",
+      "visual": {
+        "kicker": "官方前后实拍对比",
+        "title": "CleanYourTV：把广告桌面彻底洗干净",
+        "titleAt": "CleanYourTV",
+        "bgImage": "episodes/cleanyourtv-adblock/images/banner.png",
+        "emphasis": [
+          "官方实拍前后对比图",
+          "全是广告推荐",
+          "CleanYourTV",
+          "换了台新电视"
+        ],
+        "redWords": [
+          "换了台新电视"
+        ],
+        "media": {
+          "src": "episodes/cleanyourtv-adblock/images/stock-vs-new-side.jpg",
+          "aspect": "16:9",
+          "badge": "📺 左：原生广告满屏 ｜ 右：极简丝滑桌面",
+          "caption": "同款电视清理前后实拍，遥控器响应瞬间提速",
+          "pan": "pan-right",
+          "at": "官方实拍前后对比图",
+          "spotlight": {
+            "x": 74,
+            "y": 50,
+            "size": 220,
+            "label": "Apple TV 风格极简桌面",
+            "at": "换了台新电视"
+          }
+        },
+        "explain": {
+          "text": "只留你常用的大图标应用 · 广告瀑布流彻底消失",
+          "at": "换了台新电视"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "CleanYourTV",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/cleanyourtv-adblock/scene-2-media-ui.mp3",
+      "durationInSeconds": 9.148,
+      "durationInFrames": 275,
+      "startFrame": 266,
+      "words": [
+        {
+          "text": "看",
+          "startMs": 91,
+          "endMs": 265
+        },
+        {
+          "text": "这",
+          "startMs": 275,
+          "endMs": 367
+        },
+        {
+          "text": "张",
+          "startMs": 368,
+          "endMs": 491
+        },
+        {
+          "text": "官方",
+          "startMs": 511,
+          "endMs": 777
+        },
+        {
+          "text": "实拍",
+          "startMs": 788,
+          "endMs": 1270
+        },
+        {
+          "text": "前后",
+          "startMs": 1361,
+          "endMs": 1761
+        },
+        {
+          "text": "对比",
+          "startMs": 1771,
+          "endMs": 1976
+        },
+        {
+          "text": "图",
+          "startMs": 1976,
+          "endMs": 2191
+        },
+        {
+          "text": "左边",
+          "startMs": 2643,
+          "endMs": 3012
+        },
+        {
+          "text": "密密麻麻",
+          "startMs": 3033,
+          "endMs": 3494
+        },
+        {
+          "text": "全",
+          "startMs": 3586,
+          "endMs": 3729
+        },
+        {
+          "text": "是",
+          "startMs": 3730,
+          "endMs": 3832
+        },
+        {
+          "text": "广告",
+          "startMs": 3842,
+          "endMs": 4057
+        },
+        {
+          "text": "推荐",
+          "startMs": 4068,
+          "endMs": 4386
+        },
+        {
+          "text": "右边",
+          "startMs": 4652,
+          "endMs": 4980
+        },
+        {
+          "text": "用",
+          "startMs": 4990,
+          "endMs": 5164
+        },
+        {
+          "text": "CleanYourTV",
+          "startMs": 5184,
+          "endMs": 5840
+        },
+        {
+          "text": "清理",
+          "startMs": 5850,
+          "endMs": 6075
+        },
+        {
+          "text": "完",
+          "startMs": 6076,
+          "endMs": 6353
+        },
+        {
+          "text": "干净",
+          "startMs": 6568,
+          "endMs": 6875
+        },
+        {
+          "text": "得",
+          "startMs": 6875,
+          "endMs": 6977
+        },
+        {
+          "text": "像",
+          "startMs": 6998,
+          "endMs": 7131
+        },
+        {
+          "text": "换",
+          "startMs": 7131,
+          "endMs": 7285
+        },
+        {
+          "text": "了",
+          "startMs": 7285,
+          "endMs": 7449
+        },
+        {
+          "text": "台新",
+          "startMs": 7531,
+          "endMs": 7879
+        },
+        {
+          "text": "电视",
+          "startMs": 7889,
+          "endMs": 8196
+        }
+      ]
+    },
+    {
+      "id": "scene-3-collage-pain",
+      "type": "collage",
+      "narration": "花几千块买的智能电视，为什么越用越卡？后台偷偷跑满厂商广告和遥测服务！而这个开源工具免刷机免数据线，安全停用还能一键恢复！",
+      "visual": {
+        "kicker": "智能电视真相特刊",
+        "emphasis": [
+          "越用越卡",
+          "厂商广告和遥测服务",
+          "免刷机免数据线",
+          "一键恢复"
+        ],
+        "redWords": [
+          "厂商广告和遥测服务"
+        ],
+        "collage": {
+          "masthead": "AI风向标 · 家电避坑特刊",
+          "issue": "TV REPORT 2026",
+          "headline": "几千块买的电视，怎么变广告牌了？",
+          "subhead": "无线局域网安全净化，不伤系统随时可还原",
+          "palette": "yellow",
+          "stamp": {
+            "text": "免刷机无损",
+            "at": "免刷机免数据线"
+          },
+          "items": [
+            {
+              "tag": "卡顿元凶",
+              "title": "后台暗跑数十个广告与遥测进程",
+              "text": "开机先看广告，桌面塞满付费弹窗，老电视内存直接被吃干",
+              "stat": "卡成PPT",
+              "at": "厂商广告和遥测服务"
+            },
+            {
+              "tag": "零风险方案",
+              "title": "免 Root 免拆机，不插 USB 线",
+              "text": "电脑与电视连同一个 Wi-Fi，用官方网络调试安全停用多余组件",
+              "stat": "纯Wi-Fi",
+              "at": "免刷机免数据线"
+            },
+            {
+              "tag": "随时反悔",
+              "title": "不卸载系统文件，自动留存恢复快照",
+              "text": "全程采用停用机制，官方提供一行命令还原脚本，不怕变砖",
+              "stat": "1行恢复",
+              "src": "episodes/cleanyourtv-adblock/images/focus-2-up-netflix.png",
+              "at": "一键恢复"
+            }
+          ],
+          "summary": {
+            "text": "先备份快照再按需停用 · 不满意随时一键恢复原厂桌面",
+            "at": "一键恢复"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "免刷机免数据线",
+            "volume": 0.65
+          }
+        ]
+      },
+      "audioFile": "episodes/cleanyourtv-adblock/scene-3-collage-pain.mp3",
+      "durationInSeconds": 11.812,
+      "durationInFrames": 355,
+      "startFrame": 541,
+      "words": [
+        {
+          "text": "花",
+          "startMs": 91,
+          "endMs": 306
+        },
+        {
+          "text": "几千",
+          "startMs": 306,
+          "endMs": 542
+        },
+        {
+          "text": "块",
+          "startMs": 542,
+          "endMs": 665
+        },
+        {
+          "text": "买",
+          "startMs": 675,
+          "endMs": 798
+        },
+        {
+          "text": "的",
+          "startMs": 798,
+          "endMs": 859
+        },
+        {
+          "text": "智能",
+          "startMs": 880,
+          "endMs": 1095
+        },
+        {
+          "text": "电视",
+          "startMs": 1105,
+          "endMs": 1515
+        },
+        {
+          "text": "为什么",
+          "startMs": 1874,
+          "endMs": 2171
+        },
+        {
+          "text": "越",
+          "startMs": 2191,
+          "endMs": 2263
+        },
+        {
+          "text": "用",
+          "startMs": 2263,
+          "endMs": 2365
+        },
+        {
+          "text": "越卡",
+          "startMs": 2376,
+          "endMs": 2765
+        },
+        {
+          "text": "后台",
+          "startMs": 3227,
+          "endMs": 3637
+        },
+        {
+          "text": "偷偷",
+          "startMs": 3658,
+          "endMs": 3924
+        },
+        {
+          "text": "跑满",
+          "startMs": 3934,
+          "endMs": 4241
+        },
+        {
+          "text": "厂商",
+          "startMs": 4262,
+          "endMs": 4600
+        },
+        {
+          "text": "广告",
+          "startMs": 4611,
+          "endMs": 5000
+        },
+        {
+          "text": "和",
+          "startMs": 5102,
+          "endMs": 5266
+        },
+        {
+          "text": "遥测",
+          "startMs": 5277,
+          "endMs": 5625
+        },
+        {
+          "text": "服务",
+          "startMs": 5635,
+          "endMs": 5994
+        },
+        {
+          "text": "而",
+          "startMs": 6455,
+          "endMs": 6578
+        },
+        {
+          "text": "这个",
+          "startMs": 6588,
+          "endMs": 6752
+        },
+        {
+          "text": "开源",
+          "startMs": 6773,
+          "endMs": 7050
+        },
+        {
+          "text": "工具",
+          "startMs": 7059,
+          "endMs": 7489
+        },
+        {
+          "text": "免刷机",
+          "startMs": 7572,
+          "endMs": 8166
+        },
+        {
+          "text": "免数",
+          "startMs": 8186,
+          "endMs": 8504
+        },
+        {
+          "text": "据线",
+          "startMs": 8514,
+          "endMs": 8873
+        },
+        {
+          "text": "安全",
+          "startMs": 9180,
+          "endMs": 9477
+        },
+        {
+          "text": "停用",
+          "startMs": 9488,
+          "endMs": 9836
+        },
+        {
+          "text": "还",
+          "startMs": 9918,
+          "endMs": 10102
+        },
+        {
+          "text": "能",
+          "startMs": 10102,
+          "endMs": 10194
+        },
+        {
+          "text": "一键",
+          "startMs": 10215,
+          "endMs": 10512
+        },
+        {
+          "text": "恢复",
+          "startMs": 10523,
+          "endMs": 10871
+        }
+      ]
+    },
+    {
+      "id": "scene-4-diagram-flow",
+      "type": "diagram",
+      "narration": "操作只需三步：电视打开网络调试，电脑先自动备份应用列表，接着停用广告并换上简洁桌面，老电视瞬间起死回生！",
+      "visual": {
+        "kicker": "无线三步净化原理",
+        "title": "局域网 3 步安全提速，老电视焕然一新",
+        "titleAt": "三步",
+        "emphasis": [
+          "网络调试",
+          "自动备份应用列表",
+          "换上简洁桌面",
+          "起死回生"
+        ],
+        "redWords": [
+          "起死回生"
+        ],
+        "diagram": {
+          "stageTag": "WIFI ADB CLEANER",
+          "lanes": [
+            {
+              "label": "第 1 阶段：局域网安全连接与备份",
+              "status": "免 USB 线",
+              "tone": "cyan",
+              "at": "自动备份应用列表",
+              "nodes": [
+                {
+                  "icon": "📶",
+                  "label": "连同个 Wi-Fi",
+                  "sub": "开启网络调试"
+                },
+                {
+                  "icon": "💾",
+                  "label": "自动备份",
+                  "sub": "保存原厂快照"
+                },
+                {
+                  "icon": "🔍",
+                  "label": "扫描预装",
+                  "sub": "识别广告组件"
+                }
+              ],
+              "metrics": [
+                "🛡️ 先检查机型清单，保护必留系统服务"
+              ]
+            },
+            {
+              "label": "第 2 阶段：停用广告与替换极简桌面",
+              "status": "丝滑重生",
+              "tone": "green",
+              "at": "换上简洁桌面",
+              "nodes": [
+                {
+                  "icon": "🚫",
+                  "label": "停用广告",
+                  "sub": "pm disable-user"
+                },
+                {
+                  "icon": "🍎",
+                  "label": "简洁桌面",
+                  "sub": "设为默认 HOME"
+                },
+                {
+                  "icon": "🚀",
+                  "label": "丝滑秒开",
+                  "sub": "一行随时恢复"
+                }
+              ],
+              "metrics": [
+                "✅ 适配 Android TV / Google TV 电视与盒子"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "支持中文使用指南 · 家里长辈用遥控器也更省心",
+            "tone": "green",
+            "at": "起死回生"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "起死回生",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/cleanyourtv-adblock/scene-4-diagram-flow.mp3",
+      "durationInSeconds": 9.58,
+      "durationInFrames": 288,
+      "startFrame": 896,
+      "words": [
+        {
+          "text": "操作",
+          "startMs": 91,
+          "endMs": 388
+        },
+        {
+          "text": "只需",
+          "startMs": 409,
+          "endMs": 583
+        },
+        {
+          "text": "三步",
+          "startMs": 593,
+          "endMs": 941
+        },
+        {
+          "text": "电视",
+          "startMs": 1249,
+          "endMs": 1587
+        },
+        {
+          "text": "打开",
+          "startMs": 1597,
+          "endMs": 1812
+        },
+        {
+          "text": "网络",
+          "startMs": 1833,
+          "endMs": 2028
+        },
+        {
+          "text": "调试",
+          "startMs": 2038,
+          "endMs": 2489
+        },
+        {
+          "text": "电脑",
+          "startMs": 2755,
+          "endMs": 3083
+        },
+        {
+          "text": "先",
+          "startMs": 3103,
+          "endMs": 3267
+        },
+        {
+          "text": "自动",
+          "startMs": 3277,
+          "endMs": 3533
+        },
+        {
+          "text": "备份",
+          "startMs": 3544,
+          "endMs": 3810
+        },
+        {
+          "text": "应用",
+          "startMs": 3831,
+          "endMs": 4046
+        },
+        {
+          "text": "列表",
+          "startMs": 4056,
+          "endMs": 4445
+        },
+        {
+          "text": "接着",
+          "startMs": 4712,
+          "endMs": 4958
+        },
+        {
+          "text": "停用",
+          "startMs": 4978,
+          "endMs": 5203
+        },
+        {
+          "text": "广告",
+          "startMs": 5214,
+          "endMs": 5593
+        },
+        {
+          "text": "并",
+          "startMs": 5675,
+          "endMs": 5829
+        },
+        {
+          "text": "换",
+          "startMs": 5839,
+          "endMs": 6003
+        },
+        {
+          "text": "上",
+          "startMs": 6003,
+          "endMs": 6146
+        },
+        {
+          "text": "简洁",
+          "startMs": 6167,
+          "endMs": 6392
+        },
+        {
+          "text": "桌面",
+          "startMs": 6402,
+          "endMs": 6720
+        },
+        {
+          "text": "老",
+          "startMs": 6966,
+          "endMs": 7150
+        },
+        {
+          "text": "电视",
+          "startMs": 7150,
+          "endMs": 7529
+        },
+        {
+          "text": "瞬间",
+          "startMs": 7550,
+          "endMs": 7991
+        },
+        {
+          "text": "起死回生",
+          "startMs": 8011,
+          "endMs": 8646
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "开源仓库自带简体中文教程和各大品牌机型避坑清单，先收藏回家给电视来次大扫除！",
+      "visual": {
+        "kicker": "自带中文文档 · 安全避坑",
+        "title": "GitHub 搜 Gathin23/cleanyourtv",
+        "titleAt": "简体中文教程",
+        "bgImage": "episodes/cleanyourtv-adblock/images/banner.png",
+        "emphasis": [
+          "简体中文教程",
+          "品牌机型避坑清单",
+          "先收藏回家"
+        ],
+        "redWords": [
+          "先收藏回家"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "先收藏回家",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — Gathin23/cleanyourtv",
+        "code": [
+          "# 项目仓库：Gathin23/cleanyourtv (62.4K Stars)",
+          "# 适用设备：Android TV / Google TV 智能电视与电视盒",
+          "",
+          "▶ 核心亮点：Wi-Fi 无线连接 · 免 Root · 免数据线",
+          "▶ 安全机制：仅停用不卸载 · 内置一行恢复脚本",
+          "▶ 贴心文档：仓库自带 README.zh-CN 简体中文指南"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "先收藏回家",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/cleanyourtv-adblock/scene-5-code-install.mp3",
+      "durationInSeconds": 7.828,
+      "durationInFrames": 235,
+      "startFrame": 1184,
+      "words": [
+        {
+          "text": "开源",
+          "startMs": 91,
+          "endMs": 388
+        },
+        {
+          "text": "仓库",
+          "startMs": 398,
+          "endMs": 859
+        },
+        {
+          "text": "自",
+          "startMs": 952,
+          "endMs": 1126
+        },
+        {
+          "text": "带",
+          "startMs": 1126,
+          "endMs": 1280
+        },
+        {
+          "text": "简体",
+          "startMs": 1300,
+          "endMs": 1618
+        },
+        {
+          "text": "中文",
+          "startMs": 1628,
+          "endMs": 1894
+        },
+        {
+          "text": "教程",
+          "startMs": 1904,
+          "endMs": 2345
+        },
+        {
+          "text": "和",
+          "startMs": 2427,
+          "endMs": 2632
+        },
+        {
+          "text": "各",
+          "startMs": 2642,
+          "endMs": 2806
+        },
+        {
+          "text": "大",
+          "startMs": 2806,
+          "endMs": 2919
+        },
+        {
+          "text": "品牌",
+          "startMs": 2929,
+          "endMs": 3175
+        },
+        {
+          "text": "机型",
+          "startMs": 3185,
+          "endMs": 3544
+        },
+        {
+          "text": "避坑",
+          "startMs": 3564,
+          "endMs": 3820
+        },
+        {
+          "text": "清单",
+          "startMs": 3831,
+          "endMs": 4190
+        },
+        {
+          "text": "先",
+          "startMs": 4538,
+          "endMs": 4763
+        },
+        {
+          "text": "收藏",
+          "startMs": 4763,
+          "endMs": 5224
+        },
+        {
+          "text": "回家",
+          "startMs": 5316,
+          "endMs": 5664
+        },
+        {
+          "text": "给",
+          "startMs": 5665,
+          "endMs": 5860
+        },
+        {
+          "text": "电视",
+          "startMs": 5941,
+          "endMs": 6207
+        },
+        {
+          "text": "来次",
+          "startMs": 6208,
+          "endMs": 6413
+        },
+        {
+          "text": "大扫除",
+          "startMs": 6433,
+          "endMs": 6894
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你最烦电视开机广告扣一，桌面卡顿扣二，要地址评论区打开源！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "开机广告扣一",
+          "桌面卡顿扣二",
+          "打开源"
+        ],
+        "engagePrompt": {
+          "text": "烦广告扣 1 / 烦卡顿扣 2 · 要地址打【开源】👇",
+          "at": "开机广告扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 6.2 万星：Gathin23/cleanyourtv",
+            "tone": "yellow"
+          },
+          {
+            "text": "Wi-Fi 无线免 Root 停用广告，换极简丝滑桌面",
+            "tone": "cyan"
+          },
+          {
+            "text": "自带简体中文教程，一行命令随时恢复原厂",
+            "tone": "green"
+          }
+        ],
+        "question": "家里电视最让你崩溃的是开机广告（扣 1），还是桌面卡顿（扣 2）？要地址打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/cleanyourtv-adblock/scene-6-outro.mp3",
+      "durationInSeconds": 5.746,
+      "durationInFrames": 173,
+      "startFrame": 1419,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 234
+        },
+        {
+          "text": "最",
+          "startMs": 245,
+          "endMs": 409
+        },
+        {
+          "text": "烦",
+          "startMs": 409,
+          "endMs": 583
+        },
+        {
+          "text": "电视",
+          "startMs": 603,
+          "endMs": 839
+        },
+        {
+          "text": "开机",
+          "startMs": 849,
+          "endMs": 1156
+        },
+        {
+          "text": "广告",
+          "startMs": 1167,
+          "endMs": 1433
+        },
+        {
+          "text": "扣",
+          "startMs": 1443,
+          "endMs": 1617
+        },
+        {
+          "text": "一",
+          "startMs": 1618,
+          "endMs": 1843
+        },
+        {
+          "text": "桌面",
+          "startMs": 2202,
+          "endMs": 2489
+        },
+        {
+          "text": "卡顿",
+          "startMs": 2499,
+          "endMs": 2776
+        },
+        {
+          "text": "扣",
+          "startMs": 2786,
+          "endMs": 2950
+        },
+        {
+          "text": "二",
+          "startMs": 2950,
+          "endMs": 3134
+        },
+        {
+          "text": "要",
+          "startMs": 3380,
+          "endMs": 3564
+        },
+        {
+          "text": "地址",
+          "startMs": 3575,
+          "endMs": 3770
+        },
+        {
+          "text": "评论区",
+          "startMs": 3780,
+          "endMs": 4231
+        },
+        {
+          "text": "打开源",
+          "startMs": 4251,
+          "endMs": 4763
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cyber_drive.mp3",
+  "totalDurationInFrames": 1592
+}

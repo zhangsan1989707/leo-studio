@@ -1,0 +1,1174 @@
+{
+  "slug": "opendesign-ai-studio",
+  "title": "11万星神器！本地AI全能设计工作台",
+  "shortTitle": "11万星AI全能设计工作台",
+  "coverTitle": [
+    "11万星神器",
+    "AI全能设计台"
+  ],
+  "topic": "GitHub 飙破 11 万星的 Apache-2.0 开源本地 AI 设计工作台 nexu-io/open-design：网页原型、幻灯片、生图、动效视频一条龙生成，自带 151 套品牌规范与 93 套模板，原生接入 DeepSeek/Kimi/本地模型！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "AI设计",
+    "AI工具",
+    "效率神器"
+  ],
+  "pinQuestion": "想要这个 GitHub 开源项目地址和部署指南的，评论区直接打【开源】或软件名，我发给你！顺便说说你最想免费平替哪款付费软件？",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.24,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "刚刚飙破十一万星！画原型、做幻灯片、出图剪动效视频，现在被一个开源本地工作台全包圆了！",
+      "visual": {
+        "kicker": "GitHub 11 万星现象级神器",
+        "emphasis": [
+          "十一万星",
+          "开源本地工作台",
+          "全包圆"
+        ],
+        "redWords": [
+          "全包圆"
+        ],
+        "video": {
+          "src": "episodes/opendesign-ai-studio/clips/opendesign_demo.mp4",
+          "fallbackImages": [
+            "episodes/opendesign-ai-studio/images/hero.png",
+            "episodes/opendesign-ai-studio/images/prototype.png"
+          ],
+          "fallbackImage": "episodes/opendesign-ai-studio/images/hero.png",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⭐ GitHub 110K Stars",
+          "muted": true,
+          "loop": true
+        },
+        "lines": [
+          {
+            "text": "狂飙 11 万星开源新王！",
+            "tone": "white",
+            "at": "十一万星"
+          },
+          {
+            "text": "网页 / PPT / 视频全能工作台！",
+            "tone": "yellow",
+            "at": "开源本地工作台"
+          },
+          {
+            "text": "本地开源全包圆！",
+            "tone": "red",
+            "at": "全包圆"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "十一万星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "全包圆",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/opendesign-ai-studio/scene-1-video-hook.mp3",
+      "durationInSeconds": 8.172,
+      "durationInFrames": 246,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "刚刚",
+          "startMs": 91,
+          "endMs": 409
+        },
+        {
+          "text": "飙破",
+          "startMs": 419,
+          "endMs": 747
+        },
+        {
+          "text": "十一万星",
+          "startMs": 767,
+          "endMs": 1484
+        },
+        {
+          "text": "画",
+          "startMs": 1947,
+          "endMs": 2121
+        },
+        {
+          "text": "原型",
+          "startMs": 2121,
+          "endMs": 2541
+        },
+        {
+          "text": "做",
+          "startMs": 2695,
+          "endMs": 2828
+        },
+        {
+          "text": "幻灯片",
+          "startMs": 2828,
+          "endMs": 3351
+        },
+        {
+          "text": "出图",
+          "startMs": 3596,
+          "endMs": 3903
+        },
+        {
+          "text": "剪",
+          "startMs": 3924,
+          "endMs": 4078
+        },
+        {
+          "text": "动效",
+          "startMs": 4078,
+          "endMs": 4303
+        },
+        {
+          "text": "视频",
+          "startMs": 4314,
+          "endMs": 4744
+        },
+        {
+          "text": "现在",
+          "startMs": 5061,
+          "endMs": 5379
+        },
+        {
+          "text": "被",
+          "startMs": 5389,
+          "endMs": 5461
+        },
+        {
+          "text": "一个",
+          "startMs": 5461,
+          "endMs": 5604
+        },
+        {
+          "text": "开源",
+          "startMs": 5625,
+          "endMs": 5881
+        },
+        {
+          "text": "本地",
+          "startMs": 5891,
+          "endMs": 6127
+        },
+        {
+          "text": "工作台",
+          "startMs": 6137,
+          "endMs": 6567
+        },
+        {
+          "text": "全",
+          "startMs": 6588,
+          "endMs": 6844
+        },
+        {
+          "text": "包圆",
+          "startMs": 6844,
+          "endMs": 7090
+        },
+        {
+          "text": "了",
+          "startMs": 7090,
+          "endMs": 7264
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-ui",
+      "type": "media",
+      "narration": "看这就是它的真实桌面界面，叫 OpenDesign！写一句需求，立刻帮你把整套界面和规范直接落盘，还能随时用自然语言微调！",
+      "visual": {
+        "kicker": "官方真实工作台界面",
+        "title": "OpenDesign：开源本地 AI 设计室",
+        "titleAt": "OpenDesign",
+        "bgImage": "episodes/opendesign-ai-studio/images/hero.png",
+        "emphasis": [
+          "真实桌面界面",
+          "OpenDesign",
+          "直接落盘",
+          "自然语言微调"
+        ],
+        "redWords": [
+          "直接落盘"
+        ],
+        "media": {
+          "src": "episodes/opendesign-ai-studio/images/workspace.png",
+          "aspect": "16:9",
+          "badge": "🎨 官方实景 · 苹果/微软双端原生",
+          "caption": "自带 151 套品牌视觉规范与 93 套出图模板，改完直接本地导出",
+          "pan": "zoom-in",
+          "at": "真实桌面界面"
+        },
+        "explain": {
+          "text": "Apache-2.0 开源免费 · 原型 / PPT / 图像 / 动效一屏搞定",
+          "at": "自然语言微调"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "OpenDesign",
+            "volume": 0.5
+          }
+        ]
+      },
+      "audioFile": "episodes/opendesign-ai-studio/scene-2-media-ui.mp3",
+      "durationInSeconds": 9.532,
+      "durationInFrames": 286,
+      "startFrame": 246,
+      "words": [
+        {
+          "text": "看",
+          "startMs": 91,
+          "endMs": 286
+        },
+        {
+          "text": "这",
+          "startMs": 286,
+          "endMs": 429
+        },
+        {
+          "text": "就",
+          "startMs": 439,
+          "endMs": 521
+        },
+        {
+          "text": "是",
+          "startMs": 521,
+          "endMs": 593
+        },
+        {
+          "text": "它",
+          "startMs": 603,
+          "endMs": 716
+        },
+        {
+          "text": "的",
+          "startMs": 716,
+          "endMs": 829
+        },
+        {
+          "text": "真实",
+          "startMs": 849,
+          "endMs": 1146
+        },
+        {
+          "text": "桌面",
+          "startMs": 1157,
+          "endMs": 1403
+        },
+        {
+          "text": "界面",
+          "startMs": 1413,
+          "endMs": 1741
+        },
+        {
+          "text": "叫",
+          "startMs": 1986,
+          "endMs": 2304
+        },
+        {
+          "text": "OpenDesign",
+          "startMs": 2386,
+          "endMs": 3144
+        },
+        {
+          "text": "写",
+          "startMs": 3607,
+          "endMs": 3822
+        },
+        {
+          "text": "一",
+          "startMs": 3822,
+          "endMs": 3883
+        },
+        {
+          "text": "句",
+          "startMs": 3883,
+          "endMs": 3975
+        },
+        {
+          "text": "需求",
+          "startMs": 3986,
+          "endMs": 4437
+        },
+        {
+          "text": "立刻",
+          "startMs": 4703,
+          "endMs": 4918
+        },
+        {
+          "text": "帮",
+          "startMs": 4928,
+          "endMs": 5020
+        },
+        {
+          "text": "你",
+          "startMs": 5020,
+          "endMs": 5081
+        },
+        {
+          "text": "把",
+          "startMs": 5082,
+          "endMs": 5174
+        },
+        {
+          "text": "整套",
+          "startMs": 5184,
+          "endMs": 5461
+        },
+        {
+          "text": "界面",
+          "startMs": 5471,
+          "endMs": 5778
+        },
+        {
+          "text": "和",
+          "startMs": 5799,
+          "endMs": 5891
+        },
+        {
+          "text": "规范",
+          "startMs": 5902,
+          "endMs": 6199
+        },
+        {
+          "text": "直接",
+          "startMs": 6219,
+          "endMs": 6444
+        },
+        {
+          "text": "落盘",
+          "startMs": 6455,
+          "endMs": 6855
+        },
+        {
+          "text": "还",
+          "startMs": 7141,
+          "endMs": 7305
+        },
+        {
+          "text": "能",
+          "startMs": 7305,
+          "endMs": 7377
+        },
+        {
+          "text": "随时",
+          "startMs": 7387,
+          "endMs": 7684
+        },
+        {
+          "text": "用",
+          "startMs": 7695,
+          "endMs": 7797
+        },
+        {
+          "text": "自然",
+          "startMs": 7818,
+          "endMs": 8054
+        },
+        {
+          "text": "语言",
+          "startMs": 8064,
+          "endMs": 8218
+        },
+        {
+          "text": "微调",
+          "startMs": 8227,
+          "endMs": 8586
+        }
+      ]
+    },
+    {
+      "id": "scene-3-diagram-compare",
+      "type": "diagram",
+      "narration": "以前做套设计有多烧钱？原型软件、会员模板、生图和视频工具每月交好几份钱！而它一套开源免费，全格式直接本地导！",
+      "visual": {
+        "kicker": "成本与工作流对比",
+        "title": "告别四五份会员收割 · 本地一套全搞定",
+        "titleAt": "开源免费",
+        "emphasis": [
+          "每月交好几份钱",
+          "开源免费",
+          "本地导"
+        ],
+        "redWords": [
+          "开源免费"
+        ],
+        "diagram": {
+          "stageTag": "SAAS STACK vs OPENDESIGN",
+          "lanes": [
+            {
+              "label": "传统多平台付费订阅流",
+              "status": "多份月费 · 工程割裂",
+              "tone": "red",
+              "at": "每月交好几份钱",
+              "blocked": true,
+              "nodes": [
+                {
+                  "icon": "🎨",
+                  "label": "原型工具",
+                  "sub": "按席位付费"
+                },
+                {
+                  "icon": "📊",
+                  "label": "PPT 会员",
+                  "sub": "模板单独买"
+                },
+                {
+                  "icon": "🎬",
+                  "label": "动效视频",
+                  "sub": "导出版权贵"
+                }
+              ],
+              "metrics": [
+                "💸 每年多平台订阅轻松破数千元",
+                "😫 文件来回导入导出风格全乱"
+              ]
+            },
+            {
+              "label": "OpenDesign 开源本地引擎",
+              "status": "Apache-2.0 免费 · 本地优先",
+              "tone": "green",
+              "at": "开源免费",
+              "nodes": [
+                {
+                  "icon": "🖥️",
+                  "label": "网页原型",
+                  "sub": "实时预览可改"
+                },
+                {
+                  "icon": "📑",
+                  "label": "15套PPT模板",
+                  "sub": "导PDF/PPTX"
+                },
+                {
+                  "icon": "⚡",
+                  "label": "动效导出",
+                  "sub": "直出高清MP4"
+                }
+              ],
+              "metrics": [
+                "⚡ 内置 151 套品牌规范 + 11 套动效模板",
+                "🔒 本地优先运行 · 彻底告别 SaaS 锁定"
+              ]
+            }
+          ],
+          "summary": {
+            "text": "一套免费开源客户端，打通原型、PPT、图像与动效视频全链路",
+            "tone": "green",
+            "at": "本地导"
+          }
+        }
+      },
+      "audioFile": "episodes/opendesign-ai-studio/scene-3-diagram-compare.mp3",
+      "durationInSeconds": 11.116,
+      "durationInFrames": 334,
+      "startFrame": 532,
+      "words": [
+        {
+          "text": "以前",
+          "startMs": 91,
+          "endMs": 470
+        },
+        {
+          "text": "做套",
+          "startMs": 491,
+          "endMs": 727
+        },
+        {
+          "text": "设计",
+          "startMs": 736,
+          "endMs": 1033
+        },
+        {
+          "text": "有",
+          "startMs": 1034,
+          "endMs": 1116
+        },
+        {
+          "text": "多",
+          "startMs": 1126,
+          "endMs": 1228
+        },
+        {
+          "text": "烧钱",
+          "startMs": 1228,
+          "endMs": 1720
+        },
+        {
+          "text": "原型",
+          "startMs": 2172,
+          "endMs": 2500
+        },
+        {
+          "text": "软件",
+          "startMs": 2510,
+          "endMs": 2899
+        },
+        {
+          "text": "会员",
+          "startMs": 3125,
+          "endMs": 3412
+        },
+        {
+          "text": "模板",
+          "startMs": 3422,
+          "endMs": 3770
+        },
+        {
+          "text": "生图",
+          "startMs": 4057,
+          "endMs": 4498
+        },
+        {
+          "text": "和",
+          "startMs": 4518,
+          "endMs": 4590
+        },
+        {
+          "text": "视频",
+          "startMs": 4600,
+          "endMs": 4836
+        },
+        {
+          "text": "工具",
+          "startMs": 4846,
+          "endMs": 5246
+        },
+        {
+          "text": "每月",
+          "startMs": 5338,
+          "endMs": 5727
+        },
+        {
+          "text": "交好",
+          "startMs": 5738,
+          "endMs": 6015
+        },
+        {
+          "text": "几份",
+          "startMs": 6025,
+          "endMs": 6250
+        },
+        {
+          "text": "钱",
+          "startMs": 6250,
+          "endMs": 6527
+        },
+        {
+          "text": "而",
+          "startMs": 6988,
+          "endMs": 7121
+        },
+        {
+          "text": "它",
+          "startMs": 7121,
+          "endMs": 7223
+        },
+        {
+          "text": "一套",
+          "startMs": 7234,
+          "endMs": 7531
+        },
+        {
+          "text": "开源",
+          "startMs": 7551,
+          "endMs": 7838
+        },
+        {
+          "text": "免费",
+          "startMs": 7848,
+          "endMs": 8268
+        },
+        {
+          "text": "全",
+          "startMs": 8494,
+          "endMs": 8863
+        },
+        {
+          "text": "格式",
+          "startMs": 8863,
+          "endMs": 9222
+        },
+        {
+          "text": "直接",
+          "startMs": 9242,
+          "endMs": 9621
+        },
+        {
+          "text": "本地",
+          "startMs": 9631,
+          "endMs": 9938
+        },
+        {
+          "text": "导",
+          "startMs": 9939,
+          "endMs": 10164
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-demo",
+      "type": "video",
+      "narration": "不仅能一句话生成整套网页和仪表盘原型，还能套用三十六套幻灯片主题，甚至直接用代码渲染出高清产品宣传视频！",
+      "visual": {
+        "kicker": "官方多品类成果实景",
+        "title": "网页原型 · 杂志级 PPT · 动效视频一网打尽",
+        "titleAt": "仪表盘原型",
+        "emphasis": [
+          "仪表盘原型",
+          "幻灯片主题",
+          "高清产品宣传视频"
+        ],
+        "redWords": [
+          "高清产品宣传视频"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/opendesign-ai-studio/images/prototype.png",
+            "episodes/opendesign-ai-studio/images/slides.png",
+            "episodes/opendesign-ai-studio/images/image_gen.png"
+          ],
+          "fallbackImage": "episodes/opendesign-ai-studio/images/prototype.png",
+          "motion": "cinematic",
+          "layout": "framed",
+          "badge": "🔥 官方实景 · 36 套主题 + 动效引擎",
+          "caption": "原型直出 HTML/React · 幻灯片支持演讲者备注与 PPTX/PDF 导出",
+          "muted": true
+        },
+        "explain": {
+          "text": "内置 11 套 HyperFrames 动效模板 · 自动导出 1080p MP4",
+          "at": "高清产品宣传视频"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "幻灯片主题",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/opendesign-ai-studio/scene-4-video-demo.mp3",
+      "durationInSeconds": 9.34,
+      "durationInFrames": 281,
+      "startFrame": 866,
+      "words": [
+        {
+          "text": "不仅",
+          "startMs": 91,
+          "endMs": 296
+        },
+        {
+          "text": "能",
+          "startMs": 306,
+          "endMs": 398
+        },
+        {
+          "text": "一",
+          "startMs": 419,
+          "endMs": 542
+        },
+        {
+          "text": "句",
+          "startMs": 542,
+          "endMs": 788
+        },
+        {
+          "text": "话生",
+          "startMs": 880,
+          "endMs": 1218
+        },
+        {
+          "text": "成",
+          "startMs": 1218,
+          "endMs": 1382
+        },
+        {
+          "text": "整套",
+          "startMs": 1402,
+          "endMs": 1720
+        },
+        {
+          "text": "网页",
+          "startMs": 1730,
+          "endMs": 2078
+        },
+        {
+          "text": "和",
+          "startMs": 2099,
+          "endMs": 2212
+        },
+        {
+          "text": "仪表",
+          "startMs": 2222,
+          "endMs": 2447
+        },
+        {
+          "text": "盘",
+          "startMs": 2448,
+          "endMs": 2561
+        },
+        {
+          "text": "原型",
+          "startMs": 2570,
+          "endMs": 2980
+        },
+        {
+          "text": "还",
+          "startMs": 3329,
+          "endMs": 3472
+        },
+        {
+          "text": "能",
+          "startMs": 3472,
+          "endMs": 3554
+        },
+        {
+          "text": "套用",
+          "startMs": 3564,
+          "endMs": 3892
+        },
+        {
+          "text": "三十六",
+          "startMs": 3913,
+          "endMs": 4323
+        },
+        {
+          "text": "套",
+          "startMs": 4323,
+          "endMs": 4477
+        },
+        {
+          "text": "幻灯片",
+          "startMs": 4497,
+          "endMs": 4876
+        },
+        {
+          "text": "主题",
+          "startMs": 4886,
+          "endMs": 5275
+        },
+        {
+          "text": "甚至",
+          "startMs": 5644,
+          "endMs": 5951
+        },
+        {
+          "text": "直接",
+          "startMs": 5972,
+          "endMs": 6187
+        },
+        {
+          "text": "用",
+          "startMs": 6198,
+          "endMs": 6321
+        },
+        {
+          "text": "代码",
+          "startMs": 6331,
+          "endMs": 6618
+        },
+        {
+          "text": "渲染",
+          "startMs": 6638,
+          "endMs": 6904
+        },
+        {
+          "text": "出",
+          "startMs": 6904,
+          "endMs": 7088
+        },
+        {
+          "text": "高清",
+          "startMs": 7109,
+          "endMs": 7386
+        },
+        {
+          "text": "产品",
+          "startMs": 7396,
+          "endMs": 7714
+        },
+        {
+          "text": "宣传",
+          "startMs": 7734,
+          "endMs": 8021
+        },
+        {
+          "text": "视频",
+          "startMs": 8032,
+          "endMs": 8391
+        }
+      ]
+    },
+    {
+      "id": "scene-5-code-install",
+      "type": "code",
+      "narration": "采用开源协议完全免费，原生支持苹果和微软桌面客户端，还能直接填深度求索或本地模型密钥，数据全程留自己电脑！",
+      "visual": {
+        "kicker": "开箱即用 · 自带模型密钥",
+        "title": "GitHub 搜 nexu-io/open-design",
+        "titleAt": "开源协议",
+        "bgImage": "episodes/opendesign-ai-studio/images/slides.png",
+        "emphasis": [
+          "开源协议",
+          "完全免费",
+          "深度求索",
+          "数据全程留自己电脑"
+        ],
+        "redWords": [
+          "数据全程留自己电脑"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领地址 👇",
+          "at": "开源协议",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "file": "GitHub — nexu-io/open-design (Apache-2.0)",
+        "code": [
+          "# 原生桌面端：macOS (Apple Silicon/Intel) + Windows",
+          "# 模型自由：支持 DeepSeek / Kimi / Claude / Gemini / Ollama",
+          "",
+          "▶ 四大引擎：网页原型 · 幻灯片 · 生图 · MP4 动效",
+          "▶ 内置资产：151 套品牌规范 · 93 套生图提示词模板",
+          "▶ 开源协议：Apache-2.0 · 本地优先 · 零订阅捆绑"
+        ],
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "数据全程留自己电脑",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/opendesign-ai-studio/scene-5-code-install.mp3",
+      "durationInSeconds": 9.46,
+      "durationInFrames": 284,
+      "startFrame": 1147,
+      "words": [
+        {
+          "text": "采用",
+          "startMs": 91,
+          "endMs": 398
+        },
+        {
+          "text": "开源",
+          "startMs": 419,
+          "endMs": 696
+        },
+        {
+          "text": "协议",
+          "startMs": 706,
+          "endMs": 972
+        },
+        {
+          "text": "完全",
+          "startMs": 993,
+          "endMs": 1270
+        },
+        {
+          "text": "免费",
+          "startMs": 1280,
+          "endMs": 1669
+        },
+        {
+          "text": "原生",
+          "startMs": 1986,
+          "endMs": 2293
+        },
+        {
+          "text": "支持",
+          "startMs": 2304,
+          "endMs": 2540
+        },
+        {
+          "text": "苹果",
+          "startMs": 2560,
+          "endMs": 2970
+        },
+        {
+          "text": "和",
+          "startMs": 2991,
+          "endMs": 3124
+        },
+        {
+          "text": "微软",
+          "startMs": 3134,
+          "endMs": 3421
+        },
+        {
+          "text": "桌面",
+          "startMs": 3431,
+          "endMs": 3656
+        },
+        {
+          "text": "客户端",
+          "startMs": 3667,
+          "endMs": 4128
+        },
+        {
+          "text": "还",
+          "startMs": 4374,
+          "endMs": 4507
+        },
+        {
+          "text": "能",
+          "startMs": 4507,
+          "endMs": 4620
+        },
+        {
+          "text": "直接",
+          "startMs": 4630,
+          "endMs": 4866
+        },
+        {
+          "text": "填",
+          "startMs": 4876,
+          "endMs": 5091
+        },
+        {
+          "text": "深度",
+          "startMs": 5111,
+          "endMs": 5357
+        },
+        {
+          "text": "求索",
+          "startMs": 5368,
+          "endMs": 5778
+        },
+        {
+          "text": "或",
+          "startMs": 5870,
+          "endMs": 6034
+        },
+        {
+          "text": "本地",
+          "startMs": 6044,
+          "endMs": 6331
+        },
+        {
+          "text": "模型",
+          "startMs": 6341,
+          "endMs": 6587
+        },
+        {
+          "text": "密钥",
+          "startMs": 6597,
+          "endMs": 6863
+        },
+        {
+          "text": "数据",
+          "startMs": 7120,
+          "endMs": 7520
+        },
+        {
+          "text": "全程",
+          "startMs": 7540,
+          "endMs": 7878
+        },
+        {
+          "text": "留",
+          "startMs": 7888,
+          "endMs": 8011
+        },
+        {
+          "text": "自己",
+          "startMs": 8021,
+          "endMs": 8205
+        },
+        {
+          "text": "电脑",
+          "startMs": 8216,
+          "endMs": 8523
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你想先拿它做网页原型扣一，还是做幻灯片扣二？要地址打开源！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "emphasis": [
+          "网页原型扣一",
+          "幻灯片扣二",
+          "打开源"
+        ],
+        "engagePrompt": {
+          "text": "做原型扣 1 / 做 PPT 扣 2 · 要地址打【开源】👇",
+          "at": "网页原型扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 11 万星：nexu-io/open-design（开源免费）",
+            "tone": "yellow"
+          },
+          {
+            "text": "原型、PPT、生图、MP4 动效视频一屏全搞定",
+            "tone": "cyan"
+          },
+          {
+            "text": "151 套品牌规范 + 支持 DeepSeek 与本地模型",
+            "tone": "green"
+          }
+        ],
+        "question": "你最想用它一键做网页原型（扣 1），还是生成演示动画和幻灯片（扣 2）？要项目地址评论区打【开源】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      },
+      "audioFile": "episodes/opendesign-ai-studio/scene-6-outro.mp3",
+      "durationInSeconds": 5.77,
+      "durationInFrames": 174,
+      "startFrame": 1431,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 327
+        },
+        {
+          "text": "想",
+          "startMs": 327,
+          "endMs": 470
+        },
+        {
+          "text": "先",
+          "startMs": 491,
+          "endMs": 604
+        },
+        {
+          "text": "拿",
+          "startMs": 603,
+          "endMs": 695
+        },
+        {
+          "text": "它",
+          "startMs": 696,
+          "endMs": 788
+        },
+        {
+          "text": "做",
+          "startMs": 798,
+          "endMs": 911
+        },
+        {
+          "text": "网页",
+          "startMs": 911,
+          "endMs": 1188
+        },
+        {
+          "text": "原型",
+          "startMs": 1198,
+          "endMs": 1475
+        },
+        {
+          "text": "扣",
+          "startMs": 1484,
+          "endMs": 1638
+        },
+        {
+          "text": "一",
+          "startMs": 1638,
+          "endMs": 1843
+        },
+        {
+          "text": "还是",
+          "startMs": 2150,
+          "endMs": 2386
+        },
+        {
+          "text": "做",
+          "startMs": 2396,
+          "endMs": 2488
+        },
+        {
+          "text": "幻灯片",
+          "startMs": 2489,
+          "endMs": 2899
+        },
+        {
+          "text": "扣",
+          "startMs": 2909,
+          "endMs": 3063
+        },
+        {
+          "text": "二",
+          "startMs": 3062,
+          "endMs": 3246
+        },
+        {
+          "text": "要",
+          "startMs": 3699,
+          "endMs": 3863
+        },
+        {
+          "text": "地址",
+          "startMs": 3873,
+          "endMs": 4160
+        },
+        {
+          "text": "打开源",
+          "startMs": 4180,
+          "endMs": 4774
+        }
+      ]
+    }
+  ],
+  "coverImage": "episodes/opendesign-ai-studio/images/hero.png",
+  "coverChips": [
+    {
+      "icon": "🖥️",
+      "label": "网页原型",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "📑",
+      "label": "AI做PPT",
+      "color": "#A855F7"
+    },
+    {
+      "icon": "🎨",
+      "label": "高清生图",
+      "color": "#F472B6"
+    },
+    {
+      "icon": "🎬",
+      "label": "动效MP4",
+      "color": "#FBBF24"
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cyber_drive.mp3",
+  "totalDurationInFrames": 1605
+}

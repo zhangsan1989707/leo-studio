@@ -1,0 +1,1246 @@
+{
+  "slug": "brain-computer-interface",
+  "title": "人类意念控制电脑，是神技还是噩梦？",
+  "coverTitle": [
+    "靠意念打游戏",
+    "读心术来了？"
+  ],
+  "topic": "60秒看懂脑机接口：医学奇迹还是读心术噩梦",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "claude",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "bio_genesis",
+  "bgmVolume": 0.38,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "hook",
+      "narration": "不用手指也不用说话，靠脑子想就能打游戏！脑机接口把科幻变成现实，这是医学奇迹，还是隐私噩梦？",
+      "visual": {
+        "kicker": "科技与人文",
+        "bgImage": "episodes/brain-computer-interface/images/brain_bci.jpg",
+        "emphasis": [
+          "打游戏",
+          "医学奇迹"
+        ],
+        "redWords": [],
+        "lines": [
+          {
+            "text": "只靠脑子就能意念打游戏！",
+            "tone": "yellow"
+          },
+          {
+            "text": "Neuralink 把科幻变现实",
+            "tone": "white"
+          },
+          {
+            "text": "医学奇迹还是读心噩梦？",
+            "tone": "red"
+          }
+        ],
+        "stat": {
+          "value": 1024,
+          "suffix": "通道",
+          "label": "超细柔性电极丝精准读取大脑神经电信号"
+        },
+        "sticker": {
+          "emoji": "🧠",
+          "text": "意念控屏",
+          "at": "打游戏"
+        }
+      },
+      "audioFile": "episodes/brain-computer-interface/scene-1-hook.mp3",
+      "durationInSeconds": 8.796,
+      "durationInFrames": 264,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "不用",
+          "startMs": 91,
+          "endMs": 329
+        },
+        {
+          "text": "手指",
+          "startMs": 339,
+          "endMs": 618
+        },
+        {
+          "text": "也",
+          "startMs": 639,
+          "endMs": 691
+        },
+        {
+          "text": "不用",
+          "startMs": 701,
+          "endMs": 835
+        },
+        {
+          "text": "说话",
+          "startMs": 845,
+          "endMs": 1238
+        },
+        {
+          "text": "靠",
+          "startMs": 1579,
+          "endMs": 1796
+        },
+        {
+          "text": "脑子",
+          "startMs": 1796,
+          "endMs": 2023
+        },
+        {
+          "text": "想",
+          "startMs": 2033,
+          "endMs": 2281
+        },
+        {
+          "text": "就",
+          "startMs": 2374,
+          "endMs": 2519
+        },
+        {
+          "text": "能",
+          "startMs": 2519,
+          "endMs": 2612
+        },
+        {
+          "text": "打",
+          "startMs": 2622,
+          "endMs": 2736
+        },
+        {
+          "text": "游戏",
+          "startMs": 2746,
+          "endMs": 3025
+        },
+        {
+          "text": "脑机",
+          "startMs": 3492,
+          "endMs": 3771
+        },
+        {
+          "text": "接口",
+          "startMs": 3781,
+          "endMs": 4184
+        },
+        {
+          "text": "把",
+          "startMs": 4277,
+          "endMs": 4422
+        },
+        {
+          "text": "科幻",
+          "startMs": 4432,
+          "endMs": 4835
+        },
+        {
+          "text": "变成",
+          "startMs": 4855,
+          "endMs": 5062
+        },
+        {
+          "text": "现实",
+          "startMs": 5072,
+          "endMs": 5589
+        },
+        {
+          "text": "这",
+          "startMs": 5909,
+          "endMs": 6043
+        },
+        {
+          "text": "是",
+          "startMs": 6043,
+          "endMs": 6136
+        },
+        {
+          "text": "医学",
+          "startMs": 6157,
+          "endMs": 6415
+        },
+        {
+          "text": "奇迹",
+          "startMs": 6426,
+          "endMs": 6850
+        },
+        {
+          "text": "还是",
+          "startMs": 7004,
+          "endMs": 7262
+        },
+        {
+          "text": "隐私",
+          "startMs": 7283,
+          "endMs": 7552
+        },
+        {
+          "text": "噩梦",
+          "startMs": 7562,
+          "endMs": 7882
+        }
+      ]
+    },
+    {
+      "id": "scene-1b-media",
+      "type": "media",
+      "narration": "过去只能戴电极帽从头皮采微弱脑电波，如今侵入式芯片已把比头发还细的电极直接送进大脑皮层！",
+      "visual": {
+        "kicker": "技术跃迁",
+        "title": "从头皮电极帽到植入大脑",
+        "titleAt": "电极帽",
+        "emphasis": [
+          "电极帽",
+          "比头发还细"
+        ],
+        "redWords": [
+          "侵入式芯片"
+        ],
+        "media": {
+          "src": "episodes/brain-computer-interface/images/brain_bci.jpg",
+          "aspect": "4:3",
+          "badge": "脑电采集实验实拍",
+          "caption": "传统非侵入式高密度 EEG 脑电监测电极帽",
+          "pan": "pan-right",
+          "at": "电极帽"
+        },
+        "explain": {
+          "text": "信号清晰度暴涨百倍，瘫痪患者也能靠意念控制机械臂",
+          "at": "大脑皮层"
+        }
+      },
+      "audioFile": "episodes/brain-computer-interface/scene-1b-media.mp3",
+      "durationInSeconds": 7.756,
+      "durationInFrames": 233,
+      "startFrame": 264,
+      "words": [
+        {
+          "text": "过去",
+          "startMs": 91,
+          "endMs": 339
+        },
+        {
+          "text": "只能",
+          "startMs": 360,
+          "endMs": 525
+        },
+        {
+          "text": "戴",
+          "startMs": 536,
+          "endMs": 660
+        },
+        {
+          "text": "电",
+          "startMs": 660,
+          "endMs": 805
+        },
+        {
+          "text": "极帽",
+          "startMs": 804,
+          "endMs": 1166
+        },
+        {
+          "text": "从",
+          "startMs": 1259,
+          "endMs": 1445
+        },
+        {
+          "text": "头皮",
+          "startMs": 1455,
+          "endMs": 1744
+        },
+        {
+          "text": "采",
+          "startMs": 1755,
+          "endMs": 1951
+        },
+        {
+          "text": "微弱",
+          "startMs": 1951,
+          "endMs": 2158
+        },
+        {
+          "text": "脑电波",
+          "startMs": 2168,
+          "endMs": 2633
+        },
+        {
+          "text": "如今",
+          "startMs": 2994,
+          "endMs": 3232
+        },
+        {
+          "text": "侵入",
+          "startMs": 3252,
+          "endMs": 3490
+        },
+        {
+          "text": "式",
+          "startMs": 3490,
+          "endMs": 3573
+        },
+        {
+          "text": "芯片",
+          "startMs": 3583,
+          "endMs": 4048
+        },
+        {
+          "text": "已",
+          "startMs": 4141,
+          "endMs": 4255
+        },
+        {
+          "text": "把",
+          "startMs": 4255,
+          "endMs": 4348
+        },
+        {
+          "text": "比",
+          "startMs": 4358,
+          "endMs": 4441
+        },
+        {
+          "text": "头发",
+          "startMs": 4440,
+          "endMs": 4709
+        },
+        {
+          "text": "还",
+          "startMs": 4719,
+          "endMs": 4864
+        },
+        {
+          "text": "细",
+          "startMs": 4864,
+          "endMs": 4978
+        },
+        {
+          "text": "的",
+          "startMs": 4978,
+          "endMs": 5050
+        },
+        {
+          "text": "电极",
+          "startMs": 5060,
+          "endMs": 5473
+        },
+        {
+          "text": "直接",
+          "startMs": 5567,
+          "endMs": 5970
+        },
+        {
+          "text": "送",
+          "startMs": 5980,
+          "endMs": 6135
+        },
+        {
+          "text": "进",
+          "startMs": 6135,
+          "endMs": 6228
+        },
+        {
+          "text": "大脑皮层",
+          "startMs": 6248,
+          "endMs": 6806
+        }
+      ]
+    },
+    {
+      "id": "scene-2-flow",
+      "type": "flow",
+      "narration": "它怎么读懂想法？人脑思考会产生微弱生物电脉冲，芯片采集神经元信号，再由AI实时解码成鼠标键盘指令！",
+      "visual": {
+        "kicker": "第1层原理 // 脑电解码",
+        "title": "大脑念头如何变成电脑指令？",
+        "titleAt": "想法",
+        "emphasis": [
+          "生物电脉冲",
+          "实时解码"
+        ],
+        "redWords": [],
+        "nodes": [
+          {
+            "icon": "⚡",
+            "title": "01. 捕捉神经元电脉冲",
+            "desc": "微米级电极丝贴合大脑皮层，采集放电波形",
+            "at": "生物电脉冲"
+          },
+          {
+            "icon": "🤖",
+            "title": "02. AI 大模型实时解码",
+            "desc": "把复杂的脑电波噪音，实时还原成清晰意图",
+            "at": "实时解码"
+          },
+          {
+            "icon": "🖱️",
+            "title": "03. 映射为外部设备指令",
+            "desc": "控制光标移动、机械臂抓取，甚至辅助语言输出"
+          }
+        ],
+        "sticker": {
+          "emoji": "📡",
+          "text": "信号翻译",
+          "at": "实时解码"
+        },
+        "bgImage": "episodes/brain-computer-interface/images/brain_bci.jpg"
+      },
+      "audioFile": "episodes/brain-computer-interface/scene-2-flow.mp3",
+      "durationInSeconds": 9.484,
+      "durationInFrames": 285,
+      "startFrame": 497,
+      "words": [
+        {
+          "text": "它",
+          "startMs": 91,
+          "endMs": 298
+        },
+        {
+          "text": "怎么",
+          "startMs": 308,
+          "endMs": 463
+        },
+        {
+          "text": "读",
+          "startMs": 474,
+          "endMs": 598
+        },
+        {
+          "text": "懂",
+          "startMs": 598,
+          "endMs": 691
+        },
+        {
+          "text": "想法",
+          "startMs": 701,
+          "endMs": 1135
+        },
+        {
+          "text": "人脑",
+          "startMs": 1601,
+          "endMs": 1890
+        },
+        {
+          "text": "思考会",
+          "startMs": 1901,
+          "endMs": 2356
+        },
+        {
+          "text": "产生",
+          "startMs": 2366,
+          "endMs": 2748
+        },
+        {
+          "text": "微弱",
+          "startMs": 2769,
+          "endMs": 3079
+        },
+        {
+          "text": "生物",
+          "startMs": 3089,
+          "endMs": 3358
+        },
+        {
+          "text": "电脉",
+          "startMs": 3368,
+          "endMs": 3606
+        },
+        {
+          "text": "冲",
+          "startMs": 3605,
+          "endMs": 3905
+        },
+        {
+          "text": "芯片",
+          "startMs": 4194,
+          "endMs": 4566
+        },
+        {
+          "text": "采集",
+          "startMs": 4576,
+          "endMs": 4896
+        },
+        {
+          "text": "神经元",
+          "startMs": 4917,
+          "endMs": 5279
+        },
+        {
+          "text": "信号",
+          "startMs": 5289,
+          "endMs": 5661
+        },
+        {
+          "text": "再",
+          "startMs": 5909,
+          "endMs": 6054
+        },
+        {
+          "text": "由",
+          "startMs": 6054,
+          "endMs": 6312
+        },
+        {
+          "text": "AI",
+          "startMs": 6405,
+          "endMs": 6860
+        },
+        {
+          "text": "实时",
+          "startMs": 6870,
+          "endMs": 7211
+        },
+        {
+          "text": "解码",
+          "startMs": 7221,
+          "endMs": 7469
+        },
+        {
+          "text": "成",
+          "startMs": 7469,
+          "endMs": 7645
+        },
+        {
+          "text": "鼠标",
+          "startMs": 7665,
+          "endMs": 7965
+        },
+        {
+          "text": "键盘",
+          "startMs": 7975,
+          "endMs": 8254
+        },
+        {
+          "text": "指令",
+          "startMs": 8264,
+          "endMs": 8522
+        }
+      ]
+    },
+    {
+      "id": "scene-3-versus",
+      "type": "versus",
+      "narration": "脑机接口分两条路线：侵入式开颅装芯片，信号清晰但有手术风险；非侵入式戴脑电帽，安全无创但像隔墙听音！",
+      "visual": {
+        "kicker": "第2层真相 // 路线之争",
+        "title": "非侵入式脑电帽 vs 侵入式芯片",
+        "titleAt": "两条",
+        "emphasis": [
+          "脑电帽",
+          "侵入式",
+          "芯片"
+        ],
+        "redWords": [],
+        "left": {
+          "name": "非侵入式脑电帽",
+          "tag": "安全无创 · 消费级常见",
+          "badge": "精度受限",
+          "at": "非侵入式",
+          "points": [
+            {
+              "text": "不用开颅，戴上头环或电极帽即可采集脑波",
+              "at": "脑电帽"
+            },
+            {
+              "text": "信号穿过颅骨严重衰减，犹如隔着厚墙听人说话"
+            }
+          ]
+        },
+        "right": {
+          "name": "侵入式微创芯片",
+          "tag": "直连皮层 · 医疗级突破",
+          "badge": "单神经元级",
+          "at": "侵入式",
+          "points": [
+            {
+              "text": "电极贴近神经元，信号信噪比和响应速度极高",
+              "at": "芯片"
+            },
+            {
+              "text": "需外科植入手术，长期生物相容性仍是核心考验",
+              "at": "开颅"
+            }
+          ]
+        },
+        "verdict": {
+          "text": "重病救命靠侵入式精度，日常普及靠非侵入式安全！"
+        },
+        "sticker": {
+          "emoji": "⚖️",
+          "text": "安全与精度",
+          "at": "脑电帽"
+        },
+        "bgImage": "episodes/brain-computer-interface/images/brain_bci.jpg"
+      },
+      "audioFile": "episodes/brain-computer-interface/scene-3-versus.mp3",
+      "durationInSeconds": 9.436,
+      "durationInFrames": 284,
+      "startFrame": 782,
+      "words": [
+        {
+          "text": "脑机",
+          "startMs": 91,
+          "endMs": 370
+        },
+        {
+          "text": "接口",
+          "startMs": 381,
+          "endMs": 639
+        },
+        {
+          "text": "分",
+          "startMs": 660,
+          "endMs": 784
+        },
+        {
+          "text": "两条",
+          "startMs": 794,
+          "endMs": 1083
+        },
+        {
+          "text": "路线",
+          "startMs": 1093,
+          "endMs": 1424
+        },
+        {
+          "text": "侵入式",
+          "startMs": 1724,
+          "endMs": 2261
+        },
+        {
+          "text": "开",
+          "startMs": 2281,
+          "endMs": 2446
+        },
+        {
+          "text": "颅装",
+          "startMs": 2447,
+          "endMs": 2664
+        },
+        {
+          "text": "芯片",
+          "startMs": 2674,
+          "endMs": 3036
+        },
+        {
+          "text": "信号",
+          "startMs": 3283,
+          "endMs": 3593
+        },
+        {
+          "text": "清晰",
+          "startMs": 3604,
+          "endMs": 4007
+        },
+        {
+          "text": "但",
+          "startMs": 4100,
+          "endMs": 4224
+        },
+        {
+          "text": "有",
+          "startMs": 4224,
+          "endMs": 4327
+        },
+        {
+          "text": "手术",
+          "startMs": 4348,
+          "endMs": 4637
+        },
+        {
+          "text": "风险",
+          "startMs": 4647,
+          "endMs": 4978
+        },
+        {
+          "text": "非",
+          "startMs": 5288,
+          "endMs": 5505
+        },
+        {
+          "text": "侵入",
+          "startMs": 5515,
+          "endMs": 5773
+        },
+        {
+          "text": "式",
+          "startMs": 5773,
+          "endMs": 5969
+        },
+        {
+          "text": "戴",
+          "startMs": 5990,
+          "endMs": 6114
+        },
+        {
+          "text": "脑电帽",
+          "startMs": 6114,
+          "endMs": 6517
+        },
+        {
+          "text": "安全",
+          "startMs": 6786,
+          "endMs": 7106
+        },
+        {
+          "text": "无",
+          "startMs": 7116,
+          "endMs": 7240
+        },
+        {
+          "text": "创",
+          "startMs": 7240,
+          "endMs": 7509
+        },
+        {
+          "text": "但",
+          "startMs": 7591,
+          "endMs": 7725
+        },
+        {
+          "text": "像",
+          "startMs": 7726,
+          "endMs": 7871
+        },
+        {
+          "text": "隔墙",
+          "startMs": 7891,
+          "endMs": 8180
+        },
+        {
+          "text": "听",
+          "startMs": 8190,
+          "endMs": 8335
+        },
+        {
+          "text": "音",
+          "startMs": 8335,
+          "endMs": 8490
+        }
+      ]
+    },
+    {
+      "id": "scene-4-analogy",
+      "type": "analogy",
+      "narration": "装芯片会被直接读心吗？今天的脑机接口像刚学会认字的翻译官，只懂你想往左还是往右，读不出你的童年秘密！",
+      "visual": {
+        "kicker": "第3层辟谣 // 读心术边界",
+        "title": "它会偷窥你心底的秘密吗？",
+        "emphasis": [
+          "翻译官",
+          "往左还是往右"
+        ],
+        "redWords": [
+          "读心"
+        ],
+        "from": {
+          "emoji": "💭",
+          "label": "科幻恐惧：随时窃取记忆与秘密的读心术",
+          "at": "读心"
+        },
+        "to": {
+          "emoji": "🧭",
+          "label": "真实能力：识别运动意图、辅助打字与复健",
+          "at": "往左还是往右"
+        },
+        "explain": {
+          "text": "科学现实：大脑对记忆和复杂情感的编码人类尚未破译，现阶段最直接受益的是瘫痪与失语患者！",
+          "at": "童年秘密"
+        },
+        "sticker": {
+          "emoji": "🩺",
+          "text": "医学复健",
+          "at": "翻译官"
+        },
+        "bgImage": "episodes/brain-computer-interface/images/brain_bci.jpg"
+      },
+      "audioFile": "episodes/brain-computer-interface/scene-4-analogy.mp3",
+      "durationInSeconds": 9.316,
+      "durationInFrames": 280,
+      "startFrame": 1066,
+      "words": [
+        {
+          "text": "装",
+          "startMs": 91,
+          "endMs": 298
+        },
+        {
+          "text": "芯片",
+          "startMs": 298,
+          "endMs": 846
+        },
+        {
+          "text": "会",
+          "startMs": 938,
+          "endMs": 1083
+        },
+        {
+          "text": "被",
+          "startMs": 1083,
+          "endMs": 1166
+        },
+        {
+          "text": "直接",
+          "startMs": 1176,
+          "endMs": 1372
+        },
+        {
+          "text": "读心",
+          "startMs": 1383,
+          "endMs": 1672
+        },
+        {
+          "text": "吗",
+          "startMs": 1672,
+          "endMs": 1930
+        },
+        {
+          "text": "今天",
+          "startMs": 2386,
+          "endMs": 2603
+        },
+        {
+          "text": "的",
+          "startMs": 2603,
+          "endMs": 2665
+        },
+        {
+          "text": "脑机",
+          "startMs": 2686,
+          "endMs": 2934
+        },
+        {
+          "text": "接口",
+          "startMs": 2944,
+          "endMs": 3233
+        },
+        {
+          "text": "像",
+          "startMs": 3233,
+          "endMs": 3367
+        },
+        {
+          "text": "刚",
+          "startMs": 3378,
+          "endMs": 3533
+        },
+        {
+          "text": "学会",
+          "startMs": 3533,
+          "endMs": 3802
+        },
+        {
+          "text": "认字",
+          "startMs": 3812,
+          "endMs": 4029
+        },
+        {
+          "text": "的",
+          "startMs": 4029,
+          "endMs": 4081
+        },
+        {
+          "text": "翻译官",
+          "startMs": 4091,
+          "endMs": 4515
+        },
+        {
+          "text": "只",
+          "startMs": 4897,
+          "endMs": 5083
+        },
+        {
+          "text": "懂",
+          "startMs": 5083,
+          "endMs": 5186
+        },
+        {
+          "text": "你",
+          "startMs": 5196,
+          "endMs": 5279
+        },
+        {
+          "text": "想",
+          "startMs": 5279,
+          "endMs": 5403
+        },
+        {
+          "text": "往",
+          "startMs": 5413,
+          "endMs": 5609
+        },
+        {
+          "text": "左",
+          "startMs": 5610,
+          "endMs": 5858
+        },
+        {
+          "text": "还是",
+          "startMs": 5878,
+          "endMs": 6167
+        },
+        {
+          "text": "往",
+          "startMs": 6178,
+          "endMs": 6354
+        },
+        {
+          "text": "右",
+          "startMs": 6353,
+          "endMs": 6549
+        },
+        {
+          "text": "读",
+          "startMs": 6890,
+          "endMs": 7014
+        },
+        {
+          "text": "不",
+          "startMs": 7014,
+          "endMs": 7086
+        },
+        {
+          "text": "出",
+          "startMs": 7087,
+          "endMs": 7397
+        },
+        {
+          "text": "你",
+          "startMs": 7490,
+          "endMs": 7645
+        },
+        {
+          "text": "的",
+          "startMs": 7645,
+          "endMs": 7707
+        },
+        {
+          "text": "童年",
+          "startMs": 7727,
+          "endMs": 8068
+        },
+        {
+          "text": "秘密",
+          "startMs": 8078,
+          "endMs": 8357
+        }
+      ]
+    },
+    {
+      "id": "scene-5-bignumber",
+      "type": "bignumber",
+      "narration": "全球有数千万脊髓损伤和渐冻症患者，当高位截瘫患者首次用意念打出你好两个字，技术的温度就在此刻具象化！",
+      "visual": {
+        "kicker": "技术的温度",
+        "title": "为什么科学家坚持攻克它？",
+        "emphasis": [
+          "数千万",
+          "高位截瘫",
+          "你好"
+        ],
+        "redWords": [],
+        "number": {
+          "value": 1000,
+          "suffix": "万+",
+          "ring": 88,
+          "label": "全球有望受益的神经损伤与运动障碍患者",
+          "at": "数千万"
+        },
+        "caption": {
+          "text": "对健康人是黑科技，对重症患者却是重获尊严的希望！",
+          "at": "高位截瘫"
+        },
+        "sticker": {
+          "emoji": "❤️",
+          "text": "科技向善",
+          "at": "你好"
+        },
+        "bgImage": "episodes/brain-computer-interface/images/brain_bci.jpg"
+      },
+      "audioFile": "episodes/brain-computer-interface/scene-5-bignumber.mp3",
+      "durationInSeconds": 8.62,
+      "durationInFrames": 259,
+      "startFrame": 1346,
+      "words": [
+        {
+          "text": "全球",
+          "startMs": 91,
+          "endMs": 442
+        },
+        {
+          "text": "有",
+          "startMs": 453,
+          "endMs": 598
+        },
+        {
+          "text": "数千万",
+          "startMs": 598,
+          "endMs": 1063
+        },
+        {
+          "text": "脊髓",
+          "startMs": 1083,
+          "endMs": 1290
+        },
+        {
+          "text": "损伤",
+          "startMs": 1300,
+          "endMs": 1703
+        },
+        {
+          "text": "和",
+          "startMs": 1724,
+          "endMs": 1869
+        },
+        {
+          "text": "渐冻症",
+          "startMs": 1878,
+          "endMs": 2219
+        },
+        {
+          "text": "患者",
+          "startMs": 2230,
+          "endMs": 2602
+        },
+        {
+          "text": "当",
+          "startMs": 2891,
+          "endMs": 3067
+        },
+        {
+          "text": "高位",
+          "startMs": 3067,
+          "endMs": 3315
+        },
+        {
+          "text": "截瘫",
+          "startMs": 3325,
+          "endMs": 3552
+        },
+        {
+          "text": "患者",
+          "startMs": 3562,
+          "endMs": 3944
+        },
+        {
+          "text": "首次",
+          "startMs": 4038,
+          "endMs": 4420
+        },
+        {
+          "text": "用意",
+          "startMs": 4430,
+          "endMs": 4616
+        },
+        {
+          "text": "念",
+          "startMs": 4626,
+          "endMs": 4771
+        },
+        {
+          "text": "打出",
+          "startMs": 4771,
+          "endMs": 5009
+        },
+        {
+          "text": "你好",
+          "startMs": 5019,
+          "endMs": 5257
+        },
+        {
+          "text": "两",
+          "startMs": 5267,
+          "endMs": 5381
+        },
+        {
+          "text": "个",
+          "startMs": 5381,
+          "endMs": 5453
+        },
+        {
+          "text": "字",
+          "startMs": 5453,
+          "endMs": 5660
+        },
+        {
+          "text": "技术",
+          "startMs": 5907,
+          "endMs": 6186
+        },
+        {
+          "text": "的",
+          "startMs": 6186,
+          "endMs": 6248
+        },
+        {
+          "text": "温度",
+          "startMs": 6259,
+          "endMs": 6621
+        },
+        {
+          "text": "就",
+          "startMs": 6713,
+          "endMs": 6858
+        },
+        {
+          "text": "在",
+          "startMs": 6858,
+          "endMs": 6941
+        },
+        {
+          "text": "此",
+          "startMs": 6951,
+          "endMs": 7116
+        },
+        {
+          "text": "刻具",
+          "startMs": 7116,
+          "endMs": 7323
+        },
+        {
+          "text": "象化",
+          "startMs": 7333,
+          "endMs": 7674
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "如果未来绝对安全，你愿意装脑机芯片吗？愿意扣一，拒绝扣二！",
+      "visual": {
+        "kicker": "3秒划重点",
+        "title": "看懂脑机接口的 3 个认知",
+        "emphasis": [],
+        "redWords": [],
+        "checklist": [
+          {
+            "text": "底层原理：采集神经元生物电，交由 AI 实时解码"
+          },
+          {
+            "text": "真实边界：旨在帮助残障复健，还远不是科幻读心术"
+          },
+          {
+            "text": "伦理底线：能力越强，神经隐私立法越要提前锁死"
+          }
+        ],
+        "question": "如果未来完全安全，你愿意给大脑装芯片吗？愿意扣 1，拒绝扣 2！",
+        "cta": "关注 @AI风向标 · 每天60秒看懂科技与人文",
+        "engagePrompt": {
+          "text": "愿意装芯片扣 1 / 拒绝扣 2 👇",
+          "at": "愿意扣一",
+          "icon": "🧠",
+          "tone": "yellow"
+        }
+      },
+      "audioFile": "episodes/brain-computer-interface/scene-6-outro.mp3",
+      "durationInSeconds": 5.89,
+      "durationInFrames": 177,
+      "startFrame": 1605,
+      "words": [
+        {
+          "text": "如果",
+          "startMs": 91,
+          "endMs": 298
+        },
+        {
+          "text": "未来",
+          "startMs": 308,
+          "endMs": 525
+        },
+        {
+          "text": "绝对",
+          "startMs": 546,
+          "endMs": 773
+        },
+        {
+          "text": "安全",
+          "startMs": 783,
+          "endMs": 1196
+        },
+        {
+          "text": "你",
+          "startMs": 1527,
+          "endMs": 1765
+        },
+        {
+          "text": "愿意",
+          "startMs": 1765,
+          "endMs": 1941
+        },
+        {
+          "text": "装脑机",
+          "startMs": 1961,
+          "endMs": 2261
+        },
+        {
+          "text": "芯片",
+          "startMs": 2271,
+          "endMs": 2571
+        },
+        {
+          "text": "吗",
+          "startMs": 2571,
+          "endMs": 2809
+        },
+        {
+          "text": "愿意",
+          "startMs": 3264,
+          "endMs": 3533
+        },
+        {
+          "text": "扣",
+          "startMs": 3543,
+          "endMs": 3729
+        },
+        {
+          "text": "一",
+          "startMs": 3729,
+          "endMs": 3936
+        },
+        {
+          "text": "拒绝",
+          "startMs": 4174,
+          "endMs": 4546
+        },
+        {
+          "text": "扣",
+          "startMs": 4556,
+          "endMs": 4742
+        },
+        {
+          "text": "二",
+          "startMs": 4742,
+          "endMs": 4918
+        }
+      ]
+    }
+  ],
+  "shortTitle": "意念控制电脑是神技还是噩梦",
+  "tags": [
+    "脑机接口",
+    "人工智能",
+    "科技前沿",
+    "硬核科普",
+    "未来科技"
+  ],
+  "pinQuestion": "如果未来技术完全安全，你愿意给大脑装芯片提升记忆力吗？愿意扣 1，拒绝扣 2！",
+  "contentFormat": "short",
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/bio_genesis.mp3",
+  "totalDurationInFrames": 1782
+}

@@ -1,0 +1,1089 @@
+{
+  "slug": "huang-reinstated",
+  "title": "11天大反转！黄仁勋杀回英伟达",
+  "shortTitle": "黄仁勋11天大反转重返英伟达",
+  "coverTitle": [
+    "突发大反转",
+    "11天杀回总部",
+    "股价狂飙 31%"
+  ],
+  "topic": "闪辞11天后全票回归：白宫斡旋、华尔街狂飙与暗雷未消的硅谷超级反转",
+  "tags": [
+    "英伟达",
+    "黄仁勋",
+    "AI芯片",
+    "华尔街",
+    "科技热点"
+  ],
+  "pinQuestion": "你觉得这场11天闪电回归，是英伟达真的离不了黄仁勋，还是华尔街和白宫联手救场？评论区聊聊！",
+  "contentTrack": "ai_frontier",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "silicon_storm",
+  "bgmVolume": 0.28,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-breaking",
+      "type": "video",
+      "narration": "突发大反转！闪辞仅仅十一天，黄仁勋刚刚杀回英伟达总部！三层楼员工山呼海啸，股价瞬间狂飙百分之三十一！",
+      "visual": {
+        "kicker": "突发爆料 · 2026.11.24",
+        "title": "11天杀回英伟达总部！",
+        "titleAt": "黄仁勋",
+        "emphasis": [
+          "十一天",
+          "黄仁勋",
+          "山呼海啸"
+        ],
+        "redWords": [
+          "突发大反转",
+          "狂飙百分之三十一"
+        ],
+        "video": {
+          "src": "",
+          "fallbackImage": "episodes/huang-reinstated/images/jensen_hq_return_vertical.jpg",
+          "layout": "fullscreen",
+          "badge": "📍 总部中庭回归实拍",
+          "caption": "2026年11月23日，黄仁勋重返圣克拉拉英伟达总部，数百员工围满三层走廊高呼 Jensen"
+        },
+        "newsCard": {
+          "source": "BREAKING NEWS · 2026.11.23",
+          "headline": "英伟达董事会全票召回黄仁勋",
+          "subline": "闪辞11天后重掌 CEO · 总部三层楼员工欢呼迎接",
+          "status": "官方确认 · 即刻生效 ✓",
+          "at": "杀回"
+        },
+        "sfxCues": [
+          {
+            "kind": "drum",
+            "at": "突发大反转",
+            "volume": 0.75,
+            "shake": true,
+            "flash": true
+          },
+          {
+            "kind": "hit",
+            "at": "百分之三十一",
+            "volume": 0.7,
+            "shake": true
+          }
+        ]
+      },
+      "audioFile": "episodes/huang-reinstated/scene-1-breaking.mp3",
+      "durationInSeconds": 9.66,
+      "durationInFrames": 290,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "突发",
+          "startMs": 91,
+          "endMs": 388
+        },
+        {
+          "text": "大反转",
+          "startMs": 398,
+          "endMs": 921
+        },
+        {
+          "text": "闪辞",
+          "startMs": 1383,
+          "endMs": 1854
+        },
+        {
+          "text": "仅仅",
+          "startMs": 1875,
+          "endMs": 2100
+        },
+        {
+          "text": "十一",
+          "startMs": 2111,
+          "endMs": 2347
+        },
+        {
+          "text": "天",
+          "startMs": 2346,
+          "endMs": 2582
+        },
+        {
+          "text": "黄仁勋",
+          "startMs": 2889,
+          "endMs": 3391
+        },
+        {
+          "text": "刚刚",
+          "startMs": 3412,
+          "endMs": 3648
+        },
+        {
+          "text": "杀回",
+          "startMs": 3658,
+          "endMs": 3914
+        },
+        {
+          "text": "英伟",
+          "startMs": 3934,
+          "endMs": 4190
+        },
+        {
+          "text": "达",
+          "startMs": 4201,
+          "endMs": 4344
+        },
+        {
+          "text": "总部",
+          "startMs": 4354,
+          "endMs": 4661
+        },
+        {
+          "text": "三层",
+          "startMs": 5133,
+          "endMs": 5481
+        },
+        {
+          "text": "楼",
+          "startMs": 5482,
+          "endMs": 5584
+        },
+        {
+          "text": "员工",
+          "startMs": 5594,
+          "endMs": 5922
+        },
+        {
+          "text": "山呼海啸",
+          "startMs": 5943,
+          "endMs": 6650
+        },
+        {
+          "text": "股价",
+          "startMs": 6988,
+          "endMs": 7336
+        },
+        {
+          "text": "瞬间",
+          "startMs": 7357,
+          "endMs": 7644
+        },
+        {
+          "text": "狂飙",
+          "startMs": 7654,
+          "endMs": 7982
+        },
+        {
+          "text": "百分之三十一",
+          "startMs": 8002,
+          "endMs": 8750
+        }
+      ]
+    },
+    {
+      "id": "scene-2-surge",
+      "type": "bignumber",
+      "narration": "就在昨晚，华尔街直接引爆！英伟达单日暴涨超百分之三十一，硬生生抢回一万亿美元市值，老黄个人身家一夜暴涨三百四十亿！",
+      "visual": {
+        "kicker": "华尔街核爆",
+        "title": "一夜抢回 1 万亿美元市值",
+        "titleAt": "华尔街",
+        "bgImage": "episodes/huang-reinstated/images/nyse_wallstreet.jpg",
+        "emphasis": [
+          "华尔街",
+          "一万亿美元",
+          "三百四十亿"
+        ],
+        "redWords": [
+          "暴涨超百分之三十一"
+        ],
+        "number": {
+          "value": 31,
+          "prefix": "+",
+          "suffix": "%",
+          "ring": 92,
+          "label": "官宣回归后英伟达股价瞬间狂飙幅度",
+          "at": "百分之三十一"
+        },
+        "caption": {
+          "text": "黄仁勋个人身家单日暴涨 $340 亿，直接拉爆纳斯达克！",
+          "at": "三百四十亿"
+        },
+        "sticker": {
+          "emoji": "🚀",
+          "text": "+$1万亿市值",
+          "at": "一万亿"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "百分之三十一",
+            "volume": 0.65
+          }
+        ]
+      },
+      "audioFile": "episodes/huang-reinstated/scene-2-surge.mp3",
+      "durationInSeconds": 10.012,
+      "durationInFrames": 301,
+      "startFrame": 290,
+      "words": [
+        {
+          "text": "就",
+          "startMs": 91,
+          "endMs": 245
+        },
+        {
+          "text": "在",
+          "startMs": 245,
+          "endMs": 337
+        },
+        {
+          "text": "昨晚",
+          "startMs": 347,
+          "endMs": 695
+        },
+        {
+          "text": "华尔街",
+          "startMs": 982,
+          "endMs": 1392
+        },
+        {
+          "text": "直接",
+          "startMs": 1413,
+          "endMs": 1659
+        },
+        {
+          "text": "引爆",
+          "startMs": 1669,
+          "endMs": 1976
+        },
+        {
+          "text": "英伟达",
+          "startMs": 2439,
+          "endMs": 2849
+        },
+        {
+          "text": "单日",
+          "startMs": 2869,
+          "endMs": 3043
+        },
+        {
+          "text": "暴涨",
+          "startMs": 3053,
+          "endMs": 3401
+        },
+        {
+          "text": "超",
+          "startMs": 3422,
+          "endMs": 3606
+        },
+        {
+          "text": "百分之三十一",
+          "startMs": 3617,
+          "endMs": 4334
+        },
+        {
+          "text": "硬生生",
+          "startMs": 4641,
+          "endMs": 5143
+        },
+        {
+          "text": "抢回",
+          "startMs": 5154,
+          "endMs": 5554
+        },
+        {
+          "text": "一万亿",
+          "startMs": 5574,
+          "endMs": 5892
+        },
+        {
+          "text": "美元",
+          "startMs": 5902,
+          "endMs": 6097
+        },
+        {
+          "text": "市值",
+          "startMs": 6107,
+          "endMs": 6507
+        },
+        {
+          "text": "老黄",
+          "startMs": 6803,
+          "endMs": 7121
+        },
+        {
+          "text": "个人",
+          "startMs": 7131,
+          "endMs": 7315
+        },
+        {
+          "text": "身家",
+          "startMs": 7326,
+          "endMs": 7726
+        },
+        {
+          "text": "一",
+          "startMs": 7807,
+          "endMs": 7940
+        },
+        {
+          "text": "夜",
+          "startMs": 7941,
+          "endMs": 8033
+        },
+        {
+          "text": "暴涨",
+          "startMs": 8043,
+          "endMs": 8361
+        },
+        {
+          "text": "三百四十亿",
+          "startMs": 8381,
+          "endMs": 9067
+        }
+      ]
+    },
+    {
+      "id": "scene-3-whitehouse",
+      "type": "media",
+      "narration": "可六天前董事会还嘴硬绝不召回，怎么突然全票反转？特朗普直接连线美媒摊牌：这笔交易是我促成的，白宫已确认无国安风险！",
+      "visual": {
+        "kicker": "幕后大爆料",
+        "title": "白宫亲自下场促成反转",
+        "titleAt": "全票反转",
+        "bgImage": "episodes/huang-reinstated/images/tc_rejoice.jpg",
+        "emphasis": [
+          "全票反转",
+          "我促成的",
+          "无国安风险"
+        ],
+        "redWords": [
+          "绝不召回",
+          "特朗普"
+        ],
+        "media": {
+          "src": "episodes/huang-reinstated/images/news_return_1.jpg",
+          "aspect": "16:9",
+          "badge": "NBC NEWS · 白宫现场",
+          "caption": "特朗普连线 CNBC 公开揽功：“I spoke to them... I made the deal”",
+          "pan": "zoom-in",
+          "at": "特朗普"
+        },
+        "explain": {
+          "text": "英伟达董事会公告证实：已获美国政府高层背书，回归不构成国家安全威胁",
+          "at": "无国安风险"
+        },
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "特朗普",
+            "volume": 0.6
+          }
+        ]
+      },
+      "audioFile": "episodes/huang-reinstated/scene-3-whitehouse.mp3",
+      "durationInSeconds": 9.916,
+      "durationInFrames": 298,
+      "startFrame": 591,
+      "words": [
+        {
+          "text": "可",
+          "startMs": 91,
+          "endMs": 234
+        },
+        {
+          "text": "六",
+          "startMs": 245,
+          "endMs": 368
+        },
+        {
+          "text": "天",
+          "startMs": 368,
+          "endMs": 511
+        },
+        {
+          "text": "前",
+          "startMs": 511,
+          "endMs": 798
+        },
+        {
+          "text": "董事会",
+          "startMs": 890,
+          "endMs": 1290
+        },
+        {
+          "text": "还",
+          "startMs": 1310,
+          "endMs": 1443
+        },
+        {
+          "text": "嘴硬",
+          "startMs": 1443,
+          "endMs": 1679
+        },
+        {
+          "text": "绝不",
+          "startMs": 1700,
+          "endMs": 1966
+        },
+        {
+          "text": "召回",
+          "startMs": 1976,
+          "endMs": 2396
+        },
+        {
+          "text": "怎么",
+          "startMs": 2734,
+          "endMs": 2908
+        },
+        {
+          "text": "突然",
+          "startMs": 2919,
+          "endMs": 3144
+        },
+        {
+          "text": "全票",
+          "startMs": 3165,
+          "endMs": 3462
+        },
+        {
+          "text": "反转",
+          "startMs": 3472,
+          "endMs": 3820
+        },
+        {
+          "text": "特朗普",
+          "startMs": 4283,
+          "endMs": 4754
+        },
+        {
+          "text": "直接",
+          "startMs": 4775,
+          "endMs": 5000
+        },
+        {
+          "text": "连线",
+          "startMs": 5010,
+          "endMs": 5256
+        },
+        {
+          "text": "美媒",
+          "startMs": 5277,
+          "endMs": 5502
+        },
+        {
+          "text": "摊牌",
+          "startMs": 5512,
+          "endMs": 5881
+        },
+        {
+          "text": "这",
+          "startMs": 6219,
+          "endMs": 6403
+        },
+        {
+          "text": "笔",
+          "startMs": 6404,
+          "endMs": 6476
+        },
+        {
+          "text": "交易",
+          "startMs": 6486,
+          "endMs": 6670
+        },
+        {
+          "text": "是",
+          "startMs": 6691,
+          "endMs": 6793
+        },
+        {
+          "text": "我",
+          "startMs": 6793,
+          "endMs": 6885
+        },
+        {
+          "text": "促成",
+          "startMs": 6896,
+          "endMs": 7183
+        },
+        {
+          "text": "的",
+          "startMs": 7182,
+          "endMs": 7366
+        },
+        {
+          "text": "白宫",
+          "startMs": 7633,
+          "endMs": 7961
+        },
+        {
+          "text": "已",
+          "startMs": 7971,
+          "endMs": 8053
+        },
+        {
+          "text": "确认",
+          "startMs": 8064,
+          "endMs": 8320
+        },
+        {
+          "text": "无",
+          "startMs": 8340,
+          "endMs": 8453
+        },
+        {
+          "text": "国安",
+          "startMs": 8453,
+          "endMs": 8637
+        },
+        {
+          "text": "风险",
+          "startMs": 8648,
+          "endMs": 8966
+        }
+      ]
+    },
+    {
+      "id": "scene-4-timeline",
+      "type": "timeline",
+      "narration": "短短十一天像极了商战大片：十一月十二日突曝风波闪辞，十六万人联名请愿，马斯克怒喷像公牛队开除乔丹，直到今天全票杀回！",
+      "visual": {
+        "kicker": "11天过山车",
+        "title": "硅谷史上最魔幻 11 天",
+        "titleAt": "十一天",
+        "bgImage": "episodes/huang-reinstated/images/nvidia_hq_campus.jpg",
+        "emphasis": [
+          "十六万人",
+          "马斯克",
+          "全票杀回"
+        ],
+        "redWords": [
+          "闪辞",
+          "开除乔丹"
+        ],
+        "events": [
+          {
+            "year": "11.12",
+            "title": "突曝风波 · 闪电辞职",
+            "desc": "涉私人关系与外部调查风暴，市值一度蒸发 1 万亿",
+            "at": "十一月十二日"
+          },
+          {
+            "year": "11.17",
+            "title": "16 万人联名 · 马斯克声援",
+            "desc": "马斯克怒批：简直像公牛队在连胜期开除乔丹",
+            "at": "十六万人"
+          },
+          {
+            "year": "11.23",
+            "title": "董事会全票官宣回归",
+            "desc": "重返总部演讲，马斯克发文：错误已被纠正",
+            "highlight": true,
+            "at": "全票杀回"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "十六万人",
+            "volume": 0.55
+          },
+          {
+            "kind": "ding",
+            "at": "全票杀回",
+            "volume": 0.65
+          }
+        ]
+      },
+      "audioFile": "episodes/huang-reinstated/scene-4-timeline.mp3",
+      "durationInSeconds": 10.396,
+      "durationInFrames": 312,
+      "startFrame": 889,
+      "words": [
+        {
+          "text": "短短",
+          "startMs": 91,
+          "endMs": 378
+        },
+        {
+          "text": "十一天",
+          "startMs": 388,
+          "endMs": 870
+        },
+        {
+          "text": "像",
+          "startMs": 952,
+          "endMs": 1167
+        },
+        {
+          "text": "极",
+          "startMs": 1167,
+          "endMs": 1269
+        },
+        {
+          "text": "了",
+          "startMs": 1269,
+          "endMs": 1330
+        },
+        {
+          "text": "商战",
+          "startMs": 1351,
+          "endMs": 1597
+        },
+        {
+          "text": "大片",
+          "startMs": 1607,
+          "endMs": 1935
+        },
+        {
+          "text": "十一月",
+          "startMs": 2212,
+          "endMs": 2642
+        },
+        {
+          "text": "十二日",
+          "startMs": 2652,
+          "endMs": 3185
+        },
+        {
+          "text": "突曝",
+          "startMs": 3277,
+          "endMs": 3543
+        },
+        {
+          "text": "风波",
+          "startMs": 3564,
+          "endMs": 3800
+        },
+        {
+          "text": "闪辞",
+          "startMs": 3810,
+          "endMs": 4281
+        },
+        {
+          "text": "十六万",
+          "startMs": 4497,
+          "endMs": 4917
+        },
+        {
+          "text": "人",
+          "startMs": 4917,
+          "endMs": 5019
+        },
+        {
+          "text": "联名",
+          "startMs": 5040,
+          "endMs": 5245
+        },
+        {
+          "text": "请愿",
+          "startMs": 5255,
+          "endMs": 5624
+        },
+        {
+          "text": "马斯克",
+          "startMs": 5849,
+          "endMs": 6310
+        },
+        {
+          "text": "怒",
+          "startMs": 6320,
+          "endMs": 6474
+        },
+        {
+          "text": "喷像",
+          "startMs": 6474,
+          "endMs": 6730
+        },
+        {
+          "text": "公牛队",
+          "startMs": 6741,
+          "endMs": 7171
+        },
+        {
+          "text": "开除",
+          "startMs": 7191,
+          "endMs": 7519
+        },
+        {
+          "text": "乔丹",
+          "startMs": 7530,
+          "endMs": 7909
+        },
+        {
+          "text": "直到",
+          "startMs": 8114,
+          "endMs": 8380
+        },
+        {
+          "text": "今天",
+          "startMs": 8390,
+          "endMs": 8656
+        },
+        {
+          "text": "全票",
+          "startMs": 8677,
+          "endMs": 9036
+        },
+        {
+          "text": "杀",
+          "startMs": 9046,
+          "endMs": 9220
+        },
+        {
+          "text": "回",
+          "startMs": 9220,
+          "endMs": 9466
+        }
+      ]
+    },
+    {
+      "id": "scene-5-fallout",
+      "type": "media",
+      "narration": "现场他罕见脱下黑皮衣，手抚胸口承诺当更好的CEO。但暗雷远没排完，涉事公司正面临美国黑名单，国会和证监会调查仍在继续！",
+      "visual": {
+        "kicker": "暗雷未消",
+        "title": "回归了，但风暴还没结束",
+        "titleAt": "暗雷",
+        "bgImage": "episodes/huang-reinstated/images/tc_rejoice.jpg",
+        "emphasis": [
+          "脱下黑皮衣",
+          "更好的CEO",
+          "美国黑名单"
+        ],
+        "redWords": [
+          "暗雷远没排完",
+          "调查仍在继续"
+        ],
+        "media": {
+          "src": "episodes/huang-reinstated/images/megaspeed_hq.jpg",
+          "aspect": "16:9",
+          "badge": "风暴中心 · 新加坡实拍",
+          "caption": "涉事合作方 Megaspeed 传正被美国商务部推向出口管制黑名单",
+          "pan": "pan-right",
+          "at": "黑名单"
+        },
+        "explain": {
+          "text": "美国证监会（SEC）与国会两党仍要求黄仁勋就芯片流向与披露问题接受听证",
+          "at": "仍在继续"
+        },
+        "sticker": {
+          "emoji": "⚠️",
+          "text": "调查未结束",
+          "at": "仍在继续"
+        }
+      },
+      "audioFile": "episodes/huang-reinstated/scene-5-fallout.mp3",
+      "durationInSeconds": 10.516,
+      "durationInFrames": 316,
+      "startFrame": 1201,
+      "words": [
+        {
+          "text": "现场",
+          "startMs": 91,
+          "endMs": 491
+        },
+        {
+          "text": "他",
+          "startMs": 511,
+          "endMs": 583
+        },
+        {
+          "text": "罕见",
+          "startMs": 593,
+          "endMs": 962
+        },
+        {
+          "text": "脱",
+          "startMs": 972,
+          "endMs": 1095
+        },
+        {
+          "text": "下",
+          "startMs": 1095,
+          "endMs": 1177
+        },
+        {
+          "text": "黑",
+          "startMs": 1198,
+          "endMs": 1321
+        },
+        {
+          "text": "皮衣",
+          "startMs": 1320,
+          "endMs": 1638
+        },
+        {
+          "text": "手",
+          "startMs": 1986,
+          "endMs": 2211
+        },
+        {
+          "text": "抚",
+          "startMs": 2212,
+          "endMs": 2304
+        },
+        {
+          "text": "胸口",
+          "startMs": 2314,
+          "endMs": 2560
+        },
+        {
+          "text": "承诺",
+          "startMs": 2570,
+          "endMs": 2949
+        },
+        {
+          "text": "当",
+          "startMs": 3032,
+          "endMs": 3175
+        },
+        {
+          "text": "更",
+          "startMs": 3185,
+          "endMs": 3318
+        },
+        {
+          "text": "好",
+          "startMs": 3318,
+          "endMs": 3441
+        },
+        {
+          "text": "的",
+          "startMs": 3441,
+          "endMs": 3502
+        },
+        {
+          "text": "CEO",
+          "startMs": 3513,
+          "endMs": 3861
+        },
+        {
+          "text": "但",
+          "startMs": 4324,
+          "endMs": 4447
+        },
+        {
+          "text": "暗雷",
+          "startMs": 4457,
+          "endMs": 4682
+        },
+        {
+          "text": "远",
+          "startMs": 4703,
+          "endMs": 4816
+        },
+        {
+          "text": "没",
+          "startMs": 4826,
+          "endMs": 4939
+        },
+        {
+          "text": "排",
+          "startMs": 4939,
+          "endMs": 5062
+        },
+        {
+          "text": "完",
+          "startMs": 5061,
+          "endMs": 5317
+        },
+        {
+          "text": "涉事",
+          "startMs": 5646,
+          "endMs": 5912
+        },
+        {
+          "text": "公司",
+          "startMs": 5922,
+          "endMs": 6291
+        },
+        {
+          "text": "正",
+          "startMs": 6311,
+          "endMs": 6485
+        },
+        {
+          "text": "面临",
+          "startMs": 6496,
+          "endMs": 6701
+        },
+        {
+          "text": "美国",
+          "startMs": 6721,
+          "endMs": 6946
+        },
+        {
+          "text": "黑名单",
+          "startMs": 6957,
+          "endMs": 7418
+        },
+        {
+          "text": "国会",
+          "startMs": 7705,
+          "endMs": 8043
+        },
+        {
+          "text": "和",
+          "startMs": 8064,
+          "endMs": 8146
+        },
+        {
+          "text": "证监会",
+          "startMs": 8156,
+          "endMs": 8504
+        },
+        {
+          "text": "调查",
+          "startMs": 8514,
+          "endMs": 8883
+        },
+        {
+          "text": "仍",
+          "startMs": 8904,
+          "endMs": 9109
+        },
+        {
+          "text": "在",
+          "startMs": 9109,
+          "endMs": 9232
+        },
+        {
+          "text": "继续",
+          "startMs": 9242,
+          "endMs": 9570
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "这场十一天闪电回归，你觉得是英伟达离不了老黄，还是资本赢麻了？",
+      "visual": {
+        "kicker": "评论区表态",
+        "bgImage": "episodes/huang-reinstated/images/jensen_portrait.jpg",
+        "emphasis": [
+          "离不了老黄",
+          "资本赢麻了"
+        ],
+        "redWords": [
+          "十一天闪电回归"
+        ],
+        "question": "11天闪电回归：英伟达离不开老黄，还是资本赢麻了？",
+        "cta": "关注 AI风向标 · 第一时间追更科技大反转"
+      },
+      "audioFile": "episodes/huang-reinstated/scene-6-outro.mp3",
+      "durationInSeconds": 5.626,
+      "durationInFrames": 169,
+      "startFrame": 1517,
+      "words": [
+        {
+          "text": "这",
+          "startMs": 91,
+          "endMs": 265
+        },
+        {
+          "text": "场",
+          "startMs": 265,
+          "endMs": 388
+        },
+        {
+          "text": "十一",
+          "startMs": 409,
+          "endMs": 634
+        },
+        {
+          "text": "天",
+          "startMs": 634,
+          "endMs": 788
+        },
+        {
+          "text": "闪电",
+          "startMs": 808,
+          "endMs": 1095
+        },
+        {
+          "text": "回归",
+          "startMs": 1105,
+          "endMs": 1484
+        },
+        {
+          "text": "你",
+          "startMs": 1720,
+          "endMs": 2263
+        },
+        {
+          "text": "觉得",
+          "startMs": 2263,
+          "endMs": 2396
+        },
+        {
+          "text": "是",
+          "startMs": 2417,
+          "endMs": 2489
+        },
+        {
+          "text": "英伟",
+          "startMs": 2499,
+          "endMs": 2724
+        },
+        {
+          "text": "达离",
+          "startMs": 2734,
+          "endMs": 2949
+        },
+        {
+          "text": "不了",
+          "startMs": 2950,
+          "endMs": 3093
+        },
+        {
+          "text": "老黄",
+          "startMs": 3103,
+          "endMs": 3462
+        },
+        {
+          "text": "还是",
+          "startMs": 3810,
+          "endMs": 4046
+        },
+        {
+          "text": "资本",
+          "startMs": 4056,
+          "endMs": 4240
+        },
+        {
+          "text": "赢",
+          "startMs": 4251,
+          "endMs": 4343
+        },
+        {
+          "text": "麻",
+          "startMs": 4343,
+          "endMs": 4507
+        },
+        {
+          "text": "了",
+          "startMs": 4507,
+          "endMs": 4650
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/silicon_storm.mp3",
+  "totalDurationInFrames": 1686
+}

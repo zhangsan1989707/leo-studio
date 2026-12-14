@@ -1,0 +1,1198 @@
+{
+  "slug": "elevator-jump-myth",
+  "title": "电梯断缆坠落，落地前一秒起跳能保命吗？",
+  "shortTitle": "电梯坠落起跳能保命吗",
+  "coverTitle": [
+    "电梯断缆坠落",
+    "起跳反死更惨！"
+  ],
+  "topic": "极端物理反常识：时速80公里下坠时起跳只能抵消8公里，还会撞碎轿厢顶！揭秘真正保命姿势与电梯安全钳黑科技",
+  "tags": [
+    "物理科普",
+    "电梯安全",
+    "生活冷知识",
+    "涨知识",
+    "反常识"
+  ],
+  "pinQuestion": "老实交代！你小时候幻想过“电梯坠落落地前一秒起跳保命”吗？想过扣 1，没想过扣 2！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+22%",
+  "bgm": "suspense_reveal",
+  "bgmVolume": 0.25,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "电梯钢索全断了，在落地前一秒拼命起跳，真能保命吗？大错特错！你不仅活不了，甚至还会死得更惨！",
+      "visual": {
+        "kicker": "极端物理反常识",
+        "emphasis": [
+          "电梯钢索全断",
+          "落地前一秒",
+          "拼命起跳"
+        ],
+        "redWords": [
+          "大错特错",
+          "死得更惨"
+        ],
+        "video": {
+          "src": "episodes/elevator-jump-myth/clips/clip1_elevator_drop.mp4",
+          "fallbackImage": "episodes/elevator-jump-myth/images/elevator_hook_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #1：摩天大楼电梯钢索崩断、应急红灯闪烁、楼层数字狂跌、失重火花飞溅",
+          "layout": "fullscreen",
+          "badge": "⚠️ 极限物理模拟",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "电梯断缆坠落？",
+            "tone": "white",
+            "at": "电梯钢索全断"
+          },
+          {
+            "text": "落地前起跳能保命？",
+            "tone": "yellow",
+            "at": "拼命起跳"
+          },
+          {
+            "text": "反而死得更惨！",
+            "tone": "red",
+            "at": "死得更惨"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "电梯钢索全断",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "死得更惨",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/elevator-jump-myth/scene-1-video-hook.mp3",
+      "durationInSeconds": 9.012,
+      "durationInFrames": 271,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "电梯",
+          "startMs": 91,
+          "endMs": 388
+        },
+        {
+          "text": "钢索",
+          "startMs": 398,
+          "endMs": 644
+        },
+        {
+          "text": "全断",
+          "startMs": 665,
+          "endMs": 1034
+        },
+        {
+          "text": "了",
+          "startMs": 1034,
+          "endMs": 1249
+        },
+        {
+          "text": "在",
+          "startMs": 1474,
+          "endMs": 1607
+        },
+        {
+          "text": "落地",
+          "startMs": 1618,
+          "endMs": 1864
+        },
+        {
+          "text": "前",
+          "startMs": 1864,
+          "endMs": 1997
+        },
+        {
+          "text": "一秒",
+          "startMs": 2007,
+          "endMs": 2243
+        },
+        {
+          "text": "拼命",
+          "startMs": 2263,
+          "endMs": 2560
+        },
+        {
+          "text": "起跳",
+          "startMs": 2570,
+          "endMs": 3011
+        },
+        {
+          "text": "真能",
+          "startMs": 3359,
+          "endMs": 3656
+        },
+        {
+          "text": "保命",
+          "startMs": 3667,
+          "endMs": 3944
+        },
+        {
+          "text": "吗",
+          "startMs": 3943,
+          "endMs": 4117
+        },
+        {
+          "text": "大错特错",
+          "startMs": 4570,
+          "endMs": 5349
+        },
+        {
+          "text": "你",
+          "startMs": 5820,
+          "endMs": 5974
+        },
+        {
+          "text": "不仅",
+          "startMs": 5984,
+          "endMs": 6189
+        },
+        {
+          "text": "活",
+          "startMs": 6199,
+          "endMs": 6332
+        },
+        {
+          "text": "不了",
+          "startMs": 6332,
+          "endMs": 6670
+        },
+        {
+          "text": "甚至",
+          "startMs": 7008,
+          "endMs": 7305
+        },
+        {
+          "text": "还",
+          "startMs": 7316,
+          "endMs": 7418
+        },
+        {
+          "text": "会",
+          "startMs": 7418,
+          "endMs": 7490
+        },
+        {
+          "text": "死",
+          "startMs": 7500,
+          "endMs": 7613
+        },
+        {
+          "text": "得",
+          "startMs": 7613,
+          "endMs": 7674
+        },
+        {
+          "text": "更",
+          "startMs": 7684,
+          "endMs": 7838
+        },
+        {
+          "text": "惨",
+          "startMs": 7838,
+          "endMs": 8115
+        }
+      ]
+    },
+    {
+      "id": "scene-2-stickman-math",
+      "type": "stickman",
+      "narration": "老实说，小时候幻想过落地前起跳保命的扣一！但算笔账你就懵了：坠落时速飙到八十公里，你全力起跳最多抵消八公里！",
+      "visual": {
+        "kicker": "硬核速度账",
+        "title": "80 km/h 下坠 vs 8 km/h 起跳",
+        "titleAt": "八十公里",
+        "emphasis": [
+          "幻想过",
+          "八十公里",
+          "八公里"
+        ],
+        "redWords": [
+          "算笔账你就懵了"
+        ],
+        "engagePrompt": {
+          "text": "小时候幻想过的评论区扣 1 👇",
+          "at": "幻想过",
+          "icon": "🙋",
+          "tone": "yellow"
+        },
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "脑洞路人",
+          "stageTag": "物理算账",
+          "beats": [
+            {
+              "at": "幻想过",
+              "speaker": "guest",
+              "pose": "celebrate",
+              "face": "smug",
+              "bubble": "落地前 0.1 秒纵身一跃，直接无伤着陆！",
+              "prop": "lightbulb",
+              "propEmoji": "💡",
+              "propTitle": "童年共同脑洞",
+              "propText": "以为起跳瞬间就能把下坠速度清零"
+            },
+            {
+              "at": "八十公里",
+              "speaker": "host",
+              "pose": "point",
+              "face": "shock",
+              "bubble": "轿厢下坠时速飙到 80 km/h！",
+              "prop": "chart",
+              "propEmoji": "📉",
+              "propTitle": "残酷速度差",
+              "propText": "坠落 80 km/h − 起跳 8 km/h = 仍剩 72 km/h！",
+              "tone": "red"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/elevator-jump-myth/scene-2-stickman-math.mp3",
+      "durationInSeconds": 10.18,
+      "durationInFrames": 306,
+      "startFrame": 271,
+      "words": [
+        {
+          "text": "老实",
+          "startMs": 91,
+          "endMs": 316
+        },
+        {
+          "text": "说",
+          "startMs": 316,
+          "endMs": 664
+        },
+        {
+          "text": "小时候",
+          "startMs": 952,
+          "endMs": 1352
+        },
+        {
+          "text": "幻想",
+          "startMs": 1361,
+          "endMs": 1689
+        },
+        {
+          "text": "过",
+          "startMs": 1689,
+          "endMs": 1966
+        },
+        {
+          "text": "落地",
+          "startMs": 2058,
+          "endMs": 2335
+        },
+        {
+          "text": "前",
+          "startMs": 2335,
+          "endMs": 2468
+        },
+        {
+          "text": "起跳",
+          "startMs": 2478,
+          "endMs": 2714
+        },
+        {
+          "text": "保命",
+          "startMs": 2734,
+          "endMs": 2980
+        },
+        {
+          "text": "的",
+          "startMs": 2980,
+          "endMs": 3031
+        },
+        {
+          "text": "扣",
+          "startMs": 3042,
+          "endMs": 3237
+        },
+        {
+          "text": "一",
+          "startMs": 3236,
+          "endMs": 3431
+        },
+        {
+          "text": "但",
+          "startMs": 3883,
+          "endMs": 4026
+        },
+        {
+          "text": "算",
+          "startMs": 4037,
+          "endMs": 4180
+        },
+        {
+          "text": "笔",
+          "startMs": 4180,
+          "endMs": 4272
+        },
+        {
+          "text": "账",
+          "startMs": 4273,
+          "endMs": 4519
+        },
+        {
+          "text": "你",
+          "startMs": 4600,
+          "endMs": 4692
+        },
+        {
+          "text": "就",
+          "startMs": 4693,
+          "endMs": 4765
+        },
+        {
+          "text": "懵",
+          "startMs": 4775,
+          "endMs": 4929
+        },
+        {
+          "text": "了",
+          "startMs": 4928,
+          "endMs": 5153
+        },
+        {
+          "text": "坠落",
+          "startMs": 5482,
+          "endMs": 5759
+        },
+        {
+          "text": "时速",
+          "startMs": 5768,
+          "endMs": 6055
+        },
+        {
+          "text": "飙",
+          "startMs": 6055,
+          "endMs": 6239
+        },
+        {
+          "text": "到",
+          "startMs": 6250,
+          "endMs": 6373
+        },
+        {
+          "text": "八十",
+          "startMs": 6393,
+          "endMs": 6629
+        },
+        {
+          "text": "公里",
+          "startMs": 6639,
+          "endMs": 6926
+        },
+        {
+          "text": "你",
+          "startMs": 7254,
+          "endMs": 7438
+        },
+        {
+          "text": "全力",
+          "startMs": 7449,
+          "endMs": 7695
+        },
+        {
+          "text": "起跳",
+          "startMs": 7705,
+          "endMs": 8094
+        },
+        {
+          "text": "最多",
+          "startMs": 8176,
+          "endMs": 8524
+        },
+        {
+          "text": "抵消",
+          "startMs": 8535,
+          "endMs": 8781
+        },
+        {
+          "text": "八",
+          "startMs": 8801,
+          "endMs": 8965
+        },
+        {
+          "text": "公里",
+          "startMs": 8965,
+          "endMs": 9242
+        }
+      ]
+    },
+    {
+      "id": "scene-3-stickman-ceiling",
+      "type": "stickman",
+      "narration": "这相当于你依然以七十二公里时速狠狠拍在地上！更致命的是，在封闭轿厢里根本看不见何时落地，起跳反而一头撞碎天花板！",
+      "visual": {
+        "kicker": "双重暴击",
+        "title": "看不见落地 + 一头撞碎轿厢顶！",
+        "titleAt": "撞碎天花板",
+        "emphasis": [
+          "七十二公里",
+          "封闭轿厢",
+          "撞碎天花板"
+        ],
+        "redWords": [
+          "更致命的是",
+          "狠狠拍在地上"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "guestLabel": "脑洞路人",
+          "stageTag": "惨案现场",
+          "beats": [
+            {
+              "at": "七十二公里",
+              "speaker": "host",
+              "pose": "shock",
+              "face": "sweat",
+              "bubble": "72 km/h 撞地 ≈ 从 6 层楼直接摔下！",
+              "prop": "warning",
+              "propEmoji": "💥",
+              "propTitle": "根本抵消不了",
+              "propText": "双腿起跳速度杯水车薪，撞击能量几乎没少",
+              "tone": "red"
+            },
+            {
+              "at": "撞碎天花板",
+              "speaker": "guest",
+              "pose": "panic",
+              "face": "shock",
+              "bubble": "完了！跳早了直接爆头撞穿顶棚！",
+              "prop": "warning",
+              "propEmoji": "🤕",
+              "propTitle": "盲跳更致命",
+              "propText": "失重下用力起跳，头颈先撞钢板再重重砸地",
+              "tone": "red"
+            }
+          ]
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "撞碎天花板",
+            "volume": 0.65,
+            "shake": true
+          }
+        ]
+      },
+      "audioFile": "episodes/elevator-jump-myth/scene-3-stickman-ceiling.mp3",
+      "durationInSeconds": 9.796,
+      "durationInFrames": 294,
+      "startFrame": 577,
+      "words": [
+        {
+          "text": "这",
+          "startMs": 91,
+          "endMs": 224
+        },
+        {
+          "text": "相当于",
+          "startMs": 234,
+          "endMs": 613
+        },
+        {
+          "text": "你",
+          "startMs": 614,
+          "endMs": 839
+        },
+        {
+          "text": "依然",
+          "startMs": 921,
+          "endMs": 1177
+        },
+        {
+          "text": "以",
+          "startMs": 1187,
+          "endMs": 1259
+        },
+        {
+          "text": "七十二",
+          "startMs": 1280,
+          "endMs": 1587
+        },
+        {
+          "text": "公里",
+          "startMs": 1597,
+          "endMs": 1781
+        },
+        {
+          "text": "时速",
+          "startMs": 1792,
+          "endMs": 2202
+        },
+        {
+          "text": "狠狠",
+          "startMs": 2304,
+          "endMs": 2642
+        },
+        {
+          "text": "拍",
+          "startMs": 2652,
+          "endMs": 2795
+        },
+        {
+          "text": "在",
+          "startMs": 2796,
+          "endMs": 2878
+        },
+        {
+          "text": "地上",
+          "startMs": 2888,
+          "endMs": 3195
+        },
+        {
+          "text": "更",
+          "startMs": 3658,
+          "endMs": 3842
+        },
+        {
+          "text": "致命",
+          "startMs": 3852,
+          "endMs": 4067
+        },
+        {
+          "text": "的",
+          "startMs": 4068,
+          "endMs": 4140
+        },
+        {
+          "text": "是",
+          "startMs": 4139,
+          "endMs": 4477
+        },
+        {
+          "text": "在",
+          "startMs": 4785,
+          "endMs": 4908
+        },
+        {
+          "text": "封闭",
+          "startMs": 4918,
+          "endMs": 5164
+        },
+        {
+          "text": "轿厢",
+          "startMs": 5174,
+          "endMs": 5471
+        },
+        {
+          "text": "里",
+          "startMs": 5471,
+          "endMs": 5696
+        },
+        {
+          "text": "根本",
+          "startMs": 5789,
+          "endMs": 6066
+        },
+        {
+          "text": "看",
+          "startMs": 6076,
+          "endMs": 6250
+        },
+        {
+          "text": "不见",
+          "startMs": 6250,
+          "endMs": 6404
+        },
+        {
+          "text": "何时",
+          "startMs": 6424,
+          "endMs": 6690
+        },
+        {
+          "text": "落地",
+          "startMs": 6701,
+          "endMs": 6988
+        },
+        {
+          "text": "起跳",
+          "startMs": 7305,
+          "endMs": 7684
+        },
+        {
+          "text": "反而",
+          "startMs": 7705,
+          "endMs": 7889
+        },
+        {
+          "text": "一",
+          "startMs": 7900,
+          "endMs": 7982
+        },
+        {
+          "text": "头",
+          "startMs": 7982,
+          "endMs": 8115
+        },
+        {
+          "text": "撞",
+          "startMs": 8125,
+          "endMs": 8268
+        },
+        {
+          "text": "碎天",
+          "startMs": 8268,
+          "endMs": 8524
+        },
+        {
+          "text": "花板",
+          "startMs": 8535,
+          "endMs": 8853
+        }
+      ]
+    },
+    {
+      "id": "scene-4-video-clamp",
+      "type": "video",
+      "narration": "不过先别慌！现实里电梯想自由落体几乎不可能！它有四到八根钢索，就算全断，限速器也会瞬间触发安全钳，死死咬住导轨刹停！",
+      "visual": {
+        "kicker": "硬核反转 · 工程黑科技",
+        "title": "限速器 + 安全钳：全断也能瞬间锁死",
+        "titleAt": "安全钳",
+        "emphasis": [
+          "四到八根钢索",
+          "限速器",
+          "安全钳",
+          "死死咬住"
+        ],
+        "redWords": [
+          "几乎不可能"
+        ],
+        "video": {
+          "src": "episodes/elevator-jump-myth/clips/clip2_safety_clamp.mp4",
+          "fallbackImage": "episodes/elevator-jump-myth/images/safety_clamp_9x16.jpg",
+          "placeholderPrompt": "Veo 3 9:16 镜头 #2：电梯井道机械剖面，超速限速器甩开，重型钢制楔形安全钳猛咬垂直导轨火花四溅刹停",
+          "layout": "framed",
+          "badge": "⚙️ 机械保命锁",
+          "caption": "纯机械触发 · 断电也能死死咬住导轨",
+          "muted": true
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "死死咬住",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/elevator-jump-myth/scene-4-video-clamp.mp3",
+      "durationInSeconds": 11.716,
+      "durationInFrames": 352,
+      "startFrame": 871,
+      "words": [
+        {
+          "text": "不过",
+          "startMs": 91,
+          "endMs": 296
+        },
+        {
+          "text": "先",
+          "startMs": 316,
+          "endMs": 470
+        },
+        {
+          "text": "别",
+          "startMs": 480,
+          "endMs": 582
+        },
+        {
+          "text": "慌",
+          "startMs": 583,
+          "endMs": 829
+        },
+        {
+          "text": "现实",
+          "startMs": 1281,
+          "endMs": 1691
+        },
+        {
+          "text": "里",
+          "startMs": 1691,
+          "endMs": 1978
+        },
+        {
+          "text": "电梯",
+          "startMs": 2080,
+          "endMs": 2387
+        },
+        {
+          "text": "想",
+          "startMs": 2398,
+          "endMs": 2552
+        },
+        {
+          "text": "自由",
+          "startMs": 2572,
+          "endMs": 2818
+        },
+        {
+          "text": "落体",
+          "startMs": 2828,
+          "endMs": 3279
+        },
+        {
+          "text": "几乎",
+          "startMs": 3371,
+          "endMs": 3689
+        },
+        {
+          "text": "不可能",
+          "startMs": 3699,
+          "endMs": 4109
+        },
+        {
+          "text": "它",
+          "startMs": 4580,
+          "endMs": 4703
+        },
+        {
+          "text": "有",
+          "startMs": 4703,
+          "endMs": 4785
+        },
+        {
+          "text": "四",
+          "startMs": 4805,
+          "endMs": 4948
+        },
+        {
+          "text": "到",
+          "startMs": 4949,
+          "endMs": 5041
+        },
+        {
+          "text": "八",
+          "startMs": 5051,
+          "endMs": 5225
+        },
+        {
+          "text": "根",
+          "startMs": 5225,
+          "endMs": 5338
+        },
+        {
+          "text": "钢索",
+          "startMs": 5348,
+          "endMs": 5696
+        },
+        {
+          "text": "就算",
+          "startMs": 5922,
+          "endMs": 6209
+        },
+        {
+          "text": "全断",
+          "startMs": 6219,
+          "endMs": 6619
+        },
+        {
+          "text": "限速器",
+          "startMs": 6844,
+          "endMs": 7448
+        },
+        {
+          "text": "也",
+          "startMs": 7469,
+          "endMs": 7592
+        },
+        {
+          "text": "会",
+          "startMs": 7592,
+          "endMs": 7694
+        },
+        {
+          "text": "瞬间",
+          "startMs": 7705,
+          "endMs": 8033
+        },
+        {
+          "text": "触发",
+          "startMs": 8043,
+          "endMs": 8268
+        },
+        {
+          "text": "安全",
+          "startMs": 8279,
+          "endMs": 8566
+        },
+        {
+          "text": "钳",
+          "startMs": 8566,
+          "endMs": 8812
+        },
+        {
+          "text": "死死",
+          "startMs": 9016,
+          "endMs": 9457
+        },
+        {
+          "text": "咬住",
+          "startMs": 9467,
+          "endMs": 9856
+        },
+        {
+          "text": "导轨",
+          "startMs": 9949,
+          "endMs": 10318
+        },
+        {
+          "text": "刹",
+          "startMs": 10328,
+          "endMs": 10543
+        },
+        {
+          "text": "停",
+          "startMs": 10543,
+          "endMs": 10768
+        }
+      ]
+    },
+    {
+      "id": "scene-5-stickman-pose",
+      "type": "stickman",
+      "narration": "万一真遇到极端故障，记住唯一保命姿势：背部紧贴轿厢壁、膝盖微屈当弹簧、双手抱头护颈椎，把冲击力分散掉！",
+      "visual": {
+        "kicker": "唯一正确保命姿势",
+        "title": "靠墙 · 屈膝 · 抱头护颈！",
+        "titleAt": "唯一保命姿势",
+        "emphasis": [
+          "背部紧贴",
+          "膝盖微屈",
+          "双手抱头"
+        ],
+        "redWords": [
+          "唯一保命姿势"
+        ],
+        "stickman": {
+          "hostLabel": "科普君",
+          "stageTag": "救命三步",
+          "beats": [
+            {
+              "at": "背部紧贴",
+              "speaker": "host",
+              "pose": "point",
+              "face": "happy",
+              "bubble": "① 背贴厢壁保护脊椎！",
+              "prop": "blackboard",
+              "propEmoji": "✅",
+              "propTitle": "保命三动作",
+              "propText": "1. 背贴轿厢壁护脊椎\n2. 膝盖微屈当减震弹簧\n3. 双手抱头护住颈椎",
+              "tone": "green"
+            },
+            {
+              "at": "双手抱头",
+              "speaker": "host",
+              "pose": "celebrate",
+              "face": "happy",
+              "bubble": "千万别起跳！也别直挺挺站着！",
+              "prop": "card",
+              "propEmoji": "🛡️",
+              "propTitle": "科学缓冲原理",
+              "propText": "用韧带与骨骼分摊冲击力，大幅降低重伤率",
+              "tone": "cyan"
+            }
+          ]
+        }
+      },
+      "audioFile": "episodes/elevator-jump-myth/scene-5-stickman-pose.mp3",
+      "durationInSeconds": 9.292,
+      "durationInFrames": 279,
+      "startFrame": 1223,
+      "words": [
+        {
+          "text": "万一",
+          "startMs": 91,
+          "endMs": 460
+        },
+        {
+          "text": "真",
+          "startMs": 480,
+          "endMs": 644
+        },
+        {
+          "text": "遇到",
+          "startMs": 644,
+          "endMs": 828
+        },
+        {
+          "text": "极端",
+          "startMs": 849,
+          "endMs": 1115
+        },
+        {
+          "text": "故障",
+          "startMs": 1126,
+          "endMs": 1485
+        },
+        {
+          "text": "记住",
+          "startMs": 1700,
+          "endMs": 1987
+        },
+        {
+          "text": "唯一",
+          "startMs": 2007,
+          "endMs": 2232
+        },
+        {
+          "text": "保命",
+          "startMs": 2243,
+          "endMs": 2489
+        },
+        {
+          "text": "姿势",
+          "startMs": 2499,
+          "endMs": 2868
+        },
+        {
+          "text": "背部",
+          "startMs": 3114,
+          "endMs": 3391
+        },
+        {
+          "text": "紧贴",
+          "startMs": 3400,
+          "endMs": 3666
+        },
+        {
+          "text": "轿厢",
+          "startMs": 3687,
+          "endMs": 3964
+        },
+        {
+          "text": "壁",
+          "startMs": 3964,
+          "endMs": 4138
+        },
+        {
+          "text": "膝盖",
+          "startMs": 4404,
+          "endMs": 4711
+        },
+        {
+          "text": "微屈",
+          "startMs": 4722,
+          "endMs": 5091
+        },
+        {
+          "text": "当",
+          "startMs": 5111,
+          "endMs": 5244
+        },
+        {
+          "text": "弹簧",
+          "startMs": 5255,
+          "endMs": 5685
+        },
+        {
+          "text": "双手",
+          "startMs": 5921,
+          "endMs": 6321
+        },
+        {
+          "text": "抱头",
+          "startMs": 6331,
+          "endMs": 6597
+        },
+        {
+          "text": "护",
+          "startMs": 6618,
+          "endMs": 6741
+        },
+        {
+          "text": "颈椎",
+          "startMs": 6741,
+          "endMs": 7110
+        },
+        {
+          "text": "把",
+          "startMs": 7335,
+          "endMs": 7458
+        },
+        {
+          "text": "冲击力",
+          "startMs": 7468,
+          "endMs": 7857
+        },
+        {
+          "text": "分散",
+          "startMs": 7878,
+          "endMs": 8206
+        },
+        {
+          "text": "掉",
+          "startMs": 8206,
+          "endMs": 8380
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "这下学会了吧！点个赞存好保命姿势，转给常坐电梯的家人看看！",
+      "visual": {
+        "kicker": "硬核科普",
+        "emphasis": [
+          "点个赞",
+          "保命姿势",
+          "家人看看"
+        ],
+        "engagePrompt": {
+          "text": "小时候想过起跳扣 1 / 没想过扣 2 👇",
+          "at": "点个赞",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "80 km/h 下坠起跳仅抵消 8 km/h，还会撞顶棚",
+            "tone": "red"
+          },
+          {
+            "text": "现代电梯有 4~8 根钢索 + 断电也能锁死的安全钳",
+            "tone": "yellow"
+          },
+          {
+            "text": "真遇故障：背贴墙 + 膝盖微屈 + 双手抱头护颈",
+            "tone": "green"
+          }
+        ],
+        "question": "老实交代！你小时候幻想过“落地前一秒起跳保命”吗？想过扣 1，没想过扣 2！",
+        "cta": "点赞收藏 · 转给家人"
+      },
+      "audioFile": "episodes/elevator-jump-myth/scene-6-outro.mp3",
+      "durationInSeconds": 5.554,
+      "durationInFrames": 167,
+      "startFrame": 1502,
+      "words": [
+        {
+          "text": "这",
+          "startMs": 91,
+          "endMs": 275
+        },
+        {
+          "text": "下学",
+          "startMs": 286,
+          "endMs": 522
+        },
+        {
+          "text": "会",
+          "startMs": 521,
+          "endMs": 664
+        },
+        {
+          "text": "了",
+          "startMs": 665,
+          "endMs": 726
+        },
+        {
+          "text": "吧",
+          "startMs": 726,
+          "endMs": 1074
+        },
+        {
+          "text": "点",
+          "startMs": 1527,
+          "endMs": 1711
+        },
+        {
+          "text": "个",
+          "startMs": 1711,
+          "endMs": 1772
+        },
+        {
+          "text": "赞存",
+          "startMs": 1783,
+          "endMs": 2070
+        },
+        {
+          "text": "好",
+          "startMs": 2070,
+          "endMs": 2213
+        },
+        {
+          "text": "保命",
+          "startMs": 2234,
+          "endMs": 2490
+        },
+        {
+          "text": "姿势",
+          "startMs": 2500,
+          "endMs": 2879
+        },
+        {
+          "text": "转给",
+          "startMs": 3217,
+          "endMs": 3442
+        },
+        {
+          "text": "常",
+          "startMs": 3463,
+          "endMs": 3627
+        },
+        {
+          "text": "坐",
+          "startMs": 3627,
+          "endMs": 3699
+        },
+        {
+          "text": "电梯",
+          "startMs": 3709,
+          "endMs": 3955
+        },
+        {
+          "text": "的",
+          "startMs": 3955,
+          "endMs": 4016
+        },
+        {
+          "text": "家人",
+          "startMs": 4027,
+          "endMs": 4242
+        },
+        {
+          "text": "看看",
+          "startMs": 4252,
+          "endMs": 4559
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/suspense_reveal.mp3",
+  "totalDurationInFrames": 1669
+}

@@ -11,6 +11,17 @@
 - 成片规格：1080×1920 / 30fps / H.264 CRF18 / **-16 LUFS**（抖音响度标准）
 - 视觉风格：内置 5 套主题（`dark_yellow` 黑底黄字 / `apple` 极简白 / `claude` 暖米人文 / `financial` 华尔街黑金 / `terminal` 极客终端绿），配色与语义 token 统一定义于 `src/components/Theme.tsx`
 
+## 1.5 DeepSeek Harness 工作台接入（MCP，2026-12-14 新增）
+
+本仓库已通过 **MCP** 接入 DeepSeek Harness，模型可直接调用 `mcp__kepu__kepu_*` 工具完成选题→校验→诊断→出片，无需人在工作台点按。
+
+- **服务端**：`scripts/mcp_server.py`（stdio JSON-RPC）。**不复制业务逻辑**，直接 `import workbench.services.*` 与 `scripts/core/*`，与 :4180 工作台共用同一真相源；**不要求工作台在运行**。
+- **DSH 侧**：bundle 位于 `~/dsh-bundles/kepu-mcp/`（patch + locale + icon + docs/DETAIL.md），以 link 方式装进 `~/.dsh/profiles/desktop`。**刻意放在仓库外**，避免被 `git clean` / `clean_artifacts` 扫掉。
+- **本地自测**：`npm run mcp`，或 `echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | npm run mcp --silent`。
+- **13 个工具**：`kepu_list_episodes` / `kepu_get_episode` / `kepu_validate` / `kepu_audit` / `kepu_publish_info` / `kepu_dashboard` / `kepu_trends` / `kepu_create_episode` / `kepu_save_script` / `kepu_fetch_broll` / `kepu_render` / `kepu_task_status` / `kepu_list_tasks`。
+- **三道硬拦截**（源自 §13 踩坑，不是提示是拒绝）：① `essay`/`partial` 型 script 渲染需显式 `force`；② `commercial` 渲染器只放行 `video/media/collage/outro`；③ `kepu_save_script` 的 `script.slug` 与目录名不一致即拒写。
+- **已知限制**：任务表为 MCP 进程内存态，重启后 `kepu_task_status` 查不到历史（日志仍在 `workbench/.run/mcp-tasks/`，渲染子进程不受影响）；抖音发布因 24h 登录态需人工扫码故未暴露；y2d / mp 产线暂未覆盖。
+
 ## 2. 技术栈与运行环境
 
 | 层 | 技术 | 版本 / 要求 |
@@ -86,6 +97,10 @@ GEMINI_API_KEY="xxx" npm run pipeline -- topic "选题标题" --slug my-episode
 
 # 2 秒极速为已有成片无损替换 BGM（自动复用 *_dry.mp4 干声母版 + 人声侧链闪避，不重渲染画面）
 npm run pipeline -- swap-bgm out/<slug>/<slug>_final.mp4 tech_pulse --volume 0.24
+npm run pipeline -- swap-bgm out/<slug>/<slug>_final.mp4 douyin:003 --volume 0.20      # 支持 douyin:<编号|safe|high|medium|calm|fav|vocal|关键词>
+
+# 抖音收藏 BGM 曲库重建 BPM 与人声安全索引（public/douyin_bgm/catalog.json & README.md）
+/opt/homebrew/bin/python3.13 scripts/douyin_bgm_indexer.py
 
 # 热点雷达：抓取全网实时热点 + 国内外平台科普爆款源（结果缓存至 episodes/.trends_cache.json）
 npm run pipeline -- scout
@@ -172,10 +187,12 @@ python3 scripts/bgm_library.py
    - **商业级动态 B-roll 成片红线（2026-12-12 升级，杜绝「静态图+配音」幻灯片感）**：
      - **每条视频必须配套 ≥4 段真实动态视频素材（B-roll）**：统一通过 `npm run pipeline -- broll <slug> --queries "..." --count 4`（底层 `scripts/core/broll_fetcher.py`，官方 Wikimedia Commons Video API，100% CC 免费商用）拉取并转码为 1080×1920 30fps 存至 `public/episodes/<slug>/videos/broll-01..04.mp4`；检索词**务必使用 1~2 个高频英文短词**（如 `heart`/`ECG`/`coffee`/`microscope`），禁止堆砌 4 词长短语导致 0 命中。
      - **4.2 秒切镜 + 商业级动效包装**：优先通过 `npm run pipeline -- render episodes/<slug>/script.json --commercial`（底层 `scripts/core/commercial_renderer.py`，原生 Pillow + FFmpeg 不依赖 Chromium 沙箱）出片，确保全片每 ~4.2 秒自动切换实拍 B-roll 镜头、首帧 12 帧 ease-out 弹性入场、半透明磨砂卡片、卡拉 OK 逐词变金高亮字幕、词同步 SFX（`whoosh`/`hit`/`pop`/`ding`）与重音微震动、4 帧闪白切镜及 `-16 LUFS` 侧链闪避混音；文字渲染层自动剔除 Emoji 防止出现乱码方块。
-   - **全片 ≥75% 视觉覆盖率**：所有非 `video` / `media` / `diagram` / `stickman` 的结构化分镜**必须优先配置 `visual.bgImage`**（引擎在 `SceneView` 全局自动渲染动态推镜氛围底图 + 遮罩）。
-6. **双平台差异化高对比封面铁律**：
-   - **抖音工具类（`3:4` 1080×1440，已验证点击率 11.69%）**：`coverTitle` **严格 2 行、每行 4~6 字、两行总计 ≤12 字**（防止第 2 行 158px 大字折行），采用强悬念/反常识/直击痛点写法、封面大字打收益/结果（如 `["一句话", "接管全软件！"]`、`["零成本神器", "AI帮你盯股市"]`），**封面主标题不放星数**（≥5 万星只可在角落作小字背书），禁止生僻专业黑话（如“研报”）。视觉采用高对比暗底/暗角实景底 + 第 1 行纯白 `#FFFFFF` + 第 2 行暴烈明黄 `#FFE600` + 粗黑描边；工具类标准模板见 `scripts/cover/COVER_SPEC.md`（`stars`/`vs`/`hook`/`result`）。
-   - **微信视频号 · 实时新闻/突发快讯类（`6:7` 1080×1260，定版 2026-12-11）**：**严禁复用抖音工具类封面**；统一调用 `scripts/cover/cover_gen.py` 的 `channels_news` 模板（突发快讯红黑警报风），强制使用**真实新闻主体人物网络现场图**（面部无遮挡）+ **100% 无版权免费商用字体**（主标题 `YouSheBiaoTiHei.ttf` 优设标题黑 + 顶栏红条/深红高亮块/底部事实条 `AlibabaPuHuiTi-Heavy.ttf` 阿里巴巴普惠体 Heavy），配置写入 `episodes/<slug>/cover.json` 并输出 `out/<slug>/cover.png`（详见 `scripts/cover/COVER_SPEC.md`）。
+   - **抖音收藏 BGM 双平台分轨规范（`public/douyin_bgm/`）**：`script.json` 与 `--bgm` / `swap-bgm` 均支持 `douyin:<编号|safe|high|medium|calm|fav|vocal|关键词>`（自动读取实测 BPM 卡点，原生支持 mp3/m4a）。抖音口播短片优先选用 `douyin:safe` / `douyin:high` / `douyin:medium`（避开强人声，`bgmVolume` 建议 `0.16–0.22`）；视频号发片为规避流行曲版权风险，渲染时加 `--keep-dry` 保留干声母版，再用 `swap-bgm` 2 秒切回 `public/bgm/` 无版权曲库出视频号版。
+- **全片 ≥75% 视觉覆盖率**：所有非 `video` / `media` / `diagram` / `stickman` 的结构化分镜**必须优先配置 `visual.bgImage`**（引擎在 `SceneView` 全局自动渲染动态推镜氛围底图 + 遮罩）。
+6. **双平台差异化高对比封面铁律（2026-12-14 升级：20 款多风格随机引擎）**：
+   - **全局多风格防撞款 SOP**：严禁所有新片反复套用同一套暗黑黄字模板。统一通过 `scripts/cover/cover_gen.py`（底层 `scripts/cover/style_engine.py`，内置 **20 款全网热门版型 `S01`–`S20`**，100% 免费商用字体 + 自动字号适配防裁切）生成封面，配置 `"template": "auto"` + `"genre"`（`ai_tool` / `science` / `math_geo` / `psych` / `emotion` / `news` / `bio` / `vs` / `list`），自动从该题材风格池中随机抽取并避开最近 4 期已用样式，加 `--all-ratios` 一键输出 `3:4`、`6:7` 与 `4:3` 分享卡（详见 `scripts/cover/COVER_SPEC.md`）。
+   - **抖音工具类（`3:4` 1080×1440）**：`coverTitle` 严格 2 行、每行 4~7 字、封面主标题不放星数（≥5 万星只可在指标卡片/角落背书），优先在 `ai_tool` 池（`S06` Bento白卡 / `S02` 奶油手账 / `S08` 酸性荧光 / `S15` 极客终端 / `S12` 苹果备忘录）中随机轮换。
+   - **微信视频号 · 实时新闻/突发快讯类（`6:7` 1080×1260）**：强制使用真实新闻主体人物网络现场图（面部无遮挡），在 `news` 池（`S03` 突发红黑 / `S09` 复古头版 / `S14` 红黄大字人像，或传统 `channels_news`）中选用，严禁复用抖音工具类封面。
 7. **双平台差异化发布、搜索流量与冷启动破冰红线**：
    - **必填字段**：`shortTitle`（视频号 6~16 字）、`tags`（4~5 个精准中文标签）、`pinQuestion`（二选一/扣 1 首评）。
    - **唯一主标题与视频章节吃搜索流量**：抖音仅生成并直接使用具体痛点+场景关键词的**唯一主标题**（彻底取消方案 B 雷同模板后缀），并**务必填写抖音「视频章节」**（后台实测 `安装与注意事项` 占章节点击 55.6%）。

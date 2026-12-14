@@ -13,8 +13,18 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import bgm_library  # noqa: E402
+from .douyin_bgm import is_douyin_bgm_spec, validate_douyin_bgm_spec
 
-VALID_THEMES = ("dark_yellow", "apple", "claude", "financial", "terminal", "dark_psych")
+VALID_THEMES = (
+    "dark_yellow",
+    "apple",
+    "claude",
+    "financial",
+    "terminal",
+    "dark_psych",
+    "cinematic_essay",
+    "geo_poetry",
+)
 VALID_SCENE_TYPES = (
     "hook",
     "versus",
@@ -393,9 +403,15 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
 
     bgm = ep.get("bgm")
     if bgm and str(bgm).strip().lower() not in ("random", "auto"):
-        stem = Path(str(bgm).strip().removeprefix("bgm/")).stem
-        if stem not in bgm_library.TRACK_MAP and not (BGM_DIR / f"{stem}.mp3").exists():
-            warnings.append(f"指定 bgm={bgm!r} 不在内置 {len(bgm_library.TRACK_MAP)} 首曲库中，渲染时将随机回退")
+        bgm_str = str(bgm).strip()
+        if is_douyin_bgm_spec(bgm_str):
+            ok_dy, dy_warn = validate_douyin_bgm_spec(bgm_str)
+            if not ok_dy and dy_warn:
+                warnings.append(dy_warn)
+        else:
+            stem = Path(bgm_str.removeprefix("bgm/")).stem
+            if stem not in bgm_library.TRACK_MAP and not (BGM_DIR / f"{stem}.mp3").exists():
+                warnings.append(f"指定 bgm={bgm!r} 不在内置 {len(bgm_library.TRACK_MAP)} 首曲库中，渲染时将随机回退")
 
     scenes = ep.get("scenes")
     if ep.get("standaloneRendered") is True and (not isinstance(scenes, list) or len(scenes) == 0):

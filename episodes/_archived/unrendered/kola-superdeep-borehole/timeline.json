@@ -1,0 +1,1020 @@
+{
+  "slug": "kola-superdeep-borehole",
+  "title": "人类为何不敢挖穿地球？苏联12262米钻井听到了什么？",
+  "coverTitle": [
+    "挖到12262米",
+    "突然焊死井口"
+  ],
+  "topic": "揭开「地狱之声」谣言背后的真实地质极限！",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "claude",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+21%",
+  "bgm": "mystery_code",
+  "bgmVolume": 0.38,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "hook",
+      "narration": "苏联把地球挖到一万两千两百六十二米，却突然焊死井口！网传听到了地狱惨叫，二十年狂挖地球的真相到底是什么？",
+      "visual": {
+        "kicker": "地球禁区",
+        "bgImage": "episodes/kola-superdeep-borehole/images/kola_site.jpg",
+        "emphasis": [
+          "狂挖地球",
+          "真相到底是什么"
+        ],
+        "redWords": [
+          "一万两千两百六十二米",
+          "地狱惨叫"
+        ],
+        "lines": [
+          {
+            "text": "地下 12262 米突然封井！",
+            "tone": "red",
+            "at": "一万两千两百六十二"
+          },
+          {
+            "text": "网传听到地狱惨叫？",
+            "tone": "white",
+            "at": "地狱惨叫"
+          },
+          {
+            "text": "铁盖焊死背后的真相",
+            "tone": "yellow"
+          }
+        ],
+        "stat": {
+          "value": 12262,
+          "suffix": "米",
+          "label": "科拉超深钻孔创下的人类垂直钻探最深纪录",
+          "at": "一万两千两百六十二"
+        },
+        "sticker": {
+          "emoji": "🕳️",
+          "text": "地球最深洞"
+        }
+      },
+      "audioFile": "episodes/kola-superdeep-borehole/scene-1-hook.mp3",
+      "durationInSeconds": 9.54,
+      "durationInFrames": 287,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "苏联",
+          "startMs": 91,
+          "endMs": 484
+        },
+        {
+          "text": "把",
+          "startMs": 505,
+          "endMs": 598
+        },
+        {
+          "text": "地球",
+          "startMs": 608,
+          "endMs": 1083
+        },
+        {
+          "text": "挖",
+          "startMs": 1176,
+          "endMs": 1383
+        },
+        {
+          "text": "到",
+          "startMs": 1383,
+          "endMs": 1497
+        },
+        {
+          "text": "一万两千两百六十二",
+          "startMs": 1517,
+          "endMs": 2726
+        },
+        {
+          "text": "米",
+          "startMs": 2726,
+          "endMs": 2860
+        },
+        {
+          "text": "却",
+          "startMs": 3128,
+          "endMs": 3273
+        },
+        {
+          "text": "突然",
+          "startMs": 3283,
+          "endMs": 3541
+        },
+        {
+          "text": "焊死井口",
+          "startMs": 3562,
+          "endMs": 4202
+        },
+        {
+          "text": "网传",
+          "startMs": 4669,
+          "endMs": 5041
+        },
+        {
+          "text": "听到",
+          "startMs": 5052,
+          "endMs": 5238
+        },
+        {
+          "text": "了",
+          "startMs": 5238,
+          "endMs": 5321
+        },
+        {
+          "text": "地狱",
+          "startMs": 5341,
+          "endMs": 5548
+        },
+        {
+          "text": "惨叫",
+          "startMs": 5558,
+          "endMs": 6054
+        },
+        {
+          "text": "二十",
+          "startMs": 6467,
+          "endMs": 6787
+        },
+        {
+          "text": "年",
+          "startMs": 6787,
+          "endMs": 6921
+        },
+        {
+          "text": "狂",
+          "startMs": 6942,
+          "endMs": 7128
+        },
+        {
+          "text": "挖",
+          "startMs": 7128,
+          "endMs": 7242
+        },
+        {
+          "text": "地球",
+          "startMs": 7252,
+          "endMs": 7459
+        },
+        {
+          "text": "的",
+          "startMs": 7459,
+          "endMs": 7511
+        },
+        {
+          "text": "真相",
+          "startMs": 7521,
+          "endMs": 7965
+        },
+        {
+          "text": "到底",
+          "startMs": 8048,
+          "endMs": 8275
+        },
+        {
+          "text": "是",
+          "startMs": 8285,
+          "endMs": 8368
+        },
+        {
+          "text": "什么",
+          "startMs": 8368,
+          "endMs": 8626
+        }
+      ]
+    },
+    {
+      "id": "scene-2-media-cap",
+      "type": "media",
+      "narration": "这就是科拉超深钻孔实拍！它不是巨大深渊，井口直径只有二十三厘米，被十二颗大螺丝死死焊封在北极圈荒原里！",
+      "visual": {
+        "kicker": "遗址实拍",
+        "title": "传说中的「地球最深井口」",
+        "emphasis": [
+          "科拉超深钻孔",
+          "二十三厘米",
+          "北极圈"
+        ],
+        "redWords": [
+          "死死焊封"
+        ],
+        "media": {
+          "src": "episodes/kola-superdeep-borehole/images/kola_cap.jpg",
+          "aspect": "4:3",
+          "badge": "井口遗址实拍",
+          "caption": "2012年实拍：仅23厘米宽的科拉超深井口已被彻底焊死",
+          "pan": "zoom-in"
+        },
+        "explain": {
+          "text": "掉进去一只手机，得自由落体将近 50 秒才能到底",
+          "at": "死死焊封"
+        }
+      },
+      "audioFile": "episodes/kola-superdeep-borehole/scene-2-media-cap.mp3",
+      "durationInSeconds": 9.436,
+      "durationInFrames": 284,
+      "startFrame": 287,
+      "words": [
+        {
+          "text": "这",
+          "startMs": 91,
+          "endMs": 256
+        },
+        {
+          "text": "就",
+          "startMs": 257,
+          "endMs": 350
+        },
+        {
+          "text": "是",
+          "startMs": 350,
+          "endMs": 422
+        },
+        {
+          "text": "科拉",
+          "startMs": 432,
+          "endMs": 680
+        },
+        {
+          "text": "超深",
+          "startMs": 680,
+          "endMs": 1135
+        },
+        {
+          "text": "钻孔",
+          "startMs": 1228,
+          "endMs": 1600
+        },
+        {
+          "text": "实拍",
+          "startMs": 1610,
+          "endMs": 2003
+        },
+        {
+          "text": "它",
+          "startMs": 2469,
+          "endMs": 2593
+        },
+        {
+          "text": "不是",
+          "startMs": 2603,
+          "endMs": 2913
+        },
+        {
+          "text": "巨大",
+          "startMs": 2934,
+          "endMs": 3130
+        },
+        {
+          "text": "深渊",
+          "startMs": 3140,
+          "endMs": 3522
+        },
+        {
+          "text": "井口",
+          "startMs": 3750,
+          "endMs": 4081
+        },
+        {
+          "text": "直径",
+          "startMs": 4091,
+          "endMs": 4463
+        },
+        {
+          "text": "只有",
+          "startMs": 4545,
+          "endMs": 4793
+        },
+        {
+          "text": "二十三厘米",
+          "startMs": 4814,
+          "endMs": 5444
+        },
+        {
+          "text": "被",
+          "startMs": 5723,
+          "endMs": 5878
+        },
+        {
+          "text": "十二颗",
+          "startMs": 5888,
+          "endMs": 6270
+        },
+        {
+          "text": "大",
+          "startMs": 6271,
+          "endMs": 6405
+        },
+        {
+          "text": "螺丝",
+          "startMs": 6415,
+          "endMs": 6663
+        },
+        {
+          "text": "死",
+          "startMs": 6663,
+          "endMs": 6921
+        },
+        {
+          "text": "死焊封",
+          "startMs": 7014,
+          "endMs": 7531
+        },
+        {
+          "text": "在",
+          "startMs": 7541,
+          "endMs": 7665
+        },
+        {
+          "text": "北极圈",
+          "startMs": 7686,
+          "endMs": 8037
+        },
+        {
+          "text": "荒原",
+          "startMs": 8048,
+          "endMs": 8337
+        },
+        {
+          "text": "里",
+          "startMs": 8337,
+          "endMs": 8482
+        }
+      ]
+    },
+    {
+      "id": "scene-3-media-site",
+      "type": "media",
+      "narration": "当年庞大的钻探基地早已荒废。为了跟美国竞赛，苏联调集顶尖地质学家，挖到一万两千米却撞上了物理法则绝杀！",
+      "visual": {
+        "kicker": "冷战奇观",
+        "title": "当年耗资巨亿的科研基地",
+        "emphasis": [
+          "钻探基地"
+        ],
+        "redWords": [],
+        "media": {
+          "src": "episodes/kola-superdeep-borehole/images/kola_site.jpg",
+          "aspect": "16:9",
+          "badge": "2020年遗址实拍",
+          "caption": "位于俄罗斯摩尔曼斯克州的科拉超深钻孔废弃建筑群",
+          "pan": "pan-left"
+        },
+        "explain": {
+          "text": "传遍全球的「地狱惨叫录音」，其实是1972年老电影音效恶搞"
+        }
+      },
+      "audioFile": "episodes/kola-superdeep-borehole/scene-3-media-site.mp3",
+      "durationInSeconds": 9.604,
+      "durationInFrames": 289,
+      "startFrame": 571,
+      "words": [
+        {
+          "text": "当年",
+          "startMs": 91,
+          "endMs": 422
+        },
+        {
+          "text": "庞大",
+          "startMs": 443,
+          "endMs": 753
+        },
+        {
+          "text": "的",
+          "startMs": 752,
+          "endMs": 917
+        },
+        {
+          "text": "钻探",
+          "startMs": 938,
+          "endMs": 1269
+        },
+        {
+          "text": "基地",
+          "startMs": 1279,
+          "endMs": 1641
+        },
+        {
+          "text": "早已",
+          "startMs": 1734,
+          "endMs": 2044
+        },
+        {
+          "text": "荒废",
+          "startMs": 2054,
+          "endMs": 2416
+        },
+        {
+          "text": "为了",
+          "startMs": 2882,
+          "endMs": 3078
+        },
+        {
+          "text": "跟",
+          "startMs": 3078,
+          "endMs": 3181
+        },
+        {
+          "text": "美国",
+          "startMs": 3202,
+          "endMs": 3450
+        },
+        {
+          "text": "竞赛",
+          "startMs": 3461,
+          "endMs": 3823
+        },
+        {
+          "text": "苏联",
+          "startMs": 4070,
+          "endMs": 4411
+        },
+        {
+          "text": "调集",
+          "startMs": 4422,
+          "endMs": 4742
+        },
+        {
+          "text": "顶尖",
+          "startMs": 4762,
+          "endMs": 5041
+        },
+        {
+          "text": "地质学",
+          "startMs": 5052,
+          "endMs": 5393
+        },
+        {
+          "text": "家",
+          "startMs": 5393,
+          "endMs": 5641
+        },
+        {
+          "text": "挖到",
+          "startMs": 5899,
+          "endMs": 6240
+        },
+        {
+          "text": "一万两千",
+          "startMs": 6260,
+          "endMs": 6870
+        },
+        {
+          "text": "米",
+          "startMs": 6870,
+          "endMs": 7056
+        },
+        {
+          "text": "却",
+          "startMs": 7149,
+          "endMs": 7314
+        },
+        {
+          "text": "撞上",
+          "startMs": 7324,
+          "endMs": 7593
+        },
+        {
+          "text": "了",
+          "startMs": 7593,
+          "endMs": 7645
+        },
+        {
+          "text": "物理法",
+          "startMs": 7665,
+          "endMs": 8068
+        },
+        {
+          "text": "则",
+          "startMs": 8078,
+          "endMs": 8202
+        },
+        {
+          "text": "绝杀",
+          "startMs": 8213,
+          "endMs": 8637
+        }
+      ]
+    },
+    {
+      "id": "scene-4-timeline",
+      "type": "timeline",
+      "narration": "一九七零年开工顺利，九千米挖到富金岩层；可到一万两千米，地底飙到一百八十度，岩石软得像塑料，刚钻完就融化合拢！",
+      "visual": {
+        "kicker": "钻探时间轴",
+        "title": "20 年如何败给地底高温？",
+        "emphasis": [
+          "一九七零年",
+          "软得像塑料"
+        ],
+        "redWords": [
+          "一百八十度",
+          "融化合拢"
+        ],
+        "events": [
+          {
+            "year": "1970",
+            "title": "冷战科研竞赛正式开钻",
+            "desc": "目标直指 15000 米，试图钻透地壳直达地幔",
+            "at": "一九七零年"
+          },
+          {
+            "year": "1979",
+            "title": "9583 米打破世界纪录",
+            "desc": "意外发现高品位黄金岩层与远古微生物化石"
+          },
+          {
+            "year": "1989",
+            "title": "12262 米遭遇 180°C 高温极限",
+            "desc": "岩石变成半流体塑料状，钻头不断卡死被迫终止",
+            "highlight": true,
+            "at": "一百八十度"
+          }
+        ],
+        "bgImage": "episodes/kola-superdeep-borehole/images/kola_site.jpg"
+      },
+      "audioFile": "episodes/kola-superdeep-borehole/scene-4-timeline.mp3",
+      "durationInSeconds": 9.7,
+      "durationInFrames": 292,
+      "startFrame": 860,
+      "words": [
+        {
+          "text": "一九七零年",
+          "startMs": 91,
+          "endMs": 793
+        },
+        {
+          "text": "开工",
+          "startMs": 814,
+          "endMs": 1103
+        },
+        {
+          "text": "顺利",
+          "startMs": 1114,
+          "endMs": 1476
+        },
+        {
+          "text": "九千米",
+          "startMs": 1713,
+          "endMs": 2168
+        },
+        {
+          "text": "挖到",
+          "startMs": 2168,
+          "endMs": 2468
+        },
+        {
+          "text": "富金",
+          "startMs": 2488,
+          "endMs": 2726
+        },
+        {
+          "text": "岩层",
+          "startMs": 2736,
+          "endMs": 3139
+        },
+        {
+          "text": "可",
+          "startMs": 3428,
+          "endMs": 3562
+        },
+        {
+          "text": "到",
+          "startMs": 3562,
+          "endMs": 3676
+        },
+        {
+          "text": "一万两千",
+          "startMs": 3697,
+          "endMs": 4307
+        },
+        {
+          "text": "米",
+          "startMs": 4306,
+          "endMs": 4482
+        },
+        {
+          "text": "地底",
+          "startMs": 4719,
+          "endMs": 4977
+        },
+        {
+          "text": "飙",
+          "startMs": 4988,
+          "endMs": 5133
+        },
+        {
+          "text": "到",
+          "startMs": 5133,
+          "endMs": 5267
+        },
+        {
+          "text": "一百八十度",
+          "startMs": 5288,
+          "endMs": 5898
+        },
+        {
+          "text": "岩石",
+          "startMs": 6155,
+          "endMs": 6455
+        },
+        {
+          "text": "软",
+          "startMs": 6465,
+          "endMs": 6599
+        },
+        {
+          "text": "得",
+          "startMs": 6600,
+          "endMs": 6652
+        },
+        {
+          "text": "像",
+          "startMs": 6662,
+          "endMs": 6796
+        },
+        {
+          "text": "塑料",
+          "startMs": 6806,
+          "endMs": 7157
+        },
+        {
+          "text": "刚",
+          "startMs": 7374,
+          "endMs": 7612
+        },
+        {
+          "text": "钻",
+          "startMs": 7612,
+          "endMs": 7777
+        },
+        {
+          "text": "完",
+          "startMs": 7777,
+          "endMs": 7994
+        },
+        {
+          "text": "就",
+          "startMs": 8015,
+          "endMs": 8160
+        },
+        {
+          "text": "融化",
+          "startMs": 8170,
+          "endMs": 8418
+        },
+        {
+          "text": "合拢",
+          "startMs": 8428,
+          "endMs": 8748
+        }
+      ]
+    },
+    {
+      "id": "scene-5-bignumber",
+      "type": "bignumber",
+      "narration": "最扎心的是，人类拼了二十年挖的一万两千米，还不到地球半径的百分之零点二！把地球比作苹果，连苹果皮都没啃穿！",
+      "visual": {
+        "kicker": "人类渺小感",
+        "title": "我们到底挖了地球多少？",
+        "emphasis": [
+          "苹果皮"
+        ],
+        "redWords": [
+          "百分之零点二"
+        ],
+        "number": {
+          "value": 0.19,
+          "decimals": 2,
+          "suffix": "%",
+          "label": "12262 米仅占地球半径（6371 公里）的千分之二",
+          "ring": 5,
+          "at": "百分之零点二"
+        },
+        "caption": {
+          "text": "比喻成苹果：人类连表皮的蜡都没刮破！",
+          "at": "苹果皮"
+        },
+        "bgImage": "episodes/kola-superdeep-borehole/images/kola_site.jpg"
+      },
+      "audioFile": "episodes/kola-superdeep-borehole/scene-5-bignumber.mp3",
+      "durationInSeconds": 9.34,
+      "durationInFrames": 281,
+      "startFrame": 1152,
+      "words": [
+        {
+          "text": "最",
+          "startMs": 91,
+          "endMs": 318
+        },
+        {
+          "text": "扎心",
+          "startMs": 319,
+          "endMs": 588
+        },
+        {
+          "text": "的",
+          "startMs": 587,
+          "endMs": 659
+        },
+        {
+          "text": "是",
+          "startMs": 660,
+          "endMs": 970
+        },
+        {
+          "text": "人类",
+          "startMs": 1331,
+          "endMs": 1579
+        },
+        {
+          "text": "拼",
+          "startMs": 1589,
+          "endMs": 1734
+        },
+        {
+          "text": "了",
+          "startMs": 1734,
+          "endMs": 1806
+        },
+        {
+          "text": "二十",
+          "startMs": 1817,
+          "endMs": 2096
+        },
+        {
+          "text": "年",
+          "startMs": 2095,
+          "endMs": 2364
+        },
+        {
+          "text": "挖",
+          "startMs": 2447,
+          "endMs": 2664
+        },
+        {
+          "text": "的",
+          "startMs": 2664,
+          "endMs": 2736
+        },
+        {
+          "text": "一万两千",
+          "startMs": 2757,
+          "endMs": 3397
+        },
+        {
+          "text": "米",
+          "startMs": 3397,
+          "endMs": 3542
+        },
+        {
+          "text": "还",
+          "startMs": 3821,
+          "endMs": 3986
+        },
+        {
+          "text": "不",
+          "startMs": 3986,
+          "endMs": 4048
+        },
+        {
+          "text": "到",
+          "startMs": 4048,
+          "endMs": 4151
+        },
+        {
+          "text": "地球",
+          "startMs": 4172,
+          "endMs": 4410
+        },
+        {
+          "text": "半径",
+          "startMs": 4420,
+          "endMs": 4699
+        },
+        {
+          "text": "的",
+          "startMs": 4699,
+          "endMs": 4771
+        },
+        {
+          "text": "百分之零点二",
+          "startMs": 4792,
+          "endMs": 5567
+        },
+        {
+          "text": "把",
+          "startMs": 6033,
+          "endMs": 6157
+        },
+        {
+          "text": "地球",
+          "startMs": 6167,
+          "endMs": 6456
+        },
+        {
+          "text": "比作",
+          "startMs": 6477,
+          "endMs": 6642
+        },
+        {
+          "text": "苹果",
+          "startMs": 6653,
+          "endMs": 7108
+        },
+        {
+          "text": "连",
+          "startMs": 7335,
+          "endMs": 7480
+        },
+        {
+          "text": "苹果",
+          "startMs": 7490,
+          "endMs": 7748
+        },
+        {
+          "text": "皮",
+          "startMs": 7748,
+          "endMs": 7862
+        },
+        {
+          "text": "都",
+          "startMs": 7872,
+          "endMs": 7934
+        },
+        {
+          "text": "没",
+          "startMs": 7934,
+          "endMs": 7996
+        },
+        {
+          "text": "啃",
+          "startMs": 8006,
+          "endMs": 8130
+        },
+        {
+          "text": "穿",
+          "startMs": 8130,
+          "endMs": 8388
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "你觉得人类未来真能挖穿地球吗？能扣一，不能扣二，转给朋友猜！",
+      "visual": {
+        "kicker": "破除谣言",
+        "title": "科拉超深井的 3 个硬核真相",
+        "emphasis": [],
+        "redWords": [],
+        "checklist": [
+          {
+            "text": "所谓「地狱之声」纯属电影配音拼凑的都市谣言"
+          },
+          {
+            "text": "真正死因：180°C 高温让岩石如塑料般合拢，外加缺钱"
+          },
+          {
+            "text": "人类目前只探索了地球厚度的 0.19%，地底仍是未知世界",
+            "at": "挖穿地球"
+          }
+        ],
+        "question": "你觉得人类未来能挖穿地球吗？能扣 1，不能扣 2！",
+        "cta": "关注@AI风向标 每天用科学撕开离奇传说",
+        "engagePrompt": {
+          "text": "未来能挖穿扣 1 / 不可能扣 2 👇",
+          "at": "能扣一",
+          "icon": "🌍",
+          "tone": "yellow"
+        }
+      },
+      "audioFile": "episodes/kola-superdeep-borehole/scene-6-outro.mp3",
+      "durationInSeconds": 6.106,
+      "durationInFrames": 184,
+      "startFrame": 1433,
+      "words": [
+        {
+          "text": "你",
+          "startMs": 91,
+          "endMs": 308
+        },
+        {
+          "text": "觉得",
+          "startMs": 319,
+          "endMs": 774
+        },
+        {
+          "text": "人类",
+          "startMs": 856,
+          "endMs": 1094
+        },
+        {
+          "text": "未来",
+          "startMs": 1104,
+          "endMs": 1445
+        },
+        {
+          "text": "真",
+          "startMs": 1538,
+          "endMs": 1641
+        },
+        {
+          "text": "能",
+          "startMs": 1641,
+          "endMs": 1724
+        },
+        {
+          "text": "挖穿",
+          "startMs": 1734,
+          "endMs": 1972
+        },
+        {
+          "text": "地球",
+          "startMs": 1972,
+          "endMs": 2220
+        },
+        {
+          "text": "吗",
+          "startMs": 2219,
+          "endMs": 2477
+        },
+        {
+          "text": "能",
+          "startMs": 2934,
+          "endMs": 3089
+        },
+        {
+          "text": "扣",
+          "startMs": 3089,
+          "endMs": 3285
+        },
+        {
+          "text": "一",
+          "startMs": 3285,
+          "endMs": 3492
+        },
+        {
+          "text": "不能",
+          "startMs": 3698,
+          "endMs": 3905
+        },
+        {
+          "text": "扣",
+          "startMs": 3915,
+          "endMs": 4101
+        },
+        {
+          "text": "二",
+          "startMs": 4101,
+          "endMs": 4266
+        },
+        {
+          "text": "转给",
+          "startMs": 4452,
+          "endMs": 4700
+        },
+        {
+          "text": "朋友",
+          "startMs": 4711,
+          "endMs": 4907
+        },
+        {
+          "text": "猜",
+          "startMs": 4907,
+          "endMs": 5124
+        }
+      ]
+    }
+  ],
+  "shortTitle": "苏联挖穿地球12262米真相",
+  "tags": [
+    "硬核科普",
+    "地球科学",
+    "冷知识",
+    "未解之谜",
+    "涨知识"
+  ],
+  "pinQuestion": "以前听过“苏联挖到地狱惨叫”传说的扣 1，你觉得人类未来能挖穿地球吗？能扣 1，不能扣 2！",
+  "contentFormat": "short",
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/mystery_code.mp3",
+  "totalDurationInFrames": 1617
+}

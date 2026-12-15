@@ -1,0 +1,11 @@
+# Regenerable large binaries, caches, and 4K render deliverables
+# (All final deliverables remain on disk; source scripts, docs, subtitles, and NOTES.md are tracked in Git)
+renders/
+textures/
+audio/*.wav
+audio/*.mp3
+*.blend
+*.blend1
+deliverables/*.mp4
+deliverables/*.png
+__pycache__/

@@ -1,9 +1,13 @@
 {
-  "template": "channels_news",
-  "top_bar": "自然子刊重磅 · 抗癌新突破",
-  "main": "用糖撑爆癌细胞",
-  "highlight": "不是饿死而是过载",
-  "summary": "德州大学双头龙新药 · 小鼠实验基本不伤正常细胞",
+  "template": "S04_diagonal_vs",
+  "genre": "vs",
+  "left_label": "传统思路",
+  "left_tag": "试图饿死癌细胞",
+  "right_label": "自然子刊新药",
+  "right_tag": "强迫吞糖撑爆它",
+  "main": "不是饿死癌细胞",
+  "main2": "而是用糖把它撑爆",
+  "cta": "德州大学双头龙新药 · 建议收藏",
   "screenshot": "public/episodes/cancer-sugar-overdrive/images/hero-cancer-cell.jpg",
   "focus_x": 0.5,
   "focus_y": 0.42

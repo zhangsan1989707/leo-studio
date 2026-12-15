@@ -1,6 +1,6 @@
 {
   "slug": "parents-never-say-miss-you",
-  "title": "后来我才懂，父母从来不说“我想你”",
+  "title": "后来我才懂，父母从来不说「我想你」",
   "contentTrack": "ai_frontier",
   "standaloneRendered": true,
   "durationSec": 75,
@@ -8,5 +8,9 @@
   "audioMode": "silent",
   "visualStyle": "45°移轴微缩老屋 · 光学浅景深暖光",
   "hook": "每次快到家的时候，老屋的炊烟早就升起来了。",
-  "summary": "75秒抖音无声3D微缩亲情视觉散文：45°移轴微缩老屋、热气腾腾的餐桌、院门口道别与弯道远去的车尾灯，致敬中国式父母克制深沉的爱。"
+  "summary": "75秒抖音无声3D微缩亲情视觉散文：45°移轴微缩老屋、热气腾腾的餐桌、院门口道别与弯道远去的车尾灯，致敬中国式父母克制深沉的爱。",
+  "shortTitle": "后来才懂父母从来不说我想你",
+  "width": 1080,
+  "height": 1440,
+  "voice": "zh-CN-YunyangNeural"
 }

@@ -8,14 +8,19 @@ Scientific Anchors: Kahneman & Tversky (1982) Counterfactual Thinking Airport Ex
 
 from __future__ import annotations
 
+import argparse
+import copy
+import json
 import math
+import subprocess
 import sys
+import wave
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
 
-ROOT = Path("/Users/USER/project/kepu-video")
+ROOT = Path("/Users/USER/project/leo-studio")
 sys.path.insert(0, str(ROOT / "episodes"))
 
 from _cinematic_essay_v3 import (  # noqa: E402
@@ -457,12 +462,73 @@ BEATS = [
 ]
 
 
-def main() -> int:
+def _ensure_qiannian_ext4bars() -> None:
+    """Rebuild qiannian_ext4bars.wav from master FLAC if missing from _audio_cache."""
+    if BGM_PATH.is_file() and BGM_PATH.stat().st_size > 100_000:
+        return
+    src = Path("/Users/USER/Music/MusicLibrary/bgm/和乐府 - 千年之后.flac")
+    if not src.is_file():
+        raise FileNotFoundError(f"Missing BGM source: {BGM_PATH} and fallback {src}")
+    BGM_PATH.parent.mkdir(parents=True, exist_ok=True)
+    sr = 44100
+    raw = subprocess.check_output(
+        ["/opt/homebrew/bin/ffmpeg", "-v", "error", "-i", str(src), "-ac", "2", "-ar", str(sr), "-f", "f32le", "-"]
+    )
+    y = np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).copy()
+    i_s = int(round(8.500 * sr))
+    i_e = int(round(17.040 * sr))
+    xf = int(0.010 * sr)
+    part1, part2, part3 = y[:i_e], y[i_s:i_e], y[i_e:]
+    fade_out = np.linspace(1.0, 0.0, xf, dtype=np.float32)[:, None]
+    fade_in = np.linspace(0.0, 1.0, xf, dtype=np.float32)[:, None]
+    ext = np.vstack([
+        part1[:-xf],
+        part1[-xf:] * fade_out + part2[:xf] * fade_in,
+        part2[xf:-xf],
+        part2[-xf:] * fade_out + part3[:xf] * fade_in,
+        part3[xf:],
+    ])
+    pcm = np.clip(ext * 32767.0, -32768, 32767).astype(np.int16)
+    with wave.open(str(BGM_PATH), "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(pcm.tobytes())
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Render near-miss-trap v3/v4 visual essay.")
+    parser.add_argument("--v4-emotion", action="store_true", help="Render upgraded v4 emotion demo without overwriting v1 baseline.")
+    args = parser.parse_args(argv)
+
+    _ensure_qiannian_ext4bars()
+
+    beats = copy.deepcopy(BEATS)
+    extra_kwargs: dict = {}
+    if args.v4_emotion:
+        # 0.70s un-ducked musical climax breath at 25.56s + tighter b05 phrasing so b06/b07 hit exact downbeats
+        beats[4] = BeatSpec(
+            id="b05_counterfactual_v4",
+            voice_text="心理学叫反事实思维。距离越近，大脑越会反复彩排那个本来可以的平行世界。",
+            caption_lines=beats[4].caption_lines,
+            highlights=beats[4].highlights,
+            pause_after=0.25,
+            sfx=beats[4].sfx,
+            sfx_offset=beats[4].sfx_offset,
+            target_t0=25.56,
+            drop_breath_sec=0.70,
+        )
+        extra_kwargs = {
+            "emotion_mode": "slow_build",
+            "out_basename": "near-miss-trap_v4_emotion",
+            "demo_only": True,
+        }
+
     res = render_v3_episode(
         slug=SLUG,
         ep_dir=EP_DIR,
         out_dir=OUT_DIR,
-        beats=BEATS,
+        beats=beats,
         bgm_path=BGM_PATH,
         bgm_start_sec=0.0,
         render_stage_fn=render_stage,
@@ -503,8 +569,12 @@ def main() -> int:
         rate="+4%",
         pitch="-3Hz",
         tail_hold_sec=4.4,
+        **extra_kwargs,
     )
     print("RENDERED_FLAGSHIP_2:", res)
+    if args.v4_emotion and res.get("timeline_json"):
+        tl = json.loads(Path(res["timeline_json"]).read_text(encoding="utf-8"))
+        print("V4_TIMELINE:", json.dumps(tl["beats"], ensure_ascii=False, indent=2))
     return 0
 
 

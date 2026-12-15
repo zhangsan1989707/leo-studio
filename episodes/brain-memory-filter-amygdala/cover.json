@@ -1,9 +1,15 @@
 {
-  "template": "channels_news",
-  "top_bar": "自然神经科学 · 112人活体脑实验",
-  "main": "大脑记忆总开关",
-  "highlight": "竟藏在这颗核桃里",
-  "summary": "车停哪总忘？第一眼放电强度直接决定记不记得住",
+  "template": "S18_video_frame",
+  "genre": "science",
+  "badge": "自然神经科学 · 112人活体实验",
+  "main": "车停哪总忘？",
+  "main2": "大脑这颗核桃没放电",
+  "tags": [
+    "自然子刊",
+    "杏仁核开关",
+    "记忆真相"
+  ],
+  "sub": "第一眼的情绪标记强度，决定记忆能不能留下来",
   "screenshot": "public/episodes/brain-memory-filter-amygdala/images/hero-brain-amygdala.jpg",
   "focus_x": 0.5,
   "focus_y": 0.42

@@ -1,7 +1,7 @@
 # TASK：视频号好奇科普《AI 五小时发现一颗新矮行星》
 
 - 平台/档期：微信视频号，2026-12-10 12:00 好奇科普档
-- 分支：exp/dwarf-planet（在现有 kepu-video 工程内新建分支，复用既有科普模板、配音与素材，不新开工程）
+- 分支：exp/dwarf-planet（在现有 leo-studio 工程内新建分支，复用既有科普模板、配音与素材，不新开工程）
 - 产出目录：episodes/dwarf-planet-ai-discovery/（script.json、timeline.json 参照 episodes/gaslighting-effect/ 的规格），成片包输出到 out/dwarf-planet-ai-discovery/，含 publish info（标题、首评建议）
 
 ## 事实来源（只许用以下事实，不许编造）

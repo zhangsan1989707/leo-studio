@@ -1,522 +1,526 @@
 #!/opt/homebrew/bin/python3.13
 """
-Standalone Cinematic Essay Renderer:
-《后来我才懂，父母从来不说“我想你”》(parents-never-say-miss-you)
-
-Style: 暗夜暖金·纯中文对比视觉散文 (1280x720, 30fps, 54.0s, Silent -an output)
-Features:
-- 0.0-5.2s Left-vs-Right instant contrast hook (嘴上说的话 vs 心里藏的爱)
-- 5.2-17.5s Layered dusk mountain silhouettes + glowing old house + porch light cone + chimney smoke & dinner steam
-- 17.5-28.5s Rounded rearview mirror perspective + receding red taillight streaks + parents at gate + distance pill
-- 28.5-38.5s Deep night sky + glowing phone aura + floating message card「到了吗」+ golden ripple rings
-- 38.5-54.0s Midnight -> Golden Dawn over home horizon + glowing path connecting home light & traveler silhouette
-- Outputs silent MP4 (parents-never-say-miss-you_silent.mp4) + seamless covers + publish info
+v3 10x Native 3:4 Cinema Visual Essay:
+《后来我才懂，父母从来不说「我想你」》(parents-never-say-miss-you)
+Format: 1080x1440 (3:4), 30fps, ~49s, Calm Documentary Voice + CC-BY 4.0 Touching Strings BGM
 """
 
 from __future__ import annotations
 
 import math
-import shutil
-import subprocess
 import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 
-ROOT = Path("/Users/USER/project/kepu-video")
+ROOT = Path("/Users/USER/project/leo-studio")
 sys.path.insert(0, str(ROOT / "episodes"))
 
-from _cinematic_essay_lib import (  # noqa: E402
-    BG_DAWN,
-    BG_NIGHT,
+from _cinematic_essay_v3 import (  # noqa: E402
+    AMBER,
     CORAL,
-    FPS,
+    CREAM,
     GOLD,
     H,
     SILVER,
     TEAL,
     W,
-    WARM_SUB,
     WHITE,
-    build_seamless_covers,
+    BeatSpec,
+    TimedBeat,
     clamp,
-    draw_pure_zh_captions,
-    draw_split_hook_chrome,
+    draw_bloom,
     ease_io,
     ease_out,
     font,
     lerp,
     lerp_rgb,
+    render_v3_episode,
 )
 
 SLUG = "parents-never-say-miss-you"
-DURATION = 54.0
-EP_DIR = ROOT / "episodes" / SLUG
+EP_DIR = Path(__file__).resolve().parent
 OUT_DIR = ROOT / "out" / SLUG
+BGM_PATH = ROOT / "public" / "bgm" / "emo_touching_circle.mp3"
 
-_RNG = np.random.default_rng(2026121403)
+_RNG = np.random.default_rng(2026121501)
 STARS = [
     (
-        float(_RNG.uniform(20, W - 20)),
-        float(_RNG.uniform(18, H * 0.56)),
-        float(_RNG.uniform(1.0, 2.2)),
+        float(_RNG.uniform(28, W - 28)),
+        float(_RNG.uniform(48, 1080)),
+        float(_RNG.uniform(1.0, 2.3)),
         float(_RNG.uniform(0.0, 6.28)),
-        float(_RNG.uniform(0.4, 1.0)),
+        float(_RNG.uniform(0.35, 1.0)),
     )
-    for _ in range(95)
+    for _ in range(72)
 ]
-STEAM_PARTICLES = [
+STEAM = [
     (
         float(_RNG.uniform(-1.0, 1.0)),
         float(_RNG.uniform(0.0, 1.0)),
-        float(_RNG.uniform(6.0, 14.0)),
-        float(_RNG.uniform(0.25, 0.55)),
+        float(_RNG.uniform(14.0, 28.0)),
+        float(_RNG.uniform(0.35, 0.75)),
     )
-    for _ in range(18)
+    for _ in range(20)
 ]
-DUST_MOTES = [
+MOTES = [
     (
-        float(_RNG.uniform(0.08, 0.92)),
-        float(_RNG.uniform(0.20, 0.86)),
-        float(_RNG.uniform(1.8, 4.4)),
+        float(_RNG.uniform(110, W - 110)),
+        float(_RNG.uniform(460, 1020)),
+        float(_RNG.uniform(22.0, 56.0)),
+        float(_RNG.uniform(1.8, 4.2)),
         float(_RNG.uniform(0.0, 6.28)),
-        float(_RNG.uniform(0.03, 0.07)),
     )
-    for _ in range(50)
-]
-
-CAPTIONS = [
-    (0.0, 5.2, "后来我才懂，父母从来不说“我想你”", ["父母从来不说", "我想你"], "嘴上总说着随便做了点，心里却把所有的爱都亮成一盏灯"),
-    (5.2, 11.4, "每次快到家，山脚老屋的炊烟早就升起来了", ["老屋的炊烟"], "门口那盏暖黄的灯，永远比天黑先一步为你亮起"),
-    (11.4, 17.5, "一桌你提过一句的菜冒着热气，嘴上却说随便做了点", ["随便做了点"], "他们不太会表达温柔，只会把牵挂一勺勺盛进碗里"),
-    (17.5, 23.0, "临走时后备箱塞得满满当当，车子拐出院门口弯道", ["后备箱", "弯道"], "总催他们快回屋吧，却忘了他们站了很久才等来这一面"),
-    (23.0, 28.5, "从后视镜里再回头看一眼，红尾灯拉出长长光轨", ["后视镜"], "离家越来越远，老屋门口那道小小的身影竟然还在原处"),
-    (28.5, 33.5, "直到夜深城市安静下来，手机屏幕轻轻亮起一束微光", ["手机屏幕"], "没有多余的寒暄，只有悄悄发来的短短三个字"),
-    (33.5, 38.5, "屏幕上只有一句「到了吗」，暖光一圈圈向夜空荡开", ["「到了吗」"], "原来中国式父母所有的唠叨，翻译过来都是我想你"),
-    (38.5, 46.0, "原来中国式父母最深沉的爱，都藏在笨拙克制的日常里", ["最深沉的爱", "笨拙克制的日常"], "清晨金光照亮回家的路，那盏灯把两代人的心紧紧连在一起"),
-    (46.0, 54.0, "有空多给家里打个电话吧，他们一直都在等你", ["打个电话吧", "一直都在等你"], "别让那句没说出口的牵挂，只在夜深人静时悄悄亮起"),
+    for _ in range(46)
 ]
 
 
-def _draw_glow_circle(
-    overlay: Image.Image,
-    cx: float,
-    cy: float,
-    radius: float,
-    color: tuple[int, int, int],
-    alpha: int,
-) -> None:
-    if alpha <= 2 or radius <= 1:
-        return
-    r = int(radius)
-    size = r * 2 + 4
-    patch = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    pd = ImageDraw.Draw(patch, "RGBA")
-    for k in range(5, 0, -1):
-        rk = int(r * k / 5.0)
-        ak = int(alpha * (1.0 - (k - 1) / 5.0) * 0.45)
-        pd.ellipse((r + 2 - rk, r + 2 - rk, r + 2 + rk, r + 2 + rk), fill=(*color, ak))
-    patch = patch.filter(ImageFilter.GaussianBlur(radius=max(2, r // 5)))
-    overlay.alpha_composite(patch, (int(cx - r - 2), int(cy - r - 2)))
-
-
-def _draw_person(
-    overlay: Image.Image,
-    d: ImageDraw.ImageDraw,
-    fx: float,
-    fy: float,
-    scale: float,
-    rim_col: tuple[int, int, int],
-    alpha: int = 255,
-    facing: int = 1,
-    warm_mix: float = 0.0,
-) -> None:
-    if alpha <= 2:
-        return
-    s = scale
-    body = lerp_rgb((10, 15, 25), (24, 17, 14), warm_mix)
-    d.ellipse((fx - 22 * s, fy - 4 * s, fx + 22 * s, fy + 5 * s), fill=(3, 5, 10, int(alpha * 0.55)))
-    d.line((fx - 4 * s, fy - 36 * s, fx - 5 * s, fy), fill=(*body, alpha), width=max(2, int(6 * s)))
-    d.line((fx + 4 * s, fy - 36 * s, fx + 5 * s, fy), fill=(*body, alpha), width=max(2, int(6 * s)))
-    coat = [
-        (fx - 12 * s, fy - 24 * s),
-        (fx + 12 * s, fy - 24 * s),
-        (fx + 14 * s, fy - 72 * s),
-        (fx - 13 * s, fy - 72 * s),
-    ]
-    d.polygon(coat, fill=(*body, alpha))
-    rx = fx + (13 if facing >= 0 else -13) * s
-    d.line([(rx, fy - 24 * s), (rx + facing * s, fy - 72 * s)], fill=(*rim_col, int(alpha * 0.9)), width=max(2, int(2.2 * s)))
-    hx, hy = fx, fy - 84 * s
-    hr = 10.5 * s
-    d.ellipse((hx - hr, hy - hr, hx + hr, hy + hr), fill=(*body, alpha))
-    if facing >= 0:
-        d.arc((hx - hr, hy - hr, hx + hr, hy + hr), start=-60, end=65, fill=(*rim_col, int(alpha * 0.9)), width=max(2, int(2.0 * s)))
-    else:
-        d.arc((hx - hr, hy - hr, hx + hr, hy + hr), start=115, end=240, fill=(*rim_col, int(alpha * 0.9)), width=max(2, int(2.0 * s)))
-
-
-def _draw_cottage(
-    overlay: Image.Image,
+def _draw_house(
+    canvas: Image.Image,
     d: ImageDraw.ImageDraw,
     cx: float,
     base_y: float,
     scale: float,
+    t: float,
+    warm_mix: float,
     alpha: int,
-    glow_strength: float = 1.0,
-) -> None:
+) -> tuple[float, float]:
     s = scale
-    # Chimney + house body + pitched roof
-    d.rectangle((cx + 38 * s, base_y - 148 * s, cx + 58 * s, base_y - 88 * s), fill=(46, 36, 34, alpha))
-    d.rectangle((cx - 88 * s, base_y - 86 * s, cx + 88 * s, base_y), fill=(26, 28, 36, alpha), outline=(72, 66, 62, alpha), width=max(1, int(2 * s)))
-    d.polygon([(cx - 106 * s, base_y - 84 * s), (cx, base_y - 144 * s), (cx + 106 * s, base_y - 84 * s)], fill=(38, 30, 28, alpha), outline=(*GOLD, int(alpha * 0.45)))
+    wall_col = lerp_rgb((16, 22, 34), (36, 24, 18), warm_mix)
+    rim_col = lerp_rgb((118, 140, 172), GOLD, 0.5 + 0.5 * warm_mix)
 
-    # Warm glowing windows & doorway
-    _draw_glow_circle(overlay, cx, base_y - 45 * s, 125 * s * glow_strength, (255, 192, 92), int(alpha * 0.52 * glow_strength))
-    d.rounded_rectangle((cx - 18 * s, base_y - 62 * s, cx + 18 * s, base_y), radius=max(1, int(3 * s)), fill=(255, 218, 134, alpha))
-    for wx in (cx - 56 * s, cx + 56 * s):
-        d.rounded_rectangle((wx - 17 * s, base_y - 62 * s, wx + 17 * s, base_y - 28 * s), radius=max(1, int(3 * s)), fill=(255, 224, 148, alpha), outline=(66, 48, 32, alpha), width=max(1, int(2 * s)))
+    # Warm porch aura
+    draw_bloom(canvas, cx, base_y - 38 * s, int(155 * s), AMBER, int(alpha * (0.45 + 0.25 * warm_mix)))
+    draw_bloom(canvas, cx, base_y - 32 * s, int(75 * s), GOLD, int(alpha * 0.62))
+    d = ImageDraw.Draw(canvas, "RGBA")
 
+    # Chimney + gentle rising translucent dinner smoke (composited on transparent overlay!)
+    ch_x = cx + 48 * s
+    ch_top = base_y - 122 * s
+    d.rectangle((ch_x - 10 * s, ch_top, ch_x + 10 * s, base_y - 72 * s), fill=(*wall_col, alpha), outline=(*rim_col, int(alpha * 0.65)), width=2)
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    od = ImageDraw.Draw(ov, "RGBA")
+    for ox, phase, rad, op in STEAM:
+        prog = (t * 0.19 + phase) % 1.0
+        sx = ch_x + ox * 14 * s + math.sin(t * 1.2 + phase * 6.28) * 18 * s * prog + prog * 28 * s
+        sy = ch_top - 10 * s - prog * 195 * s
+        sr = rad * s * (0.6 + 1.45 * prog)
+        sa = int(alpha * op * 0.16 * math.sin(prog * math.pi))
+        if sa > 2:
+            od.ellipse((sx - sr, sy - sr, sx + sr, sy + sr), fill=(224, 214, 198, sa))
 
-def _draw_act1_split_hook(overlay: Image.Image, d: ImageDraw.ImageDraw, t: float) -> None:
-    draw_split_hook_chrome(
-        d,
-        left_pill="嘴上说的话",
-        left_val="随便做了点",
-        left_sub="别乱花钱 · 别老往回买东西",
-        right_pill="心里藏的爱",
-        right_badge="中国式牵挂",
-        right_val="灯总先亮着",
-        right_sub="满箱特产 · 深夜三字「到了吗」",
-    )
+    # Doorway light spilling onto ground (silky translucent golden beam)
+    cone = [(cx - 14 * s, base_y - 48 * s), (cx + 14 * s, base_y - 48 * s), (cx + 72 * s, base_y + 36 * s), (cx - 72 * s, base_y + 36 * s)]
+    od.polygon(cone, fill=(246, 200, 110, int(alpha * 0.22)))
+    canvas.alpha_composite(ov)
+    d = ImageDraw.Draw(canvas, "RGBA")
 
-    # Left panel: muted cold restrained wave + understated speech tag
-    for g in range(5):
-        gy = 285 + g * 44
-        d.line((112, gy, 580, gy), fill=(48, 66, 86, 75), width=1)
-    pts = []
-    for i in range(60):
-        u = i / 59.0
-        wx = lerp(124, 568, u)
-        wy = 415 + math.sin(u * 12.0 + t * 2.4) * 9.0 * math.sin(u * math.pi)
-        pts.append((wx, wy))
-    d.line(pts, fill=(*SILVER, 185), width=3)
-    d.rounded_rectangle((226, 294, 466, 354), radius=24, fill=(24, 34, 48, 225), outline=(*SILVER, 150), width=2)
-    lbl_l = "“快回屋吧，不用管我”"
-    d.text((346 - d.textlength(lbl_l, font=font("zh", 21)) * 0.5, 312), lbl_l, font=font("zh", 21), fill=(*SILVER, 230))
+    # Main cottage wall & pitched roof
+    d.rectangle((cx - 86 * s, base_y - 78 * s, cx + 86 * s, base_y), fill=(*wall_col, alpha), outline=(*rim_col, int(alpha * 0.72)), width=2)
+    roof = [(cx - 108 * s, base_y - 74 * s), (cx, base_y - 134 * s), (cx + 108 * s, base_y - 74 * s)]
+    d.polygon(roof, fill=(*lerp_rgb((12, 16, 28), (28, 18, 14), warm_mix), alpha), outline=(*rim_col, int(alpha * 0.85)))
 
-    # Right panel: warm glowing cottage + expanding golden heartbeat pulse
-    pulse = (t * 0.75) % 1.0
-    for k in range(3):
-        ph = (pulse + k * 0.33) % 1.0
-        pr = lerp(52, 148, ph)
-        pa = int(170 * (1.0 - ph))
-        d.ellipse((934 - pr, 405 - pr * 0.78, 934 + pr, 405 + pr * 0.78), outline=(*GOLD, pa), width=2)
-    _draw_cottage(overlay, d, 934, 486, scale=0.88, alpha=250, glow_strength=1.05)
+    # Glowing warm windows (left & right) + doorway
+    win_col = (255, 226, 154, alpha)
+    for wx in (cx - 48 * s, cx + 48 * s):
+        d.rounded_rectangle((wx - 16 * s, base_y - 58 * s, wx + 16 * s, base_y - 30 * s), radius=max(2, int(4 * s)), fill=win_col)
+        d.line((wx, base_y - 58 * s, wx, base_y - 30 * s), fill=(*wall_col, alpha), width=2)
+        d.line((wx - 16 * s, base_y - 44 * s, wx + 16 * s, base_y - 44 * s), fill=(*wall_col, alpha), width=2)
+
+    d.rounded_rectangle((cx - 14 * s, base_y - 50 * s, cx + 14 * s, base_y), radius=max(2, int(4 * s)), fill=(255, 232, 168, alpha))
+    return (cx, base_y - 44 * s)
 
 
-def _draw_act2_dusk_house(overlay: Image.Image, d: ImageDraw.ImageDraw, t: float, alpha: int) -> None:
-    if alpha <= 2:
+def _draw_two_figures(d: ImageDraw.ImageDraw, cx: float, base_y: float, scale: float, alpha: int) -> None:
+    if alpha <= 4:
         return
-    hy = int(H * 0.68)
-
-    # Layered dusk mountain silhouettes (3 depth planes)
-    layers = [
-        (hy - 135, 58, 0.0042, 0.4, (14, 22, 38)),
-        (hy - 85, 42, 0.0058, 1.7, (11, 18, 31)),
-        (hy - 38, 28, 0.0075, 2.9, (8, 14, 24)),
-    ]
-    for base_y, amp, freq, ph, col in layers:
-        pts = [(0, hy)]
-        for x in range(0, W + 24, 24):
-            y = base_y - amp * (0.6 * math.sin(x * freq + ph) + 0.4 * math.cos(x * freq * 1.9 - ph))
-            pts.append((x, y))
-        pts.append((W, hy))
-        d.polygon(pts, fill=(*col, alpha))
-
-    # Courtyard ground
-    d.rectangle((0, hy, W, H), fill=(11, 16, 25, alpha))
-    d.line((0, hy, W, hy), fill=(*GOLD, int(alpha * 0.25)), width=2)
-
-    # Warm glowing old house centered at x=610
-    hc_x, hc_y = 610, hy + 18
-    # Porch golden light cone spilling onto courtyard
-    d.polygon([(hc_x - 24, hc_y - 68), (hc_x + 24, hc_y - 68), (hc_x + 175, H), (hc_x - 175, H)], fill=(255, 194, 92, int(alpha * 0.24)))
-    _draw_cottage(overlay, d, hc_x, hc_y, scale=1.42, alpha=alpha, glow_strength=1.15)
-
-    # Smooth curved chimney smoke drifting into twilight sky
-    chim_x, chim_y = hc_x + 68, hc_y - 210
-    for k in range(4):
-        pts = []
-        for j in range(22):
-            u = j / 21.0
-            sx = chim_x + u * 64 + math.sin(u * 4.8 - t * 1.8 + k * 1.4) * (8.0 + u * 14.0)
-            sy = chim_y - u * 155
-            pts.append((sx, sy))
-        d.line(pts, fill=(210, 218, 232, int(alpha * (0.38 - k * 0.06))), width=4)
-
-    # Warm dinner steam particles rising softly near kitchen window
-    for px, py_off, rad, spd in STEAM_PARTICLES:
-        ph = (t * spd + py_off) % 1.0
-        sx = hc_x + 80 + px * 26 + math.sin(ph * 5.0 + px * 4.0) * 8.0
-        sy = hc_y - 52 - ph * 88
-        sa = int(alpha * (1.0 - ph) * 0.42)
-        sr = rad * (0.6 + ph * 0.8)
-        d.ellipse((sx - sr, sy - sr, sx + sr, sy + sr), fill=(255, 240, 210, sa))
-
-    # Two parent silhouettes waiting gently in the porch light
-    _draw_person(overlay, d, hc_x - 36, hc_y + 18, scale=0.96, rim_col=GOLD, alpha=alpha, facing=1, warm_mix=0.6)
-    _draw_person(overlay, d, hc_x + 34, hc_y + 18, scale=0.90, rim_col=GOLD, alpha=alpha, facing=-1, warm_mix=0.6)
+    s = scale
+    col = (18, 22, 34, alpha)
+    rim = (*GOLD, int(alpha * 0.82))
+    # Taller father (left) & slightly shorter mother (right)
+    for dx, h_mul in ((-14 * s, 1.0), (14 * s, 0.90)):
+        fx = cx + dx
+        bh = 52 * s * h_mul
+        hr = 9.5 * s * h_mul
+        d.ellipse((fx - hr, base_y - bh - hr * 1.9, fx + hr, base_y - bh + hr * 0.1), fill=col, outline=rim, width=2)
+        d.rounded_rectangle((fx - 11 * s * h_mul, base_y - bh, fx + 11 * s * h_mul, base_y), radius=max(2, int(6 * s)), fill=col, outline=rim, width=2)
 
 
-def _draw_act3_rearview_mirror(overlay: Image.Image, d: ImageDraw.ImageDraw, t: float, alpha: int) -> None:
-    if alpha <= 2:
-        return
-    p3 = clamp((t - 17.5) / 11.0)
+def render_stage(
+    canvas: Image.Image,
+    d: ImageDraw.ImageDraw,
+    t: float,
+    duration: float,
+    warm_mix: float,
+    timed: list[TimedBeat],
+) -> None:
+    t_b2 = timed[1].t0
+    t_b3 = timed[2].t0  # Rearview mirror departure
+    t_b4 = timed[3].t0  # Distance growing, figures stay at gate
+    t_b5 = timed[4].t0  # Early sunrise pivot: Midnight phone glow 「到了吗」
+    t_b6 = timed[5].t0  # Golden dawn bridge connecting two lights
 
-    # Dark car cabin interior framing the rearview mirror
-    d.rectangle((0, 120, W, H), fill=(5, 8, 14, alpha))
-    # Rearview mirror stem & metallic bezel
-    d.rectangle((624, 120, 656, 165), fill=(24, 30, 40, alpha))
-    mx0, my0, mx1, my1 = 225, 160, 1055, 520
-    d.rounded_rectangle((mx0 - 12, my0 - 12, mx1 + 12, my1 + 12), radius=46, fill=(28, 36, 48, alpha), outline=(*SILVER, int(alpha * 0.55)), width=3)
-    d.rounded_rectangle((mx0, my0, mx1, my1), radius=36, fill=(7, 12, 22, alpha), outline=(*GOLD, int(alpha * 0.45)), width=2)
-
-    # Inside mirror: winding night road receding into distance
-    horizon_m = 295
-    d.polygon([(mx0 + 6, horizon_m), (mx1 - 6, horizon_m), (mx1 - 6, my1 - 6), (mx0 + 6, my1 - 6)], fill=(10, 16, 26, alpha))
-    # Winding road curve
-    road_l, road_r = [], []
-    for i in range(28):
-        u = i / 27.0
-        ry = lerp(horizon_m + 6, my1 - 4, u ** 1.4)
-        cx_r = 640 - 95 * (1.0 - u) + math.sin(u * 3.4) * 55 * (1.0 - u)
-        hw = lerp(12, 215, u ** 1.35)
-        road_l.append((cx_r - hw, ry))
-        road_r.append((cx_r + hw, ry))
-    d.polygon(road_l + list(reversed(road_r)), fill=(18, 25, 38, alpha))
-
-    # Receding red taillight streaks along the winding road
-    for side in (-1, 1):
-        streak_pts = []
-        for i in range(18):
-            u = i / 17.0
-            ry = lerp(horizon_m + 48, my1 - 28, u ** 1.3)
-            cx_r = 640 - 95 * (1.0 - u) + math.sin(u * 3.4) * 55 * (1.0 - u)
-            sx = cx_r + side * lerp(10, 68, u ** 1.2)
-            streak_pts.append((sx, ry))
-        _draw_glow_circle(overlay, streak_pts[-1][0], streak_pts[-1][1], 44, CORAL, int(alpha * 0.55))
-        d.line(streak_pts, fill=(*CORAL, int(alpha * 0.85)), width=5)
-
-    # Distant warm house gate & tiny glowing silhouette of parents still standing
-    gate_scale = lerp(0.55, 0.28, ease_io(p3))
-    gx, gy = 545, horizon_m + 14
-    _draw_glow_circle(overlay, gx, gy - 18 * gate_scale, 75 * gate_scale + 18, GOLD, int(alpha * 0.78))
-    d.rounded_rectangle((gx - 28 * gate_scale, gy - 42 * gate_scale, gx + 28 * gate_scale, gy), radius=4, fill=(42, 34, 28, alpha))
-    d.ellipse((gx - 10 * gate_scale, gy - 34 * gate_scale, gx + 10 * gate_scale, gy - 14 * gate_scale), fill=(255, 224, 148, alpha))
-    _draw_person(overlay, d, gx - 12 * gate_scale, gy + 4, scale=0.58 * gate_scale + 0.14, rim_col=GOLD, alpha=alpha, facing=1, warm_mix=0.8)
-    _draw_person(overlay, d, gx + 14 * gate_scale, gy + 4, scale=0.54 * gate_scale + 0.14, rim_col=GOLD, alpha=alpha, facing=-1, warm_mix=0.8)
-
-    # Subtle glass glare inside mirror
-    d.line((310, my0 + 20, 405, my1 - 22), fill=(195, 220, 240, int(alpha * 0.10)), width=10)
-
-    # Live distance pill: 离家距离：50 m -> 300 m
-    cur_dist = int(round(lerp(50.0, 300.0, ease_io(p3))))
-    d.rounded_rectangle((845, 585, 1218, 668), radius=16, fill=(10, 16, 28, int(alpha * 0.88)), outline=(*GOLD, int(alpha * 0.82)), width=2)
-    d.text((868, 598), "离家距离：50 m → 300 m", font=font("zh", 23), fill=(*GOLD, alpha))
-    d.text((868, 632), f"当前驶离：{cur_dist:03d} m · 身影还在原处", font=font("zh", 20), fill=(*SILVER, alpha))
-
-
-def _draw_act4_phone_message(overlay: Image.Image, d: ImageDraw.ImageDraw, t: float, alpha: int) -> None:
-    if alpha <= 2:
-        return
-    p4 = clamp((t - 28.5) / 10.0)
-    cx, cy = W * 0.5, H * 0.54
-
-    # Soft glowing phone light aura in deep night sky
-    _draw_glow_circle(overlay, cx, cy, 240, GOLD, int(alpha * 0.42))
-    _draw_glow_circle(overlay, cx, cy, 115, (255, 228, 162), int(alpha * 0.55))
-
-    # Expanding warm golden ripple rings radiating into the night sky
-    for k in range(4):
-        ph = (t * 0.42 + k * 0.25) % 1.0
-        rr = lerp(110, 440, ease_out(ph))
-        ra = int(alpha * (1.0 - ph) * 0.65)
-        d.ellipse((cx - rr, cy - rr * 0.68, cx + rr, cy + rr * 0.68), outline=(*GOLD, ra), width=2)
-
-    # Crisp floating glowing message card "到了吗"
-    card_pop = ease_out(clamp(p4 / 0.18))
-    cw = lerp(240, 430, card_pop)
-    ch = lerp(120, 198, card_pop)
-    x0, y0, x1, y1 = cx - cw * 0.5, cy - ch * 0.5, cx + cw * 0.5, cy + ch * 0.5
-    d.rounded_rectangle((x0, y0, x1, y1), radius=24, fill=(14, 20, 34, int(alpha * 0.92)), outline=(*GOLD, int(alpha * 0.9)), width=3)
-
-    if card_pop > 0.6:
-        ta = int(alpha * clamp((card_pop - 0.6) / 0.4))
-        d.rounded_rectangle((x0 + 26, y0 + 24, x0 + 136, y0 + 58), radius=17, fill=(*GOLD, int(ta * 0.9)))
-        d.text((x0 + 48, y0 + 29), "家里来信", font=font("zh", 20), fill=(18, 22, 30, ta))
-        d.text((x1 - 102, y0 + 29), "23:42", font=font("zh", 22), fill=(*SILVER, ta))
-
-        msg = "「到了吗」"
-        f_msg = font("zh", 64)
-        mw = d.textlength(msg, font=f_msg)
-        d.text((cx - mw * 0.5 + 2, cy - 12 + 2), msg, font=f_msg, fill=(0, 0, 0, int(ta * 0.6)))
-        d.text((cx - mw * 0.5, cy - 12), msg, font=f_msg, fill=(*GOLD, ta))
-
-        sub = "没有多余的字，却是夜深后最重的牵挂"
-        f_sub = font("zh", 20)
-        sw = d.textlength(sub, font=f_sub)
-        d.text((cx - sw * 0.5, y1 - 40), sub, font=f_sub, fill=(*WARM_SUB, int(ta * 0.9)))
-
-
-def _draw_act5_home_dawn(overlay: Image.Image, d: ImageDraw.ImageDraw, t: float, warm_mix: float, alpha: int) -> None:
-    if alpha <= 2:
-        return
-    hy = int(H * 0.64)
-
-    # Golden sunrise over home horizon
-    sun_x, sun_y = W * 0.36, lerp(hy + 40, hy - 52, ease_out(warm_mix))
-    _draw_glow_circle(overlay, sun_x, sun_y, 310 * warm_mix + 80, (245, 168, 76), int(alpha * (0.35 + 0.55 * warm_mix)))
-    _draw_glow_circle(overlay, sun_x, sun_y, 130 * warm_mix + 35, (255, 228, 158), int(alpha * (0.45 + 0.5 * warm_mix)))
-    r_sun = 44 * warm_mix + 16
-    d.ellipse((sun_x - r_sun, sun_y - r_sun, sun_x + r_sun, sun_y + r_sun), fill=(255, 238, 188, int(alpha * (0.45 + 0.55 * warm_mix))))
-
-    # Rolling dawn hills & foreground plain
-    hill_col = lerp_rgb((12, 18, 30), (54, 34, 24), warm_mix)
-    pts = [(0, hy)]
-    for x in range(0, W + 24, 24):
-        y = hy - 22 - 26 * math.sin(x * 0.0055 + 0.8)
-        pts.append((x, y))
-    pts.append((W, hy))
-    d.polygon(pts, fill=(*hill_col, alpha))
-    d.polygon([(0, hy), (W, hy), (W, H), (0, H)], fill=(*lerp_rgb((8, 13, 22), (28, 19, 15), warm_mix), alpha))
-    d.line((0, hy, W, hy), fill=(*GOLD, int(alpha * (0.4 + 0.55 * warm_mix))), width=2)
-
-    # Glowing winding path connecting home cottage on left to traveler silhouette on right
-    home_x, home_y = 285, hy + 16
-    trav_x, trav_y = 955, hy + 52
-    path_pts = []
-    for i in range(36):
-        u = i / 35.0
-        px = lerp(home_x + 28, trav_x - 20, u)
-        py = lerp(home_y + 4, trav_y, u) + math.sin(u * math.pi * 2.0) * 18.0
-        path_pts.append((px, py))
-    d.line(path_pts, fill=(*GOLD, int(alpha * (0.45 + 0.45 * warm_mix))), width=6)
-    # Traveling golden pulse dot moving along the connecting path
-    pulse_idx = int(((t * 0.45) % 1.0) * (len(path_pts) - 1))
-    px_p, py_p = path_pts[pulse_idx]
-    _draw_glow_circle(overlay, px_p, py_p, 26, GOLD, int(alpha * 0.85))
-    d.ellipse((px_p - 5, py_p - 5, px_p + 5, py_p + 5), fill=(255, 244, 204, alpha))
-
-    # Warm home cottage & parents waiting at left; traveler looking toward home on right
-    _draw_cottage(overlay, d, home_x, home_y, scale=0.92, alpha=alpha, glow_strength=1.1)
-    _draw_person(overlay, d, trav_x, trav_y, scale=1.28, rim_col=GOLD, alpha=alpha, facing=-1, warm_mix=warm_mix)
-
-    # Floating golden dust motes
-    for dx, dy, dr, ph, spd in DUST_MOTES:
-        mx = dx * W + math.sin(t * 0.8 + ph) * 18.0
-        my = ((dy * H - t * spd * 140.0) % (H - 120)) + 100
-        a_m = int(alpha * (0.30 + 0.55 * (0.5 + 0.5 * math.sin(t * 2.5 + ph))))
-        _draw_glow_circle(overlay, mx, my, dr * 2.2, GOLD, int(a_m * 0.35))
-        d.ellipse((mx - dr, my - dr, mx + dr, my + dr), fill=(255, 232, 165, a_m))
-
-
-def render_frame(idx: int, with_captions: bool = True) -> Image.Image:
-    t = idx / float(FPS)
-    warm_mix = ease_io(clamp((t - 38.0) / 4.2))
-
-    bg_arr = BG_NIGHT * (1.0 - warm_mix) + BG_DAWN * warm_mix
-    img = Image.fromarray(np.clip(bg_arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
-    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(overlay, "RGBA")
-
-    star_vis = clamp(1.0 - warm_mix * 0.78)
+    # Atmospheric starfield
+    star_vis = 1.0 - warm_mix * 0.55
     for sx, sy, sr, ph, br in STARS:
-        tw = 0.55 + 0.45 * math.sin(t * 2.1 + ph)
-        a = int(210 * br * tw * star_vis)
+        tw = 0.55 + 0.45 * math.sin(t * 1.9 + ph)
+        a = int(175 * br * tw * star_vis)
         if a > 8:
-            col = GOLD if ph > 4.6 else WHITE
+            col = GOLD if (warm_mix > 0.35 or ph > 4.6) else WHITE
             d.ellipse((sx - sr, sy - sr, sx + sr, sy + sr), fill=(*col, a))
 
-    if t < 5.2:
-        _draw_act1_split_hook(overlay, d, t)
-    elif t < 17.5:
-        a = int(255 * min(clamp((t - 5.2) / 0.40), clamp((17.5 - t) / 0.40)))
-        _draw_act2_dusk_house(overlay, d, t, a)
-    elif t < 28.5:
-        a = int(255 * min(clamp((t - 17.5) / 0.40), clamp((28.5 - t) / 0.40)))
-        _draw_act3_rearview_mirror(overlay, d, t, a)
-    elif t < 38.5:
-        a = int(255 * min(clamp((t - 28.5) / 0.40), clamp((38.5 - t) / 0.40)))
-        _draw_act4_phone_message(overlay, d, t, a)
-    else:
-        a = int(255 * clamp((t - 38.5) / 0.45))
-        _draw_act5_home_dawn(overlay, d, t, warm_mix, a)
+    # -----------------------------------------------------------------------
+    # PHASE 1 (Beats 1-2): Twilight Mountain Ridge + Warm Porch Light + Floating Unspoken Phrases
+    # -----------------------------------------------------------------------
+    if t < t_b3:
+        fade_out = clamp((t_b3 - t) / 0.45)
+        a1 = int(250 * fade_out)
+        hy = 885.0
 
-    if with_captions:
-        draw_pure_zh_captions(d, CAPTIONS, t, warm_mix)
+        # Layered twilight mountain silhouettes
+        m1 = [(0, hy), (180, hy - 140), (410, hy - 55), (690, hy - 165), (930, hy - 80), (W, hy - 115), (W, H), (0, H)]
+        d.polygon(m1, fill=(10, 17, 30, int(a1 * 0.85)))
+        m2 = [(0, hy + 18), (240, hy - 48), (540, hy - 10), (830, hy - 64), (W, hy + 8), (W, H), (0, H)]
+        d.polygon(m2, fill=(7, 12, 22, a1))
 
-    img.alpha_composite(overlay)
-    rgb = img.convert("RGB")
-    fade = min(clamp(t / 0.15), clamp((DURATION - t) / 0.8))
-    if fade < 0.999:
-        arr = (np.asarray(rgb, dtype=np.float32) * fade).astype(np.uint8)
-        return Image.fromarray(arr, "RGB")
-    return rgb
+        # Ground horizon line & glowing home
+        d.line((90, hy + 20, W - 90, hy + 20), fill=(*GOLD, int(a1 * 0.35)), width=2)
+        _draw_house(canvas, d, W * 0.5, hy + 18, scale=1.35, t=t, warm_mix=0.22, alpha=a1)
+        d = ImageDraw.Draw(canvas, "RGBA")
+
+        # Gentle floating spoken-vs-unspoken warm pills (Beat 2)
+        if t >= t_b2 - 0.15:
+            p2 = ease_out(clamp((t - (t_b2 - 0.15)) / 0.55))
+            a2 = int(a1 * p2)
+            pills = [
+                ("「随便做了点」", 260, 560),
+                ("「多带两箱菜」", 820, 590),
+                ("「路上慢点开」", 270, 995),
+                ("「家里都挺好」", 815, 995),
+            ]
+            fp = font("zh", 30)
+            for idx, (ptxt, px, py) in enumerate(pills):
+                dy = math.sin(t * 2.0 + idx * 1.5) * 6.0
+                tw = d.textlength(ptxt, font=fp)
+                d.rounded_rectangle(
+                    (px - tw * 0.5 - 22, py + dy - 10, px + tw * 0.5 + 22, py + dy + 42),
+                    radius=24,
+                    fill=(14, 20, 34, int(a2 * 0.96)),
+                    outline=(*GOLD, int(a2 * 0.80)),
+                    width=2,
+                )
+                d.text((px - tw * 0.5, py + dy), ptxt, font=fp, fill=(*CREAM, a2))
+        return
+
+    # -----------------------------------------------------------------------
+    # PHASE 2 (Beats 3-4): Car Rearview Mirror + Receding Red Taillights + Parents at Gate
+    # -----------------------------------------------------------------------
+    if t < t_b5:
+        p = clamp((t - t_b3) / max(t_b5 - t_b3, 0.1))
+        a_in = int(250 * min(ease_out(clamp((t - t_b3) / 0.40)), clamp((t_b5 - t) / 0.40)))
+
+        # Perspective night road & receding red taillight streaks behind mirror
+        for side in (-1, 1):
+            pts = [
+                (W * 0.5 + side * 42, 760),
+                (W * 0.5 + side * 210, 940),
+                (W * 0.5 + side * 440, 1140),
+            ]
+            d.line(pts, fill=(*CORAL, int(a_in * 0.52)), width=6)
+            d.line([(x, y + 4) for x, y in pts], fill=(255, 160, 140, int(a_in * 0.25)), width=14)
+
+        # Sleek rounded rearview mirror frame centered at y=680
+        mx0, my0, mx1, my1 = 135, 505, W - 135, 855
+        draw_bloom(canvas, W * 0.5, 680, 290, GOLD, int(a_in * 0.26))
+        d = ImageDraw.Draw(canvas, "RGBA")
+        # Mirror mount stem
+        d.rectangle((W * 0.5 - 16, 445, W * 0.5 + 16, my0 + 4), fill=(22, 30, 44, a_in))
+        d.rounded_rectangle(
+            (mx0, my0, mx1, my1),
+            radius=58,
+            fill=(10, 16, 28, int(a_in * 0.96)),
+            outline=(118, 138, 168, a_in),
+            width=5,
+        )
+        # Inner glass bevel
+        d.rounded_rectangle(
+            (mx0 + 12, my0 + 12, mx1 - 12, my1 - 12),
+            radius=48,
+            fill=(9, 14, 24, a_in),
+            outline=(*GOLD, int(a_in * 0.45)),
+            width=2,
+        )
+
+        # Inside mirror: shrinking porch light + two tiny figures still standing at gate!
+        shrink = lerp(1.0, 0.42, ease_io(p))
+        m_base = lerp(792, 735, ease_io(p))
+        d.line((mx0 + 46, m_base + 4, mx1 - 46, m_base + 4), fill=(*GOLD, int(a_in * 0.35)), width=2)
+        draw_bloom(canvas, W * 0.5, m_base - 48 * shrink, int(135 * shrink + 25), GOLD, int(a_in * 0.72))
+        d = ImageDraw.Draw(canvas, "RGBA")
+        _draw_two_figures(d, W * 0.5, m_base, scale=1.28 * shrink, alpha=a_in)
+
+        # Subtle mirror diagonal glass sheen (composited on transparent overlay)
+        ov_m = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        od_m = ImageDraw.Draw(ov_m, "RGBA")
+        od_m.line((mx0 + 70, my0 + 26, mx0 + 170, my1 - 26), fill=(255, 255, 255, int(a_in * 0.08)), width=26)
+        od_m.line((mx0 + 125, my0 + 26, mx0 + 225, my1 - 26), fill=(255, 255, 255, int(a_in * 0.04)), width=12)
+        canvas.alpha_composite(ov_m)
+        d = ImageDraw.Draw(canvas, "RGBA")
+
+        # Distance readout pill below mirror (shows distance growing while they never move)
+        dist_m = int(lerp(40, 850, ease_io(p)))
+        dist_txt = f"离家 {dist_m} 米 · 门口那两道身影还在原处" if t >= t_b4 - 0.2 else f"车子拐出院门 · 后视镜里的光"
+        fd = font("zh", 28)
+        dw = d.textlength(dist_txt, font=fd)
+        d.rounded_rectangle(
+            ((W - dw) * 0.5 - 28, 938, (W + dw) * 0.5 + 28, 996),
+            radius=28,
+            fill=(16, 22, 34, int(a_in * 0.96)),
+            outline=(*GOLD, int(a_in * 0.85)),
+            width=2,
+        )
+        d.text(((W - dw) * 0.5, 951), dist_txt, font=fd, fill=(*GOLD, a_in))
+        return
+
+    # -----------------------------------------------------------------------
+    # PHASE 3 (Beat 5): EARLY GOLDEN SUNRISE PIVOT — Midnight Phone Glow「到了吗」+ Ripples
+    # -----------------------------------------------------------------------
+    if t < t_b6:
+        p5 = clamp((t - t_b5) / max(t_b6 - t_b5, 0.1))
+        a5 = int(252 * min(ease_out(clamp((t - t_b5) / 0.35)), clamp((t_b6 - t) / 0.40)))
+        cx, cy = W * 0.5, 720.0
+
+        # Expanding golden ripples radiating from the message
+        for k in range(4):
+            rp = (p5 * 1.4 + k * 0.25) % 1.0
+            rad = lerp(75, 430, rp)
+            ra = int(a5 * (1.0 - rp) * 0.65)
+            if ra > 4:
+                d.ellipse((cx - rad, cy - rad, cx + rad, cy + rad), outline=(*GOLD, ra), width=3)
+
+        draw_bloom(canvas, cx, cy, 240, GOLD, int(a5 * 0.52))
+        d = ImageDraw.Draw(canvas, "RGBA")
+
+        # Minimalist dark glass smartphone silhouette
+        pw, ph = 310, 520
+        d.rounded_rectangle(
+            (cx - pw * 0.5, cy - ph * 0.5, cx + pw * 0.5, cy + ph * 0.5),
+            radius=44,
+            fill=(14, 18, 28, int(a5 * 0.96)),
+            outline=(*GOLD, int(a5 * 0.78)),
+            width=3,
+        )
+        # Lock screen time
+        ft = font("zh", 56)
+        ttxt = "23:42"
+        d.text((cx - d.textlength(ttxt, font=ft) * 0.5, cy - 190), ttxt, font=ft, fill=(*CREAM, int(a5 * 0.90)))
+        fsub = font("zh", 22)
+        stxt = "12 月 · 深夜"
+        d.text((cx - d.textlength(stxt, font=fsub) * 0.5, cy - 118), stxt, font=fsub, fill=(*SILVER, int(a5 * 0.75)))
+
+        # Glowing incoming message notification card
+        pop = ease_out(clamp((p5 - 0.08) / 0.28))
+        if pop > 0.02:
+            card_y = cy - 18 + (1.0 - pop) * 26
+            ca = int(a5 * pop)
+            d.rounded_rectangle(
+                (cx - 245, card_y - 54, cx + 245, card_y + 92),
+                radius=26,
+                fill=(24, 20, 16, int(ca * 0.98)),
+                outline=(*GOLD, ca),
+                width=3,
+            )
+            fm1 = font("zh", 24)
+            d.text((cx - 210, card_y - 34), "妈妈  ·  刚刚", font=fm1, fill=(*GOLD, ca))
+            fm2 = font("zh", 48)
+            msg = "「到了吗」"
+            d.text((cx - d.textlength(msg, font=fm2) * 0.5, card_y + 10), msg, font=fm2, fill=(*WHITE, ca))
+
+        # Translation whisper below phone
+        if p5 > 0.35:
+            ta = int(a5 * ease_out(clamp((p5 - 0.35) / 0.25)))
+            tr = "翻译过来，其实是：我想你了"
+            ftr = font("zh", 30)
+            d.text((cx - d.textlength(tr, font=ftr) * 0.5, cy + 292), tr, font=ftr, fill=(*GOLD, ta))
+        return
+
+    # -----------------------------------------------------------------------
+    # PHASE 4 (Beats 6-7): Golden Sunrise Bridge Connecting Old Home & Distant City
+    # -----------------------------------------------------------------------
+    p6 = clamp((t - t_b6) / max(duration - t_b6, 0.1))
+    a6 = int(252 * ease_out(clamp((t - t_b6) / 0.55)))
+    hy = 910.0
+
+    # Rising golden sun glow on horizon
+    draw_bloom(canvas, W * 0.5, hy - 25, 360, AMBER, int(a6 * 0.45 * warm_mix))
+    draw_bloom(canvas, W * 0.5, hy - 15, 190, GOLD, int(a6 * 0.55 * warm_mix))
+    d = ImageDraw.Draw(canvas, "RGBA")
+
+    # Horizon reflection ripples
+    d.line((70, hy, W - 70, hy), fill=(*GOLD, int(a6 * 0.60)), width=2)
+    for k in range(6):
+        ry = hy + 24 + k * 24
+        rw = lerp(420, 130, k / 5.0)
+        sh = math.sin(t * 1.5 + k) * 14
+        d.line((W * 0.5 - rw * 0.5 + sh, ry, W * 0.5 + rw * 0.5 + sh, ry), fill=(*GOLD, int(a6 * (0.42 - k * 0.05))), width=2)
+
+    # Left: Warm Old Home | Right: Traveler's Distant Window
+    p_left = (230.0, hy - 32.0)
+    p_right = (W - 230.0, hy - 32.0)
+    _draw_house(canvas, d, p_left[0], hy, scale=0.82, t=t, warm_mix=warm_mix, alpha=a6)
+    d = ImageDraw.Draw(canvas, "RGBA")
+
+    # Right minimalist city tower silhouette with single warm lit window
+    rx = p_right[0]
+    d.rectangle((rx - 36, hy - 145, rx + 36, hy), fill=(26, 20, 18, a6), outline=(*GOLD, int(a6 * 0.65)), width=2)
+    draw_bloom(canvas, rx, hy - 98, 52, GOLD, int(a6 * 0.68))
+    d = ImageDraw.Draw(canvas, "RGBA")
+    d.rounded_rectangle((rx - 14, hy - 112, rx + 14, hy - 84), radius=4, fill=(255, 232, 168, a6))
+
+    # Glowing golden light arc connecting both hearts across distance
+    arc_pts = []
+    for i in range(41):
+        u = i / 40.0
+        ax = lerp(p_left[0], p_right[0], u)
+        ay = lerp(p_left[1], p_right[1], u) - math.sin(u * math.pi) * 215.0
+        arc_pts.append((ax, ay))
+    d.line(arc_pts, fill=(*GOLD, int(a6 * 0.88)), width=5)
+
+    # Travelling warm pulse orb moving back and forth along the bridge
+    pulse_u = 0.5 + 0.45 * math.sin(t * 1.25 - 1.2)
+    idx_p = int(pulse_u * (len(arc_pts) - 1))
+    px, py = arc_pts[idx_p]
+    draw_bloom(canvas, px, py, 48, GOLD, int(a6 * 0.85))
+    d = ImageDraw.Draw(canvas, "RGBA")
+    d.ellipse((px - 9, py - 9, px + 9, py + 9), fill=(255, 248, 224, a6))
+
+    # Labels under both endpoints (clear of doorway cone and soul question card)
+    if t < duration - 6.8:
+        fl = font("zh", 24)
+        for txt, lx in (("老屋那盏灯", p_left[0]), ("远方的你", p_right[0])):
+            d.text((lx - d.textlength(txt, font=fl) * 0.5, hy + 48), txt, font=fl, fill=(*CREAM, int(a6 * 0.90)))
+
+    # Floating warm golden ember motes
+    for mx, my, speed, mr, ph in MOTES:
+        ry = my - ((t - t_b6) * speed) % 480.0
+        rx_m = mx + math.sin(t * 1.4 + ph) * 16.0
+        if 390 < ry < hy - 14:
+            ma = int(170 * warm_mix * (0.5 + 0.5 * math.sin(t * 2.1 + ph)))
+            d.ellipse((rx_m - mr, ry - mr, rx_m + mr, ry + mr), fill=(*GOLD, ma))
+
+
+BEATS = [
+    BeatSpec(
+        id="b01_hook",
+        voice_text="后来我才懂，中国式父母，一辈子都很少说出我想你。",
+        caption_lines=["后来我才懂", "父母从来不说「我想你」"],
+        highlights=["从来不说", "我想你"],
+        pause_after=0.35,
+    ),
+    BeatSpec(
+        id="b02_home",
+        voice_text="每次快到家，老屋的炊烟早就升起来了，一桌你提过的菜，嘴上却说随便做了点。",
+        caption_lines=["一桌你提过的菜", "嘴上却说「随便做了点」"],
+        highlights=["随便做了点"],
+        pause_after=0.35,
+        sfx="pulse",
+        sfx_offset=0.05,
+    ),
+    BeatSpec(
+        id="b03_leave",
+        voice_text="临走时他们把后备箱塞得满满当当，反复催你早点上路，别耽误赶车。",
+        caption_lines=["后备箱塞得满满当当", "嘴上催你早点上路"],
+        highlights=["塞得满满当当"],
+        pause_after=0.32,
+    ),
+    BeatSpec(
+        id="b04_mirror",
+        voice_text="可车子拐出院门，从后视镜回头看一眼，门口那两道小小的身影，竟然还站在原处。",
+        caption_lines=["从后视镜回头看一眼", "门口的身影竟然还在原处"],
+        highlights=["竟然还在原处"],
+        pause_after=0.45,
+        sfx="snap",
+        sfx_offset=0.08,
+    ),
+    BeatSpec(
+        id="b05_phone",
+        voice_text="直到深夜手机亮起微光，没有多余的寒暄，只有悄悄发来的三个字：到了吗。",
+        caption_lines=["深夜手机轻轻亮起", "只有短短三个字：「到了吗」"],
+        highlights=["到了吗"],
+        pause_after=0.45,
+        sfx="swell",
+        sfx_offset=0.05,
+    ),
+    BeatSpec(
+        id="b06_translate",
+        voice_text="原来他们所有的唠叨和笨拙，翻译过来，全都是那句不好意思说出口的牵挂。",
+        caption_lines=["他们所有的笨拙与唠叨", "翻译过来都是我想你"],
+        highlights=["都是我想你"],
+        pause_after=0.42,
+    ),
+    BeatSpec(
+        id="b07_finale",
+        voice_text="有空多给家里打个电话吧，那盏为你亮着的灯，一直都在等你。",
+        caption_lines=["有空多给家里打个电话", "那盏灯一直都在等你"],
+        highlights=["打个电话", "一直在等你"],
+        pause_after=0.40,
+        sfx="chime",
+        sfx_offset=2.2,
+    ),
+]
 
 
 def main() -> int:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out_mp4 = OUT_DIR / f"{SLUG}_silent.mp4"
-    n_frames = int(DURATION * FPS)
-
-    cmd = [
-        "/opt/homebrew/bin/ffmpeg", "-y", "-v", "error",
-        "-f", "rawvideo", "-vcodec", "rawvideo",
-        "-s", f"{W}x{H}", "-pix_fmt", "rgb24", "-r", str(FPS),
-        "-i", "-",
-        "-an",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
-        "-movflags", "+faststart",
-        str(out_mp4),
-    ]
-    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    assert proc.stdin is not None
-    for idx in range(n_frames):
-        proc.stdin.write(render_frame(idx, True).tobytes())
-    proc.stdin.close()
-    if proc.wait() != 0:
-        raise RuntimeError(f"FFmpeg failed for {SLUG}")
-
-    clean_hero = render_frame(int(46.0 * FPS), False)
-    build_seamless_covers(
-        clean_hero,
-        OUT_DIR,
-        badge_text="中国式亲情",
-        title_16x9=("后来我才懂", "父母从来不说我想你"),
-        title_3x4=("父母从来不说", "我想你"),
-        bottom_pill="所有克制的唠叨 · 都是最笨拙的牵挂",
+    res = render_v3_episode(
+        slug=SLUG,
+        ep_dir=EP_DIR,
+        out_dir=OUT_DIR,
+        beats=BEATS,
+        bgm_path=BGM_PATH,
+        bgm_start_sec=0.0,
+        render_stage_fn=render_stage,
+        sunrise_time_fn=lambda timed, dur: timed[4].t0 - 0.15,  # Early sunrise right on Beat 5 (~24-26s)!
+        hero_time_fn=lambda timed, dur: timed[6].t0 + 1.8,      # Golden dawn bridge connecting home & traveler
+        series_tag="现象背面 · 万物与人生",
+        soul_question=["你家父母最常说的那句", "「替我想你」的口头禅是什么？"],
+        share_hint="转给家人，或那个很久没给家里打电话的朋友",
+        cover_badge="现象背面 · 亲情共振",
+        cover_title=("父母从来不说", "我想你"),
+        cover_pill="所有笨拙的唠叨 · 翻译过来都是牵挂",
+        short_title="后来才懂父母从来不说我想你",
+        desc_body=(
+            "后来我才懂，中国式父母一辈子都很少说出「我想你」。\n"
+            "• 每次快到家，老屋的炊烟早就升起来，一桌你提过的菜嘴上却说「随便做了点」\n"
+            "• 车子拐出院门，从后视镜回头看一眼，门口那两道小小的身影竟然还在原处\n"
+            "• 直到深夜手机亮起微光，只有短短三个字：「到了吗」\n\n"
+            "原来他们所有的笨拙和唠叨，翻译过来都是牵挂。有空多给家里打个电话吧。\n\n"
+            "👉 转给家里人，或那个很久没回家的朋友\n"
+            "💬 你家父母最常说的那句「代替我想你」的口头禅是什么？评论区留一句"
+        ),
+        tags=["亲情", "人生感悟", "治愈系", "中国式父母", "情感共鸣"],
+        pinned_comment=(
+            "💬 说说你家父母最常发的一句话吧：\n"
+            "1. 「到了吗 / 吃了吗」\n"
+            "2. 「家里挺好的，别惦记」\n"
+            "3. 什么都不说，只把后备箱塞满\n"
+            "评论区留一句话，今晚有空记得给家里打个电话。"
+        ),
+        followup_comment="💡 很多父母不是不想说，而是他们那一代人把所有的爱都折算成了饭菜、后备箱和深夜那句「到了吗」。",
+        originality_md=(
+            "# 原创度说明：parents-never-say-miss-you（v3 10x 升级版）\n\n"
+            "- 创意母题：中国式含蓄亲情表达的日常符号解构（炊烟餐桌、后视镜身影、深夜「到了吗」）。\n"
+            "- 视觉与音频：100% 原生 3:4 程序化电影动画（老屋炊烟、后视镜渐变缩影、手机光波涟漪、双灯金桥），搭配 CC-BY 4.0 实录弦乐钢琴与磁性男声旁白。\n"
+            "- 规格校验：1080×1440 30fps，提前情绪日出转折，尾帧居中安全区互动卡。\n"
+        ),
+        voice="zh-CN-YunyangNeural",
+        rate="+4%",
+        pitch="-3Hz",
+        tail_hold_sec=4.3,
+        cover_genre="emotion",
+        cover_template="S16_polaroid",
     )
-    shutil.copy2(OUT_DIR / "cover_shipinhao_3x4.png", OUT_DIR / "cover_3x4.png")
-    shutil.copy2(OUT_DIR / "cover_shipinhao_3x4.png", OUT_DIR / "cover.png")
-
-    tags = ["中国式亲情", "父母", "情感共鸣", "深夜治愈", "视觉散文"]
-    tag_line = "".join(f"#{t} " for t in tags)
-    pub_txt = (
-        "========================================\n"
-        "抖音 / 视频号发布文案（暗夜暖金·54秒精炼版）\n"
-        "========================================\n\n"
-        "【主标题】\n"
-        "后来我才懂，父母从来不说“我想你”\n\n"
-        "【正文 + 标签】\n"
-        "嘴上总说着“随便做了点”“别乱买东西”，转过身却把后备箱塞满、在门口灯下站了很久，直到深夜才发来短短三个字“到了吗”。原来父母最深沉的爱，都藏在这些笨拙克制的日常里。\n\n"
-        f"{tag_line}\n\n"
-        "【置顶首评】\n"
-        "父母对你说过最口是心非、却让你瞬间破防的一句话是什么？\n"
-    )
-    (OUT_DIR / "douyin_publish_info.txt").write_text(pub_txt, encoding="utf-8")
-    print(f"Rendered silent video: {out_mp4} ({out_mp4.stat().st_size / 1e6:.2f} MB, {DURATION:.1f}s)")
+    print("RENDERED_V3_PARENTS:", res)
     return 0
 
 

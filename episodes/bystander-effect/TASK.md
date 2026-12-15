@@ -1,7 +1,7 @@
 # TASK：视频号人性心理第二条《旁观者效应》
 
 - 平台/档期：微信视频号，2026-12-10 19:00 人性心理档（系列第二条，第一条为《煤气灯效应》）
-- 分支：exp/bystander-effect（在现有 kepu-video 工程内新建分支，复用第一条的包装、配音与片尾规格，不新开工程）
+- 分支：exp/bystander-effect（在现有 leo-studio 工程内新建分支，复用第一条的包装、配音与片尾规格，不新开工程）
 - 产出目录：episodes/bystander-effect/（script.json、timeline.json 参照 episodes/gaslighting-effect/ 的规格），成片包输出到 out/bystander-effect/，含 publish info（标题、首评建议）
 
 ## 已验证公式（照此结构，不许跑偏）

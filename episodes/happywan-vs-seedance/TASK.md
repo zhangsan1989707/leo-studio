@@ -1,7 +1,7 @@
 # TASK：抖音工具类《HappyWan vs Seedance 实测对比》
 
 - 平台/档期：抖音（账号 leohang1989「AI 风向标」），2026-12-10 12:00 工具类主档
-- 分支：exp/happywan-vs-seedance（在现有 kepu-video 工程内新建分支，复用既有素材与声音，不新开工程）
+- 分支：exp/happywan-vs-seedance（在现有 leo-studio 工程内新建分支，复用既有素材与声音，不新开工程）
 - 产出目录：episodes/happywan-vs-seedance/，成片包输出到 out/happywan-vs-seedance/，含 douyin_publish_info.txt（标题、简介、首评）
 
 ## 素材依据

@@ -1943,7 +1943,28 @@
       "pushedTitle": "DeepSeek连霸8周第一！国产开源却悄悄收紧",
       "pushedAtBjt": "2026-12-14 19:07 BJT",
       "pushedAtPst": "2026-12-14 03:07 PST"
+    },
+    "ercot-67pct-phantom-datacenters": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED1246sfGdAvWKcvEn5krN8WUQbPE9RZe1HY8yPZwgBKj3K",
+      "pushedTitle": "刚刚查实！近七成美国AI机房零客户，谁逼普通人交电费？",
+      "pushedAtBjt": "2026-12-15 10:24 BJT",
+      "pushedAtPst": "2026-12-14 18:24 PST"
     }
   },
-  "dismissedRecommendations": []
+  "dismissedRecommendations": [],
+  "toutiao": {
+    "apple-intelligence-cn-launch-256g": {
+      "status": "published",
+      "contentType": "article",
+      "claimOriginal": true,
+      "claimExclusive": true,
+      "aiDisclosed": true,
+      "activityName": "",
+      "seriesTag": "",
+      "publishedAtBjt": "2026-12-15 23:20 BJT",
+      "boostPackUsed": 0,
+      "notes": ""
+    }
+  }
 }

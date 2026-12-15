@@ -1,0 +1,31 @@
+{
+  "slug": "ercot-67pct-phantom-datacenters",
+  "topicId": "ercot-67pct-phantom-datacenters",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "A",
+  "track": "bigtech_capital",
+  "title": "刚刚查实！近七成美国AI机房零客户，谁逼普通人交电费？",
+  "author": "Leohang",
+  "digest": "全网都在喊AI快把美国电网吃垮了，得州电网ERCOT却在12月14日交出实锤普查：429座排队数据中心里，286座竟然零客户，申请负荷却达全州历史峰值近两倍。一面画4万亿美元大饼、算计2140亿补贴，一面推高居民电费，这场幽灵负荷暗战到底怎么回事？",
+  "template": "modern_minimal",
+  "collectionTag": "#AI与硅谷算力深度",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 96,
+  "scheduleDateBjt": "2026-12-16",
+  "scheduleSlotBjt": "08:30",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "style": "bigtech_editorial",
+    "layout": "news_red_gold_headline",
+    "bgImage": "assets/photo-01-texas-power-substation.jpg",
+    "fgImage": "assets/photo-02-ai-datacenter-hall.jpg",
+    "badge": "刚刚查实 · 算力反转",
+    "h1": "近七成AI机房零客户！",
+    "h2": "谁逼普通人交电费？",
+    "h2Color": "#FACC15",
+    "sub": "177GW幽灵排队 · 2140亿补贴真相"
+  },
+  "photos": []
+}

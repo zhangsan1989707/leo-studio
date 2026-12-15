@@ -27,7 +27,7 @@ import numpy as np
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFilter
 
-ROOT = Path("/Users/USER/project/kepu-video")
+ROOT = Path("/Users/USER/project/leo-studio")
 sys.path.insert(0, str(ROOT / "episodes"))
 
 from _cinematic_essay_lib import (  # noqa: E402

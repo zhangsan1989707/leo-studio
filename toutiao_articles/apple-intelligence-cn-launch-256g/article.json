@@ -1,0 +1,32 @@
+{
+  "slug": "apple-intelligence-cn-launch-256g",
+  "targetPlatform": "toutiao",
+  "topicId": "apple-intelligence-cn-launch-256g",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "S",
+  "track": "bigtech_capital",
+  "title": "苹果国行AI今日上线，“256G慎开”上热搜，到底该不该升？",
+  "author": "Leohang",
+  "digest": "12月15日苹果正式向中国用户推送iOS 27.3与首批Apple智能，接入阿里巴巴千问；午后“256G慎开”冲上热搜。拆解首批功能、22.87GB+7GB空间真相与升级建议。",
+  "template": "modern_minimal",
+  "collectionTag": "#AI与硅谷算力深度",
+  "ctaKeyword": "",
+  "sourceUrl": "https://www.apple.com.cn/newsroom/2026/12/apple-intelligence-features-are-available-to-users-in-china/",
+  "score": 95,
+  "scheduleDateBjt": "2026-12-15",
+  "scheduleSlotBjt": "20:30",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "style": "bigtech_editorial",
+    "layout": "news_red_gold_headline",
+    "bgImage": "assets/cover.jpg",
+    "fgImage": "",
+    "badge": "Leohang · AI 实战科普",
+    "h1": "苹果国行AI今日上线",
+    "h2": "256G到底该不该升？",
+    "h2Color": "#FACC15",
+    "sub": "实测首批功能 + 千问接入 + 30GB空间真相"
+  },
+  "photos": []
+}

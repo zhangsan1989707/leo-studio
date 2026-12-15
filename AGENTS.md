@@ -92,6 +92,7 @@ npm run clean:artifacts                                                       # 
 - **DSH 侧 Bundle**：位于仓库外 `~/dsh-bundles/kepu-mcp/`（避免被 `git clean` / `clean:artifacts` 误删），link 安装至 `~/.dsh/profiles/desktop`。
 - **13 个工具**：`kepu_list_episodes` / `kepu_get_episode` / `kepu_validate` / `kepu_audit` / `kepu_publish_info` / `kepu_dashboard` / `kepu_trends` / `kepu_create_episode` / `kepu_save_script` / `kepu_fetch_broll` / `kepu_render` / `kepu_task_status` / `kepu_list_tasks`。
 - **已知限制**：任务表为 MCP 内存态（重启后查不到历史，日志仍在 `workbench/.run/mcp-tasks/`）；抖音发布因 24h 扫码授权未暴露；`y2d` / `mp` / `toutiao` 暂未覆盖。
+- **历史兼容命名**：`KepuVideo`、`kepu-bridge`、`mcp__kepu__*` 沿用旧前缀以兼容外部 DSH bundle，勿随意重命名。
 
 ## 7. 全局工程与防呆硬红线（改代码与生产必遵）
 

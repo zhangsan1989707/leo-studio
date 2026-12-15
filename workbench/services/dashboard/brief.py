@@ -1,0 +1,1303 @@
+"""每日发布简报（今日已发 / 明日推荐）、增长洞察与推荐屏蔽模块。"""
+
+from __future__ import annotations
+
+from .store import *  # noqa: F401,F403
+from .store import (
+    _median_or_none,
+    _normalize_category,
+    _safe_int,
+    _safe_num,
+)
+
+
+# ---------------------------------------------------------------------------
+# Daily Publishing Brief: Today Published & Tomorrow Recommended
+# ---------------------------------------------------------------------------
+
+_WEEKDAYS_CN = "一二三四五六日"
+
+
+def _load_winning_weights() -> dict[str, Any]:
+    if WINNING_WEIGHTS_FILE.is_file():
+        try:
+            data = json.loads(WINNING_WEIGHTS_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return data
+        except Exception:
+            pass
+    return {"track_bonus": {}, "boost_keywords": {}, "penalty_keywords": {}}
+
+
+def _bjt_date_from_str(dt_str: str, *, assume_bjt: bool = False) -> str:
+    """将本地时间戳或 BJT 日期字符串统一解析为 YYYY-MM-DD（北京时间）。"""
+    s = (dt_str or "").strip()
+    if not s:
+        return ""
+    if assume_bjt:
+        return s[:10] if len(s) >= 10 and s[4] == "-" else ""
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%dT%H:%M"):
+        try:
+            dt = datetime.strptime(s[:19], fmt)
+            local_tz = datetime.now().astimezone().tzinfo
+            return dt.replace(tzinfo=local_tz).astimezone(BJT_TZ).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+    try:
+        dt_iso = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        if dt_iso.tzinfo is None:
+            dt_iso = dt_iso.replace(tzinfo=datetime.now().astimezone().tzinfo)
+        return dt_iso.astimezone(BJT_TZ).strftime("%Y-%m-%d")
+    except ValueError:
+        pass
+    return s[:10] if len(s) >= 10 and s[4] == "-" else ""
+
+
+def _bjt_date_from_ts(ts: Any) -> str:
+    n = _safe_num(ts)
+    if n is None or n <= 0:
+        return ""
+    if n > 1e11:
+        n = n / 1000.0
+    try:
+        return datetime.fromtimestamp(n, tz=BJT_TZ).strftime("%Y-%m-%d")
+    except (OverflowError, OSError, ValueError):
+        return ""
+
+
+def _score_text_weights(text: str, track: str, weights: dict[str, Any]) -> tuple[float, list[str]]:
+    """按 config/winning_weights.json 给标题/主题/赛道打分并返回命中词。"""
+    low = (text or "").lower()
+    score = 0.0
+    hits: list[str] = []
+    t_bonus = (weights.get("track_bonus") or {}).get(track)
+    if isinstance(t_bonus, (int, float)):
+        score += float(t_bonus)
+        if t_bonus > 0:
+            hits.append(f"赛道加权 +{int(t_bonus)}")
+    for kw, w in (weights.get("boost_keywords") or {}).items():
+        if kw and kw.lower() in low and isinstance(w, (int, float)):
+            score += float(w)
+            hits.append(f"命中「{kw}」+{int(w)}")
+    for kw, w in (weights.get("penalty_keywords") or {}).items():
+        if kw and kw.lower() in low and isinstance(w, (int, float)):
+            score += float(w)
+            hits.append(f"降权词「{kw}」{int(w)}")
+    return score, hits
+
+
+_MP_VIRAL_CRISIS_RE = re.compile(r"比.{1,16}(更狠|更糟|更可怕|更致命|更危险)")
+_MP_CRISIS_KEYWORDS = (
+    "死线", "倒计时", "叫停", "警报", "卡死", "失控", "点名", "封杀",
+    "突发", "暴跌", "暴涨", "认栽", "连夜", "紧急", "崩盘", "彻底",
+)
+_MP_BIGTECH_ENTITIES = (
+    "谷歌", "google", "openai", "英伟达", "黄仁勋", "美国", "微软", "苹果",
+    "马斯克", "deepseek", "claude", "量子", "芯片", "算力", "电荒", "rsa",
+    "特斯拉", "机器人", "meta", "华为", "字节", "阿里", "腾讯",
+)
+_DY_PROVEN_KEYWORDS = (
+    "万星", "开源", "神器", "平替", "免费", "接管", "一键", "本地",
+    "隐私", "盯盘", "ppt", "复刻", "github", "mcp", "agent", "白嫖",
+)
+_WX_SCENE_KEYWORDS = (
+    "为什么", "灯塔", "超市", "大桥", "大脑", "睡眠", "人体", "收银",
+    "电梯", "日常", "从不", "偏要", "深夜", "家里", "地铁", "飞机",
+)
+_WX_DISTILL_KEYWORDS = (
+    "灯塔", "逆风", "起飞", "伤口", "细胞", "眼泪", "后悔药", "失眠",
+    "半夜", "25号宇宙", "老鼠天堂", "安静房间", "月球", "最速降线", "黄金角",
+    "扎根", "只剩最后", "静音", "夜路", "从不", "安静下来", "走远",
+)
+_WX_BREAK_KEYWORDS = (
+    "自然", "nature", "science", "黄仁勋", "马斯克", "巴菲特", "伯克希尔",
+    "英伟达", "谷歌", "openai", "claude", "anthropic", "meta", "苹果",
+    "突破", "首次", "突发", "认栽", "小行星", "诺贝尔", "中科院", "反转", "发布",
+)
+_WX_ABSTRACT_PENALTY = ("旁观者效应", "煤气灯效应", "螃蟹效应", "心理学效应")
+
+_AIHOT_CACHE_DIR = ROOT_DIR / "episodes" / ".aihot_cache"
+
+
+def _load_realtime_hot_topics(limit: int = 12) -> list[dict[str, Any]]:
+    """无阻塞读取本地实时热点缓存（episodes/.aihot_cache/hot_topics.json & selected_items.json）。"""
+    out: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for fname, tag in (("hot_topics.json", "实时热榜"), ("selected_items.json", "精选快讯")):
+        p = _AIHOT_CACHE_DIR / fname
+        if not p.is_file():
+            continue
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+            items = (data.get("items") or (data.get("data") or {}).get("items") or []) if isinstance(data, dict) else []
+            if not isinstance(items, list):
+                continue
+            for raw in items:
+                if not isinstance(raw, dict):
+                    continue
+                title = str(raw.get("title") or "").strip()
+                if not title or title in seen:
+                    continue
+                seen.add(title)
+                en_tokens = [w.lower() for w in re.findall(r"[A-Za-z][A-Za-z0-9._-]{2,}", title)]
+                cn_entities = [k for k in _MP_BIGTECH_ENTITIES + _WX_BREAK_KEYWORDS if k in title.lower()]
+                out.append({
+                    "title": title,
+                    "tag": tag,
+                    "sourceCount": int(raw.get("sourceCount") or raw.get("signalCount") or 1),
+                    "keywords": list(dict.fromkeys(en_tokens + cn_entities)),
+                    "summary": str(raw.get("summary") or raw.get("reason") or "").strip()[:80],
+                })
+                if len(out) >= limit:
+                    return out
+        except Exception:
+            continue
+    return out
+
+
+def _compute_platform_growth_stats(all_items: list[dict[str, Any]]) -> dict[str, Any]:
+    """从全平台实测作品实时提取三平台核心增长杠杆指标，供洞察卡片与推荐引擎动态引用。"""
+    dy_items = [x for x in all_items if x.get("platform") == "douyin"]
+    wx_items = [x for x in all_items if x.get("platform") == "wechat_channels"]
+    mp_items = [x for x in all_items if x.get("platform") == "wechat_mp"]
+
+    def _cat_fpk(items: list[dict[str, Any]], cat_name: str) -> tuple[int, int, int, float | None]:
+        sub = [x for x in items if x.get("category") == cat_name]
+        v = sum(int(x["views"]) for x in sub if x.get("views") is not None)
+        f = sum(int(x["followersGain"]) for x in sub if x.get("followersGain") is not None)
+        fpk = round((f / v) * 1000.0, 2) if v > 0 and any(x.get("followersGain") is not None for x in sub) else None
+        return len(sub), v, f, fpk
+
+    # Douyin
+    dy_tot_fol = sum(int(x["followersGain"]) for x in dy_items if x.get("followersGain") is not None)
+    dy_tool_n, dy_tool_v, dy_tool_f, dy_tool_fpk = _cat_fpk(dy_items, "开源工具")
+    dy_sci_n, dy_sci_v, dy_sci_f, dy_sci_fpk = _cat_fpk(dy_items, "科普百科")
+    dy_tool_fol_share = round((dy_tool_f / dy_tot_fol) * 100.0, 1) if dy_tot_fol > 0 else None
+    dy_med_bounce = _median_or_none([x.get("twoSecBounce") for x in dy_items])
+    dy_tool_likes = sum(int(x["likes"]) for x in dy_items if x.get("category") == "开源工具" and x.get("likes") is not None)
+    dy_tool_collects = sum(int(x["collects"]) for x in dy_items if x.get("category") == "开源工具" and x.get("collects") is not None)
+    dy_tool_cl_ratio = round(dy_tool_collects / dy_tool_likes, 2) if dy_tool_likes > 0 else None
+
+    # WeChat Channels
+    wx_views_items = [x for x in wx_items if x.get("views") is not None]
+    wx_top = max(wx_views_items, key=lambda x: int(x["views"])) if wx_views_items else None
+    wx_med_comp = _median_or_none([x.get("completionRate") for x in wx_items])
+    wx_share_rates = [
+        round((int(x["shares"]) / int(x["views"])) * 100.0, 2)
+        for x in wx_items
+        if x.get("views") and int(x["views"]) > 0 and x.get("shares") is not None
+    ]
+    wx_med_share = _median_or_none(wx_share_rates)
+    wx_high_comp = [x for x in wx_items if x.get("completionRate") is not None and float(x["completionRate"]) >= 15.0]
+
+    # WeChat MP
+    mp_views_items = [x for x in mp_items if x.get("views") is not None]
+    mp_tot_v = sum(int(x["views"]) for x in mp_views_items)
+    mp_sorted_v = sorted(mp_views_items, key=lambda x: int(x["views"]), reverse=True)
+    mp_top2_share = round((sum(int(x["views"]) for x in mp_sorted_v[:2]) / mp_tot_v) * 100.0, 1) if mp_tot_v > 0 and len(mp_sorted_v) >= 2 else None
+    mp_deep = [x for x in mp_views_items if x.get("category") == "深度热点"]
+    mp_tools = [x for x in mp_views_items if x.get("category") in ("工具实测", "开源工具")]
+    mp_deep_med_v = _median_or_none([x.get("views") for x in mp_deep])
+    mp_tools_med_v = _median_or_none([x.get("views") for x in mp_tools])
+    mp_deep_v_sum = sum(int(x["views"]) for x in mp_deep)
+    mp_deep_sh_sum = sum(int(x["shares"]) for x in mp_deep if x.get("shares") is not None)
+    mp_tools_v_sum = sum(int(x["views"]) for x in mp_tools)
+    mp_tools_sh_sum = sum(int(x["shares"]) for x in mp_tools if x.get("shares") is not None)
+    mp_deep_sr = round((mp_deep_sh_sum / mp_deep_v_sum) * 100.0, 2) if mp_deep_v_sum > 0 else None
+    mp_tools_sr = round((mp_tools_sh_sum / mp_tools_v_sum) * 100.0, 2) if mp_tools_v_sum > 0 else None
+
+    return {
+        "douyin": {
+            "count": len(dy_items),
+            "totalFollowersGain": dy_tot_fol,
+            "toolCount": dy_tool_n,
+            "toolFpk": dy_tool_fpk,
+            "toolFolShare": dy_tool_fol_share,
+            "toolCollectLikeRatio": dy_tool_cl_ratio,
+            "sciCount": dy_sci_n,
+            "sciFpk": dy_sci_fpk,
+            "medianBounce": dy_med_bounce,
+        },
+        "wechat_channels": {
+            "count": len(wx_items),
+            "viewsCount": len(wx_views_items),
+            "topTitle": (wx_top.get("title") or "")[:22] if wx_top else "",
+            "topViews": int(wx_top["views"]) if wx_top else None,
+            "medianComp": wx_med_comp,
+            "medianShareRate": wx_med_share,
+            "highCompCount": len(wx_high_comp),
+        },
+        "wechat_mp": {
+            "count": len(mp_items),
+            "viewsCount": len(mp_views_items),
+            "top2Share": mp_top2_share,
+            "deepCount": len(mp_deep),
+            "deepMedViews": mp_deep_med_v,
+            "deepShareRate": mp_deep_sr,
+            "toolsCount": len(mp_tools),
+            "toolsMedViews": mp_tools_med_v,
+            "toolsShareRate": mp_tools_sr,
+        },
+    }
+
+
+def _build_platform_insights(
+    all_items: list[dict[str, Any]],
+    platforms: list[dict[str, Any]],
+    active_filter: str,
+) -> list[dict[str, Any]]:
+    """按三平台真实数据生成「平台增长杠杆」洞察卡，直接透明呈现看板建议背后的依据。"""
+    gs = _compute_platform_growth_stats(all_items)
+    plat_lookup = {p["id"]: p for p in platforms}
+    insights: list[dict[str, Any]] = []
+
+    # 1. Douyin
+    if active_filter in ("all", "douyin"):
+        dy = gs["douyin"]
+        pm = plat_lookup.get("douyin", {"shortName": "抖音", "color": "#5ac8fa"})
+        if dy["toolFpk"] is not None and dy["sciFpk"] is not None:
+            ratio = round(dy["toolFpk"] / dy["sciFpk"], 1) if dy["sciFpk"] > 0 else None
+            headline = f"开源工具贡献 {dy['toolFolShare']}% 涨粉，核心卡点在 2 秒跳出率"
+            metric_tag = f"工具千粉 {dy['toolFpk']} vs 科普 {dy['sciFpk']}"
+            finding = (
+                f"开源工具（{dy['toolCount']}条）千粉 {dy['toolFpk']}，是科普百科（{dy['sciFpk']}）的 {ratio} 倍"
+                + (f"，藏赞比达 {dy['toolCollectLikeRatio']}" if dy["toolCollectLikeRatio"] is not None else "")
+                + (f"；当前中位 2 秒跳出率 {dy['medianBounce']}%（红线 ≤30%）。" if dy["medianBounce"] is not None else "。")
+            )
+        else:
+            headline = "聚焦开源工具/万星神器，压低前 2 秒跳出率"
+            metric_tag = f"共追踪 {dy['count']} 条"
+            finding = "同步抖音创作者后台完整播放、涨粉与 2 秒跳出率后，将自动计算类目涨粉倍率。"
+        insights.append({
+            "platform": "douyin",
+            "name": pm["shortName"],
+            "color": pm["color"],
+            "headline": headline,
+            "metricTag": metric_tag,
+            "finding": finding,
+            "action": "推荐引擎已对抖音「开源工具/万星神器」重加权，对「科普百科」降权改推视频号；前 2 秒必出运行结果。",
+        })
+
+    # 2. WeChat Channels
+    if active_filter in ("all", "wechat_channels"):
+        wx = gs["wechat_channels"]
+        pm = plat_lookup.get("wechat_channels", {"shortName": "视频号", "color": "#34c78a"})
+        wx_winners = sorted(
+            [x for x in all_items if x.get("platform") == "wechat_channels" and x.get("views") is not None and int(x["views"]) >= 1300],
+            key=lambda x: int(x["views"]),
+            reverse=True,
+        )
+        if wx["topViews"] is not None:
+            headline = "「实时热点突发」冲高播 + 「蒸馏视觉散文」稳高赞高转发"
+            metric_tag = f"破千爆款 {len(wx_winners)} 条 · 最高 {wx['topViews']:,}"
+            top_refs = "、".join(f"《{(x.get('title') or '')[:12]}》{int(x['views']):,}" for x in wx_winners[:3])
+            finding = (
+                f"数据起量最好两类：{top_refs}；实时大人物/资本突发最容易冲 3k–7k 播，蒸馏视觉散文（如灯塔 3,505 播/22 转发/104 赞）互动与转化最稳。"
+            )
+        else:
+            headline = "实时热点冲高播 + 爆款蒸馏稳互动，避开抽象概念说教"
+            metric_tag = f"本地 {wx['count']} 条"
+            finding = "从视频号助手粘贴最新播放、完播率与转发数据后，将自动校准高播与蒸馏模型。"
+        insights.append({
+            "platform": "wechat_channels",
+            "name": pm["shortName"],
+            "color": pm["color"],
+            "headline": headline,
+            "metricTag": metric_tag,
+            "finding": finding,
+            "action": "工作日双更（午 12:00 实时热点/大人物突发 + 晚 21:00 爆款蒸馏/视觉散文），周六/周日单更 1 条。",
+        })
+
+    # 3. WeChat MP
+    if active_filter in ("all", "wechat_mp"):
+        mp = gs["wechat_mp"]
+        pm = plat_lookup.get("wechat_mp", {"shortName": "公众号", "color": "#f5c518"})
+        if mp["deepMedViews"] is not None and mp["toolsMedViews"] is not None:
+            mult = round(mp["deepMedViews"] / mp["toolsMedViews"], 1) if mp["toolsMedViews"] > 0 else None
+            headline = "新闻资讯主攻破圈拉量，工作日 20:00 补发技术类提转发"
+            metric_tag = f"新闻中位 {int(mp['deepMedViews'])}读 vs 技术 {int(mp['toolsMedViews'])}读"
+            finding = (
+                f"新闻资讯/深度热点中位阅读是技术工具类的 {mult} 倍"
+                + (f"（头部 2 篇贡献 {mp['top2Share']}% 阅读）" if mp["top2Share"] is not None else "")
+                + (f"；技术类转发率达 {mp['toolsShareRate']}%（高于新闻类 {mp['deepShareRate']}%），适合晚间 20:00 补发。" if mp["toolsShareRate"] is not None and mp["deepShareRate"] is not None else "。")
+            )
+        else:
+            headline = "新闻资讯主攻早间破圈，工作日 20:00 补发技术类"
+            metric_tag = f"共追踪 {mp['count']} 篇"
+            finding = "同步公众号后台阅读与转发数据后，将自动校准早间新闻热点与晚间技术类表现。"
+        insights.append({
+            "platform": "wechat_mp",
+            "name": pm["shortName"],
+            "color": pm["color"],
+            "headline": headline,
+            "metricTag": metric_tag,
+            "finding": finding,
+            "action": "工作日双更（08:00–10:00 新闻资讯 + 20:00 技术实操），周六/周日单更 1 篇新闻资讯（三平台周末均单更）。",
+        })
+
+    return insights
+
+
+def _build_daily_publishing_brief(
+    *,
+    platforms: list[dict[str, Any]],
+    all_items: list[dict[str, Any]],
+    episodes: list[dict[str, Any]],
+    articles: list[dict[str, Any]],
+    ideas: list[dict[str, Any]],
+    categories: list[dict[str, Any]],
+    active_filter: str,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """生成首页核心模块：「今天发了什么」与「明天发什么」（严格基于工作区实测数据与北京时间排期）。"""
+    now_bjt = datetime.now(BJT_TZ)
+    tomorrow_bjt_dt = now_bjt + timedelta(days=1)
+    today_bjt = now_bjt.strftime("%Y-%m-%d")
+    tomorrow_bjt = tomorrow_bjt_dt.strftime("%Y-%m-%d")
+    today_local = datetime.now().strftime("%Y-%m-%d")
+    weights = _load_winning_weights()
+    plat_lookup = {p["id"]: p for p in platforms}
+    cat_lookup = {c["name"]: c for c in categories}
+    ep_by_slug = {e["dirSlug"]: e for e in episodes}
+    schedules = list_schedules()
+
+    # ---------------- 1. 今天发了什么 (todayPublished) ----------------
+    today_items: list[dict[str, Any]] = []
+    seen_today: set[tuple[str, str]] = set()
+
+    def _add_today(rec: dict[str, Any]) -> None:
+        key = (rec["platform"], rec.get("slug") or rec["id"])
+        if key in seen_today:
+            return
+        seen_today.add(key)
+        today_items.append(rec)
+
+    # 1a. 公众号：今日已发布或已推草稿箱（严格按北京时间，优先融合实时同步指标）
+    mp_meta = plat_lookup.get("wechat_mp", {"shortName": "公众号", "color": "#f5c518"})
+    mp_live_by_slug = {
+        str(it.get("slug")): it
+        for it in all_items
+        if it.get("platform") == "wechat_mp" and it.get("slug")
+    }
+    for art in articles:
+        am = art.get("meta") or {}
+        status = str(am.get("status") or "draft")
+        live_it = mp_live_by_slug.get(art["slug"])
+        live_pub_bjt = _bjt_date_from_str(str((live_it or {}).get("publishedAt") or ""), assume_bjt=True)
+        pub_bjt = _bjt_date_from_str(str(am.get("publishedAtBjt") or ""), assume_bjt=True)
+        push_bjt = _bjt_date_from_str(str(am.get("pushedAtBjt") or ""), assume_bjt=True)
+        sched_bjt = str(art.get("scheduleDateBjt") or "").strip()
+        is_pub_today = (live_pub_bjt == today_bjt) or (status == "published" and (pub_bjt == today_bjt or sched_bjt == today_bjt))
+        is_push_today = (not is_pub_today) and (status == "draft_pushed" and (sched_bjt == today_bjt or (not sched_bjt and push_bjt == today_bjt)))
+        if is_pub_today or is_push_today:
+            cat = _normalize_category(art.get("track"), art.get("title", ""))
+            m = am.get("metrics") or {}
+            views = (live_it or {}).get("views")
+            if views is None:
+                views = _safe_int(m.get("views7d") if m.get("views7d") is not None else m.get("views48h"))
+            _add_today({
+                "platform": "wechat_mp",
+                "platformName": mp_meta["shortName"],
+                "platformColor": mp_meta["color"],
+                "id": f"mp_{art['slug']}",
+                "slug": art["slug"],
+                "linkType": "article",
+                "title": (live_it or {}).get("title") or art.get("title") or art["slug"],
+                "category": cat,
+                "categoryColor": CATEGORY_COLORS.get(cat, "#94a3b8"),
+                "publishedAt": str((live_it or {}).get("publishedAt") or am.get("publishedAtBjt") or am.get("pushedAtBjt") or f"{today_bjt} {art.get('scheduleSlotBjt') or ''}").strip(),
+                "status": "published" if is_pub_today else "draft_pushed",
+                "statusLabel": "已发布" if is_pub_today else "已推草稿箱",
+                "coverUrl": (art.get("build") or {}).get("coverUrl") or (live_it or {}).get("coverUrl"),
+                "views": views,
+                "likes": (live_it or {}).get("likes"),
+                "interactions": (live_it or {}).get("interactions"),
+            })
+
+    # 1b. 统一作品列表中今日发布的条目（全平台，含公众号未关联本地草稿的今日线上文章）
+    for it in all_items:
+        pid = it["platform"]
+        pub_at = str(it.get("publishedAt") or it.get("publishedDate") or "")
+        if not pub_at:
+            continue
+        bjt_d = _bjt_date_from_str(pub_at, assume_bjt=False)
+        raw_d = pub_at[:10]
+        if bjt_d == today_bjt or (raw_d == today_bjt and len(pub_at) <= 10) or (raw_d == today_local and today_local == today_bjt):
+            pm = plat_lookup.get(pid, {"shortName": pid, "color": "#94a3b8"})
+            _add_today({
+                "platform": pid,
+                "platformName": pm["shortName"],
+                "platformColor": pm["color"],
+                "id": it["id"],
+                "slug": it.get("slug") or "",
+                "linkType": it.get("linkType") or "",
+                "title": it.get("title") or it["id"],
+                "category": it.get("category") or "其他",
+                "categoryColor": it.get("categoryColor") or "#94a3b8",
+                "publishedAt": pub_at,
+                "status": "published",
+                "statusLabel": "已发布",
+                "coverUrl": it.get("coverUrl"),
+                "views": it.get("views"),
+                "likes": it.get("likes"),
+                "interactions": it.get("interactions"),
+            })
+
+    # 1c. 抖音定时队列中今天待触发/已触发的任务
+    dy_meta = plat_lookup.get("douyin", {"shortName": "抖音", "color": "#5ac8fa"})
+    for job in schedules:
+        st = str(job.get("status") or "")
+        if st not in ("scheduled", "triggered"):
+            continue
+        job_bjt = _bjt_date_from_ts(job.get("scheduledTs")) or _bjt_date_from_str(str(job.get("scheduledAt") or ""))
+        if job_bjt != today_bjt:
+            continue
+        slug = str(job.get("slug") or "")
+        ep = ep_by_slug.get(slug)
+        title = (ep.get("title") if ep else None) or slug or "抖音定时任务"
+        cat = _normalize_category(ep.get("contentTrack") if ep else "", title, ep.get("pipeline", "") if ep else "")
+        _add_today({
+            "platform": "douyin",
+            "platformName": dy_meta["shortName"],
+            "platformColor": dy_meta["color"],
+            "id": f"sched_{job.get('id')}",
+            "slug": slug,
+            "linkType": "episode" if ep else "",
+            "title": title,
+            "category": cat,
+            "categoryColor": CATEGORY_COLORS.get(cat, "#94a3b8"),
+            "publishedAt": str(job.get("scheduledAt") or ""),
+            "status": "published" if st == "triggered" else "scheduled",
+            "statusLabel": "定时已发" if st == "triggered" else "今日定时待发",
+            "coverUrl": (ep.get("render") or {}).get("coverUrl") if ep else None,
+            "views": None,
+            "likes": None,
+            "interactions": None,
+        })
+
+    scoped_today_items = today_items if active_filter == "all" else [x for x in today_items if x["platform"] == active_filter]
+
+    # 统一三平台工作日/周末日更额度（北京时间）：周一至周五双更（2），周六周日单更（1）
+    today_is_weekend = now_bjt.weekday() >= 5
+    tomorrow_is_weekend = tomorrow_bjt_dt.weekday() >= 5
+    today_quota = 1 if today_is_weekend else 2
+    tomorrow_quota = 1 if tomorrow_is_weekend else 2
+
+    platform_summary: list[dict[str, Any]] = []
+    today_done_by_plat: dict[str, int] = {}
+    for p in platforms:
+        pid = p["id"]
+        if active_filter != "all" and pid != active_filter:
+            continue
+        p_items = [x for x in today_items if x["platform"] == pid]
+        pub_cnt = sum(1 for x in p_items if x["status"] == "published")
+        draft_cnt = sum(1 for x in p_items if x["status"] == "draft_pushed")
+        sched_cnt = sum(1 for x in p_items if x["status"] == "scheduled")
+        unit = "篇" if pid == "wechat_mp" else "条"
+        done_cnt = pub_cnt + draft_cnt + sched_cnt
+        today_done_by_plat[pid] = done_cnt
+        if done_cnt >= today_quota:
+            st_code = "done" if pub_cnt >= today_quota else "scheduled"
+            if pub_cnt >= today_quota:
+                st_label = f"已发 {pub_cnt}/{today_quota}{unit}（达标）"
+            elif pub_cnt > 0:
+                st_label = f"已发 {pub_cnt} · 待发 {done_cnt - pub_cnt}（{done_cnt}/{today_quota}{unit}）"
+            else:
+                st_label = f"今日已排 {done_cnt}/{today_quota}{unit}"
+        elif done_cnt > 0:
+            st_code = "partial"
+            st_label = f"已进 {done_cnt}/{today_quota}{unit} · 还差 {today_quota - done_cnt}{unit}"
+        else:
+            st_code = "empty"
+            st_label = f"今日未发（目标 {today_quota}{unit}）"
+        platform_summary.append({
+            "platform": pid,
+            "name": p["shortName"],
+            "color": p["color"],
+            "count": len(p_items),
+            "status": st_code,
+            "statusLabel": st_label,
+        })
+
+    today_published = {
+        "dateBjt": today_bjt,
+        "dateLabel": f"{today_bjt}（北京时间 · 周{_WEEKDAYS_CN[now_bjt.weekday()]} · {'周末单更' if today_is_weekend else '工作日双更'}）",
+        "totalCount": len(scoped_today_items),
+        "platformSummary": platform_summary,
+        "items": scoped_today_items,
+    }
+
+    # ---------------- 2. 今日未满额优先 / 已满额切明日 (tomorrowPlan) ----------------
+    ws_meta_dismiss = load_workspace_meta()
+    dismissed_recs = ws_meta_dismiss.get("dismissedRecommendations") or []
+    if not isinstance(dismissed_recs, list):
+        dismissed_recs = []
+
+    def _is_dismissed(plat: str, slug: str = "", title: str = "") -> bool:
+        s_norm = (slug or "").strip()
+        t_norm = (title or "").strip()
+        for d in dismissed_recs:
+            if not isinstance(d, dict):
+                continue
+            dp = str(d.get("platform") or "").strip()
+            if dp and dp != plat:
+                continue
+            ds = str(d.get("slug") or "").strip()
+            dt = str(d.get("title") or "").strip()
+            if s_norm and ds and s_norm == ds:
+                return True
+            if not s_norm and t_norm and dt and t_norm == dt:
+                return True
+            if t_norm and dt and not ds and t_norm == dt:
+                return True
+        return False
+
+    def _dismissed_count(plat: str) -> int:
+        return sum(1 for d in dismissed_recs if isinstance(d, dict) and str(d.get("platform") or "").strip() == plat)
+
+    def _target_for_platform(pid: str) -> tuple[str, str, str, str, int, int, bool]:
+        """返回 (targetDay, targetDate, targetDateLabel, primaryBadge, targetQuota, remainingSlots, isWeekend)。"""
+        done_cnt = today_done_by_plat.get(pid, 0)
+        if done_cnt < today_quota:
+            rem = today_quota - done_cnt
+            if today_is_weekend:
+                lbl = f"今日 {today_bjt}（周{_WEEKDAYS_CN[now_bjt.weekday()]} · 周末单更）"
+                badge = "今日首推"
+            elif done_cnt == 0:
+                lbl = f"今日 {today_bjt}（周{_WEEKDAYS_CN[now_bjt.weekday()]} · 双更 0/2）"
+                badge = "今日首推"
+            else:
+                lbl = f"今日 {today_bjt}（周{_WEEKDAYS_CN[now_bjt.weekday()]} · 补第2条）"
+                badge = "今日第2条"
+            return ("today", today_bjt, lbl, badge, today_quota, rem, today_is_weekend)
+        if tomorrow_is_weekend:
+            lbl = f"明日 {tomorrow_bjt}（周{_WEEKDAYS_CN[tomorrow_bjt_dt.weekday()]} · 周末单更）"
+            badge = "周末首推"
+        else:
+            lbl = f"明日 {tomorrow_bjt}（周{_WEEKDAYS_CN[tomorrow_bjt_dt.weekday()]} · 工作日双更）"
+            badge = "明日首推"
+        return ("tomorrow", tomorrow_bjt, lbl, badge, tomorrow_quota, tomorrow_quota, tomorrow_is_weekend)
+
+    now_ts_sec = time.time()
+
+    def _freshness_bonus(mtime_ms: Any) -> tuple[float, str]:
+        """给近期新渲染成片加新鲜度权重，避免老旧未发库存永久霸占首推位。"""
+        n = _safe_num(mtime_ms)
+        if n is None or n <= 0:
+            return 0.0, ""
+        ts_sec = n / 1000.0 if n > 1e11 else n
+        age_hours = max(0.0, (now_ts_sec - ts_sec) / 3600.0)
+        if age_hours <= 24.0:
+            return 22.0, "24h 内新成片（优先尝鲜）"
+        if age_hours <= 72.0:
+            return 14.0, "近 3 天新成片"
+        if age_hours <= 168.0:
+            return 6.0, ""
+        if age_hours > 336.0:
+            return -4.0, ""
+        return 0.0, ""
+
+    unused_ideas = [i for i in ideas if not i.get("hasEpisode")]
+    tomorrow_platforms: list[dict[str, Any]] = []
+
+    growth = _compute_platform_growth_stats(all_items)
+
+    def _cat_bonus_and_reason(cat_name: str) -> tuple[float, str]:
+        cs = cat_lookup.get(cat_name)
+        if not cs:
+            return 0.0, ""
+        if cs.get("followersPer1kViews") is not None:
+            return min(15.0, float(cs["followersPer1kViews"]) * 0.5), f"「{cat_name}」类目每千播放涨粉 {cs['followersPer1kViews']}"
+        if cs.get("avgWeightedScore"):
+            return min(12.0, float(cs["avgWeightedScore"]) * 0.15), f"「{cat_name}」类目均互动分 {cs['avgWeightedScore']}（{cs['count']}条）"
+        return 0.0, ""
+
+    # 2a. 抖音推荐（基于实测：开源工具贡献 >80% 涨粉，科普百科千粉极低；核心瓶颈为 2s 跳出率；工作日双更/周末单更）
+    if active_filter in ("all", "douyin"):
+        dy_target_day, dy_target_date, dy_target_label, dy_primary_badge, dy_quota, dy_rem, dy_is_wknd = _target_for_platform("douyin")
+        dy_g = growth["douyin"]
+        dy_bounce_tip = (
+            f"发前核对前 2 秒直接出结果画面（账号中位 2s 跳出 {dy_g['medianBounce']}%），发后 5 分钟补置顶二选一首评"
+            if dy_g.get("medianBounce") is not None and dy_g["medianBounce"] > 30
+            else "前 2 秒直出神器运行结果，发后 5 分钟补置顶二选一首评拉动评论"
+        )
+        dy_cands: list[dict[str, Any]] = []
+        scheduled_dy_slugs: set[str] = set()
+        for job in schedules:
+            if job.get("status") != "scheduled":
+                continue
+            job_bjt = _bjt_date_from_ts(job.get("scheduledTs")) or _bjt_date_from_str(str(job.get("scheduledAt") or ""))
+            if job_bjt != dy_target_date:
+                continue
+            slug = str(job.get("slug") or "")
+            ep = ep_by_slug.get(slug)
+            scheduled_dy_slugs.add(slug)
+            title = (ep.get("title") if ep else None) or slug
+            cat = _normalize_category(ep.get("contentTrack") if ep else "", title, ep.get("pipeline", "") if ep else "")
+            dy_cands.append({
+                "kind": "episode",
+                "slug": slug,
+                "title": title,
+                "category": cat,
+                "categoryColor": CATEGORY_COLORS.get(cat, "#94a3b8"),
+                "coverUrl": (ep.get("render") or {}).get("coverUrl") if ep else None,
+                "readiness": "scheduled",
+                "readinessLabel": "已排期定时",
+                "score": 1000.0,
+                "reasons": [f"已在抖音定时队列排期（{job.get('scheduledAt') or dy_target_date}）", "到点将自动执行投稿，建议提前核对封面与首评"],
+                "tip": dy_bounce_tip,
+                "actionType": "open_episode_publish",
+                "actionLabel": "查看排期",
+                "scheduledAt": str(job.get("scheduledAt") or ""),
+                "_mtime": float((ep.get("render") or {}).get("finalMtime") or 0) if ep else 0.0,
+            })
+
+        ready_dy_count = 0
+        for ep in episodes:
+            slug = ep["dirSlug"]
+            if slug in scheduled_dy_slugs:
+                continue
+            if _is_dismissed("douyin", slug, ep.get("title") or ""):
+                continue
+            render = ep.get("render") or {}
+            meta = ep.get("meta") or {}
+            dp = (meta.get("platforms") or {}).get("douyin") or {}
+            if dp.get("published") or render.get("outBucket") in ("published", "archived"):
+                continue
+            is_dy = ep.get("primaryPlatform") == "douyin" or "douyin" in (ep.get("targetPlatforms") or [])
+            if not is_dy:
+                continue
+            has_final = bool(render.get("hasFinal"))
+            has_cover = bool(render.get("hasCover"))
+            if has_final:
+                ready_dy_count += 1
+            title = ep.get("title") or slug
+            track = str(ep.get("contentTrack") or "")
+            cat = _normalize_category(track, title, ep.get("pipeline", ""))
+            full_text = f"{title} {ep.get('topic') or ''} {' '.join(ep.get('tags') or [])}".lower()
+            sc = 120.0 if has_final else 40.0
+            reasons: list[str] = []
+            if has_final:
+                dur = render.get("actualDurationSec")
+                dur_sec = float(dur) if dur else None
+                reasons.append("成片已渲染就绪" + (f"（{round(dur_sec)}s）" if dur_sec else "") + (" + 封面齐全" if has_cover else "，缺封面"))
+                if dur_sec and 45.0 <= dur_sec <= 65.0:
+                    sc += 10.0
+                f_sc, f_reason = _freshness_bonus(render.get("finalMtime"))
+                sc += f_sc
+                if f_reason:
+                    reasons.append(f_reason)
+            else:
+                reasons.append("脚本已建档，尚未渲染成片")
+            if has_cover:
+                sc += 15.0
+            if ep.get("primaryPlatform") == "douyin":
+                sc += 20.0
+            # 抖音实测类目分化：开源工具重加权，科普百科降权
+            if cat == "开源工具":
+                sc += 30.0
+                if dy_g.get("toolFpk") is not None:
+                    reasons.append(f"命中抖音主力涨粉赛道「开源工具」（千粉 {dy_g['toolFpk']}）")
+            elif cat == "科普百科":
+                sc -= 25.0
+                if dy_g.get("sciFpk") is not None:
+                    reasons.append(f"科普百科在抖音千粉仅 {dy_g['sciFpk']}，建议优先主发视频号")
+            # 抖音高转化关键词加权
+            dy_kw_hits = [k for k in _DY_PROVEN_KEYWORDS if k in full_text]
+            if dy_kw_hits:
+                sc += min(24.0, len(dy_kw_hits) * 12.0)
+                reasons.append(f"命中高吸粉词「{'/'.join(dy_kw_hits[:2])}」")
+            w_sc, w_hits = _score_text_weights(full_text, track, weights)
+            sc += w_sc
+            if w_hits and len(reasons) < 3:
+                reasons.append("；".join(w_hits[:2]))
+            if (ep.get("validation") or {}).get("status") == "ok":
+                sc += 8.0
+            dy_cands.append({
+                "kind": "episode",
+                "slug": slug,
+                "title": title,
+                "category": cat,
+                "categoryColor": CATEGORY_COLORS.get(cat, "#94a3b8"),
+                "coverUrl": render.get("coverUrl"),
+                "readiness": "ready" if has_final else "needs_render",
+                "readinessLabel": "成片就绪·可直接发" if has_final else "脚本待渲染",
+                "score": round(sc, 1),
+                "reasons": reasons[:3],
+                "tip": dy_bounce_tip,
+                "actionType": "open_episode_publish" if has_final else "open_episode_script",
+                "actionLabel": "去发布" if has_final else "去渲染",
+                "scheduledAt": "",
+                "_mtime": float(render.get("finalMtime") or 0),
+            })
+
+        if len(dy_cands) < 3:
+            scored_dy_ideas: list[tuple[float, dict[str, Any], str, list[str]]] = []
+            for idea in unused_ideas:
+                title = idea.get("title") or ""
+                cat = _normalize_category(idea.get("mainType"), title)
+                full_text = f"{title} {idea.get('topic') or ''}".lower()
+                is_ai_tool = (idea.get("mainType") == "ai_tools" or cat == "开源工具")
+                w_sc, w_hits = _score_text_weights(full_text, str(idea.get("mainType") or ""), weights)
+                dy_kw_hits = [k for k in _DY_PROVEN_KEYWORDS if k in full_text]
+                sc = (35.0 if is_ai_tool else (5.0 if cat != "科普百科" else -10.0)) + (8.0 if idea.get("priority") == "S" else 0.0) + min(20.0, len(dy_kw_hits) * 10.0) + w_sc
+                reasons = [f"选题库优先级 {idea.get('priority') or 'S'}，尚未制作"]
+                if dy_kw_hits:
+                    reasons.append(f"命中抖音高吸粉词「{'/'.join(dy_kw_hits[:2])}」")
+                elif w_hits:
+                    reasons.append("；".join(w_hits[:2]))
+                elif idea.get("logic"):
+                    reasons.append(str(idea["logic"])[:46])
+                scored_dy_ideas.append((sc, idea, cat, reasons))
+            scored_dy_ideas.sort(key=lambda x: x[0], reverse=True)
+            for sc, idea, cat, reasons in scored_dy_ideas:
+                if len(dy_cands) >= 3:
+                    break
+                dy_cands.append({
+                    "kind": "idea",
+                    "slug": idea.get("slug") or "",
+                    "title": idea.get("title") or "",
+                    "category": cat,
+                    "categoryColor": CATEGORY_COLORS.get(cat, "#94a3b8"),
+                    "coverUrl": None,
+                    "readiness": "idea",
+                    "readinessLabel": "选题待制作",
+                    "score": round(sc, 1),
+                    "reasons": reasons[:3],
+                    "tip": dy_bounce_tip,
+                    "actionType": "create_episode",
+                    "actionLabel": "一键新建",
+                    "scheduledAt": "",
+                    "_mtime": 0.0,
+                })
+
+        dy_cands.sort(key=lambda x: (x["score"], x.get("_mtime", 0.0)), reverse=True)
+        for item in dy_cands:
+            item.pop("_mtime", None)
+        dy_hint = (
+            f"重仓「开源工具/万星神器」（实测千粉 {dy_g['toolFpk']} vs 科普 {dy_g['sciFpk']}），优先 45–65s 新成片"
+            if dy_g.get("toolFpk") is not None and dy_g.get("sciFpk") is not None
+            else "优先开源工具/实操短视频（45–65s），按成片就绪度 + 新鲜度 + 高吸粉词排序"
+        )
+        tomorrow_platforms.append({
+            "platform": "douyin",
+            "name": dy_meta["shortName"],
+            "fullName": "抖音开放平台",
+            "color": dy_meta["color"],
+            "targetDay": dy_target_day,
+            "targetDateBjt": dy_target_date,
+            "targetDateLabel": dy_target_label,
+            "primaryBadge": dy_primary_badge,
+            "dailyQuota": dy_quota,
+            "isWeekendTarget": dy_is_wknd,
+            "recommendedWindow": "12:30 或 19:30 BJT（周末单更）" if dy_is_wknd else "午 12:30 + 晚 19:30 BJT（工作日双更）",
+            "strategyHint": dy_hint + (" · 周六/周日仅发 1 条" if dy_is_wknd else f" · 工作日双更（待补 {dy_rem} 条）"),
+            "primary": dy_cands[0] if dy_cands else None,
+            "backups": dy_cands[1:3],
+            "pendingReadyCount": ready_dy_count,
+            "dismissedCount": _dismissed_count("douyin"),
+            "warning": "" if (ready_dy_count > 0 or scheduled_dy_slugs) else "当前抖音待发队列无已渲染成片，建议先渲染或新建一条开源工具视频",
+        })
+
+    # 2b. 视频号推荐：实时热点/大人物突发（冲高播）+ 爆款蒸馏/视觉散文（对标灯塔 3,505 播/22 转发/104 赞）；工作日双槽/周末单更
+    if active_filter in ("all", "wechat_channels"):
+        wx_target_day, wx_target_date, wx_target_label, wx_primary_badge, wx_quota, wx_rem, wx_is_wknd = _target_for_platform("wechat_channels")
+        wx_meta = plat_lookup.get("wechat_channels", {"shortName": "视频号", "color": "#34c78a"})
+        realtime_hots = _load_realtime_hot_topics(limit=10)
+        hot_kw_pool: set[str] = set()
+        for ht in realtime_hots:
+            for kw in ht.get("keywords") or []:
+                hot_kw_pool.add(kw.lower())
+
+        wx_hot_tip = "紧扣实时热点/大人物冲突（对标巴菲特 7,001 / 黄仁勋 3,806 播），前 3 秒直接抛核心数字与反差，短标题 6–16 字纯中文"
+        wx_distill_tip = "复用昨天《灯塔》(3,505播/22转/104赞) 蒸馏视觉散文节奏：暗夜暖金 + 具象隐喻，目标完播 ≥15%、转发 ≥1.5%"
+
+        wx_hot_cands: list[dict[str, Any]] = []
+        wx_distill_cands: list[dict[str, Any]] = []
+        ready_wx_count = 0
+
+        for ep in episodes:
+            slug = ep["dirSlug"]
+            if _is_dismissed("wechat_channels", slug, ep.get("title") or ""):
+                continue
+            render = ep.get("render") or {}
+            meta = ep.get("meta") or {}
+            wp = (meta.get("platforms") or {}).get("wechat") or {}
+            if wp.get("published") or render.get("outBucket") in ("published", "archived"):
+                continue
+            is_wx = ep.get("primaryPlatform") == "wechat" or "wechat" in (ep.get("targetPlatforms") or [])
+            if not is_wx:
+                continue
+            has_final = bool(render.get("hasFinal"))
+            has_cover = bool(render.get("hasCover"))
+            if has_final:
+                ready_wx_count += 1
+            title = ep.get("title") or slug
+            track = str(ep.get("contentTrack") or "")
+            theme = str(ep.get("theme") or "").lower()
+            cat = _normalize_category(track, title, ep.get("pipeline", ""))
+            full_text = f"{title} {ep.get('topic') or ''} {' '.join(ep.get('tags') or [])}".lower()
+
+            is_distill_style = (
+                theme in ("cinematic_essay", "geo_poetry")
+                or track in ("cinematic_essay", "geo_poetry")
+                or any(k in full_text for k in _WX_DISTILL_KEYWORDS)
+            )
+            matched_hot_kws = [k for k in hot_kw_pool if len(k) >= 2 and k in full_text]
+            break_hits = [k for k in _WX_BREAK_KEYWORDS if k in full_text]
+            scene_hits = [k for k in _WX_SCENE_KEYWORDS if k in full_text]
+
+            sc = 115.0 if has_final else 35.0
+            reasons: list[str] = []
+            if has_final:
+                dur = render.get("actualDurationSec")
+                reasons.append("成片已渲染就绪" + (f"（{round(float(dur))}s）" if dur else "") + (" + 封面齐全" if has_cover else "，缺封面"))
+                f_sc, f_reason = _freshness_bonus(render.get("finalMtime"))
+                sc += f_sc
+                if f_reason:
+                    reasons.append(f_reason)
+            else:
+                reasons.append("脚本已建档，尚未渲染成片")
+            if has_cover:
+                sc += 15.0
+            if ep.get("primaryPlatform") == "wechat":
+                sc += 20.0
+            if (ep.get("validation") or {}).get("status") == "ok":
+                sc += 8.0
+
+            if is_distill_style:
+                if theme == "cinematic_essay" or track == "cinematic_essay":
+                    sc += 42.0
+                    reasons.append("命中「暗夜暖金·视觉散文」蒸馏爆款线（对标灯塔 3,505 播）")
+                elif theme == "geo_poetry" or track == "geo_poetry":
+                    sc += 34.0
+                    reasons.append("命中「星轨几何诗」视觉蒸馏线（高完播/高赞）")
+                else:
+                    sc += 28.0
+                    reasons.append("命中具象生活隐喻/反常识蒸馏模型（对标灯塔/半夜醒来 3k+ 播）")
+                if scene_hits:
+                    sc += 12.0
+                wx_distill_cands.append({
+                    "kind": "episode",
+                    "slug": slug,
+                    "title": title,
+                    "category": "情感视觉" if theme in ("cinematic_essay", "geo_poetry") else cat,
+                    "categoryColor": CATEGORY_COLORS.get("情感视觉" if theme in ("cinematic_essay", "geo_poetry") else cat, "#94a3b8"),
+                    "coverUrl": render.get("coverUrl"),
+                    "readiness": "ready" if has_final else "needs_render",
+                    "readinessLabel": "成片就绪·可直接发" if has_final else "脚本待渲染",
+                    "score": round(sc, 1),
+                    "reasons": reasons[:3],
+                    "tip": wx_distill_tip,
+                    "actionType": "open_episode_publish" if has_final else "open_episode_script",
+                    "actionLabel": "去发布" if has_final else "去渲染",
+                    "scheduledAt": "",
+                    "_mtime": float(render.get("finalMtime") or 0),
+                })
+            else:
+                if matched_hot_kws:
+                    sc += 38.0
+                    reasons.append(f"命中当前实时热点词「{'/'.join(matched_hot_kws[:2])}」")
+                if break_hits:
+                    sc += 24.0
+                    reasons.append("命中大人物/权威突发高播模型（对标 3k–7k 播）")
+                if scene_hits:
+                    sc += 12.0
+                if not scene_hits and not matched_hot_kws and any(k in full_text for k in _WX_ABSTRACT_PENALTY):
+                    sc -= 18.0
+                    reasons.append("纯抽象心理学概念，实测完播偏低")
+                wx_hot_cands.append({
+                    "kind": "episode",
+                    "slug": slug,
+                    "title": title,
+                    "category": cat,
+                    "categoryColor": CATEGORY_COLORS.get(cat, "#94a3b8"),
+                    "coverUrl": render.get("coverUrl"),
+                    "readiness": "ready" if has_final else "needs_render",
+                    "readinessLabel": "成片就绪·可直接发" if has_final else "脚本待渲染",
+                    "score": round(sc, 1),
+                    "reasons": reasons[:3],
+                    "tip": wx_hot_tip,
+                    "actionType": "open_episode_publish" if has_final else "open_episode_script",
+                    "actionLabel": "去发布" if has_final else "去渲染",
+                    "scheduledAt": "",
+                    "_mtime": float(render.get("finalMtime") or 0),
+                })
+
+        realtime_idea_cands: list[dict[str, Any]] = []
+        for idx, ht in enumerate(realtime_hots):
+            ht_title = ht["title"]
+            if _is_dismissed("wechat_channels", "", ht_title):
+                continue
+            if len(realtime_idea_cands) >= 3:
+                break
+            ht_cat = _normalize_category("", ht_title)
+            realtime_idea_cands.append({
+                "kind": "idea",
+                "slug": "",
+                "title": ht_title,
+                "category": "深度热点" if ht_cat == "其他" else ht_cat,
+                "categoryColor": CATEGORY_COLORS.get("深度热点" if ht_cat == "其他" else ht_cat, "#f5c518"),
+                "coverUrl": None,
+                "readiness": "idea",
+                "readinessLabel": f"🔥 {ht['tag']}·现采",
+                "score": round(155.0 - idx * 6.0 + min(15.0, ht["sourceCount"] * 2.0), 1),
+                "reasons": [
+                    f"实时热点（{ht['sourceCount']} 家媒体/信号源追踪），紧贴当下流量池",
+                    "视频号历史最高播均为大人物/科技突发（巴菲特 7,001 / 黄仁勋 3,806 播）",
+                ],
+                "tip": wx_hot_tip,
+                "actionType": "create_episode",
+                "actionLabel": "一键现采制作",
+                "scheduledAt": "",
+                "_mtime": 0.0,
+            })
+
+        wx_hot_cands.sort(key=lambda x: (x["score"], x.get("_mtime", 0.0)), reverse=True)
+        wx_distill_cands.sort(key=lambda x: (x["score"], x.get("_mtime", 0.0)), reverse=True)
+        for lst in (wx_hot_cands, wx_distill_cands, realtime_idea_cands):
+            for item in lst:
+                item.pop("_mtime", None)
+
+        best_hot_ep = wx_hot_cands[0] if wx_hot_cands else None
+        hot_ep_matches_rt = bool(best_hot_ep and any("实时热点" in r for r in best_hot_ep.get("reasons") or []))
+        hot_pick = best_hot_ep if hot_ep_matches_rt else (realtime_idea_cands[0] if realtime_idea_cands else best_hot_ep)
+        distill_pick = wx_distill_cands[0] if wx_distill_cands else (wx_hot_cands[0] if wx_hot_cands else None)
+
+        wx_today_items = [x for x in today_items if x["platform"] == "wechat_channels"]
+        wx_today_cnt = len(wx_today_items)
+        wx_slots: list[dict[str, Any]] = []
+        if wx_is_wknd:
+            wknd_pick = distill_pick or hot_pick
+            wx_slots.append({
+                "slotId": "wx_weekend",
+                "slotLabel": "周末单更 · 爆款蒸馏 / 实时热点",
+                "timeWindow": "12:00 或 21:00 BJT",
+                "done": False,
+                "candidate": wknd_pick,
+                "emptyHint": "当前无待发视频号成片，建议按实时热点或灯塔同款视觉散文现做 1 条",
+            })
+            wx_primary = wknd_pick
+            wx_backups = [c for c in (wx_distill_cands[1:3] + ([best_hot_ep] if best_hot_ep and best_hot_ep is not wknd_pick else [])) if c][:2]
+            wx_hint = "周末（周六/周日）仅发 1 条：优先爆款蒸馏视觉散文（对标灯塔 3,505 播）或实时热点突发"
+            wx_window = "12:00 或 21:00 BJT（周末单更）"
+        else:
+            slot1_done = (wx_target_day == "today" and wx_today_cnt >= 1)
+            wx_slots.append({
+                "slotId": "wx_realtime_hot",
+                "slotLabel": "主推 · 实时热点 / 突发冲量",
+                "timeWindow": "12:00 BJT",
+                "done": slot1_done,
+                "doneLabel": "今日午间第 1 条已发",
+                "candidate": None if slot1_done else hot_pick,
+                "emptyHint": "暂无匹配实时热点的现成成片，建议去「事件与观点」抓今天热点现做 1 条",
+            })
+            wx_slots.append({
+                "slotId": "wx_distill_hit",
+                "slotLabel": "次推 · 爆款蒸馏 / 视觉散文",
+                "timeWindow": "21:00 BJT",
+                "done": False,
+                "candidate": distill_pick,
+                "emptyHint": "暂无蒸馏视觉散文待发成片，建议复刻昨天《灯塔》同款暗夜暖金风格",
+            })
+            wx_primary = (None if slot1_done else hot_pick) or distill_pick
+            used_titles = {c["title"] for c in (hot_pick, distill_pick) if c}
+            wx_backups = [c for c in (wx_distill_cands + wx_hot_cands) if c["title"] not in used_titles][:2]
+            wx_hint = "工作日双更：午 12:00 追实时热点冲高播（对标 3k–7k），晚 21:00 发爆款蒸馏/视觉散文（对标灯塔 3,505 播）"
+            wx_window = "午 12:00 实时热点 + 晚 21:00 蒸馏（工作日双更）"
+
+        tomorrow_platforms.append({
+            "platform": "wechat_channels",
+            "name": wx_meta["shortName"],
+            "fullName": "微信视频号",
+            "color": wx_meta["color"],
+            "targetDay": wx_target_day,
+            "targetDateBjt": wx_target_date,
+            "targetDateLabel": wx_target_label,
+            "primaryBadge": wx_primary_badge,
+            "dailyQuota": wx_quota,
+            "isWeekendTarget": wx_is_wknd,
+            "recommendedWindow": wx_window,
+            "strategyHint": wx_hint,
+            "primary": wx_primary,
+            "slots": wx_slots,
+            "backups": wx_backups,
+            "pendingReadyCount": ready_wx_count,
+            "dismissedCount": _dismissed_count("wechat_channels"),
+            "warning": "" if ready_wx_count > 0 else "当前视频号待发队列无已渲染成片，建议提前准备素材并渲染",
+        })
+
+    # 2c. 公众号推荐：以新闻资讯为主，工作日双更（08:00–10:00 新闻资讯 + 20:00 技术类），周六/周日单更 1 篇新闻资讯
+    if active_filter in ("all", "wechat_mp"):
+        mp_target_day, mp_target_date, mp_target_label, mp_primary_badge, mp_quota, mp_rem, mp_is_wknd = _target_for_platform("wechat_mp")
+        mp_g = growth["wechat_mp"]
+
+        # 判断今日已发/已推文章中，新闻资讯槽与技术类槽分别是否已完成
+        mp_today_items = [x for x in today_items if x["platform"] == "wechat_mp"]
+        mp_today_news_done = any(x.get("category") not in ("工具实测", "开源工具") for x in mp_today_items)
+        mp_today_tech_done = any(x.get("category") in ("工具实测", "开源工具") for x in mp_today_items)
+
+        news_cands: list[dict[str, Any]] = []
+        tech_cands: list[dict[str, Any]] = []
+        target_scheduled_count = 0
+        ready_mp_count = 0
+        for art in articles:
+            am = art.get("meta") or {}
+            st = str(am.get("status") or "draft")
+            if st in ("published", "archived"):
+                continue
+            if _is_dismissed("wechat_mp", art.get("slug") or "", art.get("title") or ""):
+                continue
+            sched_bjt = str(art.get("scheduleDateBjt") or "").strip()
+            build = art.get("build") or {}
+            has_html = bool(build.get("hasHtml"))
+            has_cover = bool(build.get("hasCover"))
+            is_pushed = (st == "draft_pushed")
+            if is_pushed or has_html:
+                ready_mp_count += 1
+
+            is_sched_target = (sched_bjt == mp_target_date)
+            is_sched_today = (sched_bjt == today_bjt)
+            if is_sched_target:
+                target_scheduled_count += 1
+
+            title = art.get("title") or art["slug"]
+            title_low = title.lower()
+            track = str(art.get("track") or "bigtech_capital")
+            cat = _normalize_category(track, title)
+            is_tech = (track in ("ai_tools_config", "model_review") or cat in ("工具实测", "开源工具"))
+
+            sc = 0.0
+            reasons = []
+            if is_sched_target:
+                sc += 180.0
+                slot = art.get("scheduleSlotBjt") or ("20:00" if is_tech else "08:30")
+                day_word = "今日" if mp_target_day == "today" else "明日"
+                reasons.append(f"已排期{day_word}北京时间 {mp_target_date} {slot}")
+            elif mp_target_day == "tomorrow" and is_sched_today:
+                sc -= 60.0
+                reasons.append(f"排期为今日（{today_bjt}），请勿跨日重复推送")
+
+            if is_pushed:
+                sc += 130.0
+                readiness = "scheduled" if is_sched_target else "ready"
+                readiness_label = "已推草稿箱·待群发"
+                reasons.append("已推送到微信草稿箱，后台可直接定时/群发")
+            elif has_html:
+                sc += 100.0
+                readiness = "scheduled" if is_sched_target else "ready"
+                readiness_label = "HTML就绪·待推草稿"
+                reasons.append("排版 HTML 已生成" + (" + 封面齐全" if has_cover else "，缺封面"))
+            else:
+                sc += 40.0
+                readiness = "needs_build"
+                readiness_label = "草稿待排版"
+                reasons.append("正文草稿待编译排版（build_html）")
+
+            has_crisis = bool(_MP_VIRAL_CRISIS_RE.search(title)) or any(k in title_low for k in _MP_CRISIS_KEYWORDS)
+            has_bigtech = any(k in title_low for k in _MP_BIGTECH_ENTITIES)
+            if not is_tech:
+                sc += 25.0
+                if has_crisis:
+                    sc += 26.0
+                    reasons.append("命中新闻资讯 4k–8k 爆款「危机升级」标题结构")
+                if has_bigtech:
+                    sc += 14.0
+                    if not has_crisis:
+                        reasons.append("命中大厂/行业突发热点，具备推荐流拉新潜力")
+            else:
+                if any(k in title_low for k in ("实测", "agent", "mcp", "开源", "配置", "指南", "选型", "工作流")):
+                    sc += 16.0
+                    reasons.append("契合晚间 20:00 技术实操槽位（高转发沉淀）")
+
+            if has_cover:
+                sc += 12.0
+            tier = str(art.get("tier") or "")
+            if tier == "A":
+                sc += 15.0
+                if len(reasons) < 3:
+                    reasons.append("A 级核心选题")
+            elif tier == "B":
+                sc += 8.0
+            art_score = _safe_num(art.get("score"))
+            if art_score and art_score > 0:
+                sc += min(20.0, art_score / 5.0)
+
+            mp_tip = (
+                f"固定晚间 20:00 BJT 推送，文末配实操清单/关键词回复，放大技术类 {mp_g.get('toolsShareRate') or 5.0}% 高转发优势"
+                if is_tech
+                else "优先早间 08:00–10:00 BJT 推送；核对「主体突发 + 危机升级」标题，前三段直抛冲突与数据"
+            )
+            cand = {
+                "kind": "article",
+                "slug": art["slug"],
+                "title": title,
+                "category": cat,
+                "categoryColor": CATEGORY_COLORS.get(cat, "#94a3b8"),
+                "coverUrl": build.get("coverUrl"),
+                "readiness": readiness,
+                "readinessLabel": readiness_label,
+                "score": round(sc, 1),
+                "reasons": reasons[:3],
+                "tip": mp_tip,
+                "actionType": "open_article_publish" if (is_pushed or has_html) else "open_article_edit",
+                "actionLabel": "去推送/群发" if (is_pushed or has_html) else "去编辑排版",
+                "scheduledAt": f"{sched_bjt} {art.get('scheduleSlotBjt') or ''}".strip() if sched_bjt else "",
+            }
+            if is_tech:
+                tech_cands.append(cand)
+            else:
+                news_cands.append(cand)
+
+        news_cands.sort(key=lambda x: x["score"], reverse=True)
+        tech_cands.sort(key=lambda x: x["score"], reverse=True)
+
+        mp_slots: list[dict[str, Any]] = []
+        if mp_is_wknd:
+            # 周六/周日仅发 1 篇，优先新闻资讯
+            weekend_pick = news_cands[0] if news_cands else (tech_cands[0] if tech_cands else None)
+            mp_slots.append({
+                "slotId": "weekend_news",
+                "slotLabel": "周末单更 · 新闻资讯",
+                "timeWindow": "09:00–11:00 BJT",
+                "done": False,
+                "candidate": weekend_pick,
+                "emptyHint": "当前无待发新闻资讯草稿，建议去「事件与观点」现采 1 篇突发热点",
+            })
+            mp_primary = weekend_pick
+            mp_backups = (news_cands[1:3] + tech_cands[:1])[:2]
+            mix_hint = "周末（周六/周日）仅发 1 篇，优先新闻资讯/突发热点拉推荐流"
+            mp_window = "09:00–11:00 BJT（周末单更）"
+        else:
+            # 工作日双更：槽位1 早间新闻资讯 + 槽位2 晚 20:00 技术类
+            news_done = (mp_target_day == "today" and mp_today_news_done)
+            tech_done = (mp_target_day == "today" and mp_today_tech_done)
+            news_pick = None if news_done else (news_cands[0] if news_cands else None)
+            tech_pick = None if tech_done else (tech_cands[0] if tech_cands else None)
+            mp_slots.append({
+                "slotId": "morning_news",
+                "slotLabel": "主推 · 新闻资讯",
+                "timeWindow": "08:00–10:00 BJT",
+                "done": news_done,
+                "doneLabel": "今日新闻资讯已发/已推",
+                "candidate": news_pick,
+                "emptyHint": "暂无待发新闻资讯草稿，建议去「事件与观点」现采 1 篇大厂/行业突发热点（勿用技术文顶早间槽）",
+            })
+            mp_slots.append({
+                "slotId": "evening_tech",
+                "slotLabel": "次推 · 技术实操",
+                "timeWindow": "20:00 BJT",
+                "done": tech_done,
+                "doneLabel": "今日 20:00 技术文已发/已推",
+                "candidate": tech_pick,
+                "emptyHint": "暂无待发技术/工具实测草稿，可从爆款选题库或开源工具线补 1 篇",
+            })
+            mp_primary = news_pick or tech_pick
+            used_slugs = {c["slug"] for c in (news_pick, tech_pick) if c}
+            mp_backups = [c for c in (news_cands + tech_cands) if c["slug"] not in used_slugs][:2]
+            mix_hint = "工作日双更：早间 08:00–10:00 主发新闻资讯破圈，晚 20:00 补发 1 篇技术类提转发"
+            mp_window = "08:00–10:00 新闻 + 20:00 技术（工作日双更）"
+
+        mp_warning = ""
+        if target_scheduled_count > mp_quota:
+            day_word = "今日" if mp_target_day == "today" else "明日"
+            mode_word = "周末单更 1 篇" if mp_is_wknd else "工作日双更 2 篇"
+            mp_warning = f"{day_word}（{mp_target_date}）排期超额：同日排期 {target_scheduled_count} 篇，超出{mode_word}上限，请错开排期"
+        elif ready_mp_count == 0:
+            mp_warning = "当前无已排版或已推草稿箱的待发文章，建议先完成 1 篇新闻资讯排版"
+
+        tomorrow_platforms.append({
+            "platform": "wechat_mp",
+            "name": mp_meta["shortName"],
+            "fullName": "微信公众号（我用AI做事）",
+            "color": mp_meta["color"],
+            "targetDay": mp_target_day,
+            "targetDateBjt": mp_target_date,
+            "targetDateLabel": mp_target_label,
+            "primaryBadge": mp_primary_badge,
+            "dailyQuota": mp_quota,
+            "isWeekendTarget": mp_is_wknd,
+            "recommendedWindow": mp_window,
+            "strategyHint": mix_hint,
+            "primary": mp_primary,
+            "slots": mp_slots,
+            "backups": mp_backups,
+            "pendingReadyCount": ready_mp_count,
+            "dismissedCount": _dismissed_count("wechat_mp"),
+            "warning": mp_warning,
+        })
+
+    has_today_rec = any(p.get("targetDay") == "today" for p in tomorrow_platforms)
+    has_tomorrow_rec = any(p.get("targetDay") == "tomorrow" for p in tomorrow_platforms)
+    if has_today_rec and has_tomorrow_rec:
+        plan_title = "🚀 下一步发什么（今日未发优先 / 已发切明日）"
+        plan_date_label = f"今日 {today_bjt}（周{_WEEKDAYS_CN[now_bjt.weekday()]}）· 明日 {tomorrow_bjt}（周{_WEEKDAYS_CN[tomorrow_bjt_dt.weekday()]}）"
+    elif has_today_rec:
+        plan_title = "🚀 今天发什么（按平台推荐）"
+        plan_date_label = f"{today_bjt}（北京时间 · 周{_WEEKDAYS_CN[now_bjt.weekday()]}）"
+    else:
+        plan_title = "🚀 明天发什么（按平台推荐）"
+        plan_date_label = f"{tomorrow_bjt}（北京时间 · 周{_WEEKDAYS_CN[tomorrow_bjt_dt.weekday()]}）"
+
+    tomorrow_plan = {
+        "sectionTitle": plan_title,
+        "dateBjt": today_bjt if has_today_rec and not has_tomorrow_rec else tomorrow_bjt,
+        "dateLabel": plan_date_label,
+        "platforms": tomorrow_platforms,
+    }
+    return today_published, tomorrow_plan
+
+
+def dismiss_recommendation(platform: str, kind: str = "", slug: str = "", title: str = "") -> dict[str, Any]:
+    plat = (platform or "").strip()
+    s_norm = (slug or "").strip()
+    t_norm = (title or "").strip()
+    if not plat or (not s_norm and not t_norm):
+        raise ValueError("缺少 platform 或 slug/title")
+
+    def _mut(ws_meta: dict[str, Any]) -> int:
+        arr = ws_meta.setdefault("dismissedRecommendations", [])
+        if not isinstance(arr, list):
+            arr = []
+            ws_meta["dismissedRecommendations"] = arr
+        for item in arr:
+            if not isinstance(item, dict):
+                continue
+            if str(item.get("platform") or "") != plat:
+                continue
+            if s_norm and str(item.get("slug") or "") == s_norm:
+                return len(arr)
+            if not s_norm and t_norm and str(item.get("title") or "") == t_norm:
+                return len(arr)
+        arr.append({
+            "platform": plat,
+            "kind": (kind or "").strip(),
+            "slug": s_norm,
+            "title": t_norm,
+            "dismissedAt": datetime.now(BJT_TZ).strftime("%Y-%m-%d %H:%M BJT"),
+        })
+        return len(arr)
+
+    _, total = update_workspace_meta(_mut)
+    return {"ok": True, "dismissedTotal": total}
+
+
+def restore_dismissed_recommendations(platform: str | None = None) -> dict[str, Any]:
+    plat = (platform or "").strip()
+
+    def _mut(ws_meta: dict[str, Any]) -> int:
+        arr = ws_meta.get("dismissedRecommendations")
+        if not isinstance(arr, list):
+            ws_meta["dismissedRecommendations"] = []
+            return 0
+        if not plat:
+            removed = len(arr)
+            ws_meta["dismissedRecommendations"] = []
+            return removed
+        kept = [d for d in arr if not (isinstance(d, dict) and str(d.get("platform") or "").strip() == plat)]
+        removed = len(arr) - len(kept)
+        ws_meta["dismissedRecommendations"] = kept
+        return removed
+
+    _, removed = update_workspace_meta(_mut)
+    return {"ok": True, "restoredCount": removed}
+

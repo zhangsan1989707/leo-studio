@@ -20,7 +20,7 @@ EPISODES_DIR = ROOT_DIR / "episodes"
 OUT_DIR = ROOT_DIR / "out"
 PUBLIC_DIR = ROOT_DIR / "public"
 BGM_DIR = PUBLIC_DIR / "bgm"
-Y2D_PYTHON = "/opt/homebrew/bin/python3.13" if Path("/opt/homebrew/bin/python3.13").exists() else os.environ.get("WORKBENCH_PYTHON", "python3")
+from services.python_env import PYTHON_BIN as Y2D_PYTHON  # noqa: E402
 
 
 def json_ok(payload: Any, status: int = 200, etag: str | None = None, cache_control: str = "no-store") -> web.Response:

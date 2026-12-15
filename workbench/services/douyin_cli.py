@@ -31,7 +31,7 @@ from services.storage import (  # noqa: E402
 )
 from services.tasks import TaskRecord, start_task as _start_task  # noqa: E402
 
-Y2D_PYTHON = "/opt/homebrew/bin/python3.13" if Path("/opt/homebrew/bin/python3.13").exists() else sys.executable
+from services.python_env import PYTHON_BIN as Y2D_PYTHON  # noqa: E402
 
 
 def _resolve_douyin_cli() -> str | None:

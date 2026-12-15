@@ -110,5 +110,10 @@ trials/**/*.mp4
 articles/**/*.mp4
 episodes/**/*.wav
 episodes/**/*.mp3
+episodes/**/*.mp4
+episodes/**/*.m4a
 episodes/**/_audio_cache/
+episodes/**/_frame_cache/
+public/episodes/**/*.m4a
 *.bak-*
+*.bak_*

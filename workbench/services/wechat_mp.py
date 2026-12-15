@@ -19,7 +19,7 @@ from services.articles import invalidate_article_cache  # noqa: E402
 from services.episodes import _invalidate_summary_cache  # noqa: E402
 from services.tasks import TaskRecord, start_task  # noqa: E402
 
-MP_PYTHON = "/opt/homebrew/bin/python3.13" if Path("/opt/homebrew/bin/python3.13").exists() else sys.executable
+from services.python_env import PYTHON_BIN as MP_PYTHON  # noqa: E402
 MP_ENTRY = str(ROOT_DIR / "scripts" / "mp" / "pipeline.py")
 
 

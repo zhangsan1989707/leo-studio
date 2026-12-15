@@ -26,6 +26,7 @@
     "workbench:status": "bash scripts/workbench.sh status",
     "workbench:logs": "bash scripts/workbench.sh logs",
     "workbench:test": "/opt/homebrew/bin/python3.13 workbench/test_smoke.py",
+    "test:suite": "/opt/homebrew/bin/python3.13 scripts/test_pipeline_suite.py",
     "dashboard:sync": "/opt/homebrew/bin/python3.13 scripts/dashboard_sync.py",
     "dashboard:cron:install": "bash scripts/install_dashboard_cron.sh install",
     "dashboard:cron:status": "bash scripts/install_dashboard_cron.sh status",

@@ -20,15 +20,19 @@ from routes.common import (
     save_uploaded_stream,
 )
 from services import events as ev
+from datetime import datetime, timedelta
 from services.articles import (
     ALLOWED_ARTICLE_IMG_EXTS,
     ARTICLES_DIR,
+    BJT_TZ,
     OUT_ARTICLES_DIR,
     build_starter_article,
+    get_toutiao_exclusive_lock_info,
     invalidate_article_cache,
     merge_article_meta,
     summarize_article,
 )
+from toutiao.export import export_toutiao_bundle
 from services.storage import atomic_write_json, load_workspace_meta, update_workspace_meta
 from services.wechat_mp import (
     get_mp_status,
@@ -136,11 +140,25 @@ async def save_article_meta(request: web.Request) -> web.Response:
 
         def _mutate(ws_meta: dict[str, Any]) -> dict[str, Any]:
             cur = merge_article_meta(ws_meta.get("articles", {}).get(slug))
-            for k in ("status", "scheduledDateBjt", "publishedAt", "draftMediaId", "notes", "derivedEpisodeSlug"):
+            for k in ("status", "scheduledDateBjt", "publishedAt", "publishedAtBjt", "draftMediaId", "notes", "derivedEpisodeSlug"):
                 if k in patch:
                     cur[k] = patch[k]
+            if isinstance(patch.get("checklist"), dict):
+                cur["checklist"].update(patch["checklist"])
             if isinstance(patch.get("metrics"), dict):
                 cur["metrics"].update(patch["metrics"])
+            if isinstance(patch.get("toutiao"), dict):
+                cur["toutiao"].update(patch["toutiao"])
+                tt = cur["toutiao"]
+                if tt.get("status") == "published" and tt.get("claimExclusive"):
+                    now_bjt = datetime.now(BJT_TZ)
+                    if not tt.get("publishedAtBjt"):
+                        tt["publishedAtBjt"] = now_bjt.strftime("%Y-%m-%d %H:%M BJT")
+                    if not tt.get("exclusiveLockUntilBjt"):
+                        tt["exclusiveLockUntilBjt"] = (now_bjt + timedelta(hours=72)).isoformat()
+                elif not tt.get("claimExclusive"):
+                    tt["exclusiveLockUntilBjt"] = ""
+            cur["toutiaoLock"] = get_toutiao_exclusive_lock_info(cur)
             ws_meta.setdefault("articles", {})[slug] = cur
             return cur
 
@@ -224,10 +242,87 @@ async def push_article_draft(request: web.Request) -> web.Response:
     slug = request.match_info["slug"]
     try:
         body = await read_json_body(request)
-        rec = launch_mp_push(slug, dry_run=bool(body.get("dryRun", False)), force=bool(body.get("force", False)))
+        dry_run = bool(body.get("dryRun", False))
+        force = bool(body.get("force", False))
+        if not dry_run and not force:
+            art_json = ARTICLES_DIR / slug / "article.json"
+            if art_json.is_file():
+                try:
+                    art_cfg = json.loads(art_json.read_text(encoding="utf-8"))
+                    if str(art_cfg.get("targetPlatform") or "wechat_mp") == "toutiao":
+                        return json_err(
+                            "🚫 该文章已标记为「头条专属（不与公众号重复）」，已拦截推送至微信公众号草稿箱。",
+                            409,
+                        )
+                except Exception:
+                    pass
+            ws_meta = load_workspace_meta()
+            cur = merge_article_meta(ws_meta.get("articles", {}).get(slug))
+            lock = get_toutiao_exclusive_lock_info(cur)
+            if lock["locked"]:
+                return json_err(
+                    f"🔒 头条 72 小时首发保护锁生效中（预计 {lock['unlockAtBjt']} 解锁，剩余 {lock['remainingHours']}h），禁止提前推送公众号以免违约扣分。",
+                    409,
+                )
+        rec = launch_mp_push(slug, dry_run=dry_run, force=force)
         return json_ok({"ok": True, "task": rec.to_dict()}, status=202)
     except Exception as exc:
         return json_err(f"推送草稿箱失败: {exc}", 500)
+
+
+async def get_toutiao_bundle(request: web.Request) -> web.Response:
+    slug = request.match_info["slug"]
+    bundle_path = OUT_ARTICLES_DIR / slug / "toutiao" / "publish_bundle.json"
+    ws_meta = load_workspace_meta()
+    cur = merge_article_meta(ws_meta.get("articles", {}).get(slug))
+    bundle = None
+    if bundle_path.is_file():
+        try:
+            bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
+        except Exception:
+            bundle = None
+    return json_ok({
+        "bundle": bundle,
+        "toutiao": cur["toutiao"],
+        "toutiaoLock": cur["toutiaoLock"],
+    })
+
+
+async def export_toutiao_article(request: web.Request) -> web.Response:
+    slug = request.match_info["slug"]
+    try:
+        bundle = export_toutiao_bundle(slug)
+
+        def _mutate(ws_meta: dict[str, Any]) -> dict[str, Any]:
+            cur = merge_article_meta(ws_meta.get("articles", {}).get(slug))
+            cur["toutiao"]["enabled"] = True
+            if cur["toutiao"].get("status") == "draft":
+                cur["toutiao"]["status"] = "exported"
+            ws_meta.setdefault("articles", {})[slug] = cur
+            return cur
+
+        ws_meta, current = update_workspace_meta(_mutate)
+        invalidate_article_cache(slug)
+        art_json = ARTICLES_DIR / slug / "article.json"
+        summary = summarize_article(art_json, ws_meta) if art_json.is_file() else None
+        if summary:
+            _emit_article_patch(slug, summary)
+        return json_ok({
+            "ok": True,
+            "bundle": bundle,
+            "meta": current,
+            "summary": summary,
+        })
+    except FileNotFoundError as exc:
+        return json_err(str(exc), 404)
+    except Exception as exc:
+        return json_err(f"导出头条发布包失败: {exc}", 500)
+
+
+async def open_toutiao_folder(request: web.Request) -> web.Response:
+    slug = request.match_info["slug"]
+    target = OUT_ARTICLES_DIR / slug / "toutiao"
+    return open_in_finder(target if target.is_dir() else (OUT_ARTICLES_DIR / slug))
 
 
 async def open_article_folder(request: web.Request) -> web.Response:
@@ -256,5 +351,8 @@ def setup_article_routes(app: web.Application) -> None:
     app.router.add_post(f"/api/articles/{slug_re}/build", build_article)
     app.router.add_post(f"/api/articles/{slug_re}/cover", render_article_cover)
     app.router.add_post(f"/api/articles/{slug_re}/push", push_article_draft)
+    app.router.add_get(f"/api/articles/{slug_re}/toutiao", get_toutiao_bundle)
+    app.router.add_post(f"/api/articles/{slug_re}/toutiao/export", export_toutiao_article)
+    app.router.add_post(f"/api/articles/{slug_re}/toutiao/open-folder", open_toutiao_folder)
     app.router.add_post(f"/api/articles/{slug_re}/open-folder", open_article_folder)
     app.router.add_post(f"/api/articles/{slug_re}/derive-episode", derive_episode)

@@ -281,9 +281,7 @@ export const OverviewBoard: React.FC<Props> = ({
     <div>
       <div className="page-header">
         <div>
-          <div className="page-eyebrow">{currentMeta.eyebrow}</div>
           <h1 className="page-title">{currentMeta.title}</h1>
-          <p className="page-subtitle">{currentMeta.desc}</p>
         </div>
         <div className="header-actions">
           <button className="btn" onClick={onOrganizeOut} title="自动归位 out/ 下的已发布和重复目录">
@@ -305,87 +303,27 @@ export const OverviewBoard: React.FC<Props> = ({
         </div>
       </div>
 
-      {/* 今日发布节奏护栏条（防同日连发摊薄流量） */}
-      <div className="card mb-14" style={{ padding: '10px 14px' }}>
-        <div className="flex justify-between items-center flex-wrap gap-10 text-sm">
-          <div className="flex items-center gap-8 flex-wrap">
-            <span className="badge badge-douyin">📡 抖音今日已发 {stats.dyToday}/2</span>
-            <span className="text-muted">
-              黄金窗 12:30–13:20 / 19:00–21:00
-              {stats.dyHoursSince != null && (
-                <>
-                  {' · '}距上次{' '}
-                  <strong style={{ color: stats.dyHoursSince < 6 ? 'var(--amber)' : 'var(--green)' }}>
-                    {stats.dyHoursSince}h
-                  </strong>
-                  {stats.dyHoursSince < 6 ? '（建议间隔 ≥6h）' : '（可发）'}
-                </>
-              )}
+      {/* 紧凑单行发布节奏护栏 */}
+      <div className="compact-rhythm-bar">
+        <span className="compact-rhythm-item">
+          <span className="badge badge-douyin">抖音今日 {stats.dyToday}/2</span>
+          {stats.dyHoursSince != null && (
+            <span className="text-xs text-muted">
+              距上次 <strong style={{ color: stats.dyHoursSince < 6 ? 'var(--amber)' : 'var(--green)' }}>{stats.dyHoursSince}h</strong>
             </span>
-          </div>
-          <div className="flex items-center gap-8 flex-wrap">
-            <span className="badge badge-wechat">💬 视频号今日已发 {stats.wxToday}/2</span>
-            <span className="text-muted">
-              黄金窗 12:00–12:30 / 21:00–22:00
-              {stats.wxHoursSince != null && (
-                <>
-                  {' · '}距上次{' '}
-                  <strong style={{ color: stats.wxHoursSince < 9 ? 'var(--amber)' : 'var(--green)' }}>
-                    {stats.wxHoursSince}h
-                  </strong>
-                  {stats.wxHoursSince < 9 ? '（建议间隔 ≥9h）' : '（可发）'}
-                </>
-              )}
+          )}
+        </span>
+        <span className="compact-rhythm-item">
+          <span className="badge badge-wechat">视频号今日 {stats.wxToday}/2</span>
+          {stats.wxHoursSince != null && (
+            <span className="text-xs text-muted">
+              距上次 <strong style={{ color: stats.wxHoursSince < 9 ? 'var(--amber)' : 'var(--green)' }}>{stats.wxHoursSince}h</strong>
             </span>
-          </div>
-        </div>
-      </div>
-
-      {/* 顶部交互式 KPI 切换卡 */}
-      <div className="kpi-grid">
-        <div
-          className={`kpi-card ${activeView === 'douyin_pending' ? 'kpi-active' : ''}`}
-          onClick={() => onViewChange('douyin_pending')}
-        >
-          <div className="kpi-label">📡 抖音待发（开源项目）</div>
-          <div className="kpi-value">
-            {stats.douyinPending}
-          </div>
-          <div className="kpi-hint">其中 {stats.douyinReady} 期成片可直接传</div>
-        </div>
-
-        <div
-          className={`kpi-card ${activeView === 'wechat_pending' ? 'kpi-active' : ''}`}
-          onClick={() => onViewChange('wechat_pending')}
-        >
-          <div className="kpi-label">💬 视频号待发（科普）</div>
-          <div className="kpi-value">
-            {stats.wechatPending}
-          </div>
-          <div className="kpi-hint">其中 {stats.wechatReady} 期成片可直接传</div>
-        </div>
-
-        <div
-          className={`kpi-card ${activeView === 'published' ? 'kpi-active' : ''}`}
-          onClick={() => onViewChange('published')}
-        >
-          <div className="kpi-label">📦 已发布归档</div>
-          <div className="kpi-value">
-            {stats.published}
-          </div>
-          <div className="kpi-hint">统一收口在 out/已发布/</div>
-        </div>
-
-        <div
-          className={`kpi-card ${activeView === 'archived' ? 'kpi-active' : ''}`}
-          onClick={() => onViewChange('archived')}
-        >
-          <div className="kpi-label">🗄️ 撞题 / 废弃归档</div>
-          <div className="kpi-value">
-            {stats.archived}
-          </div>
-          <div className="kpi-hint">out/归档/</div>
-        </div>
+          )}
+        </span>
+        <span className="text-xs text-faint">
+          成片就绪：抖音 {stats.douyinReady}/{stats.douyinPending} · 视频号 {stats.wechatReady}/{stats.wechatPending}
+        </span>
       </div>
 
       {/* 筛选工具栏 */}
@@ -538,10 +476,6 @@ export const OverviewBoard: React.FC<Props> = ({
                     >
                       {ep.title}
                     </h3>
-
-                    <div className="ep-path-line" title={ep.render.outRelPath || ep.dirSlug}>
-                      📁 {ep.render.outRelPath || `out/${ep.dirSlug}`}
-                    </div>
 
                     <div className="ep-meta-row">
                       {durOver && <span className="badge badge-err">⚠️ 超 60s 进 1-3min 池</span>}

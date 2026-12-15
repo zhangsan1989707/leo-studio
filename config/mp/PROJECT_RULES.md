@@ -1,6 +1,6 @@
 # 公众号图文与贴图管线规范（`config/mp/PROJECT_RULES.md`）
 
-> 本文件为 `kepu-video` 仓库内公众号（`mp`）产线的单一权威规范，与 `config/y2d/PROJECT_RULES.md` 同构。
+> 本文件为 `leo-studio` 仓库内公众号（`mp`）产线的单一权威规范，与 `config/y2d/PROJECT_RULES.md` 同构。
 > 源码根目录：`articles/<slug>/`；产物目录：`out/articles/<slug>/`（不进 Git）。
 
 ## 1. 内容定位与流量主双轨配比（2026-12-11 10x 升级）

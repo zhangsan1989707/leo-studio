@@ -8,7 +8,7 @@ import { EpisodeScript, SceneItem } from './types';
 import { Backdrop, BrandHud, Flash } from './components/Backdrop';
 import { SceneRenderer } from './components/SceneTemplates';
 import { KaraokeCaptions } from './components/Captions';
-import { BeatCtx, LottieBadge, SceneCtx, VibeMotionCtx, gsapEase, resolveCue, resolveVibeMotionConfig, useBeatPulse, useVibeMotion } from './components/fx';
+import { BeatCtx, LottieBadge, SceneCtx, VibeMotionCtx, gsapEase, resolveCue, resolveVibeMotionConfig, snapFrameToBeat, useBeatPulse, useVibeMotion } from './components/fx';
 import { SfxCtx, Sfx } from './components/Sfx';
 import { glitch, impactFlash, shutterSlice, vibeSmooth, whip, zoomPunch } from './components/Transitions';
 import { FONT, STROKE, ThemeCtx, getTheme, useTheme } from './components/Theme';
@@ -79,16 +79,29 @@ const SceneView: React.FC<{
     scene.visual.bgImage && scene.type !== 'hook' && scene.type !== 'video' && scene.type !== 'psych'
   );
 
+  const { beatGrid, sceneStartFrame } = React.useContext(BeatCtx);
   const pauseMs = prePauseFrames > 0 ? (prePauseFrames * 1000) / fps : 0;
   const syncedWords =
     pauseMs > 0
       ? (scene.words ?? []).map((w) => ({ ...w, startMs: w.startMs + pauseMs, endMs: w.endMs + pauseMs }))
       : (scene.words ?? []);
 
-  const resolvedCues = (scene.visual.sfxCues ?? []).map((c, i) => ({
-    ...c,
-    frame: resolveCue(syncedWords, fps, c.at, 6 + i * 24),
-  }));
+  // 词同步音效微吸附至 ±3 帧内真实 BGM 节拍，并做同类音效防拥挤间距（≥6f）
+  const resolvedCues = (() => {
+    const raw = (scene.visual.sfxCues ?? []).map((c, i) => {
+      const baseFrame = resolveCue(syncedWords, fps, c.at, 6 + i * 24);
+      const snappedFrame = snapFrameToBeat(baseFrame, sceneStartFrame, beatGrid, 3);
+      return { ...c, frame: snappedFrame };
+    });
+    raw.sort((a, b) => a.frame - b.frame);
+    const lastByKind = new Map<string, number>();
+    return raw.filter((c) => {
+      const prev = lastByKind.get(c.kind);
+      if (prev !== undefined && c.frame - prev < 6) return false;
+      lastByKind.set(c.kind, c.frame);
+      return true;
+    });
+  })();
 
   let shakeX = 0;
   let shakeY = 0;
@@ -286,18 +299,33 @@ export const KepuVideo: React.FC<{ episode: EpisodeScript }> = ({ episode }) => 
               );
             })}
             {episode.theme !== 'dark_psych' &&
-              !(vibeMotion.enabled && vibeMotion.noBombardFx) &&
               starts.slice(1).map((s, i) => {
                 const prevType = scenes[i]?.type;
-                const nextType = scenes[i + 1]?.type;
+                const nextScene = scenes[i + 1];
+                const nextType = nextScene?.type;
                 if (prevType === 'psych' || nextType === 'psych') return null;
+                const isPeakCut =
+                  nextScene?.tensionLevel === 'peak' ||
+                  nextType === 'bignumber' ||
+                  nextType === 'beforeafter';
+                const isVibeRestrained = vibeMotion.enabled && vibeMotion.noBombardFx;
+                const swooshVol = isVibeRestrained
+                  ? 0.14
+                  : episode.minimalChannelsMode
+                    ? 0.14
+                    : 0.28;
                 return (
-                  <Sfx
-                    key={i}
-                    kind="whoosh"
-                    at={s - 6}
-                    volume={episode.minimalChannelsMode ? 0.15 : 0.45}
-                  />
+                  <React.Fragment key={i}>
+                    <Sfx kind="swoosh" at={s - 5} volume={swooshVol} durationInFrames={30} />
+                    {isPeakCut && (
+                      <Sfx
+                        kind="subdrop"
+                        at={s}
+                        volume={isVibeRestrained ? 0.18 : 0.26}
+                        durationInFrames={40}
+                      />
+                    )}
+                  </React.Fragment>
                 );
               })}
             {episode.bgmFile && <Audio src={staticFile(episode.bgmFile)} volume={bgmVolumeProp} loop />}

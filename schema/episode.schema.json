@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://kepu-video.local/schema/episode.schema.json",
+  "$id": "https://leo-studio.local/schema/episode.schema.json",
   "title": "KepuVideo Episode Script",
   "description": "Single source of truth for episodes/<slug>/script.json shared between Python validator and Remotion TypeScript renderer.",
   "type": "object",

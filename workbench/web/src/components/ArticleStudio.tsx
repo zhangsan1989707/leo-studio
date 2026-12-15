@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../api';
-import type { ArticleDetailResponse, TaskRecord, ValidationResult } from '../types';
+import type { ArticleDetailResponse, ArticleToutiaoMeta, TaskRecord, ToutiaoPublishBundle, ValidationResult } from '../types';
 
-export type ArticleStudioTab = 'edit' | 'assets' | 'preview' | 'publish';
+export type ArticleStudioTab = 'edit' | 'assets' | 'preview' | 'publish' | 'toutiao';
 
 interface Props {
   slug: string;
@@ -35,6 +35,22 @@ export const ArticleStudio: React.FC<Props> = ({
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [ttBundle, setTtBundle] = useState<ToutiaoPublishBundle | null>(null);
+  const [ttExporting, setTtExporting] = useState(false);
+  const [ttForm, setTtForm] = useState<ArticleToutiaoMeta>({
+    enabled: false,
+    status: 'draft',
+    contentType: 'article',
+    claimOriginal: true,
+    claimExclusive: false,
+    publishedAtBjt: '',
+    exclusiveLockUntilBjt: '',
+    activityName: '',
+    seriesTag: '',
+    aiDisclosed: true,
+    boostPackUsed: 0,
+    notes: '',
+  });
 
   const loadDetail = useCallback(async () => {
     setLoading(true);
@@ -46,6 +62,13 @@ export const ArticleStudio: React.FC<Props> = ({
       setSources(res.sources || '');
       setFormattedHtml(res.formattedHtml || '');
       setLiveValidation(res.summary.validation);
+      if (res.summary.meta.toutiao) {
+        setTtForm(res.summary.meta.toutiao);
+      }
+      api.getToutiaoBundle(slug).then((ttRes) => {
+        if (ttRes.bundle) setTtBundle(ttRes.bundle);
+        if (ttRes.toutiao) setTtForm(ttRes.toutiao);
+      }).catch(() => {});
     } catch (err: any) {
       onToast(`❌ 加载文章失败：${err.message}`);
     } finally {
@@ -172,10 +195,29 @@ export const ArticleStudio: React.FC<Props> = ({
       setDetail((prev) =>
         prev ? { ...prev, summary: { ...prev.summary, meta: res.meta } } : prev
       );
+      if (res.meta.toutiao) setTtForm(res.meta.toutiao);
       onOverviewDirty();
       onToast('✅ 已保存发布状态与复盘指标');
     } catch (err: any) {
       onToast(`❌ ${err.message}`);
+    }
+  };
+
+  const handleExportToutiao = async () => {
+    setTtExporting(true);
+    try {
+      const res = await api.exportToutiaoBundle(slug);
+      setTtBundle(res.bundle);
+      if (res.meta?.toutiao) setTtForm(res.meta.toutiao);
+      if (res.summary) {
+        setDetail((prev) => (prev ? { ...prev, summary: res.summary! } : prev));
+      }
+      onOverviewDirty();
+      onToast('✅ 已生成头条发布包（清洗正文 + 16:9封面 + 每日微头条/笔记草稿）');
+    } catch (err: any) {
+      onToast(`❌ 导出头条包失败：${err.message}`);
+    } finally {
+      setTtExporting(false);
     }
   };
 
@@ -224,7 +266,7 @@ export const ArticleStudio: React.FC<Props> = ({
         </div>
       </div>
 
-      {/* 4 个极简 Tab */}
+      {/* 5 个极简 Tab */}
       <div className="pill-group mb-16">
         <button className={`filter-pill ${tab === 'edit' ? 'active' : ''}`} onClick={() => setTab('edit')}>
           ✍️ 正文与红线
@@ -236,7 +278,10 @@ export const ArticleStudio: React.FC<Props> = ({
           📱 手机排版预览
         </button>
         <button className={`filter-pill ${tab === 'publish' ? 'active' : ''}`} onClick={() => setTab('publish')}>
-          🚀 推送与复盘
+          🚀 公众号推送{summary.meta.toutiaoLock?.locked ? ' 🔒' : ''}
+        </button>
+        <button className={`filter-pill ${tab === 'toutiao' ? 'active' : ''}`} onClick={() => setTab('toutiao')}>
+          🗞️ 头条发布包{summary.meta.toutiaoLock?.locked ? ' (72h锁)' : ''}
         </button>
       </div>
 
@@ -691,12 +736,21 @@ export const ArticleStudio: React.FC<Props> = ({
             <div className="text-xs text-muted lh-normal">
               自动流程：红线校验 → 拉取草稿箱防重 → 上传 2.35:1 封面 → 批量上传正文图片并替换微信 CDN 链接 → 写入草稿箱并开启留言与阅读原文。
             </div>
+            {summary.meta.toutiaoLock?.locked && (
+              <div className="alert-item alert-err">
+                🔒 头条 72 小时首发保护锁生效中（预计 {summary.meta.toutiaoLock.unlockAtBjt} 解锁，剩余 {summary.meta.toutiaoLock.remainingHours}h），已暂停公众号一键推送以防扣回首发补贴与信用分。
+              </div>
+            )}
             <div className="flex gap-8 flex-wrap">
               <button className="btn btn-sm" onClick={() => handlePush(true)}>
                 🧪 预演检查 (Dry Run)
               </button>
-              <button className="btn btn-primary btn-sm" onClick={() => handlePush(false)}>
-                🚀 一键推送到草稿箱
+              <button
+                className="btn btn-primary btn-sm"
+                disabled={Boolean(summary.meta.toutiaoLock?.locked)}
+                onClick={() => handlePush(false)}
+              >
+                {summary.meta.toutiaoLock?.locked ? '🔒 72h 首发锁定中' : '🚀 一键推送到草稿箱'}
               </button>
               <button
                 className="btn btn-sm"
@@ -801,6 +855,240 @@ export const ArticleStudio: React.FC<Props> = ({
             >
               💾 保存流量主复盘数据（自动算 RPM）
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 5: 头条号发布包（一键清洗 + 72h首发锁 + 每日微头条/笔记草稿） */}
+      {tab === 'toutiao' && (
+        <div className="flex-col gap-16">
+          <div className="card flex items-center justify-between flex-wrap gap-10">
+            <div>
+              <div className="text-sm fw-strong">头条号 Leohang 一键发布包（含合规清洗 + 16:9封面 + 每日激励任务草稿）</div>
+              <div className="text-xs text-muted">
+                首发不是必选：普通公众号复用稿请勿勾「头条首发」；仅 S/A 级独家稿勾选首发并触发 72h 公众号防撞锁。
+              </div>
+            </div>
+            <div className="flex gap-8">
+              <button className="btn btn-sm" onClick={() => api.openToutiaoFolder(slug)}>
+                📂 打开导出目录
+              </button>
+              <button className="btn btn-primary btn-sm" onClick={handleExportToutiao} disabled={ttExporting}>
+                {ttExporting ? '导出中...' : '⚡ 一键生成头条发布包'}
+              </button>
+            </div>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 16, alignItems: 'start' }}>
+            <div className="flex-col gap-12">
+              <div className="card flex-col gap-10">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm fw-strong">头条合规红线质检</span>
+                  {ttBundle ? (
+                    <span className={`badge ${ttBundle.compliance.status === 'error' ? 'badge-err' : ttBundle.compliance.status === 'warn' ? 'badge-warn' : 'badge-ok'}`}>
+                      {ttBundle.compliance.status === 'error' ? '存在阻断项' : ttBundle.compliance.status === 'warn' ? '建议微调' : '合规通过'}
+                    </span>
+                  ) : (
+                    <span className="badge">尚未导出</span>
+                  )}
+                </div>
+                {ttBundle ? (
+                  <div className="flex-col gap-6">
+                    <div className="text-xs text-muted">
+                      清洗后 {ttBundle.wordCount} 字 · {ttBundle.imageCount} 张图 · 导出于 {ttBundle.exportedAtBjt}
+                    </div>
+                    {ttBundle.compliance.errors.length === 0 && ttBundle.compliance.warnings.length === 0 && (
+                      <div className="alert-item alert-ok">✅ 无导流词、无无资质财经/健康词、满足头条发布与首发字数要求</div>
+                    )}
+                    {ttBundle.compliance.errors.map((e, i) => (
+                      <div key={`te-${i}`} className="alert-item alert-err">❌ {e}</div>
+                    ))}
+                    {ttBundle.compliance.warnings.map((w, i) => (
+                      <div key={`tw-${i}`} className="alert-item alert-warn">⚠️ {w}</div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-xs text-muted">点击右上角「一键生成头条发布包」执行自动清洗与合规检查。</div>
+                )}
+              </div>
+
+              <div className="card flex-col gap-10">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm fw-strong">首发锁与运营配置</span>
+                  {summary.meta.toutiaoLock?.locked ? (
+                    <span className="badge badge-err">🔒 锁定至 {summary.meta.toutiaoLock.unlockAtBjt}</span>
+                  ) : (
+                    <span className="badge">{ttForm.status === 'published' ? '已在头条发布' : ttForm.status === 'exported' ? '已导出待发' : '草稿'}</span>
+                  )}
+                </div>
+
+                <div className="form-grid-2">
+                  <label className="field">
+                    <span className="field-label">发布体裁</span>
+                    <select
+                      className="select"
+                      value={ttForm.contentType || 'article'}
+                      onChange={(e) => setTtForm({ ...ttForm, contentType: e.target.value })}
+                    >
+                      <option value="article">头条长文章（0粉广告分成）</option>
+                      <option value="weitoutiao">微头条 / 优质笔记观点</option>
+                    </select>
+                  </label>
+                  <label className="field">
+                    <span className="field-label">专栏沉淀系列标签（阶段2-3）</span>
+                    <input
+                      className="input"
+                      placeholder="如 ai-tools-100"
+                      value={ttForm.seriesTag || ''}
+                      onChange={(e) => setTtForm({ ...ttForm, seriesTag: e.target.value })}
+                    />
+                  </label>
+                </div>
+
+                <label className="field">
+                  <span className="field-label">关联官方活动 / 激励任务（如 12/22前发文200加油包、15万问答红包）</span>
+                  <input
+                    className="input"
+                    placeholder="填写活动名以便复盘"
+                    value={ttForm.activityName || ''}
+                    onChange={(e) => setTtForm({ ...ttForm, activityName: e.target.value })}
+                  />
+                </label>
+
+                <div className="flex-col gap-6">
+                  <label className="flex items-center gap-8 text-sm" style={{ cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={Boolean(ttForm.claimOriginal)}
+                      onChange={(e) => setTtForm({ ...ttForm, claimOriginal: e.target.checked })}
+                    />
+                    <span>勾选「原创声明」</span>
+                  </label>
+                  <label className="flex items-center gap-8 text-sm" style={{ cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={Boolean(ttForm.claimExclusive)}
+                      onChange={(e) => setTtForm({ ...ttForm, claimExclusive: e.target.checked })}
+                    />
+                    <span>勾选「头条首发」（仅 S/A 级独家稿勾选，发后锁公众号 72h）</span>
+                  </label>
+                  <label className="flex items-center gap-8 text-sm" style={{ cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={Boolean(ttForm.aiDisclosed)}
+                      onChange={(e) => setTtForm({ ...ttForm, aiDisclosed: e.target.checked })}
+                    />
+                    <span>已确认按规范勾选 AI 辅助创作标识</span>
+                  </label>
+                </div>
+
+                <div className="flex gap-8 flex-wrap pt-6">
+                  <button
+                    className="btn btn-sm"
+                    onClick={() => updateMetaPatch({ toutiao: { ...ttForm, enabled: true } })}
+                  >
+                    💾 保存头条配置
+                  </button>
+                  <button
+                    className="btn btn-primary btn-sm"
+                    onClick={() =>
+                      updateMetaPatch({
+                        toutiao: { ...ttForm, enabled: true, status: 'published' },
+                      })
+                    }
+                  >
+                    ✅ 标记已在头条发布{ttForm.claimExclusive ? '（启动 72h 锁）' : ''}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex-col gap-12">
+              {ttBundle && (
+                <>
+                  <div className="card flex-col gap-10">
+                    <span className="text-sm fw-strong">16:9 头条封面 & 冲突型备选标题</span>
+                    {ttBundle.cover16x9Url && (
+                      <img
+                        src={`${ttBundle.cover16x9Url}?v=${encodeURIComponent(ttBundle.exportedAtBjt)}`}
+                        alt="Toutiao 16:9 cover"
+                        style={{ width: '100%', maxHeight: 200, objectFit: 'cover', borderRadius: 6, border: '1px solid var(--border)' }}
+                      />
+                    )}
+                    <div className="flex-col gap-6">
+                      {ttBundle.altTitles.map((t, i) => (
+                        <div key={i} className="flex items-center justify-between gap-8" style={{ background: 'var(--surface-2)', padding: '6px 10px', borderRadius: 6 }}>
+                          <span className="text-sm">{t}</span>
+                          <button
+                            className="btn btn-sm"
+                            style={{ padding: '2px 8px', fontSize: 11 }}
+                            onClick={() => {
+                              navigator.clipboard.writeText(t);
+                              onToast('📋 已复制头条标题');
+                            }}
+                          >
+                            复制
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="card flex-col gap-8">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm fw-strong">头条长文正文（已剥离微信话术 + 附评论钩子）</span>
+                      <div className="flex gap-6">
+                        <button
+                          className="btn btn-sm"
+                          onClick={() => {
+                            navigator.clipboard.writeText(ttBundle.articlePlain);
+                            onToast('📋 已复制纯文本版（带插图提示）');
+                          }}
+                        >
+                          复制纯文本
+                        </button>
+                        <button
+                          className="btn btn-primary btn-sm"
+                          onClick={() => {
+                            navigator.clipboard.writeText(ttBundle.articleMarkdown);
+                            onToast('📋 已复制 Markdown 版');
+                          }}
+                        >
+                          复制 Markdown
+                        </button>
+                      </div>
+                    </div>
+                    <textarea
+                      className="textarea textarea-mono"
+                      style={{ minHeight: 180, fontSize: 12 }}
+                      readOnly
+                      value={ttBundle.articlePlain}
+                    />
+                  </div>
+
+                  <div className="card flex-col gap-8">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm fw-strong">每日微头条 / 优质笔记观点草稿（清每日激励任务用）</span>
+                      <button
+                        className="btn btn-primary btn-sm"
+                        onClick={() => {
+                          navigator.clipboard.writeText(ttBundle.weitoutiaoText);
+                          onToast('📋 已复制微头条 / 笔记观点草稿');
+                        }}
+                      >
+                        复制去发微头条
+                      </button>
+                    </div>
+                    <textarea
+                      className="textarea"
+                      style={{ minHeight: 140, fontSize: 13, lineHeight: 1.6 }}
+                      readOnly
+                      value={ttBundle.weitoutiaoText}
+                    />
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </div>
       )}

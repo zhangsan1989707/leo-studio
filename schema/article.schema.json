@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://kepu-video.local/schema/article.schema.json",
+  "$id": "https://leo-studio.local/schema/article.schema.json",
   "title": "WeChat Official Account Article Source (article.json)",
   "type": "object",
   "required": ["slug", "title", "kind", "tier", "track"],

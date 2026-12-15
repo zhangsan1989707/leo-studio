@@ -241,8 +241,23 @@ export interface CueText {
   at?: string;
 }
 
+export type SfxKindName =
+  | 'whoosh'
+  | 'swoosh'
+  | 'hit'
+  | 'subdrop'
+  | 'pop'
+  | 'tick'
+  | 'ding'
+  | 'chime'
+  | 'riser'
+  | 'cannon'
+  | 'explosion'
+  | 'drum'
+  | 'sword';
+
 export interface SfxCue {
-  kind: 'whoosh' | 'hit' | 'pop' | 'ding' | 'cannon' | 'explosion' | 'drum' | 'sword';
+  kind: SfxKindName;
   at?: string; // 念到该关键词时触发音效与震动/闪光动效
   volume?: number; // 默认 0.65
   shake?: boolean; // 是否触发镜头震动（适合炮火、爆炸、战鼓）
@@ -418,6 +433,11 @@ export interface BeatGridMeta {
   beatIntervalSec?: number;
   beatIntervalFrames?: number;
   beatsPerBar?: number;
+  bgmStartSec?: number;
+  beatOffsetSec?: number;
+  beatOffsetFrames?: number;
+  rmsDb?: number;
+  analyzed?: boolean;
   beatFrames: number[];
   downbeatFrames: number[];
   dropFrame?: number | null;
@@ -528,15 +548,6 @@ export interface EpisodeScript {
   beatGrid?: BeatGridMeta; // pipeline 自动计算的 BGM 节拍帧网格
   sources?: FactSource[]; // 数据准确性核验来源列表
   factChecks?: FactCheckItem[]; // 关键数据声明核验记录
-  sfx?: {
-    whoosh?: string;
-    hit?: string;
-    pop?: string;
-    ding?: string;
-    cannon?: string;
-    explosion?: string;
-    drum?: string;
-    sword?: string;
-  };
+  sfx?: Partial<Record<SfxKindName, string>>;
   scenes: SceneItem[];
 }

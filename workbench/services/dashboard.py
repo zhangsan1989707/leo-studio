@@ -3242,6 +3242,20 @@ def build_dashboard_payload(platform_filter: str = "all") -> dict[str, Any]:
         active_filter=active_filter,
     )
 
+    from services.scoring import attach_candidate_score_card, score_topic_suggestion
+    for plat_plan in tomorrow_plan.get("platforms") or []:
+        pid = str(plat_plan.get("platform") or "")
+        attach_candidate_score_card(plat_plan.get("primary"), pid)
+        for sl in plat_plan.get("slots") or []:
+            if isinstance(sl, dict):
+                attach_candidate_score_card(sl.get("candidate"), pid)
+        for bk in plat_plan.get("backups") or []:
+            attach_candidate_score_card(bk, pid)
+
+    for ts_item in topic_suggestions:
+        ts_item["scoreCard"] = score_topic_suggestion(ts_item)
+    topic_suggestions.sort(key=lambda x: (x.get("scoreCard") or {}).get("total", 0), reverse=True)
+
     return {
         "generatedAt": _now_str(),
         "activePlatform": active_filter,

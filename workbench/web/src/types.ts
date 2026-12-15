@@ -1,3 +1,19 @@
+export type TopicGrade = 'S' | 'A' | 'B' | 'C' | 'D';
+
+export interface TopicScoreCard {
+  total: number;
+  grade: TopicGrade;
+  label: string;
+  dimensions: {
+    heat: number;
+    fit: number;
+    hook: number;
+    execution: number;
+  };
+  reasons: string[];
+  manualOverride?: boolean;
+}
+
 export interface ValidationResult {
   errors: string[];
   warnings: string[];
@@ -137,6 +153,7 @@ export interface IdeaItem {
   coverHint: string;
   hasEpisode: boolean;
   source: 'IDEAS.md' | 'custom';
+  scoreCard?: TopicScoreCard;
 }
 
 export interface BgmTrack {
@@ -227,6 +244,8 @@ export interface ArticleBuildInfo {
   htmlMtime: number | null;
   coverUrl: string | null;
   cover1x1Url: string | null;
+  hasToutiaoBundle?: boolean;
+  toutiaoCoverUrl?: string | null;
 }
 
 export interface ArticleMetrics {
@@ -238,6 +257,58 @@ export interface ArticleMetrics {
   views7d: number | null;
   revenueYuan: number | null;
   rpm: number | null;
+}
+
+export interface ArticleToutiaoMeta {
+  enabled: boolean;
+  status: 'draft' | 'exported' | 'published' | string;
+  contentType: 'article' | 'weitoutiao' | string;
+  claimOriginal: boolean;
+  claimExclusive: boolean;
+  publishedAtBjt: string;
+  exclusiveLockUntilBjt: string;
+  activityName: string;
+  seriesTag: string;
+  aiDisclosed: boolean;
+  boostPackUsed: number;
+  notes: string;
+}
+
+export interface ToutiaoLockInfo {
+  locked: boolean;
+  unlockAtBjt: string;
+  remainingHours: number;
+}
+
+export interface ToutiaoComplianceReport {
+  status: 'ok' | 'warn' | 'error';
+  errors: string[];
+  warnings: string[];
+  eligibleForExclusive: boolean;
+}
+
+export interface ToutiaoPublishBundle {
+  slug: string;
+  exportedAtBjt: string;
+  title: string;
+  altTitles: string[];
+  digest: string;
+  wordCount: number;
+  imageCount: number;
+  images: string[];
+  hasCover16x9: boolean;
+  cover16x9Path: string;
+  cover16x9Url: string | null;
+  hasDocx?: boolean;
+  docxPath?: string;
+  docxUrl?: string | null;
+  commentHook: string;
+  compliance: ToutiaoComplianceReport;
+  articleMarkdown: string;
+  articlePlain: string;
+  articleHtml?: string;
+  weitoutiaoText: string;
+  outDir: string;
 }
 
 export interface ArticleMeta {
@@ -254,6 +325,8 @@ export interface ArticleMeta {
     safeZoneChecked: boolean;
   };
   metrics: ArticleMetrics;
+  toutiao?: ArticleToutiaoMeta;
+  toutiaoLock?: ToutiaoLockInfo;
   notes: string;
   recommendation?: PublishRecommendation | null;
 }
@@ -404,6 +477,7 @@ export interface TrendItem {
   score: number;
   suggestedSlug: string;
   alreadyCovered: boolean;
+  scoreCard?: TopicScoreCard;
 }
 
 export interface TrendSourceStat {
@@ -451,6 +525,7 @@ export interface AihotHotTopic {
   participantCount?: number;
   sourceNames?: string[];
   latestAt?: string;
+  scoreCard?: TopicScoreCard;
 }
 
 export interface AihotItem {
@@ -466,6 +541,7 @@ export interface AihotItem {
   score?: number;
   selected?: boolean;
   reason?: string;
+  scoreCard?: TopicScoreCard;
 }
 
 export interface AihotDailySection {
@@ -517,6 +593,7 @@ export interface DouyinHotWord {
   heat: string;
   url: string;
   label?: string | number;
+  scoreCard?: TopicScoreCard;
 }
 
 export interface ViewpointAngle {
@@ -790,6 +867,7 @@ export interface DashboardTopicSuggestion {
   why: string;
   evidence: string;
   priority: string;
+  scoreCard?: TopicScoreCard;
 }
 
 export interface DashboardAlert {
@@ -851,6 +929,7 @@ export interface DashboardTomorrowCandidate {
   actionType: 'open_episode_publish' | 'open_episode_script' | 'open_article_publish' | 'open_article_edit' | 'create_episode' | string;
   actionLabel: string;
   scheduledAt: string;
+  scoreCard?: TopicScoreCard;
 }
 
 export interface DashboardTomorrowSlot {

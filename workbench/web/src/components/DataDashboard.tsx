@@ -4,6 +4,7 @@ import { useStore } from '../store';
 import type { DashboardItem, DashboardResponse, DashboardTomorrowCandidate } from '../types';
 import { CategoryBarChart, DailyTrendChart, PerformanceScatterChart, formatCompact } from './DashboardCharts';
 import { DashboardIngestModal } from './DashboardIngestModal';
+import { GradeBadge } from './GradeBadge';
 
 type SubView = 'control' | 'works' | 'categories' | 'data' | 'detail';
 type DetailTab = 'overview' | 'traffic' | 'content' | 'audience';
@@ -58,6 +59,7 @@ export const DataDashboard: React.FC<Props> = ({
 }) => {
   const [platform, setPlatform] = useState<string>('all');
   const [subView, setSubView] = useState<SubView>('control');
+  const [controlMode, setControlMode] = useState<'today' | 'review'>('today');
   const [worksMode, setWorksMode] = useState<'grid' | 'table'>('grid');
   const [catFilter, setCatFilter] = useState<string>('all');
   const [search, setSearch] = useState('');
@@ -357,13 +359,9 @@ export const DataDashboard: React.FC<Props> = ({
       <div className="page-header mb-16">
         <div>
           <div className="page-eyebrow">
-            MULTI-PLATFORM DATA DASHBOARD
-            {dash.latestSnapshotDate ? ` · 最新快照 ${dash.latestSnapshotDate}` : ' · 尚未生成快照'}
+            {dash.latestSnapshotDate ? `最新快照 ${dash.latestSnapshotDate}` : '尚未生成快照'}
           </div>
-          <h1 className="page-title">多平台数据看板</h1>
-          <p className="page-subtitle">
-            一屏掌握今日已发、今日/明日发什么，以及抖音开放平台、微信视频号、微信公众号与扩展平台的每日数据诊断
-          </p>
+          <h1 className="page-title">今日总控台</h1>
         </div>
         <div className="header-actions">
           <button className="btn btn-primary" disabled={syncing} onClick={() => handleSync()}>
@@ -427,8 +425,25 @@ export const DataDashboard: React.FC<Props> = ({
       {/* ==================== 1. 总控首页 ==================== */}
       {subView === 'control' && (
         <div className="flex-col gap-20">
+          <div className="control-mode-bar">
+            <button
+              type="button"
+              className={`filter-pill ${controlMode === 'today' ? 'active' : ''}`}
+              onClick={() => setControlMode('today')}
+            >
+              🎯 今日决策
+            </button>
+            <button
+              type="button"
+              className={`filter-pill ${controlMode === 'review' ? 'active' : ''}`}
+              onClick={() => setControlMode('review')}
+            >
+              📊 数据复盘
+            </button>
+          </div>
+
           {/* 今日已发 & 明日发什么（首屏一目了然） */}
-          {(dash.todayPublished || dash.tomorrowPlan) && (
+          {controlMode === 'today' && (dash.todayPublished || dash.tomorrowPlan) && (
             <div className="dash-brief-section">
               {/* 今天发了什么 */}
               {dash.todayPublished && (
@@ -556,9 +571,12 @@ export const DataDashboard: React.FC<Props> = ({
                                     </span>
                                     <span className="text-xs text-muted font-mono">{slot.timeWindow}</span>
                                     {slot.candidate && (
-                                      <span className={`badge ${readinessBadgeClass(slot.candidate.readiness)}`}>
-                                        {slot.candidate.readinessLabel}
-                                      </span>
+                                      <>
+                                        <GradeBadge scoreCard={slot.candidate.scoreCard} compact />
+                                        <span className={`badge ${readinessBadgeClass(slot.candidate.readiness)}`}>
+                                          {slot.candidate.readinessLabel}
+                                        </span>
+                                      </>
                                     )}
                                   </div>
                                   {slot.candidate && !slot.done && renderCandidateControls(slot.candidate, tp.platform)}
@@ -603,6 +621,7 @@ export const DataDashboard: React.FC<Props> = ({
                                 <span className={`badge ${tp.targetDay === 'today' ? 'badge-ok' : 'badge-accent'}`}>
                                   {tp.primaryBadge || '明日首推'}
                                 </span>
+                                <GradeBadge scoreCard={tp.primary.scoreCard} compact />
                                 <span className={`badge ${readinessBadgeClass(tp.primary.readiness)}`}>
                                   {tp.primary.readinessLabel}
                                 </span>
@@ -646,6 +665,7 @@ export const DataDashboard: React.FC<Props> = ({
                             {tp.backups.map((bk, idx) => (
                               <div key={`${bk.slug}-${idx}`} className="dash-rec-backup-row">
                                 <div className="flex items-center gap-6 flex-1 min-w-0">
+                                  <GradeBadge scoreCard={bk.scoreCard} compact />
                                   <span className={`badge ${readinessBadgeClass(bk.readiness)}`}>
                                     {bk.readinessLabel}
                                   </span>
@@ -664,7 +684,8 @@ export const DataDashboard: React.FC<Props> = ({
             </div>
           )}
 
-          {/* 分平台增长杠杆洞察（基于实测数据动态计算） */}
+          {/* 分平台增长杠杆洞察 + 今日总结 + 核心 KPI + 平台卡片（数据复盘视图） */}
+          {controlMode === 'review' && (<>
           {dash.platformInsights && dash.platformInsights.length > 0 && (
             <div className="flex-col gap-10">
               <div className="flex justify-between items-center flex-wrap gap-8">
@@ -882,7 +903,10 @@ export const DataDashboard: React.FC<Props> = ({
             )
           )}
 
+          </>)}
+
           {/* 今日选题 + 值得留意的提醒 */}
+          {controlMode === 'today' && (
           <div className="split-2">
             <div className="card">
               <div className="card-title">
@@ -894,6 +918,7 @@ export const DataDashboard: React.FC<Props> = ({
                   <div key={`${t.slug}-${i}`} className="card-subtle flex-col gap-6">
                     <div className="flex justify-between items-center gap-8">
                       <div className="flex items-center gap-6 flex-wrap">
+                        <GradeBadge scoreCard={t.scoreCard} compact />
                         {t.targetPlatformName && (
                           <span
                             className="badge"
@@ -932,13 +957,13 @@ export const DataDashboard: React.FC<Props> = ({
 
             <div className="card">
               <div className="card-title">
-                <span>🔔 值得留意的提醒（最多 5 条）</span>
+                <span>🔔 值得留意的提醒（最多 3 条）</span>
               </div>
               <div className="alert-list">
                 {dash.alerts.length === 0 ? (
                   <div className="alert-item alert-ok">当前所有平台运行正常，暂无待处理异常提醒。</div>
                 ) : (
-                  dash.alerts.map((al, i) => (
+                  dash.alerts.slice(0, 3).map((al, i) => (
                     <div
                       key={i}
                       className={`alert-item ${al.level === 'err' ? 'alert-err' : al.level === 'warn' ? 'alert-warn' : ''}`}
@@ -964,8 +989,10 @@ export const DataDashboard: React.FC<Props> = ({
               </div>
             </div>
           </div>
+          )}
 
           {/* 最近发布的 4 条作品 */}
+          {controlMode === 'review' && (
           <div className="card">
             <div className="card-title">
               <span>🕒 最近发布的 4 条作品</span>
@@ -1014,6 +1041,7 @@ export const DataDashboard: React.FC<Props> = ({
               </div>
             )}
           </div>
+          )}
         </div>
       )}
 

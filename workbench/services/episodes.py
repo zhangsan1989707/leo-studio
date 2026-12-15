@@ -900,6 +900,11 @@ def _parse_ideas(existing_slugs: set[str], ws_meta: dict[str, Any]) -> list[dict
                 "hasEpisode": ci["slug"] in existing_slugs,
                 "source": "custom",
             })
+
+    from services.scoring import score_idea
+    for item in ideas:
+        item["scoreCard"] = score_idea(item)
+    ideas.sort(key=lambda x: (bool(x.get("hasEpisode")), -(x.get("scoreCard") or {}).get("total", 0)))
     return ideas
 
 

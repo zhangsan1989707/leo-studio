@@ -1,5 +1,5 @@
 {
-  "name": "kepu-video-pipeline",
+  "name": "leo-studio",
   "version": "1.0.0",
   "description": "AI 科技科普短视频自动化流水线 (Gemini/AI + Edge-TTS + Remotion + FFmpeg)",
   "private": true,
@@ -9,10 +9,12 @@
     "pipeline": "/opt/homebrew/bin/python3.13 scripts/pipeline.py",
     "hook3d": "/opt/homebrew/bin/python3.13 scripts/hooks3d/render_hook_3d.py",
     "mp": "/opt/homebrew/bin/python3.13 scripts/mp/pipeline.py",
+    "toutiao:export": "/opt/homebrew/bin/python3.13 scripts/toutiao/export.py",
+    "toutiao:fill": "/opt/homebrew/bin/python3.13 scripts/toutiao/fill_draft.py",
     "typecheck": "tsc --noEmit",
     "validate": "/opt/homebrew/bin/python3.13 scripts/pipeline.py validate",
-    "douyin:analyze": "python3 scripts/douyin_analytics.py analyze",
-    "douyin:favorites": "python3 scripts/douyin_analytics.py favorites",
+    "douyin:analyze": "/opt/homebrew/bin/python3.13 scripts/douyin_analytics.py analyze",
+    "douyin:favorites": "/opt/homebrew/bin/python3.13 scripts/douyin_analytics.py favorites",
     "qc": "/opt/homebrew/bin/python3.13 scripts/visual_qc.py",
     "qc:blind": "/opt/homebrew/bin/python3.13 scripts/visual_qc.py --blind-review",
     "clean:artifacts": "/opt/homebrew/bin/python3.13 scripts/clean_artifacts.py",
@@ -42,8 +44,7 @@
     "lottie-web": "^5.13.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "remotion": "4.0.544",
-    "three": "^0.187.0"
+    "remotion": "4.0.544"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",

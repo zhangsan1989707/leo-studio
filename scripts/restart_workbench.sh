@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AI风向标 · 创作工作台 一键重启脚本
+# Leo自媒体工作台 一键重启脚本
 # 用法:
 #   bash scripts/restart_workbench.sh              # 快速重启工作台
 #   bash scripts/restart_workbench.sh --build      # 先重新构建前端再重启
@@ -19,7 +19,7 @@ FORCE_KILL=0
 
 print_help() {
   cat <<EOF
-AI风向标 · 创作工作台 一键重启脚本
+Leo自媒体工作台 一键重启脚本
 
 用法:
   scripts/restart_workbench.sh [选项]
@@ -55,7 +55,7 @@ done
 export WORKBENCH_PORT="$PORT"
 URL="http://127.0.0.1:$PORT"
 
-echo "🔄 正在重启 AI风向标工作台 (端口 $PORT)..."
+echo "🔄 正在重启 Leo自媒体工作台 (端口 $PORT)..."
 
 # 1. 可选：重新构建前端
 if [[ "$DO_BUILD" == "1" ]]; then

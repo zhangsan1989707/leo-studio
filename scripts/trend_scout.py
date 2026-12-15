@@ -589,7 +589,7 @@ def _fetch_reddit(source_id: str, source_name: str, sub: str, limit: int = 6) ->
         _http_get(
             url,
             timeout=7.0,
-            headers={"User-Agent": "kepu-video-trend-scout/1.0 (science education pipeline)"},
+            headers={"User-Agent": "leo-studio-trend-scout/1.0 (science education pipeline)"},
         )
     )
     children = ((data.get("data") or {}).get("children") or [])

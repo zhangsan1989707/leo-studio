@@ -1,6 +1,6 @@
 # 「知的识次方」2 条 30 秒极简数学几何爆款逐帧蒸馏报告
 
-> 蒸馏日期：2026-12-13 · 样本来源：`/Users/USER/project/kepu-video/public/复刻视频下载/`
+> 蒸馏日期：2026-12-13 · 样本来源：`/Users/USER/project/leo-studio/public/复刻视频下载/`
 > 样本作者：**知的识次方**（微信视频号 `AZE78jiYwZ`、`Af50r4cpXx`）
 
 ---

@@ -1,6 +1,6 @@
 # `workbench` 与 `scripts/cover` 代码质量审查报告
 
-> 审查范围：`~/project/kepu-video/workbench/`（Python 后端 + React 前端）及 `~/project/kepu-video/scripts/cover/`（`cover_gen.py`、`batch_covers.py`）。
+> 审查范围：`~/project/leo-studio/workbench/`（Python 后端 + React 前端）及 `~/project/leo-studio/scripts/cover/`（`cover_gen.py`、`batch_covers.py`）。
 > 审查原则：仅输出问题清单（Bug、缺错误处理、重复代码），按严重度排序，**不修改任何已有代码**。
 
 ---

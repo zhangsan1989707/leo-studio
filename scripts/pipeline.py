@@ -96,8 +96,16 @@ def render_video_and_cover(
             run_cmd(["npx", "remotion", "still", "src/index.ts", cover_comp, str(cover_path), f"--props={props_file}", "--image-format=jpeg", "--jpeg-quality=95", *browser_args])
             run_cmd(["npx", "remotion", "render", "src/index.ts", video_comp, str(dry_path), f"--props={props_file}", "--codec=h264", "--image-format=png", "--pixel-format=yuv420p", "--color-space=bt709", "--crf=16", "--concurrency=3", "--timeout=120000", *browser_args])
 
+        bg_meta = episode.get("beatGrid") or {}
         print(f"\n🎚️ [Step 4/4] FFmpeg 侧链闪避混音 [{bgm_rel or '无BGM'}] + -16 LUFS 母带...")
-        mix_bgm_and_master(dry_path, bgm_abs, final_path, bgm_vol=bgm_vol)
+        mix_bgm_and_master(
+            dry_path,
+            bgm_abs,
+            final_path,
+            bgm_vol=bgm_vol,
+            bgm_start_sec=float(bg_meta.get("bgmStartSec") or 0.0),
+            bgm_rms_db=bg_meta.get("rmsDb"),
+        )
         if not keep_dry and final_path.exists() and final_path.stat().st_size > 100 * 1024:
             dry_path.unlink(missing_ok=True)
         if not skip_qc and qc_script.exists():
@@ -111,8 +119,11 @@ def render_video_and_cover(
 
 
 def swap_bgm_fast(video_path: Path, bgm_name: str, bgm_vol: float = 0.24) -> Path:
-    """2-second FFmpeg audio remix from paired *_dry.mp4 stem with sidechain ducking and -16 LUFS mastering."""
+    """2-second FFmpeg audio remix from paired *_dry.mp4 stem with phase-trimmed & loudness-matched BGM."""
+    from core.beat_sync import compute_beat_grid
+
     bgm_rel = resolve_bgm_file(bgm_name)
+    bg_meta = compute_beat_grid(bgm_rel, total_frames=1800, fps=30)
     src_video = video_path
     if video_path.stem.endswith("_final"):
         dry = video_path.with_name(f"{video_path.stem[:-6]}_dry.mp4")
@@ -122,7 +133,14 @@ def swap_bgm_fast(video_path: Path, bgm_name: str, bgm_vol: float = 0.24) -> Pat
         else:
             print(f"  ⚠️ 未找到干声母版 {dry.name}，直接向 {video_path.name} 混入新 BGM")
     tmp_out = video_path.with_name(f"{video_path.stem}_bgm_tmp.mp4")
-    mix_bgm_and_master(src_video, PUBLIC_DIR / bgm_rel, tmp_out, bgm_vol=bgm_vol)
+    mix_bgm_and_master(
+        src_video,
+        PUBLIC_DIR / bgm_rel,
+        tmp_out,
+        bgm_vol=bgm_vol,
+        bgm_start_sec=float(bg_meta.get("bgmStartSec") or 0.0),
+        bgm_rms_db=bg_meta.get("rmsDb"),
+    )
     tmp_out.replace(video_path)
     print(f"🎉 已为 {video_path.name} 极速替换/混入背景音乐 [{bgm_rel}]！")
     return video_path
@@ -229,7 +247,15 @@ def batch_render_episodes(
             try:
                 bgm_rel = ep.get("bgmFile")
                 bgm_abs = (PUBLIC_DIR / bgm_rel) if bgm_rel else None
-                mix_bgm_and_master(dry_path, bgm_abs, final_path, bgm_vol=float(ep.get("bgmVolume", 0.26)))
+                bg_meta = ep.get("beatGrid") or {}
+                mix_bgm_and_master(
+                    dry_path,
+                    bgm_abs,
+                    final_path,
+                    bgm_vol=float(ep.get("bgmVolume", 0.26)),
+                    bgm_start_sec=float(bg_meta.get("bgmStartSec") or 0.0),
+                    bgm_rms_db=bg_meta.get("rmsDb"),
+                )
                 if not keep_dry and final_path.exists() and final_path.stat().st_size > 100 * 1024:
                     dry_path.unlink(missing_ok=True)
                 if not skip_qc and qc_script.exists():

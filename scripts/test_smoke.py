@@ -1,5 +1,5 @@
 #!/opt/homebrew/bin/python3.13
-"""Lightweight regression smoke test for kepu-video workbench & core pipeline."""
+"""Lightweight regression smoke test for leo-studio workbench & core pipeline."""
 
 from __future__ import annotations
 

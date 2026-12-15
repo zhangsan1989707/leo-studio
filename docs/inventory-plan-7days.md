@@ -1,6 +1,6 @@
 # `out/` 未发布成片库存盘点与未来 7 天排期计划
 
-> 盘点范围：`~/project/kepu-video/out/` 全部未发布目录（排除 `已发布/`、`归档/`、`analytics/`、`articles/`、`_samples-20261211/`、`zz-bench/`）。
+> 盘点范围：`~/project/leo-studio/out/` 全部未发布目录（排除 `已发布/`、`归档/`、`analytics/`、`articles/`、`_samples-20261211/`、`zz-bench/`）。
 > 盘点结果：共检出 **41 条有成片 MP4 的未发布库存**（另 `huang-third-hearing-1dollar` 目录无 MP4 且已在 `out/已发布/` 存在；`episodes/ai-query-033-wh` 与 `episodes/kicked-cat-effect` 尚未渲染落盘，未计入现货库存）。
 > 评分公式：**生活场景（0–10）+ 身份认同（0–10）+ 可转发（0–10）= 总分（30 分）**，严格对标《视频号包装标准 v2》与视频号 30+ 成熟人群画像。
 

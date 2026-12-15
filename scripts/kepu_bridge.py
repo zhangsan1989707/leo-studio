@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""kepu-video → DSH 面板 桥接 CLI。
+"""leo-studio → DSH 面板 桥接 CLI。
 
 被 DSH 宿主插件 `~/dsh-bundles/kepu-mcp/index.js` 以子进程方式调用，
 输出单条 JSON 到 stdout。与 `scripts/mcp_server.py` 共用同一套服务层，

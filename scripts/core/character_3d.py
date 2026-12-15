@@ -1,6 +1,6 @@
 #!/opt/homebrew/bin/python3.13
 """
-Procedural 3D SDF Raymarched Character Engine for WeChat Channels (kepu-video).
+Procedural 3D SDF Raymarched Character Engine for WeChat Channels (leo-studio).
 
 Supports two signature WeChat Channels protagonist characters with true 3D multi-angle
 camera rotation (yaw/pitch), articulated poses, expressions, PBR matte shading,

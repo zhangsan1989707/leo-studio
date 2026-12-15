@@ -58,7 +58,7 @@
 
 ## 四、视频号交付物与发布标准流程
 
-每完成 1 集 `<slug>`，必须在 `/Users/USER/project/kepu-video/out/<slug>/` 下产出以下 **5 个标准文件**：
+每完成 1 集 `<slug>`，必须在 `/Users/USER/project/leo-studio/out/<slug>/` 下产出以下 **5 个标准文件**：
 
 1. **`<slug>.mp4`**：`1280×720`、`30fps`、`45–55s`、`H.264 + AAC`、`-14.0 LUFS`。
 2. **`cover_shipinhao_6x7.png`（1080×1260，视频号推荐流主力封面）**：

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-抖音 + 微信视频号双平台爆款交付物打包渲染引擎（对齐 kepu-video 标准）：
+抖音 + 微信视频号双平台爆款交付物打包渲染引擎（对齐 leo-studio 标准）：
 输出至 output/<slug>/：
   1. <slug>_cover.jpeg       — 1080x1920 3层强视觉爆款封面图
   2. <slug>_dry.mp4          — 干声母版（1080x1920 @30fps, H.264 CRF18）
@@ -137,7 +137,7 @@ def write_douyin_publish_info(data: dict, out_dir: Path, slug: str) -> None:
     cover_rel = f"output/{slug}/{slug}_cover.jpeg"
 
     txt = f"""============================================================
-零、发布前 5 秒防呆自检（对齐 kepu-video 实测红线）
+零、发布前 5 秒防呆自检（对齐 leo-studio 实测红线）
 ============================================================
 [ ] 标题已粘贴完整且无漏字/错字（严禁只贴 #标签 不写正文！）
 [ ] 话题标签纯净：无英文 slug、无跨垂类 #AI、无 #作品由ai生成

@@ -27,7 +27,7 @@ from typing import Any
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-ROOT = Path("/Users/USER/project/kepu-video")
+ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "out" / "_style_demos_v3_local3d"
 W, H = 1280, 720
 FPS = 30

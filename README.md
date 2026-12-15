@@ -1,4 +1,4 @@
-# 抖音硬核科技/AI科普视频全自动流水线 (`kepu-video`)
+# 抖音硬核科技/AI科普视频全自动流水线 (`leo-studio`)
 
 基于 **AI (Antigravity / Gemini / Claude) + Edge-TTS + Remotion + FFmpeg** 构建的 9:16 竖屏科普短视频生产系统。
 

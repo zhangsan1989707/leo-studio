@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-ROOT = Path("/Users/USER/project/kepu-video")
+ROOT = Path(__file__).resolve().parents[2]
 FONTS_DIR = ROOT / "scripts/cover/fonts"
 OUT_DIR = ROOT / "scripts/cover/style_gallery"
 OUT_DIR.mkdir(parents=True, exist_ok=True)

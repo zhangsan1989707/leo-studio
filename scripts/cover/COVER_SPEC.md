@@ -7,7 +7,7 @@
 - 副字/标签/数字说明：阿里巴巴普惠体 3.0 Heavy（永久免费商用；不可改字形、不可注册商标、不可转售字体文件） `fonts/AlibabaPuHuiTi-Heavy.ttf`
 - 备选（年轻向选题才用）：得意黑 Smiley Sans（SIL OFL 1.1） `fonts/SmileySans.ttf`
 - 禁止：微软雅黑、苹方、方正收费字库、剪映会员字体直接商用。
-- 字体文件随工程走（放 kepu-video/scripts/cover/fonts/），不依赖某台电脑装没装。
+- 字体文件随工程走（放 leo-studio/scripts/cover/fonts/），不依赖某台电脑装没装。
 
 ## 画布与安全区
 - 尺寸 1080×1440（3:4），单独上传，不用截帧直出。
@@ -27,7 +27,7 @@
 | hook | 对比类的强钩子变体 | main, sub, left_name/right_name |
 | result | AI替你干活/结果类 | main(可\n分两行), checklist(3项), star, sub |
 
-## 生产流程（并入 kepu-video 每集）
+## 生产流程（并入 leo-studio 每集）
 1. 写 TASK.md 时同步定封面：选模板、先写好 cover.json 的主/副字（想不出封面钩子的选题先换选题）。
 2. 成片落盘后，从成片钩子帧（第 2–4 秒或结果帧）截一张真实截图存 `assets/cover_src.png`，填进 cover.json 的 screenshot 字段。**正式封面必须用真实截图，示意框只许出现在样板阶段。**
 3. 生成：`python3 scripts/cover/cover_gen.py --config episodes/<slug>/cover.json --out out/<slug>/cover.png`

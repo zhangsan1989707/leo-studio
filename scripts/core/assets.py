@@ -1,4 +1,4 @@
-"""Step 0 auto-asset self-healing for kepu-video episodes.
+"""Step 0 auto-asset self-healing for leo-studio episodes.
 
 When `script.json` declares `assetSource` (`github` repo or explicit `urls` map)
 and any referenced local image under `public/episodes/<slug>/images/` is missing,

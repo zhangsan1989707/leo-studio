@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""kepu-video 封面生成器（含抖音 3:4、视频号科普线 3:4 与视频号突发新闻 6:7 模板）
+"""leo-studio 封面生成器（含抖音 3:4、视频号科普线 3:4 与视频号突发新闻 6:7 模板）
 用法: python3 cover_gen.py --config cover.json --out cover.png
 cover.json 字段:
   template: stars | vs | hook | result | channels_science | channels_psych | channels_news

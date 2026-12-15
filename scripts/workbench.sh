@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AI风向标 · 创作工作台 管理脚本
+# Leo自媒体工作台 管理脚本
 # 用法: scripts/workbench.sh {start|stop|restart|status|logs|build|test|open|help}
 # 环境变量: WORKBENCH_PORT（默认 4180）
 
@@ -250,7 +250,7 @@ do_open() {
 
 print_usage() {
   cat <<EOF
-AI风向标 · 创作工作台 管理脚本
+Leo自媒体工作台 管理脚本
 
 用法:
   scripts/workbench.sh <命令> [参数]
@@ -273,7 +273,7 @@ EOF
 
 interactive_menu() {
   echo "=============================="
-  echo " AI风向标 · 创作工作台 管理菜单"
+  echo " Leo自媒体工作台 管理菜单"
   echo "=============================="
   do_status || true
   echo ""

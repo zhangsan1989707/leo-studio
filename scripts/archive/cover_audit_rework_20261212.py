@@ -26,7 +26,7 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path("/Users/USER/project/kepu-video")
+ROOT = Path(__file__).resolve().parents[1]
 OUT_ROOT = ROOT / "out"
 DOCS_DIR = ROOT / "docs"
 COVER_GEN = ROOT / "scripts" / "cover" / "cover_gen.py"

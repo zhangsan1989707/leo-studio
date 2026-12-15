@@ -27,7 +27,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 from playwright.sync_api import Route, sync_playwright
 
-ROOT = Path("/Users/USER/project/kepu-video")
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "episodes") not in sys.path:
     sys.path.insert(0, str(ROOT / "episodes"))
 

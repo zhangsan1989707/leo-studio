@@ -1,4 +1,4 @@
-"""Core pipeline modules for kepu-video."""
+"""Core pipeline modules for leo-studio."""
 
 from .publish_info import _infer_tags, _truncate_text, write_douyin_publish_info
 from .tts import (

@@ -1,4 +1,4 @@
-"""统一路径与配置加载（已集成至 kepu-video/scripts/y2d，支持环境变量覆盖）。"""
+"""统一路径与配置加载（已集成至 leo-studio/scripts/y2d，支持环境变量覆盖）。"""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-# scripts/y2d/common/config.py -> kepu-video 根目录
+# scripts/y2d/common/config.py -> leo-studio 根目录
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent.parent
 SRC_DIR = ROOT_DIR / "scripts" / "y2d"
 CONFIG_DIR = ROOT_DIR / "config" / "y2d"
@@ -60,7 +60,7 @@ def resolve_project_path(path_str: str | Path) -> Path:
 
 
 def resolve_bgm_path(explicit_bgm: str | None = None) -> Path | None:
-    """按优先级查找 BGM：显式参数 > 环境变量 > 项目 public/y2d/bgm > kepu-video/public/bgm > settings 回退路径。"""
+    """按优先级查找 BGM：显式参数 > 环境变量 > 项目 public/y2d/bgm > leo-studio/public/bgm > settings 回退路径。"""
     candidates: list[Path] = []
     if explicit_bgm:
         candidates.append(resolve_project_path(explicit_bgm))

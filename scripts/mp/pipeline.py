@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-kepu-video 公众号图文与贴图全自动管线 (scripts/mp/pipeline.py)
+leo-studio 公众号图文与贴图全自动管线 (scripts/mp/pipeline.py)
 
 与 scripts/pipeline.py (Remotion)、scripts/y2d/pipeline.py (海外复刻) 三足鼎立：
 - check   : 静态红线质检（标题/字数/内部词泄漏/AI味/配图密度/北京日历防撞车）
@@ -89,9 +89,13 @@ def atomic_write_json(path: Path, data: Any) -> None:
 
 def load_env_file(path: Path) -> dict[str, str]:
     env: dict[str, str] = {}
-    if not path.is_file():
+    try:
+        if not path.is_file():
+            return env
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
         return env
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in lines:
         line = line.strip()
         if line and not line.startswith("#") and "=" in line:
             k, v = line.split("=", 1)
@@ -1903,7 +1907,7 @@ def migrate_legacy_dir(source_dir: Path, slug: str, track: str = "bigtech_capita
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="kepu-video 公众号图文与贴图全自动管线 (mp)")
+    parser = argparse.ArgumentParser(description="leo-studio 公众号图文与贴图全自动管线 (mp)")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_sched = sub.add_parser("schedule", help="查看近 14 天北京日历排期与「一天只发一篇」防撞车看板")

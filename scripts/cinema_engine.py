@@ -1,6 +1,6 @@
 #!/opt/homebrew/bin/python3.13
 """
-Hybrid Cinema Engine for kepu-video Douyin Silent Emotional Videos (~75s).
+Hybrid Cinema Engine for leo-studio Douyin Silent Emotional Videos (~75s).
 
 Pipeline:
 1. Reads `episodes/<slug>/storyboard.json` (6-8 cinema shots with camera moves,
@@ -31,7 +31,7 @@ from typing import Any
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-ROOT = Path("/Users/USER/project/kepu-video")
+ROOT = Path(__file__).resolve().parents[1]
 OUT_ROOT = ROOT / "out"
 PUBLIC_ROOT = ROOT / "public"
 WORKBENCH_CACHE_DIR = ROOT / "workbench" / ".run"

@@ -48,10 +48,10 @@ _PLACEHOLDER_RE = re.compile(r"(TODO|TBD|请替换|待补充|待填写|XX%|\[(?:
 _CLAUSE_SPLIT_RE = re.compile(r"[，。！？、；：,.!?;:\n]+")
 
 _TRACK_BEST_BGM: dict[str, list[str]] = {
-    "ai_tools": ["tech_pulse", "daily_hack", "cyber_drive", "agent_swarm", "hyper_growth"],
-    "ai_frontier": ["quantum_leap", "silicon_storm", "epic_breakthrough", "tech_pulse", "neural_flow"],
-    "extreme_science": ["suspense_reveal", "mystery_code", "cosmic_voyage", "math_beauty", "bio_genesis"],
-    "history_deep": ["epic_breakthrough", "victory_march", "suspense_reveal", "epic_curve_soar"],
+    "ai_tools": ["douyin:high", "douyin:medium", "tech_pulse", "daily_hack", "cyber_drive"],
+    "ai_frontier": ["douyin:high", "douyin:medium", "quantum_leap", "silicon_storm", "epic_breakthrough"],
+    "extreme_science": ["douyin:medium", "douyin:high", "suspense_reveal", "mystery_code", "cosmic_voyage"],
+    "history_deep": ["douyin:calm", "douyin:medium", "epic_breakthrough", "victory_march", "suspense_reveal"],
 }
 
 
@@ -403,17 +403,18 @@ def score_episode_script(ep: dict[str, Any]) -> dict[str, Any]:
     if raw_bgm and raw_bgm not in ("random", "auto"):
         beat_score += 14
         if is_douyin_bgm:
-            beat_score += 12
-            beat_hl.append(f"已指定抖音收藏曲库 BGM：{raw_bgm_orig}")
-        elif raw_bgm in preferred_bgms:
             beat_score += 14
-            beat_hl.append(f"BGM「{raw_bgm}」与赛道 {track} 情绪高度契合")
+            beat_hl.append(f"已选用抖音最新曲库 BGM：{raw_bgm_orig}")
+        elif raw_bgm in preferred_bgms:
+            beat_score += 12
+            beat_hl.append(f"BGM「{raw_bgm}」与赛道 {track} 情绪契合（也可切换 {preferred_bgms[0]} 使用抖音新曲库）")
         elif track_spec:
             beat_score += 8
             beat_hl.append(f"已指定曲库 BGM：{track_spec.get('label', raw_bgm)}")
     else:
-        beat_issues.append("未锁定具体 BGM 曲目（random 模式下无法针对 BPM 精准卡点）")
-        suggestions.append({"priority": "medium", "dimension": "beatSync", "text": f"为 {track} 赛道锁定专属 BGM（推荐 {preferred_bgms[0]}）并开启节拍卡点对齐"})
+        beat_score += 8
+        beat_hl.append("自动模式将优先从最新抖音曲库智能匹配 35s+ 伴奏并自动对齐真实节拍")
+        suggestions.append({"priority": "low", "dimension": "beatSync", "text": f"如需锁定情绪档位，可为 {track} 赛道指定 {preferred_bgms[0]}"})
 
     beat_sync_enabled = ep.get("beatSync", True) is not False
     if beat_sync_enabled:

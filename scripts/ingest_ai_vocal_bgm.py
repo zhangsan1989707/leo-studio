@@ -25,7 +25,7 @@ from pathlib import Path
 
 FFMPEG = "/opt/homebrew/bin/ffmpeg"
 FFPROBE = "/opt/homebrew/bin/ffprobe"
-REPO_ROOT = Path("/Users/USER/project/kepu-video")
+REPO_ROOT = Path(__file__).resolve().parents[1]
 BGM_DIR = REPO_ROOT / "public" / "bgm"
 CATALOG_PATH = BGM_DIR / "catalog.json"
 QISHUI_ROOT = REPO_ROOT / "out" / "qishui-release"

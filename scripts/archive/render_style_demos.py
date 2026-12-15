@@ -1,7 +1,7 @@
 #!/opt/homebrew/bin/python3.13
 """Generate 10 radically distinct visual style demos (PNG cards + 2x5 grid + 40s animated reel).
 
-Outputs under /Users/USER/project/kepu-video/out/_style_demos/:
+Outputs under /Users/USER/project/leo-studio/out/_style_demos/:
 - style_01_*.png .. style_10_*.png (1280x720)
 - 00_all_10_styles_grid.png (2x5 comparison sheet)
 - 00_all_10_styles_reel.mp4 (40s silent 30fps animated preview, 4s per style)
@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-ROOT = Path("/Users/USER/project/kepu-video")
+ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "out" / "_style_demos"
 W, H = 1280, 720
 FPS = 30

@@ -15,7 +15,7 @@ import urllib.request
 from pathlib import Path
 from typing import Dict, List
 
-ROOT = Path("/Users/USER/project/kepu-video")
+ROOT = Path(__file__).resolve().parents[1]
 BGM_DIR = ROOT / "public" / "bgm"
 CATALOG_PATH = BGM_DIR / "catalog.json"
 CREDITS_PATH = BGM_DIR / "LICENSE_CREDITS.md"

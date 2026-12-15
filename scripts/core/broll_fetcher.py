@@ -1,6 +1,6 @@
 #!/opt/homebrew/bin/python3.13
 """
-Official Wikimedia Commons Video API B-roll fetcher & 1080x1920 H.264 normalizer for kepu-video.
+Official Wikimedia Commons Video API B-roll fetcher & 1080x1920 H.264 normalizer for leo-studio.
 Downloads free-license (CC0/CC-BY/Public Domain) scientific, medical, and lifestyle video clips
 and normalizes them into crisp 1080x1920 30fps silent B-roll clips under public/episodes/<slug>/videos/.
 """
@@ -14,7 +14,7 @@ import urllib.request
 from pathlib import Path
 from PIL import Image, ImageStat
 
-ROOT = Path("/Users/USER/project/kepu-video")
+ROOT = Path(__file__).resolve().parents[2]
 PUBLIC = ROOT / "public"
 WIKI_HEADERS = {
     "User-Agent": "KepuVideoEditorialBot/2.0 (https://commons.wikimedia.org; educational editorial use)"

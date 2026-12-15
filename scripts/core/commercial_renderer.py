@@ -1,6 +1,6 @@
 #!/opt/homebrew/bin/python3.13
 """
-Commercial-grade 1080x1920 30fps kinetic video renderer for kepu-video:
+Commercial-grade 1080x1920 30fps kinetic video renderer for leo-studio:
 - Real moving B-roll video backgrounds (switching clips every ~4s so zero static dead air)
 - Smooth ease-out spring entrance animations for titles, glassmorphic stat cards & callouts
 - Exact word-by-word karaoke highlighted subtitles driven by timeline.json word timestamps
@@ -18,7 +18,7 @@ import tempfile
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
-ROOT = Path("/Users/USER/project/kepu-video")
+ROOT = Path(__file__).resolve().parents[2]
 PUBLIC = ROOT / "public"
 OUT = ROOT / "out"
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -689,7 +689,15 @@ def render_commercial_episode(slug: str) -> Path:
     # Sidechain-ducked BGM + -16 LUFS mastering
     bgm_rel = ep.get("bgmFile")
     bgm_abs = (PUBLIC / bgm_rel) if bgm_rel else None
-    mix_bgm_and_master(dry_mp4, bgm_abs, final_mp4, bgm_vol=float(ep.get("bgmVolume", 0.22)))
+    bg_meta = ep.get("beatGrid") or {}
+    mix_bgm_and_master(
+        dry_mp4,
+        bgm_abs,
+        final_mp4,
+        bgm_vol=float(ep.get("bgmVolume", 0.22)),
+        bgm_start_sec=float(bg_meta.get("bgmStartSec") or 0.0),
+        bgm_rms_db=bg_meta.get("rmsDb"),
+    )
     if final_mp4.exists() and final_mp4.stat().st_size > 100_000:
         dry_mp4.unlink(missing_ok=True)
 

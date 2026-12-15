@@ -1,5 +1,5 @@
 #!/opt/homebrew/bin/python3.13
-"""kepu-video 20-Style Viral Cover Engine (S01-S20) with Topic-Aware Anti-Repeat Randomizer.
+"""leo-studio 20-Style Viral Cover Engine (S01-S20) with Topic-Aware Anti-Repeat Randomizer.
 
 All 20 styles use 100% free commercial fonts bundled in scripts/cover/fonts/:
   - YouSheBiaoTiHei.ttf (优设标题黑)
@@ -288,7 +288,11 @@ def render_s02_cream_note(cfg: dict[str, Any]) -> Image.Image:
 
 
 def render_s03_breaking(cfg: dict[str, Any]) -> Image.Image:
-    l1, l2 = _split_two_lines(cfg)
+    if cfg.get("highlight") and not cfg.get("main2") and "\n" not in str(cfg.get("main") or ""):
+        l1 = str(cfg.get("main") or "").strip()
+        l2 = str(cfg.get("highlight") or "").strip()
+    else:
+        l1, l2 = _split_two_lines(cfg)
     top_bar = str(cfg.get("top_bar") or cfg.get("badge") or "突发快讯  |  最新进展深度追踪").strip()
     highlight = str(cfg.get("highlight") or l2 or "核心规则彻底改写").strip()
     summary = str(cfg.get("summary") or cfg.get("sub") or "60 秒看懂来龙去脉 · 核心数据全梳理").strip()

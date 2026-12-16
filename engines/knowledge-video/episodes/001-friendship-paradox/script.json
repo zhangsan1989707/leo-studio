@@ -1,0 +1,473 @@
+{
+  "id": "001-friendship-paradox",
+  "template": "essay",
+  "style": "moonlit",
+  "title": "为什么你总觉得朋友比你受欢迎？",
+  "title_options": [
+    "为什么你总觉得朋友比你受欢迎？",
+    "刷完朋友圈觉得自己很孤单，是错觉吗？"
+  ],
+  "pace": {
+    "charsPerSec": 6.5,
+    "padSec": 0.6,
+    "minSec": 1.8,
+    "emphasisSec": 0.9
+  },
+  "cover_text": {
+    "main": "朋友比你受欢迎？",
+    "second": "数学证明「是真的」",
+    "highlight": "是真的"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "section": "钩子",
+      "lines": [
+        "深夜刷完朋友圈，你关掉屏幕，"
+      ],
+      "emphasis": false,
+      "visual": "靛蓝月夜星空下，一颗孤单光点周围亮起更热闹的星群",
+      "en": "LATE NIGHT, CLOSING THE FEED"
+    },
+    {
+      "id": "b02",
+      "section": "钩子",
+      "lines": [
+        "总觉得别人的生活，比你热闹得多。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "EVERYONE ELSE LOOKS BUSIER"
+    },
+    {
+      "id": "b03",
+      "section": "钩子",
+      "lines": [
+        "这不是自卑，数学证明「它大概率是真的」。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "IT'S NOT JUST IN YOUR HEAD"
+    },
+    {
+      "id": "b04",
+      "section": "标题",
+      "lines": [
+        "为什么你总觉得朋友比你受欢迎？"
+      ],
+      "emphasis": true,
+      "visual": "片名卡：友谊悖论",
+      "en": "THE FRIENDSHIP PARADOX"
+    },
+    {
+      "id": "b05",
+      "section": "故事",
+      "lines": [
+        "1991 年，社会学家斯科特·费尔德发了一篇论文。"
+      ],
+      "emphasis": false,
+      "visual": "年份戳 1991 + 文献纸页",
+      "en": "SCOTT FELD, 1991"
+    },
+    {
+      "id": "b06",
+      "section": "故事",
+      "lines": [
+        "标题直白得有点扎心："
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "A BLUNT TITLE"
+    },
+    {
+      "id": "b07",
+      "section": "故事",
+      "lines": [
+        "《为什么你的朋友，比你拥有更多朋友》。"
+      ],
+      "emphasis": false,
+      "visual": "文献纸页高亮标题",
+      "en": "WHY YOUR FRIENDS HAVE MORE FRIENDS"
+    },
+    {
+      "id": "b08",
+      "section": "故事",
+      "lines": [
+        "他统计了一所中学 146 名女生的真实好友网。"
+      ],
+      "emphasis": false,
+      "visual": "146 名学生真实统计柱状对比",
+      "en": "146 HIGH SCHOOL GIRLS"
+    },
+    {
+      "id": "b09",
+      "section": "故事",
+      "lines": [
+        "结果 80 人的朋友数，低于自己朋友的平均值。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "80 HAD FEWER THAN THEIR FRIENDS"
+    },
+    {
+      "id": "b10",
+      "section": "故事",
+      "lines": [
+        "只有 41 人比朋友多，25 人正好持平。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "ONLY 41 HAD MORE"
+    },
+    {
+      "id": "b11",
+      "section": "故事",
+      "lines": [
+        "可交朋友是双向的：你是我的朋友，我也是你的。"
+      ],
+      "emphasis": false,
+      "visual": "双向连线示意",
+      "en": "FRIENDSHIP IS MUTUAL"
+    },
+    {
+      "id": "b12",
+      "section": "故事",
+      "lines": [
+        "怎么可能大多数人，都比朋友更孤单？"
+      ],
+      "emphasis": true,
+      "visual": "悬念抛出",
+      "en": "HOW CAN MOST PEOPLE LOSE?"
+    },
+    {
+      "id": "b13",
+      "section": "模型",
+      "lines": [
+        "先看一个最极简的 5 人派对。"
+      ],
+      "emphasis": false,
+      "visual": "5人星形网络模型登场（标注示意模拟）",
+      "en": "A PARTY OF FIVE"
+    },
+    {
+      "id": "b14",
+      "section": "模型",
+      "lines": [
+        "中间的社牛认识 4 个人，其他人只认识他。"
+      ],
+      "emphasis": false,
+      "visual": "中心节点度数4，外围四点度数1",
+      "en": "ONE HUB, FOUR GUESTS"
+    },
+    {
+      "id": "b15",
+      "section": "模型",
+      "lines": [
+        "按人头算，大家平均只有 1.6 个朋友。"
+      ],
+      "emphasis": false,
+      "visual": "读数：人均 1.6",
+      "en": "AVERAGE PER PERSON: 1.6"
+    },
+    {
+      "id": "b16",
+      "section": "模型",
+      "lines": [
+        "现在让每个人看看自己好友列表里的人："
+      ],
+      "emphasis": false,
+      "visual": "4名客人分别指向中心社牛",
+      "en": "NOW CHECK YOUR FRIEND LIST"
+    },
+    {
+      "id": "b17",
+      "section": "模型",
+      "lines": [
+        "4 个普通客人看到的朋友，都坐拥 4 个好友。"
+      ],
+      "emphasis": false,
+      "visual": "4个外围节点变蓝标记「不如朋友」",
+      "en": "4 OUT OF 5 SEE A HUB"
+    },
+    {
+      "id": "b18",
+      "section": "模型",
+      "lines": [
+        "5 个人里，足足 4 个——80% 都「不如朋友」。"
+      ],
+      "emphasis": true,
+      "visual": "80% 读数高亮",
+      "en": "80% HAVE FEWER FRIENDS"
+    },
+    {
+      "id": "b19",
+      "section": "模型",
+      "lines": [
+        "秘密很简单：按关系去数，社牛会被反复算 4 次。"
+      ],
+      "emphasis": false,
+      "visual": "中心社牛被4条高亮脉冲重复计数，朋友端均值 2.5",
+      "en": "THE HUB IS COUNTED 4 TIMES"
+    },
+    {
+      "id": "b20",
+      "section": "模型",
+      "lines": [
+        "结果「朋友的朋友」均值，直接跳到了 2.5。"
+      ],
+      "emphasis": false,
+      "visual": "对比 1.6 vs 2.5",
+      "en": "FRIENDS' AVERAGE JUMPS TO 2.5"
+    },
+    {
+      "id": "b21",
+      "section": "模型",
+      "lines": [
+        "放大到真实社交网：让电脑模拟 80 个人。"
+      ],
+      "emphasis": false,
+      "visual": "80人偏好连接社交星图展开（标注模拟）",
+      "en": "SCALE UP: 80 SIMULATED PEOPLE"
+    },
+    {
+      "id": "b22",
+      "section": "模型",
+      "lines": [
+        "规则很朴素：朋友越多的人，越容易结识新朋友。"
+      ],
+      "emphasis": false,
+      "visual": "158条连线逐步生长",
+      "en": "POPULAR NODES GROW FASTER"
+    },
+    {
+      "id": "b23",
+      "section": "模型",
+      "lines": [
+        "158 段关系连完，人均朋友数是 3.95 个。"
+      ],
+      "emphasis": false,
+      "visual": "读数：人均 3.95",
+      "en": "MEAN DEGREE: 3.95"
+    },
+    {
+      "id": "b24",
+      "section": "模型",
+      "lines": [
+        "但你随机点开一位好友，他平均有 7.86 个朋友。"
+      ],
+      "emphasis": false,
+      "visual": "读数：朋友均值 7.86",
+      "en": "FRIENDS' MEAN: 7.86"
+    },
+    {
+      "id": "b25",
+      "section": "模型",
+      "lines": [
+        "80 人里，67 人不如朋友——占 84%。"
+      ],
+      "emphasis": true,
+      "visual": "67个蓝色节点同时点亮，13个金色枢纽闪烁",
+      "en": "67 OF 80 (84%) FEEL BEHIND"
+    },
+    {
+      "id": "b26",
+      "section": "模型",
+      "lines": [
+        "不是这 67 人不讨喜，是 13 个枢纽太显眼。"
+      ],
+      "emphasis": false,
+      "visual": "高亮最高30好友的中心枢纽",
+      "en": "13 HUBS DOMINATE EVERY LIST"
+    },
+    {
+      "id": "b27",
+      "section": "反转一",
+      "lines": [
+        "那什么时候，这个魔咒才会彻底消失？"
+      ],
+      "emphasis": false,
+      "visual": "80人网络变形为完全均匀的4-正则环网",
+      "en": "WHEN DOES THE PARADOX VANISH?"
+    },
+    {
+      "id": "b28",
+      "section": "反转一",
+      "lines": [
+        "除非每个人朋友数完全一样，方差等于 0。"
+      ],
+      "emphasis": false,
+      "visual": "均匀环网：每人4好友，差距0%，占比0%",
+      "en": "ONLY WHEN VARIANCE IS ZERO"
+    },
+    {
+      "id": "b29",
+      "section": "反转一",
+      "lines": [
+        "只要圈子里存在差异，悖论就会自动生效。"
+      ],
+      "emphasis": true,
+      "visual": "公式浮现：μ + σ² / μ",
+      "en": "ANY VARIANCE TRIGGERS IT"
+    },
+    {
+      "id": "b30",
+      "section": "反转二",
+      "lines": [
+        "更反直觉的是，放到真实互联网，比例高得惊人。"
+      ],
+      "emphasis": false,
+      "visual": "年份戳 2011 + 文献纸页",
+      "en": "REAL-WORLD SCALE, 2011"
+    },
+    {
+      "id": "b31",
+      "section": "反转二",
+      "lines": [
+        "2011 年，研究者分析了 7.21 亿脸书用户。"
+      ],
+      "emphasis": false,
+      "visual": "7.21亿用户数据面板",
+      "en": "721 MILLION FACEBOOK USERS"
+    },
+    {
+      "id": "b32",
+      "section": "反转二",
+      "lines": [
+        "92.7% 的人，朋友数低于自己朋友的平均值。"
+      ],
+      "emphasis": true,
+      "visual": "92.7% 巨幅进度条点亮",
+      "en": "92.7% HAD FEWER FRIENDS"
+    },
+    {
+      "id": "b33",
+      "section": "反转二",
+      "lines": [
+        "就算剔除极端大V改看中位数，仍有 83.6%。"
+      ],
+      "emphasis": false,
+      "visual": "对比 92.7% 与 83.6%",
+      "en": "EVEN BY MEDIAN: 83.6%"
+    },
+    {
+      "id": "b34",
+      "section": "反转三",
+      "lines": [
+        "但科学家没把它当坏消息，反而拿它来救命。"
+      ],
+      "emphasis": false,
+      "visual": "年份戳 2010 + 哈佛文献纸页",
+      "en": "SCIENTISTS TURNED IT INTO A RADAR"
+    },
+    {
+      "id": "b35",
+      "section": "反转三",
+      "lines": [
+        "2009 年流感季，哈佛团队追踪了 744 名学生。"
+      ],
+      "emphasis": false,
+      "visual": "哈佛校园随机组 vs 朋友组对比波形",
+      "en": "HARVARD FLU STUDY, 744 STUDENTS"
+    },
+    {
+      "id": "b36",
+      "section": "反转三",
+      "lines": [
+        "一组随机挑人，另一组只挑他们提名的一位朋友。"
+      ],
+      "emphasis": false,
+      "visual": "朋友组命中高连接核心节点",
+      "en": "RANDOM GROUP VS FRIEND GROUP"
+    },
+    {
+      "id": "b37",
+      "section": "反转三",
+      "lines": [
+        "结果「朋友组」比「随机组」早 13.9 天暴发流感。"
+      ],
+      "emphasis": true,
+      "visual": "两条疫情曲线错开 13.9 天",
+      "en": "13.9 DAYS EARLIER WARNING"
+    },
+    {
+      "id": "b38",
+      "section": "反转三",
+      "lines": [
+        "不用画出整张社交网，只问一句你朋友是谁，"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "NO FULL NETWORK MAP NEEDED"
+    },
+    {
+      "id": "b39",
+      "section": "反转三",
+      "lines": [
+        "就能提前近两周，精准捕获一场疫情的风暴眼。"
+      ],
+      "emphasis": false,
+      "visual": "风暴眼扩散涟漪",
+      "en": "TWO WEEKS AHEAD OF THE WAVE"
+    },
+    {
+      "id": "b40",
+      "section": "回到你",
+      "lines": [
+        "所以，下次刷手机开始怀疑自己时——"
+      ],
+      "emphasis": false,
+      "visual": "清单标题",
+      "en": "NEXT TIME YOU SCROLL"
+    },
+    {
+      "id": "b41",
+      "section": "回到你",
+      "lines": [
+        "① 你刷到的不是平均人：是曝光最高的那批枢纽"
+      ],
+      "emphasis": false,
+      "visual": "清单 1/3",
+      "en": "YOU SEE HUBS, NOT AVERAGES"
+    },
+    {
+      "id": "b42",
+      "section": "回到你",
+      "lines": [
+        "② 觉得自己落后很正常：九成人都站在这边"
+      ],
+      "emphasis": false,
+      "visual": "清单 2/3",
+      "en": "NINE IN TEN FEEL THE SAME"
+    },
+    {
+      "id": "b43",
+      "section": "回到你",
+      "lines": [
+        "③ 别拿自己的日常：去比全网的高光抽样"
+      ],
+      "emphasis": false,
+      "visual": "清单 3/3",
+      "en": "DON'T COMPARE TO A BIASED SAMPLE"
+    },
+    {
+      "id": "b44",
+      "section": "结尾",
+      "lines": [
+        "你羡慕的那些热闹朋友圈，"
+      ],
+      "emphasis": false,
+      "visual": "回到开头月夜孤星与星群，星光温柔亮起",
+      "en": "THE CROWDED FEEDS YOU ENVY"
+    },
+    {
+      "id": "b45",
+      "section": "结尾",
+      "lines": [
+        "屏幕另一头的人，也在羡慕你。"
+      ],
+      "emphasis": true,
+      "visual": "EndCard + 文献",
+      "en": "ARE ENVYING YOU RIGHT BACK"
+    }
+  ]
+}

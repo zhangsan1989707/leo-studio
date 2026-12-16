@@ -31,7 +31,15 @@
     "dashboard:cron:install": "bash scripts/install_dashboard_cron.sh install",
     "dashboard:cron:status": "bash scripts/install_dashboard_cron.sh status",
     "mcp": "/opt/homebrew/bin/python3.13 scripts/mcp_server.py",
-    "kepu-bridge": "/opt/homebrew/bin/python3.13 scripts/kepu_bridge.py"
+    "kepu-bridge": "/opt/homebrew/bin/python3.13 scripts/kepu_bridge.py",
+    "docu:dev": "npm --prefix engines/knowledge-video run dev",
+    "docu:test": "npm --prefix engines/knowledge-video test",
+    "docu:new": "npm --prefix engines/knowledge-video run new-episode --",
+    "docu:validate": "npm --prefix engines/knowledge-video run validate --",
+    "docu:timing": "npm --prefix engines/knowledge-video run timing --",
+    "docu:check": "npm --prefix engines/knowledge-video run check --",
+    "docu:review": "npm --prefix engines/knowledge-video run review --",
+    "docu:styles": "npm --prefix engines/knowledge-video run styles"
   },
   "dependencies": {
     "@fontsource/noto-sans-sc": "^5.3.1",

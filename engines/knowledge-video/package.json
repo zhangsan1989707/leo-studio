@@ -1,0 +1,46 @@
+{
+  "name": "knowledge-video-kit",
+  "version": "1.0.0",
+  "description": "AI × Remotion 知识短视频工作流（Opus 版）",
+  "repository": {},
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@fontsource/cinzel": "^5.3.0",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/ma-shan-zheng": "^5.3.1",
+    "@fontsource/noto-sans-sc": "^5.3.0",
+    "@fontsource/noto-serif-sc": "^5.3.0",
+    "@fontsource/zcool-xiaowei": "^5.3.0",
+    "@remotion/cli": "4.0.532",
+    "katex": "^0.19.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.532"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.532",
+    "@types/node": "^26.6.4",
+    "@types/react": "19.2.7",
+    "@types/web": "0.0.166",
+    "eslint": "9.39.5",
+    "prettier": "3.8.1",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "^5.0.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "test": "vitest run",
+    "validate": "node --import tsx scripts/validate-script.ts",
+    "timing": "node --import tsx scripts/build-timing.ts",
+    "review": "node --import tsx scripts/review-stills.ts",
+    "new-episode": "node --import tsx scripts/new-episode.ts",
+    "check": "node --import tsx scripts/check-episode.ts",
+    "styles": "node --import tsx scripts/style-sheet.ts"
+  }
+}

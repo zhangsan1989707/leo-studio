@@ -1,0 +1,217 @@
+{
+  "id": "002-birthday",
+  "template": "puzzle",
+  "title": "23 个人里，有两人同一天生日的概率是多少？",
+  "title_options": [
+    "23 个人里，有两人同一天生日的概率是多少？",
+    "你们班有人同一天生日吗？先猜，再看答案",
+    "同一天生日，是缘分还是数学？"
+  ],
+  "cover_text": {
+    "main": "23 个人",
+    "second": "有两人同一天生日的概率？",
+    "highlight": "概率"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "section": "谜题",
+      "lines": [
+        "一个班 23 个人，",
+        "有两人同一天生日的概率是多少？"
+      ],
+      "emphasis": true,
+      "visual": "23 个光点排成方阵，每个光点下标一个生日",
+      "en": "23 PEOPLE, ONE QUESTION"
+    },
+    {
+      "id": "b02",
+      "section": "先猜",
+      "lines": [
+        "先在心里猜一个。"
+      ],
+      "emphasis": false,
+      "visual": "三个选项依次亮起：5%　25%　50%",
+      "en": "MAKE A GUESS"
+    },
+    {
+      "id": "b03",
+      "section": "先猜",
+      "lines": [
+        "3"
+      ],
+      "emphasis": false,
+      "visual": "大号倒计时数字",
+      "en": "THREE"
+    },
+    {
+      "id": "b04",
+      "section": "先猜",
+      "lines": [
+        "2"
+      ],
+      "emphasis": false,
+      "visual": "大号倒计时数字",
+      "en": "TWO"
+    },
+    {
+      "id": "b05",
+      "section": "先猜",
+      "lines": [
+        "1"
+      ],
+      "emphasis": false,
+      "visual": "大号倒计时数字",
+      "en": "ONE"
+    },
+    {
+      "id": "b06",
+      "section": "揭晓",
+      "lines": [
+        "答案是——"
+      ],
+      "emphasis": false,
+      "visual": "三个选项全部熄灭",
+      "en": "THE ANSWER IS"
+    },
+    {
+      "id": "b07",
+      "section": "揭晓",
+      "lines": [
+        "50.7%"
+      ],
+      "emphasis": true,
+      "visual": "数字从 0 滚动到 50.7%，金色辉光",
+      "en": "FIFTY POINT SEVEN",
+      "data": {
+        "value": 50.73
+      }
+    },
+    {
+      "id": "b08",
+      "section": "揭晓",
+      "lines": [
+        "比抛硬币猜中正面，还容易一点。"
+      ],
+      "emphasis": false,
+      "visual": "一枚粒子硬币翻转，旁边 50% 与 50.7% 对比",
+      "en": "BETTER THAN A COIN FLIP"
+    },
+    {
+      "id": "b09",
+      "section": "解释",
+      "lines": [
+        "直觉为什么错得这么离谱？"
+      ],
+      "emphasis": false,
+      "visual": "方阵中央亮起一个问号",
+      "en": "WHY IS INTUITION WRONG"
+    },
+    {
+      "id": "b10",
+      "section": "解释",
+      "lines": [
+        "因为你想的是：有没有人和“我”同一天生日。"
+      ],
+      "emphasis": false,
+      "visual": "一个光点高亮为“我”，向其余 22 个光点各连一条线",
+      "en": "SOMEONE LIKE ME"
+    },
+    {
+      "id": "b11",
+      "section": "解释",
+      "lines": [
+        "那只有 22 次机会，概率不到 6%。"
+      ],
+      "emphasis": false,
+      "visual": "22 条连线；角落数值 5.9%",
+      "en": "ONLY 22 CHANCES",
+      "data": {
+        "value": 5.86
+      }
+    },
+    {
+      "id": "b12",
+      "section": "解释",
+      "lines": [
+        "可题目问的是：任意两个人。"
+      ],
+      "emphasis": false,
+      "visual": "所有光点两两之间的连线逐渐出现，越来越密",
+      "en": "ANY TWO PEOPLE"
+    },
+    {
+      "id": "b13",
+      "section": "解释",
+      "lines": [
+        "23 个人，两两配对，一共 253 对。"
+      ],
+      "emphasis": true,
+      "visual": "连线全部出现，计数器滚动到 253",
+      "en": "253 PAIRS",
+      "data": {
+        "value": 253
+      }
+    },
+    {
+      "id": "b14",
+      "section": "解释",
+      "lines": [
+        "每一对撞上的机会都很小，",
+        "可 253 次机会叠在一起——"
+      ],
+      "emphasis": false,
+      "visual": "每条线轻微闪烁，整体亮度上升",
+      "en": "SMALL CHANCES ADD UP"
+    },
+    {
+      "id": "b15",
+      "section": "拓展",
+      "lines": [
+        "人越多，概率涨得越快。"
+      ],
+      "emphasis": false,
+      "visual": "概率曲线：横轴人数 1–70，标注 23 人 50.7%、30 人 70.6%、50 人 97.0%",
+      "en": "IT GROWS FAST",
+      "data": {
+        "points": {
+          "23": 50.73,
+          "30": 70.63,
+          "50": 97.04,
+          "70": 99.92
+        }
+      }
+    },
+    {
+      "id": "b16",
+      "section": "拓展",
+      "lines": [
+        "到 70 个人，几乎一定有。"
+      ],
+      "emphasis": true,
+      "visual": "曲线末端标注 99.9%",
+      "en": "SEVENTY: ALMOST CERTAIN"
+    },
+    {
+      "id": "b17",
+      "section": "余味",
+      "lines": [
+        "我们总是低估，巧合有多常见。"
+      ],
+      "emphasis": true,
+      "visual": "金句满屏",
+      "en": "COINCIDENCES ARE COMMON"
+    },
+    {
+      "id": "b18",
+      "section": "余味",
+      "lines": [
+        "所以下次遇到同一天生日的人——",
+        "那是缘分，也是数学。"
+      ],
+      "emphasis": false,
+      "visual": "EndCard：金句 + 频道名",
+      "en": "FATE, AND MATH"
+    }
+  ]
+}

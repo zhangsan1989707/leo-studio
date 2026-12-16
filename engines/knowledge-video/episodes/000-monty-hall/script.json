@@ -1,0 +1,463 @@
+{
+  "id": "000-monty-hall",
+  "template": "essay",
+  "style": "noir-gold",
+  "title": "三扇门，你会换吗？",
+  "title_options": [
+    "坚持第一感觉，真的更好吗？",
+    "三扇门，你会换吗？"
+  ],
+  "pace": {
+    "charsPerSec": 6.5,
+    "padSec": 0.6,
+    "minSec": 1.8,
+    "emphasisSec": 0.9
+  },
+  "cover_text": {
+    "main": "三扇门",
+    "second": "你会换吗？",
+    "highlight": "换"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "section": "钩子",
+      "lines": [
+        "两个选项，你犹豫了很久，"
+      ],
+      "emphasis": false,
+      "visual": "三扇门（代码绘制），中间一扇微微发光",
+      "en": "TWO OPTIONS, A LONG PAUSE"
+    },
+    {
+      "id": "b02",
+      "section": "钩子",
+      "lines": [
+        "最后还是选了第一感觉。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "YOU WENT WITH YOUR GUT"
+    },
+    {
+      "id": "b03",
+      "section": "钩子",
+      "lines": [
+        "坚持对，还是「改主意」对？"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "STAY, OR SWITCH?"
+    },
+    {
+      "id": "b04",
+      "section": "标题",
+      "lines": [
+        "三扇门，你会换吗？"
+      ],
+      "emphasis": true,
+      "visual": "片名卡",
+      "en": "THE MONTY HALL PROBLEM"
+    },
+    {
+      "id": "b05",
+      "section": "故事",
+      "lines": [
+        "1990 年，美国一份周末杂志的问答专栏。"
+      ],
+      "emphasis": false,
+      "visual": "年份戳 1990",
+      "en": "A MAGAZINE COLUMN, 1990"
+    },
+    {
+      "id": "b06",
+      "section": "故事",
+      "lines": [
+        "读者寄来一道题：三扇门，一扇后面是车。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "THREE DOORS, ONE CAR"
+    },
+    {
+      "id": "b07",
+      "section": "故事",
+      "lines": [
+        "你选一扇，主持人打开另一扇：是羊。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "THE HOST SHOWS A GOAT"
+    },
+    {
+      "id": "b08",
+      "section": "故事",
+      "lines": [
+        "要不要换成剩下那一扇？"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "SWITCH?"
+    },
+    {
+      "id": "b09",
+      "section": "故事",
+      "lines": [
+        "专栏作家回答：换，赢的机会翻倍。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "SHE SAID: SWITCH"
+    },
+    {
+      "id": "b10",
+      "section": "故事",
+      "lines": [
+        "她叫玛丽莲·沃斯·莎凡特。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "MARILYN VOS SAVANT"
+    },
+    {
+      "id": "b11",
+      "section": "故事",
+      "lines": [
+        "很快，她收到了约一万封来信——"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "ABOUT 10,000 LETTERS"
+    },
+    {
+      "id": "b12",
+      "section": "故事",
+      "lines": [
+        "大多数人说：她错了。"
+      ],
+      "emphasis": true,
+      "visual": "沿用上一画面",
+      "en": "MOST SAID SHE WAS WRONG"
+    },
+    {
+      "id": "b13",
+      "section": "故事",
+      "lines": [
+        "谁对？让电脑来玩。"
+      ],
+      "emphasis": false,
+      "visual": "画面转暗",
+      "en": "LET THE COMPUTER PLAY"
+    },
+    {
+      "id": "b14",
+      "section": "模型",
+      "lines": [
+        "同样的 1000 局，每局随机放车。"
+      ],
+      "emphasis": false,
+      "visual": "左右两根计数柱",
+      "en": "1,000 GAMES"
+    },
+    {
+      "id": "b15",
+      "section": "模型",
+      "lines": [
+        "你随便选一扇门，"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "YOU PICK A DOOR"
+    },
+    {
+      "id": "b16",
+      "section": "模型",
+      "lines": [
+        "主持人知道车在哪，一定打开羊门。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "THE HOST KNOWS"
+    },
+    {
+      "id": "b17",
+      "section": "模型",
+      "lines": [
+        "第一种玩法：永远不换。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "STRATEGY ONE: STAY"
+    },
+    {
+      "id": "b18",
+      "section": "模型",
+      "lines": [
+        "第二种玩法：永远换。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "STRATEGY TWO: SWITCH"
+    },
+    {
+      "id": "b19",
+      "section": "模型",
+      "lines": [
+        "1000 局打完——"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "AFTER 1,000 GAMES"
+    },
+    {
+      "id": "b20",
+      "section": "模型",
+      "lines": [
+        "不换的，赢了 345 局；"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "STAY: 345 WINS"
+    },
+    {
+      "id": "b21",
+      "section": "模型",
+      "lines": [
+        "换的，赢了 655 局。"
+      ],
+      "emphasis": true,
+      "visual": "沿用上一画面",
+      "en": "SWITCH: 655 WINS"
+    },
+    {
+      "id": "b22",
+      "section": "模型",
+      "lines": [
+        "几乎正好是 1/3 和 2/3。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "ONE THIRD, TWO THIRDS"
+    },
+    {
+      "id": "b23",
+      "section": "模型",
+      "lines": [
+        "因为第一次就选中车的机会，只有 1/3。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "YOUR FIRST PICK: 1/3"
+    },
+    {
+      "id": "b24",
+      "section": "模型",
+      "lines": [
+        "剩下的 2/3，都在另一扇门后。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "THE REST: 2/3"
+    },
+    {
+      "id": "b25",
+      "section": "模型",
+      "lines": [
+        "坚持，是在押那 1/3。"
+      ],
+      "emphasis": true,
+      "visual": "沿用上一画面",
+      "en": "STAYING BETS ON 1/3"
+    },
+    {
+      "id": "b26",
+      "section": "模型",
+      "lines": [
+        "更反直觉的是：如果主持人随手开门，"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "WHAT IF THE HOST GUESSES"
+    },
+    {
+      "id": "b27",
+      "section": "模型",
+      "lines": [
+        "碰巧开到羊，换和不换各赢一半左右。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "THEN IT'S ABOUT HALF"
+    },
+    {
+      "id": "b28",
+      "section": "模型",
+      "lines": [
+        "关键不是门，是主持人知道什么。"
+      ],
+      "emphasis": true,
+      "visual": "沿用上一画面",
+      "en": "IT'S WHAT THE HOST KNOWS"
+    },
+    {
+      "id": "b29",
+      "section": "历史",
+      "lines": [
+        "其实这道题，早就有人提过。"
+      ],
+      "emphasis": false,
+      "visual": "文献纸页",
+      "en": "IT WAS OLDER"
+    },
+    {
+      "id": "b30",
+      "section": "历史",
+      "lines": [
+        "1975 年，统计学家塞尔文在期刊上发表了它。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "STEVE SELVIN, 1975"
+    },
+    {
+      "id": "b31",
+      "section": "历史",
+      "lines": [
+        "名字来自一档电视游戏节目的主持人。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "NAMED AFTER A TV HOST"
+    },
+    {
+      "id": "b32",
+      "section": "历史",
+      "lines": [
+        "蒙提·霍尔问题。"
+      ],
+      "emphasis": true,
+      "visual": "沿用上一画面",
+      "en": "THE MONTY HALL PROBLEM"
+    },
+    {
+      "id": "b33",
+      "section": "历史",
+      "lines": [
+        "1991 年，《纽约时报》头版报道了这场争论。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "FRONT PAGE, 1991"
+    },
+    {
+      "id": "b34",
+      "section": "揭晓",
+      "lines": [
+        "现在，回到那一万封来信。"
+      ],
+      "emphasis": false,
+      "visual": "三扇门回到画面",
+      "en": "BACK TO THE LETTERS"
+    },
+    {
+      "id": "b35",
+      "section": "揭晓",
+      "lines": [
+        "她请老师们带学生动手做实验。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "TRY IT IN CLASS"
+    },
+    {
+      "id": "b36",
+      "section": "揭晓",
+      "lines": [
+        "三个纸杯，一枚硬币，玩上几十遍。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "CUPS AND A COIN"
+    },
+    {
+      "id": "b37",
+      "section": "揭晓",
+      "lines": [
+        "结果和电脑一样：换门赢得更多。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "SWITCHING WINS MORE"
+    },
+    {
+      "id": "b38",
+      "section": "揭晓",
+      "lines": [
+        "直觉会骗人，数字不会。"
+      ],
+      "emphasis": true,
+      "visual": "沿用上一画面",
+      "en": "INTUITION LIES. NUMBERS DON'T."
+    },
+    {
+      "id": "b39",
+      "section": "回到你",
+      "lines": [
+        "所以，下次遇到这三种时刻——"
+      ],
+      "emphasis": false,
+      "visual": "清单",
+      "en": "NEXT TIME"
+    },
+    {
+      "id": "b40",
+      "section": "回到你",
+      "lines": [
+        "① 有人帮你排除了选项：重新算一遍"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "RECOUNT"
+    },
+    {
+      "id": "b41",
+      "section": "回到你",
+      "lines": [
+        "② 想坚持第一感觉：先问为什么"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "ASK WHY"
+    },
+    {
+      "id": "b42",
+      "section": "回到你",
+      "lines": [
+        "③ 所有人都说你错：先做个实验"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "TEST IT"
+    },
+    {
+      "id": "b43",
+      "section": "结尾",
+      "lines": [
+        "那扇你犹豫过的门，"
+      ],
+      "emphasis": false,
+      "visual": "三扇门，选中的那扇亮起",
+      "en": "THAT DOOR YOU HESITATED AT"
+    },
+    {
+      "id": "b44",
+      "section": "结尾",
+      "lines": [
+        "换不换，别只听直觉。"
+      ],
+      "emphasis": true,
+      "visual": "EndCard",
+      "en": "DON'T JUST TRUST YOUR GUT"
+    }
+  ]
+}

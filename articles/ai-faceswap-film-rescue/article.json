@@ -1,0 +1,31 @@
+{
+  "slug": "ai-faceswap-film-rescue",
+  "topicId": "ai-faceswap-film-rescue",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "A",
+  "track": "bigtech_capital",
+  "title": "600万换一张脸！影视AI换脸一分钟3.1万，凭什么？",
+  "author": "Leohang",
+  "digest": "每当演员突发风波、待播大片面临压箱底，全网第一反应都是“AI换脸”。可为什么短剧AI换脸只要几十块一集，长剧救场却要烧掉600万、每分钟3.1万，还经常换出塑料假人感？一篇拆透影视级AI换脸的真实账本与技术真相。",
+  "template": "modern_minimal",
+  "collectionTag": "#AI与前沿科技深度",
+  "ctaKeyword": "",
+  "sourceUrl": "",
+  "score": 88,
+  "scheduleDateBjt": "",
+  "scheduleSlotBjt": "08:30",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "style": "bigtech_editorial",
+    "layout": "reuters_editorial",
+    "bgImage": "assets/photo-01-vfx-studio.jpg",
+    "fgImage": "",
+    "badge": "热点深挖 · AI影视账本",
+    "h1": "600万换一张脸！",
+    "h2": "影视AI换脸一分钟3.1万",
+    "h2Color": "#FBBF24",
+    "sub": "短剧只要50块，大片为何烧钱还穿帮？"
+  },
+  "photos": []
+}

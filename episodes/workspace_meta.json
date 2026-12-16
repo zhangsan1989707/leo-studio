@@ -1726,6 +1726,50 @@
         }
       },
       "legacyDetected": true
+    },
+    "freefall-skydive-alt": {
+      "platforms": {
+        "douyin": {
+          "published": true,
+          "publishedAt": "2026-12-16 19:55",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "recommendation": null,
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
     }
   },
   "customIdeas": [],
@@ -1757,8 +1801,15 @@
     "gemini-4-cache-savings": {
       "status": "published",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED123A_bhUum3ZgoOdEPUowik3re41fI6Ufb25d2SOp7YY_",
+      "pushedTitle": "Gemini 4连发3大省钱王炸！免费12小时缓存（附配置）",
       "pushedAtBjt": "2026-12-16 09:08 BJT",
       "pushedAtPst": "2026-12-15 17:08 PST",
+      "recommendation": {
+        "priority": "B",
+        "reason": "Gemini 4 免费 12 小时缓存省钱攻略（附配置），偏实用工具降本题材，随时可填晚间档空位。",
+        "benefit": "承接 Gemini 开发者搜索长尾，带来稳定的收藏与关键词回复互动。",
+        "timing": "工作日 20:00 BJT 备选"
+      },
       "publishedAtBjt": "2026-12-16",
       "checklist": {
         "originalDeclared": false,
@@ -1796,13 +1847,7 @@
         "unlockAtBjt": "",
         "remainingHours": 0.0
       },
-      "notes": "",
-      "recommendation": {
-        "priority": "B",
-        "reason": "Gemini 4 免费 12 小时缓存省钱攻略（附配置），偏实用工具降本题材，随时可填晚间档空位。",
-        "benefit": "承接 Gemini 开发者搜索长尾，带来稳定的收藏与关键词回复互动。",
-        "timing": "工作日 20:00 BJT 备选"
-      }
+      "notes": ""
     },
     "claude-code-context-85": {
       "status": "draft_pushed",
@@ -1912,8 +1957,15 @@
     "eight-giants-pqc-2027-deadline": {
       "status": "published",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED12y1c3KfMTkaYKp1n8icTd9dQXg3OOlBLLZkB7gtRgPiY",
+      "pushedTitle": "227位泰斗逼宫OpenAI！比RSA被破更狠的局来了",
       "pushedAtBjt": "2026-12-14 20:12 BJT",
       "pushedAtPst": "2026-12-14 04:12 PST",
+      "recommendation": {
+        "priority": "S",
+        "reason": "“八大巨头 2027 后量子密码死线”稀缺深度热点，紧迫感强、信息差大，自带高客单科技人群关注。",
+        "benefit": "极高的行业群转发率 + 科技商业高 RPM 流量主变现，强化账号「硅谷算力与安全深度」壁垒。",
+        "timing": "今明两日早盘 08:30 BJT"
+      },
       "publishedAtBjt": "2026-12-15 08:11",
       "checklist": {
         "originalDeclared": false,
@@ -1951,13 +2003,7 @@
         "unlockAtBjt": "",
         "remainingHours": 0.0
       },
-      "notes": "",
-      "recommendation": {
-        "priority": "S",
-        "reason": "“八大巨头 2027 后量子密码死线”稀缺深度热点，紧迫感强、信息差大，自带高客单科技人群关注。",
-        "benefit": "极高的行业群转发率 + 科技商业高 RPM 流量主变现，强化账号「硅谷算力与安全深度」壁垒。",
-        "timing": "今明两日早盘 08:30 BJT"
-      }
+      "notes": ""
     },
     "rtx5090-6499-memory-famine": {
       "status": "draft_pushed",
@@ -2065,6 +2111,7 @@
     "ercot-67pct-phantom-datacenters": {
       "status": "published",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED1246sfGdAvWKcvEn5krN8WUQbPE9RZe1HY8yPZwgBKj3K",
+      "pushedTitle": "刚刚查实！近七成美国AI机房零客户，谁逼普通人交电费？",
       "pushedAtBjt": "2026-12-15 10:24 BJT",
       "pushedAtPst": "2026-12-14 18:24 PST",
       "publishedAtBjt": "2026-12-16",
@@ -2106,6 +2153,13 @@
       },
       "notes": "",
       "recommendation": null
+    },
+    "ai-faceswap-film-rescue": {
+      "status": "draft_pushed",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED121juGDLPCNubowH8O91qid_WErA38EkGzfSP0GPt88GP",
+      "pushedTitle": "600万换一张脸！影视AI换脸一分钟3.1万，凭什么？",
+      "pushedAtBjt": "2026-12-16 17:24 BJT",
+      "pushedAtPst": "2026-12-16 01:24 PST"
     }
   },
   "dismissedRecommendations": [],

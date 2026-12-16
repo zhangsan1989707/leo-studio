@@ -237,14 +237,24 @@ export const App: React.FC = () => {
           </button>
         </div>
 
-        {activeSlug && (
-          <div className="nav-group">
-            <div className="nav-label">当前编辑</div>
-            <button className={`nav-item ${page === 'episode' ? 'active' : ''}`} onClick={() => setPage('episode')}>
-              <span className="truncate">🎬 {activeSlug}</span>
-            </button>
-          </div>
-        )}
+        {activeSlug && (() => {
+          const activeEp = episodes.find((e) => e.slug === activeSlug);
+          const isActivePublished = Boolean(
+            activeEp && (
+              activeEp.render.outBucket === 'published'
+              || activeEp.meta.platforms.douyin.published
+              || activeEp.meta.platforms.wechat.published
+            )
+          );
+          return (
+            <div className="nav-group">
+              <div className="nav-label">{isActivePublished ? '当前查看（已发布）' : '当前编辑'}</div>
+              <button className={`nav-item ${page === 'episode' ? 'active' : ''}`} onClick={() => setPage('episode')}>
+                <span className="truncate">{isActivePublished ? '✅' : '🎬'} {activeSlug}</span>
+              </button>
+            </div>
+          );
+        })()}
 
         <div className="sidebar-footer">
           <button
@@ -420,7 +430,7 @@ export const App: React.FC = () => {
                   onStartY2dClip={(p) => runTask(() => api.startY2dClip(p))}
                   onCleanY2dTemp={(slug) => runTask(() => api.cleanY2dTemp(slug))}
                   onOpenStudio={handleOpenStudio}
-                  onOverviewDirty={() => {}}
+                  onOverviewDirty={loadOverview}
                   onTaskStarted={trackTask}
                 />
               )}

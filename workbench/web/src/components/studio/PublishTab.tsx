@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useState } from 'react';
 import { api } from '../../api';
+import { patchEpisode } from '../../store';
 import type { EpisodeDetailResponse, EpisodeMeta, TaskRecord } from '../../types';
 import { IconCheck, IconFolder, IconImage, IconPlay, IconRotateCcw, IconUploadCheck } from '../Icons';
 
@@ -186,7 +187,9 @@ export const PublishTab: React.FC<Props> = ({
                 <span className="ep-slug">📁 {summary.render.outRelPath || `out/${slug}`}</span>
               </div>
               <div className="text-sm text-muted mt-4">
-                手工上传完平台后，点右侧「标为已发并归档」自动将文件夹移入 out/已发布/{slug}-已发布
+                {(summary.render.outBucket || 'pending') === 'pending'
+                  ? `手工上传完平台后，点右侧「标为已发并归档」自动将文件夹移入 out/已发布/${slug}-已发布`
+                  : `✅ 已归档至 ${summary.render.outRelPath || `out/已发布/${slug}-已发布`}（已从待发队列移出，如需重发可点右侧「移回待发」）`}
               </div>
             </div>
             <div className="flex gap-8">
@@ -199,6 +202,7 @@ export const PublishTab: React.FC<Props> = ({
                         setConfirmPublish(false);
                         try {
                           const res = await api.markPublished(slug, { platform: summary.primaryPlatform, moveDir: true });
+                          if (res?.summary) patchEpisode(res.summary);
                           await onReloadEpisode();
                           onToast(res.movedTo ? `✅ 已标记发布并归档至 ${res.movedTo}` : '✅ 已标记发布');
                         } catch (err: any) { onToast(`❌ ${err.message}`); }
@@ -222,6 +226,7 @@ export const PublishTab: React.FC<Props> = ({
                   onClick={async () => {
                     try {
                       const res = await api.unpublish(slug);
+                      if (res?.summary) patchEpisode(res.summary);
                       await onReloadEpisode();
                       onToast(res.movedTo ? `↩️ 已移回 ${res.movedTo}` : '↩️ 已移回待发');
                     } catch (err: any) { onToast(`❌ ${err.message}`); }

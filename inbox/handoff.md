@@ -1,45 +1,72 @@
 ## 执行单 (HANDOFF)
 
 ### 1. 目标
-配合 `leo-studio` 2.0（阶段 0–5 已全部落地并通过代码回归）完成三项**严格只读 / 本地重启**收尾操作：
-1. 重启 `:4180` 本地工作台并执行四平台「一键同步数据」与每日诊断，使刚修复的 `scripts/browser_dashboard_sync.py` 与阶段 4 新打包的「Growth Intelligence · 14天北极星与爆款率」前端卡片生效（修复视频号 `recommend48h` 错映射、修复抖音 `s.play_count` vs `m.view_count` 口径冲突、将头条号 `toutiao` 正式并入当日快照）。
-2. 在抖音创作者中心**只读**核查两条播放异常作品（`7717500841699183922`、`7715619360248778025`）是否存在审核、重复内容或限流提示，脱敏写入 `out/analytics/douyin_anomaly_check.json`。
+在浏览器中完成今晚（2026-12-16）两支已渲染成片的平台后台上传、封面配置与文案填写（**全部成片、封面与文案已在本地落盘并通过质检，无需重新渲染或修改任何代码/素材**）：
+1. **抖音号（`leohang` · `EXP-W1-DY-ALT` #1）**：上传 `freefall-skydive-alt`（建议 19:30 发布或存草稿待确认）。
+2. **微信视频号（`leohang·现象背面` · `EXP-W1-WX-WHY` #1）**：上传 `why-humans-need-salt`（建议 21:00 发布或存草稿待确认）。
 
 ### 2. 文件变更
-- `out/analytics/snapshots/YYYY-MM-DD.json`（由工作台一键同步自动刷新）
-- `out/analytics/daily_diagnosis.json` & `out/analytics/daily_diagnosis.md`（由 `daily_growth_audit.py` 自动刷新）
-- `out/analytics/douyin_anomaly_check.json`（新建/覆盖，仅记录脱敏状态与提示文案，严禁含 Cookie/Token）
+无（两支视频的成片、封面、发布文案均已在桌面端落盘验收完毕，严禁改动任何脚本或重跑渲染）。
 
 ### 3. 终端命令
-在 `/Users/USER/project/leo-studio` 目录执行：
-```bash
-npm run workbench:restart
-/opt/homebrew/bin/python3.13 scripts/dashboard_sync.py
-/opt/homebrew/bin/python3.13 scripts/daily_growth_audit.py
-```
+无（仅执行下方浏览器操作；如抖音侧希望先用脚本半自动填充，也可直接走浏览器操作，不强求跑 CLI）。
 
 ### 4. 浏览器 / 桌面操作
-1. 如 `dashboard_sync.py` 返回某平台 `auth_required`，提示用户扫码后再重试（绝不绕过验证）。
-2. 通过 `ego-browser` 只读打开 `https://creator.douyin.com/creator-micro/content/manage`，定位以下两条作品（严禁点击编辑/删除/隐藏/置顶等任何写操作）：
-   - `7717500841699183922`（标题含「12.3万星神器！让AI自己打开网页替你干活」）
-   - `7715619360248778025`（标题含「6.2万星神器！本地免费克隆声音配音」）
-3. 记录页面上显示的真实播放量、状态标签、以及是否有「不适宜推荐 / 审核中 / 搬运重复 / 仅粉丝可见」等任何异常提示，按如下 JSON 格式写入 `/Users/USER/project/leo-studio/out/analytics/douyin_anomaly_check.json`：
-```json
-{
-  "checkedAtBjt": "YYYY-MM-DD HH:MM:SS",
-  "items": [
-    {
-      "awemeId": "7717500841699183922",
-      "title": "...",
-      "uiViews": null,
-      "statusTag": "...",
-      "warningNotice": null
-    }
-  ]
-}
+
+#### 任务 A：抖音创作者中心发布 `freefall-skydive-alt`
+- **目标网址**：`https://creator.douyin.com/creator-micro/content/upload`（如未登录，暂停提示人工扫码登录）
+- **上传视频**：`/Users/USER/project/leo-studio/out/freefall-skydive-alt/freefall-skydive-alt_final.mp4`
+- **设置封面（务必手动上传，绝不用系统截帧）**：`/Users/USER/project/leo-studio/out/freefall-skydive-alt/freefall-skydive-alt_cover.jpeg`
+- **作品标题（29 字，完整复制）**：
+  `OpenAI控电脑月费百刀？这个免费开源平替不抢鼠标还零元跑`
+- **作品简介 + 话题标签（整段复制，注意末尾 `#Mac技巧 ` 保留半角空格以正确触发标签胶囊）**：
+```text
+OpenAI Skydive 需要月费 100 美元 Pro 会员且锁死自家模型，MIT 开源替代项目 walidboulanouar/freefall 支持任意云端或本地离线模型零元运行，具备后台不抢鼠标模式、代码级安全确认与 MCP 联动。
+
+核心看点：
+• GitHub 搜索 walidboulanouar/freefall（MIT 免费开源）
+• 支持任意大模型 + 本地 Ollama 零元跑，后台模式不抢鼠标
+• 正式版支持 macOS 14+，发消息/删文件前本地代码强制确认
+
+#GitHub #开源工具 #效率神器 #AI工具 #Mac技巧 
 ```
-4. 完成后关闭临时 TaskSpace，保留用户原窗口不变。
+- **避坑勾选**：
+  - 话题标签确认 `#GitHub` 在首位，**严禁**添加 `#作品由ai生成` 或英文 slug 标签。
+  - 若有「自主声明」选项按需勾选即可，不要写进正文/标签。
+- **人工确认节点**：填写完标题、简介、标签与封面后，设为 **定时发布 19:30**（若当前已过 19:30 则保持立即发布前状态），**点击最终「发布」按钮前暂停等待用户确认**。
+- **发后 1 分钟冷启动（用户确认发布后执行）**：在视频评论区发出并置顶首评：
+  `你平时主力机是 Mac 还是 Windows？想领仓库地址评论区回【开源】`
+
+#### 任务 B：微信视频号助手发布 `why-humans-need-salt`
+- **目标网址**：`https://channels.weixin.qq.com/platform/post/create`（如未登录，暂停提示人工扫码登录）
+- **上传视频**：`/Users/USER/project/leo-studio/out/why-humans-need-salt/why-humans-need-salt_final.mp4`
+- **设置封面（务必手动上传）**：
+  - 主封面：`/Users/USER/project/leo-studio/out/why-humans-need-salt/why-humans-need-salt_cover.jpeg`（若弹窗要求 3:4 / 4:3 / 6:7 裁剪图，同目录下已有 `cover_shipinhao_3x4.png`、`cover_shipinhao_4x3.png`、`cover_shipinhao_6x7.png` 可直接对应上传）
+- **短标题（严格 13 字，无违规标点，直接填入「短标题」栏）**：
+  `为什么人必须吃盐而动物不用`
+- **视频描述 + 话题标签（整段复制）**：
+```text
+为什么人三天不吃盐就没劲，可野生动物一辈子不做饭却活得好好的？
+为什么人类每天都要炒菜放盐，缺盐会虚弱抽筋，而自然界的动物似乎从来不吃盐？拆解食肉与食草动物的隐蔽补盐方式、人类发达汗腺与农耕饮食带来的钠流失机制，以及进化留给现代人的咸味悖论。
+
+核心要点：
+• 动物也必须补盐：肉食靠血肉，草食靠舔盐碱与矿石
+• 人类更缺盐：谷物低钠 + 全身汗腺排汗流失快
+• 进化错配：远古救命的嗜咸本能，遇上了廉价食盐时代
+
+👍 涨知识了点个「推荐」，让更多朋友看到！
+👉 转给身边好奇心爆棚的朋友，考考他知不知道这个冷知识！
+💬 你平时吃饭偏清淡，还是无咸不欢？评论区聊聊你的口味习惯！
+
+#冷知识 #生物科普 #进化心理学 #生活常识 #科学图鉴 
+```
+- **发布页必勾选配置**：
+  - 勾选底部 **「声明原创」**
+  - **清空城市位置**（不限制同城池）
+  - 添加到合集：**「极端物理与冷知识奇观」**（若无此合集可跳过或归入科普类合集）
+- **人工确认节点**：填写完视频、封面、短标题、描述与原创勾选后，设为 **定时发布 21:00**（或保持待发布状态），**点击最终「发表」按钮前暂停等待用户确认**。
 
 ### 5. 验收标准
-- `out/analytics/dashboard_registry.json` 中 `douyin`、`wechat_channels`、`wechat_mp`、`toutiao` 四平台均完成同步（头条已入快照）；视频号最新条目 `recommend48h` 为 `null`。
-- `out/analytics/douyin_anomaly_check.json` 生成且为合法 JSON，不含任何凭据或 Cookie。
+- **抖音**：成片 `freefall-skydive-alt_final.mp4` 上传 100%，自定义封面生效，标题 29 字无截断，5 个 `#标签` 全部成功识别为蓝色标签胶囊，停在最终确认/定时 19:30 状态（确认发布后置顶首评已发出）。
+- **视频号**：成片 `why-humans-need-salt_final.mp4` 上传 100%，自定义封面生效，短标题 `为什么人必须吃盐而动物不用` 无报错，已勾选「声明原创」且清空位置，停在最终确认/定时 21:00 状态。
+- **异常处理**：若任一平台出现登录失效、上传失败或按钮元素定位异常，**立即停止**，不要自行重试或修改本地文件，仅回传页面报错截图/核心错误日志即可。

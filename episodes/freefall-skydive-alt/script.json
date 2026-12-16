@@ -1,0 +1,307 @@
+{
+  "slug": "freefall-skydive-alt",
+  "title": "OpenAI控电脑月费百刀？这个免费开源平替不抢鼠标还零元跑",
+  "shortTitle": "百刀语音控电脑免费开源平替",
+  "coverTitle": [
+    "百刀控电脑",
+    "免费开源平替"
+  ],
+  "coverImage": "episodes/freefall-skydive-alt/images/hero-macbook.jpg",
+  "coverChips": [
+    {
+      "icon": "💸",
+      "label": "省$100/月",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "🖱️",
+      "label": "后台不抢鼠标",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🔒",
+      "label": "双Esc秒急停",
+      "color": "#F87171"
+    },
+    {
+      "icon": "🧩",
+      "label": "支持本地模型",
+      "color": "#34D399"
+    }
+  ],
+  "topic": "OpenAI Skydive 需要月费 100 美元 Pro 会员且锁死自家模型，MIT 开源替代项目 walidboulanouar/freefall 支持任意云端或本地离线模型零元运行，具备后台不抢鼠标模式、代码级安全确认与 MCP 联动。",
+  "tags": [
+    "GitHub",
+    "开源工具",
+    "效率神器",
+    "AI工具",
+    "Mac技巧"
+  ],
+  "pinQuestion": "你平时主力机是 Mac 还是 Windows？想领仓库地址评论区回【开源】",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "leohang",
+  "accountTag": "AI TOOLS",
+  "theme": "terminal",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "auto",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "brollQueries": [
+    "macbook desktop",
+    "laptop screen",
+    "apple computer",
+    "workspace monitor"
+  ],
+  "assetSource": {
+    "github": "walidboulanouar/freefall"
+  },
+  "sources": [
+    "https://github.com/walidboulanouar/freefall",
+    "https://walidboulanouar.github.io/freefall/"
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "别再花七百块一个月买语音控电脑了！这个免费开源平替，一句话帮你点按钮填表格，还完全不抢鼠标。",
+      "visual": {
+        "kicker": "免费开源平替 · 省下 $100/月",
+        "emphasis": [
+          "七百块一个月",
+          "免费开源平替",
+          "完全不抢鼠标"
+        ],
+        "redWords": [
+          "七百块一个月",
+          "不抢鼠标"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/freefall-skydive-alt/images/hero-macbook.jpg",
+            "episodes/freefall-skydive-alt/images/freefall-01.jpg"
+          ],
+          "fallbackImage": "episodes/freefall-skydive-alt/images/hero-macbook.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "GitHub: walidboulanouar/freefall",
+          "muted": true,
+          "src": "episodes/freefall-skydive-alt/videos/broll-01.mp4"
+        },
+        "lines": [
+          {
+            "text": "月费百刀语音控电脑？",
+            "tone": "white",
+            "at": "七百块一个月"
+          },
+          {
+            "text": "开源免费平替不抢鼠标",
+            "tone": "yellow",
+            "at": "完全不抢鼠标"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "七百块一个月",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "完全不抢鼠标",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-versus-cost",
+      "type": "versus",
+      "narration": "官方版必须开百刀会员，还只锁死自家模型。而开源项目 Freefall 采用 MIT 协议免费用，随便接主流大模型，连本地模型都能零元跑。",
+      "visual": {
+        "kicker": "核心对比 · 价格与模型自由",
+        "title": "Skydive vs 开源平替",
+        "titleAt": "Freefall",
+        "bgImage": "episodes/freefall-skydive-alt/images/freefall-02.jpg",
+        "emphasis": [
+          "百刀会员",
+          "MIT",
+          "零元跑"
+        ],
+        "redWords": [
+          "百刀会员",
+          "零元跑"
+        ],
+        "left": {
+          "title": "OpenAI Skydive",
+          "value": "$100/月",
+          "at": "百刀会员",
+          "points": [
+            {
+              "text": "需 ChatGPT Pro 付费席位",
+              "at": "百刀会员"
+            },
+            {
+              "text": "闭源且仅限 OpenAI 模型",
+              "at": "锁死自家模型"
+            }
+          ]
+        },
+        "right": {
+          "title": "Freefall 开源平替",
+          "value": "0元开源",
+          "at": "Freefall",
+          "points": [
+            {
+              "text": "MIT 协议免费商用",
+              "at": "MIT"
+            },
+            {
+              "text": "接 Claude/Gemini/本地模型",
+              "at": "零元跑"
+            }
+          ]
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "Freefall",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "零元跑",
+            "volume": 0.6
+          }
+        ]
+      },
+      "prePauseFrames": 5
+    },
+    {
+      "id": "scene-3-media-safety",
+      "type": "media",
+      "narration": "最狠的是后台模式：通过系统无障碍接口在后台点按钮，你的鼠标指针根本不动，照常干别的活。删文件付款前代码强制弹窗确认，连按两下退出键秒停。",
+      "visual": {
+        "kicker": "界面预览 · 后台执行与安全阀",
+        "title": "后台不抢鼠标 + 代码级急停",
+        "titleAt": "后台模式",
+        "bgImage": "episodes/freefall-skydive-alt/images/freefall-03.jpg",
+        "emphasis": [
+          "后台模式",
+          "鼠标指针根本不动",
+          "强制弹窗确认",
+          "秒停"
+        ],
+        "redWords": [
+          "强制弹窗确认",
+          "秒停"
+        ],
+        "media": {
+          "src": "episodes/freefall-skydive-alt/images/freefall-03.jpg",
+          "aspect": "16:9",
+          "badge": "🛡️ Background 后台模式界面预览",
+          "caption": "支持 Dry-run 演练与 Background 后台执行，可屏蔽密码管理器截屏",
+          "pan": "zoom-in",
+          "at": "后台模式"
+        },
+        "explain": {
+          "text": "高风险操作由本地代码强拦截，连按两次 Esc 立即释放键鼠并中止",
+          "at": "强制弹窗确认"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "鼠标指针根本不动",
+            "volume": 0.55
+          }
+        ]
+      },
+      "prePauseFrames": 5
+    },
+    {
+      "id": "scene-4-media-bounds",
+      "type": "media",
+      "narration": "客观说下边界：它开源两天冲上一万星，目前正式支持 macOS 14 以上，Windows 和 Linux 还在预览版，还能接 MCP 给编程助手调用。",
+      "visual": {
+        "kicker": "客观边界 · 系统支持与生态",
+        "title": "macOS 正式可用 · 附带 MCP",
+        "titleAt": "macOS",
+        "bgImage": "episodes/freefall-skydive-alt/images/freefall-01.jpg",
+        "emphasis": [
+          "一万星",
+          "macOS 14",
+          "预览版",
+          "MCP"
+        ],
+        "redWords": [
+          "预览版"
+        ],
+        "engagePrompt": {
+          "text": "👍 点赞收藏防走丢 · 评论区回【开源】领仓库名 👇",
+          "at": "MCP",
+          "icon": "⚡",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/freefall-skydive-alt/images/freefall-01.jpg",
+          "aspect": "16:9",
+          "badge": "📦 GitHub: walidboulanouar/freefall",
+          "caption": "需授予录屏与辅助功能权限；支持 Claude Code / Cursor 通过 MCP 调用",
+          "pan": "zoom-in",
+          "at": "macOS"
+        },
+        "explain": {
+          "text": "Win/Linux 处于预览阶段，首次启动提供免 Key 离线 Demo 演练模式",
+          "at": "预览版"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "MCP",
+            "volume": 0.5
+          }
+        ]
+      },
+      "prePauseFrames": 5
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "仓库名放屏幕和置顶了。你最想让 AI 后台帮你干哪件重复活？评论区聊聊。",
+      "visual": {
+        "kicker": "leohang · 开源平替实验室",
+        "bgImage": "episodes/freefall-skydive-alt/images/hero-macbook.jpg",
+        "emphasis": [
+          "仓库名",
+          "重复活",
+          "评论区聊聊"
+        ],
+        "engagePrompt": {
+          "text": "评论区回【开源】拿地址 · 关注 leohang 看更多免费平替 👇",
+          "at": "评论区聊聊",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 搜索 walidboulanouar/freefall（MIT 免费开源）",
+            "tone": "yellow"
+          },
+          {
+            "text": "支持任意大模型 + 本地 Ollama 零元跑，后台模式不抢鼠标",
+            "tone": "cyan"
+          },
+          {
+            "text": "正式版支持 macOS 14+，发消息/删文件前本地代码强制确认",
+            "tone": "green"
+          }
+        ],
+        "question": "你最想让 AI 后台帮你干哪件重复活？评论区聊！",
+        "cta": "点赞收藏 · 关注 leohang"
+      }
+    }
+  ]
+}

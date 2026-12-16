@@ -109,6 +109,41 @@ _AI_TOOLS_KEYWORDS = (
 
 _COMPLIANCE_RULES_CACHE: dict | None = None
 _DEFAULT_WX_ALLOWED_SYMBOLS = "《》“”‘’\"\"''：:+＋？?%％℃ "
+_GENERIC_AI_TOOLS_BROLL = {"computer", "coding", "technology", "server", "typing", "office"}
+_REAL_SHOT_CLAIM_RE = re.compile(r"(?:实拍效果|真实拍摄|实机实拍|现场实拍|实拍图|实拍画面|实拍)")
+_RENDERED_ASSET_HINTS = ("render", "mockup", "concept", "illust", "synthetic", "diagram", "card", "poster", "cover", "after", "ui")
+
+
+def _collect_visual_display_texts(visual: dict) -> list[str]:
+    """Collect visible on-screen text labels from a scene's visual object."""
+    texts: list[str] = []
+    for k in ("title", "subtitle", "tag", "badge", "heading", "label"):
+        if isinstance(visual.get(k), str) and visual[k].strip():
+            texts.append(visual[k].strip())
+    for k in ("caption", "summaryCard", "verdict", "quote", "media"):
+        obj = visual.get(k)
+        if isinstance(obj, dict):
+            for sk in ("text", "caption", "title", "label"):
+                if isinstance(obj.get(sk), str) and obj[sk].strip():
+                    texts.append(obj[sk].strip())
+    if isinstance(visual.get("beforeAfter"), dict):
+        ba = visual["beforeAfter"]
+        for sk in ("title", "beforeLabel", "afterLabel", "subtitle"):
+            if isinstance(ba.get(sk), str) and ba[sk].strip():
+                texts.append(ba[sk].strip())
+    if isinstance(visual.get("showcase"), dict):
+        sc = visual["showcase"]
+        for sk in ("name", "tagline", "badge"):
+            if isinstance(sc.get(sk), str) and sc[sk].strip():
+                texts.append(sc[sk].strip())
+    if isinstance(visual.get("collage"), dict) and isinstance(visual["collage"].get("headline"), str):
+        texts.append(visual["collage"]["headline"].strip())
+    for line in visual.get("lines") or []:
+        if isinstance(line, dict) and isinstance(line.get("text"), str) and line["text"].strip():
+            texts.append(line["text"].strip())
+        elif isinstance(line, str) and line.strip():
+            texts.append(line.strip())
+    return texts
 
 
 def _norm_text(s: str) -> str:
@@ -340,11 +375,16 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
     slug_val = str(ep.get("slug") or script_path.parent.name)
 
     title_str = str(ep.get("title", "")).strip()
-    if track == "ai_tools" and title_str:
-        head_title = title_str[:8].lower()
-        if "万星" not in head_title and "k星" not in head_title and "千星" not in head_title:
+    _star_re = re.compile(r"(\d+(?:\.\d+)?)\s*(?:万星|k星|千星|stars?)", re.IGNORECASE)
+    if track == "ai_tools":
+        if title_str and _star_re.search(title_str):
             warnings.append(
-                "[ai_tools 锚点] 标题前 5~8 字建议带「X万星」权威锚点（实测可稳定 5s 完播率在 39%~50%）"
+                "[ai_tools 开头规范] 标题含星数锚点（实测近14天「万星」标题中位跌至477；按 STYLE_GUIDE 请把收益/平替/痛点放标题，星数移至 35~45s 边界段口播轻背书）"
+            )
+        cover_blob = " ".join(cover_lines)
+        if cover_blob and _star_re.search(cover_blob):
+            warnings.append(
+                "[ai_tools 封面规范] coverTitle 主大字含星数（建议改成痛点/免费平替结果；≥5万星仅可放封面角落小字背书）"
             )
 
     short_title = str(ep.get("shortTitle") or "").strip()
@@ -532,7 +572,7 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
         ):
             errors.append(f"[{sid}] beforeafter 分镜缺少 visual.beforeAfter 必填字段")
 
-        # 素材图片分辨率预检：标记最大边 < 1080px 的低清图，避免 1080p 渲染发糊
+        # 素材图片存在性与分辨率预检：标记缺失图与最大边 < 1080px 的低清图
         img_srcs: list[str] = []
         if isinstance(visual.get("media"), dict) and visual["media"].get("src"):
             img_srcs.append(str(visual["media"]["src"]))
@@ -542,6 +582,14 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
             for fi in visual["video"].get("fallbackImages") or []:
                 if fi:
                     img_srcs.append(str(fi))
+        if isinstance(visual.get("collage"), dict):
+            for ci in visual["collage"].get("items") or []:
+                if isinstance(ci, dict) and ci.get("src"):
+                    img_srcs.append(str(ci["src"]))
+        if isinstance(visual.get("showcase"), dict) and visual["showcase"].get("uiImage"):
+            img_srcs.append(str(visual["showcase"]["uiImage"]))
+        if isinstance(visual.get("beforeAfter"), dict) and visual["beforeAfter"].get("afterImage"):
+            img_srcs.append(str(visual["beforeAfter"]["afterImage"]))
         if visual.get("bgImage"):
             img_srcs.append(str(visual["bgImage"]))
         if img_srcs:
@@ -549,21 +597,59 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
                 from PIL import Image as _PILImage
             except Exception:
                 _PILImage = None
-            if _PILImage is not None:
-                for rel_img in img_srcs:
-                    if rel_img.startswith(("http://", "https://", "TODO")):
+            seen_imgs: set[str] = set()
+            has_asset_source = isinstance(ep.get("assetSource"), dict)
+            for rel_img in img_srcs:
+                if rel_img in seen_imgs or rel_img.startswith(("http://", "https://", "TODO")):
+                    continue
+                seen_imgs.add(rel_img)
+                if Path(rel_img).suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp"}:
+                    continue
+                abs_img = PUBLIC_DIR / rel_img
+                root_img = ROOT_DIR / rel_img
+                if not abs_img.is_file():
+                    if root_img.is_file():
+                        warnings.append(
+                            f"[{sid}] 图片仅存在于项目根目录 {rel_img}，尚未同步到 public/{rel_img}（渲染前需确保 Step 0 同步）"
+                        )
+                        abs_img = root_img
+                    elif not has_asset_source:
+                        warnings.append(f"[{sid}] 引用的本地图片缺失: public/{rel_img}")
                         continue
-                    abs_img = PUBLIC_DIR / rel_img
-                    if abs_img.is_file() and abs_img.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
-                        try:
-                            with _PILImage.open(abs_img) as _im:
-                                iw, ih = _im.size
-                            if max(iw, ih) < 1080:
-                                warnings.append(
-                                    f"[{sid}] 图片分辨率偏低 ({iw}x{ih}): {rel_img}（建议 ≥1080px，避免抖音压缩后发糊）"
-                                )
-                        except Exception:
-                            pass
+                    else:
+                        continue
+                if _PILImage is not None and abs_img.is_file():
+                    try:
+                        with _PILImage.open(abs_img) as _im:
+                            iw, ih = _im.size
+                        if max(iw, ih) < 1080:
+                            warnings.append(
+                                f"[{sid}] 图片分辨率偏低 ({iw}x{ih}): {rel_img}（建议 ≥1080px，避免抖音压缩后发糊）"
+                            )
+                    except Exception:
+                        pass
+
+        # 素材真实性校验：画面标注「实拍/实拍效果」但未使用真实录屏/实拍视频时告警
+        vis_texts = _collect_visual_display_texts(visual)
+        if vis_texts:
+            vis_blob = " ".join(vis_texts)
+            claim_match = _REAL_SHOT_CLAIM_RE.search(vis_blob)
+            if claim_match:
+                video_src = str((visual.get("video") or {}).get("src") or "").strip().lower()
+                has_real_demo_video = (
+                    bool(video_src)
+                    and Path(video_src).suffix in {".mp4", ".mov", ".webm"}
+                    and not Path(video_src).name.startswith("broll-")
+                )
+                looks_rendered_img = any(
+                    any(h in Path(src).stem.lower() for h in _RENDERED_ASSET_HINTS)
+                    for src in img_srcs
+                )
+                if not has_real_demo_video or looks_rendered_img:
+                    warnings.append(
+                        f"[{sid}] [素材真实性红线] 画面文案标注了「{claim_match.group(0)}」，但当前分镜未使用真实录屏/实拍视频"
+                        "（仅引用渲染图/概念图/静态图），极易被观众挑刺，请改为「效果示意 / 界面预览 / 模拟对比」或替换为实机录屏"
+                    )
 
         if stype == "stickman" and not (
             isinstance(visual.get("stickman"), dict) and visual["stickman"].get("beats")
@@ -624,6 +710,28 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
                     if _norm_text(str(kw)) not in nar_norm:
                         warnings.append(f"[{sid}] {kw_field}={kw!r} 未在 narration 中匹配到（字幕不会高亮）")
 
+    # ai_tools 素材防跑偏：使用自动 B-roll 时必须提供主题专属 brollQueries
+    if track == "ai_tools":
+        uses_auto_broll = any(
+            isinstance(s, dict)
+            and s.get("type") == "video"
+            and (
+                not str(((s.get("visual") or {}).get("video") or {}).get("src") or "").strip()
+                or Path(str(((s.get("visual") or {}).get("video") or {}).get("src") or "")).name.startswith("broll-")
+            )
+            for s in scenes
+        )
+        raw_broll_q = [str(q).strip() for q in (ep.get("brollQueries") or []) if str(q).strip()]
+        if uses_auto_broll and not raw_broll_q:
+            warnings.append(
+                "[ai_tools 素材防跑偏] 未配置主题专属 brollQueries：broll_fetcher 将拒绝回退到通用电脑/敲键盘素材，"
+                "请补充与具体软件/硬件强相关的英文 brollQueries，或改用官方实机录屏/界面图"
+            )
+        elif raw_broll_q and all(q.lower() in _GENERIC_AI_TOOLS_BROLL for q in raw_broll_q):
+            warnings.append(
+                f"[ai_tools 素材防跑偏] brollQueries={raw_broll_q} 全为通用电脑/办公词，易拉出与主题无关的老素材，请替换为具体产品/场景词"
+            )
+
     # 互动破流质检：拦截弱互动提问 & 鼓励在正片/片尾配置 visual.engagePrompt 弹幕胶囊
     pin_q = str(ep.get("pinQuestion") or "").strip()
     outro_q = next(
@@ -638,15 +746,60 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
             f"互动提问偏弱（{eff_q!r}）：开放式提问转化极低（实测评论率 <0.05%），建议改为「A还是B二选一 / 干过扣1没干过扣2 / 考考朋友」句式"
         )
 
-    # 首镜前 8 字禁英文黑话 + 口播红线词扫描 + 互动指令撞车 + sfxCues 节奏检查
+    # 首镜前 8 字禁英文黑话 + Phase 3 钩子/寒暄/封面一致/片尾防流失质检（全部为 WARN，不阻断渲染）
     if scenes and isinstance(scenes[0], dict):
         first_nar = str(scenes[0].get("narration") or "").strip()
-        if track == "ai_tools" and first_nar:
-            head_8 = _norm_text(first_nar)[:8]
-            en_jargon = [w for w in re.findall(r"[a-z]{3,}", head_8) if w not in ("app",)]
-            if en_jargon:
+        if first_nar:
+            if re.match(r"^(?:大家好|哈喽|嗨|欢迎来到|今天我们|今天来聊|本期视频|这期视频|接下来我们)", first_nar):
                 warnings.append(
-                    f"[2s跳出红线] 首镜前 8 字含英文技术词 {', '.join(en_jargon)}（建议用「刚刚飙破X万星+中文痛点结果」开场）"
+                    "[黄金2秒] 首镜含「大家好/今天我们来聊」式寒暄开场，极易推高 2s 跳出率（请删掉寒暄，直接抛反常识结论、痛点省钱或具象问题）"
+                )
+            if track == "ai_tools":
+                if _star_re.search(first_nar[:24]):
+                    warnings.append(
+                        "[ai_tools 开头规范] 首镜前 24 字以星数开场（按 STYLE_GUIDE 请先打痛点/结果/平替，星数移至 35~45s 边界段）"
+                    )
+                head_8 = _norm_text(first_nar)[:8]
+                en_jargon = [w for w in re.findall(r"[a-z]{3,}", head_8) if w not in ("app",)]
+                if en_jargon:
+                    warnings.append(
+                        f"[2s跳出红线] 首镜前 8 字含英文技术词 {', '.join(en_jargon)}（建议用中文痛点/免费平替/反常识结果开场）"
+                    )
+            hook_head = first_nar[:28]
+            has_hook_cue = (
+                bool(re.search(r"\d", hook_head))
+                or ("?" in hook_head or "？" in hook_head)
+                or any(
+                    kw in hook_head
+                    for kw in (
+                        "为什么", "其实", "真相", "别再", "千万别", "免费", "平替", "替代",
+                        "以为", "搞反", "居然", "竟然", "连夜", "紧急", "警报", "突然", "如果",
+                        "看好了", "直接", "秒杀", "干掉", "省下",
+                    )
+                )
+            )
+            if not has_hook_cue:
+                warnings.append(
+                    "[黄金2秒] 首镜前 28 字未检测到明显钩子要素（反差/提问/具体数字/痛点），建议参考 config/growth/hook_library.json 强化前 2 秒停划张力"
+                )
+            if cover_lines:
+                cover_norm = _norm_text(" ".join(cover_lines[:2]))
+                nar_norm_first = _norm_text(first_nar)
+                cover_tokens = set(re.findall(r"[\u4e00-\u9fff]{2}|[a-z0-9]{3,}", cover_norm))
+                if cover_tokens and not any(tok in nar_norm_first for tok in cover_tokens):
+                    warnings.append(
+                        "[封面首镜一致] coverTitle 与首镜口播无明显关键词重合（请确认封面承诺与前 3 秒承接一致，避免标题党高跳出）"
+                    )
+
+    for idx, sc in enumerate(scenes):
+        if not isinstance(sc, dict):
+            continue
+        if sc.get("type") == "outro" or idx == len(scenes) - 1:
+            outro_nar = str(sc.get("narration") or "").strip()
+            bad_outro = [w for w in ("感谢观看", "谢谢观看", "谢谢大家", "下期再见", "我们下期见", "拜拜") if w in outro_nar]
+            if bad_outro:
+                warnings.append(
+                    f"[片尾防流失] 片尾含流失触发词 {', '.join(bad_outro)}（观众听到后立刻划走，请改为具体利益回钩或二选一互动收口）"
                 )
 
     for idx, sc in enumerate(scenes):

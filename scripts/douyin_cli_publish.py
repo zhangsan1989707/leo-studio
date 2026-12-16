@@ -266,27 +266,51 @@ def archive_published_episode(slug: str, item_id: str = "") -> str | None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="通过 douyin-open-cli 一键上传并投稿抖音视频")
-    parser.add_argument("--slug", required=True, help="剧集 slug")
-    parser.add_argument("--video", required=True, help="成片 MP4 绝对路径")
+    parser = argparse.ArgumentParser(description="抖音投稿执行器（CLI 只读时自动回退至创作者中心 Playwright 网页端）")
+    parser.add_argument("--slug", default="", help="剧集 slug")
+    parser.add_argument("--video", default="", help="成片 MP4 绝对路径（省略时按 out/<slug> 自动定位）")
     parser.add_argument("--cover", default="", help="可选：自定义封面图片绝对路径")
+    parser.add_argument("--title", default="", help="可选：作品标题（网页端 <=30 字）")
     parser.add_argument("--text", default="", help="完整投稿文案（标题 + 简介 + #话题 ）")
     parser.add_argument("--text-file", default="", help="从 UTF-8 文件读取投稿文案")
     parser.add_argument("--private-status", type=int, default=0, choices=[0, 1, 2], help="0=全部可见 1=仅自己可见 2=好友可见")
     parser.add_argument("--cover-tsp", type=float, default=None, help="未传自定义封面时的默认封面帧秒数")
-    parser.add_argument("--comment", default="", help="可选：投稿成功后自动发送的一级首评")
+    parser.add_argument("--comment", default="", help="可选：投稿成功后自动发送/提示复制的一级首评")
     parser.add_argument("--comment-file", default="", help="从 UTF-8 文件读取首评")
     parser.add_argument("--auto-archive", action="store_true", help="投稿成功后自动归档到 out/已发布/<slug>-已发布")
     parser.add_argument("--dry-run", action="store_true", help="仅做本地参数与鉴权预览，不执行远端上传投稿")
+    parser.add_argument("--engine", default="auto", choices=["auto", "web", "cli"], help="投稿引擎：auto(默认，CLI只读时自动切网页端) / web / cli")
+    parser.add_argument("--login-only", action="store_true", help="仅打开抖音创作者中心供扫码登录并缓存登录态")
+    parser.add_argument("--auto-publish", action="store_true", help="网页端填完后自动点击发布（默认关闭，交由人工核对）")
+    parser.add_argument("--no-wait", action="store_true", help="网页端填完后直接关闭浏览器退出")
+    parser.add_argument("--profile-dir", default="", help="可选：自定义网页端浏览器持久化配置目录")
     args = parser.parse_args()
 
-    cli_bin = resolve_cli_bin()
-    video_path = Path(args.video).resolve()
-    if not video_path.is_file():
-        print(f"❌ 找不到视频文件: {video_path}", flush=True)
+    scripts_dir = str(Path(__file__).resolve().parent)
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    import douyin_web_publish as dwp
+
+    profile_dir = Path(args.profile_dir).expanduser().resolve() if args.profile_dir.strip() else dwp.PROFILE_DIR
+
+    if args.login_only:
+        return dwp.run_web_publish(
+            login_only=True,
+            no_wait=args.no_wait,
+            profile_dir=profile_dir,
+        )
+
+    if not args.slug and not args.video:
+        print("❌ 请至少提供 --slug 或 --video 参数（或使用 --login-only 扫码登录）", flush=True)
         return 1
 
-    cover_path = Path(args.cover).resolve() if args.cover.strip() else None
+    auto_video, auto_cover, auto_info = dwp.resolve_slug_assets(args.slug) if args.slug else (None, None, None)
+    video_path = Path(args.video).resolve() if args.video.strip() else auto_video
+    if not video_path or not video_path.is_file():
+        print(f"❌ 找不到视频文件: {video_path or args.video}", flush=True)
+        return 1
+
+    cover_path = Path(args.cover).resolve() if args.cover.strip() else auto_cover
     if cover_path and not cover_path.is_file():
         print(f"⚠️ 未找到自定义封面 {cover_path}，将跳过封面上传", flush=True)
         cover_path = None
@@ -294,6 +318,21 @@ def main() -> int:
     raw_text = args.text
     if args.text_file:
         raw_text = Path(args.text_file).read_text(encoding="utf-8")
+    elif not raw_text and auto_info:
+        raw_text = auto_info.read_text(encoding="utf-8")
+
+    comment_text = args.comment
+    if args.comment_file:
+        comment_text = Path(args.comment_file).read_text(encoding="utf-8")
+    comment_text = comment_text.strip()
+
+    title_str, desc_str, parsed_comment = dwp.split_title_and_desc(
+        raw_text,
+        explicit_title=args.title,
+        explicit_comment=comment_text,
+    )
+    comment_text = parsed_comment
+
     final_text = ensure_hashtag_spaces(raw_text)
     if not final_text.strip():
         print("❌ 投稿文案 text 不能为空", flush=True)
@@ -302,27 +341,56 @@ def main() -> int:
         print(f"❌ 投稿文案长度为 {len(final_text)} 字，超出抖音 1000 字上限", flush=True)
         return 1
 
-    comment_text = args.comment
-    if args.comment_file:
-        comment_text = Path(args.comment_file).read_text(encoding="utf-8")
-    comment_text = comment_text.strip()
+    # 决定执行引擎：web 直接走网页端；auto 探测 CLI 是否具备写能力，只读版自动回退网页端
+    use_web = args.engine == "web"
+    cli_bin = ""
+    if not use_web:
+        try:
+            cli_bin = resolve_cli_bin()
+            supported, support_err = _check_cli_publish_support(cli_bin)
+        except FileNotFoundError as exc:
+            supported, support_err = False, str(exc)
 
-    print(f"🔧 使用 CLI: {cli_bin}", flush=True)
+        if not supported:
+            if args.engine == "cli":
+                print("\n🔐 [1/4] 校验抖音 CLI 投稿能力与授权状态...", flush=True)
+                print(f"❌ {support_err}", flush=True)
+                return 1
+            print("ℹ️ 检测到 douyin-open-cli 当前为只读版本（缺少 video upload/publish），已自动切换至「抖音创作者中心网页端 Playwright 半自动引擎」。", flush=True)
+            use_web = True
+
+    print(f"🔧 投稿引擎: {'抖音创作者中心网页端 (Playwright)' if use_web else cli_bin}", flush=True)
     print(f"📹 视频文件: {video_path.name} ({video_path.stat().st_size / (1024 * 1024):.1f} MB)", flush=True)
     print(f"🖼️ 自定义封面: {cover_path.name if cover_path else '不使用（沿用默认帧）'}", flush=True)
     vis_label = {0: "全部人可见", 1: "仅自己可见", 2: "好友可见"}[args.private_status]
     print(f"👁️ 可见范围: {vis_label} (private_status={args.private_status})", flush=True)
-    hashtags_found = re.findall(r"#[^\s#]+ ", final_text)
+    hashtags_found = re.findall(r"#[^\s#]+ ", desc_str if use_web else final_text)
     print(f"🏷️ 已校验话题标签（每个标签后均带空格）: {''.join(hashtags_found) or '无'}", flush=True)
+
+    if use_web:
+        print(f"📌 作品标题 ({len(title_str)}/30 字): {title_str}", flush=True)
+        print(f"📝 作品简介 ({len(desc_str)} 字):\n{desc_str}", flush=True)
+        archive_cb = (lambda s: archive_published_episode(s)) if (args.auto_archive and args.slug) else None
+        return dwp.run_web_publish(
+            slug=args.slug,
+            video_path=video_path,
+            cover_path=cover_path,
+            title=title_str,
+            desc=desc_str,
+            private_status=args.private_status,
+            comment_text=comment_text,
+            auto_publish=args.auto_publish,
+            auto_archive=args.auto_archive,
+            archive_fn=archive_cb,
+            dry_run=args.dry_run,
+            no_wait=args.no_wait,
+            profile_dir=profile_dir,
+        )
+
     print(f"📝 最终文案 ({len(final_text)} 字):\n{final_text}", flush=True)
 
-    # Step 1: 校验 CLI 写操作支持与登录态（--dry-run 与真实投稿均执行）
-    print("\n🔐 [1/4] 校验抖音 CLI 投稿能力与授权状态...", flush=True)
-    supported, support_err = _check_cli_publish_support(cli_bin)
-    if not supported:
-        print(f"❌ {support_err}", flush=True)
-        return 1
-
+    # Step 1: 校验 CLI 登录态（--dry-run 与真实投稿均执行）
+    print("\n🔐 [1/4] 校验抖音 CLI 授权状态...", flush=True)
     rc, st_data, st_err = run_cli(cli_bin, ["auth", "status"], timeout=30)
     if rc != 0 or not st_data.get("ok"):
         print(f"❌ 授权状态查询失败: {_extract_error_msg(st_data, st_err)}", flush=True)

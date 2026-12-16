@@ -386,13 +386,18 @@ def main() -> None:
     elif args.command == "broll":
         from core.broll_fetcher import fetch_episode_broll, infer_queries_from_script
         p = Path(args.target)
+        explicit_queries = [q.strip() for q in args.queries.split(",") if q.strip()] if args.queries else []
         if p.is_file() and p.suffix == ".json":
-            slug, inferred = infer_queries_from_script(p)
+            slug, inferred = infer_queries_from_script(p, allow_generic_fallback=bool(explicit_queries))
         else:
             slug = args.target
             sp = ROOT_DIR / "episodes" / slug / "script.json"
-            _, inferred = infer_queries_from_script(sp) if sp.is_file() else (slug, ["technology", "science", "city", "laboratory"])
-        queries = [q.strip() for q in args.queries.split(",") if q.strip()] if args.queries else inferred
+            _, inferred = (
+                infer_queries_from_script(sp, allow_generic_fallback=bool(explicit_queries))
+                if sp.is_file()
+                else (slug, ["technology", "science", "city", "laboratory"])
+            )
+        queries = explicit_queries or inferred
         fetch_episode_broll(slug, queries, target_count=args.count)
     elif args.command == "render":
         sp = Path(args.script).resolve()

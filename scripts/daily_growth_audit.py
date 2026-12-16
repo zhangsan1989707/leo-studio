@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""三平台每日增长诊断与内容参数归因脚本（抖音 / 视频号 / 公众号）。
+"""四平台每日增长诊断、28天滚动基线、周批次实验与预测标定脚本（抖音 / 视频号 / 公众号 / 头条号）。
 
 功能：
-1. 读取 out/analytics/snapshots/ 最新与历史快照，计算三平台近 7 天 / 近 14 天中位数基线与日环比增量。
-2. 自动关联本地 episodes/*/script.json、cover.json 与 articles/*/article.md，提取内容生产参数。
-3. 自动判定三平台当前各自最痛的 1 个流量漏斗卡点，并输出可执行的硬优化建议与 0 评论抢救清单。
-4. 输出结构化诊断文件：
+1. 读取 out/analytics/snapshots/ 最新与历史快照（及可选 toutiao_probe.json），计算四平台近 7/14/28 天中位数、北极星 14 天总播与爆款率（≥5× 平台中位）。
+2. 自动关联本地 episodes/*/script.json、cover.json 与 articles/*/article.md，提取内容生产参数并调用 viral_scorer 解耦发前/发后评分，实时回测 Spearman 预测准确度。
+3. 评估 config/growth/experiments.json 中的周批次实验（严格遵守 n < 5 标样本不足、胜出阈值 ≥1.3×）。
+4. 自动判定各平台当前最痛的 1 个流量漏斗卡点，输出可执行的硬优化建议与 0 评论抢救清单。
+5. 输出结构化诊断文件：
    - out/analytics/daily_diagnosis.json
    - out/analytics/daily_diagnosis.md
 
@@ -27,12 +28,28 @@ from pathlib import Path
 from typing import Any
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT_DIR / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from core.viral_scorer import (  # noqa: E402
+    evaluate_prediction_accuracy,
+    score_episode_script,
+    score_post_publish_performance,
+)
+
 ANALYTICS_DIR = ROOT_DIR / "out" / "analytics"
 SNAPSHOTS_DIR = ANALYTICS_DIR / "snapshots"
 EPISODES_DIR = ROOT_DIR / "episodes"
 ARTICLES_DIR = ROOT_DIR / "articles"
+EXPERIMENTS_CONFIG = ROOT_DIR / "config" / "growth" / "experiments.json"
+TOUTIAO_PROBE_PATH = ANALYTICS_DIR / "toutiao_probe.json"
 DIAGNOSIS_JSON = ANALYTICS_DIR / "daily_diagnosis.json"
 DIAGNOSIS_MD = ANALYTICS_DIR / "daily_diagnosis.md"
+
+NORTH_STAR_BASELINE_14D = 33136
+NORTH_STAR_TARGET_12W = 331360
+MIN_SAMPLE_SIZE = 5
 
 
 def _norm_text(s: str) -> str:
@@ -51,6 +68,14 @@ def _safe_mean(vals: list[float | int | None]) -> float | None:
     if not clean:
         return None
     return round(statistics.mean(clean), 2)
+
+
+def _safe_p75(vals: list[float | int | None]) -> float | None:
+    clean = sorted(float(v) for v in vals if v is not None)
+    if not clean:
+        return None
+    idx = int(round((len(clean) - 1) * 0.75))
+    return round(clean[idx], 2)
 
 
 def _parse_date(date_str: str | None) -> datetime | None:
@@ -109,9 +134,15 @@ def _index_local_episodes() -> list[dict[str, Any]]:
         hook_text = str(shot1.get("narration") or shot1.get("text") or "").strip()
         shot1_has_video = bool(
             (isinstance(shot1.get("video"), dict) and shot1["video"].get("src"))
+            or (isinstance(shot1.get("visual"), dict) and isinstance(shot1["visual"].get("video"), dict) and shot1["visual"]["video"].get("src"))
             or shot1.get("videoSrc")
         )
         title = str(script.get("title") or script.get("shortTitle") or ep_dir.name).strip()
+        pre_score = None
+        try:
+            pre_score = score_episode_script(script).get("overall")
+        except Exception:
+            pre_score = None
         records.append({
             "slug": ep_dir.name,
             "title": title,
@@ -124,6 +155,7 @@ def _index_local_episodes() -> list[dict[str, Any]]:
             "shot1HasVideo": shot1_has_video,
             "coverTemplate": cover_meta.get("template") or script.get("coverStyle"),
             "pinQuestion": str(script.get("pinQuestion") or "").strip(),
+            "preScore": pre_score,
         })
     return records
 
@@ -136,7 +168,9 @@ def _index_local_articles() -> list[dict[str, Any]]:
         if not art_dir.is_dir():
             continue
         md_path = art_dir / "article.md"
-        meta_path = art_dir / "meta.json"
+        meta_path = art_dir / "article.json"
+        if not meta_path.is_file():
+            meta_path = art_dir / "meta.json"
         title = ""
         track = None
         cover_style = None
@@ -145,7 +179,13 @@ def _index_local_articles() -> list[dict[str, Any]]:
                 meta = json.loads(meta_path.read_text(encoding="utf-8"))
                 title = str(meta.get("title") or "").strip()
                 track = meta.get("track") or meta.get("category")
-                cover_style = meta.get("coverStyle") or meta.get("cover_style")
+                cover_obj = meta.get("cover") if isinstance(meta.get("cover"), dict) else {}
+                cover_style = (
+                    meta.get("coverStyle")
+                    or meta.get("cover_style")
+                    or meta.get("template")
+                    or cover_obj.get("badge")
+                )
             except Exception:
                 pass
         word_count = 0
@@ -181,11 +221,9 @@ def _match_local(title: str, index: list[dict[str, Any]]) -> dict[str, Any] | No
         rn = rec.get("normTitle") or ""
         if len(rn) < 4:
             continue
-        # Direct containment or prefix overlap
         if rn in nt or nt in rn:
             score = min(len(rn), len(nt)) * 2
         else:
-            # 4-gram overlap
             grams_a = {nt[i : i + 4] for i in range(max(0, len(nt) - 3))}
             grams_b = {rn[i : i + 4] for i in range(max(0, len(rn) - 3))}
             overlap = len(grams_a & grams_b)
@@ -208,6 +246,35 @@ def _filter_recent(items: list[dict[str, Any]], ref_date: datetime, days: int) -
     return out
 
 
+def _compute_window_summary(items: list[dict[str, Any]], ref_date: datetime, days: int) -> dict[str, Any]:
+    window_items = _filter_recent(items, ref_date, days)
+    views_list = [float(x["views"]) for x in window_items if x.get("views") is not None]
+    med = _safe_median(views_list)
+    p75 = _safe_p75(views_list)
+    mean = _safe_mean(views_list)
+    total = int(round(sum(views_list))) if views_list else 0
+    hit_threshold = round(med * 5.0, 1) if (med is not None and med > 0) else None
+    hits = [
+        x for x in window_items
+        if hit_threshold is not None and x.get("views") is not None and float(x["views"]) >= hit_threshold
+    ]
+    n = len(window_items)
+    hit_rate = round(len(hits) / n * 100.0, 1) if n > 0 else None
+    return {
+        "days": days,
+        "count": n,
+        "sampleStatus": "ok" if n >= MIN_SAMPLE_SIZE else "样本不足",
+        "totalViews": total,
+        "medianViews": med,
+        "p75Views": p75,
+        "meanViews": mean,
+        "maxViews": int(max(views_list)) if views_list else None,
+        "hitThreshold": hit_threshold,
+        "hitCount": len(hits),
+        "hitRatePct": hit_rate,
+    }
+
+
 def _suggest_douyin_pin(title: str, local_meta: dict[str, Any] | None) -> str:
     if local_meta and local_meta.get("pinQuestion"):
         return local_meta["pinQuestion"]
@@ -227,6 +294,8 @@ def _diagnose_douyin(
     recent_14 = _filter_recent(items, ref_date, 14)
     recent_7 = _filter_recent(items, ref_date, 7)
     sample = recent_7 if len(recent_7) >= 3 else recent_14[:10]
+    w14 = _compute_window_summary(items, ref_date, 14)
+    w28 = _compute_window_summary(items, ref_date, 28)
 
     med_views = _safe_median([x.get("views") for x in sample])
     med_2s = _safe_median([x.get("twoSecBounce") for x in sample])
@@ -236,7 +305,6 @@ def _diagnose_douyin(
     zero_comment_cnt = sum(1 for x in sample if (x.get("comments") or 0) == 0)
     zero_comment_rate = round(zero_comment_cnt / len(sample) * 100, 1) if sample else 0.0
 
-    # Primary bottleneck decision tree
     if med_2s is not None and med_2s >= 42.0:
         bottleneck = {
             "code": "HOOK_2S_BOUNCE",
@@ -278,6 +346,7 @@ def _diagnose_douyin(
             else None
         )
         local = _match_local(it.get("title", ""), ep_index)
+        post_eval = score_post_publish_performance(it, {"medianViews": w14["medianViews"]})
         row = {
             "title": it.get("title"),
             "publishedAt": it.get("publishedAt"),
@@ -291,6 +360,9 @@ def _diagnose_douyin(
             "fiveSecRate": it.get("fiveSecRate"),
             "completionRate": it.get("completionRate"),
             "avgWatchSec": it.get("avgWatchSec"),
+            "postScore": post_eval["postScore"],
+            "hitTier": post_eval["hitTier"],
+            "viewsRatioToMedian14d": post_eval["viewsRatioToMedian"],
             "localSlug": local["slug"] if local else None,
             "localTheme": local["theme"] if local else None,
             "shot1HasVideo": local["shot1HasVideo"] if local else None,
@@ -311,8 +383,12 @@ def _diagnose_douyin(
     return {
         "sampleCount": len(sample),
         "window": "7d" if len(recent_7) >= 3 else "14d",
+        "window14d": w14,
+        "window28d": w28,
         "baseline": {
             "medianViews": med_views,
+            "medianViews14d": w14["medianViews"],
+            "medianViews28d": w28["medianViews"],
             "medianTwoSecBounce": med_2s,
             "medianFiveSecRate": med_5s,
             "medianCompletionRate": med_comp,
@@ -345,6 +421,8 @@ def _diagnose_channels(
     recent_14 = _filter_recent(items, ref_date, 14)
     recent_7 = _filter_recent(items, ref_date, 7)
     sample = recent_7 if len(recent_7) >= 3 else recent_14[:10]
+    w14 = _compute_window_summary(items, ref_date, 14)
+    w28 = _compute_window_summary(items, ref_date, 28)
 
     share_rates = []
     collect_rates = []
@@ -364,6 +442,7 @@ def _diagnose_channels(
             else None
         )
         local = _match_local(it.get("title", ""), ep_index)
+        post_eval = score_post_publish_performance(it, {"medianViews": w14["medianViews"]})
         enriched.append({
             "title": (it.get("title") or "")[:48],
             "publishedAt": it.get("publishedAt"),
@@ -375,6 +454,9 @@ def _diagnose_channels(
             "shares": shares,
             "shareRatePct": sr,
             "collectRatePct": cr,
+            "postScore": post_eval["postScore"],
+            "hitTier": post_eval["hitTier"],
+            "viewsRatioToMedian14d": post_eval["viewsRatioToMedian"],
             "localSlug": local["slug"] if local else None,
             "coverTemplate": local["coverTemplate"] if local else None,
         })
@@ -406,8 +488,12 @@ def _diagnose_channels(
     return {
         "sampleCount": len(sample),
         "window": "7d" if len(recent_7) >= 3 else "14d",
+        "window14d": w14,
+        "window28d": w28,
         "baseline": {
             "medianViews": med_views,
+            "medianViews14d": w14["medianViews"],
+            "medianViews28d": w28["medianViews"],
             "medianShareRatePct": med_share_rate,
             "medianCollectRatePct": med_collect_rate,
         },
@@ -436,6 +522,8 @@ def _diagnose_mp(
     recent_14 = _filter_recent(items, ref_date, 14)
     recent_7 = _filter_recent(items, ref_date, 7)
     sample = recent_7 if len(recent_7) >= 3 else recent_14[:10]
+    w14 = _compute_window_summary(items, ref_date, 14)
+    w28 = _compute_window_summary(items, ref_date, 28)
 
     morning_views = []
     evening_views = []
@@ -459,6 +547,7 @@ def _diagnose_mp(
             else None
         )
         local = _match_local(it.get("title", ""), art_index)
+        post_eval = score_post_publish_performance(it, {"medianViews": w14["medianViews"]})
         enriched.append({
             "title": it.get("title"),
             "publishedAt": it.get("publishedAt"),
@@ -470,6 +559,9 @@ def _diagnose_mp(
             "recommend48h": it.get("recommend48h"),
             "shareRatePct": sr,
             "titleLen": len(it.get("title") or ""),
+            "postScore": post_eval["postScore"],
+            "hitTier": post_eval["hitTier"],
+            "viewsRatioToMedian14d": post_eval["viewsRatioToMedian"],
             "localSlug": local["slug"] if local else None,
             "track": local["track"] if local else None,
         })
@@ -500,6 +592,8 @@ def _diagnose_mp(
     return {
         "sampleCount": len(sample),
         "window": "7d" if len(recent_7) >= 3 else "14d",
+        "window14d": w14,
+        "window28d": w28,
         "accountSummary": {
             "followers": account.get("followers"),
             "yesterdayViews": account.get("yesterdayViews"),
@@ -508,6 +602,8 @@ def _diagnose_mp(
         },
         "baseline": {
             "medianViews": med_views,
+            "medianViews14d": w14["medianViews"],
+            "medianViews28d": w28["medianViews"],
             "medianShareRatePct": med_share_rate,
             "morningMedianViews": _safe_median(morning_views),
             "eveningMedianViews": _safe_median(evening_views),
@@ -527,30 +623,309 @@ def _diagnose_mp(
     }
 
 
+def _to_int_or_none(val: Any) -> int | None:
+    if val is None or val == "":
+        return None
+    try:
+        return int(float(val))
+    except (TypeError, ValueError):
+        return None
+
+
+def _to_float_or_none(val: Any) -> float | None:
+    if val is None or val == "":
+        return None
+    try:
+        return round(float(val), 2)
+    except (TypeError, ValueError):
+        return None
+
+
+def _parse_toutiao_probe(probe: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Extract real account stats & published works from toutiao_probe.json (supports both flat and endpoints[] format)."""
+    acc: dict[str, Any] = {}
+    parsed_items: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+
+    probe_at = probe.get("probedAtBjt") or probe.get("probedAt") or probe.get("updatedAt")
+    if probe_at:
+        acc["probeAt"] = probe_at
+    if probe.get("followers") is not None:
+        acc["followers"] = _to_int_or_none(probe.get("followers"))
+    if probe.get("totalWorks") is not None or probe.get("worksCount") is not None:
+        acc["totalWorks"] = _to_int_or_none(probe.get("totalWorks") if probe.get("totalWorks") is not None else probe.get("worksCount"))
+    if probe.get("monthlyIncomeYuan") is not None:
+        acc["monthlyIncomeYuan"] = _to_float_or_none(probe.get("monthlyIncomeYuan"))
+
+    for ep in probe.get("endpoints") or []:
+        if not isinstance(ep, dict):
+            continue
+        api_path = str(ep.get("apiPath") or "")
+        resp = ep.get("sampleResponse") if isinstance(ep.get("sampleResponse"), dict) else {}
+
+        if "/home/merge_v2" in api_path:
+            data = resp.get("data") if isinstance(resp.get("data"), dict) else {}
+            stat = ((data.get("statistic") or {}).get("data") or {}) if isinstance(data.get("statistic"), dict) else {}
+            fans_data = stat.get("fans_data") if isinstance(stat.get("fans_data"), dict) else {}
+            fans_val = fans_data.get("total") if fans_data.get("total") is not None else stat.get("total_subscribe_count")
+            if acc.get("followers") is None and fans_val is not None:
+                acc["followers"] = _to_int_or_none(fans_val)
+            works_block = data.get("works") if isinstance(data.get("works"), dict) else {}
+            if acc.get("totalWorks") is None and works_block.get("total_count") is not None:
+                acc["totalWorks"] = _to_int_or_none(works_block.get("total_count"))
+            for c in works_block.get("contents") or []:
+                if not isinstance(c, dict):
+                    continue
+                attr = c.get("article_attr") if isinstance(c.get("article_attr"), dict) else {}
+                astat = c.get("article_stat") if isinstance(c.get("article_stat"), dict) else {}
+                gid = str(attr.get("gid") or attr.get("item_id") or "").strip()
+                if not gid or gid in seen_ids:
+                    continue
+                seen_ids.add(gid)
+                ts = _to_int_or_none(attr.get("create_time") or attr.get("show_time"))
+                pub_dt = datetime.fromtimestamp(ts) if ts and ts > 0 else None
+                views = _to_int_or_none(astat.get("go_detail_count"))
+                impressions = _to_int_or_none(astat.get("impression_count"))
+                parsed_items.append({
+                    "id": f"tt_{gid}",
+                    "title": str(attr.get("title") or "").strip(),
+                    "contentType": str(attr.get("article_type") or "").strip(),
+                    "views": views,
+                    "impressions": impressions,
+                    "coverCtr": round(views / impressions * 100.0, 2) if (views is not None and impressions and impressions > 0) else None,
+                    "likes": _to_int_or_none(astat.get("digg_count")),
+                    "comments": _to_int_or_none(astat.get("comment_count")),
+                    "shares": _to_int_or_none(astat.get("repin_count")),
+                    "publishedAt": pub_dt.strftime("%Y-%m-%d %H:%M") if pub_dt else "",
+                    "publishedDate": pub_dt.strftime("%Y-%m-%d") if pub_dt else "",
+                    "source": "toutiao_probe",
+                })
+
+        elif "/api/feed/mp_provider/" in api_path:
+            if acc.get("totalWorks") is None and resp.get("total_number") is not None:
+                acc["totalWorks"] = _to_int_or_none(resp.get("total_number"))
+            for entry in resp.get("data") or []:
+                if not isinstance(entry, dict):
+                    continue
+                cell = ((entry.get("assembleCell") or {}).get("itemCell") or {}) if isinstance(entry.get("assembleCell"), dict) else {}
+                base = cell.get("articleBase") if isinstance(cell.get("articleBase"), dict) else {}
+                counter = cell.get("itemCounter") if isinstance(cell.get("itemCounter"), dict) else {}
+                gid = str(base.get("gidStr") or base.get("groupID") or "").strip()
+                if not gid or gid in seen_ids:
+                    continue
+                seen_ids.add(gid)
+                ts = _to_int_or_none(base.get("publishTime") or base.get("createTime"))
+                pub_dt = datetime.fromtimestamp(ts) if ts and ts > 0 else None
+                views = _to_int_or_none(counter.get("readCount"))
+                impressions = _to_int_or_none(counter.get("showCount"))
+                parsed_items.append({
+                    "id": f"tt_{gid}",
+                    "title": str(base.get("title") or "").strip(),
+                    "views": views,
+                    "impressions": impressions,
+                    "coverCtr": round(views / impressions * 100.0, 2) if (views is not None and impressions and impressions > 0) else None,
+                    "likes": _to_int_or_none(counter.get("diggCount")),
+                    "comments": _to_int_or_none(counter.get("commentCount")),
+                    "shares": _to_int_or_none(counter.get("repinCount")),
+                    "publishedAt": pub_dt.strftime("%Y-%m-%d %H:%M") if pub_dt else "",
+                    "publishedDate": pub_dt.strftime("%Y-%m-%d") if pub_dt else "",
+                    "source": "toutiao_probe",
+                })
+
+        elif "/income/income_statement_abstract" in api_path:
+            for row in resp.get("data") or []:
+                if isinstance(row, dict) and row.get("type") == "monthly_income":
+                    if acc.get("monthlyIncomeYuan") is None and row.get("total") is not None:
+                        acc["monthlyIncomeYuan"] = _to_float_or_none(row.get("total"))
+
+    return acc, parsed_items
+
+
+def _diagnose_toutiao(live: dict[str, Any], ref_date: datetime) -> dict[str, Any]:
+    tt_block = live.get("toutiao") or {}
+    items = list(tt_block.get("items") or [])
+    account = dict(tt_block.get("account") or {})
+
+    if not items and TOUTIAO_PROBE_PATH.is_file():
+        try:
+            probe = json.loads(TOUTIAO_PROBE_PATH.read_text(encoding="utf-8"))
+            if isinstance(probe, dict):
+                probe_acc, probe_items = _parse_toutiao_probe(probe)
+                for k, v in probe_acc.items():
+                    if account.get(k) is None and v is not None:
+                        account[k] = v
+                if probe_items:
+                    items = probe_items
+        except Exception:
+            pass
+
+    w14 = _compute_window_summary(items, ref_date, 14)
+    w28 = _compute_window_summary(items, ref_date, 28)
+    n = len(items)
+    if n < MIN_SAMPLE_SIZE:
+        bottleneck = {
+            "code": "TOUTIAO_INSUFFICIENT_SAMPLE",
+            "metric": f"当前已同步作品 {n} 篇（样本不足 <{MIN_SAMPLE_SIZE}，暂不标定权重）",
+            "action": "保持每周 3–5 篇独立原创（禁与公众号同文）+ 每日微头条，先跑满 15 篇积累真实 CTR 与 RPM 基线。",
+        }
+    else:
+        med = w14["medianViews"]
+        bottleneck = {
+            "code": "TOUTIAO_CTR_BUILD",
+            "metric": f"近14天 {w14['count']} 篇，中位阅读 {med}",
+            "action": "优先测试 22–30 字悬念数据标题与 16:9 高对比实景横图，淘汰低 CTR 角度。",
+        }
+
+    return {
+        "sampleCount": n,
+        "sampleStatus": "ok" if n >= MIN_SAMPLE_SIZE else "样本不足",
+        "window": "14d",
+        "window14d": w14,
+        "window28d": w28,
+        "accountSummary": account,
+        "baseline": {
+            "medianViews": w14["medianViews"],
+            "medianViews14d": w14["medianViews"],
+            "medianViews28d": w28["medianViews"],
+        },
+        "bottleneck": bottleneck,
+        "recentItems": items[:10],
+        "topHits14d": sorted(items, key=lambda x: x.get("views") or 0, reverse=True)[:3],
+    }
+
+
+def _evaluate_scorer_calibration(
+    dy_items: list[dict[str, Any]],
+    wx_items: list[dict[str, Any]],
+    ep_index: list[dict[str, Any]],
+) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for pid, items in (("douyin", dy_items), ("wechat_channels", wx_items)):
+        pairs: list[tuple[float, float]] = []
+        for it in items:
+            if it.get("views") is None:
+                continue
+            local = _match_local(it.get("title", ""), ep_index)
+            if local and local.get("preScore") is not None:
+                pairs.append((float(local["preScore"]), float(it["views"])))
+        out[pid] = evaluate_prediction_accuracy(pairs, min_sample_size=MIN_SAMPLE_SIZE)
+    return out
+
+
+def _evaluate_experiments(
+    items_by_platform: dict[str, list[dict[str, Any]]],
+    ref_date: datetime,
+) -> list[dict[str, Any]]:
+    if not EXPERIMENTS_CONFIG.is_file():
+        return []
+    try:
+        cfg = json.loads(EXPERIMENTS_CONFIG.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+
+    gate = cfg.get("gate") or {}
+    default_min_n = int(gate.get("min_sample_size") or MIN_SAMPLE_SIZE)
+    win_ratio = float(gate.get("win_ratio_vs_control") or 1.3)
+    results: list[dict[str, Any]] = []
+
+    for exp in cfg.get("experiments") or []:
+        if not isinstance(exp, dict):
+            continue
+        pid = str(exp.get("platform") or "")
+        plat_items = items_by_platform.get(pid) or []
+        start_dt = _parse_date(exp.get("start_date"))
+        end_dt = _parse_date(exp.get("end_date")) or ref_date
+        t_kws = [str(k).lower() for k in (exp.get("treatment_keywords") or [])]
+        c_kws = [str(k).lower() for k in (exp.get("control_keywords") or [])]
+        min_n = int(exp.get("min_sample_size") or default_min_n)
+
+        t_views: list[float] = []
+        c_views: list[float] = []
+        for it in plat_items:
+            d = _parse_date(it.get("publishedDate") or it.get("publishedAt"))
+            if start_dt and d and d < start_dt:
+                continue
+            if end_dt and d and d > end_dt + timedelta(days=1):
+                continue
+            if it.get("views") is None:
+                continue
+            title_low = str(it.get("title") or "").lower()
+            if any(k in title_low for k in t_kws):
+                t_views.append(float(it["views"]))
+            elif any(k in title_low for k in c_kws):
+                c_views.append(float(it["views"]))
+
+        t_med = _safe_median(t_views)
+        c_med = _safe_median(c_views)
+        ratio = round(t_med / c_med, 2) if (t_med is not None and c_med is not None and c_med > 0) else None
+
+        if len(t_views) < min_n or len(c_views) < min_n:
+            verdict = "insufficient_sample"
+            verdict_label = f"样本不足（实验组 {len(t_views)} / 对照组 {len(c_views)}，需各 ≥{min_n}）"
+        elif ratio is not None and ratio >= win_ratio:
+            verdict = "win"
+            verdict_label = f"胜出（实验组中位 {t_med} vs 对照 {c_med}，{ratio}× ≥ {win_ratio}×）"
+        elif ratio is not None and ratio <= (1.0 / win_ratio):
+            verdict = "loss"
+            verdict_label = f"未达标（实验组中位 {t_med} vs 对照 {c_med}，{ratio}×）"
+        else:
+            verdict = "inconclusive"
+            verdict_label = f"无显著差异（{ratio}×）"
+
+        results.append({
+            "id": exp.get("id"),
+            "name": exp.get("name"),
+            "platform": pid,
+            "status": exp.get("status") or "active",
+            "window": f"{exp.get('start_date') or ''} ~ {exp.get('end_date') or ''}",
+            "treatmentCount": len(t_views),
+            "controlCount": len(c_views),
+            "treatmentMedian": t_med,
+            "controlMedian": c_med,
+            "ratioVsControl": ratio,
+            "verdict": verdict,
+            "verdictLabel": verdict_label,
+        })
+    return results
+
+
 def _render_markdown(diag: dict[str, Any]) -> str:
     dy = diag["platforms"]["douyin"]
     wx = diag["platforms"]["wechat_channels"]
     mp = diag["platforms"]["wechat_mp"]
+    tt = diag["platforms"]["toutiao"]
+    ns = diag["northStar14d"]
 
     lines = [
-        f"# 三平台每日增长诊断报告（{diag['snapshotDate']}）",
+        f"# 四平台每日增长诊断报告（{diag['snapshotDate']}）",
         f"- 生成时间：{diag['generatedAt']} | 对比快照：{diag.get('previousSnapshotDate') or '无（首次基线）'}",
+        f"- **14 天北极星总播/读**：**{ns['totalViews']:,}**（较基线 33,136 为 **{ns['multipleVsBaseline']}×** · 12 周 10× 目标 {NORTH_STAR_TARGET_12W:,}）",
+        f"- **14 天爆款率（≥5× 各平台中位）**：**{ns['hitCount']} / {ns['totalPosts']} = {ns['hitRatePct']}%**（目标 ≥12%）",
         "",
-        "## 一、三平台核心基线与唯一瓶颈",
-        "| 平台 | 样本窗口 | 中位播放/阅读 | 核心过程指标 | 当前最大卡点 |",
-        "| :--- | :--- | ---: | :--- | :--- |",
-        f"| **抖音** | 近{dy['sampleCount']}条({dy['window']}) | {dy['baseline']['medianViews']} | 2s跳出 {dy['baseline']['medianTwoSecBounce']}% · 5s完播 {dy['baseline']['medianFiveSecRate']}% · 完播 {dy['baseline']['medianCompletionRate']}% | {dy['bottleneck']['code']} |",
-        f"| **视频号** | 近{wx['sampleCount']}条({wx['window']}) | {wx['baseline']['medianViews']} | 转发率 {wx['baseline']['medianShareRatePct']}% · 收藏率 {wx['baseline']['medianCollectRatePct']}% | {wx['bottleneck']['code']} |",
-        f"| **公众号** | 近{mp['sampleCount']}篇({mp['window']}) | {mp['baseline']['medianViews']} | 分享率 {mp['baseline']['medianShareRatePct']}% · 昨日阅读 {mp['accountSummary'].get('yesterdayViews')} | {mp['bottleneck']['code']} |",
+        "## 一、四平台 14天 / 28天 基线与唯一瓶颈",
+        "| 平台 | 14天样本 | 14天总播/读 | 14天中位 | 28天中位 | 爆款数(≥5×) | 当前最大卡点 |",
+        "| :--- | :--- | ---: | ---: | ---: | ---: | :--- |",
+        f"| **抖音** | {dy['window14d']['count']}条 ({dy['window14d']['sampleStatus']}) | {dy['window14d']['totalViews']:,} | {dy['window14d']['medianViews']} | {dy['window28d']['medianViews']} | {dy['window14d']['hitCount']} | {dy['bottleneck']['code']} |",
+        f"| **视频号** | {wx['window14d']['count']}条 ({wx['window14d']['sampleStatus']}) | {wx['window14d']['totalViews']:,} | {wx['window14d']['medianViews']} | {wx['window28d']['medianViews']} | {wx['window14d']['hitCount']} | {wx['bottleneck']['code']} |",
+        f"| **公众号** | {mp['window14d']['count']}篇 ({mp['window14d']['sampleStatus']}) | {mp['window14d']['totalViews']:,} | {mp['window14d']['medianViews']} | {mp['window28d']['medianViews']} | {mp['window14d']['hitCount']} | {mp['bottleneck']['code']} |",
+        f"| **头条号** | {tt['sampleCount']}篇 ({tt['sampleStatus']}) | {tt['window14d']['totalViews']:,} | {tt['window14d']['medianViews'] if tt['window14d']['medianViews'] is not None else '--'} | {tt['window28d']['medianViews'] if tt['window28d']['medianViews'] is not None else '--'} | {tt['window14d']['hitCount']} | {tt['bottleneck']['code']} |",
         "",
         "## 二、今日强制优化动作（按漏斗对症下药）",
         f"- **抖音（{dy['bottleneck']['metric']}）**：{dy['bottleneck']['action']}",
         f"- **视频号（{wx['bottleneck']['metric']}）**：{wx['bottleneck']['action']}",
         f"- **公众号（{mp['bottleneck']['metric']}）**：{mp['bottleneck']['action']}",
+        f"- **头条号（{tt['bottleneck']['metric']}）**：{tt['bottleneck']['action']}",
         "",
-        "## 三、近 14 天三平台 Top 爆款参考",
-        "### 抖音 Top 3",
+        "## 三、周批次实验与发前评分标定",
     ]
+    cal = diag.get("scorerCalibration") or {}
+    for pid, label in (("douyin", "抖音"), ("wechat_channels", "视频号")):
+        c = cal.get(pid) or {}
+        lines.append(f"- `viral_scorer` 预测标定（{label}）：{c.get('note') or '无数据'}")
+    for exp in diag.get("experiments") or []:
+        lines.append(f"- 实验 `{exp['id']}`（{exp['name']}）：{exp['verdictLabel']}")
+
+    lines.extend(["", "## 四、近 14 天三平台 Top 爆款参考", "### 抖音 Top 3"])
     for x in dy["topHits14d"]:
         lines.append(f"- [{x['publishedAt']}] 播放 {x['views']} · 2s跳出 {x['twoSecBounce']}% · 完播 {x['completionRate']}% · 藏 {x['collects']} | {x['title']}")
     lines.append("")
@@ -563,7 +938,7 @@ def _render_markdown(diag: dict[str, Any]) -> str:
         lines.append(f"- [{x['publishedAt']}] 阅读 {x['views']} · 分享 {x['shares']} · 评论 {x['comments']} | {x['title']}")
 
     if dy["zeroCommentRescue"]:
-        lines.extend(["", "## 四、抖音 0 评论高潜作品抢救清单"])
+        lines.extend(["", "## 五、抖音 0 评论高潜作品抢救清单"])
         for x in dy["zeroCommentRescue"]:
             lines.append(f"- **{x['title']}**（播放 {x['views']} / 赞 {x['likes']} / 藏 {x['collects']}）")
             lines.append(f"  - 建议置顶首评：{x['suggestedPin']}")
@@ -608,6 +983,43 @@ def run_audit(sync_first: bool = False) -> dict[str, Any]:
         ((latest_snap.get("platformTotals") or {}).get("wechat_mp") or {}).get("account") or {}
     )
 
+    dy_diag = _diagnose_douyin(dy_items, _id_map("douyin"), ref_date, ep_index)
+    wx_diag = _diagnose_channels(wx_items, _id_map("wechat_channels"), ref_date, ep_index)
+    mp_diag = _diagnose_mp(mp_items, mp_account, _id_map("wechat_mp"), ref_date, art_index)
+    tt_diag = _diagnose_toutiao(live, ref_date)
+
+    # North-star 14d aggregation across core 3 platforms (+ toutiao when available)
+    ns_total_views = (
+        dy_diag["window14d"]["totalViews"]
+        + wx_diag["window14d"]["totalViews"]
+        + mp_diag["window14d"]["totalViews"]
+        + tt_diag["window14d"]["totalViews"]
+    )
+    ns_total_posts = (
+        dy_diag["window14d"]["count"]
+        + wx_diag["window14d"]["count"]
+        + mp_diag["window14d"]["count"]
+        + tt_diag["window14d"]["count"]
+    )
+    ns_hit_count = (
+        dy_diag["window14d"]["hitCount"]
+        + wx_diag["window14d"]["hitCount"]
+        + mp_diag["window14d"]["hitCount"]
+        + tt_diag["window14d"]["hitCount"]
+    )
+    ns_hit_rate = round(ns_hit_count / ns_total_posts * 100.0, 1) if ns_total_posts > 0 else 0.0
+
+    scorer_calibration = _evaluate_scorer_calibration(dy_items, wx_items, ep_index)
+    experiments = _evaluate_experiments(
+        {
+            "douyin": dy_items,
+            "wechat_channels": wx_items,
+            "wechat_mp": mp_items,
+            "toutiao": ((live.get("toutiao") or {}).get("items") or []) or tt_diag.get("recentItems") or [],
+        },
+        ref_date,
+    )
+
     diag = {
         "generatedAt": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "syncStatus": sync_status,
@@ -617,10 +1029,29 @@ def run_audit(sync_first: bool = False) -> dict[str, Any]:
             "episodes": len(ep_index),
             "articles": len(art_index),
         },
+        "northStar14d": {
+            "totalViews": ns_total_views,
+            "baselineTotalViews": NORTH_STAR_BASELINE_14D,
+            "target12wViews": NORTH_STAR_TARGET_12W,
+            "multipleVsBaseline": round(ns_total_views / NORTH_STAR_BASELINE_14D, 2) if NORTH_STAR_BASELINE_14D else None,
+            "totalPosts": ns_total_posts,
+            "hitCount": ns_hit_count,
+            "hitRatePct": ns_hit_rate,
+            "targetHitRatePct": 12.0,
+        },
+        "rolling28d": {
+            "douyin": dy_diag["window28d"],
+            "wechat_channels": wx_diag["window28d"],
+            "wechat_mp": mp_diag["window28d"],
+            "toutiao": tt_diag["window28d"],
+        },
+        "scorerCalibration": scorer_calibration,
+        "experiments": experiments,
         "platforms": {
-            "douyin": _diagnose_douyin(dy_items, _id_map("douyin"), ref_date, ep_index),
-            "wechat_channels": _diagnose_channels(wx_items, _id_map("wechat_channels"), ref_date, ep_index),
-            "wechat_mp": _diagnose_mp(mp_items, mp_account, _id_map("wechat_mp"), ref_date, art_index),
+            "douyin": dy_diag,
+            "wechat_channels": wx_diag,
+            "wechat_mp": mp_diag,
+            "toutiao": tt_diag,
         },
     }
 
@@ -631,8 +1062,8 @@ def run_audit(sync_first: bool = False) -> dict[str, Any]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="三平台每日增长诊断与归因脚本")
-    parser.add_argument("--sync", action="store_true", help="诊断前先运行 dashboard_sync.py 拉取最新三平台快照")
+    parser = argparse.ArgumentParser(description="四平台每日增长诊断与归因脚本")
+    parser.add_argument("--sync", action="store_true", help="诊断前先运行 dashboard_sync.py 拉取最新快照")
     parser.add_argument("--json", action="store_true", help="输出完整 JSON")
     args = parser.parse_args()
 
@@ -640,11 +1071,13 @@ def main() -> int:
     if args.json:
         print(json.dumps(diag, ensure_ascii=False, indent=2))
     else:
+        ns = diag["northStar14d"]
         print(f"✅ 每日增长诊断已生成：{DIAGNOSIS_MD}")
         print(f"   JSON 数据：{DIAGNOSIS_JSON}")
-        for pid, label in (("douyin", "抖音"), ("wechat_channels", "视频号"), ("wechat_mp", "公众号")):
+        print(f"   🧭 14天北极星：{ns['totalViews']:,} 播/读 ({ns['multipleVsBaseline']}× 基线) · 爆款率 {ns['hitCount']}/{ns['totalPosts']} ({ns['hitRatePct']}%)")
+        for pid, label in (("douyin", "抖音"), ("wechat_channels", "视频号"), ("wechat_mp", "公众号"), ("toutiao", "头条号")):
             p = diag["platforms"][pid]
-            print(f"   • {label}: 中位播放/阅读 {p['baseline']['medianViews']} | 卡点 [{p['bottleneck']['code']}] {p['bottleneck']['metric']}")
+            print(f"   • {label}: 14d中位 {p['window14d']['medianViews']} / 28d中位 {p['window28d']['medianViews']} | 卡点 [{p['bottleneck']['code']}]")
     return 0
 
 

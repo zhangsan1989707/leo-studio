@@ -175,10 +175,16 @@ def validate_article(
             all_sched = collect_scheduled_dates(exclude_slug=slug)
             if sched_date in all_sched:
                 date_collisions = all_sched[sched_date]
-                errors.append(
-                    f"【一天只发一篇拦截】北京日历 {sched_date}({_bjt_weekday_cn(sched_date)}) 撞车！"
-                    f"当日已排期：{', '.join(date_collisions)}（严禁同日发 ≥2 篇）"
-                )
+                if sched_date >= today_bjt_str():
+                    errors.append(
+                        f"【一天只发一篇拦截】北京日历 {sched_date}({_bjt_weekday_cn(sched_date)}) 撞车！"
+                        f"当日已排期：{', '.join(date_collisions)}（严禁同日发 ≥2 篇）"
+                    )
+                else:
+                    warnings.append(
+                        f"【历史排期记录】北京日历 {sched_date}({_bjt_weekday_cn(sched_date)}) 存在历史同日排期："
+                        f"{', '.join(date_collisions)}（已过去，不阻断当前校验）"
+                    )
             pushed_map = collect_pushed_dates(exclude_slug=slug)
             if sched_date == today_bjt_str() and sched_date in pushed_map:
                 pushed_others = [f"{x['slug']}({x['pushedAtBjt']})" for x in pushed_map[sched_date]]
@@ -364,7 +370,7 @@ def derive_episode_from_article(art_slug: str, target_slug: str | None = None) -
                         "layout": "fullscreen",
                         "badge": "⚡ 现场实证",
                     },
-                    "sfxCues": [{"at": "刚刚", "sfx": "hit"}],
+                    "sfxCues": [{"at": "刚刚", "kind": "hit"}],
                 },
             },
             {
@@ -378,7 +384,7 @@ def derive_episode_from_article(art_slug: str, target_slug: str | None = None) -
                         "src": copied_rels[0] if copied_rels else f"episodes/{ep_slug}/media/proof.png",
                         "caption": title[:20],
                     },
-                    "sfxCues": [{"at": "实证", "sfx": "pop"}],
+                    "sfxCues": [{"at": "实证", "kind": "pop"}],
                 },
             },
             {
@@ -396,7 +402,7 @@ def derive_episode_from_article(art_slug: str, target_slug: str | None = None) -
                         ],
                         "summary": {"text": "核心胜负手已切换", "at": "换了赛道"},
                     },
-                    "sfxCues": [{"at": "换了赛道", "sfx": "ding"}],
+                    "sfxCues": [{"at": "换了赛道", "kind": "ding"}],
                 },
             },
             {
@@ -407,7 +413,7 @@ def derive_episode_from_article(art_slug: str, target_slug: str | None = None) -
                     "kicker": "互动投票",
                     "question": "你看好哪一边？评论区扣 1 或 2",
                     "cta": "关注 AI风向标 · 每天看透一个科技真相",
-                    "sfxCues": [{"at": "关注", "sfx": "ding"}],
+                    "sfxCues": [{"at": "关注", "kind": "ding"}],
                 },
             },
         ],

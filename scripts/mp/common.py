@@ -174,15 +174,29 @@ def _bjt_weekday_cn(date_str: str) -> str:
 
 
 def collect_scheduled_dates(exclude_slug: str = "") -> dict[str, list[str]]:
-    """收集所有文章的北京日历排期（YYYY-MM-DD -> [slugs]），用于单日防撞车检测。"""
+    """收集所有未归档文章的北京日历排期（YYYY-MM-DD -> [slugs]），用于单日防撞车检测。"""
+    archived_slugs: set[str] = set()
+    if META_FILE.is_file():
+        try:
+            ws_meta = json.loads(META_FILE.read_text(encoding="utf-8"))
+            articles_map = ws_meta.get("articles") if isinstance(ws_meta, dict) else {}
+            if isinstance(articles_map, dict):
+                for s, info in articles_map.items():
+                    if isinstance(info, dict) and info.get("status") == "archived":
+                        archived_slugs.add(s)
+        except Exception:
+            pass
+
     by_date: dict[str, list[str]] = {}
     if ARTICLES_DIR.is_dir():
         for aj in sorted(ARTICLES_DIR.glob("*/article.json")):
             s = aj.parent.name
-            if s == exclude_slug:
+            if s == exclude_slug or s in archived_slugs:
                 continue
             try:
                 data = json.loads(aj.read_text(encoding="utf-8"))
+                if str(data.get("targetPlatform") or "wechat_mp") == "toutiao":
+                    continue
                 d = str(data.get("scheduleDateBjt") or "").strip()
                 if d:
                     by_date.setdefault(d, []).append(s)

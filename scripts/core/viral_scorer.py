@@ -724,3 +724,192 @@ def auto_optimize_script(ep: dict[str, Any]) -> tuple[dict[str, Any], list[str]]
             changes.append("已初始化 sources[] 信源核验字段，请补充一手数据链接")
 
     return out, changes
+
+
+# ======================================================================
+# Phase 3: 发后真实表现评分与发前预测标定（严格解耦 pre-publish vs post-publish）
+# ======================================================================
+
+def _safe_float(val: Any) -> float | None:
+    if val is None or isinstance(val, bool):
+        return None
+    try:
+        f = float(val)
+        return f if f == f else None  # guard NaN
+    except (TypeError, ValueError):
+        return None
+
+
+def score_post_publish_performance(
+    item: dict[str, Any],
+    platform_baseline: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """
+    Score a published item strictly from real post-publish platform metrics.
+    Never fabricates missing fields: absent metrics stay None.
+
+    Args:
+      item: published work dict (e.g. from dashboard snapshots / growth_baseline.json)
+            with keys like views/reads, likes, shares, collects, comments, completionRate, twoSecBounce.
+      platform_baseline: dict with platform `medianViews` (or `median_views`), optional `p75Views`.
+    """
+    baseline = platform_baseline or {}
+    median_views = _safe_float(
+        baseline.get("medianViews")
+        or baseline.get("median_views")
+        or baseline.get("median")
+    )
+    views = _safe_float(
+        item.get("views")
+        if item.get("views") is not None
+        else (item.get("reads") if item.get("reads") is not None else item.get("playCount"))
+    )
+    likes = _safe_float(item.get("likes"))
+    shares = _safe_float(item.get("shares"))
+    collects = _safe_float(item.get("collects") if item.get("collects") is not None else item.get("favorites"))
+    comments = _safe_float(item.get("comments"))
+    completion_rate = _safe_float(item.get("completionRate"))
+    two_sec_bounce = _safe_float(item.get("twoSecBounce"))
+
+    views_ratio: float | None = None
+    if views is not None and median_views is not None and median_views > 0:
+        views_ratio = round(views / median_views, 3)
+
+    share_rate = round(shares / views, 5) if (shares is not None and views and views > 0) else None
+    collect_rate = round(collects / views, 5) if (collects is not None and views and views > 0) else None
+    like_rate = round(likes / views, 5) if (likes is not None and views and views > 0) else None
+    comment_rate = round(comments / views, 5) if (comments is not None and views and views > 0) else None
+
+    if views_ratio is None:
+        hit_tier = "unscored"
+    elif views_ratio >= 10.0:
+        hit_tier = "mega_hit"
+    elif views_ratio >= 5.0:
+        hit_tier = "hit"
+    elif views_ratio >= 1.5:
+        hit_tier = "above_median"
+    elif views_ratio >= 0.7:
+        hit_tier = "normal"
+    else:
+        hit_tier = "underperform"
+
+    # Compute transparent 0-100 postScore strictly from available signals
+    post_score: int | None = None
+    if views_ratio is not None:
+        if views_ratio <= 1.0:
+            reach_pts = 30.0 * views_ratio
+        elif views_ratio <= 5.0:
+            reach_pts = 30.0 + 25.0 * ((views_ratio - 1.0) / 4.0)
+        else:
+            reach_pts = min(60.0, 55.0 + 5.0 * min(1.0, (views_ratio - 5.0) / 5.0))
+
+        sub_scores: list[float] = []
+        if share_rate is not None:
+            sub_scores.append(min(1.0, share_rate / 0.02))
+        if collect_rate is not None:
+            sub_scores.append(min(1.0, collect_rate / 0.03))
+        if like_rate is not None:
+            sub_scores.append(min(1.0, like_rate / 0.04))
+        if completion_rate is not None:
+            norm_cr = completion_rate / 100.0 if completion_rate > 1.0 else completion_rate
+            sub_scores.append(min(1.0, max(0.0, norm_cr / 0.35)))
+        if two_sec_bounce is not None:
+            norm_b = two_sec_bounce / 100.0 if two_sec_bounce > 1.0 else two_sec_bounce
+            sub_scores.append(min(1.0, max(0.0, (0.65 - norm_b) / 0.35)))
+
+        engage_pts = (sum(sub_scores) / len(sub_scores)) * 40.0 if sub_scores else (reach_pts / 60.0) * 40.0
+        post_score = max(0, min(100, int(round(reach_pts + engage_pts))))
+
+    return {
+        "postScore": post_score,
+        "hitTier": hit_tier,
+        "isHit": bool(views_ratio is not None and views_ratio >= 5.0),
+        "views": views,
+        "platformMedian": median_views,
+        "viewsRatioToMedian": views_ratio,
+        "rates": {
+            "shareRate": share_rate,
+            "collectRate": collect_rate,
+            "likeRate": like_rate,
+            "commentRate": comment_rate,
+            "completionRate": completion_rate,
+            "twoSecBounce": two_sec_bounce,
+        },
+    }
+
+
+def _average_ranks(values: list[float]) -> list[float]:
+    n = len(values)
+    order = sorted(range(n), key=lambda i: values[i])
+    ranks = [0.0] * n
+    i = 0
+    while i < n:
+        j = i
+        while j + 1 < n and values[order[j + 1]] == values[order[i]]:
+            j += 1
+        avg_rank = (i + j) / 2.0 + 1.0
+        for k in range(i, j + 1):
+            ranks[order[k]] = avg_rank
+        i = j + 1
+    return ranks
+
+
+def evaluate_prediction_accuracy(
+    pairs: list[tuple[float, float]] | list[dict[str, Any]],
+    *,
+    min_sample_size: int = 5,
+) -> dict[str, Any]:
+    """
+    Evaluate Spearman rank correlation between pre-publish predicted scores
+    and real post-publish outcomes (views or postScore).
+    Flags n < min_sample_size as `insufficient_sample`.
+    """
+    clean: list[tuple[float, float]] = []
+    for p in pairs:
+        if isinstance(p, dict):
+            x = _safe_float(p.get("predicted"))
+            y = _safe_float(p.get("actual"))
+        else:
+            x = _safe_float(p[0]) if len(p) >= 2 else None
+            y = _safe_float(p[1]) if len(p) >= 2 else None
+        if x is not None and y is not None:
+            clean.append((x, y))
+
+    n = len(clean)
+    if n < min_sample_size:
+        return {
+            "sampleSize": n,
+            "minSampleSize": min_sample_size,
+            "spearmanRho": None,
+            "status": "insufficient_sample",
+            "note": f"样本不足（n={n} < {min_sample_size}），暂不标定权重",
+        }
+
+    xs = [c[0] for c in clean]
+    ys = [c[1] for c in clean]
+    rx = _average_ranks(xs)
+    ry = _average_ranks(ys)
+    mx = sum(rx) / n
+    my = sum(ry) / n
+    cov = sum((rx[i] - mx) * (ry[i] - my) for i in range(n))
+    vx = sum((rx[i] - mx) ** 2 for i in range(n))
+    vy = sum((ry[i] - my) ** 2 for i in range(n))
+    if vx <= 0 or vy <= 0:
+        rho = 0.0
+    else:
+        rho = round(cov / ((vx * vy) ** 0.5), 4)
+
+    if rho >= 0.30:
+        status = "effective"
+    elif rho >= 0.15:
+        status = "weak"
+    else:
+        status = "ineffective"
+
+    return {
+        "sampleSize": n,
+        "minSampleSize": min_sample_size,
+        "spearmanRho": rho,
+        "status": status,
+        "note": f"Spearman ρ={rho:.3f} (n={n}) -> {status}",
+    }

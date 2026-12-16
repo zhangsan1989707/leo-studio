@@ -115,21 +115,36 @@ def _discover_github_readme_images(repo: str) -> list[str]:
 
 
 def ensure_episode_assets(script_path: Path) -> int:
-    """Ensure local image assets exist for script_path. Returns count of newly fetched files."""
+    """Ensure local image assets exist in public/ for script_path. Returns count of synced/fetched files."""
     ep = json.loads(script_path.read_text(encoding="utf-8"))
     refs = _collect_local_image_refs(ep)
     missing = [r for r in refs if not (PUBLIC_DIR / r).is_file() or (PUBLIC_DIR / r).stat().st_size < 5000]
     if not missing:
         return 0
 
+    fetched = 0
+    still_missing: list[str] = []
+    for rel in missing:
+        local_src = ROOT_DIR / rel
+        if local_src.is_file() and local_src.stat().st_size >= 5000:
+            target = PUBLIC_DIR / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(local_src.read_bytes())
+            print(f"  📁 [Step 0] 自动同步本地素材至 public/: {rel}", flush=True)
+            fetched += 1
+        else:
+            still_missing.append(rel)
+
+    if not still_missing:
+        return fetched
+
     asset_src = ep.get("assetSource")
     if not isinstance(asset_src, dict):
-        return 0
+        return fetched
 
-    fetched = 0
     url_map = asset_src.get("urls") if isinstance(asset_src.get("urls"), dict) else {}
     remaining_missing: list[str] = []
-    for rel in missing:
+    for rel in still_missing:
         fname = Path(rel).name
         direct_url = url_map.get(fname) or url_map.get(rel)
         if direct_url:

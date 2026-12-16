@@ -64,7 +64,9 @@ def _count_cn_words(md: str) -> int:
     return cn + en
 
 
-def _clean_markdown_for_toutiao(md: str, title: str, slug: str) -> tuple[str, list[str], str]:
+def _clean_markdown_for_toutiao(
+    md: str, title: str, slug: str, custom_comment_hook: str = ""
+) -> tuple[str, list[str], str]:
     """Strip WeChat-specific phrasing & produce Toutiao-clean Markdown + plain text."""
     lines = md.splitlines()
     cleaned_lines: list[str] = []
@@ -95,7 +97,7 @@ def _clean_markdown_for_toutiao(md: str, title: str, slug: str) -> tuple[str, li
     body_md = "\n".join(cleaned_lines).strip()
     body_md = re.sub(r"\n{3,}", "\n\n", body_md)
 
-    comment_hook = _build_comment_hook(title, body_md)
+    comment_hook = custom_comment_hook.strip() or _build_comment_hook(title, body_md)
     footer_md = (
         f"\n\n---\n\n"
         f"**你怎么看？**\n\n"
@@ -126,13 +128,17 @@ def _clean_markdown_for_toutiao(md: str, title: str, slug: str) -> tuple[str, li
 
 def _build_comment_hook(title: str, body_md: str) -> str:
     combined = f"{title} {body_md[:400]}"
-    if any(k in combined for k in ("开源", "闭源", "权重", "协议", "DeepSeek", "模型")):
-        return "你觉得国产大模型接下来该继续死磕开源生态，还是转向闭源商业化？支持开源扣 1，认为商业闭源更现实扣 2，评论区聊聊你的判断。"
+    if any(k in combined for k in ("开源", "闭源", "开放权重", "开源协议")):
+        return "你觉得国产大模型接下来该继续押注开源生态，还是转向闭源商业化？评论区聊聊你的判断。"
+    if any(k in combined for k in ("智能体", "Agent", "操控电脑", "桌面", "语音操控", "Skydive")):
+        return "如果 AI 可以直接接管你的电脑屏幕和鼠标帮你干活，你会放心让它操作哪些软件，哪些绝不放权？欢迎在评论区聊聊。"
+    if any(k in combined for k in ("苹果", "iPhone", "iOS", "国行", "升级", "存储")):
+        return "你的手机目前还剩多少可用空间？这波端侧 AI 更新，你打算先尝鲜还是继续观望？评论区说说你的机型和体验。"
     if any(k in combined for k in ("裁员", "岗位", "职场", "打工人", "工资", "效率")):
-        return "你现在工作里已经把 AI 用成主力工具了吗？每天都在用扣 1，还在观望扣 2，说说你最想让 AI 帮你省掉哪块重复活。"
+        return "你现在日常工作里已经把 AI 用成主力工具了吗？最想让它帮你省掉哪块重复活，评论区聊聊。"
     if any(k in combined for k in ("算力", "芯片", "英伟达", "电力", "数据中心", "巨头")):
-        return "这波 AI 算力军备竞赛，你觉得是真刚需还是正在吹泡沫？看好长期红利扣 1，觉得泡沫快破扣 2，评论区见。"
-    return "看完这篇实测，你觉得这个方向对普通人/职场人真的实用吗？觉得有用扣 1，觉得噱头大于实用扣 2，欢迎在评论区说出你的真实体验。"
+        return "这波 AI 算力与硬件投入，你觉得是长期真刚需还是阶段性过热？欢迎在评论区留下你的看法。"
+    return "看完这篇实测拆解，你觉得这项技术对普通人的日常工作真的实用吗？欢迎在评论区聊聊你的真实想法。"
 
 
 def _generate_alt_titles(title: str, digest: str) -> list[str]:
@@ -459,18 +465,21 @@ def export_toutiao_bundle(slug: str) -> dict[str, Any]:
     raw_md = md_path.read_text(encoding="utf-8") if md_path.is_file() else ""
     title = str(art_data.get("title") or slug).strip()
     digest = str(art_data.get("digest") or "").strip()
+    custom_comment_hook = str(art_data.get("commentHook") or "").strip()
 
     out_dir = OUT_TOUTIAO_DIR / slug
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    final_md, images, plain_text = _clean_markdown_for_toutiao(raw_md, title, slug)
+    final_md, images, plain_text = _clean_markdown_for_toutiao(
+        raw_md, title, slug, custom_comment_hook=custom_comment_hook
+    )
     blocks = _parse_md_blocks(final_md)
     article_html = _render_clean_toutiao_html(blocks)
     docx_dest = out_dir / "article_toutiao.docx"
     docx_path = _build_toutiao_docx(blocks, art_dir, docx_dest)
 
     word_count = _count_cn_words(final_md)
-    comment_hook = _build_comment_hook(title, raw_md)
+    comment_hook = custom_comment_hook or _build_comment_hook(title, raw_md)
     alt_titles = _generate_alt_titles(title, digest)
     weitoutiao_text = _build_weitoutiao_note(title, digest, final_md, images, comment_hook)
     compliance = _audit_compliance(title, final_md, word_count)

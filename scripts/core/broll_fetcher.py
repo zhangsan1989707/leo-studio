@@ -198,17 +198,32 @@ def fetch_episode_broll(slug: str, queries: list[str], target_count: int = 4) ->
     return saved_rels
 
 
-def infer_queries_from_script(script_path: Path) -> tuple[str, list[str]]:
-    """Read slug and brollQueries from script.json (falling back to contentTrack defaults)."""
+GENERIC_AI_TOOLS_BROLL_QUERIES = {"computer", "coding", "technology", "server", "typing", "office"}
+
+
+def infer_queries_from_script(script_path: Path, allow_generic_fallback: bool = False) -> tuple[str, list[str]]:
+    """Read slug and brollQueries from script.json.
+
+    For `ai_tools`, refuses silent fallback to generic computer/typing B-roll unless
+    `allow_generic_fallback=True`, preventing off-topic stock footage in the first 7 seconds.
+    """
     data = json.loads(script_path.read_text(encoding="utf-8"))
     slug = str(data.get("slug") or script_path.parent.name)
     explicit = data.get("brollQueries")
-    if isinstance(explicit, list) and explicit:
-        return slug, [str(q).strip() for q in explicit if str(q).strip()]
+    if isinstance(explicit, list):
+        cleaned = [str(q).strip() for q in explicit if str(q).strip()]
+        if cleaned:
+            return slug, cleaned
     track = str(data.get("contentTrack") or "")
     if track == "extreme_science":
         return slug, ["microscope", "laboratory", "science", "cells", "brain", "space"]
     if track == "ai_tools":
+        if not allow_generic_fallback:
+            raise ValueError(
+                f"[{slug}] ai_tools 剧集缺少主题专属 brollQueries：禁止静默回退到通用 computer/typing 素材（极易推高前 2s 跳出率）。"
+                "请在 script.json 中显式提供与具体软件/硬件强相关的英文 brollQueries，或改用 --from-images 传入官方实机截图/录屏，"
+                "或在命令行显式传入 --queries / --allow-generic-fallback。"
+            )
         return slug, ["computer", "coding", "technology", "server", "typing", "office"]
     if track == "ai_frontier":
         return slug, ["robot", "server", "circuit", "data center", "technology", "city night"]
@@ -235,6 +250,11 @@ def main() -> None:
         default=None,
         help="Local news/topic image paths to turn into 4 Ken-Burns zoompan B-roll MP4 clips (recommended for breaking news)",
     )
+    parser.add_argument(
+        "--allow-generic-fallback",
+        action="store_true",
+        help="Explicitly allow generic computer/typing B-roll fallback when ai_tools script.json omits brollQueries",
+    )
     args = parser.parse_args()
 
     slug = args.slug
@@ -242,10 +262,12 @@ def main() -> None:
     if args.queries:
         queries = [q.strip() for q in args.queries.split(",") if q.strip()]
 
+    allow_fallback = bool(args.allow_generic_fallback or queries or args.from_images)
+
     if args.target:
         p = Path(args.target)
         if p.is_file() and p.suffix == ".json":
-            inferred_slug, inferred_queries = infer_queries_from_script(p)
+            inferred_slug, inferred_queries = infer_queries_from_script(p, allow_generic_fallback=allow_fallback)
             slug = slug or inferred_slug
             if not queries:
                 queries = inferred_queries
@@ -253,7 +275,7 @@ def main() -> None:
             slug = slug or args.target
             sp = ROOT / "episodes" / slug / "script.json"
             if not queries and sp.is_file():
-                _, queries = infer_queries_from_script(sp)
+                _, queries = infer_queries_from_script(sp, allow_generic_fallback=allow_fallback)
 
     if not slug:
         parser.error("Provide an episode slug or path to script.json (e.g. `broll_fetcher.py my-slug --queries 'coffee,cafe,street'`)")

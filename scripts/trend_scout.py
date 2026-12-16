@@ -235,14 +235,50 @@ def _suggest_slug(title: str, item_id: str) -> str:
     return f"trend-{item_id[:8]}"
 
 
+# 跨语言/同题材去重概念簇：(簇名, 必须同时命中的关键词组列表)
+# 只要候选题与已发/已有剧集同时命中同一簇的所有关键词组，即判定为同类题材已覆盖
+TOPIC_DEDUP_CLUSTERS: list[tuple[str, list[tuple[str, ...]]]] = [
+    (
+        "tv_adblock_launcher",
+        [
+            ("cleanyourtv", "tvos", "android tv", "google tv", "智能电视", "国产电视", "小米电视", "电视盒子", "电视"),
+            ("cleanyourtv", "开机广告", "去广告", "无广告", "广告", "debloat", "launcher", "桌面", "推荐流", "推荐瀑布流"),
+        ],
+    ),
+]
+
+
+def _hits_dedup_cluster(blob: str) -> set[str]:
+    low = blob.lower()
+    matched: set[str] = set()
+    for name, groups in TOPIC_DEDUP_CLUSTERS:
+        if all(any(kw in low for kw in grp) for grp in groups):
+            matched.add(name)
+    return matched
+
+
+def _extract_repo_names(text: str) -> set[str]:
+    repos: set[str] = set()
+    for m in re.finditer(r"github\.com/([a-z0-9_.-]+/[a-z0-9_.-]+)", text.lower()):
+        full = m.group(1).rstrip("/")
+        repos.add(full)
+        repo = full.split("/")[-1]
+        if len(repo) >= 5:
+            repos.add(repo)
+    return repos
+
+
 def _load_existing_topics() -> list[str]:
-    """扫描 episodes/ 已有剧集与 episodes/IDEAS.md，用于去重提示"""
+    """扫描 episodes/（含 _archived/）、IDEAS.md 及最新多平台发布快照，用于去重提示"""
     existing: list[str] = []
     if EPISODES_DIR.is_dir():
-        for sp in EPISODES_DIR.glob("*/script.json"):
+        for sp in EPISODES_DIR.rglob("script.json"):
             try:
                 data = json.loads(sp.read_text(encoding="utf-8"))
-                existing.append(f"{sp.parent.name} {data.get('title', '')} {data.get('topic', '')}".lower())
+                sources_str = " ".join(str(s) for s in (data.get("sources") or []))
+                existing.append(
+                    f"{sp.parent.name} {data.get('title', '')} {data.get('topic', '')} {sources_str}".lower()
+                )
             except Exception:
                 existing.append(sp.parent.name.lower())
     ideas_md = EPISODES_DIR / "IDEAS.md"
@@ -250,10 +286,48 @@ def _load_existing_topics() -> list[str]:
         for line in ideas_md.read_text(encoding="utf-8").splitlines():
             if line.startswith("| S") or line.startswith("| C") or line.startswith("### "):
                 existing.append(line.lower())
+
+    # 纳入最新多平台已发布作品快照（防止已发过的抖音/视频号/公众号题材再次推荐）
+    snap_dir = ROOT_DIR / "out" / "analytics" / "snapshots"
+    if snap_dir.is_dir():
+        snaps = sorted(snap_dir.glob("*.json"), reverse=True)
+        for snap_path in snaps[:1]:
+            try:
+                snap = json.loads(snap_path.read_text(encoding="utf-8"))
+                live_cache = snap.get("liveCache") or {}
+                for plat_data in live_cache.values():
+                    if not isinstance(plat_data, dict):
+                        continue
+                    for item in plat_data.get("items") or []:
+                        if not isinstance(item, dict):
+                            continue
+                        t = str(item.get("title") or "")
+                        d = str(item.get("desc") or "")
+                        if t or d:
+                            existing.append(f"{t} {d}".lower())
+            except Exception:
+                pass
     return existing
 
 
-def _is_already_covered(title: str, existing_blobs: list[str]) -> bool:
+def _is_already_covered(title: str, existing_blobs: list[str], summary: str = "", url: str = "") -> bool:
+    cand_blob = f"{title} {summary} {url}".lower()
+
+    # 1. GitHub 仓库精确匹配
+    cand_repos = _extract_repo_names(cand_blob)
+    if cand_repos:
+        for blob in existing_blobs:
+            if any(r in blob for r in cand_repos):
+                return True
+
+    # 2. 跨语言/同类题材概念簇匹配（如 CleanYourTV vs 已发「国产电视开机广告/tvOS桌面」）
+    cand_clusters = _hits_dedup_cluster(cand_blob)
+    if cand_clusters:
+        for blob in existing_blobs:
+            if cand_clusters & _hits_dedup_cluster(blob):
+                return True
+
+    # 3. 字面词重叠匹配
     tokens = set(re.findall(r"[\u4e00-\u9fff]{2,}|[a-z0-9]{4,}", title.lower()))
     if not tokens:
         return False
@@ -262,6 +336,27 @@ def _is_already_covered(title: str, existing_blobs: list[str]) -> bool:
         if hit >= 2 and hit / max(1, len(tokens)) >= 0.45:
             return True
     return False
+
+
+def _build_eval_scaffold(track: str, title: str, summary: str, tier: str) -> dict[str, Any]:
+    """5 维选题评估脚手架（Phase 3：痛点/视觉实证/反常识/转发触发/平台适配）。"""
+    blob = f"{title} {summary}".lower()
+    if track == "ai_tools":
+        suggested_platforms = ["douyin", "wechat_mp"]
+    elif track == "extreme_science":
+        suggested_platforms = ["wechat_channels", "toutiao"]
+    elif track == "ai_frontier":
+        suggested_platforms = ["wechat_mp", "wechat_channels", "toutiao"]
+    else:
+        suggested_platforms = ["wechat_channels"]
+
+    return {
+        "audiencePain": any(k in blob for k in ("免费", "平替", "替代", "省", "痛点", "限速", "收费", "会员", "失眠", "焦虑")),
+        "visualProof": any(k in blob for k in ("demo", "视频", "实测", "界面", "开源", "github", "实验", "卫星", "芯片")),
+        "counterIntuitive": any(k in blob for k in ("为什么", "反转", "真相", "竟然", "居然", "叫停", "警报", "反常识", "why ")),
+        "shareTrigger": "breaking_12h" if tier == "realtime" else "curiosity_or_utility",
+        "platformFit": suggested_platforms,
+    }
 
 
 def _make_item(
@@ -276,6 +371,7 @@ def _make_item(
     published_at: str = "",
     heat: str = "",
     heat_bonus: int = 0,
+    platform: str | None = None,
 ) -> dict[str, Any]:
     title_clean = _clean_text(title, max_len=120)
     summary_clean = _clean_text(summary, max_len=180)
@@ -299,7 +395,7 @@ def _make_item(
         # 实时热榜通常没有单独时间戳，默认当下极热
         recency_bonus = 16 if tier == "realtime" else 6
 
-    weight_delta = _apply_winning_weights(track, f"{title_clean} {summary_clean}")
+    weight_delta = _apply_winning_weights(track, f"{title_clean} {summary_clean}", platform=platform)
     score = max(1, min(100, base + recency_bonus + min(22, max(-15, relevance)) + min(15, heat_bonus) + weight_delta))
     suggested_format = "deep" if track == "history_deep" else "short"
 
@@ -322,14 +418,14 @@ def _make_item(
         "score": score,
         "suggestedSlug": _suggest_slug(title_clean, item_id),
         "alreadyCovered": False,
+        "evalScaffold": _build_eval_scaffold(track, title_clean, summary_clean, tier),
     }
 
 
 _WINNING_WEIGHTS_CACHE: dict[str, Any] | None = None
 
 
-def _apply_winning_weights(track: str, text: str) -> int:
-    """加载 config/winning_weights.json，用账号实测高转化权重动态微调热点评分。"""
+def _load_winning_weights() -> dict[str, Any]:
     global _WINNING_WEIGHTS_CACHE
     if _WINNING_WEIGHTS_CACHE is None:
         wp = ROOT_DIR / "config" / "winning_weights.json"
@@ -340,14 +436,31 @@ def _apply_winning_weights(track: str, text: str) -> int:
                 _WINNING_WEIGHTS_CACHE = {}
         else:
             _WINNING_WEIGHTS_CACHE = {}
-    if not _WINNING_WEIGHTS_CACHE:
+    return _WINNING_WEIGHTS_CACHE
+
+
+def _apply_winning_weights(track: str, text: str, platform: str | None = None) -> int:
+    """加载 config/winning_weights.json（兼容 v2 平台隔离权重），动态微调热点评分。"""
+    cfg = _load_winning_weights()
+    if not cfg:
         return 0
     low = text.lower()
-    delta = int((_WINNING_WEIGHTS_CACHE.get("track_bonus") or {}).get(track, 0))
-    for kw, bonus in (_WINNING_WEIGHTS_CACHE.get("boost_keywords") or {}).items():
+    delta = int((cfg.get("track_bonus") or {}).get(track, 0))
+
+    platforms_cfg = cfg.get("platforms") if isinstance(cfg.get("platforms"), dict) else {}
+    norm_platform = (platform or "").strip().lower()
+    if norm_platform and norm_platform != "all" and isinstance(platforms_cfg.get(norm_platform), dict):
+        p_cfg = platforms_cfg[norm_platform]
+        boost_map = p_cfg.get("boost_keywords") or {}
+        penalty_map = p_cfg.get("penalty_keywords") or {}
+    else:
+        boost_map = cfg.get("boost_keywords") or {}
+        penalty_map = cfg.get("penalty_keywords") or {}
+
+    for kw, bonus in boost_map.items():
         if str(kw).lower() in low:
             delta += int(bonus)
-    for kw, pen in (_WINNING_WEIGHTS_CACHE.get("penalty_keywords") or {}).items():
+    for kw, pen in penalty_map.items():
         if str(kw).lower() in low:
             delta += int(pen)
     return max(-18, min(18, delta))
@@ -765,6 +878,7 @@ def scout_trends(
     tier_filter: str = "all",
     track_filter: str = "all",
     region_filter: str = "all",
+    platform_filter: str = "all",
     use_cache: bool = True,
     cache_ttl_sec: int = 1800,
 ) -> dict[str, Any]:
@@ -774,7 +888,7 @@ def scout_trends(
             cached = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
             age = time.time() - float(cached.get("fetchedAtTs") or 0)
             if 0 <= age <= cache_ttl_sec and cached.get("items"):
-                return _filter_result(cached, tier_filter, track_filter, region_filter, from_cache=True)
+                return _filter_result(cached, tier_filter, track_filter, region_filter, from_cache=True, platform_filter=platform_filter)
         except Exception:
             pass
 
@@ -851,7 +965,12 @@ def scout_trends(
         if not norm or norm in seen_titles:
             continue
         seen_titles.add(norm)
-        it["alreadyCovered"] = _is_already_covered(it["title"], existing_blobs)
+        it["alreadyCovered"] = _is_already_covered(
+            it["title"],
+            existing_blobs,
+            summary=str(it.get("summary") or ""),
+            url=str(it.get("url") or ""),
+        )
         deduped.append(it)
 
     now_ts = time.time()
@@ -872,7 +991,7 @@ def scout_trends(
         tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
         tmp.replace(CACHE_PATH)
 
-    return _filter_result(payload, tier_filter, track_filter, region_filter, from_cache=False)
+    return _filter_result(payload, tier_filter, track_filter, region_filter, from_cache=False, platform_filter=platform_filter)
 
 
 def _filter_result(
@@ -881,6 +1000,7 @@ def _filter_result(
     track_filter: str,
     region_filter: str,
     from_cache: bool,
+    platform_filter: str = "all",
 ) -> dict[str, Any]:
     track_alias = {
         "tools": "ai_tools",
@@ -891,16 +1011,43 @@ def _filter_result(
         "history": "history_deep",
     }
     norm_track = track_alias.get(track_filter, track_filter)
+    norm_platform = (platform_filter or "all").strip().lower()
 
     items = payload.get("items") or []
-    filtered = [
-        it for it in items
-        if (tier_filter == "all" or it.get("tier") == tier_filter)
-        and (norm_track == "all" or it.get("track") == norm_track)
-        and (region_filter == "all" or it.get("region") == region_filter)
-    ]
+    filtered: list[dict[str, Any]] = []
+    for it in items:
+        if not (
+            (tier_filter == "all" or it.get("tier") == tier_filter)
+            and (norm_track == "all" or it.get("track") == norm_track)
+            and (region_filter == "all" or it.get("region") == region_filter)
+        ):
+            continue
+        item_copy = dict(it)
+        if "evalScaffold" not in item_copy:
+            item_copy["evalScaffold"] = _build_eval_scaffold(
+                str(item_copy.get("track") or "extreme_science"),
+                str(item_copy.get("title") or ""),
+                str(item_copy.get("summary") or ""),
+                str(item_copy.get("tier") or "platform"),
+            )
+        if norm_platform and norm_platform != "all":
+            old_delta = int(item_copy.get("weightDelta") or 0)
+            new_delta = _apply_winning_weights(
+                str(item_copy.get("track") or ""),
+                f"{item_copy.get('title', '')} {item_copy.get('summary', '')}",
+                platform=norm_platform,
+            )
+            item_copy["weightDelta"] = new_delta
+            item_copy["score"] = max(1, min(100, int(item_copy.get("score") or 50) - old_delta + new_delta))
+            item_copy["scoredForPlatform"] = norm_platform
+        filtered.append(item_copy)
+
+    if norm_platform and norm_platform != "all":
+        filtered.sort(key=lambda x: x.get("score", 0), reverse=True)
+
     out = dict(payload)
     out["fromCache"] = from_cache
+    out["platform"] = norm_platform
     out["items"] = filtered
     out["filteredCount"] = len(filtered)
     return out
@@ -964,6 +1111,12 @@ def main() -> None:
         help="按赛道过滤",
     )
     parser.add_argument("--region", choices=["all", "cn", "global"], default="all", help="按国内外区域过滤")
+    parser.add_argument(
+        "--platform",
+        choices=["all", "douyin", "wechat_channels", "wechat_mp", "toutiao"],
+        default="all",
+        help="按目标平台套用 v2 平台隔离权重（默认 all）",
+    )
     parser.add_argument("--limit", type=int, default=20, help="终端展示条数上限（默认 20）")
     parser.add_argument("--no-cache", action="store_true", help="忽略 30 分钟本地缓存，强制重新全网抓取")
     parser.add_argument("--json", action="store_true", help="以 JSON 格式输出结果")
@@ -973,6 +1126,7 @@ def main() -> None:
         tier_filter=args.tier,
         track_filter=args.track,
         region_filter=args.region,
+        platform_filter=args.platform,
         use_cache=not args.no_cache,
     )
     if args.json:

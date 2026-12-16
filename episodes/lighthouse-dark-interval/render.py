@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-ROOT = Path("/Users/USER/project/kepu-video")
+ROOT = Path("/Users/USER/project/leo-studio")
 EP_DIR = Path(__file__).resolve().parent
 OUT_DIR = ROOT / "out" / "lighthouse-dark-interval"
 

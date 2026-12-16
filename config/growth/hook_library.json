@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-16",
+  "owner": "leohang",
+  "description": "Leo Studio 2.0 实证钩子库（每条均绑定真实对标源或本号实测高表现案例，供开稿前 5-Hook 筛选使用）",
+  "usage_rule": "每条脚本开稿前从本库抽取或改写 5 个候选 Hook，按 2 秒留存与平台匹配度择优；严禁使用「大家好/今天我们来聊聊」等寒暄开场。",
+  "categories": [
+    "concrete_why",
+    "paid_alternative",
+    "breaking_crisis",
+    "counter_intuitive",
+    "visual_scale_metaphor",
+    "human_story_turning_point"
+  ],
+  "hooks": [
+    {
+      "id": "H01",
+      "category": "concrete_why",
+      "name": "日常反常提问（灯塔/公共设施型）",
+      "formula": "为什么[人人见过但从没细想的日常现象]，偏偏[反直觉行为]？",
+      "example": "为什么海上的灯塔从不一直亮着，偏偏要一闪一闪的？",
+      "platforms": ["wechat_channels", "toutiao"],
+      "tracks": ["extreme_science"],
+      "source": "本号实测：视频号《为什么海上的灯塔从不一直亮》3,595播 / 收藏率 2.98%（14天双爆款之一）"
+    },
+    {
+      "id": "H02",
+      "category": "concrete_why",
+      "name": "生活翻案+身份体面（超市排队型）",
+      "formula": "每次[具体生活尴尬/纠结行为]，你以为是[负面标签]，其实科学家发现[正向真相]。",
+      "example": "每次去超市你宁愿排人工队也不用自助收银台，别觉得自己落伍，真正的原因其实很体面。",
+      "platforms": ["wechat_channels"],
+      "tracks": ["extreme_science"],
+      "source": "本号实测：视频号《超市自助收银台》(y2d) 773播 / 15分享 / 分享率 1.94%（均播 85.32s）"
+    },
+    {
+      "id": "H03",
+      "category": "concrete_why",
+      "name": "古今反差+深夜共鸣（失眠型）",
+      "formula": "古人没有[现代诱因]，却同样[当代人高频痛点]，原来是因为[被遗忘的机制]。",
+      "example": "古人没有手机也没熬夜，半夜却一样会醒来两个小时，直到历史学家翻出日记才发现真相。",
+      "platforms": ["wechat_channels"],
+      "tracks": ["extreme_science", "history_deep"],
+      "source": "本号实测：视频号《古人半夜醒》3,184播（同题抖音仅 145 播，22× 平台差）"
+    },
+    {
+      "id": "H04",
+      "category": "concrete_why",
+      "name": "物理极值场景（最安静房间型）",
+      "formula": "如果把你关进[极端物理空间]，不出[短时间]，你就会[反直觉生理反应]。",
+      "example": "把一个人关进全世界最安静的房间，不出 45 分钟，你听见的不是安静，而是自己的血液声。",
+      "platforms": ["wechat_channels"],
+      "tracks": ["extreme_science"],
+      "source": "本号实测：视频号《全世界最安静的房间》1,424播（同题抖音仅 273 播，5.2× 平台差）"
+    },
+    {
+      "id": "H05",
+      "category": "paid_alternative",
+      "name": "直接点名付费巨头+省钱痛点",
+      "formula": "别再给[知名付费软件]每年交[具体金额]会员费了，这个开源免费平替[核心动作]直接搞定。",
+      "example": "别再给迅雷和 IDM 交会员费了，一个开源免费的下载神器，跑满千兆宽带还不限速。",
+      "platforms": ["douyin", "wechat_mp"],
+      "tracks": ["ai_tools"],
+      "source": "本号实测：抖音《免费平替迅雷IDM》1,174播（近14天抖音最高，G1组中位785 vs G2抽象工具304）"
+    },
+    {
+      "id": "H06",
+      "category": "paid_alternative",
+      "name": "0秒实机奇观+结果先行",
+      "formula": "看好了，一句话让 AI 直接[震撼视觉结果]，全程本地免费跑完。",
+      "example": "看好了，一句话让 AI 直接接管你电脑里所有软件，连剪辑和填表都自己干完。",
+      "platforms": ["douyin"],
+      "tracks": ["ai_tools"],
+      "source": "本号实测：抖音《让AI直接接管电脑所有软件》9,928播 / +24粉（全历史第一）"
+    },
+    {
+      "id": "H07",
+      "category": "paid_alternative",
+      "name": "痛点场景+1秒直出对比",
+      "formula": "还在为[高频职场/生活痛点]折腾半小时？打开它，[极短步骤]直接出结果。",
+      "example": "还在把 PDF 里的表格一个个复制进 Excel？拖进这个开源小工具，3 秒无损还原公式。",
+      "platforms": ["douyin", "wechat_mp"],
+      "tracks": ["ai_tools"],
+      "source": "对标拆解：douyin-50-videos-distillation-report.md #09 三叶草（167% 藏赞比痛点钩子）"
+    },
+    {
+      "id": "H08",
+      "category": "paid_alternative",
+      "name": "倒数榜单+收藏预期",
+      "formula": "这[3~4]个免费开源神器，越往后越离谱，尤其是最后一个，直接省掉一年软件费。",
+      "example": "这 3 个打工人偷偷在用的开源免费神器，最后一个直接替掉你手机里 4 个付费 App。",
+      "platforms": ["douyin"],
+      "tracks": ["ai_tools"],
+      "source": "对标拆解：douyin-50-videos-distillation-report.md #11 悟空工具宇宙（3.8万赞倒数榜单）"
+    },
+    {
+      "id": "H09",
+      "category": "paid_alternative",
+      "name": "主题策展+信息差背书",
+      "formula": "别人花几百块买的功能，GitHub 上早有人免费做出来了，今天一次性拆给你看。",
+      "example": "别人花 298 买的去水印和语音克隆，开源社区早放出了免费本地版，实测效果直接拉满。",
+      "platforms": ["douyin", "wechat_mp"],
+      "tracks": ["ai_tools"],
+      "source": "对标拆解：douyin-50-videos-distillation-report.md #12 代码侦探（137% 藏赞比主题策展）"
+    },
+    {
+      "id": "H10",
+      "category": "breaking_crisis",
+      "name": "巨头连夜动作+反常急刹",
+      "formula": "[顶流公司/国家机构]突然连夜[反常急停/撤回动作]，背后暴露了[行业隐忧]。",
+      "example": "谷歌连夜叫停两大 AI 数据中心，烧掉百亿美元之后，算力狂飙撞上了哪堵墙？",
+      "platforms": ["wechat_mp", "wechat_channels", "toutiao"],
+      "tracks": ["ai_frontier"],
+      "source": "本号实测：公众号《谷歌连夜叫停两大AI数据中心》8,871阅读（历史第一，占总阅读 54.7%）"
+    },
+    {
+      "id": "H11",
+      "category": "breaking_crisis",
+      "name": "安全警报+比旧危机更糟",
+      "formula": "[权威机构]刚刚紧急拉响警报，比[已知重大风险]更糟糕的事正在发生。",
+      "example": "美国紧急拉响警报：比 RSA-2048 破解更糟糕的量子危机，留给所有人的窗口期已经缩短。",
+      "platforms": ["wechat_mp", "wechat_channels", "toutiao"],
+      "tracks": ["ai_frontier"],
+      "source": "本号实测：公众号《美国紧急拉响警报比RSA-2048更糟糕》4,755阅读（近14天占78.2%）"
+    },
+    {
+      "id": "H12",
+      "category": "breaking_crisis",
+      "name": "大人物反常回归/决策（人物突发）",
+      "formula": "[顶级人物]刚刚做了一个让全行业看不懂的决定：[反常举动]，真正意图藏在[细节]里。",
+      "example": "黄仁勋突然亲自杀回一线改架构，英伟达市值登顶之后，他到底在怕什么？",
+      "platforms": ["wechat_channels", "toutiao"],
+      "tracks": ["ai_frontier"],
+      "source": "本号实测：视频号《黄仁勋杀回英伟达》3,806播"
+    },
+    {
+      "id": "H13",
+      "category": "breaking_crisis",
+      "name": "全网疯传+1句话定性真相",
+      "formula": "刚刚刷屏的[突发科技事件]，90% 的报道都看漏了最关键的一行数据。",
+      "example": "刚刚刷屏的量子芯片突破，90% 的报道只看算力倍数，却漏掉了论文附录里最致命的限制。",
+      "platforms": ["wechat_channels", "wechat_mp", "toutiao"],
+      "tracks": ["ai_frontier", "extreme_science"],
+      "source": "本号实测：公众号早间 08:00-10:00 突发快讯中位 86 vs 晚间 32（2.7×）"
+    },
+    {
+      "id": "H14",
+      "category": "counter_intuitive",
+      "name": "反常识结果先行（FredTalk型）",
+      "formula": "你以为[主流常识]是对的？实验结果恰恰相反，[反常识结论]。",
+      "example": "你以为每天多睡两小时就能补回熬夜债？脑科学实测结果恰恰相反，周末补觉反而让周一更昏沉。",
+      "platforms": ["wechat_channels", "douyin"],
+      "tracks": ["extreme_science"],
+      "source": "对标拆解：douyin-50-videos-distillation-report.md #41/#48 FredTalk（400万/1380万播放反常识结果）"
+    },
+    {
+      "id": "H15",
+      "category": "counter_intuitive",
+      "name": "反差开场+权威实验背书",
+      "formula": "科学家把[看似完美条件]给了[实验对象]，结果不仅没有[预期]，反而[崩溃结果]。",
+      "example": "科学家给老鼠建了一座食物无限、没有天敌的天堂，结果第 600 天，整个族群自己走向了灭绝。",
+      "platforms": ["wechat_channels", "toutiao"],
+      "tracks": ["extreme_science"],
+      "source": "本号实测：视频号《25号宇宙老鼠天堂》2,326播"
+    },
+    {
+      "id": "H16",
+      "category": "counter_intuitive",
+      "name": "2.5秒极速法则卡（醒着的灵魂型）",
+      "formula": "记住这条反人性的铁律：[一句话定律]，看懂的人早就少走了三年弯路。",
+      "example": "记住这条心理学里的「白熊效应」：你越逼自己别想那件事，大脑就越把它钉在第一屏。",
+      "platforms": ["wechat_channels", "douyin"],
+      "tracks": ["extreme_science"],
+      "source": "对标拆解：douyin-50-videos-distillation-report.md #23 醒着的灵魂（17.6万赞 2.5s 极速法则卡）"
+    },
+    {
+      "id": "H17",
+      "category": "counter_intuitive",
+      "name": "反差提问+专业视角（浙大猫学长型）",
+      "formula": "为什么[看似笨办法/怪规定]，反而是[顶级行业]公认的最高效做法？",
+      "example": "为什么全球最大的快递公司 UPS，宁愿绕远路也严禁司机左转？算完账你才知道多狠。",
+      "platforms": ["wechat_channels", "toutiao"],
+      "tracks": ["extreme_science"],
+      "source": "对标拆解：douyin-50-videos-distillation-report.md #49 浙大猫学长（17.5万赞）+ suoul-22-videos-distillation.md UPS三右转"
+    },
+    {
+      "id": "H18",
+      "category": "visual_scale_metaphor",
+      "name": "人生/时间尺度具象化（4000周型）",
+      "formula": "如果把[宏大抽象时间]画成一张格子纸，你已经划掉了一半，剩下的全在这张图里。",
+      "example": "人的一生其实只有 4000 个星期，画成一张 80×50 的格子纸，你现在已经走到第几行？",
+      "platforms": ["wechat_channels"],
+      "tracks": ["extreme_science"],
+      "source": "对标拆解：suoul-22-videos-distillation.md《4000 Weeks》视觉散文标杆"
+    },
+    {
+      "id": "H19",
+      "category": "visual_scale_metaphor",
+      "name": "指数爆炸可视化（折纸42次型）",
+      "formula": "一张[极小日常物品]，只要重复[简单动作][极小次数]，结果就会突破你的物理想象。",
+      "example": "一张厚度只有 0.1 毫米的 A4 纸，只要连续对折 42 次，它的高度就能直接戳到月球。",
+      "platforms": ["wechat_channels"],
+      "tracks": ["extreme_science"],
+      "source": "对标拆解：suoul-22-videos-distillation.md《Paper Fold 42》"
+    },
+    {
+      "id": "H20",
+      "category": "visual_scale_metaphor",
+      "name": "宇宙/时间滞后诗意反差（星光400年型）",
+      "formula": "你今晚抬头看到的[日常景象]，其实是[遥远历史时刻]发出的最后一封信。",
+      "example": "你今晚抬头看到的北极星，其实不是现在的它，而是四百年前明朝末年发出的星光。",
+      "platforms": ["wechat_channels"],
+      "tracks": ["extreme_science"],
+      "source": "对标拆解：suoul-22-videos-distillation.md《Starlight 400 Years》"
+    },
+    {
+      "id": "H21",
+      "category": "visual_scale_metaphor",
+      "name": "暗黑视觉压迫+空间奇观（上帝之眼型）",
+      "formula": "打开这个[极震撼视角/开源系统]，整个[宏大对象]的一举一动实时摊在你屏幕上。",
+      "example": "连上全球公开的卫星和摄像头数据，这个开源「上帝之眼」能把地球实时动态摊在你眼前。",
+      "platforms": ["douyin"],
+      "tracks": ["ai_tools", "ai_frontier"],
+      "source": "本号实测：抖音《上帝之眼》2,509播 / +13粉 + douyin-50 #24/#25 用户A（31万赞暗黑视觉压迫）"
+    },
+    {
+      "id": "H22",
+      "category": "human_story_turning_point",
+      "name": "传奇人物一句反直觉金句（巴菲特型）",
+      "formula": "[顶级智者]活到[高龄]，最后留给普通人的建议不是[大家以为的]，而是[意外答案]。",
+      "example": "巴菲特管了一辈子万亿资产，95 岁留给普通人最狠的忠告，其实和买哪只股票毫无关系。",
+      "platforms": ["wechat_channels", "toutiao"],
+      "tracks": ["extreme_science", "ai_frontier"],
+      "source": "本号实测：视频号《巴菲特》7,002播 / 分享率 1.99%（近14天最高，同题公众号仅 35 读）"
+    },
+    {
+      "id": "H23",
+      "category": "human_story_turning_point",
+      "name": "20秒寓言反转（红之白型）",
+      "formula": "一个人花了[漫长代价]终于拿到[看似梦寐以求的东西]，直到最后一刻才发现[反转代价]。",
+      "example": "他在棋盘上只盯着眼前一步赢了十局，直到迷雾散开才发现，自己从头到尾都在帮对手铺路。",
+      "platforms": ["wechat_channels", "douyin"],
+      "tracks": ["extreme_science"],
+      "source": "对标拆解：douyin-50 #01 红之白（45.8万赞 20s 寓言反转）+ suoul-22 围棋后视迷雾"
+    },
+    {
+      "id": "H24",
+      "category": "human_story_turning_point",
+      "name": "白描细节+命运转折（尘三昧型）",
+      "formula": "[具体年份/地点]，[具体人物]在纸上写下了一行没人看懂的数字，却改写了之后五十年的规则。",
+      "example": "1969 年发射前 30 秒，土星五号第一级每秒烧掉 13 吨燃料，而让它不炸毁的竟然是一块手绘铜板。",
+      "platforms": ["wechat_channels", "toutiao"],
+      "tracks": ["extreme_science", "history_deep"],
+      "source": "对标拆解：douyin-50 #05/#06 尘三昧（52.7万赞白描法）+ suoul-22 土星五号"
+    }
+  ]
+}

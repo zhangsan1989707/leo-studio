@@ -1,5 +1,5 @@
 # ============================================================
-# kepu-video — 版本控制忽略规则
+# leo-studio — 版本控制忽略规则
 # 原则：仅纳入「源码 + 源数据 + 配置 + 文档」，排除一切可再生成产物
 # ============================================================
 
@@ -51,8 +51,12 @@ public/自媒体账号数据/
 # BGM 音乐库（bgm_library.py 以固定 seed 确定性生成）与 SFX（audio_synth.py 生成）
 public/bgm/*.mp3
 public/bgm/*.wav
+public/bgm/*.mp4
 public/bgm/catalog.json
 public/sfx/*.wav
+# 封面审计拼图大体积截图（不入库）
+docs/cover-audit-*.png
+docs/archive/cover-audit-*.png
 # 抖音收藏音乐本地下载目录（大体积音频素材，严禁入库）
 public/douyin_bgm/
 # 剧集目录下生成的本地配音与合成 BGM 音频（体积大且可再生成）
@@ -106,5 +110,10 @@ trials/**/*.mp4
 articles/**/*.mp4
 episodes/**/*.wav
 episodes/**/*.mp3
+episodes/**/*.mp4
+episodes/**/*.m4a
 episodes/**/_audio_cache/
+episodes/**/_frame_cache/
+public/episodes/**/*.m4a
 *.bak-*
+*.bak_*

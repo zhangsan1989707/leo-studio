@@ -85,8 +85,8 @@ for (const q of queries) {
   }
 }
 const fs = await import("node:fs/promises");
-await fs.mkdir("/Users/USER/project/kepu-video/episodes/<slug>", { recursive: true });
-await fs.writeFile("/Users/USER/project/kepu-video/episodes/<slug>/x_raw.json", JSON.stringify(results, null, 2));
+await fs.mkdir("/Users/USER/project/leo-studio/episodes/<slug>", { recursive: true });
+await fs.writeFile("/Users/USER/project/leo-studio/episodes/<slug>/x_raw.json", JSON.stringify(results, null, 2));
 console.log("COLLECTED:", results.length);
 EOF
 ```

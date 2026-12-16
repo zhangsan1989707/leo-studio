@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-从 YouTube 链接一键导入剧集到 kepu-video (y2d 产线)：
+从 YouTube 链接一键导入剧集到 leo-studio (y2d 产线)：
 1. 用 yt-dlp 获取元数据并下载 1080p 原视频 + 英文字幕到 .cache/y2d/downloads/<video_id>/
 2. 解析 SRT/VTT 字幕并合并成自然分段（8~14 秒一段）
 3. 生成 episodes/<ep>/dub_script.json 初始脚本（保留英文原文与时间戳，等待翻译润色后即可渲染）
@@ -269,7 +269,7 @@ def import_youtube(url: str, ep_id: str, custom_title: str = "") -> Path:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="从 YouTube 链接导入剧集到 kepu-video (y2d)")
+    parser = argparse.ArgumentParser(description="从 YouTube 链接导入剧集到 leo-studio (y2d)")
     parser.add_argument("--url", required=True, help="YouTube 视频链接")
     parser.add_argument("--ep", required=True, help="剧集 slug，例如 sleep_myth_full_zh")
     parser.add_argument("--title", default="", help="可选中文标题")

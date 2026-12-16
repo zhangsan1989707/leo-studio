@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "brandRoute": "A_leohang_personal_geek",
+  "effectiveFrom": "2026-12-16",
+  "freezeUntil": "2027-01-13",
+  "cadenceWeekly": {
+    "wechat_channels": { "min": 5, "max": 7, "notes": "日更1条具象科普(含每周1条y2d测试) + 重大热点12h快车道" },
+    "douyin": { "min": 4, "max": 5, "notes": "宁缺毋滥，只做付费软件平替与强视觉实测工具" },
+    "wechat_mp": { "min": 3, "max": 4, "notes": "14天7-8篇，锁死早间08:00-10:00 BJT高冲突深拆或实操清单" },
+    "toutiao": { "min": 3, "max": 5, "notes": "独立原创文章 + 每日1条微头条，与公众号严禁同稿" }
+  },
+  "platforms": {
+    "douyin": {
+      "nickname": "leohang",
+      "role": "practical_tools_engine",
+      "lockedFormats": [
+        {
+          "id": "dy_oss_alt",
+          "name": "大众付费软件免费平替",
+          "renderer": "commercial",
+          "theme": "dark_yellow",
+          "coverStyle": "benefit_result_no_stars",
+          "durationTargetSec": [30, 50],
+          "allowedTopics": ["大众熟知收费软件平替(迅雷/IDM/PS/PPT/剪辑/办公/录屏等)"],
+          "hookRule": "前2秒直接给替代结果或省钱数字，严禁星数进标题/首句/封面主标题"
+        },
+        {
+          "id": "dy_visual_tool",
+          "name": "强视觉奇观实测工具",
+          "renderer": "commercial",
+          "theme": "dark_yellow",
+          "coverStyle": "before_after_demo",
+          "durationTargetSec": [35, 50],
+          "allowedTopics": ["首帧3秒内肉眼可见震撼运行效果的开源/AI工具"],
+          "hookRule": "首帧直接上全屏动态实测画面，零寒暄"
+        }
+      ],
+      "blockedTopics": [
+        "抽象AI概念或极客开发工具(无直观画面演示)",
+        "X万星神器标题模板",
+        "纯科普或历史长片(转移至视频号)"
+      ]
+    },
+    "wechat_channels": {
+      "nickname": "leohang·现象背面",
+      "role": "primary_traffic_engine",
+      "lockedFormats": [
+        {
+          "id": "wx_concrete_why",
+          "name": "具象反常识为什么科普",
+          "renderer": "remotion",
+          "theme": "dark_psych",
+          "coverTemplate": "channels_science_or_channels_psych_3x4",
+          "durationTargetSec": [45, 60],
+          "allowedTopics": ["有强物理画面/生活隐喻的反常识科普与心理实验(灯塔/失眠/老鼠乌托邦式)"],
+          "hookRule": "生活场景拦截或反常识冲突开场，片尾绑定固定栏目名+下期预告拉关注"
+        },
+        {
+          "id": "wx_breaking_fastlane",
+          "name": "12小时时效热点快车道",
+          "renderer": "commercial",
+          "theme": "financial",
+          "coverTemplate": "channels_science",
+          "durationTargetSec": [30, 45],
+          "allowedTopics": ["重大人物/科技/商业突发事件(事件发生后12h内发出，必须挂可核查sources)"],
+          "hookRule": "前2秒直给突发事件核心事实+反差影响"
+        }
+      ],
+      "auxiliaryTest": {
+        "id": "wx_y2d_test",
+        "maxPerWeek": 1,
+        "notes": "每周最多测试1条y2d生活反常识科普，重点追踪转发率与完播"
+      },
+      "blockedTopics": [
+        "已被讲烂的大众健康常识(午饭犯困/打哈欠等)",
+        "缺乏具象画面的纯抽象理论(网络渗流等)",
+        "纯GitHub开源工具列表"
+      ]
+    },
+    "wechat_mp": {
+      "role": "deep_retention_and_conversion",
+      "preferredPublishWindowBjt": "08:00-10:00",
+      "lockedFormats": [
+        {
+          "id": "mp_crisis_deep_dive",
+          "name": "大厂/安全危机深层推演",
+          "wordCountTarget": [2200, 3800],
+          "allowedTopics": ["大厂/国家级突发危机 + 比XX更狠的二阶影响推演"]
+        },
+        {
+          "id": "mp_actionable_playbook",
+          "name": "可直接照抄的实操配置清单",
+          "wordCountTarget": [1800, 3200],
+          "allowedTopics": ["经过真机验证的实用工作流/配置清单(75%处放汇总表)"]
+        }
+      ],
+      "blockedTopics": [
+        "与视频号同题的人物八卦/快讯复发",
+        "晚间低增量工具水文",
+        "纯AI套话与无案例总结"
+      ]
+    },
+    "toutiao": {
+      "nickname": "Leohang",
+      "role": "independent_cold_start_feed",
+      "lockedFormats": [
+        {
+          "id": "tt_independent_opinion",
+          "name": "独立视角科技商业拆解",
+          "notes": "标题、开头、结构与公众号完全独立，严禁同稿搬运；配合每日1条微头条"
+        }
+      ],
+      "blockedTopics": ["直接复制公众号文章"]
+    }
+  }
+}

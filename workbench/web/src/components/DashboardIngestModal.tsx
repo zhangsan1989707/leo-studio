@@ -26,7 +26,6 @@ const PRESET_PLATFORMS = [
   { id: 'xiaohongshu', name: '小红书', shortName: '小红书', kind: 'mixed', color: '#ef5a6f' },
   { id: 'bilibili', name: 'B站 (哔哩哔哩)', shortName: 'B站', kind: 'video', color: '#fb7185' },
   { id: 'youtube', name: 'YouTube', shortName: 'YouTube', kind: 'video', color: '#dc2626' },
-  { id: 'toutiao', name: '今日头条', shortName: '头条', kind: 'article', color: '#f97316' },
   { id: 'kuaishou', name: '快手', shortName: '快手', kind: 'video', color: '#fb923c' },
 ];
 

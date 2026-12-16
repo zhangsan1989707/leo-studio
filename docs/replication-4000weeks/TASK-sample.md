@@ -3,7 +3,7 @@
 先读同目录 ANALYSIS.md 与 REPLICATION.md（时间轴、配色、字幕参数、组件清单都在里面），严格按 REPLICATION.md 的视觉参数与节奏执行。
 
 ## 目标
-在 kepu-video 现有 Remotion 工程内新建分支与 episode `life-4000-weeks`，做出 55 秒横屏小样（1280×720，30fps），渲染落盘到 `out/life-4000-weeks/`（成片 mp4 + cover.png）。
+在 leo-studio 现有 Remotion 工程内新建分支与 episode `life-4000-weeks`，做出 55 秒横屏小样（1280×720，30fps），渲染落盘到 `out/life-4000-weeks/`（成片 mp4 + cover.png）。
 
 ## 文案（30岁锚点版，不照抄原片）
 1. 就算活到80岁，人生也只有约4000个星期

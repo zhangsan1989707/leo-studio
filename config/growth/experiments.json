@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-16",
+  "gate": {
+    "min_sample_size": 5,
+    "win_ratio_vs_control": 1.3,
+    "notes": "单组样本 n < 5 严禁下结论或写回 winning_weights.json；仅当实验组中位播放 ≥ 对照组 1.3× 且 n ≥ 5 时才判定胜出。"
+  },
+  "experiments": [
+    {
+      "id": "EXP-W1-DY-ALT",
+      "name": "抖音付费软件开源平替 vs 抽象极客工具",
+      "platform": "douyin",
+      "status": "active",
+      "start_date": "2026-12-16",
+      "end_date": "2026-12-29",
+      "hypothesis": "砍掉抽象 AI/极客工具与「万星」标题，聚焦付费软件平替与 0 秒视觉奇观，14 天中位播放从 380 提升至 ≥700。",
+      "treatment_keywords": ["平替", "免费", "替代", "迅雷", "下载", "省钱", "接管", "自动"],
+      "control_keywords": ["agent", "sdk", "cli", "代码", "模型", "万星"],
+      "target_metric": "medianViews",
+      "min_sample_size": 5
+    },
+    {
+      "id": "EXP-W1-WX-WHY",
+      "name": "视频号具象日常「为什么」+ 播转粉闭环",
+      "platform": "wechat_channels",
+      "status": "active",
+      "start_date": "2026-12-16",
+      "end_date": "2026-12-29",
+      "hypothesis": "锁定日常具象为什么/生活翻案与 12h 突发双线，配合片尾「看懂下一个现象背面」引导，维持爆款率 ≥12% 并拉升转粉。",
+      "treatment_keywords": ["为什么", "灯塔", "古人", "超市", "突然", "连夜", "真相"],
+      "control_keywords": ["github", "开源", "心理效应", "煤气灯"],
+      "target_metric": "medianViews",
+      "min_sample_size": 5
+    },
+    {
+      "id": "EXP-W1-MP-AM",
+      "name": "公众号早间 08:00-10:00 危机深度/实操清单",
+      "platform": "wechat_mp",
+      "status": "active",
+      "start_date": "2026-12-16",
+      "end_date": "2026-12-29",
+      "hypothesis": "从 22 篇/14天降频至 7-8 篇/14天并全部锁定早间 08:00-10:00 发布危机预警或可抄作业清单，中位阅读从 57 提升至 ≥150。",
+      "treatment_keywords": ["叫停", "警报", "危机", "断供", "实测", "清单", "平替"],
+      "control_keywords": ["大实话", "巴菲特", "金句"],
+      "target_metric": "medianViews",
+      "min_sample_size": 5
+    }
+  ]
+}

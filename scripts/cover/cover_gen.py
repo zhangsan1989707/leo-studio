@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""kepu-video 封面生成器（含抖音 3:4、视频号科普线 3:4 与视频号突发新闻 6:7 模板）
+"""leo-studio 封面生成器（含抖音 3:4、视频号科普线 3:4 与视频号突发新闻 6:7 模板）
 用法: python3 cover_gen.py --config cover.json --out cover.png
 cover.json 字段:
   template: stars | vs | hook | result | channels_science | channels_psych | channels_news
@@ -337,6 +337,61 @@ def channels_news(cfg):
 
     return canvas
 
+def adapt_cover_config(cfg: dict, config_path: str | None = None) -> dict:
+    """Adapt episode script.json fields into cover config when `main` is absent."""
+    out = dict(cfg)
+    if out.get("main"):
+        return out
+    cover_title = out.get("coverTitle")
+    if isinstance(cover_title, list) and cover_title:
+        parts = [str(x).strip() for x in cover_title if str(x).strip()]
+        if parts:
+            out["main"] = parts[0]
+            if len(parts) > 1 and not out.get("main2"):
+                out["main2"] = parts[1]
+    elif out.get("title"):
+        out["main"] = str(out["title"]).strip()
+    if not out.get("sub") and out.get("topic"):
+        out["sub"] = str(out["topic"]).strip()
+    if not out.get("genre") and out.get("contentTrack"):
+        track_map = {
+            "ai_tools": "ai_tool",
+            "ai_frontier": "news",
+            "extreme_science": "science",
+            "math_geo": "math_geo",
+            "psych": "psych",
+            "emotion": "emotion",
+        }
+        out["genre"] = track_map.get(str(out["contentTrack"]).strip(), "science")
+    if not out.get("screenshot") and isinstance(out.get("scenes"), list):
+        repo_root = os.path.dirname(os.path.dirname(BASE))
+        public_dir = os.path.join(repo_root, "public")
+        for sc in out["scenes"]:
+            if not isinstance(sc, dict):
+                continue
+            vis = sc.get("visual") if isinstance(sc.get("visual"), dict) else {}
+            cands = []
+            media = vis.get("media") if isinstance(vis.get("media"), dict) else {}
+            if media.get("src"):
+                cands.append(str(media["src"]))
+            vid = vis.get("video") if isinstance(vis.get("video"), dict) else {}
+            for fb in (vid.get("fallbackImages") or []):
+                cands.append(str(fb))
+            for rel in cands:
+                for base_dir in (public_dir, repo_root, os.path.dirname(config_path) if config_path else ""):
+                    if not base_dir:
+                        continue
+                    full = os.path.join(base_dir, rel)
+                    if os.path.isfile(full):
+                        out["screenshot"] = full
+                        break
+                if out.get("screenshot"):
+                    break
+            if out.get("screenshot"):
+                break
+    return out
+
+
 if __name__=="__main__":
     import sys
     sys.path.insert(0, BASE)
@@ -349,7 +404,7 @@ if __name__=="__main__":
     ap.add_argument("--genre", default="", help="Override genre for auto randomizer")
     ap.add_argument("--all-ratios", action="store_true", help="Emit 3:4, 6:7, and 4:3 sibling covers")
     a = ap.parse_args()
-    cfg = json.load(open(a.config, encoding="utf-8"))
+    cfg = adapt_cover_config(json.load(open(a.config, encoding="utf-8")), config_path=a.config)
     if a.template:
         cfg["template"] = a.template
     if a.genre:

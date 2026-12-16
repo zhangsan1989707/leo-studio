@@ -1682,6 +1682,50 @@
         "reason": "54 秒黄金短时长，“你不是懒，是在用忙逃避”精准扎中职场/学生党痛点，前 3 秒钩子利落。",
         "benefit": "高完播 + 强收藏反思欲，能有效承接职场自我提升人群，与工具线粉丝高度重叠。"
       }
+    },
+    "deepseek-8weeks-open-weights-tighten": {
+      "platforms": {
+        "douyin": {
+          "published": true,
+          "publishedAt": "2026-12-16 11:01",
+          "url": ""
+        },
+        "wechat": {
+          "published": true,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "recommendation": null,
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
     }
   },
   "customIdeas": [],
@@ -1711,16 +1755,53 @@
       "publishedAtBjt": "2026-12-13 18:30"
     },
     "gemini-4-cache-savings": {
-      "status": "draft_pushed",
-      "draftMediaId": "CD3ccaet3Mhj8k3ACED12_cbh-yI7rLO4DQY952pZHJZ5xJoNqoU7INRw5C_ynRr",
-      "pushedTitle": "Gemini 4连发3大省钱王炸！免费12小时缓存（附配置）",
-      "pushedAtBjt": "2026-12-09 16:02 BJT",
-      "pushedAtPst": "2026-12-09 00:02 PST",
+      "status": "published",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED123A_bhUum3ZgoOdEPUowik3re41fI6Ufb25d2SOp7YY_",
+      "pushedAtBjt": "2026-12-16 09:08 BJT",
+      "pushedAtPst": "2026-12-15 17:08 PST",
+      "publishedAtBjt": "2026-12-16",
+      "checklist": {
+        "originalDeclared": false,
+        "inlineAdEnabled": false,
+        "collectionTagged": false,
+        "sourceUrlChecked": false,
+        "safeZoneChecked": false
+      },
+      "metrics": {
+        "views48h": null,
+        "recommend48h": null,
+        "shares48h": null,
+        "collects48h": null,
+        "search7d": null,
+        "views7d": null,
+        "revenueYuan": null,
+        "rpm": null
+      },
+      "toutiao": {
+        "enabled": false,
+        "status": "draft",
+        "contentType": "article",
+        "claimOriginal": true,
+        "claimExclusive": false,
+        "publishedAtBjt": "",
+        "exclusiveLockUntilBjt": "",
+        "activityName": "",
+        "seriesTag": "",
+        "aiDisclosed": true,
+        "boostPackUsed": 0,
+        "notes": ""
+      },
+      "toutiaoLock": {
+        "locked": false,
+        "unlockAtBjt": "",
+        "remainingHours": 0.0
+      },
+      "notes": "",
       "recommendation": {
         "priority": "B",
-        "timing": "工作日 20:00 BJT 备选",
         "reason": "Gemini 4 免费 12 小时缓存省钱攻略（附配置），偏实用工具降本题材，随时可填晚间档空位。",
-        "benefit": "承接 Gemini 开发者搜索长尾，带来稳定的收藏与关键词回复互动。"
+        "benefit": "承接 Gemini 开发者搜索长尾，带来稳定的收藏与关键词回复互动。",
+        "timing": "工作日 20:00 BJT 备选"
       }
     },
     "claude-code-context-85": {
@@ -1829,16 +1910,53 @@
       }
     },
     "eight-giants-pqc-2027-deadline": {
-      "status": "draft_pushed",
+      "status": "published",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED12y1c3KfMTkaYKp1n8icTd9dQXg3OOlBLLZkB7gtRgPiY",
-      "pushedTitle": "227位泰斗逼宫OpenAI！比RSA被破更狠的局来了",
       "pushedAtBjt": "2026-12-14 20:12 BJT",
       "pushedAtPst": "2026-12-14 04:12 PST",
+      "publishedAtBjt": "2026-12-15 08:11",
+      "checklist": {
+        "originalDeclared": false,
+        "inlineAdEnabled": false,
+        "collectionTagged": false,
+        "sourceUrlChecked": false,
+        "safeZoneChecked": false
+      },
+      "metrics": {
+        "views48h": null,
+        "recommend48h": null,
+        "shares48h": null,
+        "collects48h": null,
+        "search7d": null,
+        "views7d": null,
+        "revenueYuan": null,
+        "rpm": null
+      },
+      "toutiao": {
+        "enabled": false,
+        "status": "draft",
+        "contentType": "article",
+        "claimOriginal": true,
+        "claimExclusive": false,
+        "publishedAtBjt": "",
+        "exclusiveLockUntilBjt": "",
+        "activityName": "",
+        "seriesTag": "",
+        "aiDisclosed": true,
+        "boostPackUsed": 0,
+        "notes": ""
+      },
+      "toutiaoLock": {
+        "locked": false,
+        "unlockAtBjt": "",
+        "remainingHours": 0.0
+      },
+      "notes": "",
       "recommendation": {
         "priority": "S",
-        "timing": "今明两日早盘 08:30 BJT",
         "reason": "“八大巨头 2027 后量子密码死线”稀缺深度热点，紧迫感强、信息差大，自带高客单科技人群关注。",
-        "benefit": "极高的行业群转发率 + 科技商业高 RPM 流量主变现，强化账号「硅谷算力与安全深度」壁垒。"
+        "benefit": "极高的行业群转发率 + 科技商业高 RPM 流量主变现，强化账号「硅谷算力与安全深度」壁垒。",
+        "timing": "今明两日早盘 08:30 BJT"
       }
     },
     "rtx5090-6499-memory-famine": {
@@ -1932,18 +2050,77 @@
     },
     "apple-2027-mega-launch-siri": {
       "status": "draft_pushed",
-      "draftMediaId": "CD3ccaet3Mhj8k3ACED12zQ5kCqFdYr6uN5qe8R1kyqh8IJ4a1x_pXbCrMZ46QFA",
-      "pushedTitle": "苹果史上最大新品潮！6款iPhone加AI眼镜反攻",
-      "pushedAtBjt": "2026-12-14 19:07 BJT",
-      "pushedAtPst": "2026-12-14 03:07 PST"
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED12-wjLUM4-egZGSw8kGzu9T_INoO7fdIJ972ONpc0llVR",
+      "pushedTitle": "彭博实锤！苹果狂发6款新机+AI眼镜，硬刚OpenAI",
+      "pushedAtBjt": "2026-12-16 09:08 BJT",
+      "pushedAtPst": "2026-12-15 17:08 PST"
     },
     "deepseek-8weeks-open-weights-tighten": {
       "status": "draft_pushed",
-      "draftMediaId": "CD3ccaet3Mhj8k3ACED122TCWhe6D_TaiTL5YskGYn2UgJ0njPE2cd6BWUte1zf4",
-      "pushedTitle": "DeepSeek连霸8周第一！国产开源却悄悄收紧",
-      "pushedAtBjt": "2026-12-14 19:07 BJT",
-      "pushedAtPst": "2026-12-14 03:07 PST"
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED128IrGCi9jLee1sSITmwvS-oK-saQrEcC5n1BU-RTDLPa",
+      "pushedTitle": "突发！DeepSeek八连冠，多家国产旗舰却集体收紧开源",
+      "pushedAtBjt": "2026-12-16 09:08 BJT",
+      "pushedAtPst": "2026-12-15 17:08 PST"
+    },
+    "ercot-67pct-phantom-datacenters": {
+      "status": "published",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED1246sfGdAvWKcvEn5krN8WUQbPE9RZe1HY8yPZwgBKj3K",
+      "pushedAtBjt": "2026-12-15 10:24 BJT",
+      "pushedAtPst": "2026-12-14 18:24 PST",
+      "publishedAtBjt": "2026-12-16",
+      "checklist": {
+        "originalDeclared": true,
+        "inlineAdEnabled": true,
+        "collectionTagged": false,
+        "sourceUrlChecked": true,
+        "safeZoneChecked": true
+      },
+      "metrics": {
+        "views48h": null,
+        "recommend48h": null,
+        "shares48h": null,
+        "collects48h": null,
+        "search7d": null,
+        "views7d": null,
+        "revenueYuan": null,
+        "rpm": null
+      },
+      "toutiao": {
+        "enabled": false,
+        "status": "draft",
+        "contentType": "article",
+        "claimOriginal": true,
+        "claimExclusive": false,
+        "publishedAtBjt": "",
+        "exclusiveLockUntilBjt": "",
+        "activityName": "",
+        "seriesTag": "",
+        "aiDisclosed": true,
+        "boostPackUsed": 0,
+        "notes": ""
+      },
+      "toutiaoLock": {
+        "locked": false,
+        "unlockAtBjt": "",
+        "remainingHours": 0.0
+      },
+      "notes": "",
+      "recommendation": null
     }
   },
-  "dismissedRecommendations": []
+  "dismissedRecommendations": [],
+  "toutiao": {
+    "apple-intelligence-cn-launch-256g": {
+      "status": "published",
+      "contentType": "article",
+      "claimOriginal": true,
+      "claimExclusive": true,
+      "aiDisclosed": true,
+      "activityName": "",
+      "seriesTag": "",
+      "publishedAtBjt": "2026-12-15 23:20 BJT",
+      "boostPackUsed": 0,
+      "notes": ""
+    }
+  }
 }

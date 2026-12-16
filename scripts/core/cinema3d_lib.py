@@ -1,7 +1,7 @@
 #!/opt/homebrew/bin/python3.13
 """
 Shared 100% Local Zero-API 3D Spatial Cinematography + 3D SDF Character Library.
-Used by all 75s silent Douyin emotional episodes in kepu-video.
+Used by all 75s silent Douyin emotional episodes in leo-studio.
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from typing import Any, Callable
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-ROOT = Path("/Users/USER/project/kepu-video")
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 

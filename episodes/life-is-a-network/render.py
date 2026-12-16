@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-ROOT = Path("/Users/USER/project/kepu-video")
+ROOT = Path("/Users/USER/project/leo-studio")
 sys.path.insert(0, str(ROOT / "episodes"))
 
 from _cinematic_essay_v3 import (  # noqa: E402

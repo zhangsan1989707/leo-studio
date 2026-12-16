@@ -1,6 +1,6 @@
 {
   "slug": "tears-three-types-24pct",
-  "title": "为什么哭完真的会轻松？情绪眼泪的蛋白质多出 24%",
+  "title": "为什么痛快哭一场真的会轻松？情绪眼泪的蛋白质多出 24%",
   "shortTitle": "为什么情绪眼泪蛋白质多24%",
   "coverTitle": [
     "情绪眼泪多24%蛋白",
@@ -21,9 +21,10 @@
   "accountTag": "AI TRENDS",
   "theme": "cinematic_essay",
   "fps": 30,
-  "width": 1280,
-  "height": 720,
+  "width": 1080,
+  "height": 1440,
   "standaloneRendered": true,
   "scenes": [],
-  "durationSec": 54.0
+  "durationSec": 54.0,
+  "voice": "zh-CN-YunyangNeural"
 }

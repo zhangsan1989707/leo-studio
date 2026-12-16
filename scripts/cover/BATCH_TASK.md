@@ -1,6 +1,6 @@
 # 执行任务：批量换封面脚本
 
-在工程根目录 ~/project/kepu-video 下，用终端运行这一条命令，等它跑完：
+在工程根目录 ~/project/leo-studio 下，用终端运行这一条命令，等它跑完：
 
     python3 scripts/cover/batch_covers.py
 

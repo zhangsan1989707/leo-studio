@@ -27,9 +27,9 @@ REF_ID_RE = re.compile(r"^[a-zA-Z0-9_-]{2,80}$")
 
 
 def _read_json(path: Path, default: Any = None) -> Any:
-    if not path.is_file():
-        return default
     try:
+        if not path.is_file():
+            return default
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
         return default
@@ -84,9 +84,16 @@ def save_cookie_config(cookie: str, user_agent: str = "", source: str = "manual"
     return get_cookie_status(verify=False)
 
 
+def _safe_is_file(path: Path) -> bool:
+    try:
+        return path.is_file()
+    except OSError:
+        return False
+
+
 def import_legacy_cookie() -> dict[str, Any]:
-    if not LEGACY_DOUYIN_SETTINGS.is_file():
-        raise FileNotFoundError(f"未找到旧项目配置文件：{LEGACY_DOUYIN_SETTINGS}")
+    if not _safe_is_file(LEGACY_DOUYIN_SETTINGS):
+        raise FileNotFoundError(f"未找到或无权访问旧项目配置文件：{LEGACY_DOUYIN_SETTINGS}")
     data = _read_json(LEGACY_DOUYIN_SETTINGS, {})
     if not isinstance(data, dict):
         raise ValueError("旧项目配置文件格式无效")
@@ -102,7 +109,7 @@ def get_cookie_status(*, verify: bool = False) -> dict[str, Any]:
     cookie = cfg["cookie"]
     fmt_ok, flags = validate_cookie_format(cookie)
     legacy_available = False
-    if LEGACY_DOUYIN_SETTINGS.is_file():
+    if _safe_is_file(LEGACY_DOUYIN_SETTINGS):
         legacy_data = _read_json(LEGACY_DOUYIN_SETTINGS, {})
         legacy_available = bool(isinstance(legacy_data, dict) and str(legacy_data.get("cookie") or "").strip())
 

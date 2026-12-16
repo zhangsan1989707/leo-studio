@@ -9,6 +9,7 @@ import type {
   EventHubResponse,
   ViewpointAngle,
 } from '../types';
+import { GradeBadge } from './GradeBadge';
 import { IconArrowUpRight, IconPlus, IconRefresh, IconZap } from './Icons';
 
 type FeedTab = 'hotTopics' | 'daily' | 'selectedItems' | 'douyinHot';
@@ -335,26 +336,55 @@ export const EventHub: React.FC<Props> = ({
 
   return (
     <div>
-      <div className="page-header">
-        <div>
-          <div className="page-eyebrow">EVENT &amp; VIEWPOINT RADAR</div>
-          <h1 className="page-title">事件与观点发现台</h1>
-          <p className="page-subtitle">
-            找事件（AIHOT 多源事件 + 抖音实时热榜）→ 找观点（多方信源提炼 + 3 套爆款切角）→ 一键入库或立项
-          </p>
+      {/* Scheme A 统一顶栏 */}
+      <div className="dash-topbar">
+        <div className="dash-topbar-left">
+          <div className="dash-topbar-title-group">
+            <h1 className="dash-topbar-title">热点与观点</h1>
+            {hub?.fetchedAt && (
+              <span className="dash-date-chip">更新于 {formatTime(hub.fetchedAt)}</span>
+            )}
+          </div>
+          <div className="dash-seg" role="tablist">
+            <button
+              type="button"
+              className={`dash-seg-btn ${activeTab === 'hotTopics' ? 'active' : ''}`}
+              onClick={() => setActiveTab('hotTopics')}
+            >
+              热点事件 ({hub?.hotTopics?.length || 0})
+            </button>
+            <button
+              type="button"
+              className={`dash-seg-btn ${activeTab === 'daily' ? 'active' : ''}`}
+              onClick={() => setActiveTab('daily')}
+            >
+              今日日报 ({dailyItemCount})
+            </button>
+            <button
+              type="button"
+              className={`dash-seg-btn ${activeTab === 'selectedItems' ? 'active' : ''}`}
+              onClick={() => setActiveTab('selectedItems')}
+            >
+              精选快讯 ({hub?.selectedItems?.length || 0})
+            </button>
+            <button
+              type="button"
+              className={`dash-seg-btn ${activeTab === 'douyinHot' ? 'active' : ''}`}
+              onClick={() => setActiveTab('douyinHot')}
+            >
+              抖音热榜 ({hub?.douyinHot?.length || 0})
+            </button>
+          </div>
         </div>
         <div className="header-actions">
-          {hub?.fetchedAt && (
-            <span className="text-sm text-muted">更新于 {formatTime(hub.fetchedAt)}</span>
-          )}
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-sm btn-primary"
             onClick={() => loadHub(true)}
             disabled={refreshing}
           >
-            <IconRefresh size={14} />
-            {refreshing ? '刷新中...' : '刷新热点事件'}
+            <IconRefresh size={13} />
+            {refreshing ? '刷新中...' : '刷新热点'}
           </button>
         </div>
       </div>
@@ -383,43 +413,11 @@ export const EventHub: React.FC<Props> = ({
         <div className="event-hub-grid">
           {/* 左侧：事件流与筛选 */}
           <div className="event-feed-col">
-            <div className="toolbar mb-10">
-              <div className="pill-group">
-                <button
-                  type="button"
-                  className={`filter-pill ${activeTab === 'hotTopics' ? 'active' : ''}`}
-                  onClick={() => setActiveTab('hotTopics')}
-                >
-                  🔥 热点事件 ({hub?.hotTopics?.length || 0})
-                </button>
-                <button
-                  type="button"
-                  className={`filter-pill ${activeTab === 'daily' ? 'active' : ''}`}
-                  onClick={() => setActiveTab('daily')}
-                >
-                  📰 今日日报 ({dailyItemCount})
-                </button>
-                <button
-                  type="button"
-                  className={`filter-pill ${activeTab === 'selectedItems' ? 'active' : ''}`}
-                  onClick={() => setActiveTab('selectedItems')}
-                >
-                  ⚡ 精选快讯 ({hub?.selectedItems?.length || 0})
-                </button>
-                <button
-                  type="button"
-                  className={`filter-pill ${activeTab === 'douyinHot' ? 'active-douyin' : ''}`}
-                  onClick={() => setActiveTab('douyinHot')}
-                >
-                  📱 抖音热榜 ({hub?.douyinHot?.length || 0})
-                </button>
-              </div>
-            </div>
-
             <div className="search-row">
               <input
                 type="search"
-                className="input w-full"
+                className="input input-compact w-full"
+                style={{ height: 32 }}
                 placeholder="关键词过滤当前列表（如 OpenAI、加密、英伟达、热搜词...）"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -444,11 +442,18 @@ export const EventHub: React.FC<Props> = ({
                   filteredHotTopics.map((topic) => {
                     const isActive = selectedMeta?.key === `hot-${topic.id}`;
                     return (
-                      <button
-                        type="button"
+                      <div
+                        role="button"
+                        tabIndex={0}
                         key={topic.id}
                         className={`event-item ${isActive ? 'active' : ''}`}
                         onClick={() => selectHotTopic(topic)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            selectHotTopic(topic);
+                          }
+                        }}
                       >
                         <div className="flex items-center justify-between gap-8">
                           <div className="flex items-center gap-6 flex-wrap">
@@ -460,6 +465,7 @@ export const EventHub: React.FC<Props> = ({
                             )}
                           </div>
                           <div className="flex items-center gap-6 nowrap">
+                            <GradeBadge scoreCard={topic.scoreCard} compact />
                             {typeof topic.sourceCount === 'number' && (
                               <span className="badge badge-accent">{topic.sourceCount} 信源</span>
                             )}
@@ -474,7 +480,7 @@ export const EventHub: React.FC<Props> = ({
                             讨论源：{topic.sourceNames.slice(0, 4).join(' · ')}
                           </div>
                         )}
-                      </button>
+                      </div>
                     );
                   })
                 )}
@@ -547,17 +553,26 @@ export const EventHub: React.FC<Props> = ({
                   filteredSelectedItems.map((item) => {
                     const isActive = selectedMeta?.key === `item-${item.id}`;
                     return (
-                      <button
-                        type="button"
+                      <div
+                        role="button"
+                        tabIndex={0}
                         key={item.id}
                         className={`event-item ${isActive ? 'active' : ''}`}
                         onClick={() => selectAihotItem(item, 'AIHOT 精选快讯')}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            selectAihotItem(item, 'AIHOT 精选快讯');
+                          }
+                        }}
                       >
                         <div className="flex items-center justify-between gap-8">
                           <div className="flex items-center gap-6 flex-wrap">
-                            {typeof item.score === 'number' && (
+                            {item.scoreCard ? (
+                              <GradeBadge scoreCard={item.scoreCard} compact />
+                            ) : typeof item.score === 'number' ? (
                               <span className="badge badge-accent">{item.score} 分</span>
-                            )}
+                            ) : null}
                             {item.category && (
                               <span className="badge badge-neutral">{item.category}</span>
                             )}
@@ -578,7 +593,7 @@ export const EventHub: React.FC<Props> = ({
                             推荐理由：{item.reason}
                           </div>
                         )}
-                      </button>
+                      </div>
                     );
                   })
                 )}
@@ -594,11 +609,18 @@ export const EventHub: React.FC<Props> = ({
                   filteredDouyinHot.map((word) => {
                     const isActive = selectedMeta?.key === `douyin-${word.rank}-${word.title}`;
                     return (
-                      <button
-                        type="button"
+                      <div
+                        role="button"
+                        tabIndex={0}
                         key={`${word.rank}-${word.title}`}
                         className={`event-item ${isActive ? 'active' : ''}`}
                         onClick={() => selectDouyinWord(word)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            selectDouyinWord(word);
+                          }
+                        }}
                       >
                         <div className="flex items-center justify-between gap-8">
                           <div className="flex items-center gap-6">
@@ -611,10 +633,13 @@ export const EventHub: React.FC<Props> = ({
                               <span className="badge badge-douyin">抖音热搜</span>
                             )}
                           </div>
-                          <span className="text-xs text-muted nowrap">{word.heat}</span>
+                          <div className="flex items-center gap-6 nowrap">
+                            <GradeBadge scoreCard={word.scoreCard} compact />
+                            <span className="text-xs text-muted nowrap">{word.heat}</span>
+                          </div>
                         </div>
                         <h3 className="event-item-title">{word.title}</h3>
-                      </button>
+                      </div>
                     );
                   })
                 )}

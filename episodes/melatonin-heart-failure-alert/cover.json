@@ -1,9 +1,13 @@
 {
-  "template": "channels_news",
-  "top_bar": "美国心脏协会 · 13万人追踪预警",
+  "template": "S17_popup_warning",
+  "genre": "psych",
+  "kicker": "千万别把褪黑素当糖吃！",
+  "badge": "美国心脏协会 · 13万人追踪预警",
   "main": "长期吃褪黑素",
-  "highlight": "心衰风险高90%？",
-  "summary": "住院率高3.5倍 · 属观察性研究，但切忌当糖常年吃",
+  "main2": "心衰风险高90%？",
+  "sub": "住院率高3.5倍 · 属观察性研究，切忌常年乱吃",
+  "summary": "60 秒看懂研究边界与安全用法 · 建议转发家人",
+  "cta": "查看真相 →",
   "screenshot": "public/episodes/melatonin-heart-failure-alert/images/hero-melatonin-pills.jpg",
   "focus_x": 0.5,
   "focus_y": 0.45

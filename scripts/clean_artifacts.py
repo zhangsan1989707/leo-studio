@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Safe disk cleanup & cold-archive tool for kepu-video.
+"""Safe disk cleanup & cold-archive tool for leo-studio.
 
 Dry-run by default; pass --apply to actually delete matched files,
 or --archive-cold <dir> to move out/已发布 and out/归档 out of the repo.

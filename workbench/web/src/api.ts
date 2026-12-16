@@ -17,7 +17,10 @@ import type {
   ReferenceDetailResponse,
   ReferenceSummary,
   TaskRecord,
+  ArticleToutiaoMeta,
   TemplateInfo,
+  ToutiaoLockInfo,
+  ToutiaoPublishBundle,
   TrendsResponse,
   ValidationResult,
   ViralScoreReport,
@@ -174,6 +177,39 @@ export const api = {
   renderArticleCover: (slug: string) => post<{ ok: boolean; task: TaskRecord }>(`/api/articles/${enc(slug)}/cover`),
   pushArticleDraft: (slug: string, opts?: { dryRun?: boolean; force?: boolean }) =>
     post<{ ok: boolean; task: TaskRecord }>(`/api/articles/${enc(slug)}/push`, opts),
+  getToutiaoBundle: (slug: string) =>
+    get<{ bundle: ToutiaoPublishBundle | null; toutiao: ArticleToutiaoMeta; toutiaoLock: ToutiaoLockInfo }>(`/api/articles/${enc(slug)}/toutiao`),
+  exportToutiaoBundle: (slug: string) =>
+    post<{ ok: boolean; bundle: ToutiaoPublishBundle; meta: ArticleMeta; summary?: ArticleSummary | null }>(`/api/articles/${enc(slug)}/toutiao/export`),
+  openToutiaoFolder: (slug: string) => post<{ ok: boolean; path: string }>(`/api/articles/${enc(slug)}/toutiao/open-folder`),
+  // Standalone Toutiao Platform (toutiao_articles/ -> out/toutiao/)
+  listToutiao: () => get<{ items: any[] }>('/api/toutiao'),
+  getToutiaoArticle: (slug: string) =>
+    get<{ summary: any; article: Record<string, any>; markdown: string; sources: string; bundle: ToutiaoPublishBundle | null }>(`/api/toutiao/${enc(slug)}`),
+  createToutiaoArticle: (payload: { slug: string; title: string; digest?: string; track?: string; tier?: string }) =>
+    post<{ ok: boolean; slug: string; summary: any }>('/api/toutiao', payload),
+  saveToutiaoArticle: (slug: string, payload: { article?: Record<string, unknown>; markdown?: string; sources?: string }) =>
+    put<{ ok: boolean; summary: any }>(`/api/toutiao/${enc(slug)}`, payload),
+  saveToutiaoMeta: (slug: string, patch: Record<string, unknown>) =>
+    put<{ ok: boolean; meta: any; summary?: any }>(`/api/toutiao/${enc(slug)}/meta`, patch),
+  exportToutiaoStandalone: (slug: string) =>
+    post<{ ok: boolean; bundle: ToutiaoPublishBundle; meta: any; summary?: any }>(`/api/toutiao/${enc(slug)}/export`),
+  uploadToutiaoImage: (slug: string, file: File) =>
+    upload<{ ok: boolean; name: string; relPath: string; summary: any }>(
+      `/api/toutiao/${enc(slug)}/upload?${new URLSearchParams({ filename: file.name })}`, file, '上传图片失败'
+    ),
+  openToutiaoStandaloneFolder: (slug: string) =>
+    post<{ ok: boolean; path: string }>(`/api/toutiao/${enc(slug)}/open-folder`),
+  getToutiaoBrowserStatus: () =>
+    get<{ hasProfile: boolean; profileDir: string }>('/api/toutiao/browser-status'),
+  fillToutiaoDraft: (
+    slug: string,
+    opts?: { claimExclusive?: boolean; loginOnly?: boolean }
+  ) =>
+    post<{ ok: boolean; pid: number; logPath: string; message: string }>(
+      `/api/toutiao/${enc(slug)}/fill-draft`,
+      opts || {}
+    ),
   openArticleFolder: (slug: string) => post<{ ok: boolean; path: string }>(`/api/articles/${enc(slug)}/open-folder`),
   deriveEpisodeFromArticle: (slug: string, targetSlug?: string) =>
     post<{ ok: boolean; task: TaskRecord }>(`/api/articles/${enc(slug)}/derive-episode`, { targetSlug: targetSlug || '' }),

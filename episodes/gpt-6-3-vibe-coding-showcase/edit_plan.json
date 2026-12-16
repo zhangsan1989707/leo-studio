@@ -10,11 +10,11 @@
     "heroClips": ["06_planet_earth_4k", "02_qingming_world", "01_crystal_palace"]
   },
   "musicTrack": "Egzod & Maestro Chives - Royalty (ft. Neoni) [NCS Release]",
-  "musicWav": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/audio/royalty_ncs.wav",
+  "musicWav": "/Users/USER/project/leo-studio/public/episodes/gpt-6-3-vibe-coding-showcase/audio/royalty_ncs.wav",
   "musicStartSec": 54.066,
   "bpm": 120.0,
-  "voCuesFile": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/vo/vo_cues.json",
-  "rawDir": "/Users/USER/project/kepu-video/public/episodes/gpt-6-3-vibe-coding-showcase/raw",
+  "voCuesFile": "/Users/USER/project/leo-studio/public/episodes/gpt-6-3-vibe-coding-showcase/vo/vo_cues.json",
+  "rawDir": "/Users/USER/project/leo-studio/public/episodes/gpt-6-3-vibe-coding-showcase/raw",
   "sfxEvents": [
     { "t": 0.00, "sfx": "whoosh", "gain": 0.35 },
     { "t": 4.00, "sfx": "hit", "gain": 0.32 },

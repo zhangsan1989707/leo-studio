@@ -17,7 +17,7 @@
     "master_lra": 11,
     "bgm_path": "assets/bgm/suspense_reveal.mp3",
     "bgm_fallback_paths": [
-      "/Users/USER/project/kepu-video/public/bgm/suspense_reveal.mp3"
+      "/Users/USER/project/leo-studio/public/bgm/suspense_reveal.mp3"
     ],
     "bgm_volume": 0.14,
     "amix_batch_size": 35

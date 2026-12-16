@@ -3,15 +3,11 @@ import type { EpisodeSummary, ThemeInfo } from '../types';
 import {
   IconArchive,
   IconCheck,
-  IconEdit,
   IconFilm,
-  IconFolder,
   IconFolderSync,
-  IconImage,
   IconPlay,
   IconPlus,
   IconRotateCcw,
-  IconSend,
   IconUploadCheck,
   IconZap,
 } from './Icons';
@@ -235,7 +231,6 @@ export const OverviewBoard: React.FC<Props> = ({
         if (sortBy === 'title_asc') {
           return (a.title || a.slug).localeCompare(b.title || b.slug, 'zh-Hans-CN');
         }
-        // 默认 render_newest：已成片优先，且按最新渲染时间（finalMtime）倒序，未渲染按脚本时间倒序
         const readyA = a.render.hasFinal ? 1 : 0;
         const readyB = b.render.hasFinal ? 1 : 0;
         if (readyA !== readyB) return readyB - readyA;
@@ -247,180 +242,91 @@ export const OverviewBoard: React.FC<Props> = ({
       });
   }, [episodes, activeView, renderFilter, pipelineFilter, sortBy, search]);
 
-  const viewMeta: Record<BoardView, { eyebrow: string; title: string; desc: string }> = {
-    douyin_pending: {
-      eyebrow: 'DOUYIN · OPEN SOURCE TRACK',
-      title: '抖音待发队列（开源项目 / AI 前沿）',
-      desc: '成片就绪后点「目录」拖进抖音创作者中心，发完点「标为已发」自动移入 out/已发布/',
-    },
-    wechat_pending: {
-      eyebrow: 'WECHAT CHANNELS · SCIENCE TRACK',
-      title: '微信视频号待发队列（科普 / 历史）',
-      desc: '主打 30–50 岁高分享硬核科普与反常识题材，发完点「标为已发」自动移入 out/已发布/',
-    },
-    published: {
-      eyebrow: 'ARCHIVE · PUBLISHED VAULT',
-      title: '已发布归档库（out/已发布/）',
-      desc: '所有已发布成片、封面与文案统一收纳于此，支持随时回看、重渲封面或移回待发',
-    },
-    archived: {
-      eyebrow: 'COLD STORAGE',
-      title: '废弃 / 撞题归档（out/归档/）',
-      desc: '已淘汰或撞题的历史剧集，保留脚本与素材记录',
-    },
-    all: {
-      eyebrow: 'ALL EPISODES',
-      title: '全量剧集总控台',
-      desc: '按平台、渲染状态与目录归属统一查看全部剧集',
-    },
+  const viewTitle: Record<BoardView, string> = {
+    douyin_pending: '抖音待发队列',
+    wechat_pending: '视频号待发队列',
+    published: '已发布归档',
+    archived: '废弃归档',
+    all: '全部视频剧集',
   };
-
-  const currentMeta = viewMeta[activeView];
 
   return (
     <div>
-      <div className="page-header">
-        <div>
-          <div className="page-eyebrow">{currentMeta.eyebrow}</div>
-          <h1 className="page-title">{currentMeta.title}</h1>
-          <p className="page-subtitle">{currentMeta.desc}</p>
+      {/* Scheme A 统一顶栏 */}
+      <div className="dash-topbar">
+        <div className="dash-topbar-left">
+          <div className="dash-topbar-title-group">
+            <h1 className="dash-topbar-title">{viewTitle[activeView]}</h1>
+            <span className="dash-date-chip">
+              抖音今日 {stats.dyToday}/2
+              {stats.dyHoursSince != null ? ` (${stats.dyHoursSince}h前)` : ''} · 视频号 {stats.wxToday}/2
+              {stats.wxHoursSince != null ? ` (${stats.wxHoursSince}h前)` : ''}
+            </span>
+          </div>
+          <div className="dash-seg" role="tablist">
+            <button
+              className={`dash-seg-btn ${activeView === 'douyin_pending' ? 'active' : ''}`}
+              onClick={() => onViewChange('douyin_pending')}
+            >
+              抖音待发 ({stats.douyinPending})
+            </button>
+            <button
+              className={`dash-seg-btn ${activeView === 'wechat_pending' ? 'active' : ''}`}
+              onClick={() => onViewChange('wechat_pending')}
+            >
+              视频号待发 ({stats.wechatPending})
+            </button>
+            <button
+              className={`dash-seg-btn ${activeView === 'published' ? 'active' : ''}`}
+              onClick={() => onViewChange('published')}
+            >
+              已发布 ({stats.published})
+            </button>
+            <button
+              className={`dash-seg-btn ${activeView === 'archived' ? 'active' : ''}`}
+              onClick={() => onViewChange('archived')}
+            >
+              废弃 ({stats.archived})
+            </button>
+            <button
+              className={`dash-seg-btn ${activeView === 'all' ? 'active' : ''}`}
+              onClick={() => onViewChange('all')}
+            >
+              全部 ({stats.total})
+            </button>
+          </div>
         </div>
+
         <div className="header-actions">
-          <button className="btn" onClick={onOrganizeOut} title="自动归位 out/ 下的已发布和重复目录">
-            <IconFolderSync size={14} />
+          <button className="btn btn-sm" onClick={onOrganizeOut} title="自动归位 out/ 下的已发布和重复目录">
+            <IconFolderSync size={13} />
             整理目录
           </button>
-          <button className="btn" onClick={onOpenStudio} title="启动 Remotion Studio 实时预览">
-            <IconFilm size={14} />
+          <button className="btn btn-sm" onClick={onOpenStudio} title="启动 Remotion Studio 实时预览">
+            <IconFilm size={13} />
             Studio
           </button>
-          <button className="btn" onClick={onBatchRender} title="批量增量渲染未完成剧集">
-            <IconZap size={14} />
+          <button className="btn btn-sm" onClick={onBatchRender} title="批量增量渲染未完成剧集">
+            <IconZap size={13} />
             批量渲染
           </button>
-          <button className="btn btn-primary" onClick={onNewEpisode}>
-            <IconPlus size={14} />
+          <button className="btn btn-sm btn-primary" onClick={onNewEpisode}>
+            <IconPlus size={13} />
             新建剧集
           </button>
         </div>
       </div>
 
-      {/* 今日发布节奏护栏条（防同日连发摊薄流量） */}
-      <div className="card mb-14" style={{ padding: '10px 14px' }}>
-        <div className="flex justify-between items-center flex-wrap gap-10 text-sm">
-          <div className="flex items-center gap-8 flex-wrap">
-            <span className="badge badge-douyin">📡 抖音今日已发 {stats.dyToday}/2</span>
-            <span className="text-muted">
-              黄金窗 12:30–13:20 / 19:00–21:00
-              {stats.dyHoursSince != null && (
-                <>
-                  {' · '}距上次{' '}
-                  <strong style={{ color: stats.dyHoursSince < 6 ? 'var(--amber)' : 'var(--green)' }}>
-                    {stats.dyHoursSince}h
-                  </strong>
-                  {stats.dyHoursSince < 6 ? '（建议间隔 ≥6h）' : '（可发）'}
-                </>
-              )}
-            </span>
-          </div>
-          <div className="flex items-center gap-8 flex-wrap">
-            <span className="badge badge-wechat">💬 视频号今日已发 {stats.wxToday}/2</span>
-            <span className="text-muted">
-              黄金窗 12:00–12:30 / 21:00–22:00
-              {stats.wxHoursSince != null && (
-                <>
-                  {' · '}距上次{' '}
-                  <strong style={{ color: stats.wxHoursSince < 9 ? 'var(--amber)' : 'var(--green)' }}>
-                    {stats.wxHoursSince}h
-                  </strong>
-                  {stats.wxHoursSince < 9 ? '（建议间隔 ≥9h）' : '（可发）'}
-                </>
-              )}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* 顶部交互式 KPI 切换卡 */}
-      <div className="kpi-grid">
-        <div
-          className={`kpi-card ${activeView === 'douyin_pending' ? 'kpi-active' : ''}`}
-          onClick={() => onViewChange('douyin_pending')}
-        >
-          <div className="kpi-label">📡 抖音待发（开源项目）</div>
-          <div className="kpi-value">
-            {stats.douyinPending}
-          </div>
-          <div className="kpi-hint">其中 {stats.douyinReady} 期成片可直接传</div>
-        </div>
-
-        <div
-          className={`kpi-card ${activeView === 'wechat_pending' ? 'kpi-active' : ''}`}
-          onClick={() => onViewChange('wechat_pending')}
-        >
-          <div className="kpi-label">💬 视频号待发（科普）</div>
-          <div className="kpi-value">
-            {stats.wechatPending}
-          </div>
-          <div className="kpi-hint">其中 {stats.wechatReady} 期成片可直接传</div>
-        </div>
-
-        <div
-          className={`kpi-card ${activeView === 'published' ? 'kpi-active' : ''}`}
-          onClick={() => onViewChange('published')}
-        >
-          <div className="kpi-label">📦 已发布归档</div>
-          <div className="kpi-value">
-            {stats.published}
-          </div>
-          <div className="kpi-hint">统一收口在 out/已发布/</div>
-        </div>
-
-        <div
-          className={`kpi-card ${activeView === 'archived' ? 'kpi-active' : ''}`}
-          onClick={() => onViewChange('archived')}
-        >
-          <div className="kpi-label">🗄️ 撞题 / 废弃归档</div>
-          <div className="kpi-value">
-            {stats.archived}
-          </div>
-          <div className="kpi-hint">out/归档/</div>
-        </div>
-      </div>
-
-      {/* 筛选工具栏 */}
-      <div className="toolbar">
-        <div className="pill-group">
-          <button
-            className={`filter-pill ${activeView === 'douyin_pending' ? 'active-douyin' : ''}`}
-            onClick={() => onViewChange('douyin_pending')}
-          >
-            抖音待发 ({stats.douyinPending})
-          </button>
-          <button
-            className={`filter-pill ${activeView === 'wechat_pending' ? 'active-wechat' : ''}`}
-            onClick={() => onViewChange('wechat_pending')}
-          >
-            视频号待发 ({stats.wechatPending})
-          </button>
-          <button
-            className={`filter-pill ${activeView === 'published' ? 'active' : ''}`}
-            onClick={() => onViewChange('published')}
-          >
-            已发布 ({stats.published})
-          </button>
-          <button
-            className={`filter-pill ${activeView === 'all' ? 'active' : ''}`}
-            onClick={() => onViewChange('all')}
-          >
-            全部 ({stats.total})
-          </button>
-        </div>
+      {/* 紧凑筛选栏 */}
+      <div className="wb-filter-bar">
+        <span className="text-xs text-muted">
+          成片就绪：抖音 {stats.douyinReady}/{stats.douyinPending} · 视频号 {stats.wechatReady}/{stats.wechatPending}
+        </span>
 
         <div className="flex gap-8 items-center flex-wrap">
           <select
             className="select"
-            style={{ width: 146 }}
+            style={{ width: 138, height: 30, fontSize: 12 }}
             title="排序方式"
             value={sortBy}
             onChange={(e) => handleSortChange(e.target.value as EpisodeSort)}
@@ -435,27 +341,27 @@ export const OverviewBoard: React.FC<Props> = ({
           </select>
           <select
             className="select"
-            style={{ width: 128 }}
+            style={{ width: 122, height: 30, fontSize: 12 }}
             value={pipelineFilter}
             onChange={(e) => setPipelineFilter(e.target.value as any)}
           >
             <option value="all">全部产线</option>
             <option value="remotion">原创动效</option>
-            <option value="y2d">海外复刻 (y2d)</option>
+            <option value="y2d">海外复刻</option>
           </select>
           <select
             className="select"
-            style={{ width: 132 }}
+            style={{ width: 124, height: 30, fontSize: 12 }}
             value={renderFilter}
             onChange={(e) => setRenderFilter(e.target.value as any)}
           >
-            <option value="all">全部成片状态</option>
-            <option value="ready">仅看已有成片</option>
+            <option value="all">全部状态</option>
+            <option value="ready">已有成片</option>
             <option value="need_render">未渲染 / 需重渲</option>
           </select>
           <input
-            className="input"
-            style={{ width: 210 }}
+            className="input input-compact"
+            style={{ width: 200, height: 30 }}
             placeholder="搜索标题 / slug / 标签..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -464,11 +370,9 @@ export const OverviewBoard: React.FC<Props> = ({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="card text-center p-48 text-muted">
-          当前队列暂无匹配剧集
-        </div>
+        <div className="card text-center p-48 text-muted">当前队列暂无匹配剧集</div>
       ) : (
-        <div className="episode-grid">
+        <div className="dash-task-list">
           {filtered.map((ep) => {
             const theme = themeMap[ep.theme];
             const bucket = ep.render.outBucket || 'pending';
@@ -477,152 +381,98 @@ export const OverviewBoard: React.FC<Props> = ({
             const isShort = ep.contentFormat !== 'deep' && ep.contentFormat !== 'tutorial';
             const durOver = isShort && dur > 60;
             const trackLabel = TRACK_LABELS[ep.contentTrack] || ep.contentTrack;
+            const rec = ep.meta.recommendation;
+            const recPriority = (rec?.priority || 'A').toUpperCase();
 
             return (
               <div
-                className={`ep-card ${isDouyin ? 'ep-card-douyin' : 'ep-card-wechat'} ${
-                  bucket === 'published' ? 'ep-card-published' : ''
-                }`}
+                className="dash-task-card"
+                style={bucket === 'published' ? { opacity: 0.8 } : undefined}
                 key={ep.dirSlug}
               >
-                <div className="ep-card-top">
+                <div className="dash-task-main">
                   <div
-                    className="ep-thumb"
-                    style={{ background: theme?.bg || 'var(--surface-2)', cursor: 'pointer' }}
+                    className="wb-thumb-v"
+                    style={{ background: theme?.bg || 'var(--surface-2)' }}
                     onClick={() => onOpenEpisode(ep.dirSlug, ep.render.hasFinal ? 'publish' : 'script')}
-                    title="点击打开剧集工作台"
+                    title="打开剧集工作台"
                   >
                     {ep.render.coverUrl ? (
                       <img src={ep.render.coverUrl} alt={ep.title} loading="lazy" />
                     ) : (
-                      <div
-                        style={{
-                          padding: 6,
-                          textAlign: 'center',
-                          fontSize: 10,
-                          fontWeight: 700,
-                          color: theme?.accent || 'var(--accent)',
-                        }}
-                      >
-                        {ep.sceneCount} 镜
-                        <br />
-                        待渲染
-                      </div>
+                      <span style={{ color: theme?.accent || 'var(--accent)', fontWeight: 600 }}>
+                        {ep.sceneCount}镜
+                      </span>
                     )}
-                    <span className="ep-thumb-dur" style={durOver ? { background: 'var(--red)' } : undefined}>
+                    <span className="wb-thumb-dur" style={durOver ? { background: 'var(--red)' } : undefined}>
                       {dur}s
                     </span>
                   </div>
 
-                  <div className="ep-info">
-                    <div className="ep-meta-row">
-                      <span className={`badge ${isDouyin ? 'badge-douyin' : 'badge-wechat'}`}>
-                        {isDouyin ? '📡 抖音' : '💬 视频号'} · {trackLabel}
+                  <div className="dash-task-body">
+                    <div className="dash-task-meta">
+                      <span className="dash-task-plat">
+                        <span
+                          className="dash-color-dot"
+                          style={{ background: isDouyin ? 'var(--douyin)' : 'var(--wechat)' }}
+                        />
+                        {isDouyin ? '抖音' : '视频号'} · {trackLabel}
                       </span>
-                      {bucket === 'published' && <span className="badge badge-ok">✓ 已归档</span>}
-                      {bucket === 'archived' && <span className="badge badge-neutral">🗄️ 废弃归档</span>}
+                      {bucket === 'published' && <span className="badge badge-ok">已发布</span>}
+                      {bucket === 'archived' && <span className="badge badge-neutral">废弃归档</span>}
                       {bucket === 'pending' && ep.render.status === 'ready' && (
-                        <span className="badge badge-ok">🎬 成片就绪</span>
+                        <span className="dash-task-ready is-ok">● 成片就绪</span>
                       )}
                       {bucket === 'pending' && ep.render.status === 'stale' && (
-                        <span className="badge badge-warn">🔄 需重渲</span>
+                        <span className="dash-task-ready is-warn">● 需重渲</span>
                       )}
                       {bucket === 'pending' && ep.render.status === 'none' && (
                         <span className="badge badge-neutral">未渲染</span>
                       )}
-                    </div>
-
-                    <h3
-                      className="ep-title"
-                      onClick={() => onOpenEpisode(ep.dirSlug, ep.render.hasFinal ? 'publish' : 'script')}
-                    >
-                      {ep.title}
-                    </h3>
-
-                    <div className="ep-path-line" title={ep.render.outRelPath || ep.dirSlug}>
-                      📁 {ep.render.outRelPath || `out/${ep.dirSlug}`}
-                    </div>
-
-                    <div className="ep-meta-row">
-                      {durOver && <span className="badge badge-err">⚠️ 超 60s 进 1-3min 池</span>}
+                      {durOver && <span className="badge badge-err">超 60s</span>}
                       {ep.validation.status === 'error' && (
                         <span className="badge badge-err">
-                          ❌ {ep.validation.errorCount ?? ep.validation.errors.length} 错误
+                          {ep.validation.errorCount ?? ep.validation.errors.length} 报错
                         </span>
                       )}
                       {ep.validation.status === 'warn' && (
                         <span className="badge badge-warn">
-                          ⚠️ {ep.validation.warnCount ?? ep.validation.warnings.length} 告警
+                          {ep.validation.warnCount ?? ep.validation.warnings.length} 告警
                         </span>
                       )}
                       {ep.assets.missingClips > 0 && (
-                        <span
+                        <button
+                          type="button"
                           className="badge badge-warn cursor-pointer"
                           onClick={() => onOpenEpisode(ep.dirSlug, 'media')}
                         >
-                          🎞 缺 {ep.assets.missingClips} 镜头
-                        </span>
+                          缺 {ep.assets.missingClips} 镜头
+                        </button>
+                      )}
+                    </div>
+
+                    <div
+                      className="dash-task-title cursor-pointer"
+                      onClick={() => onOpenEpisode(ep.dirSlug, ep.render.hasFinal ? 'publish' : 'script')}
+                    >
+                      {ep.title}
+                    </div>
+
+                    <div className="dash-task-sub">
+                      <span className="font-mono">{ep.slug}</span>
+                      {rec && (rec.reason || rec.benefit) && (
+                        <>
+                          <span>·</span>
+                          <span className={`wb-rec-pill ${recPriority === 'A' ? 'is-a' : recPriority === 'B' ? 'is-b' : ''}`}>
+                            {recPriority}
+                          </span>
+                          <span className="truncate">{rec.reason || rec.benefit}</span>
+                        </>
                       )}
                     </div>
                   </div>
-                </div>
 
-                {ep.meta.recommendation && (ep.meta.recommendation.reason || ep.meta.recommendation.benefit) && (() => {
-                  const rec = ep.meta.recommendation!;
-                  const p = (rec.priority || 'A').toUpperCase();
-                  const pCls = p === 'S' ? 'rec-priority-s' : p === 'B' ? 'rec-priority-b' : 'rec-priority-a';
-                  const pLabel = p === 'S' ? '🔥 S 级优先发' : p === 'B' ? '📌 B 级备选' : '✨ A 级推荐发';
-                  return (
-                    <div className={`rec-box ${pCls}`}>
-                      <div className="rec-box-head">
-                        <span className="rec-priority-tag">{pLabel}</span>
-                        {rec.timing && <span className="rec-timing">⏰ {rec.timing}</span>}
-                      </div>
-                      {rec.reason && (
-                        <div className="rec-row">
-                          <span className="rec-label">为什么发</span>
-                          <span>{rec.reason}</span>
-                        </div>
-                      )}
-                      {rec.benefit && (
-                        <div className="rec-row">
-                          <span className="rec-label rec-label-benefit">带来什么</span>
-                          <span>{rec.benefit}</span>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })()}
-
-                <div className="ep-card-footer">
-                  <div className="ep-card-utils">
-                    <button
-                      className="btn btn-sm btn-ghost"
-                      onClick={() => onOpenFolder(ep.dirSlug)}
-                      title="在 Finder 打开成片与封面目录"
-                    >
-                      <IconFolder size={13} />
-                      目录
-                    </button>
-                    <button
-                      className="btn btn-sm btn-ghost"
-                      onClick={() => onRenderCover(ep.dirSlug)}
-                      title="3 秒极速重渲 3:4 霓虹封面"
-                    >
-                      <IconImage size={13} />
-                      封面
-                    </button>
-                    <button
-                      className="btn btn-sm btn-ghost"
-                      onClick={() => onOpenEpisode(ep.dirSlug, 'script')}
-                      title="编辑分镜脚本与预检"
-                    >
-                      <IconEdit size={13} />
-                      脚本
-                    </button>
-                  </div>
-
-                  <div className="ep-card-actions">
+                  <div className="dash-task-actions">
                     {confirming?.slug === ep.dirSlug ? (
                       <div className="confirm-inline">
                         {confirming.action === 'publish' ? (
@@ -648,61 +498,56 @@ export const OverviewBoard: React.FC<Props> = ({
                             确认废弃
                           </button>
                         )}
-                        <button
-                          className="btn btn-sm btn-ghost"
-                          onClick={() => setConfirming(null)}
-                        >
+                        <button className="btn btn-sm btn-ghost" onClick={() => setConfirming(null)}>
                           取消
                         </button>
                       </div>
                     ) : (
                       <>
-                        <button
-                          className="btn btn-sm"
-                          onClick={() => onOpenEpisode(ep.dirSlug, 'publish')}
-                          title="预览成片并一键复制发布文案"
-                        >
-                          <IconSend size={13} />
-                          发布台
-                        </button>
-
                         {!ep.render.hasFinal ? (
-                          <button
-                            className="btn btn-sm btn-primary"
-                            onClick={() => onRenderEpisode(ep.dirSlug)}
-                          >
-                            <IconPlay size={13} />
+                          <button className="btn btn-sm btn-primary" onClick={() => onRenderEpisode(ep.dirSlug)}>
+                            <IconPlay size={12} />
                             渲染成片
                           </button>
                         ) : bucket === 'pending' ? (
-                          <>
-                            <button
-                              className={`btn btn-sm ${isDouyin ? 'btn-douyin' : 'btn-wechat'}`}
-                              onClick={() => setConfirming({ slug: ep.dirSlug, action: 'publish' })}
-                              title="发完平台后点击，标记为已发布并自动移入 out/已发布/"
-                            >
-                              <IconUploadCheck size={13} />
-                              标为已发
-                            </button>
-                            <button
-                              className="btn btn-sm btn-ghost-danger btn-icon"
-                              onClick={() => setConfirming({ slug: ep.dirSlug, action: 'archive' })}
-                              title="不发布了，移入废弃归档 (out/归档/)"
-                              aria-label="移入废弃归档"
-                            >
-                              <IconArchive size={13} />
-                            </button>
-                          </>
-                        ) : (
                           <button
-                            className="btn btn-sm"
-                            onClick={() => onUnpublish(ep.dirSlug)}
-                            title="移回 out/<slug> 待发目录"
+                            className={`btn btn-sm ${isDouyin ? 'btn-douyin' : 'btn-wechat'}`}
+                            onClick={() => setConfirming({ slug: ep.dirSlug, action: 'publish' })}
+                            title="标记为已发布并自动移入 out/已发布/"
                           >
-                            <IconRotateCcw size={13} />
+                            <IconUploadCheck size={13} />
+                            标为已发
+                          </button>
+                        ) : (
+                          <button className="btn btn-sm" onClick={() => onUnpublish(ep.dirSlug)}>
+                            <IconRotateCcw size={12} />
                             移回待发
                           </button>
                         )}
+
+                        <div className="dash-task-subactions">
+                          <button className="dash-link-act" onClick={() => onOpenEpisode(ep.dirSlug, 'publish')}>
+                            发布台
+                          </button>
+                          <button className="dash-link-act" onClick={() => onOpenEpisode(ep.dirSlug, 'script')}>
+                            脚本
+                          </button>
+                          <button className="dash-link-act" onClick={() => onRenderCover(ep.dirSlug)}>
+                            封面
+                          </button>
+                          <button className="dash-link-act" onClick={() => onOpenFolder(ep.dirSlug)}>
+                            目录
+                          </button>
+                          {bucket === 'pending' && ep.render.hasFinal && (
+                            <button
+                              className="dash-link-act danger"
+                              onClick={() => setConfirming({ slug: ep.dirSlug, action: 'archive' })}
+                              title="移入废弃归档"
+                            >
+                              废弃
+                            </button>
+                          )}
+                        </div>
                       </>
                     )}
                   </div>

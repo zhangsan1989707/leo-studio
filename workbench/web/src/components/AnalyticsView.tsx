@@ -153,34 +153,37 @@ export const AnalyticsView: React.FC<Props> = ({
 
   return (
     <div>
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">三平台数据复盘</h1>
-          <p className="page-subtitle">
-            统一追踪抖音、微信视频号完播表现与公众号流量主 RPM（元/千读），验证 70/30 内容变现模型
-          </p>
-        </div>
-        <div className="header-actions">
-          <div className="pill-group">
+      {/* Scheme A 统一顶栏 */}
+      <div className="dash-topbar">
+        <div className="dash-topbar-left">
+          <div className="dash-topbar-title-group">
+            <h1 className="dash-topbar-title">三平台复盘</h1>
+            <span className="dash-date-chip">
+              已录入 {summary.recordedCount}/{episodes.length} 期视频 · {articles.length} 篇图文
+            </span>
+          </div>
+          <div className="dash-seg" role="tablist">
             <button
-              className={`filter-pill ${viewMode === 'video' ? 'active' : ''}`}
+              className={`dash-seg-btn ${viewMode === 'video' ? 'active' : ''}`}
               onClick={() => setViewMode('video')}
             >
-              🎬 视频双平台 ({episodes.length})
+              视频双平台 ({episodes.length})
             </button>
             <button
-              className={`filter-pill ${viewMode === 'mp' ? 'active' : ''}`}
+              className={`dash-seg-btn ${viewMode === 'mp' ? 'active' : ''}`}
               onClick={() => setViewMode('mp')}
             >
-              📝 公众号流量主 ({articles.length})
+              公众号流量主 ({articles.length})
             </button>
           </div>
+        </div>
+        <div className="header-actions">
           {viewMode === 'video' && (
             <button
-              className={`btn ${importOpen ? 'btn-primary' : ''}`}
+              className={`btn btn-sm ${importOpen ? 'btn-primary' : ''}`}
               onClick={() => setImportOpen((v) => !v)}
             >
-              {importOpen ? '收起批量导入' : '📥 批量粘贴导入数据'}
+              {importOpen ? '收起批量导入' : '批量粘贴导入'}
             </button>
           )}
         </div>
@@ -188,30 +191,30 @@ export const AnalyticsView: React.FC<Props> = ({
 
       {viewMode === 'mp' ? (
         <>
-          <div className="kpi-grid">
-            <div className="kpi-card">
-              <div className="kpi-label">已记录流量主总收入</div>
-              <div className="kpi-value">¥{mpStats.totalRev}</div>
-              <div className="kpi-hint">共 {articles.length} 篇公众号文章</div>
+          <div className="wb-kpi-strip">
+            <div className="wb-kpi-tile">
+              <div className="wb-kpi-label">已记录流量主总收入</div>
+              <div className="wb-kpi-val">¥{mpStats.totalRev}</div>
+              <div className="wb-kpi-sub">共 {articles.length} 篇公众号文章</div>
             </div>
-            <div className="kpi-card">
-              <div className="kpi-label">70% 深度热点平均 RPM</div>
-              <div className="kpi-value">
+            <div className="wb-kpi-tile">
+              <div className="wb-kpi-label">深度热点平均 RPM</div>
+              <div className="wb-kpi-val">
                 {mpStats.bigtechRpm != null ? `¥${mpStats.bigtechRpm}` : '--'}
               </div>
-              <div className="kpi-hint">目标 6–12 元 / 千读</div>
+              <div className="wb-kpi-sub">目标 6–12 元 / 千读</div>
             </div>
-            <div className="kpi-card">
-              <div className="kpi-label">30% 工具实测平均 RPM</div>
-              <div className="kpi-value">
+            <div className="wb-kpi-tile">
+              <div className="wb-kpi-label">工具实测平均 RPM</div>
+              <div className="wb-kpi-val">
                 {mpStats.toolsRpm != null ? `¥${mpStats.toolsRpm}` : '--'}
               </div>
-              <div className="kpi-hint">搜一搜 3–6 个月长尾</div>
+              <div className="wb-kpi-sub">搜一搜 3–6 个月长尾</div>
             </div>
-            <div className="kpi-card">
-              <div className="kpi-label">48h 突破一级池篇数</div>
-              <div className="kpi-value">{mpStats.breakthroughCount}</div>
-              <div className="kpi-hint">推荐≥100 / 转发≥5 / 收藏≥3</div>
+            <div className="wb-kpi-tile">
+              <div className="wb-kpi-label">48h 突破一级池</div>
+              <div className="wb-kpi-val">{mpStats.breakthroughCount}</div>
+              <div className="wb-kpi-sub">推荐≥100 / 转发≥5 / 收藏≥3</div>
             </div>
           </div>
 
@@ -341,30 +344,30 @@ export const AnalyticsView: React.FC<Props> = ({
         </div>
       )}
 
-      <div className="kpi-grid">
-        <div className="kpi-card">
-          <div className="kpi-label">已录入复盘数据</div>
-          <div className="kpi-value">{summary.recordedCount}</div>
-          <div className="kpi-hint">共 {episodes.length} 期剧集</div>
+      <div className="wb-kpi-strip">
+        <div className="wb-kpi-tile">
+          <div className="wb-kpi-label">已录入复盘数据</div>
+          <div className="wb-kpi-val">{summary.recordedCount}</div>
+          <div className="wb-kpi-sub">共 {episodes.length} 期剧集</div>
         </div>
-        <div className="kpi-card">
-          <div className="kpi-label">短爆款 · 抖音平均完播</div>
-          <div className="kpi-value">
+        <div className="wb-kpi-tile">
+          <div className="wb-kpi-label">短爆款 · 抖音平均完播</div>
+          <div className="wb-kpi-val">
             {summary.dyCompShort != null ? `${summary.dyCompShort}%` : '--'}
           </div>
-          <div className="kpi-hint">48~60s 主力形态</div>
+          <div className="wb-kpi-sub">48~60s 主力形态</div>
         </div>
-        <div className="kpi-card">
-          <div className="kpi-label">短爆款 · 视频号平均完播</div>
-          <div className="kpi-value">
+        <div className="wb-kpi-tile">
+          <div className="wb-kpi-label">短爆款 · 视频号平均完播</div>
+          <div className="wb-kpi-val">
             {summary.wxCompShort != null ? `${summary.wxCompShort}%` : '--'}
           </div>
-          <div className="kpi-hint">目标 26%~42%+</div>
+          <div className="wb-kpi-sub">目标 26%~42%+</div>
         </div>
-        <div className="kpi-card">
-          <div className="kpi-label">短爆款 · 抖音 2s 跳出率</div>
+        <div className="wb-kpi-tile">
+          <div className="wb-kpi-label">短爆款 · 抖音 2s 跳出率</div>
           <div
-            className="kpi-value"
+            className="wb-kpi-val"
             style={{
               color:
                 summary.dyBounceShort != null && summary.dyBounceShort <= 30
@@ -374,7 +377,7 @@ export const AnalyticsView: React.FC<Props> = ({
           >
             {summary.dyBounceShort != null ? `${summary.dyBounceShort}%` : '--'}
           </div>
-          <div className="kpi-hint">红线目标 ≤30%</div>
+          <div className="wb-kpi-sub">红线目标 ≤30%</div>
         </div>
       </div>
 

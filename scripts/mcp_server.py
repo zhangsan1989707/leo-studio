@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""kepu-video MCP Server —— 把创作工作台的业务层暴露成 DeepSeek Harness 可调用的工具。
+"""leo-studio MCP Server —— 把创作工作台的业务层暴露成 DeepSeek Harness 可调用的工具。
 
 设计原则
 --------
@@ -37,7 +37,7 @@ EPISODES_DIR = ROOT_DIR / "episodes"
 TASK_DIR = WORKBENCH_DIR / ".run" / "mcp-tasks"
 TASK_DIR.mkdir(parents=True, exist_ok=True)
 
-SERVER_INFO = {"name": "kepu-video", "version": "0.1.0"}
+SERVER_INFO = {"name": "leo-studio", "version": "0.1.0"}
 PROTOCOL_VERSION = "2024-11-05"
 
 # 合法枚举（以 validator.py / types.ts 的真实实现为准，不信文档）

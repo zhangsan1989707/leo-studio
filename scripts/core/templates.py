@@ -1,4 +1,4 @@
-"""High-Retention Viral Video Blueprint Templates for kepu-video pipeline & workbench."""
+"""High-Retention Viral Video Blueprint Templates for leo-studio pipeline & workbench."""
 
 from __future__ import annotations
 

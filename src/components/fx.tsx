@@ -11,18 +11,82 @@ export const BeatCtx = createContext<{ beatGrid?: BeatGridMeta; sceneStartFrame:
   sceneStartFrame: 0,
 });
 
-/** 返回当前帧对应的 BGM 节拍脉冲强度 (0..1)，在强拍/重拍处产生克制的高级呼吸动感。 */
+/** 二分查找 <= target 的最近节拍帧（O(log N)），返回与该节拍的距离帧数 */
+const distSinceLastBeat = (beats: number[], target: number): number => {
+  if (!beats || beats.length === 0) return Infinity;
+  let lo = 0;
+  let hi = beats.length - 1;
+  let ans = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (beats[mid] <= target) {
+      ans = mid;
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  if (ans < 0) return Infinity;
+  return target - beats[ans];
+};
+
+/** 将局部帧号微吸附到 ±maxDelta 帧内的真实 BGM 节拍点，避免音效与鼓点错位打架 */
+export const snapFrameToBeat = (
+  localFrame: number,
+  sceneStartFrame: number,
+  beatGrid?: BeatGridMeta,
+  maxDelta = 3
+): number => {
+  if (!beatGrid || beatGrid.enabled === false) return localFrame;
+  const beats = beatGrid.beatFrames;
+  if (!beats || beats.length === 0) return localFrame;
+  const targetGlobal = sceneStartFrame + localFrame;
+  let lo = 0;
+  let hi = beats.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (beats[mid] < targetGlobal) lo = mid + 1;
+    else hi = mid;
+  }
+  let bestGlobal = targetGlobal;
+  let bestAbs = maxDelta + 1;
+  for (const idx of [lo - 1, lo, lo + 1]) {
+    if (idx >= 0 && idx < beats.length) {
+      const d = Math.abs(beats[idx] - targetGlobal);
+      if (d <= maxDelta && d < bestAbs) {
+        bestAbs = d;
+        bestGlobal = beats[idx];
+      }
+    }
+  }
+  return Math.max(0, bestGlobal - sceneStartFrame);
+};
+
+/** 返回当前帧对应的真实 BGM 节拍脉冲强度 (0..1)，精准锁定真实起音/重拍相位。 */
 export const useBeatPulse = (opts: { downbeatOnly?: boolean; decayFrames?: number } = {}): number => {
   const frame = useCurrentFrame();
   const { beatGrid, sceneStartFrame } = useContext(BeatCtx);
   if (!beatGrid || !beatGrid.beatIntervalFrames || beatGrid.beatIntervalFrames <= 0) return 0;
   const globalFrame = sceneStartFrame + frame;
-  const interval = opts.downbeatOnly
-    ? beatGrid.beatIntervalFrames * (beatGrid.beatsPerBar ?? 4)
-    : beatGrid.beatIntervalFrames;
-  const dist = globalFrame % interval;
   const decay = opts.decayFrames ?? 8;
-  if (dist >= decay) return 0;
+
+  const list = opts.downbeatOnly
+    ? (beatGrid.downbeatFrames?.length ? beatGrid.downbeatFrames : beatGrid.beatFrames)
+    : beatGrid.beatFrames;
+
+  let dist: number;
+  if (list && list.length > 0) {
+    dist = distSinceLastBeat(list, globalFrame);
+  } else {
+    const interval = opts.downbeatOnly
+      ? beatGrid.beatIntervalFrames * (beatGrid.beatsPerBar ?? 4)
+      : beatGrid.beatIntervalFrames;
+    const offset = beatGrid.beatOffsetFrames ?? 0;
+    const shifted = globalFrame - offset;
+    dist = shifted < 0 ? Infinity : shifted % interval;
+  }
+
+  if (dist < 0 || dist >= decay) return 0;
   return Math.pow(1 - dist / decay, 2.2);
 };
 
@@ -487,3 +551,14 @@ export { GsapReveal, gsapEase, useGsapProgress, useGsapStagger, useGsapTimeline 
 export type { GsapEaseName, GsapRevealPreset } from './gsapMotion';
 export { LottieBadge } from './LottieBadge';
 export type { LottiePresetName } from './LottieBadge';
+export {
+  TextSoftGlow,
+  VibeMotionCtx,
+  VibeMotionReveal,
+  resolveVibeMotionConfig,
+  useVibeMotion,
+  useVibeSpring,
+  vibeDriftOffset,
+  vibeMotionBlurPx,
+} from './vibeMotion';
+export type { ResolvedVibeMotionConfig } from './vibeMotion';

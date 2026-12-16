@@ -119,6 +119,46 @@ def _clean_dir(d: Path) -> None:
     d.mkdir(parents=True, exist_ok=True)
 
 
+def build_propagation_mechanism_template(
+    probe: dict[str, Any],
+    cuts: list[dict[str, Any]],
+    meta: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """构建 11 维传播机制拆解模板（Phase 3：客观切镜节奏自动填充，叙事/心理字段留 null 待人工或 LLM 复盘）。"""
+    duration = float((probe or {}).get("durationSec") or 0.0)
+    cut_count = len(cuts or [])
+    avg_shot_sec = round(duration / cut_count, 2) if (duration > 0 and cut_count > 0) else None
+    first_cut_sec = (
+        round(float(cuts[1]["timeSec"]), 2)
+        if len(cuts or []) >= 2 and cuts[1].get("timeSec") is not None
+        else None
+    )
+    meta_obj = meta or {}
+    return {
+        "schemaVersion": 1,
+        "observedMechanics": {
+            "durationSec": round(duration, 2) if duration > 0 else None,
+            "cutCount": cut_count,
+            "avgShotSec": avg_shot_sec,
+            "firstCutSec": first_cut_sec,
+            "sourcePlatform": meta_obj.get("source") or None,
+        },
+        "dimensions": {
+            "1_targetAudience": None,
+            "2_stopScrollHook0to3s": None,
+            "3_coreCuriosityGap": None,
+            "4_emotionalArc": None,
+            "5_cognitiveReversal": None,
+            "6_proofAndCredibility": None,
+            "7_pacingAndRetentionBeats": None,
+            "8_visualMetaphorOrSpectacle": None,
+            "9_socialCurrencyAndShareTrigger": None,
+            "10_commentOrFollowLoop": None,
+            "11_transferableFormulaForLeohang": None,
+        },
+    }
+
+
 def run_analyze(ref_id: str, scene_threshold: float = 0.3, sample_fps: float = 1.0) -> None:
     ref_dir = get_ref_dir(ref_id)
     video_path = ref_dir / "video.mp4"
@@ -244,6 +284,9 @@ def run_analyze(ref_id: str, scene_threshold: float = 0.3, sample_fps: float = 1
         })
     print(f"   生成 {len(frames)} 张时间轴关键帧缩略图", flush=True)
 
+    meta_path = ref_dir / "meta.json"
+    meta_existing = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {"id": ref_id}
+
     analysis_payload = {
         "refId": ref_id,
         "probe": probe,
@@ -251,6 +294,7 @@ def run_analyze(ref_id: str, scene_threshold: float = 0.3, sample_fps: float = 1
         "sampleFps": effective_fps,
         "cuts": cuts,
         "frames": frames,
+        "propagationMechanism": build_propagation_mechanism_template(probe, cuts, meta_existing),
         "analyzedAt": int(time.time() * 1000),
     }
     (ref_dir / "analysis.json").write_text(
@@ -259,8 +303,7 @@ def run_analyze(ref_id: str, scene_threshold: float = 0.3, sample_fps: float = 1
     )
 
     # 回写 meta.json 关键指标
-    meta_path = ref_dir / "meta.json"
-    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {"id": ref_id}
+    meta = dict(meta_existing)
     meta.update({
         "durationSec": probe["durationSec"],
         "fps": probe["fps"],

@@ -5,15 +5,15 @@
   "kind": "article",
   "tier": "A",
   "track": "bigtech_capital",
-  "title": "苹果史上最大新品潮！6款iPhone加AI眼镜反攻",
+  "title": "彭博实锤！苹果狂发6款新机+AI眼镜，硬刚OpenAI",
   "author": "Leohang",
-  "digest": "彭博古尔曼最新曝光：2027年iPhone 20周年，苹果将掀起史上最大规模发布潮——一年6款iPhone、首款AI智能眼镜、摄像头AirPods与桌面机器人全线出击，Siri成正面迎战OpenAI与Meta的核心武器。",
+  "digest": "彭博古尔曼最新实锤：2027年iPhone 20周年，苹果将掀起史上最大新品潮——一年6款iPhone、首款AI智能眼镜、摄像头AirPods与桌面机器人全线压上，新Siri正面硬刚OpenAI，附换机避坑清单。",
   "template": "modern_minimal",
   "collectionTag": "#AI与硅谷算力深度",
   "ctaKeyword": "",
   "sourceUrl": "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/",
   "score": 93,
-  "scheduleDateBjt": "2026-12-15",
+  "scheduleDateBjt": "2026-12-18",
   "scheduleSlotBjt": "08:30",
   "hasRealPersonOrEvent": true,
   "cover": {
@@ -21,11 +21,11 @@
     "layout": "news_red_gold_headline",
     "bgImage": "assets/photo-01-apple-park.jpg",
     "fgImage": "assets/photo-03-iphone.jpg",
-    "badge": "重磅爆料 · 苹果20周年",
-    "h1": "苹果史上最大新品潮！",
-    "h2": "Siri反攻OpenAI",
+    "badge": "彭博实锤 · 苹果20周年",
+    "h1": "苹果狂发6款新机！",
+    "h2": "AI眼镜硬刚OpenAI",
     "h2Color": "#FACC15",
-    "sub": "6款iPhone加AI眼镜，2027路线图全曝光"
+    "sub": "2027史上最大新品潮 · 附换机避坑清单"
   },
   "photos": []
 }

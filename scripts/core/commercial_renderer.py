@@ -1,6 +1,6 @@
 #!/opt/homebrew/bin/python3.13
 """
-Commercial-grade 1080x1920 30fps kinetic video renderer for kepu-video:
+Commercial-grade 1080x1920 30fps kinetic video renderer for leo-studio:
 - Real moving B-roll video backgrounds (switching clips every ~4s so zero static dead air)
 - Smooth ease-out spring entrance animations for titles, glassmorphic stat cards & callouts
 - Exact word-by-word karaoke highlighted subtitles driven by timeline.json word timestamps
@@ -18,7 +18,7 @@ import tempfile
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
-ROOT = Path("/Users/USER/project/kepu-video")
+ROOT = Path(__file__).resolve().parents[2]
 PUBLIC = ROOT / "public"
 OUT = ROOT / "out"
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -56,24 +56,59 @@ def ease_out_cubic(t: float) -> float:
 
 
 def wrap_cn(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont, max_w: int) -> list[str]:
-    lines, cur = [], ""
-    for ch in text:
-        cand = cur + ch
+    """中英混排智能折行：英文单词、数字及仓库路径（如 Gathin23/cleanyourtv）作为整体不从中间劈断。"""
+    tokens = re.findall(r"[A-Za-z0-9_./:-]+|\s+|.", text)
+    lines: list[str] = []
+    cur = ""
+    for tok in tokens:
+        if tok.isspace() and not cur:
+            continue
+        cand = cur + tok
         if draw.textbbox((0, 0), cand, font=font)[2] <= max_w:
             cur = cand
-        else:
-            if cur:
-                lines.append(cur)
-            cur = ch
-    if cur:
-        lines.append(cur)
+            continue
+        if cur.strip():
+            lines.append(cur.rstrip())
+            cur = ""
+        tok_clean = tok.lstrip()
+        if not tok_clean:
+            continue
+        if draw.textbbox((0, 0), tok_clean, font=font)[2] <= max_w:
+            cur = tok_clean
+            continue
+        # 单个超长英文/路径 token：优先在 / 或 - 处拆分，极端情况才退回逐字符
+        parts = re.split(r"(?<=[/-])", tok_clean)
+        for part in parts:
+            if not part:
+                continue
+            if draw.textbbox((0, 0), cur + part, font=font)[2] <= max_w:
+                cur += part
+            elif draw.textbbox((0, 0), part, font=font)[2] <= max_w:
+                if cur.strip():
+                    lines.append(cur.rstrip())
+                cur = part
+            else:
+                for ch in part:
+                    if draw.textbbox((0, 0), cur + ch, font=font)[2] <= max_w:
+                        cur += ch
+                    else:
+                        if cur.strip():
+                            lines.append(cur.rstrip())
+                        cur = ch
+    if cur.strip():
+        lines.append(cur.rstrip())
     return lines
 
 
 def load_card_img(rel_path: str, tw: int, th: int) -> Image.Image:
     p = PUBLIC / rel_path
     if not p.is_file():
-        return Image.new("RGB", (tw, th), (24, 32, 48))
+        alt = ROOT / rel_path
+        if alt.is_file():
+            p = alt
+        else:
+            print(f"  ⚠️ [COMMERCIAL] 找不到图片素材: {rel_path}（public/ 与项目根目录均不存在）", flush=True)
+            return Image.new("RGB", (tw, th), (24, 32, 48))
     im = Image.open(p).convert("RGB")
     sc = max(tw / im.width, th / im.height)
     im = im.resize((max(tw, int(im.width * sc)), max(th, int(im.height * sc))), Image.Resampling.LANCZOS)
@@ -119,8 +154,38 @@ class VideoClipReader:
             self.proc = None
 
 
+def _visual_len(s: str) -> float:
+    """估算字幕视觉字数：中文/全角记 1.0，ASCII 字母数字记 0.55，避免英文词被误判超长。"""
+    return sum(0.55 if ord(ch) < 128 else 1.0 for ch in s)
+
+
+def _detect_punct_breaks(narration: str, words: list[dict]) -> set[int]:
+    """将词级时间戳与原口播文本对齐，找出每个标点前的词索引，防止跨标点硬切导致丢字/反义。"""
+    breaks: set[int] = set()
+    if not narration or not words:
+        return breaks
+    puncts = set("，。！？；：、…,.!?;:")
+    pos = 0
+    n_len = len(narration)
+    for idx, w in enumerate(words):
+        wt = str(w.get("text") or "").strip()
+        if not wt:
+            continue
+        found = narration.find(wt, pos)
+        if found == -1:
+            found = narration.lower().find(wt.lower(), pos)
+        if found != -1:
+            pos = found + len(wt)
+            look = pos
+            while look < n_len and narration[look].isspace():
+                look += 1
+            if look < n_len and narration[look] in puncts:
+                breaks.add(idx)
+    return breaks
+
+
 def build_karaoke_chunks(scene: dict) -> list[dict]:
-    """Group word timestamps into 8-13 char chunks while keeping per-word timings for karaoke highlight."""
+    """按标点边界与视觉宽度切分字幕，杜绝跨顿号/逗号截断（如把「零推荐瀑布流」切成「零｜推荐瀑布流」）。"""
     words = scene.get("words") or []
     if not words:
         return [{
@@ -128,27 +193,37 @@ def build_karaoke_chunks(scene: dict) -> list[dict]:
             "end": float(scene["durationInSeconds"]),
             "words": [{"text": clean_txt(scene.get("narration", ""))[:14], "start": 0.0, "end": float(scene["durationInSeconds"])}],
         }]
-    chunks = []
-    cur_words = []
-    cur_len = 0
-    for w in words:
+    narration = str(scene.get("narration") or "")
+    punct_breaks = _detect_punct_breaks(narration, words)
+    chunks: list[dict] = []
+    cur_words: list[dict] = []
+    cur_len = 0.0
+    for idx, w in enumerate(words):
         wt = str(w["text"])
         ws = w["startMs"] / 1000.0
         we = w["endMs"] / 1000.0
+        wlen = _visual_len(wt)
         gap = (ws - cur_words[-1]["end"]) if cur_words else 0.0
-        if cur_words and (cur_len + len(wt) > 12 or gap > 0.30):
+        if cur_words and (cur_len + wlen > 12.5 or gap > 0.30):
             chunks.append({"start": cur_words[0]["start"], "end": cur_words[-1]["end"] + 0.16, "words": cur_words})
             cur_words = [{"text": wt, "start": ws, "end": we}]
-            cur_len = len(wt)
+            cur_len = wlen
         else:
             cur_words.append({"text": wt, "start": ws, "end": we})
-            cur_len += len(wt)
+            cur_len += wlen
+        # 命中原句标点且当前行已有足够语义长度（>=4 字）时立即换行，绝不把下一短语首字粘到上一行末尾
+        if idx in punct_breaks and cur_len >= 4.0:
+            chunks.append({"start": cur_words[0]["start"], "end": cur_words[-1]["end"] + 0.16, "words": cur_words})
+            cur_words = []
+            cur_len = 0.0
     if cur_words:
         chunks.append({
             "start": cur_words[0]["start"],
             "end": max(cur_words[-1]["end"] + 0.25, float(scene["durationInSeconds"])),
             "words": cur_words,
         })
+    elif chunks:
+        chunks[-1]["end"] = max(chunks[-1]["end"], float(scene["durationInSeconds"]))
     return chunks
 
 
@@ -282,18 +357,21 @@ def build_scene_card_layer(scene: dict, ep: dict) -> Image.Image:
         for idx, it in enumerate(items[:2]):
             y0 = 420 + idx * 330
             d.rounded_rectangle([68, y0, 1012, y0 + 295], radius=24, fill=(12, 18, 32, 205), outline=(250, 204, 21, 215), width=3)
-            if it.get("src"):
+            has_img = bool(it.get("src"))
+            if has_img:
                 thumb = load_card_img(it["src"], 265, 240).convert("RGBA")
                 mk = Image.new("L", (265, 240), 0)
                 ImageDraw.Draw(mk).rounded_rectangle([0, 0, 265, 240], radius=18, fill=255)
                 thumb.putalpha(mk)
                 layer.paste(thumb, (92, y0 + 28), thumb)
-            d.rounded_rectangle([382, y0 + 28, 725, y0 + 76], radius=12, fill=(220, 38, 38, 235))
-            d.text((400, y0 + 38), clean_txt(it.get("tag") or "")[:16], font=F(25, "body"), fill=(255, 255, 255, 255))
+            tx = 382 if has_img else 100
+            tw_max = 590 if has_img else 872
+            d.rounded_rectangle([tx, y0 + 28, tx + 343, y0 + 76], radius=12, fill=(220, 38, 38, 235))
+            d.text((tx + 18, y0 + 38), clean_txt(it.get("tag") or "")[:16], font=F(25, "body"), fill=(255, 255, 255, 255))
             d.text((984, y0 + 28), clean_txt(it.get("stat") or ""), font=F(46, "head"), fill=(250, 204, 21, 255), anchor="ra")
             yt = y0 + 106
-            for wl in wrap_cn(d, clean_txt(it.get("title") or ""), F(31, "sans"), 590)[:3]:
-                d.text((384, yt), wl, font=F(31, "sans"), fill=(241, 245, 249, 255))
+            for wl in wrap_cn(d, clean_txt(it.get("title") or ""), F(31, "sans"), tw_max)[:3]:
+                d.text((tx + 2, yt), wl, font=F(31, "sans"), fill=(241, 245, 249, 255))
                 yt += 44
         summ = clean_txt((col.get("summary") or {}).get("text") or "")
         if summ:
@@ -689,7 +767,15 @@ def render_commercial_episode(slug: str) -> Path:
     # Sidechain-ducked BGM + -16 LUFS mastering
     bgm_rel = ep.get("bgmFile")
     bgm_abs = (PUBLIC / bgm_rel) if bgm_rel else None
-    mix_bgm_and_master(dry_mp4, bgm_abs, final_mp4, bgm_vol=float(ep.get("bgmVolume", 0.22)))
+    bg_meta = ep.get("beatGrid") or {}
+    mix_bgm_and_master(
+        dry_mp4,
+        bgm_abs,
+        final_mp4,
+        bgm_vol=float(ep.get("bgmVolume", 0.22)),
+        bgm_start_sec=float(bg_meta.get("bgmStartSec") or 0.0),
+        bgm_rms_db=bg_meta.get("rmsDb"),
+    )
     if final_mp4.exists() and final_mp4.stat().st_size > 100_000:
         dry_mp4.unlink(missing_ok=True)
 

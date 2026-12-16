@@ -25,7 +25,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import audio_synth  # noqa: E402
 import bgm_library  # noqa: E402
 
-from .douyin_bgm import is_douyin_bgm_spec, resolve_douyin_bgm
+from .douyin_bgm import is_douyin_bgm_spec, pick_douyin_bgm_for_episode, resolve_douyin_bgm
 from .validator import resolve_theme, validate_script
 
 # 中文配音多音字自动纠音映射表（Edge-TTS 会转义 SSML 标签，故采用“同音等长汉字替读 + 字幕还原原字”方案）
@@ -85,18 +85,23 @@ def probe_duration(audio_path: Path) -> float:
     return float(out)
 
 
-def resolve_bgm_file(bgm_name: str | None) -> str:
-    """Resolve reusable BGM from public/bgm/ (lazy-build single track when specified)."""
+def resolve_bgm_file(
+    bgm_name: str | None,
+    *,
+    content_track: str | None = None,
+    theme: str | None = None,
+) -> str:
+    """Resolve BGM: explicit specs first, then default/auto prioritizes public/douyin_bgm/ smart pool."""
     BGM_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 1. 指定具体曲目：优先支持 douyin: / douyin_bgm/ 抖音收藏曲库，其次 public/bgm/ 或按需懒生成
+    # 1. 指定具体曲目：优先支持 douyin: / douyin_bgm/ 抖音曲库，其次 public/bgm/ 或按需懒生成
     if bgm_name is not None and bgm_name.strip().lower() not in ("", "random", "auto"):
         name = bgm_name.strip()
         if is_douyin_bgm_spec(name):
-            dy_rel, dy_meta = resolve_douyin_bgm(name)
+            dy_rel, dy_meta = resolve_douyin_bgm(name, content_track=content_track, theme=theme)
             if dy_rel is not None:
-                bpm_info = f" ({dy_meta['bpm']} BPM)" if dy_meta and dy_meta.get("bpm") else ""
-                print(f"  🎵 已选用抖音收藏 BGM: {Path(dy_rel).name}{bpm_info}")
+                bpm_info = f" ({dy_meta['bpm']} BPM, {dy_meta.get('duration', '?')}s)" if dy_meta and dy_meta.get("bpm") else ""
+                print(f"  🎵 已选用抖音曲库 BGM: {Path(dy_rel).name}{bpm_info}")
                 return dy_rel
         if name.startswith("bgm/"):
             name = name[4:]
@@ -108,7 +113,21 @@ def resolve_bgm_file(bgm_name: str | None) -> str:
         if built is not None:
             return f"bgm/{built.name}"
 
-    # 2. 随机 / 自动模式，或指定曲目不存在时回退：确保本地至少有可用曲目
+    # 2. 默认/自动/随机模式（或指定曲目未命中时）：优先从最新抖音曲库 public/douyin_bgm/ 智能挑曲
+    dy_rel, dy_meta = pick_douyin_bgm_for_episode(content_track=content_track, theme=theme)
+    if dy_rel is not None:
+        bpm_info = (
+            f" ({dy_meta['bpm']} BPM, {dy_meta.get('tempo_tier', 'medium')}, {dy_meta.get('duration', '?')}s)"
+            if dy_meta and dy_meta.get("bpm")
+            else ""
+        )
+        if bgm_name is None or bgm_name.strip().lower() in ("", "random", "auto"):
+            print(f"  🎵 已从最新抖音曲库智能匹配 BGM: {Path(dy_rel).name}{bpm_info}")
+        else:
+            print(f"  ⚠️ 未找到指定 BGM「{bgm_name}」，已自动回退至抖音曲库: {Path(dy_rel).name}{bpm_info}")
+        return dy_rel
+
+    # 3. 兜底回退至本地合成曲库 public/bgm/
     all_tracks = sorted(list(BGM_DIR.glob("*.mp3")) + list(BGM_DIR.glob("*.wav")))
     if not all_tracks:
         bgm_library.build_library()
@@ -542,9 +561,14 @@ def synthesize_episode_assets(
     audio_synth.ensure_sfx(sfx_dir)
     episode["sfx"] = {
         "whoosh": "sfx/whoosh.wav",
+        "swoosh": "sfx/swoosh.wav",
         "hit": "sfx/hit.wav",
+        "subdrop": "sfx/subdrop.wav",
         "pop": "sfx/pop.wav",
+        "tick": "sfx/tick.wav",
         "ding": "sfx/ding.wav",
+        "chime": "sfx/chime.wav",
+        "riser": "sfx/riser.wav",
         "cannon": "sfx/cannon.wav",
         "explosion": "sfx/explosion.wav",
         "drum": "sfx/drum.wav",
@@ -770,23 +794,25 @@ def synthesize_episode_assets(
 
     resolved_theme = resolve_theme(theme_override, episode)
     episode["theme"] = resolved_theme
-    bgm_choice = bgm_override or episode.get("bgm") or "random"
-    bgm_rel = resolve_bgm_file(bgm_choice)
+    bgm_choice = bgm_override or episode.get("bgm") or "auto"
+    bgm_rel = resolve_bgm_file(bgm_choice, content_track=episode.get("contentTrack"), theme=resolved_theme)
     print(f"\n🎨 [Step 2/4] 视觉主题风格: [{resolved_theme}] | 挂载音乐库: {bgm_rel} (音量: {episode.get('bgmVolume', 0.26)})")
     episode["bgmFile"] = bgm_rel
     episode.setdefault("bgmVolume", 0.26)
     episode["totalDurationInFrames"] = total_frames
 
-    # BGM 节拍网格计算与分镜卡点对齐（默认开启，可通过 script.json beatSync: false 关闭）
+    # BGM 真实音频节拍网格分析与分镜卡点对齐（默认开启，可通过 script.json beatSync: false 关闭）
     from .beat_sync import apply_beat_sync_to_episode
     episode = apply_beat_sync_to_episode(episode, bgm_rel, fps=fps)
     total_frames = int(episode.get("totalDurationInFrames") or total_frames)
     beat_grid = episode.get("beatGrid") or {}
     snapped = beat_grid.get("snappedTransitions") or []
     if beat_grid.get("enabled") and snapped:
+        mode_lbl = "真实起音分析" if beat_grid.get("analyzed") else "BPM网格"
+        trim_lbl = f"，裁切前导静音 {beat_grid.get('bgmStartSec')}s" if beat_grid.get("bgmStartSec", 0) > 0 else ""
         print(
-            f"  🥁 [Beat-Sync] 已对齐 {len(snapped)} 处分镜切点至 {beat_grid.get('bpm')} BPM 节拍网格"
-            f"（每拍 {beat_grid.get('beatIntervalFrames')}f）"
+            f"  🥁 [Beat-Sync/{mode_lbl}] 已对齐 {len(snapped)} 处分镜切点至 {beat_grid.get('bpm')} BPM 节拍"
+            f"（每拍 {beat_grid.get('beatIntervalFrames')}f，相位偏移 {beat_grid.get('beatOffsetFrames', 0)}f{trim_lbl}）"
         )
 
     timeline_path = script_path.parent / "timeline.json"
@@ -847,16 +873,29 @@ def _has_audible_audio(video_path: Path) -> bool:
 
 
 def mix_bgm_and_master(
-    src_video: Path, bgm_abs: Path | None, out_video: Path, bgm_vol: float = 0.26
+    src_video: Path,
+    bgm_abs: Path | None,
+    out_video: Path,
+    bgm_vol: float = 0.26,
+    bgm_start_sec: float = 0.0,
+    bgm_rms_db: float | None = None,
 ) -> None:
-    """FFmpeg 母带处理：有口播时人声侧链闪避混音，纯视觉静音视频时直混 BGM + 抖音 -16 LUFS 响度标准化。"""
+    """FFmpeg 母带处理：前导静音裁切 + 抖音曲库响度均衡补偿 + 人声侧链闪避混音 + -16 LUFS 母带。"""
     if bgm_abs is not None and bgm_abs.exists():
+        start_trim = f"atrim=start={bgm_start_sec:.3f},asetpts=PTS-STARTPTS," if bgm_start_sec > 0.02 else ""
+        # 针对抖音曲库不同曲目响度差异大(-3dB~-24dB)的问题，自动对齐到 -13.5 dBFS 基准再乘以 bgm_vol
+        gain_mul = 1.0
+        if isinstance(bgm_rms_db, (int, float)):
+            delta_db = max(-9.0, min(8.0, -13.5 - float(bgm_rms_db)))
+            gain_mul = 10.0 ** (delta_db / 20.0)
+        eff_vol = round(max(0.05, min(0.95, float(bgm_vol) * gain_mul)), 4)
+
         if not _has_audible_audio(src_video):
             video_dur = probe_duration(src_video)
             fade_st = max(0.0, video_dur - 1.2)
             fc = (
-                f"[1:a]aloop=loop=-1:size=2e+09,atrim=0:{video_dur:.3f},"
-                f"afade=t=out:st={fade_st:.3f}:d=1.2,"
+                f"[1:a]{start_trim}aloop=loop=-1:size=2e+09,atrim=0:{video_dur:.3f},"
+                f"afade=t=in:st=0:d=0.06,afade=t=out:st={fade_st:.3f}:d=1.2,"
                 f"loudnorm=I=-16:TP=-1.5:LRA=11[aout]"
             )
             cmd = [
@@ -869,9 +908,9 @@ def mix_bgm_and_master(
             fade_st = max(0.0, video_dur - 1.0)
             fc = (
                 f"[0:a]highpass=f=75,equalizer=f=3200:t=q:w=1.2:g=1.8,asplit=2[vo_main][vo_sc];"
-                f"[1:a]aloop=loop=-1:size=2e+09,atrim=0:{video_dur:.3f},volume={bgm_vol},"
-                f"afade=t=out:st={fade_st:.3f}:d=1.0[bgm_loop];"
-                f"[bgm_loop][vo_sc]sidechaincompress=threshold=0.025:ratio=4.5:attack=12:release=200[bgm_duck];"
+                f"[1:a]{start_trim}aloop=loop=-1:size=2e+09,atrim=0:{video_dur:.3f},volume={eff_vol},"
+                f"afade=t=in:st=0:d=0.06,afade=t=out:st={fade_st:.3f}:d=1.0[bgm_loop];"
+                f"[bgm_loop][vo_sc]sidechaincompress=threshold=0.02:ratio=4.8:attack=10:release=180[bgm_duck];"
                 f"[vo_main][bgm_duck]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,"
                 f"loudnorm=I=-16:TP=-1.5:LRA=11[aout]"
             )

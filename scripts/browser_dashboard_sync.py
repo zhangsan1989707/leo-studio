@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""通过 ego-browser 只读同步三大创作者后台（抖音创作者中心 / 微信公众号 / 微信视频号）。
+"""通过 ego-browser 只读同步四大创作者后台（抖音创作者中心 / 微信公众号 / 微信视频号 / 头条号）。
 
 严格只读原则：
 - 绝不点击发布、编辑、删除、置顶等任何写操作按钮，也不发送任何写请求。
@@ -8,7 +8,7 @@
 - 每次执行结束自动清理自身创建的临时 TaskSpace，不关闭用户自己的页面。
 
 用法：
-  /opt/homebrew/bin/python3.13 scripts/browser_dashboard_sync.py --platforms douyin wechat_mp wechat_channels
+  /opt/homebrew/bin/python3.13 scripts/browser_dashboard_sync.py --platforms douyin wechat_mp wechat_channels toutiao
 """
 
 from __future__ import annotations
@@ -22,9 +22,23 @@ import sys
 import tempfile
 import time
 from typing import Any
+from urllib.parse import urlsplit
 
 DEFAULT_MP_PAGES = 3
 DEFAULT_DY_MAX_PAGES = 12
+DEFAULT_TT_MAX_PAGES = 5
+
+
+def _resolve_toutiao_origin() -> str:
+    """复用 scripts/toutiao/fill_draft.py 中已配置的头条创作者后台源地址。"""
+    scripts_dir = os.path.dirname(os.path.abspath(__file__))
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from toutiao import fill_draft as tt_fill  # type: ignore
+    parts = urlsplit(str(getattr(tt_fill, "PUBLISH_URL", "")))
+    if parts.scheme and parts.netloc:
+        return f"{parts.scheme}://{parts.netloc}"
+    return ""
 
 
 def _resolve_ego_browser() -> str | None:
@@ -44,9 +58,11 @@ def _resolve_ego_browser() -> str | None:
 
 _NODE_SYNC_SCRIPT = r"""
 const CONFIG = __CONFIG_JSON__;
-const TARGETS = new Set(CONFIG.platforms || ["douyin", "wechat_mp", "wechat_channels"]);
+const TARGETS = new Set(CONFIG.platforms || ["douyin", "wechat_mp", "wechat_channels", "toutiao"]);
 const MP_PAGES = Number(CONFIG.mpPages || 3);
 const DY_MAX_PAGES = Number(CONFIG.dyMaxPages || 12);
+const TT_MAX_PAGES = Number(CONFIG.ttMaxPages || 5);
+const TT_ORIGIN = String(CONFIG.ttOrigin || "");
 const SPACE_NAME = `dashboard-sync-ro-${Date.now()}-${Math.floor(Math.random() * 10000)}`;
 
 function sleep(ms) {
@@ -150,6 +166,7 @@ async function syncDouyin(page) {
     let cursor = 0;
     let total = 0;
     let privateCount = 0;
+    let scheduledCount = 0;
     const seenIds = new Set();
 
     for (let p = 0; p < DY_MAX_PAGES; p++) {
@@ -160,11 +177,41 @@ async function syncDouyin(page) {
         const data = await res.json();
         const awemes = Array.isArray(data?.aweme_list) ? data.aweme_list : [];
         const items = Array.isArray(data?.items) ? data.items : [];
+
+        // 按作品 ID / 时间+文案建立索引，绝不按数组下标 items[i] 盲配（有定时发布或异常条目时两数组长度不同会整页错位）
+        const normText = (s) => String(s || "").replace(/\s+/g, "").toLowerCase();
+        const itemsById = new Map();
+        const itemsByTimeDesc = new Map();
+        const itemsByDesc = new Map();
+        const descCounts = new Map();
+        const itemsByTime = new Map();
+        const timeCounts = new Map();
+        for (const cand of items) {
+          if (!cand || typeof cand !== "object") continue;
+          for (const idVal of [cand.item_id_plain, cand.aweme_id, cand.item_id]) {
+            const sid = String(idVal || "").trim();
+            if (sid && /^\d+$/.test(sid)) {
+              itemsById.set(sid, cand);
+            }
+          }
+          const dKey = normText(cand.description || cand.desc || cand.title || "").slice(0, 40);
+          const ct = Number(cand.create_time || 0);
+          if (dKey) {
+            descCounts.set(dKey, (descCounts.get(dKey) || 0) + 1);
+            itemsByDesc.set(dKey, cand);
+            if (ct > 0) itemsByTimeDesc.set(`${ct}::${dKey}`, cand);
+          }
+          if (ct > 0) {
+            timeCounts.set(ct, (timeCounts.get(ct) || 0) + 1);
+            itemsByTime.set(ct, cand);
+          }
+        }
+
         const rows = [];
         let priv = 0;
+        let sched = 0;
         for (let i = 0; i < awemes.length; i++) {
           const aw = awemes[i] || {};
-          const it = items[i] || {};
           const aid = String(aw.aweme_id || aw.item_id || "").trim();
           if (!aid) continue;
           const st = aw.status || {};
@@ -173,6 +220,39 @@ async function syncDouyin(page) {
             priv++;
             continue;
           }
+          const isScheduledFlag = Boolean(
+            Number(aw.timer_status || st.timer_status || 0) > 0 ||
+            aw.is_scheduled ||
+            st.is_scheduled
+          );
+          if (isScheduledFlag) {
+            sched++;
+            continue;
+          }
+
+          const awDescKey = normText(aw.desc || aw.item_title || "").slice(0, 40);
+          const awCt = Number(aw.create_time || 0);
+          let matchedIt = itemsById.get(aid) || null;
+          if (!matchedIt && awDescKey && awCt > 0) {
+            matchedIt = itemsByTimeDesc.get(`${awCt}::${awDescKey}`) || null;
+          }
+          if (!matchedIt && awDescKey && descCounts.get(awDescKey) === 1) {
+            const cand = itemsByDesc.get(awDescKey);
+            const candCt = Number(cand?.create_time || 0);
+            const diff = Math.abs(awCt - candCt);
+            if (cand && (!awCt || !candCt || diff <= 300 || Math.abs(diff - 16 * 3600) <= 300)) {
+              matchedIt = cand;
+            }
+          }
+          if (!matchedIt && awCt > 0 && timeCounts.get(awCt) === 1) {
+            const cand = itemsByTime.get(awCt);
+            const candDescKey = normText(cand?.description || cand?.desc || cand?.title || "").slice(0, 40);
+            if (cand && (!awDescKey || !candDescKey || awDescKey.slice(0, 8) === candDescKey.slice(0, 8))) {
+              matchedIt = cand;
+            }
+          }
+
+          const it = matchedIt || {};
           const m = it.metrics || {};
           const s = aw.statistics || {};
           const desc = String(aw.desc || it.description || "").trim();
@@ -180,20 +260,34 @@ async function syncDouyin(page) {
           if (!title) {
             title = (desc.split("\n")[0] || "").trim().slice(0, 60) || `抖音作品 ${aid.slice(-6)}`;
           }
+          // 优先取 aweme 自身封面，彻底杜绝跨条目封面串台
           let coverUrl = "";
-          if (it.cover?.url_list?.length) {
-            coverUrl = String(it.cover.url_list[0]);
-          } else if (aw.video?.cover?.url_list?.length) {
+          if (aw.video?.cover?.url_list?.length) {
             coverUrl = String(aw.video.cover.url_list[0]);
+          } else if (aw.video?.origin_cover?.url_list?.length) {
+            coverUrl = String(aw.video.origin_cover.url_list[0]);
+          } else if (aw.images?.[0]?.url_list?.length) {
+            coverUrl = String(aw.images[0].url_list[0]);
+          } else if (matchedIt?.cover?.url_list?.length) {
+            coverUrl = String(matchedIt.cover.url_list[0]);
           }
+          const statPlay = s.play_count ?? null;
+          const metView = m.view_count ?? null;
+          const bestView =
+            statPlay !== null && metView !== null
+              ? Math.max(Number(statPlay), Number(metView))
+              : (statPlay ?? metView ?? null);
           rows.push({
             aweme_id: aid,
             title,
             desc,
             create_time: Number(aw.create_time || it.create_time || 0),
+            has_matched_item: Boolean(matchedIt),
             share_url: String(aw.share_url || aw.share_info?.share_url || ""),
             coverUrl,
-            view_count: m.view_count ?? s.play_count ?? null,
+            view_count: bestView,
+            raw_metrics_view_count: metView,
+            raw_stat_play_count: statPlay,
             like_count: m.like_count ?? s.digg_count ?? null,
             favorite_count: m.favorite_count ?? s.collect_count ?? null,
             comment_count: m.comment_count ?? s.comment_count ?? null,
@@ -211,12 +305,14 @@ async function syncDouyin(page) {
           hasMore: Boolean(data?.has_more),
           nextCursor: Number(data?.max_cursor || 0),
           priv,
+          sched,
           rows,
         };
       }, cursor);
 
       if (p === 0 && pageChunk.total > 0) total = pageChunk.total;
       privateCount += pageChunk.priv || 0;
+      scheduledCount += pageChunk.sched || 0;
       if (!pageChunk.rawCount) break;
       for (const w of pageChunk.rows || []) {
         if (!seenIds.has(w.aweme_id)) {
@@ -228,12 +324,34 @@ async function syncDouyin(page) {
       cursor = pageChunk.nextCursor;
     }
 
-    const raw = { total, privateCount, user: uiCheck.user, works };
-
     const syncedAt = nowBjtStr();
-    const outItems = raw.works.map((w) => {
-      const t = tsToBjt(w.create_time);
-      return {
+    const nowSec = Math.floor(Date.now() / 1000);
+    const outItems = [];
+    for (const w of works) {
+      let createTs = Number(w.create_time || 0);
+      // 未来时间戳区分：仅当符合跨时区(+16h)且已发布特征时校准，否则视为定时待发作品予以过滤，绝不改写为上传时间误报已发布
+      if (createTs > nowSec + 300) {
+        let awemeTs = 0;
+        try {
+          if (/^\d+$/.test(String(w.aweme_id || ""))) {
+            awemeTs = Number(BigInt(w.aweme_id) >> 32n);
+          }
+        } catch {}
+        const shifted16h = createTs - 16 * 3600;
+        const isPst16hPublished =
+          awemeTs > 0 &&
+          shifted16h >= awemeTs - 600 &&
+          shifted16h <= awemeTs + 4 * 3600 &&
+          (Boolean(w.has_matched_item) || Number(w.raw_stat_play_count || 0) > 0);
+        if (isPst16hPublished) {
+          createTs = shifted16h;
+        } else {
+          scheduledCount++;
+          continue;
+        }
+      }
+      const t = tsToBjt(createTs);
+      outItems.push({
         id: `dy_${w.aweme_id}`,
         externalId: w.aweme_id,
         platform: "douyin",
@@ -255,12 +373,14 @@ async function syncDouyin(page) {
         avgWatchSec: toFloat2(w.avg_view_second),
         source: "douyin_creator_browser",
         updatedAt: syncedAt,
-      };
-    });
+      });
+    }
 
+    const raw = { total, privateCount, scheduledCount, user: uiCheck.user, works };
     const followers = toInt(raw.user.followerCount);
     const totalFavorited = toInt(raw.user.totalFavorited);
     const awemeCount = toInt(raw.user.awemeCount);
+    const schedNote = raw.scheduledCount > 0 ? `、定时待发 ${raw.scheduledCount}` : "";
     const account = {
       followers,
       totalFavorited,
@@ -268,13 +388,13 @@ async function syncDouyin(page) {
       nickname: raw.user.nickname || "",
       updatedAt: syncedAt,
       source: "douyin_creator_browser",
-      notes: `抖音创作者中心实时只读同步（${syncedAt}）：粉丝 ${followers ?? "--"} / 总获赞 ${totalFavorited ?? "--"} / 公开作品 ${outItems.length}（后台共 ${raw.total}，已过滤私密 ${raw.privateCount}）`,
+      notes: `抖音创作者中心实时只读同步（${syncedAt}）：粉丝 ${followers ?? "--"} / 总获赞 ${totalFavorited ?? "--"} / 公开作品 ${outItems.length}（后台共 ${raw.total}，已过滤私密 ${raw.privateCount}${schedNote}）`,
     };
 
     return {
       ok: true,
       status: "ok",
-      message: `已通过抖音创作者后台实时同步 ${outItems.length} 条公开作品（过滤私密 ${raw.privateCount} 条，含播放/完播/2秒跳出/吸粉；粉丝 ${followers ?? "--"}）`,
+      message: `已通过抖音创作者后台实时同步 ${outItems.length} 条公开作品（过滤私密 ${raw.privateCount} 条${raw.scheduledCount > 0 ? `、定时待发 ${raw.scheduledCount} 条` : ""}，含播放/完播/2秒跳出/吸粉；粉丝 ${followers ?? "--"}）`,
       account,
       items: outItems,
       missingFields: [],
@@ -589,7 +709,7 @@ async function syncWechatChannels(page) {
         collects: toInt(p.favCount),
         comments: toInt(p.commentCount),
         shares: toInt(p.forwardCount),
-        recommend48h: toInt(p.likeCount),
+        recommend48h: null,
         source: "wechat_channels_browser",
         updatedAt: syncedAt,
       });
@@ -635,6 +755,332 @@ async function syncWechatChannels(page) {
   }
 }
 
+async function syncToutiao(page) {
+  try {
+    if (!TT_ORIGIN) {
+      return {
+        ok: false,
+        status: "error",
+        message: "未解析到头条创作者后台地址（请检查 scripts/toutiao/fill_draft.py 配置）",
+        account: {},
+        items: [],
+        missingFields: ["头条号实时数据"],
+      };
+    }
+    await page.goto(`${TT_ORIGIN}/profile_v4/index`, {
+      waitUntil: "domcontentloaded",
+      timeout: 25000,
+    });
+    await sleep(2500);
+    const curUrl = await page.url();
+    if (/auth|login|passport/i.test(curUrl)) {
+      return {
+        ok: false,
+        status: "auth_required",
+        message: "头条号创作者后台未登录或登录已过期，请在 ego-browser 打开头条创作者后台扫码登录后再同步",
+        account: {},
+        items: [],
+        missingFields: ["头条号实时数据(未登录)"],
+      };
+    }
+
+    // Step 1: Login check + home overview + 30-day revenue summary
+    const homeBundle = await page.evaluate(async () => {
+      const getJson = async (url) => {
+        const res = await fetch(url, { credentials: "include" });
+        return await res.json();
+      };
+      const auth = await getJson("/user/profile/auth/info/v2/");
+      if (!auth || auth.err_no !== 0 || !auth.data || auth.data.guest === true) {
+        return { authRequired: true };
+      }
+      let merge = null;
+      try {
+        merge = await getJson("/mp/fe_api/home/merge_v2?app_id=1231");
+      } catch {}
+      let income = null;
+      try {
+        income = await getJson("/pgc/mp/income/income_statement_abstract?only_mid_income=false&days=30&app_id=1231");
+      } catch {}
+      return {
+        authRequired: false,
+        user: {
+          nickname: auth.data.user_name || "",
+          certStatus: Boolean(auth.data.cert_info?.cert_status),
+        },
+        statistic: merge?.data?.statistic?.data || {},
+        recentWorks: Array.isArray(merge?.data?.works?.contents) ? merge.data.works.contents : [],
+        totalWorksCount: merge?.data?.works?.total_count ?? null,
+        incomeRows: Array.isArray(income?.data) ? income.data : [],
+      };
+    });
+
+    if (homeBundle.authRequired) {
+      return {
+        ok: false,
+        status: "auth_required",
+        message: "头条号创作者后台会话已失效，请在 ego-browser 重新登录头条创作者后台",
+        account: {},
+        items: [],
+        missingFields: ["头条号实时数据(未登录)"],
+      };
+    }
+
+    // Step 2: Visit content management to discover visited_uid dynamically and paginate all works
+    let feedWorks = [];
+    let feedTotal = 0;
+    try {
+      await page.goto(`${TT_ORIGIN}/profile_v4/manage/content/all`, {
+        waitUntil: "domcontentloaded",
+        timeout: 25000,
+      });
+      await sleep(2500);
+
+      const feedInfo = await page.evaluate(() => {
+        const entries = performance.getEntriesByType("resource") || [];
+        for (const e of entries) {
+          const name = String(e.name || "");
+          if (name.includes("/api/feed/mp_provider/v1/") && name.includes("visited_uid=")) {
+            const m = name.match(/[?&]visited_uid=(\d+)/);
+            if (m) return { visitedUid: m[1] };
+          }
+        }
+        return { visitedUid: "" };
+      });
+
+      if (feedInfo.visitedUid) {
+        let offset = 0;
+        const seenGids = new Set();
+        for (let p = 1; p <= TT_MAX_PAGES; p++) {
+          const chunk = await page.evaluate(async ({ uid, pageIdx, off }) => {
+            const genreSwitch = JSON.stringify({
+              repost: 1,
+              small_video: 1,
+              toutiao_graphic: 1,
+              weitoutiao: 1,
+              xigua_video: 1,
+            });
+            const clientExtra = JSON.stringify({
+              category: "mp_all",
+              real_app_id: "1231",
+              need_forward: "true",
+              offset_mode: "1",
+              page_index: String(pageIdx),
+              status: "8",
+              source: "0",
+            });
+            const qs = new URLSearchParams({
+              provider_type: "mp_provider",
+              aid: "13",
+              app_name: "news_article",
+              category: "mp_all",
+              stream_api_version: "88",
+              genre_type_switch: genreSwitch,
+              device_platform: "pc",
+              platform_id: "0",
+              visited_uid: uid,
+              offset: String(off),
+              count: "20",
+              client_extra_params: clientExtra,
+              app_id: "1231",
+            });
+            const res = await fetch(`/api/feed/mp_provider/v1/?${qs.toString()}`, { credentials: "include" });
+            const data = await res.json();
+            const rows = [];
+            for (const entry of data?.data || []) {
+              const cell = entry?.assembleCell?.itemCell || {};
+              const base = cell.articleBase || {};
+              const cnt = cell.itemCounter || {};
+              const gid = String(base.gidStr || base.groupID || "").trim();
+              if (!gid) continue;
+              let origin = {};
+              try {
+                if (cell.extra?.origin_content) origin = JSON.parse(cell.extra.origin_content);
+              } catch {}
+              const oAttr = origin.ArticleAttr || {};
+              const oExtra = oAttr.Extra || {};
+              let originGroupId = "";
+              try {
+                if (oExtra.text_to_text_target) {
+                  const ttt = JSON.parse(oExtra.text_to_text_target);
+                  originGroupId = String(ttt.origin_group_id || "");
+                }
+              } catch {}
+              const coverUrl =
+                cell.imageList?.thumbImageList?.[0]?.url ||
+                cell.imageList?.staggerFeedCover?.[0]?.url ||
+                oAttr.CoverImage?.ImageURL ||
+                "";
+              rows.push({
+                gid,
+                title: String(base.title || oAttr.Title || "").trim(),
+                publishTime: Number(base.publishTime || base.createTime || oAttr.CreateTime || 0),
+                url: String(base.articleURL || base.displayURL || "").split("?")[0],
+                coverUrl,
+                typeDesc: String(oAttr.TypeDesc || ""),
+                articleType: String(oAttr.ArticleType || ""),
+                statusDesc: String(oAttr.StatusDesc || ""),
+                originGroupId,
+                showCount: cnt.showCount ?? null,
+                readCount: cnt.readCount ?? null,
+                videoWatchCount: cnt.videoWatchCount ?? null,
+                diggCount: cnt.diggCount ?? null,
+                commentCount: cnt.commentCount ?? null,
+                repinCount: cnt.repinCount ?? null,
+              });
+            }
+            return {
+              totalNumber: Number(data?.total_number || 0),
+              hasMore: Boolean(data?.has_more),
+              nextOffset: Number(data?.offset || 0),
+              rows,
+            };
+          }, { uid: feedInfo.visitedUid, pageIdx: p, off: offset });
+
+          if (p === 1 && chunk.totalNumber > 0) feedTotal = chunk.totalNumber;
+          if (!chunk.rows || !chunk.rows.length) break;
+          for (const r of chunk.rows) {
+            if (!seenGids.has(r.gid)) {
+              seenGids.add(r.gid);
+              feedWorks.push(r);
+            }
+          }
+          if (!chunk.hasMore || !chunk.nextOffset || chunk.nextOffset === offset) break;
+          offset = chunk.nextOffset;
+        }
+      }
+    } catch {}
+
+    // Merge feedWorks (primary) + merge_v2 recentWorks (fallback)
+    const byGid = new Map();
+    for (const w of feedWorks) {
+      byGid.set(w.gid, w);
+    }
+    for (const entry of homeBundle.recentWorks || []) {
+      const attr = entry?.article_attr || {};
+      const stat = entry?.article_stat || {};
+      const gid = String(attr.gid || attr.item_id || "").trim();
+      if (!gid || byGid.has(gid)) continue;
+      byGid.set(gid, {
+        gid,
+        title: String(attr.title || "").trim(),
+        publishTime: Number(attr.create_time || 0),
+        url: "",
+        coverUrl: String(attr.cover_image?.image_url || attr.cover_image?.image_u_r_l || ""),
+        typeDesc: String(attr.type_desc || ""),
+        articleType: String(attr.article_type || ""),
+        statusDesc: String(attr.status_desc || ""),
+        originGroupId: "",
+        showCount: stat.impression_count ?? null,
+        readCount: stat.go_detail_count ?? null,
+        videoWatchCount: stat.play_count ?? null,
+        diggCount: stat.digg_count ?? null,
+        commentCount: stat.comment_count ?? null,
+        repinCount: stat.repin_count ?? null,
+      });
+    }
+
+    const syncedAt = nowBjtStr();
+    const outItems = [];
+    for (const w of byGid.values()) {
+      const showCount = toInt(w.showCount);
+      let views = toInt(w.readCount);
+      const watchCount = toInt(w.videoWatchCount);
+      if ((views === null || views === 0) && watchCount !== null && watchCount > 0) {
+        views = watchCount;
+      }
+      const coverCtr =
+        showCount !== null && showCount > 0 && views !== null
+          ? Math.round((views / showCount) * 10000) / 100
+          : null;
+      const isGenerated = String(w.statusDesc || "").includes("由文章生成") || Boolean(w.originGroupId);
+      const isWtt = w.articleType === "weitoutiao" || w.typeDesc === "微头条";
+      const cleanTitle = (w.title || `头条作品 ${w.gid.slice(-6)}`).replace(/\s+/g, " ").slice(0, 80);
+      const displayTitle = isGenerated && !cleanTitle.startsWith("[微头条]") ? `[微头条] ${cleanTitle}` : cleanTitle;
+      const t = tsToBjt(w.publishTime);
+      const noteParts = [];
+      if (w.typeDesc) noteParts.push(w.typeDesc);
+      if (isGenerated) noteParts.push("由文章生成");
+      if (showCount !== null) noteParts.push(`展现 ${showCount}`);
+      outItems.push({
+        id: `tt_gid_${w.gid}`,
+        externalId: w.gid,
+        platform: "toutiao",
+        title: displayTitle,
+        contentType: isWtt ? "weitoutiao" : (w.articleType || "article"),
+        typeDesc: w.typeDesc || (isWtt ? "微头条" : "文章"),
+        statusDesc: w.statusDesc || "",
+        isGeneratedFromArticle: isGenerated,
+        publishedAt: t.at,
+        publishedDate: t.date,
+        url: w.url || "",
+        coverUrl: w.coverUrl || null,
+        impressions: showCount,
+        views,
+        coverCtr,
+        likes: toInt(w.diggCount),
+        collects: toInt(w.repinCount),
+        comments: toInt(w.commentCount),
+        shares: null,
+        followersGain: null,
+        revenueYuan: null,
+        rpm: null,
+        notes: noteParts.join(" · "),
+        source: "toutiao_creator_browser",
+        updatedAt: syncedAt,
+      });
+    }
+
+    const st = homeBundle.statistic || {};
+    const followers = toInt(st.total_subscribe_count ?? st.fans_data?.toutiao_stat ?? st.fans_data?.total);
+    const totalReadPlay = toInt(st.total_read_play_count);
+    const totalIncome = toFloat2(st.total_income);
+    let yesterdayIncome = toFloat2(st.yesterday_income);
+    let periodIncome30d = null;
+    let monthlyIncome = null;
+    for (const row of homeBundle.incomeRows || []) {
+      if (row.type === "period_income") {
+        if (yesterdayIncome === null && row.lastday !== undefined) yesterdayIncome = toFloat2(row.lastday);
+        periodIncome30d = toFloat2(row.period);
+      } else if (row.type === "monthly_income") {
+        monthlyIncome = toFloat2(row.total);
+      }
+    }
+    const totalPublished = feedTotal || toInt(homeBundle.totalWorksCount) || outItems.length || null;
+    const account = {
+      followers,
+      totalReadPlay,
+      totalIncome,
+      yesterdayIncome,
+      monthlyIncome,
+      periodIncome30d,
+      totalPublished,
+      nickname: homeBundle.user?.nickname || "",
+      updatedAt: syncedAt,
+      source: "toutiao_creator_browser",
+      notes: `头条号创作者后台实时只读同步（${syncedAt}）：粉丝 ${followers ?? "--"} / 昨日收益 ¥${yesterdayIncome ?? "--"} / 本月收益 ¥${monthlyIncome ?? "--"} / 同步作品 ${outItems.length} 条`,
+    };
+
+    return {
+      ok: true,
+      status: "ok",
+      message: `已通过头条号后台实时同步 ${outItems.length} 条作品（含展现与真实点击率；粉丝 ${followers ?? "--"}，本月收益 ¥${monthlyIncome ?? "--"}）`,
+      account,
+      items: outItems,
+      missingFields: ["单篇收益/RPM(列表接口未返回)", "单篇涨粉/转发(列表接口未返回)"],
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      status: "error",
+      message: `同步头条号后台异常: ${err?.message || String(err)}`,
+      account: {},
+      items: [],
+      missingFields: ["头条号实时数据"],
+    };
+  }
+}
+
 let task = null;
 const results = {};
 try {
@@ -656,6 +1102,9 @@ try {
   if (TARGETS.has("wechat_channels")) {
     jobs.push(syncWechatChannels(pages.wechat_channels).then((r) => { results.wechat_channels = r; }));
   }
+  if (TARGETS.has("toutiao")) {
+    jobs.push(syncToutiao(pages.toutiao).then((r) => { results.toutiao = r; }));
+  }
   await Promise.all(jobs);
 } finally {
   if (task) {
@@ -674,6 +1123,7 @@ def sync_via_ego_browser(
     *,
     mp_pages: int = DEFAULT_MP_PAGES,
     dy_max_pages: int = DEFAULT_DY_MAX_PAGES,
+    tt_max_pages: int = DEFAULT_TT_MAX_PAGES,
     timeout: int = 90,
 ) -> dict[str, Any]:
     """调用 ego-browser 只读抓取指定平台创作者后台实时数据。"""
@@ -681,7 +1131,8 @@ def sync_via_ego_browser(
     if not ego_bin:
         return {"ok": False, "error": "未检测到 ego-browser CLI", "results": {}}
 
-    target_list = [p for p in (platforms or ["douyin", "wechat_mp", "wechat_channels"]) if p in ("douyin", "wechat_mp", "wechat_channels")]
+    valid_plats = ("douyin", "wechat_mp", "wechat_channels", "toutiao")
+    target_list = [p for p in (platforms or list(valid_plats)) if p in valid_plats]
     if not target_list:
         return {"ok": True, "results": {}}
 
@@ -692,6 +1143,8 @@ def sync_via_ego_browser(
             "platforms": target_list,
             "mpPages": max(1, int(mp_pages)),
             "dyMaxPages": max(1, int(dy_max_pages)),
+            "ttMaxPages": max(1, int(tt_max_pages)),
+            "ttOrigin": _resolve_toutiao_origin() if "toutiao" in target_list else "",
             "outFile": os.path.abspath(out_file),
         }
         script = _NODE_SYNC_SCRIPT.replace("__CONFIG_JSON__", json.dumps(cfg, ensure_ascii=False))
@@ -734,20 +1187,26 @@ def sync_via_ego_browser(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="通过 ego-browser 只读同步三大创作者后台数据")
+    parser = argparse.ArgumentParser(description="通过 ego-browser 只读同步四大创作者后台数据")
     parser.add_argument(
         "--platforms",
         nargs="*",
-        default=["douyin", "wechat_mp", "wechat_channels"],
-        help="要同步的平台（douyin / wechat_mp / wechat_channels）",
+        default=["douyin", "wechat_mp", "wechat_channels", "toutiao"],
+        help="要同步的平台（douyin / wechat_mp / wechat_channels / toutiao）",
     )
     parser.add_argument("--mp-pages", type=int, default=DEFAULT_MP_PAGES)
     parser.add_argument("--dy-pages", type=int, default=DEFAULT_DY_MAX_PAGES)
+    parser.add_argument("--tt-pages", type=int, default=DEFAULT_TT_MAX_PAGES)
     parser.add_argument("--json", action="store_true", help="输出完整 JSON")
     args = parser.parse_args()
 
     t0 = time.time()
-    res = sync_via_ego_browser(args.platforms, mp_pages=args.mp_pages, dy_max_pages=args.dy_pages)
+    res = sync_via_ego_browser(
+        args.platforms,
+        mp_pages=args.mp_pages,
+        dy_max_pages=args.dy_pages,
+        tt_max_pages=args.tt_pages,
+    )
     elapsed = round(time.time() - t0, 1)
 
     if args.json:

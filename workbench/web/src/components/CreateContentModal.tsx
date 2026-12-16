@@ -29,6 +29,7 @@ interface Props {
   mode: 'episode' | 'article' | null;
   episodePrefill?: EpisodePrefill | null;
   articlePrefill?: ArticlePrefill | null;
+  onSwitchMode?: (m: 'episode' | 'article') => void;
   onClose: () => void;
   onCreatedEpisode: (slug: string) => void;
   onCreatedArticle: (slug: string) => void;
@@ -60,6 +61,7 @@ export const CreateContentModal: React.FC<Props> = ({
   mode,
   episodePrefill,
   articlePrefill,
+  onSwitchMode,
   onClose,
   onCreatedEpisode,
   onCreatedArticle,
@@ -126,7 +128,15 @@ export const CreateContentModal: React.FC<Props> = ({
     return (
       <div className="modal-backdrop" onClick={onClose}>
         <form className="modal-card" onClick={(e) => e.stopPropagation()} onSubmit={submitEpisode}>
-          <h3 className="m-0">新建剧集脚手架</h3>
+          <div className="flex items-center justify-between gap-8">
+            <h3 className="m-0">新建视频剧集</h3>
+            {onSwitchMode && (
+              <div className="pill-group">
+                <button type="button" className="filter-pill active">🎬 视频</button>
+                <button type="button" className="filter-pill" onClick={() => onSwitchMode('article')}>📝 公众号图文</button>
+              </div>
+            )}
+          </div>
           <p className="page-subtitle">
             {ep.pipeline === 'y2d'
               ? '粘贴 YouTube 链接自动下载原片、提取英文字幕并生成海外复刻脚本'
@@ -258,7 +268,15 @@ export const CreateContentModal: React.FC<Props> = ({
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <form className="modal-card" onClick={(e) => e.stopPropagation()} onSubmit={submitArticle}>
-        <h3 className="m-0">新建公众号文章脚手架</h3>
+        <div className="flex items-center justify-between gap-8">
+          <h3 className="m-0">新建公众号图文</h3>
+          {onSwitchMode && (
+            <div className="pill-group">
+              <button type="button" className="filter-pill" onClick={() => onSwitchMode('episode')}>🎬 视频</button>
+              <button type="button" className="filter-pill active">📝 公众号图文</button>
+            </div>
+          )}
+        </div>
         <p className="page-subtitle">自动生成标准 articles/&lt;slug&gt;/ 结构，接入红线质检、1:1 封面安全区与微信草稿箱推送</p>
         <div className="form-grid-2">
           <label className="field">

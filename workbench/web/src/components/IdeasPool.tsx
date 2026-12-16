@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
-import type { IdeaItem, TrendItem, TrendsResponse } from '../types';
+import type { IdeaItem, TopicGrade, TrendItem, TrendsResponse } from '../types';
+import { GradeBadge } from './GradeBadge';
 
 /** 把 IDEAS.md 中的 `code` 片段渲染为行内代码，避免显示原始反引号 */
 const renderInlineCode = (text: string): React.ReactNode =>
@@ -36,6 +37,8 @@ const TRACK_LABEL: Record<string, string> = {
   history_deep: '历史深度',
 };
 
+const GRADES: TopicGrade[] = ['S', 'A', 'B', 'C', 'D'];
+
 export const IdeasPool: React.FC<Props> = ({
   ideas,
   onCreateFromIdea,
@@ -43,8 +46,9 @@ export const IdeasPool: React.FC<Props> = ({
   onAddIdea,
 }) => {
   const [activeMode, setActiveMode] = useState<'ideas' | 'radar'>('ideas');
-  const [priorityFilter, setPriorityFilter] = useState<'all' | 'S' | 'C'>('all');
+  const [gradeFilter, setGradeFilter] = useState<'all' | TopicGrade>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | 'todo' | 'done'>('all');
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [showModal, setShowModal] = useState(false);
   const [form, setForm] = useState({
     slug: '',
@@ -87,23 +91,43 @@ export const IdeasPool: React.FC<Props> = ({
     }
   };
 
+  const getIdeaGrade = (it: IdeaItem): TopicGrade => {
+    const g = (it.scoreCard?.grade || it.priority || 'B').toUpperCase();
+    return g === 'S' || g === 'A' || g === 'B' || g === 'C' || g === 'D' ? g : 'B';
+  };
+
+  const gradeCounts = useMemo(() => {
+    const counts: Record<TopicGrade, number> = { S: 0, A: 0, B: 0, C: 0, D: 0 };
+    for (const it of ideas) {
+      counts[getIdeaGrade(it)]++;
+    }
+    return counts;
+  }, [ideas]);
+
   const filteredIdeas = useMemo(() => {
-    return ideas.filter((it) => {
-      if (priorityFilter !== 'all' && it.priority !== priorityFilter) return false;
-      if (statusFilter === 'todo' && it.hasEpisode) return false;
-      if (statusFilter === 'done' && !it.hasEpisode) return false;
-      return true;
-    });
-  }, [ideas, priorityFilter, statusFilter]);
+    return ideas
+      .filter((it) => {
+        if (gradeFilter !== 'all' && getIdeaGrade(it) !== gradeFilter) return false;
+        if (statusFilter === 'todo' && it.hasEpisode) return false;
+        if (statusFilter === 'done' && !it.hasEpisode) return false;
+        return true;
+      })
+      .sort((a, b) => {
+        if (a.hasEpisode !== b.hasEpisode) return a.hasEpisode ? 1 : -1;
+        return (b.scoreCard?.total ?? 0) - (a.scoreCard?.total ?? 0);
+      });
+  }, [ideas, gradeFilter, statusFilter]);
 
   const filteredTrends = useMemo(() => {
     const list = trends?.items || [];
-    return list.filter((it) => {
-      if (tierFilter !== 'all' && it.tier !== tierFilter) return false;
-      if (regionFilter !== 'all' && it.region !== regionFilter) return false;
-      if (trackFilter !== 'all' && it.track !== trackFilter) return false;
-      return true;
-    });
+    return list
+      .filter((it) => {
+        if (tierFilter !== 'all' && it.tier !== tierFilter) return false;
+        if (regionFilter !== 'all' && it.region !== regionFilter) return false;
+        if (trackFilter !== 'all' && it.track !== trackFilter) return false;
+        return true;
+      })
+      .sort((a, b) => (b.scoreCard?.total ?? b.score) - (a.scoreCard?.total ?? a.score));
   }, [trends, tierFilter, regionFilter, trackFilter]);
 
   const realtimeCount = useMemo(
@@ -135,7 +159,7 @@ export const IdeasPool: React.FC<Props> = ({
     await onAddIdea({
       slug: tr.suggestedSlug,
       title: tr.title.slice(0, 20),
-      priority: tr.tier === 'realtime' ? 'S' : 'C',
+      priority: tr.scoreCard?.grade || (tr.tier === 'realtime' ? 'S' : 'B'),
       mainType: 'video',
       topic: `${tr.sourceName}｜${tr.title}`,
       numbers: tr.heat || `${tr.score}分`,
@@ -152,7 +176,7 @@ export const IdeasPool: React.FC<Props> = ({
       mainType: 'video',
       timeliness: tr.tier === 'realtime' ? '🔥 实时热点' : '🌍 平台爆款',
       potential: '⭐⭐⭐⭐⭐',
-      priority: tr.tier === 'realtime' ? 'S' : 'C',
+      priority: tr.scoreCard?.grade || (tr.tier === 'realtime' ? 'S' : 'B'),
       topic: `${tr.sourceName}｜${tr.title}`,
       numbers: tr.heat || '',
       scenesHint: '',
@@ -160,78 +184,72 @@ export const IdeasPool: React.FC<Props> = ({
       coverHint: '',
       hasEpisode: false,
       source: 'custom',
+      scoreCard: tr.scoreCard,
     };
     onCreateFromIdea(pseudoIdea);
   };
 
   return (
     <div>
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">爆款选题库 & 热点雷达</h1>
-          <p className="page-subtitle">
-            第一优先抢全网实时热点（48h–7天），第二优先做抖音/B站/YouTube/Reddit 爆款迁移
-          </p>
+      {/* Scheme A 统一顶栏 */}
+      <div className="dash-topbar">
+        <div className="dash-topbar-left">
+          <div className="dash-topbar-title-group">
+            <h1 className="dash-topbar-title">灵感评分库</h1>
+            {trends?.fetchedAtLocal && (
+              <span className="dash-date-chip">
+                雷达 {okSourceCount}/{trends.sources?.length || 0} 信源 · {trends.fetchedAtLocal}
+              </span>
+            )}
+          </div>
+          <div className="dash-seg" role="tablist">
+            <button
+              className={`dash-seg-btn ${activeMode === 'ideas' ? 'active' : ''}`}
+              onClick={() => setActiveMode('ideas')}
+            >
+              灵感库 ({ideas.length})
+            </button>
+            <button
+              className={`dash-seg-btn ${activeMode === 'radar' ? 'active' : ''}`}
+              onClick={() => setActiveMode('radar')}
+            >
+              热点雷达 ({trends?.items?.length || 0})
+            </button>
+          </div>
         </div>
         <div className="header-actions">
           <button
-            className="btn"
+            className="btn btn-sm"
             onClick={handleRefreshTrends}
             disabled={radarLoading}
           >
-            {radarLoading ? '📡 正在全网扫描...' : '📡 立即扫描全网热点'}
+            {radarLoading ? '扫描中...' : '扫描全网热点'}
           </button>
-          <button className="btn btn-primary" onClick={() => setShowModal(true)}>
-            + 新增选题灵感
-          </button>
-        </div>
-      </div>
-
-      {/* 顶部模式切换 */}
-      <div className="toolbar mb-14">
-        <div className="pill-group">
-          <button
-            className={`filter-pill ${activeMode === 'ideas' ? 'active' : ''}`}
-            onClick={() => setActiveMode('ideas')}
-          >
-            📋 选题库 ({ideas.length})
-          </button>
-          <button
-            className={`filter-pill ${activeMode === 'radar' ? 'active' : ''}`}
-            onClick={() => setActiveMode('radar')}
-          >
-            📡 热点雷达 ({trends?.items?.length || 0})
+          <button className="btn btn-sm btn-primary" onClick={() => setShowModal(true)}>
+            + 新增灵感
           </button>
         </div>
-        {trends?.fetchedAtLocal && (
-          <span className="text-sm text-muted">
-            上次扫描：{trends.fetchedAtLocal} · 信源 {okSourceCount}/{trends.sources?.length || 0}
-          </span>
-        )}
       </div>
 
       {activeMode === 'ideas' ? (
         <>
-          <div className="toolbar">
+          <div className="wb-filter-bar">
             <div className="pill-group">
               <button
-                className={`filter-pill ${priorityFilter === 'all' ? 'active' : ''}`}
-                onClick={() => setPriorityFilter('all')}
+                className={`filter-pill ${gradeFilter === 'all' ? 'active' : ''}`}
+                onClick={() => setGradeFilter('all')}
               >
                 全部 ({ideas.length})
               </button>
-              <button
-                className={`filter-pill ${priorityFilter === 'S' ? 'active' : ''}`}
-                onClick={() => setPriorityFilter('S')}
-              >
-                🔥 S 级时效热点
-              </button>
-              <button
-                className={`filter-pill ${priorityFilter === 'C' ? 'active' : ''}`}
-                onClick={() => setPriorityFilter('C')}
-              >
-                💎 C 级常青长尾
-              </button>
+              {GRADES.map((g) => (
+                <button
+                  key={g}
+                  className={`filter-pill ${gradeFilter === g ? 'active' : ''}`}
+                  onClick={() => setGradeFilter(g)}
+                >
+                  {g} 级 ({gradeCounts[g]})
+                </button>
+              ))}
             </div>
             <div className="pill-group">
               <button
@@ -255,64 +273,69 @@ export const IdeasPool: React.FC<Props> = ({
             </div>
           </div>
 
-          <div className="episode-grid">
-            {filteredIdeas.map((it) => (
-              <div className="ep-card" key={`${it.id}-${it.slug}`}>
-                <div className="flex justify-between items-center gap-8">
-                  <div className="flex gap-6 items-center">
-                    <span className={`badge ${it.priority === 'S' ? 'badge-err' : 'badge-info'}`}>
-                      {it.id}
-                    </span>
-                    <span className="badge badge-neutral">{it.timeliness}</span>
-                    <span className="badge badge-neutral">{it.mainType}</span>
-                  </div>
-                  <span className="text-sm text-accent">{it.potential}</span>
-                </div>
+          {filteredIdeas.length === 0 ? (
+            <div className="card text-center p-48 text-muted">当前筛选下暂无选题灵感</div>
+          ) : (
+            <div className="dash-task-list">
+              {filteredIdeas.map((it) => {
+                const key = `${it.id}-${it.slug}`;
+                const expanded = Boolean(expandedIds[key]);
+                return (
+                  <div className="dash-task-card" key={key}>
+                    <div className="dash-task-main">
+                      <div className="dash-task-body">
+                        <div className="dash-task-meta">
+                          <GradeBadge scoreCard={it.scoreCard} fallbackGrade={it.priority} showLabel />
+                          <span className="badge badge-neutral">{TRACK_LABEL[it.mainType] || it.mainType}</span>
+                          {it.timeliness && <span className="badge badge-neutral">{it.timeliness}</span>}
+                          <span className={`badge ${it.hasEpisode ? 'badge-ok' : 'badge-neutral'}`}>
+                            {it.hasEpisode ? '已立项' : '待立项'}
+                          </span>
+                          <span className="font-mono text-xs text-muted">{it.id}</span>
+                        </div>
 
-                <div>
-                  <h3 className="ep-title cursor-default">
-                    {it.title}
-                  </h3>
-                  <div className="ep-slug mt-2">
-                    {it.slug}
-                  </div>
-                </div>
+                        <div className="dash-task-title">{it.title}</div>
 
-                {it.topic && (
-                  <div className="text-sm text-muted">
-                    <strong>核心角度：</strong>
-                    {it.topic}
-                  </div>
-                )}
-                {it.numbers && (
-                  <div className="text-sm text-soft">
-                    <strong>爆点数字：</strong>
-                    {it.numbers}
-                  </div>
-                )}
-                {it.logic && (
-                  <div className="text-sm text-muted lh-normal">
-                    {renderInlineCode(it.logic)}
-                  </div>
-                )}
+                        {(it.topic || it.numbers) && (
+                          <div className="dash-task-sub">
+                            {it.topic && <span className="truncate">{it.topic}</span>}
+                            {it.numbers && (
+                              <>
+                                {it.topic && <span>·</span>}
+                                <span className="text-accent nowrap">{it.numbers}</span>
+                              </>
+                            )}
+                          </div>
+                        )}
 
-                <div className="ep-card-footer mt-auto">
-                  <span className={`badge ${it.hasEpisode ? 'badge-ok' : 'badge-neutral'}`}>
-                    {it.hasEpisode ? '✅ 已创建脚本' : '待立项'}
-                  </span>
-                  {it.hasEpisode ? (
-                    <button className="btn btn-sm" onClick={() => onOpenEpisode(it.slug)}>
-                      打开剧集工作台 →
-                    </button>
-                  ) : (
-                    <button className="btn btn-sm btn-primary" onClick={() => onCreateFromIdea(it)}>
-                      ⚡ 一键立项创建脚本
-                    </button>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
+                        {it.logic && (
+                          <div
+                            className={`text-xs text-muted lh-normal cursor-pointer ${expanded ? '' : 'line-clamp-2'}`}
+                            onClick={() => setExpandedIds((prev) => ({ ...prev, [key]: !prev[key] }))}
+                            title={expanded ? '点击收起' : '点击展开全文'}
+                          >
+                            {renderInlineCode(it.logic)}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="dash-task-actions">
+                        {it.hasEpisode ? (
+                          <button className="btn btn-sm" onClick={() => onOpenEpisode(it.slug)}>
+                            打开工作台 →
+                          </button>
+                        ) : (
+                          <button className="btn btn-sm btn-primary" onClick={() => onCreateFromIdea(it)}>
+                            一键立项
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </>
       ) : (
         <>
@@ -328,13 +351,13 @@ export const IdeasPool: React.FC<Props> = ({
                 className={`filter-pill ${tierFilter === 'realtime' ? 'active' : ''}`}
                 onClick={() => setTierFilter('realtime')}
               >
-                🔥 第一优先 · 实时热点 ({realtimeCount})
+                🔥 实时热点 ({realtimeCount})
               </button>
               <button
                 className={`filter-pill ${tierFilter === 'platform' ? 'active' : ''}`}
                 onClick={() => setTierFilter('platform')}
               >
-                🌍 第二优先 · 热门平台 ({platformCount})
+                🌍 热门平台 ({platformCount})
               </button>
             </div>
 
@@ -370,7 +393,7 @@ export const IdeasPool: React.FC<Props> = ({
                 className={`filter-pill ${trackFilter === 'ai_tools' ? 'active-douyin' : ''}`}
                 onClick={() => setTrackFilter('ai_tools')}
               >
-                开源神器 (GitHub)
+                开源神器
               </button>
               <button
                 className={`filter-pill ${trackFilter === 'ai_frontier' ? 'active' : ''}`}
@@ -415,15 +438,10 @@ export const IdeasPool: React.FC<Props> = ({
                 <div className="ep-card" key={tr.id}>
                   <div className="flex justify-between items-center gap-6">
                     <div className="flex gap-6 items-center flex-wrap">
-                      <span className={`badge ${tr.tier === 'realtime' ? 'badge-err' : 'badge-info'}`}>
-                        {tr.tier === 'realtime' ? '🔥 实时热点' : '🌍 热门平台'}
-                      </span>
+                      <GradeBadge scoreCard={tr.scoreCard} compact />
                       <span className="badge badge-neutral">{tr.sourceName}</span>
                       <span className="badge badge-neutral">{TRACK_LABEL[tr.track] || tr.track}</span>
                     </div>
-                    <span className="text-sm fw-strong text-accent nowrap">
-                      {tr.score} 分
-                    </span>
                   </div>
 
                   <div>
@@ -438,13 +456,13 @@ export const IdeasPool: React.FC<Props> = ({
                     </a>
                     <div className="flex gap-8 mt-4 text-xs text-soft">
                       {tr.heat && <span>{tr.heat}</span>}
-                      <span>建议：{tr.format === 'deep' ? 'deep 长片' : 'short 48~60s'}</span>
-                      {tr.alreadyCovered && <span className="text-accent">⚠️ 选题库可能已覆盖</span>}
+                      <span>{tr.format === 'deep' ? 'deep 长片' : 'short 48~60s'}</span>
+                      {tr.alreadyCovered && <span className="text-accent">⚠️ 已覆盖</span>}
                     </div>
                   </div>
 
                   {tr.summary && (
-                    <div className="text-sm text-faint lh-normal">
+                    <div className="text-sm text-faint lh-normal line-clamp-2">
                       {tr.summary}
                     </div>
                   )}
@@ -455,7 +473,7 @@ export const IdeasPool: React.FC<Props> = ({
                       disabled={!!addedTrendIds[tr.id]}
                       onClick={() => handleAddTrendToPool(tr)}
                     >
-                      {addedTrendIds[tr.id] ? '✅ 已入选题库' : '+ 加入选题库'}
+                      {addedTrendIds[tr.id] ? '✅ 已入库' : '+ 加入灵感库'}
                     </button>
                     <button
                       className="btn btn-sm btn-primary"
@@ -487,14 +505,17 @@ export const IdeasPool: React.FC<Props> = ({
                 />
               </label>
               <label className="field">
-                <span className="field-label">优先级</span>
+                <span className="field-label">评级 (S / A / B / C / D)</span>
                 <select
                   className="select"
                   value={form.priority}
                   onChange={(e) => setForm({ ...form, priority: e.target.value })}
                 >
-                  <option value="S">🔥 S 级（热点/高爆款）</option>
-                  <option value="C">💎 C 级（常青长尾）</option>
+                  <option value="S">S 级 · 必做爆款（≥85分）</option>
+                  <option value="A">A 级 · 优先制作（72–84分）</option>
+                  <option value="B">B 级 · 可做备选（58–71分）</option>
+                  <option value="C">C 级 · 谨慎观察（42–57分）</option>
+                  <option value="D">D 级 · 建议放弃（&lt;42分）</option>
                 </select>
               </label>
             </div>
@@ -521,7 +542,7 @@ export const IdeasPool: React.FC<Props> = ({
               <span className="field-label">爆点数字 / 视觉构思</span>
               <textarea
                 className="textarea"
-                placeholder="记录关键数据、Veo 镜头画面或爆款逻辑"
+                placeholder="记录关键数据、镜头画面或爆款逻辑"
                 value={form.logic}
                 onChange={(e) => setForm({ ...form, logic: e.target.value })}
               />
@@ -531,7 +552,7 @@ export const IdeasPool: React.FC<Props> = ({
                 取消
               </button>
               <button type="submit" className="btn btn-primary" disabled={submitting}>
-                {submitting ? '保存中...' : '加入选题库'}
+                {submitting ? '保存中...' : '加入灵感库'}
               </button>
             </div>
           </form>

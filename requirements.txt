@@ -1,8 +1,17 @@
-# kepu-video 流水线 Python 依赖
-# 安装：python3 -m pip install -r requirements.txt
-# 注意：ffmpeg / ffprobe 属于系统级依赖，需另行安装（macOS: brew install ffmpeg）
+# leo-studio 核心 Python 依赖（全产线 & 工作台必备）
+# 安装：/opt/homebrew/bin/python3.13 -m pip install -r requirements.txt
+# 系统级依赖：ffmpeg / ffprobe（macOS: brew install ffmpeg）
 
+# 短视频配音、音频合成与信号处理
 edge-tts>=6.1.0        # 在线 TTS 与逐词边界（WordBoundary），失败时回退 macOS say
-numpy>=1.26.0          # 程序化音频合成（BGM / 音效）
+numpy>=1.26.0          # 程序化音频合成与图像处理
 scipy>=1.11.0          # BGM 滤波器组（butter / sosfilt）
 soundfile>=0.12.1      # WAV 读写
+
+# 封面生成、视觉质检与图片处理
+Pillow>=10.0.0         # 封面排字（cover_gen / style_engine）与抽帧拼图
+
+# 工作台后端、热点雷达与平台抓取
+aiohttp>=3.9.0         # workbench :4180 异步 Web 服务
+requests>=2.31.0       # 公众号 API、热点雷达与素材拉取
+beautifulsoup4>=4.12.0 # 网页解析与内容提取

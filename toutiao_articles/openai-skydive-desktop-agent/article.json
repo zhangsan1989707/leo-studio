@@ -1,0 +1,33 @@
+{
+  "slug": "openai-skydive-desktop-agent",
+  "targetPlatform": "toutiao",
+  "topicId": "openai-skydive-desktop-agent",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "S",
+  "track": "ai_tools",
+  "title": "OpenAI语音控电脑来了：26倍手速，实测暴露3个隐忧",
+  "author": "Leohang",
+  "digest": "OpenAI在macOS端推出桌面AI智能体Skydive，把人类1.6小时的电脑流程压到2分钟，响应快至26倍。但首批实测也暴露出太急、太烧额度、权限边界3个现实问题。",
+  "commentHook": "如果AI可以直接接管你的电脑屏幕和鼠标帮你干活，你会放心让它操作哪些软件，哪些（比如微信、网银、公司系统）绝不放权？欢迎在评论区聊聊。",
+  "template": "modern_minimal",
+  "collectionTag": "#AI工具实战拆解",
+  "ctaKeyword": "",
+  "sourceUrl": "https://openai.com/zh-Hans-CN/index/meet-skydive/",
+  "score": 96,
+  "scheduleDateBjt": "2026-12-16",
+  "scheduleSlotBjt": "12:30",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "style": "bigtech_editorial",
+    "layout": "news_red_gold_headline",
+    "bgImage": "assets/cover.jpg",
+    "fgImage": "",
+    "badge": "Leohang · AI 实战科普",
+    "h1": "OpenAI语音控电脑来了",
+    "h2": "26倍手速，敢不敢放权？",
+    "h2Color": "#FACC15",
+    "sub": "拆解Skydive实时视频流技术、实测翻车与月费账单"
+  },
+  "photos": []
+}

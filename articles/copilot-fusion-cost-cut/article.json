@@ -1,0 +1,29 @@
+{
+  "slug": "copilot-fusion-cost-cut",
+  "topicId": "copilot-fusion-cost-cut",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "A",
+  "track": "ai_news_analysis",
+  "title": "Copilot Fusion登顶编程榜，成本砍到三分之一",
+  "author": "Leohang",
+  "digest": "单模型硬刚的时代开始松动了。GitHub 正式发布 Copilot Fusion，在 Artificial Analysis 榜单拿第一，单任务成本从 $12.61 压到 $4.13，靠的不是更便宜的模型，而是三套工程路由与 95% 缓存保卫战。",
+  "template": "modern_minimal",
+  "collectionTag": "#AI编程工程化",
+  "ctaKeyword": "",
+  "sourceUrl": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+  "score": 86,
+  "scheduleDateBjt": "2026-12-23",
+  "scheduleSlotBjt": "08:30",
+  "hasRealPersonOrEvent": false,
+  "cover": {
+    "layout": "canva_deep_blue_tech",
+    "bgImage": "assets/01-copilot-fusion-pareto.jpg",
+    "fgImage": "",
+    "badge": "AI 编程 · 成本拐点",
+    "h1": "编程榜第一",
+    "h2": "成本砍到1/3",
+    "sub": "Copilot Fusion 60分 · $4.13 vs $12.61"
+  },
+  "photos": []
+}

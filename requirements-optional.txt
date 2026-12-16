@@ -1,0 +1,14 @@
+# leo-studio 可选 / 专项产线 Python 依赖（按需安装）
+# 安装：/opt/homebrew/bin/python3.13 -m pip install -r requirements-optional.txt
+
+# 浏览器自动化（看板数据同步、头条草稿回填）
+playwright>=1.45.0
+
+# 海外科普复刻（y2d）与语音识别转写
+openai-whisper>=20240930
+# faster-whisper>=1.0.0
+# moviepy>=1.0.3
+
+# AI 生文 / 辅助分析与 Word 文档导出
+google-genai>=1.0.0
+python-docx>=1.1.0

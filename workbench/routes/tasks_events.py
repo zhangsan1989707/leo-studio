@@ -296,12 +296,13 @@ async def start_y2d_clip(request: web.Request) -> web.Response:
 
 
 async def get_trends(_request: web.Request) -> web.Response:
+    from services.scoring import enrich_trends_payload
     ts = _lazy_trend_scout()
     if ts.CACHE_PATH.is_file():
         try:
             cached = json.loads(ts.CACHE_PATH.read_text(encoding="utf-8"))
             cached["fromCache"] = True
-            return json_ok(cached)
+            return json_ok(enrich_trends_payload(cached))
         except Exception:
             pass
     return json_ok({"fetchedAt": "", "fetchedAtLocal": "", "fetchedAtTs": 0, "fromCache": True, "totalCount": 0, "sources": [], "items": []})
@@ -309,6 +310,7 @@ async def get_trends(_request: web.Request) -> web.Response:
 
 async def refresh_trends(request: web.Request) -> web.Response:
     try:
+        from services.scoring import enrich_trends_payload
         body = await read_json_body(request)
         ts = _lazy_trend_scout()
         res = await asyncio.to_thread(
@@ -318,16 +320,17 @@ async def refresh_trends(request: web.Request) -> web.Response:
             region_filter=str(body.get("region") or "all"),
             use_cache=False,
         )
-        return json_ok(res)
+        return json_ok(enrich_trends_payload(res))
     except Exception as exc:
         return json_err(f"抓取热点失败: {exc}", 500)
 
 
 async def get_events_hub(request: web.Request) -> web.Response:
     try:
+        from services.scoring import enrich_event_hub_payload
         refresh = request.rel_url.query.get("refresh", "").lower() in ("1", "true", "yes")
         hub = await asyncio.to_thread(_lazy_aihot().get_event_hub, force=refresh)
-        return json_ok(hub)
+        return json_ok(enrich_event_hub_payload(hub))
     except Exception as exc:
         return json_err(f"获取事件聚合失败: {exc}", 500)
 

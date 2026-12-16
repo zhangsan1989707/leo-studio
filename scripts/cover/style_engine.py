@@ -1,5 +1,5 @@
 #!/opt/homebrew/bin/python3.13
-"""kepu-video 20-Style Viral Cover Engine (S01-S20) with Topic-Aware Anti-Repeat Randomizer.
+"""leo-studio 20-Style Viral Cover Engine (S01-S20) with Topic-Aware Anti-Repeat Randomizer.
 
 All 20 styles use 100% free commercial fonts bundled in scripts/cover/fonts/:
   - YouSheBiaoTiHei.ttf (优设标题黑)
@@ -288,7 +288,11 @@ def render_s02_cream_note(cfg: dict[str, Any]) -> Image.Image:
 
 
 def render_s03_breaking(cfg: dict[str, Any]) -> Image.Image:
-    l1, l2 = _split_two_lines(cfg)
+    if cfg.get("highlight") and not cfg.get("main2") and "\n" not in str(cfg.get("main") or ""):
+        l1 = str(cfg.get("main") or "").strip()
+        l2 = str(cfg.get("highlight") or "").strip()
+    else:
+        l1, l2 = _split_two_lines(cfg)
     top_bar = str(cfg.get("top_bar") or cfg.get("badge") or "突发快讯  |  最新进展深度追踪").strip()
     highlight = str(cfg.get("highlight") or l2 or "核心规则彻底改写").strip()
     summary = str(cfg.get("summary") or cfg.get("sub") or "60 秒看懂来龙去脉 · 核心数据全梳理").strip()
@@ -361,11 +365,25 @@ def render_s04_diagonal_vs(cfg: dict[str, Any]) -> Image.Image:
     return base.convert("RGB")
 
 
+def _extract_s05_hero_number(cfg: dict[str, Any], l1: str, l2: str, sub: str) -> str:
+    """Resolve explicit hero number or extract a real figure from copy; never fabricate a placeholder."""
+    for key in ("hero_number", "star", "metric1_value"):
+        val = str(cfg.get(key) or "").strip()
+        if val:
+            return val
+    import re
+    for txt in (l1, l2, sub):
+        m = re.search(r"\d+(?:\.\d+)?\s*(?:%|×|倍|万星|万|亿|元|秒|天|年|小时|GB|TB|k|K|M|\+)", txt or "")
+        if m:
+            return m.group(0).replace(" ", "")
+    return ""
+
+
 def render_s05_big_number(cfg: dict[str, Any]) -> Image.Image:
     l1, l2 = _split_two_lines(cfg)
-    hero_num = str(cfg.get("hero_number") or "24%").strip()
     badge = str(cfg.get("badge") or "好奇科普 · 数据").strip()
     sub = str(cfg.get("sub") or cfg.get("summary") or "60 秒看懂反常识底层机制").strip()
+    hero_num = _extract_s05_hero_number(cfg, l1, l2, sub)
 
     base = Image.new("RGBA", (W, H), (8, 14, 28, 255))
     d = ImageDraw.Draw(base)
@@ -386,16 +404,22 @@ def render_s05_big_number(cfg: dict[str, Any]) -> Image.Image:
     base.alpha_composite(pill_ov)
 
     d = ImageDraw.Draw(base)
-    fn_num = fit_font(d, hero_num, 310, "head", W - 120, 120)
-    draw_shadow_text(base, (W // 2, 198), hero_num, fn_num, (56, 189, 248, 255), anchor="ma", blur=30, offset=(0, 12), sh_alpha=150)
+    if hero_num:
+        fn_num = fit_font(d, hero_num, 310, "head", W - 120, 120)
+        draw_shadow_text(base, (W // 2, 198), hero_num, fn_num, (56, 189, 248, 255), anchor="ma", blur=30, offset=(0, 12), sh_alpha=150)
+        shot_y, shot_h = 565, 390
+        l1_y, l2_y = 1005, 1148
+    else:
+        shot_y, shot_h = 240, 620
+        l1_y, l2_y = 930, 1086
 
-    shot = load_cover_crop(cfg.get("screenshot"), 944, 390, float(cfg.get("focus_x", 0.5)), float(cfg.get("focus_y", 0.5)), (16, 36, 62))
+    shot = load_cover_crop(cfg.get("screenshot"), 944, shot_h, float(cfg.get("focus_x", 0.5)), float(cfg.get("focus_y", 0.5)), (16, 36, 62))
     shot = ImageEnhance.Contrast(shot).enhance(1.14)
-    paste_with_shadow(base, rounded_image(shot, 28), (68, 565), blur=26, alpha=150)
+    paste_with_shadow(base, rounded_image(shot, 28), (68, shot_y), blur=26, alpha=150)
 
     d = ImageDraw.Draw(base)
-    draw_shadow_text(base, (W // 2, 1005), l1, fit_font(d, l1, 118, "head", W - 110, 56, 6), (255, 255, 255, 255), anchor="ma", stroke_w=6)
-    draw_shadow_text(base, (W // 2, 1148), l2, fit_font(d, l2, 98, "head", W - 110, 52, 6), (255, 216, 48, 255), anchor="ma", stroke_w=6)
+    draw_shadow_text(base, (W // 2, l1_y), l1, fit_font(d, l1, 118, "head", W - 110, 56, 6), (255, 255, 255, 255), anchor="ma", stroke_w=6)
+    draw_shadow_text(base, (W // 2, l2_y), l2, fit_font(d, l2, 98, "head", W - 110, 52, 6), (255, 216, 48, 255), anchor="ma", stroke_w=6)
     d = ImageDraw.Draw(base)
     d.text((W // 2, 1300), sub, font=fit_font(d, sub, 36, "body", W - 100, 22), fill=(186, 210, 236, 240), anchor="mm")
     return base.convert("RGB")
@@ -1098,11 +1122,32 @@ def convert_3x4_to_4x3(img_3x4: Image.Image) -> Image.Image:
     return bg_img
 
 
+def resolve_style_name(template: str) -> str | None:
+    """Resolve full style key or short prefix (e.g. 'S01' / 's01') to STYLE_REGISTRY key."""
+    raw = (template or "").strip()
+    if not raw:
+        return None
+    if raw in STYLE_REGISTRY:
+        return raw
+    upper = raw.upper()
+    for key in STYLE_REGISTRY:
+        if key.upper() == upper or key.upper().startswith(f"{upper}_"):
+            return key
+    return None
+
+
 def render_style(cfg: dict[str, Any]) -> tuple[str, Image.Image]:
-    """Render a cover by explicit style ID or `template: 'auto'` + `genre`."""
+    """Render a cover by explicit style ID (full name or S01..S20) or `template: 'auto'` + `genre`."""
     tpl = str(cfg.get("template") or "auto").strip()
-    if tpl == "auto" or tpl not in STYLE_REGISTRY:
+    if not tpl or tpl.lower() == "auto":
         genre = str(cfg.get("genre") or "science").strip()
-        tpl = pick_style_for_genre(genre=genre, seed=cfg.get("seed"))
-    img = STYLE_REGISTRY[tpl](cfg)
-    return tpl, img
+        chosen = pick_style_for_genre(genre=genre, seed=cfg.get("seed"))
+    else:
+        chosen = resolve_style_name(tpl)
+        if chosen is None:
+            raise ValueError(
+                f"Unknown cover template {tpl!r}. Use 'auto', 'S01'..'S20', or one of: "
+                + ", ".join(STYLE_REGISTRY.keys())
+            )
+    img = STYLE_REGISTRY[chosen](cfg)
+    return chosen, img

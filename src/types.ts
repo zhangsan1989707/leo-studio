@@ -241,8 +241,23 @@ export interface CueText {
   at?: string;
 }
 
+export type SfxKindName =
+  | 'whoosh'
+  | 'swoosh'
+  | 'hit'
+  | 'subdrop'
+  | 'pop'
+  | 'tick'
+  | 'ding'
+  | 'chime'
+  | 'riser'
+  | 'cannon'
+  | 'explosion'
+  | 'drum'
+  | 'sword';
+
 export interface SfxCue {
-  kind: 'whoosh' | 'hit' | 'pop' | 'ding' | 'cannon' | 'explosion' | 'drum' | 'sword';
+  kind: SfxKindName;
   at?: string; // 念到该关键词时触发音效与震动/闪光动效
   volume?: number; // 默认 0.65
   shake?: boolean; // 是否触发镜头震动（适合炮火、爆炸、战鼓）
@@ -418,6 +433,11 @@ export interface BeatGridMeta {
   beatIntervalSec?: number;
   beatIntervalFrames?: number;
   beatsPerBar?: number;
+  bgmStartSec?: number;
+  beatOffsetSec?: number;
+  beatOffsetFrames?: number;
+  rmsDb?: number;
+  analyzed?: boolean;
   beatFrames: number[];
   downbeatFrames: number[];
   dropFrame?: number | null;
@@ -460,10 +480,21 @@ export interface SceneItem {
   words?: WordTiming[];
 }
 
+export interface VibeMotionConfig {
+  enabled?: boolean; // 默认 true（当以对象形式传入时）
+  noBombardFx?: boolean; // 禁用闪白/震屏/故障切/无因果 whoosh，默认 true
+  bgDriftPxPerSec?: number; // 背景连续对角微漂移速度（px/s），默认 14
+  motionBlur?: boolean; // 180° 快门速度耦合动态模糊，默认 true
+  textSoftGlow?: boolean; // 密集文字局部柔焦底光，默认 true
+  bgmDuckVolume?: number; // 口播期 BGM 自动闪避音量（0..1），默认 0.10
+  conclusionPauseFrames?: number; // 关键结论/片尾前的静默呼吸帧数，默认 8（≈0.25s@30fps）
+}
+
 export interface EpisodeScript {
   slug: string;
   title: string;
   shortTitle?: string; // 微信视频号短标题（严格 6~16 字）
+  vibeMotion?: boolean | VibeMotionConfig; // 开启 Vibe Motion 视觉物理与克制美学规范（完全向后兼容，默认关闭）
   coverTitle?: string[]; // 封面大字（2~3 行）
   coverImage?: string; // 封面专属主视觉图（public/ 相对路径，展示在 3D 发光展示框内，避免直接裁切 16:9 录屏）
   coverChips?: { icon: string; label: string; color?: string }[]; // 封面底部 4~5 个霓虹玻璃能力徽章
@@ -517,15 +548,6 @@ export interface EpisodeScript {
   beatGrid?: BeatGridMeta; // pipeline 自动计算的 BGM 节拍帧网格
   sources?: FactSource[]; // 数据准确性核验来源列表
   factChecks?: FactCheckItem[]; // 关键数据声明核验记录
-  sfx?: {
-    whoosh?: string;
-    hit?: string;
-    pop?: string;
-    ding?: string;
-    cannon?: string;
-    explosion?: string;
-    drum?: string;
-    sword?: string;
-  };
+  sfx?: Partial<Record<SfxKindName, string>>;
   scenes: SceneItem[];
 }

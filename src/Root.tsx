@@ -3,10 +3,29 @@ import { Composition, Still } from 'remotion';
 import { KepuVideo, KepuCover } from './KepuVideo';
 import { defaultEpisode } from './defaultEpisode';
 import { EpisodeScript } from './types';
+import {
+  PELICAN_TIMELINE,
+  PelicanEvolutionCover,
+  PelicanEvolutionVideo,
+} from './pelican/PelicanEvolutionVideo';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="PelicanEvolutionVideo"
+        component={PelicanEvolutionVideo}
+        durationInFrames={PELICAN_TIMELINE.totalDurationInFrames}
+        fps={PELICAN_TIMELINE.fps}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="PelicanEvolutionCover"
+        component={PelicanEvolutionCover}
+        width={1080}
+        height={1440}
+      />
       <Composition
         id="KepuVideo"
         component={KepuVideo}

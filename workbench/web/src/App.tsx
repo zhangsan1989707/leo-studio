@@ -19,7 +19,7 @@ import type { BoardView } from './components/OverviewBoard';
 import type { StudioTab } from './components/EpisodeStudio';
 import type { ArticleStudioTab } from './components/ArticleStudio';
 
-type NavPage = 'dashboard' | 'events' | 'overview' | 'episode' | 'articles' | 'article' | 'ideas' | 'bgm' | 'analytics' | 'references';
+type NavPage = 'dashboard' | 'events' | 'overview' | 'episode' | 'articles' | 'article' | 'toutiao' | 'ideas' | 'bgm' | 'analytics' | 'references';
 
 // 路由级按需懒加载（配合 esbuild splitting，大幅缩减首屏 JS 体积）
 const DataDashboard = lazy(() => import('./components/DataDashboard').then((m) => ({ default: m.DataDashboard })));
@@ -27,6 +27,7 @@ const OverviewBoard = lazy(() => import('./components/OverviewBoard').then((m) =
 const EpisodeStudio = lazy(() => import('./components/EpisodeStudio').then((m) => ({ default: m.EpisodeStudio })));
 const ArticlesBoard = lazy(() => import('./components/ArticlesBoard').then((m) => ({ default: m.ArticlesBoard })));
 const ArticleStudio = lazy(() => import('./components/ArticleStudio').then((m) => ({ default: m.ArticleStudio })));
+const ToutiaoStudio = lazy(() => import('./components/ToutiaoStudio').then((m) => ({ default: m.ToutiaoStudio })));
 const IdeasPool = lazy(() => import('./components/IdeasPool').then((m) => ({ default: m.IdeasPool })));
 const EventHub = lazy(() => import('./components/EventHub').then((m) => ({ default: m.EventHub })));
 const BgmLibrary = lazy(() => import('./components/BgmLibrary').then((m) => ({ default: m.BgmLibrary })));
@@ -47,6 +48,7 @@ export const App: React.FC = () => {
   const [activeStudioTab, setActiveStudioTab] = useState<StudioTab>('script');
   const [activeArticleSlug, setActiveArticleSlug] = useState<string | null>(null);
   const [activeArticleTab, setActiveArticleTab] = useState<ArticleStudioTab>('edit');
+  const [activeToutiaoSlug, setActiveToutiaoSlug] = useState<string | null>(null);
   const [organizing, setOrganizing] = useState(false);
 
   const [modalMode, setModalMode] = useState<'episode' | 'article' | null>(null);
@@ -124,6 +126,16 @@ export const App: React.FC = () => {
     if (res) patchEpisode(res.summary);
   };
 
+  const handleArchiveArticle = async (slug: string) => {
+    const res = await runAction(() => api.saveArticleMeta(slug, { status: 'archived' }), `📦 已归档文章 ${slug}`);
+    if (res) loadOverview();
+  };
+
+  const handleRestoreArticle = async (slug: string) => {
+    const res = await runAction(() => api.saveArticleMeta(slug, { status: 'draft' }), `↩️ 已恢复文章 ${slug} 至待发队列`);
+    if (res) loadOverview();
+  };
+
   const handleOpenStudio = async () => {
     const res = await runTask(() => api.startStudio(), '🎨 Remotion Studio 启动中（http://localhost:3000）');
     if (res?.url) window.setTimeout(() => window.open(res.url, '_blank'), 1500);
@@ -155,10 +167,10 @@ export const App: React.FC = () => {
     <div className="app-shell">
       <aside className="sidebar">
         <div className="brand">
-          <div className="brand-mark">AI</div>
+          <div className="brand-mark">LEO</div>
           <div className="flex-1">
-            <div className="brand-title">AI风向标</div>
-            <div className="brand-sub">BROADCAST CONSOLE</div>
+            <div className="brand-title">Leo自媒体工作台</div>
+            <div className="brand-sub">CONTENT SOP</div>
           </div>
           <button
             type="button"
@@ -172,54 +184,52 @@ export const App: React.FC = () => {
         </div>
 
         <div className="nav-group">
-          <div className="nav-label">首页 · 数据总控</div>
           <button className={`nav-item ${page === 'dashboard' ? 'active' : ''}`} onClick={() => setPage('dashboard')}>
-            <span>📈 多平台数据看板</span>
+            <span>🏠 今日总控台</span>
           </button>
         </div>
 
         <div className="nav-group">
-          <div className="nav-label">发现 · 找事件与观点</div>
+          <div className="nav-label sidebar-step-label">01 · 选题发现</div>
           <button className={`nav-item ${page === 'events' ? 'active' : ''}`} onClick={() => setPage('events')}>
-            <span>🔥 事件与观点</span>
+            <span>🔥 热点与观点</span>
+          </button>
+          <button className={`nav-item ${page === 'ideas' ? 'active' : ''}`} onClick={() => setPage('ideas')}>
+            <span>💡 灵感评分库</span>
+            <span className="nav-badge">{ideas.filter((i) => !i.hasEpisode).length}</span>
+          </button>
+          <button className={`nav-item ${page === 'references' ? 'active' : ''}`} onClick={() => setPage('references')}>
+            <span>🎞️ 爆款拆解</span>
           </button>
         </div>
 
         <div className="nav-group">
-          <div className="nav-label">分平台分发队列</div>
+          <div className="nav-label sidebar-step-label">02 · 制作与分发</div>
           <button className={`nav-item ${page === 'overview' && boardView === 'douyin_pending' ? 'active-douyin' : ''}`} onClick={() => openBoard('douyin_pending')}>
-            <span>📡 抖音待发 · 开源</span>
+            <span>📡 抖音队列</span>
             <span className="nav-badge">{navCounts.douyinPending}</span>
           </button>
           <button className={`nav-item ${page === 'overview' && boardView === 'wechat_pending' ? 'active-wechat' : ''}`} onClick={() => openBoard('wechat_pending')}>
-            <span>💬 视频号待发 · 科普</span>
+            <span>💬 视频号队列</span>
             <span className="nav-badge">{navCounts.wechatPending}</span>
           </button>
           <button className={`nav-item ${page === 'articles' || page === 'article' ? 'active' : ''}`} onClick={() => setPage('articles')}>
-            <span>📝 公众号待发 · 图文</span>
+            <span>📝 公众号图文</span>
             <span className="nav-badge">{mpPendingCount}</span>
+          </button>
+          <button className={`nav-item ${page === 'toutiao' ? 'active' : ''}`} onClick={() => setPage('toutiao')}>
+            <span>🗞️ 头条号</span>
           </button>
           <button className={`nav-item ${page === 'overview' && boardView === 'published' ? 'active' : ''}`} onClick={() => openBoard('published')}>
             <span>📦 已发布归档</span>
             <span className="nav-badge">{navCounts.published}</span>
           </button>
-          <button className={`nav-item ${page === 'overview' && boardView === 'all' ? 'active' : ''}`} onClick={() => openBoard('all')}>
-            <span>🗂️ 全部剧集</span>
-            <span className="nav-badge">{episodes.length}</span>
-          </button>
         </div>
 
         <div className="nav-group">
-          <div className="nav-label">制片与复盘</div>
-          <button className={`nav-item ${page === 'references' ? 'active' : ''}`} onClick={() => setPage('references')}>
-            <span>🎞️ 拆解复刻</span>
-          </button>
-          <button className={`nav-item ${page === 'ideas' ? 'active' : ''}`} onClick={() => setPage('ideas')}>
-            <span>💡 爆款选题库</span>
-            <span className="nav-badge">{ideas.filter((i) => !i.hasEpisode).length}</span>
-          </button>
+          <div className="nav-label sidebar-step-label">03 · 资产与复盘</div>
           <button className={`nav-item ${page === 'bgm' ? 'active' : ''}`} onClick={() => setPage('bgm')}>
-            <span>🎵 BGM 音乐库</span>
+            <span>🎵 音频素材库</span>
             <span className="nav-badge">{bgmCatalog.length}</span>
           </button>
           <button className={`nav-item ${page === 'analytics' ? 'active' : ''}`} onClick={() => setPage('analytics')}>
@@ -229,7 +239,7 @@ export const App: React.FC = () => {
 
         {activeSlug && (
           <div className="nav-group">
-            <div className="nav-label">当前打开剧集</div>
+            <div className="nav-label">当前编辑</div>
             <button className={`nav-item ${page === 'episode' ? 'active' : ''}`} onClick={() => setPage('episode')}>
               <span className="truncate">🎬 {activeSlug}</span>
             </button>
@@ -237,18 +247,20 @@ export const App: React.FC = () => {
         )}
 
         <div className="sidebar-footer">
-          <button className="btn btn-sm w-full" onClick={() => { setEpPrefill(null); setModalMode('episode'); }}>
-            <IconPlus size={13} /> 新建视频剧集
+          <button
+            className="btn btn-primary btn-sm w-full"
+            onClick={() => { setEpPrefill(null); setArtPrefill(null); setModalMode('episode'); }}
+          >
+            <IconPlus size={13} /> 新建内容
           </button>
-          <button className="btn btn-sm w-full" onClick={() => { setArtPrefill(null); setModalMode('article'); }}>
-            <IconPlus size={13} /> 新建公众号文章
-          </button>
-          <button className="btn btn-sm btn-ghost w-full" onClick={handleOrganizeOut} disabled={organizing}>
-            <IconFolderSync size={13} /> {organizing ? '整理中...' : '整理 out/ 目录'}
-          </button>
-          <button className="btn btn-sm btn-ghost w-full" onClick={loadOverview}>
-            <IconRefresh size={13} /> 刷新工作区
-          </button>
+          <div className="flex gap-6">
+            <button className="btn btn-sm btn-ghost flex-1" onClick={handleOrganizeOut} disabled={organizing} title="整理 out/ 目录">
+              <IconFolderSync size={13} /> {organizing ? '整理中' : '整理目录'}
+            </button>
+            <button className="btn btn-sm btn-ghost flex-1" onClick={loadOverview} title="刷新工作区">
+              <IconRefresh size={13} /> 刷新
+            </button>
+          </div>
         </div>
       </aside>
 
@@ -268,6 +280,10 @@ export const App: React.FC = () => {
                 <DataDashboard
                   onOpenEpisode={(slug, tab) => openEpisode(slug, tab || 'metrics')}
                   onOpenArticle={(slug, tab) => openArticle(slug, tab || 'publish')}
+                  onOpenToutiao={(slug) => {
+                    if (slug) setActiveToutiaoSlug(slug);
+                    setPage('toutiao');
+                  }}
                   onCreateEpisodeFromTopic={(p) => {
                     setEpPrefill({ pipeline: 'remotion', ...p });
                     setModalMode('episode');
@@ -315,7 +331,13 @@ export const App: React.FC = () => {
                   onBuildArticle={(slug) => runTask(() => api.buildArticle(slug, false))}
                   onPushArticle={(slug) => runTask(() => api.pushArticleDraft(slug, { dryRun: false }))}
                   onOpenEpisode={(s) => openEpisode(s, 'script')}
+                  onArchiveArticle={handleArchiveArticle}
+                  onRestoreArticle={handleRestoreArticle}
                 />
+              )}
+
+              {page === 'toutiao' && (
+                <ToutiaoStudio initialSlug={activeToutiaoSlug} onToast={showToast} />
               )}
 
               {page === 'article' && activeArticleSlug && (
@@ -325,7 +347,7 @@ export const App: React.FC = () => {
                   refreshSignal={refreshSignal}
                   onBack={() => setPage('articles')}
                   onToast={showToast}
-                  onOverviewDirty={() => {}}
+                  onOverviewDirty={loadOverview}
                   onTaskStarted={trackTask}
                   onOpenEpisode={(s) => openEpisode(s, 'script')}
                 />
@@ -411,6 +433,7 @@ export const App: React.FC = () => {
         mode={modalMode}
         episodePrefill={epPrefill}
         articlePrefill={artPrefill}
+        onSwitchMode={setModalMode}
         onClose={() => setModalMode(null)}
         onCreatedEpisode={(slug) => openEpisode(slug, 'script')}
         onCreatedArticle={(slug) => openArticle(slug, 'edit')}

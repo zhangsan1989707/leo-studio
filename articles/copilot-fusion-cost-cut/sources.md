@@ -1,0 +1,2 @@
+- https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/
+- https://daily.dev/posts/copilot-fusion-1-among-coding-agents-at-one-third-the-cost-wmwcghtsn

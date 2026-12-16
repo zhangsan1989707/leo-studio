@@ -84,3 +84,56 @@ const ShutterSliceComp: React.FC<TransitionPresentationComponentProps<P>> = ({ c
   );
 };
 export const shutterSlice = (): TransitionPresentation<P> => ({ component: ShutterSliceComp, props: {} });
+
+/** Vibe Motion 物理阻尼平滑转场：临界阻尼缓动 + 180° 快门速度耦合微动态模糊，严禁闪白/故障/抖动 */
+const VibeSmoothComp: React.FC<TransitionPresentationComponentProps<{ direction?: 'up' | 'left' }>> = ({
+  children,
+  presentationDirection,
+  presentationProgress,
+  passedProps,
+}) => {
+  const raw = Math.max(0, Math.min(1, presentationProgress));
+  const eased = 1 - Math.pow(1 - raw, 3);
+  const velocity = 3 * Math.pow(1 - raw, 2);
+  const entering = presentationDirection === 'entering';
+  const dir = passedProps?.direction ?? 'left';
+  const blur = Math.min(6, velocity * 2.2);
+
+  if (entering) {
+    const offset = interpolate(eased, [0, 1], [dir === 'up' ? 42 : 56, 0]);
+    const scale = interpolate(eased, [0, 1], [1.025, 1]);
+    const opacity = interpolate(eased, [0, 0.75, 1], [0, 0.95, 1]);
+    const tx = dir === 'up' ? `translateY(${offset}px)` : `translateX(${offset}px)`;
+    return (
+      <AbsoluteFill
+        style={{
+          transform: `${tx} scale(${scale})`,
+          opacity,
+          filter: blur > 0.2 ? `blur(${blur.toFixed(2)}px)` : undefined,
+        }}
+      >
+        {children}
+      </AbsoluteFill>
+    );
+  }
+
+  const exitOffset = interpolate(eased, [0, 1], [0, dir === 'up' ? -24 : -32]);
+  const exitScale = interpolate(eased, [0, 1], [1, 0.985]);
+  const exitOpacity = interpolate(eased, [0, 0.85, 1], [1, 0.2, 0]);
+  const tx = dir === 'up' ? `translateY(${exitOffset}px)` : `translateX(${exitOffset}px)`;
+  return (
+    <AbsoluteFill
+      style={{
+        transform: `${tx} scale(${exitScale})`,
+        opacity: exitOpacity,
+        filter: blur > 0.2 ? `blur(${(blur * 0.7).toFixed(2)}px)` : undefined,
+      }}
+    >
+      {children}
+    </AbsoluteFill>
+  );
+};
+export const vibeSmooth = (direction: 'up' | 'left' = 'left'): TransitionPresentation<{ direction?: 'up' | 'left' }> => ({
+  component: VibeSmoothComp,
+  props: { direction },
+});

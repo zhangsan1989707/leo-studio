@@ -40,6 +40,50 @@ def invalidate_article_cache(slug: str | None = None) -> None:
             _ARTICLE_CACHE.pop(k, None)
 
 
+def default_toutiao_meta() -> dict[str, Any]:
+    return {
+        "enabled": False,
+        "status": "draft",  # draft | exported | published
+        "contentType": "article",  # article | weitoutiao
+        "claimOriginal": True,
+        "claimExclusive": False,  # 首发不是必选，仅 S/A 级独家稿勾选
+        "publishedAtBjt": "",
+        "exclusiveLockUntilBjt": "",  # ISO 8601 (+08:00), publishedAt + 72h
+        "activityName": "",
+        "seriesTag": "",
+        "aiDisclosed": True,
+        "boostPackUsed": 0,
+        "notes": "",
+    }
+
+
+def get_toutiao_exclusive_lock_info(meta: dict[str, Any] | None) -> dict[str, Any]:
+    """Check whether Toutiao 72h exclusive lock is currently active."""
+    tt = (meta or {}).get("toutiao") if isinstance(meta, dict) else None
+    if not isinstance(tt, dict):
+        return {"locked": False, "unlockAtBjt": "", "remainingHours": 0.0}
+    if not tt.get("claimExclusive") or tt.get("status") != "published":
+        return {"locked": False, "unlockAtBjt": "", "remainingHours": 0.0}
+    lock_str = str(tt.get("exclusiveLockUntilBjt") or "").strip()
+    if not lock_str:
+        return {"locked": False, "unlockAtBjt": "", "remainingHours": 0.0}
+    try:
+        unlock_dt = datetime.fromisoformat(lock_str)
+        if unlock_dt.tzinfo is None:
+            unlock_dt = unlock_dt.replace(tzinfo=BJT_TZ)
+        now_bjt = datetime.now(BJT_TZ)
+        diff_sec = (unlock_dt - now_bjt).total_seconds()
+        if diff_sec > 0:
+            return {
+                "locked": True,
+                "unlockAtBjt": unlock_dt.astimezone(BJT_TZ).strftime("%Y-%m-%d %H:%M BJT"),
+                "remainingHours": round(diff_sec / 3600.0, 1),
+            }
+    except Exception:
+        pass
+    return {"locked": False, "unlockAtBjt": "", "remainingHours": 0.0}
+
+
 def default_article_meta() -> dict[str, Any]:
     return {
         "status": "draft",  # draft | draft_pushed | published | archived
@@ -64,6 +108,8 @@ def default_article_meta() -> dict[str, Any]:
             "revenueYuan": None,
             "rpm": None,
         },
+        "toutiao": default_toutiao_meta(),
+        "toutiaoLock": {"locked": False, "unlockAtBjt": "", "remainingHours": 0.0},
         "notes": "",
         "recommendation": None,
     }
@@ -97,11 +143,14 @@ def merge_article_meta(stored: dict[str, Any] | None, fallback_rec: Any = None) 
             base["checklist"].update(stored["checklist"])
         if isinstance(stored.get("metrics"), dict):
             base["metrics"].update(stored["metrics"])
+        if isinstance(stored.get("toutiao"), dict):
+            base["toutiao"].update(stored["toutiao"])
         rec = _normalize_article_recommendation(stored.get("recommendation"))
         if rec is not None:
             base["recommendation"] = rec
     if base["recommendation"] is None:
         base["recommendation"] = _normalize_article_recommendation(fallback_rec)
+    base["toutiaoLock"] = get_toutiao_exclusive_lock_info(base)
     # 自动计算 RPM（元 / 千读）
     rev = base["metrics"].get("revenueYuan")
     views = base["metrics"].get("views7d") or base["metrics"].get("views48h")
@@ -157,6 +206,9 @@ def _get_article_build_info(slug: str, art_dir: Path) -> dict[str, Any]:
     else:
         build_status = "ready"
 
+    tt_dir = out_dir / "toutiao"
+    tt_bundle = tt_dir / "publish_bundle.json"
+    tt_cov = tt_dir / "cover_16x9.png"
     return {
         "status": build_status,
         "hasHtml": has_html,
@@ -171,6 +223,12 @@ def _get_article_build_info(slug: str, art_dir: Path) -> dict[str, Any]:
         "cover1x1Url": (
             f"/media/out-articles/{urllib.parse.quote(slug)}/cover_1x1_preview.png?v={int(cov_1x1.stat().st_mtime)}"
             if cov_1x1.is_file()
+            else None
+        ),
+        "hasToutiaoBundle": tt_bundle.is_file(),
+        "toutiaoCoverUrl": (
+            f"/media/out-articles/{urllib.parse.quote(slug)}/toutiao/cover_16x9.png?v={int(tt_cov.stat().st_mtime)}"
+            if tt_cov.is_file()
             else None
         ),
     }
@@ -231,6 +289,7 @@ def summarize_article(art_json: Path, ws_meta: dict[str, Any]) -> dict[str, Any]
 
     return {
         "slug": slug,
+        "targetPlatform": str(data.get("targetPlatform") or "wechat_mp"),
         "title": str(data.get("title") or slug),
         "kind": str(data.get("kind") or "article"),
         "tier": str(data.get("tier") or "A"),
@@ -281,6 +340,10 @@ def build_bjt_schedule_strip(articles: list[dict[str, Any]], days: int = 7) -> l
     now_bjt = datetime.now(BJT_TZ)
     by_date: dict[str, list[dict[str, Any]]] = {}
     for art in articles:
+        if art.get("targetPlatform") == "toutiao":
+            continue
+        if (art.get("meta") or {}).get("status") == "archived":
+            continue
         d = str(art.get("scheduleDateBjt") or "").strip()
         if d:
             by_date.setdefault(d, []).append({

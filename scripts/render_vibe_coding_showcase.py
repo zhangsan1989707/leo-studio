@@ -26,7 +26,7 @@ import soundfile as sf
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy.signal import butter, filtfilt
 
-ROOT = Path("/Users/USER/project/kepu-video")
+ROOT = Path(__file__).resolve().parents[1]
 W, H = 1920, 1080
 FPS = 30
 

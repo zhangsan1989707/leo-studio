@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""kepu-video 创作工作台后端服务（aiohttp 异步架构 + gzip + ETag + SSE 实时事件流 + 零拷贝媒体 Range 流）。"""
+"""leo-studio 创作工作台后端服务（aiohttp 异步架构 + gzip + ETag + SSE 实时事件流 + 零拷贝媒体 Range 流）。"""
 
 from __future__ import annotations
 
@@ -33,8 +33,10 @@ from routes.douyin import setup_douyin_routes  # noqa: E402
 from routes.episodes import setup_episode_routes  # noqa: E402
 from routes.references import setup_reference_routes  # noqa: E402
 from routes.tasks_events import setup_task_and_event_routes  # noqa: E402
+from routes.toutiao import setup_toutiao_routes  # noqa: E402
 from services import events as ev  # noqa: E402
 from services.articles import ARTICLES_DIR, OUT_ARTICLES_DIR  # noqa: E402
+from toutiao.export import OUT_TOUTIAO_DIR, TOUTIAO_ARTICLES_DIR  # noqa: E402
 from services.dashboard import start_dashboard_auto_sync_loop  # noqa: E402
 from services.douyin_cli import _trigger_scheduled_douyin_job  # noqa: E402
 from services.douyin_scheduler import start_scheduler_loop  # noqa: E402
@@ -105,6 +107,8 @@ def create_app() -> web.Application:
     app.router.add_get("/media/public/{tail:.+}", lambda r: media_static(PUBLIC_DIR, True, r))
     app.router.add_get("/media/articles/{tail:.+}", lambda r: media_static(ARTICLES_DIR, True, r))
     app.router.add_get("/media/out-articles/{tail:.+}", lambda r: media_static(OUT_ARTICLES_DIR, True, r))
+    app.router.add_get("/media/toutiao/{tail:.+}", lambda r: media_static(TOUTIAO_ARTICLES_DIR, True, r))
+    app.router.add_get("/media/out-toutiao/{tail:.+}", lambda r: media_static(OUT_TOUTIAO_DIR, True, r))
     app.router.add_get("/media/references/{tail:.+}", lambda r: media_static(REFERENCES_DIR, True, r))
     app.router.add_get("/media/out/{slug}/{tail:.+}", media_out)
 
@@ -113,6 +117,7 @@ def create_app() -> web.Application:
     setup_dashboard_routes(app)
     setup_episode_routes(app)
     setup_article_routes(app)
+    setup_toutiao_routes(app)
     setup_douyin_routes(app)
     setup_reference_routes(app)
 
@@ -125,7 +130,7 @@ def create_app() -> web.Application:
 def run_server() -> None:
     host = os.environ.get("WORKBENCH_HOST", "127.0.0.1")
     port = int(os.environ.get("WORKBENCH_PORT", "4180"))
-    print(f"🚀 AI风向标 · 创作工作台已启动: http://{host}:{port}")
+    print(f"🚀 Leo自媒体工作台已启动: http://{host}:{port}")
     print(f"   工作区目录: {ROOT_DIR}")
     print("   按 Ctrl+C 停止服务")
     web.run_app(create_app(), host=host, port=port, print=None, access_log=None)

@@ -191,53 +191,49 @@ export const IdeasPool: React.FC<Props> = ({
 
   return (
     <div>
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">灵感评分库</h1>
-          <p className="page-subtitle">
-            按四维评分（热度 · 赛道 · 钩子 · 可执行性）自动分级 S / A / B / C / D，点击徽章查看拆解
-          </p>
+      {/* Scheme A 统一顶栏 */}
+      <div className="dash-topbar">
+        <div className="dash-topbar-left">
+          <div className="dash-topbar-title-group">
+            <h1 className="dash-topbar-title">灵感评分库</h1>
+            {trends?.fetchedAtLocal && (
+              <span className="dash-date-chip">
+                雷达 {okSourceCount}/{trends.sources?.length || 0} 信源 · {trends.fetchedAtLocal}
+              </span>
+            )}
+          </div>
+          <div className="dash-seg" role="tablist">
+            <button
+              className={`dash-seg-btn ${activeMode === 'ideas' ? 'active' : ''}`}
+              onClick={() => setActiveMode('ideas')}
+            >
+              灵感库 ({ideas.length})
+            </button>
+            <button
+              className={`dash-seg-btn ${activeMode === 'radar' ? 'active' : ''}`}
+              onClick={() => setActiveMode('radar')}
+            >
+              热点雷达 ({trends?.items?.length || 0})
+            </button>
+          </div>
         </div>
         <div className="header-actions">
           <button
-            className="btn"
+            className="btn btn-sm"
             onClick={handleRefreshTrends}
             disabled={radarLoading}
           >
-            {radarLoading ? '📡 正在全网扫描...' : '📡 扫描全网热点'}
+            {radarLoading ? '扫描中...' : '扫描全网热点'}
           </button>
-          <button className="btn btn-primary" onClick={() => setShowModal(true)}>
+          <button className="btn btn-sm btn-primary" onClick={() => setShowModal(true)}>
             + 新增灵感
           </button>
         </div>
       </div>
 
-      {/* 顶部模式切换 */}
-      <div className="toolbar mb-14">
-        <div className="pill-group">
-          <button
-            className={`filter-pill ${activeMode === 'ideas' ? 'active' : ''}`}
-            onClick={() => setActiveMode('ideas')}
-          >
-            💡 灵感库 ({ideas.length})
-          </button>
-          <button
-            className={`filter-pill ${activeMode === 'radar' ? 'active' : ''}`}
-            onClick={() => setActiveMode('radar')}
-          >
-            📡 热点雷达 ({trends?.items?.length || 0})
-          </button>
-        </div>
-        {trends?.fetchedAtLocal && (
-          <span className="text-sm text-muted">
-            上次扫描：{trends.fetchedAtLocal} · 信源 {okSourceCount}/{trends.sources?.length || 0}
-          </span>
-        )}
-      </div>
-
       {activeMode === 'ideas' ? (
         <>
-          <div className="toolbar">
+          <div className="wb-filter-bar">
             <div className="pill-group">
               <button
                 className={`filter-pill ${gradeFilter === 'all' ? 'active' : ''}`}
@@ -280,56 +276,60 @@ export const IdeasPool: React.FC<Props> = ({
           {filteredIdeas.length === 0 ? (
             <div className="card text-center p-48 text-muted">当前筛选下暂无选题灵感</div>
           ) : (
-            <div className="episode-grid">
+            <div className="dash-task-list">
               {filteredIdeas.map((it) => {
                 const key = `${it.id}-${it.slug}`;
                 const expanded = Boolean(expandedIds[key]);
                 return (
-                  <div className="ep-card" key={key}>
-                    <div className="flex justify-between items-center gap-8">
-                      <div className="flex gap-6 items-center flex-wrap">
-                        <GradeBadge scoreCard={it.scoreCard} fallbackGrade={it.priority} showLabel />
-                        <span className="badge badge-neutral">{it.timeliness}</span>
-                        <span className="badge badge-neutral">{TRACK_LABEL[it.mainType] || it.mainType}</span>
-                      </div>
-                      <span className="text-xs text-muted font-mono">{it.id}</span>
-                    </div>
+                  <div className="dash-task-card" key={key}>
+                    <div className="dash-task-main">
+                      <div className="dash-task-body">
+                        <div className="dash-task-meta">
+                          <GradeBadge scoreCard={it.scoreCard} fallbackGrade={it.priority} showLabel />
+                          <span className="badge badge-neutral">{TRACK_LABEL[it.mainType] || it.mainType}</span>
+                          {it.timeliness && <span className="badge badge-neutral">{it.timeliness}</span>}
+                          <span className={`badge ${it.hasEpisode ? 'badge-ok' : 'badge-neutral'}`}>
+                            {it.hasEpisode ? '已立项' : '待立项'}
+                          </span>
+                          <span className="font-mono text-xs text-muted">{it.id}</span>
+                        </div>
 
-                    <h3 className="ep-title cursor-default">{it.title}</h3>
+                        <div className="dash-task-title">{it.title}</div>
 
-                    {it.topic && (
-                      <div className="text-sm text-soft lh-normal">
-                        {it.topic}
-                      </div>
-                    )}
-                    {it.numbers && (
-                      <div className="text-xs text-accent">
-                        爆点数字：{it.numbers}
-                      </div>
-                    )}
-                    {it.logic && (
-                      <div
-                        className={`text-sm text-muted lh-normal cursor-pointer ${expanded ? '' : 'line-clamp-2'}`}
-                        onClick={() => setExpandedIds((prev) => ({ ...prev, [key]: !prev[key] }))}
-                        title={expanded ? '点击收起' : '点击展开全文'}
-                      >
-                        {renderInlineCode(it.logic)}
-                      </div>
-                    )}
+                        {(it.topic || it.numbers) && (
+                          <div className="dash-task-sub">
+                            {it.topic && <span className="truncate">{it.topic}</span>}
+                            {it.numbers && (
+                              <>
+                                {it.topic && <span>·</span>}
+                                <span className="text-accent nowrap">{it.numbers}</span>
+                              </>
+                            )}
+                          </div>
+                        )}
 
-                    <div className="ep-card-footer mt-auto">
-                      <span className={`badge ${it.hasEpisode ? 'badge-ok' : 'badge-neutral'}`}>
-                        {it.hasEpisode ? '✅ 已立项' : '待立项'}
-                      </span>
-                      {it.hasEpisode ? (
-                        <button className="btn btn-sm" onClick={() => onOpenEpisode(it.slug)}>
-                          打开工作台 →
-                        </button>
-                      ) : (
-                        <button className="btn btn-sm btn-primary" onClick={() => onCreateFromIdea(it)}>
-                          ⚡ 一键立项
-                        </button>
-                      )}
+                        {it.logic && (
+                          <div
+                            className={`text-xs text-muted lh-normal cursor-pointer ${expanded ? '' : 'line-clamp-2'}`}
+                            onClick={() => setExpandedIds((prev) => ({ ...prev, [key]: !prev[key] }))}
+                            title={expanded ? '点击收起' : '点击展开全文'}
+                          >
+                            {renderInlineCode(it.logic)}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="dash-task-actions">
+                        {it.hasEpisode ? (
+                          <button className="btn btn-sm" onClick={() => onOpenEpisode(it.slug)}>
+                            打开工作台 →
+                          </button>
+                        ) : (
+                          <button className="btn btn-sm btn-primary" onClick={() => onCreateFromIdea(it)}>
+                            一键立项
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 );

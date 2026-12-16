@@ -72,6 +72,16 @@ BUILTIN_PLATFORMS: list[dict[str, Any]] = [
         "connector": "wechat_mp_api",
         "description": "对接公众号官方数据接口（认证号）并融合本地流量主 RPM、阅读与转发数据",
     },
+    {
+        "id": "toutiao",
+        "name": "头条号",
+        "shortName": "头条",
+        "kind": "article",
+        "color": "#ef4444",
+        "builtin": True,
+        "connector": "toutiao_local_and_browser",
+        "description": "汇总独立头条号（Leohang）文章、点击率、阅读与收益数据，与公众号物理隔离",
+    },
 ]
 
 CATEGORY_COLORS: dict[str, str] = {
@@ -288,8 +298,9 @@ def list_platforms() -> list[dict[str, Any]]:
             "missingFields": [],
         }
         out.append(item)
+    builtin_ids = {p["id"] for p in BUILTIN_PLATFORMS}
     for cp in reg.get("customPlatforms") or []:
-        if not isinstance(cp, dict) or not cp.get("id"):
+        if not isinstance(cp, dict) or not cp.get("id") or str(cp["id"]) in builtin_ids:
             continue
         item = {
             "id": str(cp["id"]),
@@ -388,4 +399,59 @@ def load_snapshot(date_str: str) -> dict[str, Any] | None:
 def _save_snapshot_unlocked(date_str: str, snapshot: dict[str, Any]) -> None:
     SNAPSHOTS_DIR.mkdir(parents=True, exist_ok=True)
     atomic_write_json(SNAPSHOTS_DIR / f"{date_str}.json", snapshot)
+
+
+def list_toutiao_articles_for_dashboard(ws_meta: dict[str, Any]) -> list[dict[str, Any]]:
+    """扫描独立头条目录 toutiao_articles/ 与 out/toutiao/，与公众号 articles/ 保持物理隔离。"""
+    tt_dir = ROOT_DIR / "toutiao_articles"
+    tt_out_dir = OUT_DIR / "toutiao"
+    tt_meta_map = ws_meta.get("toutiao") if isinstance(ws_meta.get("toutiao"), dict) else {}
+    if not tt_dir.is_dir():
+        return []
+    out: list[dict[str, Any]] = []
+    for d in sorted(tt_dir.iterdir()):
+        if not d.is_dir() or d.name.startswith("."):
+            continue
+        cfg_path = d / "article.json"
+        if not cfg_path.is_file():
+            continue
+        try:
+            cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+        except Exception:
+            cfg = {}
+        if not isinstance(cfg, dict):
+            cfg = {}
+        slug = d.name
+        meta = tt_meta_map.get(slug) if isinstance(tt_meta_map.get(slug), dict) else {}
+        out_slug_dir = tt_out_dir / slug
+        cover_path = out_slug_dir / "cover_16x9.png"
+        bundle_path = out_slug_dir / "publish_bundle.json"
+        cover_url = (
+            f"/media/out-toutiao/{slug}/cover_16x9.png?v={int(cover_path.stat().st_mtime)}"
+            if cover_path.is_file()
+            else None
+        )
+        out.append({
+            "slug": slug,
+            "title": str(cfg.get("title") or slug),
+            "digest": str(cfg.get("digest") or ""),
+            "track": str(cfg.get("track") or "bigtech_capital"),
+            "tier": str(cfg.get("tier") or "A"),
+            "scheduleDateBjt": str(cfg.get("scheduleDateBjt") or "").strip(),
+            "hasBundle": bundle_path.is_file(),
+            "coverUrl": cover_url,
+            "mtime": cfg_path.stat().st_mtime,
+            "meta": {
+                "status": str(meta.get("status") or "draft"),
+                "contentType": str(meta.get("contentType") or "article"),
+                "claimOriginal": bool(meta.get("claimOriginal", True)),
+                "claimExclusive": bool(meta.get("claimExclusive", True)),
+                "publishedAtBjt": str(meta.get("publishedAtBjt") or "").strip(),
+                "activityName": str(meta.get("activityName") or "").strip(),
+                "seriesTag": str(meta.get("seriesTag") or "").strip(),
+                "metrics": meta.get("metrics") if isinstance(meta.get("metrics"), dict) else {},
+            },
+        })
+    out.sort(key=lambda x: x.get("mtime") or 0, reverse=True)
+    return out
 

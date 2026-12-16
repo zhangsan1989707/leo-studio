@@ -48,6 +48,7 @@ export const App: React.FC = () => {
   const [activeStudioTab, setActiveStudioTab] = useState<StudioTab>('script');
   const [activeArticleSlug, setActiveArticleSlug] = useState<string | null>(null);
   const [activeArticleTab, setActiveArticleTab] = useState<ArticleStudioTab>('edit');
+  const [activeToutiaoSlug, setActiveToutiaoSlug] = useState<string | null>(null);
   const [organizing, setOrganizing] = useState(false);
 
   const [modalMode, setModalMode] = useState<'episode' | 'article' | null>(null);
@@ -123,6 +124,16 @@ export const App: React.FC = () => {
   const handleArchive = async (slug: string) => {
     const res = await runAction(() => api.archiveEpisode(slug), `📦 已归档 ${slug}`);
     if (res) patchEpisode(res.summary);
+  };
+
+  const handleArchiveArticle = async (slug: string) => {
+    const res = await runAction(() => api.saveArticleMeta(slug, { status: 'archived' }), `📦 已归档文章 ${slug}`);
+    if (res) loadOverview();
+  };
+
+  const handleRestoreArticle = async (slug: string) => {
+    const res = await runAction(() => api.saveArticleMeta(slug, { status: 'draft' }), `↩️ 已恢复文章 ${slug} 至待发队列`);
+    if (res) loadOverview();
   };
 
   const handleOpenStudio = async () => {
@@ -269,6 +280,10 @@ export const App: React.FC = () => {
                 <DataDashboard
                   onOpenEpisode={(slug, tab) => openEpisode(slug, tab || 'metrics')}
                   onOpenArticle={(slug, tab) => openArticle(slug, tab || 'publish')}
+                  onOpenToutiao={(slug) => {
+                    if (slug) setActiveToutiaoSlug(slug);
+                    setPage('toutiao');
+                  }}
                   onCreateEpisodeFromTopic={(p) => {
                     setEpPrefill({ pipeline: 'remotion', ...p });
                     setModalMode('episode');
@@ -316,11 +331,13 @@ export const App: React.FC = () => {
                   onBuildArticle={(slug) => runTask(() => api.buildArticle(slug, false))}
                   onPushArticle={(slug) => runTask(() => api.pushArticleDraft(slug, { dryRun: false }))}
                   onOpenEpisode={(s) => openEpisode(s, 'script')}
+                  onArchiveArticle={handleArchiveArticle}
+                  onRestoreArticle={handleRestoreArticle}
                 />
               )}
 
               {page === 'toutiao' && (
-                <ToutiaoStudio onToast={showToast} />
+                <ToutiaoStudio initialSlug={activeToutiaoSlug} onToast={showToast} />
               )}
 
               {page === 'article' && activeArticleSlug && (
@@ -330,7 +347,7 @@ export const App: React.FC = () => {
                   refreshSignal={refreshSignal}
                   onBack={() => setPage('articles')}
                   onToast={showToast}
-                  onOverviewDirty={() => {}}
+                  onOverviewDirty={loadOverview}
                   onTaskStarted={trackTask}
                   onOpenEpisode={(s) => openEpisode(s, 'script')}
                 />

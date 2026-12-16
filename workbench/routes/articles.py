@@ -163,10 +163,15 @@ async def save_article_meta(request: web.Request) -> web.Response:
             return cur
 
         ws_meta, current = update_workspace_meta(_mutate)
-        invalidate_article_cache(slug)
+        if "status" in patch:
+            invalidate_article_cache(None)
+        else:
+            invalidate_article_cache(slug)
         art_json = ARTICLES_DIR / slug / "article.json"
         if art_json.is_file():
             _emit_article_patch(slug, summarize_article(art_json, ws_meta))
+        if "status" in patch:
+            ev.emit("workspace.refresh", {})
         return json_ok({"ok": True, "meta": current})
     except Exception as exc:
         return json_err(f"更新文章状态失败: {exc}", 400)

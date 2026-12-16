@@ -35,6 +35,141 @@ from .brief import (
 
 
 # ---------------------------------------------------------------------------
+# Growth Intelligence Aggregator (Leo Studio 2.0 Phase 4)
+# ---------------------------------------------------------------------------
+
+def _build_growth_intelligence(all_items: list[dict[str, Any]], latest_snap_date: str) -> dict[str, Any]:
+    """汇总 14天北极星总播、爆款率（≥5×平台中位）、28天中位、4周格式锁与预测标定状态。"""
+    baseline_14d = 33136
+    target_12w = 331360
+    try:
+        ref_dt = datetime.strptime(latest_snap_date[:10], "%Y-%m-%d") if latest_snap_date else datetime.now()
+    except ValueError:
+        ref_dt = datetime.now()
+
+    def _win(items: list[dict[str, Any]], days: int) -> dict[str, Any]:
+        cutoff = ref_dt - timedelta(days=days)
+        scoped = []
+        for x in items:
+            raw_d = str(x.get("publishedDate") or x.get("publishedAt") or "")[:10]
+            try:
+                dt = datetime.strptime(raw_d, "%Y-%m-%d")
+            except ValueError:
+                continue
+            if dt >= cutoff:
+                scoped.append(x)
+        views_vals = [float(x["views"]) for x in scoped if x.get("views") is not None]
+        med = _median_or_none(views_vals)
+        total = int(round(sum(views_vals))) if views_vals else 0
+        hit_th = round(med * 5.0, 1) if (med is not None and med > 0) else None
+        hits = sum(1 for v in views_vals if hit_th is not None and v >= hit_th)
+        n = len(scoped)
+        return {
+            "count": n,
+            "sampleStatus": "ok" if n >= 5 else "样本不足",
+            "totalViews": total,
+            "medianViews": med,
+            "hitThreshold": hit_th,
+            "hitCount": hits,
+            "hitRatePct": round(hits / n * 100.0, 1) if n > 0 else None,
+        }
+
+    plat_order = [
+        ("douyin", "抖音", "#5ac8fa"),
+        ("wechat_channels", "微信视频号", "#34c759"),
+        ("wechat_mp", "微信公众号", "#ff9f0a"),
+        ("toutiao", "今日头条", "#ff3b30"),
+    ]
+    plat_rows: list[dict[str, Any]] = []
+    ns_views = 0
+    ns_posts = 0
+    ns_hits = 0
+    for pid, pname, pcolor in plat_order:
+        p_items = [x for x in all_items if x.get("platform") == pid]
+        w14 = _win(p_items, 14)
+        w28 = _win(p_items, 28)
+        ns_views += w14["totalViews"]
+        ns_posts += w14["count"]
+        ns_hits += w14["hitCount"]
+        plat_rows.append({
+            "platform": pid,
+            "name": pname,
+            "color": pcolor,
+            "count14d": w14["count"],
+            "sampleStatus": w14["sampleStatus"],
+            "totalViews14d": w14["totalViews"],
+            "medianViews14d": w14["medianViews"],
+            "medianViews28d": w28["medianViews"],
+            "hitThreshold14d": w14["hitThreshold"],
+            "hitCount14d": w14["hitCount"],
+            "hitRatePct14d": w14["hitRatePct"],
+        })
+
+    format_lock: dict[str, Any] = {}
+    fl_path = ROOT_DIR / "config" / "growth" / "format_lock.json"
+    if fl_path.is_file():
+        try:
+            fl = json.loads(fl_path.read_text(encoding="utf-8"))
+            raw_route = fl.get("positioning_route") or fl.get("brandRoute") or fl.get("route") or ""
+            route_label = (
+                "方案A（个人主理人极客路线）"
+                if raw_route == "A_leohang_personal_geek"
+                else (raw_route or "方案A（个人主理人极客路线）")
+            )
+            format_lock = {
+                "lockedFrom": fl.get("effectiveFrom") or fl.get("effective_from") or fl.get("locked_from") or "",
+                "lockedUntil": fl.get("freezeUntil") or fl.get("effective_until") or fl.get("locked_until") or "",
+                "route": route_label,
+            }
+        except Exception:
+            pass
+
+    cal_gate: dict[str, Any] = {}
+    ww_path = ROOT_DIR / "config" / "winning_weights.json"
+    if ww_path.is_file():
+        try:
+            ww = json.loads(ww_path.read_text(encoding="utf-8"))
+            cg = ww.get("calibration_gate") or {}
+            cal_gate = {
+                "frozenUntilCalibrated": bool(cg.get("frozen_until_calibrated", True)),
+                "minSampleSize": int(cg.get("min_sample_size", 5)),
+                "winRatioVsControl": float(cg.get("win_ratio_vs_control", 1.3)),
+            }
+        except Exception:
+            pass
+
+    latest_audit: dict[str, Any] = {}
+    diag_path = ROOT_DIR / "out" / "analytics" / "daily_diagnosis.json"
+    if diag_path.is_file():
+        try:
+            dj = json.loads(diag_path.read_text(encoding="utf-8"))
+            latest_audit = {
+                "snapshotDate": dj.get("snapshotDate") or "",
+                "scorerCalibration": dj.get("scorerCalibration") or {},
+                "experiments": dj.get("experiments") or [],
+            }
+        except Exception:
+            pass
+
+    return {
+        "northStar14d": {
+            "totalViews": ns_views,
+            "baselineTotalViews": baseline_14d,
+            "target12wViews": target_12w,
+            "multipleVsBaseline": round(ns_views / baseline_14d, 2) if baseline_14d > 0 else None,
+            "totalPosts": ns_posts,
+            "hitCount": ns_hits,
+            "hitRatePct": round(ns_hits / ns_posts * 100.0, 1) if ns_posts > 0 else 0.0,
+            "targetHitRatePct": 12.0,
+        },
+        "platforms": plat_rows,
+        "formatLock": format_lock,
+        "calibrationGate": cal_gate,
+        "latestAudit": latest_audit,
+    }
+
+
+# ---------------------------------------------------------------------------
 # Full Dashboard Read Payload Builder
 # ---------------------------------------------------------------------------
 
@@ -426,6 +561,8 @@ def build_dashboard_payload(platform_filter: str = "all") -> dict[str, Any]:
         ts_item["scoreCard"] = score_topic_suggestion(ts_item)
     topic_suggestions.sort(key=lambda x: (x.get("scoreCard") or {}).get("total", 0), reverse=True)
 
+    growth_intelligence = _build_growth_intelligence(all_items, snap_dates[-1] if snap_dates else "")
+
     return {
         "generatedAt": _now_str(),
         "activePlatform": active_filter,
@@ -434,6 +571,7 @@ def build_dashboard_payload(platform_filter: str = "all") -> dict[str, Any]:
         "prevSnapshotDate": snap_dates[-2] if len(snap_dates) >= 2 else "",
         "platforms": platform_cards,
         "platformInsights": platform_insights,
+        "growthIntelligence": growth_intelligence,
         "todayPublished": today_published,
         "tomorrowPlan": tomorrow_plan,
         "summaryLines": summary_lines[:3],

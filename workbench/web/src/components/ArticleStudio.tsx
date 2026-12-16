@@ -35,6 +35,8 @@ export const ArticleStudio: React.FC<Props> = ({
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [confirmArchive, setConfirmArchive] = useState(false);
+  const [archiving, setArchiving] = useState(false);
   const [ttBundle, setTtBundle] = useState<ToutiaoPublishBundle | null>(null);
   const [ttExporting, setTtExporting] = useState(false);
   const [ttForm, setTtForm] = useState<ArticleToutiaoMeta>({
@@ -203,6 +205,40 @@ export const ArticleStudio: React.FC<Props> = ({
     }
   };
 
+  const handleArchive = async () => {
+    setArchiving(true);
+    try {
+      const res = await api.saveArticleMeta(slug, { status: 'archived' });
+      setDetail((prev) =>
+        prev ? { ...prev, summary: { ...prev.summary, meta: res.meta } } : prev
+      );
+      setConfirmArchive(false);
+      onOverviewDirty();
+      onToast('📦 已归档文章，已从待发队列和排期中移出');
+      onBack();
+    } catch (err: any) {
+      onToast(`❌ 归档失败：${err.message}`);
+    } finally {
+      setArchiving(false);
+    }
+  };
+
+  const handleRestore = async () => {
+    setArchiving(true);
+    try {
+      const res = await api.saveArticleMeta(slug, { status: 'draft' });
+      setDetail((prev) =>
+        prev ? { ...prev, summary: { ...prev.summary, meta: res.meta } } : prev
+      );
+      onOverviewDirty();
+      onToast('↩️ 已恢复至公众号待发队列');
+    } catch (err: any) {
+      onToast(`❌ 恢复失败：${err.message}`);
+    } finally {
+      setArchiving(false);
+    }
+  };
+
   const handleExportToutiao = async () => {
     setTtExporting(true);
     try {
@@ -239,6 +275,9 @@ export const ArticleStudio: React.FC<Props> = ({
               ← 返回公众号队列
             </button>
             <span className="font-mono text-xs text-muted">articles/{slug}/</span>
+            {summary.meta.status === 'archived' && (
+              <span className="badge badge-neutral">已归档</span>
+            )}
             {summary.linkedEpisode && (
               <button
                 className="btn btn-sm"
@@ -260,6 +299,28 @@ export const ArticleStudio: React.FC<Props> = ({
           <button className="btn btn-sm" onClick={() => handleBuild(false)}>
             ⚙️ 构建 HTML
           </button>
+          {summary.meta.status === 'archived' ? (
+            <button className="btn btn-sm" onClick={handleRestore} disabled={archiving}>
+              {archiving ? '恢复中...' : '↩️ 恢复草稿'}
+            </button>
+          ) : confirmArchive ? (
+            <div className="confirm-inline">
+              <button className="btn btn-sm btn-danger-solid" onClick={handleArchive} disabled={archiving}>
+                {archiving ? '归档中...' : '确认归档'}
+              </button>
+              <button className="btn btn-sm btn-ghost" onClick={() => setConfirmArchive(false)} disabled={archiving}>
+                取消
+              </button>
+            </div>
+          ) : (
+            <button
+              className="btn btn-sm btn-ghost-danger"
+              onClick={() => setConfirmArchive(true)}
+              title="不发布了，归档移出待发队列并释放排期"
+            >
+              📦 归档
+            </button>
+          )}
           <button className="btn btn-primary" onClick={handleSave} disabled={saving}>
             {saving ? '保存中...' : '💾 保存修改'}
           </button>

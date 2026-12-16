@@ -30,10 +30,11 @@ export interface StandaloneToutiaoItem {
 }
 
 interface Props {
+  initialSlug?: string | null;
   onToast: (msg: string) => void;
 }
 
-export const ToutiaoStudio: React.FC<Props> = ({ onToast }) => {
+export const ToutiaoStudio: React.FC<Props> = ({ initialSlug, onToast }) => {
   const [items, setItems] = useState<StandaloneToutiaoItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
@@ -78,9 +79,13 @@ export const ToutiaoStudio: React.FC<Props> = ({ onToast }) => {
   }, [onToast]);
 
   useEffect(() => {
-    loadList();
+    loadList(initialSlug || undefined);
     api.getToutiaoBrowserStatus().then((r) => setHasBrowserProfile(Boolean(r.hasProfile))).catch(() => {});
   }, []);
+
+  useEffect(() => {
+    if (initialSlug) setActiveSlug(initialSlug);
+  }, [initialSlug]);
 
   useEffect(() => {
     if (activeSlug) loadDetail(activeSlug);
@@ -198,14 +203,18 @@ export const ToutiaoStudio: React.FC<Props> = ({ onToast }) => {
 
   return (
     <div className="flex-col gap-16">
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">🗞️ 头条号独立工作台（Leohang）</h1>
-          <div className="text-xs text-muted">
-            独立目录 toutiao_articles/ 与 out/toutiao/，与公众号物理隔离；定位可与公众号一致，文章严格不重复，安心吃头条原创与首发激励。
+      {/* Scheme A 统一顶栏 */}
+      <div className="dash-topbar mb-0">
+        <div className="dash-topbar-left">
+          <div className="dash-topbar-title-group">
+            <h1 className="dash-topbar-title">头条号工作台</h1>
+            <span className="dash-date-chip">Leohang · 独立首发池 ({items.length} 篇)</span>
           </div>
         </div>
         <div className="header-actions">
+          <span className={`badge ${hasBrowserProfile ? 'badge-ok' : 'badge-neutral'}`}>
+            {hasBrowserProfile ? '浏览器登录态已缓存' : '未缓存登录态'}
+          </span>
           <button className="btn btn-primary btn-sm" onClick={() => setShowCreate((v) => !v)}>
             + 新建头条文章
           </button>

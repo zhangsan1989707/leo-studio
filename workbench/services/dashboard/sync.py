@@ -573,8 +573,74 @@ def _collect_unified_items(
             "source": "workspace_local",
         })
 
+    # 2b. Toutiao (头条号独立目录 toutiao_articles/，与公众号 articles/ 物理隔离)
+    tt_articles = list_toutiao_articles_for_dashboard(ws_meta)
+    tt_cache = live_cache.get("toutiao") or {}
+    tt_live_items = tt_cache.get("items") or []
+    matched_tt_slugs: set[str] = set()
+    for raw in tt_live_items:
+        is_wtt = bool(raw.get("isGeneratedFromArticle")) or str(raw.get("contentType") or "") == "weitoutiao"
+        art = None if is_wtt else _match_article_for_mp(str(raw.get("title") or ""), tt_articles)
+        patch = dict(raw)
+        if not patch.get("updatedAt") and tt_cache.get("syncedAt"):
+            patch["updatedAt"] = tt_cache["syncedAt"]
+        if art and art["slug"] not in matched_tt_slugs:
+            slug = art["slug"]
+            matched_tt_slugs.add(slug)
+            item_id = f"tt_{slug}"
+            tm = ((art.get("meta") or {}).get("metrics") or {})
+            patch["id"] = item_id
+            patch["slug"] = slug
+            patch["linkType"] = "toutiao"
+            patch["category"] = _normalize_category(art.get("track"), str(raw.get("title") or art.get("title") or ""))
+            if art.get("coverUrl"):
+                patch["coverUrl"] = art["coverUrl"]
+            for extra_k in ("coverCtr", "revenueYuan", "rpm"):
+                if patch.get(extra_k) is None and tm.get(extra_k) is not None:
+                    patch[extra_k] = _safe_num(tm.get(extra_k))
+        else:
+            item_id = str(raw.get("id") or "")
+            patch["linkType"] = "toutiao"
+            patch["category"] = _normalize_category(art.get("track") if art else "", str(raw.get("title") or ""))
+        _upsert("toutiao", item_id, patch)
+
+    for art in tt_articles:
+        slug = art["slug"]
+        if slug in matched_tt_slugs:
+            continue
+        meta = art.get("meta") or {}
+        tm = meta.get("metrics") or {}
+        tt_status = str(meta.get("status") or "draft")
+        views = _safe_int(tm.get("views"))
+        has_tt_metrics = any(
+            v is not None
+            for v in (views, tm.get("likes"), tm.get("comments"), tm.get("shares"), tm.get("collects"), tm.get("coverCtr"), tm.get("revenueYuan"), tm.get("rpm"))
+        )
+        if tt_status != "published" and not has_tt_metrics:
+            continue
+        pub_at = str(meta.get("publishedAtBjt") or art.get("scheduleDateBjt") or "")
+        _upsert("toutiao", f"tt_{slug}", {
+            "title": art.get("title") or slug,
+            "slug": slug,
+            "linkType": "toutiao",
+            "category": _normalize_category(art.get("track"), art.get("title", "")),
+            "publishedAt": pub_at,
+            "publishedDate": pub_at[:10] if len(pub_at) >= 10 else "",
+            "coverUrl": art.get("coverUrl"),
+            "views": views,
+            "likes": _safe_int(tm.get("likes")),
+            "collects": _safe_int(tm.get("collects")),
+            "comments": _safe_int(tm.get("comments")),
+            "shares": _safe_int(tm.get("shares")),
+            "followersGain": _safe_int(tm.get("followersGain")),
+            "coverCtr": _safe_num(tm.get("coverCtr")),
+            "revenueYuan": _safe_num(tm.get("revenueYuan")),
+            "rpm": _safe_num(tm.get("rpm")),
+            "source": "workspace_local",
+        })
+
     # 3. Manual / Ingested items (never overwrite fresher live-synced metrics with stale manual entries)
-    live_sources = {"douyin_creator_browser", "wechat_mp_browser", "wechat_channels_browser", "wechat_mp_api", "douyin_open_cli"}
+    live_sources = {"douyin_creator_browser", "wechat_mp_browser", "wechat_channels_browser", "toutiao_creator_browser", "wechat_mp_api", "douyin_open_cli"}
     for plat_id, items_map in (manual_store or {}).items():
         if not isinstance(items_map, dict):
             continue
@@ -856,6 +922,56 @@ def _diagnose_item(item: dict[str, Any], med: dict[str, float | None], sample_si
             next_step = "持续观察 48h/7d 搜一搜长尾流量，在留言区置顶引导读者讨论。"
         return {"conclusion": conclusion, "highlight": highlight, "issue": issue, "nextStep": next_step}
 
+    # ---- 平台专属诊断：头条号（点击率 coverCtr + 阅读量 + 创作收益/RPM + 互动） ----
+    if plat == "toutiao":
+        m_views = med.get("views")
+        m_rpm = med.get("rpm")
+        ctr = _safe_num(item.get("coverCtr"))
+        rev = _safe_num(item.get("revenueYuan"))
+        if views is not None and m_views is not None:
+            if views >= max(1000, m_views * 2.0):
+                conclusion = f"头条破千爆款：阅读 {views:,}（中位数 {int(m_views):,}）" + (f"，点击率 {ctr}%" if ctr is not None else "") + "。"
+            elif ctr is not None and ctr < 4.0:
+                conclusion = f"头条点击率偏低（{ctr}%），阅读 {views:,}，需优化标题冲突感与 16:9 封面。"
+            elif views <= m_views * 0.7:
+                conclusion = f"未进二轮推荐：阅读 {views:,}（中位数 {int(m_views):,}），优先复盘标题和首图点击率。"
+            else:
+                conclusion = f"头条常规表现：阅读 {views:,}（中位数 {int(m_views):,}）。"
+        elif rev is not None:
+            conclusion = f"头条单篇收益 ¥{rev}（RPM {f'¥{rpm}' if rpm is not None else '--'}）。"
+        else:
+            conclusion = f"头条已记录基础数据（阅读 {views if views is not None else '--'}，互动分 {ws if ws is not None else '--'}）。"
+
+        highlights = []
+        if ctr is not None and ctr >= 8.0:
+            highlights.append(f"点击率达 {ctr}%（显著跑赢推荐流基准）")
+        if views is not None and views >= 1000:
+            highlights.append(f"单篇阅读破千（{views:,}），成功撬动推荐池")
+        if rev is not None and rev >= 5.0:
+            highlights.append(f"单篇收益 ¥{rev}" + (f"（RPM ¥{rpm}/千读）" if rpm is not None else ""))
+        if comments is not None and comments >= 5:
+            highlights.append(f"评论 {comments} 条，讨论热度利于二次推荐")
+        highlight = "；".join(highlights) if highlights else f"基础数据已入库（阅读 {views if views is not None else '--'}，收益 {f'¥{rev}' if rev is not None else '--'}）。"
+
+        issues = []
+        if ctr is not None and ctr < 4.0:
+            issues.append(f"点击率仅 {ctr}%，标题信息增量或 16:9 首图吸引力偏弱")
+        if views is not None and views >= 300 and (comments or 0) == 0:
+            issues.append("有基础阅读但 0 评论，结尾缺少争议/二选一互动提问")
+        if views is None:
+            issues.append("尚未录入头条后台阅读与点击率数据")
+        issue = "；".join(issues) if issues else "核心指标平稳，保持独立原创与头条首发节奏。"
+
+        if ctr is not None and ctr < 4.0:
+            next_step = "下篇保持零标题党前提下，把核心数字/对比放进前 15 字，配高对比度 16:9 实景首图拉高点击率。"
+        elif views is not None and views >= 1000:
+            next_step = "顺势用微头条拆出 1 条核心观点追更，并在评论区抛二选一问题承接长尾流量。"
+        elif views is None:
+            next_step = "点击「补录指标」或「导入/录入快照」填入阅读、点击率与收益后自动生成诊断。"
+        else:
+            next_step = "保持日更 1 篇独立原创 + 微头条联动，积累 5 篇以上后对比各选题 RPM。"
+        return {"conclusion": conclusion, "highlight": highlight, "issue": issue, "nextStep": next_step}
+
     # ---- 通用/自定义平台 ----
     if fpk is not None and med.get("followersPer1kViews") is not None:
         m_fpk = med["followersPer1kViews"]
@@ -902,6 +1018,23 @@ def _summarize_platform_totals(items: list[dict[str, Any]], platform_id: str, ex
     }
 
 
+def _seed_live_cache(date_str: str) -> dict[str, Any]:
+    """Load liveCache for date_str, carrying forward missing platform caches from the latest prior snapshot."""
+    cur_snap = load_snapshot(date_str) or {}
+    live_cache = dict(cur_snap.get("liveCache") or {})
+    for prev_date in reversed(list_snapshot_dates()):
+        if prev_date >= date_str:
+            continue
+        prev_snap = load_snapshot(prev_date) or {}
+        prev_cache = prev_snap.get("liveCache") or {}
+        if isinstance(prev_cache, dict) and prev_cache:
+            for pid, block in prev_cache.items():
+                if pid not in live_cache and block:
+                    live_cache[pid] = block
+            break
+    return live_cache
+
+
 def sync_platforms(target_platforms: list[str] | None = None) -> dict[str, Any]:
     """执行只读多平台同步并写入当日快照（out/analytics/snapshots/YYYY-MM-DD.json）。"""
     all_plats = list_platforms()
@@ -910,13 +1043,12 @@ def sync_platforms(target_platforms: list[str] | None = None) -> dict[str, Any]:
     now = _now_str()
     today = _today_str()
 
-    # Load previous live cache if present
-    today_snap = load_snapshot(today) or {}
-    live_cache = dict(today_snap.get("liveCache") or {})
+    # Load previous live cache if present (carrying forward from latest prior snapshot on a new day)
+    live_cache = _seed_live_cache(today)
     sync_results: dict[str, Any] = {}
 
-    # 优先通过 ego-browser 并行只读抓取三大创作者后台（拿到真实播放/阅读/完播/2s跳出/吸粉/总粉丝）
-    browser_targets = [p for p in targets if p in ("douyin", "wechat_mp", "wechat_channels")]
+    # 优先通过 ego-browser 并行只读抓取四大创作者后台（拿到真实播放/阅读/完播/2s跳出/CTR/吸粉/总粉丝）
+    browser_targets = [p for p in targets if p in ("douyin", "wechat_mp", "wechat_channels", "toutiao")]
     browser_results: dict[str, Any] = {}
     browser_err = ""
     if browser_targets:
@@ -1039,8 +1171,50 @@ def sync_platforms(target_platforms: list[str] | None = None) -> dict[str, Any]:
                 "fetchedCount": 0,
             }
 
+    if "toutiao" in targets:
+        tt_b = browser_results.get("toutiao")
+        if isinstance(tt_b, dict) and tt_b.get("ok"):
+            sync_results["toutiao"] = {
+                "lastSyncAt": now,
+                "status": tt_b.get("status") or "ok",
+                "message": tt_b.get("message") or "",
+                "missingFields": tt_b.get("missingFields") or [],
+                "fetchedCount": len(tt_b.get("items") or []),
+            }
+            live_cache["toutiao"] = {
+                "items": tt_b.get("items") or [],
+                "account": tt_b.get("account") or {},
+                "syncedAt": now,
+                "mode": "browser",
+            }
+        elif isinstance(tt_b, dict) and tt_b.get("status") == "auth_required":
+            sync_results["toutiao"] = {
+                "lastSyncAt": now,
+                "status": "auth_required",
+                "message": tt_b.get("message") or "头条号创作者后台未登录，请扫码后再同步",
+                "missingFields": tt_b.get("missingFields") or ["头条号实时数据(需扫码登录)"],
+                "fetchedCount": 0,
+            }
+        else:
+            with _DASH_LOCK:
+                has_manual_tt = bool((_load_manual_store_unlocked().get("toutiao") or {}))
+            sync_results["toutiao"] = {
+                "lastSyncAt": now,
+                "status": "local_only",
+                "message": (
+                    (tt_b.get("message") if isinstance(tt_b, dict) and tt_b.get("message") else "")
+                    or (
+                        "仅展示本地 toutiao_articles/ 与手动导入快照，未连接头条实时后台"
+                        if has_manual_tt
+                        else "仅汇总本地 toutiao_articles/，尚未同步头条实时后台"
+                    )
+                ),
+                "missingFields": ["头条后台实时同步(请登录头条号或粘贴导入)"],
+                "fetchedCount": 0,
+            }
+
     for pid in targets:
-        if pid not in ("douyin", "wechat_mp", "wechat_channels"):
+        if pid not in ("douyin", "wechat_mp", "wechat_channels", "toutiao"):
             sync_results[pid] = {
                 "lastSyncAt": now,
                 "status": "ok",
@@ -1102,6 +1276,7 @@ def ingest_items(platform_id: str, rows: list[dict[str, Any]], snapshot_date: st
     ws_meta = load_workspace_meta()
     episodes = list_all_episodes(ws_meta, slim=True)
     articles = list_all_articles(ws_meta)
+    tt_articles = list_toutiao_articles_for_dashboard(ws_meta) if platform_id == "toutiao" else []
 
     def _auto_match_id(title_str: str) -> tuple[str, str]:
         nt = re.sub(r"[\s\W_]+", "", (title_str or "").lower())
@@ -1118,6 +1293,11 @@ def ingest_items(platform_id: str, rows: list[dict[str, Any]], snapshot_date: st
                 at = re.sub(r"[\s\W_]+", "", str(art.get("title") or "").lower())
                 if at and (at == nt or (len(at) >= 6 and (at[:10] in nt or nt[:10] in at))):
                     return f"mp_{art['slug']}", art["slug"]
+        elif platform_id == "toutiao":
+            for art in tt_articles:
+                at = re.sub(r"[\s\W_]+", "", str(art.get("title") or "").lower())
+                if at and (at == nt or (len(at) >= 6 and (at[:10] in nt or nt[:10] in at))):
+                    return f"tt_{art['slug']}", art["slug"]
         return "", ""
 
     with _DASH_LOCK:
@@ -1137,6 +1317,8 @@ def ingest_items(platform_id: str, rows: list[dict[str, Any]], snapshot_date: st
             cur["platform"] = platform_id
             if matched_slug and not cur.get("slug"):
                 cur["slug"] = matched_slug
+            if platform_id == "toutiao" and not cur.get("linkType"):
+                cur["linkType"] = "toutiao"
             if title:
                 cur["title"] = title
             for str_k in ("slug", "category", "publishedAt", "publishedDate", "coverUrl", "url", "notes"):
@@ -1180,8 +1362,7 @@ def ingest_items(platform_id: str, rows: list[dict[str, Any]], snapshot_date: st
     ws_meta = load_workspace_meta()
     episodes = list_all_episodes(ws_meta, slim=True)
     articles = list_all_articles(ws_meta)
-    cur_snap = load_snapshot(date_str) or {}
-    live_cache = cur_snap.get("liveCache") or {}
+    live_cache = _seed_live_cache(date_str)
     with _DASH_LOCK:
         manual_account = _load_manual_account_unlocked()
     items = _collect_unified_items(ws_meta, episodes, articles, live_cache, manual_store)

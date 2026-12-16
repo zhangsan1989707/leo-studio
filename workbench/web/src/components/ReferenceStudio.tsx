@@ -481,13 +481,13 @@ export const ReferenceStudio: React.FC<ReferenceStudioProps> = ({
 
   return (
     <div>
-      <div className="page-header">
-        <div>
-          <div className="page-eyebrow">REFERENCE BREAKDOWN STUDIO</div>
-          <h1 className="page-title">拆解复刻 · 抖音/视频号下载与逐帧分析</h1>
-          <p className="page-subtitle">
-            支持粘贴抖音分享文案、微信视频号链接（weixin.qq.com/sph/...）或拖入本地视频，自动切镜抽帧并逐帧拆解节奏。
-          </p>
+      {/* Scheme A 统一顶栏 */}
+      <div className="dash-topbar">
+        <div className="dash-topbar-left">
+          <div className="dash-topbar-title-group">
+            <h1 className="dash-topbar-title">爆款拆解</h1>
+            <span className="dash-date-chip">参考库 {items.length} 条 · 逐帧切镜与分镜表</span>
+          </div>
         </div>
         <div className="header-actions">
           <button
@@ -506,10 +506,10 @@ export const ReferenceStudio: React.FC<ReferenceStudioProps> = ({
             disabled={wxBusy || !wxStatus?.installed}
             title="弹出浏览器扫码登录腾讯元宝，用于下载微信视频号原片"
           >
-            📱 视频号扫码登录
+            视频号扫码
           </button>
           <span className={`badge ${cookie?.formatValid ? 'badge-ok' : 'badge-warn'}`}>
-            {cookie?.formatValid ? '抖音 Cookie 已配' : '未配抖音 Cookie'}
+            {cookie?.formatValid ? '抖音 Cookie 就绪' : '未配 Cookie'}
           </span>
           <button
             className="btn btn-sm btn-douyin"
@@ -517,13 +517,13 @@ export const ReferenceStudio: React.FC<ReferenceStudioProps> = ({
             disabled={cookieBusy}
             title="弹出浏览器扫码登录抖音，自动提取并保存 Cookie"
           >
-            📱 抖音扫码登录
+            抖音扫码
           </button>
           <button className="btn btn-sm" onClick={() => setCookieModalOpen(true)}>
-            🍪 Cookie 设置
+            Cookie 设置
           </button>
           <button className="btn btn-sm btn-ghost" onClick={() => loadList(activeId)}>
-            刷新列表
+            刷新
           </button>
         </div>
       </div>

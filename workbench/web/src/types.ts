@@ -970,6 +970,55 @@ export interface DashboardTomorrowPlan {
   platforms: DashboardTomorrowPlatform[];
 }
 
+export interface DashboardGrowthPlatformRow {
+  platform: string;
+  name: string;
+  color: string;
+  count14d: number;
+  sampleStatus: string;
+  totalViews14d: number;
+  medianViews14d: number | null;
+  medianViews28d: number | null;
+  hitThreshold14d: number | null;
+  hitCount14d: number;
+  hitRatePct14d: number | null;
+}
+
+export interface DashboardGrowthIntelligence {
+  northStar14d: {
+    totalViews: number;
+    baselineTotalViews: number;
+    target12wViews: number;
+    multipleVsBaseline: number | null;
+    totalPosts: number;
+    hitCount: number;
+    hitRatePct: number;
+    targetHitRatePct: number;
+  };
+  platforms: DashboardGrowthPlatformRow[];
+  formatLock?: {
+    lockedFrom?: string;
+    lockedUntil?: string;
+    route?: string;
+  };
+  calibrationGate?: {
+    frozenUntilCalibrated?: boolean;
+    minSampleSize?: number;
+    winRatioVsControl?: number;
+  };
+  latestAudit?: {
+    snapshotDate?: string;
+    scorerCalibration?: Record<string, { sampleSize?: number; spearmanRho?: number | null; status?: string; note?: string }>;
+    experiments?: Array<{
+      id?: string;
+      name?: string;
+      platform?: string;
+      verdict?: string;
+      verdictLabel?: string;
+    }>;
+  };
+}
+
 export interface DashboardResponse {
   generatedAt: string;
   activePlatform: string;
@@ -980,6 +1029,7 @@ export interface DashboardResponse {
   todayPublished?: DashboardTodayPublished;
   tomorrowPlan?: DashboardTomorrowPlan;
   platformInsights?: DashboardPlatformInsight[];
+  growthIntelligence?: DashboardGrowthIntelligence;
   summaryLines: string[];
   kpis: {
     totalItems: number;

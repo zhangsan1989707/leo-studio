@@ -336,22 +336,55 @@ export const EventHub: React.FC<Props> = ({
 
   return (
     <div>
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">热点与观点</h1>
+      {/* Scheme A 统一顶栏 */}
+      <div className="dash-topbar">
+        <div className="dash-topbar-left">
+          <div className="dash-topbar-title-group">
+            <h1 className="dash-topbar-title">热点与观点</h1>
+            {hub?.fetchedAt && (
+              <span className="dash-date-chip">更新于 {formatTime(hub.fetchedAt)}</span>
+            )}
+          </div>
+          <div className="dash-seg" role="tablist">
+            <button
+              type="button"
+              className={`dash-seg-btn ${activeTab === 'hotTopics' ? 'active' : ''}`}
+              onClick={() => setActiveTab('hotTopics')}
+            >
+              热点事件 ({hub?.hotTopics?.length || 0})
+            </button>
+            <button
+              type="button"
+              className={`dash-seg-btn ${activeTab === 'daily' ? 'active' : ''}`}
+              onClick={() => setActiveTab('daily')}
+            >
+              今日日报 ({dailyItemCount})
+            </button>
+            <button
+              type="button"
+              className={`dash-seg-btn ${activeTab === 'selectedItems' ? 'active' : ''}`}
+              onClick={() => setActiveTab('selectedItems')}
+            >
+              精选快讯 ({hub?.selectedItems?.length || 0})
+            </button>
+            <button
+              type="button"
+              className={`dash-seg-btn ${activeTab === 'douyinHot' ? 'active' : ''}`}
+              onClick={() => setActiveTab('douyinHot')}
+            >
+              抖音热榜 ({hub?.douyinHot?.length || 0})
+            </button>
+          </div>
         </div>
         <div className="header-actions">
-          {hub?.fetchedAt && (
-            <span className="text-sm text-muted">更新于 {formatTime(hub.fetchedAt)}</span>
-          )}
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-sm btn-primary"
             onClick={() => loadHub(true)}
             disabled={refreshing}
           >
-            <IconRefresh size={14} />
-            {refreshing ? '刷新中...' : '刷新热点事件'}
+            <IconRefresh size={13} />
+            {refreshing ? '刷新中...' : '刷新热点'}
           </button>
         </div>
       </div>
@@ -380,43 +413,11 @@ export const EventHub: React.FC<Props> = ({
         <div className="event-hub-grid">
           {/* 左侧：事件流与筛选 */}
           <div className="event-feed-col">
-            <div className="toolbar mb-10">
-              <div className="pill-group">
-                <button
-                  type="button"
-                  className={`filter-pill ${activeTab === 'hotTopics' ? 'active' : ''}`}
-                  onClick={() => setActiveTab('hotTopics')}
-                >
-                  🔥 热点事件 ({hub?.hotTopics?.length || 0})
-                </button>
-                <button
-                  type="button"
-                  className={`filter-pill ${activeTab === 'daily' ? 'active' : ''}`}
-                  onClick={() => setActiveTab('daily')}
-                >
-                  📰 今日日报 ({dailyItemCount})
-                </button>
-                <button
-                  type="button"
-                  className={`filter-pill ${activeTab === 'selectedItems' ? 'active' : ''}`}
-                  onClick={() => setActiveTab('selectedItems')}
-                >
-                  ⚡ 精选快讯 ({hub?.selectedItems?.length || 0})
-                </button>
-                <button
-                  type="button"
-                  className={`filter-pill ${activeTab === 'douyinHot' ? 'active-douyin' : ''}`}
-                  onClick={() => setActiveTab('douyinHot')}
-                >
-                  📱 抖音热榜 ({hub?.douyinHot?.length || 0})
-                </button>
-              </div>
-            </div>
-
             <div className="search-row">
               <input
                 type="search"
-                className="input w-full"
+                className="input input-compact w-full"
+                style={{ height: 32 }}
                 placeholder="关键词过滤当前列表（如 OpenAI、加密、英伟达、热搜词...）"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

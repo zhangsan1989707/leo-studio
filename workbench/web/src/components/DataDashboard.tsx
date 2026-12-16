@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
 import { useStore } from '../store';
-import type { DashboardItem, DashboardResponse, DashboardTomorrowCandidate } from '../types';
+import type { DashboardItem, DashboardResponse, DashboardTodayItem, DashboardTomorrowCandidate } from '../types';
 import { CategoryBarChart, DailyTrendChart, PerformanceScatterChart, formatCompact } from './DashboardCharts';
 import { DashboardIngestModal } from './DashboardIngestModal';
 import { GradeBadge } from './GradeBadge';
@@ -13,6 +13,7 @@ type SortKey = 'followersPer1kViews' | 'views' | 'followersGain' | 'weightedScor
 interface Props {
   onOpenEpisode: (slug: string, tab?: 'script' | 'publish' | 'metrics') => void;
   onOpenArticle: (slug: string, tab?: 'edit' | 'publish') => void;
+  onOpenToutiao?: (slug?: string) => void;
   onCreateEpisodeFromTopic: (prefill: { slug?: string; title?: string; topic?: string; contentTrack?: string }) => void;
   onToast: (msg: string) => void;
 }
@@ -22,6 +23,58 @@ function readinessBadgeClass(readiness: string): string {
   if (readiness === 'ready') return 'badge-ok';
   if (readiness === 'needs_render' || readiness === 'needs_build') return 'badge-warn';
   return 'badge-neutral';
+}
+
+function readinessToneClass(readiness: string): string {
+  if (readiness === 'scheduled') return 'is-accent';
+  if (readiness === 'ready') return 'is-ok';
+  if (readiness === 'needs_render' || readiness === 'needs_build') return 'is-warn';
+  return '';
+}
+
+function extractTimeHHMM(raw?: string): string {
+  if (!raw) return '';
+  const m = raw.match(/\b(\d{2}:\d{2})\b/);
+  if (m) return m[1];
+  return raw.slice(11, 16) || raw;
+}
+
+function quotaToneClass(status?: string): string {
+  if (status === 'done') return 'tone-done';
+  if (status === 'scheduled') return 'tone-scheduled';
+  if (status === 'partial') return 'tone-partial';
+  return 'tone-todo';
+}
+
+function estimateQuotaPct(count: number, quota?: number, status?: string): number {
+  if (status === 'done') return 100;
+  if (quota && quota > 0) return Math.min(100, Math.round((count / quota) * 100));
+  if (status === 'scheduled') return 85;
+  if (count > 0) return 50;
+  return 0;
+}
+
+interface ActionTaskItem {
+  key: string;
+  source: 'today_draft' | 'candidate';
+  platformId: string;
+  platformName: string;
+  platformColor: string;
+  slotLabel: string;
+  timeWindow: string;
+  title: string;
+  category: string;
+  categoryColor: string;
+  coverUrl: string | null;
+  readiness: string;
+  readinessLabel: string;
+  summaryText: string;
+  tip?: string;
+  candidate?: DashboardTomorrowCandidate;
+  todayItem?: DashboardTodayItem;
+  backups?: DashboardTomorrowCandidate[];
+  dismissedCount?: number;
+  warning?: string;
 }
 
 function fmtDelta(n: number | null | undefined, suffix = ''): string {
@@ -54,6 +107,7 @@ function syncStatusBadge(status: string): { text: string; cls: string } {
 export const DataDashboard: React.FC<Props> = ({
   onOpenEpisode,
   onOpenArticle,
+  onOpenToutiao,
   onCreateEpisodeFromTopic,
   onToast,
 }) => {
@@ -80,6 +134,7 @@ export const DataDashboard: React.FC<Props> = ({
   const [modalTab, setModalTab] = useState<'ingest' | 'add_platform' | 'api_guide' | null>(null);
   const [recBusyKey, setRecBusyKey] = useState<string | null>(null);
   const [confirmArchiveKey, setConfirmArchiveKey] = useState<string | null>(null);
+  const [expandedBackups, setExpandedBackups] = useState<Record<string, boolean>>({});
 
   const episodeRefreshSignal = useStore((s) => s.episodeRefreshSignal);
 
@@ -142,6 +197,9 @@ export const DataDashboard: React.FC<Props> = ({
       completionRate: item.completionRate != null ? String(item.completionRate) : '',
       fiveSecRate: item.fiveSecRate != null ? String(item.fiveSecRate) : '',
       twoSecBounce: item.twoSecBounce != null ? String(item.twoSecBounce) : '',
+      coverCtr: item.coverCtr != null ? String(item.coverCtr) : '',
+      revenueYuan: item.revenueYuan != null ? String(item.revenueYuan) : '',
+      rpm: item.rpm != null ? String(item.rpm) : '',
       category: item.category || '其他',
       notes: item.notes || '',
     });
@@ -157,7 +215,7 @@ export const DataDashboard: React.FC<Props> = ({
         category: editForm.category || selectedItem.category,
         notes: editForm.notes ?? '',
       };
-      for (const k of ['views', 'followersGain', 'likes', 'collects', 'comments', 'shares', 'completionRate', 'fiveSecRate', 'twoSecBounce']) {
+      for (const k of ['views', 'followersGain', 'likes', 'collects', 'comments', 'shares', 'completionRate', 'fiveSecRate', 'twoSecBounce', 'coverCtr', 'revenueYuan', 'rpm']) {
         const raw = (editForm[k] || '').trim();
         if (raw !== '' && !Number.isNaN(Number(raw))) {
           patch[k] = Number(raw);
@@ -204,6 +262,146 @@ export const DataDashboard: React.FC<Props> = ({
     }
   };
 
+  const sortedTodayItems = useMemo(() => {
+    const items = dash?.todayPublished?.items || [];
+    const scoped = platform === 'all' ? items : items.filter((ti) => ti.platform === platform);
+    return [...scoped].sort((a, b) => extractTimeHHMM(b.publishedAt).localeCompare(extractTimeHHMM(a.publishedAt)));
+  }, [dash?.todayPublished?.items, platform]);
+
+  const platformQuotaCards = useMemo(() => {
+    const plats = dash?.platforms || [];
+    const summaryMap = new Map((dash?.todayPublished?.platformSummary || []).map((s) => [s.platform, s]));
+    const planMap = new Map((dash?.tomorrowPlan?.platforms || []).map((tp) => [tp.platform, tp]));
+    return plats.map((p) => {
+      const sum = summaryMap.get(p.id);
+      const plan = planMap.get(p.id);
+      const todayCount = sum?.count ?? 0;
+      const status = sum?.status || 'empty';
+      const statusLabel = sum?.statusLabel || '今日未发';
+      const pct = estimateQuotaPct(todayCount, plan?.dailyQuota, status);
+      const footParts: string[] = [];
+      if (plan?.pendingReadyCount != null) footParts.push(`就绪 ${plan.pendingReadyCount}`);
+      if (plan?.recommendedWindow) footParts.push(plan.recommendedWindow);
+      return {
+        id: p.id,
+        shortName: p.shortName || p.name,
+        name: p.name,
+        color: p.color,
+        totalWorks: p.stats.count,
+        todayCount,
+        status,
+        statusLabel,
+        pct,
+        footText: footParts.join(' · ') || p.description || p.sync.message,
+      };
+    });
+  }, [dash?.platforms, dash?.todayPublished?.platformSummary, dash?.tomorrowPlan?.platforms]);
+
+  const actionQueues = useMemo(() => {
+    const todayTasks: ActionTaskItem[] = [];
+    const tomorrowTasks: ActionTaskItem[] = [];
+    const seenToday = new Set<string>();
+
+    // 1. Surface today's draft_pushed / scheduled items at top of 今日待办发布
+    for (const ti of sortedTodayItems) {
+      if (ti.status === 'draft_pushed' || ti.status === 'scheduled') {
+        const dedupKey = `${ti.platform}:${ti.slug || ti.title}`;
+        seenToday.add(dedupKey);
+        const hhmm = extractTimeHHMM(ti.publishedAt);
+        todayTasks.push({
+          key: `draft:${ti.platform}:${ti.id}`,
+          source: 'today_draft',
+          platformId: ti.platform,
+          platformName: ti.platformName,
+          platformColor: ti.platformColor,
+          slotLabel: ti.status === 'draft_pushed' ? '今日草稿箱·待群发' : '今日定时·待确认',
+          timeWindow: hhmm ? `${hhmm} 已推送` : '今日待发布',
+          title: ti.title,
+          category: ti.category,
+          categoryColor: ti.categoryColor,
+          coverUrl: ti.coverUrl,
+          readiness: 'scheduled',
+          readinessLabel: ti.statusLabel || '待群发',
+          summaryText: ti.category
+            ? `${ti.category} · 今日已推入草稿箱，核对排版后即可直接群发`
+            : '今日已推入草稿箱，核对排版后即可直接群发',
+          todayItem: ti,
+        });
+      }
+    }
+
+    // 2. Partition tomorrowPlan platforms into 今日待办发布 vs 明日预排 (strictly omitting completed slots)
+    const plans = (dash?.tomorrowPlan?.platforms || []).filter(
+      (tp) => platform === 'all' || tp.platform === platform
+    );
+    for (const tp of plans) {
+      const isToday = tp.targetDay === 'today';
+      const targetBucket = isToday ? todayTasks : tomorrowTasks;
+      let attachedExtras = false;
+
+      if (tp.slots && tp.slots.length > 0) {
+        const pendingSlots = tp.slots.filter((s) => !s.done && s.candidate);
+        for (const slot of pendingSlots) {
+          const c = slot.candidate!;
+          const dedupKey = `${tp.platform}:${c.slug || c.title}`;
+          if (isToday && seenToday.has(dedupKey)) continue;
+          if (isToday) seenToday.add(dedupKey);
+          targetBucket.push({
+            key: `slot:${tp.platform}:${slot.slotId}:${c.slug || c.title}`,
+            source: 'candidate',
+            platformId: tp.platform,
+            platformName: tp.name,
+            platformColor: tp.color,
+            slotLabel: slot.slotLabel,
+            timeWindow: slot.timeWindow || tp.recommendedWindow,
+            title: c.title,
+            category: c.category,
+            categoryColor: c.categoryColor,
+            coverUrl: c.coverUrl,
+            readiness: c.readiness,
+            readinessLabel: c.readinessLabel,
+            summaryText: c.reasons?.[0] || tp.strategyHint,
+            tip: c.tip,
+            candidate: c,
+            backups: !attachedExtras ? tp.backups : undefined,
+            dismissedCount: !attachedExtras ? tp.dismissedCount : undefined,
+            warning: !attachedExtras ? tp.warning : undefined,
+          });
+          attachedExtras = true;
+        }
+      } else if (tp.primary) {
+        const c = tp.primary;
+        const dedupKey = `${tp.platform}:${c.slug || c.title}`;
+        if (!(isToday && seenToday.has(dedupKey))) {
+          if (isToday) seenToday.add(dedupKey);
+          targetBucket.push({
+            key: `primary:${tp.platform}:${c.slug || c.title}`,
+            source: 'candidate',
+            platformId: tp.platform,
+            platformName: tp.name,
+            platformColor: tp.color,
+            slotLabel: tp.primaryBadge || (isToday ? '今日首推' : '明日首推'),
+            timeWindow: tp.recommendedWindow,
+            title: c.title,
+            category: c.category,
+            categoryColor: c.categoryColor,
+            coverUrl: c.coverUrl,
+            readiness: c.readiness,
+            readinessLabel: c.readinessLabel,
+            summaryText: c.reasons?.[0] || tp.strategyHint,
+            tip: c.tip,
+            candidate: c,
+            backups: tp.backups,
+            dismissedCount: tp.dismissedCount,
+            warning: tp.warning,
+          });
+        }
+      }
+    }
+
+    return { todayTasks, tomorrowTasks };
+  }, [dash?.tomorrowPlan?.platforms, sortedTodayItems, platform]);
+
   if (loading && !dash) {
     return <div className="card p-48 text-center text-muted">正在加载多平台数据看板...</div>;
   }
@@ -232,6 +430,8 @@ export const DataDashboard: React.FC<Props> = ({
       onOpenArticle(c.slug, 'publish');
     } else if (c.actionType === 'open_article_edit' && c.slug) {
       onOpenArticle(c.slug, 'edit');
+    } else if (c.actionType === 'open_toutiao') {
+      onOpenToutiao?.(c.slug || undefined);
     } else {
       onCreateEpisodeFromTopic({
         slug: c.slug || undefined,
@@ -353,339 +553,587 @@ export const DataDashboard: React.FC<Props> = ({
     );
   };
 
+  const handleOpenTodayItem = (ti: DashboardTodayItem) => {
+    const found = allItems.find(
+      (x) => x.platform === ti.platform && (x.id === ti.id || (ti.slug && x.slug === ti.slug))
+    );
+    if (found) openDetail(found);
+    else if (ti.linkType === 'episode' && ti.slug) onOpenEpisode(ti.slug, 'publish');
+    else if (ti.linkType === 'article' && ti.slug) onOpenArticle(ti.slug, 'publish');
+    else if (ti.linkType === 'toutiao') onOpenToutiao?.(ti.slug || undefined);
+  };
+
+  const handleOpenTodayDraftPublish = (ti: DashboardTodayItem) => {
+    if (ti.linkType === 'article' && ti.slug) onOpenArticle(ti.slug, 'publish');
+    else if (ti.linkType === 'episode' && ti.slug) onOpenEpisode(ti.slug, 'publish');
+    else if (ti.linkType === 'toutiao') onOpenToutiao?.(ti.slug || undefined);
+    else handleOpenTodayItem(ti);
+  };
+
   return (
     <div className="dash-root">
-      {/* Header */}
-      <div className="page-header mb-16">
-        <div>
-          <div className="page-eyebrow">
-            {dash.latestSnapshotDate ? `最新快照 ${dash.latestSnapshotDate}` : '尚未生成快照'}
+      {/* Consolidated Single Top Bar (Scheme A: Linear Minimalist) */}
+      <div className="dash-topbar">
+        <div className="dash-topbar-left">
+          <div className="dash-topbar-title-group">
+            <h1 className="dash-topbar-title">今日总控台</h1>
+            <span className="dash-date-chip">
+              {dash.todayPublished?.dateLabel ||
+                (dash.latestSnapshotDate ? `最新快照 ${dash.latestSnapshotDate}` : '尚未生成快照')}
+            </span>
           </div>
-          <h1 className="page-title">今日总控台</h1>
+
+          <div className="dash-seg" role="tablist">
+            <button
+              type="button"
+              className={`dash-seg-btn ${subView === 'control' && controlMode === 'today' ? 'active' : ''}`}
+              onClick={() => {
+                setSubView('control');
+                setControlMode('today');
+              }}
+            >
+              今日决策
+            </button>
+            <button
+              type="button"
+              className={`dash-seg-btn ${subView === 'control' && controlMode === 'review' ? 'active' : ''}`}
+              onClick={() => {
+                setSubView('control');
+                setControlMode('review');
+              }}
+            >
+              数据复盘
+            </button>
+            <button
+              type="button"
+              className={`dash-seg-btn ${subView === 'works' ? 'active' : ''}`}
+              onClick={() => setSubView('works')}
+            >
+              作品 ({allItems.length})
+            </button>
+            <button
+              type="button"
+              className={`dash-seg-btn ${subView === 'categories' ? 'active' : ''}`}
+              onClick={() => setSubView('categories')}
+            >
+              分类 ({dash.categories.length})
+            </button>
+            <button
+              type="button"
+              className={`dash-seg-btn ${subView === 'data' ? 'active' : ''}`}
+              onClick={() => setSubView('data')}
+            >
+              散点趋势
+            </button>
+            {selectedItem && (
+              <button
+                type="button"
+                className={`dash-seg-btn ${subView === 'detail' ? 'active' : ''}`}
+                onClick={() => setSubView('detail')}
+              >
+                详情 · {selectedItem.title.slice(0, 8)}
+              </button>
+            )}
+          </div>
         </div>
+
         <div className="header-actions">
-          <button className="btn btn-primary" disabled={syncing} onClick={() => handleSync()}>
-            {syncing ? '⏳ 同步中...' : '🔄 一键同步数据'}
+          {platform !== 'all' && (
+            <button
+              type="button"
+              className="btn btn-sm btn-ghost"
+              onClick={() => {
+                setPlatform('all');
+                setCatFilter('all');
+              }}
+            >
+              ✕ 清除平台筛选
+            </button>
+          )}
+          <button className="btn btn-sm btn-primary" disabled={syncing} onClick={() => handleSync()}>
+            {syncing ? '⏳ 同步中...' : '🔄 一键同步'}
           </button>
-          <button className="btn" onClick={() => setModalTab('ingest')}>
-            📥 导入/录入快照
+          <button className="btn btn-sm" onClick={() => setModalTab('ingest')}>
+            📥 导入快照
           </button>
-          <button className="btn btn-ghost" onClick={() => setModalTab('add_platform')}>
-            ➕ 接入新平台
+          <button className="btn btn-sm btn-ghost" onClick={() => setModalTab('add_platform')}>
+            + 平台
           </button>
         </div>
       </div>
 
-      {/* Platform Switcher Bar */}
-      <div className="dash-platform-bar mb-16">
-        <button
-          className={`dash-plat-pill ${platform === 'all' ? 'active' : ''}`}
-          onClick={() => { setPlatform('all'); setCatFilter('all'); }}
-        >
-          <span>🌐 全部平台</span>
-          <span className="dash-plat-count">{dash.platforms.reduce((s, p) => s + p.stats.count, 0)}</span>
-        </button>
-        {dash.platforms.map((p) => (
-          <button
-            key={p.id}
-            className={`dash-plat-pill ${platform === p.id ? 'active' : ''}`}
-            onClick={() => { setPlatform(p.id); setCatFilter('all'); }}
-          >
-            <span className="dash-color-dot" style={{ background: p.color }} />
-            <span>{p.name}</span>
-            <span className="dash-plat-count">{p.stats.count}</span>
-          </button>
-        ))}
-        <button className="dash-plat-pill dash-plat-add" onClick={() => setModalTab('add_platform')}>
-          + 扩展平台
-        </button>
-      </div>
-
-      {/* Sub-Navigation Tabs (5 Views matching reference) */}
-      <div className="tabs mb-16">
-        <button className={`tab-btn ${subView === 'control' ? 'active' : ''}`} onClick={() => setSubView('control')}>
-          🧭 总控首页
-        </button>
-        <button className={`tab-btn ${subView === 'works' ? 'active' : ''}`} onClick={() => setSubView('works')}>
-          🎬 作品 ({allItems.length})
-        </button>
-        <button className={`tab-btn ${subView === 'categories' ? 'active' : ''}`} onClick={() => setSubView('categories')}>
-          🏷️ 分类 ({dash.categories.length})
-        </button>
-        <button className={`tab-btn ${subView === 'data' ? 'active' : ''}`} onClick={() => setSubView('data')}>
-          📈 数据与散点图
-        </button>
-        {selectedItem && (
-          <button className={`tab-btn ${subView === 'detail' ? 'active' : ''}`} onClick={() => setSubView('detail')}>
-            🔍 单条详情 · {selectedItem.title.slice(0, 12)}
-          </button>
-        )}
-      </div>
+      {/* 4-Platform Compact Quota Cards (clickable filter + daily quota bar) */}
+      {subView !== 'detail' && platformQuotaCards.length > 0 && (
+        <div className="dash-quota-grid">
+          {platformQuotaCards.map((pq) => {
+            const isActive = platform === pq.id;
+            return (
+              <button
+                key={pq.id}
+                type="button"
+                className={`dash-quota-card ${isActive ? 'active' : ''}`}
+                onClick={() => {
+                  setPlatform(isActive ? 'all' : pq.id);
+                  setCatFilter('all');
+                }}
+                title={isActive ? '点击取消筛选，查看全部平台' : `仅查看 ${pq.name}`}
+              >
+                <div className="dash-quota-head">
+                  <span className="dash-quota-name">
+                    <span className="dash-color-dot" style={{ background: pq.color }} />
+                    <span>{pq.shortName}</span>
+                    <span className="dash-quota-count">{pq.totalWorks}</span>
+                  </span>
+                  <span className={`dash-quota-pill ${quotaToneClass(pq.status)}`}>
+                    {pq.statusLabel}
+                  </span>
+                </div>
+                <div className="dash-quota-bar">
+                  <div
+                    className="dash-quota-bar-fill"
+                    style={{ width: `${pq.pct}%`, background: pq.color }}
+                  />
+                </div>
+                <div className="dash-quota-foot" title={pq.footText}>
+                  {pq.footText}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {/* ==================== 1. 总控首页 ==================== */}
       {subView === 'control' && (
         <div className="flex-col gap-20">
-          <div className="control-mode-bar">
-            <button
-              type="button"
-              className={`filter-pill ${controlMode === 'today' ? 'active' : ''}`}
-              onClick={() => setControlMode('today')}
-            >
-              🎯 今日决策
-            </button>
-            <button
-              type="button"
-              className={`filter-pill ${controlMode === 'review' ? 'active' : ''}`}
-              onClick={() => setControlMode('review')}
-            >
-              📊 数据复盘
-            </button>
-          </div>
-
-          {/* 今日已发 & 明日发什么（首屏一目了然） */}
+          {/* Scheme A: 7:3 Asymmetric Workspace (Left: Today Tasks + Tomorrow Plan | Right: Chronological Timeline) */}
           {controlMode === 'today' && (dash.todayPublished || dash.tomorrowPlan) && (
-            <div className="dash-brief-section">
-              {/* 今天发了什么 */}
-              {dash.todayPublished && (
-                <div className="card dash-today-card">
-                  <div className="flex justify-between items-center flex-wrap gap-10 mb-10">
-                    <div className="flex items-center gap-8 flex-wrap">
-                      <span className="fw-strong text-md">📅 今天发了什么</span>
-                      <span className="text-xs text-muted">{dash.todayPublished.dateLabel}</span>
-                      <span className={`badge ${dash.todayPublished.totalCount > 0 ? 'badge-ok' : 'badge-warn'}`}>
-                        今日共 {dash.todayPublished.totalCount} 条
+            <div className="dash-linear-grid">
+              {/* Left Primary Column */}
+              <div className="flex-col gap-20 min-w-0">
+                {/* 1. 今日待办发布 */}
+                <div>
+                  <div className="dash-section-head">
+                    <div className="dash-section-title-row">
+                      <h2 className="dash-section-title">今日待办发布</h2>
+                      <span className="dash-count-pill">
+                        {actionQueues.todayTasks.length} 条待执行
                       </span>
                     </div>
-                    <div className="dash-today-pills">
-                      {dash.todayPublished.platformSummary.map((ps) => (
-                        <span key={ps.platform} className={`dash-today-pill status-${ps.status}`}>
-                          <span className="dash-color-dot" style={{ background: ps.color }} />
-                          <span>{ps.name}</span>
-                          <span className="fw-medium">{ps.statusLabel}</span>
-                        </span>
-                      ))}
-                    </div>
+                    <span className="text-xs text-muted">
+                      仅显示今日未完成与草稿箱待群发 · 已完成槽位自动隐藏
+                    </span>
                   </div>
-                  {dash.todayPublished.items.length === 0 ? (
-                    <div className="text-sm text-muted">
-                      今天（北京时间 {dash.todayPublished.dateBjt}）暂未检测到已发布或已推送草稿的内容；如果你刚在手机/网页端发布，可点击右上角「一键同步数据」或在对应剧集/文章标记已发布。
+
+                  {actionQueues.todayTasks.length === 0 ? (
+                    <div className="card text-sm text-muted">
+                      🎉 {activePlatObj ? `${activePlatObj.shortName} ` : ''}今日发布指标已全部完成，可直接核对下方明日预排或前往「热点与观点」储备新选题。
                     </div>
                   ) : (
-                    <div className="dash-today-list">
-                      {dash.todayPublished.items.map((ti) => (
-                        <div
-                          key={`${ti.platform}:${ti.id}`}
-                          className="dash-today-row cursor-pointer"
-                          onClick={() => {
-                            const found = allItems.find((x) => x.platform === ti.platform && (x.id === ti.id || (ti.slug && x.slug === ti.slug)));
-                            if (found) openDetail(found);
-                            else if (ti.linkType === 'episode' && ti.slug) onOpenEpisode(ti.slug, 'publish');
-                            else if (ti.linkType === 'article' && ti.slug) onOpenArticle(ti.slug, 'publish');
-                          }}
-                        >
-                          <div className="dash-today-thumb">
-                            {ti.coverUrl ? <img src={ti.coverUrl} alt={ti.title} /> : ti.platformName}
-                          </div>
-                          <div className="flex-1 min-w-0 flex-col gap-4">
-                            <div className="flex items-center gap-6">
-                              <span className="badge" style={{ borderColor: ti.platformColor, color: ti.platformColor }}>
-                                {ti.platformName}
-                              </span>
-                              <span className={`badge ${ti.status === 'published' ? 'badge-ok' : 'badge-accent'}`}>
-                                {ti.statusLabel}
-                              </span>
-                              <span className="text-xs text-muted ml-auto nowrap">
-                                {ti.publishedAt ? ti.publishedAt.slice(11, 16) || ti.publishedAt : ''}
-                              </span>
+                    <div className="dash-task-list">
+                      {actionQueues.todayTasks.map((item) => {
+                        const cand = item.candidate;
+                        const cKey = cand ? candidateKey(item.platformId, cand) : item.key;
+                        const busy = recBusyKey === cKey;
+                        const canArchive =
+                          cand && (cand.kind === 'episode' || cand.kind === 'article') && Boolean(cand.slug);
+                        const backupsOpen = Boolean(expandedBackups[item.key]);
+
+                        return (
+                          <div key={item.key} className="dash-task-card">
+                            <div className="dash-task-main">
+                              <div className="dash-task-thumb">
+                                {item.coverUrl ? (
+                                  <img src={item.coverUrl} alt={item.title} />
+                                ) : (
+                                  item.platformName
+                                )}
+                              </div>
+
+                              <div className="dash-task-body">
+                                <div className="dash-task-meta">
+                                  <span className="dash-task-plat">
+                                    <span
+                                      className="dash-color-dot"
+                                      style={{ background: item.platformColor }}
+                                    />
+                                    {item.platformName}
+                                  </span>
+                                  <span className="badge badge-accent">{item.slotLabel}</span>
+                                  {item.timeWindow && (
+                                    <span className="dash-task-window">{item.timeWindow}</span>
+                                  )}
+                                  {cand?.scoreCard && <GradeBadge scoreCard={cand.scoreCard} compact />}
+                                  {item.category && (
+                                    <span className="text-xs text-muted">{item.category}</span>
+                                  )}
+                                </div>
+
+                                <div className="dash-task-title" title={item.title}>
+                                  {item.title}
+                                </div>
+
+                                <div className="dash-task-sub">
+                                  <span className={`dash-task-ready ${readinessToneClass(item.readiness)}`}>
+                                    ● {item.readinessLabel}
+                                  </span>
+                                  <span className="truncate" title={item.summaryText}>
+                                    {item.summaryText}
+                                  </span>
+                                </div>
+                              </div>
+
+                              <div className="dash-task-actions">
+                                {item.source === 'today_draft' && item.todayItem ? (
+                                  <button
+                                    type="button"
+                                    className="btn btn-sm btn-primary"
+                                    onClick={() => handleOpenTodayDraftPublish(item.todayItem!)}
+                                  >
+                                    去推送/群发
+                                  </button>
+                                ) : cand ? (
+                                  <>
+                                    <button
+                                      type="button"
+                                      className="btn btn-sm btn-primary"
+                                      disabled={busy}
+                                      onClick={() => handleCandidateAction(cand, item.platformId)}
+                                    >
+                                      {cand.actionLabel}
+                                    </button>
+                                    {confirmArchiveKey === cKey ? (
+                                      <div className="confirm-inline">
+                                        <button
+                                          type="button"
+                                          className="btn btn-sm btn-danger-solid"
+                                          disabled={busy}
+                                          onClick={() => handleArchiveCandidate(cand, item.platformId)}
+                                        >
+                                          确认归档
+                                        </button>
+                                        <button
+                                          type="button"
+                                          className="btn btn-sm btn-ghost"
+                                          disabled={busy}
+                                          onClick={() => setConfirmArchiveKey(null)}
+                                        >
+                                          取消
+                                        </button>
+                                      </div>
+                                    ) : (
+                                      <div className="dash-task-subactions">
+                                        <button
+                                          type="button"
+                                          className="dash-link-act"
+                                          disabled={busy}
+                                          onClick={() => handleDismissCandidate(cand, item.platformId)}
+                                          title="不想发这条？跳过并自动换下一条推荐"
+                                        >
+                                          {busy ? '...' : '换一条'}
+                                        </button>
+                                        {canArchive && (
+                                          <button
+                                            type="button"
+                                            className="dash-link-act danger"
+                                            disabled={busy}
+                                            onClick={() => setConfirmArchiveKey(cKey)}
+                                            title="彻底不发了，直接归档"
+                                          >
+                                            归档
+                                          </button>
+                                        )}
+                                        {item.backups && item.backups.length > 0 && (
+                                          <button
+                                            type="button"
+                                            className="dash-link-act"
+                                            onClick={() =>
+                                              setExpandedBackups((prev) => ({
+                                                ...prev,
+                                                [item.key]: !prev[item.key],
+                                              }))
+                                            }
+                                          >
+                                            {backupsOpen ? '收起备选' : `备选 (${item.backups.length})`}
+                                          </button>
+                                        )}
+                                        {(item.dismissedCount || 0) > 0 && (
+                                          <button
+                                            type="button"
+                                            className="dash-link-act"
+                                            disabled={recBusyKey === `restore:${item.platformId}`}
+                                            onClick={() => handleRestoreDismissed(item.platformId)}
+                                            title="恢复该平台被跳过的推荐"
+                                          >
+                                            恢复跳过 ({item.dismissedCount})
+                                          </button>
+                                        )}
+                                      </div>
+                                    )}
+                                  </>
+                                ) : null}
+                              </div>
                             </div>
-                            <div className="fw-medium text-base truncate" title={ti.title}>{ti.title}</div>
-                            <div className="text-xs text-muted flex gap-10">
-                              <span>{ti.category}</span>
-                              {ti.views != null && <span>播/读 {formatCompact(ti.views)}</span>}
-                              {ti.likes != null && <span>赞 {formatCompact(ti.likes)}</span>}
-                            </div>
+
+                            {item.warning && (
+                              <div className="alert-item alert-warn">{item.warning}</div>
+                            )}
+
+                            {backupsOpen && item.backups && item.backups.length > 0 && (
+                              <div className="dash-rec-backup-list">
+                                {item.backups.map((bk, idx) => (
+                                  <div key={`${bk.slug}-${idx}`} className="dash-rec-backup-row">
+                                    <div className="flex items-center gap-6 flex-1 min-w-0">
+                                      <GradeBadge scoreCard={bk.scoreCard} compact />
+                                      <span className={`badge ${readinessBadgeClass(bk.readiness)}`}>
+                                        {bk.readinessLabel}
+                                      </span>
+                                      <span className="truncate" title={bk.title}>
+                                        {bk.title}
+                                      </span>
+                                    </div>
+                                    {renderCandidateControls(bk, item.platformId, true)}
+                                  </div>
+                                ))}
+                              </div>
+                            )}
                           </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
                 </div>
-              )}
 
-              {/* 下一步发什么（今日未发优先 / 已发切明日） */}
-              {dash.tomorrowPlan && dash.tomorrowPlan.platforms.length > 0 && (
-                <div className="flex-col gap-10">
-                  <div className="flex justify-between items-center flex-wrap gap-8">
-                    <div className="flex items-center gap-8 flex-wrap">
-                      <span className="fw-strong text-md">{dash.tomorrowPlan.sectionTitle || '🚀 明天发什么（按平台推荐）'}</span>
-                      <span className="text-xs text-muted">{dash.tomorrowPlan.dateLabel}</span>
+                {/* 2. 明日预排（2列紧凑卡，与今日待办明确分区） */}
+                {actionQueues.tomorrowTasks.length > 0 && (
+                  <div>
+                    <div className="dash-section-head">
+                      <div className="dash-section-title-row">
+                        <h2 className="dash-section-title">明日预排</h2>
+                        <span className="dash-count-pill dash-count-pill-muted">
+                          {actionQueues.tomorrowTasks.length} 条预备
+                        </span>
+                      </div>
+                      <span className="text-xs text-muted">{dash.tomorrowPlan?.dateLabel}</span>
                     </div>
-                    <span className="text-xs text-muted">综合排期、成片/排版就绪度、新鲜度、爆款权重与历史类目效率自动排序</span>
-                  </div>
-                  <div className="dash-tomorrow-grid">
-                    {dash.tomorrowPlan.platforms.map((tp) => (
-                      <div
-                        key={tp.platform}
-                        className="dash-tomorrow-card"
-                        style={{ borderTopColor: tp.color }}
-                      >
-                        <div className="flex justify-between items-center gap-8">
-                          <div className="flex items-center gap-6 flex-wrap">
-                            <span className="dash-color-dot" style={{ background: tp.color }} />
-                            <span className="fw-strong text-md">{tp.name}</span>
-                            {tp.targetDateLabel && (
-                              <span className={`badge ${tp.targetDay === 'today' ? 'badge-ok' : 'badge-neutral'}`}>
-                                {tp.targetDateLabel}
+
+                    <div className="dash-tomorrow-compact-grid">
+                      {actionQueues.tomorrowTasks.map((item) => {
+                        const cand = item.candidate;
+                        return (
+                          <div key={item.key} className="dash-tomorrow-compact-card">
+                            <div className="flex-col gap-8">
+                              <div className="dash-task-meta">
+                                <span className="dash-task-plat">
+                                  <span
+                                    className="dash-color-dot"
+                                    style={{ background: item.platformColor }}
+                                  />
+                                  {item.platformName}
+                                </span>
+                                <span className="dash-task-window">{item.timeWindow}</span>
+                                {cand?.scoreCard && <GradeBadge scoreCard={cand.scoreCard} compact />}
+                                {(item.dismissedCount || 0) > 0 && (
+                                  <button
+                                    type="button"
+                                    className="dash-link-act ml-auto"
+                                    disabled={recBusyKey === `restore:${item.platformId}`}
+                                    onClick={() => handleRestoreDismissed(item.platformId)}
+                                  >
+                                    恢复跳过 ({item.dismissedCount})
+                                  </button>
+                                )}
+                              </div>
+                              <div className="dash-task-title" title={item.title}>
+                                {item.title}
+                              </div>
+                              <div className="text-xs text-muted truncate" title={item.summaryText}>
+                                {item.summaryText}
+                              </div>
+                            </div>
+
+                            <div className="dash-tomorrow-compact-foot">
+                              <span className={`dash-task-ready ${readinessToneClass(item.readiness)}`}>
+                                ● {item.readinessLabel}
                               </span>
-                            )}
-                            <span className="text-xs text-muted">就绪 {tp.pendingReadyCount}</span>
-                            {(tp.dismissedCount || 0) > 0 && (
-                              <button
-                                className="btn btn-sm btn-ghost"
-                                style={{ height: 22, padding: '0 6px', fontSize: 11 }}
-                                disabled={recBusyKey === `restore:${tp.platform}`}
-                                onClick={() => handleRestoreDismissed(tp.platform)}
-                                title="恢复该平台被跳过的推荐"
-                              >
-                                ↩️ 恢复已跳过 ({tp.dismissedCount})
-                              </button>
-                            )}
+                              {cand && renderCandidateControls(cand, item.platformId, true)}
+                            </div>
                           </div>
-                          <span className="text-xs text-muted font-mono">{tp.recommendedWindow}</span>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Right Secondary Column: Descending Chronological Today Timeline */}
+              <aside className="dash-timeline-card">
+                <div className="dash-section-head">
+                  <div className="dash-section-title-row">
+                    <h2 className="dash-section-title">今日发布动态</h2>
+                    <span className="dash-count-pill dash-count-pill-muted">
+                      共 {sortedTodayItems.length} 条
+                    </span>
+                  </div>
+                  <span className="text-xs text-muted">按时间倒序</span>
+                </div>
+
+                {sortedTodayItems.length === 0 ? (
+                  <div className="text-sm text-muted lh-normal">
+                    今天（{dash.todayPublished?.dateBjt || '北京时间'}）暂未检测到已发布或已推送草稿内容；刚在手机/网页端发布可点右上角「一键同步」。
+                  </div>
+                ) : (
+                  <div className="dash-timeline-list">
+                    {sortedTodayItems.map((ti) => (
+                      <div
+                        key={`${ti.platform}:${ti.id}`}
+                        className="dash-timeline-item"
+                        onClick={() => handleOpenTodayItem(ti)}
+                      >
+                        <span
+                          className="dash-timeline-dot"
+                          style={{ background: ti.platformColor }}
+                        />
+                        <div className="flex items-center gap-6">
+                          <span className="text-xs fw-strong" style={{ color: ti.platformColor }}>
+                            {ti.platformName}
+                          </span>
+                          <span
+                            className={`badge ${ti.status === 'published' ? 'badge-ok' : 'badge-accent'}`}
+                          >
+                            {ti.statusLabel}
+                          </span>
+                          <span className="text-xs text-muted font-mono ml-auto nowrap">
+                            {extractTimeHHMM(ti.publishedAt)}
+                          </span>
                         </div>
-
-                        <div className="text-xs text-muted">{tp.strategyHint}</div>
-
-                        {tp.warning && (
-                          <div className="alert-item alert-warn">{tp.warning}</div>
-                        )}
-
-                        {tp.slots && tp.slots.length > 0 ? (
-                          <div className="flex-col gap-10">
-                            {tp.slots.map((slot) => (
-                              <div key={slot.slotId} className="dash-rec-hero">
-                                <div className="flex justify-between items-center gap-6 flex-wrap">
-                                  <div className="flex items-center gap-6 flex-wrap">
-                                    <span className={`badge ${slot.done ? 'badge-ok' : 'badge-accent'}`}>
-                                      {slot.slotLabel}
-                                    </span>
-                                    <span className="text-xs text-muted font-mono">{slot.timeWindow}</span>
-                                    {slot.candidate && (
-                                      <>
-                                        <GradeBadge scoreCard={slot.candidate.scoreCard} compact />
-                                        <span className={`badge ${readinessBadgeClass(slot.candidate.readiness)}`}>
-                                          {slot.candidate.readinessLabel}
-                                        </span>
-                                      </>
-                                    )}
-                                  </div>
-                                  {slot.candidate && !slot.done && renderCandidateControls(slot.candidate, tp.platform)}
-                                </div>
-                                {slot.done ? (
-                                  <div className="dash-slot-done">✅ {slot.doneLabel || '本槽位今日已完成'}</div>
-                                ) : slot.candidate ? (
-                                  <>
-                                    <div className="dash-rec-hero-top">
-                                      <div className="dash-rec-thumb">
-                                        {slot.candidate.coverUrl ? (
-                                          <img src={slot.candidate.coverUrl} alt={slot.candidate.title} />
-                                        ) : (
-                                          tp.name
-                                        )}
-                                      </div>
-                                      <div className="flex-1 min-w-0 flex-col gap-4">
-                                        <div className="dash-rec-title" title={slot.candidate.title}>{slot.candidate.title}</div>
-                                        <div className="dash-rec-reasons">
-                                          {slot.candidate.reasons.map((r, idx) => (
-                                            <div key={idx}>• {r}</div>
-                                          ))}
-                                        </div>
-                                      </div>
-                                    </div>
-                                    {slot.candidate.tip && (
-                                      <div className="dash-rec-tip">💡 {slot.candidate.tip}</div>
-                                    )}
-                                  </>
-                                ) : (
-                                  <div className="text-xs text-muted">
-                                    {slot.emptyHint || '暂无待发候选，建议前往「事件与观点」新建内容。'}
-                                  </div>
-                                )}
-                              </div>
-                            ))}
-                          </div>
-                        ) : tp.primary ? (
-                          <div className="dash-rec-hero">
-                            <div className="flex justify-between items-center gap-6">
-                              <div className="flex items-center gap-6 flex-wrap">
-                                <span className={`badge ${tp.targetDay === 'today' ? 'badge-ok' : 'badge-accent'}`}>
-                                  {tp.primaryBadge || '明日首推'}
-                                </span>
-                                <GradeBadge scoreCard={tp.primary.scoreCard} compact />
-                                <span className={`badge ${readinessBadgeClass(tp.primary.readiness)}`}>
-                                  {tp.primary.readinessLabel}
-                                </span>
-                                <span className="flex items-center gap-4 text-xs text-muted">
-                                  <span className="dash-color-dot" style={{ background: tp.primary.categoryColor }} />
-                                  {tp.primary.category}
-                                </span>
-                              </div>
-                              {renderCandidateControls(tp.primary, tp.platform)}
-                            </div>
-                            <div className="dash-rec-hero-top">
-                              <div className="dash-rec-thumb">
-                                {tp.primary.coverUrl ? (
-                                  <img src={tp.primary.coverUrl} alt={tp.primary.title} />
-                                ) : (
-                                  tp.name
-                                )}
-                              </div>
-                              <div className="flex-1 min-w-0 flex-col gap-4">
-                                <div className="dash-rec-title" title={tp.primary.title}>{tp.primary.title}</div>
-                                <div className="dash-rec-reasons">
-                                  {tp.primary.reasons.map((r, idx) => (
-                                    <div key={idx}>• {r}</div>
-                                  ))}
-                                </div>
-                              </div>
-                            </div>
-                            {tp.primary.tip && (
-                              <div className="dash-rec-tip">💡 {tp.primary.tip}</div>
-                            )}
-                          </div>
-                        ) : (
-                          <div className="card-subtle text-sm text-muted">
-                            暂无待发候选，建议前往「事件与观点」或「爆款选题库」新建内容。
-                          </div>
-                        )}
-
-                        {tp.backups.length > 0 && (
-                          <div className="dash-rec-backup-list">
-                            <div className="text-xs text-muted">备选推荐（{tp.backups.length}）</div>
-                            {tp.backups.map((bk, idx) => (
-                              <div key={`${bk.slug}-${idx}`} className="dash-rec-backup-row">
-                                <div className="flex items-center gap-6 flex-1 min-w-0">
-                                  <GradeBadge scoreCard={bk.scoreCard} compact />
-                                  <span className={`badge ${readinessBadgeClass(bk.readiness)}`}>
-                                    {bk.readinessLabel}
-                                  </span>
-                                  <span className="truncate" title={bk.title}>{bk.title}</span>
-                                </div>
-                                {renderCandidateControls(bk, tp.platform, true)}
-                              </div>
-                            ))}
-                          </div>
-                        )}
+                        <div className="dash-timeline-title" title={ti.title}>
+                          {ti.title}
+                        </div>
+                        <div className="flex items-center gap-10 text-xs text-muted">
+                          <span>{ti.category}</span>
+                          {ti.views != null && <span>播/读 {formatCompact(ti.views)}</span>}
+                          {ti.likes != null && <span>赞 {formatCompact(ti.likes)}</span>}
+                        </div>
                       </div>
                     ))}
                   </div>
-                </div>
-              )}
+                )}
+              </aside>
             </div>
           )}
 
           {/* 分平台增长杠杆洞察 + 今日总结 + 核心 KPI + 平台卡片（数据复盘视图） */}
           {controlMode === 'review' && (<>
+          {dash.growthIntelligence && (
+            <div className="card flex-col gap-12">
+              <div className="flex justify-between items-center flex-wrap gap-8">
+                <div className="flex items-center gap-8 flex-wrap">
+                  <span className="fw-strong text-md">🧭 Growth Intelligence · 14天北极星与爆款率</span>
+                  {dash.growthIntelligence.formatLock?.lockedUntil && (
+                    <span className="badge badge-accent">
+                      格式冻结至 {dash.growthIntelligence.formatLock.lockedUntil}
+                    </span>
+                  )}
+                  {dash.growthIntelligence.calibrationGate?.frozenUntilCalibrated && (
+                    <span className="badge badge-warn">
+                      权重标定锁（需 n≥{dash.growthIntelligence.calibrationGate.minSampleSize ?? 5} 且 ≥{dash.growthIntelligence.calibrationGate.winRatioVsControl ?? 1.3}×）
+                    </span>
+                  )}
+                </div>
+                <span className="text-xs text-muted">
+                  {dash.growthIntelligence.formatLock?.route || '方案A（个人主理人极客路线）'}
+                </span>
+              </div>
+
+              <div className="kpi-grid mb-0">
+                <div className="kpi-card cursor-default">
+                  <div className="kpi-label">14 天总播/读（北极星）</div>
+                  <div className="kpi-value">{formatCompact(dash.growthIntelligence.northStar14d.totalViews)}</div>
+                  <div className="kpi-hint">
+                    较基线 {formatCompact(dash.growthIntelligence.northStar14d.baselineTotalViews)} 为{' '}
+                    <span className="fw-medium">
+                      {dash.growthIntelligence.northStar14d.multipleVsBaseline ?? '--'}×
+                    </span>
+                    （12周目标 {formatCompact(dash.growthIntelligence.northStar14d.target12wViews)}）
+                  </div>
+                </div>
+                <div className="kpi-card cursor-default">
+                  <div className="kpi-label">14 天爆款率（≥5× 平台中位）</div>
+                  <div className="kpi-value">{dash.growthIntelligence.northStar14d.hitRatePct}%</div>
+                  <div className="kpi-hint">
+                    {dash.growthIntelligence.northStar14d.hitCount} / {dash.growthIntelligence.northStar14d.totalPosts} 条 · 目标 ≥{dash.growthIntelligence.northStar14d.targetHitRatePct}%
+                  </div>
+                </div>
+                <div className="kpi-card cursor-default">
+                  <div className="kpi-label">发前评分标定（Spearman ρ）</div>
+                  <div className="kpi-value text-base font-mono">
+                    {dash.growthIntelligence.latestAudit?.scorerCalibration?.douyin?.spearmanRho != null
+                      ? `抖 ${dash.growthIntelligence.latestAudit.scorerCalibration.douyin.spearmanRho}`
+                      : '待标定'}
+                    {' / '}
+                    {dash.growthIntelligence.latestAudit?.scorerCalibration?.wechat_channels?.spearmanRho != null
+                      ? `视 ${dash.growthIntelligence.latestAudit.scorerCalibration.wechat_channels.spearmanRho}`
+                      : '待标定'}
+                  </div>
+                  <div className="kpi-hint">发前预测与发后真实表现已解耦（目标 ρ ≥ 0.30）</div>
+                </div>
+                <div className="kpi-card cursor-default">
+                  <div className="kpi-label">进行中周批次实验</div>
+                  <div className="kpi-value">
+                    {(dash.growthIntelligence.latestAudit?.experiments || []).length} 组
+                  </div>
+                  <div className="kpi-hint">
+                    {dash.growthIntelligence.latestAudit?.snapshotDate
+                      ? `最新审计 ${dash.growthIntelligence.latestAudit.snapshotDate}`
+                      : '运行 daily_growth_audit.py 更新'}
+                  </div>
+                </div>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>平台</th>
+                      <th>14天样本</th>
+                      <th>14天总播/读</th>
+                      <th>14天中位</th>
+                      <th>28天中位</th>
+                      <th>爆款线 (5×)</th>
+                      <th>爆款数 / 爆款率</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {dash.growthIntelligence.platforms.map((gp) => (
+                      <tr key={gp.platform} className="cursor-pointer" onClick={() => setPlatform(gp.platform)}>
+                        <td>
+                          <span className="flex items-center gap-6 fw-medium">
+                            <span className="dash-color-dot" style={{ background: gp.color }} />
+                            {gp.name}
+                          </span>
+                        </td>
+                        <td>
+                          <span className="font-mono">{gp.count14d}</span>{' '}
+                          <span className={`badge ${gp.sampleStatus === 'ok' ? 'badge-ok' : 'badge-warn'}`}>
+                            {gp.sampleStatus}
+                          </span>
+                        </td>
+                        <td className="font-mono">{formatCompact(gp.totalViews14d)}</td>
+                        <td className="font-mono">{gp.medianViews14d != null ? formatCompact(gp.medianViews14d) : '--'}</td>
+                        <td className="font-mono">{gp.medianViews28d != null ? formatCompact(gp.medianViews28d) : '--'}</td>
+                        <td className="font-mono">{gp.hitThreshold14d != null ? formatCompact(gp.hitThreshold14d) : '--'}</td>
+                        <td className="font-mono">
+                          {gp.hitCount14d} ({gp.hitRatePct14d != null ? `${gp.hitRatePct14d}%` : '--'})
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
           {dash.platformInsights && dash.platformInsights.length > 0 && (
             <div className="flex-col gap-10">
               <div className="flex justify-between items-center flex-wrap gap-8">
@@ -779,15 +1227,15 @@ export const DataDashboard: React.FC<Props> = ({
             </div>
             <div className="kpi-card cursor-default">
               <div className="kpi-label">
-                {platform === 'wechat_mp' ? '流量主累计收入 / RPM' : '累计总互动（赞/藏/评/转）'}
+                {platform === 'wechat_mp' ? '流量主累计收入 / RPM' : platform === 'toutiao' ? '头条累计收益 / RPM' : '累计总互动（赞/藏/评/转）'}
               </div>
               <div className="kpi-value">
-                {platform === 'wechat_mp' && kpis.totalRevenueYuan != null
+                {(platform === 'wechat_mp' || platform === 'toutiao') && kpis.totalRevenueYuan != null
                   ? `¥${kpis.totalRevenueYuan}`
                   : formatCompact(kpis.totalInteractions)}
               </div>
               <div className="kpi-hint">
-                {platform === 'wechat_mp' && kpis.medianRpm != null
+                {(platform === 'wechat_mp' || platform === 'toutiao') && kpis.medianRpm != null
                   ? `中位 RPM ¥${kpis.medianRpm}/千读`
                   : kpis.deltaInteractions != null
                   ? `昨日互动 ${fmtDelta(kpis.deltaInteractions)}`
@@ -1305,6 +1753,11 @@ export const DataDashboard: React.FC<Props> = ({
                     📝 打开文章工作台
                   </button>
                 )}
+                {selectedItem.linkType === 'toutiao' && onOpenToutiao && (
+                  <button className="btn btn-sm btn-primary" onClick={() => onOpenToutiao(selectedItem.slug || undefined)}>
+                    🗞️ 打开头条工作台
+                  </button>
+                )}
                 <button className="btn btn-sm btn-ghost" onClick={() => setSubView('works')}>
                   ← 返回作品列表
                 </button>
@@ -1345,11 +1798,19 @@ export const DataDashboard: React.FC<Props> = ({
                 </div>
               </div>
               <div className="kpi-card cursor-default">
-                <div className="kpi-label">{selectedItem.platform === 'wechat_mp' ? '流量主 RPM' : '完播率'}</div>
+                <div className="kpi-label">
+                  {selectedItem.platform === 'wechat_mp' ? '流量主 RPM' : selectedItem.platform === 'toutiao' ? '点击率 / 收益' : '完播率'}
+                </div>
                 <div className="kpi-value">
                   {selectedItem.platform === 'wechat_mp'
                     ? selectedItem.rpm != null
                       ? `¥${selectedItem.rpm}`
+                      : '--'
+                    : selectedItem.platform === 'toutiao'
+                    ? selectedItem.coverCtr != null
+                      ? `${selectedItem.coverCtr}%`
+                      : selectedItem.revenueYuan != null
+                      ? `¥${selectedItem.revenueYuan}`
                       : '--'
                     : selectedItem.completionRate != null
                     ? `${selectedItem.completionRate}%`
@@ -1360,6 +1821,10 @@ export const DataDashboard: React.FC<Props> = ({
                     ? selectedItem.ranks?.rpm
                       ? `排名 #${selectedItem.ranks.rpm.rank} / ${selectedItem.ranks.rpm.total}`
                       : '暂无 RPM 排名'
+                    : selectedItem.platform === 'toutiao'
+                    ? selectedItem.revenueYuan != null
+                      ? `收益 ¥${selectedItem.revenueYuan}${selectedItem.rpm != null ? ` · RPM ¥${selectedItem.rpm}` : ''}`
+                      : '可在补录指标填入点击率与收益'
                     : selectedItem.ranks?.completionRate
                     ? `排名 #${selectedItem.ranks.completionRate.rank} / ${selectedItem.ranks.completionRate.total}`
                     : '暂无完播排名'}
@@ -1378,9 +1843,17 @@ export const DataDashboard: React.FC<Props> = ({
                     ['collects', '收藏'],
                     ['comments', '评论'],
                     ['shares', '转发 / 分享'],
-                    ['completionRate', '完播率 (%)'],
-                    ['fiveSecRate', '5秒完播率 (%)'],
-                    ['twoSecBounce', '2秒跳出率 (%)'],
+                    ...(selectedItem.platform === 'toutiao' || selectedItem.platform === 'wechat_mp'
+                      ? [
+                          ['coverCtr', '点击率 CTR (%)'],
+                          ['revenueYuan', '收益 (¥)'],
+                          ['rpm', '千次阅读单价 RPM (¥)'],
+                        ]
+                      : [
+                          ['completionRate', '完播率 (%)'],
+                          ['fiveSecRate', '5秒完播率 (%)'],
+                          ['twoSecBounce', '2秒跳出率 (%)'],
+                        ]),
                   ].map(([k, label]) => (
                     <div className="field" key={k}>
                       <label className="field-label">{label}</label>

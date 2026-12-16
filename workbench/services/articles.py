@@ -342,6 +342,8 @@ def build_bjt_schedule_strip(articles: list[dict[str, Any]], days: int = 7) -> l
     for art in articles:
         if art.get("targetPlatform") == "toutiao":
             continue
+        if (art.get("meta") or {}).get("status") == "archived":
+            continue
         d = str(art.get("scheduleDateBjt") or "").strip()
         if d:
             by_date.setdefault(d, []).append({

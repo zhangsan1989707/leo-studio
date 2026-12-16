@@ -1,21 +1,45 @@
 ## 执行单 (HANDOFF)
 
 ### 1. 目标
-仅执行一次三平台（抖音开放平台/创作者后台、微信视频号助手、微信公众号后台）实时只读数据同步，刷新 `2026-12-15` 最新快照供桌面端 Gemini 深度复盘，**禁止修改任何业务代码或发布内容**。
+配合 `leo-studio` 2.0（阶段 0–5 已全部落地并通过代码回归）完成三项**严格只读 / 本地重启**收尾操作：
+1. 重启 `:4180` 本地工作台并执行四平台「一键同步数据」与每日诊断，使刚修复的 `scripts/browser_dashboard_sync.py` 与阶段 4 新打包的「Growth Intelligence · 14天北极星与爆款率」前端卡片生效（修复视频号 `recommend48h` 错映射、修复抖音 `s.play_count` vs `m.view_count` 口径冲突、将头条号 `toutiao` 正式并入当日快照）。
+2. 在抖音创作者中心**只读**核查两条播放异常作品（`7717500841699183922`、`7715619360248778025`）是否存在审核、重复内容或限流提示，脱敏写入 `out/analytics/douyin_anomaly_check.json`。
 
 ### 2. 文件变更
-无（同步脚本会自动更新 `out/_dashboard/` 当日快照）。
+- `out/analytics/snapshots/YYYY-MM-DD.json`（由工作台一键同步自动刷新）
+- `out/analytics/daily_diagnosis.json` & `out/analytics/daily_diagnosis.md`（由 `daily_growth_audit.py` 自动刷新）
+- `out/analytics/douyin_anomaly_check.json`（新建/覆盖，仅记录脱敏状态与提示文案，严禁含 Cookie/Token）
 
 ### 3. 终端命令
-按顺序执行（在 `/Users/USER/project/leo-studio` 目录下）：
-1. `npm run dashboard:sync`
+在 `/Users/USER/project/leo-studio` 目录执行：
+```bash
+npm run workbench:restart
+/opt/homebrew/bin/python3.13 scripts/dashboard_sync.py
+/opt/homebrew/bin/python3.13 scripts/daily_growth_audit.py
+```
 
 ### 4. 浏览器 / 桌面操作
-- 若终端命令运行过程中提示抖音/视频号/公众号某平台登录态失效或需扫码：仅打开对应创作者后台页面并**暂停等待用户手动扫码**，不要尝试自动绕过或重复重试。
-- 登录态恢复后，重新执行一次 `npm run dashboard:sync`。
-- 如三平台均自动同步成功，则无需打开浏览器。
+1. 如 `dashboard_sync.py` 返回某平台 `auth_required`，提示用户扫码后再重试（绝不绕过验证）。
+2. 通过 `ego-browser` 只读打开 `https://creator.douyin.com/creator-micro/content/manage`，定位以下两条作品（严禁点击编辑/删除/隐藏/置顶等任何写操作）：
+   - `7717500841699183922`（标题含「12.3万星神器！让AI自己打开网页替你干活」）
+   - `7715619360248778025`（标题含「6.2万星神器！本地免费克隆声音配音」）
+3. 记录页面上显示的真实播放量、状态标签、以及是否有「不适宜推荐 / 审核中 / 搬运重复 / 仅粉丝可见」等任何异常提示，按如下 JSON 格式写入 `/Users/USER/project/leo-studio/out/analytics/douyin_anomaly_check.json`：
+```json
+{
+  "checkedAtBjt": "YYYY-MM-DD HH:MM:SS",
+  "items": [
+    {
+      "awemeId": "7717500841699183922",
+      "title": "...",
+      "uiViews": null,
+      "statusTag": "...",
+      "warningNotice": null
+    }
+  ]
+}
+```
+4. 完成后关闭临时 TaskSpace，保留用户原窗口不变。
 
 ### 5. 验收标准
-- `npm run dashboard:sync` 退出码为 `0`，输出中 `douyin`、`wechat_channels`、`wechat_mp` 状态均为 `ok`，并生成最新时间戳的 `2026-12-15` 快照。
-- 完成后仅回传终端最后 20 行同步摘要即可，不要展开分析（分析交回桌面端 Gemini 完成）。
-- 若报错，立即停止并仅回传核心错误日志与相关 30 行代码。
+- `out/analytics/dashboard_registry.json` 中 `douyin`、`wechat_channels`、`wechat_mp`、`toutiao` 四平台均完成同步（头条已入快照）；视频号最新条目 `recommend48h` 为 `null`。
+- `out/analytics/douyin_anomaly_check.json` 生成且为合法 JSON，不含任何凭据或 Cookie。

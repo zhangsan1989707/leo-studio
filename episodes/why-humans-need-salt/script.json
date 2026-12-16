@@ -1,0 +1,293 @@
+{
+  "slug": "why-humans-need-salt",
+  "title": "为什么人三天不吃盐就没劲，可野生动物一辈子不做饭却活得好好的？",
+  "shortTitle": "为什么人必须吃盐而动物不用",
+  "coverTitle": [
+    "人缺盐就发软",
+    "动物却不用"
+  ],
+  "coverImage": "episodes/why-humans-need-salt/images/salt-hero.jpg",
+  "coverChips": [
+    {
+      "icon": "🧂",
+      "label": "神经电信号",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🐐",
+      "label": "峭壁舔盐",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "💦",
+      "label": "汗腺漏钠",
+      "color": "#F87171"
+    },
+    {
+      "icon": "🧬",
+      "label": "进化反差",
+      "color": "#34D399"
+    }
+  ],
+  "topic": "为什么人类每天都要炒菜放盐，缺盐会虚弱抽筋，而自然界的动物似乎从来不吃盐？拆解食肉与食草动物的隐蔽补盐方式、人类发达汗腺与农耕饮食带来的钠流失机制，以及进化留给现代人的咸味悖论。",
+  "tags": [
+    "冷知识",
+    "生物科普",
+    "进化心理学",
+    "生活常识",
+    "科学图鉴"
+  ],
+  "pinQuestion": "你平时吃饭偏清淡，还是无咸不欢？评论区聊聊你的口味习惯！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "leohang·现象背面",
+  "accountTag": "PHENOMENA",
+  "theme": "dark_psych",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "daily_hack",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "sources": [
+    "https://finance.sina.com.cn/tech/roll/2024-08-08/doc-inchwpiq2121766.shtml",
+    "https://www.sohu.com/a/580304523_100146324"
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "为什么人几天不吃盐就发软，可野外的狮子老虎一辈子不做饭却活得好好的？",
+      "visual": {
+        "kicker": "现象背面 · 生物进化冷知识",
+        "emphasis": [
+          "几天不吃盐",
+          "发软",
+          "活得好好的"
+        ],
+        "redWords": [
+          "发软"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/why-humans-need-salt/images/salt-hero.jpg",
+            "episodes/why-humans-need-salt/images/ibex-salt-cliff.jpg"
+          ],
+          "fallbackImage": "episodes/why-humans-need-salt/images/salt-hero.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🧂 动物真的从来不吃盐吗？",
+          "muted": true,
+          "src": "episodes/why-humans-need-salt/videos/broll-01.mp4"
+        },
+        "lines": [
+          {
+            "text": "人几天不吃盐就浑身发软？",
+            "tone": "white",
+            "at": "发软"
+          },
+          {
+            "text": "野生动物不炒菜怎么活下来的？",
+            "tone": "yellow",
+            "at": "活得好好的"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "发软",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "活得好好的",
+            "volume": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-collage-animals",
+      "type": "collage",
+      "narration": "其实你被骗了！所有哺乳动物都靠钠离子传神经信号。食肉动物直接从猎物血肉补盐，食草动物甚至敢爬垂直峭壁去舔矿盐！",
+      "visual": {
+        "kicker": "动物界的隐秘补盐术",
+        "bgImage": "episodes/why-humans-need-salt/images/ibex-salt-cliff.jpg",
+        "emphasis": [
+          "被骗了",
+          "钠离子",
+          "猎物血肉",
+          "垂直峭壁"
+        ],
+        "redWords": [
+          "垂直峭壁"
+        ],
+        "collage": {
+          "masthead": "现象背面 · 生命机制",
+          "issue": "BIO TRUTH 01",
+          "headline": "动物不是不吃盐，只是吃得比人更拼命",
+          "subhead": "钠离子是所有哺乳动物神经与肌肉的刚需",
+          "palette": "dark",
+          "stamp": {
+            "text": "全员刚需",
+            "at": "钠离子"
+          },
+          "items": [
+            {
+              "tag": "食肉动物 · 现成补给",
+              "title": "狮子老虎不用找盐，猎物血液和肌肉自带充足钠盐",
+              "stat": "血肉自带",
+              "src": "episodes/why-humans-need-salt/images/lion-prey.jpg",
+              "at": "猎物血肉"
+            },
+            {
+              "tag": "食草动物 · 玩命舔盐",
+              "title": "植物几乎不含钠，野羊会冒险爬峭壁舔岩石盐渍，牧场也要放舔盐砖",
+              "stat": "峭壁舔盐",
+              "src": "episodes/why-humans-need-salt/images/ibex-salt-cliff.jpg",
+              "at": "垂直峭壁"
+            }
+          ],
+          "summary": {
+            "text": "没有钠离子，神经冲动与肌肉收缩都会直接停摆",
+            "at": "钠离子"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "猎物血肉",
+            "volume": 0.5
+          },
+          {
+            "kind": "hit",
+            "at": "垂直峭壁",
+            "volume": 0.65
+          }
+        ]
+      },
+      "prePauseFrames": 6
+    },
+    {
+      "id": "scene-3-media-human",
+      "type": "media",
+      "narration": "但人类踩中了两个漏盐开关：农耕后主食变成低钠谷物，加上全身发达汗腺，一场暴汗就把盐分顺着汗液冲走！",
+      "visual": {
+        "kicker": "人类独有的双重漏盐体质",
+        "title": "农耕低钠主食 + 全身汗腺散热",
+        "titleAt": "漏盐开关",
+        "bgImage": "episodes/why-humans-need-salt/images/human-sweat.jpg",
+        "emphasis": [
+          "漏盐开关",
+          "低钠谷物",
+          "发达汗腺",
+          "顺着汗液冲走"
+        ],
+        "redWords": [
+          "顺着汗液冲走"
+        ],
+        "media": {
+          "src": "episodes/why-humans-need-salt/images/human-sweat.jpg",
+          "aspect": "16:9",
+          "badge": "💦 人类是哺乳动物里的散热与排汗冠军",
+          "caption": "汗液带走大量氯化钠，谷物饮食又补不回来，迫使人类到处找盐矿",
+          "pan": "zoom-in",
+          "at": "发达汗腺"
+        },
+        "explain": {
+          "text": "最早的盐湖采盐可追溯到六千至八千年前，盐甚至一度成为硬通货",
+          "at": "顺着汗液冲走"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "发达汗腺",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-media-paradox",
+      "type": "media",
+      "narration": "真相是，大脑把咸味锁成了顶级奖赏，可今天重口外卖泛滥，当年救命的嗜咸本能反倒让你盐摄入超标！",
+      "visual": {
+        "kicker": "藏在餐桌上的进化错配",
+        "title": "当年的救命本能，今天的甜蜜陷阱",
+        "titleAt": "顶级奖赏",
+        "bgImage": "episodes/why-humans-need-salt/images/salt-hero.jpg",
+        "emphasis": [
+          "顶级奖赏",
+          "嗜咸本能",
+          "盐摄入超标"
+        ],
+        "redWords": [
+          "盐摄入超标"
+        ],
+        "engagePrompt": {
+          "text": "👍 点个「推荐」存进科普收藏夹 · 转给爱吃重口味的家人 👇",
+          "at": "盐摄入超标",
+          "icon": "🧂",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/why-humans-need-salt/images/salt-hero.jpg",
+          "aspect": "16:9",
+          "badge": "🧬 身体还活在缺盐的远古，餐桌早已进入高盐时代",
+          "caption": "下次想多撒一勺盐时，记得那是百万年前的生存警报在替你下单",
+          "pan": "zoom-in",
+          "at": "嗜咸本能"
+        },
+        "explain": {
+          "text": "看懂日常现象背后的进化逻辑，吃得明白才更自在",
+          "at": "盐摄入超标"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "盐摄入超标",
+            "volume": 0.5
+          }
+        ]
+      },
+      "prePauseFrames": 6
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "你平时偏清淡还是偏重口？下期想看哪个日常反常识真相，评论区点题！",
+      "visual": {
+        "kicker": "leohang·现象背面",
+        "bgImage": "episodes/why-humans-need-salt/images/salt-hero.jpg",
+        "emphasis": [
+          "偏清淡还是偏重口",
+          "反常识真相",
+          "评论区点题"
+        ],
+        "engagePrompt": {
+          "text": "点个「推荐」👍 · 评论区留下你想拆解的日常为什么 👇",
+          "at": "评论区点题",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "动物也必须补盐：肉食靠血肉，草食靠舔盐碱与矿石",
+            "tone": "yellow"
+          },
+          {
+            "text": "人类更缺盐：谷物低钠 + 全身汗腺排汗流失快",
+            "tone": "cyan"
+          },
+          {
+            "text": "进化错配：远古救命的嗜咸本能，遇上了廉价食盐时代",
+            "tone": "green"
+          }
+        ],
+        "question": "你家餐桌是偏清淡还是无咸不欢？还想看哪类日常“为什么”，评论区告诉我！",
+        "cta": "点个「推荐」👍 · 关注 leohang·现象背面"
+      }
+    }
+  ]
+}

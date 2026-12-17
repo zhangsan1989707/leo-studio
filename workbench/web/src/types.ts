@@ -65,6 +65,7 @@ export interface RenderInfo {
   coverUrl: string | null;
   landscapeCoverUrl?: string | null;
   extraCovers?: { label: string; name: string; url: string }[];
+  reviewSheets?: { name: string; url: string }[];
 }
 
 export interface PlatformPublish {
@@ -114,7 +115,7 @@ export interface EpisodeMeta {
 export interface EpisodeSummary {
   slug: string;
   dirSlug: string;
-  pipeline?: 'remotion' | 'y2d';
+  pipeline?: 'remotion' | 'y2d' | 'docu';
   title: string;
   shortTitle: string;
   topic: string;
@@ -205,7 +206,10 @@ export interface TaskRecord {
     | 'ref-download'
     | 'ref-analyze'
     | 'ref-cookie-login'
-    | 'wx-login';
+    | 'wx-login'
+    | 'docu-sfx'
+    | 'docu-review'
+    | 'docu-studio';
   slug: string;
   label: string;
   status: 'queued' | 'running' | 'done' | 'error' | 'cancelled';
@@ -226,6 +230,9 @@ export interface PublishCopy {
   tags: string[];
   tagsLine: string;
   pinQuestion: string;
+  followupComment?: string;
+  chaptersText?: string;
+  bgmTip?: string;
 }
 
 export interface ArticleAssetItem {
@@ -454,6 +461,8 @@ export interface EpisodeDetailResponse {
   summary: EpisodeSummary;
   script: Record<string, any>;
   publishInfoText: string;
+  wechatPublishInfoText?: string;
+  docuNotes?: string;
   publishCopy?: PublishCopy;
   sceneTimings: Record<string, number>;
   viralScore?: ViralScoreReport | null;

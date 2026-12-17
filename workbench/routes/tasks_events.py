@@ -33,7 +33,7 @@ from services.episodes import (
     list_all_episodes,
     slim_episode_summary,
 )
-from services.storage import atomic_write_json, load_workspace_meta, resolve_out_dir
+from services.storage import DOCU_ENGINE_DIR, atomic_write_json, load_workspace_meta, resolve_out_dir
 from services.tasks import cancel_task, find_running_task, get_task_snapshot, list_recent_tasks, start_task
 from services.wechat_mp import get_mp_status
 
@@ -161,7 +161,10 @@ async def start_render(request: web.Request) -> web.Response:
         sp, pipeline = _find_episode_script(slug)
         if not sp:
             return json_err(f"找不到剧集 {slug}", 404)
-        if pipeline == "y2d":
+        if pipeline == "docu":
+            cmd = ["/opt/homebrew/bin/npm", "--prefix", str(DOCU_ENGINE_DIR), "run", "render", "--", slug]
+            label = f"横屏纪录片全流程(docu) · {slug}"
+        elif pipeline == "y2d":
             y2d_entry = str(ROOT_DIR / "scripts" / "y2d" / "pipeline.py")
             if body.get("checkOnly"):
                 cmd, label = [Y2D_PYTHON, y2d_entry, "check", "--script", str(sp)], f"合规质检(y2d) · {slug}"
@@ -197,7 +200,14 @@ async def start_cover(request: web.Request) -> web.Response:
             return json_err(f"找不到剧集 {slug}", 404)
         out_dir, _, _, _ = resolve_out_dir(slug)
         out_dir.mkdir(parents=True, exist_ok=True)
-        if pipeline == "y2d":
+        if pipeline == "docu":
+            num = slug[:3]
+            cmd = [
+                "bash", "-lc",
+                f'export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH" && cd "{DOCU_ENGINE_DIR}" && npx remotion still Ep{num}Cover "{out_dir}/cover.png" --log=error && npx remotion still Ep{num}CoverLandscape "{out_dir}/cover-landscape.png" --log=error',
+            ]
+            label = f"重渲双封面 3:4+4:3 (docu) · {slug}"
+        elif pipeline == "y2d":
             cmd = [Y2D_PYTHON, str(ROOT_DIR / "scripts" / "y2d" / "pipeline.py"), "package", "--script", str(sp), "--covers-only"]
             label = f"重出四尺寸封面(y2d) · {slug}"
         else:
@@ -258,12 +268,52 @@ async def start_batch_render(request: web.Request) -> web.Response:
         return json_err(f"启动批量渲染失败: {exc}", 500)
 
 
-async def start_studio(_request: web.Request) -> web.Response:
+async def start_docu_sfx(request: web.Request) -> web.Response:
     try:
+        body = await read_json_body(request)
+        slug = str(body.get("slug") or "").strip()
+        sp, pipeline = _find_episode_script(slug)
+        if not sp or pipeline != "docu":
+            return json_err(f"剧集 {slug} 不是横屏纪录片(docu)产线", 400)
+        cmd = ["/opt/homebrew/bin/npm", "--prefix", str(DOCU_ENGINE_DIR), "run", "sfx", "--", slug]
+        rec = start_task("docu-sfx", slug, f"重合成帧级音效(docu) · {slug}", cmd, on_complete=_on_episode_task_done(slug))
+        return json_ok({"ok": True, "task": rec.to_dict()})
+    except Exception as exc:
+        return json_err(f"启动音效合成失败: {exc}", 500)
+
+
+async def start_docu_review(request: web.Request) -> web.Response:
+    try:
+        body = await read_json_body(request)
+        slug = str(body.get("slug") or "").strip()
+        sp, pipeline = _find_episode_script(slug)
+        if not sp or pipeline != "docu":
+            return json_err(f"剧集 {slug} 不是横屏纪录片(docu)产线", 400)
+        cmd = ["/opt/homebrew/bin/npm", "--prefix", str(DOCU_ENGINE_DIR), "run", "review", "--", slug]
+        rec = start_task("docu-review", slug, f"生成总览自查图(docu) · {slug}", cmd, on_complete=_on_episode_task_done(slug))
+        return json_ok({"ok": True, "task": rec.to_dict()})
+    except Exception as exc:
+        return json_err(f"启动截帧自查失败: {exc}", 500)
+
+
+async def start_studio(request: web.Request) -> web.Response:
+    try:
+        body = await read_json_body(request)
+        pipeline = str(body.get("pipeline") or "remotion").strip().lower()
+        if pipeline == "docu":
+            running = find_running_task("docu-studio")
+            if running:
+                return json_ok({"ok": True, "task": running, "url": "http://localhost:3001"})
+            cmd = [
+                "bash", "-lc",
+                f'export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH" && cd "{DOCU_ENGINE_DIR}" && npx remotion studio --port 3001',
+            ]
+            rec = start_task("docu-studio", "docu-studio", "横屏纪录片 Remotion Studio (:3001)", cmd)
+            return json_ok({"ok": True, "task": rec.to_dict(), "url": "http://localhost:3001"})
         running = find_running_task("studio")
         if running:
             return json_ok({"ok": True, "task": running, "url": "http://localhost:3000"})
-        rec = start_task("studio", "studio", "Remotion Studio 预览服务", ["npm", "run", "studio"])
+        rec = start_task("studio", "studio", "Remotion Studio 预览服务", ["/opt/homebrew/bin/npm", "run", "studio"])
         return json_ok({"ok": True, "task": rec.to_dict(), "url": "http://localhost:3000"})
     except Exception as exc:
         return json_err(f"启动 Remotion Studio 失败: {exc}", 500)
@@ -372,6 +422,8 @@ def setup_task_and_event_routes(app: web.Application) -> None:
     app.router.add_post("/api/tasks/batch-render", start_batch_render)
     app.router.add_post("/api/tasks/studio", start_studio)
     app.router.add_post("/api/tasks/y2d-clip", start_y2d_clip)
+    app.router.add_post("/api/tasks/docu-sfx", start_docu_sfx)
+    app.router.add_post("/api/tasks/docu-review", start_docu_review)
     app.router.add_get("/api/trends", get_trends)
     app.router.add_post("/api/trends/refresh", refresh_trends)
     app.router.add_get("/api/events/hub", get_events_hub)

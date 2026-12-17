@@ -41,7 +41,7 @@ from services.dashboard import start_dashboard_auto_sync_loop  # noqa: E402
 from services.douyin_cli import _trigger_scheduled_douyin_job  # noqa: E402
 from services.douyin_scheduler import start_scheduler_loop  # noqa: E402
 from services.references import REFERENCES_DIR  # noqa: E402
-from services.storage import resolve_out_dir  # noqa: E402
+from services.storage import DOCU_ENGINE_DIR, DOCU_OUT_DIR, resolve_out_dir  # noqa: E402
 from services.tasks import cleanup_running_tasks  # noqa: E402
 
 
@@ -59,7 +59,11 @@ async def media_out(request: web.Request) -> web.StreamResponse:
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", slug):
         raise web.HTTPBadRequest(text="Invalid slug")
     out_dir, _, _, _ = resolve_out_dir(slug)
-    if not out_dir.resolve().is_relative_to(OUT_DIR.resolve()):
+    resolved_out = out_dir.resolve()
+    if not (
+        resolved_out.is_relative_to(OUT_DIR.resolve())
+        or resolved_out.is_relative_to(DOCU_OUT_DIR.resolve())
+    ):
         raise web.HTTPForbidden(text="Forbidden")
     target = safe_under(out_dir, fname)
     if not target:
@@ -110,6 +114,7 @@ def create_app() -> web.Application:
     app.router.add_get("/media/toutiao/{tail:.+}", lambda r: media_static(TOUTIAO_ARTICLES_DIR, True, r))
     app.router.add_get("/media/out-toutiao/{tail:.+}", lambda r: media_static(OUT_TOUTIAO_DIR, True, r))
     app.router.add_get("/media/references/{tail:.+}", lambda r: media_static(REFERENCES_DIR, True, r))
+    app.router.add_get("/media/docu-assets/{tail:.+}", lambda r: media_static(DOCU_ENGINE_DIR / "public" / "assets", True, r))
     app.router.add_get("/media/out/{slug}/{tail:.+}", media_out)
 
     # 业务 API 路由

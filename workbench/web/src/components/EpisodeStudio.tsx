@@ -46,7 +46,7 @@ interface Props {
   onFetchGithubAssets: (slug: string, repoUrl: string) => void;
   onStartY2dClip: (payload: { slug: string; start: number; end: number; line1: string; line2: string; tag?: string }) => void;
   onCleanY2dTemp: (slug: string) => void;
-  onOpenStudio: () => void;
+  onOpenStudio: (pipeline?: 'remotion' | 'docu') => void;
   onOverviewDirty: () => void;
   onTaskStarted?: (task: TaskRecord) => void;
 }
@@ -118,7 +118,10 @@ export const EpisodeStudio: React.FC<Props> = ({
         setDraft(res.script);
         setRawJsonText(JSON.stringify(res.script, null, 2));
         setRawJsonErr(null);
-        setRawJsonMode(res.summary.pipeline === 'y2d');
+        setRawJsonMode(res.summary.pipeline === 'y2d' || res.summary.pipeline === 'docu');
+        if (res.summary.pipeline === 'docu') {
+          setVideoAspect('landscape');
+        }
         setDirty(false);
         dirtyRef.current = false;
         setLiveVal(res.summary.validation);
@@ -264,6 +267,7 @@ export const EpisodeStudio: React.FC<Props> = ({
           ? {
               ...prev,
               publishInfoText: res.publishInfoText,
+              wechatPublishInfoText: res.wechatPublishInfoText ?? prev.wechatPublishInfoText,
               publishCopy: res.publishCopy ?? prev.publishCopy,
             }
           : prev
@@ -348,6 +352,7 @@ export const EpisodeStudio: React.FC<Props> = ({
 
   const { summary } = detail;
   const isY2d = summary.pipeline === 'y2d';
+  const isDocu = summary.pipeline === 'docu';
   const val = liveVal || summary.validation;
   const copyData = detail.publishCopy;
   const effectiveDouyinTitle = copyData?.douyinTitle || String(draft.title || '');
@@ -485,9 +490,9 @@ export const EpisodeStudio: React.FC<Props> = ({
             <IconFolder size={13} />
             打开目录
           </button>
-          <button className="btn btn-sm" onClick={onOpenStudio}>
+          <button className="btn btn-sm" onClick={() => onOpenStudio(isDocu ? 'docu' : 'remotion')}>
             <IconFilm size={13} />
-            Studio
+            {isDocu ? 'Docu Studio' : 'Studio'}
           </button>
           <button
             className={`btn btn-sm ${dirty ? 'btn-primary' : ''}`}
@@ -526,8 +531,8 @@ export const EpisodeStudio: React.FC<Props> = ({
           )}
         </button>
         <button className={`tab-btn ${tab === 'media' ? 'active' : ''}`} onClick={() => setTab('media')}>
-          🎞 素材槽位 & 2秒换BGM
-          {summary.assets.missingClips > 0 && (
+          {isDocu ? '🎞 质检抽帧 & Foley 音效' : '🎞 素材槽位 & 2秒换BGM'}
+          {!isDocu && summary.assets.missingClips > 0 && (
             <span className="badge badge-warn">缺 {summary.assets.missingClips}</span>
           )}
         </button>
@@ -546,21 +551,37 @@ export const EpisodeStudio: React.FC<Props> = ({
           <div className="flex-col gap-16">
             <div className="flex justify-between items-center">
               <span className="fw-strong text-md">
-                {isY2d ? '海外复刻脚本 (dub_script.json · 16:9 y2d 产线)' : '基础配置与发布元数据'}
+                {isY2d
+                  ? '海外复刻脚本 (dub_script.json · 16:9 y2d 产线)'
+                  : isDocu
+                  ? '知识纪录片脚本 (script.json · 16:9 docu 产线)'
+                  : '基础配置与发布元数据'}
               </span>
-              {!isY2d && (
+              {!isY2d && !isDocu && (
                 <button
                   className="btn btn-sm"
                   onClick={() => {
                     setRawJsonMode((v) => !v);
                     setRawJsonText(JSON.stringify(draft, null, 2));
                     setRawJsonErr(null);
-                                          }}
+                  }}
                 >
                   {rawJsonMode ? '📋 切回混合表单模式' : '{ } 切换整篇原始 JSON'}
                 </button>
               )}
             </div>
+
+            {isDocu && detail.docuNotes && (
+              <div className="card flex-col gap-8">
+                <div className="flex justify-between items-center">
+                  <span className="fw-strong text-sm">📝 制作笔记 & 考据 (notes.md)</span>
+                  <button className="btn btn-sm" onClick={() => copyText(detail.docuNotes || '', 'notes.md')}>复制笔记</button>
+                </div>
+                <pre className="textarea textarea-mono" style={{ whiteSpace: 'pre-wrap', maxHeight: 280, overflow: 'auto', margin: 0 }}>
+                  {detail.docuNotes}
+                </pre>
+              </div>
+            )}
 
             {rawJsonMode ? (
               <div className="card">
@@ -580,7 +601,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                       const parsed = JSON.parse(txt);
                       setDraft(parsed);
                       setRawJsonErr(null);
-                                                  setDirty(true);
+                      setDirty(true);
                     } catch (err: any) {
                       setRawJsonErr(err.message);
                     }
@@ -922,7 +943,7 @@ export const EpisodeStudio: React.FC<Props> = ({
               </div>
             </div>
 
-            {!isY2d && liveViral && (
+            {!isY2d && !isDocu && liveViral && (
               <div className="card">
                 <div className="flex justify-between items-center mb-10">
                   <div className="flex items-center gap-8">
@@ -1031,35 +1052,109 @@ export const EpisodeStudio: React.FC<Props> = ({
         </div>
       )}
 
-      {/* ================= TAB 2: Veo 素材 & 2秒换BGM ================= */}
+      {/* ================= TAB 2: Veo 素材 & 2秒换BGM / Docu 质检与 Foley 音效 ================= */}
       {tab === 'media' && (
-        <Suspense fallback={<div className="card p-24 text-muted">加载素材与换 BGM 面板...</div>}>
-          <MediaTab
-            slug={slug}
-            summary={summary}
-            bgmCatalog={bgmCatalog}
-            initialBgmId={swapBgmId}
-            initialBgmVol={swapBgmVol}
-            hasVerticalVideo={hasVerticalVideo}
-            hasLandscapeVideo={hasLandscapeVideo}
-            effectiveVideoAspect={effectiveVideoAspect}
-            activeVideoUrl={activeVideoUrl || null}
-            onVideoAspectChange={setVideoAspect}
-            onFetchGithubAssets={onFetchGithubAssets}
-            onStartSwapBgm={onStartSwapBgm}
-            onUploadComplete={(res) => {
-              setDetail((prev) =>
-                prev ? { ...prev, summary: { ...prev.summary, assets: res.assets }, script: res.script } : prev
-              );
-              if (!dirty) {
-                setDraft(res.script);
-                setRawJsonText(JSON.stringify(res.script, null, 2));
-              }
-            }}
-            onCopyText={copyText}
-            onToast={onToast}
-          />
-        </Suspense>
+        isDocu ? (
+          <div className="flex-col gap-16">
+            <div className="card flex-col gap-12">
+              <div className="flex justify-between items-center flex-wrap gap-10">
+                <div>
+                  <h3 className="card-title m-0">🎬 知识纪录片产线工具（Foley 音效 & 视觉抽帧质检）</h3>
+                  <div className="text-sm text-muted mt-4">
+                    一键重生成 9 声部 Foley 音效库，或自动对成片抽取 12 帧/拼图做视觉质检。
+                  </div>
+                </div>
+                <div className="flex gap-8 flex-wrap">
+                  <button
+                    className="btn btn-sm"
+                    onClick={async () => {
+                      try {
+                        const res = await api.startDocuSfx(slug);
+                        onTaskStarted?.(res.task);
+                        onToast('🔊 已启动 Foley 音效重生成任务');
+                      } catch (err: any) {
+                        onToast(`❌ ${err.message}`);
+                      }
+                    }}
+                  >
+                    🔊 重生成 Foley 音效
+                  </button>
+                  <button
+                    className="btn btn-sm btn-primary"
+                    onClick={async () => {
+                      try {
+                        const res = await api.startDocuReview(slug);
+                        onTaskStarted?.(res.task);
+                        onToast(`🔍 已启动 ${slug} 视觉质检抽帧`);
+                      } catch (err: any) {
+                        onToast(`❌ ${err.message}`);
+                      }
+                    }}
+                  >
+                    🔍 一键视觉抽帧质检
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="card flex-col gap-12">
+              <h3 className="card-title m-0">
+                🖼 视觉质检拼图（review-sheet-*.jpg · {(summary.render.reviewSheets || []).length} 张）
+              </h3>
+              {(summary.render.reviewSheets || []).length > 0 ? (
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: 14 }}>
+                  {(summary.render.reviewSheets || []).map((sheet) => (
+                    <div key={sheet.name} className="card-subtle flex-col gap-8">
+                      <div className="flex justify-between items-center text-xs text-muted">
+                        <span>{sheet.name}</span>
+                        <a href={sheet.url} target="_blank" rel="noreferrer" className="text-accent">
+                          新标签打开大图 ↗
+                        </a>
+                      </div>
+                      <img
+                        src={sheet.url}
+                        alt={sheet.name}
+                        style={{ width: '100%', borderRadius: 8, display: 'block' }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-sm text-muted p-20 text-center">
+                  尚未生成质检拼图，点击右上角「一键视觉抽帧质检」即可生成并自动展示。
+                </div>
+              )}
+            </div>
+          </div>
+        ) : (
+          <Suspense fallback={<div className="card p-24 text-muted">加载素材与换 BGM 面板...</div>}>
+            <MediaTab
+              slug={slug}
+              summary={summary}
+              bgmCatalog={bgmCatalog}
+              initialBgmId={swapBgmId}
+              initialBgmVol={swapBgmVol}
+              hasVerticalVideo={hasVerticalVideo}
+              hasLandscapeVideo={hasLandscapeVideo}
+              effectiveVideoAspect={effectiveVideoAspect}
+              activeVideoUrl={activeVideoUrl || null}
+              onVideoAspectChange={setVideoAspect}
+              onFetchGithubAssets={onFetchGithubAssets}
+              onStartSwapBgm={onStartSwapBgm}
+              onUploadComplete={(res) => {
+                setDetail((prev) =>
+                  prev ? { ...prev, summary: { ...prev.summary, assets: res.assets }, script: res.script } : prev
+                );
+                if (!dirty) {
+                  setDraft(res.script);
+                  setRawJsonText(JSON.stringify(res.script, null, 2));
+                }
+              }}
+              onCopyText={copyText}
+              onToast={onToast}
+            />
+          </Suspense>
+        )
       )}
 
       {/* ================= TAB 3: 成片预览 & 双平台发布台 ================= */}

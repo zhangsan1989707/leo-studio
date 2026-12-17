@@ -13,6 +13,9 @@ from typing import Any, Callable
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 EPISODES_DIR = ROOT_DIR / "episodes"
 OUT_DIR = ROOT_DIR / "out"
+DOCU_ENGINE_DIR = ROOT_DIR / "engines" / "knowledge-video"
+DOCU_EPISODES_DIR = DOCU_ENGINE_DIR / "episodes"
+DOCU_OUT_DIR = DOCU_ENGINE_DIR / "out"
 META_FILE = EPISODES_DIR / "workspace_meta.json"
 PUBLISHED_ROOT = OUT_DIR / "已发布"
 ARCHIVED_ROOT = OUT_DIR / "归档"
@@ -108,6 +111,9 @@ def resolve_out_dir(slug: str) -> tuple[Path, bool, bool, str]:
         return pub_candidates[0], True, len(pub_candidates) > 1, "published"
     if arch_match is not None:
         return arch_match, False, False, "archived"
+    docu_dir = DOCU_OUT_DIR / slug
+    if not std_exists and docu_dir.is_dir():
+        return docu_dir, False, False, "pending"
     return std_dir, False, False, "pending"
 
 

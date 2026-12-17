@@ -136,8 +136,9 @@ export const App: React.FC = () => {
     if (res) loadOverview();
   };
 
-  const handleOpenStudio = async () => {
-    const res = await runTask(() => api.startStudio(), '🎨 Remotion Studio 启动中（http://localhost:3000）');
+  const handleOpenStudio = async (pipeline?: 'remotion' | 'docu') => {
+    const port = pipeline === 'docu' ? '3001' : '3000';
+    const res = await runTask(() => api.startStudio(pipeline), `🎨 Remotion Studio 启动中（http://localhost:${port}）`);
     if (res?.url) window.setTimeout(() => window.open(res.url, '_blank'), 1500);
   };
 
@@ -322,7 +323,7 @@ export const App: React.FC = () => {
                   onBatchRender={() => runTask(() => api.startBatchRender())}
                   onRenderEpisode={(slug) => runTask(() => api.startRender({ slug }))}
                   onRenderCover={(slug) => runTask(() => api.startCoverRender(slug))}
-                  onOpenStudio={handleOpenStudio}
+                  onOpenStudio={() => handleOpenStudio('remotion')}
                   onOpenFolder={(slug) => runAction(() => api.openFolder(slug), `📂 已打开 ${slug} 输出目录`)}
                   onMarkPublished={handleMarkPublished}
                   onUnpublish={handleUnpublish}

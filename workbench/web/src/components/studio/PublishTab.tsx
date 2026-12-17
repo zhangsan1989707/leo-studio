@@ -81,6 +81,7 @@ export const PublishTab: React.FC<Props> = ({
   const [rebuildingPub, setRebuildingPub] = useState(false);
 
   const summary = detail.summary;
+  const isDocu = summary.pipeline === 'docu';
   const copyData = detail.publishCopy;
   const activeCover = extraCovers[selectedCoverIdx] || extraCovers[0] || null;
   const activeCoverUrl = activeCover?.url || summary.render.coverUrl || null;
@@ -134,10 +135,12 @@ export const PublishTab: React.FC<Props> = ({
         </div>
 
         <div className="card-subtle flex-col gap-8">
-          <label className="flex items-center gap-8 text-sm cursor-pointer">
-            <input type="checkbox" checked={forceTts} onChange={(e) => setForceTts(e.target.checked)} />
-            强制重新合成配音（--force-tts）
-          </label>
+          {!isDocu && (
+            <label className="flex items-center gap-8 text-sm cursor-pointer">
+              <input type="checkbox" checked={forceTts} onChange={(e) => setForceTts(e.target.checked)} />
+              强制重新合成配音（--force-tts）
+            </label>
+          )}
           <button
             className="btn btn-primary"
             onClick={async () => {
@@ -338,11 +341,14 @@ export const PublishTab: React.FC<Props> = ({
             { label: `微信视频号短标题（${shortTitleLen} 字 · 要求 6~16 字）`, val: effectiveShortTitle, empty: '(未填，请在脚本页补充)', cls: 'fw-medium', labelCls: shortTitleOk ? 'text-green' : 'text-red' },
             { label: '精准话题标签', val: effectiveTagsLine, empty: '(未设置)', cls: 'text-accent fw-medium' },
             { label: '置顶首评话术（发布后 1 分钟内发）', val: effectivePinQuestion, empty: '(未设置)', cls: '' },
+            ...(copyData?.followupComment ? [{ label: '补充二评 / 追评话术', val: copyData.followupComment, empty: '', cls: '' }] : []),
+            ...(copyData?.chaptersText ? [{ label: '抖音 / 视频号章节时间轴', val: copyData.chaptersText, empty: '', cls: 'text-xs' }] : []),
+            ...(copyData?.bgmTip ? [{ label: '推荐 BGM 贴士', val: copyData.bgmTip, empty: '', cls: 'text-xs text-muted' }] : []),
           ].map((row) => (
             <div className="copy-row" key={row.label}>
               <div>
                 <div className={`text-xs ${row.labelCls || 'text-muted'}`}>{row.label}</div>
-                <div className={row.cls}>{row.val || row.empty}</div>
+                <div className={row.cls} style={{ whiteSpace: 'pre-wrap' }}>{row.val || row.empty}</div>
               </div>
               <button className="btn btn-sm" disabled={!row.val} onClick={() => onCopyText(row.val, row.label)}>复制</button>
             </div>
@@ -352,9 +358,19 @@ export const PublishTab: React.FC<Props> = ({
             <div className="field mt-4">
               <div className="field-label">
                 <span>完整发布文案（douyin_publish_info.txt）</span>
-                <button className="btn btn-sm" onClick={() => onCopyText(detail.publishInfoText, '完整发布文案')}>复制全文</button>
+                <button className="btn btn-sm" onClick={() => onCopyText(detail.publishInfoText, '抖音完整发布文案')}>复制全文</button>
               </div>
               <textarea className="textarea textarea-mono min-h-200" readOnly value={detail.publishInfoText} />
+            </div>
+          )}
+
+          {detail.wechatPublishInfoText && (
+            <div className="field mt-4">
+              <div className="field-label">
+                <span>微信视频号发布文案（wechat_publish_info.txt）</span>
+                <button className="btn btn-sm" onClick={() => onCopyText(detail.wechatPublishInfoText || '', '视频号完整发布文案')}>复制全文</button>
+              </div>
+              <textarea className="textarea textarea-mono min-h-200" readOnly value={detail.wechatPublishInfoText} />
             </div>
           )}
         </div>

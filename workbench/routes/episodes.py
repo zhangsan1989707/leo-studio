@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -47,6 +48,7 @@ from services.episodes import (
 )
 from services.storage import (
     ARCHIVED_ROOT,
+    DOCU_ENGINE_DIR,
     PUBLISHED_ROOT,
     atomic_write_json,
     load_workspace_meta,
@@ -78,6 +80,13 @@ async def get_episode(request: web.Request) -> web.Response:
     out_dir, _, _, _ = resolve_out_dir(slug)
     pub_file = out_dir / "douyin_publish_info.txt"
     pub_text = pub_file.read_text(encoding="utf-8") if pub_file.is_file() else ""
+    wx_pub_file = out_dir / "wechat_publish_info.txt"
+    wx_pub_text = wx_pub_file.read_text(encoding="utf-8") if wx_pub_file.is_file() else ""
+    docu_notes = ""
+    if pipeline == "docu":
+        notes_file = sp.parent / "notes.md"
+        if notes_file.is_file():
+            docu_notes = notes_file.read_text(encoding="utf-8")
 
     scene_timings: dict[str, float] = {}
     if pipeline == "remotion":
@@ -91,6 +100,16 @@ async def get_episode(request: web.Request) -> web.Response:
                         scene_timings[sc["id"]] = round(sc["durationInFrames"] / fps, 1)
             except Exception:
                 pass
+    elif pipeline == "docu":
+        tm_file = sp.parent / "timing.json"
+        if tm_file.is_file():
+            try:
+                tm = json.loads(tm_file.read_text(encoding="utf-8"))
+                for b in tm.get("beats") or []:
+                    if b.get("id") and b.get("durationSec"):
+                        scene_timings[b["id"]] = round(float(b["durationSec"]), 1)
+            except Exception:
+                pass
 
     viral_score = kp.score_episode_script(script_data) if pipeline == "remotion" else None
 
@@ -98,7 +117,9 @@ async def get_episode(request: web.Request) -> web.Response:
         "summary": summary,
         "script": script_data,
         "publishInfoText": pub_text,
-        "publishCopy": _build_structured_publish_copy(script_data, pipeline=pipeline),
+        "wechatPublishInfoText": wx_pub_text,
+        "docuNotes": docu_notes,
+        "publishCopy": _build_structured_publish_copy(script_data, pipeline=pipeline, out_dir=out_dir),
         "sceneTimings": scene_timings,
         "viralScore": viral_score,
     })
@@ -155,7 +176,7 @@ async def save_episode_meta(request: web.Request) -> web.Response:
     try:
         patch = await read_json_body(request)
         sp_meta, pipeline_meta = _find_episode_script(slug)
-        if pipeline_meta == "y2d":
+        if pipeline_meta in ("y2d", "docu"):
             target_platforms = ["douyin", "wechat"]
         else:
             ep_track = "ai_frontier"
@@ -336,7 +357,7 @@ async def publish_episode(request: web.Request) -> web.Response:
     try:
         body = await read_json_body(request)
         ep = json.loads(sp.read_text(encoding="utf-8"))
-        if pipeline == "y2d":
+        if pipeline in ("y2d", "docu"):
             primary_platform, target_platforms = "wechat", ["douyin", "wechat"]
         else:
             track = ep.get("contentTrack") or kp._detect_content_track(ep)
@@ -441,7 +462,19 @@ async def rebuild_publish_info(request: web.Request) -> web.Response:
         ep = json.loads(sp.read_text(encoding="utf-8"))
         out_dir, _, _, _ = resolve_out_dir(slug)
         out_dir.mkdir(parents=True, exist_ok=True)
-        if pipeline == "y2d":
+        if pipeline == "docu":
+            env = dict(os.environ)
+            env["PATH"] = f"/opt/homebrew/bin:/usr/local/bin:{env.get('PATH', '')}"
+            await asyncio.to_thread(
+                subprocess.run,
+                ["/opt/homebrew/bin/npm", "--prefix", str(DOCU_ENGINE_DIR), "run", "publish-pack", "--", slug],
+                check=True,
+                cwd=str(ROOT_DIR),
+                env=env,
+            )
+            pub_path = out_dir / "douyin_publish_info.txt"
+            text = pub_path.read_text(encoding="utf-8") if pub_path.is_file() else ""
+        elif pipeline == "y2d":
             await asyncio.to_thread(
                 subprocess.run,
                 [Y2D_PYTHON, str(ROOT_DIR / "scripts" / "y2d" / "pipeline.py"), "package", "--script", str(sp), "--publish-only"],
@@ -453,10 +486,14 @@ async def rebuild_publish_info(request: web.Request) -> web.Response:
         else:
             pub_path = await asyncio.to_thread(kp.write_douyin_publish_info, ep, out_dir)
             text = pub_path.read_text(encoding="utf-8")
+        wx_pub_path = out_dir / "wechat_publish_info.txt"
+        wx_text = wx_pub_path.read_text(encoding="utf-8") if wx_pub_path.is_file() else ""
+        _invalidate_summary_cache(slug)
         return json_ok({
             "ok": True,
             "publishInfoText": text,
-            "publishCopy": _build_structured_publish_copy(ep, pipeline=pipeline),
+            "wechatPublishInfoText": wx_text,
+            "publishCopy": _build_structured_publish_copy(ep, pipeline=pipeline, out_dir=out_dir),
             "outDirName": out_dir.name,
         })
     except Exception as exc:

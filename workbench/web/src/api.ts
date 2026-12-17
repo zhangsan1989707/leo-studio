@@ -87,7 +87,7 @@ export const api = {
     );
   },
   rebuildPublishInfo: (slug: string) =>
-    post<{ ok: boolean; publishInfoText: string; publishCopy?: PublishCopy; outDirName: string }>(`/api/episodes/${enc(slug)}/publish-info`),
+    post<{ ok: boolean; publishInfoText: string; wechatPublishInfoText?: string; publishCopy?: PublishCopy; outDirName: string }>(`/api/episodes/${enc(slug)}/publish-info`),
   organizeOut: () =>
     post<{ ok: boolean; moved: { from: string; to: string }[]; skipped: string[]; movedCount: number }>('/api/workspace/organize'),
   openFolder: (slug: string) => post<{ ok: boolean; path: string }>(`/api/episodes/${enc(slug)}/open-folder`),
@@ -109,9 +109,11 @@ export const api = {
     post<{ ok: boolean; task: TaskRecord }>('/api/tasks/swap-bgm', payload),
   startBatchRender: (payload?: { slugs?: string[]; force?: boolean; forceTts?: boolean }) =>
     post<{ ok: boolean; task: TaskRecord }>('/api/tasks/batch-render', payload),
-  startStudio: () => post<{ ok: boolean; task: TaskRecord; url: string }>('/api/tasks/studio'),
+  startStudio: (pipeline?: 'remotion' | 'docu') => post<{ ok: boolean; task: TaskRecord; url: string }>('/api/tasks/studio', pipeline ? { pipeline } : {}),
   startY2dClip: (payload: { slug: string; start: number; end: number; line1: string; line2: string; tag?: string; cta?: string }) =>
     post<{ ok: boolean; task: TaskRecord }>('/api/tasks/y2d-clip', payload),
+  startDocuSfx: (slug: string) => post<{ ok: boolean; task: TaskRecord }>('/api/tasks/docu-sfx', { slug }),
+  startDocuReview: (slug: string) => post<{ ok: boolean; task: TaskRecord }>('/api/tasks/docu-review', { slug }),
   getTask: (id: string, since = 0) => get<TaskRecord>(`/api/tasks/${enc(id)}?since=${since}`),
   cancelTask: (id: string) => post<{ ok: boolean }>(`/api/tasks/${enc(id)}/cancel`),
 

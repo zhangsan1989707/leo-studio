@@ -39,7 +39,10 @@
     "docu:timing": "npm --prefix engines/knowledge-video run timing --",
     "docu:check": "npm --prefix engines/knowledge-video run check --",
     "docu:review": "npm --prefix engines/knowledge-video run review --",
-    "docu:styles": "npm --prefix engines/knowledge-video run styles"
+    "docu:styles": "npm --prefix engines/knowledge-video run styles",
+    "docu:render": "npm --prefix engines/knowledge-video run render --",
+    "docu:sfx": "npm --prefix engines/knowledge-video run sfx --",
+    "docu:publish-pack": "npm --prefix engines/knowledge-video run publish-pack --"
   },
   "dependencies": {
     "@fontsource/noto-sans-sc": "^5.3.1",

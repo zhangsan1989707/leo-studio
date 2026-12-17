@@ -46,6 +46,7 @@ class _LazyPipeline:
 kp = _LazyPipeline()
 from services.storage import (  # noqa: E402
     ARCHIVED_ROOT,
+    DOCU_EPISODES_DIR,
     PUBLISHED_ROOT,
     resolve_out_dir as _resolve_out_dir,
 )
@@ -59,14 +60,28 @@ except Exception:
     y2d_compliance = None
 
 
+def _detect_pipeline_from_path(script_path: Path) -> str:
+    if script_path.name == "dub_script.json":
+        return "y2d"
+    try:
+        if script_path.resolve().is_relative_to(DOCU_EPISODES_DIR.resolve()):
+            return "docu"
+    except Exception:
+        pass
+    return "remotion"
+
+
 def _find_episode_script(slug: str) -> tuple[Path | None, str]:
-    """定位剧集源脚本并识别产线类型：remotion (script.json) | y2d (dub_script.json)。"""
+    """定位剧集源脚本并识别产线类型：remotion (script.json) | y2d (dub_script.json) | docu (engines/knowledge-video)。"""
     sp = EPISODES_DIR / slug / "script.json"
     if sp.is_file():
         return sp, "remotion"
     dp = EPISODES_DIR / slug / "dub_script.json"
     if dp.is_file():
         return dp, "y2d"
+    docu_p = DOCU_EPISODES_DIR / slug / "script.json"
+    if docu_p.is_file():
+        return docu_p, "docu"
     return None, ""
 
 THEMES_INFO = [
@@ -252,8 +267,48 @@ def _first_y2d_title(items: Any) -> str:
     return ""
 
 
-def _build_structured_publish_copy(ep: dict[str, Any], pipeline: str = "remotion") -> dict[str, Any]:
+def _load_docu_publish_meta(out_dir: Path | None) -> dict[str, Any]:
+    if not out_dir:
+        return {}
+    meta_path = out_dir / "publish_meta.json"
+    if not meta_path.is_file():
+        return {}
+    try:
+        data = json.loads(meta_path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _build_structured_publish_copy(
+    ep: dict[str, Any],
+    pipeline: str = "remotion",
+    out_dir: Path | None = None,
+) -> dict[str, Any]:
     """构造前端一键复制所需的单平台结构化标题、正文、标签与置顶首评（严格无方案 B）。"""
+    if pipeline == "docu":
+        pm = _load_docu_publish_meta(out_dir)
+        raw_title = str(ep.get("title") or ep.get("id") or "").strip()
+        douyin_title = str(pm.get("douyinTitle") or raw_title[:30]).strip()
+        raw_short = str(pm.get("wechatShortTitle") or re.sub(r"[，,！!？?：:]", "", raw_title)[:15]).strip()
+        tags = [str(t).lstrip("#").strip() for t in (pm.get("tags") or ["硬核科普", "思维模型", "反直觉"]) if str(t).strip()][:5]
+        tags_line = str(pm.get("tagsLine") or "".join(f"#{t} " for t in tags))
+        douyin_desc = str(pm.get("douyinDesc") or f"{raw_title}\n\n{tags_line}").strip()
+        wechat_desc = str(pm.get("wechatDesc") or f"《{raw_title}》\n\n{tags_line}").strip()
+        return {
+            "primaryPlatform": "wechat",
+            "targetPlatforms": ["wechat", "douyin"],
+            "douyinTitle": douyin_title,
+            "douyinDesc": douyin_desc,
+            "wechatShortTitle": raw_short,
+            "wechatDesc": wechat_desc,
+            "tags": tags,
+            "tagsLine": tags_line,
+            "pinQuestion": str(pm.get("pinnedComment") or "").strip(),
+            "followupComment": str(pm.get("followupComment") or "").strip(),
+            "chaptersText": str(pm.get("chaptersText") or "").strip(),
+            "bgmTip": str(pm.get("bgmTip") or pm.get("bgmSuggestion") or "").strip(),
+        }
     if pipeline == "y2d":
         pkg = ep.get("package") if isinstance(ep.get("package"), dict) else {}
         pub = pkg.get("publish") if isinstance(pkg.get("publish"), dict) else {}
@@ -516,6 +571,7 @@ def _get_render_info(slug: str, script_path: Path, pipeline: str = "remotion") -
                 "url": f"/media/out/{urllib.parse.quote(slug)}/{urllib.parse.quote(cover_jpg.name)}?v={int(cover_jpg.stat().st_mtime)}",
             })
         for lbl, cname in [
+            ("4:3 横屏封面", "cover-landscape.png"),
             ("4:3 分享封面", "cover_shipinhao_4x3.png"),
             ("6:7 视频号封面", "cover_shipinhao_6x7.png"),
             ("3:4 竖屏封面", "cover_shipinhao_3x4.png"),
@@ -540,18 +596,40 @@ def _get_render_info(slug: str, script_path: Path, pipeline: str = "remotion") -
     has_landscape_final = landscape_mp4.is_file()
     landscape_mtime = landscape_mp4.stat().st_mtime if has_landscape_final else 0.0
     landscape_size_mb = round(landscape_mp4.stat().st_size / (1024 * 1024), 2) if has_landscape_final else 0.0
-    landscape_cov_file = out_dir / f"{slug}_cover_landscape.jpeg"
+    landscape_cov_file = out_dir / ("cover-landscape.png" if pipeline == "docu" else f"{slug}_cover_landscape.jpeg")
     has_landscape_cover = landscape_cov_file.is_file()
     pub_txt = out_dir / "douyin_publish_info.txt"
     timeline_json = EPISODES_DIR / slug / "timeline.json"
+    timing_json = script_path.parent / "timing.json"
 
     script_mtime = script_path.stat().st_mtime if script_path.exists() else 0.0
     has_final = final_mp4.is_file()
     final_mtime = final_mp4.stat().st_mtime if has_final else 0.0
     final_size_mb = round(final_mp4.stat().st_size / (1024 * 1024), 2) if has_final else 0.0
+    if pipeline == "docu" and has_final and not has_landscape_final:
+        has_landscape_final = True
+        landscape_mp4 = final_mp4
+        landscape_mtime = final_mtime
+        landscape_size_mb = final_size_mb
+
+    review_sheets: list[dict[str, str]] = []
+    if pipeline == "docu" and out_dir.is_dir():
+        for rs in sorted(out_dir.glob("review-sheet-*.jpg")):
+            review_sheets.append({
+                "name": rs.name,
+                "url": f"/media/out/{urllib.parse.quote(slug)}/{urllib.parse.quote(rs.name)}?v={int(rs.stat().st_mtime)}",
+            })
 
     actual_duration: float | None = None
-    if timeline_json.is_file():
+    if pipeline == "docu" and timing_json.is_file():
+        try:
+            tm = json.loads(timing_json.read_text(encoding="utf-8"))
+            t_sec = tm.get("totalSec")
+            if isinstance(t_sec, (int, float)) and t_sec > 0:
+                actual_duration = round(float(t_sec), 1)
+        except Exception:
+            pass
+    if actual_duration is None and timeline_json.is_file():
         try:
             tl = json.loads(timeline_json.read_text(encoding="utf-8"))
             fps = tl.get("fps") or 30
@@ -614,6 +692,7 @@ def _get_render_info(slug: str, script_path: Path, pipeline: str = "remotion") -
         "coverUrl": f"/media/out/{urllib.parse.quote(slug)}/{urllib.parse.quote(cover_jpg.name)}?v={int(cover_jpg.stat().st_mtime)}" if cover_jpg.is_file() else None,
         "landscapeCoverUrl": f"/media/out/{urllib.parse.quote(slug)}/{urllib.parse.quote(landscape_cov_file.name)}?v={int(landscape_cov_file.stat().st_mtime)}" if has_landscape_cover else None,
         "extraCovers": extra_covers,
+        "reviewSheets": review_sheets,
     }
     return info, is_legacy_pub, out_bucket
 
@@ -636,11 +715,12 @@ def _invalidate_summary_cache(slug: str | None = None) -> None:
 
 def _episode_cache_key(script_path: Path, ws_meta: dict[str, Any]) -> tuple[Any, ...]:
     slug = script_path.parent.name
+    pipeline = _detect_pipeline_from_path(script_path)
     try:
         sp_mtime = script_path.stat().st_mtime_ns
     except OSError:
         sp_mtime = 0
-    tl_path = EPISODES_DIR / slug / "timeline.json"
+    tl_path = (script_path.parent / "timing.json") if pipeline == "docu" else (EPISODES_DIR / slug / "timeline.json")
     try:
         tl_mtime = tl_path.stat().st_mtime_ns if tl_path.is_file() else 0
     except OSError:
@@ -650,9 +730,9 @@ def _episode_cache_key(script_path: Path, ws_meta: dict[str, Any]) -> tuple[Any,
         out_mtime = out_dir.stat().st_mtime_ns if out_dir.is_dir() else 0
     except OSError:
         out_mtime = 0
-    pipeline = "y2d" if script_path.name == "dub_script.json" else "remotion"
     final_path = _resolve_final_mp4(out_dir, slug, pipeline=pipeline)
     cover_path = _resolve_remotion_cover(out_dir, slug)
+    pm_path = out_dir / "publish_meta.json"
     try:
         final_mtime = final_path.stat().st_mtime_ns if final_path.is_file() else 0
     except OSError:
@@ -661,8 +741,12 @@ def _episode_cache_key(script_path: Path, ws_meta: dict[str, Any]) -> tuple[Any,
         cover_mtime = cover_path.stat().st_mtime_ns if cover_path.is_file() else 0
     except OSError:
         cover_mtime = 0
+    try:
+        pm_mtime = pm_path.stat().st_mtime_ns if pm_path.is_file() else 0
+    except OSError:
+        pm_mtime = 0
     meta_json = json.dumps(ws_meta.get("episodes", {}).get(slug) or {}, sort_keys=True, ensure_ascii=False)
-    return (str(script_path), sp_mtime, tl_mtime, str(out_dir), out_mtime, final_mtime, cover_mtime, is_pub, has_dup, bucket, meta_json)
+    return (str(script_path), sp_mtime, tl_mtime, str(out_dir), out_mtime, final_mtime, cover_mtime, pm_mtime, is_pub, has_dup, bucket, meta_json)
 
 
 def _summarize_episode_cached(script_path: Path, ws_meta: dict[str, Any]) -> dict[str, Any]:
@@ -688,7 +772,7 @@ def _summarize_episode_cached(script_path: Path, ws_meta: dict[str, Any]) -> dic
 
 def _summarize_episode(script_path: Path, ws_meta: dict[str, Any]) -> dict[str, Any]:
     slug = script_path.parent.name
-    pipeline = "y2d" if script_path.name == "dub_script.json" else "remotion"
+    pipeline = _detect_pipeline_from_path(script_path)
     try:
         ep = json.loads(script_path.read_text(encoding="utf-8"))
     except Exception as exc:
@@ -704,9 +788,9 @@ def _summarize_episode(script_path: Path, ws_meta: dict[str, Any]) -> dict[str, 
             "bgmVolume": 0.24,
             "voice": "zh-CN-YunxiNeural",
             "rate": "+20%",
-            "contentTrack": "overseas_dub" if pipeline == "y2d" else "ai_frontier",
-            "contentFormat": "deep" if pipeline == "y2d" else "short",
-            "primaryPlatform": "wechat" if pipeline == "y2d" else "douyin",
+            "contentTrack": "knowledge_docu" if pipeline == "docu" else ("overseas_dub" if pipeline == "y2d" else "ai_frontier"),
+            "contentFormat": "deep" if pipeline in ("y2d", "docu") else "short",
+            "primaryPlatform": "wechat" if pipeline in ("y2d", "docu") else "douyin",
             "targetPlatforms": ["douyin", "wechat"],
             "tags": [],
             "pinQuestion": "",
@@ -717,6 +801,63 @@ def _summarize_episode(script_path: Path, ws_meta: dict[str, Any]) -> dict[str, 
             "assets": {"totalClips": 0, "missingClips": 0, "clips": []},
             "render": {"status": "none", "outBucket": "pending", "hasFinal": False, "hasDry": False, "hasCover": False},
             "meta": _default_episode_meta(False),
+        }
+
+    if pipeline == "docu":
+        beats = ep.get("beats") or []
+        total_chars = sum(
+            len(re.sub(r"[\s「」]+", "", "".join(b.get("lines") or [])))
+            for b in beats if isinstance(b, dict)
+        )
+        est_sec = round(total_chars / 6.5 + len(beats) * 0.6, 1) if beats else 0.0
+        timing_file = script_path.parent / "timing.json"
+        notes_file = script_path.parent / "notes.md"
+        errs: list[str] = []
+        warns: list[str] = []
+        if not beats:
+            errs.append("script.json 缺少 beats 分镜数组")
+        if not timing_file.is_file():
+            warns.append("尚未生成 timing.json（请运行 npm run docu:timing）")
+        if not notes_file.is_file():
+            warns.append("缺少 notes.md 事实核查表")
+        val_status = "error" if errs else ("warn" if warns else "ok")
+        render_info, is_legacy_pub, _ = _get_render_info(slug, script_path, pipeline="docu")
+        if render_info.get("actualDurationSec"):
+            est_sec = float(render_info["actualDurationSec"])
+        out_dir_docu, _, _, _ = _resolve_out_dir(slug)
+        pm = _load_docu_publish_meta(out_dir_docu)
+        target_platforms = ["wechat", "douyin"]
+        meta = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), is_legacy_pub, target_platforms, fallback_rec=ep.get("recommendation"))
+        docu_title = str(ep.get("title") or slug).strip()
+        docu_short = str(pm.get("wechatShortTitle") or re.sub(r"[，,！!？?：:]", "", docu_title)[:15]).strip()
+        docu_tags = [str(t).lstrip("#").strip() for t in (pm.get("tags") or ["硬核科普", "反直觉"]) if str(t).strip()]
+        docu_pin = str(pm.get("pinnedComment") or "").strip()
+        style_id = str(ep.get("style") or "classic").strip()
+        return {
+            "slug": str(ep.get("id") or slug),
+            "dirSlug": slug,
+            "pipeline": "docu",
+            "title": docu_title,
+            "shortTitle": docu_short,
+            "topic": f"16:9 横屏知识纪录片 · 风格 {style_id} · {len(beats)} beats",
+            "theme": style_id,
+            "bgm": "docu_foley_bgm",
+            "bgmVolume": 0.25,
+            "voice": "无配音（纯字幕 + 帧级物理音效）",
+            "rate": f"{((ep.get('pace') or {}).get('charsPerSec') or 6.5)} 字/秒",
+            "contentTrack": "knowledge_docu",
+            "contentFormat": "deep",
+            "primaryPlatform": "wechat",
+            "targetPlatforms": target_platforms,
+            "tags": docu_tags,
+            "pinQuestion": docu_pin,
+            "sceneCount": len(beats),
+            "totalChars": total_chars,
+            "estDurationSec": est_sec,
+            "validation": {"errors": errs, "warnings": warns, "status": val_status},
+            "assets": {"totalClips": 0, "missingClips": 0, "clips": []},
+            "render": render_info,
+            "meta": meta,
         }
 
     if pipeline == "y2d":
@@ -995,8 +1136,13 @@ def slim_episode_summary(summary: dict[str, Any]) -> dict[str, Any]:
 
 
 def list_all_episodes(ws_meta: dict[str, Any], *, slim: bool = True) -> list[dict[str, Any]]:
+    docu_paths = (
+        [p for p in DOCU_EPISODES_DIR.glob("*/script.json") if not p.parent.name.startswith("000-")]
+        if DOCU_EPISODES_DIR.is_dir()
+        else []
+    )
     script_paths = sorted(
-        list(EPISODES_DIR.glob("*/script.json")) + list(EPISODES_DIR.glob("*/dub_script.json")),
+        list(EPISODES_DIR.glob("*/script.json")) + list(EPISODES_DIR.glob("*/dub_script.json")) + docu_paths,
         key=lambda p: p.parent.name,
     )
     items = [_summarize_episode_cached(sp, ws_meta) for sp in script_paths]

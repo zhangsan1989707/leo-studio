@@ -38,6 +38,7 @@ const TRACK_LABELS: Record<string, string> = {
   extreme_science: '硬核科普',
   history_deep: '深度历史',
   overseas_dub: '海外复刻',
+  knowledge_docu: '横屏纪录片',
 };
 
 export type EpisodeSort =
@@ -69,7 +70,7 @@ export const OverviewBoard: React.FC<Props> = ({
   onOrganizeOut,
 }) => {
   const [renderFilter, setRenderFilter] = useState<'all' | 'ready' | 'need_render'>('all');
-  const [pipelineFilter, setPipelineFilter] = useState<'all' | 'remotion' | 'y2d'>('all');
+  const [pipelineFilter, setPipelineFilter] = useState<'all' | 'remotion' | 'y2d' | 'docu'>('all');
   const [sortBy, setSortBy] = useState<EpisodeSort>(() => {
     try {
       const saved = localStorage.getItem(EPISODE_SORT_KEY);
@@ -341,12 +342,13 @@ export const OverviewBoard: React.FC<Props> = ({
           </select>
           <select
             className="select"
-            style={{ width: 122, height: 30, fontSize: 12 }}
+            style={{ width: 128, height: 30, fontSize: 12 }}
             value={pipelineFilter}
             onChange={(e) => setPipelineFilter(e.target.value as any)}
           >
             <option value="all">全部产线</option>
             <option value="remotion">原创动效</option>
+            <option value="docu">横屏纪录片</option>
             <option value="y2d">海外复刻</option>
           </select>
           <select
@@ -418,6 +420,7 @@ export const OverviewBoard: React.FC<Props> = ({
                         />
                         {isDouyin ? '抖音' : '视频号'} · {trackLabel}
                       </span>
+                      {ep.pipeline === 'docu' && <span className="badge badge-info">16:9 纪录片</span>}
                       {bucket === 'published' && <span className="badge badge-ok">已发布</span>}
                       {bucket === 'archived' && <span className="badge badge-neutral">废弃归档</span>}
                       {bucket === 'pending' && ep.render.status === 'ready' && (

@@ -17,13 +17,17 @@ from typing import Any, Dict, List, Optional, Sequence, Union
 from ..constants import PLATFORM_SET
 from ..db import GrowthDB
 from ..repo import ExperimentRepo
+from ..schemas import resolve_resource_constraints
 from .backup_restore import GrowthBackupManager
 from .market_signal_service import (
+    ingest_event_hub_signals,
     ingest_local_x_scan_markdown,
     promote_signals_to_opportunity,
+    synthesize_opportunities_from_signals,
 )
 from .publish_decision_engine import generate_daily_publish_decision
 from .sync_bridge import sync_snapshots_and_refresh_baselines
+from .track_discovery_engine import bootstrap_foundational_tracks
 
 PLATFORMS_ALL = ("douyin", "wechat_channels", "wechat_mp", "toutiao")
 VALID_DECISION_STATUSES = frozenset({"proposed", "approved", "rejected", "executed"})
@@ -41,10 +45,13 @@ def sync_and_refresh_growth_state(
     repo_root: Union[str, Path],
     as_of_date: Optional[str] = None,
     x_scan_dir: Optional[Union[str, Path]] = None,
+    event_hub_cache_dir: Optional[Union[str, Path]] = None,
+    bootstrap_tracks: bool = True,
+    synthesize_opportunities: bool = True,
     backup_root: Optional[Union[str, Path]] = None,
     create_backup_id: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """Idempotently sync dashboard snapshots, refresh 5-dim baselines, and ingest latest x-scan."""
+    """Idempotently sync snapshots, baselines, foundational tracks, EventHub signals, and opportunities."""
     root = Path(repo_root).resolve()
     sync_res = sync_snapshots_and_refresh_baselines(db, root, as_of_date=as_of_date)
 
@@ -52,7 +59,6 @@ def sync_and_refresh_growth_state(
     x_scan_reports: List[Dict[str, Any]] = []
     if scan_dir.is_dir():
         md_files = sorted(scan_dir.glob("*.md"))
-        # Ingest latest report (or date-matched report if specified)
         target_files = [f for f in md_files if as_of_date and f.stem == as_of_date]
         if not target_files and md_files:
             target_files = [md_files[-1]]
@@ -69,6 +75,41 @@ def sync_and_refresh_growth_state(
                     "failed_count": rep.failed_count,
                 }
             )
+
+    # Bootstrap foundational 4 tracks & evaluate platform-isolated states
+    tracks_report: Optional[Dict[str, Any]] = None
+    if bootstrap_tracks:
+        tracks_report = bootstrap_foundational_tracks(
+            db,
+            as_of_date=sync_res.as_of_date,
+            backfill_contents=True,
+        )
+
+    # Ingest EventHub cached hot signals (Weibo, WeChat Channels, AIHot, Douyin)
+    cache_dir = (
+        Path(event_hub_cache_dir).resolve()
+        if event_hub_cache_dir is not None
+        else (root / "episodes" / ".aihot_cache")
+    )
+    event_hub_report: Optional[Dict[str, Any]] = None
+    if cache_dir.is_dir():
+        eh_rep = ingest_event_hub_signals(db, cache_dir)
+        event_hub_report = {
+            "batch_id": eh_rep.batch_id,
+            "total_count": eh_rep.total_count,
+            "inserted_count": eh_rep.inserted_count,
+            "skipped_duplicate": eh_rep.skipped_duplicate,
+            "skipped_low_quality": eh_rep.skipped_low_quality,
+            "failed_count": eh_rep.failed_count,
+        }
+
+    # Synthesize real, traceable opportunities from verified signals
+    opportunities_report: Optional[Dict[str, Any]] = None
+    if synthesize_opportunities:
+        opportunities_report = synthesize_opportunities_from_signals(
+            db,
+            as_of_date=sync_res.as_of_date,
+        )
 
     backup_info: Optional[Dict[str, Any]] = None
     if backup_root is not None and create_backup_id:
@@ -93,7 +134,10 @@ def sync_and_refresh_growth_state(
             "buckets_computed": sync_res.baselines.buckets_written,
             "cold_start_buckets": sync_res.baselines.cold_start_buckets,
         },
+        "tracks": tracks_report,
         "x_scan": x_scan_reports,
+        "event_hub": event_hub_report,
+        "opportunities": opportunities_report,
         "backup": backup_info,
     }
 
@@ -106,13 +150,22 @@ def run_daily_decisions_all_platforms(
     resource_constraints: Optional[Dict[str, Any]] = None,
     min_opportunity_score: float = 60.0,
     scale_up_opportunity_score: float = 80.0,
+    available_capacity_by_platform: Optional[Dict[str, int]] = None,
+    force_regenerate_proposed: bool = False,
     archive_dir: Optional[Union[str, Path]] = None,
 ) -> Dict[str, Any]:
-    """Generate dynamic publish decisions with immutable SHA-256 input snapshots for requested platforms."""
+    """Generate dynamic publish decisions with immutable SHA-256 input snapshots and global_daily_max cap."""
+    import copy
+
     target_platforms = list(platforms) if platforms else list(PLATFORMS_ALL)
     for p in target_platforms:
         if p not in PLATFORM_SET:
             raise ValueError(f"Invalid platform: {p}")
+
+    resolved_rc = resolve_resource_constraints(resource_constraints)
+    base_constraints = copy.deepcopy(resolved_rc["constraints"])
+    global_daily_max = int(base_constraints.get("global_daily_max", 4))
+    remaining_global_budget = global_daily_max
 
     ts_tag = datetime.now(timezone.utc).strftime("%H%M%S")
     date_compact = decision_date.replace("-", "")
@@ -131,23 +184,47 @@ def run_daily_decisions_all_platforms(
                 (decision_date, p),
             ).fetchone()
         if existing is not None:
-            item = dict(existing)
-            item["skipped_existing"] = True
-            outcomes.append(item)
-            skipped_existing += 1
-            continue
+            if force_regenerate_proposed and str(existing["status"]) == "proposed":
+                with db.write_tx() as conn:
+                    conn.execute(
+                        "DELETE FROM decision_inputs WHERE decision_id = ?",
+                        (existing["decision_id"],),
+                    )
+                    conn.execute(
+                        "DELETE FROM daily_publish_decisions WHERE decision_id = ?",
+                        (existing["decision_id"],),
+                    )
+            else:
+                item = dict(existing)
+                item["skipped_existing"] = True
+                outcomes.append(item)
+                skipped_existing += 1
+                remaining_global_budget = max(0, remaining_global_budget - int(existing["recommended_count"] or 0))
+                continue
 
+        # Enforce global_daily_max by capping this platform's effective hard_max
+        plat_rc = copy.deepcopy(base_constraints)
+        orig_hard_max = int(plat_rc["platforms"][p]["hard_max"])
+        plat_rc["platforms"][p]["hard_max"] = min(orig_hard_max, remaining_global_budget)
+
+        avail_cap = (
+            int(available_capacity_by_platform[p])
+            if (available_capacity_by_platform is not None and p in available_capacity_by_platform)
+            else None
+        )
         dec_id = f"dec_{date_compact}_{p}_{ts_tag}_{uuid.uuid4().hex[:4]}"
         out = generate_daily_publish_decision(
             db,
             decision_id=dec_id,
             decision_date=decision_date,
             platform=p,
-            resource_constraints=resource_constraints,
+            resource_constraints=plat_rc,
             min_opportunity_score=min_opportunity_score,
             scale_up_opportunity_score=scale_up_opportunity_score,
+            available_capacity=avail_cap,
             archive_dir=archive_dir,
         )
+        remaining_global_budget = max(0, remaining_global_budget - int(out.recommended_count))
         item = asdict(out)
         item["skipped_existing"] = False
         outcomes.append(item)
@@ -156,6 +233,8 @@ def run_daily_decisions_all_platforms(
         "decision_date": decision_date,
         "generated_count": len(outcomes) - skipped_existing,
         "skipped_existing_count": skipped_existing,
+        "global_daily_max": global_daily_max,
+        "total_recommended_count": sum(int(o.get("recommended_count") or 0) for o in outcomes),
         "decisions": outcomes,
     }
 

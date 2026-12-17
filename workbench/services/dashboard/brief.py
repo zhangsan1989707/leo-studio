@@ -315,7 +315,7 @@ def _build_platform_insights(
             "headline": headline,
             "metricTag": metric_tag,
             "finding": finding,
-            "action": "每天双更（午 12:00 实时热点/大人物突发 + 晚 19:30–21:00 爆款蒸馏/视觉散文，间隔 ≥6h，含周末）。",
+            "action": "按 Growth OS 动态决策排期：优先在 12:00 推实时热点/大人物突发，或 19:30–21:00 推爆款蒸馏/视觉散文（不强行凑更）。",
         })
 
     # 3. WeChat MP
@@ -324,7 +324,7 @@ def _build_platform_insights(
         pm = plat_lookup.get("wechat_mp", {"shortName": "公众号", "color": "#f5c518"})
         if mp["deepMedViews"] is not None and mp["toolsMedViews"] is not None:
             mult = round(mp["deepMedViews"] / mp["toolsMedViews"], 1) if mp["toolsMedViews"] > 0 else None
-            headline = "早间精品单更（周 3–4 篇），停发纯工具配置文，字数压至 1800–2600 字"
+            headline = "早间精品路线，停发纯工具配置文，字数压至 1800–2600 字"
             metric_tag = f"热点中位 {int(mp['deepMedViews'])}读 vs 工具 {int(mp['toolsMedViews'])}读"
             finding = (
                 f"大厂危机/深度热点中位阅读是工具实测类的 {mult} 倍"
@@ -332,7 +332,7 @@ def _build_platform_insights(
                 + "；纯开发工具近 30 天 0 篇破圈，4000+ 长文拖累完读率与流量主底部广告曝光。"
             )
         else:
-            headline = "早间精品单更（周 3–4 篇），聚焦大众实体危机与高完读短深文"
+            headline = "早间精品路线，聚焦大众实体危机与高完读短深文"
             metric_tag = f"共追踪 {mp['count']} 篇"
             finding = "同步公众号后台阅读与转发数据后，将自动校准大众实体危机类与国内大厂争议类表现。"
         insights.append({
@@ -342,7 +342,7 @@ def _build_platform_insights(
             "headline": headline,
             "metricTag": metric_tag,
             "finding": finding,
-            "action": "固定 08:00–09:00 BJT 单更（60%大众实体危机 + 30%国内大厂争议 + 10%零代码避坑，1800–2600字）；纯工具改发抖音，同人物 14 天最多 1 篇。",
+            "action": "按 Growth OS 决策在 08:00–09:00 BJT 推送（60%大众实体危机 + 30%国内大厂争议 + 10%零代码避坑，1800–2600字）；纯工具改发抖音，同人物 14 天最多 1 篇。",
         })
 
     # 4. Toutiao (Leohang 独立账号)
@@ -372,10 +372,129 @@ def _build_platform_insights(
             "headline": headline,
             "metricTag": metric_tag,
             "finding": finding,
-            "action": "每日稳更 1 篇独立原创长文（勾选原创+头条首发+AI声明）+ 1 条微头条联动，零标题党零导流。",
+            "action": "按 Growth OS 决策节奏发布独立原创长文（勾选原创+头条首发+AI声明）+ 微头条联动，零标题党零导流。",
         })
 
     return insights
+
+
+def _load_growth_daily_decisions(
+    decision_date: str,
+    db_path: Path | None = None,
+) -> dict[str, dict[str, Any]]:
+    """从 Growth OS SQLite 读取当日动态发布决策与资源约束（不兜底硬编码 2 条）。"""
+    import sqlite3
+
+    default_plat_hard_max = 1
+    default_global_max = 4
+    try:
+        from workbench.services.growth.schemas.resource_constraints import (
+            DEFAULT_PLATFORM_CONSTRAINT,
+            DEFAULT_RESOURCE_CONSTRAINTS,
+        )
+        default_plat_hard_max = int(DEFAULT_PLATFORM_CONSTRAINT.get("hard_max", 1))
+        default_global_max = int(DEFAULT_RESOURCE_CONSTRAINTS.get("global_daily_max", 4))
+    except Exception:
+        pass
+
+    target_db = db_path or (ROOT_DIR / "data" / "growth.sqlite3")
+    rows_by_plat: dict[str, dict[str, Any]] = {}
+    if target_db.is_file():
+        conn: sqlite3.Connection | None = None
+        try:
+            conn = sqlite3.connect(f"file:{target_db}?mode=ro", uri=True)
+            conn.row_factory = sqlite3.Row
+            cur = conn.execute(
+                """
+                SELECT decision_id, decision_date, platform, recommended_count,
+                       decision_action, rationale_summary, resource_constraints_json,
+                       status, updated_at
+                FROM daily_publish_decisions
+                WHERE decision_date = ?
+                """,
+                (decision_date,),
+            )
+            for r in cur.fetchall():
+                rows_by_plat[str(r["platform"])] = dict(r)
+
+            cur_latest = conn.execute(
+                """
+                SELECT d.decision_id, d.decision_date, d.platform, d.recommended_count,
+                       d.decision_action, d.rationale_summary, d.resource_constraints_json,
+                       d.status, d.updated_at
+                FROM daily_publish_decisions d
+                INNER JOIN (
+                    SELECT platform, MAX(decision_date) AS max_date
+                    FROM daily_publish_decisions
+                    GROUP BY platform
+                ) m ON d.platform = m.platform AND d.decision_date = m.max_date
+                """
+            )
+            for r in cur_latest.fetchall():
+                pid = str(r["platform"])
+                if pid not in rows_by_plat:
+                    row_dict = dict(r)
+                    row_dict["_is_latest_fallback"] = True
+                    rows_by_plat[pid] = row_dict
+        except Exception:
+            rows_by_plat = {}
+        finally:
+            if conn is not None:
+                try:
+                    conn.close()
+                except Exception:
+                    pass
+
+    out: dict[str, dict[str, Any]] = {}
+    for pid in ("douyin", "wechat_channels", "wechat_mp", "toutiao"):
+        row = rows_by_plat.get(pid)
+        if not row:
+            out[pid] = {
+                "decisionId": "",
+                "decisionDate": decision_date,
+                "recommendedCount": 0,
+                "decisionAction": "hold_zero",
+                "decisionStatus": "uninitialized",
+                "rationaleSummary": "尚未生成 Growth OS 发布决策，默认零发观望（不兜底硬编码配额）。",
+                "hardMax": default_plat_hard_max,
+                "softTargetMin": 0,
+                "globalDailyMax": default_global_max,
+                "allowZeroPublish": True,
+                "enabled": True,
+                "decisionSource": "growth_os_missing",
+            }
+            continue
+
+        rc_raw = row.get("resource_constraints_json") or "{}"
+        try:
+            rc = json.loads(rc_raw) if isinstance(rc_raw, str) else (rc_raw if isinstance(rc_raw, dict) else {})
+        except Exception:
+            rc = {}
+        plat_rc = (rc.get("platforms") or {}).get(pid) or {}
+        hard_max = int(plat_rc.get("hard_max", default_plat_hard_max))
+        soft_min = int(plat_rc.get("soft_target_min", 0))
+        global_max = int(rc.get("global_daily_max", default_global_max))
+        allow_zero = bool(rc.get("allow_zero_publish", True))
+        enabled = bool(plat_rc.get("enabled", True))
+        rec_cnt = max(0, int(row.get("recommended_count") or 0))
+        action = str(row.get("decision_action") or ("hold_zero" if rec_cnt == 0 else "publish"))
+        if action == "hold_zero":
+            rec_cnt = 0
+        out[pid] = {
+            "decisionId": str(row.get("decision_id") or ""),
+            "decisionDate": str(row.get("decision_date") or decision_date),
+            "recommendedCount": rec_cnt,
+            "decisionAction": action,
+            "decisionStatus": str(row.get("status") or "proposed"),
+            "rationaleSummary": str(row.get("rationale_summary") or "").strip(),
+            "hardMax": hard_max,
+            "softTargetMin": soft_min,
+            "globalDailyMax": global_max,
+            "allowZeroPublish": allow_zero,
+            "enabled": enabled,
+            "decisionSource": "growth_os_latest" if row.get("_is_latest_fallback") else "growth_os",
+        }
+    return out
 
 
 def _build_daily_publishing_brief(
@@ -387,8 +506,9 @@ def _build_daily_publishing_brief(
     ideas: list[dict[str, Any]],
     categories: list[dict[str, Any]],
     active_filter: str,
+    growth_db_path: Path | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """生成首页核心模块：「今天发了什么」与「明天发什么」（严格基于工作区实测数据与北京时间排期）。"""
+    """生成首页核心模块：「今天发了什么」与「下一步发什么」（统一消费 Growth OS 决策与资源约束）。"""
     now_bjt = datetime.now(BJT_TZ)
     tomorrow_bjt_dt = now_bjt + timedelta(days=1)
     today_bjt = now_bjt.strftime("%Y-%m-%d")
@@ -566,45 +686,72 @@ def _build_daily_publishing_brief(
 
     scoped_today_items = today_items if active_filter == "all" else [x for x in today_items if x["platform"] == active_filter]
 
-    # 配额策略：抖音与视频号每天双更（含周末）；公众号早间精品单更（每天最多 1 篇、每周 3–4 篇）；头条号每日 1 篇
+    # 统一决策数据源：严格从 Growth OS daily_publish_decisions + resource_constraints 读取
     today_is_weekend = now_bjt.weekday() >= 5
     tomorrow_is_weekend = tomorrow_bjt_dt.weekday() >= 5
+    growth_decisions = _load_growth_daily_decisions(today_bjt, db_path=growth_db_path)
 
-    def _platform_quota(pid: str, is_weekend: bool) -> int:
-        if pid in ("toutiao", "wechat_mp"):
-            return 1
-        if pid in ("douyin", "wechat_channels"):
-            return 2
-        return 1
+    def _decision_for(pid: str) -> dict[str, Any]:
+        return growth_decisions.get(pid) or {
+            "decisionId": "",
+            "decisionDate": today_bjt,
+            "recommendedCount": 0,
+            "decisionAction": "hold_zero",
+            "decisionStatus": "uninitialized",
+            "rationaleSummary": "尚未生成 Growth OS 发布决策，默认零发观望。",
+            "hardMax": 1,
+            "softTargetMin": 0,
+            "globalDailyMax": 4,
+            "allowZeroPublish": True,
+            "enabled": True,
+            "decisionSource": "growth_os_missing",
+        }
 
     platform_summary: list[dict[str, Any]] = []
     today_done_by_plat: dict[str, int] = {}
+    total_rec_today = 0
+    global_daily_max = 4
     for p in platforms:
         pid = p["id"]
         if active_filter != "all" and pid != active_filter:
             continue
+        dec = _decision_for(pid)
+        rec_cnt = int(dec["recommendedCount"])
+        hard_max = int(dec["hardMax"])
+        global_daily_max = int(dec["globalDailyMax"])
+        dec_action = str(dec["decisionAction"])
+        total_rec_today += rec_cnt
+
         p_items = [x for x in today_items if x["platform"] == pid]
         pub_cnt = sum(1 for x in p_items if x["status"] == "published")
         draft_cnt = sum(1 for x in p_items if x["status"] == "draft_pushed")
         sched_cnt = sum(1 for x in p_items if x["status"] == "scheduled")
         unit = "篇" if pid in ("wechat_mp", "toutiao") else "条"
-        plat_today_quota = _platform_quota(pid, today_is_weekend)
         done_cnt = pub_cnt + draft_cnt + sched_cnt
         today_done_by_plat[pid] = done_cnt
-        if done_cnt >= plat_today_quota:
-            st_code = "done" if pub_cnt >= plat_today_quota else "scheduled"
-            if pub_cnt >= plat_today_quota:
-                st_label = f"已发 {pub_cnt}/{plat_today_quota}{unit}（达标）"
-            elif pub_cnt > 0:
-                st_label = f"已发 {pub_cnt} · 待发 {done_cnt - pub_cnt}（{done_cnt}/{plat_today_quota}{unit}）"
+
+        if rec_cnt == 0 or dec_action == "hold_zero":
+            if done_cnt > 0:
+                st_code = "done"
+                st_label = f"已发 {done_cnt}{unit} · 建议 0{unit}（零发观望）"
             else:
-                st_label = f"今日已排 {done_cnt}/{plat_today_quota}{unit}"
+                st_code = "hold_zero"
+                st_label = f"建议 0{unit}（零发观望）"
+        elif done_cnt >= rec_cnt:
+            st_code = "done" if pub_cnt >= rec_cnt else "scheduled"
+            if pub_cnt >= rec_cnt:
+                st_label = f"已发 {pub_cnt}/{rec_cnt}{unit}（达标）"
+            elif pub_cnt > 0:
+                st_label = f"已发 {pub_cnt} · 待发 {done_cnt - pub_cnt}（{done_cnt}/{rec_cnt}{unit}）"
+            else:
+                st_label = f"今日已排 {done_cnt}/{rec_cnt}{unit}"
         elif done_cnt > 0:
             st_code = "partial"
-            st_label = f"已进 {done_cnt}/{plat_today_quota}{unit} · 还差 {plat_today_quota - done_cnt}{unit}"
+            st_label = f"已进 {done_cnt}/{rec_cnt}{unit} · 还差 {rec_cnt - done_cnt}{unit}"
         else:
             st_code = "empty"
-            st_label = f"今日未发（目标 {plat_today_quota}{unit}）"
+            st_label = f"今日建议 {rec_cnt}{unit}（上限 {hard_max}{unit}）"
+
         platform_summary.append({
             "platform": pid,
             "name": p["shortName"],
@@ -612,16 +759,20 @@ def _build_daily_publishing_brief(
             "count": len(p_items),
             "status": st_code,
             "statusLabel": st_label,
+            "recommendedCount": rec_cnt,
+            "hardMax": hard_max,
+            "globalDailyMax": global_daily_max,
+            "decisionAction": dec_action,
+            "decisionStatus": dec["decisionStatus"],
+            "decisionDate": dec["decisionDate"],
+            "rationaleSummary": dec["rationaleSummary"],
+            "decisionSource": dec["decisionSource"],
         })
 
-    if active_filter in ("douyin", "wechat_channels"):
-        cadence_tag = "周末双更" if today_is_weekend else "每天双更"
-    elif active_filter == "wechat_mp":
-        cadence_tag = "早间精品单更（周 3–4 篇）"
-    elif active_filter == "toutiao":
-        cadence_tag = "日更 1 篇"
+    if total_rec_today == 0:
+        cadence_tag = f"Growth OS 动态决策 · 今日零发观望（0/{global_daily_max}）"
     else:
-        cadence_tag = "视频双更 / 公众号·头条单更"
+        cadence_tag = f"Growth OS 动态决策 · 今日建议 {total_rec_today} 条（全局上限 {global_daily_max}）"
 
     today_published = {
         "dateBjt": today_bjt,
@@ -631,7 +782,7 @@ def _build_daily_publishing_brief(
         "items": scoped_today_items,
     }
 
-    # ---------------- 2. 今日未满额优先 / 已满额切明日 (tomorrowPlan) ----------------
+    # ---------------- 2. 今日待办 / 零发观望 / 明日预排 (tomorrowPlan) ----------------
     dismissed_recs = ws_meta_dismiss.get("dismissedRecommendations") or []
     if not isinstance(dismissed_recs, list):
         dismissed_recs = []
@@ -660,34 +811,21 @@ def _build_daily_publishing_brief(
 
     def _target_for_platform(pid: str) -> tuple[str, str, str, str, int, int, bool]:
         """返回 (targetDay, targetDate, targetDateLabel, primaryBadge, targetQuota, remainingSlots, isWeekend)。"""
+        dec = _decision_for(pid)
         done_cnt = today_done_by_plat.get(pid, 0)
-        p_today_quota = _platform_quota(pid, today_is_weekend)
-        p_tomorrow_quota = _platform_quota(pid, tomorrow_is_weekend)
-        if done_cnt < p_today_quota:
-            rem = p_today_quota - done_cnt
-            if pid == "toutiao":
-                lbl = f"今日 {today_bjt}（周{_WEEKDAYS_CN[now_bjt.weekday()]} · 日更 1 篇）"
-                badge = "今日首推"
-            elif pid == "wechat_mp":
-                lbl = f"今日 {today_bjt}（周{_WEEKDAYS_CN[now_bjt.weekday()]} · 早间精品单更）"
-                badge = "今日首推"
-            elif done_cnt == 0:
-                lbl = f"今日 {today_bjt}（周{_WEEKDAYS_CN[now_bjt.weekday()]} · {'周末双更' if today_is_weekend else '双更'} 0/2）"
-                badge = "今日首推"
-            else:
-                lbl = f"今日 {today_bjt}（周{_WEEKDAYS_CN[now_bjt.weekday()]} · 补第2条）"
-                badge = "今日第2条"
-            return ("today", today_bjt, lbl, badge, p_today_quota, rem, today_is_weekend)
-        if pid == "toutiao":
-            lbl = f"明日 {tomorrow_bjt}（周{_WEEKDAYS_CN[tomorrow_bjt_dt.weekday()]} · 日更 1 篇）"
-            badge = "明日首推"
-        elif pid == "wechat_mp":
-            lbl = f"明日 {tomorrow_bjt}（周{_WEEKDAYS_CN[tomorrow_bjt_dt.weekday()]} · 早间精品单更）"
-            badge = "明日首推"
-        else:
-            lbl = f"明日 {tomorrow_bjt}（周{_WEEKDAYS_CN[tomorrow_bjt_dt.weekday()]} · {'周末双更' if tomorrow_is_weekend else '工作日双更'}）"
-            badge = "明日首推"
-        return ("tomorrow", tomorrow_bjt, lbl, badge, p_tomorrow_quota, p_tomorrow_quota, tomorrow_is_weekend)
+        rec_cnt = int(dec["recommendedCount"])
+        hard_max = int(dec["hardMax"])
+        unit = "篇" if pid in ("wechat_mp", "toutiao") else "条"
+        if rec_cnt == 0 or dec["decisionAction"] == "hold_zero":
+            lbl = f"今日 {today_bjt}（周{_WEEKDAYS_CN[now_bjt.weekday()]} · 零发观望 0/{hard_max}{unit}）"
+            return ("hold_zero", today_bjt, lbl, "零发观望", 0, 0, today_is_weekend)
+        if done_cnt < rec_cnt:
+            rem = rec_cnt - done_cnt
+            lbl = f"今日 {today_bjt}（周{_WEEKDAYS_CN[now_bjt.weekday()]} · 建议发 {rec_cnt}{unit} / 上限 {hard_max}{unit}）"
+            badge = "今日首推" if done_cnt == 0 else f"今日第{done_cnt + 1}{unit}"
+            return ("today", today_bjt, lbl, badge, rec_cnt, rem, today_is_weekend)
+        lbl = f"明日 {tomorrow_bjt}（周{_WEEKDAYS_CN[tomorrow_bjt_dt.weekday()]} · 预排候选）"
+        return ("tomorrow", tomorrow_bjt, lbl, "明日预排", rec_cnt, rec_cnt, tomorrow_is_weekend)
 
     now_ts_sec = time.time()
 
@@ -890,6 +1028,8 @@ def _build_daily_publishing_brief(
             if dy_g.get("toolFpk") is not None and dy_g.get("sciFpk") is not None
             else "优先开源工具/实操短视频（45–65s），按成片就绪度 + 新鲜度 + 高吸粉词排序"
         )
+        dy_dec = _decision_for("douyin")
+        dy_is_hold = (dy_target_day == "hold_zero")
         tomorrow_platforms.append({
             "platform": "douyin",
             "name": dy_meta["shortName"],
@@ -900,14 +1040,22 @@ def _build_daily_publishing_brief(
             "targetDateLabel": dy_target_label,
             "primaryBadge": dy_primary_badge,
             "dailyQuota": dy_quota,
+            "recommendedCount": int(dy_dec["recommendedCount"]),
+            "hardMax": int(dy_dec["hardMax"]),
+            "globalDailyMax": int(dy_dec["globalDailyMax"]),
+            "decisionAction": dy_dec["decisionAction"],
+            "decisionStatus": dy_dec["decisionStatus"],
+            "decisionDate": dy_dec["decisionDate"],
+            "rationaleSummary": dy_dec["rationaleSummary"],
+            "decisionSource": dy_dec["decisionSource"],
             "isWeekendTarget": dy_is_wknd,
-            "recommendedWindow": "午 12:00–12:30 + 晚 19:00–20:00 BJT（每天双更）",
-            "strategyHint": dy_hint + f" · 每天双更（待补 {dy_rem} 条）",
-            "primary": dy_cands[0] if dy_cands else None,
-            "backups": dy_cands[1:3],
+            "recommendedWindow": "午 12:00–12:30 或 晚 19:00–20:00 BJT",
+            "strategyHint": dy_dec["rationaleSummary"] if dy_is_hold else (dy_hint + f" · 今日建议 {dy_quota} 条（待补 {dy_rem} 条，上限 {dy_dec['hardMax']} 条）"),
+            "primary": None if dy_is_hold else (dy_cands[0] if dy_cands else None),
+            "backups": dy_cands[:2] if dy_is_hold else dy_cands[1:3],
             "pendingReadyCount": ready_dy_count,
             "dismissedCount": _dismissed_count("douyin"),
-            "warning": "" if (ready_dy_count > 0 or scheduled_dy_slugs) else "当前抖音待发队列无已渲染成片，建议先渲染或新建一条开源工具视频",
+            "warning": "" if (dy_is_hold or ready_dy_count > 0 or scheduled_dy_slugs) else "当前抖音待发队列无已渲染成片，建议先渲染或新建一条开源工具视频",
         })
 
     # 2b. 视频号推荐：实时热点/大人物突发（冲高播）+ 爆款蒸馏/视觉散文（对标灯塔 3,505 播/22 转发/104 赞）；工作日双槽/周末单更
@@ -1078,7 +1226,9 @@ def _build_daily_publishing_brief(
         wx_today_items = [x for x in today_items if x["platform"] == "wechat_channels"]
         wx_today_cnt = len(wx_today_items)
         slot1_done = (wx_target_day == "today" and wx_today_cnt >= 1)
-        wx_slots: list[dict[str, Any]] = [
+        wx_dec = _decision_for("wechat_channels")
+        wx_is_hold = (wx_target_day == "hold_zero")
+        all_wx_slots: list[dict[str, Any]] = [
             {
                 "slotId": "wx_realtime_hot",
                 "slotLabel": "主推 · 实时热点 / 突发冲量",
@@ -1097,11 +1247,21 @@ def _build_daily_publishing_brief(
                 "emptyHint": "暂无蒸馏视觉散文待发成片，建议复刻《灯塔》同款暗夜暖金风格",
             },
         ]
-        wx_primary = (None if slot1_done else hot_pick) or distill_pick
+        if wx_is_hold:
+            wx_slots = []
+            wx_primary = None
+        else:
+            active_pending_slots = [s for s in all_wx_slots if not s["done"]][:max(1, wx_rem)]
+            wx_slots = active_pending_slots
+            wx_primary = (wx_slots[0]["candidate"] if wx_slots else None) or distill_pick
         used_titles = {c["title"] for c in (hot_pick, distill_pick) if c}
         wx_backups = [c for c in (wx_distill_cands + wx_hot_cands) if c["title"] not in used_titles][:2]
-        wx_hint = "每天双更（含周末）：午 12:00 追实时热点冲高播（对标 3k–7k），晚 19:30–21:00 发爆款蒸馏/视觉散文（对标灯塔 3,595 播）"
-        wx_window = "午 12:00 实时热点 + 晚 19:30–21:00 蒸馏（每天双更）"
+        wx_hint = (
+            wx_dec["rationaleSummary"]
+            if wx_is_hold
+            else f"Growth OS 建议发 {wx_quota} 条（上限 {wx_dec['hardMax']} 条）：午 12:00 实时热点冲高播 / 晚 19:30–21:00 爆款蒸馏"
+        )
+        wx_window = "午 12:00 实时热点 / 晚 19:30–21:00 蒸馏 BJT"
 
         tomorrow_platforms.append({
             "platform": "wechat_channels",
@@ -1113,6 +1273,14 @@ def _build_daily_publishing_brief(
             "targetDateLabel": wx_target_label,
             "primaryBadge": wx_primary_badge,
             "dailyQuota": wx_quota,
+            "recommendedCount": int(wx_dec["recommendedCount"]),
+            "hardMax": int(wx_dec["hardMax"]),
+            "globalDailyMax": int(wx_dec["globalDailyMax"]),
+            "decisionAction": wx_dec["decisionAction"],
+            "decisionStatus": wx_dec["decisionStatus"],
+            "decisionDate": wx_dec["decisionDate"],
+            "rationaleSummary": wx_dec["rationaleSummary"],
+            "decisionSource": wx_dec["decisionSource"],
             "isWeekendTarget": wx_is_wknd,
             "recommendedWindow": wx_window,
             "strategyHint": wx_hint,
@@ -1121,7 +1289,7 @@ def _build_daily_publishing_brief(
             "backups": wx_backups,
             "pendingReadyCount": ready_wx_count,
             "dismissedCount": _dismissed_count("wechat_channels"),
-            "warning": "" if ready_wx_count > 0 else "当前视频号待发队列无已渲染成片，建议提前准备素材并渲染",
+            "warning": "" if (wx_is_hold or ready_wx_count > 0) else "当前视频号待发队列无已渲染成片，建议提前准备素材并渲染",
         })
 
     # 2c. 公众号推荐（2026-12-17 30天数据铁律）：固定早间 08:00–09:00 BJT 精品单更（每周 3–4 篇），
@@ -1283,15 +1451,17 @@ def _build_daily_publishing_brief(
         news_cands.sort(key=lambda x: x["score"], reverse=True)
         tech_cands.sort(key=lambda x: x["score"], reverse=True)
 
+        mp_dec = _decision_for("wechat_mp")
+        mp_is_hold = (mp_target_day == "hold_zero")
         slot_done = (mp_target_day == "today" and mp_today_done)
-        morning_pick = None if slot_done else (news_cands[0] if news_cands else None)
-        mp_slots: list[dict[str, Any]] = [
+        morning_pick = None if (mp_is_hold or slot_done) else (news_cands[0] if news_cands else None)
+        mp_slots: list[dict[str, Any]] = [] if mp_is_hold else [
             {
                 "slotId": "morning_news",
-                "slotLabel": "早间精品单更 · 大众危机/大厂争议",
+                "slotLabel": "早间精品 · 大众危机/大厂争议",
                 "timeWindow": "08:00–09:00 BJT",
                 "done": slot_done,
-                "doneLabel": "今日公众号早间单更已完成",
+                "doneLabel": "今日公众号早间推送已完成",
                 "candidate": morning_pick,
                 "emptyHint": "暂无待发大众实体危机/国内大厂争议草稿（宁缺毋滥，勿用纯工具文顶槽）",
             }
@@ -1299,14 +1469,18 @@ def _build_daily_publishing_brief(
         mp_primary = morning_pick
         used_slugs = {morning_pick["slug"]} if morning_pick else set()
         mp_backups = [c for c in news_cands if c["slug"] not in used_slugs][:2]
-        mix_hint = "每周 3–4 篇早间精品单更（08:00–09:00 BJT）：60%大众实体危机 + 30%国内大厂争议 + 10%零代码避坑；1800–2600 字，纯开发工具改发抖音"
-        mp_window = "08:00–09:00 BJT（每周 3–4 篇单更）"
+        mix_hint = (
+            mp_dec["rationaleSummary"]
+            if mp_is_hold
+            else f"Growth OS 建议发 {mp_quota} 篇（上限 {mp_dec['hardMax']} 篇）：08:00–09:00 BJT，1800–2600 字大众危机/大厂争议"
+        )
+        mp_window = "08:00–09:00 BJT"
 
         mp_warning = ""
-        if target_scheduled_count > mp_quota:
+        if not mp_is_hold and target_scheduled_count > max(mp_quota, int(mp_dec["hardMax"])):
             day_word = "今日" if mp_target_day == "today" else "明日"
-            mp_warning = f"{day_word}（{mp_target_date}）排期超额：同日排期 {target_scheduled_count} 篇，超出单更 1 篇上限，请错开排期"
-        elif ready_mp_count == 0:
+            mp_warning = f"{day_word}（{mp_target_date}）排期超额：同日排期 {target_scheduled_count} 篇，超出日上限 {mp_dec['hardMax']} 篇，请错开排期"
+        elif not mp_is_hold and ready_mp_count == 0:
             mp_warning = "当前无已排版或已推草稿箱的待发文章，建议先打磨 1 篇 1800–2600 字大众科技危机文"
 
         tomorrow_platforms.append({
@@ -1319,6 +1493,14 @@ def _build_daily_publishing_brief(
             "targetDateLabel": mp_target_label,
             "primaryBadge": mp_primary_badge,
             "dailyQuota": mp_quota,
+            "recommendedCount": int(mp_dec["recommendedCount"]),
+            "hardMax": int(mp_dec["hardMax"]),
+            "globalDailyMax": int(mp_dec["globalDailyMax"]),
+            "decisionAction": mp_dec["decisionAction"],
+            "decisionStatus": mp_dec["decisionStatus"],
+            "decisionDate": mp_dec["decisionDate"],
+            "rationaleSummary": mp_dec["rationaleSummary"],
+            "decisionSource": mp_dec["decisionSource"],
             "isWeekendTarget": mp_is_wknd,
             "recommendedWindow": mp_window,
             "strategyHint": mix_hint,
@@ -1380,6 +1562,8 @@ def _build_daily_publishing_brief(
                 "scheduledAt": sched_bjt,
             })
         tt_cands.sort(key=lambda x: x["score"], reverse=True)
+        tt_dec = _decision_for("toutiao")
+        tt_is_hold = (tt_target_day == "hold_zero")
         tomorrow_platforms.append({
             "platform": "toutiao",
             "name": tt_meta_plat["shortName"],
@@ -1390,26 +1574,38 @@ def _build_daily_publishing_brief(
             "targetDateLabel": tt_target_label,
             "primaryBadge": tt_primary_badge,
             "dailyQuota": tt_quota,
+            "recommendedCount": int(tt_dec["recommendedCount"]),
+            "hardMax": int(tt_dec["hardMax"]),
+            "globalDailyMax": int(tt_dec["globalDailyMax"]),
+            "decisionAction": tt_dec["decisionAction"],
+            "decisionStatus": tt_dec["decisionStatus"],
+            "decisionDate": tt_dec["decisionDate"],
+            "rationaleSummary": tt_dec["rationaleSummary"],
+            "decisionSource": tt_dec["decisionSource"],
             "isWeekendTarget": tt_is_wknd,
-            "recommendedWindow": "08:00–10:00 或 18:00–20:00 BJT（日更 1 篇）",
-            "strategyHint": "独立原创首发路线（toutiao_articles/），与公众号文章严格不重复，配合每日微头条拉动推荐",
-            "primary": tt_cands[0] if tt_cands else None,
-            "backups": tt_cands[1:3],
+            "recommendedWindow": "08:00–10:00 或 18:00–20:00 BJT",
+            "strategyHint": tt_dec["rationaleSummary"] if tt_is_hold else f"Growth OS 建议发 {tt_quota} 篇（上限 {tt_dec['hardMax']} 篇）：独立原创首发（toutiao_articles/）",
+            "primary": None if tt_is_hold else (tt_cands[0] if tt_cands else None),
+            "backups": tt_cands[:2] if tt_is_hold else tt_cands[1:3],
             "pendingReadyCount": ready_tt_count,
             "dismissedCount": _dismissed_count("toutiao"),
-            "warning": "" if tt_cands else "当前 toutiao_articles/ 无待发独立文章，可前往「🗞️ 头条号」新建 1 篇",
+            "warning": "" if (tt_is_hold or tt_cands) else "当前 toutiao_articles/ 无待发独立文章，可前往「🗞️ 头条号」新建 1 篇",
         })
 
     has_today_rec = any(p.get("targetDay") == "today" for p in tomorrow_platforms)
     has_tomorrow_rec = any(p.get("targetDay") == "tomorrow" for p in tomorrow_platforms)
+    has_hold_zero = any(p.get("targetDay") == "hold_zero" for p in tomorrow_platforms)
     if has_today_rec and has_tomorrow_rec:
-        plan_title = "🚀 下一步发什么（今日未发优先 / 已发切明日）"
+        plan_title = "🚀 下一步发什么（今日建议优先 / 已满切明日）"
         plan_date_label = f"今日 {today_bjt}（周{_WEEKDAYS_CN[now_bjt.weekday()]}）· 明日 {tomorrow_bjt}（周{_WEEKDAYS_CN[tomorrow_bjt_dt.weekday()]}）"
     elif has_today_rec:
-        plan_title = "🚀 今天发什么（按平台推荐）"
+        plan_title = "🚀 今天发什么（Growth OS 动态决策）"
+        plan_date_label = f"{today_bjt}（北京时间 · 周{_WEEKDAYS_CN[now_bjt.weekday()]}）"
+    elif has_hold_zero and not has_tomorrow_rec:
+        plan_title = "⏸️ 今日零发观望（Growth OS 动态决策）"
         plan_date_label = f"{today_bjt}（北京时间 · 周{_WEEKDAYS_CN[now_bjt.weekday()]}）"
     else:
-        plan_title = "🚀 明天发什么（按平台推荐）"
+        plan_title = "🚀 明日预排候选（Growth OS 动态决策）"
         plan_date_label = f"{tomorrow_bjt}（北京时间 · 周{_WEEKDAYS_CN[tomorrow_bjt_dt.weekday()]}）"
 
     tomorrow_plan = {

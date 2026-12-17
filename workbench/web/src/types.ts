@@ -927,8 +927,16 @@ export interface DashboardTodayPlatformSummary {
   name: string;
   color: string;
   count: number;
-  status: 'done' | 'scheduled' | 'empty' | string;
+  status: 'done' | 'scheduled' | 'partial' | 'hold_zero' | 'empty' | string;
   statusLabel: string;
+  recommendedCount?: number;
+  hardMax?: number;
+  globalDailyMax?: number;
+  decisionAction?: string;
+  decisionStatus?: string;
+  decisionDate?: string;
+  rationaleSummary?: string;
+  decisionSource?: string;
 }
 
 export interface DashboardTodayItem {
@@ -991,11 +999,19 @@ export interface DashboardTomorrowPlatform {
   name: string;
   fullName: string;
   color: string;
-  targetDay?: 'today' | 'tomorrow' | string;
+  targetDay?: 'today' | 'tomorrow' | 'hold_zero' | string;
   targetDateBjt?: string;
   targetDateLabel?: string;
   primaryBadge?: string;
   dailyQuota?: number;
+  recommendedCount?: number;
+  hardMax?: number;
+  globalDailyMax?: number;
+  decisionAction?: string;
+  decisionStatus?: string;
+  decisionDate?: string;
+  rationaleSummary?: string;
+  decisionSource?: string;
   isWeekendTarget?: boolean;
   recommendedWindow: string;
   strategyHint: string;

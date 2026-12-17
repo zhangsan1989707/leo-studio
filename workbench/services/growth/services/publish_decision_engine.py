@@ -42,11 +42,14 @@ def generate_daily_publish_decision(
     resource_constraints: Optional[Dict[str, Any]] = None,
     min_opportunity_score: float = 60.0,
     scale_up_opportunity_score: float = 80.0,
+    available_capacity: Optional[int] = None,
     archive_dir: Optional[Union[str, Path]] = None,
 ) -> DailyDecisionOutcome:
     """Compute a dynamic daily publish recommendation and record immutable decision inputs."""
     if platform not in PLATFORM_SET:
         raise ValueError(f"Invalid platform: {platform}")
+    if available_capacity is not None and int(available_capacity) < 0:
+        raise ValueError(f"available_capacity must be >= 0, got {available_capacity}")
 
     resolved = resolve_resource_constraints(resource_constraints)
     constraints_cfg = resolved["constraints"]
@@ -174,6 +177,26 @@ def generate_daily_publish_decision(
             f"available on '{platform}'; recommending {rec_count} publish(es)."
         )
 
+    # Capacity constraint check: never exceed actual ready capacity when provided
+    if available_capacity is not None and rec_count > 0:
+        cap = int(available_capacity)
+        if cap == 0:
+            orig_rec = rec_count
+            rec_count = 0
+            action = "hold_zero"
+            rationale = (
+                f"Capacity insufficient on '{platform}': {len(qualified_opps)} qualified opportunities "
+                f"supported {orig_rec} publish(es), but available_capacity=0; holding at 0 until assets are ready."
+            )
+        elif rec_count > cap:
+            orig_rec = rec_count
+            rec_count = cap
+            action = "scale_down"
+            rationale = (
+                f"Capacity constrained on '{platform}': scaled down from {orig_rec} to {rec_count} "
+                f"(available_capacity={cap}, hard_max={hard_max})."
+            )
+
     # Persist decision + immutable content-addressed input snapshots
     decision_repo = DecisionRepo(db)
     decision_repo.create_daily_decision(
@@ -191,6 +214,7 @@ def generate_daily_publish_decision(
         ("resource_constraints", f"rc:{platform}:{decision_date}", {
             "resolved": resolved,
             "platform_effective": plat_cfg,
+            "available_capacity": available_capacity,
             "min_opportunity_score": min_opportunity_score,
             "scale_up_opportunity_score": scale_up_opportunity_score,
         }),

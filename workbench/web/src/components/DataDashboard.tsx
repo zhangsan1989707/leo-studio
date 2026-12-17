@@ -43,10 +43,12 @@ function quotaToneClass(status?: string): string {
   if (status === 'done') return 'tone-done';
   if (status === 'scheduled') return 'tone-scheduled';
   if (status === 'partial') return 'tone-partial';
+  if (status === 'hold_zero') return 'tone-hold';
   return 'tone-todo';
 }
 
 function estimateQuotaPct(count: number, quota?: number, status?: string): number {
+  if (status === 'hold_zero' || quota === 0) return count > 0 ? 100 : 0;
   if (status === 'done') return 100;
   if (quota && quota > 0) return Math.min(100, Math.round((count / quota) * 100));
   if (status === 'scheduled') return 85;
@@ -276,12 +278,22 @@ export const DataDashboard: React.FC<Props> = ({
       const sum = summaryMap.get(p.id);
       const plan = planMap.get(p.id);
       const todayCount = sum?.count ?? 0;
-      const status = sum?.status || 'empty';
-      const statusLabel = sum?.statusLabel || '今日未发';
-      const pct = estimateQuotaPct(todayCount, plan?.dailyQuota, status);
+      const recCount = sum?.recommendedCount ?? plan?.recommendedCount ?? plan?.dailyQuota ?? 0;
+      const hardMax = sum?.hardMax ?? plan?.hardMax;
+      const readyCount = plan?.pendingReadyCount;
+      const status = sum?.status || (recCount === 0 ? 'hold_zero' : 'empty');
+      const statusLabel = sum?.statusLabel || (recCount === 0 ? '建议 0 条（零发观望）' : `今日建议 ${recCount}`);
+      const rationale = sum?.rationaleSummary || plan?.rationaleSummary || '';
+      const pct = estimateQuotaPct(todayCount, recCount, status);
       const footParts: string[] = [];
-      if (plan?.pendingReadyCount != null) footParts.push(`就绪 ${plan.pendingReadyCount}`);
-      if (plan?.recommendedWindow) footParts.push(plan.recommendedWindow);
+      footParts.push(`建议 ${recCount}`);
+      if (readyCount != null) footParts.push(`可发 ${readyCount}`);
+      if (hardMax != null) footParts.push(`上限 ${hardMax}`);
+      if (status === 'hold_zero' && rationale) {
+        footParts.push(rationale);
+      } else if (plan?.recommendedWindow) {
+        footParts.push(plan.recommendedWindow);
+      }
       return {
         id: p.id,
         shortName: p.shortName || p.name,
@@ -289,8 +301,12 @@ export const DataDashboard: React.FC<Props> = ({
         color: p.color,
         totalWorks: p.stats.count,
         todayCount,
+        recCount,
+        hardMax,
+        readyCount,
         status,
         statusLabel,
+        rationale,
         pct,
         footText: footParts.join(' · ') || p.description || p.sync.message,
       };
@@ -300,6 +316,16 @@ export const DataDashboard: React.FC<Props> = ({
   const actionQueues = useMemo(() => {
     const todayTasks: ActionTaskItem[] = [];
     const tomorrowTasks: ActionTaskItem[] = [];
+    const holdZeroPlatforms: Array<{
+      platformId: string;
+      platformName: string;
+      platformColor: string;
+      recommendedCount: number;
+      pendingReadyCount: number;
+      hardMax: number;
+      decisionStatus: string;
+      rationaleSummary: string;
+    }> = [];
     const seenToday = new Set<string>();
 
     // 1. Surface today's draft_pushed / scheduled items at top of 今日待办发布
@@ -330,11 +356,27 @@ export const DataDashboard: React.FC<Props> = ({
       }
     }
 
-    // 2. Partition tomorrowPlan platforms into 今日待办发布 vs 明日预排 (strictly omitting completed slots)
+    // 2. Partition tomorrowPlan platforms into 今日待办发布 vs 零发观望(hold_zero) vs 明日预排
     const plans = (dash?.tomorrowPlan?.platforms || []).filter(
       (tp) => platform === 'all' || tp.platform === platform
     );
     for (const tp of plans) {
+      const recCnt = tp.recommendedCount ?? tp.dailyQuota ?? 0;
+      const isHoldZero = tp.targetDay === 'hold_zero' || tp.decisionAction === 'hold_zero' || recCnt === 0;
+      if (isHoldZero) {
+        holdZeroPlatforms.push({
+          platformId: tp.platform,
+          platformName: tp.name,
+          platformColor: tp.color,
+          recommendedCount: 0,
+          pendingReadyCount: tp.pendingReadyCount ?? 0,
+          hardMax: tp.hardMax ?? 1,
+          decisionStatus: tp.decisionStatus || 'proposed',
+          rationaleSummary: tp.rationaleSummary || tp.strategyHint || '当前无达标内容机会，保持零发观望（hold_zero）。',
+        });
+        continue;
+      }
+
       const isToday = tp.targetDay === 'today';
       const targetBucket = isToday ? todayTasks : tomorrowTasks;
       let attachedExtras = false;
@@ -360,7 +402,7 @@ export const DataDashboard: React.FC<Props> = ({
             coverUrl: c.coverUrl,
             readiness: c.readiness,
             readinessLabel: c.readinessLabel,
-            summaryText: c.reasons?.[0] || tp.strategyHint,
+            summaryText: c.reasons?.[0] || tp.rationaleSummary || tp.strategyHint,
             tip: c.tip,
             candidate: c,
             backups: !attachedExtras ? tp.backups : undefined,
@@ -380,7 +422,7 @@ export const DataDashboard: React.FC<Props> = ({
             platformId: tp.platform,
             platformName: tp.name,
             platformColor: tp.color,
-            slotLabel: tp.primaryBadge || (isToday ? '今日首推' : '明日首推'),
+            slotLabel: tp.primaryBadge || (isToday ? '今日首推' : '明日预排'),
             timeWindow: tp.recommendedWindow,
             title: c.title,
             category: c.category,
@@ -388,7 +430,7 @@ export const DataDashboard: React.FC<Props> = ({
             coverUrl: c.coverUrl,
             readiness: c.readiness,
             readinessLabel: c.readinessLabel,
-            summaryText: c.reasons?.[0] || tp.strategyHint,
+            summaryText: c.reasons?.[0] || tp.rationaleSummary || tp.strategyHint,
             tip: c.tip,
             candidate: c,
             backups: tp.backups,
@@ -399,7 +441,7 @@ export const DataDashboard: React.FC<Props> = ({
       }
     }
 
-    return { todayTasks, tomorrowTasks };
+    return { todayTasks, tomorrowTasks, holdZeroPlatforms };
   }, [dash?.tomorrowPlan?.platforms, sortedTodayItems, platform]);
 
   if (loading && !dash) {
@@ -721,13 +763,15 @@ export const DataDashboard: React.FC<Props> = ({
                       </span>
                     </div>
                     <span className="text-xs text-muted">
-                      仅显示今日未完成与草稿箱待群发 · 已完成槽位自动隐藏
+                      决策来源：Growth OS · 仅显示今日建议发布与草稿箱待群发
                     </span>
                   </div>
 
                   {actionQueues.todayTasks.length === 0 ? (
                     <div className="card text-sm text-muted">
-                      🎉 {activePlatObj ? `${activePlatObj.shortName} ` : ''}今日发布指标已全部完成，可直接核对下方明日预排或前往「热点与观点」储备新选题。
+                      {actionQueues.holdZeroPlatforms.length > 0 && actionQueues.tomorrowTasks.length === 0
+                        ? `⏸️ ${activePlatObj ? `${activePlatObj.shortName} ` : ''}今日 Growth OS 决策为零发观望（建议 0 条），不强行凑更；下方可查看各平台不发布原因。`
+                        : `🎉 ${activePlatObj ? `${activePlatObj.shortName} ` : ''}今日建议发布任务已全部完成，可核对下方预排或前往「热点与观点」储备新选题。`}
                     </div>
                   ) : (
                     <div className="dash-task-list">
@@ -903,6 +947,47 @@ export const DataDashboard: React.FC<Props> = ({
                     </div>
                   )}
                 </div>
+
+                {/* 1b. 今日零发观望平台（hold_zero 真实展示为 0，并解释原因与当前产能） */}
+                {actionQueues.holdZeroPlatforms.length > 0 && (
+                  <div>
+                    <div className="dash-section-head">
+                      <div className="dash-section-title-row">
+                        <h2 className="dash-section-title">今日零发观望</h2>
+                        <span className="dash-count-pill dash-count-pill-muted">
+                          {actionQueues.holdZeroPlatforms.length} 个平台 · 建议 0 条
+                        </span>
+                      </div>
+                      <span className="text-xs text-muted">
+                        Growth OS 动态评估无达标机会或受产能约束，不强制催更
+                      </span>
+                    </div>
+                    <div className="dash-tomorrow-compact-grid">
+                      {actionQueues.holdZeroPlatforms.map((hz) => (
+                        <div key={`hz:${hz.platformId}`} className="dash-tomorrow-compact-card">
+                          <div className="flex-col gap-6">
+                            <div className="dash-task-meta">
+                              <span className="dash-task-plat">
+                                <span
+                                  className="dash-color-dot"
+                                  style={{ background: hz.platformColor }}
+                                />
+                                {hz.platformName}
+                              </span>
+                              <span className="dash-quota-pill tone-hold">建议 0 条（hold_zero）</span>
+                              <span className="text-xs text-muted ml-auto">
+                                可发 {hz.pendingReadyCount} · 上限 {hz.hardMax}
+                              </span>
+                            </div>
+                            <div className="text-xs text-muted lh-normal" title={hz.rationaleSummary}>
+                              {hz.rationaleSummary}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {/* 2. 明日预排（2列紧凑卡，与今日待办明确分区） */}
                 {actionQueues.tomorrowTasks.length > 0 && (

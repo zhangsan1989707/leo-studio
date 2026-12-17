@@ -3174,6 +3174,11 @@ input[type='range'] {
   color: var(--douyin);
 }
 
+.dash-quota-pill.tone-hold {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
 .dash-quota-bar {
   width: 100%;
   height: 5px;

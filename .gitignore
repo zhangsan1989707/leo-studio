@@ -117,3 +117,10 @@ episodes/**/_frame_cache/
 public/episodes/**/*.m4a
 *.bak-*
 *.bak_*
+
+# ---------- Leo Studio 2.0 增长数仓运行时与备份产物 ----------
+data/growth.sqlite3
+data/growth.sqlite3-wal
+data/growth.sqlite3-shm
+data/.growth.*.lock
+data/backups/

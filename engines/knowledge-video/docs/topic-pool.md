@@ -94,3 +94,18 @@
 
 ### 用数据修正方向
 每期发布 48 小时后记下数据。做满 5 期后比较哪个方向（社交、学习、人性、身体、创作）完播率最高，下一批选题向那个方向倾斜。
+
+## 第三批已立项爆款选题（Ep006–Ep015）
+
+| 期数 | 标题 | 核心概念 | 风格 |
+|---|---|---|---|
+| 006-berkson-paradox | 为什么越优秀的人，反而越容易单身？ | 伯克森悖论 (BERKSON'S PARADOX) | `spotlight` |
+| 007-100-prisoners | 100 个人被关进密室，为什么有 31% 的概率全员生还？ | 百囚徒谜题 (100 PRISONERS PROBLEM) | `atlas` |
+| 008-regression-mean | 为什么你夸他一句他就考砸，骂他一顿反而进步？ | 均值回归 (REGRESSION TO THE MEAN) | `amber` |
+| 009-simpson-paradox | 为什么两项指标都输的方案，合并起来反而赢了？ | 辛普森悖论 (SIMPSON'S PARADOX) | `noir-gold` |
+| 010-kelly-criterion | 为什么一个必赢的赌局，梭哈的人反而全都会破产？ | 凯利公式 (KELLY CRITERION) | `noir-gold` |
+| 011-parrondo-paradox | 两个必输的烂游戏，为什么交替玩反而能稳赢？ | 帕隆多悖论 (PARRONDO'S PARADOX) | `spotlight` |
+| 012-schelling-model | 为什么你只想要一点点同温层，整个城市就彻底分裂了？ | 谢林隔离模型 (SCHELLING'S MODEL) | `atlas` |
+| 013-secretary-problem | 为什么找对象或跳槽，错过前 37% 才是最优解？ | 最优停止法则 (THE 37% RULE) | `moonlit` |
+| 014-six-degrees | 为什么你和世界上任何一个陌生人，最多只隔 6 个人？ | 小世界网络 (SMALL-WORLD NETWORK) | `lineart` |
+| 015-benford-law | 为什么财务造假的账本，逃不过一个「数字 1」的追杀？ | 本福特定律 (BENFORD'S LAW) | `amber` |

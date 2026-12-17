@@ -1,0 +1,442 @@
+{
+  "id": "010-kelly-criterion",
+  "title": "为什么一个必赢的赌局，梭哈的人反而全都会破产？",
+  "style": "noir-gold",
+  "pace": {
+    "charsPerSec": 7.4,
+    "padSec": 0.5,
+    "minSec": 1.7,
+    "emphasisSec": 0.85
+  },
+  "cover_text": {
+    "main": "必赢的赌局",
+    "second": "梭哈为何反而破产？",
+    "highlight": "反而破产"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "lines": [
+        "面前有一场公平硬币局，正面本金暴涨 50%，",
+        "反面只亏掉 40%，你可以无限次玩下去。"
+      ],
+      "en": "Heads you gain 50%, tails you lose 40%.",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：面前有一场公平硬币局，正面本金暴"
+    },
+    {
+      "id": "b02",
+      "lines": [
+        "算一笔小学生账：平均每次期望净赚 5%！"
+      ],
+      "en": "The expected gain is plus 5% every flip.",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：算一笔小学生账：平均每次期望净赚"
+    },
+    {
+      "id": "b03",
+      "lines": [
+        "遇到这种送钱的必赢局，",
+        "你是不是恨不得立刻全仓梭哈？"
+      ],
+      "en": "Would you go all-in on this winning edge?",
+      "emphasis": true,
+      "section": "钩子",
+      "visual": "钩子场景：遇到这种送钱的必赢局，"
+    },
+    {
+      "id": "b04",
+      "lines": [
+        "数学会冷酷地告诉你：只要梭哈，你必破产。"
+      ],
+      "en": "Math warns: go all-in, and ruin is certain.",
+      "section": "标题",
+      "emphasis": false,
+      "visual": "标题场景：数学会冷酷地告诉你：只要梭哈，你"
+    },
+    {
+      "id": "b05",
+      "lines": [
+        "先算最简单的一组：连玩两轮，一赢一输。"
+      ],
+      "en": "Check just two flips: one win, one loss.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：先算最简单的一组：连玩两轮，一赢"
+    },
+    {
+      "id": "b06",
+      "lines": [
+        "100 块先涨 50% 变成 150 块，",
+        "再跌 40% 乘以 0.6，只剩下 90 块！"
+      ],
+      "en": "100 rises to 150, then drops 40% to 90.",
+      "emphasis": true,
+      "section": "故事",
+      "visual": "故事场景：100 块先涨 50% 变成 1"
+    },
+    {
+      "id": "b07",
+      "lines": [
+        "1.5 乘以 0.6 等于 0.90。",
+        "每经历一次平手，你的本金就蒸发 10%！"
+      ],
+      "en": "1.5 times 0.6 is 0.90—you lose 10% per pair.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：1.5 乘以 0.6 等于 0."
+    },
+    {
+      "id": "b08",
+      "lines": [
+        "可为什么书上算的「平均收益」是正 5%？"
+      ],
+      "en": "Then why did expected value say plus 5%?",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：可为什么书上算的「平均收益」是正"
+    },
+    {
+      "id": "b09",
+      "lines": [
+        "因为你把两个截然不同的世界搞混了。"
+      ],
+      "en": "You confused two completely different worlds.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：因为你把两个截然不同的世界搞混了"
+    },
+    {
+      "id": "b10",
+      "lines": [
+        "我们用代码跑 60 轮模拟，亲眼看它们分道扬镳。"
+      ],
+      "en": "Let us run 60 simulated rounds right now.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：我们用代码跑 60 轮模拟，亲眼"
+    },
+    {
+      "id": "b11",
+      "lines": [
+        "第一条金线，是 1000 个平行宇宙的平均财富。"
+      ],
+      "en": "Gold line: average across parallel universes.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：第一条金线，是 1000 个平行"
+    },
+    {
+      "id": "b12",
+      "lines": [
+        "60 轮后，算术平均飙升到 1867.9！"
+      ],
+      "en": "In 60 rounds, the average rockets to 1867.9.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：60 轮后，算术平均从 100 "
+    },
+    {
+      "id": "b13",
+      "lines": [
+        "但这 1867.9 是被极少数超级幸运儿",
+        "强行拉高的假象。"
+      ],
+      "en": "A tiny lucky few drag that average sky-high.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：但这 1867.9 是被极少数连"
+    },
+    {
+      "id": "b14",
+      "lines": [
+        "现在看第二条红线：你个人满仓连续玩的真实轨迹。"
+      ],
+      "en": "Red line: your actual all-in trajectory.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：现在看第二条红线：你个人满仓连续"
+    },
+    {
+      "id": "b15",
+      "lines": [
+        "同样是这 60 轮，你的 100 块一路断崖暴跌，",
+        "最后只剩下可怜的 1.71 块！"
+      ],
+      "en": "Your 100 crashes all the way down to 1.71.",
+      "emphasis": true,
+      "section": "模型",
+      "visual": "模型场景：同样是这 60 轮，你的 100"
+    },
+    {
+      "id": "b16",
+      "lines": [
+        "我们模拟 500 个满仓玩家，",
+        "60 轮后 56% 跌穿本金 10% 濒临归零。"
+      ],
+      "en": "56% of 500 all-in players fall below 10%.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：我们一口气模拟 500 个满仓玩"
+    },
+    {
+      "id": "b17",
+      "lines": [
+        "轮数越长，满仓者破产的概率越逼近 100%。"
+      ],
+      "en": "Play long enough all-in, and ruin hits 100%.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：轮数越长，满仓者破产的概率越逼近"
+    },
+    {
+      "id": "b18",
+      "lines": [
+        "物理学把这叫做「非遍历性」："
+      ],
+      "en": "Physics calls this non-ergodicity.",
+      "emphasis": true,
+      "section": "模型",
+      "visual": "模型场景：物理学把这叫做「非遍历性」："
+    },
+    {
+      "id": "b19",
+      "lines": [
+        "1000 个人各玩 1 次的平均结果，",
+        "绝不等于你 1 个人连续玩 1000 次的结果！"
+      ],
+      "en": "Ensemble average is not time average.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：1000 个人各玩 1 次的平均"
+    },
+    {
+      "id": "b20",
+      "lines": [
+        "因为你在时间里只有一条命，",
+        "连输几把本金缩水，再也爬不回来了。"
+      ],
+      "en": "You only have one timeline—drawdowns kill.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：因为你在时间里只有一条命，"
+    },
+    {
+      "id": "b21",
+      "lines": [
+        "1956 年，贝尔实验室科学家约翰·凯利，",
+        "在信息论论文里给出了终极解法。"
+      ],
+      "en": "In 1956, John Kelly solved optimal sizing.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：1956 年，贝尔实验室科学家约"
+    },
+    {
+      "id": "b22",
+      "lines": [
+        "他问的不是「怎么让单次平均赚最多」，",
+        "而是「押几成仓位，长期复利长得最快」。"
+      ],
+      "en": "He maximized long-term compound growth rate.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：他问的不是「怎么让单次平均赚最多"
+    },
+    {
+      "id": "b23",
+      "lines": [
+        "代入这场硬币局，凯利公式算出唯一最优解：",
+        "每次只押本金的 25%！"
+      ],
+      "en": "For this game, Kelly says bet exactly 25%.",
+      "emphasis": true,
+      "section": "反转一",
+      "visual": "反转一场景：代入这场硬币局，凯利公式算出唯一"
+    },
+    {
+      "id": "b24",
+      "lines": [
+        "现在切到绿线，在同一组硬币序列里只押 25%。"
+      ],
+      "en": "Green line: same flips, betting only 25%.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：现在切到绿线，在同一组硬币序列里"
+    },
+    {
+      "id": "b25",
+      "lines": [
+        "满仓亏到 1.71 块的那场暴风雨里，",
+        "25% 仓位居然稳稳逆势涨到 116.15 块！"
+      ],
+      "en": "While all-in crashed to 1.71, Kelly grew to 116.15.",
+      "emphasis": true,
+      "section": "反转一",
+      "visual": "反转一场景：满仓亏到 1.71 块的那场暴风"
+    },
+    {
+      "id": "b26",
+      "lines": [
+        "同样的胜率，同样的硬币，",
+        "仓位一改，结局从归零变成复利起飞。"
+      ],
+      "en": "Same coin, same odds—sizing flips ruin to growth.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：同样的胜率，同样的硬币，"
+    },
+    {
+      "id": "b27",
+      "lines": [
+        "后来信息论之父香农和数学家索普，",
+        "把凯利公式带进华尔街，打出了传奇战绩。"
+      ],
+      "en": "Shannon and Thorp took Kelly to Wall Street.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：后来信息论之父香农和数学家索普，"
+    },
+    {
+      "id": "b28",
+      "lines": [
+        "而现实投资里，高手甚至只用「半凯利」，",
+        "因为真实世界的胜率总有估计误差。"
+      ],
+      "en": "Pros often use half-Kelly for extra safety.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：而现实投资里，高手甚至只用「半凯"
+    },
+    {
+      "id": "b29",
+      "lines": [
+        "反观现实生活，多少人死在「必赢局梭哈」上？"
+      ],
+      "en": "How many blow up going all-in on good odds?",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：反观现实生活，多少人死在「必赢局"
+    },
+    {
+      "id": "b30",
+      "lines": [
+        "高杠杆炒股、押上全部身家创业、孤注一掷借贷。"
+      ],
+      "en": "Max leverage, all-in bets, zero margin.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：高杠杆炒股、押上全部身家创业、孤"
+    },
+    {
+      "id": "b31",
+      "lines": [
+        "哪怕方向看对了，只要中途遇上一次 40% 回撤，",
+        "你就提前被清出了牌桌。"
+      ],
+      "en": "One deep drawdown knocks you out forever.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：哪怕方向看对了，只要中途遇上一次"
+    },
+    {
+      "id": "b32",
+      "lines": [
+        "投资不是比谁某一年赚得最猛，",
+        "而是比谁永远留在牌桌上不下场。"
+      ],
+      "en": "Wealth is about staying in the game.",
+      "emphasis": true,
+      "section": "反转二",
+      "visual": "反转二场景：投资不是比谁某一年赚得最猛，"
+    },
+    {
+      "id": "b33",
+      "lines": [
+        "归零乘以任何天文数字，结果永远是零。"
+      ],
+      "en": "Zero times any upside is still zero.",
+      "section": "反转三",
+      "emphasis": false,
+      "visual": "反转三场景：归零乘以任何天文数字，结果永远是"
+    },
+    {
+      "id": "b34",
+      "lines": [
+        "算术平均是别人的故事，几何复利才是你的人生。"
+      ],
+      "en": "Arithmetic mean is others' luck; geometric is yours.",
+      "section": "反转三",
+      "emphasis": false,
+      "visual": "反转三场景：算术平均是别人的故事，几何复利才"
+    },
+    {
+      "id": "b35",
+      "lines": [
+        "把凯利公式刻进决策里，守住三条铁律："
+      ],
+      "en": "Three Kelly rules for real-life decisions:",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：把凯利公式刻进决策里，守住三条铁"
+    },
+    {
+      "id": "b36",
+      "lines": [
+        "绝不梭哈：任何带归零风险的局，永远留足底仓。"
+      ],
+      "en": "Never go all-in when ruin is possible.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：绝不梭哈：任何带归零风险的局，永"
+    },
+    {
+      "id": "b37",
+      "lines": [
+        "按赔率定仓位：优势越大押越重，没把握就空仓。"
+      ],
+      "en": "Size bets strictly to your real edge.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：按赔率定仓位：优势越大押越重，没"
+    },
+    {
+      "id": "b38",
+      "lines": [
+        "先保活下来：只要不下牌桌，时间终会站在你这边。"
+      ],
+      "en": "Survive first so compounding can work.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：先保活下来：只要不下牌桌，时间终"
+    },
+    {
+      "id": "b39",
+      "lines": [
+        "下次看到「期望收益极高」的机会，",
+        "先算算连输三次你还能不能站起来。"
+      ],
+      "en": "Check if you survive three losses in a row.",
+      "section": "结尾",
+      "emphasis": false,
+      "visual": "结尾场景：下次看到「期望收益极高」的机会，"
+    },
+    {
+      "id": "b40",
+      "lines": [
+        "赢家从不赌命，他们只押刚好能翻盘的筹码。"
+      ],
+      "en": "Winners never bet the farm—they size the edge.",
+      "emphasis": true,
+      "section": "结尾",
+      "visual": "结尾场景：赢家从不赌命，他们只押刚好能翻盘"
+    }
+  ],
+  "template": "essay",
+  "title_options": [
+    "为什么一个必赢的赌局，梭哈的人反而全都会破产？",
+    "正期望也会归零？凯利公式救命法则"
+  ]
+}

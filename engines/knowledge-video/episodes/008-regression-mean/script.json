@@ -1,0 +1,440 @@
+{
+  "id": "008-regression-mean",
+  "title": "为什么你夸他一句他就考砸，骂他一顿反而进步？",
+  "style": "amber",
+  "pace": {
+    "charsPerSec": 7.4,
+    "padSec": 0.5,
+    "minSec": 1.7,
+    "emphasisSec": 0.85
+  },
+  "cover_text": {
+    "main": "夸一句就考砸",
+    "second": "骂一顿为何反而进步？",
+    "highlight": "反而进步"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "lines": [
+        "孩子考了全班前几，你刚夸他两句，",
+        "下一次月考成绩就直线下滑。"
+      ],
+      "en": "You praise a top score, and the next test drops.",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：孩子考了全班前几，你刚夸他两句，"
+    },
+    {
+      "id": "b02",
+      "lines": [
+        "反过来考砸了挨一顿狠批，",
+        "下回分数居然蹭蹭往上涨。"
+      ],
+      "en": "You scold a bad score, and the next one rises.",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：反过来考砸了挨一顿狠批，"
+    },
+    {
+      "id": "b03",
+      "lines": [
+        "于是无数家长和老板深信不疑：",
+        "人就是不能夸，一夸就飘，一骂就老实。"
+      ],
+      "en": "So parents and bosses swear scolding works.",
+      "emphasis": true,
+      "section": "钩子",
+      "visual": "钩子场景：于是无数家长和老板深信不疑："
+    },
+    {
+      "id": "b04",
+      "lines": [
+        "但诺贝尔奖得主证明：这全是统计学的恶作剧。"
+      ],
+      "en": "A Nobel laureate proved it is pure statistics.",
+      "section": "标题",
+      "emphasis": false,
+      "visual": "标题场景：但诺贝尔奖得主证明：这全是统计学"
+    },
+    {
+      "id": "b05",
+      "lines": [
+        "1973 年，心理学家丹尼尔·卡尼曼，",
+        "去给以色列空军飞行教官讲课。"
+      ],
+      "en": "In 1973, Daniel Kahneman taught air force instructors.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：1973 年，心理学家丹尼尔·卡"
+    },
+    {
+      "id": "b06",
+      "lines": [
+        "卡尼曼说：心理学证明，奖励比惩罚更有效。"
+      ],
+      "en": "Kahneman said praise beats punishment.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：卡尼曼说：心理学证明，奖励比惩罚"
+    },
+    {
+      "id": "b07",
+      "lines": [
+        "话音刚落，一位资深教官立刻起身反驳。"
+      ],
+      "en": "A veteran instructor stood up and disagreed.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：话音刚落，一位资深教官立刻起身反"
+    },
+    {
+      "id": "b08",
+      "lines": [
+        "他说：我每次夸完学员完美着陆，下回必失误；",
+        "每次把失误学员骂惨，下回必进步！"
+      ],
+      "en": "Praise led to worse landings; yelling led to better ones.",
+      "emphasis": true,
+      "section": "故事",
+      "visual": "故事场景：他说：我每次夸完学员完美着陆，下"
+    },
+    {
+      "id": "b09",
+      "lines": [
+        "教官的亲眼所见千真万确，一点都没撒谎。"
+      ],
+      "en": "The instructor's observation was completely true.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：教官的亲眼所见千真万确，一点都没"
+    },
+    {
+      "id": "b10",
+      "lines": [
+        "可他彻底搞反了原因和结果。"
+      ],
+      "en": "Yet he got cause and effect completely backward.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：可他彻底搞反了原因和结果。"
+    },
+    {
+      "id": "b11",
+      "lines": [
+        "我们用 120 名虚拟飞行员，跑一次纯数学模拟。"
+      ],
+      "en": "Let us simulate 120 pilots in pure code.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：我们用 120 名虚拟飞行员，跑"
+    },
+    {
+      "id": "b12",
+      "lines": [
+        "设定平均降落水平是 75 分，",
+        "每次落地都叠加真实实力和随机风向波动。"
+      ],
+      "en": "Average skill is 75, plus random wind noise.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：设定平均降落水平是 75 分，"
+    },
+    {
+      "id": "b13",
+      "lines": [
+        "重点来了：我们不表扬，也不训斥。",
+        "两次降落之间没有任何因果影响。"
+      ],
+      "en": "Crucially, we give zero praise and zero scolding.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：重点来了：我们不表扬，也不训斥。"
+    },
+    {
+      "id": "b14",
+      "lines": [
+        "只把第一次考到 88 分以上的标成「表扬组」。"
+      ],
+      "en": "We tag scores of 88+ as the praised group.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：只把第一次考到 88 分以上的标"
+    },
+    {
+      "id": "b15",
+      "lines": [
+        "把 62 分以下的标成「训斥组」。"
+      ],
+      "en": "And scores of 62 or below as the scolded group.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：把 62 分以下的标成「训斥组」"
+    },
+    {
+      "id": "b16",
+      "lines": [
+        "现在运行第二次独立降落，看分数怎么变。"
+      ],
+      "en": "Now run a second independent landing.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：现在运行第二次独立降落，看分数怎"
+    },
+    {
+      "id": "b17",
+      "lines": [
+        "奇迹出现了：「表扬组」有 92% 的人成绩下滑，",
+        "平均狂跌 14 分！"
+      ],
+      "en": "92% of praised pilots dropped—by 14 points.",
+      "emphasis": true,
+      "section": "模型",
+      "visual": "模型场景：奇迹出现了：「表扬组」有 92%"
+    },
+    {
+      "id": "b18",
+      "lines": [
+        "而「训斥组」有 86% 的人成绩飙升，",
+        "平均暴涨 14.1 分！"
+      ],
+      "en": "86% of scolded pilots jumped—by 14.1 points.",
+      "emphasis": true,
+      "section": "模型",
+      "visual": "模型场景：而「训斥组」有 86% 的人成绩"
+    },
+    {
+      "id": "b19",
+      "lines": [
+        "哪怕教官全程闭嘴，结果依然一模一样。"
+      ],
+      "en": "Even with a silent coach, the pattern holds.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：哪怕教官全程闭嘴，结果依然一模一"
+    },
+    {
+      "id": "b20",
+      "lines": [
+        "因为能考到 88 分以上，往往是实力加爆棚运气。"
+      ],
+      "en": "Extreme highs combine skill with great luck.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：因为能考到 88 分以上，往往是"
+    },
+    {
+      "id": "b21",
+      "lines": [
+        "下一次好运气大概率不再重演，",
+        "分数自然掉回 75 分的真实均值附近。"
+      ],
+      "en": "Luck resets, pulling scores back toward 75.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：下一次好运气大概率不再重演，"
+    },
+    {
+      "id": "b22",
+      "lines": [
+        "同样，跌破 62 分往往是倒霉赶在一起，",
+        "下一次只要正常发挥，就会自动反弹。"
+      ],
+      "en": "Extreme lows bounce back on normal days.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：同样，跌破 62 分往往是倒霉赶"
+    },
+    {
+      "id": "b23",
+      "lines": [
+        "1886 年，英国科学家高尔顿在身高数据里发现它，",
+        "命名为「均值回归」。"
+      ],
+      "en": "In 1886, Francis Galton named it regression to the mean.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：1886 年，英国科学家高尔顿在"
+    },
+    {
+      "id": "b24",
+      "lines": [
+        "任何包含随机性的表现，",
+        "极端值之后，大概率紧跟着平庸值。"
+      ],
+      "en": "After an extreme result comes an ordinary one.",
+      "emphasis": true,
+      "section": "反转一",
+      "visual": "反转一场景：任何包含随机性的表现，"
+    },
+    {
+      "id": "b25",
+      "lines": [
+        "可人类大脑天生痛恨随机，总想给波动找个理由。"
+      ],
+      "en": "Our brains hate randomness and invent causes.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：可人类大脑天生痛恨随机，总想给波"
+    },
+    {
+      "id": "b26",
+      "lines": [
+        "于是我们把「夸奖」当成了退步的罪魁祸首，",
+        "把「训斥」当成了进步的特效药。"
+      ],
+      "en": "We blame praise and credit scolding unfairly.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：于是我们把「夸奖」当成了退步的罪"
+    },
+    {
+      "id": "b27",
+      "lines": [
+        "这导致了一个残酷的现实陷阱："
+      ],
+      "en": "That creates a cruel everyday trap.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：这导致了一个残酷的现实陷阱："
+    },
+    {
+      "id": "b28",
+      "lines": [
+        "每次你对别人友好，运气回落会惩罚你的善意；",
+        "每次你发火骂人，运气反弹会奖赏你的暴躁。"
+      ],
+      "en": "Randomness punishes kindness and rewards anger.",
+      "emphasis": true,
+      "section": "反转二",
+      "visual": "反转二场景：每次你对别人友好，运气回落会惩罚"
+    },
+    {
+      "id": "b29",
+      "lines": [
+        "生活里处处都是均值回归的伪装。"
+      ],
+      "en": "Regression to the mean hides everywhere.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：生活里处处都是均值回归的伪装。"
+    },
+    {
+      "id": "b30",
+      "lines": [
+        "去年业绩第一的明星基金，今年常常垫底。"
+      ],
+      "en": "Last year's #1 fund often lags this year.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：去年业绩第一的明星基金，今年常常"
+    },
+    {
+      "id": "b31",
+      "lines": [
+        "球星登上杂志封面后，下一场突然状态低迷。"
+      ],
+      "en": "Athletes slump right after a magazine cover.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：球星登上杂志封面后，下一场突然状"
+    },
+    {
+      "id": "b32",
+      "lines": [
+        "你发了一条千万爆款视频，下一条流量腰斩。"
+      ],
+      "en": "A viral hit is followed by normal views.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：你发了一条千万爆款视频，下一条流"
+    },
+    {
+      "id": "b33",
+      "lines": [
+        "感冒最难受那天喝了偏方，第二天刚好转，",
+        "你就以为偏方立了大功。"
+      ],
+      "en": "Taking a folk cure at peak fever looks magical.",
+      "section": "反转三",
+      "emphasis": false,
+      "visual": "反转三场景：感冒最难受那天喝了偏方，第二天刚"
+    },
+    {
+      "id": "b34",
+      "lines": [
+        "其实不是方法变了，只是极端峰值该回落了。"
+      ],
+      "en": "Nothing changed—the spike simply settled.",
+      "emphasis": true,
+      "section": "反转三",
+      "visual": "反转三场景：其实不是方法变了，只是极端峰值该"
+    },
+    {
+      "id": "b35",
+      "lines": [
+        "2002 年拿下诺奖的卡尼曼，留给我们三条提醒："
+      ],
+      "en": "Three lessons from Kahneman's insight:",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：2002 年拿下诺奖的卡尼曼，留"
+    },
+    {
+      "id": "b36",
+      "lines": [
+        "看长期均值：别用单次最高分或最低分定性一个人。"
+      ],
+      "en": "Judge by long-term averages, not single spikes.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：看长期均值：别用单次最高分或最低"
+    },
+    {
+      "id": "b37",
+      "lines": [
+        "拆开运气与实力：波动越大的事，回归越猛烈。"
+      ],
+      "en": "Separate luck from skill in noisy fields.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：拆开运气与实力：波动越大的事，回"
+    },
+    {
+      "id": "b38",
+      "lines": [
+        "坚持正向反馈：别被统计假象训成只会发火的人。"
+      ],
+      "en": "Keep rewarding good effort despite noise.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：坚持正向反馈：别被统计假象训成只"
+    },
+    {
+      "id": "b39",
+      "lines": [
+        "下次夸完孩子或下属，他表现突然回落时，",
+        "先在心里默念一句：那是运气在复位。"
+      ],
+      "en": "Next time a score dips, remember luck resets.",
+      "section": "结尾",
+      "emphasis": false,
+      "visual": "结尾场景：下次夸完孩子或下属，他表现突然回"
+    },
+    {
+      "id": "b40",
+      "lines": [
+        "别把统计的回摆，当成教育的因果。"
+      ],
+      "en": "Never mistake statistical drift for causation.",
+      "emphasis": true,
+      "section": "结尾",
+      "visual": "结尾场景：别把统计的回摆，当成教育的因果。"
+    }
+  ],
+  "template": "essay",
+  "title_options": [
+    "为什么你夸他一句他就考砸，骂他一顿反而进步？",
+    "夸完退步骂完进步？回归均值欺骗了全世界"
+  ]
+}

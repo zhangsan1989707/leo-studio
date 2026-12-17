@@ -1,0 +1,440 @@
+{
+  "id": "006-berkson-paradox",
+  "title": "为什么越优秀的人，反而越容易单身？",
+  "style": "spotlight",
+  "pace": {
+    "charsPerSec": 7.4,
+    "padSec": 0.5,
+    "minSec": 1.7,
+    "emphasisSec": 0.85
+  },
+  "cover_text": {
+    "main": "越优秀的人",
+    "second": "为什么越容易单身？",
+    "highlight": "越容易单身"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "lines": [
+        "刷完约会软件，你忍不住吐槽：",
+        "怎么长得好看的，脾气好像都不太好？"
+      ],
+      "en": "You scroll through dating apps and sigh.",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：刷完约会软件，你忍不住吐槽："
+    },
+    {
+      "id": "b02",
+      "lines": [
+        "而性格温柔体贴的，",
+        "外貌往往又没那么惊艳。"
+      ],
+      "en": "The kind ones rarely look like models.",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：而性格温柔体贴的，"
+    },
+    {
+      "id": "b03",
+      "lines": [
+        "于是你得出一个扎心结论：",
+        "老天果然是公平的，优秀的人都有硬伤。"
+      ],
+      "en": "You conclude nature balances every trait.",
+      "emphasis": true,
+      "section": "钩子",
+      "visual": "钩子场景：于是你得出一个扎心结论："
+    },
+    {
+      "id": "b04",
+      "lines": [
+        "但统计学告诉你：这全是筛选造出的假象。"
+      ],
+      "en": "Statistics says selection creates the illusion.",
+      "section": "标题",
+      "emphasis": false,
+      "visual": "标题场景：但统计学告诉你：这全是筛选造出的"
+    },
+    {
+      "id": "b05",
+      "lines": [
+        "1946 年，梅奥诊所统计学家约瑟夫·伯克森，",
+        "在医院病历里发现了一件怪事。"
+      ],
+      "en": "In 1946, Joseph Berkson noticed a puzzle.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：1946 年，梅奥诊所统计学家约"
+    },
+    {
+      "id": "b06",
+      "lines": [
+        "住院数据里，糖尿病得胆囊炎占 4.86%，",
+        "非糖尿病对照组却只有 3.28%。"
+      ],
+      "en": "Hospital data linked diabetes to cholecystitis.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：住院数据里，糖尿病患者得胆囊炎的"
+    },
+    {
+      "id": "b07",
+      "lines": [
+        "按理说，这两种病应该高度相关。"
+      ],
+      "en": "They looked strongly correlated in the ward.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：按理说，这两种病应该高度相关。"
+    },
+    {
+      "id": "b08",
+      "lines": [
+        "可走出医院一查普通人群，",
+        "这两种病的相关性竟然是 0%。"
+      ],
+      "en": "In the general public, correlation was zero.",
+      "emphasis": true,
+      "section": "故事",
+      "visual": "故事场景：可走出医院一查普通人群，"
+    },
+    {
+      "id": "b09",
+      "lines": [
+        "为什么进了医院，两个无关事件就扯上关系了？"
+      ],
+      "en": "Why did the hospital create a fake link?",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：为什么进了医院，两个无关事件就扯"
+    },
+    {
+      "id": "b10",
+      "lines": [
+        "因为只有病得够重的人，才会被收进医院。"
+      ],
+      "en": "Because admission itself is a filter.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：因为只有病得够重的人，才会被收进"
+    },
+    {
+      "id": "b11",
+      "lines": [
+        "我们用 200 个虚拟样本，现场跑一次模拟。"
+      ],
+      "en": "Let us simulate 200 people right now.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：我们用 200 个虚拟样本，现场"
+    },
+    {
+      "id": "b12",
+      "lines": [
+        "横轴是颜值，纵轴是性格，满分都是 100 分。"
+      ],
+      "en": "Horizontal is looks, vertical is kindness.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：横轴是颜值，纵轴是性格，满分都是"
+    },
+    {
+      "id": "b13",
+      "lines": [
+        "在全人群里，这两个维度完全随机分布。"
+      ],
+      "en": "Across everyone, both traits are independent.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：在全人群里，这两个维度完全随机分"
+    },
+    {
+      "id": "b14",
+      "lines": [
+        "代码算出的相关系数只有 0.08，",
+        "基本等于毫无关系。"
+      ],
+      "en": "The correlation is just 0.08—pure noise.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：代码算出的相关系数只有 0.08"
+    },
+    {
+      "id": "b15",
+      "lines": [
+        "好看又温柔的人有，普通又暴躁的人也有。"
+      ],
+      "en": "All four quadrants are evenly populated.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：好看又温柔的人有，普通又暴躁的人"
+    },
+    {
+      "id": "b16",
+      "lines": [
+        "现在，加上一条现实世界的「心动门槛线」。"
+      ],
+      "en": "Now add a real-world dating threshold.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：现在，加上一条现实世界的「心动门"
+    },
+    {
+      "id": "b17",
+      "lines": [
+        "只有颜值加性格超过 115 分，",
+        "才会被你划进「值得交往」的视线里。"
+      ],
+      "en": "Only scores above 115 catch your eye.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：只有颜值加性格超过 115 分，"
+    },
+    {
+      "id": "b18",
+      "lines": [
+        "门槛以下的人，瞬间从你的世界里隐身。"
+      ],
+      "en": "Everyone below the line disappears.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：门槛以下的人，瞬间从你的世界里隐"
+    },
+    {
+      "id": "b19",
+      "lines": [
+        "现在只看留下的这 66 个优质候选人。"
+      ],
+      "en": "Look only at the 66 people who remain.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：现在只看留下的这 66 个优质候"
+    },
+    {
+      "id": "b20",
+      "lines": [
+        "神奇的事发生了：相关系数暴跌到 -0.50！"
+      ],
+      "en": "The correlation plunges to minus 0.50.",
+      "emphasis": true,
+      "section": "模型",
+      "visual": "模型场景：神奇的事发生了：相关系数暴跌到 "
+    },
+    {
+      "id": "b21",
+      "lines": [
+        "原本毫无关系的两个点，",
+        "凭空长出一条刺眼的向下斜线。"
+      ],
+      "en": "A sharp negative slope appears out of nowhere.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：原本毫无关系的两个点，"
+    },
+    {
+      "id": "b22",
+      "lines": [
+        "长得越好看，性格看起来就越差。"
+      ],
+      "en": "The better they look, the worse they seem.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：长得越好看，性格看起来就越差。"
+    },
+    {
+      "id": "b23",
+      "lines": [
+        "更扎心的是第二层筛选：双 80 分以上的全能选手，",
+        "200 人里一共只有 10 个。"
+      ],
+      "en": "Top-tier all-rounders are just 10 in 200.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：更扎心的是第二层筛选：双 80 "
+    },
+    {
+      "id": "b24",
+      "lines": [
+        "他们刚进入社交市场，就被火速锁定脱单了。"
+      ],
+      "en": "They leave the singles market almost instantly.",
+      "emphasis": true,
+      "section": "反转一",
+      "visual": "反转一场景：他们刚进入社交市场，就被火速锁定"
+    },
+    {
+      "id": "b25",
+      "lines": [
+        "所以留在单身池里的「高颜值」或「高事业」人群，",
+        "往往自带一项极高的挑剔门槛。"
+      ],
+      "en": "Those still single carry asymmetric filters.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：所以留在单身池里的「高颜值」或「"
+    },
+    {
+      "id": "b26",
+      "lines": [
+        "这不是优秀导致单身，",
+        "而是「双高样本」早就被挑走了。"
+      ],
+      "en": "Selection—not excellence—skews the pool.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：这不是优秀导致单身，"
+    },
+    {
+      "id": "b27",
+      "lines": [
+        "统计学把这种陷阱，叫做「碰撞偏差」。"
+      ],
+      "en": "Statisticians call this collider bias.",
+      "emphasis": true,
+      "section": "反转二",
+      "visual": "反转二场景：统计学把这种陷阱，叫做「碰撞偏差"
+    },
+    {
+      "id": "b28",
+      "lines": [
+        "当你按两个因素的总和做筛选，",
+        "两个独立变量在样本内必定负相关。"
+      ],
+      "en": "Conditioning on a sum creates negative links.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：当你按两个因素的总和做筛选，"
+    },
+    {
+      "id": "b29",
+      "lines": [
+        "这套幻觉，天天都在误导你的判断。"
+      ],
+      "en": "This illusion misleads us every single day.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：这套幻觉，天天都在误导你的判断。"
+    },
+    {
+      "id": "b30",
+      "lines": [
+        "职场面试里，名校毕业生显得不如普通院校拼命？"
+      ],
+      "en": "Do elite grads seem less driven at work?",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：职场面试里，名校毕业生显得不如普"
+    },
+    {
+      "id": "b31",
+      "lines": [
+        "因为普通院校能杀进同岗位的，",
+        "早已靠极高拼劲补齐了学历分。"
+      ],
+      "en": "Non-elite hires had to over-index on grit.",
+      "emphasis": true,
+      "section": "反转二",
+      "visual": "反转二场景：因为普通院校能杀进同岗位的，"
+    },
+    {
+      "id": "b32",
+      "lines": [
+        "电影榜单里，特效越炸的片子剧情越烂？"
+      ],
+      "en": "Do big-budget films have worse scripts?",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：电影榜单里，特效越炸的片子剧情越"
+    },
+    {
+      "id": "b33",
+      "lines": [
+        "因为剧情烂、特效也烂的片子，",
+        "根本没机会挤进你的院线视野。"
+      ],
+      "en": "Films bad at both never even reach cinemas.",
+      "section": "反转三",
+      "emphasis": false,
+      "visual": "反转三场景：因为剧情烂、特效也烂的片子，"
+    },
+    {
+      "id": "b34",
+      "lines": [
+        "你以为看到了宇宙规律，",
+        "其实只看到了筛选后的残缺切面。"
+      ],
+      "en": "You mistook a filtered slice for a law.",
+      "emphasis": true,
+      "section": "反转三",
+      "visual": "反转三场景：你以为看到了宇宙规律，"
+    },
+    {
+      "id": "b35",
+      "lines": [
+        "看穿伯克森悖论，只需要记住三件事："
+      ],
+      "en": "Three rules to beat Berkson's paradox:",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：看穿伯克森悖论，只需要记住三件事"
+    },
+    {
+      "id": "b36",
+      "lines": [
+        "先问分母：我看到的这群人，经过了哪道门槛？"
+      ],
+      "en": "Ask what filter created the group you see.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：先问分母：我看到的这群人，经过了"
+    },
+    {
+      "id": "b37",
+      "lines": [
+        "别拿局部推全体：单身池和全人群是两张表。"
+      ],
+      "en": "Never generalize from a filtered pool.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：别拿局部推全体：单身池和全人群是"
+    },
+    {
+      "id": "b38",
+      "lines": [
+        "找互补而非完美：把单向门槛拆开看清权重。"
+      ],
+      "en": "Separate traits instead of summing blindly.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：找互补而非完美：把单向门槛拆开看"
+    },
+    {
+      "id": "b39",
+      "lines": [
+        "下次再觉得「好人怎么都有毛病」，",
+        "记得先退后一步，看看那条隐形的切割线。"
+      ],
+      "en": "Step back and spot the hidden cutoff line.",
+      "section": "结尾",
+      "emphasis": false,
+      "visual": "结尾场景：下次再觉得「好人怎么都有毛病」，"
+    },
+    {
+      "id": "b40",
+      "lines": [
+        "世界没有针对你，只是筛选扭曲了视线。"
+      ],
+      "en": "The world isn't rigged—the filter is.",
+      "emphasis": true,
+      "section": "结尾",
+      "visual": "结尾场景：世界没有针对你，只是筛选扭曲了视"
+    }
+  ],
+  "template": "essay",
+  "title_options": [
+    "为什么越优秀的人，反而越容易单身？",
+    "颜值和性格互斥？你掉进了伯克森悖论"
+  ]
+}

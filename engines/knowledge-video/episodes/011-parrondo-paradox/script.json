@@ -1,0 +1,443 @@
+{
+  "id": "011-parrondo-paradox",
+  "title": "两个必输的烂游戏，为什么交替玩反而能稳赢？",
+  "style": "spotlight",
+  "pace": {
+    "charsPerSec": 7.4,
+    "padSec": 0.5,
+    "minSec": 1.7,
+    "emphasisSec": 0.85
+  },
+  "cover_text": {
+    "main": "两个必输游戏",
+    "second": "交替玩为何反稳赢？",
+    "highlight": "反稳赢"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "lines": [
+        "如果摆在你面前两个明显亏钱的烂游戏，",
+        "玩 A 必输，玩 B 也必输。"
+      ],
+      "en": "Two games stand before you: A loses, and B loses.",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：如果摆在你面前两个明显亏钱的烂游"
+    },
+    {
+      "id": "b02",
+      "lines": [
+        "正常逻辑会说：不管你怎么排列组合，",
+        "两个负数相加，结果肯定还是负数。"
+      ],
+      "en": "Two negatives should only add up to a bigger loss.",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：正常逻辑会说：不管你怎么排列组合"
+    },
+    {
+      "id": "b03",
+      "lines": [
+        "可 1996 年，一位西班牙物理学家证明：",
+        "只要把两个必输游戏交替着玩，你反而会稳赢！"
+      ],
+      "en": "In 1996, a physicist proved alternating them wins.",
+      "emphasis": true,
+      "section": "钩子",
+      "visual": "钩子场景：可 1996 年，一位西班牙物理"
+    },
+    {
+      "id": "b04",
+      "lines": [
+        "这违背直觉的魔术，叫帕隆多悖论。"
+      ],
+      "en": "This counterintuitive magic is Parrondo's paradox.",
+      "section": "标题",
+      "emphasis": false,
+      "visual": "标题场景：这违背直觉的魔术，叫帕隆多悖论。"
+    },
+    {
+      "id": "b05",
+      "lines": [
+        "胡安·帕隆多最初研究的，并不是赌场，",
+        "而是物理学里的「闪烁布朗棘轮」。"
+      ],
+      "en": "Juan Parrondo modeled a flashing Brownian ratchet.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：胡安·帕隆多最初研究的，并不是赌"
+    },
+    {
+      "id": "b06",
+      "lines": [
+        "他把微观粒子的棘轮原理，",
+        "翻译成了两枚极简的偏心硬币游戏。"
+      ],
+      "en": "He translated that physics into two coin games.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：他把微观粒子的棘轮原理，"
+    },
+    {
+      "id": "b07",
+      "lines": [
+        "先看游戏 A：抛一枚略微不公平的硬币，",
+        "胜率仅 49.5%，赢加 1 块输扣 1 块。"
+      ],
+      "en": "Game A flips one biased coin: 49.5% chance to win.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：游戏 A 非常简单：抛一枚微微偏"
+    },
+    {
+      "id": "b08",
+      "lines": [
+        "明眼人一看就知道，单玩 A 久赌必输。"
+      ],
+      "en": "Played alone, Game A steadily drains your money.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：明眼人一看就知道，单玩 A 久赌"
+    },
+    {
+      "id": "b09",
+      "lines": [
+        "游戏 B 稍微绕一点，它看你手里的余额。"
+      ],
+      "en": "Game B depends on your current capital.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：游戏 B 稍微绕一点，它看你手里"
+    },
+    {
+      "id": "b10",
+      "lines": [
+        "如果你的钱刚好是 3 的倍数，",
+        "就必须抛一枚极差的硬币，胜率只有 9.5%！"
+      ],
+      "en": "If capital is a multiple of 3, odds are just 9.5%.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：如果你的钱刚好是 3 的倍数，"
+    },
+    {
+      "id": "b11",
+      "lines": [
+        "只要不是 3 的倍数，",
+        "就换一枚超级好硬币，胜率高达 74.5%！"
+      ],
+      "en": "Otherwise, you flip a great coin: 74.5% odds.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：只要不是 3 的倍数，"
+    },
+    {
+      "id": "b12",
+      "lines": [
+        "听起来好硬币占了三分之二，B 应该稳赚吧？"
+      ],
+      "en": "Sounds great—shouldn't Game B be a winner?",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：听起来好硬币占了三分之二，B 应"
+    },
+    {
+      "id": "b13",
+      "lines": [
+        "错！74.5% 的好硬币会把你推回 3 的倍数，",
+        "然后被 9.5% 的毒硬币狠狠收割。"
+      ],
+      "en": "No—the good coin keeps pushing you into the 9.5% trap.",
+      "emphasis": true,
+      "section": "模型",
+      "visual": "模型场景：错！因为 74.5% 的好硬币会"
+    },
+    {
+      "id": "b14",
+      "lines": [
+        "我们用代码连续模拟 400 组、每组 120 步。"
+      ],
+      "en": "Let us run 400 simulated trials of 120 steps.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：我们用代码连续模拟 400 组、"
+    },
+    {
+      "id": "b15",
+      "lines": [
+        "看红线：单玩 A，120 步平均亏 1.20 块。"
+      ],
+      "en": "Red curve: Game A alone ends at minus 1.20.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：看红线：单玩游戏 A，120 步"
+    },
+    {
+      "id": "b16",
+      "lines": [
+        "看橙线：单玩 B，120 步平均亏 1.29 块。"
+      ],
+      "en": "Orange curve: Game B alone sinks to minus 1.29.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：看橙线：单玩游戏 B，120 步"
+    },
+    {
+      "id": "b17",
+      "lines": [
+        "两条线双双跌破零轴，铁打的必输局。"
+      ],
+      "en": "Both curves sink below zero—certified losers.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：两条线双双跌破零轴，铁打的必输局"
+    },
+    {
+      "id": "b18",
+      "lines": [
+        "不改规则，每步只随机决定玩 A 还是 B。"
+      ],
+      "en": "Now keep both rules, just pick A or B at random.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：现在不改任何规则，每一步只随机决"
+    },
+    {
+      "id": "b19",
+      "lines": [
+        "盯紧屏幕上的金色曲线！"
+      ],
+      "en": "Watch the gold curve on your screen.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：盯紧屏幕上的金色曲线！"
+    },
+    {
+      "id": "b20",
+      "lines": [
+        "120 步结束，它居然一路逆势爬升，",
+        "平均净赚 +0.62 块！"
+      ],
+      "en": "After 120 steps, it climbs into positive +0.62!",
+      "emphasis": true,
+      "section": "模型",
+      "visual": "模型场景：120 步结束，它居然一路逆势爬"
+    },
+    {
+      "id": "b21",
+      "lines": [
+        "两个必输的游戏拼在一起，",
+        "居然凭空生出了正收益！"
+      ],
+      "en": "Two losing games combined into a winning streak.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：两个必输的游戏拼在一起，"
+    },
+    {
+      "id": "b22",
+      "lines": [
+        "这到底是怎么绕过数学定律的？"
+      ],
+      "en": "How does this bypass basic arithmetic?",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：这到底是怎么绕过数学定律的？"
+    },
+    {
+      "id": "b23",
+      "lines": [
+        "秘密藏在游戏 A 扮演的「打乱器」角色里。"
+      ],
+      "en": "Game A acts as a crucial state-scrambler.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：秘密藏在游戏 A 扮演的「打乱器"
+    },
+    {
+      "id": "b24",
+      "lines": [
+        "单玩 B 时，你被死死卡在「3 的倍数」坏状态里，",
+        "动不动就吃 9.5% 的暴击。"
+      ],
+      "en": "Alone in B, you get trapped on multiples of 3.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：单玩 B 时，你被死死卡在「3 "
+    },
+    {
+      "id": "b25",
+      "lines": [
+        "但只要穿插进随机的 A，",
+        "它就像一只手把你从陷阱里轻轻推出来。"
+      ],
+      "en": "Inserting Game A nudges you off the bad rung.",
+      "emphasis": true,
+      "section": "反转一",
+      "visual": "反转一场景：但只要穿插进随机的 A，"
+    },
+    {
+      "id": "b26",
+      "lines": [
+        "只要游戏 A 帮你挪开一步，",
+        "你立刻就能吃到 B 里 74.5% 的高胜率！"
+      ],
+      "en": "Off multiples of 3, you harvest B's 74.5% edge.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：一旦错开 3 的倍数，"
+    },
+    {
+      "id": "b27",
+      "lines": [
+        "游戏 A 负责破局，游戏 B 负责棘轮锁利。",
+        "两者耦合，打破了独立相加的幻觉。"
+      ],
+      "en": "A breaks the trap; B ratchets the gains upward.",
+      "emphasis": true,
+      "section": "反转二",
+      "visual": "反转二场景：游戏 A 负责破局，游戏 B 负"
+    },
+    {
+      "id": "b28",
+      "lines": [
+        "这绝不是纸上谈兵的数学玩具。"
+      ],
+      "en": "This is far more than a math curiosity.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：这绝不是纸上谈兵的数学玩具。"
+    },
+    {
+      "id": "b29",
+      "lines": [
+        "在金融市场里，这就是著名的「波动收割」与再平衡。"
+      ],
+      "en": "In finance, it powers portfolio rebalancing.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：在金融市场里，这就是著名的「波动"
+    },
+    {
+      "id": "b30",
+      "lines": [
+        "两类单独拿着都在震荡阴跌的资产，",
+        "只要定期按比例再平衡，就能在波动里磨出正收益。"
+      ],
+      "en": "Rebalancing two choppy assets harvests volatility.",
+      "emphasis": true,
+      "section": "反转二",
+      "visual": "反转二场景：两类单独拿着都在震荡阴跌的资产，"
+    },
+    {
+      "id": "b31",
+      "lines": [
+        "在生物进化里，候鸟和细菌在两种恶劣环境间切换，",
+        "反而比死守单一环境活得更久。"
+      ],
+      "en": "Organisms survive by switching between harsh states.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：在生物进化里，候鸟和细菌在两种恶"
+    },
+    {
+      "id": "b32",
+      "lines": [
+        "在个人成长里，单练一项技能卡在瓶颈期时，",
+        "穿插一门看似不相关的跨界训练，往往突然开窍。"
+      ],
+      "en": "Cross-training breaks plateaus single focus cannot.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：在个人成长里，单练一项技能卡在瓶"
+    },
+    {
+      "id": "b33",
+      "lines": [
+        "因为很多死局，缺的不是更用力，",
+        "而是把你推离局部陷阱的那一次切换。"
+      ],
+      "en": "Breakthroughs often need a switch, not more force.",
+      "emphasis": true,
+      "section": "反转三",
+      "visual": "反转三场景：因为很多死局，缺的不是更用力，"
+    },
+    {
+      "id": "b34",
+      "lines": [
+        "系统的输出，从来不是各部分的简单相加。"
+      ],
+      "en": "System outcomes aren't simple linear sums.",
+      "section": "反转三",
+      "emphasis": false,
+      "visual": "反转三场景：系统的输出，从来不是各部分的简单"
+    },
+    {
+      "id": "b35",
+      "lines": [
+        "把帕隆多悖论用到现实里，记住三条心法："
+      ],
+      "en": "Three ways to apply Parrondo's paradox:",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：把帕隆多悖论用到现实里，记住三条"
+    },
+    {
+      "id": "b36",
+      "lines": [
+        "识别周期陷阱：看自己是否反复卡在死循环。"
+      ],
+      "en": "Spot the repeating state trapping your progress.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：识别周期陷阱：看看自己是不是反复"
+    },
+    {
+      "id": "b37",
+      "lines": [
+        "引入可控扰动：用低成本跨界动作把自己推离旧轨道。"
+      ],
+      "en": "Use a small switch to jump out of local ruts.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：引入可控扰动：用低成本跨界动作把"
+    },
+    {
+      "id": "b38",
+      "lines": [
+        "善用再平衡：把波动变成向上攀爬的棘轮阶梯。"
+      ],
+      "en": "Turn volatility into a ratchet via rebalancing.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：善用再平衡：把波动变成向上攀爬的"
+    },
+    {
+      "id": "b39",
+      "lines": [
+        "下次手握两张看似都不完美的牌，",
+        "先别急着认输，试试改变它们的出牌节奏。"
+      ],
+      "en": "Before folding two weak cards, change the rhythm.",
+      "section": "结尾",
+      "emphasis": false,
+      "visual": "结尾场景：下次手握两张看似都不完美的牌，"
+    },
+    {
+      "id": "b40",
+      "lines": [
+        "单独看是死路，交替走也许就是出路。"
+      ],
+      "en": "Two dead ends can alternate into a way out.",
+      "emphasis": true,
+      "section": "结尾",
+      "visual": "结尾场景：单独看是死路，交替走也许就是出路"
+    }
+  ],
+  "template": "essay",
+  "title_options": [
+    "两个必输的烂游戏，为什么交替玩反而能稳赢？",
+    "输+输=赢！帕隆多悖论颠覆直觉"
+  ]
+}

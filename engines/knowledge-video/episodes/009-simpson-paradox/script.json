@@ -1,0 +1,442 @@
+{
+  "id": "009-simpson-paradox",
+  "title": "为什么两项指标都输的方案，合并起来反而赢了？",
+  "style": "noir-gold",
+  "pace": {
+    "charsPerSec": 7.4,
+    "padSec": 0.5,
+    "minSec": 1.7,
+    "emphasisSec": 0.85
+  },
+  "cover_text": {
+    "main": "两项全输的方案",
+    "second": "合并为何反而赢了？",
+    "highlight": "反而赢了"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "lines": [
+        "医院对比两种肾结石疗法：",
+        "A 总成功率 78%，B 高达 82.6%。"
+      ],
+      "en": "Treatment A succeeds 78%; Treatment B hits 82.6%.",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：如果医院摆出两套手术方案的临床报"
+    },
+    {
+      "id": "b02",
+      "lines": [
+        "正常人看一眼就会秒选 B 方案。"
+      ],
+      "en": "Anyone would pick Treatment B on the spot.",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：正常人看一眼就会秒选 B 方案。"
+    },
+    {
+      "id": "b03",
+      "lines": [
+        "可医生却拦住你：不管是轻症还是重症，",
+        "A 方案的成功率都比 B 方案高！"
+      ],
+      "en": "Yet A beats B for both mild and severe cases.",
+      "emphasis": true,
+      "section": "钩子",
+      "visual": "钩子场景：可医生却拦住你：不管是轻症还是重"
+    },
+    {
+      "id": "b04",
+      "lines": [
+        "两项全输的方案，怎么可能合并后反超？"
+      ],
+      "en": "How can a double loser win when combined?",
+      "section": "标题",
+      "emphasis": false,
+      "visual": "标题场景：两项全输的方案，怎么可能合并后反"
+    },
+    {
+      "id": "b05",
+      "lines": [
+        "这不是脑筋急转弯，而是 1986 年 BMJ",
+        "发表的真实肾结石临床对照数据。"
+      ],
+      "en": "This is real 1986 British Medical Journal data.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：这不是脑筋急转弯，而是 1986"
+    },
+    {
+      "id": "b06",
+      "lines": [
+        "两套方案各治了 350 名患者，",
+        "A 是传统开刀手术，B 是微创穿刺。"
+      ],
+      "en": "350 patients each: open surgery A vs closed B.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：两套方案各治了 350 名患者，"
+    },
+    {
+      "id": "b07",
+      "lines": [
+        "总账单上，A 治好 273 人，占 78.0%；",
+        "B 治好 289 人，高达 82.6%。"
+      ],
+      "en": "Overall, A cured 273 (78%) vs B's 289 (82.6%).",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：总账单上，A 治好 273 人，"
+    },
+    {
+      "id": "b08",
+      "lines": [
+        "表面上看，微创 B 完胜传统 A。"
+      ],
+      "en": "On the surface, B looks clearly superior.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：表面上看，微创 B 完胜传统 A"
+    },
+    {
+      "id": "b09",
+      "lines": [
+        "现在把数据按「结石大小」拆成两组。"
+      ],
+      "en": "Now split the exact same data by stone size.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：现在把数据按「结石大小」拆成两组"
+    },
+    {
+      "id": "b10",
+      "lines": [
+        "看第一组：小结石患者。"
+      ],
+      "en": "First group: small kidney stones.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：看第一组：小结石患者。"
+    },
+    {
+      "id": "b11",
+      "lines": [
+        "A 治 87 人成功 81 人，高达 93.1%！"
+      ],
+      "en": "Treatment A cured 81 of 87—93.1 percent.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：A 方案治了 87 人成功 81"
+    },
+    {
+      "id": "b12",
+      "lines": [
+        "B 治 270 人成功 234 人，仅 86.7%。"
+      ],
+      "en": "Treatment B got 86.7 percent. A wins small stones.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：B 方案治了 270 人成功 2"
+    },
+    {
+      "id": "b13",
+      "lines": [
+        "再看第二组：更难治的大结石患者。"
+      ],
+      "en": "Second group: harder large kidney stones.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：再看第二组：更难治的大结石患者。"
+    },
+    {
+      "id": "b14",
+      "lines": [
+        "A 263 人治好 192 人，达 73.0%！"
+      ],
+      "en": "Treatment A cured 192 of 263—73.0 percent.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：A 方案治了 263 人成功 1"
+    },
+    {
+      "id": "b15",
+      "lines": [
+        "B 治 80 人成功 55 人，只有 68.8%。"
+      ],
+      "en": "Treatment B got 68.8 percent. A wins again!",
+      "emphasis": true,
+      "section": "模型",
+      "visual": "模型场景：B 方案治了 80 人成功 55"
+    },
+    {
+      "id": "b16",
+      "lines": [
+        "小结石 A 赢，大结石也是 A 赢。",
+        "为什么一合起来，反而是 B 赢了？"
+      ],
+      "en": "A wins both groups, yet loses the total. Why?",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：小结石 A 赢，大结石也是 A "
+    },
+    {
+      "id": "b17",
+      "lines": [
+        "秘密全藏在两边的「人数权重」里。"
+      ],
+      "en": "The secret hides in the group weights.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：秘密全藏在两边的「人数权重」里。"
+    },
+    {
+      "id": "b18",
+      "lines": [
+        "医生遇到凶险的大结石，更信赖稳妥的 A 方案。",
+        "结果 A 接手的患者里，75% 都是高难度大结石。"
+      ],
+      "en": "75% of A's patients had severe large stones.",
+      "emphasis": true,
+      "section": "模型",
+      "visual": "模型场景：医生遇到凶险的大结石，更信赖稳妥"
+    },
+    {
+      "id": "b19",
+      "lines": [
+        "而 B 方案接手的患者里，大结石只占 23%，",
+        "绝大多数都是好治的小结石。"
+      ],
+      "en": "Only 23% of B's patients had large stones.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：而 B 方案接手的患者里，大结石"
+    },
+    {
+      "id": "b20",
+      "lines": [
+        "就像两个班比总平均分，",
+        "A 班拉来一堆高难竞赛题，B 班都在做基础题。"
+      ],
+      "en": "A took the hard exam; B took the easy one.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：就像两个班比总平均分，"
+    },
+    {
+      "id": "b21",
+      "lines": [
+        "结果一合并总分，",
+        "A 方案硬生生被自己接的重症比例拖低了总均分！"
+      ],
+      "en": "Heavy severe caseload dragged A's average down.",
+      "emphasis": true,
+      "section": "反转一",
+      "visual": "反转一场景：结果一合并总分，"
+    },
+    {
+      "id": "b22",
+      "lines": [
+        "1951 年统计学家爱德华·辛普森系统描述了它，",
+        "这就是赫赫有名的「辛普森悖论」。"
+      ],
+      "en": "In 1951, Edward Simpson formalized this paradox.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：1951 年统计学家爱德华·辛普"
+    },
+    {
+      "id": "b23",
+      "lines": [
+        "数据本身一字未假，计算也分毫不差。"
+      ],
+      "en": "Not a single number was faked or miscalculated.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：数据本身一字未假，计算也分毫不差"
+    },
+    {
+      "id": "b24",
+      "lines": [
+        "但只要忽略了背后的「混杂变量」，",
+        "合并统计就能把真相彻底颠倒。"
+      ],
+      "en": "Ignoring a confounder flips truth upside down.",
+      "emphasis": true,
+      "section": "反转一",
+      "visual": "反转一场景：但只要忽略了背后的「混杂变量」，"
+    },
+    {
+      "id": "b25",
+      "lines": [
+        "1973 年加州伯克利大学也曾栽在它手里。"
+      ],
+      "en": "In 1973, UC Berkeley fell into the exact trap.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：1973 年加州伯克利大学也曾栽"
+    },
+    {
+      "id": "b26",
+      "lines": [
+        "全校总录取率，男生明显高于女生，",
+        "学校差点被告上法庭性别歧视。"
+      ],
+      "en": "Overall male admission beat female admission.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：全校总录取率，男生明显高于女生，"
+    },
+    {
+      "id": "b27",
+      "lines": [
+        "结果逐个学院拆开一查：",
+        "绝大多数院系里，女生录取率反而更高。"
+      ],
+      "en": "Department by department, women fared better.",
+      "emphasis": true,
+      "section": "反转二",
+      "visual": "反转二场景：结果逐个学院拆开一查："
+    },
+    {
+      "id": "b28",
+      "lines": [
+        "真相是女生扎堆报考了录取率极低的热门文科，",
+        "拉低了全校合并总均值。"
+      ],
+      "en": "Women applied to far more competitive majors.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：真相是女生扎堆报考了录取率极低的"
+    },
+    {
+      "id": "b29",
+      "lines": [
+        "在今天的互联网世界，这招天天都在上演。"
+      ],
+      "en": "Online, this trick misleads people daily.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：在今天的互联网世界，这招天天都在"
+    },
+    {
+      "id": "b30",
+      "lines": [
+        "产品改版后，新老用户留存率其实都在上涨，",
+        "合并总留存却暴跌——因为新客占比暴增了。"
+      ],
+      "en": "Retention rises in both groups yet drops overall.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：产品改版后，新老用户留存率其实都"
+    },
+    {
+      "id": "b31",
+      "lines": [
+        "网红店好评率 95%，未必比老店 88% 更好吃，",
+        "可能只是它用返现刷高了轻度客群权重。"
+      ],
+      "en": "A 95% rating can hide skewed sample weights.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：网红店好评率 95%，未必比老店"
+    },
+    {
+      "id": "b32",
+      "lines": [
+        "同一份报表，按总计看是结论 A，",
+        "拆开维度看立刻变成结论 B。"
+      ],
+      "en": "Total says A; segmented data says B.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：同一份报表，按总计看是结论 A，"
+    },
+    {
+      "id": "b33",
+      "lines": [
+        "数字从不说谎，但「怎么合并数字」会。"
+      ],
+      "en": "Numbers don't lie—aggregations do.",
+      "emphasis": true,
+      "section": "反转三",
+      "visual": "反转三场景：数字从不说谎，但「怎么合并数字」"
+    },
+    {
+      "id": "b34",
+      "lines": [
+        "所以永远别急着相信一个孤零零的总平均数。"
+      ],
+      "en": "Never trust a single aggregate average blindly.",
+      "section": "反转三",
+      "emphasis": false,
+      "visual": "反转三场景：所以永远别急着相信一个孤零零的总"
+    },
+    {
+      "id": "b35",
+      "lines": [
+        "识破辛普森悖论，只需要三步体检："
+      ],
+      "en": "Three steps to spot Simpson's paradox:",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：识破辛普森悖论，只需要三步体检："
+    },
+    {
+      "id": "b36",
+      "lines": [
+        "先问分母结构：两边的样本难度和占比一样吗？"
+      ],
+      "en": "Check whether sample difficulty is balanced.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：先问分母结构：两边的样本难度和占"
+    },
+    {
+      "id": "b37",
+      "lines": [
+        "强制拆维对比：按轻重、新老、地区切开再看。"
+      ],
+      "en": "Always slice totals by key confounders.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：强制拆维对比：按轻重、新老、地区"
+    },
+    {
+      "id": "b38",
+      "lines": [
+        "回到因果逻辑：想清谁才是影响结果的幕后推手。"
+      ],
+      "en": "Ask what causal factor drives both choice and result.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：回到因果逻辑：想清谁才是影响结果"
+    },
+    {
+      "id": "b39",
+      "lines": [
+        "下次有人甩给你一张「总胜率碾压」的图表，",
+        "微笑着问一句：能把分组人数亮出来吗？"
+      ],
+      "en": "Ask to see the subgroup counts next time.",
+      "section": "结尾",
+      "emphasis": false,
+      "visual": "结尾场景：下次有人甩给你一张「总胜率碾压」"
+    },
+    {
+      "id": "b40",
+      "lines": [
+        "真相往往不在总数里，而在被折叠的分母里。"
+      ],
+      "en": "Truth hides inside the folded denominator.",
+      "emphasis": true,
+      "section": "结尾",
+      "visual": "结尾场景：真相往往不在总数里，而在被折叠的"
+    }
+  ],
+  "template": "essay",
+  "title_options": [
+    "为什么两项指标都输的方案，合并起来反而赢了？",
+    "分组全输合并反赢：最危险的数据魔术"
+  ]
+}

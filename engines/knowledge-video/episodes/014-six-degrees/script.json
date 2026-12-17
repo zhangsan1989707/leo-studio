@@ -1,0 +1,445 @@
+{
+  "id": "014-six-degrees",
+  "title": "为什么你和世界上任何一个陌生人，最多只隔 6 个人？",
+  "style": "lineart",
+  "pace": {
+    "charsPerSec": 7.8,
+    "padSec": 0.45,
+    "minSec": 1.65,
+    "emphasisSec": 0.8
+  },
+  "cover_text": {
+    "main": "80亿陌生人",
+    "second": "为何最多只隔 6 个人？",
+    "highlight": "只隔 6 个人"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "lines": [
+        "地球上有 80 亿人，",
+        "你觉得自己距离大洋彼岸的陌生人有多远？"
+      ],
+      "en": "With 8 billion people, how far is a stranger?",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：地球上有 80 亿人，"
+    },
+    {
+      "id": "b02",
+      "lines": [
+        "直觉告诉你，彼此毫无交集，",
+        "隔着成百上千层关系都连不上。"
+      ],
+      "en": "Intuition says hundreds of steps apart.",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：直觉告诉你，彼此毫无交集，"
+    },
+    {
+      "id": "b03",
+      "lines": [
+        "可图论证明：你和地球上任何一个人之间，",
+        "平均只需要隔着不到 6 个熟人！"
+      ],
+      "en": "Graph theory says fewer than 6 steps connect us.",
+      "emphasis": true,
+      "section": "钩子",
+      "visual": "钩子场景：可图论证明：你和地球上任何一个人"
+    },
+    {
+      "id": "b04",
+      "lines": [
+        "秘密藏在 1998 年一篇震动《自然》的论文里。"
+      ],
+      "en": "The secret lies in a 1998 Nature paper.",
+      "section": "标题",
+      "emphasis": false,
+      "visual": "标题场景：秘密藏在 1998 年一篇震动《"
+    },
+    {
+      "id": "b05",
+      "lines": [
+        "故事从 1967 年米尔格拉姆寄信实验说起。"
+      ],
+      "en": "In 1967, Stanley Milgram mailed letters across America.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：故事从 1967 年心理学家米尔"
+    },
+    {
+      "id": "b06",
+      "lines": [
+        "他把几百封信随机发给美国中西部的普通人，",
+        "要求寄给波士顿一位素未谋面的股票经纪人。"
+      ],
+      "en": "Random people had to reach one Boston stranger.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：他把几百封信随机发给美国中西部的"
+    },
+    {
+      "id": "b07",
+      "lines": [
+        "规则是只能寄给自己认识的熟人，",
+        "请熟人再往更接近目标的人手里传。"
+      ],
+      "en": "You could only forward to someone you knew.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：规则是只能寄给自己认识的熟人，"
+    },
+    {
+      "id": "b08",
+      "lines": [
+        "结果令人瞠目结舌：顺利送达的信件，",
+        "平均只经手了大约 6 个人！"
+      ],
+      "en": "Delivered letters took a median of just 6 hops.",
+      "emphasis": true,
+      "section": "故事",
+      "visual": "故事场景：结果令人瞠目结舌：顺利送达的信件"
+    },
+    {
+      "id": "b09",
+      "lines": [
+        "「六度分隔」火遍全球，",
+        "可整整三十年，没人用数学讲清它为什么成立。"
+      ],
+      "en": "Six degrees went viral, yet lacked a math proof.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：「六度分隔」火遍全球，"
+    },
+    {
+      "id": "b10",
+      "lines": [
+        "因为人类社交圈明明高度抱团，",
+        "你的朋友彼此也都认识，信息应该困在村子里才对。"
+      ],
+      "en": "Friends cluster tightly—how do chains cross oceans?",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：因为人类社交圈明明高度抱团，"
+    },
+    {
+      "id": "b11",
+      "lines": [
+        "1998 年瓦茨和斯托加茨在《自然》发文，",
+        "彻底揭开了小世界网络的秘密。"
+      ],
+      "en": "In 1998, Watts and Strogatz solved it in Nature.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：直到 1998 年，瓦茨和斯托加"
+    },
+    {
+      "id": "b12",
+      "lines": [
+        "我们在屏幕里画出一个 40 人的环形社交网络。"
+      ],
+      "en": "Here is a 40-person social ring in code.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：我们在屏幕里画出一个 40 人的"
+    },
+    {
+      "id": "b13",
+      "lines": [
+        "一开始，每个人都只认识左右紧挨着的 4 个熟人。"
+      ],
+      "en": "Each person only knows their 4 nearest neighbors.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：一开始，每个人都只认识左右紧挨着"
+    },
+    {
+      "id": "b14",
+      "lines": [
+        "你的圈子极其紧密，抱团程度极高。"
+      ],
+      "en": "Local clustering is super tight.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：你的圈子极其紧密，抱团程度极高。"
+    },
+    {
+      "id": "b15",
+      "lines": [
+        "可如果想把消息传到圆环对面，",
+        "必须一站站接力，全网平均要走 5.38 步。"
+      ],
+      "en": "Messages crawl step by step—averaging 5.38 hops.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：可如果想把消息传到圆环对面，"
+    },
+    {
+      "id": "b16",
+      "lines": [
+        "要是把人数放大到 80 亿，",
+        "纯靠邻居接力，一辈子都传不到地球另一端。"
+      ],
+      "en": "Scale that to 8 billion and messages stall forever.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：要是把人数放大到 80 亿，"
+    },
+    {
+      "id": "b17",
+      "lines": [
+        "现在，神奇的魔法开始了。"
+      ],
+      "en": "Now watch the magic happen.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：现在，神奇的魔法开始了。"
+    },
+    {
+      "id": "b18",
+      "lines": [
+        "我们不拆散任何人的本地圈子，",
+        "只在整张网里随机拉出 6 条跨圈连线！"
+      ],
+      "en": "Keep local groups intact—add just 6 random chords.",
+      "emphasis": true,
+      "section": "模型",
+      "visual": "模型场景：我们不拆散任何人的本地圈子，"
+    },
+    {
+      "id": "b19",
+      "lines": [
+        "哪怕只有这寥寥 6 条远距离捷径——"
+      ],
+      "en": "Just six long-range shortcuts across the ring.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：哪怕只有这寥寥 6 条远距离捷径"
+    },
+    {
+      "id": "b20",
+      "lines": [
+        "全网平均距离从 5.38 步暴跌到 3.47 步，",
+        "瞬间缩短了整整 36%！"
+      ],
+      "en": "Average distance plunges from 5.38 to 3.47—down 36%!",
+      "emphasis": true,
+      "section": "模型",
+      "visual": "模型场景：全网平均距离瞬间从 5.38 步"
+    },
+    {
+      "id": "b21",
+      "lines": [
+        "再多加一点点跨圈连线，",
+        "哪怕人口翻一万倍，距离也几乎不再增加！"
+      ],
+      "en": "Grow the population 10,000x—hops barely rise.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：再多加一点点跨圈连线，"
+    },
+    {
+      "id": "b22",
+      "lines": [
+        "这就是大名鼎鼎的「小世界网络」。"
+      ],
+      "en": "This is the famous Small-World Network.",
+      "emphasis": true,
+      "section": "反转一",
+      "visual": "反转一场景：这就是大名鼎鼎的「小世界网络」。"
+    },
+    {
+      "id": "b23",
+      "lines": [
+        "它同时满足两件看似矛盾的事：",
+        "身边依然高度抱团，全局却近在咫尺。"
+      ],
+      "en": "High local clustering yet tiny global distance.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：它同时满足两件看似矛盾的事："
+    },
+    {
+      "id": "b24",
+      "lines": [
+        "而撑起整个小世界的，不是你天天聊天的死党。"
+      ],
+      "en": "Your closest circle isn't what shrinks the world.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：而撑起整个小世界的，不是你天天聊"
+    },
+    {
+      "id": "b25",
+      "lines": [
+        "是那些一年只联系两次的「跨圈弱关系」——",
+        "一位外地校友、一个异业同行、一次偶然结识。"
+      ],
+      "en": "It is the few cross-circle weak ties you hold.",
+      "emphasis": true,
+      "section": "反转一",
+      "visual": "反转一场景：是那些一年只联系两次的「跨圈弱关"
+    },
+    {
+      "id": "b26",
+      "lines": [
+        "死党圈里的信息高度重叠，你听到的他们早听过。"
+      ],
+      "en": "Close friends share the exact same information.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：死党圈里的信息高度重叠，你听到的"
+    },
+    {
+      "id": "b27",
+      "lines": [
+        "只有跨圈捷径，能把你一步空降到完全陌生的新大陆。"
+      ],
+      "en": "Only shortcuts teleport you to new clusters.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：只有跨圈捷径，能把你一步空降到完"
+    },
+    {
+      "id": "b28",
+      "lines": [
+        "瓦茨和斯托加茨还发现，",
+        "这种结构不只是人类社交的专利。"
+      ],
+      "en": "This topology appears far beyond human friends.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：瓦茨和斯托加茨还发现，"
+    },
+    {
+      "id": "b29",
+      "lines": [
+        "人类大脑的神经元网络是小世界，",
+        "所以一个念头能在毫秒间调动全脑记忆。"
+      ],
+      "en": "Brain neurons use it for instant recall.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：人类大脑的神经元网络是小世界，"
+    },
+    {
+      "id": "b30",
+      "lines": [
+        "全球电网、互联网路由、甚至爆款梗的传播，",
+        "底层全都长着同一张小世界骨架。"
+      ],
+      "en": "Power grids, the web, and viral memes share it.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：全球电网、互联网路由、甚至爆款梗"
+    },
+    {
+      "id": "b31",
+      "lines": [
+        "也正因为捷径太高效，",
+        "一场局部流感或一条热搜，一夜就能席卷全球。"
+      ],
+      "en": "That is why trends and viruses go global overnight.",
+      "emphasis": true,
+      "section": "反转二",
+      "visual": "反转二场景：也正因为捷径太高效，"
+    },
+    {
+      "id": "b32",
+      "lines": [
+        "很多人拼命在原圈子里攒人脉，",
+        "却发现机会越来越少、视野越来越窄。"
+      ],
+      "en": "Collecting more ties inside one bubble hits a wall.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：很多人拼命在原圈子里攒人脉，"
+    },
+    {
+      "id": "b33",
+      "lines": [
+        "因为你只是在圆环上加粗了早已重复的边。"
+      ],
+      "en": "You are only thickening redundant local edges.",
+      "section": "反转三",
+      "emphasis": false,
+      "visual": "反转三场景：因为你只是在圆环上加粗了早已重复"
+    },
+    {
+      "id": "b34",
+      "lines": [
+        "真正改写你人生半径的，往往是那 1 条跨界捷径。"
+      ],
+      "en": "One cross-domain bridge transforms your reach.",
+      "emphasis": true,
+      "section": "反转三",
+      "visual": "反转三场景：真正改写你人生半径的，往往是那 "
+    },
+    {
+      "id": "b35",
+      "lines": [
+        "用好小世界网络，只需要做好三件事："
+      ],
+      "en": "Three ways to use small-world math:",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：用好小世界网络，只需要做好三件事"
+    },
+    {
+      "id": "b36",
+      "lines": [
+        "维护弱关系：节假日给跨行业的旧识发一句真诚问候。"
+      ],
+      "en": "Keep weak cross-industry ties warm.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：维护弱关系：节假日给跨行业的旧识"
+    },
+    {
+      "id": "b37",
+      "lines": [
+        "主动做节点：把两个不同圈子的靠谱朋友介绍认识。"
+      ],
+      "en": "Be the bridge connecting two separate circles.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：主动做节点：把两个不同圈子的靠谱"
+    },
+    {
+      "id": "b38",
+      "lines": [
+        "跨圈输入：定期去陌生领域听一场分享或聊一次天。"
+      ],
+      "en": "Step into an unfamiliar domain regularly.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：跨圈输入：定期去陌生领域听一场分"
+    },
+    {
+      "id": "b39",
+      "lines": [
+        "世界比你想象得小得多，",
+        "你离下一个破局机会，也许只差一次跨圈连接。"
+      ],
+      "en": "Your next breakthrough may be one shortcut away.",
+      "section": "结尾",
+      "emphasis": false,
+      "visual": "结尾场景：世界比你想象得小得多，"
+    },
+    {
+      "id": "b40",
+      "lines": [
+        "决定你世界大小的，不是熟人数量，而是捷径数量。"
+      ],
+      "en": "Shortcuts—not headcount—define your world.",
+      "emphasis": true,
+      "section": "结尾",
+      "visual": "结尾场景：决定你世界大小的，不是熟人数量，"
+    }
+  ],
+  "template": "essay",
+  "title_options": [
+    "为什么你和世界上任何一个陌生人，最多只隔 6 个人？",
+    "六度分隔的真相：6 条捷径缩掉 36% 距离"
+  ]
+}

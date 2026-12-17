@@ -1,0 +1,442 @@
+{
+  "id": "007-100-prisoners",
+  "title": "100 个人被关进密室，为什么有 31% 的概率全员生还？",
+  "style": "atlas",
+  "pace": {
+    "charsPerSec": 7.4,
+    "padSec": 0.5,
+    "minSec": 1.7,
+    "emphasisSec": 0.85
+  },
+  "cover_text": {
+    "main": "100人进密室",
+    "second": "为何有 31% 全员生还？",
+    "highlight": "31% 全员生还"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "lines": [
+        "100 人关进密室，屋里摆着 100 个抽屉。"
+      ],
+      "en": "100 prisoners, 100 closed boxes.",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：100 个人被关进密室，房间里摆"
+    },
+    {
+      "id": "b02",
+      "lines": [
+        "每人依次进屋，最多只能打开 50 个抽屉，",
+        "离开前必须全部还原，绝不许交流。"
+      ],
+      "en": "Each may open 50 boxes, zero communication.",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：每人依次进屋，最多只能打开 50"
+    },
+    {
+      "id": "b03",
+      "lines": [
+        "只有 100 个人全部找到自己编号，才能全员生还；",
+        "哪怕 1 个人失败，所有人一起出局。"
+      ],
+      "en": "All 100 must succeed, or everyone loses.",
+      "emphasis": true,
+      "section": "钩子",
+      "visual": "钩子场景：只有 100 个人全部找到自己编"
+    },
+    {
+      "id": "b04",
+      "lines": [
+        "看似必死局，数学却给出 31.18% 生还率。"
+      ],
+      "en": "Math lifts survival odds to 31.18 percent.",
+      "section": "标题",
+      "emphasis": false,
+      "visual": "标题场景：这看起来是必死局，但数学却给出 "
+    },
+    {
+      "id": "b05",
+      "lines": [
+        "2003 年，计算机科学家米尔特森提出这道谜题，",
+        "连数学家第一眼都以为无解。"
+      ],
+      "en": "In 2003, Miltersen posed this impossible riddle.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：2003 年，计算机科学家米尔特"
+    },
+    {
+      "id": "b06",
+      "lines": [
+        "如果每个人都靠运气盲抽 50 个抽屉，",
+        "单人成功的概率确实是 50%。"
+      ],
+      "en": "Random guessing gives each person 50 percent.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：如果每个人都靠运气盲抽 50 个"
+    },
+    {
+      "id": "b07",
+      "lines": [
+        "可 100 个人同时成功的概率，",
+        "是 0.5 连乘 100 次。"
+      ],
+      "en": "All 100 succeeding is half to the 100th.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：可 100 个人同时成功的概率，"
+    },
+    {
+      "id": "b08",
+      "lines": [
+        "算出来小数点后面足足有 30 个零，",
+        "比连续中 4 次彩票头奖还渺茫。"
+      ],
+      "en": "Thirty zeros after the decimal—pure despair.",
+      "emphasis": true,
+      "section": "故事",
+      "visual": "故事场景：算出来小数点后面足足有 30 个"
+    },
+    {
+      "id": "b09",
+      "lines": [
+        "哪怕进屋前允许大家开会商量策略，",
+        "房间里的抽屉又不会变，策略怎么可能有用？"
+      ],
+      "en": "How can a plan beat locked random boxes?",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：哪怕进屋前允许大家开会商量策略，"
+    },
+    {
+      "id": "b10",
+      "lines": [
+        "答案只有一句话：永远跟着纸条上的数字走。"
+      ],
+      "en": "One rule: always follow the number inside.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：答案只有一句话：永远跟着纸条上的"
+    },
+    {
+      "id": "b11",
+      "lines": [
+        "我们用代码生成 100 个随机抽屉，现场推演。"
+      ],
+      "en": "Let us simulate all 100 boxes right now.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：我们用代码生成 100 个随机抽"
+    },
+    {
+      "id": "b12",
+      "lines": [
+        "比如你是 17 号，进屋先开 17 号抽屉。"
+      ],
+      "en": "Say you are #17: open box 17 first.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：比如你是 17 号，进屋先开 1"
+    },
+    {
+      "id": "b13",
+      "lines": [
+        "里面写着 42，你就立刻去开 42 号抽屉。"
+      ],
+      "en": "It reads 42, so jump straight to box 42.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：里面写着 42，你就立刻去开 4"
+    },
+    {
+      "id": "b14",
+      "lines": [
+        "42 号里写着 8，就继续去开 8 号。",
+        "一路顺藤摸瓜，直到看见 17 为止。"
+      ],
+      "en": "Follow every pointer until you hit 17.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：42 号里写着 8，就继续去开 "
+    },
+    {
+      "id": "b15",
+      "lines": [
+        "为什么能翻盘？100 个抽屉天然锁成闭环。"
+      ],
+      "en": "Random boxes always form closed loops.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：为什么这样能翻盘？因为 100 "
+    },
+    {
+      "id": "b16",
+      "lines": [
+        "每个抽屉只指向下一个，最后必定绕回起点。",
+        "整屋抽屉会被拆成大大小小的环形链条。"
+      ],
+      "en": "Every permutation breaks into disjoint cycles.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：每个抽屉只指向下一个，最后必定绕"
+    },
+    {
+      "id": "b17",
+      "lines": [
+        "只要你从自己的编号出发，",
+        "你就一定站在包含你名字的那条环上。"
+      ],
+      "en": "Starting at your number puts you on your loop.",
+      "emphasis": true,
+      "section": "模型",
+      "visual": "模型场景：只要你从自己的编号出发，"
+    },
+    {
+      "id": "b18",
+      "lines": [
+        "如果你的环长度不超过 50，你必能找到自己。"
+      ],
+      "en": "If your loop is 50 or shorter, you survive.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：如果你的环长度不超过 50，你必"
+    },
+    {
+      "id": "b19",
+      "lines": [
+        "只有房间里出现一条超过 50 节的超级长环，",
+        "大家才会一起失败。"
+      ],
+      "en": "Failure happens only if a loop exceeds 50.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：只有房间里出现一条超过 50 节"
+    },
+    {
+      "id": "b20",
+      "lines": [
+        "神奇的是：随机排列里没有超长环的概率，",
+        "精确等于 31.18%！"
+      ],
+      "en": "No loop over 50 occurs 31.18% of the time.",
+      "emphasis": true,
+      "section": "模型",
+      "visual": "模型场景：神奇的是：随机排列里没有超长环的"
+    },
+    {
+      "id": "b21",
+      "lines": [
+        "我们用代码连续模拟 1000 局密室挑战。"
+      ],
+      "en": "We ran 1,000 simulated trials in code.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：我们用代码连续模拟 1000 局"
+    },
+    {
+      "id": "b22",
+      "lines": [
+        "盲抽策略 1000 局里 0 次通关，全军覆没。"
+      ],
+      "en": "Random guessing scored zero out of 1,000.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：盲抽策略 1000 局里 0 次"
+    },
+    {
+      "id": "b23",
+      "lines": [
+        "而闭环策略硬赢下 329 局，胜率 32.9%。"
+      ],
+      "en": "The loop rule won 329 trials—32.9 percent.",
+      "emphasis": true,
+      "section": "反转一",
+      "visual": "反转一场景：而闭环策略硬生生赢下了 329 "
+    },
+    {
+      "id": "b24",
+      "lines": [
+        "哪怕把人数扩大到 100 万人，",
+        "生还率依然稳稳守在 30.69% 以上。"
+      ],
+      "en": "Even for a million people, it stays above 30.69%.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：哪怕把人数扩大到 100 万人，"
+    },
+    {
+      "id": "b25",
+      "lines": [
+        "为什么没有通信，胜率却暴涨了三十个数量级？"
+      ],
+      "en": "How did odds explode without talking?",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：为什么没有通信，胜率却暴涨了三十"
+    },
+    {
+      "id": "b26",
+      "lines": [
+        "盲抽时，每个人的倒霉是彼此独立的。",
+        "100 个人只要错 1 个，全体立刻出局。"
+      ],
+      "en": "Random guesses fail independently.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：盲抽时，每个人的倒霉是彼此独立的"
+    },
+    {
+      "id": "b27",
+      "lines": [
+        "闭环策略并没有提高单个人的 50% 运气。"
+      ],
+      "en": "Loops don't raise anyone's single 50% odds.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：闭环策略并没有提高单个人的 50"
+    },
+    {
+      "id": "b28",
+      "lines": [
+        "它把所有人的输赢绑在了一起：",
+        "要赢全赢，要输全输。"
+      ],
+      "en": "It correlates everyone's fate into one coin flip.",
+      "emphasis": true,
+      "section": "反转二",
+      "visual": "反转二场景：它把所有人的输赢绑在了一起："
+    },
+    {
+      "id": "b29",
+      "lines": [
+        "更反直觉的反转还在后面。"
+      ],
+      "en": "An even wilder twist comes next.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：更反直觉的反转还在后面。"
+    },
+    {
+      "id": "b30",
+      "lines": [
+        "如果好心的狱卒想暗中救下全部 100 个人，",
+        "他只需要偷偷交换 2 个抽屉里的纸条。"
+      ],
+      "en": "A friendly warden only needs to swap 2 boxes.",
+      "emphasis": true,
+      "section": "反转二",
+      "visual": "反转二场景：如果好心的狱卒想暗中救下全部 1"
+    },
+    {
+      "id": "b31",
+      "lines": [
+        "因为 100 个抽屉，最多一条超过 50 的长环。"
+      ],
+      "en": "At most one cycle can exceed length 50.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：因为 100 个抽屉里，最多只可"
+    },
+    {
+      "id": "b32",
+      "lines": [
+        "在长环正中间交换 2 张纸条，",
+        "长环瞬间劈成两半，生还率直接飙到 100%。"
+      ],
+      "en": "One swap splits it in two—100% survival.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：在长环正中间交换 2 张纸条，"
+    },
+    {
+      "id": "b33",
+      "lines": [
+        "这套「绑定命运」的逻辑，",
+        "正是分布式协作和纠错编码的底层密码。"
+      ],
+      "en": "Correlating outcomes powers modern protocols.",
+      "section": "反转三",
+      "emphasis": false,
+      "visual": "反转三场景：这套「绑定命运」的逻辑，"
+    },
+    {
+      "id": "b34",
+      "lines": [
+        "单打独斗拼不过概率，结构对齐才能逆天改命。"
+      ],
+      "en": "Structure beats brute-force luck every time.",
+      "emphasis": true,
+      "section": "反转三",
+      "visual": "反转三场景：单打独斗拼不过概率，结构对齐才能"
+    },
+    {
+      "id": "b35",
+      "lines": [
+        "从百囚徒谜题里，能带走三条硬核启发："
+      ],
+      "en": "Three takeaways from the 100 prisoners riddle:",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：从百囚徒谜题里，能带走三条硬核启"
+    },
+    {
+      "id": "b36",
+      "lines": [
+        "别只盯着单次胜率，要看失败之间是否独立。"
+      ],
+      "en": "Check whether failures compound independently.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：别只盯着单次胜率，要看失败之间是"
+    },
+    {
+      "id": "b37",
+      "lines": [
+        "团队无法实时沟通时，事先约定规则就是信息。"
+      ],
+      "en": "Shared protocol substitutes for live talk.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：团队无法实时沟通时，事先约定规则"
+    },
+    {
+      "id": "b38",
+      "lines": [
+        "死局里往往藏着极小的杠杆点，动两步就能破局。"
+      ],
+      "en": "Find the minimal swap that breaks the bottleneck.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：死局里往往藏着极小的杠杆点，动两"
+    },
+    {
+      "id": "b39",
+      "lines": [
+        "下次面对看似毫无胜算的难题，",
+        "先别急着盲试，试着找找它隐藏的闭环结构。"
+      ],
+      "en": "Look for the hidden loop before guessing.",
+      "section": "结尾",
+      "emphasis": false,
+      "visual": "结尾场景：下次面对看似毫无胜算的难题，"
+    },
+    {
+      "id": "b40",
+      "lines": [
+        "真正的奇迹，从来不是运气，而是站对了结构。"
+      ],
+      "en": "Miracles aren't luck—they are structure.",
+      "emphasis": true,
+      "section": "结尾",
+      "visual": "结尾场景：真正的奇迹，从来不是运气，而是站"
+    }
+  ],
+  "template": "essay",
+  "title_options": [
+    "100 个人被关进密室，为什么有 31% 的概率全员生还？",
+    "100 囚徒难题：如何把必死局变成 31% 生还率"
+  ]
+}

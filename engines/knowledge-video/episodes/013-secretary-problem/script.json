@@ -1,0 +1,444 @@
+{
+  "id": "013-secretary-problem",
+  "title": "为什么找对象或跳槽，错过前 37% 才是最优解？",
+  "style": "moonlit",
+  "pace": {
+    "charsPerSec": 7.4,
+    "padSec": 0.5,
+    "minSec": 1.7,
+    "emphasisSec": 0.85
+  },
+  "cover_text": {
+    "main": "找对象和跳槽",
+    "second": "为何要错过前 37%？",
+    "highlight": "错过前 37%"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "lines": [
+        "找对象、挑工作、买房子，",
+        "你一定纠结过同一个致命难题："
+      ],
+      "en": "Dating, job hunting, buying a home—same dilemma.",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：找对象、挑工作、买房子，"
+    },
+    {
+      "id": "b02",
+      "lines": [
+        "眼前这个已经挺不错了，",
+        "但万一下一个更好呢？"
+      ],
+      "en": "This one is good, but what if the next is better?",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：眼前这个已经挺不错了，"
+    },
+    {
+      "id": "b03",
+      "lines": [
+        "选早了怕错过真命天子，",
+        "等晚了又怕好选项早被别人抢光。"
+      ],
+      "en": "Pick too early and settle; wait too long and miss out.",
+      "emphasis": true,
+      "section": "钩子",
+      "visual": "钩子场景：选早了怕错过真命天子，"
+    },
+    {
+      "id": "b04",
+      "lines": [
+        "数学家算出了一个精确到小数点的答案：37%。"
+      ],
+      "en": "Mathematicians found the exact cutoff: 37%.",
+      "section": "标题",
+      "emphasis": false,
+      "visual": "标题场景：数学家算出了一个精确到小数点的答"
+    },
+    {
+      "id": "b05",
+      "lines": [
+        "1960 年，科普大师马丁·加德纳，",
+        "在《科学美国人》抛出一道「秘书问题」。"
+      ],
+      "en": "In 1960, Martin Gardner popularized the secretary problem.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：1960 年，科普大师马丁·加德"
+    },
+    {
+      "id": "b06",
+      "lines": [
+        "假设你要面试 100 位候选人，",
+        "只能依次见面，当场决定录用或淘汰。"
+      ],
+      "en": "You interview 100 candidates, one by one.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：假设你要面试 100 位候选人，"
+    },
+    {
+      "id": "b07",
+      "lines": [
+        "淘汰的人绝不吃回头草，",
+        "你的目标只有一个：选中全场第 1 名！"
+      ],
+      "en": "Rejected ones never return. You want #1.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：淘汰的人绝不吃回头草，"
+    },
+    {
+      "id": "b08",
+      "lines": [
+        "如果随便盲挑一个，",
+        "选中第 1 名的概率只有可怜的 1%。"
+      ],
+      "en": "Picking blindly gives only a 1% chance.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：如果随便盲挑一个，"
+    },
+    {
+      "id": "b09",
+      "lines": [
+        "有没有一种策略，能把胜率拉到最高？"
+      ],
+      "en": "Can a rule maximize your odds of finding #1?",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：有没有一种策略，能把胜率拉到最高"
+    },
+    {
+      "id": "b10",
+      "lines": [
+        "答案反直觉到离谱：把整个过程劈成两半。"
+      ],
+      "en": "Split the search cleanly into two phases.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：答案反直觉到离谱：把整个过程劈成"
+    },
+    {
+      "id": "b11",
+      "lines": [
+        "第一阶段「只看不选」，专门用来摸清市场行情。"
+      ],
+      "en": "Phase one: look only, never commit.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：第一阶段「只看不选」，专门用来摸"
+    },
+    {
+      "id": "b12",
+      "lines": [
+        "不管前阶段遇到多完美的人，全部礼貌跳过，",
+        "只记下其中最高分的那个作为标杆。"
+      ],
+      "en": "Skip everyone early, just record the highest bar.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：不管前阶段遇到多完美的人，全部礼"
+    },
+    {
+      "id": "b13",
+      "lines": [
+        "进入第二阶段，不再犹豫。",
+        "只要出现第一个超过标杆的人，立刻敲锤签下！"
+      ],
+      "en": "Phase two: pick the very first person above the bar.",
+      "emphasis": true,
+      "section": "模型",
+      "visual": "模型场景：进入第二阶段，不再犹豫。"
+    },
+    {
+      "id": "b14",
+      "lines": [
+        "关键问题来了：第一阶段到底该跳过多少人？"
+      ],
+      "en": "So how many should you skip to set the bar?",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：关键问题来了：第一阶段到底该跳过"
+    },
+    {
+      "id": "b15",
+      "lines": [
+        "我们用代码算遍 100 个候选人的所有跳过比例。"
+      ],
+      "en": "Let us compute every cutoff for 100 candidates.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：我们用代码算遍 100 个候选人"
+    },
+    {
+      "id": "b16",
+      "lines": [
+        "只看前 10 个就出手，标杆太低，",
+        "大概率草草选了个普通人，胜率只有 23%。"
+      ],
+      "en": "Skipping only 10 sets a weak bar—just 23% odds.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：只看前 10 个就出手，标杆太低"
+    },
+    {
+      "id": "b17",
+      "lines": [
+        "如果前 80 人全拒绝，太挑剔了，",
+        "第 1 名早被你放走，胜率跌回 18%。"
+      ],
+      "en": "Skipping 80 lets #1 slip away—odds drop to 18%.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：拖到跳过 80 个才出手，"
+    },
+    {
+      "id": "b18",
+      "lines": [
+        "盯紧屏幕上的概率曲线，它一路爬升——"
+      ],
+      "en": "Watch the win-rate curve climb to its peak.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：盯紧屏幕上的概率曲线，它一路爬升"
+    },
+    {
+      "id": "b19",
+      "lines": [
+        "在跳过第 37 个人时，曲线精准冲上最高峰！"
+      ],
+      "en": "At exactly 37 skipped, the curve hits its peak.",
+      "emphasis": true,
+      "section": "模型",
+      "visual": "模型场景：在跳过第 37 个人时，曲线精准"
+    },
+    {
+      "id": "b20",
+      "lines": [
+        "选中全场第 1 名的概率飙到 37.1%！"
+      ],
+      "en": "Your odds jump from 1% to 37.1 percent!",
+      "emphasis": true,
+      "section": "模型",
+      "visual": "模型场景：选中全场第 1 名的概率，从 1"
+    },
+    {
+      "id": "b21",
+      "lines": [
+        "这不是拍脑袋，而是数学里的黄金数字：",
+        "自然常数倒数 1/e 等于 36.79%。"
+      ],
+      "en": "It isn't random—it is 1/e, or 36.79 percent.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：这 37% 并非巧合，"
+    },
+    {
+      "id": "b22",
+      "lines": [
+        "无论候选池是 100 人还是 10 万人，",
+        "最优观察期都锁死在前 37%。"
+      ],
+      "en": "Whether 100 or 100,000, the cutoff stays 37%.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：更惊人的是，无论候选池是 100"
+    },
+    {
+      "id": "b23",
+      "lines": [
+        "哪怕你按这套法则挑了一辈子，",
+        "仍然有六成多概率错失「绝对第一」。"
+      ],
+      "en": "Even optimally, you miss #1 over 60% of the time.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：哪怕你按这套法则挑了一辈子，"
+    },
+    {
+      "id": "b24",
+      "lines": [
+        "但这已经是全人类数学上无法超越的理论天花板。"
+      ],
+      "en": "Yet mathematically, no strategy can beat it.",
+      "emphasis": true,
+      "section": "反转一",
+      "visual": "反转一场景：但这已经是全人类数学上无法超越的"
+    },
+    {
+      "id": "b25",
+      "lines": [
+        "这意味着什么？"
+      ],
+      "en": "What does this really mean for your life?",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：这意味着什么？"
+    },
+    {
+      "id": "b26",
+      "lines": [
+        "你在前 37% 阶段经历的每一次错过，",
+        "都不是白白浪费时间。"
+      ],
+      "en": "Every early miss in that 37% isn't wasted.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：你在前 37% 阶段经历的每一次"
+    },
+    {
+      "id": "b27",
+      "lines": [
+        "它们在帮你建立「什么叫真正合适」的标尺。"
+      ],
+      "en": "They calibrate your standard for what fits.",
+      "emphasis": true,
+      "section": "反转二",
+      "visual": "反转二场景：它们在帮你建立「什么叫真正合适」"
+    },
+    {
+      "id": "b28",
+      "lines": [
+        "没有前期的样本积累，",
+        "就算真命天子站在面前，你也认不出来。"
+      ],
+      "en": "Without calibration, you wouldn't recognize #1.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：没有前期的样本积累，"
+    },
+    {
+      "id": "b29",
+      "lines": [
+        "不过，现实生活比数学题温柔得多。"
+      ],
+      "en": "Real life, luckily, is kinder than the puzzle.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：不过，现实生活比数学题温柔得多。"
+    },
+    {
+      "id": "b30",
+      "lines": [
+        "现实往往比数学更宽容：",
+        "若对方愿回头，观察期可缩到 25%。"
+      ],
+      "en": "If going back is possible, you can decide sooner.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：第一，现实往往允许吃回头草，"
+    },
+    {
+      "id": "b31",
+      "lines": [
+        "而且你不必非要全场绝对第 1 名，",
+        "只要前 10% 优秀人选，胜率超八成！"
+      ],
+      "en": "If top 10% is enough, your odds soar past 80%.",
+      "emphasis": true,
+      "section": "反转二",
+      "visual": "反转二场景：第二，你并不非要「宇宙第一」，"
+    },
+    {
+      "id": "b32",
+      "lines": [
+        "租房计划看一个月，前 11 天只看不签，",
+        "第 12 天起遇到超过标杆的果断拿下。"
+      ],
+      "en": "Hunting for 30 days? Explore 11, then commit.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：租房计划看一个月，前 11 天只"
+    },
+    {
+      "id": "b33",
+      "lines": [
+        "算法给你的不是冷冰冰的公式，",
+        "而是「探索」和「锁定」的清晰边界。"
+      ],
+      "en": "The rule separates exploring from committing.",
+      "section": "反转三",
+      "emphasis": false,
+      "visual": "反转三场景：算法给你的不是冷冰冰的公式，"
+    },
+    {
+      "id": "b34",
+      "lines": [
+        "既不用盲目将就，也不用陷入无限拖延。"
+      ],
+      "en": "Neither settle blindly nor stall forever.",
+      "section": "反转三",
+      "emphasis": false,
+      "visual": "反转三场景：既不用盲目将就，也不用陷入无限拖"
+    },
+    {
+      "id": "b35",
+      "lines": [
+        "把 37% 法则装进日常决策，记住三步："
+      ],
+      "en": "Three steps to use the 37% rule:",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：把 37% 法则装进日常决策，记"
+    },
+    {
+      "id": "b36",
+      "lines": [
+        "先定截止线：给找房、跳槽或考察设一个明确总时长。"
+      ],
+      "en": "Set a clear total budget of time or options.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：先定截止线：给找房、跳槽或考察设"
+    },
+    {
+      "id": "b37",
+      "lines": [
+        "前 37% 安心校准：只攒标杆，不急拍板。"
+      ],
+      "en": "Use the first 37% purely to calibrate your bar.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：前 37% 安心校准：只收集样本"
+    },
+    {
+      "id": "b38",
+      "lines": [
+        "过了线就果断：一旦遇到破纪录选项，立刻停止内耗。"
+      ],
+      "en": "Once past 37%, commit at the first record-breaker.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：过了线就果断：一旦遇到破纪录选项"
+    },
+    {
+      "id": "b39",
+      "lines": [
+        "回头看看那些曾经遗憾错过的人和机会，",
+        "其实都是你校准人生标尺的必经之路。"
+      ],
+      "en": "Past misses were the price of knowing your bar.",
+      "section": "结尾",
+      "emphasis": false,
+      "visual": "结尾场景：回头看看那些曾经遗憾错过的人和机"
+    },
+    {
+      "id": "b40",
+      "lines": [
+        "错过前 37%，正是为了不再错过对的那一个。"
+      ],
+      "en": "Skipping 37% is how you recognize the right one.",
+      "emphasis": true,
+      "section": "结尾",
+      "visual": "结尾场景：错过前 37%，正是为了不再错过"
+    }
+  ],
+  "template": "essay",
+  "title_options": [
+    "为什么找对象或跳槽，错过前 37% 才是最优解？",
+    "37% 法则：什么时候该果断出手？"
+  ]
+}

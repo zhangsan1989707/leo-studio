@@ -1,0 +1,441 @@
+{
+  "id": "012-schelling-model",
+  "title": "为什么你只想要一点点同温层，整个城市就彻底分裂了？",
+  "style": "atlas",
+  "pace": {
+    "charsPerSec": 7.4,
+    "padSec": 0.5,
+    "minSec": 1.7,
+    "emphasisSec": 0.85
+  },
+  "cover_text": {
+    "main": "只需1/3同类",
+    "second": "城市为何彻底分裂？",
+    "highlight": "彻底分裂"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "lines": [
+        "刷着手机，你有没有发现一个诡异现象：",
+        "网上不同观点的人，越来越像活在两个平行宇宙？"
+      ],
+      "en": "Online groups feel like separate universes.",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：刷着手机，你有没有发现一个诡异现"
+    },
+    {
+      "id": "b02",
+      "lines": [
+        "我们习惯把这种割裂，",
+        "归咎于极端分子和刻意挑起对立的人。"
+      ],
+      "en": "We blame extremists for dividing society.",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：我们习惯把这种割裂，"
+    },
+    {
+      "id": "b03",
+      "lines": [
+        "可 1971 年一位诺贝尔奖得主用硬币证明：",
+        "哪怕所有人都是温和派，社会依然会彻底分裂！"
+      ],
+      "en": "In 1971, a Nobel winner proved moderates divide too.",
+      "emphasis": true,
+      "section": "钩子",
+      "visual": "钩子场景：可 1971 年一位诺贝尔奖得主"
+    },
+    {
+      "id": "b04",
+      "lines": [
+        "这就是震撼社会学的「谢林隔离模型」。"
+      ],
+      "en": "This is Schelling's model of segregation.",
+      "section": "标题",
+      "emphasis": false,
+      "visual": "标题场景：这就是震撼社会学的「谢林隔离模型"
+    },
+    {
+      "id": "b05",
+      "lines": [
+        "托马斯·谢林没有用超级计算机，",
+        "他只在家里的棋盘上摆了两种硬币。"
+      ],
+      "en": "Thomas Schelling used coins on a chessboard.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：托马斯·谢林没有用超级计算机，"
+    },
+    {
+      "id": "b06",
+      "lines": [
+        "他给每枚硬币设定了一条极其宽容的规则。"
+      ],
+      "en": "He gave each coin a remarkably tolerant rule.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：他给每枚硬币设定了一条极其宽容的"
+    },
+    {
+      "id": "b07",
+      "lines": [
+        "你不排斥异类，甚至欢迎三分之二的邻居和自己不同。"
+      ],
+      "en": "You gladly welcome two-thirds different neighbors.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：你不排斥异类，甚至欢迎三分之二的"
+    },
+    {
+      "id": "b08",
+      "lines": [
+        "你唯一的小小心愿，只是周围八个邻居里，",
+        "至少有 34% 和自己是同类就行。"
+      ],
+      "en": "You only ask for 34% similar neighbors.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：你唯一的小小心愿，只是周围八个邻"
+    },
+    {
+      "id": "b09",
+      "lines": [
+        "这要求够温和了吧？",
+        "连一半都不到，只要不彻底孤单就满足。"
+      ],
+      "en": "Not even half—just mild comfort.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：这要求够温和了吧？"
+    },
+    {
+      "id": "b10",
+      "lines": [
+        "如果周围同类不够 34%，",
+        "你就悄悄搬到一个空位上。"
+      ],
+      "en": "If below 34%, you quietly move to a vacant spot.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：如果周围同类不够 34%，"
+    },
+    {
+      "id": "b11",
+      "lines": [
+        "我们在 16×16 棋盘里，现场跑这个模型。"
+      ],
+      "en": "Let us run this on a 16 by 16 city grid.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：我们在 16×16 的城市棋盘里"
+    },
+    {
+      "id": "b12",
+      "lines": [
+        "一开始，红蓝两色居民完全随机混居。"
+      ],
+      "en": "At step zero, red and blue mix at random.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：一开始，红蓝两色居民完全随机混居"
+    },
+    {
+      "id": "b13",
+      "lines": [
+        "此时每个人的同类邻居平均比例是 49%，",
+        "看上去和谐又多元。"
+      ],
+      "en": "Average same-group neighbors start at 49%.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：此时每个人的同类邻居平均比例是 "
+    },
+    {
+      "id": "b14",
+      "lines": [
+        "现在按下开始键，只让少数不满意的人搬家。"
+      ],
+      "en": "Now press play and let unhappy agents move.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：现在按下开始键，只让少数不满意的"
+    },
+    {
+      "id": "b15",
+      "lines": [
+        "第 1 步，零星几个被包围的棋子挪了窝。"
+      ],
+      "en": "Step 1: a few isolated pieces relocate.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：第 1 步，零星几个被包围的棋子"
+    },
+    {
+      "id": "b16",
+      "lines": [
+        "可诡异的连锁反应瞬间被引爆了！"
+      ],
+      "en": "Instantly, a chain reaction ignites.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：可诡异的连锁反应瞬间被引爆了！"
+    },
+    {
+      "id": "b17",
+      "lines": [
+        "你搬走之后，你原来的老邻居少了一个同类，",
+        "他也不满 34% 了，被迫跟着搬走。"
+      ],
+      "en": "Your exit pushes your old neighbor below 34%.",
+      "emphasis": true,
+      "section": "模型",
+      "visual": "模型场景：你搬走之后，你原来的老邻居少了一"
+    },
+    {
+      "id": "b18",
+      "lines": [
+        "而你搬进新社区，又挤薄了那边异类的比例，",
+        "把原本安稳的异类逼得连夜搬家。"
+      ],
+      "en": "Your arrival tips the new block as well.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：而你搬进新社区，又挤薄了那边异类"
+    },
+    {
+      "id": "b19",
+      "lines": [
+        "看棋盘上的红蓝板块，正在肉眼可见地剧烈聚拢！"
+      ],
+      "en": "Watch red and blue islands rapidly congeal.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：看棋盘上的红蓝板块，正在肉眼可见"
+    },
+    {
+      "id": "b20",
+      "lines": [
+        "仅仅 20 步后，全场所有人终于满意停了下来。"
+      ],
+      "en": "In just 20 steps, everyone settles down.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：仅仅 20 步后，全场所有人终于"
+    },
+    {
+      "id": "b21",
+      "lines": [
+        "再看同类邻居比例：从 49% 暴涨到 81%！"
+      ],
+      "en": "Same-group neighbors surged from 49% to 81%!",
+      "emphasis": true,
+      "section": "反转一",
+      "visual": "反转一场景：再看一眼同类邻居比例：从 49%"
+    },
+    {
+      "id": "b22",
+      "lines": [
+        "整座城市裂成了泾渭分明的两大孤岛。"
+      ],
+      "en": "The city split into two stark islands.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：整座城市裂成了泾渭分明的两大孤岛"
+    },
+    {
+      "id": "b23",
+      "lines": [
+        "没有一个人想要隔离，",
+        "却用温和的善意，合力造出了极端的隔离。"
+      ],
+      "en": "Nobody wanted segregation—yet everyone built it.",
+      "emphasis": true,
+      "section": "反转一",
+      "visual": "反转一场景：没有一个人想要隔离，"
+    },
+    {
+      "id": "b24",
+      "lines": [
+        "2005 年，谢林凭借这项开创性研究，",
+        "拿下了诺贝尔经济学奖。"
+      ],
+      "en": "In 2005, Schelling won the Nobel Prize.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：2005 年，谢林凭借这项开创性"
+    },
+    {
+      "id": "b25",
+      "lines": [
+        "它揭示了一个让人脊背发凉的系统真相："
+      ],
+      "en": "It exposes a chilling systemic truth.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：它揭示了一个让人脊背发凉的系统真"
+    },
+    {
+      "id": "b26",
+      "lines": [
+        "微观动机，完全推不出宏观结果。"
+      ],
+      "en": "Micro-motives never predict macro-behavior.",
+      "emphasis": true,
+      "section": "反转一",
+      "visual": "反转一场景：微观动机，完全推不出宏观结果。"
+    },
+    {
+      "id": "b27",
+      "lines": [
+        "你以为极端结果背后一定藏着极端恶意，",
+        "其实只需一点点「喜欢待在舒适区」就够了。"
+      ],
+      "en": "Mild comfort-seeking alone creates extremes.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：你以为极端结果背后一定藏着极端恶"
+    },
+    {
+      "id": "b28",
+      "lines": [
+        "半个世纪后，我们在手机里亲眼见证了谢林模型。"
+      ],
+      "en": "Half a century later, our phones replay it.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：半个世纪后，我们在手机里亲眼见证"
+    },
+    {
+      "id": "b29",
+      "lines": [
+        "你只是顺手划走了几条不爱听的观点，",
+        "给顺眼的博主多点了一个赞。"
+      ],
+      "en": "You just swipe past views you slightly dislike.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：你只是顺手划走了几条不爱听的观点"
+    },
+    {
+      "id": "b30",
+      "lines": [
+        "推荐算法把你的「搬家速度」加速了一万倍。"
+      ],
+      "en": "Algorithms speed up relocation ten-thousandfold.",
+      "emphasis": true,
+      "section": "反转二",
+      "visual": "反转二场景：推荐算法把你的「搬家速度」加速了"
+    },
+    {
+      "id": "b31",
+      "lines": [
+        "短短几天，你的信息流同类纯度就冲上 81% 以上，",
+        "信息茧房悄无声息合拢。"
+      ],
+      "en": "Within days, your feed locks into an echo chamber.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：短短几天，你的信息流同类纯度就冲"
+    },
+    {
+      "id": "b32",
+      "lines": [
+        "你以为全世界都在和你一样思考，",
+        "其实只是异类早就搬出了你的棋盘。"
+      ],
+      "en": "Other views didn't vanish—they moved away.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：你以为全世界都在和你一样思考，"
+    },
+    {
+      "id": "b33",
+      "lines": [
+        "群体极化，从来不需要坏人带节奏。"
+      ],
+      "en": "Polarization needs no villain to start.",
+      "section": "反转三",
+      "emphasis": false,
+      "visual": "反转三场景：群体极化，从来不需要坏人带节奏。"
+    },
+    {
+      "id": "b34",
+      "lines": [
+        "只要每个人都只往舒服的方向挪半步，",
+        "裂缝就会自动拉成深渊。"
+      ],
+      "en": "Half a step toward comfort opens a canyon.",
+      "emphasis": true,
+      "section": "反转三",
+      "visual": "反转三场景：只要每个人都只往舒服的方向挪半步"
+    },
+    {
+      "id": "b35",
+      "lines": [
+        "不想被困在谢林棋盘里，可以做三件小事："
+      ],
+      "en": "Three small habits to beat Schelling's grid:",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：不想被困在谢林棋盘里，可以做三件"
+    },
+    {
+      "id": "b36",
+      "lines": [
+        "主动留白：刻意关注几位观点不同但讲逻辑的博主。"
+      ],
+      "en": "Follow thoughtful voices you disagree with.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：主动留白：刻意关注几位观点不同但"
+    },
+    {
+      "id": "b37",
+      "lines": [
+        "警惕「全网都在说」：那往往只是你的局部街区。"
+      ],
+      "en": "Remember your feed is one block, not the world.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：警惕「全网都在说」：那往往只是你"
+    },
+    {
+      "id": "b38",
+      "lines": [
+        "把「不舒服」当信号：轻微异议是防止僵化的疫苗。"
+      ],
+      "en": "Treat mild disagreement as a healthy vaccine.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：把「不舒服」当信号：轻微异议是防"
+    },
+    {
+      "id": "b39",
+      "lines": [
+        "下次觉得某个群体「怎么全都不可理喻」，",
+        "不妨先看看自己是不是正站在纯色孤岛中央。"
+      ],
+      "en": "Check if you are standing on a monochrome island.",
+      "section": "结尾",
+      "emphasis": false,
+      "visual": "结尾场景：下次觉得某个群体「怎么全都不可理"
+    },
+    {
+      "id": "b40",
+      "lines": [
+        "最坚固的高墙，往往由最温和的偏好砌成。"
+      ],
+      "en": "The tallest walls are built from mild preferences.",
+      "emphasis": true,
+      "section": "结尾",
+      "visual": "结尾场景：最坚固的高墙，往往由最温和的偏好"
+    }
+  ],
+  "template": "essay",
+  "title_options": [
+    "为什么你只想要一点点同温层，整个城市就彻底分裂了？",
+    "只要 34% 偏好，城市为何彻底隔离？"
+  ]
+}

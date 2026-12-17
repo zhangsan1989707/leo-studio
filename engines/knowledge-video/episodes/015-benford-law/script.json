@@ -1,0 +1,446 @@
+{
+  "id": "015-benford-law",
+  "title": "为什么财务造假的账本，逃不过一个「数字 1」的追杀？",
+  "style": "amber",
+  "pace": {
+    "charsPerSec": 8.3,
+    "padSec": 0.45,
+    "minSec": 1.65,
+    "emphasisSec": 0.8
+  },
+  "cover_text": {
+    "main": "造假的账本",
+    "second": "为何逃不过数字 1？",
+    "highlight": "逃不过数字 1"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "lines": [
+        "如果有人递给你一本伪造得天衣无缝的假账本，",
+        "每笔金额都长得有零有整，毫无破绽。"
+      ],
+      "en": "Someone hands you a spotless forged ledger.",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：如果有人递给你一本伪造得天衣无缝"
+    },
+    {
+      "id": "b02",
+      "lines": [
+        "你觉得审计师是怎么在 10 秒内，",
+        "一眼识破它在造假的？"
+      ],
+      "en": "How can an auditor catch the forgery in 10 seconds?",
+      "section": "钩子",
+      "emphasis": false,
+      "visual": "钩子场景：你觉得审计师是怎么在 10 秒内"
+    },
+    {
+      "id": "b03",
+      "lines": [
+        "不用查银行流水，只要数一数所有金额里，",
+        "有多少个是以「数字 1」开头的！"
+      ],
+      "en": "Just count how many numbers start with 1!",
+      "emphasis": true,
+      "section": "钩子",
+      "visual": "钩子场景：不用查银行流水，只要数一数所有金"
+    },
+    {
+      "id": "b04",
+      "lines": [
+        "这把抓假账的数学手术刀，叫本福特定律。"
+      ],
+      "en": "This forensic scalpel is called Benford's Law.",
+      "section": "标题",
+      "emphasis": false,
+      "visual": "标题场景：这把抓假账的数学手术刀，叫本福特"
+    },
+    {
+      "id": "b05",
+      "lines": [
+        "1881 年，天文学家西蒙·纽康在图书馆里，",
+        "发现了一个奇怪的细节。"
+      ],
+      "en": "In 1881, astronomer Simon Newcomb spotted a clue.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：1881 年，天文学家西蒙·纽康"
+    },
+    {
+      "id": "b06",
+      "lines": [
+        "厚厚的对数表里，以数字 1 开头的前几页磨得漆黑，",
+        "越往后翻，9 开头的那几页崭新如初。"
+      ],
+      "en": "Pages starting with 1 were worn; 9 looked brand new.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：厚厚的对数表里，以数字 1 开头"
+    },
+    {
+      "id": "b07",
+      "lines": [
+        "1938 年物理学家本福德彻底证实了它：",
+        "他收集了河流、人口等 20229 组数据。"
+      ],
+      "en": "In 1938, Frank Benford checked 20,229 real datasets.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：1938 年，物理学家弗兰克·本"
+    },
+    {
+      "id": "b08",
+      "lines": [
+        "结果震惊了所有人：真实世界里的数字，",
+        "首位根本不是 1 到 9 一样多！"
+      ],
+      "en": "Real-world leading digits are nowhere near uniform.",
+      "emphasis": true,
+      "section": "故事",
+      "visual": "故事场景：结果震惊了所有人：真实世界里的数"
+    },
+    {
+      "id": "b09",
+      "lines": [
+        "我们用代码把本福特公式画在屏幕上。"
+      ],
+      "en": "Let us plot Benford's exact formula on screen.",
+      "section": "故事",
+      "emphasis": false,
+      "visual": "故事场景：我们用代码把本福特公式画在屏幕上"
+    },
+    {
+      "id": "b10",
+      "lines": [
+        "以 1 开头的数字，稳稳占了整整 30.1%！"
+      ],
+      "en": "Numbers starting with 1 make up 30.1 percent!",
+      "emphasis": true,
+      "section": "故事",
+      "visual": "故事场景：以 1 开头的数字，稳稳占了整整"
+    },
+    {
+      "id": "b11",
+      "lines": [
+        "2 开头占 17.6%，3 开头占 12.5%，",
+        "一路像滑梯一样往下掉。"
+      ],
+      "en": "2 takes 17.6%, 3 takes 12.5%—sliding down.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：2 开头占 17.6%，3 开头"
+    },
+    {
+      "id": "b12",
+      "lines": [
+        "等到数字 9 开头，竟然只剩下可怜的 4.6%！",
+        "1 出现的频率是 9 的六倍多。"
+      ],
+      "en": "Digit 9 is just 4.6%—six times rarer than 1.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：等到数字 9 开头，竟然只剩下可"
+    },
+    {
+      "id": "b13",
+      "lines": [
+        "我们用代码生成 1000 笔跨量级自然账目。"
+      ],
+      "en": "We simulated 1,000 natural multi-scale ledger items.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：我们再用代码随机生成 1000 "
+    },
+    {
+      "id": "b14",
+      "lines": [
+        "结果 1 开头占 30.0%，9 开头仅 4.1%，",
+        "和理论曲线几乎严丝合缝。"
+      ],
+      "en": "Digit 1 hit 30.0% and 9 hit 4.1%—dead on.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：结果 1 开头占 30.0%，9"
+    },
+    {
+      "id": "b15",
+      "lines": [
+        "为什么大自然偏偏独宠数字 1？"
+      ],
+      "en": "Why does nature obsess over the digit 1?",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：为什么大自然偏偏独宠数字 1？"
+    },
+    {
+      "id": "b16",
+      "lines": [
+        "想象你的存款正在按固定比例复利增长。"
+      ],
+      "en": "Imagine your savings compounding at a steady rate.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：想象你的存款正在按固定比例复利增"
+    },
+    {
+      "id": "b17",
+      "lines": [
+        "从 1 万涨到 2 万，资产必须翻整整一倍，",
+        "这段路极其漫长，你的余额会长期停在「1 开头」。"
+      ],
+      "en": "Growing from 10k to 20k requires a full 100% jump.",
+      "emphasis": true,
+      "section": "模型",
+      "visual": "模型场景：从 1 万涨到 2 万，资产必须"
+    },
+    {
+      "id": "b18",
+      "lines": [
+        "从 1 万涨到 2 万，需要翻倍涨 100%；",
+        "从 9 万涨到 10 万，只需涨 11% 就跨过了！"
+      ],
+      "en": "From 90k to 100k is just 11%—back to 1 again!",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：可从 8 万涨到 9 万，只需要"
+    },
+    {
+      "id": "b19",
+      "lines": [
+        "只要数据跨越好几个数量级且呈比例增长，",
+        "停留在 1 开头的时间永远是最长的。"
+      ],
+      "en": "Multiplicative growth lingers longest in the 1s.",
+      "section": "模型",
+      "emphasis": false,
+      "visual": "模型场景：只要数据跨越好几个数量级且呈比例"
+    },
+    {
+      "id": "b20",
+      "lines": [
+        "这还赋予了它神奇的「尺度不变性」：",
+        "换算成美元，1 开头依然是 30.1%！"
+      ],
+      "en": "Convert yuan to dollars—1 still stays at 30.1%!",
+      "emphasis": true,
+      "section": "模型",
+      "visual": "模型场景：更绝的是「尺度不变性」："
+    },
+    {
+      "id": "b21",
+      "lines": [
+        "现在，让一个造假者来手编一本假账本。"
+      ],
+      "en": "Now watch a human forge a fake ledger.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：现在，让一个造假者来手编一本假账"
+    },
+    {
+      "id": "b22",
+      "lines": [
+        "人类大脑里对「随机」的直觉是均匀分布：",
+        "1 到 9 每个数字都编个 11% 左右最像真的。"
+      ],
+      "en": "Humans fake randomness uniformly—about 11% each.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：人类大脑里对「随机」的直觉是均匀"
+    },
+    {
+      "id": "b23",
+      "lines": [
+        "把这本假账叠加到屏幕上——"
+      ],
+      "en": "Overlay the forged ledger on the chart—",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：把这本假账叠加到屏幕上——"
+    },
+    {
+      "id": "b24",
+      "lines": [
+        "假账 1 跌到 11.4%，4 和 5 异常凸起！"
+      ],
+      "en": "Digit 1 drops to 11.4%—red alarm triggered!",
+      "emphasis": true,
+      "section": "反转一",
+      "visual": "反转一场景：假账里 1 开头暴跌到 11.4"
+    },
+    {
+      "id": "b25",
+      "lines": [
+        "造假者越想编得「看起来随机」，",
+        "越会亲手把破绽写进首位数字里。"
+      ],
+      "en": "Trying to look random exposes the forgery.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：造假者越想编得「看起来随机」，"
+    },
+    {
+      "id": "b26",
+      "lines": [
+        "今天，四大会计师事务所和各国税务稽查系统，",
+        "都把本福特定律写进了第一道自动化筛查程序。"
+      ],
+      "en": "Top auditors run Benford checks automatically.",
+      "section": "反转一",
+      "emphasis": false,
+      "visual": "反转一场景：今天，四大会计师事务所和各国税务"
+    },
+    {
+      "id": "b27",
+      "lines": [
+        "美国税局用它查逃税，欧盟用它抓希腊假账，",
+        "刷单、刷票与学术造假都在它面前露馅。"
+      ],
+      "en": "Enron, click fraud, and fake data all failed it.",
+      "emphasis": true,
+      "section": "反转二",
+      "visual": "反转二场景：历史上著名的安然财务造假案，"
+    },
+    {
+      "id": "b28",
+      "lines": [
+        "当然，它也有明确的适用边界，不能乱用。"
+      ],
+      "en": "Of course, it has clear boundaries.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：当然，它也有明确的适用边界，不能"
+    },
+    {
+      "id": "b29",
+      "lines": [
+        "像身高、考试分数这种被卡死在窄区间里的数据，",
+        "或者人为编号的手机号、邮编，不服从本福特定律。"
+      ],
+      "en": "Narrow ranges like height or phone numbers don't fit.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：像身高、考试分数这种被卡死在窄区"
+    },
+    {
+      "id": "b30",
+      "lines": [
+        "只有跨越多量级、自然生成的财务、流量、人口数据，",
+        "才会忠实画出这条 30.1% 的滑梯。"
+      ],
+      "en": "Only multi-scale natural data follows the curve.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：只有跨越多量级、自然生成的财务、"
+    },
+    {
+      "id": "b31",
+      "lines": [
+        "这也提醒了我们一个更底层的认知盲区："
+      ],
+      "en": "This reveals a deeper blind spot in our intuition.",
+      "section": "反转二",
+      "emphasis": false,
+      "visual": "反转二场景：这也提醒了我们一个更底层的认知盲"
+    },
+    {
+      "id": "b32",
+      "lines": [
+        "人类编数字凭直觉，大脑天生习惯「加法」；",
+        "可财富、流量和自然增长，全都是「乘法」。"
+      ],
+      "en": "We think linearly, but reality grows multiplicatively.",
+      "emphasis": true,
+      "section": "反转二",
+      "visual": "反转二场景：人类天生习惯用「加法」理解世界，"
+    },
+    {
+      "id": "b33",
+      "lines": [
+        "用加法的直觉去伪造乘法的结果，",
+        "迟早会被数学抓住马脚。"
+      ],
+      "en": "Linear intuition cannot fake multiplicative truth.",
+      "section": "反转三",
+      "emphasis": false,
+      "visual": "反转三场景：用加法的直觉去伪造乘法的结果，"
+    },
+    {
+      "id": "b34",
+      "lines": [
+        "数字不会撒谎，它只忠于它背后的增长规律。"
+      ],
+      "en": "Digits obey the true growth law behind them.",
+      "section": "反转三",
+      "emphasis": false,
+      "visual": "反转三场景：数字不会撒谎，它只忠于它背后的增"
+    },
+    {
+      "id": "b35",
+      "lines": [
+        "记住本福特定律带给我们的三条实战洞察："
+      ],
+      "en": "Three practical insights from Benford's Law:",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：记住本福特定律带给我们的三条实战"
+    },
+    {
+      "id": "b36",
+      "lines": [
+        "先看数量级：跨度越大越符合 30.1% 曲线。"
+      ],
+      "en": "Check if the dataset spans multiple orders.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：先看数量级：跨度越大、复利越强的"
+    },
+    {
+      "id": "b37",
+      "lines": [
+        "警惕太均匀：人工假数据缺少自然的偏斜。"
+      ],
+      "en": "Be suspicious when real-world data looks too flat.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：警惕「太均匀」：人工编造的假数据"
+    },
+    {
+      "id": "b38",
+      "lines": [
+        "切换乘法思维：从 1 到 2 最难，熬过就加速。"
+      ],
+      "en": "1 to 2 is always the longest climb—keep going.",
+      "section": "回到你",
+      "emphasis": false,
+      "visual": "回到你场景：切换乘法思维：很多事开头从 1 "
+    },
+    {
+      "id": "b39",
+      "lines": [
+        "人生的复利和本福特定律一样，",
+        "从 1 走到 2 往往最漫长，但越往后跨阶越快。"
+      ],
+      "en": "Growth from 1 to 2 feels slowest before accelerating.",
+      "section": "结尾",
+      "emphasis": false,
+      "visual": "结尾场景：人生的复利和本福特定律一样，"
+    },
+    {
+      "id": "b40",
+      "lines": [
+        "别怀疑起跑时的缓慢，那只是乘法世界的必然。"
+      ],
+      "en": "Slow starts aren't failure—they are exponential math.",
+      "emphasis": true,
+      "section": "结尾",
+      "visual": "结尾场景：别怀疑起跑时的缓慢，那只是乘法世"
+    }
+  ],
+  "template": "essay",
+  "title_options": [
+    "为什么财务造假的账本，逃不过一个「数字 1」的追杀？",
+    "本福德定律：首位 1 占 30.1% 的查假神技"
+  ]
+}

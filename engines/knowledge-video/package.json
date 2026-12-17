@@ -41,6 +41,9 @@
     "review": "node --import tsx scripts/review-stills.ts",
     "new-episode": "node --import tsx scripts/new-episode.ts",
     "check": "node --import tsx scripts/check-episode.ts",
-    "styles": "node --import tsx scripts/style-sheet.ts"
+    "styles": "node --import tsx scripts/style-sheet.ts",
+    "sfx": "/opt/homebrew/bin/python3.13 scripts/build_sfx.py",
+    "publish-pack": "node --import tsx scripts/build-publish-pack.ts",
+    "render": "node --import tsx scripts/render-episode.ts"
   }
 }

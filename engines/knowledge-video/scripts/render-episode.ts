@@ -1,0 +1,61 @@
+// 用法：npm run render -- <期>
+// 固化全自动生产流水线：质检 -> 渲染双封面 -> 渲染静音画面 -> 合成并封装帧级纯音效轨(ffprobe强校验) -> 生成抖音/视频号发布物料包
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { resolveEpisodes, ROOT } from "./episodes";
+
+const ep = resolveEpisodes([process.argv[2] ?? ""].filter(Boolean))[0];
+if (!ep || !process.argv[2]) {
+  console.log("用法：npm run render -- <期>   (例如: npm run render -- 002)");
+  process.exit(1);
+}
+
+const num = ep.slice(0, 3);
+const outDir = join(ROOT, "out", ep);
+mkdirSync(outDir, { recursive: true });
+
+const env = {
+  ...process.env,
+  PATH: `/opt/homebrew/bin:/usr/local/bin:${process.env.PATH ?? ""}`,
+};
+
+const browserArgs: string[] = [];
+if (existsSync("/tmp/chrome-single.sh")) {
+  env.REMOTION_BROWSER_EXECUTABLE = "/tmp/chrome-single.sh";
+  browserArgs.push("--browser-executable=/tmp/chrome-single.sh", "--concurrency=1");
+}
+
+const run = (cmd: string, args: string[]) => {
+  console.log(`\n▶ ${cmd} ${args.join(" ")}`);
+  execFileSync(cmd, args, { cwd: ROOT, env, stdio: "inherit" });
+};
+
+// 1. 强质检门禁
+run("npm", ["run", "check", "--", ep]);
+
+// 2. 渲染双封面（3:4 竖版 + 4:3 横版）
+run("npx", ["remotion", "still", `Ep${num}Cover`, join(outDir, "cover.png"), ...browserArgs, "--log=error"]);
+run("npx", ["remotion", "still", `Ep${num}CoverLandscape`, join(outDir, "cover-landscape.png"), ...browserArgs, "--log=error"]);
+
+// 3. 渲染静音视频中间文件（无 BGM、无配音）
+run("npx", [
+  "remotion",
+  "render",
+  `Ep${num}`,
+  join(outDir, `${ep}_raw.mp4`),
+  "--muted",
+  "--image-format=jpeg",
+  "--jpeg-quality=92",
+  ...browserArgs,
+  "--log=error",
+]);
+
+// 4. 强制合成并封装帧级纯音效轨（自动清理 _raw.mp4 并执行 ffprobe 双流校验）
+const pythonBin = existsSync("/opt/homebrew/bin/python3.13") ? "/opt/homebrew/bin/python3.13" : "python3";
+run(pythonBin, [join(ROOT, "scripts", "build_sfx.py"), ep]);
+
+// 5. 自动生成抖音 + 微信视频号发布物料包
+run("npm", ["run", "publish-pack", "--", ep]);
+
+console.log(`\n✅ ${ep} 全流程交付完成：out/${ep}/${ep}.mp4 + 双封面 + 抖音/视频号发布物料包`);

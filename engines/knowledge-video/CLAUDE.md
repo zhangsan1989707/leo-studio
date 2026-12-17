@@ -15,10 +15,11 @@
 - 组件里一律用 `useTheme()` 取配色和字体（`const { COLORS, FONTS, glow } = useTheme()`），**不要直接 import `src/theme` 的 COLORS**，否则换风格时颜色不会跟着变。
 - 出图时，提示词后面接所选风格的 `imageSuffix`（见 `docs/styles.md`）。
 
-## 形式
+## 形式（已固化纯音效版标准）
 
-- **无配音**，只有字幕加画面。
-- BGM 由发布者在平台曲库添加。**上传版成片不含任何音频**：渲染时加 `--muted`，并用 ffprobe 确认没有音轨。
+- **无配音、无 BGM**，只有字幕 + 画面 + **帧级纯音效轨（Pure-SFX Foley）**。
+- BGM 由发布者在抖音 / 视频号平台曲库自行添加（建议 BGM 音量 25%–35%，保留原片 100% 物理碰撞与打击音效）。
+- **严禁交付静音成片**：必须通过 `npm run render -- <期>` 一键完成渲染 + 帧级纯音效合成封装（`scripts/build_sfx.py`）+ `ffprobe` 双流校验（`video` + `audio`）+ 双平台发布物料包生成（`scripts/build-publish-pack.ts`）。每个分集目录 `out/<期>/` 仅保留唯一一个最终纯音效 MP4（`<期>.mp4`）。
 
 ## 画面规格
 
@@ -65,9 +66,9 @@ npm run timing -- 013               # 生成 timing.json
 npm run check -- 013                # 质检（每一步之后都跑）
 npm run review -- 013               # 每个 beat 截一帧，拼成总览图
 npm run styles                      # 生成全部风格的样张（out/styles/）
-npx remotion render Ep013 out/013/013.mp4 --muted
-npx remotion still Ep013Cover out/013/cover.png
-npx remotion still Ep013CoverLandscape out/013/cover-landscape.png
+npm run render -- 013               # 固化一键交付：质检 → 双封面 → 静音渲染 → 帧级纯音效封装(ffprobe双流校验) → 抖音/视频号物料包
+npm run sfx -- 013                  # 单独重合成并无损替换纯音效轨（支持 episodes/<期>/sfx.json 自定义碰撞点位）
+npm run publish-pack -- 013         # 单独生成抖音 + 微信视频号发布物料包（标题/简介/章节/标签/封面/首评）
 ```
 
 ## 目录速查

@@ -32,6 +32,8 @@ CACHE_DIR = ROOT_DIR / "episodes" / ".aihot_cache"
 
 AIHOT_BASE_URL = "https://aihot.news"
 DOUYIN_HOT_URL = "https://www.iesdouyin.com/web/api/v2/hotsearch/billboard/word/"
+WEIBO_HOT_URL = "https://weibo.com/ajax/side/hotSearch"
+WECHAT_ECOSYSTEM_HOT_URL = "https://r.inews.qq.com/gw/event/hot_ranking_list?page_size=20"
 
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -44,6 +46,8 @@ TTL_CONFIG: dict[str, int] = {
     "daily_latest": 300,
     "story": 300,
     "douyin_hot_raw": 120,
+    "weibo_hot_raw": 120,
+    "wechat_channels_hot_raw": 180,
 }
 
 PUBLIC_ID_RE = re.compile(r"^[a-zA-Z0-9_-]{8,64}$")
@@ -309,8 +313,156 @@ def get_douyin_hot_raw(limit: int = 20, force: bool = False) -> dict[str, Any]:
     return out
 
 
+def get_weibo_hot_raw(limit: int = 20, force: bool = False) -> dict[str, Any]:
+    """
+    获取微博实时热搜榜（过滤商业广告词条）。
+    返回: { "items": [{ rank, title, hotValue, heat, url, label, category }], "count": ..., "fetchedAt": ... }
+    """
+    safe_limit = max(1, min(50, int(limit or 20)))
+    raw_res = _fetch_json_with_cache(
+        url=WEIBO_HOT_URL,
+        cache_name="weibo_hot_raw.json",
+        ttl_sec=TTL_CONFIG["weibo_hot_raw"],
+        force=force,
+        extra_headers={"Referer": "https://weibo.com/"},
+        timeout=10.0,
+    )
+
+    data_obj = raw_res.get("data") if isinstance(raw_res.get("data"), dict) else {}
+    realtime = data_obj.get("realtime")
+    if not isinstance(realtime, list):
+        items = raw_res.get("items") if isinstance(raw_res.get("items"), list) else []
+        out: dict[str, Any] = {
+            "items": items[:safe_limit],
+            "count": len(items[:safe_limit]),
+            "fetchedAt": raw_res.get("fetchedAt") or _now_iso(),
+        }
+        if raw_res.get("warning"):
+            out["warning"] = raw_res["warning"]
+        return out
+
+    normalized: list[dict[str, Any]] = []
+    for row in realtime:
+        if not isinstance(row, dict):
+            continue
+        if row.get("is_ad") or row.get("ad_channel"):
+            continue
+        title = str(row.get("word") or row.get("note") or "").strip()
+        if not title:
+            continue
+        rank = len(normalized) + 1
+        hot_val = int(row.get("num") or row.get("raw_hot") or 0)
+        heat = f"{hot_val / 10000:.0f}万热度" if hot_val >= 10000 else f"热搜 #{rank}"
+        label_text = str(row.get("label_name") or row.get("icon_desc") or "").strip()
+        category_text = str(row.get("category") or "").strip()
+        q_scheme = str(row.get("word_scheme") or f"#{title}#").strip()
+        normalized.append(
+            {
+                "rank": rank,
+                "title": title,
+                "hotValue": hot_val,
+                "heat": heat,
+                "url": f"https://s.weibo.com/weibo?q={urllib.parse.quote(q_scheme)}",
+                "label": label_text,
+                "category": category_text,
+            }
+        )
+        if len(normalized) >= safe_limit:
+            break
+
+    out = {
+        "items": normalized,
+        "count": len(normalized),
+        "fetchedAt": raw_res.get("fetchedAt") or _now_iso(),
+    }
+    if raw_res.get("warning"):
+        out["warning"] = raw_res["warning"]
+    return out
+
+
+def get_wechat_channels_hot_raw(limit: int = 20, force: bool = False) -> dict[str, Any]:
+    """
+    获取微信生态/视频号适配实时热榜（腾讯新闻/微信看一看同源热榜，免登录直连）。
+    返回: { "items": [{ rank, title, hotValue, heat, url, label, summary, sourceName }], "count": ..., "fetchedAt": ... }
+    """
+    safe_limit = max(1, min(50, int(limit or 20)))
+    raw_res = _fetch_json_with_cache(
+        url=WECHAT_ECOSYSTEM_HOT_URL,
+        cache_name="wechat_channels_hot_raw.json",
+        ttl_sec=TTL_CONFIG["wechat_channels_hot_raw"],
+        force=force,
+        extra_headers={"Referer": "https://news.qq.com/"},
+        timeout=10.0,
+    )
+
+    idlist = raw_res.get("idlist")
+    newslist: list[Any] | None = None
+    if isinstance(idlist, list) and idlist and isinstance(idlist[0], dict):
+        cand = idlist[0].get("newslist")
+        if isinstance(cand, list):
+            newslist = cand
+
+    if not isinstance(newslist, list):
+        items = raw_res.get("items") if isinstance(raw_res.get("items"), list) else []
+        out: dict[str, Any] = {
+            "items": items[:safe_limit],
+            "count": len(items[:safe_limit]),
+            "fetchedAt": raw_res.get("fetchedAt") or _now_iso(),
+        }
+        if raw_res.get("warning"):
+            out["warning"] = raw_res["warning"]
+        return out
+
+    normalized: list[dict[str, Any]] = []
+    for row in newslist:
+        if not isinstance(row, dict):
+            continue
+        row_id = str(row.get("id") or "")
+        article_type = str(row.get("articletype") or "")
+        if article_type == "560" or row_id.startswith("TIP"):
+            continue
+        title = str(row.get("title") or "").strip()
+        if not title:
+            continue
+        rank = len(normalized) + 1
+        hot_ev = row.get("hotEvent") if isinstance(row.get("hotEvent"), dict) else {}
+        hot_val = int(hot_ev.get("hotScore") or row.get("readCount") or 0)
+        if hot_val >= 10000:
+            heat = f"{hot_val / 10000:.0f}万热度"
+        elif hot_val > 0:
+            heat = f"{hot_val} 热度"
+        else:
+            heat = f"微信热点 #{rank}"
+        summary = str(row.get("abstract") or row.get("nlpContent") or "").strip()
+        source_name = str(row.get("source") or "微信生态热榜").strip()
+        url = str(row.get("url") or row.get("surl") or "").strip()
+        normalized.append(
+            {
+                "rank": rank,
+                "title": title,
+                "hotValue": hot_val,
+                "heat": heat,
+                "url": url,
+                "label": "微信生态",
+                "summary": summary,
+                "sourceName": source_name,
+            }
+        )
+        if len(normalized) >= safe_limit:
+            break
+
+    out = {
+        "items": normalized,
+        "count": len(normalized),
+        "fetchedAt": raw_res.get("fetchedAt") or _now_iso(),
+    }
+    if raw_res.get("warning"):
+        out["warning"] = raw_res["warning"]
+    return out
+
+
 def get_event_hub(force: bool = False) -> dict[str, Any]:
-    """并发抓取 AIHOT 热点事件、今日日报、精选快讯与抖音实时热榜。"""
+    """并发抓取 AIHOT 热点事件、今日日报、精选快讯、抖音热榜、微博热搜与微信生态/视频号热点。"""
     results: dict[str, dict[str, Any]] = {}
     errors: list[str] = []
 
@@ -319,9 +471,11 @@ def get_event_hub(force: bool = False) -> dict[str, Any]:
         "daily": lambda: get_latest_daily(force=force),
         "selectedItems": lambda: get_selected_items(limit=30, force=force),
         "douyinHot": lambda: get_douyin_hot_raw(limit=20, force=force),
+        "weiboHot": lambda: get_weibo_hot_raw(limit=20, force=force),
+        "wechatChannelsHot": lambda: get_wechat_channels_hot_raw(limit=20, force=force),
     }
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         future_map = {pool.submit(fn): key for key, fn in tasks.items()}
         for fut in concurrent.futures.as_completed(future_map):
             key = future_map[fut]
@@ -332,7 +486,7 @@ def get_event_hub(force: bool = False) -> dict[str, Any]:
                 results[key] = {}
 
     warnings: list[str] = list(errors)
-    for key in ("hotTopics", "daily", "selectedItems", "douyinHot"):
+    for key in ("hotTopics", "daily", "selectedItems", "douyinHot", "weiboHot", "wechatChannelsHot"):
         w = results.get(key, {}).get("warning")
         if w:
             warnings.append(str(w))
@@ -341,6 +495,8 @@ def get_event_hub(force: bool = False) -> dict[str, Any]:
     daily_report = results.get("daily", {}).get("report")
     selected_items = results.get("selectedItems", {}).get("items")
     douyin_hot = results.get("douyinHot", {}).get("items")
+    weibo_hot = results.get("weiboHot", {}).get("items")
+    wechat_channels_hot = results.get("wechatChannelsHot", {}).get("items")
 
     return {
         "fetchedAt": _now_iso(),
@@ -348,6 +504,8 @@ def get_event_hub(force: bool = False) -> dict[str, Any]:
         "daily": daily_report if isinstance(daily_report, dict) else {},
         "selectedItems": selected_items if isinstance(selected_items, list) else [],
         "douyinHot": douyin_hot if isinstance(douyin_hot, list) else [],
+        "weiboHot": weibo_hot if isinstance(weibo_hot, list) else [],
+        "wechatChannelsHot": wechat_channels_hot if isinstance(wechat_channels_hot, list) else [],
         "warnings": warnings,
     }
 

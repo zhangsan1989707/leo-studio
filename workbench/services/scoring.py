@@ -356,7 +356,7 @@ def _safe_int(val: Any) -> int:
 
 
 def enrich_event_hub_payload(hub: dict[str, Any]) -> dict[str, Any]:
-    """为事件中心（hotTopics / selectedItems / douyinHot）批量注入 scoreCard。"""
+    """为事件中心（hotTopics / selectedItems / douyinHot / weiboHot / wechatChannelsHot）批量注入 scoreCard。"""
     if not isinstance(hub, dict):
         return hub
     weights = _load_weights()
@@ -365,6 +365,8 @@ def enrich_event_hub_payload(hub: dict[str, Any]) -> dict[str, Any]:
         ("hotTopics", "🔥 实时热榜"),
         ("selectedItems", "🔥 精选快讯"),
         ("douyinHot", "🔥 抖音热榜"),
+        ("weiboHot", "🔥 微博热搜"),
+        ("wechatChannelsHot", "🔥 视频号热点"),
     ):
         arr = hub.get(key)
         if not isinstance(arr, list):
@@ -376,11 +378,12 @@ def enrich_event_hub_payload(hub: dict[str, Any]) -> dict[str, Any]:
             summary = str(it.get("summary") or it.get("reason") or it.get("desc") or "")
             src_cnt = _safe_int(it.get("sourceCount") or it.get("signalCount") or it.get("hotValue") or 0)
             norm_src = min(10, src_cnt) if src_cnt < 100 else 6
+            plat_hint = "douyin" if key == "douyinHot" else ("wechat_channels" if key == "wechatChannelsHot" else "")
             it["scoreCard"] = score_topic_candidate(
                 title=title,
                 summary=summary,
                 track=str(it.get("category") or it.get("track") or ""),
-                platform="douyin" if key == "douyinHot" else "",
+                platform=plat_hint,
                 timeliness=default_timeliness,
                 source_count=norm_src,
                 raw_score=float(it["score"]) if isinstance(it.get("score"), (int, float)) else None,

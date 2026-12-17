@@ -8,11 +8,13 @@ import type {
   EventAnalysis,
   EventHubResponse,
   ViewpointAngle,
+  WechatChannelsHotItem,
+  WeiboHotWord,
 } from '../types';
 import { GradeBadge } from './GradeBadge';
 import { IconArrowUpRight, IconPlus, IconRefresh, IconZap } from './Icons';
 
-type FeedTab = 'hotTopics' | 'daily' | 'selectedItems' | 'douyinHot';
+type FeedTab = 'hotTopics' | 'daily' | 'selectedItems' | 'douyinHot' | 'weiboHot' | 'wechatChannelsHot';
 
 interface SelectedEventMeta {
   key: string;
@@ -197,6 +199,36 @@ export const EventHub: React.FC<Props> = ({
     [selectEvent]
   );
 
+  const selectWeiboWord = useCallback(
+    (word: WeiboHotWord) => {
+      selectEvent({
+        key: `weibo-${word.rank}-${word.title}`,
+        title: word.title,
+        summary: `微博实时热搜第 ${word.rank} 名（${word.heat}${word.category ? ` · ${word.category}` : ''}），适合从大众情绪与反常识角度切入解读。`,
+        sourceName: '微博实时热搜',
+        heat: word.heat,
+        originalUrl: word.url,
+      });
+    },
+    [selectEvent]
+  );
+
+  const selectWechatChannelsItem = useCallback(
+    (item: WechatChannelsHotItem) => {
+      selectEvent({
+        key: `wxch-${item.rank}-${item.title}`,
+        title: item.title,
+        summary:
+          item.summary ||
+          `微信生态实时热榜第 ${item.rank} 名（${item.heat}），适合视频号 30-50 岁高转发人群与公众号深度拆解。`,
+        sourceName: item.sourceName ? `微信生态热榜 · ${item.sourceName}` : '微信生态热榜（腾讯同源）',
+        heat: item.heat,
+        originalUrl: item.url,
+      });
+    },
+    [selectEvent]
+  );
+
   const loadHub = useCallback(
     async (forceRefresh = false) => {
       if (forceRefresh) {
@@ -217,10 +249,14 @@ export const EventHub: React.FC<Props> = ({
             selectAihotItem(res.selectedItems[0], 'AIHOT 精选快讯');
           } else if (res.douyinHot && res.douyinHot.length > 0) {
             selectDouyinWord(res.douyinHot[0]);
+          } else if (res.weiboHot && res.weiboHot.length > 0) {
+            selectWeiboWord(res.weiboHot[0]);
+          } else if (res.wechatChannelsHot && res.wechatChannelsHot.length > 0) {
+            selectWechatChannelsItem(res.wechatChannelsHot[0]);
           }
         }
         if (forceRefresh) {
-          onToast('✅ 已刷新 AIHOT 与抖音实时热点');
+          onToast('✅ 已刷新 AIHOT、抖音、微博与视频号生态实时热点');
         }
       } catch (err: any) {
         const msg = err?.message || '加载事件发现台失败';
@@ -231,7 +267,16 @@ export const EventHub: React.FC<Props> = ({
         setRefreshing(false);
       }
     },
-    [onToast, selectAihotItem, selectDailyLead, selectDouyinWord, selectHotTopic, selectedMeta]
+    [
+      onToast,
+      selectAihotItem,
+      selectDailyLead,
+      selectDouyinWord,
+      selectHotTopic,
+      selectWechatChannelsItem,
+      selectWeiboWord,
+      selectedMeta,
+    ]
   );
 
   useEffect(() => {
@@ -291,6 +336,27 @@ export const EventHub: React.FC<Props> = ({
     if (!q) return list;
     return list.filter((w) => w.title.toLowerCase().includes(q));
   }, [hub?.douyinHot, q]);
+
+  const filteredWeiboHot = useMemo(() => {
+    const list = hub?.weiboHot || [];
+    if (!q) return list;
+    return list.filter(
+      (w) =>
+        w.title.toLowerCase().includes(q) ||
+        (w.category || '').toLowerCase().includes(q)
+    );
+  }, [hub?.weiboHot, q]);
+
+  const filteredWechatChannelsHot = useMemo(() => {
+    const list = hub?.wechatChannelsHot || [];
+    if (!q) return list;
+    return list.filter(
+      (w) =>
+        w.title.toLowerCase().includes(q) ||
+        (w.summary || '').toLowerCase().includes(q) ||
+        (w.sourceName || '').toLowerCase().includes(q)
+    );
+  }, [hub?.wechatChannelsHot, q]);
 
   const handleSaveAngleToIdeas = async (angle: ViewpointAngle) => {
     const angleKey = `${selectedMeta?.key || 'evt'}-${angle.id}`;
@@ -374,6 +440,20 @@ export const EventHub: React.FC<Props> = ({
             >
               抖音热榜 ({hub?.douyinHot?.length || 0})
             </button>
+            <button
+              type="button"
+              className={`dash-seg-btn ${activeTab === 'weiboHot' ? 'active' : ''}`}
+              onClick={() => setActiveTab('weiboHot')}
+            >
+              微博热搜 ({hub?.weiboHot?.length || 0})
+            </button>
+            <button
+              type="button"
+              className={`dash-seg-btn ${activeTab === 'wechatChannelsHot' ? 'active' : ''}`}
+              onClick={() => setActiveTab('wechatChannelsHot')}
+            >
+              视频号热点 ({hub?.wechatChannelsHot?.length || 0})
+            </button>
           </div>
         </div>
         <div className="header-actions">
@@ -407,7 +487,7 @@ export const EventHub: React.FC<Props> = ({
 
       {loading && !hub ? (
         <div className="card text-center p-48 text-muted">
-          正在并发拉取 AIHOT 热点聚合、今日日报、精选快讯与抖音实时热榜...
+          正在并发拉取 AIHOT 热点聚合、抖音热榜、微博热搜与视频号生态实时热点...
         </div>
       ) : (
         <div className="event-hub-grid">
@@ -639,6 +719,106 @@ export const EventHub: React.FC<Props> = ({
                           </div>
                         </div>
                         <h3 className="event-item-title">{word.title}</h3>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            )}
+
+            {/* Tab 5: 微博实时热搜 */}
+            {activeTab === 'weiboHot' && (
+              <div className="event-feed-list">
+                {filteredWeiboHot.length === 0 ? (
+                  <div className="card text-center p-24 text-muted">暂无微博实时热搜词条</div>
+                ) : (
+                  filteredWeiboHot.map((word) => {
+                    const isActive = selectedMeta?.key === `weibo-${word.rank}-${word.title}`;
+                    return (
+                      <div
+                        role="button"
+                        tabIndex={0}
+                        key={`${word.rank}-${word.title}`}
+                        className={`event-item ${isActive ? 'active' : ''}`}
+                        onClick={() => selectWeiboWord(word)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            selectWeiboWord(word);
+                          }
+                        }}
+                      >
+                        <div className="flex items-center justify-between gap-8">
+                          <div className="flex items-center gap-6 flex-wrap">
+                            <span className={word.rank <= 3 ? 'event-rank' : 'event-rank-muted'}>
+                              #{word.rank}
+                            </span>
+                            <span className="badge badge-accent">
+                              {word.label ? `微博·${word.label}` : '微博热搜'}
+                            </span>
+                            {word.category && (
+                              <span className="badge badge-neutral">{word.category}</span>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-6 nowrap">
+                            <GradeBadge scoreCard={word.scoreCard} compact />
+                            <span className="text-xs text-muted nowrap">{word.heat}</span>
+                          </div>
+                        </div>
+                        <h3 className="event-item-title">{word.title}</h3>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            )}
+
+            {/* Tab 6: 微信视频号/微信生态实时热点 */}
+            {activeTab === 'wechatChannelsHot' && (
+              <div className="event-feed-list">
+                <div className="text-xs text-muted" style={{ padding: '2px 4px' }}>
+                  数据源：微信生态/腾讯实时热榜（免登录直连，适配视频号高转发选题）
+                </div>
+                {filteredWechatChannelsHot.length === 0 ? (
+                  <div className="card text-center p-24 text-muted">暂无视频号生态热点词条</div>
+                ) : (
+                  filteredWechatChannelsHot.map((item) => {
+                    const isActive = selectedMeta?.key === `wxch-${item.rank}-${item.title}`;
+                    return (
+                      <div
+                        role="button"
+                        tabIndex={0}
+                        key={`${item.rank}-${item.title}`}
+                        className={`event-item ${isActive ? 'active' : ''}`}
+                        onClick={() => selectWechatChannelsItem(item)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            selectWechatChannelsItem(item);
+                          }
+                        }}
+                      >
+                        <div className="flex items-center justify-between gap-8">
+                          <div className="flex items-center gap-6 flex-wrap">
+                            <span className={item.rank <= 3 ? 'event-rank' : 'event-rank-muted'}>
+                              #{item.rank}
+                            </span>
+                            <span className="badge badge-wechat">
+                              {item.label || '微信生态'}
+                            </span>
+                            {item.sourceName && (
+                              <span className="badge badge-neutral">{item.sourceName}</span>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-6 nowrap">
+                            <GradeBadge scoreCard={item.scoreCard} compact />
+                            <span className="text-xs text-muted nowrap">{item.heat}</span>
+                          </div>
+                        </div>
+                        <h3 className="event-item-title">{item.title}</h3>
+                        {item.summary && (
+                          <div className="text-sm text-muted lh-normal">{item.summary}</div>
+                        )}
                       </div>
                     );
                   })

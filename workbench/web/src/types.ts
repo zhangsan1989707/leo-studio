@@ -605,6 +605,29 @@ export interface DouyinHotWord {
   scoreCard?: TopicScoreCard;
 }
 
+export interface WeiboHotWord {
+  rank: number;
+  title: string;
+  hotValue: number;
+  heat: string;
+  url: string;
+  label?: string;
+  category?: string;
+  scoreCard?: TopicScoreCard;
+}
+
+export interface WechatChannelsHotItem {
+  rank: number;
+  title: string;
+  hotValue: number;
+  heat: string;
+  url: string;
+  label?: string;
+  summary?: string;
+  sourceName?: string;
+  scoreCard?: TopicScoreCard;
+}
+
 export interface ViewpointAngle {
   id: 'impact' | 'contrast' | 'trend' | string;
   angleName: string;
@@ -641,6 +664,8 @@ export interface EventHubResponse {
   daily: AihotDaily;
   selectedItems: AihotItem[];
   douyinHot: DouyinHotWord[];
+  weiboHot?: WeiboHotWord[];
+  wechatChannelsHot?: WechatChannelsHotItem[];
   warnings: string[];
 }
 

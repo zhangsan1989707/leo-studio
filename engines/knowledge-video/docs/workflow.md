@@ -101,7 +101,7 @@ npm run review -- <期>    # 再截帧自查
 ```
 
 每个 beat 截一帧，拼成 `out/<期>/review-sheet-*.jpg`。逐张看，检查这几项：
-- 文字有没有重叠、出界，有没有压到字幕
+- 文字有没有重叠、出界，有没有压到字幕（特别检查左上角 `<Stamp>` 年份戳、右上角 `<Tag>` 在跨事件切换时旧叠层是否已彻底淡出卸载）
 - 读数和标注是否挤在一起
 - 金句卡有没有挡住正在演示的图表（挡住了就把那个 beat 改成 `mode: "subtitle"`）
 - 模型的每一步变化是不是看得出来
@@ -109,7 +109,7 @@ npm run review -- <期>    # 再截帧自查
 
 改完再跑一次，直到没有问题。
 
-## 第 9 步：一键渲染、纯音效合成与发布物料包交付（已固化）
+## 第 9 步：一键渲染、帧级音效 + 默认 BGM 混音与发布物料包交付（已固化）
 
 ```
 npm run render -- <期>
@@ -118,11 +118,11 @@ npm run render -- <期>
 该命令会自动串行执行并强制校验：
 1. `npm run check -- <期>` 质检门禁；
 2. 渲染 3:4 竖版封面（`cover.png`）与 4:3 横版封面（`cover-landscape.png`）；
-3. 渲染静音视频中间文件（`<期>_raw.mp4`），无配音、无 BGM；
-4. 运行 `scripts/build_sfx.py` 合成帧级物理碰撞/打击/转场纯音效轨（支持在 `episodes/<期>/sfx.json` 添加本期专属碰撞点位，母带自动校准至 RMS -16.5 dBFS / Peak -1.0 dBFS），无损封装为唯一成片 `out/<期>/<期>.mp4`，自动删除 `_raw.mp4` 和临时 WAV，并用 `ffprobe` 强校验同时包含 `video` 与 `audio` 双流；
-5. 运行 `scripts/build-publish-pack.ts` 生成 `out/<期>/douyin_publish_info.txt` 与 `out/<期>/wechat_publish_info.txt`（含唯一主标题、短标题、简介、精准视频章节、带尾空格的纯净话题标签、封面路径、纯音效配乐建议与置顶首评）。
+3. 渲染静音视频中间文件（`<期>_raw.mp4`），无配音；
+4. 运行 `scripts/build_sfx.py` 合成帧级物理碰撞/打击/转场音效（支持在 `episodes/<期>/sfx.json` 添加本期专属碰撞点位，音效母带校准至 RMS -16.5 dBFS），并自动混入默认背景音乐 **`public/bgm/和乐府 - 千年之后.mp3`**（-21.0 dBFS 铺底 + 重击微闪避 + 片头 0.35s 淡入 / 片尾 2.8s 淡出，总峰值限幅 -1.0 dBFS），无损封装为唯一成片 `out/<期>/<期>.mp4`，自动删除 `_raw.mp4` 和临时 WAV，并用 `ffprobe` 强校验同时包含 `video` 与 `audio` 双流；
+5. 运行 `scripts/build-publish-pack.ts` 生成 `out/<期>/douyin_publish_info.txt` 与 `out/<期>/wechat_publish_info.txt`（含唯一主标题、短标题、简介、精准视频章节、带尾空格的纯净话题标签、封面路径、内置 BGM 核验与置顶首评）。
 
-如需单独微调音效或物料包，可直接运行 `npm run sfx -- <期>` 或 `npm run publish-pack -- <期>`，最后提交 git（不提交 `out/`）。
+如需单独微调音轨、替换/关闭默认 BGM 或刷新物料包，可直接运行 `npm run sfx -- <期>`（支持 `--bgm <路径>` / `--no-bgm`）或 `npm run publish-pack -- <期>`，最后提交 git（不提交 `out/`）。
 
 ## 第 10 步：发布后
 

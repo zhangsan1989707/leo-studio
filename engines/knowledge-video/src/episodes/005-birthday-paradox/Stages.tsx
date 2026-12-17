@@ -43,14 +43,18 @@ export const Opening: React.FC = () => {
 export const WorldCupProof: React.FC = () => {
   const { COLORS, FONTS } = useTheme();
   const { p, at } = useBeatEase();
-  const hidePaper = p("b07", 0, 0.35);
-  const showGrid = p("b07", 0.1, 0.5);
+  const hidePaper = p("b07", 0, 0.25);
+  const showGrid = p("b07", 0.25, 0.55);
   const lit16 = p("b09", 0.05, 0.75);
 
   return (
     <AbsoluteFill>
-      <Stamp year="1939" place="理查德·冯·米塞斯 · 生日问题" at={at("b05", 0.1)} />
-      {showGrid > 0.1 ? <Stamp year="2014" place="巴西世界杯 · 32 支国家队实测" at={at("b07", 0.1)} /> : null}
+      {1 - hidePaper > 0.01 ? (
+        <Stamp year="1939" place="理查德·冯·米塞斯 · 生日问题" at={at("b05", 0.1)} opacity={1 - hidePaper} />
+      ) : null}
+      {showGrid > 0.01 ? (
+        <Stamp year="2014" place="巴西世界杯 · 32 支国家队实测" at={at("b07", 0.25)} opacity={showGrid} />
+      ) : null}
 
       <AbsoluteFill style={{ opacity: 1 - hidePaper }}>
         <PaperDoc

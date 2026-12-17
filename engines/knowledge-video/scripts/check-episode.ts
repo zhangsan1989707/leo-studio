@@ -80,6 +80,40 @@ check(lack.length === 0, `图片都在 public/assets/ep${num}/（共 ${wanted.le
 const root = read(join(ROOT, "src", "Root.tsx"));
 check([`id="Ep${num}"`, `id="Ep${num}Cover"`, `id="Ep${num}CoverLandscape"`].every((s) => root.includes(s)), `Root.tsx 注册了 Ep${num} 与两张封面`);
 
+// 9. 固定叠层防重叠校验（Scene 时间区间不重叠 + 同组件多个 Stamp/Tag 必须显式互斥卸载）
+const epMainFile = srcFiles.find((f) => /^Ep\d+\.tsx$/.test(f));
+if (epMainFile) {
+  const epSrc = read(join(srcDir, epMainFile));
+  const sceneMatches = [...epSrc.matchAll(/<Scene\s+from="b(\d+)"(?:\s+to="b(\d+)")?/g)];
+  const ranges = sceneMatches.map((m) => [Number(m[1]), m[2] ? Number(m[2]) : Number(m[1])] as [number, number]);
+  const sceneOverlaps: string[] = [];
+  for (let i = 0; i < ranges.length; i++) {
+    for (let j = i + 1; j < ranges.length; j++) {
+      if (Math.max(ranges[i][0], ranges[j][0]) <= Math.min(ranges[i][1], ranges[j][1])) {
+        sceneOverlaps.push(`b${String(ranges[i][0]).padStart(2, "0")}-b${String(ranges[i][1]).padStart(2, "0")} 与 b${String(ranges[j][0]).padStart(2, "0")}-b${String(ranges[j][1]).padStart(2, "0")}`);
+      }
+    }
+  }
+  check(sceneOverlaps.length === 0, "各 <Scene> 时间范围无重叠", sceneOverlaps.join("；"));
+}
+
+const overlapIssues: string[] = [];
+for (const file of srcFiles) {
+  const txt = read(join(srcDir, file));
+  const chunks = txt.split(/(?=export const )/);
+  for (const ch of chunks) {
+    const compName = ch.match(/^export const (\w+)/)?.[1] ?? file;
+    const stampLines = ch.split(/\r?\n/).filter((l) => l.includes("<Stamp"));
+    if (stampLines.length > 1) {
+      const unguarded = stampLines.filter((l) => !l.includes("opacity="));
+      if (unguarded.length > 0) {
+        overlapIssues.push(`${file}::${compName} 有 ${stampLines.length} 个 <Stamp>，必须全部传 opacity 且互斥卸载，否则左上角年份戳重叠`);
+      }
+    }
+  }
+}
+check(overlapIssues.length === 0, "同场景固定叠层（Stamp）无重叠风险", overlapIssues.join("；"));
+
 // 输出
 let bad = 0;
 console.log(`\n质检 ${ep}\n`);

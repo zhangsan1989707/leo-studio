@@ -15,11 +15,11 @@
 - 组件里一律用 `useTheme()` 取配色和字体（`const { COLORS, FONTS, glow } = useTheme()`），**不要直接 import `src/theme` 的 COLORS**，否则换风格时颜色不会跟着变。
 - 出图时，提示词后面接所选风格的 `imageSuffix`（见 `docs/styles.md`）。
 
-## 形式（已固化纯音效版标准）
+## 形式（已固化帧级音效 + 默认 BGM 标准）
 
-- **无配音、无 BGM**，只有字幕 + 画面 + **帧级纯音效轨（Pure-SFX Foley）**。
-- BGM 由发布者在抖音 / 视频号平台曲库自行添加（建议 BGM 音量 25%–35%，保留原片 100% 物理碰撞与打击音效）。
-- **严禁交付静音成片**：必须通过 `npm run render -- <期>` 一键完成渲染 + 帧级纯音效合成封装（`scripts/build_sfx.py`）+ `ffprobe` 双流校验（`video` + `audio`）+ 双平台发布物料包生成（`scripts/build-publish-pack.ts`）。每个分集目录 `out/<期>/` 仅保留唯一一个最终纯音效 MP4（`<期>.mp4`）。
+- **无配音**，由字幕 + 画面 + **帧级物理音效（Foley）+ 默认背景音乐《和乐府 - 千年之后》** 组成。
+- 默认 BGM 存放于 `public/bgm/和乐府 - 千年之后.mp3`（320kbps），由 `scripts/build_sfx.py` 自动以 `-21.0 dBFS` 铺底并配合重击微闪避混入成片；如需单期更换或关闭，可在 `script.json` 设置 `"bgm"` 或传 `--bgm <路径>` / `--no-bgm`。
+- **严禁交付静音成片**：必须通过 `npm run render -- <期>` 一键完成渲染 + 帧级音效与默认 BGM 混音封装（`scripts/build_sfx.py`）+ `ffprobe` 双流校验（`video` + `audio`）+ 双平台发布物料包生成（`scripts/build-publish-pack.ts`）。每个分集目录 `out/<期>/` 仅保留唯一一个最终成片 MP4（`<期>.mp4`）。
 
 ## 画面规格
 
@@ -49,7 +49,8 @@
 
 ## 禁止事项
 
-- 不得把 BGM 渲染进上传版。
+- 不得交付无音轨或漏混默认 BGM（《和乐府 - 千年之后》）的成片（除非显式指定 `--no-bgm`）。
+- 不得在同一 `<Scene>` 内无条件叠放多个固定位组件（如 `<Stamp>`、`<Tag>`）：同一场景切换年份或标签时，必须先将旧组件淡出卸载（`opacity` 归零后卸载）再挂载新组件，或拆成两个不重叠的 `<Scene>`；由 `npm run check` 强制拦截。
 - 不得使用有版权的图片和字体。字体只用 npm 安装的 @fontsource（Noto Serif SC、Noto Sans SC、Cormorant Garamond、JetBrains Mono，均为 OFL）。
 - 不得让出图模型生成带文字、真人面孔、商标的图。
 - 不得手改 `timing.json`（用 `npm run timing -- <期>` 重新生成）。
@@ -66,8 +67,8 @@ npm run timing -- 013               # 生成 timing.json
 npm run check -- 013                # 质检（每一步之后都跑）
 npm run review -- 013               # 每个 beat 截一帧，拼成总览图
 npm run styles                      # 生成全部风格的样张（out/styles/）
-npm run render -- 013               # 固化一键交付：质检 → 双封面 → 静音渲染 → 帧级纯音效封装(ffprobe双流校验) → 抖音/视频号物料包
-npm run sfx -- 013                  # 单独重合成并无损替换纯音效轨（支持 episodes/<期>/sfx.json 自定义碰撞点位）
+npm run render -- 013               # 固化一键交付：质检 → 双封面 → 渲染 → 帧级音效+默认BGM《和乐府 - 千年之后》混音封装(ffprobe校验) → 双平台物料包
+npm run sfx -- 013                  # 单独重混音轨（默认含《和乐府 - 千年之后》，支持 --no-bgm / --bgm <路径> 及 sfx.json）
 npm run publish-pack -- 013         # 单独生成抖音 + 微信视频号发布物料包（标题/简介/章节/标签/封面/首评）
 ```
 

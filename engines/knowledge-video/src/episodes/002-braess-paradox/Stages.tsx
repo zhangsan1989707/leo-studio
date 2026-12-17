@@ -31,15 +31,19 @@ export const Opening: React.FC = () => {
 export const BraessHistory: React.FC = () => {
   const { COLORS, FONTS, glow } = useTheme();
   const { p, at, frame } = useBeatEase();
-  const hidePaper = p("b08", 0, 0.35);
-  const showNYC = p("b08", 0.12, 0.55);
+  const hidePaper = p("b08", 0, 0.25);
+  const showNYC = p("b08", 0.25, 0.55);
   const close42 = p("b09", 0.1, 0.65);
   const speedUp = p("b10", 0.05, 0.6);
 
   return (
     <AbsoluteFill>
-      <Stamp year="1968" place="德国 · 《运筹学》期刊" at={at("b05", 0.1)} />
-      {showNYC > 0.1 ? <Stamp year="1990" place="美国纽约 · 第 42 街" at={at("b08", 0.1)} /> : null}
+      {1 - hidePaper > 0.01 ? (
+        <Stamp year="1968" place="德国 · 《运筹学》期刊" at={at("b05", 0.1)} opacity={1 - hidePaper} />
+      ) : null}
+      {showNYC > 0.01 ? (
+        <Stamp year="1990" place="美国纽约 · 第 42 街" at={at("b08", 0.25)} opacity={showNYC} />
+      ) : null}
 
       <AbsoluteFill style={{ opacity: 1 - hidePaper }}>
         <PaperDoc

@@ -30,16 +30,23 @@ export const Photo: React.FC<{ src: string; dim?: number; children?: React.React
   );
 };
 
-// 左上角年份戳（对标视频的“进度条”）
-export const Stamp: React.FC<{ year: string; place: string; at: number }> = ({ year, place, at }) => {
+// 左上角年份戳（对标视频的“进度条”）；支持传 opacity 实现同场景平滑退场，严禁两个 Stamp 同时叠放
+export const Stamp: React.FC<{ year: string; place: string; at: number; opacity?: number }> = ({
+  year,
+  place,
+  at,
+  opacity = 1,
+}) => {
   const { COLORS, FONTS } = useTheme();
   const frame = useCurrentFrame();
-  const o = easeMain(progress(frame, at, at + 18));
+  const enter = easeMain(progress(frame, at, at + 18));
+  const o = enter * opacity;
+  if (o <= 0.01) return null;
   return (
     <div style={{ position: "absolute", left: 90, top: 70, opacity: o }}>
       <div style={{ fontFamily: FONTS.serifEN, fontWeight: 600, fontSize: 64, color: COLORS.text, letterSpacing: "0.04em", lineHeight: 1 }}>{year}</div>
       <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 12 }}>
-        <div style={{ width: 36 * o, height: 1, background: COLORS.gold }} />
+        <div style={{ width: 36 * enter, height: 1, background: COLORS.gold }} />
         <div style={{ fontFamily: FONTS.serifSC, fontSize: 24, color: COLORS.gold, letterSpacing: "0.15em" }}>{place}</div>
       </div>
     </div>

@@ -2175,6 +2175,30 @@
       "publishedAtBjt": "2026-12-15 23:20 BJT",
       "boostPackUsed": 0,
       "notes": ""
+    },
+    "ai-learning-trap-wharton-harvard": {
+      "status": "published",
+      "contentType": "article",
+      "claimOriginal": true,
+      "claimExclusive": true,
+      "aiDisclosed": true,
+      "activityName": "",
+      "seriesTag": "",
+      "publishedAtBjt": "2026-12-17 13:52 BJT",
+      "boostPackUsed": 0,
+      "notes": ""
+    },
+    "openai-skydive-desktop-agent": {
+      "status": "published",
+      "contentType": "article",
+      "claimOriginal": true,
+      "claimExclusive": true,
+      "aiDisclosed": true,
+      "activityName": "",
+      "seriesTag": "",
+      "publishedAtBjt": "2026-12-17 13:52 BJT",
+      "boostPackUsed": 0,
+      "notes": ""
     }
   }
 }

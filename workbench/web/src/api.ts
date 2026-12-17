@@ -303,4 +303,52 @@ export const api = {
     ),
   getGrowthCalibration: () =>
     get<GrowthCalibrationResponse>('/api/growth/calibration'),
+
+  // Growth OS 2.0 Controlled Write Actions (Stage 4)
+  syncGrowthState: (asOfDate?: string) =>
+    post<{ ok: boolean; as_of_date: string; migration: Record<string, number>; baselines: Record<string, number>; x_scan: any[] }>(
+      '/api/growth/actions/sync',
+      asOfDate ? { as_of_date: asOfDate } : {}
+    ),
+  generateGrowthDecisions: (payload?: { decision_date?: string; platforms?: string[] }) =>
+    post<{ ok: boolean; decision_date: string; generated_count: number; decisions: any[] }>(
+      '/api/growth/actions/generate-decisions',
+      payload || {}
+    ),
+  updateGrowthDecisionStatus: (decisionId: string, status: 'proposed' | 'approved' | 'rejected' | 'executed') =>
+    put<{ ok: boolean; decision: GrowthDecisionSummary }>(
+      `/api/growth/decisions/${enc(decisionId)}/status`,
+      { status }
+    ),
+  promoteGrowthOpportunity: (payload: {
+    signal_ids: string[];
+    title: string;
+    target_platform?: string | null;
+    angle_summary?: string;
+    demand_score?: number;
+    competition_score?: number;
+  }) =>
+    post<{ ok: boolean; opportunity: GrowthOpportunityItem }>(
+      '/api/growth/opportunities/promote',
+      payload
+    ),
+  updateGrowthOpportunityStatus: (opportunityId: string, status: 'candidate' | 'approved' | 'rejected' | 'expired') =>
+    put<{ ok: boolean; opportunity: GrowthOpportunityItem }>(
+      `/api/growth/opportunities/${enc(opportunityId)}/status`,
+      { status }
+    ),
+  createGrowthExperiment: (payload: {
+    name: string;
+    platform: string;
+    variable_name: string;
+    primary_metric?: string;
+    hypothesis?: string;
+    control_desc?: string;
+    treatment_desc?: string;
+    min_sample_per_arm?: number;
+  }) =>
+    post<{ ok: boolean; experiment: GrowthExperimentItem }>(
+      '/api/growth/experiments',
+      payload
+    ),
 };

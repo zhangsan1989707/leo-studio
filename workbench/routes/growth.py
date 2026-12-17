@@ -11,10 +11,21 @@ import asyncio
 from pathlib import Path
 from typing import Optional
 
+from datetime import datetime, timezone
+
 from aiohttp import web
 
-from routes.common import ROOT_DIR, json_err, json_ok
+from routes.common import ROOT_DIR, json_err, json_ok, read_json_body
+from services import events as ev
 from services.growth.db import GrowthDB
+from services.growth.services.closed_loop import (
+    create_controlled_experiment,
+    promote_signal_action,
+    run_daily_decisions_all_platforms,
+    sync_and_refresh_growth_state,
+    update_decision_status,
+    update_opportunity_status,
+)
 from services.growth.services.read_model import (
     get_decision_snapshot_detail,
     get_growth_baselines,
@@ -172,7 +183,151 @@ async def get_api_growth_calibration(request: web.Request) -> web.Response:
         return json_err(f"运行干净校准审计失败: {exc}", 500)
 
 
+async def post_api_growth_sync(request: web.Request) -> web.Response:
+    try:
+        body = await read_json_body(request)
+        as_of_date = str(body.get("as_of_date") or "").strip() or None
+        db = _resolve_db(request)
+        repo_root = _resolve_repo_root(request)
+        res = await asyncio.to_thread(
+            sync_and_refresh_growth_state,
+            db,
+            repo_root=repo_root,
+            as_of_date=as_of_date,
+        )
+        ev.emit("growth.updated", {"action": "sync", "as_of_date": res.get("as_of_date")})
+        return json_ok({"ok": True, **res})
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except Exception as exc:
+        return json_err(f"同步增长快照与基线失败: {exc}", 500)
+
+
+async def post_api_growth_generate_decisions(request: web.Request) -> web.Response:
+    try:
+        body = await read_json_body(request)
+        decision_date = (
+            str(body.get("decision_date") or "").strip()
+            or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        )
+        platforms = body.get("platforms")
+        if platforms is not None and not isinstance(platforms, list):
+            return json_err("platforms 必须为字符串数组", 400)
+        db = _resolve_db(request)
+        res = await asyncio.to_thread(
+            run_daily_decisions_all_platforms,
+            db,
+            decision_date=decision_date,
+            platforms=platforms,
+            resource_constraints=body.get("resource_constraints"),
+        )
+        ev.emit("growth.updated", {"action": "generate_decisions", "decision_date": decision_date})
+        return json_ok({"ok": True, **res}, status=201)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except Exception as exc:
+        return json_err(f"生成动态发布决策失败: {exc}", 500)
+
+
+async def put_api_growth_decision_status(request: web.Request) -> web.Response:
+    decision_id = request.match_info["decision_id"]
+    try:
+        body = await read_json_body(request)
+        status = str(body.get("status") or "").strip()
+        if not status:
+            return json_err("缺少 status 参数", 400)
+        db = _resolve_db(request)
+        updated = await asyncio.to_thread(
+            update_decision_status, db, decision_id=decision_id, status=status
+        )
+        ev.emit("growth.updated", {"action": "decision_status", "decision_id": decision_id, "status": status})
+        return json_ok({"ok": True, "decision": updated})
+    except KeyError as exc:
+        return json_err(str(exc), 404)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except Exception as exc:
+        return json_err(f"更新决策状态失败: {exc}", 500)
+
+
+async def post_api_growth_promote_opportunity(request: web.Request) -> web.Response:
+    try:
+        body = await read_json_body(request)
+        signal_ids = body.get("signal_ids")
+        if not isinstance(signal_ids, list) or not signal_ids:
+            return json_err("signal_ids 必须为非空数组", 400)
+        db = _resolve_db(request)
+        opp = await asyncio.to_thread(
+            promote_signal_action,
+            db,
+            signal_ids=signal_ids,
+            title=str(body.get("title") or ""),
+            target_platform=body.get("target_platform"),
+            angle_summary=body.get("angle_summary"),
+            demand_score=float(body.get("demand_score", 75.0)),
+            competition_score=float(body.get("competition_score", 40.0)),
+            intent_type=str(body.get("intent_type") or "curiosity"),
+            expires_at=body.get("expires_at"),
+        )
+        ev.emit("growth.updated", {"action": "promote_opportunity", "opportunity_id": opp.get("opportunity_id")})
+        return json_ok({"ok": True, "opportunity": opp}, status=201)
+    except KeyError as exc:
+        return json_err(str(exc), 404)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except Exception as exc:
+        return json_err(f"信号晋升机会失败: {exc}", 500)
+
+
+async def put_api_growth_opportunity_status(request: web.Request) -> web.Response:
+    opportunity_id = request.match_info["opportunity_id"]
+    try:
+        body = await read_json_body(request)
+        status = str(body.get("status") or "").strip()
+        if not status:
+            return json_err("缺少 status 参数", 400)
+        db = _resolve_db(request)
+        updated = await asyncio.to_thread(
+            update_opportunity_status, db, opportunity_id=opportunity_id, status=status
+        )
+        ev.emit("growth.updated", {"action": "opportunity_status", "opportunity_id": opportunity_id, "status": status})
+        return json_ok({"ok": True, "opportunity": updated})
+    except KeyError as exc:
+        return json_err(str(exc), 404)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except Exception as exc:
+        return json_err(f"更新机会状态失败: {exc}", 500)
+
+
+async def post_api_growth_create_experiment(request: web.Request) -> web.Response:
+    try:
+        body = await read_json_body(request)
+        db = _resolve_db(request)
+        exp = await asyncio.to_thread(
+            create_controlled_experiment,
+            db,
+            name=str(body.get("name") or ""),
+            platform=str(body.get("platform") or ""),
+            variable_name=str(body.get("variable_name") or ""),
+            primary_metric=str(body.get("primary_metric") or "views"),
+            hypothesis=body.get("hypothesis"),
+            control_desc=body.get("control_desc"),
+            treatment_desc=body.get("treatment_desc"),
+            start_at=body.get("start_at"),
+            end_at=body.get("end_at"),
+            min_sample_per_arm=int(body.get("min_sample_per_arm", 5)),
+        )
+        ev.emit("growth.updated", {"action": "create_experiment", "experiment_id": exp.get("experiment_id")})
+        return json_ok({"ok": True, "experiment": exp}, status=201)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except Exception as exc:
+        return json_err(f"创建受控实验失败: {exc}", 500)
+
+
 def setup_growth_routes(app: web.Application) -> None:
+    # Read-only GET endpoints (Stage 3)
     app.router.add_get("/api/growth/overview", get_api_growth_overview)
     app.router.add_get("/api/growth/decisions", get_api_growth_decisions)
     app.router.add_get(
@@ -183,3 +338,11 @@ def setup_growth_routes(app: web.Application) -> None:
     app.router.add_get("/api/growth/signals", get_api_growth_signals)
     app.router.add_get("/api/growth/tracks-experiments", get_api_growth_tracks_experiments)
     app.router.add_get("/api/growth/calibration", get_api_growth_calibration)
+
+    # Controlled write endpoints (Stage 4)
+    app.router.add_post("/api/growth/actions/sync", post_api_growth_sync)
+    app.router.add_post("/api/growth/actions/generate-decisions", post_api_growth_generate_decisions)
+    app.router.add_put(r"/api/growth/decisions/{decision_id:[a-zA-Z0-9_-]+}/status", put_api_growth_decision_status)
+    app.router.add_post("/api/growth/opportunities/promote", post_api_growth_promote_opportunity)
+    app.router.add_put(r"/api/growth/opportunities/{opportunity_id:[a-zA-Z0-9_-]+}/status", put_api_growth_opportunity_status)
+    app.router.add_post("/api/growth/experiments", post_api_growth_create_experiment)

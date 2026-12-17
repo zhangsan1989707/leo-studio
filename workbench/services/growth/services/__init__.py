@@ -1,4 +1,4 @@
-"""Growth infrastructure & Stage 2 decision services."""
+"""Growth infrastructure, Stage 2 decision engines, Stage 3 read model, and Stage 4 closed-loop services."""
 
 from .backup_restore import (
     BackupError,
@@ -17,6 +17,14 @@ from .calibration_audit import (
     PlatformCalibrationResult,
     compute_spearman_rho,
     run_clean_calibration_audit,
+)
+from .closed_loop import (
+    create_controlled_experiment,
+    promote_signal_action,
+    run_daily_decisions_all_platforms,
+    sync_and_refresh_growth_state,
+    update_decision_status,
+    update_opportunity_status,
 )
 from .experiment_engine import (
     ExperimentEvaluationResult,
@@ -78,6 +86,7 @@ __all__ = [
     "TrackPlatformEvaluation",
     "compute_platform_baselines",
     "compute_spearman_rho",
+    "create_controlled_experiment",
     "evaluate_experiment",
     "evaluate_track_platform_state",
     "generate_daily_publish_decision",
@@ -94,8 +103,13 @@ __all__ = [
     "migrate_historical_data",
     "normalize_title",
     "parse_x_scan_markdown",
+    "promote_signal_action",
     "promote_signals_to_opportunity",
     "run_clean_calibration_audit",
+    "run_daily_decisions_all_platforms",
     "scan_local_assets",
+    "sync_and_refresh_growth_state",
     "sync_snapshots_and_refresh_baselines",
+    "update_decision_status",
+    "update_opportunity_status",
 ]

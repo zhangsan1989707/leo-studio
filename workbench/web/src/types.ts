@@ -379,6 +379,10 @@ export interface BjtScheduleDay {
   labelPst: string;
   isToday: boolean;
   collision: boolean;
+  recommendedCount?: number | null;
+  hardMax?: number;
+  decisionAction?: string;
+  decisionStatus?: string;
   items: Array<{
     slug: string;
     title: string;

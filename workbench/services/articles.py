@@ -335,8 +335,60 @@ def list_all_articles(ws_meta: dict[str, Any]) -> list[dict[str, Any]]:
     return [summarize_article_cached(p, ws_meta) for p in paths]
 
 
+def _load_wechat_mp_decisions_by_date() -> tuple[dict[str, dict[str, Any]], int]:
+    """只读查询 data/growth.sqlite3 中公众号的动态发布决策与单日上限。"""
+    import sqlite3
+
+    db_path = ROOT_DIR / "data" / "growth.sqlite3"
+    default_hard_max = 1
+    if not db_path.is_file():
+        return {}, default_hard_max
+
+    by_date: dict[str, dict[str, Any]] = {}
+    latest_hard_max = default_hard_max
+    try:
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=2.0)
+        conn.row_factory = sqlite3.Row
+        try:
+            rows = conn.execute(
+                """
+                SELECT decision_date, recommended_count, decision_action, status,
+                       resource_constraints_json, created_at
+                FROM daily_publish_decisions
+                WHERE platform = 'wechat_mp'
+                ORDER BY decision_date DESC, created_at DESC
+                LIMIT 30
+                """
+            ).fetchall()
+            for r in rows:
+                d_str = str(r["decision_date"] or "").strip()
+                if not d_str or d_str in by_date:
+                    continue
+                hard_max = default_hard_max
+                try:
+                    rc = json.loads(r["resource_constraints_json"] or "{}")
+                    plat_rc = (rc.get("platforms") or {}).get("wechat_mp") or {}
+                    if isinstance(plat_rc.get("hard_max"), int):
+                        hard_max = max(0, int(plat_rc["hard_max"]))
+                except Exception:
+                    pass
+                if not by_date:
+                    latest_hard_max = hard_max
+                by_date[d_str] = {
+                    "recommendedCount": int(r["recommended_count"]),
+                    "decisionAction": str(r["decision_action"] or ""),
+                    "decisionStatus": str(r["status"] or ""),
+                    "hardMax": hard_max,
+                }
+        finally:
+            conn.close()
+    except Exception:
+        return {}, default_hard_max
+    return by_date, latest_hard_max
+
+
 def build_bjt_schedule_strip(articles: list[dict[str, Any]], days: int = 7) -> list[dict[str, Any]]:
-    """生成未来 N 天北京日历防撞车排期条（含 BJT/PST 双时区标签）。"""
+    """生成未来 N 天北京日历排期条（优先接入 Growth OS 2.0 动态发布评估，含 BJT/PST 双时区标签）。"""
     now_bjt = datetime.now(BJT_TZ)
     by_date: dict[str, list[dict[str, Any]]] = {}
     for art in articles:
@@ -353,6 +405,8 @@ def build_bjt_schedule_strip(articles: list[dict[str, Any]], days: int = 7) -> l
                 "kind": art["kind"],
                 "status": art["meta"]["status"],
             })
+
+    decisions_by_date, default_hard_max = _load_wechat_mp_decisions_by_date()
     strip: list[dict[str, Any]] = []
     weekdays = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
     for offset in range(days):
@@ -362,12 +416,18 @@ def build_bjt_schedule_strip(articles: list[dict[str, Any]], days: int = 7) -> l
         slot_bjt = day_bjt.replace(hour=20, minute=30, second=0, microsecond=0)
         slot_pst = slot_bjt.astimezone(PST_TZ)
         items = by_date.get(date_str, [])
+        dec = decisions_by_date.get(date_str)
+        hard_max = dec["hardMax"] if dec else default_hard_max
         strip.append({
             "dateBjt": date_str,
             "labelBjt": f"{day_bjt.strftime('%m/%d')} {weekdays[day_bjt.weekday()]}",
             "labelPst": f"{slot_pst.strftime('%m/%d %H:%M')} PST",
             "isToday": offset == 0,
-            "collision": len(items) > 1,
+            "collision": len(items) > hard_max,
+            "recommendedCount": dec["recommendedCount"] if dec else None,
+            "hardMax": hard_max,
+            "decisionAction": dec["decisionAction"] if dec else "",
+            "decisionStatus": dec["decisionStatus"] if dec else "",
             "items": items,
         })
     return strip

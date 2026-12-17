@@ -24,8 +24,8 @@ const STATUS_LABEL: Record<string, { text: string; cls: string }> = {
   archived: { text: '已归档', cls: 'badge-neutral' },
 };
 
-function getDayQuota(labelBjt: string): number {
-  return /周六|周日/.test(labelBjt) ? 1 : 2;
+function getDayHardMax(day: BjtScheduleDay): number {
+  return typeof day.hardMax === 'number' && day.hardMax >= 0 ? day.hardMax : 1;
 }
 
 export const ArticlesBoard: React.FC<Props> = ({
@@ -78,9 +78,10 @@ export const ArticlesBoard: React.FC<Props> = ({
     const pushed = articles.filter((a) => a.meta.status === 'draft_pushed').length;
     const published = articles.filter((a) => a.meta.status === 'published').length;
     const archived = articles.filter((a) => a.meta.status === 'archived').length;
-    const collisions3d = threeDayStrip.filter((d) => d.items.length > getDayQuota(d.labelBjt)).length;
+    const collisions3d = threeDayStrip.filter((d) => d.items.length > getDayHardMax(d)).length;
+    const maxCap = threeDayStrip.reduce((acc, d) => Math.max(acc, getDayHardMax(d)), 1);
     const bigtechPct = total > 0 ? Math.round((bigtech / total) * 100) : 0;
-    return { total, bigtech, tools, pending, pushed, published, archived, collisions3d, bigtechPct };
+    return { total, bigtech, tools, pending, pushed, published, archived, collisions3d, maxCap, bigtechPct };
   }, [articles, threeDayStrip]);
 
   const filtered = useMemo(() => {
@@ -170,43 +171,59 @@ export const ArticlesBoard: React.FC<Props> = ({
         </div>
       </div>
 
-      {/* 近 3 天北京日历排期（工作日双更 2 篇 / 周末单更 1 篇） */}
+      {/* 近 3 天北京日历排期（由增长决策 OS 动态评估，不硬编码固定日更次数） */}
       <div className="wb-sched3-card">
         <div className="wb-sched3-head">
           <div className="dash-section-title-row">
             <span className="dash-section-title">近 3 天排期</span>
-            <span className="text-xs text-muted">工作日双更（08:00 热点 + 20:00 工具）· 周末单更</span>
+            <span className="text-xs text-muted">
+              增长决策 OS 动态评估（允许零发不凑数 · 单日上限 {stats.maxCap} 篇）
+            </span>
             {stats.collisions3d > 0 ? (
-              <span className="badge badge-err">{stats.collisions3d} 天超额</span>
+              <span className="badge badge-err">{stats.collisions3d} 天超上限</span>
             ) : (
               <span className="badge badge-ok">节奏正常</span>
             )}
           </div>
           <span className="text-xs text-muted">
-            目标配比 70% 深度热点 / 30% 工具实测
+            以当日增长决策建议为准，质量优先
           </span>
         </div>
 
         <div className="wb-sched3-grid">
           {threeDayStrip.map((day) => {
-            const quota = getDayQuota(day.labelBjt);
+            const hardMax = getDayHardMax(day);
+            const rec = day.recommendedCount;
+            const hasDecision = typeof rec === 'number';
             const count = day.items.length;
-            const isOver = count > quota;
-            const isFull = count === quota;
-            const statusText = isOver
-              ? `超额 ${count}/${quota}`
-              : isFull
-                ? `已满 ${count}/${quota}`
-                : count > 0
-                  ? `待补 ${count}/${quota}`
-                  : `空档 0/${quota}`;
-            const statusCls = isOver
-              ? 'badge-err'
-              : isFull
-                ? 'badge-ok'
-                : count > 0
-                  ? 'badge-accent'
-                  : 'badge-neutral';
+            const isOver = count > hardMax;
+
+            let statusText: string;
+            let statusCls: string;
+            if (isOver) {
+              statusText = `超上限 ${count}/${hardMax}`;
+              statusCls = 'badge-err';
+            } else if (hasDecision) {
+              if (rec === 0) {
+                statusText = count === 0 ? '建议零发 0/0' : `已排 ${count}（建议零发）`;
+                statusCls = count === 0 ? 'badge-neutral' : 'badge-warn';
+              } else if (count >= rec) {
+                statusText = `达标 ${count}/${rec}`;
+                statusCls = 'badge-ok';
+              } else {
+                statusText = `待补 ${count}/${rec}`;
+                statusCls = 'badge-accent';
+              }
+            } else {
+              statusText = count > 0 ? `已排 ${count} 篇 · 待评估` : '待当日评估';
+              statusCls = 'badge-neutral';
+            }
+
+            const emptyHint = hasDecision
+              ? rec === 0
+                ? '今日动态评估建议零发布（避免低质凑数）'
+                : `暂无排期（今日建议 ${rec} 篇）`
+              : `暂无排期（按当日增长决策评估，上限 ${hardMax} 篇）`;
 
             return (
               <div
@@ -223,7 +240,7 @@ export const ArticlesBoard: React.FC<Props> = ({
                 </div>
 
                 {count === 0 ? (
-                  <div className="wb-sched3-empty">暂无排期（可排 {quota} 篇）</div>
+                  <div className="wb-sched3-empty">{emptyHint}</div>
                 ) : (
                   <div className="wb-sched3-items">
                     {day.items.map((it) => (

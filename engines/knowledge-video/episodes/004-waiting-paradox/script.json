@@ -1,0 +1,423 @@
+{
+  "id": "004-waiting-paradox",
+  "template": "essay",
+  "style": "spotlight",
+  "title": "为什么你等公交，总是刚走一辆？",
+  "title_options": [
+    "为什么你等公交，总是刚走一辆？",
+    "写着10分钟一班，为什么我总等8分钟以上？"
+  ],
+  "pace": {
+    "charsPerSec": 6.5,
+    "padSec": 0.6,
+    "minSec": 1.8,
+    "emphasisSec": 0.9
+  },
+  "cover_text": {
+    "main": "10 分钟一班车",
+    "second": "为什么总要等「更久」？",
+    "highlight": "更久"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "section": "钩子",
+      "lines": [
+        "站牌写着「平均 10 分钟一班车」，"
+      ],
+      "emphasis": false,
+      "visual": "冷蓝夜色聚光灯下，孤单站台时间轴与远去的车尾灯",
+      "en": "BUSES COME EVERY 10 MINUTES"
+    },
+    {
+      "id": "b02",
+      "section": "钩子",
+      "lines": [
+        "按理说随便什么时候来，平均只该等 5 分钟。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "YOU SHOULD WAIT 5 MINUTES ON AVERAGE"
+    },
+    {
+      "id": "b03",
+      "section": "钩子",
+      "lines": [
+        "可你总像「刚错过上一班」，一等八九分钟。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "YET IT ALWAYS FEELS MUCH LONGER"
+    },
+    {
+      "id": "b04",
+      "section": "标题",
+      "lines": [
+        "为什么你等公交，总是刚走一辆？"
+      ],
+      "emphasis": true,
+      "visual": "片名卡：检查悖论",
+      "en": "THE INSPECTION PARADOX"
+    },
+    {
+      "id": "b05",
+      "section": "故事",
+      "lines": [
+        "这不是你运气差，也不是墨菲定律在针对你。"
+      ],
+      "emphasis": false,
+      "visual": "年份戳 1966 + 费勒概率论文献纸页",
+      "en": "IT'S NOT BAD LUCK"
+    },
+    {
+      "id": "b06",
+      "section": "故事",
+      "lines": [
+        "1966 年，概率大师费勒在教材里写透了它："
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "WILLIAM FELLER, 1966"
+    },
+    {
+      "id": "b07",
+      "section": "故事",
+      "lines": [
+        "在数学上，它叫「检查悖论」，也叫「等车悖论」。"
+      ],
+      "emphasis": false,
+      "visual": "文献纸页高亮",
+      "en": "THE WAITING TIME PARADOX"
+    },
+    {
+      "id": "b08",
+      "section": "故事",
+      "lines": [
+        "只要公交车不是像瑞士钟表那样分秒不差，"
+      ],
+      "emphasis": false,
+      "visual": "准点 10/10/10 时间轴出现",
+      "en": "UNLESS BUSES RUN LIKE CLOCKWORK"
+    },
+    {
+      "id": "b09",
+      "section": "故事",
+      "lines": [
+        "你的真实等待时间，就注定会「远超 5 分钟」。"
+      ],
+      "emphasis": true,
+      "visual": "时间轴拉扯变形，长短间隔浮现",
+      "en": "YOUR REAL WAIT EXCEEDS 5 MINUTES"
+    },
+    {
+      "id": "b10",
+      "section": "模型",
+      "lines": [
+        "把时间画成一条 60 分钟的尺子，一眼就能看穿。"
+      ],
+      "emphasis": false,
+      "visual": "60分钟时间轴模型登场（标注示意模拟）",
+      "en": "DRAW 60 MINUTES AS A RULER"
+    },
+    {
+      "id": "b11",
+      "section": "模型",
+      "lines": [
+        "先看理想世界：每辆车精准间隔 10 分钟发车。"
+      ],
+      "emphasis": false,
+      "visual": "6个均匀10分钟刻度点亮",
+      "en": "IDEAL WORLD: EXACT 10-MIN GAPS"
+    },
+    {
+      "id": "b12",
+      "section": "模型",
+      "lines": [
+        "随机空降一名乘客，平均等待正好是 5.0 分钟。"
+      ],
+      "emphasis": false,
+      "visual": "右侧读数显示 5.0 分钟",
+      "en": "AVERAGE WAIT: EXACTLY 5.0 MIN"
+    },
+    {
+      "id": "b13",
+      "section": "模型",
+      "lines": [
+        "加入现实路况：车距变成 2 分钟和 18 分钟交替。"
+      ],
+      "emphasis": false,
+      "visual": "刻度滑动变形为 2 / 18 / 2 / 18 / 2 / 18",
+      "en": "REAL TRAFFIC: 2-MIN AND 18-MIN GAPS"
+    },
+    {
+      "id": "b14",
+      "section": "模型",
+      "lines": [
+        "注意：2 加 18 除以 2，公交公司没撒谎——"
+      ],
+      "emphasis": false,
+      "visual": "标注：平均间隔仍为 10.0 分钟",
+      "en": "THE AVERAGE IS STILL 10 MINUTES"
+    },
+    {
+      "id": "b15",
+      "section": "模型",
+      "lines": [
+        "平均发车间隔，依然不多不少正好 10 分钟。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "NO ONE LIED ON THE TIMETABLE"
+    },
+    {
+      "id": "b16",
+      "section": "模型",
+      "lines": [
+        "现在，往时间尺上随机撒下 40 位乘客。"
+      ],
+      "emphasis": false,
+      "visual": "40 颗随机乘客光点从上方落到时间轴上",
+      "en": "DROP 40 RANDOM PASSENGERS"
+    },
+    {
+      "id": "b17",
+      "section": "模型",
+      "lines": [
+        "看看落点？绝大多数都掉进 18 分钟大坑！"
+      ],
+      "emphasis": false,
+      "visual": "18分钟长段被密集光点点亮，2分钟短段几乎空空",
+      "en": "ALMOST ALL LAND IN THE 18-MIN GAP"
+    },
+    {
+      "id": "b18",
+      "section": "模型",
+      "lines": [
+        "原因很扎心：18 分钟是 2 分钟的 9 倍长。"
+      ],
+      "emphasis": false,
+      "visual": "面积占比高亮 90% vs 10%",
+      "en": "18 MINUTES IS 9X WIDER THAN 2"
+    },
+    {
+      "id": "b19",
+      "section": "模型",
+      "lines": [
+        "所以你随手一落，有 90% 概率踩进长间隔。"
+      ],
+      "emphasis": true,
+      "visual": "读数 90% 撞击高亮",
+      "en": "90% CHANCE OF HITTING THE LONG GAP"
+    },
+    {
+      "id": "b20",
+      "section": "模型",
+      "lines": [
+        "平均等待时间，直接从 5 分钟飙到 8.2 分钟。"
+      ],
+      "emphasis": true,
+      "visual": "右侧仪表从 5.0 飙升至 8.2 分钟",
+      "en": "AVERAGE WAIT JUMPS TO 8.2 MINUTES"
+    },
+    {
+      "id": "b21",
+      "section": "反转一",
+      "lines": [
+        "更绝的是：如果发车时间完全随机（泊松分布），"
+      ],
+      "emphasis": false,
+      "visual": "仪表继续攀升至 10.0 分钟",
+      "en": "IF ARRIVALS ARE PURELY RANDOM"
+    },
+    {
+      "id": "b22",
+      "section": "反转一",
+      "lines": [
+        "10 分钟一班车，你的平均等待就是 10 分钟！"
+      ],
+      "emphasis": true,
+      "visual": "10.0 分钟翻倍震撼定格",
+      "en": "YOUR AVERAGE WAIT DOUBLES TO 10 MIN"
+    },
+    {
+      "id": "b23",
+      "section": "反转一",
+      "lines": [
+        "直接比直觉里的 5 分钟，整整翻了一倍。"
+      ],
+      "emphasis": false,
+      "visual": "5.0 vs 8.2 vs 10.0 三级对比条",
+      "en": "DOUBLE THE INTUITIVE 5 MINUTES"
+    },
+    {
+      "id": "b24",
+      "section": "反转一",
+      "lines": [
+        "背后的数学公式，和友谊悖论惊人地长着同一张脸："
+      ],
+      "emphasis": false,
+      "visual": "公式卡片浮现：平均等待 = μ/2 + σ² / 2μ",
+      "en": "ONE ELEGANT FORMULA EXPLAINS IT"
+    },
+    {
+      "id": "b25",
+      "section": "反转一",
+      "lines": [
+        "决定等待的，不只是均值 μ，还有方差 σ²。"
+      ],
+      "emphasis": true,
+      "visual": "高亮 σ² 方差惩罚项",
+      "en": "VARIANCE DIRECTLY ADDS TO YOUR WAIT"
+    },
+    {
+      "id": "b26",
+      "section": "反转二",
+      "lines": [
+        "为什么公交车天生爱「串车」，把方差越拉越大？"
+      ],
+      "emphasis": false,
+      "visual": "两辆公交追尾串车循环动画",
+      "en": "WHY DO BUSES BUNCH TOGETHER?"
+    },
+    {
+      "id": "b27",
+      "section": "反转二",
+      "lines": [
+        "前车稍晚 1 分钟，下一站积攒乘客就变多；"
+      ],
+      "emphasis": false,
+      "visual": "前车乘客堆积减速",
+      "en": "A SLIGHT DELAY PICKS UP MORE RIDERS"
+    },
+    {
+      "id": "b28",
+      "section": "反转二",
+      "lines": [
+        "上车越慢前车越晚，后车没人上反而追上来。"
+      ],
+      "emphasis": false,
+      "visual": "后车快速贴近前车",
+      "en": "THE NEXT BUS CATCHES RIGHT UP"
+    },
+    {
+      "id": "b29",
+      "section": "反转二",
+      "lines": [
+        "最终两辆车贴着屁股一起进站，把后面留出漫长空白。"
+      ],
+      "emphasis": true,
+      "visual": "两车重叠进站，后方拉开巨大真空",
+      "en": "TWO BUSES ARRIVE, THEN NOTHING"
+    },
+    {
+      "id": "b30",
+      "section": "反转三",
+      "lines": [
+        "2018 年西雅图公交 GPS 实测，结果完全一致。"
+      ],
+      "emphasis": false,
+      "visual": "年份戳 2018 + 西雅图实测文献卡片",
+      "en": "SEATTLE GPS DATA CONFIRMED IT, 2018"
+    },
+    {
+      "id": "b31",
+      "section": "反转三",
+      "lines": [
+        "检查悖论不止在公交站，它藏在生活各处："
+      ],
+      "emphasis": false,
+      "visual": "生活三大检查悖论卡片",
+      "en": "IT HIDES EVERYWHERE IN DAILY LIFE"
+    },
+    {
+      "id": "b32",
+      "section": "反转三",
+      "lines": [
+        "学校说平均每班 30 人，你总觉得挤满 60 人；"
+      ],
+      "emphasis": false,
+      "visual": "大班课抽样权重更高示意",
+      "en": "WHY CLASSES FEEL BIGGER THAN AVERAGE"
+    },
+    {
+      "id": "b33",
+      "section": "反转三",
+      "lines": [
+        "因为大班人多，你落进大班的概率天然更高。"
+      ],
+      "emphasis": false,
+      "visual": "沿用卡片对比",
+      "en": "BIGGER CLASSES HOLD MORE STUDENTS"
+    },
+    {
+      "id": "b34",
+      "section": "反转三",
+      "lines": [
+        "总觉得隔壁结账更快，也是同一时间抽样陷阱。"
+      ],
+      "emphasis": true,
+      "visual": "高亮：长间隔天然更容易捕获你",
+      "en": "LONGER GAPS CATCH MORE OBSERVERS"
+    },
+    {
+      "id": "b35",
+      "section": "回到你",
+      "lines": [
+        "看懂检查悖论，能帮你在三个地方少受骗——"
+      ],
+      "emphasis": false,
+      "visual": "清单标题",
+      "en": "THREE TAKEAWAYS FOR DAILY LIFE"
+    },
+    {
+      "id": "b36",
+      "section": "回到你",
+      "lines": [
+        "① 稳定胜过均值：准点 10 分胜过忽快忽慢 8 分"
+      ],
+      "emphasis": false,
+      "visual": "清单 1/3",
+      "en": "CONSISTENCY BEATS RAW AVERAGES"
+    },
+    {
+      "id": "b37",
+      "section": "回到你",
+      "lines": [
+        "② 别只听平均体验：看方差才知真实体感"
+      ],
+      "emphasis": false,
+      "visual": "清单 2/3",
+      "en": "CHECK VARIANCE, NOT JUST THE MEAN"
+    },
+    {
+      "id": "b38",
+      "section": "回到你",
+      "lines": [
+        "③ 等车刚走别气馁：是 90% 的数学在生效"
+      ],
+      "emphasis": false,
+      "visual": "清单 3/3",
+      "en": "IT'S MATH, NOT PERSONAL BAD LUCK"
+    },
+    {
+      "id": "b39",
+      "section": "结尾",
+      "lines": [
+        "时间从来不会故意捉弄谁，"
+      ],
+      "emphasis": false,
+      "visual": "回到暖光聚光灯站台，金色车灯温柔驶近",
+      "en": "TIME DOESN'T HAVE IT OUT FOR YOU"
+    },
+    {
+      "id": "b40",
+      "section": "结尾",
+      "lines": [
+        "只是漫长的空档，天生更容易装下路过的你。"
+      ],
+      "emphasis": true,
+      "visual": "EndCard + 文献",
+      "en": "LONGER GAPS SIMPLY CATCH MORE OF US"
+    }
+  ]
+}

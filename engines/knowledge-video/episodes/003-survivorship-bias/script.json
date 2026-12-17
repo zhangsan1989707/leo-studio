@@ -1,0 +1,423 @@
+{
+  "id": "003-survivorship-bias",
+  "template": "essay",
+  "style": "atlas",
+  "title": "为什么二战战机，要给没弹孔的地方加装甲？",
+  "title_options": [
+    "为什么二战战机，要给没弹孔的地方加装甲？",
+    "最致命的真相，藏在没飞回来的飞机上"
+  ],
+  "pace": {
+    "charsPerSec": 6.5,
+    "padSec": 0.6,
+    "minSec": 1.8,
+    "emphasisSec": 0.9
+  },
+  "cover_text": {
+    "main": "没弹孔的地方",
+    "second": "反而最该「加装甲」",
+    "highlight": "加装甲"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "section": "钩子",
+      "lines": [
+        "如果你看到一架满身弹孔的返航战机，"
+      ],
+      "emphasis": false,
+      "visual": "羊皮舆图底色下，一架战机线稿轮廓与红色弹孔浮现",
+      "en": "A BOMBER RETURNS FULL OF HOLES"
+    },
+    {
+      "id": "b02",
+      "section": "钩子",
+      "lines": [
+        "钢板有限，你会把装甲加在弹孔最密的地方吗？"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "WOULD YOU ARMOR THE DENSEST SPOTS?"
+    },
+    {
+      "id": "b03",
+      "section": "钩子",
+      "lines": [
+        "二战时，一位数学家给出了「完全相反」的命令。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "ONE MATHEMATICIAN SAID THE OPPOSITE"
+    },
+    {
+      "id": "b04",
+      "section": "标题",
+      "lines": [
+        "为什么二战战机，要给没弹孔的地方加装甲？"
+      ],
+      "emphasis": true,
+      "visual": "片名卡：幸存者偏差",
+      "en": "SURVIVORSHIP BIAS"
+    },
+    {
+      "id": "b05",
+      "section": "故事",
+      "lines": [
+        "1943 年，盟军轰炸机在欧洲战场损失惨重。"
+      ],
+      "emphasis": false,
+      "visual": "年份戳 1943 + 哥伦比亚大学 SRG 文献纸页",
+      "en": "1943, ALLIED BOMBER LOSSES"
+    },
+    {
+      "id": "b06",
+      "section": "故事",
+      "lines": [
+        "全机身包钢板太重飞不起来，装甲必须用在刀刃上。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "ARMOR WAS HEAVY AND LIMITED"
+    },
+    {
+      "id": "b07",
+      "section": "故事",
+      "lines": [
+        "军方统计返航机弹孔密度，交给了瓦尔德。"
+      ],
+      "emphasis": false,
+      "visual": "文献纸页高亮",
+      "en": "THE DATA WENT TO ABRAHAM WALD"
+    },
+    {
+      "id": "b08",
+      "section": "故事",
+      "lines": [
+        "报表清晰：其余部位每平方英尺 1.80 个弹孔，"
+      ],
+      "emphasis": false,
+      "visual": "瓦尔德四部位实测柱状图入场",
+      "en": "REST OF PLANE: 1.80 HOLES/SQ FT"
+    },
+    {
+      "id": "b09",
+      "section": "故事",
+      "lines": [
+        "机身 1.73 个，油箱 1.55 个——"
+      ],
+      "emphasis": false,
+      "visual": "机身与油箱柱状条增长",
+      "en": "FUSELAGE 1.73, FUEL 1.55"
+    },
+    {
+      "id": "b10",
+      "section": "故事",
+      "lines": [
+        "而最核心的发动机，竟然只有 1.11 个弹孔。"
+      ],
+      "emphasis": true,
+      "visual": "发动机 1.11 高亮对比",
+      "en": "ENGINES: ONLY 1.11 HOLES"
+    },
+    {
+      "id": "b11",
+      "section": "故事",
+      "lines": [
+        "军官们顺理成章想把钢板加在机身和机翼上。"
+      ],
+      "emphasis": false,
+      "visual": "标注军方直觉选择",
+      "en": "OFFICERS PICKED THE FUSELAGE"
+    },
+    {
+      "id": "b12",
+      "section": "故事",
+      "lines": [
+        "瓦尔德却盯着那块空白问：消失的弹孔去哪了？"
+      ],
+      "emphasis": true,
+      "visual": "悬念抛出：消失的弹孔去哪了？",
+      "en": "WHERE ARE THE MISSING HOLES?"
+    },
+    {
+      "id": "b13",
+      "section": "模型",
+      "lines": [
+        "我们用电脑模拟 200 架次起飞，看清全貌。"
+      ],
+      "emphasis": false,
+      "visual": "战机蓝图登场（标注示意模拟）",
+      "en": "SIMULATING 200 COMBAT SORTIES"
+    },
+    {
+      "id": "b14",
+      "section": "模型",
+      "lines": [
+        "炮火不会挑地方，子弹均匀落在机翼和引擎。"
+      ],
+      "emphasis": false,
+      "visual": "200 个中弹点均匀落在战机各部位",
+      "en": "FLAK HITS ALL ZONES EVENLY"
+    },
+    {
+      "id": "b15",
+      "section": "模型",
+      "lines": [
+        "但中弹后的命运完全不同："
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "BUT SURVIVAL RATES DIFFER"
+    },
+    {
+      "id": "b16",
+      "section": "模型",
+      "lines": [
+        "打中机翼和机身，多数战机依然能飞回基地。"
+      ],
+      "emphasis": false,
+      "visual": "机翼与机身弹孔保留为亮金色幸存点",
+      "en": "WING HITS MOSTLY MAKE IT HOME"
+    },
+    {
+      "id": "b17",
+      "section": "模型",
+      "lines": [
+        "可一旦子弹贯穿发动机，战机几乎当场坠毁。"
+      ],
+      "emphasis": false,
+      "visual": "引擎区域红点闪烁并向下坠落消失",
+      "en": "ENGINE HITS RARELY RETURN"
+    },
+    {
+      "id": "b18",
+      "section": "模型",
+      "lines": [
+        "现在，把没飞回来的战机从画面里全部抹掉。"
+      ],
+      "emphasis": true,
+      "visual": "坠毁弹孔瞬间隐藏，仅剩返航样本",
+      "en": "HIDE THE PLANES THAT CRASHED"
+    },
+    {
+      "id": "b19",
+      "section": "模型",
+      "lines": [
+        "你看基地停机坪上留下的统计图："
+      ],
+      "emphasis": false,
+      "visual": "返航机机翼密密麻麻，引擎区诡异空白",
+      "en": "LOOK AT THE SURVIVOR MAP"
+    },
+    {
+      "id": "b20",
+      "section": "模型",
+      "lines": [
+        "机翼弹孔密密麻麻，发动机却干干净净。"
+      ],
+      "emphasis": false,
+      "visual": "高亮引擎空白区域",
+      "en": "WINGS RIDDLED, ENGINES CLEAN"
+    },
+    {
+      "id": "b21",
+      "section": "模型",
+      "lines": [
+        "不是敌军不打发动机，是挨了打的，全都没回来。"
+      ],
+      "emphasis": true,
+      "visual": "幽灵叠加层：坠毁机的红色引擎弹孔重新显影",
+      "en": "THE MISSING HOLES NEVER RETURNED"
+    },
+    {
+      "id": "b22",
+      "section": "反转一",
+      "lines": [
+        "机翼弹孔密，恰恰证明那里「挨打死不了」。"
+      ],
+      "emphasis": false,
+      "visual": "机翼标注安全冗余，引擎套上金色装甲盾",
+      "en": "WING HOLES PROVE RESILIENCE"
+    },
+    {
+      "id": "b23",
+      "section": "反转一",
+      "lines": [
+        "真正需要拼命加钢板的，是返航图上最空白的发动机。"
+      ],
+      "emphasis": true,
+      "visual": "金色装甲锁定双发引擎",
+      "en": "ARMOR GOES ON THE BLANK ENGINE"
+    },
+    {
+      "id": "b24",
+      "section": "反转一",
+      "lines": [
+        "瓦尔德的结论被美军采纳，沿用数十年。"
+      ],
+      "emphasis": false,
+      "visual": "核心原则卡片：可见样本 ≠ 全体样本",
+      "en": "ADOPTED ACROSS DECADES OF AVIATION"
+    },
+    {
+      "id": "b25",
+      "section": "反转二",
+      "lines": [
+        "八十年过去，我们每天都在犯同样的错。"
+      ],
+      "emphasis": false,
+      "visual": "切入现代幸存者偏差三大场景",
+      "en": "WE MAKE THE SAME MISTAKE DAILY"
+    },
+    {
+      "id": "b26",
+      "section": "反转二",
+      "lines": [
+        "第一张图：你刷到的辍学首富、草根逆袭神话。"
+      ],
+      "emphasis": false,
+      "visual": "卡片一：辍学创业成功者 vs 沉默的大多数",
+      "en": "DROPOUT BILLIONAIRE STORIES"
+    },
+    {
+      "id": "b27",
+      "section": "反转二",
+      "lines": [
+        "媒体只拍幸存者，不采访 99% 退场的人。"
+      ],
+      "emphasis": true,
+      "visual": "底部 99% 灰色沉默基座显影",
+      "en": "MEDIA ONLY FILMS THE SURVIVORS"
+    },
+    {
+      "id": "b28",
+      "section": "反转二",
+      "lines": [
+        "第二张图：排行榜上动辄翻倍的明星基金。"
+      ],
+      "emphasis": false,
+      "visual": "卡片二：基金榜单 vs 清盘消失的基金",
+      "en": "TOP-RANKED MUTUAL FUNDS"
+    },
+    {
+      "id": "b29",
+      "section": "反转二",
+      "lines": [
+        "亏到清盘的基金早被踢出榜单，只剩赢家。"
+      ],
+      "emphasis": false,
+      "visual": "清盘基金灰化消失动效",
+      "en": "LIQUIDATED FUNDS VANISH FROM CHARTS"
+    },
+    {
+      "id": "b30",
+      "section": "反转二",
+      "lines": [
+        "第三张图：古建筑真比现代房子结实吗？"
+      ],
+      "emphasis": false,
+      "visual": "卡片三：幸存古建筑 vs 倒塌的劣质旧屋",
+      "en": "WERE OLD BUILDINGS ALWAYS BETTER?"
+    },
+    {
+      "id": "b31",
+      "section": "反转二",
+      "lines": [
+        "不是当年没劣质房，而是早就塌完看不到了。"
+      ],
+      "emphasis": true,
+      "visual": "时间过滤器示意图",
+      "en": "THE BAD ONES ALREADY COLLAPSED"
+    },
+    {
+      "id": "b32",
+      "section": "反转三",
+      "lines": [
+        "所有幸存者偏差，都有同一个致命盲区："
+      ],
+      "emphasis": false,
+      "visual": "冰山模型：水面之上可见样本 / 水面之下沉默分母",
+      "en": "ONE SHARED BLIND SPOT"
+    },
+    {
+      "id": "b33",
+      "section": "反转三",
+      "lines": [
+        "我们总盯着可见分子，却忘了「沉默的分母」。"
+      ],
+      "emphasis": true,
+      "visual": "高亮：别忘了沉默的分母",
+      "en": "FORGETTING THE SILENT DENOMINATOR"
+    },
+    {
+      "id": "b34",
+      "section": "反转三",
+      "lines": [
+        "因为死去的战机不会说话，退场的人不会发朋友圈。"
+      ],
+      "emphasis": false,
+      "visual": "沿用冰山对比",
+      "en": "MISSING PLANES TELL NO TALES"
+    },
+    {
+      "id": "b35",
+      "section": "回到你",
+      "lines": [
+        "下次看到耀眼的成功样本，先问自己三个问题——"
+      ],
+      "emphasis": false,
+      "visual": "清单标题",
+      "en": "THREE QUESTIONS TO ASK"
+    },
+    {
+      "id": "b36",
+      "section": "回到你",
+      "lines": [
+        "① 没飞回来的在哪：这套方法有多少人试过却失败了"
+      ],
+      "emphasis": false,
+      "visual": "清单 1/3",
+      "en": "WHERE ARE THE MISSING PLANES?"
+    },
+    {
+      "id": "b37",
+      "section": "回到你",
+      "lines": [
+        "② 数据谁在筛选：榜单和热搜是不是替你藏掉了输家"
+      ],
+      "emphasis": false,
+      "visual": "清单 2/3",
+      "en": "WHO FILTERED THE SAMPLE?"
+    },
+    {
+      "id": "b38",
+      "section": "回到你",
+      "lines": [
+        "③ 避开致命空白：真正毁掉事的藏在死角里"
+      ],
+      "emphasis": false,
+      "visual": "清单 3/3",
+      "en": "ARMOR THE FATAL BLIND SPOTS"
+    },
+    {
+      "id": "b39",
+      "section": "结尾",
+      "lines": [
+        "世界每天都在向你展示幸存者的勋章，"
+      ],
+      "emphasis": false,
+      "visual": "回到舆图战机线稿，金色护盾点亮",
+      "en": "THE WORLD SHOWS YOU THE SURVIVORS"
+    },
+    {
+      "id": "b40",
+      "section": "结尾",
+      "lines": [
+        "而真正的高手，总能看见那些没飞回来的飞机。"
+      ],
+      "emphasis": true,
+      "visual": "EndCard + 文献",
+      "en": "THE WISE SEE THE ONES THAT NEVER RETURNED"
+    }
+  ]
+}

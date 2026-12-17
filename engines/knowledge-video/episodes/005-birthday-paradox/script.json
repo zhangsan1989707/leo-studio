@@ -1,0 +1,423 @@
+{
+  "id": "005-birthday-paradox",
+  "template": "essay",
+  "style": "lineart",
+  "title": "为什么 23 个人里，就有一半概率同月同日生？",
+  "title_options": [
+    "为什么 23 个人里，就有一半概率同月同日生？",
+    "一年有365天，为什么23个人就撞生日了？"
+  ],
+  "pace": {
+    "charsPerSec": 6.5,
+    "padSec": 0.6,
+    "minSec": 1.8,
+    "emphasisSec": 0.9
+  },
+  "cover_text": {
+    "main": "23 个人撞生日？",
+    "second": "概率竟已「过半」",
+    "highlight": "过半"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "section": "钩子",
+      "lines": [
+        "一年 365 天，如果房间里只有 23 个人，"
+      ],
+      "emphasis": false,
+      "visual": "纯黑极简白线圆环，23颗白色星点环绕亮起",
+      "en": "365 DAYS, ONLY 23 PEOPLE"
+    },
+    {
+      "id": "b02",
+      "section": "钩子",
+      "lines": [
+        "你觉得其中有人「同月同日生」的概率有多大？"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "WHAT ARE THE ODDS OF A MATCH?"
+    },
+    {
+      "id": "b03",
+      "section": "钩子",
+      "lines": [
+        "多数人猜不到 10%，可答案竟「超过 50%」。"
+      ],
+      "emphasis": false,
+      "visual": "一条金色连线突然在圆环中闪亮碰撞",
+      "en": "THE REAL ANSWER IS OVER 50%"
+    },
+    {
+      "id": "b04",
+      "section": "标题",
+      "lines": [
+        "为什么 23 个人里，就有一半概率同月同日生？"
+      ],
+      "emphasis": true,
+      "visual": "片名卡：生日悖论",
+      "en": "THE BIRTHDAY PARADOX"
+    },
+    {
+      "id": "b05",
+      "section": "故事",
+      "lines": [
+        "1939 年，冯·米塞斯首次算出这个反直觉结果。"
+      ],
+      "emphasis": false,
+      "visual": "年份戳 1939 + 冯·米塞斯文献纸页",
+      "en": "RICHARD VON MISES, 1939"
+    },
+    {
+      "id": "b06",
+      "section": "故事",
+      "lines": [
+        "大家第一反应都是：怎么可能？才 23 人！"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "IT SOUNDS IMPOSSIBLE AT FIRST"
+    },
+    {
+      "id": "b07",
+      "section": "故事",
+      "lines": [
+        "直到 2014 年巴西世界杯，全世界亲眼见证。"
+      ],
+      "emphasis": false,
+      "visual": "年份戳 2014 + 世界杯 32 支球队网格入场",
+      "en": "THEN CAME THE 2014 WORLD CUP"
+    },
+    {
+      "id": "b08",
+      "section": "故事",
+      "lines": [
+        "32 支国家队，每队大名单正好 23 名球员。"
+      ],
+      "emphasis": false,
+      "visual": "32 个球队方块矩阵点亮",
+      "en": "32 SQUADS OF EXACTLY 23 PLAYERS"
+    },
+    {
+      "id": "b09",
+      "section": "故事",
+      "lines": [
+        "核对出生日期——恰好有 16 支球队撞了生日！"
+      ],
+      "emphasis": true,
+      "visual": "32 个方块中精准点亮 16 个金色方块（50%）",
+      "en": "EXACTLY 16 OF 32 TEAMS HAD A MATCH"
+    },
+    {
+      "id": "b10",
+      "section": "故事",
+      "lines": [
+        "不多不少刚好一半，数学预言精准应验。"
+      ],
+      "emphasis": false,
+      "visual": "沿用 16 / 32 对比",
+      "en": "EXACTLY HALF, JUST AS PREDICTED"
+    },
+    {
+      "id": "b11",
+      "section": "模型",
+      "lines": [
+        "我们的直觉到底错在哪？因为大脑偷偷换了题目。"
+      ],
+      "emphasis": false,
+      "visual": "23人环形几何图登场（标注示意模拟）",
+      "en": "YOUR BRAIN SOLVED THE WRONG QUESTION"
+    },
+    {
+      "id": "b12",
+      "section": "模型",
+      "lines": [
+        "你以为问的是：22 人里谁和「我」同天生日？"
+      ],
+      "emphasis": false,
+      "visual": "仅从 1 号节点连出 22 条蓝色射线",
+      "en": "MATCHING YOUR BIRTHDAY: 22 PAIRS"
+    },
+    {
+      "id": "b13",
+      "section": "模型",
+      "lines": [
+        "那只有 22 次比对，概率确实只有 5.9%。"
+      ],
+      "emphasis": false,
+      "visual": "左侧读数：22 次配对 · 5.9%",
+      "en": "ONLY 22 COMPARISONS: 5.9%"
+    },
+    {
+      "id": "b14",
+      "section": "模型",
+      "lines": [
+        "但题目问的是：「任意两人」撞生日就行！"
+      ],
+      "emphasis": false,
+      "visual": "切到全体两两连线准备",
+      "en": "ANY TWO PEOPLE CAN MATCH"
+    },
+    {
+      "id": "b15",
+      "section": "模型",
+      "lines": [
+        "所以不是 22 对，而是 23×22÷2——"
+      ],
+      "emphasis": false,
+      "visual": "253 条细白连线瞬间在圆环中织满几何星网",
+      "en": "23 × 22 / 2 PAIRS IN TOTAL"
+    },
+    {
+      "id": "b16",
+      "section": "模型",
+      "lines": [
+        "整整 253 对组合，同时在 365 天碰运气！"
+      ],
+      "emphasis": true,
+      "visual": "读数飙升：253 对组合！金色碰撞线亮起",
+      "en": "253 PAIRS ROLLING THE DICE"
+    },
+    {
+      "id": "b17",
+      "section": "模型",
+      "lines": [
+        "我们反过来算「253 对全都不撞」有多难："
+      ],
+      "emphasis": false,
+      "visual": "不撞概率连乘可视化",
+      "en": "CALCULATE THE ODDS OF ZERO MATCHES"
+    },
+    {
+      "id": "b18",
+      "section": "模型",
+      "lines": [
+        "第 2 人避开 1 天，剩 364/365；"
+      ],
+      "emphasis": false,
+      "visual": "概率条逐级缩减",
+      "en": "364/365 FOR THE SECOND PERSON"
+    },
+    {
+      "id": "b19",
+      "section": "模型",
+      "lines": [
+        "乘到第 23 人，全不撞跌到 49.27%。"
+      ],
+      "emphasis": false,
+      "visual": "不撞概率跌破 50% 至 49.27%",
+      "en": "NO-MATCH PROBABILITY DROPS TO 49.27%"
+    },
+    {
+      "id": "b20",
+      "section": "模型",
+      "lines": [
+        "用 1 减去它——撞生日概率正好是 50.73%！"
+      ],
+      "emphasis": true,
+      "visual": "50.73% 金色数值重击定格",
+      "en": "MATCH PROBABILITY HITS 50.73%"
+    },
+    {
+      "id": "b21",
+      "section": "反转一",
+      "lines": [
+        "更吓人的是，人数再往上加一点，概率就会垂直飙升。"
+      ],
+      "emphasis": false,
+      "visual": "切入 n=1..70 精确概率 S 型曲线",
+      "en": "ADD A FEW MORE PEOPLE AND WATCH"
+    },
+    {
+      "id": "b22",
+      "section": "反转一",
+      "lines": [
+        "因为配对数是按人数平方增长的：n(n-1)/2。"
+      ],
+      "emphasis": false,
+      "visual": "曲线陡峭拉升，标注平方增长",
+      "en": "PAIRS GROW QUADRATICALLY"
+    },
+    {
+      "id": "b23",
+      "section": "反转一",
+      "lines": [
+        "到了 50 个人，配对数直接高达 1225 对。"
+      ],
+      "emphasis": false,
+      "visual": "曲线标记 n=50 → 97.04%",
+      "en": "50 PEOPLE = 1,225 PAIRS"
+    },
+    {
+      "id": "b24",
+      "section": "反转一",
+      "lines": [
+        "撞生日概率直接飙到 97.04%，几乎必然。"
+      ],
+      "emphasis": true,
+      "visual": "97.04% 高亮标记",
+      "en": "97.04% CHANCE OF A MATCH"
+    },
+    {
+      "id": "b25",
+      "section": "反转一",
+      "lines": [
+        "70 人 2415 对，概率 99.92%。"
+      ],
+      "emphasis": false,
+      "visual": "曲线标记 n=70 → 99.92%",
+      "en": "70 PEOPLE: 99.92% CERTAINTY"
+    },
+    {
+      "id": "b26",
+      "section": "反转一",
+      "lines": [
+        "人脑习惯线性估算，低估了「平方组合」的威力。"
+      ],
+      "emphasis": true,
+      "visual": "核心公式卡片：配对数 = n(n-1) / 2",
+      "en": "LINEAR INTUITION VS QUADRATIC MATH"
+    },
+    {
+      "id": "b27",
+      "section": "反转二",
+      "lines": [
+        "这不只是聚会魔术，它改写了互联网密码学。"
+      ],
+      "emphasis": false,
+      "visual": "切入密码学「生日攻击」模块",
+      "en": "THIS ALSO SHAPED MODERN CRYPTOGRAPHY"
+    },
+    {
+      "id": "b28",
+      "section": "反转二",
+      "lines": [
+        "黑客破解数字签名时，根本不需要猜中「你」的密钥。"
+      ],
+      "emphasis": false,
+      "visual": "哈希碰撞示意图",
+      "en": "HACKERS DON'T TARGET ONE KEY"
+    },
+    {
+      "id": "b29",
+      "section": "反转二",
+      "lines": [
+        "只要生成大量文件，让任意两份撞出同指纹。"
+      ],
+      "emphasis": false,
+      "visual": "两份文件撞出相同金色哈希指纹",
+      "en": "ANY TWO COLLIDING HASHES WORK"
+    },
+    {
+      "id": "b30",
+      "section": "反转二",
+      "lines": [
+        "这叫生日攻击：破解难度从 N 暴跌到 √N。"
+      ],
+      "emphasis": true,
+      "visual": "高亮 N → √N 难度暴跌对比",
+      "en": "BIRTHDAY ATTACK: N DROPS TO √N"
+    },
+    {
+      "id": "b31",
+      "section": "反转二",
+      "lines": [
+        "256 位加密，抗碰撞仅 2 的 128 次方。"
+      ],
+      "emphasis": false,
+      "visual": "2^256 → 2^128 标尺对比",
+      "en": "256-BIT HASH = 2^128 COLLISION BOUND"
+    },
+    {
+      "id": "b32",
+      "section": "反转二",
+      "lines": [
+        "正因如此，现代加密被迫把密钥长度翻倍。"
+      ],
+      "emphasis": false,
+      "visual": "双倍安全冗余锁标志",
+      "en": "FORCED CRYPTO KEY LENGTHS TO DOUBLE"
+    },
+    {
+      "id": "b33",
+      "section": "反转三",
+      "lines": [
+        "下次再遇惊天巧合，别急着相信玄学。"
+      ],
+      "emphasis": false,
+      "visual": "巧合碰撞网轻柔闪耀",
+      "en": "NEXT TIME YOU SEE A WILD COINCIDENCE"
+    },
+    {
+      "id": "b34",
+      "section": "反转三",
+      "lines": [
+        "在海量配对里，小概率巧合反而是大概率必然。"
+      ],
+      "emphasis": true,
+      "visual": "高亮：海量配对让巧合必然发生",
+      "en": "RARE EVENTS BECOME INEVITABLE"
+    },
+    {
+      "id": "b35",
+      "section": "回到你",
+      "lines": [
+        "记住生日悖论给我们的三条清醒法则——"
+      ],
+      "emphasis": false,
+      "visual": "清单标题",
+      "en": "THREE RULES TO STAY SHARP"
+    },
+    {
+      "id": "b36",
+      "section": "回到你",
+      "lines": [
+        "① 先数配对数：群体一大，连线数量是按平方爆炸的"
+      ],
+      "emphasis": false,
+      "visual": "清单 1/3",
+      "en": "COUNT PAIRS, NOT JUST HEADS"
+    },
+    {
+      "id": "b37",
+      "section": "回到你",
+      "lines": [
+        "② 别只看自己：问任意两人比问自己高十倍"
+      ],
+      "emphasis": false,
+      "visual": "清单 2/3",
+      "en": "ANY-PAIR ODDS BEAT PERSONAL ODDS"
+    },
+    {
+      "id": "b38",
+      "section": "回到你",
+      "lines": [
+        "③ 平常心看巧合：样本够大，奇迹只是日常"
+      ],
+      "emphasis": false,
+      "visual": "清单 3/3",
+      "en": "COINCIDENCES ARE JUST STATISTICS"
+    },
+    {
+      "id": "b39",
+      "section": "结尾",
+      "lines": [
+        "世界没有那么多命中注定的惊天巧合，"
+      ],
+      "emphasis": false,
+      "visual": "回到极简白线23人圆环，金色连线柔和亮起",
+      "en": "THE WORLD ISN'T FULL OF MAGIC"
+    },
+    {
+      "id": "b40",
+      "section": "结尾",
+      "lines": [
+        "只是在 253 条连线里，总有一根会刚好点亮。"
+      ],
+      "emphasis": true,
+      "visual": "EndCard + 文献",
+      "en": "AMONG 253 LINES, ONE IS BOUND TO GLOW"
+    }
+  ]
+}

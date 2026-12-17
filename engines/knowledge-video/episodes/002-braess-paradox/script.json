@@ -1,0 +1,423 @@
+{
+  "id": "002-braess-paradox",
+  "template": "essay",
+  "style": "noir-gold",
+  "title": "为什么多修一条路，反而更堵车？",
+  "title_options": [
+    "为什么多修一条路，反而更堵车？",
+    "修通一条近道，为什么全城慢了15分钟？"
+  ],
+  "pace": {
+    "charsPerSec": 6.5,
+    "padSec": 0.6,
+    "minSec": 1.8,
+    "emphasisSec": 0.9
+  },
+  "cover_text": {
+    "main": "多修一条近道",
+    "second": "全城反而「更堵了」",
+    "highlight": "更堵了"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "section": "钩子",
+      "lines": [
+        "早高峰堵在高架上，你盯着前方亮成一片的红灯，"
+      ],
+      "emphasis": false,
+      "visual": "暗金夜色车流光网，红金车灯缓缓汇聚",
+      "en": "RUSH HOUR, RED LIGHTS AHEAD"
+    },
+    {
+      "id": "b02",
+      "section": "钩子",
+      "lines": [
+        "心里肯定闪过一个念头：多修条路不就好了？"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "JUST BUILD ONE MORE ROAD"
+    },
+    {
+      "id": "b03",
+      "section": "钩子",
+      "lines": [
+        "可数学证明：多修条近道，可能让所有人「更慢」。"
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "MATH SAYS IT CAN SLOW EVERYONE"
+    },
+    {
+      "id": "b04",
+      "section": "标题",
+      "lines": [
+        "为什么多修一条路，反而更堵车？"
+      ],
+      "emphasis": true,
+      "visual": "片名卡：布雷斯悖论",
+      "en": "BRAESS'S PARADOX"
+    },
+    {
+      "id": "b05",
+      "section": "故事",
+      "lines": [
+        "1968 年，数学家布雷斯发表了一篇论文。"
+      ],
+      "emphasis": false,
+      "visual": "年份戳 1968 + 文献纸页",
+      "en": "DIETRICH BRAESS, 1968"
+    },
+    {
+      "id": "b06",
+      "section": "故事",
+      "lines": [
+        "他算完一张交通网，自己都不敢相信结论："
+      ],
+      "emphasis": false,
+      "visual": "沿用上一画面",
+      "en": "A COUNTERINTUITIVE RESULT"
+    },
+    {
+      "id": "b07",
+      "section": "故事",
+      "lines": [
+        "给路网增加通行能力，有时反而会让通勤彻底恶化。"
+      ],
+      "emphasis": false,
+      "visual": "文献纸页高亮",
+      "en": "MORE CAPACITY, WORSE TRAFFIC"
+    },
+    {
+      "id": "b08",
+      "section": "故事",
+      "lines": [
+        "起初大家以为这只是纸面游戏，直到现实打了脸。"
+      ],
+      "emphasis": false,
+      "visual": "年份戳 1990 纽约42街案例",
+      "en": "UNTIL REAL CITIES PROVED IT"
+    },
+    {
+      "id": "b09",
+      "section": "故事",
+      "lines": [
+        "1990 年地球日，纽约干脆把第 42 街封掉了。"
+      ],
+      "emphasis": false,
+      "visual": "纽约42街封闭示意图",
+      "en": "NEW YORK CLOSED 42ND STREET"
+    },
+    {
+      "id": "b10",
+      "section": "故事",
+      "lines": [
+        "全城屏息等大瘫痪——结果周边交通反而「变快了」。"
+      ],
+      "emphasis": true,
+      "visual": "车流加速绿金光点流过",
+      "en": "TRAFFIC ACTUALLY SPED UP"
+    },
+    {
+      "id": "b11",
+      "section": "模型",
+      "lines": [
+        "这怎么可能？我们用 4000 辆车跑一遍就懂了。"
+      ],
+      "emphasis": false,
+      "visual": "4节点菱形路网登场（标注示意模拟）",
+      "en": "LET'S SIMULATE 4,000 CARS"
+    },
+    {
+      "id": "b12",
+      "section": "模型",
+      "lines": [
+        "从起点到终点有两条路：上路经 A，下路经 B。"
+      ],
+      "emphasis": false,
+      "visual": "上下两条对称路线点亮",
+      "en": "TWO ROUTES: VIA A OR VIA B"
+    },
+    {
+      "id": "b13",
+      "section": "模型",
+      "lines": [
+        "窄路越挤越慢：每 100 辆车，耗时多 1 分钟。"
+      ],
+      "emphasis": false,
+      "visual": "高亮 S→A 与 B→E 拥堵段",
+      "en": "NARROW ROADS: CARS / 100 MIN"
+    },
+    {
+      "id": "b14",
+      "section": "模型",
+      "lines": [
+        "宽高速则很稳：不管多少车，恒定 45 分钟。"
+      ],
+      "emphasis": false,
+      "visual": "高亮 A→E 与 S→B 45分钟高速",
+      "en": "HIGHWAYS: FIXED 45 MINUTES"
+    },
+    {
+      "id": "b15",
+      "section": "模型",
+      "lines": [
+        "4000 辆车自然平分：上下两路各走 2000 辆。"
+      ],
+      "emphasis": false,
+      "visual": "车流均分2000/2000流动",
+      "en": "TRAFFIC SPLITS 2,000 / 2,000"
+    },
+    {
+      "id": "b16",
+      "section": "模型",
+      "lines": [
+        "每人耗时 20 加 45，正好 65 分钟。"
+      ],
+      "emphasis": true,
+      "visual": "顶部时钟锁定 65 分钟",
+      "en": "EVERYONE TAKES 65 MINUTES"
+    },
+    {
+      "id": "b17",
+      "section": "模型",
+      "lines": [
+        "现在，在 A 和 B 之间花重金修通一条捷径。"
+      ],
+      "emphasis": false,
+      "visual": "中央金色捷径 A→B 贯通（0 分钟）",
+      "en": "NOW ADD A 0-MINUTE SHORTCUT"
+    },
+    {
+      "id": "b18",
+      "section": "模型",
+      "lines": [
+        "单向瞬移高架，通行时间几乎为 0 分钟。"
+      ],
+      "emphasis": false,
+      "visual": "捷径闪烁金色光效",
+      "en": "ZERO TRAVEL TIME A TO B"
+    },
+    {
+      "id": "b19",
+      "section": "模型",
+      "lines": [
+        "第一位聪明司机试着走 S→A→B→E："
+      ],
+      "emphasis": false,
+      "visual": "一颗高亮金车沿 Z 字捷径飞驰",
+      "en": "THE FIRST DRIVER TAKES IT"
+    },
+    {
+      "id": "b20",
+      "section": "模型",
+      "lines": [
+        "只要 40 分钟，比原来立省 25 分钟！"
+      ],
+      "emphasis": true,
+      "visual": "计时跳到 40 分钟，省 25 分钟",
+      "en": "ONLY 40 MINUTES! SAVED 25!"
+    },
+    {
+      "id": "b21",
+      "section": "模型",
+      "lines": [
+        "消息传开，导航瞬间把所有人往捷径上导。"
+      ],
+      "emphasis": false,
+      "visual": "上下两路车流迅速改道涌入中央捷径",
+      "en": "EVERYONE SWITCHES TO THE SHORTCUT"
+    },
+    {
+      "id": "b22",
+      "section": "模型",
+      "lines": [
+        "两条窄路同时涌进全部 4000 辆车。"
+      ],
+      "emphasis": false,
+      "visual": "S→A 与 B→E 变红爆满，4000辆全部挤入",
+      "en": "ALL 4,000 CROWD BOTH NARROW ROADS"
+    },
+    {
+      "id": "b23",
+      "section": "模型",
+      "lines": [
+        "每人耗时变成 40 加 40，整整 80 分钟！"
+      ],
+      "emphasis": true,
+      "visual": "顶部时钟飙红至 80 分钟（+15 分钟）",
+      "en": "COMMUTE JUMPS TO 80 MINUTES"
+    },
+    {
+      "id": "b24",
+      "section": "反转一",
+      "lines": [
+        "比修路前 65 分钟，全城每人多堵 15 分钟。"
+      ],
+      "emphasis": false,
+      "visual": "对比 65 分钟 vs 80 分钟柱状对比",
+      "en": "15 MINUTES WORSE FOR EVERYONE"
+    },
+    {
+      "id": "b25",
+      "section": "反转一",
+      "lines": [
+        "最绝望的是：现在谁都不敢改回老路。"
+      ],
+      "emphasis": false,
+      "visual": "单车尝试切回老路，显示 85 分钟被弹回",
+      "en": "AND NO ONE CAN SWITCH BACK"
+    },
+    {
+      "id": "b26",
+      "section": "反转一",
+      "lines": [
+        "因为单独绕回老路，要花 85 分钟更慢。"
+      ],
+      "emphasis": false,
+      "visual": "显示 85 > 80 锁死标签",
+      "en": "GOING BACK COSTS 85 MINUTES"
+    },
+    {
+      "id": "b27",
+      "section": "反转一",
+      "lines": [
+        "每个人都做了「对自己最理性」的选择，"
+      ],
+      "emphasis": false,
+      "visual": "纳什均衡锁定卡片浮现",
+      "en": "EVERY DRIVER ACTS RATIONALLY"
+    },
+    {
+      "id": "b28",
+      "section": "反转一",
+      "lines": [
+        "却一起锁死在「对所有人最糟」的纳什均衡里。"
+      ],
+      "emphasis": true,
+      "visual": "高亮：个体最优 ≠ 整体最优",
+      "en": "LOCKED IN A WORSE NASH EQUILIBRIUM"
+    },
+    {
+      "id": "b29",
+      "section": "反转二",
+      "lines": [
+        "反过来，拆掉一条关键路段，真能治堵吗？"
+      ],
+      "emphasis": false,
+      "visual": "年份戳 2003 + 首尔清溪川文献",
+      "en": "CAN REMOVING A ROAD FIX TRAFFIC?"
+    },
+    {
+      "id": "b30",
+      "section": "反转二",
+      "lines": [
+        "2003 年，韩国首尔干了件让全城炸锅的事："
+      ],
+      "emphasis": false,
+      "visual": "首尔清溪川高架文献纸页",
+      "en": "SEOUL, 2003: CHEONGGYECHEON"
+    },
+    {
+      "id": "b31",
+      "section": "反转二",
+      "lines": [
+        "拆掉日均 16.8 万辆车的 6 车道高架桥。"
+      ],
+      "emphasis": false,
+      "visual": "16.8万辆高架拆除数据条",
+      "en": "TORE DOWN A 6-LANE HIGHWAY"
+    },
+    {
+      "id": "b32",
+      "section": "反转二",
+      "lines": [
+        "高架变河道，市中心平均车速反而「变快了」。"
+      ],
+      "emphasis": true,
+      "visual": "河道恢复，车速提升对比可视化",
+      "en": "DOWNTOWN TRAFFIC FLOW IMPROVED"
+    },
+    {
+      "id": "b33",
+      "section": "反转二",
+      "lines": [
+        "不只是修路：电网、水管、甚至职场内卷都一样。"
+      ],
+      "emphasis": false,
+      "visual": "多领域图标联动：交通 / 电网 / 职场",
+      "en": "POWER GRIDS, NETWORKS, EVEN WORK"
+    },
+    {
+      "id": "b34",
+      "section": "反转二",
+      "lines": [
+        "当所有人抢同一条捷径，捷径就会变成最堵的瓶颈。"
+      ],
+      "emphasis": false,
+      "visual": "瓶颈收敛警示动效",
+      "en": "WHEN EVERYONE TAKES THE SHORTCUT"
+    },
+    {
+      "id": "b35",
+      "section": "回到你",
+      "lines": [
+        "下次看到「更快的新捷径」，先想三件事——"
+      ],
+      "emphasis": false,
+      "visual": "清单标题",
+      "en": "THREE LESSONS FROM BRAESS"
+    },
+    {
+      "id": "b36",
+      "section": "回到你",
+      "lines": [
+        "① 局部加速不等于全局提速：可能只是换了堵点"
+      ],
+      "emphasis": false,
+      "visual": "清单 1/3",
+      "en": "LOCAL SPEEDUP CAN SLOW THE WHOLE"
+    },
+    {
+      "id": "b37",
+      "section": "回到你",
+      "lines": [
+        "② 大家都冲的热门近道：往往早已失去先发红利"
+      ],
+      "emphasis": false,
+      "visual": "清单 2/3",
+      "en": "CROWDED SHORTCUTS LOSE THEIR EDGE"
+    },
+    {
+      "id": "b38",
+      "section": "回到你",
+      "lines": [
+        "③ 敢于做减法：有时拆掉多余选项，系统才真正顺畅"
+      ],
+      "emphasis": false,
+      "visual": "清单 3/3",
+      "en": "SUBTRACTION CAN UNLOCK FLOW"
+    },
+    {
+      "id": "b39",
+      "section": "结尾",
+      "lines": [
+        "最快的路，往往不是多修出来的，"
+      ],
+      "emphasis": false,
+      "visual": "回到夜色路网，金色流光从容舒展",
+      "en": "THE FASTEST PATH ISN'T ALWAYS NEW"
+    },
+    {
+      "id": "b40",
+      "section": "结尾",
+      "lines": [
+        "而是让所有人，不必挤在同一条道上。"
+      ],
+      "emphasis": true,
+      "visual": "EndCard + 文献",
+      "en": "IT'S WHERE NOT EVERYONE CROWDS"
+    }
+  ]
+}

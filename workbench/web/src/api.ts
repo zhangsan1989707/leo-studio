@@ -11,6 +11,15 @@ import type {
   EpisodeSummary,
   EventAnalysis,
   EventHubResponse,
+  GrowthBaselineRow,
+  GrowthCalibrationResponse,
+  GrowthDecisionSummary,
+  GrowthExperimentItem,
+  GrowthOpportunityItem,
+  GrowthOverviewResponse,
+  GrowthSignalItem,
+  GrowthSnapshotDetailResponse,
+  GrowthTrackStateItem,
   OverviewResponse,
   PublishCopy,
   ReferenceBreakdown,
@@ -270,4 +279,28 @@ export const api = {
     post<{ ok: boolean; dismissedTotal: number }>('/api/dashboard/recommendations/dismiss', payload),
   restoreDashboardRecommendations: (platform?: string) =>
     post<{ ok: boolean; restoredCount: number }>('/api/dashboard/recommendations/restore', platform ? { platform } : {}),
+
+  // Growth OS 2.0 (Stage 3 Read-Only API)
+  getGrowthOverview: (platform = 'all') =>
+    get<GrowthOverviewResponse>(`/api/growth/overview?platform=${enc(platform)}`),
+  getGrowthDecisions: (platform = 'all', limit = 20, verify = true) =>
+    get<{ decisions: GrowthDecisionSummary[]; total: number }>(
+      `/api/growth/decisions?platform=${enc(platform)}&limit=${limit}&verify=${verify ? '1' : '0'}`
+    ),
+  getGrowthSnapshot: (sha256: string) =>
+    get<GrowthSnapshotDetailResponse>(`/api/growth/snapshots/${enc(sha256)}`),
+  getGrowthBaselines: (platform = 'all', limit = 100) =>
+    get<{ baselines: GrowthBaselineRow[]; total: number }>(
+      `/api/growth/baselines?platform=${enc(platform)}&limit=${limit}`
+    ),
+  getGrowthSignals: (platform = 'all', limit = 50) =>
+    get<{ signals: GrowthSignalItem[]; opportunities: GrowthOpportunityItem[]; signal_total: number; opportunity_total: number }>(
+      `/api/growth/signals?platform=${enc(platform)}&limit=${limit}`
+    ),
+  getGrowthTracksExperiments: (platform = 'all') =>
+    get<{ tracks: GrowthTrackStateItem[]; experiments: GrowthExperimentItem[] }>(
+      `/api/growth/tracks-experiments?platform=${enc(platform)}`
+    ),
+  getGrowthCalibration: () =>
+    get<GrowthCalibrationResponse>('/api/growth/calibration'),
 };

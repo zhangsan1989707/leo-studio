@@ -1063,3 +1063,176 @@ export interface DashboardResponse {
   items: DashboardItem[];
 }
 
+// ── Growth OS 2.0 (Stage 3 Read-Only Dashboard) ─────────────────────────────
+
+export interface GrowthBackupSummary {
+  backup_id: string;
+  created_at: string;
+  sha256_prefix: string;
+  byte_size: number;
+  schema_version: string | null;
+  integrity_check: string;
+}
+
+export interface GrowthDecisionSummary {
+  decision_id: string;
+  decision_date: string;
+  platform: string;
+  platform_label?: string;
+  recommended_count: number;
+  decision_action: string;
+  rationale_summary: string;
+  status: string;
+  created_at: string;
+  updated_at?: string;
+  all_snapshots_verified?: boolean | null;
+  inputs?: Array<{
+    input_type: string;
+    input_ref_id: string;
+    snapshot_sha256: string;
+    sha256_prefix: string;
+    byte_size: number;
+    snapshot_created_at: string;
+    verified: boolean | null;
+    verify_detail?: string;
+  }>;
+}
+
+export interface GrowthPlatformOverviewCard {
+  platform: string;
+  label: string;
+  total_publications: number;
+  matched_publications: number;
+  unmatched_publications: number;
+  match_rate: number;
+  baseline_buckets: number;
+  latest_baseline_date: string | null;
+  max_baseline_sample_size: number;
+  active_tracks: number;
+  running_experiments: number;
+  latest_decision: GrowthDecisionSummary | null;
+}
+
+export interface GrowthOverviewResponse {
+  db_ready: boolean;
+  db_path_name: string;
+  schema_version: string | null;
+  schema_applied_at?: string | null;
+  counts: Record<string, number>;
+  latest_backup: GrowthBackupSummary | null;
+  platforms: GrowthPlatformOverviewCard[];
+}
+
+export interface GrowthSnapshotDetailResponse {
+  snapshot_sha256: string;
+  payload_type: string;
+  byte_size: number;
+  archive_path: string | null;
+  created_at: string;
+  verification: {
+    snapshot_sha256: string;
+    db_hash_valid: boolean;
+    archive_path: string | null;
+    archive_status: string;
+    ok: boolean;
+    detail: string;
+  };
+  payload: unknown;
+}
+
+export interface GrowthBaselineRow {
+  baseline_id: string;
+  platform: string;
+  platform_label: string;
+  asset_type: string;
+  length_bucket: string;
+  obs_window: string;
+  time_window_days: number;
+  as_of_date: string;
+  sample_size: number;
+  is_cold_start: boolean;
+  p50_primary_metric: number | null;
+  p75_primary_metric: number | null;
+  p90_primary_metric: number | null;
+  p50_new_followers: number | null;
+  mean_completion_rate: number | null;
+  computed_at: string;
+}
+
+export interface GrowthSignalItem {
+  signal_id: string;
+  source_type: string;
+  source_name: string;
+  source_url: string | null;
+  platform_hint: string | null;
+  title: string;
+  summary: string | null;
+  signal_strength: number;
+  quality_score: number;
+  observed_at: string;
+  ingestion_batch_id: string;
+}
+
+export interface GrowthOpportunityItem {
+  opportunity_id: string;
+  title: string;
+  target_platform: string | null;
+  angle_summary: string | null;
+  demand_score: number | null;
+  competition_score: number | null;
+  overall_score: number | null;
+  status: string;
+  expires_at: string | null;
+  created_at: string;
+}
+
+export interface GrowthTrackStateItem {
+  track_id: string;
+  track_name: string;
+  lifecycle_stage: string;
+  platform: string;
+  platform_label: string;
+  state: string;
+  sample_publications: number;
+  win_rate: number | null;
+  last_evaluated_at: string;
+  notes: string | null;
+}
+
+export interface GrowthExperimentItem {
+  experiment_id: string;
+  name: string;
+  hypothesis: string | null;
+  platform: string;
+  platform_label: string;
+  variable_name: string;
+  control_desc: string | null;
+  treatment_desc: string | null;
+  primary_metric: string;
+  status: string;
+  start_at: string;
+  end_at: string;
+  min_sample_per_arm: number;
+  arm_samples: Record<string, number>;
+}
+
+export interface GrowthCalibrationPlatformResult {
+  platform: string;
+  sample_size: number;
+  min_sample_size: number;
+  spearman_rho: number | null;
+  status: string;
+  legacy_polluted_rho: number | null;
+  legacy_polluted_n: number | null;
+  delta_rho: number | null;
+  note: string;
+}
+
+export interface GrowthCalibrationResponse {
+  db_ready: boolean;
+  report?: {
+    results: Record<string, GrowthCalibrationPlatformResult>;
+  };
+}
+
+

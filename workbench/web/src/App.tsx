@@ -19,7 +19,7 @@ import type { BoardView } from './components/OverviewBoard';
 import type { StudioTab } from './components/EpisodeStudio';
 import type { ArticleStudioTab } from './components/ArticleStudio';
 
-type NavPage = 'dashboard' | 'events' | 'overview' | 'episode' | 'articles' | 'article' | 'toutiao' | 'ideas' | 'bgm' | 'analytics' | 'references';
+type NavPage = 'dashboard' | 'events' | 'overview' | 'episode' | 'articles' | 'article' | 'toutiao' | 'ideas' | 'bgm' | 'analytics' | 'growth' | 'references';
 
 // 路由级按需懒加载（配合 esbuild splitting，大幅缩减首屏 JS 体积）
 const DataDashboard = lazy(() => import('./components/DataDashboard').then((m) => ({ default: m.DataDashboard })));
@@ -32,6 +32,7 @@ const IdeasPool = lazy(() => import('./components/IdeasPool').then((m) => ({ def
 const EventHub = lazy(() => import('./components/EventHub').then((m) => ({ default: m.EventHub })));
 const BgmLibrary = lazy(() => import('./components/BgmLibrary').then((m) => ({ default: m.BgmLibrary })));
 const AnalyticsView = lazy(() => import('./components/AnalyticsView').then((m) => ({ default: m.AnalyticsView })));
+const GrowthOSView = lazy(() => import('./components/GrowthOSView').then((m) => ({ default: m.GrowthOSView })));
 const ReferenceStudio = lazy(() => import('./components/ReferenceStudio').then((m) => ({ default: m.ReferenceStudio })));
 
 type UiTheme = 'dark' | 'light';
@@ -236,6 +237,9 @@ export const App: React.FC = () => {
           <button className={`nav-item ${page === 'analytics' ? 'active' : ''}`} onClick={() => setPage('analytics')}>
             <span>📊 三平台复盘</span>
           </button>
+          <button className={`nav-item ${page === 'growth' ? 'active' : ''}`} onClick={() => setPage('growth')}>
+            <span>🌱 增长决策 OS</span>
+          </button>
         </div>
 
         {activeSlug && (() => {
@@ -401,6 +405,8 @@ export const App: React.FC = () => {
                   onToast={showToast}
                 />
               )}
+
+              {page === 'growth' && <GrowthOSView />}
 
               {page === 'references' && (
                 <ReferenceStudio

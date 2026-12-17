@@ -41,6 +41,15 @@ from .publish_decision_engine import (
     DailyDecisionOutcome,
     generate_daily_publish_decision,
 )
+from .read_model import (
+    get_decision_snapshot_detail,
+    get_growth_baselines,
+    get_growth_calibration_summary,
+    get_growth_decisions,
+    get_growth_overview,
+    get_growth_signals_and_opportunities,
+    get_growth_tracks_and_experiments,
+)
 from .sync_bridge import (
     IncrementalSyncResult,
     sync_snapshots_and_refresh_baselines,
@@ -72,6 +81,13 @@ __all__ = [
     "evaluate_experiment",
     "evaluate_track_platform_state",
     "generate_daily_publish_decision",
+    "get_decision_snapshot_detail",
+    "get_growth_baselines",
+    "get_growth_calibration_summary",
+    "get_growth_decisions",
+    "get_growth_overview",
+    "get_growth_signals_and_opportunities",
+    "get_growth_tracks_and_experiments",
     "ingest_local_x_scan_markdown",
     "ingest_market_signals",
     "match_publication_to_local",

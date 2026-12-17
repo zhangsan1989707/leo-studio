@@ -33,7 +33,7 @@ from services.episodes import (
     list_all_episodes,
     slim_episode_summary,
 )
-from services.storage import DOCU_ENGINE_DIR, atomic_write_json, load_workspace_meta, resolve_out_dir
+from services.storage import DOCU_ENGINE_DIR, DOCU_OUT_DIR, atomic_write_json, load_workspace_meta, resolve_out_dir
 from services.tasks import cancel_task, find_running_task, get_task_snapshot, list_recent_tasks, start_task
 from services.wechat_mp import get_mp_status
 
@@ -202,9 +202,12 @@ async def start_cover(request: web.Request) -> web.Response:
         out_dir.mkdir(parents=True, exist_ok=True)
         if pipeline == "docu":
             num = slug[:3]
+            if not num.isdigit() or len(num) != 3:
+                return json_err(f"非法的 docu 剧集编号: {slug}", 400)
+            browser_flag = ' --browser-executable=/tmp/chrome-single.sh' if Path('/tmp/chrome-single.sh').is_file() else ''
             cmd = [
                 "bash", "-lc",
-                f'export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH" && cd "{DOCU_ENGINE_DIR}" && npx remotion still Ep{num}Cover "{out_dir}/cover.png" --log=error && npx remotion still Ep{num}CoverLandscape "{out_dir}/cover-landscape.png" --log=error',
+                f'export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH" && cd "{DOCU_ENGINE_DIR}" && npx remotion still Ep{num}Cover "{out_dir}/cover.png"{browser_flag} --log=error && npx remotion still Ep{num}CoverLandscape "{out_dir}/cover-landscape.png"{browser_flag} --log=error',
             ]
             label = f"重渲双封面 3:4+4:3 (docu) · {slug}"
         elif pipeline == "y2d":
@@ -275,8 +278,11 @@ async def start_docu_sfx(request: web.Request) -> web.Response:
         sp, pipeline = _find_episode_script(slug)
         if not sp or pipeline != "docu":
             return json_err(f"剧集 {slug} 不是横屏纪录片(docu)产线", 400)
+        docu_out = DOCU_OUT_DIR / slug
+        if not (docu_out / f"{slug}.mp4").is_file() and not (docu_out / f"{slug}_raw.mp4").is_file():
+            return json_err(f"未在 engines/knowledge-video/out/{slug}/ 找到原片（如已发布归档请先撤销发布或重新全流程渲染）", 400)
         cmd = ["/opt/homebrew/bin/npm", "--prefix", str(DOCU_ENGINE_DIR), "run", "sfx", "--", slug]
-        rec = start_task("docu-sfx", slug, f"重合成帧级音效(docu) · {slug}", cmd, on_complete=_on_episode_task_done(slug))
+        rec = start_task("docu-sfx", slug, f"重合成帧级音效+BGM(docu) · {slug}", cmd, on_complete=_on_episode_task_done(slug))
         return json_ok({"ok": True, "task": rec.to_dict()})
     except Exception as exc:
         return json_err(f"启动音效合成失败: {exc}", 500)

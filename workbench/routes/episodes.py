@@ -49,6 +49,7 @@ from services.episodes import (
 from services.storage import (
     ARCHIVED_ROOT,
     DOCU_ENGINE_DIR,
+    DOCU_OUT_DIR,
     PUBLISHED_ROOT,
     atomic_write_json,
     load_workspace_meta,
@@ -405,16 +406,17 @@ async def publish_episode(request: web.Request) -> web.Response:
 
 async def unpublish_episode(request: web.Request) -> web.Response:
     slug = request.match_info["slug"]
-    sp, _ = _find_episode_script(slug)
+    sp, pipeline = _find_episode_script(slug)
     if not sp:
         return json_err("剧集不存在", 404)
     try:
         out_dir, _, _, _ = resolve_out_dir(slug)
         moved_to: str | None = None
-        dest = OUT_DIR / slug
+        dest = (DOCU_OUT_DIR / slug) if pipeline == "docu" else (OUT_DIR / slug)
         if out_dir.is_dir() and out_dir.resolve() != dest.resolve() and not dest.exists():
+            dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(out_dir), str(dest))
-            moved_to = f"out/{slug}"
+            moved_to = f"engines/knowledge-video/out/{slug}" if pipeline == "docu" else f"out/{slug}"
 
         def _mutate(ws_meta: dict[str, Any]) -> None:
             cur = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), False)
@@ -472,6 +474,16 @@ async def rebuild_publish_info(request: web.Request) -> web.Response:
                 cwd=str(ROOT_DIR),
                 env=env,
             )
+            docu_out = DOCU_OUT_DIR / slug
+            if docu_out.is_dir() and docu_out.resolve() != out_dir.resolve():
+                synced_names = ("douyin_publish_info.txt", "wechat_publish_info.txt", "publish_meta.json")
+                for fname in synced_names:
+                    src_f = docu_out / fname
+                    if src_f.is_file():
+                        shutil.copy2(str(src_f), str(out_dir / fname))
+                remaining = [p.name for p in docu_out.iterdir() if p.name not in synced_names]
+                if not remaining:
+                    shutil.rmtree(docu_out, ignore_errors=True)
             pub_path = out_dir / "douyin_publish_info.txt"
             text = pub_path.read_text(encoding="utf-8") if pub_path.is_file() else ""
         elif pipeline == "y2d":

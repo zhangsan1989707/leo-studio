@@ -121,6 +121,7 @@ def _launch_task_thread(rec: TaskRecord) -> None:
     def _runner() -> None:
         env = os.environ.copy()
         env["PYTHONUNBUFFERED"] = "1"
+        env["PATH"] = f"/opt/homebrew/bin:/usr/local/bin:{env.get('PATH', '')}"
         try:
             with _TASK_LOCK:
                 cmd_line = f"$ {' '.join(rec.cmd)}"

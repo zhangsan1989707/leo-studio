@@ -112,7 +112,7 @@ def resolve_out_dir(slug: str) -> tuple[Path, bool, bool, str]:
     if arch_match is not None:
         return arch_match, False, False, "archived"
     docu_dir = DOCU_OUT_DIR / slug
-    if not std_exists and docu_dir.is_dir():
+    if not std_exists and (docu_dir.is_dir() or (DOCU_EPISODES_DIR / slug / "script.json").is_file()):
         return docu_dir, False, False, "pending"
     return std_dir, False, False, "pending"
 

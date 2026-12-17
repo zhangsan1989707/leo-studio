@@ -324,17 +324,17 @@ def _build_platform_insights(
         pm = plat_lookup.get("wechat_mp", {"shortName": "公众号", "color": "#f5c518"})
         if mp["deepMedViews"] is not None and mp["toolsMedViews"] is not None:
             mult = round(mp["deepMedViews"] / mp["toolsMedViews"], 1) if mp["toolsMedViews"] > 0 else None
-            headline = "新闻资讯主攻破圈拉量，工作日 20:00 补发技术类提转发"
-            metric_tag = f"新闻中位 {int(mp['deepMedViews'])}读 vs 技术 {int(mp['toolsMedViews'])}读"
+            headline = "早间精品单更（周 3–4 篇），停发纯工具配置文，字数压至 1800–2600 字"
+            metric_tag = f"热点中位 {int(mp['deepMedViews'])}读 vs 工具 {int(mp['toolsMedViews'])}读"
             finding = (
-                f"新闻资讯/深度热点中位阅读是技术工具类的 {mult} 倍"
-                + (f"（头部 2 篇贡献 {mp['top2Share']}% 阅读）" if mp["top2Share"] is not None else "")
-                + (f"；技术类转发率达 {mp['toolsShareRate']}%（高于新闻类 {mp['deepShareRate']}%），适合晚间 20:00 补发。" if mp["toolsShareRate"] is not None and mp["deepShareRate"] is not None else "。")
+                f"大厂危机/深度热点中位阅读是工具实测类的 {mult} 倍"
+                + (f"（头部 2 篇贡献 {mp['top2Share']}% 流量）" if mp["top2Share"] is not None else "")
+                + "；纯开发工具近 30 天 0 篇破圈，4000+ 长文拖累完读率与流量主底部广告曝光。"
             )
         else:
-            headline = "新闻资讯主攻早间破圈，工作日 20:00 补发技术类"
+            headline = "早间精品单更（周 3–4 篇），聚焦大众实体危机与高完读短深文"
             metric_tag = f"共追踪 {mp['count']} 篇"
-            finding = "同步公众号后台阅读与转发数据后，将自动校准早间新闻热点与晚间技术类表现。"
+            finding = "同步公众号后台阅读与转发数据后，将自动校准大众实体危机类与国内大厂争议类表现。"
         insights.append({
             "platform": "wechat_mp",
             "name": pm["shortName"],
@@ -342,7 +342,7 @@ def _build_platform_insights(
             "headline": headline,
             "metricTag": metric_tag,
             "finding": finding,
-            "action": "工作日双更（08:00–10:00 新闻资讯 + 20:00 技术实操），周六/周日单更 1 篇新闻资讯。",
+            "action": "固定 08:00–09:00 BJT 单更（60%大众实体危机 + 30%国内大厂争议 + 10%零代码避坑，1800–2600字）；纯工具改发抖音，同人物 14 天最多 1 篇。",
         })
 
     # 4. Toutiao (Leohang 独立账号)
@@ -566,16 +566,16 @@ def _build_daily_publishing_brief(
 
     scoped_today_items = today_items if active_filter == "all" else [x for x in today_items if x["platform"] == active_filter]
 
-    # 配额策略：抖音与视频号每天双更（含周末）；公众号工作日双更/周末单更；头条号每日 1 篇
+    # 配额策略：抖音与视频号每天双更（含周末）；公众号早间精品单更（每天最多 1 篇、每周 3–4 篇）；头条号每日 1 篇
     today_is_weekend = now_bjt.weekday() >= 5
     tomorrow_is_weekend = tomorrow_bjt_dt.weekday() >= 5
 
     def _platform_quota(pid: str, is_weekend: bool) -> int:
-        if pid == "toutiao":
+        if pid in ("toutiao", "wechat_mp"):
             return 1
         if pid in ("douyin", "wechat_channels"):
             return 2
-        return 1 if is_weekend else 2
+        return 1
 
     platform_summary: list[dict[str, Any]] = []
     today_done_by_plat: dict[str, int] = {}
@@ -614,17 +614,14 @@ def _build_daily_publishing_brief(
             "statusLabel": st_label,
         })
 
-    if today_is_weekend:
-        if active_filter in ("douyin", "wechat_channels"):
-            cadence_tag = "周末双更"
-        elif active_filter == "wechat_mp":
-            cadence_tag = "周末单更"
-        elif active_filter == "toutiao":
-            cadence_tag = "日更 1 篇"
-        else:
-            cadence_tag = "周末 · 视频双更/公众号单更"
+    if active_filter in ("douyin", "wechat_channels"):
+        cadence_tag = "周末双更" if today_is_weekend else "每天双更"
+    elif active_filter == "wechat_mp":
+        cadence_tag = "早间精品单更（周 3–4 篇）"
+    elif active_filter == "toutiao":
+        cadence_tag = "日更 1 篇"
     else:
-        cadence_tag = "日更 1 篇" if active_filter == "toutiao" else "工作日双更"
+        cadence_tag = "视频双更 / 公众号·头条单更"
 
     today_published = {
         "dateBjt": today_bjt,
@@ -671,8 +668,8 @@ def _build_daily_publishing_brief(
             if pid == "toutiao":
                 lbl = f"今日 {today_bjt}（周{_WEEKDAYS_CN[now_bjt.weekday()]} · 日更 1 篇）"
                 badge = "今日首推"
-            elif p_today_quota == 1:
-                lbl = f"今日 {today_bjt}（周{_WEEKDAYS_CN[now_bjt.weekday()]} · 周末单更）"
+            elif pid == "wechat_mp":
+                lbl = f"今日 {today_bjt}（周{_WEEKDAYS_CN[now_bjt.weekday()]} · 早间精品单更）"
                 badge = "今日首推"
             elif done_cnt == 0:
                 lbl = f"今日 {today_bjt}（周{_WEEKDAYS_CN[now_bjt.weekday()]} · {'周末双更' if today_is_weekend else '双更'} 0/2）"
@@ -684,9 +681,9 @@ def _build_daily_publishing_brief(
         if pid == "toutiao":
             lbl = f"明日 {tomorrow_bjt}（周{_WEEKDAYS_CN[tomorrow_bjt_dt.weekday()]} · 日更 1 篇）"
             badge = "明日首推"
-        elif p_tomorrow_quota == 1:
-            lbl = f"明日 {tomorrow_bjt}（周{_WEEKDAYS_CN[tomorrow_bjt_dt.weekday()]} · 周末单更）"
-            badge = "周末首推"
+        elif pid == "wechat_mp":
+            lbl = f"明日 {tomorrow_bjt}（周{_WEEKDAYS_CN[tomorrow_bjt_dt.weekday()]} · 早间精品单更）"
+            badge = "明日首推"
         else:
             lbl = f"明日 {tomorrow_bjt}（周{_WEEKDAYS_CN[tomorrow_bjt_dt.weekday()]} · {'周末双更' if tomorrow_is_weekend else '工作日双更'}）"
             badge = "明日首推"
@@ -1127,15 +1124,28 @@ def _build_daily_publishing_brief(
             "warning": "" if ready_wx_count > 0 else "当前视频号待发队列无已渲染成片，建议提前准备素材并渲染",
         })
 
-    # 2c. 公众号推荐：以新闻资讯为主，工作日双更（08:00–10:00 新闻资讯 + 20:00 技术类），周六/周日单更 1 篇新闻资讯
+    # 2c. 公众号推荐（2026-12-17 30天数据铁律）：固定早间 08:00–09:00 BJT 精品单更（每周 3–4 篇），
+    # 60% 大众实体危机 + 30% 国内大厂争议 + 10% 零代码避坑；停发纯开发工具文；1800–2600 字甜蜜区 + 14 天实体防疲劳
     if active_filter in ("all", "wechat_mp"):
         mp_target_day, mp_target_date, mp_target_label, mp_primary_badge, mp_quota, mp_rem, mp_is_wknd = _target_for_platform("wechat_mp")
-        mp_g = growth["wechat_mp"]
 
-        # 判断今日已发/已推文章中，新闻资讯槽与技术类槽分别是否已完成
+        # 近 14 天公众号已发实体池（防同类人物/子议题高频重复导致阅读断崖）
+        cutoff_14d_bjt = (now_bjt - timedelta(days=14)).strftime("%Y-%m-%d")
+        _mp_fatigue_entities = ("黄仁勋", "马斯克", "巴菲特", "得州", "电网", "电荒", "机房", "英伟达", "openai", "deepseek")
+        recent_14d_entity_counts: dict[str, int] = {}
+        for it in all_items:
+            if it.get("platform") != "wechat_mp":
+                continue
+            pub_d = _bjt_date_from_str(str(it.get("publishedAt") or it.get("publishedDate") or ""), assume_bjt=True)
+            if not pub_d or pub_d < cutoff_14d_bjt:
+                continue
+            it_title_low = str(it.get("title") or "").lower()
+            for ent in _mp_fatigue_entities:
+                if ent in it_title_low:
+                    recent_14d_entity_counts[ent] = recent_14d_entity_counts.get(ent, 0) + 1
+
         mp_today_items = [x for x in today_items if x["platform"] == "wechat_mp"]
-        mp_today_news_done = any(x.get("category") not in ("工具实测", "开源工具") for x in mp_today_items)
-        mp_today_tech_done = any(x.get("category") in ("工具实测", "开源工具") for x in mp_today_items)
+        mp_today_done = len(mp_today_items) >= 1
 
         news_cands: list[dict[str, Any]] = []
         tech_cands: list[dict[str, Any]] = []
@@ -1167,11 +1177,21 @@ def _build_daily_publishing_brief(
             cat = _normalize_category(track, title)
             is_tech = (track in ("ai_tools_config", "model_review") or cat in ("工具实测", "开源工具"))
 
+            # 读取正文字数（1800–2600 字甜蜜区，>2800 字预警）
+            md_path = ROOT_DIR / "articles" / art["slug"] / "article.md"
+            wc = 0
+            if md_path.is_file():
+                try:
+                    md_raw = md_path.read_text(encoding="utf-8")
+                    wc = len(re.findall(r"[\u4e00-\u9fff]|[A-Za-z0-9]+", md_raw))
+                except Exception:
+                    wc = 0
+
             sc = 0.0
-            reasons = []
+            reasons: list[str] = []
             if is_sched_target:
                 sc += 180.0
-                slot = art.get("scheduleSlotBjt") or ("20:00" if is_tech else "08:30")
+                slot = art.get("scheduleSlotBjt") or "08:30"
                 day_word = "今日" if mp_target_day == "today" else "明日"
                 reasons.append(f"已排期{day_word}北京时间 {mp_target_date} {slot}")
             elif mp_target_day == "tomorrow" and is_sched_today:
@@ -1197,37 +1217,48 @@ def _build_daily_publishing_brief(
             has_crisis = bool(_MP_VIRAL_CRISIS_RE.search(title)) or any(k in title_low for k in _MP_CRISIS_KEYWORDS)
             has_bigtech = any(k in title_low for k in _MP_BIGTECH_ENTITIES)
             if not is_tech:
-                sc += 25.0
+                sc += 30.0
                 if has_crisis:
                     sc += 26.0
-                    reasons.append("命中新闻资讯 4k–8k 爆款「危机升级」标题结构")
-                if has_bigtech:
+                    reasons.append("命中 4k–8k 爆款「大众实体 + 危机升级」标题结构")
+                elif has_bigtech:
                     sc += 14.0
-                    if not has_crisis:
-                        reasons.append("命中大厂/行业突发热点，具备推荐流拉新潜力")
+                    reasons.append("命中大众可感知大厂/行业热点，具备推荐流拉新潜力")
             else:
-                if any(k in title_low for k in ("实测", "agent", "mcp", "开源", "配置", "指南", "选型", "工作流")):
-                    sc += 16.0
-                    reasons.append("契合晚间 20:00 技术实操槽位（高转发沉淀）")
+                sc -= 55.0
+                reasons.append("【30天铁律降权】纯工具配置文仅占 4.5% 流量，建议改发抖音 50s 视频")
+
+            # 字数甜蜜区加减分
+            if 1800 <= wc <= 2600:
+                sc += 15.0
+                reasons.append(f"正文 {wc} 字，命中 1800–2600 字高完读/高收益甜蜜区")
+            elif wc > 2800:
+                sc -= 15.0
+                reasons.append(f"正文 {wc} 字偏长（>2800 字拖累完读与底部广告曝光），发前建议精简")
+
+            # 14 天实体防疲劳检测
+            fatigued = [ent for ent in _mp_fatigue_entities if ent in title_low and recent_14d_entity_counts.get(ent, 0) >= 1]
+            if fatigued:
+                sc -= 18.0
+                reasons.append(f"【14天防疲劳】近14天已发过「{'/'.join(fatigued[:2])}」，非重大反转建议错开")
 
             if has_cover:
                 sc += 12.0
             tier = str(art.get("tier") or "")
             if tier == "A":
                 sc += 15.0
-                if len(reasons) < 3:
-                    reasons.append("A 级核心选题")
             elif tier == "B":
                 sc += 8.0
             art_score = _safe_num(art.get("score"))
             if art_score and art_score > 0:
                 sc += min(20.0, art_score / 5.0)
 
-            mp_tip = (
-                f"固定晚间 20:00 BJT 推送，文末配实操清单/关键词回复，放大技术类 {mp_g.get('toolsShareRate') or 5.0}% 高转发优势"
-                if is_tech
-                else "优先早间 08:00–10:00 BJT 推送；核对「主体突发 + 危机升级」标题，前三段直抛冲突与数据"
-            )
+            if is_tech:
+                mp_tip = "纯开发工具/配置文建议直接改发抖音 50 秒开源平替短视频，避免稀释公众号推荐权重"
+            elif wc > 2800:
+                mp_tip = f"当前 {wc} 字，发前先压到 1800–2600 字（保留首屏150字冲击+中段表格+文末扣1/扣2），早间 08:00–09:00 BJT 推送"
+            else:
+                mp_tip = "固定早间 08:00–09:00 BJT 推送；首屏 150 字抛数字与切身后果，中段配对比表，文末放强立场扣1/扣2投票"
             cand = {
                 "kind": "article",
                 "slug": art["slug"],
@@ -1252,59 +1283,31 @@ def _build_daily_publishing_brief(
         news_cands.sort(key=lambda x: x["score"], reverse=True)
         tech_cands.sort(key=lambda x: x["score"], reverse=True)
 
-        mp_slots: list[dict[str, Any]] = []
-        if mp_is_wknd:
-            # 周六/周日仅发 1 篇，优先新闻资讯
-            weekend_pick = news_cands[0] if news_cands else (tech_cands[0] if tech_cands else None)
-            mp_slots.append({
-                "slotId": "weekend_news",
-                "slotLabel": "周末单更 · 新闻资讯",
-                "timeWindow": "09:00–11:00 BJT",
-                "done": False,
-                "candidate": weekend_pick,
-                "emptyHint": "当前无待发新闻资讯草稿，建议去「事件与观点」现采 1 篇突发热点",
-            })
-            mp_primary = weekend_pick
-            mp_backups = (news_cands[1:3] + tech_cands[:1])[:2]
-            mix_hint = "周末（周六/周日）仅发 1 篇，优先新闻资讯/突发热点拉推荐流"
-            mp_window = "09:00–11:00 BJT（周末单更）"
-        else:
-            # 工作日双更：槽位1 早间新闻资讯 + 槽位2 晚 20:00 技术类
-            news_done = (mp_target_day == "today" and mp_today_news_done)
-            tech_done = (mp_target_day == "today" and mp_today_tech_done)
-            news_pick = None if news_done else (news_cands[0] if news_cands else None)
-            tech_pick = None if tech_done else (tech_cands[0] if tech_cands else None)
-            mp_slots.append({
+        slot_done = (mp_target_day == "today" and mp_today_done)
+        morning_pick = None if slot_done else (news_cands[0] if news_cands else None)
+        mp_slots: list[dict[str, Any]] = [
+            {
                 "slotId": "morning_news",
-                "slotLabel": "主推 · 新闻资讯",
-                "timeWindow": "08:00–10:00 BJT",
-                "done": news_done,
-                "doneLabel": "今日新闻资讯已发/已推",
-                "candidate": news_pick,
-                "emptyHint": "暂无待发新闻资讯草稿，建议去「事件与观点」现采 1 篇大厂/行业突发热点（勿用技术文顶早间槽）",
-            })
-            mp_slots.append({
-                "slotId": "evening_tech",
-                "slotLabel": "次推 · 技术实操",
-                "timeWindow": "20:00 BJT",
-                "done": tech_done,
-                "doneLabel": "今日 20:00 技术文已发/已推",
-                "candidate": tech_pick,
-                "emptyHint": "暂无待发技术/工具实测草稿，可从爆款选题库或开源工具线补 1 篇",
-            })
-            mp_primary = news_pick or tech_pick
-            used_slugs = {c["slug"] for c in (news_pick, tech_pick) if c}
-            mp_backups = [c for c in (news_cands + tech_cands) if c["slug"] not in used_slugs][:2]
-            mix_hint = "工作日双更：早间 08:00–10:00 主发新闻资讯破圈，晚 20:00 补发 1 篇技术类提转发"
-            mp_window = "08:00–10:00 新闻 + 20:00 技术（工作日双更）"
+                "slotLabel": "早间精品单更 · 大众危机/大厂争议",
+                "timeWindow": "08:00–09:00 BJT",
+                "done": slot_done,
+                "doneLabel": "今日公众号早间单更已完成",
+                "candidate": morning_pick,
+                "emptyHint": "暂无待发大众实体危机/国内大厂争议草稿（宁缺毋滥，勿用纯工具文顶槽）",
+            }
+        ]
+        mp_primary = morning_pick
+        used_slugs = {morning_pick["slug"]} if morning_pick else set()
+        mp_backups = [c for c in news_cands if c["slug"] not in used_slugs][:2]
+        mix_hint = "每周 3–4 篇早间精品单更（08:00–09:00 BJT）：60%大众实体危机 + 30%国内大厂争议 + 10%零代码避坑；1800–2600 字，纯开发工具改发抖音"
+        mp_window = "08:00–09:00 BJT（每周 3–4 篇单更）"
 
         mp_warning = ""
         if target_scheduled_count > mp_quota:
             day_word = "今日" if mp_target_day == "today" else "明日"
-            mode_word = "周末单更 1 篇" if mp_is_wknd else "工作日双更 2 篇"
-            mp_warning = f"{day_word}（{mp_target_date}）排期超额：同日排期 {target_scheduled_count} 篇，超出{mode_word}上限，请错开排期"
+            mp_warning = f"{day_word}（{mp_target_date}）排期超额：同日排期 {target_scheduled_count} 篇，超出单更 1 篇上限，请错开排期"
         elif ready_mp_count == 0:
-            mp_warning = "当前无已排版或已推草稿箱的待发文章，建议先完成 1 篇新闻资讯排版"
+            mp_warning = "当前无已排版或已推草稿箱的待发文章，建议先打磨 1 篇 1800–2600 字大众科技危机文"
 
         tomorrow_platforms.append({
             "platform": "wechat_mp",

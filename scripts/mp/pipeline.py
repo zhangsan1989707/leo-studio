@@ -95,17 +95,19 @@ def validate_article(
     if any(k in template.lower() for k in ("dark", "night", "暗黑", "暗夜")):
         errors.append(f"禁止使用全局深色暗夜模板 ({template})，请改用 modern_minimal")
 
-    # 3. 正文字数与分级匹配
+    # 3. 正文字数与高完读/高收益甜蜜区匹配（2026-12-17 30天数据固化：1800–2600 字）
     word_count = count_chinese_and_words(md)
     if kind == "article":
         if word_count < 600:
             errors.append(f"正文字数过短（当前 {word_count} 字），无法满足流量主广告位与完读要求")
-        elif tier == "A" and word_count < 2000:
-            warnings.append(f"A 级深度文当前 {word_count} 字，建议 2500–4000 字以放满文中广告位")
-        elif tier == "A" and word_count > 4500:
-            warnings.append(f"A 级深度文当前 {word_count} 字，偏长，建议精简至 4000 字以内")
-        elif tier == "B" and (word_count < 1200 or word_count > 3000):
-            warnings.append(f"B 级搜索常青文当前 {word_count} 字，建议 1500–2500 字")
+        elif word_count > 2800:
+            warnings.append(
+                f"正文当前 {word_count} 字，超出 1800–2600 字高完读甜蜜区（>2800 字易拉低完读率与底部/留言区广告曝光，拖累流量主收益），建议精简压缩"
+            )
+        elif tier == "A" and word_count < 1600:
+            warnings.append(f"A 级深度文当前 {word_count} 字，建议控制在 1800–2600 字以兼顾文中/底部广告曝光与高完读率")
+        elif tier == "B" and word_count < 1400:
+            warnings.append(f"B 级图文当前 {word_count} 字，建议控制在 1500–2200 字")
 
     # 4. 内部词/路径泄漏拦截
     for pat, msg in FORBIDDEN_LEAK_PATTERNS:
@@ -200,18 +202,45 @@ def validate_article(
     if isinstance(score, (int, float)) and score < 60:
         errors.append(f"选题评分 {score} 分低于 60 分门槛，不建议投入写作")
     if track == "ai_tools_config" and kind == "article":
+        warnings.append(
+            "【30天数据红线】纯开发工具/配置实测类近30天仅占公众号 4.5% 流量（中位 36–40 读、0 篇破圈），建议改发抖音 50 秒开源平替短视频；公众号仅保留大众零代码避坑/省钱指南（占比 ≤10%）"
+        )
         if "附" not in title and "配置" not in title and "清单" not in title and "速查" not in title:
-            warnings.append("工具实测类文章建议标题末尾增加「（附配置）」或「（附速查表）」提升搜一搜与收藏率")
+            warnings.append("若确需发大众实用指南，建议标题末尾增加「（附清单）」或「（附速查表）」提升收藏率")
     elif track == "bigtech_capital" and kind == "article" and title:
         crisis_cues = ("！", "？", "比", "突发", "警报", "暴跌", "蒸发", "叫停", "重磅", "惊现", "突砍", "连夜", "紧急", "反超")
         if not any(c in title for c in crisis_cues):
             warnings.append("科技深度类标题偏平淡，建议采用「权威主体紧急动作 + 递进危机悬念」结构以拉升看一看推荐点击")
 
-    # 10. 75% 位置清单/代码块检查（启发式）
+    # 10. 75% 位置清单/代码块/时间线检查（启发式）
     if kind == "article" and word_count >= 1200:
         tail_half = md[len(md) // 2 :]
-        if "```" not in tail_half and "| ---" not in tail_half and "|---" not in tail_half and "清单" not in tail_half:
-            warnings.append("正文后半段（75%位置）未检测到表格/代码块/速查清单，建议补一块「一屏可抄」收藏模块")
+        if (
+            "```" not in tail_half
+            and "| ---" not in tail_half
+            and "|---" not in tail_half
+            and "清单" not in tail_half
+            and "时间线" not in tail_half
+        ):
+            warnings.append("正文后半段（75%位置）未检测到表格/时间线/代码块/速查清单，建议补一块「一屏可抄或一屏时间线」收藏模块")
+
+    # 11. 热点四法：结尾「争议站队 / 二选一投票」闭环检查（启发式）
+    if kind == "article" and word_count >= 1000:
+        tail_end = md[-450:]
+        stance_cues = ("扣1", "扣 1", "扣2", "扣 2", "站哪边", "站队", "选A", "选 A", "二选一", "A还是B", "评论区", "留言区")
+        if not any(c in tail_end for c in stance_cues):
+            warnings.append(
+                "结尾未检测到「二选一站队 / 扣1扣2」互动钩子，建议结合文章核心争议点补 1 个 5 秒可回复的站队投票，拉高评论率与留言区广告曝光"
+            )
+
+    # 12. 热点四法：大咖原话 / 高赞观点佐证提示（仅针对大厂热点深度文）
+    if kind == "article" and track == "bigtech_capital" and word_count >= 1000:
+        has_quote = any(q in md for q in ("“", "「", "\n> "))
+        has_voice_cue = any(v in md for v in ("原话", "直言", "反驳", "高赞", "网友", "争议", "一派", "另一派"))
+        if not has_quote and not has_voice_cue:
+            warnings.append(
+                "大厂热点文未检测到明显大咖原话/高赞神评引用，建议采 2–3 条跨平台高赞原话或神比喻（占比 ≤20%）嵌入开场第一拍与中段划线金句"
+            )
 
     stats = {
         "wordCount": word_count,
@@ -269,7 +298,7 @@ def derive_article_from_episode(ep_slug: str, target_slug: str | None = None) ->
         "sourceUrl": "",
         "score": 80,
         "scheduleDateBjt": "",
-        "scheduleSlotBjt": "20:30",
+        "scheduleSlotBjt": "08:30",
         "hasRealPersonOrEvent": mp_track == "bigtech_capital",
         "cover": {
             "bgImage": copied_imgs[0] if copied_imgs else "",
@@ -504,7 +533,7 @@ def migrate_legacy_dir(source_dir: Path, slug: str, track: str = "bigtech_capita
         "sourceUrl": "",
         "score": 85,
         "scheduleDateBjt": schedule_date,
-        "scheduleSlotBjt": "20:30",
+        "scheduleSlotBjt": "08:30",
         "hasRealPersonOrEvent": track == "bigtech_capital",
         "cover": {
             "bgImage": copied_imgs[0] if copied_imgs else "",

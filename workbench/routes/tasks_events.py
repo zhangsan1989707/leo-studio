@@ -59,9 +59,21 @@ def _on_episode_task_done(slug: str) -> Any:
     return _cb
 
 
+def _read_workbench_version() -> str:
+    pkg_path = ROOT_DIR / "package.json"
+    try:
+        data = json.loads(pkg_path.read_text(encoding="utf-8"))
+        if isinstance(data, dict) and data.get("version"):
+            return str(data["version"])
+    except Exception:
+        pass
+    return "2.0.0"
+
+
 async def get_bootstrap(request: web.Request) -> web.Response:
     """静态字典配置（强缓存），不再随 overview 重复下发。"""
     payload = {
+        "version": _read_workbench_version(),
         "bgmCatalog": _load_bgm_catalog(),
         "themes": THEMES_INFO,
         "voices": get_available_voices(),

@@ -234,12 +234,28 @@ a {
 }
 
 .brand-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 10px;
   font-weight: 500;
   color: var(--muted);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-top: 2px;
+}
+
+.brand-version {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  padding: 0 5px;
+  line-height: 16px;
+  border-radius: var(--radius-xs);
+  background: var(--accent-dim);
+  color: var(--accent-text);
 }
 
 .nav-group {

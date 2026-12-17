@@ -1,3 +1,9 @@
+declare global {
+  const __WORKBENCH_VERSION__: string;
+  const __WORKBENCH_COMMIT__: string;
+  const __WORKBENCH_BUILT_AT__: string;
+}
+
 export type TopicGrade = 'S' | 'A' | 'B' | 'C' | 'D';
 
 export interface TopicScoreCard {

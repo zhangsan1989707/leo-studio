@@ -1,6 +1,6 @@
 {
   "name": "leo-studio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "AI 科技科普短视频自动化流水线 (Gemini/AI + Edge-TTS + Remotion + FFmpeg)",
   "private": true,
   "scripts": {

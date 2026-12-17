@@ -172,7 +172,13 @@ export const App: React.FC = () => {
           <div className="brand-mark">LEO</div>
           <div className="flex-1">
             <div className="brand-title">Leo自媒体工作台</div>
-            <div className="brand-sub">CONTENT SOP</div>
+            <div
+              className="brand-sub"
+              title={`Leo Studio v${__WORKBENCH_VERSION__} · commit ${__WORKBENCH_COMMIT__} · 构建于 ${__WORKBENCH_BUILT_AT__}`}
+            >
+              <span>CONTENT SOP</span>
+              <span className="brand-version">v{__WORKBENCH_VERSION__}</span>
+            </div>
           </div>
           <button
             type="button"

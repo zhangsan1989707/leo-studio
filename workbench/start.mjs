@@ -19,11 +19,28 @@ const SERVER_PY = path.join(__dirname, 'server.py');
 const buildOnly = process.argv.includes('--build-only');
 const watchMode = process.argv.includes('--watch');
 
+function resolveBuildMeta() {
+  let version = '2.0.0';
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
+    if (pkg?.version) version = String(pkg.version);
+  } catch { /* ignore */ }
+  let commit = 'dev';
+  try {
+    const res = spawnSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: path.join(__dirname, '..'), encoding: 'utf8' });
+    if (res.status === 0 && res.stdout.trim()) commit = res.stdout.trim();
+  } catch { /* ignore */ }
+  const now = new Date();
+  const builtAt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  return { version, commit, builtAt };
+}
+
 async function buildFrontend() {
   fs.rmSync(path.join(DIST_DIR, 'chunks'), { recursive: true, force: true });
   fs.rmSync(path.join(DIST_DIR, 'app.js.map'), { force: true });
   fs.mkdirSync(DIST_DIR, { recursive: true });
 
+  const buildMeta = resolveBuildMeta();
   const buildId = Date.now().toString(36);
   const html = fs
     .readFileSync(path.join(WEB_DIR, 'index.html'), 'utf8')
@@ -53,18 +70,21 @@ async function buildFrontend() {
     sourcemap: watchMode,
     define: {
       'process.env.NODE_ENV': watchMode ? '"development"' : '"production"',
+      __WORKBENCH_VERSION__: JSON.stringify(buildMeta.version),
+      __WORKBENCH_COMMIT__: JSON.stringify(buildMeta.commit),
+      __WORKBENCH_BUILT_AT__: JSON.stringify(buildMeta.builtAt),
     },
   };
 
   if (watchMode) {
     const ctx = await esbuild.context(buildOptions);
     await ctx.watch();
-    console.log('👀 工作台前端热构建监听已开启');
+    console.log(`👀 工作台前端热构建监听已开启 (v${buildMeta.version} · ${buildMeta.commit})`);
   } else {
     await esbuild.build(buildOptions);
     const appKb = (fs.statSync(path.join(DIST_DIR, 'app.js')).size / 1024).toFixed(1);
     const cssKb = (fs.statSync(path.join(DIST_DIR, 'styles.css')).size / 1024).toFixed(1);
-    console.log(`✅ 工作台前端打包完成 -> workbench/dist/ (app.js ${appKb}KB, styles.css ${cssKb}KB)`);
+    console.log(`✅ 工作台前端打包完成 v${buildMeta.version} (${buildMeta.commit}) -> workbench/dist/ (app.js ${appKb}KB, styles.css ${cssKb}KB)`);
   }
 }
 

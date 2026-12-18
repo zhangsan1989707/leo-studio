@@ -144,7 +144,7 @@ class TestS133ExperimentDecisionLoop(unittest.TestCase):
                 seeded = _seed_douyin_samples(db)
                 app = _make_app(db, tmp_path)
 
-                # 1. Create and run experiment on douyin
+                # 1. Create and start experiment on douyin (deterministic actual_started_at before 2026-12-10 snapshots)
                 st, body = await _dispatch(
                     app,
                     "POST",
@@ -156,7 +156,7 @@ class TestS133ExperimentDecisionLoop(unittest.TestCase):
                         "primary_metric": "views",
                         "hypothesis": "数据反差开场提升播放量 >= 1.3x",
                         "min_sample_per_arm": 3,
-                        "status": "running",
+                        "status": "draft",
                         "start_at": "2026-12-01T00:00:00Z",
                         "end_at": "2026-12-31T23:59:59Z",
                         "actor": "leo",
@@ -164,6 +164,14 @@ class TestS133ExperimentDecisionLoop(unittest.TestCase):
                 )
                 self.assertEqual(st, 201)
                 exp_id = body["experiment"]["experiment_id"]
+
+                st, _ = await _dispatch(
+                    app,
+                    "POST",
+                    f"/api/growth/experiments/{exp_id}/transition",
+                    {"action": "start", "actor": "leo", "actual_started_at": "2026-12-01T00:00:00Z"},
+                )
+                self.assertEqual(st, 200)
 
                 # 2. Assign 3 control + 3 treatment samples
                 for arm in ("control", "treatment"):

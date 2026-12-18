@@ -219,6 +219,8 @@ class TestS132ExperimentWorkbenchAPI(unittest.TestCase):
                         "hypothesis": "数据反差开场提升播放量 >= 1.3x",
                         "min_sample_per_arm": 3,
                         "status": "draft",
+                        "start_at": "2026-12-01T00:00:00Z",
+                        "end_at": "2026-12-31T23:59:59Z",
                         "actor": "leo",
                     },
                 )
@@ -227,12 +229,12 @@ class TestS132ExperimentWorkbenchAPI(unittest.TestCase):
                 exp_id = exp["experiment_id"]
                 self.assertEqual(exp["status"], "draft")
 
-                # 5. Transition draft -> running
+                # 5. Transition draft -> running (deterministic actual_started_at before 2026-12-10 snapshots)
                 status, body = await _dispatch(
                     app,
                     "POST",
                     f"/api/growth/experiments/{exp_id}/transition",
-                    {"action": "start", "actor": "leo"},
+                    {"action": "start", "actor": "leo", "actual_started_at": "2026-12-01T00:00:00Z"},
                 )
                 self.assertEqual(status, 200)
                 self.assertEqual(body["experiment"]["status"], "running")

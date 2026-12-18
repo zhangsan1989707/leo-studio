@@ -26,6 +26,10 @@ from .market_signal_service import (
     synthesize_opportunities_from_signals,
 )
 from .publish_decision_engine import generate_daily_publish_decision
+from .snapshot_eligibility import (
+    resolve_eligible_experiment_snapshot,
+    validate_experiment_snapshot_for_binding,
+)
 from .sync_bridge import sync_snapshots_and_refresh_baselines
 from .track_discovery_engine import bootstrap_foundational_tracks
 
@@ -155,21 +159,6 @@ def sync_and_refresh_growth_state(
 _VALID_AUTO_BIND_WINDOWS = frozenset({"t_24h", "t_72h", "t_7d"})
 
 
-def _parse_iso_utc(raw: Optional[str]) -> Optional[datetime]:
-    if not raw or not str(raw).strip():
-        return None
-    text = str(raw).strip()
-    if text.endswith("Z"):
-        text = text[:-1] + "+00:00"
-    try:
-        dt = datetime.fromisoformat(text)
-    except ValueError:
-        return None
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
-    return dt.astimezone(timezone.utc)
-
-
 def auto_bind_experiment_snapshots(
     db: GrowthDB,
     *,
@@ -180,7 +169,8 @@ def auto_bind_experiment_snapshots(
     """Auto-bind eligible observation snapshots to active running experiment assignments.
 
     - Safe on 0001 legacy databases (returns lifecycle_ready=False without writes).
-    - Enforces platform-isolated primary_metric non-NULL check before binding.
+    - Uses unified `resolve_eligible_experiment_snapshot` / `validate_experiment_snapshot_for_binding`
+      across both auto-bind and `ready_to_evaluate` sample counting.
     - Appends immutable `snapshot_auto_bound` audit events and reports experiments
       that now satisfy `min_sample_per_arm` for formal evaluation.
     """
@@ -249,12 +239,8 @@ def auto_bind_experiment_snapshots(
         exp_plat = str(exp["platform"])
         primary_metric = str(exp["primary_metric"])
         min_n = int(exp["min_sample_per_arm"] or 1)
-        raw_actual_start = str(exp.get("actual_started_at") or "").strip()
-        raw_fallback_start = str(exp.get("start_at") or "").strip()
-        raw_effective_start = raw_actual_start if raw_actual_start else raw_fallback_start
-        effective_start_dt = _parse_iso_utc(raw_effective_start)
         try:
-            metric_col = validate_platform_primary_metric(exp_plat, primary_metric).name
+            validate_platform_primary_metric(exp_plat, primary_metric)
         except Exception:
             continue
 
@@ -265,7 +251,7 @@ def auto_bind_experiment_snapshots(
                 FROM experiment_assignments a
                 JOIN content_publications p ON p.pub_id = a.pub_id
                 WHERE a.experiment_id = ?
-                  AND a.assignment_status = 'enrolled'
+                  AND a.assignment_status IN ('enrolled', 'published')
                   AND a.obs_snapshot_id IS NULL
                   AND a.pub_id IS NOT NULL
                   AND p.platform = ?
@@ -277,46 +263,16 @@ def auto_bind_experiment_snapshots(
             for ar in pending_rows:
                 assign_id = int(ar["assignment_id"])
                 pub_id = str(ar["pub_id"])
-                # Fetch all target-window snapshots for this pub_id and rank strictly by UTC datetime
-                # (with snapshot_id DESC tie-breaker), NEVER by SQLite raw text order.
-                # Fail closed if any snapshot has unparseable captured_at, and NEVER fall back to an
-                # older non-NULL snapshot if the UTC-latest snapshot has NULL primary metric.
-                snap_rows = conn.execute(
-                    f"""
-                    SELECT snapshot_id, captured_at, {metric_col} AS metric_val
-                    FROM publication_metrics_snapshots
-                    WHERE pub_id = ?
-                      AND obs_window = ?
-                    """,
-                    (pub_id, win),
-                ).fetchall()
-                if not snap_rows:
-                    skipped_count += 1
-                    continue
-                parsed_snaps: List[tuple[datetime, Any]] = []
-                has_malformed_ts = False
-                for sr in snap_rows:
-                    sr_dt = _parse_iso_utc(sr["captured_at"])
-                    if sr_dt is None:
-                        has_malformed_ts = True
-                        break
-                    parsed_snaps.append((sr_dt, sr))
-                if has_malformed_ts or not parsed_snaps:
-                    skipped_count += 1
-                    continue
-                snap_dt, snap_row = max(
-                    parsed_snaps,
-                    key=lambda item: (item[0], int(item[1]["snapshot_id"])),
+                eligible, _reason = resolve_eligible_experiment_snapshot(
+                    conn,
+                    exp=exp,
+                    pub_id=pub_id,
+                    obs_window=win,
                 )
-                if snap_row["metric_val"] is None:
+                if eligible is None:
                     skipped_count += 1
                     continue
-                # Fail-closed time boundary: missing/malformed experiment start time or
-                # pre-start snapshot captured_at MUST be skipped (allow captured_at >= effective_start_at).
-                if effective_start_dt is None or snap_dt < effective_start_dt:
-                    skipped_count += 1
-                    continue
-                snap_id = int(snap_row["snapshot_id"])
+                snap_id = int(eligible["snapshot_id"])
                 exp_repo.bind_observation_snapshot(
                     assignment_id=assign_id,
                     obs_snapshot_id=snap_id,
@@ -360,24 +316,37 @@ def auto_bind_experiment_snapshots(
                 > 0
             )
             if not has_formal_eval:
-                arm_rows = conn.execute(
-                    f"""
-                    SELECT a.arm, COUNT(*) AS valid_n
+                observed_rows = conn.execute(
+                    """
+                    SELECT a.arm, a.pub_id, a.obs_snapshot_id
                     FROM experiment_assignments a
                     JOIN content_publications p ON p.pub_id = a.pub_id
-                    JOIN publication_metrics_snapshots s ON s.snapshot_id = a.obs_snapshot_id
                     WHERE a.experiment_id = ?
                       AND p.platform = ?
                       AND a.assignment_status = 'observed_valid'
-                      AND s.obs_window = ?
-                      AND s.{metric_col} IS NOT NULL
-                    GROUP BY a.arm
+                      AND a.obs_snapshot_id IS NOT NULL
+                    ORDER BY a.assignment_id ASC
                     """,
-                    (exp_id, exp_plat, win),
+                    (exp_id, exp_plat),
                 ).fetchall()
-                arm_counts = {str(r["arm"]): int(r["valid_n"] or 0) for r in arm_rows}
-                c_n = arm_counts.get("control", 0)
-                t_n = arm_counts.get("treatment", 0)
+                arm_counts: Dict[str, int] = {"control": 0, "treatment": 0}
+                for orow in observed_rows:
+                    arm_key = str(orow["arm"])
+                    if arm_key not in arm_counts:
+                        continue
+                    try:
+                        validate_experiment_snapshot_for_binding(
+                            conn,
+                            exp=exp,
+                            pub_id=str(orow["pub_id"]),
+                            obs_snapshot_id=int(orow["obs_snapshot_id"]),
+                            expected_obs_window=win,
+                        )
+                    except ValueError:
+                        continue
+                    arm_counts[arm_key] += 1
+                c_n = arm_counts["control"]
+                t_n = arm_counts["treatment"]
                 if c_n >= min_n and t_n >= min_n:
                     ready_to_evaluate.append(
                         {

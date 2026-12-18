@@ -66,7 +66,11 @@ def _seed_platform_experiment(
         end_at="2026-12-31T23:59:59Z",
         actor="test_runner",
     )
-    svc.start_experiment(experiment_id=exp_id, actor="test_runner")
+    svc.start_experiment(
+        experiment_id=exp_id,
+        actor="test_runner",
+        actual_started_at="2026-12-01T00:00:00Z",
+    )
 
     batch_id = f"batch_{prefix}"
     asset_type = "article" if platform in ("wechat_mp", "toutiao") else "short_video"

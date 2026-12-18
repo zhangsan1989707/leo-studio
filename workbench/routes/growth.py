@@ -34,6 +34,9 @@ from services.growth.services.experiment_lifecycle_service import (
     ExperimentLifecycleService,
     PlatformMetricPolicyError,
 )
+from services.growth.services.snapshot_eligibility import (
+    validate_experiment_snapshot_for_binding,
+)
 from services.growth.services.read_model import (
     _has_experiment_lifecycle_tables,
     get_decision_snapshot_detail,
@@ -672,13 +675,26 @@ def _assign_experiment_sample(
         if obs_snapshot_id is not None:
             if isinstance(obs_snapshot_id, bool) or not isinstance(obs_snapshot_id, int):
                 raise ValueError("obs_snapshot_id 必须为整数")
+            if not clean_pub:
+                raise ValueError("绑定观测快照时必须提供 pub_id")
+            if resolved_platform != str(exp["platform"]):
+                raise ValueError(
+                    f"Sample platform '{resolved_platform}' does not match experiment platform '{exp['platform']}'"
+                )
+            validate_experiment_snapshot_for_binding(
+                conn,
+                exp=exp,
+                pub_id=clean_pub,
+                obs_snapshot_id=obs_snapshot_id,
+                expected_obs_window=(expected_obs_window or "").strip() or None,
+            )
             asgn = repo.assign_sample(
                 experiment_id=experiment_id,
                 platform=resolved_platform,
                 arm=clean_arm,
                 content_id=clean_content,
                 pub_id=clean_pub,
-                assignment_status="published" if clean_pub else "enrolled",
+                assignment_status="published",
                 published_at=published_at,
                 notes=notes,
                 conn=conn,

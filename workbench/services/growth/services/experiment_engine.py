@@ -19,6 +19,9 @@ from .experiment_lifecycle_service import (
     PlatformMetricPolicyError,
     validate_platform_primary_metric,
 )
+from .snapshot_eligibility import (
+    validate_experiment_snapshot_for_binding,
+)
 
 # Authoritative formal decision threshold for S1.3.1 experiment verdicts.
 # Formal (non-interim) evaluations must use this threshold rather than arbitrary caller overrides.
@@ -99,18 +102,18 @@ def evaluate_experiment(
     allow_legacy_non_whitelisted: bool = False,
     conn: Optional[sqlite3.Connection] = None,
 ) -> ExperimentEvaluationResult:
-    """Evaluate an experiment strictly on distinct pub_id rows with consistent obs_window snapshots.
+    """Evaluate an experiment strictly on bound `obs_snapshot_id` rows with unified eligibility.
 
-    - When `obs_window` is provided (e.g. 't_72h', 't_7d'), FIRST ranks all snapshots per pub_id
-      within `s.obs_window = obs_window` by `(s.captured_at DESC, s.snapshot_id DESC)` to pick
-      the true latest snapshot, and ONLY THEN checks whether that latest snapshot's primary metric
-      is non-NULL. If the latest snapshot is NULL, the pub_id is excluded (never falls back to an
-      older non-NULL snapshot).
-    - When `obs_window` is None, evaluates bound `obs_snapshot_id` rows on `observed_valid` assignments
-      and rejects mixed obs_window snapshots across samples.
+    - Only `observed_valid` assignments with a non-NULL `obs_snapshot_id` that passes
+      `validate_experiment_snapshot_for_binding()` are included in formal statistics.
+    - Unbound samples (`obs_snapshot_id IS NULL`) and samples bound to a different `obs_window`
+      are strictly excluded; `evaluate_experiment()` NEVER implicitly resolves or substitutes
+      unbound snapshots.
+    - When `obs_window` is None, rejects mixed bound `obs_window` values across samples and
+      validates every bound `obs_snapshot_id` against the single resolved window.
     - When `conn` is supplied (e.g. inside `GrowthDB.write_tx()`), all reads execute on that exact
       SQLite connection/transaction snapshot so evaluation and persistence see the same sample set.
-    - Gates minimum sample size strictly on `metric_valid_count` (non-NULL primary metric values).
+    - Gates minimum sample size strictly on `metric_valid_count` (eligible non-NULL primary metric values).
     """
     win_ratio = validate_win_ratio(win_ratio)
     if obs_window is not None and obs_window not in VALID_OBS_WINDOWS:
@@ -147,35 +150,39 @@ def evaluate_experiment(
                 raise
 
         resolved_window: Optional[str] = obs_window
+        arm_vals: Dict[str, List[float]] = {"control": [], "treatment": []}
         if obs_window is not None:
-            rows = rd_conn.execute(
-                f"""
-                WITH ranked_snapshots AS (
-                    SELECT
-                        ea.arm,
-                        ea.pub_id,
-                        s.obs_window,
-                        CASE WHEN ({non_null_pred}) THEN ({metric_expr}) ELSE NULL END AS metric_val,
-                        CASE WHEN ({non_null_pred}) THEN 1 ELSE 0 END AS is_metric_valid,
-                        ROW_NUMBER() OVER (
-                            PARTITION BY ea.pub_id
-                            ORDER BY s.captured_at DESC, s.snapshot_id DESC
-                        ) AS rn
-                    FROM experiment_assignments ea
-                    JOIN publication_metrics_snapshots s
-                      ON ea.pub_id = s.pub_id
-                    WHERE ea.experiment_id = ?
-                      AND ea.assignment_status IN ('published', 'observed_valid')
-                      AND ea.pub_id IS NOT NULL
-                      AND s.obs_window = ?
-                )
-                SELECT arm, obs_window, metric_val
-                FROM ranked_snapshots
-                WHERE rn = 1
-                  AND is_metric_valid = 1
+            asgn_rows = rd_conn.execute(
+                """
+                SELECT ea.arm, ea.pub_id, ea.obs_snapshot_id
+                FROM experiment_assignments ea
+                JOIN publication_metrics_snapshots s_bound
+                  ON ea.obs_snapshot_id = s_bound.snapshot_id
+                WHERE ea.experiment_id = ?
+                  AND ea.assignment_status = 'observed_valid'
+                  AND ea.pub_id IS NOT NULL
+                  AND ea.obs_snapshot_id IS NOT NULL
+                  AND s_bound.obs_window = ?
+                ORDER BY ea.assignment_id ASC
                 """,
                 (experiment_id, obs_window),
             ).fetchall()
+            for ar in asgn_rows:
+                arm_key = str(ar["arm"])
+                if arm_key not in arm_vals:
+                    continue
+                try:
+                    eligible = validate_experiment_snapshot_for_binding(
+                        rd_conn,
+                        exp=exp,
+                        pub_id=str(ar["pub_id"]),
+                        obs_snapshot_id=int(ar["obs_snapshot_id"]),
+                        expected_obs_window=obs_window,
+                        allow_legacy_non_whitelisted=is_legacy_diagnostic,
+                    )
+                except ValueError:
+                    continue
+                arm_vals[arm_key].append(float(eligible["metric_value"]))
         else:
             bound_windows = [
                 r["obs_window"]
@@ -199,26 +206,36 @@ def evaluate_experiment(
                     f"'{experiment_id}'; specify obs_window explicitly to prevent cross-window contamination."
                 )
             resolved_window = bound_windows[0] if len(bound_windows) == 1 else None
-            rows = rd_conn.execute(
-                f"""
-                SELECT ea.arm, s.obs_window, {metric_expr} AS metric_val
+            bound_rows = rd_conn.execute(
+                """
+                SELECT ea.arm, ea.pub_id, ea.obs_snapshot_id
                 FROM experiment_assignments ea
-                JOIN publication_metrics_snapshots s
-                  ON ea.obs_snapshot_id = s.snapshot_id
                 WHERE ea.experiment_id = ?
                   AND ea.assignment_status = 'observed_valid'
                   AND ea.pub_id IS NOT NULL
                   AND ea.obs_snapshot_id IS NOT NULL
-                  AND ({non_null_pred})
+                ORDER BY ea.assignment_id ASC
                 """,
                 (experiment_id,),
             ).fetchall()
+            for br in bound_rows:
+                arm_key = str(br["arm"])
+                if arm_key not in arm_vals:
+                    continue
+                try:
+                    eligible = validate_experiment_snapshot_for_binding(
+                        rd_conn,
+                        exp=exp,
+                        pub_id=str(br["pub_id"]),
+                        obs_snapshot_id=int(br["obs_snapshot_id"]),
+                        expected_obs_window=resolved_window,
+                        allow_legacy_non_whitelisted=is_legacy_diagnostic,
+                    )
+                except ValueError:
+                    continue
+                arm_vals[arm_key].append(float(eligible["metric_value"]))
 
         counts = exp_repo.get_sample_counts(experiment_id, conn=rd_conn)
-
-    arm_vals: Dict[str, List[float]] = {"control": [], "treatment": []}
-    for r in rows:
-        arm_vals[r["arm"]].append(float(r["metric_val"]))
 
     counts["control"]["metric_valid_count"] = len(arm_vals["control"])
     counts["treatment"]["metric_valid_count"] = len(arm_vals["treatment"])

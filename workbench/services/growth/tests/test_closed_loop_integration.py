@@ -651,5 +651,100 @@ class TestGrowthClosedLoopIntegration(unittest.TestCase):
         self.assertEqual(sum_by_p["wechat_mp"]["publishedTodayCount"], 0)
 
 
+    def test_growth_intelligence_p1_three_layers_and_spearman_semantics(self) -> None:
+        """Growth Intelligence P1: 验证三层结构（经营指标/增长诊断/策略调整）、Spearman 语义化与系统诊断折叠。"""
+        import sys
+        wb_dir = str(Path(__file__).resolve().parents[3])
+        if wb_dir not in sys.path:
+            sys.path.insert(0, wb_dir)
+        from services.dashboard import _build_growth_intelligence, _interpret_spearman_calibration
+
+        # 1. Spearman 语义化解读覆盖：中等正相关、负相关、样本不足、空样本
+        c_pos = _interpret_spearman_calibration(
+            "douyin", "抖音", {"spearmanRho": 0.4711, "sampleSize": 18, "minSampleSize": 5}
+        )
+        self.assertEqual(c_pos["strengthLabel"], "中等正相关")
+        self.assertEqual(c_pos["tone"], "done")
+        self.assertIn("小样本", c_pos["confidenceLabel"])
+        self.assertIn("置信区间", c_pos["interpretation"])
+
+        c_neg = _interpret_spearman_calibration(
+            "wechat_channels", "微信视频号", {"spearmanRho": -0.1129, "sampleSize": 15, "minSampleSize": 5}
+        )
+        self.assertEqual(c_neg["strengthLabel"], "负相关 / 排序偏弱")
+        self.assertEqual(c_neg["tone"], "danger")
+        self.assertIn("关联较弱", c_neg["interpretation"])
+
+        c_small = _interpret_spearman_calibration(
+            "wechat_mp", "微信公众号", {"spearmanRho": 0.62, "sampleSize": 3, "minSampleSize": 5}
+        )
+        self.assertEqual(c_small["tone"], "hold")
+        self.assertIn("样本不足", c_small["confidenceLabel"])
+        self.assertIn("暂不据此判定", c_small["interpretation"])
+
+        c_empty = _interpret_spearman_calibration("toutiao", "今日头条", {})
+        self.assertEqual(c_empty["strengthLabel"], "待标定")
+        self.assertIsNone(c_empty["spearmanRho"])
+
+        # 2. 三层结构完整输出（含平台 14d vs 28d 上升/下滑判断 + 优势/偏弱赛道 + 增/减/测策略）
+        mock_items = [
+            # 抖音近 14d 中位 200 vs 28d 中位 ~450（下滑）
+            {"platform": "douyin", "publishedDate": "2026-12-16", "views": 200, "followersGain": 3, "interactions": 12},
+            {"platform": "douyin", "publishedDate": "2026-12-14", "views": 180, "followersGain": 2, "interactions": 10},
+            {"platform": "douyin", "publishedDate": "2026-12-12", "views": 220, "followersGain": 4, "interactions": 14},
+            {"platform": "douyin", "publishedDate": "2026-11-26", "views": 900, "followersGain": 10, "interactions": 40},
+            {"platform": "douyin", "publishedDate": "2026-11-24", "views": 850, "followersGain": 9, "interactions": 38},
+            {"platform": "douyin", "publishedDate": "2026-11-22", "views": 800, "followersGain": 8, "interactions": 35},
+            # 公众号近 14d 中位 300 vs 28d 中位 ~160（上升）
+            {"platform": "wechat_mp", "publishedDate": "2026-12-16", "views": 320, "followersGain": 5, "interactions": 20},
+            {"platform": "wechat_mp", "publishedDate": "2026-12-14", "views": 300, "followersGain": 4, "interactions": 18},
+            {"platform": "wechat_mp", "publishedDate": "2026-12-12", "views": 280, "followersGain": 4, "interactions": 16},
+            {"platform": "wechat_mp", "publishedDate": "2026-11-26", "views": 80, "followersGain": 0, "interactions": 3},
+            {"platform": "wechat_mp", "publishedDate": "2026-11-24", "views": 70, "followersGain": 0, "interactions": 2},
+            {"platform": "wechat_mp", "publishedDate": "2026-11-22", "views": 60, "followersGain": 0, "interactions": 2},
+        ]
+        mock_cats = [
+            {"name": "开源工具", "count": 20, "followersPer1kViews": 2.8, "avgWeightedScore": 65.0},
+            {"name": "工具实测", "count": 10, "followersPer1kViews": None, "avgWeightedScore": 12.0},
+        ]
+        gi = _build_growth_intelligence(
+            mock_items,
+            "2026-12-18",
+            categories=mock_cats,
+            growth_stats={"douyin": {"medianBounce": 42.5}},
+        )
+
+        # Layer 1: businessMetrics + platform trends
+        self.assertEqual(gi["businessMetrics"]["totalFollowers14d"], 22)
+        self.assertEqual(gi["businessMetrics"]["totalInteractions14d"], 90)
+        plat_map = {r["platform"]: r for r in gi["platforms"]}
+        self.assertEqual(plat_map["douyin"]["trendTone"], "danger")
+        self.assertIn("下滑", plat_map["douyin"]["trendLabel"])
+        self.assertEqual(plat_map["wechat_mp"]["trendTone"], "done")
+        self.assertIn("上升", plat_map["wechat_mp"]["trendLabel"])
+
+        # Layer 2: growthDiagnosis
+        gd = gi["growthDiagnosis"]
+        self.assertTrue(any(m["platform"] == "wechat_mp" and m["tone"] == "done" for m in gd["platformMomentum"]))
+        self.assertTrue(any(m["platform"] == "douyin" and m["tone"] == "danger" for m in gd["platformMomentum"]))
+        self.assertTrue(any(t["track"] == "开源工具" and t["label"] == "优势赛道" for t in gd["trackPerformance"]))
+        self.assertTrue(any(t["track"] == "工具实测" and t["label"] == "偏弱赛道" for t in gd["trackPerformance"]))
+        self.assertTrue(len(gd["calibrationInsights"]) >= 1)
+
+        # Layer 3: strategyActions
+        sa = gi["strategyActions"]
+        self.assertTrue(any("开源工具" in s for s in sa["increase"]))
+        self.assertTrue(any("2 秒跳出率" in s for s in sa["reduce"]))
+        self.assertTrue(len(sa["test"]) >= 1)
+
+        # System diagnostics (folded drawer metadata)
+        self.assertIn("summaryBadge", gi["systemDiagnostics"])
+
+        # Empty input safety
+        gi_empty = _build_growth_intelligence([], "2026-12-18", categories=[], growth_stats={})
+        self.assertEqual(gi_empty["businessMetrics"]["totalViews"], 0)
+        self.assertIsNone(gi_empty["businessMetrics"]["totalFollowers14d"])
+
+
 if __name__ == "__main__":
     unittest.main()

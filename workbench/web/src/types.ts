@@ -1085,11 +1085,28 @@ export interface DashboardGrowthPlatformRow {
   count14d: number;
   sampleStatus: string;
   totalViews14d: number;
+  followersGain14d?: number | null;
+  interactions14d?: number;
   medianViews14d: number | null;
   medianViews28d: number | null;
+  medianTrendPct?: number | null;
+  trendLabel?: string;
+  trendTone?: 'done' | 'danger' | 'warn' | 'hold' | string;
   hitThreshold14d: number | null;
   hitCount14d: number;
   hitRatePct14d: number | null;
+}
+
+export interface DashboardGrowthCalibrationInsight {
+  platform: string;
+  name: string;
+  spearmanRho: number | null;
+  sampleSize: number;
+  minSampleSize: number;
+  strengthLabel: string;
+  confidenceLabel: string;
+  tone: 'done' | 'warn' | 'danger' | 'hold' | string;
+  interpretation: string;
 }
 
 export interface DashboardGrowthIntelligence {
@@ -1124,6 +1141,43 @@ export interface DashboardGrowthIntelligence {
       verdict?: string;
       verdictLabel?: string;
     }>;
+  };
+  businessMetrics?: {
+    totalViews: number;
+    baselineTotalViews: number;
+    target12wViews: number;
+    multipleVsBaseline: number | null;
+    totalPosts: number;
+    hitCount: number;
+    hitRatePct: number;
+    targetHitRatePct: number;
+    totalFollowers14d: number | null;
+    totalInteractions14d: number;
+    activeExperimentCount: number;
+  };
+  growthDiagnosis?: {
+    platformMomentum: Array<{ platform: string; name: string; tone: string; summary: string }>;
+    trackPerformance: Array<{ track: string; tone: string; label: string; summary: string }>;
+    calibrationInsights: DashboardGrowthCalibrationInsight[];
+  };
+  strategyActions?: {
+    increase: string[];
+    reduce: string[];
+    test: string[];
+  };
+  systemDiagnostics?: {
+    summaryBadge: string;
+    formatLock?: {
+      lockedFrom?: string;
+      lockedUntil?: string;
+      route?: string;
+    };
+    calibrationGate?: {
+      frozenUntilCalibrated?: boolean;
+      minSampleSize?: number;
+      winRatioVsControl?: number;
+    };
+    latestSnapshotDate?: string;
   };
 }
 

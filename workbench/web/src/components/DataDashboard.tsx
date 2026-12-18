@@ -1213,114 +1213,236 @@ export const DataDashboard: React.FC<Props> = ({
 
           {/* 分平台增长杠杆洞察 + 今日总结 + 核心 KPI + 平台卡片（数据复盘视图） */}
           {controlMode === 'review' && (<>
-          {dash.growthIntelligence && (
-            <div className="card flex-col gap-12">
-              <div className="flex justify-between items-center flex-wrap gap-8">
-                <div className="flex items-center gap-8 flex-wrap">
-                  <span className="fw-strong text-md">🧭 Growth Intelligence · 14天北极星与爆款率</span>
-                  {dash.growthIntelligence.formatLock?.lockedUntil && (
-                    <span className="badge badge-accent">
-                      格式冻结至 {dash.growthIntelligence.formatLock.lockedUntil}
-                    </span>
-                  )}
-                  {dash.growthIntelligence.calibrationGate?.frozenUntilCalibrated && (
-                    <span className="badge badge-warn">
-                      权重标定锁（需 n≥{dash.growthIntelligence.calibrationGate.minSampleSize ?? 5} 且 ≥{dash.growthIntelligence.calibrationGate.winRatioVsControl ?? 1.3}×）
-                    </span>
-                  )}
+          {dash.growthIntelligence && (() => {
+            const gi = dash.growthIntelligence!;
+            const bm = gi.businessMetrics;
+            const gd = gi.growthDiagnosis;
+            const sa = gi.strategyActions;
+            const sd = gi.systemDiagnostics;
+            return (
+              <div className="card flex-col gap-16">
+                <div className="flex justify-between items-center flex-wrap gap-8">
+                  <div className="flex items-center gap-8 flex-wrap">
+                    <span className="fw-strong text-md">🧭 Growth Intelligence · 经营指标 / 增长诊断 / 策略调整</span>
+                  </div>
+                  <span className="text-xs text-muted">
+                    {gi.latestAudit?.snapshotDate ? `最新审计 ${gi.latestAudit.snapshotDate}` : '近 14 天动态聚合'}
+                  </span>
                 </div>
-                <span className="text-xs text-muted">
-                  {dash.growthIntelligence.formatLock?.route || '方案A（个人主理人极客路线）'}
-                </span>
-              </div>
 
-              <div className="kpi-grid mb-0">
-                <div className="kpi-card cursor-default">
-                  <div className="kpi-label">14 天总播/读（北极星）</div>
-                  <div className="kpi-value">{formatCompact(dash.growthIntelligence.northStar14d.totalViews)}</div>
-                  <div className="kpi-hint">
-                    较基线 {formatCompact(dash.growthIntelligence.northStar14d.baselineTotalViews)} 为{' '}
-                    <span className="fw-medium">
-                      {dash.growthIntelligence.northStar14d.multipleVsBaseline ?? '--'}×
-                    </span>
-                    （12周目标 {formatCompact(dash.growthIntelligence.northStar14d.target12wViews)}）
+                {/* 第一层：经营指标（看结果） */}
+                <div className="gi-layer">
+                  <div className="gi-layer-head">
+                    <span className="gi-layer-title">01 · 经营指标</span>
+                    <span className="text-xs text-muted">看结果：14 天播放/阅读、爆款率与账号增长</span>
                   </div>
-                </div>
-                <div className="kpi-card cursor-default">
-                  <div className="kpi-label">14 天爆款率（≥5× 平台中位）</div>
-                  <div className="kpi-value">{dash.growthIntelligence.northStar14d.hitRatePct}%</div>
-                  <div className="kpi-hint">
-                    {dash.growthIntelligence.northStar14d.hitCount} / {dash.growthIntelligence.northStar14d.totalPosts} 条 · 目标 ≥{dash.growthIntelligence.northStar14d.targetHitRatePct}%
+                  <div className="kpi-grid mb-0">
+                    <div className="kpi-card cursor-default">
+                      <div className="kpi-label">14 天总播/读（北极星）</div>
+                      <div className="kpi-value">{formatCompact(gi.northStar14d.totalViews)}</div>
+                      <div className="kpi-hint">
+                        较基线 {formatCompact(gi.northStar14d.baselineTotalViews)} 为{' '}
+                        <span className="fw-medium">{gi.northStar14d.multipleVsBaseline ?? '--'}×</span>
+                        （12周目标 {formatCompact(gi.northStar14d.target12wViews)}）
+                      </div>
+                    </div>
+                    <div className="kpi-card cursor-default">
+                      <div className="kpi-label">14 天爆款率（≥5× 平台中位）</div>
+                      <div className="kpi-value">{gi.northStar14d.hitRatePct}%</div>
+                      <div className="kpi-hint">
+                        {gi.northStar14d.hitCount} / {gi.northStar14d.totalPosts} 条 · 目标 ≥{gi.northStar14d.targetHitRatePct}%
+                      </div>
+                    </div>
+                    <div className="kpi-card cursor-default">
+                      <div className="kpi-label">14 天账号增长 / 总互动</div>
+                      <div className="kpi-value">
+                        {bm?.totalFollowers14d != null
+                          ? `+${formatCompact(bm.totalFollowers14d)}`
+                          : formatCompact(bm?.totalInteractions14d ?? 0)}
+                      </div>
+                      <div className="kpi-hint">
+                        {bm?.totalFollowers14d != null
+                          ? `14 天新增涨粉 · 互动 ${formatCompact(bm.totalInteractions14d)}`
+                          : '14 天总互动（赞/藏/评/转）'}
+                      </div>
+                    </div>
+                    <div className="kpi-card cursor-default">
+                      <div className="kpi-label">进行中周批次实验</div>
+                      <div className="kpi-value">{(gi.latestAudit?.experiments || []).length} 组</div>
+                      <div className="kpi-hint">单变量对照验证，达样本门槛后解锁权重</div>
+                    </div>
                   </div>
-                </div>
-                <div className="kpi-card cursor-default">
-                  <div className="kpi-label">发前评分标定（Spearman ρ）</div>
-                  <div className="kpi-value text-base font-mono">
-                    {dash.growthIntelligence.latestAudit?.scorerCalibration?.douyin?.spearmanRho != null
-                      ? `抖 ${dash.growthIntelligence.latestAudit.scorerCalibration.douyin.spearmanRho}`
-                      : '待标定'}
-                    {' / '}
-                    {dash.growthIntelligence.latestAudit?.scorerCalibration?.wechat_channels?.spearmanRho != null
-                      ? `视 ${dash.growthIntelligence.latestAudit.scorerCalibration.wechat_channels.spearmanRho}`
-                      : '待标定'}
-                  </div>
-                  <div className="kpi-hint">发前预测与发后真实表现已解耦（目标 ρ ≥ 0.30）</div>
-                </div>
-                <div className="kpi-card cursor-default">
-                  <div className="kpi-label">进行中周批次实验</div>
-                  <div className="kpi-value">
-                    {(dash.growthIntelligence.latestAudit?.experiments || []).length} 组
-                  </div>
-                  <div className="kpi-hint">
-                    {dash.growthIntelligence.latestAudit?.snapshotDate
-                      ? `最新审计 ${dash.growthIntelligence.latestAudit.snapshotDate}`
-                      : '运行 daily_growth_audit.py 更新'}
-                  </div>
-                </div>
-              </div>
 
-              <div className="overflow-x-auto">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>平台</th>
-                      <th>14天样本</th>
-                      <th>14天总播/读</th>
-                      <th>14天中位</th>
-                      <th>28天中位</th>
-                      <th>爆款线 (5×)</th>
-                      <th>爆款数 / 爆款率</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {dash.growthIntelligence.platforms.map((gp) => (
-                      <tr key={gp.platform} className="cursor-pointer" onClick={() => setPlatform(gp.platform)}>
-                        <td>
-                          <span className="flex items-center gap-6 fw-medium">
-                            <span className="dash-color-dot" style={{ background: gp.color }} />
-                            {gp.name}
-                          </span>
-                        </td>
-                        <td>
-                          <span className="font-mono">{gp.count14d}</span>{' '}
-                          <span className={`badge ${gp.sampleStatus === 'ok' ? 'badge-ok' : 'badge-warn'}`}>
-                            {gp.sampleStatus}
-                          </span>
-                        </td>
-                        <td className="font-mono">{formatCompact(gp.totalViews14d)}</td>
-                        <td className="font-mono">{gp.medianViews14d != null ? formatCompact(gp.medianViews14d) : '--'}</td>
-                        <td className="font-mono">{gp.medianViews28d != null ? formatCompact(gp.medianViews28d) : '--'}</td>
-                        <td className="font-mono">{gp.hitThreshold14d != null ? formatCompact(gp.hitThreshold14d) : '--'}</td>
-                        <td className="font-mono">
-                          {gp.hitCount14d} ({gp.hitRatePct14d != null ? `${gp.hitRatePct14d}%` : '--'})
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                  <div className="overflow-x-auto">
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th>平台</th>
+                          <th>14天样本</th>
+                          <th>14天总播/读</th>
+                          <th>14天中位</th>
+                          <th>28天中位</th>
+                          <th>14d vs 28d 走势</th>
+                          <th>爆款线 (5×)</th>
+                          <th>爆款数 / 爆款率</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {gi.platforms.map((gp) => (
+                          <tr key={gp.platform} className="cursor-pointer" onClick={() => setPlatform(gp.platform)}>
+                            <td>
+                              <span className="flex items-center gap-6 fw-medium">
+                                <span className="dash-color-dot" style={{ background: gp.color }} />
+                                {gp.name}
+                              </span>
+                            </td>
+                            <td>
+                              <span className="font-mono">{gp.count14d}</span>{' '}
+                              <span className={`badge ${gp.sampleStatus === 'ok' ? 'badge-ok' : 'badge-warn'}`}>
+                                {gp.sampleStatus}
+                              </span>
+                            </td>
+                            <td className="font-mono">{formatCompact(gp.totalViews14d)}</td>
+                            <td className="font-mono">{gp.medianViews14d != null ? formatCompact(gp.medianViews14d) : '--'}</td>
+                            <td className="font-mono">{gp.medianViews28d != null ? formatCompact(gp.medianViews28d) : '--'}</td>
+                            <td>
+                              <span className={`dash-quota-pill ${statusToneClass(gp.trendTone)}`}>
+                                {gp.trendLabel || '持平'}
+                              </span>
+                            </td>
+                            <td className="font-mono">{gp.hitThreshold14d != null ? formatCompact(gp.hitThreshold14d) : '--'}</td>
+                            <td className="font-mono">
+                              {gp.hitCount14d} ({gp.hitRatePct14d != null ? `${gp.hitRatePct14d}%` : '--'})
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* 第二层：增长诊断（找问题） */}
+                {gd && (
+                  <div className="gi-layer">
+                    <div className="gi-layer-head">
+                      <span className="gi-layer-title">02 · 增长诊断</span>
+                      <span className="text-xs text-muted">找问题：平台涨跌、赛道强弱与评分相关性语义解读</span>
+                    </div>
+                    <div className="gi-diag-grid">
+                      <div className="gi-diag-box">
+                        <div className="gi-diag-subhead">平台走势 & 赛道效率</div>
+                        <div className="flex-col gap-8">
+                          {gd.platformMomentum.map((pm, idx) => (
+                            <div key={`pm-${pm.platform}-${idx}`} className="gi-diag-row">
+                              <span className={`dash-quota-pill ${statusToneClass(pm.tone)}`}>{pm.name}</span>
+                              <span className="text-sm text-soft lh-normal">{pm.summary}</span>
+                            </div>
+                          ))}
+                          {gd.trackPerformance.map((tp, idx) => (
+                            <div key={`tp-${tp.track}-${idx}`} className="gi-diag-row">
+                              <span className={`dash-quota-pill ${statusToneClass(tp.tone)}`}>{tp.label}</span>
+                              <span className="text-sm text-soft lh-normal">{tp.summary}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="gi-diag-box">
+                        <div className="gi-diag-subhead">发前评分相关性解读（Spearman ρ）</div>
+                        <div className="flex-col gap-8">
+                          {gd.calibrationInsights.map((ci) => (
+                            <div key={`cal-${ci.platform}`} className="gi-calib-item">
+                              <div className="flex items-center gap-6 flex-wrap">
+                                <span className="fw-strong text-sm">{ci.name}</span>
+                                <span className="font-mono text-xs text-muted">
+                                  ρ = {ci.spearmanRho != null ? ci.spearmanRho.toFixed(4) : '--'}
+                                </span>
+                                <span className={`dash-quota-pill ${statusToneClass(ci.tone)}`}>
+                                  {ci.strengthLabel}
+                                </span>
+                                <span className="text-xs text-muted ml-auto">{ci.confidenceLabel}</span>
+                              </div>
+                              <div className="text-xs text-soft lh-normal">{ci.interpretation}</div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* 第三层：策略调整（指导行动） */}
+                {sa && (
+                  <div className="gi-layer">
+                    <div className="gi-layer-head">
+                      <span className="gi-layer-title">03 · 策略调整</span>
+                      <span className="text-xs text-muted">指导行动：接下来增加什么、减少什么、测试什么</span>
+                    </div>
+                    <div className="gi-action-grid">
+                      <div className="gi-action-col is-increase">
+                        <div className="gi-action-title">▲ 增加（放量）</div>
+                        <ul className="gi-action-list">
+                          {sa.increase.map((line, i) => (
+                            <li key={`inc-${i}`}>{line}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="gi-action-col is-reduce">
+                        <div className="gi-action-title">▼ 减少（止损）</div>
+                        <ul className="gi-action-list">
+                          {sa.reduce.map((line, i) => (
+                            <li key={`red-${i}`}>{line}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="gi-action-col is-test">
+                        <div className="gi-action-title">◎ 测试（周批次实验）</div>
+                        <ul className="gi-action-list">
+                          {sa.test.map((line, i) => (
+                            <li key={`tst-${i}`}>{line}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* 折叠区：模型与系统诊断详情（格式冻结 / 权重标定锁） */}
+                <details className="gi-diag-details">
+                  <summary className="gi-diag-summary">
+                    <span>模型与系统诊断详情</span>
+                    <span className="text-xs text-muted font-mono">
+                      {sd?.summaryBadge || '展开查看格式锁、权重标定门控与路线配置'}
+                    </span>
+                  </summary>
+                  <div className="gi-diag-details-body">
+                    <div className="gi-sys-item">
+                      <span className="text-xs text-muted">账号定位路线</span>
+                      <span className="text-sm fw-medium">
+                        {gi.formatLock?.route || '方案A（个人主理人极客路线）'}
+                      </span>
+                    </div>
+                    <div className="gi-sys-item">
+                      <span className="text-xs text-muted">格式冻结窗口</span>
+                      <span className="text-sm font-mono">
+                        {gi.formatLock?.lockedUntil
+                          ? `${gi.formatLock.lockedFrom || '--'} ~ ${gi.formatLock.lockedUntil}`
+                          : '未启用'}
+                      </span>
+                    </div>
+                    <div className="gi-sys-item">
+                      <span className="text-xs text-muted">权重标定门控</span>
+                      <span className="text-sm font-mono">
+                        {gi.calibrationGate?.frozenUntilCalibrated
+                          ? `已开启（需 n≥${gi.calibrationGate.minSampleSize ?? 5} 且 ≥${gi.calibrationGate.winRatioVsControl ?? 1.3}×）`
+                          : '未开启'}
+                      </span>
+                    </div>
+                  </div>
+                </details>
               </div>
-            </div>
-          )}
+            );
+          })()}
 
           {dash.platformInsights && dash.platformInsights.length > 0 && (
             <div className="flex-col gap-10">

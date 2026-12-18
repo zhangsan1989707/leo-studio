@@ -38,8 +38,93 @@ from .brief import (
 # Growth Intelligence Aggregator (Leo Studio 2.0 Phase 4)
 # ---------------------------------------------------------------------------
 
-def _build_growth_intelligence(all_items: list[dict[str, Any]], latest_snap_date: str) -> dict[str, Any]:
-    """汇总 14天北极星总播、爆款率（≥5×平台中位）、28天中位、4周格式锁与预测标定状态。"""
+def _interpret_spearman_calibration(
+    platform: str,
+    name: str,
+    cal: dict[str, Any],
+    default_min_n: int = 5,
+) -> dict[str, Any]:
+    """将 Spearman ρ 相关性与样本量转译为可执行的中文语义诊断，避免只展示裸数字。"""
+    rho_raw = cal.get("spearmanRho")
+    rho = round(float(rho_raw), 4) if isinstance(rho_raw, (int, float)) else None
+    n = int(cal.get("sampleSize") or 0)
+    min_n = int(cal.get("minSampleSize") or default_min_n)
+
+    if rho is None or n == 0:
+        return {
+            "platform": platform,
+            "name": name,
+            "spearmanRho": None,
+            "sampleSize": n,
+            "minSampleSize": min_n,
+            "strengthLabel": "待标定",
+            "confidenceLabel": f"暂无有效样本（需 n≥{min_n}）",
+            "tone": "hold",
+            "interpretation": f"{name}尚无可用于标定的发前评分样本，需先积累至少 {min_n} 条已发布样本。",
+        }
+
+    if rho >= 0.50:
+        strength = "强正相关"
+        tone = "done"
+    elif rho >= 0.30:
+        strength = "中等正相关"
+        tone = "done"
+    elif rho >= 0.10:
+        strength = "弱正相关"
+        tone = "warn"
+    elif rho > -0.10:
+        strength = "几乎无相关"
+        tone = "warn"
+    else:
+        strength = "负相关 / 排序偏弱"
+        tone = "danger"
+
+    if n < min_n:
+        conf = f"样本不足（n={n}，需 n≥{min_n}）"
+        tone = "hold"
+        interp = (
+            f"{name}当前 ρ={rho:.4f}（{strength}），但有效样本仅 {n} 条（低于门槛 {min_n} 条），"
+            "统计置信度不足，暂不据此判定预测模型有效或无效。"
+        )
+    elif n < 20:
+        conf = f"小样本参考（n={n}，需结合置信区间）"
+        if rho >= 0.30:
+            interp = (
+                f"{name} ρ={rho:.4f}（{strength}，n={n}），发前排序与实际表现呈正向一致，"
+                "但仍属小样本区间，建议继续积累样本并结合置信区间观察。"
+            )
+        else:
+            interp = (
+                f"{name} ρ={rho:.4f}（{strength}，n={n}），当前发前评分排序与实际表现关联较弱，"
+                "请勿仅凭评分做发布取舍，待样本扩大后再复核权重。"
+            )
+    else:
+        conf = f"样本较充分（n={n}）"
+        if rho >= 0.30:
+            interp = f"{name} ρ={rho:.4f}（{strength}，n={n}），预测排序与真实结果具备较稳健的正向参考价值。"
+        else:
+            interp = f"{name} ρ={rho:.4f}（{strength}，n={n}），预测排序与真实表现关联偏弱，需排查特征权重或平台分发变化。"
+
+    return {
+        "platform": platform,
+        "name": name,
+        "spearmanRho": rho,
+        "sampleSize": n,
+        "minSampleSize": min_n,
+        "strengthLabel": strength,
+        "confidenceLabel": conf,
+        "tone": tone,
+        "interpretation": interp,
+    }
+
+
+def _build_growth_intelligence(
+    all_items: list[dict[str, Any]],
+    latest_snap_date: str,
+    categories: list[dict[str, Any]] | None = None,
+    growth_stats: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """汇总 Growth Intelligence 三层结构：经营指标 / 增长诊断 / 策略调整 + 折叠系统诊断。"""
     baseline_14d = 33136
     target_12w = 331360
     try:
@@ -59,6 +144,8 @@ def _build_growth_intelligence(all_items: list[dict[str, Any]], latest_snap_date
             if dt >= cutoff:
                 scoped.append(x)
         views_vals = [float(x["views"]) for x in scoped if x.get("views") is not None]
+        fol_vals = [int(x["followersGain"]) for x in scoped if x.get("followersGain") is not None]
+        inter_vals = [int(x["interactions"]) for x in scoped if x.get("interactions") is not None]
         med = _median_or_none(views_vals)
         total = int(round(sum(views_vals))) if views_vals else 0
         hit_th = round(med * 5.0, 1) if (med is not None and med > 0) else None
@@ -68,6 +155,8 @@ def _build_growth_intelligence(all_items: list[dict[str, Any]], latest_snap_date
             "count": n,
             "sampleStatus": "ok" if n >= 5 else "样本不足",
             "totalViews": total,
+            "followersGain": sum(fol_vals) if fol_vals else None,
+            "interactions": sum(inter_vals),
             "medianViews": med,
             "hitThreshold": hit_th,
             "hitCount": hits,
@@ -80,10 +169,14 @@ def _build_growth_intelligence(all_items: list[dict[str, Any]], latest_snap_date
         ("wechat_mp", "微信公众号", "#ff9f0a"),
         ("toutiao", "今日头条", "#ff3b30"),
     ]
+    plat_name_map = {pid: pname for pid, pname, _ in plat_order}
     plat_rows: list[dict[str, Any]] = []
     ns_views = 0
     ns_posts = 0
     ns_hits = 0
+    ns_followers_sum = 0
+    ns_has_followers = False
+    ns_interactions = 0
     for pid, pname, pcolor in plat_order:
         p_items = [x for x in all_items if x.get("platform") == pid]
         w14 = _win(p_items, 14)
@@ -91,6 +184,29 @@ def _build_growth_intelligence(all_items: list[dict[str, Any]], latest_snap_date
         ns_views += w14["totalViews"]
         ns_posts += w14["count"]
         ns_hits += w14["hitCount"]
+        ns_interactions += w14["interactions"]
+        if w14["followersGain"] is not None:
+            ns_followers_sum += w14["followersGain"]
+            ns_has_followers = True
+
+        m14 = w14["medianViews"]
+        m28 = w28["medianViews"]
+        trend_pct: float | None = None
+        if w14["count"] < 3 or m14 is None or m28 is None or m28 <= 0:
+            trend_label = "待补数据" if (w14["totalViews"] == 0 and w14["count"] > 0) else "样本不足"
+            trend_tone = "hold"
+        else:
+            trend_pct = round(((m14 - m28) / m28) * 100.0, 1)
+            if trend_pct >= 8.0:
+                trend_label = f"上升 +{trend_pct}%"
+                trend_tone = "done"
+            elif trend_pct <= -8.0:
+                trend_label = f"下滑 {trend_pct}%"
+                trend_tone = "danger"
+            else:
+                trend_label = f"持平 ({'+' if trend_pct > 0 else ''}{trend_pct}%)"
+                trend_tone = "hold"
+
         plat_rows.append({
             "platform": pid,
             "name": pname,
@@ -98,8 +214,13 @@ def _build_growth_intelligence(all_items: list[dict[str, Any]], latest_snap_date
             "count14d": w14["count"],
             "sampleStatus": w14["sampleStatus"],
             "totalViews14d": w14["totalViews"],
-            "medianViews14d": w14["medianViews"],
-            "medianViews28d": w28["medianViews"],
+            "followersGain14d": w14["followersGain"],
+            "interactions14d": w14["interactions"],
+            "medianViews14d": m14,
+            "medianViews28d": m28,
+            "medianTrendPct": trend_pct,
+            "trendLabel": trend_label,
+            "trendTone": trend_tone,
             "hitThreshold14d": w14["hitThreshold"],
             "hitCount14d": w14["hitCount"],
             "hitRatePct14d": w14["hitRatePct"],
@@ -151,21 +272,179 @@ def _build_growth_intelligence(all_items: list[dict[str, Any]], latest_snap_date
         except Exception:
             pass
 
+    # Layer 2: 增长诊断（平台走势 + 赛道强弱 + Spearman 语义解读）
+    growing_plats = [r for r in plat_rows if r["medianTrendPct"] is not None and r["medianTrendPct"] >= 8.0]
+    declining_plats = [r for r in plat_rows if r["medianTrendPct"] is not None and r["medianTrendPct"] <= -8.0]
+    missing_data_plats = [r for r in plat_rows if r["trendLabel"] == "待补数据"]
+
+    platform_momentum: list[dict[str, Any]] = []
+    for r in growing_plats:
+        platform_momentum.append({
+            "platform": r["platform"],
+            "name": r["name"],
+            "tone": "done",
+            "summary": f"{r['name']} 14 天中位播/读 {int(r['medianViews14d'] or 0):,}，较 28 天中位（{int(r['medianViews28d'] or 0):,}）上升 +{r['medianTrendPct']}%。",
+        })
+    for r in declining_plats:
+        platform_momentum.append({
+            "platform": r["platform"],
+            "name": r["name"],
+            "tone": "danger",
+            "summary": f"{r['name']} 14 天中位播/读 {int(r['medianViews14d'] or 0):,}，较 28 天中位（{int(r['medianViews28d'] or 0):,}）回落 {r['medianTrendPct']}%，需检查近期选题与前 2 秒留存。",
+        })
+    for r in missing_data_plats:
+        platform_momentum.append({
+            "platform": r["platform"],
+            "name": r["name"],
+            "tone": "warn",
+            "summary": f"{r['name']} 近 14 天已记录 {r['count14d']} 篇但播放/阅读均为 0，需先补录或同步创作者后台数据后再做增长归因。",
+        })
+    if not platform_momentum:
+        platform_momentum.append({
+            "platform": "all",
+            "name": "全平台",
+            "tone": "hold",
+            "summary": "各平台 14 天与 28 天中位播/读整体平稳，暂无显著单边拉升或断崖回落。",
+        })
+
+    cats = [c for c in (categories or []) if c.get("name") and c.get("name") != "其他"]
+    track_performance: list[dict[str, Any]] = []
+    if cats:
+        best_cat = cats[0]
+        best_metric = (
+            f"每千播涨粉 {best_cat['followersPer1kViews']}（共 {best_cat['count']} 条）"
+            if best_cat.get("followersPer1kViews") is not None
+            else f"平均互动分 {best_cat.get('avgWeightedScore', 0)}（共 {best_cat['count']} 条）"
+        )
+        track_performance.append({
+            "track": best_cat["name"],
+            "tone": "done",
+            "label": "优势赛道",
+            "summary": f"「{best_cat['name']}」效率领先：{best_metric}，是当前最稳的涨粉/互动来源。",
+        })
+        weak_cats = [
+            c for c in cats[1:]
+            if (c.get("followersPer1kViews") is not None and float(c["followersPer1kViews"]) <= 0.1)
+            or float(c.get("avgWeightedScore") or 0) < 25.0
+        ]
+        for wc in weak_cats[:2]:
+            w_metric = (
+                f"每千播涨粉仅 {wc['followersPer1kViews']}"
+                if wc.get("followersPer1kViews") is not None
+                else f"平均互动分仅 {wc.get('avgWeightedScore', 0)}"
+            )
+            track_performance.append({
+                "track": wc["name"],
+                "tone": "warn",
+                "label": "偏弱赛道",
+                "summary": f"「{wc['name']}」（{wc['count']} 条）{w_metric}，投入产出比偏低。",
+            })
+
+    sc_raw = latest_audit.get("scorerCalibration") or {}
+    default_min_n = int(cal_gate.get("minSampleSize") or 5)
+    calibration_insights: list[dict[str, Any]] = []
+    for pid in ("douyin", "wechat_channels", "wechat_mp", "toutiao"):
+        if pid in sc_raw and isinstance(sc_raw[pid], dict):
+            calibration_insights.append(
+                _interpret_spearman_calibration(pid, plat_name_map.get(pid, pid), sc_raw[pid], default_min_n)
+            )
+    if not calibration_insights:
+        calibration_insights.append(
+            _interpret_spearman_calibration("all", "全平台", {}, default_min_n)
+        )
+
+    # Layer 3: 策略调整（增加什么 / 减少什么 / 测试什么）
+    gs = growth_stats or {}
+    increase_actions: list[str] = []
+    reduce_actions: list[str] = []
+    test_actions: list[str] = []
+
+    if cats:
+        top_c = cats[0]
+        if top_c.get("followersPer1kViews") is not None:
+            increase_actions.append(f"继续倾斜「{top_c['name']}」产能（实测每千播涨粉 {top_c['followersPer1kViews']}，{top_c['count']} 条样本）。")
+        else:
+            increase_actions.append(f"继续倾斜「{top_c['name']}」产能（平均互动分 {top_c.get('avgWeightedScore', 0)}）。")
+    for r in growing_plats[:2]:
+        increase_actions.append(f"{r['name']}近 14 天中位上升 +{r['medianTrendPct']}%，在日上限内保持稳定高质供给。")
+    if not increase_actions:
+        increase_actions.append("优先复用近 14 天达到 5× 平台中位线的爆款结构，避免分散试错。")
+
+    dy_gs = gs.get("douyin") or {}
+    if dy_gs.get("medianBounce") is not None and float(dy_gs["medianBounce"]) > 30.0:
+        reduce_actions.append(f"压降抖音前 2 秒铺垫镜头（当前中位 2 秒跳出率 {dy_gs['medianBounce']}% > 30% 红线），首帧直接出结果。")
+    for wc in [c for c in cats[1:] if float(c.get("avgWeightedScore") or 0) < 25.0][:1]:
+        reduce_actions.append(f"减少「{wc['name']}」低效供给（{wc['count']} 条均互动分仅 {wc.get('avgWeightedScore', 0)}），避免稀释账号权重。")
+    for r in declining_plats[:1]:
+        reduce_actions.append(f"{r['name']}近 14 天中位回落 {r['medianTrendPct']}%，不盲目加量，先复盘低播作品共性。")
+    if not reduce_actions:
+        reduce_actions.append("停止无明确机会信号的凑更发布，低把握时保持零发观望。")
+
+    for exp in (latest_audit.get("experiments") or [])[:3]:
+        if not isinstance(exp, dict):
+            continue
+        ename = str(exp.get("name") or exp.get("id") or "未命名实验")
+        ep_name = plat_name_map.get(str(exp.get("platform") or ""), str(exp.get("platform") or ""))
+        verdict_lbl = str(exp.get("verdictLabel") or exp.get("verdict") or "进行中")
+        ctrl_cnt = int(exp.get("controlCount") or 0)
+        treat_cnt = int(exp.get("treatmentCount") or 0)
+        if exp.get("verdict") == "insufficient_sample" and ctrl_cnt < default_min_n:
+            hint = f"当前实验组 {treat_cnt} / 对照组 {ctrl_cnt}，需补齐对照组至 ≥{default_min_n} 条后再下结论"
+        else:
+            hint = verdict_lbl
+        test_actions.append(f"[{ep_name}] {ename}：{hint}。")
+    if not test_actions:
+        test_actions.append("当前无进行中周批次实验，可在 Growth OS 发起单变量对照实验（每组 ≥5 条）。")
+
+    diag_badges: list[str] = []
+    if format_lock.get("lockedUntil"):
+        diag_badges.append(f"格式冻结至 {format_lock['lockedUntil']}")
+    if cal_gate.get("frozenUntilCalibrated"):
+        diag_badges.append(
+            f"权重标定锁（n≥{cal_gate.get('minSampleSize', 5)} 且 ≥{cal_gate.get('winRatioVsControl', 1.3)}×）"
+        )
+    if latest_audit.get("snapshotDate"):
+        diag_badges.append(f"审计 {latest_audit['snapshotDate']}")
+
+    north_star = {
+        "totalViews": ns_views,
+        "baselineTotalViews": baseline_14d,
+        "target12wViews": target_12w,
+        "multipleVsBaseline": round(ns_views / baseline_14d, 2) if baseline_14d > 0 else None,
+        "totalPosts": ns_posts,
+        "hitCount": ns_hits,
+        "hitRatePct": round(ns_hits / ns_posts * 100.0, 1) if ns_posts > 0 else 0.0,
+        "targetHitRatePct": 12.0,
+    }
+
     return {
-        "northStar14d": {
-            "totalViews": ns_views,
-            "baselineTotalViews": baseline_14d,
-            "target12wViews": target_12w,
-            "multipleVsBaseline": round(ns_views / baseline_14d, 2) if baseline_14d > 0 else None,
-            "totalPosts": ns_posts,
-            "hitCount": ns_hits,
-            "hitRatePct": round(ns_hits / ns_posts * 100.0, 1) if ns_posts > 0 else 0.0,
-            "targetHitRatePct": 12.0,
-        },
+        "northStar14d": north_star,
         "platforms": plat_rows,
         "formatLock": format_lock,
         "calibrationGate": cal_gate,
         "latestAudit": latest_audit,
+        "businessMetrics": {
+            **north_star,
+            "totalFollowers14d": ns_followers_sum if ns_has_followers else None,
+            "totalInteractions14d": ns_interactions,
+            "activeExperimentCount": len(latest_audit.get("experiments") or []),
+        },
+        "growthDiagnosis": {
+            "platformMomentum": platform_momentum,
+            "trackPerformance": track_performance,
+            "calibrationInsights": calibration_insights,
+        },
+        "strategyActions": {
+            "increase": increase_actions[:3],
+            "reduce": reduce_actions[:3],
+            "test": test_actions[:3],
+        },
+        "systemDiagnostics": {
+            "summaryBadge": " · ".join(diag_badges) if diag_badges else "模型与系统参数正常",
+            "formatLock": format_lock,
+            "calibrationGate": cal_gate,
+            "latestSnapshotDate": latest_audit.get("snapshotDate") or "",
+        },
     }
 
 
@@ -561,7 +840,12 @@ def build_dashboard_payload(platform_filter: str = "all") -> dict[str, Any]:
         ts_item["scoreCard"] = score_topic_suggestion(ts_item)
     topic_suggestions.sort(key=lambda x: (x.get("scoreCard") or {}).get("total", 0), reverse=True)
 
-    growth_intelligence = _build_growth_intelligence(all_items, snap_dates[-1] if snap_dates else "")
+    growth_intelligence = _build_growth_intelligence(
+        all_items,
+        snap_dates[-1] if snap_dates else "",
+        categories=categories,
+        growth_stats=growth_stats,
+    )
 
     return {
         "generatedAt": _now_str(),

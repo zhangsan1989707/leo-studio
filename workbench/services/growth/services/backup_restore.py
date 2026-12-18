@@ -107,6 +107,43 @@ def _cleanup_wal_sidecars(db_path: Path) -> None:
             sidecar.unlink()
 
 
+def _verify_no_unexpected_nonempty_wal(db_path: Path, *, phase: str) -> None:
+    """Ensure no unexpected non-empty WAL sidecar exists after verification connections close.
+
+    An absent or 0-byte WAL file is permitted. A non-empty WAL file (> 0 bytes) indicates
+    uncheckpointed frames or unexpected external activity and fails safely without deleting
+    the sidecar.
+    """
+    wal_sidecar = Path(str(db_path) + "-wal")
+    if wal_sidecar.exists():
+        wal_size = wal_sidecar.stat().st_size
+        if wal_size > 0:
+            raise RestoreError(
+                f"Unexpected non-empty WAL sidecar detected during {phase} for {db_path}: "
+                f"{wal_sidecar} ({wal_size} bytes). Sidecar was preserved untouched."
+            )
+
+
+def _format_preserved_artifacts(
+    target_path: Path,
+    emergency_backup: Optional[Path],
+    staged_target: Optional[Path],
+    rollback_staged: Optional[Path],
+) -> str:
+    wal_path = Path(str(target_path) + "-wal")
+    shm_path = Path(str(target_path) + "-shm")
+    wal_size = wal_path.stat().st_size if wal_path.exists() else 0
+    items = [
+        f"target={target_path} (exists={target_path.exists()})",
+        f"target_wal={wal_path} (exists={wal_path.exists()}, size={wal_size})",
+        f"target_shm={shm_path} (exists={shm_path.exists()})",
+        f"emergency_backup={emergency_backup} (exists={emergency_backup.exists() if emergency_backup is not None else False})",
+        f"staged_restore={staged_target} (exists={staged_target.exists() if staged_target is not None else False})",
+        f"rollback_staged={rollback_staged} (exists={rollback_staged.exists() if rollback_staged is not None else False})",
+    ]
+    return ", ".join(items)
+
+
 def _prepare_target_for_overwrite(target_path: Path) -> None:
     """Verify no external SQLite writer/WAL reader pins the target DB and checkpoint WAL cleanly.
 
@@ -373,13 +410,16 @@ class GrowthBackupManager:
                 )
                 replace_attempted = False
                 preserve_scene_on_rollback_failure = False
+                restore_phase = "init"
 
                 try:
                     # 4. If overwriting an existing DB, check external locks & checkpoint WAL
                     if target_existed:
+                        restore_phase = "prepare_target"
                         _prepare_target_for_overwrite(target_path)
 
                         # 5. Create and verify emergency backup of original DB before touching target
+                        restore_phase = "emergency_backup"
                         emergency_backup = (
                             target_path.parent
                             / f".pre_restore_{uuid.uuid4().hex[:8]}_{target_path.name}"
@@ -399,6 +439,7 @@ class GrowthBackupManager:
                             )
 
                     # 6. Stage backup in target directory, fsync, and verify before replacing
+                    restore_phase = "staging"
                     shutil.copy2(source_file, staged_target)
                     _fsync_file(staged_target)
                     _, staged_integrity, _, staged_fk_errors = _collect_db_metadata(staged_target)
@@ -412,11 +453,14 @@ class GrowthBackupManager:
                         )
 
                     # 7. Atomically replace target DB; clean stale WAL/SHM only AFTER replacement
+                    restore_phase = "atomic_replace"
                     replace_attempted = True
                     _atomic_replace(staged_target, target_path)
+                    restore_phase = "sidecar_cleanup"
                     _cleanup_wal_sidecars(target_path)
 
-                    # 8. Post-restore verification on the final target path
+                    # 8. Post-restore verification on the final target path (after connection close)
+                    restore_phase = "post_restore_verify"
                     _, final_integrity, _, final_fk_errors = _collect_db_metadata(target_path)
                     if final_integrity != "ok":
                         raise RestoreError(
@@ -426,6 +470,7 @@ class GrowthBackupManager:
                         raise RestoreError(
                             f"Post-restore PRAGMA foreign_key_check failed: {final_fk_errors}"
                         )
+                    _verify_no_unexpected_nonempty_wal(target_path, phase="post_restore_verify")
 
                     # 10. Clean up emergency backup ONLY after final verification succeeds
                     if emergency_backup is not None and emergency_backup.exists():
@@ -439,35 +484,41 @@ class GrowthBackupManager:
                             target_path.parent
                             / f".rollback_tmp_{uuid.uuid4().hex[:8]}_{target_path.name}"
                         )
+                        rollback_phase = "rollback_copy"
                         try:
                             shutil.copy2(emergency_backup, rollback_staged)
                             _fsync_file(rollback_staged)
+                            rollback_phase = "rollback_stage_verify"
                             _, rb_stg_int, _, rb_stg_fk = _collect_db_metadata(rollback_staged)
                             if rb_stg_int != "ok" or rb_stg_fk > 0:
                                 raise RestoreError(
                                     f"Rollback staging verification failed: "
                                     f"integrity={rb_stg_int}, fk_errors={rb_stg_fk}"
                                 )
+                            rollback_phase = "rollback_replace"
                             _atomic_replace(rollback_staged, target_path)
+                            rollback_phase = "rollback_sidecar_cleanup"
                             _cleanup_wal_sidecars(target_path)
+                            rollback_phase = "post_rollback_verify"
                             _, rb_fin_int, _, rb_fin_fk = _collect_db_metadata(target_path)
                             if rb_fin_int != "ok" or rb_fin_fk > 0:
                                 raise RestoreError(
                                     f"Post-rollback verification failed: "
                                     f"integrity={rb_fin_int}, fk_errors={rb_fin_fk}"
                                 )
+                            _verify_no_unexpected_nonempty_wal(
+                                target_path, phase="post_rollback_verify"
+                            )
                         except BaseException as rb_exc:
                             preserve_scene_on_rollback_failure = True
-                            preserved = [
-                                f"target={target_path}",
-                                f"emergency_backup={emergency_backup}",
-                                f"staged_restore={staged_target} (exists={staged_target.exists()})",
-                                f"rollback_staged={rollback_staged} (exists={rollback_staged.exists()})",
-                            ]
+                            preserved = _format_preserved_artifacts(
+                                target_path, emergency_backup, staged_target, rollback_staged
+                            )
                             raise RestoreError(
-                                f"Restore failed ({restore_exc}) AND rollback failed ({rb_exc}). "
+                                f"Restore failed at phase={restore_phase} ({restore_exc}) AND "
+                                f"rollback failed at phase={rollback_phase} ({rb_exc}). "
                                 "All recovery artifacts have been preserved untouched for manual "
-                                f"intervention: {', '.join(preserved)}"
+                                f"intervention: {preserved}"
                             ) from restore_exc
                         else:
                             # Rollback verified clean: remove temp & emergency files, report error
@@ -476,8 +527,8 @@ class GrowthBackupManager:
                             if emergency_backup.exists():
                                 emergency_backup.unlink()
                             raise RestoreError(
-                                f"Restore failed ({restore_exc}); original database was safely "
-                                f"rolled back and verified at {target_path}."
+                                f"Restore failed at phase={restore_phase} ({restore_exc}); "
+                                f"original database was safely rolled back and verified at {target_path}."
                             ) from restore_exc
 
                     if not preserve_scene_on_rollback_failure:

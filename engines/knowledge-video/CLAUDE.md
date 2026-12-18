@@ -68,8 +68,8 @@ npm run timing -- 013               # 生成 timing.json
 npm run check -- 013                # 质检（每一步之后都跑）
 npm run review -- 013               # 每个 beat 截一帧，拼成总览图
 npm run styles                      # 生成全部风格的样张（out/styles/）
-npm run render -- 013               # 固化一键交付：质检 → 双封面 → 渲染 → 帧级音效+默认BGM《和乐府 - 千年之后》混音封装(ffprobe校验) → 双平台物料包
-npm run sfx -- 013                  # 单独重混音轨（默认含《和乐府 - 千年之后》，支持 --no-bgm / --bgm <路径> 及 sfx.json）
+npm run render -- 013               # 固化一键交付：质检 → 双封面 → 渲染 → 中文配音+帧级音效+默认BGM《和乐府 - 千年之后》三轨混音封装(ffprobe双流校验) → 双平台物料包
+npm run sfx -- 013                  # 单独重混音轨（默认含中文配音 zh-CN-YunxiNeural + 《和乐府 - 千年之后》，支持 --voice/--rate/--bgm）
 npm run publish-pack -- 013         # 单独生成抖音 + 微信视频号发布物料包（标题/简介/章节/标签/封面/首评）
 ```
 

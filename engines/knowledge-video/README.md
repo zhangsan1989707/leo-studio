@@ -1,6 +1,6 @@
 # 知识短视频工作流（Remotion + AI）
 
-用 AI 编程助手加 [Remotion](https://www.remotion.dev/)，做纪录片质感的横屏知识短视频：无配音，字幕加画面，一期 2–3 分钟。
+用 AI 编程助手加 [Remotion](https://www.remotion.dev/)，做纪录片质感的横屏知识短视频：中文配音（默认 Edge-TTS `zh-CN-YunxiNeural`）+ 帧级拟音 + 默认 BGM《和乐府 - 千年之后》，配字幕与代码动画画面，一期 2–3 分钟。
 画面全部可以由代码生成（七套可选风格，自带会动的背景），也可以再配出图模型画的氛围底图。所有数字都由代码算出，并有单元测试。
 
 **第一次使用，请先读《用前必看.pdf》。**
@@ -20,7 +20,7 @@ npx remotion render Style-moonlit out/moonlit.mp4 --muted   # 渲染一条 20 �
 npm run new-episode -- 013-my-topic    # 生成整套骨架
 npm run check -- 013                   # 质检（每做完一步都跑一次）
 npm run review -- 013                  # 每个 beat 截一帧，拼成总览图自查
-npx remotion render Ep013 out/013.mp4 --muted
+npm run render -- 013                  # 一键渲染 + 中文配音/帧级音效/默认BGM《和乐府 - 千年之后》混音 + 双封面 + 双平台发布物料包
 ```
 
 完整步骤见 `docs/workflow.md`。项目规则见 `CLAUDE.md`（`AGENTS.md` 内容相同，给 Codex 等工具用）。

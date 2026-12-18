@@ -13,7 +13,7 @@
 | **海外科普复刻（y2d）** | 16:9 海外科普长视频整片中文配音复刻与四尺寸封面打包 | `episodes/<ep>/dub_script.json` | `config/y2d/PROJECT_RULES.md` |
 | **微信公众号图文（mp）** | 公众号极简风 HTML、2.35:1 + 1:1 安全区双封面与草稿箱幂等推送 | `articles/<slug>/article.json` + `article.md` | `config/mp/PROJECT_RULES.md` |
 | **今日头条图文（toutiao）** | 独立头条号（Leohang）非同质化图文导出与草稿回填 | `toutiao_articles/<slug>/` | `config/toutiao/PROJECT_RULES.md` |
-| **横屏知识纪录片（docu）** | 16:9 暗调纪录片知识短视频（7 套风格包、代码统计模拟 + Vitest 数值测试、无配音纯字幕 `--muted` 成片、3:4 + 4:3 双封面） | `engines/knowledge-video/episodes/<编号>-<短名>/` | `engines/knowledge-video/AGENTS.md`、`docs/workflow.md` |
+| **横屏知识纪录片（docu）** | 16:9 暗调纪录片知识短视频（7 套风格包、代码统计模拟 + Vitest 数值测试、**强制中文配音 `zh-CN-YunxiNeural` + 帧级拟音 + 默认 BGM《和乐府 - 千年之后》三轨成片**、3:4 + 4:3 双封面与双平台发布包） | `engines/knowledge-video/episodes/<编号>-<短名>/` | `engines/knowledge-video/AGENTS.md`、`docs/workflow.md` |
 | **创作工作台（Workbench）& MCP** | `:4180` 本地 Web 工作台 + DeepSeek Harness MCP 服务端（`scripts/mcp_server.py`） | `workbench/`、`scripts/mcp_server.py` | 见 §5、§6 |
 
 ## 2. 按任务路由表（按需查阅，勿凭记忆猜测）

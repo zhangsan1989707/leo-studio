@@ -114,6 +114,13 @@ for (const file of srcFiles) {
 }
 check(overlapIssues.length === 0, "同场景固定叠层（Stamp）无重叠风险", overlapIssues.join("；"));
 
+// 10. 强制配音 + 默认 BGM《和乐府 - 千年之后》就绪门禁
+const defaultBgmPath = join(ROOT, "public", "bgm", "和乐府 - 千年之后.mp3");
+check(existsSync(defaultBgmPath), "默认背景音乐就绪（public/bgm/和乐府 - 千年之后.mp3）", "请确认 public/bgm/和乐府 - 千年之后.mp3 存在");
+const isDisabled = (v: unknown) => v === false || v === "off" || v === "none" || v === "false";
+check(!isDisabled((scriptRaw as Record<string, unknown>).voice), "未禁用中文配音（本类视频必须含配音）", "请移除 script.json 中禁用 voice 的配置");
+check(!isDisabled((scriptRaw as Record<string, unknown>).bgm), "未禁用默认 BGM（本类视频默认使用《和乐府 - 千年之后》）", "请移除 script.json 中禁用 bgm 的配置");
+
 // 输出
 let bad = 0;
 console.log(`\n质检 ${ep}\n`);

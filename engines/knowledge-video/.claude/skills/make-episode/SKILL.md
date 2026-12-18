@@ -23,5 +23,5 @@ description: 按本项目的标准流程做一期横屏知识短视频（爆款�
 2. 实现画面（模板只是起点，可以按题目重新设计场景）
 3. `npm run check -- <期>` 全部通过
 4. `npm run review -- <期>` 逐张看总览图，修到没有问题
-5. 渲染成片（`--muted`）和两张封面，用 ffprobe 确认没有音轨
+5. 运行 `npm run render -- <期>` 一键交付（自动渲染双封面 + 中文配音 `zh-CN-YunxiNeural` + 帧级物理拟音 + 默认 BGM《和乐府 - 千年之后》三轨混音 + `ffprobe` 强校验 `video` 与 `audio` 双流 + 生成抖音/视频号双平台发布物料包），严禁交付无配音或无 BGM 的成片
 6. 对照 `docs/publish-checklist.md` 检查

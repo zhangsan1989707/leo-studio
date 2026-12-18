@@ -109,20 +109,24 @@ npm run review -- <期>    # 再截帧自查
 
 改完再跑一次，直到没有问题。
 
-## 第 9 步：一键渲染、帧级音效 + 默认 BGM 混音与发布物料包交付（已固化）
+## 第 9 步：一键渲染、中文配音 + 帧级音效 + 默认 BGM 三轨混音与发布物料包交付（已固化）
 
 ```
 npm run render -- <期>
 ```
 
 该命令会自动串行执行并强制校验：
-1. `npm run check -- <期>` 质检门禁；
+1. `npm run check -- <期>` 质检门禁（含默认 BGM《和乐府 - 千年之后》文件就绪与配音/BGM 配置校验）；
 2. 渲染 3:4 竖版封面（`cover.png`）与 4:3 横版封面（`cover-landscape.png`）；
-3. 渲染静音视频中间文件（`<期>_raw.mp4`），无配音；
-4. 运行 `scripts/build_sfx.py` 合成帧级物理碰撞/打击/转场音效（支持在 `episodes/<期>/sfx.json` 添加本期专属碰撞点位，音效母带校准至 RMS -16.5 dBFS），并自动混入默认背景音乐 **`public/bgm/和乐府 - 千年之后.mp3`**（-21.0 dBFS 铺底 + 重击微闪避 + 片头 0.35s 淡入 / 片尾 2.8s 淡出，总峰值限幅 -1.0 dBFS），无损封装为唯一成片 `out/<期>/<期>.mp4`，自动删除 `_raw.mp4` 和临时 WAV，并用 `ffprobe` 强校验同时包含 `video` 与 `audio` 双流；
-5. 运行 `scripts/build-publish-pack.ts` 生成 `out/<期>/douyin_publish_info.txt` 与 `out/<期>/wechat_publish_info.txt`（含唯一主标题、短标题、简介、精准视频章节、带尾空格的纯净话题标签、封面路径、内置 BGM 核验与置顶首评）。
+3. 渲染视频轨中间文件（`<期>_raw.mp4`）；
+4. 运行 `scripts/build_sfx.py` 合成三轨母带：
+   - **中文配音（默认强制开启）**：Edge-TTS（默认 `zh-CN-YunxiNeural`，语速 `+10%`，内置多音字纠偏与防截断智能对齐，本地缓存于 `public/voice/<期>/`），人声校准至 `-15.5 dBFS`；
+   - **帧级物理音效（Foley）**：支持在 `episodes/<期>/sfx.json` 添加本期专属碰撞点位，校准至 `-20.5 dBFS` 并在人声段自动退让 `-4.5 dB`；
+   - **默认背景音乐（默认强制开启）**：固定混入 **`public/bgm/和乐府 - 千年之后.mp3`**（`-22.0 dBFS` 铺底、3s 无缝等功率循环、人声段平滑侧链闪避 `-6.5 dB`、片头 0.35s 淡入 / 片尾 2.8s 淡出）；
+   - 总母带峰值限幅 `-1.0 dBFS`，无损封装为唯一成片 `out/<期>/<期>.mp4`，自动删除 `_raw.mp4` 和临时 WAV，并用 `ffprobe` 强校验同时包含 `video` 与 `audio` 双流；
+5. 运行 `scripts/build-publish-pack.ts` 生成 `out/<期>/douyin_publish_info.txt` 与 `out/<期>/wechat_publish_info.txt`（含唯一主标题、短标题、简介、精准视频章节、带尾空格的纯净话题标签、封面路径、配音与默认 BGM 核验及置顶首评）。
 
-如需单独微调音轨、替换/关闭默认 BGM 或刷新物料包，可直接运行 `npm run sfx -- <期>`（支持 `--bgm <路径>` / `--no-bgm`）或 `npm run publish-pack -- <期>`，最后提交 git（不提交 `out/`）。
+如需单独微调配音/音轨或刷新物料包，可直接运行 `npm run sfx -- <期>`（支持 `--voice` / `--rate` / `--bgm <路径>`）或 `npm run publish-pack -- <期>`，最后提交 git（不提交 `out/`）。
 
 ## 第 10 步：发布后
 

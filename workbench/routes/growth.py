@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import asyncio
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from aiohttp import web
 
@@ -38,6 +38,7 @@ from services.growth.services.read_model import (
 
 DEFAULT_GROWTH_DB_PATH = ROOT_DIR / "data" / "growth.sqlite3"
 DEFAULT_GROWTH_BACKUP_ROOT = ROOT_DIR / "data" / "backups"
+_BJT_TZ = timezone(timedelta(hours=8))
 
 GROWTH_DB_KEY: web.AppKey[GrowthDB] = web.AppKey("growth_db", GrowthDB)
 GROWTH_BACKUP_ROOT_KEY: web.AppKey[Path] = web.AppKey("growth_backup_root", Path)
@@ -63,6 +64,109 @@ def _resolve_repo_root(request: web.Request) -> Path:
     if custom is not None:
         return Path(custom)
     return ROOT_DIR
+
+
+def _compute_ready_capacity_by_platform(repo_root: Path) -> Optional[dict[str, int]]:
+    """读取工作台四平台实时可发布就绪产能，口径与今日总控台 brief.py 保持一致。"""
+    if repo_root.resolve() != ROOT_DIR.resolve():
+        return None
+    from services.dashboard.store import (
+        list_all_articles,
+        list_all_episodes,
+        list_toutiao_articles_for_dashboard,
+        load_workspace_meta,
+    )
+
+    ws_meta = load_workspace_meta()
+    dismissed_recs = ws_meta.get("dismissedRecommendations") or []
+    if not isinstance(dismissed_recs, list):
+        dismissed_recs = []
+
+    def _is_dismissed(plat: str, slug: str = "", title: str = "") -> bool:
+        s_norm = (slug or "").strip()
+        t_norm = (title or "").strip()
+        for d in dismissed_recs:
+            if not isinstance(d, dict):
+                continue
+            dp = str(d.get("platform") or "").strip()
+            if dp and dp != plat:
+                continue
+            ds = str(d.get("slug") or "").strip()
+            dt = str(d.get("title") or "").strip()
+            if s_norm and ds and s_norm == ds:
+                return True
+            if t_norm and dt and not ds and t_norm == dt:
+                return True
+        return False
+
+    episodes = list_all_episodes(ws_meta, slim=True)
+    articles = list_all_articles(ws_meta)
+    tt_articles = list_toutiao_articles_for_dashboard(ws_meta)
+
+    ready_dy = 0
+    ready_wx = 0
+    for ep in episodes:
+        slug = str(ep.get("dirSlug") or "")
+        title = str(ep.get("title") or "")
+        render = ep.get("render") or {}
+        if not bool(render.get("hasFinal")):
+            continue
+        if render.get("outBucket") in ("published", "archived"):
+            continue
+        meta = ep.get("meta") or {}
+        plats_meta = meta.get("platforms") or {}
+        targets = ep.get("targetPlatforms") or []
+        primary = ep.get("primaryPlatform")
+
+        if (primary == "douyin" or "douyin" in targets) and not (plats_meta.get("douyin") or {}).get("published"):
+            if not _is_dismissed("douyin", slug, title):
+                ready_dy += 1
+        if (primary == "wechat" or "wechat" in targets) and not (plats_meta.get("wechat") or {}).get("published"):
+            if not _is_dismissed("wechat_channels", slug, title):
+                ready_wx += 1
+
+    ready_mp = 0
+    for art in articles:
+        am = art.get("meta") or {}
+        st = str(am.get("status") or "draft")
+        if st in ("published", "archived"):
+            continue
+        if _is_dismissed("wechat_mp", str(art.get("slug") or ""), str(art.get("title") or "")):
+            continue
+        build = art.get("build") or {}
+        if st == "draft_pushed" or bool(build.get("hasHtml")):
+            ready_mp += 1
+
+    ready_tt = 0
+    for art in tt_articles:
+        tm = art.get("meta") or {}
+        st = str(tm.get("status") or "draft")
+        if st in ("published", "archived"):
+            continue
+        if _is_dismissed("toutiao", str(art.get("slug") or ""), str(art.get("title") or "")):
+            continue
+        if bool(art.get("hasBundle")):
+            ready_tt += 1
+
+    return {
+        "douyin": ready_dy,
+        "wechat_channels": ready_wx,
+        "wechat_mp": ready_mp,
+        "toutiao": ready_tt,
+    }
+
+
+def _parse_capacity_override(raw: Any) -> Optional[dict[str, int]]:
+    if raw is None:
+        return None
+    if not isinstance(raw, dict):
+        raise ValueError("available_capacity_by_platform 必须为 {platform: non_negative_int} 对象")
+    out: dict[str, int] = {}
+    for k, v in raw.items():
+        if isinstance(v, bool) or not isinstance(v, int) or v < 0:
+            raise ValueError(f"available_capacity_by_platform['{k}'] 必须为非负整数")
+        out[str(k)] = v
+    return out
 
 
 def _parse_int_query(request: web.Request, key: str, default: int, min_v: int, max_v: int) -> int:
@@ -208,11 +312,17 @@ async def post_api_growth_generate_decisions(request: web.Request) -> web.Respon
         body = await read_json_body(request)
         decision_date = (
             str(body.get("decision_date") or "").strip()
-            or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            or datetime.now(_BJT_TZ).strftime("%Y-%m-%d")
         )
         platforms = body.get("platforms")
         if platforms is not None and not isinstance(platforms, list):
             return json_err("platforms 必须为字符串数组", 400)
+        cap_map = _parse_capacity_override(body.get("available_capacity_by_platform"))
+        enforce_ready = bool(body.get("enforce_ready_capacity", True))
+        if cap_map is None and enforce_ready:
+            repo_root = _resolve_repo_root(request)
+            cap_map = await asyncio.to_thread(_compute_ready_capacity_by_platform, repo_root)
+        force_regen = bool(body.get("force_regenerate_proposed", False))
         db = _resolve_db(request)
         res = await asyncio.to_thread(
             run_daily_decisions_all_platforms,
@@ -220,9 +330,11 @@ async def post_api_growth_generate_decisions(request: web.Request) -> web.Respon
             decision_date=decision_date,
             platforms=platforms,
             resource_constraints=body.get("resource_constraints"),
+            available_capacity_by_platform=cap_map,
+            force_regenerate_proposed=force_regen,
         )
         ev.emit("growth.updated", {"action": "generate_decisions", "decision_date": decision_date})
-        return json_ok({"ok": True, **res}, status=201)
+        return json_ok({"ok": True, "available_capacity_by_platform": cap_map, **res}, status=201)
     except ValueError as exc:
         return json_err(str(exc), 400)
     except Exception as exc:

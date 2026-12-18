@@ -13,11 +13,22 @@ Verifies all 7 P0 acceptance criteria:
 
 from __future__ import annotations
 
+import asyncio
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
+from aiohttp import web
+from aiohttp.test_utils import make_mocked_request
+
+_REPO_ROOT = Path(__file__).resolve().parents[4]
+_WORKBENCH_DIR = _REPO_ROOT / "workbench"
+if str(_WORKBENCH_DIR) not in sys.path:
+    sys.path.insert(0, str(_WORKBENCH_DIR))
+
+from routes import growth as growth_routes  # noqa: E402
 from workbench.services.dashboard.brief import _build_daily_publishing_brief, _load_growth_daily_decisions
 from workbench.services.growth.db import GrowthDB
 from workbench.services.growth.migrations import MigrationRunner
@@ -329,6 +340,75 @@ class TestGrowthClosedLoopIntegration(unittest.TestCase):
         self.assertEqual(plan_by_p["wechat_channels"]["targetDay"], "hold_zero")
         self.assertIsNone(plan_by_p["wechat_channels"]["primary"])
         self.assertEqual(plan_by_p["wechat_channels"]["slots"], [])
+
+    def test_generate_decisions_route_enforces_capacity_and_validates_payload(self) -> None:
+        bootstrap_foundational_tracks(self.db, as_of_date=self.today)
+        cache_dir = self.tmp_path / "event_hub_cache"
+        _write_sample_event_hub_cache(cache_dir, self.today)
+        ingest_event_hub_signals(self.db, cache_dir, batch_id="batch_route_cap")
+        synthesize_opportunities_from_signals(self.db, as_of_date=self.today)
+
+        def _mock_post(app: web.Application, payload: dict):
+            raw = json.dumps(payload).encode("utf-8")
+
+            class _Reader:
+                def __init__(self) -> None:
+                    self._done = False
+
+                def at_eof(self) -> bool:
+                    return self._done
+
+                async def readany(self) -> bytes:
+                    if self._done:
+                        return b""
+                    self._done = True
+                    return raw
+
+                async def read(self) -> bytes:
+                    return await self.readany()
+
+            return make_mocked_request(
+                "POST",
+                "/api/growth/actions/generate-decisions",
+                headers={"Content-Type": "application/json"},
+                payload=_Reader(),
+                app=app,
+            )
+
+        async def _run() -> None:
+            app = web.Application()
+            app[growth_routes.GROWTH_DB_KEY] = self.db
+            app[growth_routes.GROWTH_REPO_ROOT_KEY] = self.tmp_path
+            growth_routes.setup_growth_routes(app)
+
+            # Invalid negative capacity -> HTTP 400
+            r_bad = await growth_routes.post_api_growth_generate_decisions(
+                _mock_post(app, {"decision_date": self.today, "available_capacity_by_platform": {"douyin": -1}})
+            )
+            self.assertEqual(r_bad.status, 400)
+
+            # Valid capacity map: douyin has 2 ready items, wechat_channels has 0 ready items
+            r_ok = await growth_routes.post_api_growth_generate_decisions(
+                _mock_post(
+                    app,
+                    {
+                        "decision_date": self.today,
+                        "platforms": ["douyin", "wechat_channels"],
+                        "available_capacity_by_platform": {"douyin": 2, "wechat_channels": 0},
+                    },
+                )
+            )
+            self.assertEqual(r_ok.status, 201)
+            body = json.loads(r_ok.body)
+            self.assertEqual(body["available_capacity_by_platform"], {"douyin": 2, "wechat_channels": 0})
+            by_plat = {d["platform"]: d for d in body["decisions"]}
+            self.assertEqual(by_plat["douyin"]["decision_action"], "publish")
+            self.assertEqual(by_plat["douyin"]["recommended_count"], 1)
+            self.assertEqual(by_plat["wechat_channels"]["decision_action"], "hold_zero")
+            self.assertEqual(by_plat["wechat_channels"]["recommended_count"], 0)
+            self.assertIn("available_capacity=0", by_plat["wechat_channels"]["rationale_summary"])
+
+        asyncio.run(_run())
 
 
 if __name__ == "__main__":

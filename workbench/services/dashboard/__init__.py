@@ -80,16 +80,64 @@ def _compute_fisher_z_ci95(rho: float | None, n: int) -> tuple[float | None, flo
     return lo, hi, crosses_zero
 
 
+_SAFE_DEFAULT_MIN_SAMPLE_SIZE = 5
+
+
+def _is_valid_positive_int(val: Any) -> bool:
+    return isinstance(val, int) and not isinstance(val, bool) and val >= 1
+
+
+def _parse_positive_int_config(
+    raw: Any,
+    fallback: Any,
+    *,
+    field_name: str,
+    context: str = "",
+    missing_ok: bool = False,
+) -> int:
+    """严格校验正整数配置（拒绝 bool/float/NaN/Inf/非正数/非法字符串），非法时记录 warning 并安全回退。"""
+    if _is_valid_positive_int(fallback):
+        safe_fallback = fallback
+    else:
+        _logger.warning(
+            "Invalid default %s=%r in %s; falling back to safe default %d",
+            field_name,
+            fallback,
+            context or "dashboard",
+            _SAFE_DEFAULT_MIN_SAMPLE_SIZE,
+        )
+        safe_fallback = _SAFE_DEFAULT_MIN_SAMPLE_SIZE
+
+    if missing_ok:
+        return safe_fallback
+    if _is_valid_positive_int(raw):
+        return raw
+    _logger.warning(
+        "Invalid %s=%r in %s; falling back to %d",
+        field_name,
+        raw,
+        context or "dashboard",
+        safe_fallback,
+    )
+    return safe_fallback
+
+
 def _interpret_spearman_calibration(
     platform: str,
     name: str,
     cal: dict[str, Any],
-    default_min_n: int = 5,
+    default_min_n: int = _SAFE_DEFAULT_MIN_SAMPLE_SIZE,
 ) -> dict[str, Any]:
     """将 Spearman ρ、样本量与 Fisher-z 近似 95% 置信区间转译为严谨的中文语义诊断。"""
     rho_raw = cal.get("spearmanRho")
     n_raw = cal.get("sampleSize")
-    min_n = int(cal.get("minSampleSize") or default_min_n)
+    min_n = _parse_positive_int_config(
+        cal.get("minSampleSize"),
+        default_min_n,
+        field_name="minSampleSize",
+        context=f"spearman_calibration:{platform}",
+        missing_ok=("minSampleSize" not in cal),
+    )
     causality_notice = "相关性不代表因果关系，不单独作为自动调权依据。"
 
     # 校验非法输入（NaN/Inf/|ρ|>1/bool/负样本量）
@@ -662,7 +710,13 @@ def _build_growth_intelligence(
             cg = ww.get("calibration_gate") or {}
             cal_gate = {
                 "frozenUntilCalibrated": bool(cg.get("frozen_until_calibrated", True)),
-                "minSampleSize": int(cg.get("min_sample_size", 5)),
+                "minSampleSize": _parse_positive_int_config(
+                    cg.get("min_sample_size"),
+                    _SAFE_DEFAULT_MIN_SAMPLE_SIZE,
+                    field_name="min_sample_size",
+                    context="winning_weights.calibration_gate",
+                    missing_ok=("min_sample_size" not in cg),
+                ),
                 "winRatioVsControl": float(cg.get("win_ratio_vs_control", 1.3)),
             }
         except Exception:
@@ -688,7 +742,13 @@ def _build_growth_intelligence(
             except Exception:
                 pass
 
-    default_min_n = int(cal_gate.get("minSampleSize") or 5)
+    default_min_n = _parse_positive_int_config(
+        cal_gate.get("minSampleSize"),
+        _SAFE_DEFAULT_MIN_SAMPLE_SIZE,
+        field_name="minSampleSize",
+        context="growth_intelligence.cal_gate",
+        missing_ok=("minSampleSize" not in cal_gate),
+    )
     entities = _load_growth_entities_for_strategy(
         ref_date_str=ref_date_str,
         diag_experiments=latest_audit.get("experiments") or [],

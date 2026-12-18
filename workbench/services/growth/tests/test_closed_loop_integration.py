@@ -1127,6 +1127,254 @@ class TestGrowthClosedLoopIntegration(unittest.TestCase):
         self.assertTrue(snap_exps[0]["idMissing"])
         self.assertIn("缺ID", snap_exps[0]["sourceLabel"])
 
+    def test_min_sample_size_safe_parsing_and_fallback(self) -> None:
+        """验收小修 #1：minSampleSize 与 default_min_n 严格仅接受非布尔正整数，非法值记录 warning 并安全回退。"""
+        from workbench.services.dashboard import (
+            _SAFE_DEFAULT_MIN_SAMPLE_SIZE,
+            _interpret_spearman_calibration,
+            _logger as dash_logger,
+        )
+
+        # 1. 合法正整数：统计口径保持不变（n=8 >= minSampleSize=8，且 95% CI 跨 0）
+        valid_res = _interpret_spearman_calibration(
+            "douyin",
+            "抖音",
+            {"spearmanRho": 0.62, "sampleSize": 8, "minSampleSize": 8},
+            default_min_n=5,
+        )
+        self.assertEqual(valid_res["minSampleSize"], 8)
+        self.assertEqual(valid_res["sampleSize"], 8)
+        self.assertEqual(valid_res["tone"], "warn")
+        self.assertIn("相关性不确定", valid_res["confidenceLabel"])
+
+        # 2. 9 类非法/空值 minSampleSize 全部安全回退至已校验 default_min_n（且记录 warning，不抛异常）
+        invalid_min_samples: list[object] = [
+            None,
+            "",
+            "abc",
+            float("nan"),
+            float("inf"),
+            -5,
+            True,
+            False,
+            3.5,
+        ]
+        for bad_val in invalid_min_samples:
+            with self.subTest(bad_minSampleSize=bad_val):
+                with self.assertLogs(dash_logger, level="WARNING") as cm:
+                    res = _interpret_spearman_calibration(
+                        "douyin",
+                        "抖音",
+                        {"spearmanRho": 0.4711, "sampleSize": 4, "minSampleSize": bad_val},
+                        default_min_n=7,
+                    )
+                self.assertEqual(res["minSampleSize"], 7)
+                self.assertEqual(res["tone"], "hold")
+                self.assertIn("样本不足", res["confidenceLabel"])
+                self.assertTrue(any("minSampleSize" in msg for msg in cm.output))
+
+        # 3. 缺省 minSampleSize（键不存在）直接使用合法 default_min_n，且不产生报错
+        omitted_res = _interpret_spearman_calibration(
+            "wechat_channels",
+            "视频号",
+            {"spearmanRho": 0.25, "sampleSize": 3},
+            default_min_n=6,
+        )
+        self.assertEqual(omitted_res["minSampleSize"], 6)
+        self.assertEqual(omitted_res["tone"], "hold")
+        self.assertIn("样本不足", omitted_res["confidenceLabel"])
+
+        # 4. default_min_n 本身非法时，安全回退到代码内置常量 _SAFE_DEFAULT_MIN_SAMPLE_SIZE (5) 并记录 warning
+        for bad_default in (None, "", "bad", float("nan"), float("inf"), -1, 0, True, False, 3.5):
+            with self.subTest(bad_default_min_n=bad_default):
+                with self.assertLogs(dash_logger, level="WARNING") as cm:
+                    res = _interpret_spearman_calibration(
+                        "douyin",
+                        "抖音",
+                        {"spearmanRho": 0.5, "sampleSize": 6},
+                        default_min_n=bad_default,  # type: ignore[arg-type]
+                    )
+                self.assertEqual(res["minSampleSize"], _SAFE_DEFAULT_MIN_SAMPLE_SIZE)
+                self.assertNotIn("样本不足", res["confidenceLabel"])
+                self.assertTrue(any("default minSampleSize" in msg for msg in cm.output))
+
+        # 5. 双双非法时，也安全回退到 _SAFE_DEFAULT_MIN_SAMPLE_SIZE (5)
+        with self.assertLogs(dash_logger, level="WARNING") as cm:
+            both_bad = _interpret_spearman_calibration(
+                "douyin",
+                "抖音",
+                {"spearmanRho": 0.5, "sampleSize": 4, "minSampleSize": "abc"},
+                default_min_n=-3,
+            )
+        self.assertEqual(both_bad["minSampleSize"], _SAFE_DEFAULT_MIN_SAMPLE_SIZE)
+        self.assertIn("样本不足", both_bad["confidenceLabel"])
+        self.assertGreaterEqual(len(cm.output), 2)
+
+    def test_hero_publish_progress_semantics_and_boundaries(self) -> None:
+        """验收小修 #2：Hero publishProgress 区分达标槽位、计划槽位、总实发与超额发布，口径与进度条一致。"""
+        from datetime import datetime, timedelta, timezone
+
+        from workbench.services.dashboard.brief import _build_daily_publishing_brief
+
+        bjt_today = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+        platforms = [
+            {"id": "douyin", "shortName": "抖音", "color": "#5ac8fa"},
+            {"id": "wechat_channels", "shortName": "视频号", "color": "#34c78a"},
+            {"id": "wechat_mp", "shortName": "公众号", "color": "#f5c518"},
+            {"id": "toutiao", "shortName": "头条", "color": "#ef4444"},
+        ]
+
+        def _seed_decisions(rec_by_plat: dict[str, int], hard_max_by_plat: dict[str, int], global_max: int = 4) -> None:
+            rc = json.dumps({
+                "schema_version": "1.0",
+                "global_daily_max": global_max,
+                "allow_zero_publish": True,
+                "platforms": {
+                    pid: {
+                        "soft_target_min": 0,
+                        "hard_max": hard_max_by_plat[pid],
+                        "min_interval_hours": 12.0,
+                        "enabled": True,
+                    }
+                    for pid in ("douyin", "wechat_channels", "wechat_mp", "toutiao")
+                },
+            })
+            with self.db.write_tx() as conn:
+                conn.execute("DELETE FROM daily_publish_decisions WHERE decision_date = ?", (bjt_today,))
+                for pid, rec in rec_by_plat.items():
+                    action = "publish" if rec > 0 else "hold_zero"
+                    conn.execute(
+                        """
+                        INSERT INTO daily_publish_decisions
+                            (decision_id, decision_date, platform, recommended_count, decision_action,
+                             rationale_summary, resource_constraints_json, status, created_at, updated_at)
+                        VALUES (?, ?, ?, ?, ?, '测试决策', ?, 'proposed', ?, ?)
+                        """,
+                        (
+                            f"dec_hero_{pid}_{rec}_{hard_max_by_plat[pid]}",
+                            bjt_today,
+                            pid,
+                            rec,
+                            action,
+                            rc,
+                            f"{bjt_today}T00:00:00Z",
+                            f"{bjt_today}T00:00:00Z",
+                        ),
+                    )
+
+        def _pub_items(pid: str, count: int) -> list[dict[str, object]]:
+            return [
+                {
+                    "id": f"{pid}-pub-{i}",
+                    "platform": pid,
+                    "title": f"{pid}-pub-{i}",
+                    "publishedDate": bjt_today,
+                    "publishedAt": f"{bjt_today} 09:0{i}",
+                    "status": "published",
+                }
+                for i in range(count)
+            ]
+
+        def _run_brief(all_items: list[dict[str, object]], articles: list[dict[str, object]] | None = None) -> dict[str, object]:
+            today_pub, _ = _build_daily_publishing_brief(
+                platforms=platforms,
+                all_items=all_items,
+                episodes=[],
+                articles=articles or [],
+                ideas=[],
+                categories=[],
+                active_filter="all",
+                growth_db_path=self.db_path,
+            )
+            return today_pub["decisionHero"]
+
+        # 场景 1：零计划槽位（0 实发 + 2 超额实发）
+        _seed_decisions(
+            {p["id"]: 0 for p in platforms},
+            {p["id"]: 1 for p in platforms},
+        )
+        pp1 = _run_brief([])["publishProgress"]
+        self.assertEqual(pp1["achievedSlots"], 0)
+        self.assertEqual(pp1["plannedSlots"], 0)
+        self.assertEqual(pp1["totalPublished"], 0)
+        self.assertEqual(pp1["overPublished"], 0)
+        self.assertEqual(pp1["pct"], 0)
+
+        _seed_decisions(
+            {p["id"]: 0 for p in platforms},
+            {p["id"]: 0 for p in platforms},
+        )
+        pp1b = _run_brief(_pub_items("douyin", 2))["publishProgress"]
+        self.assertEqual(pp1b["achievedSlots"], 0)
+        self.assertEqual(pp1b["plannedSlots"], 0)
+        self.assertEqual(pp1b["totalPublished"], 2)
+        self.assertEqual(pp1b["overPublished"], 2)
+        self.assertEqual(pp1b["pct"], 0)
+        self.assertEqual(pp1b["totalPublished"], pp1b["achievedSlots"] + pp1b["overPublished"])
+
+        # 场景 2：零实发（计划 4 槽位，实发 0）
+        _seed_decisions(
+            {p["id"]: 1 for p in platforms},
+            {p["id"]: 1 for p in platforms},
+        )
+        pp2 = _run_brief([])["publishProgress"]
+        self.assertEqual(pp2["achievedSlots"], 0)
+        self.assertEqual(pp2["plannedSlots"], 4)
+        self.assertEqual(pp2["totalPublished"], 0)
+        self.assertEqual(pp2["overPublished"], 0)
+        self.assertEqual(pp2["remaining"], 4)
+        self.assertEqual(pp2["pct"], 0)
+
+        # 场景 3：部分实发（无超额：2 平台各发 1，另 2 平台 0）
+        pp3 = _run_brief(_pub_items("douyin", 1) + _pub_items("wechat_mp", 1))["publishProgress"]
+        self.assertEqual(pp3["achievedSlots"], 2)
+        self.assertEqual(pp3["plannedSlots"], 4)
+        self.assertEqual(pp3["totalPublished"], 2)
+        self.assertEqual(pp3["overPublished"], 0)
+        self.assertEqual(pp3["remaining"], 2)
+        self.assertEqual(pp3["pct"], 50)
+        self.assertEqual(pp3["totalPublished"], pp3["achievedSlots"] + pp3["overPublished"])
+
+        # 场景 4：超额发布（真实线上口径复现：视频号 2/1 + 头条 4/1，抖音 0/1 + 公众号 0/1）
+        hero_over = _run_brief(_pub_items("wechat_channels", 2) + _pub_items("toutiao", 4))
+        pp4 = hero_over["publishProgress"]
+        self.assertEqual(pp4["achievedSlots"], 2)
+        self.assertEqual(pp4["plannedSlots"], 4)
+        self.assertEqual(pp4["totalPublished"], 6)
+        self.assertEqual(pp4["overPublished"], 4)
+        self.assertEqual(pp4["remaining"], 2)
+        self.assertEqual(pp4["pct"], 50)
+        # 兼容字段与恒等式校验
+        self.assertEqual(pp4["published"], 6)
+        self.assertEqual(pp4["recommended"], 4)
+        self.assertEqual(pp4["totalPublished"], pp4["achievedSlots"] + pp4["overPublished"])
+        self.assertIn("达标槽位 2/4", pp4["label"])
+        self.assertIn("超额发布 4 条", pp4["label"])
+        # 超上限警告仍被完整保留
+        self.assertEqual(hero_over["overCapPlatformCount"], 2)
+        self.assertIn("超平台日上限", hero_over["systemSummary"])
+
+        # 场景 5：草稿不计入实发或达标槽位
+        fake_draft_article = [
+            {
+                "slug": "draft-hero-1",
+                "title": "草稿不计实发",
+                "track": "bigtech_capital",
+                "scheduleDateBjt": bjt_today,
+                "scheduleSlotBjt": "08:30",
+                "build": {"hasHtml": True, "hasCover": True},
+                "meta": {"status": "draft_pushed", "pushedAtBjt": f"{bjt_today} 08:10"},
+            }
+        ]
+        pp5 = _run_brief([], articles=fake_draft_article)["publishProgress"]
+        self.assertEqual(pp5["achievedSlots"], 0)
+        self.assertEqual(pp5["plannedSlots"], 4)
+        self.assertEqual(pp5["totalPublished"], 0)
+        self.assertEqual(pp5["overPublished"], 0)
+        self.assertEqual(pp5["draftScheduled"], 1)
+        self.assertEqual(pp5["remaining"], 4)
+        self.assertEqual(pp5["pct"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

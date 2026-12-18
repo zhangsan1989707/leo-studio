@@ -1856,6 +1856,7 @@ def _build_daily_publishing_brief(
     total_draft_sched_scoped = 0
     total_remaining_scoped = 0
     pub_within_target_scoped = 0
+    over_published_scoped = 0
     prod_completed_scoped = 0
     prod_pending_scoped = 0
     recommend_plat_cnt = 0
@@ -1892,6 +1893,7 @@ def _build_daily_publishing_brief(
         total_draft_sched_scoped += (draft_cnt + sched_cnt)
         total_remaining_scoped += ps["remainingCount"]
         pub_within_target_scoped += min(pub_cnt, rec_cnt)
+        over_published_scoped += max(0, pub_cnt - rec_cnt)
 
         if ps["status"] == "over_cap":
             over_cap_plat_cnt += 1
@@ -1919,12 +1921,14 @@ def _build_daily_publishing_brief(
             prod_completed_scoped += already_produced + ready_from_plan
             prod_pending_scoped += max(0, need_more - ready_from_plan)
 
-    pub_pct = (
-        100
-        if (total_rec_scoped > 0 and total_remaining_scoped == 0)
-        else (round((pub_within_target_scoped / total_rec_scoped) * 100) if total_rec_scoped > 0 else (100 if total_pub_scoped > 0 else 0))
-    )
-    pub_label = f"已实发 {total_pub_scoped}/{total_rec_scoped}"
+    achieved_slots = pub_within_target_scoped
+    planned_slots = total_rec_scoped
+    total_published = total_pub_scoped
+    over_published = over_published_scoped
+    pub_pct = round((achieved_slots / planned_slots) * 100) if planned_slots > 0 else 0
+    pub_label = f"达标槽位 {achieved_slots}/{planned_slots} · 今日总实发 {total_published} 条"
+    if over_published > 0:
+        pub_label += f"（其中超额发布 {over_published} 条）"
     if total_draft_sched_scoped > 0:
         pub_label += f" · 草稿/定时待发 {total_draft_sched_scoped}"
 
@@ -1981,8 +1985,12 @@ def _build_daily_publishing_brief(
         "opportunitiesDataStatus": opp_status,
         "opportunitiesDataError": opp_err,
         "publishProgress": {
-            "published": total_pub_scoped,
-            "recommended": total_rec_scoped,
+            "achievedSlots": achieved_slots,
+            "plannedSlots": planned_slots,
+            "totalPublished": total_published,
+            "overPublished": over_published,
+            "published": total_published,
+            "recommended": planned_slots,
             "draftScheduled": total_draft_sched_scoped,
             "remaining": total_remaining_scoped,
             "pct": pub_pct,

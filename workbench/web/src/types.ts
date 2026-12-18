@@ -954,6 +954,10 @@ export interface DashboardTodayPlatformSummary {
 }
 
 export interface DashboardDecisionPublishProgress {
+  achievedSlots?: number;
+  plannedSlots?: number;
+  totalPublished?: number;
+  overPublished?: number;
   published: number;
   recommended: number;
   draftScheduled: number;

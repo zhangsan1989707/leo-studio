@@ -730,23 +730,43 @@ export const DataDashboard: React.FC<Props> = ({
                 </span>
               </div>
 
-              <div className="dash-hero-metric">
-                <span className="dash-hero-metric-label">发布完成进度（仅实发）</span>
-                <span className="dash-hero-metric-val font-mono">
-                  {hero.publishProgress.published} / {hero.publishProgress.recommended}
-                </span>
-                <div className="dash-quota-bar">
-                  <div
-                    className="dash-quota-bar-fill"
-                    style={{ width: `${hero.publishProgress.pct}%`, background: 'var(--green)' }}
-                  />
-                </div>
-                <span className="dash-hero-metric-sub" title={hero.publishProgress.label}>
-                  {hero.publishProgress.draftScheduled > 0
-                    ? `草稿/定时待发 ${hero.publishProgress.draftScheduled}（不计入实发）`
-                    : `剩余待实发 ${hero.publishProgress.remaining} 条`}
-                </span>
-              </div>
+              {(() => {
+                const pp = hero.publishProgress;
+                const plannedSlots = pp.plannedSlots ?? pp.recommended;
+                const achievedSlots = pp.achievedSlots ?? Math.min(pp.published, plannedSlots);
+                const totalPublished = pp.totalPublished ?? pp.published;
+                const overPublished = pp.overPublished ?? Math.max(0, totalPublished - achievedSlots);
+                const draftNote = pp.draftScheduled > 0 ? ` · 草稿/定时待发 ${pp.draftScheduled}（不计入实发）` : '';
+                let subText: string;
+                if (overPublished > 0) {
+                  subText = `今日总实发 ${totalPublished} 条，其中超额发布 ${overPublished} 条${draftNote}`;
+                } else if (plannedSlots === 0) {
+                  subText = pp.draftScheduled > 0
+                    ? `今日无计划槽位 · 草稿/定时待发 ${pp.draftScheduled}（不计入实发）`
+                    : `今日无计划槽位 · 总实发 ${totalPublished} 条`;
+                } else if (pp.remaining > 0) {
+                  subText = `今日总实发 ${totalPublished} 条 · 剩余待实发 ${pp.remaining} 条${draftNote}`;
+                } else {
+                  subText = `今日总实发 ${totalPublished} 条 · 计划槽位已达标${draftNote}`;
+                }
+                return (
+                  <div className="dash-hero-metric">
+                    <span className="dash-hero-metric-label">发布完成进度（达标槽位）</span>
+                    <span className="dash-hero-metric-val font-mono">
+                      达标槽位 {achievedSlots} / {plannedSlots}
+                    </span>
+                    <div className="dash-quota-bar">
+                      <div
+                        className="dash-quota-bar-fill"
+                        style={{ width: `${pp.pct}%`, background: 'var(--green)' }}
+                      />
+                    </div>
+                    <span className="dash-hero-metric-sub" title={pp.label}>
+                      {subText}
+                    </span>
+                  </div>
+                );
+              })()}
 
               <div className="dash-hero-metric">
                 <span className="dash-hero-metric-label">生产任务进度（槽位就绪）</span>
@@ -868,10 +888,18 @@ export const DataDashboard: React.FC<Props> = ({
                       </span>
                       {dash.todayPublished?.decisionHero && (
                         <span className="dash-progress-mini">
-                          <span className="dash-count-pill dash-count-pill-muted">
-                            实发 {dash.todayPublished.decisionHero.publishProgress.published}/
-                            {dash.todayPublished.decisionHero.publishProgress.recommended}
-                          </span>
+                          {(() => {
+                            const pp = dash.todayPublished.decisionHero.publishProgress;
+                            const planned = pp.plannedSlots ?? pp.recommended;
+                            const achieved = pp.achievedSlots ?? Math.min(pp.published, planned);
+                            const over = pp.overPublished ?? Math.max(0, (pp.totalPublished ?? pp.published) - achieved);
+                            return (
+                              <span className="dash-count-pill dash-count-pill-muted" title={pp.label}>
+                                达标槽位 {achieved}/{planned}
+                                {over > 0 ? ` · 超额 +${over}` : ''}
+                              </span>
+                            );
+                          })()}
                           <span className="dash-count-pill dash-count-pill-muted">
                             生产就绪 {dash.todayPublished.decisionHero.productionProgress.completed}/
                             {dash.todayPublished.decisionHero.productionProgress.total}

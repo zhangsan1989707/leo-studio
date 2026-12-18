@@ -2267,6 +2267,9 @@ class TestExperimentLifecycleS131(unittest.TestCase):
                     "win_ratio": 1.05,
                 },
             ),
+            # 9b. Tiny sub-1e-9 win_ratio drift inside statistical_summary must also be rejected
+            ("forged_summary_win_ratio_tiny_plus", {"verdict": "win", "win_ratio": 1.3000000005}),
+            ("forged_summary_win_ratio_tiny_minus", {"verdict": "win", "win_ratio": 1.2999999995}),
         ]
         for eval_id, bad_summary in forged_summaries:
             with self.assertRaises(ValueError, msg=f"{eval_id} must be rejected"):
@@ -2298,6 +2301,8 @@ class TestExperimentLifecycleS131(unittest.TestCase):
             float("nan"),
             float("inf"),
             float("-inf"),
+            10**400,
+            -(10**400),
             True,
             False,
         ]
@@ -2335,8 +2340,8 @@ class TestExperimentLifecycleS131(unittest.TestCase):
                     win_ratio=bad_wr,
                 )
 
-        # 10b) Formal (is_interim=False) evaluation rejects arbitrary caller win_ratio overrides (!= FORMAL_WIN_RATIO)
-        for override_wr in (1.01, 1.5, 2.0):
+        # 10b) Formal (is_interim=False) evaluation rejects ANY caller win_ratio != FORMAL_WIN_RATIO (zero tolerance)
+        for override_wr in (1.01, 1.2999999995, 1.3000000005, 1.5, 2.0):
             with self.assertRaises(ValueError, msg=f"formal record_evaluation must reject win_ratio={override_wr}"):
                 svc.record_evaluation(
                     evaluation_id=f"eval_formal_override_{override_wr}",

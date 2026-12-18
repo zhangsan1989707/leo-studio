@@ -24,6 +24,7 @@ Key guarantees:
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Sequence
 
@@ -334,13 +335,25 @@ class ExperimentLifecycleService:
 
     @staticmethod
     def _values_match(claimed: Optional[float], actual: Optional[float], *, tol: float = 1e-4) -> bool:
+        """Compare caller-supplied rounded 4-decimal metric values against engine outputs.
+
+        Tolerance (`1e-4`) applies ONLY to caller input validation on 4-decimal engine outputs
+        (medians, lift_ratio, relative_lift); persisted rows always store exact engine outputs.
+        Decision threshold `win_ratio` uses exact equality (zero tolerance).
+        """
         if claimed is None and actual is None:
             return True
         if claimed is None or actual is None:
             return False
         if isinstance(claimed, bool) or not isinstance(claimed, (int, float)):
             return False
-        return abs(float(claimed) - float(actual)) <= tol
+        try:
+            claimed_f = float(claimed)
+        except OverflowError:
+            return False
+        if not math.isfinite(claimed_f):
+            return False
+        return abs(claimed_f - float(actual)) <= tol
 
     @classmethod
     def _build_canonical_statistical_summary(
@@ -430,13 +443,25 @@ class ExperimentLifecycleService:
                 f"Evaluation statistical_summary.note mismatch for '{experiment_id}': "
                 f"claimed={claimed_summary['note']!r} != actual={actual.note!r}."
             )
-        if "win_ratio" in claimed_summary and not cls._values_match(
-            claimed_summary["win_ratio"], win_ratio, tol=1e-9
-        ):
-            raise ValueError(
-                f"Evaluation statistical_summary.win_ratio mismatch for '{experiment_id}': "
-                f"claimed={claimed_summary['win_ratio']!r} != actual={win_ratio!r}."
-            )
+        if "win_ratio" in claimed_summary:
+            raw_wr = claimed_summary["win_ratio"]
+            if isinstance(raw_wr, bool) or not isinstance(raw_wr, (int, float)):
+                raise ValueError(
+                    f"Evaluation statistical_summary.win_ratio mismatch for '{experiment_id}': "
+                    f"claimed={raw_wr!r} != actual={win_ratio!r}."
+                )
+            try:
+                claimed_wr = float(raw_wr)
+            except OverflowError as exc:
+                raise ValueError(
+                    f"Evaluation statistical_summary.win_ratio mismatch for '{experiment_id}': "
+                    f"claimed={raw_wr!r} != actual={win_ratio!r}."
+                ) from exc
+            if not math.isfinite(claimed_wr) or claimed_wr != win_ratio:
+                raise ValueError(
+                    f"Evaluation statistical_summary.win_ratio mismatch for '{experiment_id}': "
+                    f"claimed={raw_wr!r} != actual={win_ratio!r}."
+                )
 
         extra_meta = {
             k: v
@@ -492,7 +517,7 @@ class ExperimentLifecycleService:
         )
 
         validated_win_ratio = validate_win_ratio(win_ratio)
-        if not is_interim and abs(validated_win_ratio - FORMAL_WIN_RATIO) > 1e-9:
+        if not is_interim and validated_win_ratio != FORMAL_WIN_RATIO:
             raise ValueError(
                 f"Formal (non-interim) evaluation must use authoritative FORMAL_WIN_RATIO={FORMAL_WIN_RATIO}, "
                 f"got win_ratio={validated_win_ratio}."
@@ -616,7 +641,7 @@ class ExperimentLifecycleService:
         )
 
         validated_win_ratio = validate_win_ratio(win_ratio)
-        if not is_interim and abs(validated_win_ratio - FORMAL_WIN_RATIO) > 1e-9:
+        if not is_interim and validated_win_ratio != FORMAL_WIN_RATIO:
             raise ValueError(
                 f"Formal (non-interim) evaluation must use authoritative FORMAL_WIN_RATIO={FORMAL_WIN_RATIO}, "
                 f"got win_ratio={validated_win_ratio}."

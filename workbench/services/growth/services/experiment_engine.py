@@ -29,7 +29,10 @@ def validate_win_ratio(win_ratio: Any) -> float:
     """Validate that win_ratio is a finite number strictly greater than 1.0."""
     if isinstance(win_ratio, bool) or not isinstance(win_ratio, (int, float)):
         raise ValueError(f"Invalid win_ratio {win_ratio!r}: must be a finite number > 1.0")
-    val = float(win_ratio)
+    try:
+        val = float(win_ratio)
+    except OverflowError as exc:
+        raise ValueError(f"Invalid win_ratio {win_ratio!r}: must be a finite number > 1.0") from exc
     if not math.isfinite(val) or val <= 1.0:
         raise ValueError(f"Invalid win_ratio {win_ratio!r}: must be a finite number > 1.0")
     return val

@@ -50,6 +50,8 @@ export const App: React.FC = () => {
   const [activeArticleSlug, setActiveArticleSlug] = useState<string | null>(null);
   const [activeArticleTab, setActiveArticleTab] = useState<ArticleStudioTab>('edit');
   const [activeToutiaoSlug, setActiveToutiaoSlug] = useState<string | null>(null);
+  const [growthInitialTab, setGrowthInitialTab] = useState<'decisions' | 'tracks'>('decisions');
+  const [growthInitialExpId, setGrowthInitialExpId] = useState<string | null>(null);
   const [organizing, setOrganizing] = useState(false);
 
   const [modalMode, setModalMode] = useState<'episode' | 'article' | null>(null);
@@ -89,6 +91,12 @@ export const App: React.FC = () => {
   const openBoard = (view: BoardView) => {
     setBoardView(view);
     setPage('overview');
+  };
+
+  const openGrowthExperiments = (experimentId?: string) => {
+    setGrowthInitialTab('tracks');
+    setGrowthInitialExpId(experimentId || null);
+    setPage('growth');
   };
 
   const runTask = async <T extends { task: any }>(fn: () => Promise<T>, msg?: string) => {
@@ -243,7 +251,14 @@ export const App: React.FC = () => {
           <button className={`nav-item ${page === 'analytics' ? 'active' : ''}`} onClick={() => setPage('analytics')}>
             <span>📊 三平台复盘</span>
           </button>
-          <button className={`nav-item ${page === 'growth' ? 'active' : ''}`} onClick={() => setPage('growth')}>
+          <button
+            className={`nav-item ${page === 'growth' ? 'active' : ''}`}
+            onClick={() => {
+              setGrowthInitialTab('decisions');
+              setGrowthInitialExpId(null);
+              setPage('growth');
+            }}
+          >
             <span>🌱 增长决策 OS</span>
           </button>
         </div>
@@ -309,6 +324,7 @@ export const App: React.FC = () => {
                     setEpPrefill({ pipeline: 'remotion', ...p });
                     setModalMode('episode');
                   }}
+                  onOpenGrowthExperiments={openGrowthExperiments}
                   onToast={showToast}
                 />
               )}
@@ -412,7 +428,13 @@ export const App: React.FC = () => {
                 />
               )}
 
-              {page === 'growth' && <GrowthOSView />}
+              {page === 'growth' && (
+                <GrowthOSView
+                  initialTab={growthInitialTab}
+                  initialExperimentId={growthInitialExpId}
+                  onInitialHandled={() => setGrowthInitialExpId(null)}
+                />
+              )}
 
               {page === 'references' && (
                 <ReferenceStudio

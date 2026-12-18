@@ -430,9 +430,19 @@ function fmtPct(v: number | null | undefined): string {
   return `${(v * 100).toFixed(2)}%`;
 }
 
-export const GrowthOSView: React.FC = () => {
+interface GrowthOSViewProps {
+  initialTab?: GrowthTab;
+  initialExperimentId?: string | null;
+  onInitialHandled?: () => void;
+}
+
+export const GrowthOSView: React.FC<GrowthOSViewProps> = ({
+  initialTab,
+  initialExperimentId,
+  onInitialHandled,
+}) => {
   const [platform, setPlatform] = useState<string>('all');
-  const [tab, setTab] = useState<GrowthTab>('decisions');
+  const [tab, setTab] = useState<GrowthTab>(initialTab || 'decisions');
   const [loading, setLoading] = useState<boolean>(true);
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -561,7 +571,7 @@ export const GrowthOSView: React.FC = () => {
     }
   };
 
-  const openExperimentDetail = async (experimentId: string) => {
+  const openExperimentDetail = useCallback(async (experimentId: string) => {
     setExpDetailLoading(true);
     setError(null);
     try {
@@ -581,7 +591,19 @@ export const GrowthOSView: React.FC = () => {
     } finally {
       setExpDetailLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    if (initialTab) setTab(initialTab);
+  }, [initialTab]);
+
+  useEffect(() => {
+    if (initialExperimentId) {
+      setTab('tracks');
+      openExperimentDetail(initialExperimentId);
+      onInitialHandled?.();
+    }
+  }, [initialExperimentId, openExperimentDetail, onInitialHandled]);
 
   const refreshActiveExperiment = async (experimentId: string) => {
     await Promise.all([loadAll(platform), openExperimentDetail(experimentId)]);

@@ -974,6 +974,20 @@ export interface DashboardDecisionProductionProgress {
   label: string;
 }
 
+export interface DashboardReadyToEvaluateExperiment {
+  experimentId: string;
+  name: string;
+  platform: string;
+  platformName: string;
+  platformColor: string;
+  variableName: string;
+  primaryMetric: string;
+  obsWindow: string;
+  minSamplePerArm: number;
+  controlValidN: number;
+  treatmentValidN: number;
+}
+
 export interface DashboardDecisionHero {
   totalRecommendedCount: number;
   rawRecommendedCount: number;
@@ -990,6 +1004,8 @@ export interface DashboardDecisionHero {
   holdPlatformCount: number;
   overCapPlatformCount: number;
   appliedPlaybookCount?: number;
+  readyToEvaluateCount?: number;
+  readyToEvaluateExperiments?: DashboardReadyToEvaluateExperiment[];
   systemSummary: string;
 }
 

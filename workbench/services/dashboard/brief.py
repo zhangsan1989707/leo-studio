@@ -674,6 +674,171 @@ def _load_growth_applied_playbook_rules(
                 pass
 
 
+_DEFAULT_PLAT_META: dict[str, dict[str, str]] = {
+    "douyin": {"shortName": "抖音", "color": "#5ac8fa"},
+    "wechat_channels": {"shortName": "视频号", "color": "#34c78a"},
+    "wechat_mp": {"shortName": "公众号", "color": "#f5c518"},
+    "toutiao": {"shortName": "头条", "color": "#ef4444"},
+}
+
+
+def _load_growth_ready_to_evaluate_experiments(
+    db_path: Path | None = None,
+    obs_window: str = "t_72h",
+    active_filter: str = "all",
+    plat_lookup: dict[str, dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """只读查询 Growth OS 样本已达标、尚未完成正式评估的运行中受控实验（S1.3.6）。
+
+    严格复用 `snapshot_eligibility.py` 统一准入规则，与 `auto_bind_experiment_snapshots()`
+    和 `evaluate_experiment()` 保持 100% 口径一致；对缺失库或 0001 兼容库静默降级返回 []，绝不写库。
+    """
+    import sqlite3
+
+    target_db = db_path or (ROOT_DIR / "data" / "growth.sqlite3")
+    if not target_db.is_file():
+        return []
+
+    try:
+        from workbench.services.growth.services.snapshot_eligibility import (
+            PlatformMetricPolicyError,
+            validate_experiment_snapshot_for_binding,
+            validate_platform_primary_metric,
+        )
+    except Exception as exc:
+        _logger.warning("Growth ready-to-evaluate import failed: %s", exc)
+        return []
+
+    win = str(obs_window or "t_72h").strip() or "t_72h"
+    filt = str(active_filter or "all").strip() or "all"
+    lookup = plat_lookup or {}
+    conn: sqlite3.Connection | None = None
+    try:
+        conn = sqlite3.connect(f"file:{target_db}?mode=ro", uri=True)
+        conn.row_factory = sqlite3.Row
+        table_cnt = conn.execute(
+            """
+            SELECT COUNT(*) FROM sqlite_master
+            WHERE type = 'table'
+              AND name IN (
+                  'experiments',
+                  'experiment_assignments',
+                  'experiment_evaluations',
+                  'publication_metrics_snapshots',
+                  'content_publications'
+              )
+            """
+        ).fetchone()[0]
+        if table_cnt < 5:
+            return []
+
+        if filt != "all":
+            exp_rows = conn.execute(
+                """
+                SELECT experiment_id, name, platform, variable_name, primary_metric,
+                       min_sample_per_arm, actual_started_at, start_at, migrated_from_version
+                FROM experiments
+                WHERE status = 'running' AND platform = ?
+                ORDER BY COALESCE(actual_started_at, start_at, created_at) ASC, experiment_id ASC
+                """,
+                (filt,),
+            ).fetchall()
+        else:
+            exp_rows = conn.execute(
+                """
+                SELECT experiment_id, name, platform, variable_name, primary_metric,
+                       min_sample_per_arm, actual_started_at, start_at, migrated_from_version
+                FROM experiments
+                WHERE status = 'running'
+                ORDER BY COALESCE(actual_started_at, start_at, created_at) ASC, experiment_id ASC
+                """
+            ).fetchall()
+
+        ready_items: list[dict[str, Any]] = []
+        for exp_row in exp_rows:
+            exp = dict(exp_row)
+            exp_id = str(exp.get("experiment_id") or "")
+            exp_plat = str(exp.get("platform") or "").strip()
+            primary_metric = str(exp.get("primary_metric") or "").strip()
+            if not exp_id or not exp_plat or not primary_metric:
+                continue
+
+            try:
+                validate_platform_primary_metric(exp_plat, primary_metric)
+            except PlatformMetricPolicyError:
+                continue
+
+            has_formal = conn.execute(
+                """
+                SELECT 1 FROM experiment_evaluations
+                WHERE experiment_id = ? AND obs_window = ? AND is_interim = 0
+                LIMIT 1
+                """,
+                (exp_id, win),
+            ).fetchone()
+            if has_formal is not None:
+                continue
+
+            assign_rows = conn.execute(
+                """
+                SELECT arm, pub_id, obs_snapshot_id
+                FROM experiment_assignments
+                WHERE experiment_id = ?
+                  AND assignment_status = 'observed_valid'
+                  AND obs_snapshot_id IS NOT NULL
+                  AND pub_id IS NOT NULL
+                """,
+                (exp_id,),
+            ).fetchall()
+            control_valid_n = 0
+            treatment_valid_n = 0
+            for a in assign_rows:
+                arm = str(a["arm"] or "").strip()
+                if arm not in ("control", "treatment"):
+                    continue
+                try:
+                    validate_experiment_snapshot_for_binding(
+                        conn,
+                        exp=exp,
+                        pub_id=str(a["pub_id"]),
+                        obs_snapshot_id=int(a["obs_snapshot_id"]),
+                        expected_obs_window=win,
+                    )
+                except ValueError:
+                    continue
+                if arm == "control":
+                    control_valid_n += 1
+                else:
+                    treatment_valid_n += 1
+
+            min_sample = max(1, int(exp.get("min_sample_per_arm") or 5))
+            if control_valid_n >= min_sample and treatment_valid_n >= min_sample:
+                pm = lookup.get(exp_plat) or _DEFAULT_PLAT_META.get(exp_plat) or {"shortName": exp_plat, "color": "#94a3b8"}
+                ready_items.append({
+                    "experimentId": exp_id,
+                    "name": str(exp.get("name") or exp_id),
+                    "platform": exp_plat,
+                    "platformName": str(pm.get("shortName") or pm.get("name") or exp_plat),
+                    "platformColor": str(pm.get("color") or "#94a3b8"),
+                    "variableName": str(exp.get("variable_name") or ""),
+                    "primaryMetric": primary_metric,
+                    "obsWindow": win,
+                    "minSamplePerArm": min_sample,
+                    "controlValidN": control_valid_n,
+                    "treatmentValidN": treatment_valid_n,
+                })
+        return ready_items
+    except Exception as exc:
+        _logger.warning("Growth ready-to-evaluate query failed: %s", exc)
+        return []
+    finally:
+        if conn is not None:
+            try:
+                conn.close()
+            except Exception:
+                pass
+
+
 _DECISION_ACTION_PRIORITY: dict[str, int] = {
     "scale_up": 3,
     "publish": 2,
@@ -1088,6 +1253,12 @@ def _build_daily_publishing_brief(
     )
     opp_summary = _load_growth_opportunities_summary(db_path=growth_db_path, ref_date_str=today_bjt)
     playbook_by_plat = _load_growth_applied_playbook_rules(db_path=growth_db_path)
+    ready_to_eval_exps = _load_growth_ready_to_evaluate_experiments(
+        db_path=growth_db_path,
+        obs_window="t_72h",
+        active_filter=active_filter,
+        plat_lookup=plat_lookup,
+    )
     growth_decisions, raw_rec_all, eff_rec_all, global_capped_all = _apply_global_quota_cap(
         raw_growth_decisions,
         all_plat_order,
@@ -2151,6 +2322,10 @@ def _build_daily_publishing_brief(
         summary_parts.append(f"当前储备 {opp_summary['qualifiedCount']} 个达标机会，优先关注「{opp_summary['topTitles'][0][:30]}」")
     elif opp_summary["qualifiedCount"] == 0:
         summary_parts.append("当前暂无达标新增机会（0 条），可按存量队列稳步执行")
+    if ready_to_eval_exps:
+        summary_parts.append(
+            f"🧪 已有 {len(ready_to_eval_exps)} 项受控实验样本达标待正式评估（如「{ready_to_eval_exps[0]['name'][:20]}」）"
+        )
 
     decision_hero = {
         "totalRecommendedCount": total_rec_scoped,
@@ -2185,6 +2360,8 @@ def _build_daily_publishing_brief(
         "holdPlatformCount": hold_plat_cnt,
         "overCapPlatformCount": over_cap_plat_cnt,
         "appliedPlaybookCount": sum(len(tp.get("appliedPlaybookRules") or []) for tp in tomorrow_platforms),
+        "readyToEvaluateCount": len(ready_to_eval_exps),
+        "readyToEvaluateExperiments": ready_to_eval_exps,
         "systemSummary": "；".join(summary_parts) + "。",
     }
 

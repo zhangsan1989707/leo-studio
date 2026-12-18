@@ -20,6 +20,7 @@ interface Props {
   onOpenEpisode: (slug: string, tab?: 'script' | 'publish' | 'metrics') => void;
   onOpenArticle: (slug: string, tab?: 'edit' | 'publish') => void;
   onOpenToutiao?: (slug?: string) => void;
+  onOpenGrowthExperiments?: (experimentId?: string) => void;
   onCreateEpisodeFromTopic: (prefill: { slug?: string; title?: string; topic?: string; contentTrack?: string }) => void;
   onToast: (msg: string) => void;
 }
@@ -108,6 +109,7 @@ export const DataDashboard: React.FC<Props> = ({
   onOpenEpisode,
   onOpenArticle,
   onOpenToutiao,
+  onOpenGrowthExperiments,
   onCreateEpisodeFromTopic,
   onToast,
 }) => {
@@ -123,6 +125,7 @@ export const DataDashboard: React.FC<Props> = ({
   const [dash, setDash] = useState<DashboardResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
+  const [autoBinding, setAutoBinding] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
   const [selectedItemKey, setSelectedItemKey] = useState<string | null>(null);
@@ -165,6 +168,26 @@ export const DataDashboard: React.FC<Props> = ({
       onToast(`❌ 同步失败：${e?.message || '未知错误'}`);
     } finally {
       setSyncing(false);
+    }
+  };
+
+  const handleAutoBindSnapshots = async () => {
+    setAutoBinding(true);
+    try {
+      const res = await api.autoBindGrowthExperimentSnapshots({
+        obs_window: 't_72h',
+        platform: platform === 'all' ? undefined : platform,
+        actor: 'dashboard',
+      });
+      const readyCnt = res.ready_to_evaluate?.length || 0;
+      onToast(
+        `🔄 已回填 ${res.bound_count} 条实验观测快照（${res.obs_window}）${readyCnt > 0 ? ` · ${readyCnt} 项实验已达标可正式评估` : ''}`
+      );
+      await loadDashboard(platform);
+    } catch (e: any) {
+      onToast(`❌ 回填实验快照失败：${e?.message || '未知错误'}`);
+    } finally {
+      setAutoBinding(false);
     }
   };
 
@@ -728,6 +751,20 @@ export const DataDashboard: React.FC<Props> = ({
                     📚 生效实验规则 {hero.appliedPlaybookCount} 条
                   </span>
                 )}
+                {(hero.readyToEvaluateCount || 0) > 0 && (
+                  <span className="dash-quota-pill tone-warn" title="样本已达标、待正式评估的受控实验数">
+                    🧪 待评估实验 {hero.readyToEvaluateCount} 项
+                  </span>
+                )}
+                <button
+                  type="button"
+                  className="btn btn-sm btn-ghost"
+                  disabled={autoBinding}
+                  onClick={handleAutoBindSnapshots}
+                  title="自动为运行中受控实验回填 t_72h 观测快照"
+                >
+                  {autoBinding ? '回填中...' : '🔄 一键回填快照'}
+                </button>
               </div>
             </div>
 
@@ -840,6 +877,37 @@ export const DataDashboard: React.FC<Props> = ({
             </div>
 
             <div className="dash-hero-rationale">{hero.systemSummary}</div>
+
+            {(hero.readyToEvaluateExperiments?.length || 0) > 0 && (
+              <div className="flex-col gap-6 mt-10">
+                {hero.readyToEvaluateExperiments!.map((exp) => (
+                  <div
+                    key={exp.experimentId}
+                    className="card-subtle px-10 py-8 flex items-center justify-between gap-8 flex-wrap"
+                  >
+                    <div className="flex items-center gap-8 flex-wrap min-w-0">
+                      <span className="dash-quota-pill tone-warn">🧪 待评估实验</span>
+                      <span className="dash-task-plat">
+                        <span className="dash-color-dot" style={{ background: exp.platformColor }} />
+                        {exp.platformName}
+                      </span>
+                      <span className="fw-medium text-sm">{exp.name}</span>
+                      <span className="text-xs text-muted">{exp.variableName}</span>
+                      <span className="text-xs font-mono text-soft">
+                        对照 {exp.controlValidN} / 实验 {exp.treatmentValidN}（达标 ≥{exp.minSamplePerArm}）
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-primary"
+                      onClick={() => onOpenGrowthExperiments?.(exp.experimentId)}
+                    >
+                      去评估 →
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
           </section>
         );
       })()}

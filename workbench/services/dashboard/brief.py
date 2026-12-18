@@ -585,6 +585,95 @@ def _load_growth_opportunities_summary(
                 pass
 
 
+def _load_growth_applied_playbook_rules(
+    db_path: Path | None = None,
+    limit_per_platform: int = 3,
+) -> dict[str, list[dict[str, Any]]]:
+    """只读查询 Growth OS 已采纳（applied）的实验 Playbook 规则，按平台严格隔离。
+
+    兼容 0001 正式库：当 experiment_conclusions / experiment_evaluations 表不存在或库缺失时，
+    静默返回空映射，不抛异常、不写库。
+    """
+    import sqlite3
+
+    target_db = db_path or (ROOT_DIR / "data" / "growth.sqlite3")
+    if not target_db.is_file():
+        return {}
+    safe_limit = max(1, min(int(limit_per_platform), 10))
+    conn: sqlite3.Connection | None = None
+    try:
+        conn = sqlite3.connect(f"file:{target_db}?mode=ro", uri=True)
+        conn.row_factory = sqlite3.Row
+        table_cnt = conn.execute(
+            """
+            SELECT COUNT(*) FROM sqlite_master
+            WHERE type = 'table'
+              AND name IN ('experiments', 'experiment_conclusions', 'experiment_evaluations')
+            """
+        ).fetchone()[0]
+        if table_cnt < 3:
+            return {}
+        rows = conn.execute(
+            """
+            SELECT c.conclusion_id, c.experiment_id, c.verdict, c.confidence_level,
+                   c.summary, c.recommended_action, c.applied_at,
+                   e.platform, e.name AS experiment_name, e.variable_name, e.primary_metric,
+                   ev.obs_window, ev.relative_lift, ev.statistical_summary_json
+            FROM experiment_conclusions c
+            JOIN experiments e ON e.experiment_id = c.experiment_id
+            LEFT JOIN experiment_evaluations ev ON ev.evaluation_id = c.evaluation_id
+            WHERE c.adoption_status = 'applied'
+            ORDER BY c.applied_at DESC, c.conclusion_id ASC
+            """
+        ).fetchall()
+        by_plat: dict[str, list[dict[str, Any]]] = {}
+        for r in rows:
+            pid = str(r["platform"] or "").strip()
+            if not pid:
+                continue
+            bucket = by_plat.setdefault(pid, [])
+            if len(bucket) >= safe_limit:
+                continue
+            lift_ratio: float | None = None
+            raw_summary = r["statistical_summary_json"]
+            if raw_summary:
+                try:
+                    parsed = json.loads(raw_summary)
+                    if isinstance(parsed, dict) and parsed.get("lift_ratio") is not None:
+                        lift_ratio = float(parsed["lift_ratio"])
+                except Exception:
+                    lift_ratio = None
+            if lift_ratio is None and r["relative_lift"] is not None:
+                try:
+                    lift_ratio = round(1.0 + float(r["relative_lift"]), 4)
+                except Exception:
+                    lift_ratio = None
+            bucket.append({
+                "conclusionId": str(r["conclusion_id"] or ""),
+                "experimentId": str(r["experiment_id"] or ""),
+                "experimentName": str(r["experiment_name"] or ""),
+                "variableName": str(r["variable_name"] or ""),
+                "primaryMetric": str(r["primary_metric"] or ""),
+                "verdict": str(r["verdict"] or ""),
+                "confidenceLevel": str(r["confidence_level"] or ""),
+                "recommendedAction": str(r["recommended_action"] or "").strip(),
+                "summary": str(r["summary"] or "").strip(),
+                "obsWindow": str(r["obs_window"]) if r["obs_window"] else None,
+                "liftRatio": lift_ratio,
+                "appliedAt": str(r["applied_at"]) if r["applied_at"] else None,
+            })
+        return by_plat
+    except Exception as exc:
+        _logger.warning("Growth applied playbook rules query failed: %s", exc)
+        return {}
+    finally:
+        if conn is not None:
+            try:
+                conn.close()
+            except Exception:
+                pass
+
+
 _DECISION_ACTION_PRIORITY: dict[str, int] = {
     "scale_up": 3,
     "publish": 2,
@@ -998,6 +1087,7 @@ def _build_daily_publishing_brief(
         next(iter(raw_growth_decisions.values()), {}).get("globalDailyMax", 4)
     )
     opp_summary = _load_growth_opportunities_summary(db_path=growth_db_path, ref_date_str=today_bjt)
+    playbook_by_plat = _load_growth_applied_playbook_rules(db_path=growth_db_path)
     growth_decisions, raw_rec_all, eff_rec_all, global_capped_all = _apply_global_quota_cap(
         raw_growth_decisions,
         all_plat_order,
@@ -1310,6 +1400,7 @@ def _build_daily_publishing_brief(
             "pendingReadyCount": ready_dy_count,
             "dismissedCount": _dismissed_count("douyin"),
             "warning": "" if (dy_is_hold or ready_dy_count > 0 or scheduled_dy_slugs) else "当前抖音待发队列无已渲染成片，建议先渲染或新建一条开源工具视频",
+            "appliedPlaybookRules": playbook_by_plat.get("douyin", []),
         })
 
     # 2b. 视频号推荐：实时热点/大人物突发（冲高播）+ 爆款蒸馏/视觉散文（对标灯塔 3,505 播/22 转发/104 赞）；工作日双槽/周末单更
@@ -1628,6 +1719,7 @@ def _build_daily_publishing_brief(
             "pendingReadyCount": ready_wx_count,
             "dismissedCount": _dismissed_count("wechat_channels"),
             "warning": "" if (wx_is_hold or ready_wx_count > 0) else "当前视频号待发队列无已渲染成片，建议提前准备素材并渲染",
+            "appliedPlaybookRules": playbook_by_plat.get("wechat_channels", []),
         })
 
     # 2c. 公众号推荐（2026-12-17 30天数据铁律）：固定早间 08:00–09:00 BJT 精品单更（每周 3–4 篇），
@@ -1848,6 +1940,7 @@ def _build_daily_publishing_brief(
             "pendingReadyCount": ready_mp_count,
             "dismissedCount": _dismissed_count("wechat_mp"),
             "warning": mp_warning,
+            "appliedPlaybookRules": playbook_by_plat.get("wechat_mp", []),
         })
 
     # 2d. 头条号推荐（独立目录 toutiao_articles/，与公众号严格隔离，稳更每日 1 篇原创首发）
@@ -1928,6 +2021,7 @@ def _build_daily_publishing_brief(
             "pendingReadyCount": ready_tt_count,
             "dismissedCount": _dismissed_count("toutiao"),
             "warning": "" if (tt_is_hold or tt_cands) else "当前 toutiao_articles/ 无待发独立文章，可前往「🗞️ 头条号」新建 1 篇",
+            "appliedPlaybookRules": playbook_by_plat.get("toutiao", []),
         })
 
     # 3. 统一后端计算各平台发布状态 + 首页增长驾驶舱 Hero（严格区分发布完成 vs 生产任务）
@@ -2090,6 +2184,7 @@ def _build_daily_publishing_brief(
         "recommendPlatformCount": recommend_plat_cnt,
         "holdPlatformCount": hold_plat_cnt,
         "overCapPlatformCount": over_cap_plat_cnt,
+        "appliedPlaybookCount": sum(len(tp.get("appliedPlaybookRules") or []) for tp in tomorrow_platforms),
         "systemSummary": "；".join(summary_parts) + "。",
     }
 

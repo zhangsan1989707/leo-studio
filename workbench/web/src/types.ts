@@ -989,6 +989,7 @@ export interface DashboardDecisionHero {
   recommendPlatformCount: number;
   holdPlatformCount: number;
   overCapPlatformCount: number;
+  appliedPlaybookCount?: number;
   systemSummary: string;
 }
 
@@ -1048,6 +1049,21 @@ export interface DashboardTomorrowSlot {
   emptyHint?: string;
 }
 
+export interface DashboardAppliedPlaybookRule {
+  conclusionId: string;
+  experimentId: string;
+  experimentName: string;
+  variableName: string;
+  primaryMetric: string;
+  verdict: string;
+  confidenceLevel: string;
+  recommendedAction: string;
+  summary: string;
+  obsWindow?: string | null;
+  liftRatio?: number | null;
+  appliedAt?: string | null;
+}
+
 export interface DashboardTomorrowPlatform {
   platform: string;
   name: string;
@@ -1075,6 +1091,7 @@ export interface DashboardTomorrowPlatform {
   pendingReadyCount: number;
   dismissedCount?: number;
   warning: string;
+  appliedPlaybookRules?: DashboardAppliedPlaybookRule[];
 }
 
 export interface DashboardTomorrowPlan {

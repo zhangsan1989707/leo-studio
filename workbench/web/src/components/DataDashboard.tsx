@@ -1,7 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
 import { useStore } from '../store';
-import type { DashboardItem, DashboardResponse, DashboardTodayItem, DashboardTomorrowCandidate } from '../types';
+import type {
+  DashboardAppliedPlaybookRule,
+  DashboardItem,
+  DashboardResponse,
+  DashboardTodayItem,
+  DashboardTomorrowCandidate,
+} from '../types';
 import { CategoryBarChart, DailyTrendChart, PerformanceScatterChart, formatCompact } from './DashboardCharts';
 import { DashboardIngestModal } from './DashboardIngestModal';
 import { GradeBadge } from './GradeBadge';
@@ -68,6 +74,7 @@ interface ActionTaskItem {
   backups?: DashboardTomorrowCandidate[];
   dismissedCount?: number;
   warning?: string;
+  appliedRules?: DashboardAppliedPlaybookRule[];
 }
 
 function fmtDelta(n: number | null | undefined, suffix = ''): string {
@@ -298,6 +305,12 @@ export const DataDashboard: React.FC<Props> = ({
       rationaleSummary: string;
     }> = [];
     const seenToday = new Set<string>();
+    const playbookByPlat = new Map<string, DashboardAppliedPlaybookRule[]>();
+    for (const tp of dash?.tomorrowPlan?.platforms || []) {
+      if (tp.appliedPlaybookRules && tp.appliedPlaybookRules.length > 0) {
+        playbookByPlat.set(tp.platform, tp.appliedPlaybookRules);
+      }
+    }
 
     // 1. Surface today's draft_pushed / scheduled items at top of 今日待办发布
     for (const ti of sortedTodayItems) {
@@ -323,6 +336,7 @@ export const DataDashboard: React.FC<Props> = ({
             ? `${ti.category} · 今日已推入草稿箱，核对排版后即可直接群发`
             : '今日已推入草稿箱，核对排版后即可直接群发',
           todayItem: ti,
+          appliedRules: playbookByPlat.get(ti.platform),
         });
       }
     }
@@ -384,6 +398,7 @@ export const DataDashboard: React.FC<Props> = ({
             backups: !attachedExtras ? tp.backups : undefined,
             dismissedCount: !attachedExtras ? tp.dismissedCount : undefined,
             warning: !attachedExtras ? tp.warning : undefined,
+            appliedRules: tp.appliedPlaybookRules && tp.appliedPlaybookRules.length > 0 ? tp.appliedPlaybookRules : undefined,
           });
           attachedExtras = true;
         }
@@ -412,6 +427,7 @@ export const DataDashboard: React.FC<Props> = ({
             backups: tp.backups,
             dismissedCount: tp.dismissedCount,
             warning: tp.warning,
+            appliedRules: tp.appliedPlaybookRules && tp.appliedPlaybookRules.length > 0 ? tp.appliedPlaybookRules : undefined,
           });
         }
       }
@@ -705,6 +721,11 @@ export const DataDashboard: React.FC<Props> = ({
                 {hero.overCapPlatformCount > 0 && (
                   <span className="dash-quota-pill tone-danger">
                     ⚠️ {hero.overCapPlatformCount} 平台超日上限
+                  </span>
+                )}
+                {(hero.appliedPlaybookCount || 0) > 0 && (
+                  <span className="dash-quota-pill tone-done" title="已采纳并生效的实验 Playbook 规则数">
+                    📚 生效实验规则 {hero.appliedPlaybookCount} 条
                   </span>
                 )}
               </div>
@@ -1064,6 +1085,25 @@ export const DataDashboard: React.FC<Props> = ({
                               </div>
                             </div>
 
+                            {item.appliedRules && item.appliedRules.length > 0 && (
+                              <div className="card-subtle px-10 py-6 flex flex-wrap items-center gap-6 text-xs">
+                                <span className="badge badge-ok">📚 实验规则</span>
+                                {item.appliedRules.slice(0, 2).map((rule) => (
+                                  <span
+                                    key={rule.conclusionId}
+                                    className="truncate"
+                                    title={`${rule.experimentName}：${rule.recommendedAction || rule.summary}`}
+                                  >
+                                    <strong>{rule.variableName}</strong>
+                                    {rule.recommendedAction ? ` · ${rule.recommendedAction}` : rule.summary ? ` · ${rule.summary}` : ''}
+                                    {typeof rule.liftRatio === 'number' && (
+                                      <span className="font-mono text-muted"> ({rule.liftRatio.toFixed(2)}×)</span>
+                                    )}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+
                             {item.warning && (
                               <div className="alert-item alert-warn">{item.warning}</div>
                             )}
@@ -1183,6 +1223,20 @@ export const DataDashboard: React.FC<Props> = ({
                                 {item.summaryText}
                               </div>
                             </div>
+
+                            {item.appliedRules && item.appliedRules.length > 0 && (
+                              <div
+                                className="card-subtle px-8 py-4 text-xs truncate"
+                                title={`${item.appliedRules[0].experimentName}：${item.appliedRules[0].recommendedAction || item.appliedRules[0].summary}`}
+                              >
+                                <span className="badge badge-ok">📚</span>{' '}
+                                <strong>{item.appliedRules[0].variableName}</strong>
+                                {item.appliedRules[0].recommendedAction ? ` · ${item.appliedRules[0].recommendedAction}` : ''}
+                                {typeof item.appliedRules[0].liftRatio === 'number' && (
+                                  <span className="font-mono text-muted"> ({item.appliedRules[0].liftRatio.toFixed(2)}×)</span>
+                                )}
+                              </div>
+                            )}
 
                             <div className="dash-tomorrow-compact-foot">
                               <span className={`dash-task-ready ${readinessToneClass(item.readiness)}`}>

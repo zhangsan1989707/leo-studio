@@ -800,12 +800,16 @@ class TestGrowthClosedLoopIntegration(unittest.TestCase):
         self.assertFalse(c_large["ciCrossesZero"])
         self.assertIn("相关性不代表因果关系", c_large["interpretation"])
 
-        # 1f) |ρ|=1.0 极端边界不抛 math.atanh 异常
+        # 1f) |ρ|=1.0 极端边界不抛 math.atanh 异常，且绝不返回 [1.0, 1.0] 零误差区间
         c_one = _interpret_spearman_calibration(
             "douyin", "抖音", {"spearmanRho": 1.0, "sampleSize": 10, "minSampleSize": 5}
         )
-        self.assertEqual(c_one["ci95Low"], 1.0)
-        self.assertEqual(c_one["ci95High"], 1.0)
+        self.assertIsNone(c_one["ci95Low"])
+        self.assertIsNone(c_one["ci95High"])
+        self.assertIsNone(c_one["ciCrossesZero"])
+        self.assertEqual(c_one["ciMethod"], "perfect_corr_boundary")
+        self.assertEqual(c_one["tone"], "warn")
+        self.assertIn("不确定性", c_one["interpretation"])
 
         # 2. 准备真实 SQLite tracks + 有效/过期/低分 opportunities + SQLite 正式实验
         bootstrap_foundational_tracks(self.db, as_of_date="2026-12-18")
@@ -978,6 +982,150 @@ class TestGrowthClosedLoopIntegration(unittest.TestCase):
         self.assertEqual(c0["linkedOpportunityCount"], 0)
         self.assertIsNone(c0["linkedExperiment"])
         self.assertEqual(c0["experimentSource"], "none")
+
+    def test_code_review_round1_fixes_quota_hardmax_fisher_ci_sqlite_health_and_dedup(self) -> None:
+        """第一轮代码审查 6 项风险点的回归测试。"""
+        import sqlite3
+        wb_dir = str(Path(__file__).resolve().parents[3])
+        if wb_dir not in sys.path:
+            sys.path.insert(0, wb_dir)
+        from services.dashboard import (
+            _interpret_spearman_calibration,
+            _load_growth_entities_for_strategy,
+        )
+        from workbench.services.dashboard.brief import (
+            _apply_global_quota_cap,
+            _compute_platform_publish_status,
+            _load_growth_opportunities_summary,
+        )
+
+        # 1. P0 风险 A：全局配额分配按决策优先级 + 机会质量分排序，不受 platform_order 排列偏置
+        raw_decs = {
+            "douyin": {"recommendedCount": 1, "hardMax": 1, "globalDailyMax": 1, "decisionAction": "publish", "rationaleSummary": "dy"},
+            "toutiao": {"recommendedCount": 1, "hardMax": 1, "globalDailyMax": 1, "decisionAction": "publish", "rationaleSummary": "tt"},
+        }
+        scores = {"douyin": 65.0, "toutiao": 92.0}
+        cap_forward, _, eff_f, _ = _apply_global_quota_cap(
+            raw_decs, ["douyin", "toutiao"], global_daily_max=1, platform_priority_scores=scores
+        )
+        cap_reverse, _, eff_r, _ = _apply_global_quota_cap(
+            raw_decs, ["toutiao", "douyin"], global_daily_max=1, platform_priority_scores=scores
+        )
+        self.assertEqual(eff_f, 1)
+        self.assertEqual(eff_r, 1)
+        self.assertEqual(cap_forward["toutiao"]["recommendedCount"], 1)
+        self.assertEqual(cap_forward["douyin"]["recommendedCount"], 0)
+        self.assertEqual(cap_reverse["toutiao"]["recommendedCount"], 1)
+        self.assertEqual(cap_reverse["douyin"]["recommendedCount"], 0)
+
+        # 2. P0 风险 B：hardMax = 0 明确语义为禁止发布（0 上限），实发 >= 1 必须报 over_cap
+        s_ban_over = _compute_platform_publish_status(
+            pid="toutiao",
+            name="头条",
+            color="#ef4444",
+            dec={"recommendedCount": 0, "rawRecommendedCount": 0, "hardMax": 0, "globalDailyMax": 4, "decisionAction": "hold_zero"},
+            pub_cnt=1,
+            draft_cnt=0,
+            sched_cnt=0,
+            ready_cnt=2,
+        )
+        self.assertEqual(s_ban_over["status"], "over_cap")
+        self.assertEqual(s_ban_over["statusTone"], "danger")
+        self.assertEqual(s_ban_over["overCapCount"], 1)
+        self.assertIn("禁发上限 0", s_ban_over["statusLabel"])
+
+        s_ban_zero = _compute_platform_publish_status(
+            pid="toutiao",
+            name="头条",
+            color="#ef4444",
+            dec={"recommendedCount": 0, "rawRecommendedCount": 0, "hardMax": 0, "globalDailyMax": 4, "decisionAction": "hold_zero"},
+            pub_cnt=0,
+            draft_cnt=0,
+            sched_cnt=0,
+            ready_cnt=2,
+        )
+        self.assertEqual(s_ban_zero["status"], "hold_zero")
+
+        # 3. P0 风险 C：增长机会查询区分 0 机会(ok) / 缺库(db_missing) / 缺表(schema_missing) / 损坏库(error)
+        opp_ok = _load_growth_opportunities_summary(self.db_path)
+        self.assertEqual(opp_ok["dataStatus"], "ok")
+        self.assertEqual(opp_ok["qualifiedCount"], 0)
+
+        opp_missing = _load_growth_opportunities_summary(self.tmp_path / "nonexistent.sqlite3")
+        self.assertEqual(opp_missing["dataStatus"], "db_missing")
+        self.assertTrue(opp_missing["errorMessage"])
+
+        empty_schema_db = self.tmp_path / "no_tables.sqlite3"
+        sqlite3.connect(empty_schema_db).close()
+        opp_schema = _load_growth_opportunities_summary(empty_schema_db)
+        self.assertEqual(opp_schema["dataStatus"], "schema_missing")
+        self.assertTrue(opp_schema["errorMessage"])
+
+        corrupt_db = self.tmp_path / "corrupt.sqlite3"
+        corrupt_db.write_bytes(b"not-a-valid-sqlite-database-header")
+        opp_err = _load_growth_opportunities_summary(corrupt_db)
+        self.assertEqual(opp_err["dataStatus"], "error")
+        self.assertTrue(opp_err["errorMessage"])
+
+        # 4. P1.2 风险 A：非法 rho (NaN / Inf / >1 / <-1 / bool) 与负 n 全部拦截
+        for bad_rho in (float("nan"), float("inf"), float("-inf"), 1.25, -1.5, True):
+            c_bad = _interpret_spearman_calibration(
+                "douyin", "抖音", {"spearmanRho": bad_rho, "sampleSize": 12, "minSampleSize": 5}
+            )
+            self.assertEqual(c_bad["ciMethod"], "invalid_input")
+            self.assertEqual(c_bad["tone"], "danger")
+            self.assertIsNone(c_bad["spearmanRho"])
+            self.assertIsNone(c_bad["ci95Low"])
+        c_neg_n = _interpret_spearman_calibration(
+            "douyin", "抖音", {"spearmanRho": 0.4, "sampleSize": -3, "minSampleSize": 5}
+        )
+        self.assertEqual(c_neg_n["ciMethod"], "invalid_input")
+
+        # 5. P1.2 风险 B：SQLite 实体加载异常显式上报 dataHealth，不静默伪装正常
+        ent_missing = _load_growth_entities_for_strategy("2026-12-18", [], self.tmp_path / "no_db.sqlite3")
+        self.assertEqual(ent_missing["dataHealth"]["sqliteStatus"], "db_missing")
+
+        ent_schema = _load_growth_entities_for_strategy("2026-12-18", [], empty_schema_db)
+        self.assertEqual(ent_schema["dataHealth"]["sqliteStatus"], "schema_missing")
+        self.assertIn("tracks", ent_schema["dataHealth"]["missingTables"])
+
+        ent_corrupt = _load_growth_entities_for_strategy("2026-12-18", [], corrupt_db)
+        self.assertEqual(ent_corrupt["dataHealth"]["sqliteStatus"], "error")
+
+        # 6. P1.2 风险 C：双源实验按归一化 ID（大小写/下划线）与 (platform, name) 严格去重，并标记缺 ID
+        with self.db.write_tx() as conn:
+            conn.execute(
+                """
+                INSERT INTO experiments
+                    (experiment_id, name, hypothesis, platform, variable_name, control_desc, treatment_desc,
+                     primary_metric, status, start_at, end_at, min_sample_per_arm, created_at, updated_at)
+                VALUES
+                    ('EXP-W1-DY-ALT', '抖音开源平替实验', 'h', 'douyin', 'hook', '常规讲解', '开源平替对比',
+                     'followers_per_1k', 'running', '2026-12-10T00:00:00Z', '2026-12-24T00:00:00Z', 5,
+                     '2026-12-10T00:00:00Z', '2026-12-18T00:00:00Z')
+                """
+            )
+        ent_dedup = _load_growth_entities_for_strategy(
+            "2026-12-18",
+            diag_experiments=[
+                # 大小写+下划线格式差异，应匹配 SQLite EXP-W1-DY-ALT 被去重
+                {"id": "exp_w1_dy_alt", "name": "不同名字但同ID", "platform": "douyin"},
+                # 缺 ID 但 (platform, name) 匹配 SQLite，应被去重
+                {"name": "  抖音开源平替实验 ", "platform": "douyin"},
+                # 真正新增的缺 ID 快照实验（两条重复），只保留 1 条且标记 idMissing=True
+                {"name": "视频号首帧对比测试", "platform": "wechat_channels", "treatmentCount": 2, "controlCount": 1},
+                {"name": "视频号首帧对比测试", "platform": "wechat_channels", "treatmentCount": 2, "controlCount": 1},
+            ],
+            growth_db_path=self.db_path,
+        )
+        self.assertEqual(ent_dedup["dataHealth"]["sqliteStatus"], "ok")
+        self.assertEqual(ent_dedup["sqliteExperimentCount"], 1)
+        self.assertEqual(ent_dedup["snapshotExperimentCount"], 1)
+        self.assertEqual(len(ent_dedup["experiments"]), 2)
+        snap_exps = [e for e in ent_dedup["experiments"] if e["experimentSource"] == "diagnosis_snapshot"]
+        self.assertEqual(len(snap_exps), 1)
+        self.assertTrue(snap_exps[0]["idMissing"])
+        self.assertIn("缺ID", snap_exps[0]["sourceLabel"])
 
 
 if __name__ == "__main__":

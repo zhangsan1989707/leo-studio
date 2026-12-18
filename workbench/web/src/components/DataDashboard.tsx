@@ -770,15 +770,31 @@ export const DataDashboard: React.FC<Props> = ({
 
               <div className="dash-hero-metric">
                 <span className="dash-hero-metric-label">达标增长机会</span>
-                <span className="dash-hero-metric-val font-mono">
-                  {hero.qualifiedOpportunitiesCount} 个
-                </span>
-                <span
-                  className="dash-hero-metric-sub"
-                  title={hero.topOpportunityTitles[0] || '当前暂无达标机会'}
-                >
-                  {hero.topOpportunityTitles[0] || '暂无达标机会（0 条）'}
-                </span>
+                {hero.opportunitiesDataStatus && hero.opportunitiesDataStatus !== 'ok' ? (
+                  <>
+                    <span className="dash-hero-metric-val font-mono text-red">
+                      数据源异常
+                    </span>
+                    <span
+                      className="dash-hero-metric-sub text-red"
+                      title={hero.opportunitiesDataError || '增长机会数据库读取异常'}
+                    >
+                      ⚠️ {hero.opportunitiesDataError || '无法读取增长机会表'}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <span className="dash-hero-metric-val font-mono">
+                      {hero.qualifiedOpportunitiesCount} 个
+                    </span>
+                    <span
+                      className="dash-hero-metric-sub"
+                      title={hero.topOpportunityTitles[0] || '当前暂无达标机会'}
+                    >
+                      {hero.topOpportunityTitles[0] || '暂无达标机会（0 条）'}
+                    </span>
+                  </>
+                )}
               </div>
             </div>
 
@@ -1230,6 +1246,13 @@ export const DataDashboard: React.FC<Props> = ({
                   </span>
                 </div>
 
+                {gi.dataHealth && gi.dataHealth.sqliteStatus !== 'ok' && (
+                  <div className="alert-item alert-warn" role="alert">
+                    ⚠️ Growth OS 数据库状态异常（{gi.dataHealth.sqliteStatus}）：
+                    {gi.dataHealth.sqliteError || '部分赛道/机会/正式实验数据未能加载，请检查本地数据库。'}
+                  </div>
+                )}
+
                 {/* 第一层：经营指标（看结果） */}
                 <div className="gi-layer">
                   <div className="gi-layer-head">
@@ -1328,7 +1351,7 @@ export const DataDashboard: React.FC<Props> = ({
                   <div className="gi-layer">
                     <div className="gi-layer-head">
                       <span className="gi-layer-title">02 · 增长诊断</span>
-                      <span className="text-xs text-muted">找问题：显式区分近14天 / 全量历史窗口与 Fisher-z 95% 置信区间</span>
+                      <span className="text-xs text-muted">找问题：显式区分近14天 / 全量历史窗口与 Fisher-z 近似 95% 置信区间</span>
                     </div>
                     <div className="gi-diag-grid">
                       <div className="gi-diag-box">
@@ -1368,7 +1391,7 @@ export const DataDashboard: React.FC<Props> = ({
                       </div>
 
                       <div className="gi-diag-box">
-                        <div className="gi-diag-subhead">发前评分相关性解读（Spearman ρ · Fisher-z 95% CI）</div>
+                        <div className="gi-diag-subhead">发前评分相关性解读（Spearman ρ · Fisher-z 近似 95% CI）</div>
                         <div className="flex-col gap-8">
                           {gd.calibrationInsights.map((ci) => (
                             <div key={`cal-${ci.platform}`} className="gi-calib-item">

@@ -978,6 +978,8 @@ export interface DashboardDecisionHero {
   pendingActionCount: number;
   qualifiedOpportunitiesCount: number;
   topOpportunityTitles: string[];
+  opportunitiesDataStatus?: string;
+  opportunitiesDataError?: string;
   publishProgress: DashboardDecisionPublishProgress;
   productionProgress: DashboardDecisionProductionProgress;
   recommendPlatformCount: number;
@@ -1106,6 +1108,7 @@ export interface DashboardGrowthCalibrationInsight {
   ci95Low?: number | null;
   ci95High?: number | null;
   ciCrossesZero?: boolean | null;
+  ciMethod?: string;
   ciLabel?: string;
   causalityNotice?: string;
   strengthLabel: string;
@@ -1140,6 +1143,7 @@ export interface DashboardGrowthLinkedExperiment {
   minSamplePerArm: number;
   experimentSource: 'sqlite' | 'diagnosis_snapshot' | string;
   sourceLabel: string;
+  idMissing?: boolean;
 }
 
 export interface DashboardGrowthStrategyCta {
@@ -1197,6 +1201,11 @@ export interface DashboardGrowthIntelligence {
     frozenUntilCalibrated?: boolean;
     minSampleSize?: number;
     winRatioVsControl?: number;
+  };
+  dataHealth?: {
+    sqliteStatus: string;
+    sqliteError: string;
+    missingTables: string[];
   };
   latestAudit?: {
     snapshotDate?: string;

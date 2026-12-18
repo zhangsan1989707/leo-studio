@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import logging
 import math
+import re
 import sqlite3
+
+_logger = logging.getLogger(__name__)
 
 from .store import *  # noqa: F401,F403
 from .store import (
@@ -54,12 +58,20 @@ _CATEGORY_TO_TRACK_NAME: dict[str, str] = {
 
 
 def _compute_fisher_z_ci95(rho: float | None, n: int) -> tuple[float | None, float | None, bool | None]:
-    """计算 Spearman ρ 的 Fisher-z 95% 置信区间。n < 4 时不计算并返回 None。"""
-    if rho is None or n < 4:
+    """计算 Spearman ρ 的 Fisher-z 近似 95% 置信区间。
+
+    - 输入非法（NaN/Inf/|ρ|>1/bool/n<4）时返回 (None, None, None)。
+    - |ρ| >= 0.999999 时属于 Fisher-z 边界（atanh 未定义），有限样本仍存在不确定性，
+      不返回 [1.0, 1.0] 或 [-1.0, -1.0]，统一返回 (None, None, None)。
+    """
+    if rho is None or isinstance(rho, bool) or not isinstance(rho, (int, float)):
+        return None, None, None
+    if isinstance(n, bool) or not isinstance(n, int) or n < 4:
+        return None, None, None
+    if not math.isfinite(rho) or abs(rho) > 1.0:
         return None, None, None
     if abs(rho) >= 0.999999:
-        bound = round(1.0 if rho > 0 else -1.0, 3)
-        return bound, bound, False
+        return None, None, None
     z = math.atanh(rho)
     se = 1.0 / math.sqrt(n - 3)
     lo = round(math.tanh(z - _Z_CRIT_95 * se), 3)
@@ -74,12 +86,60 @@ def _interpret_spearman_calibration(
     cal: dict[str, Any],
     default_min_n: int = 5,
 ) -> dict[str, Any]:
-    """将 Spearman ρ、样本量与 Fisher-z 95% 置信区间转译为严谨的中文语义诊断。"""
+    """将 Spearman ρ、样本量与 Fisher-z 近似 95% 置信区间转译为严谨的中文语义诊断。"""
     rho_raw = cal.get("spearmanRho")
-    rho = round(float(rho_raw), 4) if isinstance(rho_raw, (int, float)) else None
-    n = int(cal.get("sampleSize") or 0)
+    n_raw = cal.get("sampleSize")
     min_n = int(cal.get("minSampleSize") or default_min_n)
     causality_notice = "相关性不代表因果关系，不单独作为自动调权依据。"
+
+    # 校验非法输入（NaN/Inf/|ρ|>1/bool/负样本量）
+    invalid_rho = False
+    rho: float | None = None
+    if rho_raw is not None:
+        if isinstance(rho_raw, bool) or not isinstance(rho_raw, (int, float)):
+            invalid_rho = True
+        else:
+            rf = float(rho_raw)
+            if not math.isfinite(rf) or abs(rf) > 1.0:
+                invalid_rho = True
+            else:
+                rho = round(rf, 4)
+
+    invalid_n = False
+    n = 0
+    if n_raw is not None:
+        if isinstance(n_raw, bool) or not isinstance(n_raw, int) or n_raw < 0:
+            invalid_n = True
+        else:
+            n = n_raw
+
+    if invalid_rho or invalid_n:
+        _logger.warning(
+            "Invalid Spearman calibration input for %s: rho=%r, n=%r",
+            platform,
+            rho_raw,
+            n_raw,
+        )
+        return {
+            "platform": platform,
+            "name": name,
+            "spearmanRho": None,
+            "sampleSize": n if not invalid_n else 0,
+            "minSampleSize": min_n,
+            "ci95Low": None,
+            "ci95High": None,
+            "ciCrossesZero": None,
+            "ciMethod": "invalid_input",
+            "ciLabel": "输入异常（ρ 须在 [-1, 1] 且为有限数，n ≥ 0）",
+            "causalityNotice": causality_notice,
+            "strengthLabel": "数据异常",
+            "confidenceLabel": "输入异常，已拦截",
+            "tone": "danger",
+            "interpretation": (
+                f"{name}发前评分相关性输入存在非法值（ρ={rho_raw!r}, n={n_raw!r}），已拦截计算；"
+                "请检查标定脚本输出，切勿据此做模型判断。"
+            ),
+        }
 
     if rho is None or n == 0:
         return {
@@ -91,6 +151,7 @@ def _interpret_spearman_calibration(
             "ci95Low": None,
             "ci95High": None,
             "ciCrossesZero": None,
+            "ciMethod": "not_applicable",
             "ciLabel": "未计算（暂无样本）",
             "causalityNotice": causality_notice,
             "strengthLabel": "待标定",
@@ -115,50 +176,68 @@ def _interpret_spearman_calibration(
         strength = "负相关 / 排序偏弱"
         tone = "danger"
 
+    is_perfect_boundary = abs(rho) >= 0.999999
     ci_low, ci_high, crosses_zero = _compute_fisher_z_ci95(rho, n)
-    if ci_low is None or ci_high is None:
-        ci_label = f"样本不足（n={n} < 4，不计算 95% CI）"
+    if is_perfect_boundary:
+        ci_method = "perfect_corr_boundary"
+        ci_label = f"Fisher-z 近似 95% CI 边界未定义（|ρ|=1，有限样本 n={n} 仍有不确定性）"
+    elif ci_low is None or ci_high is None:
+        ci_method = "insufficient_sample"
+        ci_label = f"样本不足（n={n} < 4，不计算 Fisher-z 近似 95% CI）"
     else:
-        ci_label = f"95% CI [{ci_low:+.3f}, {ci_high:+.3f}]"
+        ci_method = "fisher_z_approx"
+        ci_label = f"Fisher-z 近似 95% CI [{ci_low:+.3f}, {ci_high:+.3f}]"
 
     if n < 4 or n < min_n:
         conf = f"样本不足（n={n}，需 n≥{min_n}）"
         tone = "hold"
-        ci_note = f"95% 置信区间 [{ci_low:+.3f}, {ci_high:+.3f}]" if ci_low is not None else "n < 4 无法计算 95% 置信区间"
+        if is_perfect_boundary:
+            ci_note = f"|ρ|=1 属于 Fisher-z 边界且有限样本 n={n} 仍有不确定性"
+        elif ci_low is not None:
+            ci_note = f"Fisher-z 近似 95% CI [{ci_low:+.3f}, {ci_high:+.3f}]"
+        else:
+            ci_note = "n < 4 无法计算 Fisher-z 近似 95% 置信区间"
         interp = (
             f"{name}当前 ρ={rho:.4f}（{strength}，{ci_note}），但有效样本仅 {n} 条（低于门槛 {min_n} 条），"
             "不能判定为可靠预测能力，暂不据此判定模型有效或无效；相关性不代表因果关系。"
         )
+    elif is_perfect_boundary:
+        conf = f"完全相关边界（n={n}，有限样本仍有不确定性）"
+        tone = "warn"
+        interp = (
+            f"{name} ρ={rho:.4f}（{strength}，n={n}），|ρ|=1 位于 Fisher-z 近似边界，不按零误差区间处理；"
+            "有限样本下完全单调仍存在抽样不确定性，需排查样本量与并列秩次，不能判定具备零误差预测能力或因果关系。"
+        )
     elif crosses_zero:
-        conf = f"相关性不确定（n={n}，95% CI 跨越 0）"
+        conf = f"相关性不确定（n={n}，近似 95% CI 跨越 0）"
         if tone == "done":
             tone = "warn"
         interp = (
-            f"{name} ρ={rho:.4f}（{strength}，n={n}），95% 置信区间 [{ci_low:+.3f}, {ci_high:+.3f}] 跨越 0，"
+            f"{name} ρ={rho:.4f}（{strength}，n={n}），Fisher-z 近似 95% 置信区间 [{ci_low:+.3f}, {ci_high:+.3f}] 跨越 0，"
             "相关性方向不确定且关联较弱，不能判定具备稳定预测能力，请勿仅凭评分做发布取舍；相关性不代表因果关系。"
         )
     elif n < 20:
-        conf = f"小样本参考（n={n}，95% CI 未跨 0）"
+        conf = f"小样本参考（n={n}，近似 95% CI 未跨 0）"
         if rho >= 0.30:
             interp = (
-                f"{name} ρ={rho:.4f}（{strength}，n={n}），95% 置信区间 [{ci_low:+.3f}, {ci_high:+.3f}] 未跨 0，"
-                "发前排序与实际表现呈正向一致，但仍属小样本区间，不能判定已具备稳定预测能力，且相关性不代表因果关系。"
+                f"{name} ρ={rho:.4f}（{strength}，n={n}），Fisher-z 近似 95% 置信区间 [{ci_low:+.3f}, {ci_high:+.3f}] 未跨 0，"
+                "发前排序与实际表现呈正向一致，但仍属小样本近似区间，不能判定已具备稳定预测能力，且相关性不代表因果关系。"
             )
         else:
             interp = (
-                f"{name} ρ={rho:.4f}（{strength}，n={n}），95% 置信区间 [{ci_low:+.3f}, {ci_high:+.3f}]，"
+                f"{name} ρ={rho:.4f}（{strength}，n={n}），Fisher-z 近似 95% 置信区间 [{ci_low:+.3f}, {ci_high:+.3f}]，"
                 "当前发前评分与实际表现关联较弱或偏离，请勿单独依赖评分决策；相关性不代表因果关系。"
             )
     else:
-        conf = f"样本较充分（n={n}，95% CI 未跨 0）"
+        conf = f"样本较充分（n={n}，近似 95% CI 未跨 0）"
         if rho >= 0.30:
             interp = (
-                f"{name} ρ={rho:.4f}（{strength}，n={n}），95% 置信区间 [{ci_low:+.3f}, {ci_high:+.3f}] 未跨 0，"
+                f"{name} ρ={rho:.4f}（{strength}，n={n}），Fisher-z 近似 95% 置信区间 [{ci_low:+.3f}, {ci_high:+.3f}] 未跨 0，"
                 "发前排序与真实表现具备正向统计参考价值，但相关性不代表因果关系，仍需结合对照实验验证。"
             )
         else:
             interp = (
-                f"{name} ρ={rho:.4f}（{strength}，n={n}），95% 置信区间 [{ci_low:+.3f}, {ci_high:+.3f}]，"
+                f"{name} ρ={rho:.4f}（{strength}，n={n}），Fisher-z 近似 95% 置信区间 [{ci_low:+.3f}, {ci_high:+.3f}]，"
                 "预测排序与真实表现关联偏弱，需排查特征权重或平台分发变化；相关性不代表因果关系。"
             )
 
@@ -171,6 +250,7 @@ def _interpret_spearman_calibration(
         "ci95Low": ci_low,
         "ci95High": ci_high,
         "ciCrossesZero": crosses_zero,
+        "ciMethod": ci_method,
         "ciLabel": ci_label,
         "causalityNotice": causality_notice,
         "strengthLabel": strength,
@@ -178,6 +258,19 @@ def _interpret_spearman_calibration(
         "tone": tone,
         "interpretation": interp,
     }
+
+
+def _canonical_exp_id(raw_id: Any) -> str:
+    """将实验 ID 归一化为小写连字符形式，避免大小写/下划线/空格差异导致重复。"""
+    s = str(raw_id or "").strip().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def _canonical_exp_name_key(platform: Any, name: Any) -> tuple[str, str]:
+    """按 (platform, 归一化实验名) 生成去重键，兜底缺 ID 或 ID 格式不一致的快照实验。"""
+    plat = str(platform or "").strip().lower()
+    norm_name = re.sub(r"\s+", " ", str(name or "").strip().lower())
+    return plat, norm_name
 
 
 def _load_growth_entities_for_strategy(
@@ -188,7 +281,9 @@ def _load_growth_entities_for_strategy(
 ) -> dict[str, Any]:
     """只读加载 SQLite 赛道/有效机会/正式实验，并与 daily_diagnosis.json 实验做无重复合并。
 
-    严禁向 SQLite 写入或迁移任何诊断快照实验。
+    - 严禁向 SQLite 写入或迁移任何诊断快照实验。
+    - 显式记录并上报 SQLite 缺失/缺表/读取异常，不静默伪装为空数据。
+    - 实验合并同时按归一化 ID 与 (platform, normalized_name) 去重。
     """
     db_path = growth_db_path or (ROOT_DIR / "data" / "growth.sqlite3")
     tracks_by_name: dict[str, dict[str, Any]] = {}
@@ -197,7 +292,25 @@ def _load_growth_entities_for_strategy(
     opps_by_platform: dict[str, list[dict[str, Any]]] = {}
     sqlite_experiments: list[dict[str, Any]] = []
 
-    if db_path.is_file():
+    sqlite_status = "ok"
+    sqlite_error = ""
+    missing_tables: list[str] = []
+    query_errors: list[str] = []
+
+    def _record_op_error(table_name: str, exc: sqlite3.OperationalError) -> None:
+        msg = str(exc)
+        if "no such table" in msg.lower():
+            missing_tables.append(table_name)
+            _logger.warning("Growth OS SQLite missing table %s in %s: %s", table_name, db_path, msg)
+        else:
+            query_errors.append(f"{table_name}: {msg}")
+            _logger.warning("Growth OS SQLite query error on %s in %s: %s", table_name, db_path, msg)
+
+    if not db_path.is_file():
+        sqlite_status = "db_missing"
+        sqlite_error = f"Growth OS 数据库不存在：{db_path.name}"
+        _logger.warning("Growth OS SQLite DB missing at %s", db_path)
+    else:
         conn: sqlite3.Connection | None = None
         try:
             conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
@@ -213,16 +326,16 @@ def _load_growth_entities_for_strategy(
                     }
                     tracks_by_id[t_obj["trackId"]] = t_obj
                     tracks_by_name[t_obj["name"]] = t_obj
-            except sqlite3.OperationalError:
-                pass
+            except sqlite3.OperationalError as exc:
+                _record_op_error("tracks", exc)
 
-            # 2. track_opportunities mapping (if present)
+            # 2. track_opportunities mapping
             opp_to_track_ids: dict[str, list[str]] = {}
             try:
                 for row in conn.execute("SELECT track_id, opportunity_id FROM track_opportunities").fetchall():
                     opp_to_track_ids.setdefault(str(row["opportunity_id"]), []).append(str(row["track_id"]))
-            except sqlite3.OperationalError:
-                pass
+            except sqlite3.OperationalError as exc:
+                _record_op_error("track_opportunities", exc)
 
             # 3. valid non-expired content_opportunities (candidate/approved, score >= 60)
             try:
@@ -258,18 +371,23 @@ def _load_growth_entities_for_strategy(
                                 matched_tids.append(tracks_by_name[tag]["trackId"])
                     for tid in matched_tids:
                         opps_by_track_id.setdefault(tid, []).append(opp_obj)
-            except sqlite3.OperationalError:
-                pass
+            except sqlite3.OperationalError as exc:
+                _record_op_error("content_opportunities", exc)
 
             # 4. SQLite formal experiments (priority source)
             arm_counts: dict[str, dict[str, int]] = {}
             try:
                 for row in conn.execute(
-                    "SELECT experiment_id, arm, COUNT(*) AS cnt FROM experiment_samples GROUP BY experiment_id, arm"
+                    """
+                    SELECT experiment_id, arm, COUNT(*) AS cnt
+                    FROM experiment_assignments
+                    WHERE COALESCE(assignment_status, '') != 'excluded'
+                    GROUP BY experiment_id, arm
+                    """
                 ).fetchall():
                     arm_counts.setdefault(str(row["experiment_id"]), {})[str(row["arm"])] = int(row["cnt"] or 0)
-            except sqlite3.OperationalError:
-                pass
+            except sqlite3.OperationalError as exc:
+                _record_op_error("experiment_assignments", exc)
 
             try:
                 exp_rows = conn.execute(
@@ -304,11 +422,14 @@ def _load_growth_entities_for_strategy(
                         "minSamplePerArm": min_arm,
                         "experimentSource": "sqlite",
                         "sourceLabel": "正式实验记录 (SQLite)",
+                        "idMissing": False,
                     })
-            except sqlite3.OperationalError:
-                pass
-        except Exception:
-            pass
+            except sqlite3.OperationalError as exc:
+                _record_op_error("experiments", exc)
+        except Exception as exc:
+            sqlite_status = "error"
+            sqlite_error = f"读取 Growth OS 数据库失败：{exc}"
+            _logger.warning("Growth OS SQLite open/read failed for %s: %s", db_path, exc)
         finally:
             if conn is not None:
                 try:
@@ -316,18 +437,51 @@ def _load_growth_entities_for_strategy(
                 except Exception:
                     pass
 
-    # Merge SQLite (priority) + diagnosis_snapshot (read-only fallback, dedup by ID)
+        if sqlite_status == "ok":
+            if query_errors:
+                sqlite_status = "error"
+                sqlite_error = "；".join(query_errors[:3])
+            elif missing_tables:
+                sqlite_status = "schema_missing"
+                sqlite_error = f"Growth OS 数据库缺少表：{', '.join(missing_tables)}"
+
+    # Merge SQLite (priority) + diagnosis_snapshot (read-only fallback, dedup by canonical ID + (platform, name))
     merged_experiments: list[dict[str, Any]] = list(sqlite_experiments)
-    seen_exp_ids = {e["experimentId"] for e in merged_experiments}
+    seen_canon_ids = {
+        cid for cid in (_canonical_exp_id(e["experimentId"]) for e in merged_experiments) if cid
+    }
+    seen_name_keys = {
+        nk for nk in (_canonical_exp_name_key(e["platform"], e["name"]) for e in merged_experiments) if nk[1]
+    }
 
     for raw_exp in diag_experiments or []:
         if not isinstance(raw_exp, dict):
             continue
-        eid = str(raw_exp.get("id") or raw_exp.get("experiment_id") or "").strip()
-        if eid and eid in seen_exp_ids:
+        raw_eid = str(raw_exp.get("id") or raw_exp.get("experiment_id") or "").strip()
+        raw_name = str(raw_exp.get("name") or "").strip()
+        raw_plat = str(raw_exp.get("platform") or "").strip()
+        canon_id = _canonical_exp_id(raw_eid)
+        name_key = _canonical_exp_name_key(raw_plat, raw_name) if raw_name else ("", "")
+
+        if canon_id and canon_id in seen_canon_ids:
             continue
-        if eid:
-            seen_exp_ids.add(eid)
+        if name_key[1] and name_key in seen_name_keys:
+            continue
+
+        if canon_id:
+            seen_canon_ids.add(canon_id)
+        if name_key[1]:
+            seen_name_keys.add(name_key)
+
+        id_missing = not bool(raw_eid)
+        if id_missing:
+            fallback_slug = _canonical_exp_id(raw_name) or str(len(merged_experiments) + 1)
+            eff_eid = f"snapshot-noid-{raw_plat or 'all'}-{fallback_slug}"
+            src_label = "诊断快照实验 (只读兼容·缺ID)"
+        else:
+            eff_eid = raw_eid
+            src_label = "诊断快照实验 (只读兼容)"
+
         treat_cnt = int(raw_exp.get("treatmentCount") or 0)
         ctrl_cnt = int(raw_exp.get("controlCount") or 0)
         min_arm = int(raw_exp.get("minSamplePerArm") or default_min_n)
@@ -341,16 +495,17 @@ def _load_growth_entities_for_strategy(
         else:
             stage_lbl = f"进行中（实验组 {treat_cnt} / 对照组 {ctrl_cnt}）"
         merged_experiments.append({
-            "experimentId": eid or str(raw_exp.get("name") or "diag-exp"),
-            "name": str(raw_exp.get("name") or eid or "未命名实验"),
-            "platform": str(raw_exp.get("platform") or ""),
+            "experimentId": eff_eid,
+            "name": raw_name or raw_eid or "未命名实验",
+            "platform": raw_plat,
             "status": st,
             "stageLabel": stage_lbl,
             "treatmentCount": treat_cnt,
             "controlCount": ctrl_cnt,
             "minSamplePerArm": min_arm,
             "experimentSource": "diagnosis_snapshot",
-            "sourceLabel": "诊断快照实验 (只读兼容)",
+            "sourceLabel": src_label,
+            "idMissing": id_missing,
         })
 
     return {
@@ -361,6 +516,11 @@ def _load_growth_entities_for_strategy(
         "experiments": merged_experiments,
         "sqliteExperimentCount": len(sqlite_experiments),
         "snapshotExperimentCount": sum(1 for e in merged_experiments if e["experimentSource"] == "diagnosis_snapshot"),
+        "dataHealth": {
+            "sqliteStatus": sqlite_status,
+            "sqliteError": sqlite_error,
+            "missingTables": missing_tables,
+        },
     }
 
 
@@ -991,7 +1151,10 @@ def _build_growth_intelligence(
     if not test_actions:
         test_actions.append("当前无进行中周批次实验，可在 Growth OS 发起单变量对照实验（每组 ≥5 条）。")
 
+    data_health = entities["dataHealth"]
     diag_badges: list[str] = []
+    if data_health.get("sqliteStatus") != "ok":
+        diag_badges.append(f"SQLite 异常 ({data_health['sqliteStatus']})")
     if format_lock.get("lockedUntil"):
         diag_badges.append(f"格式冻结至 {format_lock['lockedUntil']}")
     if cal_gate.get("frozenUntilCalibrated"):
@@ -1018,6 +1181,7 @@ def _build_growth_intelligence(
         "formatLock": format_lock,
         "calibrationGate": cal_gate,
         "latestAudit": latest_audit,
+        "dataHealth": data_health,
         "businessMetrics": {
             **north_star,
             "totalFollowers14d": ns_followers_sum if ns_has_followers else None,

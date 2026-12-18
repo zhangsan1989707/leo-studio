@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import logging
+
 from .store import *  # noqa: F401,F403
+
+_logger = logging.getLogger(__name__)
 from .store import (
     _median_or_none,
     _normalize_category,
@@ -501,42 +505,78 @@ def _load_growth_opportunities_summary(
     db_path: Path | None = None,
     min_score: float = 60.0,
     limit: int = 3,
+    ref_date_str: str = "",
 ) -> dict[str, Any]:
-    """只读查询 Growth OS 达标增长机会数量与头部标题（无有效机会时安全返回 0）。"""
+    """只读查询 Growth OS 达标增长机会数量、头部标题及各平台最高机会分。
+
+    明确区分：真实 0 条机会 (dataStatus='ok') vs 库文件缺失 ('db_missing') vs 表/列缺失 ('schema_missing') vs 数据库读取异常 ('error')。
+    """
     import sqlite3
 
     target_db = db_path or (ROOT_DIR / "data" / "growth.sqlite3")
     if not target_db.is_file():
-        return {"qualifiedCount": 0, "topTitles": []}
+        return {
+            "qualifiedCount": 0,
+            "topTitles": [],
+            "topScoreByPlatform": {},
+            "dataStatus": "db_missing",
+            "errorMessage": f"Growth OS 数据库文件不存在：{target_db.name}",
+        }
     conn: sqlite3.Connection | None = None
     try:
         conn = sqlite3.connect(f"file:{target_db}?mode=ro", uri=True)
         conn.row_factory = sqlite3.Row
-        cnt_row = conn.execute(
-            """
-            SELECT COUNT(*) AS cnt
-            FROM content_opportunities
-            WHERE status IN ('candidate', 'approved')
-              AND COALESCE(overall_score, 0) >= ?
-            """,
-            (float(min_score),),
-        ).fetchone()
-        qualified_cnt = int(cnt_row["cnt"]) if cnt_row else 0
         rows = conn.execute(
             """
-            SELECT title
+            SELECT title, target_platform, overall_score, expires_at
             FROM content_opportunities
             WHERE status IN ('candidate', 'approved')
               AND COALESCE(overall_score, 0) >= ?
             ORDER BY overall_score DESC, created_at DESC
-            LIMIT ?
             """,
-            (float(min_score), int(limit)),
+            (float(min_score),),
         ).fetchall()
-        top_titles = [str(r["title"]).strip() for r in rows if r["title"]]
-        return {"qualifiedCount": qualified_cnt, "topTitles": top_titles}
-    except Exception:
-        return {"qualifiedCount": 0, "topTitles": []}
+        valid_rows: list[dict[str, Any]] = []
+        top_score_by_plat: dict[str, float] = {}
+        for r in rows:
+            exp_at = str(r["expires_at"] or "").strip()
+            if exp_at and ref_date_str and exp_at[:10] < ref_date_str[:10]:
+                continue
+            valid_rows.append(dict(r))
+            plat = str(r["target_platform"] or "").strip()
+            sc = float(r["overall_score"] or 0.0)
+            if plat and sc > top_score_by_plat.get(plat, -1.0):
+                top_score_by_plat[plat] = sc
+        top_titles = [str(r["title"]).strip() for r in valid_rows[: int(limit)] if r.get("title")]
+        return {
+            "qualifiedCount": len(valid_rows),
+            "topTitles": top_titles,
+            "topScoreByPlatform": top_score_by_plat,
+            "dataStatus": "ok",
+            "errorMessage": "",
+        }
+    except sqlite3.OperationalError as exc:
+        msg = str(exc)
+        is_schema = "no such table" in msg.lower() or "no such column" in msg.lower()
+        status = "schema_missing" if is_schema else "error"
+        _logger.warning("Growth opportunities query failed (%s): %s", status, msg)
+        return {
+            "qualifiedCount": 0,
+            "topTitles": [],
+            "topScoreByPlatform": {},
+            "dataStatus": status,
+            "errorMessage": f"增长机会表读取失败（{msg}）",
+        }
+    except Exception as exc:
+        msg = str(exc)
+        _logger.warning("Growth opportunities query failed (error): %s", msg)
+        return {
+            "qualifiedCount": 0,
+            "topTitles": [],
+            "topScoreByPlatform": {},
+            "dataStatus": "error",
+            "errorMessage": f"增长机会数据库异常（{msg}）",
+        }
     finally:
         if conn is not None:
             try:
@@ -545,33 +585,79 @@ def _load_growth_opportunities_summary(
                 pass
 
 
+_DECISION_ACTION_PRIORITY: dict[str, int] = {
+    "scale_up": 3,
+    "publish": 2,
+    "scale_down": 1,
+    "hold_zero": 0,
+    "global_capped": 0,
+}
+
+
 def _apply_global_quota_cap(
     decisions_by_plat: dict[str, dict[str, Any]],
     platform_order: list[str],
     global_daily_max: int,
+    platform_priority_scores: dict[str, float] | None = None,
 ) -> tuple[dict[str, dict[str, Any]], int, int, int]:
-    """强制执行全局配额优先于平台配额：平台建议总和超过全局上限时按序截断并注明原因。"""
-    budget = max(0, int(global_daily_max))
+    """强制执行全局配额优先于平台配额：按决策优先级与机会质量分分配，而非单纯依赖平台顺序。
+
+    排序键（降序）：
+    1. decisionAction 优先级（scale_up > publish > scale_down）
+    2. 平台最高达标机会分（platform_priority_scores）
+    3. 平台保底软目标（softTargetMin）
+    4. platform_order 索引（仅作完全并列时的确定性平手决胜）
+    """
+    gmax = max(0, int(global_daily_max))
+    budget = gmax
+    scores = platform_priority_scores or {}
+    order_idx = {pid: idx for idx, pid in enumerate(platform_order)}
+
+    raw_by_plat: dict[str, int] = {}
+    for pid in platform_order:
+        src = decisions_by_plat.get(pid) or {}
+        hard_max = max(0, int(src.get("hardMax", 1) or 0))
+        raw_rec = max(0, int(src.get("recommendedCount") or 0))
+        if str(src.get("decisionAction") or "") == "hold_zero" or hard_max == 0:
+            raw_rec = 0
+        else:
+            raw_rec = min(raw_rec, hard_max)
+        raw_by_plat[pid] = raw_rec
+
+    def _rank_key(pid: str) -> tuple[int, float, int, int]:
+        src = decisions_by_plat.get(pid) or {}
+        act_prio = _DECISION_ACTION_PRIORITY.get(str(src.get("decisionAction") or ""), 0)
+        opp_score = float(scores.get(pid, src.get("priorityScore") or 0.0))
+        soft_min = max(0, int(src.get("softTargetMin") or 0))
+        return (act_prio, opp_score, soft_min, -order_idx.get(pid, 999))
+
+    alloc_order = sorted(platform_order, key=_rank_key, reverse=True)
+    eff_by_plat: dict[str, int] = {pid: 0 for pid in platform_order}
+    for pid in alloc_order:
+        raw_rec = raw_by_plat[pid]
+        if raw_rec <= 0 or budget <= 0:
+            continue
+        eff = min(raw_rec, budget)
+        eff_by_plat[pid] = eff
+        budget -= eff
+
     capped: dict[str, dict[str, Any]] = {}
     raw_total = 0
     effective_total = 0
     for pid in platform_order:
         src = dict(decisions_by_plat.get(pid) or {})
-        raw_rec = max(0, int(src.get("recommendedCount") or 0))
-        if str(src.get("decisionAction") or "") == "hold_zero":
-            raw_rec = 0
+        raw_rec = raw_by_plat[pid]
+        eff_rec = eff_by_plat[pid]
         raw_total += raw_rec
-        eff_rec = min(raw_rec, budget)
-        budget -= eff_rec
         effective_total += eff_rec
         delta = raw_rec - eff_rec
         src["rawRecommendedCount"] = raw_rec
         src["recommendedCount"] = eff_rec
-        src["globalDailyMax"] = max(0, int(global_daily_max))
+        src["globalDailyMax"] = gmax
         src["globalCapped"] = delta > 0
         src["globalCappedDelta"] = delta
         if delta > 0:
-            cap_note = f"受全局日上限（{max(0, int(global_daily_max))} 条）约束，原建议 {raw_rec} 条已缩减为 {eff_rec} 条"
+            cap_note = f"受全局日上限（{gmax} 条）与机会优先级约束，原建议 {raw_rec} 条已缩减为 {eff_rec} 条"
             old_rationale = str(src.get("rationaleSummary") or "").strip()
             src["rationaleSummary"] = f"{cap_note}；{old_rationale}" if old_rationale else cap_note
             if eff_rec == 0:
@@ -592,11 +678,16 @@ def _compute_platform_publish_status(
     ready_cnt: int,
     window_text: str = "",
 ) -> dict[str, Any]:
-    """统一后端状态计算器：输出完整状态码、视觉色阶、文案与脚注，前端只渲染不再二次判断。"""
+    """统一后端状态计算器：输出完整状态码、视觉色阶、文案与脚注，前端只渲染不再二次判断。
+
+    hardMax 业务语义（与 resource_constraints.py 一致）：
+    - hardMax >= 0 始终表示平台日发布硬上限；
+    - hardMax == 0 表示今日禁止发布（上限为 0），任何实发 pub_cnt >= 1 均触发 over_cap 超上限警告。
+    """
     unit = "篇" if pid in ("wechat_mp", "toutiao") else "条"
-    rec_cnt = max(0, int(dec.get("recommendedCount") or 0))
-    raw_rec_cnt = max(0, int(dec.get("rawRecommendedCount", rec_cnt) or 0))
     hard_max = max(0, int(dec.get("hardMax", 1) or 0))
+    rec_cnt = min(max(0, int(dec.get("recommendedCount") or 0)), hard_max)
+    raw_rec_cnt = max(0, int(dec.get("rawRecommendedCount", rec_cnt) or 0))
     global_max = max(0, int(dec.get("globalDailyMax", 4) or 0))
     dec_action = str(dec.get("decisionAction") or ("hold_zero" if rec_cnt == 0 else "publish"))
     global_capped = bool(dec.get("globalCapped", False))
@@ -606,13 +697,17 @@ def _compute_platform_publish_status(
     sched_total = draft_cnt + sched_cnt
     total_today = pub_cnt + sched_total
     remaining = max(0, rec_cnt - pub_cnt)
-    over_cap = max(0, pub_cnt - hard_max) if hard_max > 0 else 0
+    over_cap = max(0, pub_cnt - hard_max)
 
-    if hard_max > 0 and pub_cnt > hard_max:
+    if pub_cnt > hard_max:
         st_code = "over_cap"
         st_tone = "danger"
-        st_label = f"超上限（已发 {pub_cnt} / 上限 {hard_max}{unit}）"
-        st_expl = f"今日实际已发布 {pub_cnt}{unit}，超过平台日上限 {hard_max}{unit}（超出 {over_cap}{unit}），请勿继续补发。"
+        if hard_max == 0:
+            st_label = f"超上限（已发 {pub_cnt} / 禁发上限 0{unit}）"
+            st_expl = f"今日平台日上限为 0{unit}（禁止发布），但检测到实际已发布 {pub_cnt}{unit}，请勿继续补发。"
+        else:
+            st_label = f"超上限（已发 {pub_cnt} / 上限 {hard_max}{unit}）"
+            st_expl = f"今日实际已发布 {pub_cnt}{unit}，超过平台日上限 {hard_max}{unit}（超出 {over_cap}{unit}），请勿继续补发。"
         pct = 100
     elif global_capped and rec_cnt == 0 and pub_cnt == 0:
         st_code = "global_capped"
@@ -902,10 +997,12 @@ def _build_daily_publishing_brief(
     global_daily_max = min(explicit_gmax) if explicit_gmax else int(
         next(iter(raw_growth_decisions.values()), {}).get("globalDailyMax", 4)
     )
+    opp_summary = _load_growth_opportunities_summary(db_path=growth_db_path, ref_date_str=today_bjt)
     growth_decisions, raw_rec_all, eff_rec_all, global_capped_all = _apply_global_quota_cap(
         raw_growth_decisions,
         all_plat_order,
         global_daily_max,
+        platform_priority_scores=opp_summary.get("topScoreByPlatform"),
     )
 
     def _decision_for(pid: str) -> dict[str, Any]:
@@ -1822,7 +1919,6 @@ def _build_daily_publishing_brief(
             prod_completed_scoped += already_produced + ready_from_plan
             prod_pending_scoped += max(0, need_more - ready_from_plan)
 
-    opp_summary = _load_growth_opportunities_summary(db_path=growth_db_path)
     pub_pct = (
         100
         if (total_rec_scoped > 0 and total_remaining_scoped == 0)
@@ -1858,14 +1954,18 @@ def _build_daily_publishing_brief(
         summary_parts.append(f"今日建议发布 {total_rec_scoped} 条（{rec_names}）")
     if global_capped_scoped > 0:
         capped_names = "、".join(ps["name"] for ps in platform_summary if ps["globalCapped"])
-        summary_parts.append(f"受全局上限 {global_daily_max} 条约束，已自动缩减 {global_capped_scoped} 条（{capped_names}）")
+        summary_parts.append(f"受全局上限 {global_daily_max} 条约束，已按机会优先级缩减 {global_capped_scoped} 条（{capped_names}）")
     if hold_plat_cnt > 0 and total_rec_scoped > 0:
         hold_names = "、".join(ps["name"] for ps in platform_summary if ps["recommendedCount"] == 0 and not ps["globalCapped"])
         if hold_names:
             summary_parts.append(f"{hold_names}今日暂缓发布")
     if total_draft_sched_scoped > 0:
         summary_parts.append(f"另有 {total_draft_sched_scoped} 条草稿/定时内容待人工确认发布（不计入实发进度）")
-    if opp_summary["qualifiedCount"] > 0 and opp_summary["topTitles"]:
+    opp_status = str(opp_summary.get("dataStatus") or "ok")
+    opp_err = str(opp_summary.get("errorMessage") or "")
+    if opp_status != "ok":
+        summary_parts.append(f"⚠️ 增长机会数据源异常（{opp_status}）：{opp_err or '读取失败，并非确认无机会'}")
+    elif opp_summary["qualifiedCount"] > 0 and opp_summary["topTitles"]:
         summary_parts.append(f"当前储备 {opp_summary['qualifiedCount']} 个达标机会，优先关注「{opp_summary['topTitles'][0][:30]}」")
     elif opp_summary["qualifiedCount"] == 0:
         summary_parts.append("当前暂无达标新增机会（0 条），可按存量队列稳步执行")
@@ -1878,6 +1978,8 @@ def _build_daily_publishing_brief(
         "pendingActionCount": pending_action_cnt,
         "qualifiedOpportunitiesCount": opp_summary["qualifiedCount"],
         "topOpportunityTitles": opp_summary["topTitles"],
+        "opportunitiesDataStatus": opp_status,
+        "opportunitiesDataError": opp_err,
         "publishProgress": {
             "published": total_pub_scoped,
             "recommended": total_rec_scoped,

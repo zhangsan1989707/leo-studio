@@ -215,7 +215,7 @@ async function syncDouyin(page) {
           const aid = String(aw.aweme_id || aw.item_id || "").trim();
           if (!aid) continue;
           const st = aw.status || {};
-          if (st.is_delete) continue;
+          if (st.is_delete || st.is_prohibited) continue;
           if (st.is_private || Number(st.private_status || 0) !== 0 || st.self_see) {
             priv++;
             continue;
@@ -223,7 +223,8 @@ async function syncDouyin(page) {
           const isScheduledFlag = Boolean(
             Number(aw.timer_status || st.timer_status || 0) > 0 ||
             aw.is_scheduled ||
-            st.is_scheduled
+            st.is_scheduled ||
+            st.in_reviewing
           );
           if (isScheduledFlag) {
             sched++;
@@ -513,10 +514,12 @@ async function syncWechatMp(page) {
           const titleSpan = a.querySelector("span") || a;
           const rowWrap = a.closest(".publish_hover_content") || box?.parentElement || box;
           const rowText = rowWrap?.innerText || "";
+          const isUnpublishedRow = /定时发表|待发表|将于\d{4}年|未发表|审核中|已撤回|已取消/.test(rowText);
           return {
             title: (titleSpan.textContent || "").trim(),
             url: (a.href || "").trim(),
             deleted: rowText.includes("已删除"),
+            scheduled: isUnpublishedRow,
             viewsRaw: getRaw(".appmsg-view"),
             likesRaw: getRaw(".appmsg-like"),
             sharesRaw: getRaw(".appmsg-share"),
@@ -542,10 +545,12 @@ async function syncWechatMp(page) {
 
       if (!pageData.domRows || pageData.domRows.length === 0) break;
 
+      const nowSecMp = Math.floor(Date.now() / 1000);
       for (const r of pageData.domRows) {
         const cleanUrl = (r.url || "").split("?")[0];
         const m = metaByUrl.get(cleanUrl) || metaByTitle.get(normTitle(r.title)) || null;
-        if (r.deleted || m?.isDeleted) continue;
+        if (r.deleted || r.scheduled || m?.isDeleted) continue;
+        if (Number(m?.updateTime || 0) > nowSecMp + 300) continue;
         const aid = m?.aid || cleanUrl.split("/").pop() || normTitle(r.title).slice(0, 24);
         if (!aid || collectedByKey.has(aid)) continue;
         const t = tsToBjt(m?.updateTime || 0);
@@ -685,16 +690,87 @@ async function syncWechatChannels(page) {
       return { authData, posts, totalCount, bodyText: (document.body?.innerText || "").slice(0, 2000) };
     });
 
+    // Cross-check scheduled posts directly on /platform/post/list DOM ("将于YYYY年MM月DD日 HH:MM发表")
+    let domScheduledPrefixes = [];
+    try {
+      await page.goto("https://channels.weixin.qq.com/platform/post/list", {
+        waitUntil: "domcontentloaded",
+        timeout: 20000,
+      });
+      await sleep(2200);
+      domScheduledPrefixes = await page.evaluate(() => {
+        const hits = [];
+        const cards = document.querySelectorAll(".post-feed-item, .finder-post-item, [class*='post-item'], [class*='feed-item'], li");
+        for (const el of cards) {
+          const txt = (el.innerText || "").trim();
+          if (!txt || txt.length > 1200) continue;
+          if (/将于\s*\d{4}年\d{1,2}月\d{1,2}日|定时发表|待发表|审核中|草稿/.test(txt)) {
+            const norm = txt.replace(/\s+/g, "").toLowerCase();
+            if (norm.length >= 6) hits.push(norm);
+          }
+        }
+        return hits.slice(0, 40);
+      });
+    } catch {}
+
     const syncedAt = nowBjtStr();
+    const nowSecWx = Math.floor(Date.now() / 1000);
     const finderUser = raw.authData?.data?.finderUser || {};
     const followers = toInt(finderUser.fansCount ?? finderUser.followerCount);
     const outItems = [];
+    let wxScheduledCount = 0;
+    let wxSkippedOther = 0;
     for (const p of raw.posts || []) {
       const oid = String(p.objectId || p.exportId || "").trim();
       if (!oid) continue;
+      // Filter scheduled / unpublished / private / deleted posts so views=0 never pollutes baselines
+      const effTs = Number(
+        p.effectiveTime || p.timingTime || p.scheduleTime || p.scheduledTime || p.publishTime || p.postTime || 0
+      );
+      const isFutureEff = effTs > nowSecWx + 120;
+      const isFutureCreate = Number(p.createTime || 0) > nowSecWx + 300;
+      const statusStr = String(p.statusDesc || p.statusText || p.postStatusDesc || "");
+      const isScheduledMeta = Boolean(
+        isFutureEff ||
+        isFutureCreate ||
+        p.isTiming ||
+        p.isScheduled ||
+        p.isTimingPost ||
+        Number(p.timingFlag || p.timerStatus || 0) > 0 ||
+        /定时|待发表|将于/.test(statusStr)
+      );
+      const isHiddenMeta = Boolean(
+        p.isDeleted ||
+        p.deleted ||
+        p.isDraft ||
+        p.isPrivate ||
+        Number(p.privateFlag || p.deleteFlag || 0) > 0 ||
+        /草稿|审核中|未通过|已删除|仅自己可见|私密/.test(statusStr)
+      );
+      if (isScheduledMeta) {
+        wxScheduledCount++;
+        continue;
+      }
+      if (isHiddenMeta) {
+        wxSkippedOther++;
+        continue;
+      }
       const descObj = p.desc || {};
       const title = String(descObj.description || p.title || "").trim().replace(/\n+/g, " ").slice(0, 80) || `视频号作品 ${oid.slice(-6)}`;
-      const t = tsToBjt(p.createTime || 0);
+      const viewsVal = toInt(p.readCount ?? p.playCount);
+      const likesVal = toInt(p.likeCount ?? p.favCount);
+      const normTitle = title.replace(/\s+/g, "").toLowerCase().slice(0, 16);
+      if (
+        normTitle.length >= 6 &&
+        (viewsVal === 0 || viewsVal === null) &&
+        (likesVal === 0 || likesVal === null) &&
+        domScheduledPrefixes.some((cardNorm) => cardNorm.includes(normTitle))
+      ) {
+        wxScheduledCount++;
+        continue;
+      }
+      const pubTs = effTs > 0 && effTs <= nowSecWx + 120 ? effTs : Number(p.createTime || 0);
+      const t = tsToBjt(pubTs);
       const media0 = (descObj.media || [])[0] || {};
       outItems.push({
         id: `wx_oid_${oid}`,
@@ -704,8 +780,8 @@ async function syncWechatChannels(page) {
         publishedAt: t.at,
         publishedDate: t.date,
         coverUrl: media0.thumbUrl || media0.coverUrl || null,
-        views: toInt(p.readCount ?? p.playCount),
-        likes: toInt(p.likeCount ?? p.favCount),
+        views: viewsVal,
+        likes: likesVal,
         collects: toInt(p.favCount),
         comments: toInt(p.commentCount),
         shares: toInt(p.forwardCount),
@@ -726,19 +802,21 @@ async function syncWechatChannels(page) {
       };
     }
 
+    const wxFilterNote = wxScheduledCount > 0 ? `，已过滤定时待发 ${wxScheduledCount} 条` : "";
+    const wxOtherNote = wxSkippedOther > 0 ? `、草稿/私密 ${wxSkippedOther} 条` : "";
     const account = {
       followers,
-      totalPublished: raw.totalCount || outItems.length || null,
+      totalPublished: outItems.length || null,
       nickname: finderUser.nickname || "",
       updatedAt: syncedAt,
       source: "wechat_channels_browser",
-      notes: `视频号助手实时只读同步（${syncedAt}）：粉丝 ${followers ?? "--"} / 同步作品 ${outItems.length} 条`,
+      notes: `视频号助手实时只读同步（${syncedAt}）：粉丝 ${followers ?? "--"} / 公开作品 ${outItems.length} 条${wxFilterNote}${wxOtherNote}`,
     };
 
     return {
       ok: true,
       status: "ok",
-      message: `已通过视频号助手实时同步 ${outItems.length} 条作品（粉丝 ${followers ?? "--"}）`,
+      message: `已通过视频号助手实时同步 ${outItems.length} 条公开作品（粉丝 ${followers ?? "--"}${wxFilterNote}${wxOtherNote}）`,
       account,
       items: outItems,
       missingFields: [],
@@ -981,8 +1059,19 @@ async function syncToutiao(page) {
     }
 
     const syncedAt = nowBjtStr();
+    const nowSecTt = Math.floor(Date.now() / 1000);
     const outItems = [];
+    let ttFilteredCount = 0;
     for (const w of byGid.values()) {
+      const stDesc = String(w.statusDesc || "");
+      const pubTsTt = Number(w.publishTime || 0);
+      if (
+        pubTsTt > nowSecTt + 300 ||
+        /定时|草稿|审核|未通过|撤回|删除|待发布|仅自己可见|下线/.test(stDesc)
+      ) {
+        ttFilteredCount++;
+        continue;
+      }
       const showCount = toInt(w.showCount);
       let views = toInt(w.readCount);
       const watchCount = toInt(w.videoWatchCount);

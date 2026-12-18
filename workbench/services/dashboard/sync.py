@@ -330,6 +330,19 @@ def _match_article_for_mp(title: str, articles: list[dict[str, Any]]) -> dict[st
     return None
 
 
+def _is_unpublished_live_item(raw: dict[str, Any], now_bjt_cutoff: str) -> bool:
+    """兜底拦截任何平台 liveCache 中混入的定时待发/草稿/审核中/未来时间条目。"""
+    if any(bool(raw.get(k)) for k in ("isScheduled", "isTiming", "isDraft", "isDeleted", "isPrivate")):
+        return True
+    st_desc = str(raw.get("statusDesc") or raw.get("status") or "").strip()
+    if st_desc and re.search(r"定时|待发|将于|草稿|审核中|未通过|已撤回|已删除|仅自己可见", st_desc):
+        return True
+    pub_at = str(raw.get("publishedAt") or "").strip()
+    if len(pub_at) >= 16 and pub_at[4] == "-" and pub_at[10] == " " and pub_at[:16] > now_bjt_cutoff:
+        return True
+    return False
+
+
 def _collect_unified_items(
     ws_meta: dict[str, Any],
     episodes: list[dict[str, Any]],
@@ -337,8 +350,9 @@ def _collect_unified_items(
     live_cache: dict[str, Any],
     manual_store: dict[str, dict[str, dict[str, Any]]],
 ) -> list[dict[str, Any]]:
-    """合并三平台内置数据源 + 自定义平台导入数据为统一结构。"""
+    """合并四平台内置数据源 + 自定义平台导入数据为统一结构。"""
     unified: dict[tuple[str, str], dict[str, Any]] = {}
+    now_bjt_cutoff = (datetime.now(BJT_TZ) + timedelta(minutes=15)).strftime("%Y-%m-%d %H:%M")
 
     def _upsert(platform: str, item_id: str, patch: dict[str, Any], *, fill_missing_only: bool = False) -> None:
         key = (platform, item_id)
@@ -391,6 +405,8 @@ def _collect_unified_items(
     dy_live_items = dy_cache.get("items") or []
     dy_is_full_browser = dy_cache.get("mode") == "browser" and bool(dy_live_items)
     for raw in dy_live_items:
+        if _is_unpublished_live_item(raw, now_bjt_cutoff):
+            continue
         ep = _match_episode_for_douyin(raw.get("title", ""), episodes)
         item_id = str(raw.get("id") or "")
         patch = dict(raw)
@@ -427,6 +443,8 @@ def _collect_unified_items(
     wx_live_items = wx_cache.get("items") or []
     wx_is_full_browser = wx_cache.get("mode") == "browser" and bool(wx_live_items)
     for raw in wx_live_items:
+        if _is_unpublished_live_item(raw, now_bjt_cutoff):
+            continue
         ep = _match_episode_for_douyin(raw.get("title", ""), episodes)
         patch = dict(raw)
         if not patch.get("updatedAt") and wx_cache.get("syncedAt"):
@@ -515,6 +533,8 @@ def _collect_unified_items(
     mp_live_items = mp_cache.get("items") or []
     matched_art_slugs: set[str] = set()
     for raw in mp_live_items:
+        if _is_unpublished_live_item(raw, now_bjt_cutoff):
+            continue
         art = _match_article_for_mp(str(raw.get("title") or ""), articles)
         patch = dict(raw)
         if not patch.get("updatedAt") and mp_cache.get("syncedAt"):
@@ -579,6 +599,8 @@ def _collect_unified_items(
     tt_live_items = tt_cache.get("items") or []
     matched_tt_slugs: set[str] = set()
     for raw in tt_live_items:
+        if _is_unpublished_live_item(raw, now_bjt_cutoff):
+            continue
         is_wtt = bool(raw.get("isGeneratedFromArticle")) or str(raw.get("contentType") or "") == "weitoutiao"
         art = None if is_wtt else _match_article_for_mp(str(raw.get("title") or ""), tt_articles)
         patch = dict(raw)

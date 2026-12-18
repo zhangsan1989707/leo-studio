@@ -113,6 +113,7 @@ def compute_platform_baselines(
               ON p.pub_id = s.pub_id
             LEFT JOIN contents c
               ON p.content_id = c.content_id
+            WHERE p.publish_status = 'published'
             ORDER BY s.captured_at DESC, s.snapshot_id DESC
             """
         ).fetchall()

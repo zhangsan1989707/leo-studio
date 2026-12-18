@@ -410,6 +410,59 @@ class TestGrowthClosedLoopIntegration(unittest.TestCase):
 
         asyncio.run(_run())
 
+    def test_unpublished_scheduled_items_blocked_from_dashboard_and_baselines(self) -> None:
+        from workbench.services.dashboard.sync import _is_unpublished_live_item
+        from workbench.services.growth.services.baseline_calculator import compute_platform_baselines
+
+        cutoff = "2026-12-18 10:15"
+        self.assertTrue(_is_unpublished_live_item({"isScheduled": True, "publishedAt": "2026-12-18 07:09"}, cutoff))
+        self.assertTrue(_is_unpublished_live_item({"statusDesc": "定时发布", "publishedAt": "2026-12-18 07:09"}, cutoff))
+        self.assertTrue(_is_unpublished_live_item({"statusDesc": "审核中", "publishedAt": "2026-12-18 07:09"}, cutoff))
+        self.assertTrue(_is_unpublished_live_item({"statusDesc": "已发布", "publishedAt": "2026-12-18 19:30"}, cutoff))
+        self.assertFalse(_is_unpublished_live_item({"statusDesc": "已发布", "publishedAt": "2026-12-18 09:00"}, cutoff))
+
+        from workbench.services.growth.repo import IngestionBatchRepo, MetricsRepo
+
+        IngestionBatchRepo(self.db).start_batch(
+            batch_id="batch_sched_test",
+            source_name="unit_test",
+        )
+        with self.db.write_tx() as conn:
+            conn.execute(
+                """
+                INSERT INTO content_publications
+                    (pub_id, platform, platform_item_id, title, asset_type, length_bucket, published_at, publish_status, match_confidence, created_at, updated_at)
+                VALUES
+                    ('wx_pub_1', 'wechat_channels', 'oid1', '已发视频', 'short_video', 'short', '2026-12-17 12:00', 'published', 'exact', '2026-12-18T00:00:00Z', '2026-12-18T00:00:00Z'),
+                    ('wx_sched_1', 'wechat_channels', 'oid2', '定时未发视频', 'short_video', 'short', '2026-12-18 07:09', 'hidden', 'exact', '2026-12-18T00:00:00Z', '2026-12-18T00:00:00Z')
+                """
+            )
+        mrepo = MetricsRepo(self.db)
+        mrepo.insert_publication_snapshot(
+            pub_id="wx_pub_1",
+            obs_window="t_24h",
+            captured_at="2026-12-18T00:00:00Z",
+            source_record_key="rk_pub_1",
+            ingestion_batch_id="batch_sched_test",
+            views=500,
+            likes=10,
+        )
+        mrepo.insert_publication_snapshot(
+            pub_id="wx_sched_1",
+            obs_window="t_24h",
+            captured_at="2026-12-18T00:00:00Z",
+            source_record_key="rk_sched_1",
+            ingestion_batch_id="batch_sched_test",
+            views=0,
+            likes=0,
+        )
+
+        rep = compute_platform_baselines(self.db, as_of_date="2026-12-18", time_window_days_list=(14,))
+        self.assertEqual(rep.buckets_written, 1)
+        b = rep.buckets[0]
+        self.assertEqual(b.sample_size, 1)
+        self.assertEqual(b.p50_primary_metric, 500.0)
+
 
 if __name__ == "__main__":
     unittest.main()

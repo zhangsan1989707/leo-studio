@@ -6,6 +6,8 @@ independent sample unit, distinguishing enrolled / published / valid_observed co
 
 from __future__ import annotations
 
+import contextlib
+import sqlite3
 import statistics
 from dataclasses import dataclass
 from typing import Dict, List, Optional
@@ -66,6 +68,7 @@ class ExperimentEvaluationResult:
     verdict: str  # 'insufficient_sample' | 'win' | 'loss' | 'inconclusive'
     note: str
     obs_window: Optional[str] = None
+    relative_lift: Optional[float] = None
 
 
 def evaluate_experiment(
@@ -75,23 +78,28 @@ def evaluate_experiment(
     obs_window: Optional[str] = None,
     win_ratio: float = 1.3,
     allow_legacy_non_whitelisted: bool = False,
+    conn: Optional[sqlite3.Connection] = None,
 ) -> ExperimentEvaluationResult:
     """Evaluate an experiment strictly on distinct pub_id rows with consistent obs_window snapshots.
 
-    - When `obs_window` is provided (e.g. 't_72h', 't_7d'), selects each assigned pub_id's canonical
-      latest snapshot STRICTLY matching `s.obs_window = obs_window` across non-excluded published/
-      observed_valid assignments, supporting multi-window evaluation per pub_id without overwriting
-      historical snapshots and preventing cross-window contamination (e.g. t_6h into t_72h).
+    - When `obs_window` is provided (e.g. 't_72h', 't_7d'), FIRST ranks all snapshots per pub_id
+      within `s.obs_window = obs_window` by `(s.captured_at DESC, s.snapshot_id DESC)` to pick
+      the true latest snapshot, and ONLY THEN checks whether that latest snapshot's primary metric
+      is non-NULL. If the latest snapshot is NULL, the pub_id is excluded (never falls back to an
+      older non-NULL snapshot).
     - When `obs_window` is None, evaluates bound `obs_snapshot_id` rows on `observed_valid` assignments
       and rejects mixed obs_window snapshots across samples.
+    - When `conn` is supplied (e.g. inside `GrowthDB.write_tx()`), all reads execute on that exact
+      SQLite connection/transaction snapshot so evaluation and persistence see the same sample set.
     - Gates minimum sample size strictly on `metric_valid_count` (non-NULL primary metric values).
     """
     if obs_window is not None and obs_window not in VALID_OBS_WINDOWS:
         raise ValueError(f"Invalid obs_window '{obs_window}'; allowed: {sorted(VALID_OBS_WINDOWS)}")
 
     exp_repo = ExperimentRepo(db)
-    with db.read_conn() as conn:
-        exp = conn.execute(
+    scope = contextlib.nullcontext(conn) if conn is not None else db.read_conn()
+    with scope as rd_conn:
+        exp = rd_conn.execute(
             "SELECT * FROM experiments WHERE experiment_id = ?",
             (experiment_id,),
         ).fetchone()
@@ -120,14 +128,15 @@ def evaluate_experiment(
 
         resolved_window: Optional[str] = obs_window
         if obs_window is not None:
-            rows = conn.execute(
+            rows = rd_conn.execute(
                 f"""
-                WITH window_snaps AS (
+                WITH ranked_snapshots AS (
                     SELECT
                         ea.arm,
                         ea.pub_id,
                         s.obs_window,
-                        {metric_expr} AS metric_val,
+                        CASE WHEN ({non_null_pred}) THEN ({metric_expr}) ELSE NULL END AS metric_val,
+                        CASE WHEN ({non_null_pred}) THEN 1 ELSE 0 END AS is_metric_valid,
                         ROW_NUMBER() OVER (
                             PARTITION BY ea.pub_id
                             ORDER BY s.captured_at DESC, s.snapshot_id DESC
@@ -139,18 +148,18 @@ def evaluate_experiment(
                       AND ea.assignment_status IN ('published', 'observed_valid')
                       AND ea.pub_id IS NOT NULL
                       AND s.obs_window = ?
-                      AND ({non_null_pred})
                 )
                 SELECT arm, obs_window, metric_val
-                FROM window_snaps
+                FROM ranked_snapshots
                 WHERE rn = 1
+                  AND is_metric_valid = 1
                 """,
                 (experiment_id, obs_window),
             ).fetchall()
         else:
             bound_windows = [
                 r["obs_window"]
-                for r in conn.execute(
+                for r in rd_conn.execute(
                     """
                     SELECT DISTINCT s.obs_window
                     FROM experiment_assignments ea
@@ -170,7 +179,7 @@ def evaluate_experiment(
                     f"'{experiment_id}'; specify obs_window explicitly to prevent cross-window contamination."
                 )
             resolved_window = bound_windows[0] if len(bound_windows) == 1 else None
-            rows = conn.execute(
+            rows = rd_conn.execute(
                 f"""
                 SELECT ea.arm, s.obs_window, {metric_expr} AS metric_val
                 FROM experiment_assignments ea
@@ -185,7 +194,8 @@ def evaluate_experiment(
                 (experiment_id,),
             ).fetchall()
 
-    counts = exp_repo.get_sample_counts(experiment_id)
+        counts = exp_repo.get_sample_counts(experiment_id, conn=rd_conn)
+
     arm_vals: Dict[str, List[float]] = {"control": [], "treatment": []}
     for r in rows:
         arm_vals[r["arm"]].append(float(r["metric_val"]))
@@ -203,8 +213,10 @@ def evaluate_experiment(
     treat_metric_valid = counts["treatment"]["metric_valid_count"]
 
     lift_ratio: Optional[float] = None
+    relative_lift: Optional[float] = None
     if ctrl_med is not None and treat_med is not None and ctrl_med > 0:
         lift_ratio = round(treat_med / ctrl_med, 4)
+        relative_lift = round((treat_med - ctrl_med) / ctrl_med, 4)
 
     win_label = f" (obs_window={resolved_window})" if resolved_window else ""
     if ctrl_metric_valid < min_n or treat_metric_valid < min_n or ctrl_med is None or treat_med is None:
@@ -240,4 +252,5 @@ def evaluate_experiment(
         verdict=verdict,
         note=note,
         obs_window=resolved_window,
+        relative_lift=relative_lift,
     )

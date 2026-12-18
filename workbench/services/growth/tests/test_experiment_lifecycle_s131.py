@@ -66,6 +66,65 @@ class TestExperimentLifecycleS131(unittest.TestCase):
     def tearDown(self) -> None:
         self._tmpdir.cleanup()
 
+    def _seed_window_samples(
+        self,
+        *,
+        experiment_id: str,
+        platform: str,
+        obs_window: str,
+        metric_col: str,
+        control_vals: list[float],
+        treatment_vals: list[float],
+        batch_id: str,
+        pub_prefix: str,
+        assign_samples: bool = True,
+    ) -> None:
+        from workbench.services.growth.repo import MetricsRepo
+
+        batches = IngestionBatchRepo(self.db)
+        contents = ContentRepo(self.db)
+        metrics = MetricsRepo(self.db)
+        repo = ExperimentRepo(self.db)
+        with self.db.read_conn() as conn:
+            has_batch = conn.execute(
+                "SELECT 1 FROM ingestion_batches WHERE batch_id = ?", (batch_id,)
+            ).fetchone()
+        if has_batch is None:
+            batches.start_batch(batch_id=batch_id, source_name="test")
+        asset_type = "article" if platform in ("wechat_mp", "toutiao") else "short_video"
+        length_bucket = "unknown" if asset_type == "article" else "short"
+        for arm, vals in (("control", control_vals), ("treatment", treatment_vals)):
+            for idx, val in enumerate(vals, start=1):
+                pid = f"{pub_prefix}_{arm}_{idx}"
+                contents.upsert_publication(
+                    pub_id=pid,
+                    platform=platform,
+                    platform_item_id=pid,
+                    title=pid,
+                    asset_type=asset_type,
+                    length_bucket=length_bucket,
+                    published_at="2026-12-03 10:00",
+                    ingestion_batch_id=batch_id,
+                )
+                snap_kwargs: dict[str, Any] = {metric_col: val}
+                if metric_col == "completion_rate":
+                    snap_kwargs["views"] = 1000
+                metrics.insert_publication_snapshot(
+                    pub_id=pid,
+                    obs_window=obs_window,
+                    source_record_key=f"k_{obs_window}_{pid}",
+                    ingestion_batch_id=batch_id,
+                    **snap_kwargs,
+                )
+                if assign_samples:
+                    repo.assign_sample(
+                        experiment_id=experiment_id,
+                        platform=platform,
+                        arm=arm,
+                        pub_id=pid,
+                        assignment_status="published",
+                    )
+
     # ------------------------------------------------------------------
     # 1-3. Migration Normal, Idempotency & Atomic Rollback
     # ------------------------------------------------------------------
@@ -262,6 +321,40 @@ class TestExperimentLifecycleS131(unittest.TestCase):
         self.assertIsNone(exp["migrated_from_version"])
 
         svc.start_experiment(experiment_id="exp_s131_1", actor="creator_leo", actual_started_at="2026-12-01T01:00:00Z")
+        # Seed real window snapshots matching t_24h (3/arm: 0.28 vs 0.35), t_72h & t_7d (6/arm: 0.30 vs 0.40)
+        self._seed_window_samples(
+            experiment_id="exp_s131_1",
+            platform="douyin",
+            obs_window="t_72h",
+            metric_col="completion_rate",
+            control_vals=[0.25, 0.28, 0.30, 0.30, 0.32, 0.35],
+            treatment_vals=[0.35, 0.38, 0.40, 0.40, 0.42, 0.45],
+            batch_id="b_s131_eval",
+            pub_prefix="pub_s131_1",
+            assign_samples=True,
+        )
+        self._seed_window_samples(
+            experiment_id="exp_s131_1",
+            platform="douyin",
+            obs_window="t_24h",
+            metric_col="completion_rate",
+            control_vals=[0.26, 0.28, 0.30],
+            treatment_vals=[0.33, 0.35, 0.37],
+            batch_id="b_s131_eval",
+            pub_prefix="pub_s131_1",
+            assign_samples=False,
+        )
+        self._seed_window_samples(
+            experiment_id="exp_s131_1",
+            platform="douyin",
+            obs_window="t_7d",
+            metric_col="completion_rate",
+            control_vals=[0.25, 0.28, 0.30, 0.30, 0.32, 0.35],
+            treatment_vals=[0.35, 0.38, 0.40, 0.40, 0.42, 0.45],
+            batch_id="b_s131_eval",
+            pub_prefix="pub_s131_1",
+            assign_samples=False,
+        )
         svc.complete_experiment(experiment_id="exp_s131_1", actor="creator_leo", actual_ended_at="2026-12-10T01:00:00Z")
 
         # Interim evaluation allowed; only one final evaluation (is_interim=0) allowed
@@ -1172,6 +1265,17 @@ class TestExperimentLifecycleS131(unittest.TestCase):
 
         # Advance cleanly, then test exclude_sample, record_evaluation, create_conclusion atomic rollback
         svc.start_experiment(experiment_id="exp_atomic_rb_ops", actor="creator")
+        self._seed_window_samples(
+            experiment_id="exp_atomic_rb_ops",
+            platform="douyin",
+            obs_window="t_72h",
+            metric_col="views",
+            control_vals=[80, 90, 100, 110, 120],
+            treatment_vals=[180, 190, 200, 210, 220],
+            batch_id="b_p1_reg",
+            pub_prefix="pub_rb_ops",
+            assign_samples=True,
+        )
         contents.upsert_content(
             content_id="cnt_rb_1",
             title="RB Content",
@@ -1426,6 +1530,37 @@ class TestExperimentLifecycleS131(unittest.TestCase):
                 )
 
         # 2) P1 Cross-experiment evaluation_id on create_conclusion() MUST be blocked at Service, Repo & DB
+        # Seed real t_72h snapshots for exp_r3_dy (control includes pub_r3_dy_1 + 4 more -> median 500; treatment 5 -> median 800)
+        from workbench.services.growth.repo import MetricsRepo as _MetricsRepoR3
+        _MetricsRepoR3(self.db).insert_publication_snapshot(
+            pub_id="pub_r3_dy_1",
+            obs_window="t_72h",
+            source_record_key="k_t72h_pub_r3_dy_1",
+            ingestion_batch_id="b_r3",
+            views=500,
+        )
+        self._seed_window_samples(
+            experiment_id="exp_r3_dy",
+            platform="douyin",
+            obs_window="t_72h",
+            metric_col="views",
+            control_vals=[480, 490, 510, 520],
+            treatment_vals=[780, 790, 800, 810, 820],
+            batch_id="b_r3",
+            pub_prefix="pub_r3_dy_eval",
+            assign_samples=True,
+        )
+        self._seed_window_samples(
+            experiment_id="exp_r3_mp",
+            platform="wechat_mp",
+            obs_window="t_72h",
+            metric_col="reads",
+            control_vals=[280, 290, 300, 310, 320],
+            treatment_vals=[430, 440, 450, 460, 470],
+            batch_id="b_r3",
+            pub_prefix="pub_r3_mp_eval",
+            assign_samples=True,
+        )
         svc.record_evaluation(
             evaluation_id="eval_r3_dy_final",
             experiment_id="exp_r3_dy",
@@ -1785,6 +1920,267 @@ class TestExperimentLifecycleS131(unittest.TestCase):
                 """
             ).fetchone()[0]
         self.assertEqual(mismatches, 0)
+
+    # ------------------------------------------------------------------
+    # 21. Round-5 P1/P2 Regressions: Forged Evaluation Rejection, Latest-Snapshot NULL
+    #     Non-Fallback Semantics & Single-Transaction Evaluation/Write Consistency
+    # ------------------------------------------------------------------
+    def test_12_round5_evaluation_integrity_null_latest_and_tx_consistency(self) -> None:
+        import threading
+        from workbench.services.growth.repo import MetricsRepo
+        from workbench.services.growth.services import evaluate_experiment
+
+        MigrationRunner(self.db).apply_all()
+        svc = ExperimentLifecycleService(self.db)
+        repo = ExperimentRepo(self.db)
+        batches = IngestionBatchRepo(self.db)
+        contents = ContentRepo(self.db)
+        metrics = MetricsRepo(self.db)
+        batches.start_batch(batch_id="b_r5", source_name="test")
+
+        # ================================================================
+        # P1-A: Block forged counts, medians, relative_lift, and verdict in record_evaluation()
+        # ================================================================
+        svc.create_experiment(
+            experiment_id="exp_r5_integrity",
+            name="Douyin Eval Integrity",
+            hypothesis="H",
+            platform="douyin",
+            variable_name="hook_r5",
+            control_desc="A",
+            treatment_desc="B",
+            primary_metric="views",
+            start_at="2026-12-01T00:00:00Z",
+            end_at="2026-12-10T00:00:00Z",
+            actor="creator",
+            min_sample_per_arm=3,
+        )
+        svc.start_experiment(experiment_id="exp_r5_integrity", actor="creator")
+        # Actual t_72h: control=[500, 520, 540] (med=520.0), treatment=[900, 920, 940] (med=920.0)
+        # relative_lift = round((920-520)/520, 4) = 0.7692, verdict='win'
+        self._seed_window_samples(
+            experiment_id="exp_r5_integrity",
+            platform="douyin",
+            obs_window="t_72h",
+            metric_col="views",
+            control_vals=[500, 520, 540],
+            treatment_vals=[900, 920, 940],
+            batch_id="b_r5",
+            pub_prefix="pub_r5_int",
+            assign_samples=True,
+        )
+
+        ev_before = len(svc.list_events("exp_r5_integrity"))
+        forged_cases = [
+            # Under-reported sample counts (1 vs actual 3)
+            ("forged_under_n", 1, 1, 520.0, 920.0, 0.7692, {"verdict": "win"}),
+            # Over-reported sample counts (4 vs actual 3)
+            ("forged_over_n", 4, 3, 520.0, 920.0, 0.7692, {"verdict": "win"}),
+            # Forged control median (100.0 vs actual 520.0)
+            ("forged_ctrl_med", 3, 3, 100.0, 920.0, 0.7692, {"verdict": "win"}),
+            # Forged treatment median (950.0 vs actual 920.0)
+            ("forged_treat_med", 3, 3, 520.0, 950.0, 0.7692, {"verdict": "win"}),
+            # Forged relative_lift (4.0 vs actual 0.7692)
+            ("forged_lift", 3, 3, 520.0, 920.0, 4.0, {"verdict": "win"}),
+            # Forged verdict ('loss' vs actual 'win')
+            ("forged_verdict", 3, 3, 520.0, 920.0, 0.7692, {"verdict": "loss"}),
+        ]
+        for eval_id, cn, tn, cm, tm, rl, summary in forged_cases:
+            with self.assertRaises(ValueError, msg=f"{eval_id} must be rejected"):
+                svc.record_evaluation(
+                    evaluation_id=eval_id,
+                    experiment_id="exp_r5_integrity",
+                    obs_window="t_72h",
+                    control_valid_n=cn,
+                    treatment_valid_n=tn,
+                    primary_metric_name="views",
+                    control_metric_value=cm,
+                    treatment_metric_value=tm,
+                    relative_lift=rl,
+                    statistical_summary=summary,
+                    actor="analyst",
+                    is_interim=False,
+                )
+        # All forged attempts must leave ZERO evaluation rows and ZERO audit events
+        self.assertEqual(svc.list_evaluations("exp_r5_integrity"), [])
+        self.assertEqual(len(svc.list_events("exp_r5_integrity")), ev_before)
+
+        # Exact truthful values succeed
+        ev_ok = svc.record_evaluation(
+            evaluation_id="eval_r5_truthful",
+            experiment_id="exp_r5_integrity",
+            obs_window="t_72h",
+            control_valid_n=3,
+            treatment_valid_n=3,
+            primary_metric_name="views",
+            control_metric_value=520.0,
+            treatment_metric_value=920.0,
+            relative_lift=0.7692,
+            statistical_summary={"verdict": "win"},
+            actor="analyst",
+            is_interim=False,
+        )
+        self.assertEqual(ev_ok["control_valid_n"], 3)
+        self.assertEqual(ev_ok["control_metric_value"], 520.0)
+        self.assertEqual(ev_ok["treatment_metric_value"], 920.0)
+        self.assertEqual(ev_ok["relative_lift"], 0.7692)
+        self.assertEqual(len(svc.list_events("exp_r5_integrity")), ev_before + 1)
+
+        # ================================================================
+        # P1-B: Latest-snapshot NULL must NOT fall back to older non-NULL snapshot
+        # ================================================================
+        svc.create_experiment(
+            experiment_id="exp_r5_latest_null",
+            name="Latest Snapshot NULL Semantics",
+            hypothesis="H",
+            platform="douyin",
+            variable_name="hook_r5_null",
+            control_desc="A",
+            treatment_desc="B",
+            primary_metric="views",
+            start_at="2026-12-01T00:00:00Z",
+            end_at="2026-12-10T00:00:00Z",
+            actor="creator",
+            min_sample_per_arm=2,
+        )
+        svc.start_experiment(experiment_id="exp_r5_latest_null", actor="creator")
+
+        # Control arm:
+        #   pub_c1: old t_72h=1000 (10:00), new t_72h=NULL (12:00) -> MUST be EXCLUDED (no fallback to 1000!)
+        #   pub_c2: old t_72h=NULL (10:00), new t_72h=800  (12:00) -> MUST use 800
+        #   pub_c3: old t_72h=600  (10:00), new t_72h=750  (12:00) -> MUST use latest 750
+        # Treatment arm:
+        #   pub_t1: t_72h=1500 (10:00)
+        #   pub_t2: t_72h=1700 (10:00)
+        # Also add independent t_7d snapshots for pub_c1 (2000), pub_c2 (2200), pub_t1 (4000), pub_t2 (4400)
+        pub_specs = [
+            ("control", "pub_r5_c1", [("t_72h", 1000, "2026-12-05T10:00:00Z"), ("t_72h", None, "2026-12-05T12:00:00Z"), ("t_7d", 2000, "2026-12-10T10:00:00Z")]),
+            ("control", "pub_r5_c2", [("t_72h", None, "2026-12-05T10:00:00Z"), ("t_72h", 800, "2026-12-05T12:00:00Z"), ("t_7d", 2200, "2026-12-10T10:00:00Z")]),
+            ("control", "pub_r5_c3", [("t_72h", 600, "2026-12-05T10:00:00Z"), ("t_72h", 750, "2026-12-05T12:00:00Z")]),
+            ("treatment", "pub_r5_t1", [("t_72h", 1500, "2026-12-05T10:00:00Z"), ("t_7d", 4000, "2026-12-10T10:00:00Z")]),
+            ("treatment", "pub_r5_t2", [("t_72h", 1700, "2026-12-05T10:00:00Z"), ("t_7d", 4400, "2026-12-10T10:00:00Z")]),
+        ]
+        for arm, pid, snaps in pub_specs:
+            contents.upsert_publication(
+                pub_id=pid,
+                platform="douyin",
+                platform_item_id=pid,
+                title=pid,
+                asset_type="short_video",
+                length_bucket="short",
+                published_at="2026-12-03 10:00",
+                ingestion_batch_id="b_r5",
+            )
+            repo.assign_sample(
+                experiment_id="exp_r5_latest_null",
+                platform="douyin",
+                arm=arm,
+                pub_id=pid,
+                assignment_status="published",
+            )
+            for s_idx, (win, views_val, cap_at) in enumerate(snaps, start=1):
+                metrics.insert_publication_snapshot(
+                    pub_id=pid,
+                    obs_window=win,
+                    source_record_key=f"k_{pid}_{win}_{s_idx}",
+                    ingestion_batch_id="b_r5",
+                    views=views_val,
+                    captured_at=cap_at,
+                )
+
+        res_72 = evaluate_experiment(self.db, experiment_id="exp_r5_latest_null", obs_window="t_72h")
+        # Control must have ONLY pub_c2 (800) and pub_c3 (750) -> count=2, median=775.0 (NOT 800.0 from fallback to 1000!)
+        self.assertEqual(res_72.sample_counts["control"]["metric_valid_count"], 2)
+        self.assertEqual(res_72.sample_counts["treatment"]["metric_valid_count"], 2)
+        self.assertEqual(res_72.control_median, 775.0)
+        self.assertEqual(res_72.treatment_median, 1600.0)
+        self.assertEqual(res_72.verdict, "win")
+
+        # t_7d remains completely independent: pub_c1 (2000) & pub_c2 (2200) -> median 2100.0 vs 4200.0
+        res_7d = evaluate_experiment(self.db, experiment_id="exp_r5_latest_null", obs_window="t_7d")
+        self.assertEqual(res_7d.sample_counts["control"]["metric_valid_count"], 2)
+        self.assertEqual(res_7d.control_median, 2100.0)
+        self.assertEqual(res_7d.treatment_median, 4200.0)
+
+        # ================================================================
+        # P2: Single-transaction consistency in evaluate_and_record()
+        #     Concurrent writer attempting to inject a newer snapshot mid-call
+        #     is serialized by BEGIN IMMEDIATE, so persisted row matches the
+        #     exact transaction snapshot used for computation.
+        # ================================================================
+        entered_eval_persist = threading.Event()
+        allow_persist_finish = threading.Event()
+        concurrent_writer_done = threading.Event()
+        writer_errors: list[BaseException] = []
+
+        orig_repo_record = svc.repo.record_evaluation
+
+        def _paused_record_eval(*args: Any, **kwargs: Any) -> Dict[str, Any]:
+            entered_eval_persist.set()
+            allow_persist_finish.wait(timeout=2.0)
+            return orig_repo_record(*args, **kwargs)
+
+        def _concurrent_writer() -> None:
+            try:
+                entered_eval_persist.wait(timeout=2.0)
+                # Attempt to insert a drastically different t_72h snapshot for pub_r5_t2
+                metrics.insert_publication_snapshot(
+                    pub_id="pub_r5_t2",
+                    obs_window="t_72h",
+                    source_record_key="k_pub_r5_t2_t72h_concurrent",
+                    ingestion_batch_id="b_r5",
+                    views=99999,
+                    captured_at="2026-12-05T15:00:00Z",
+                )
+            except BaseException as exc:  # pragma: no cover
+                writer_errors.append(exc)
+            finally:
+                concurrent_writer_done.set()
+
+        writer_thread = threading.Thread(target=_concurrent_writer, daemon=True)
+        writer_thread.start()
+        try:
+            svc.repo.record_evaluation = _paused_record_eval  # type: ignore[method-assign]
+            # Schedule release shortly after writer blocks on SQLite write lock
+            timer = threading.Timer(0.15, allow_persist_finish.set)
+            timer.start()
+            ev_atomic = svc.evaluate_and_record(
+                evaluation_id="eval_r5_atomic_tx",
+                experiment_id="exp_r5_latest_null",
+                obs_window="t_72h",
+                actor="analyst",
+                is_interim=True,
+            )
+            timer.join()
+        finally:
+            svc.repo.record_evaluation = orig_repo_record  # type: ignore[method-assign]
+
+        writer_thread.join(timeout=3.0)
+        self.assertEqual(writer_errors, [])
+        self.assertTrue(concurrent_writer_done.is_set())
+        # Persisted evaluation MUST reflect the pre-concurrent-write snapshot (1600.0, NOT (1500+99999)/2)
+        self.assertEqual(ev_atomic["control_metric_value"], 775.0)
+        self.assertEqual(ev_atomic["treatment_metric_value"], 1600.0)
+        # Subsequent evaluation after commit sees the newly committed 99999 snapshot
+        res_after = evaluate_experiment(self.db, experiment_id="exp_r5_latest_null", obs_window="t_72h")
+        self.assertEqual(res_after.treatment_median, 50749.5)
+
+        # Audit failure inside evaluate_and_record rolls back evaluation + event atomically
+        orig_append = svc.repo.append_event
+        ev_cnt_before_rb = len(svc.list_evaluations("exp_r5_latest_null"))
+        try:
+            svc.repo.append_event = lambda *a, **kw: (_ for _ in ()).throw(RuntimeError("boom"))  # type: ignore[method-assign]
+            with self.assertRaises(RuntimeError):
+                svc.evaluate_and_record(
+                    evaluation_id="eval_r5_atomic_rb",
+                    experiment_id="exp_r5_latest_null",
+                    obs_window="t_7d",
+                    actor="analyst",
+                    is_interim=False,
+                )
+            self.assertEqual(len(svc.list_evaluations("exp_r5_latest_null")), ev_cnt_before_rb)
+        finally:
+            svc.repo.append_event = orig_append  # type: ignore[method-assign]
 
 
 if __name__ == "__main__":

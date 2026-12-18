@@ -500,10 +500,15 @@ class ExperimentRepo(BaseRepository):
             ).fetchone()
             return dict(row)
 
-    def get_sample_counts(self, experiment_id: str) -> Dict[str, Dict[str, int]]:
+    def get_sample_counts(
+        self,
+        experiment_id: str,
+        *,
+        conn: Optional[sqlite3.Connection] = None,
+    ) -> Dict[str, Dict[str, int]]:
         """Return strictly separated enrolled, published, and valid_observed counts per arm."""
-        with self.db.read_conn() as conn:
-            rows = conn.execute(
+        with self._read_scope(conn) as rd_conn:
+            rows = rd_conn.execute(
                 """
                 SELECT
                     arm,

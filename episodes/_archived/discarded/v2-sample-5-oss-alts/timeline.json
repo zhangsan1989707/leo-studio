@@ -1,0 +1,1300 @@
+{
+  "slug": "v2-sample-5-oss-alts",
+  "title": "【4个开源平替】免费替掉电脑里4款最贵的收费软件！",
+  "shortTitle": "4个开源平替替掉4款收费软件",
+  "coverTitle": [
+    "不能不知道的",
+    "开源免费平替"
+  ],
+  "listicleCover": {
+    "variant": "dark",
+    "headlineTop": "不能不知道的",
+    "headlineMain": "开源免费平替",
+    "stamp": "附避坑清单",
+    "seriesLabel": "AI风向标 · 开源平替 第 01 期",
+    "mascotImage": "brand/mascot_shock.png",
+    "items": [
+      {
+        "name": "PhotoCraft",
+        "stars": "82k+",
+        "desc": "纯Rust免费开源平替PS",
+        "emoji": "🎨",
+        "accent": "yellow"
+      },
+      {
+        "name": "Filee",
+        "stars": "33k+",
+        "desc": "270种格式断网秒转",
+        "emoji": "🔄",
+        "accent": "cyan"
+      },
+      {
+        "name": "PdfCraft",
+        "stars": "22k+",
+        "desc": "纯Rust秒开PDF免VIP",
+        "emoji": "📄",
+        "accent": "purple"
+      },
+      {
+        "name": "Concat",
+        "stars": "22k+",
+        "desc": "免费开源平替剪映VIP",
+        "emoji": "✂️",
+        "accent": "green"
+      }
+    ]
+  },
+  "topic": "开源平替 · 第 01 期！不吹不黑，用 4 个 GitHub 高星开源软件直接替掉电脑里最贵的 4 款年费软件：PhotoCraft、Filee、PdfCraft、Concat，每款讲清适用场景和真实边界！",
+  "tags": [
+    "GitHub",
+    "开源项目",
+    "免费软件",
+    "效率神器",
+    "AI工具"
+  ],
+  "pinQuestion": "这 4 个开源平替里你最想先替掉哪款？下一期想拆哪款收费软件的开源平替，评论区留名字，下期就测它！要 4 合 1 清单直接打【开源】👇",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+25%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-beforeafter",
+      "type": "beforeafter",
+      "narration": "电脑里那些会员软件，一年偷偷扣你上千块。别续费了！今天四个开源平替，直接把四款年费软件卸载，每款都讲清优点和边界。",
+      "visual": {
+        "kicker": "开源平替 · EP.01",
+        "emphasis": [
+          "扣你上千块",
+          "四个开源平替",
+          "优点和边界"
+        ],
+        "redWords": [
+          "扣你上千块",
+          "四个开源平替"
+        ],
+        "beforeAfter": {
+          "badge": "实测前后对比",
+          "title": "年费软件一年扣上千？4款开源直接替！",
+          "beforeLabel": "❌ 收费软件痛点",
+          "beforePoints": [
+            "年费加起来 ¥1,500+",
+            "导出/合并疯狂弹窗要 VIP",
+            "臃肿卡顿 · 后台广告弹窗"
+          ],
+          "afterImage": "episodes/photocraft-rust-ps/images/photocraft-demo.jpg",
+          "afterLabel": "✅ 4款开源免费平替",
+          "afterPoints": [
+            "¥0 永久免费开源",
+            "原生秒开 · 零广告无水印"
+          ],
+          "revealAt": "四个开源平替",
+          "beforeStat": "¥1,500+/年 · 广告弹窗",
+          "afterStat": "¥0 开源 · 秒开无水印"
+        },
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "四个开源平替",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "优点和边界",
+            "volume": 0.65,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/v2-sample-5-oss-alts/scene-1-beforeafter.mp3",
+      "durationInSeconds": 9.924,
+      "durationInFrames": 298,
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "电脑",
+          "startMs": 90,
+          "endMs": 380
+        },
+        {
+          "text": "里",
+          "startMs": 380,
+          "endMs": 460
+        },
+        {
+          "text": "那些",
+          "startMs": 470,
+          "endMs": 650
+        },
+        {
+          "text": "会员",
+          "startMs": 670,
+          "endMs": 870
+        },
+        {
+          "text": "软件",
+          "startMs": 880,
+          "endMs": 1260
+        },
+        {
+          "text": "一年",
+          "startMs": 1560,
+          "endMs": 1840
+        },
+        {
+          "text": "偷偷",
+          "startMs": 1860,
+          "endMs": 2110
+        },
+        {
+          "text": "扣",
+          "startMs": 2120,
+          "endMs": 2250
+        },
+        {
+          "text": "你",
+          "startMs": 2250,
+          "endMs": 2300
+        },
+        {
+          "text": "上千",
+          "startMs": 2320,
+          "endMs": 2610
+        },
+        {
+          "text": "块",
+          "startMs": 2610,
+          "endMs": 2800
+        },
+        {
+          "text": "别续费",
+          "startMs": 3240,
+          "endMs": 3680
+        },
+        {
+          "text": "了",
+          "startMs": 3680,
+          "endMs": 3870
+        },
+        {
+          "text": "今天",
+          "startMs": 4320,
+          "endMs": 4570
+        },
+        {
+          "text": "四个",
+          "startMs": 4590,
+          "endMs": 4790
+        },
+        {
+          "text": "开源",
+          "startMs": 4800,
+          "endMs": 5010
+        },
+        {
+          "text": "平替",
+          "startMs": 5020,
+          "endMs": 5450
+        },
+        {
+          "text": "直接",
+          "startMs": 5750,
+          "endMs": 6000
+        },
+        {
+          "text": "把",
+          "startMs": 6010,
+          "endMs": 6120
+        },
+        {
+          "text": "四",
+          "startMs": 6120,
+          "endMs": 6280
+        },
+        {
+          "text": "款",
+          "startMs": 6280,
+          "endMs": 6410
+        },
+        {
+          "text": "年费",
+          "startMs": 6430,
+          "endMs": 6660
+        },
+        {
+          "text": "软件",
+          "startMs": 6670,
+          "endMs": 6910
+        },
+        {
+          "text": "卸载",
+          "startMs": 6920,
+          "endMs": 7250
+        },
+        {
+          "text": "每",
+          "startMs": 7460,
+          "endMs": 7650
+        },
+        {
+          "text": "款",
+          "startMs": 7650,
+          "endMs": 7850
+        },
+        {
+          "text": "都",
+          "startMs": 7860,
+          "endMs": 7970
+        },
+        {
+          "text": "讲",
+          "startMs": 7980,
+          "endMs": 8140
+        },
+        {
+          "text": "清",
+          "startMs": 8140,
+          "endMs": 8260
+        },
+        {
+          "text": "优点",
+          "startMs": 8280,
+          "endMs": 8550
+        },
+        {
+          "text": "和",
+          "startMs": 8570,
+          "endMs": 8680
+        },
+        {
+          "text": "边界",
+          "startMs": 8690,
+          "endMs": 9020
+        }
+      ]
+    },
+    {
+      "id": "scene-2-showcase-1",
+      "type": "showcase",
+      "narration": "第一个，PhotoCraft，八万两千星平替 PS。图层蒙版曲线全都有，纯 Rust 写的一秒启动。边界：AI 生成填充不如正版，但日常修图做封面彻底免年费。",
+      "visual": {
+        "kicker": "01 / 04 · 修图平替 PS",
+        "emphasis": [
+          "PhotoCraft",
+          "平替 PS",
+          "一秒启动",
+          "彻底免年费"
+        ],
+        "redWords": [
+          "一秒启动",
+          "彻底免年费"
+        ],
+        "showcase": {
+          "indexLabel": "01 / 04",
+          "totalCount": 4,
+          "currentIndex": 1,
+          "name": "PhotoCraft",
+          "stars": "82K+ ★",
+          "replaces": "平替 Photoshop",
+          "priceBefore": "¥888/年",
+          "priceAfter": "¥0 开源",
+          "uiImage": "episodes/photocraft-rust-ps/images/photocraft-demo.jpg",
+          "highlights": [
+            {
+              "text": "🎨 图层/蒙版/曲线全齐",
+              "at": "曲线全都有",
+              "tone": "cyan"
+            },
+            {
+              "text": "⚡ 纯 Rust 一秒冷启动",
+              "at": "一秒启动",
+              "tone": "yellow"
+            }
+          ],
+          "pro": "原生极速不卡顿，无弹窗无订阅费",
+          "con": "AI 生成填充不如正版，适合日常修图做封面",
+          "conAt": "生成填充",
+          "danmaku": {
+            "emoji": "😎",
+            "text": "终于不用到处找盗版安装包了！",
+            "at": "彻底免年费"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "一秒启动",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/v2-sample-5-oss-alts/scene-2-showcase-1.mp3",
+      "durationInSeconds": 12.916,
+      "durationInFrames": 388,
+      "startFrame": 298,
+      "words": [
+        {
+          "text": "第一个",
+          "startMs": 90,
+          "endMs": 480
+        },
+        {
+          "text": "PhotoCraft",
+          "startMs": 640,
+          "endMs": 1380
+        },
+        {
+          "text": "八万两千",
+          "startMs": 1610,
+          "endMs": 2170
+        },
+        {
+          "text": "星",
+          "startMs": 2180,
+          "endMs": 2420
+        },
+        {
+          "text": "平替",
+          "startMs": 2420,
+          "endMs": 2800
+        },
+        {
+          "text": "PS",
+          "startMs": 2880,
+          "endMs": 3260
+        },
+        {
+          "text": "图层",
+          "startMs": 3700,
+          "endMs": 3990
+        },
+        {
+          "text": "蒙版曲",
+          "startMs": 3990,
+          "endMs": 4350
+        },
+        {
+          "text": "线全",
+          "startMs": 4360,
+          "endMs": 4640
+        },
+        {
+          "text": "都",
+          "startMs": 4650,
+          "endMs": 4770
+        },
+        {
+          "text": "有",
+          "startMs": 4770,
+          "endMs": 5010
+        },
+        {
+          "text": "纯",
+          "startMs": 5140,
+          "endMs": 5460
+        },
+        {
+          "text": "Rust",
+          "startMs": 5460,
+          "endMs": 5850
+        },
+        {
+          "text": "写",
+          "startMs": 5860,
+          "endMs": 6020
+        },
+        {
+          "text": "的",
+          "startMs": 6020,
+          "endMs": 6120
+        },
+        {
+          "text": "一秒",
+          "startMs": 6140,
+          "endMs": 6410
+        },
+        {
+          "text": "启动",
+          "startMs": 6420,
+          "endMs": 6750
+        },
+        {
+          "text": "边界",
+          "startMs": 7210,
+          "endMs": 7660
+        },
+        {
+          "text": "AI",
+          "startMs": 8040,
+          "endMs": 8440
+        },
+        {
+          "text": "生成",
+          "startMs": 8450,
+          "endMs": 8690
+        },
+        {
+          "text": "填充",
+          "startMs": 8700,
+          "endMs": 9070
+        },
+        {
+          "text": "不如",
+          "startMs": 9090,
+          "endMs": 9280
+        },
+        {
+          "text": "正版",
+          "startMs": 9290,
+          "endMs": 9660
+        },
+        {
+          "text": "但",
+          "startMs": 9970,
+          "endMs": 10120
+        },
+        {
+          "text": "日常",
+          "startMs": 10130,
+          "endMs": 10360
+        },
+        {
+          "text": "修图",
+          "startMs": 10360,
+          "endMs": 10610
+        },
+        {
+          "text": "做",
+          "startMs": 10630,
+          "endMs": 10730
+        },
+        {
+          "text": "封面",
+          "startMs": 10730,
+          "endMs": 11090
+        },
+        {
+          "text": "彻底",
+          "startMs": 11170,
+          "endMs": 11510
+        },
+        {
+          "text": "免",
+          "startMs": 11520,
+          "endMs": 11650
+        },
+        {
+          "text": "年费",
+          "startMs": 11660,
+          "endMs": 11990
+        }
+      ]
+    },
+    {
+      "id": "scene-3-showcase-2",
+      "type": "showcase",
+      "narration": "第二个，Filee，专治流氓格式转换网站。拖文件进环形菜单，两百七十种格式断网秒转。边界：初次安装包偏大，但电脑里从此零弹窗广告。",
+      "visual": {
+        "kicker": "02 / 04 · 万能格式转换",
+        "emphasis": [
+          "Filee",
+          "环形菜单",
+          "两百七十种格式",
+          "零弹窗广告"
+        ],
+        "redWords": [
+          "两百七十种格式",
+          "零弹窗广告"
+        ],
+        "showcase": {
+          "indexLabel": "02 / 04",
+          "totalCount": 4,
+          "currentIndex": 2,
+          "name": "Filee",
+          "stars": "33K+ ★",
+          "replaces": "平替格式工厂",
+          "priceBefore": "弹窗+限速",
+          "priceAfter": "¥0 断网转",
+          "uiImage": "episodes/filee-263-converter/images/page-toolbar-en.png",
+          "highlights": [
+            {
+              "text": "🎯 拖拽环形菜单",
+              "at": "环形菜单",
+              "tone": "yellow"
+            },
+            {
+              "text": "📦 270 种格式离线转",
+              "at": "两百七十种格式",
+              "tone": "green"
+            }
+          ],
+          "pro": "不用开软件，拖拽一下断网秒转全格式",
+          "con": "内置完整引擎，初次安装包体积略大",
+          "conAt": "安装包",
+          "danmaku": {
+            "emoji": "🧹",
+            "text": "流氓弹窗网站可以彻底拉黑了",
+            "at": "零弹窗广告"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "两百七十种格式",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/v2-sample-5-oss-alts/scene-3-showcase-2.mp3",
+      "durationInSeconds": 12.052,
+      "durationInFrames": 362,
+      "startFrame": 686,
+      "words": [
+        {
+          "text": "第二个",
+          "startMs": 90,
+          "endMs": 540
+        },
+        {
+          "text": "Filee",
+          "startMs": 740,
+          "endMs": 1260
+        },
+        {
+          "text": "专治",
+          "startMs": 1560,
+          "endMs": 1890
+        },
+        {
+          "text": "流氓",
+          "startMs": 1910,
+          "endMs": 2160
+        },
+        {
+          "text": "格式",
+          "startMs": 2170,
+          "endMs": 2520
+        },
+        {
+          "text": "转换",
+          "startMs": 2540,
+          "endMs": 2820
+        },
+        {
+          "text": "网站",
+          "startMs": 2830,
+          "endMs": 3140
+        },
+        {
+          "text": "拖",
+          "startMs": 3590,
+          "endMs": 3740
+        },
+        {
+          "text": "文件",
+          "startMs": 3740,
+          "endMs": 4080
+        },
+        {
+          "text": "进",
+          "startMs": 4100,
+          "endMs": 4250
+        },
+        {
+          "text": "环形",
+          "startMs": 4250,
+          "endMs": 4500
+        },
+        {
+          "text": "菜单",
+          "startMs": 4510,
+          "endMs": 4890
+        },
+        {
+          "text": "两百七十",
+          "startMs": 5180,
+          "endMs": 5730
+        },
+        {
+          "text": "种",
+          "startMs": 5730,
+          "endMs": 5850
+        },
+        {
+          "text": "格式",
+          "startMs": 5860,
+          "endMs": 6240
+        },
+        {
+          "text": "断网",
+          "startMs": 6330,
+          "endMs": 6660
+        },
+        {
+          "text": "秒转",
+          "startMs": 6660,
+          "endMs": 6990
+        },
+        {
+          "text": "边界",
+          "startMs": 7440,
+          "endMs": 7860
+        },
+        {
+          "text": "初次",
+          "startMs": 8160,
+          "endMs": 8470
+        },
+        {
+          "text": "安装包",
+          "startMs": 8480,
+          "endMs": 8790
+        },
+        {
+          "text": "偏",
+          "startMs": 8800,
+          "endMs": 8960
+        },
+        {
+          "text": "大",
+          "startMs": 8960,
+          "endMs": 9170
+        },
+        {
+          "text": "但",
+          "startMs": 9410,
+          "endMs": 9540
+        },
+        {
+          "text": "电脑",
+          "startMs": 9550,
+          "endMs": 9830
+        },
+        {
+          "text": "里",
+          "startMs": 9830,
+          "endMs": 10040
+        },
+        {
+          "text": "从此",
+          "startMs": 10060,
+          "endMs": 10410
+        },
+        {
+          "text": "零",
+          "startMs": 10420,
+          "endMs": 10530
+        },
+        {
+          "text": "弹窗",
+          "startMs": 10530,
+          "endMs": 10790
+        },
+        {
+          "text": "广告",
+          "startMs": 10800,
+          "endMs": 11110
+        }
+      ]
+    },
+    {
+      "id": "scene-4-showcase-3",
+      "type": "showcase",
+      "narration": "第三个，PdfCraft，合并两页合同不再被逼充年费。纯 Rust 引擎，几百兆标书照样秒开。边界：刚开源两个月还在高频修细节，但合并加密已经够稳。",
+      "visual": {
+        "kicker": "03 / 04 · PDF 办公神器",
+        "emphasis": [
+          "PdfCraft",
+          "纯 Rust",
+          "秒开",
+          "合并加密"
+        ],
+        "redWords": [
+          "秒开",
+          "合并加密"
+        ],
+        "showcase": {
+          "indexLabel": "03 / 04",
+          "totalCount": 4,
+          "currentIndex": 3,
+          "name": "PdfCraft",
+          "stars": "22K+ ★",
+          "replaces": "平替 PDF 会员",
+          "priceBefore": "¥198/年",
+          "priceAfter": "¥0 无登录",
+          "uiImage": "episodes/pdfcraft-rust-pdf/images/ui_real.png",
+          "highlights": [
+            {
+              "text": "🦀 纯 Rust 极速渲染",
+              "at": "纯 Rust",
+              "tone": "yellow"
+            },
+            {
+              "text": "🔒 合并/拆分/加密全免",
+              "at": "合并加密",
+              "tone": "cyan"
+            }
+          ],
+          "pro": "超大文件不卡顿，零登录零广告追踪",
+          "con": "刚开源两个月，细节功能仍在高频迭代",
+          "conAt": "细节",
+          "danmaku": {
+            "emoji": "😤",
+            "text": "合并两页PDF终于不用充198了！",
+            "at": "充年费"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "秒开",
+            "volume": 0.55
+          }
+        ]
+      },
+      "audioFile": "episodes/v2-sample-5-oss-alts/scene-4-showcase-3.mp3",
+      "durationInSeconds": 12.58,
+      "durationInFrames": 378,
+      "startFrame": 1048,
+      "words": [
+        {
+          "text": "第三个",
+          "startMs": 90,
+          "endMs": 590
+        },
+        {
+          "text": "PdfCraft",
+          "startMs": 750,
+          "endMs": 1610
+        },
+        {
+          "text": "合并",
+          "startMs": 1940,
+          "endMs": 2210
+        },
+        {
+          "text": "两页",
+          "startMs": 2220,
+          "endMs": 2420
+        },
+        {
+          "text": "合同",
+          "startMs": 2430,
+          "endMs": 2770
+        },
+        {
+          "text": "不再",
+          "startMs": 2850,
+          "endMs": 3060
+        },
+        {
+          "text": "被",
+          "startMs": 3070,
+          "endMs": 3200
+        },
+        {
+          "text": "逼充",
+          "startMs": 3220,
+          "endMs": 3430
+        },
+        {
+          "text": "年费",
+          "startMs": 3430,
+          "endMs": 3730
+        },
+        {
+          "text": "纯",
+          "startMs": 4170,
+          "endMs": 4520
+        },
+        {
+          "text": "Rust",
+          "startMs": 4520,
+          "endMs": 4880
+        },
+        {
+          "text": "引擎",
+          "startMs": 4890,
+          "endMs": 5350
+        },
+        {
+          "text": "几百",
+          "startMs": 5500,
+          "endMs": 5770
+        },
+        {
+          "text": "兆标书",
+          "startMs": 5780,
+          "endMs": 6210
+        },
+        {
+          "text": "照样",
+          "startMs": 6230,
+          "endMs": 6540
+        },
+        {
+          "text": "秒开",
+          "startMs": 6550,
+          "endMs": 6900
+        },
+        {
+          "text": "边界",
+          "startMs": 7360,
+          "endMs": 7770
+        },
+        {
+          "text": "刚开源",
+          "startMs": 8130,
+          "endMs": 8510
+        },
+        {
+          "text": "两",
+          "startMs": 8520,
+          "endMs": 8670
+        },
+        {
+          "text": "个",
+          "startMs": 8670,
+          "endMs": 8730
+        },
+        {
+          "text": "月",
+          "startMs": 8730,
+          "endMs": 8950
+        },
+        {
+          "text": "还",
+          "startMs": 9030,
+          "endMs": 9190
+        },
+        {
+          "text": "在",
+          "startMs": 9190,
+          "endMs": 9270
+        },
+        {
+          "text": "高频",
+          "startMs": 9280,
+          "endMs": 9520
+        },
+        {
+          "text": "修细节",
+          "startMs": 9530,
+          "endMs": 10030
+        },
+        {
+          "text": "但",
+          "startMs": 10290,
+          "endMs": 10430
+        },
+        {
+          "text": "合并",
+          "startMs": 10440,
+          "endMs": 10720
+        },
+        {
+          "text": "加密",
+          "startMs": 10730,
+          "endMs": 11130
+        },
+        {
+          "text": "已经",
+          "startMs": 11150,
+          "endMs": 11330
+        },
+        {
+          "text": "够稳",
+          "startMs": 11340,
+          "endMs": 11630
+        }
+      ]
+    },
+    {
+      "id": "scene-5-showcase-4",
+      "type": "showcase",
+      "narration": "第四个，Concat，专治剪映涨价。多轨时间轴清爽无广告，导出干净无水印。边界：花字特效没剪映多，但剪口播和日常拼片省的都是真金白银。",
+      "visual": {
+        "kicker": "04 / 04 · 视频剪辑平替",
+        "emphasis": [
+          "Concat",
+          "剪映涨价",
+          "干净无水印",
+          "真金白银"
+        ],
+        "redWords": [
+          "干净无水印",
+          "真金白银"
+        ],
+        "showcase": {
+          "indexLabel": "04 / 04",
+          "totalCount": 4,
+          "currentIndex": 4,
+          "name": "Concat",
+          "stars": "22K+ ★",
+          "replaces": "平替剪映 VIP",
+          "priceBefore": "¥398/年",
+          "priceAfter": "¥0 无水印",
+          "uiImage": "episodes/concat-capcut-alt/images/ui_real.png",
+          "highlights": [
+            {
+              "text": "🎬 清爽多轨时间轴",
+              "at": "多轨时间轴",
+              "tone": "cyan"
+            },
+            {
+              "text": "🚀 本地导出零水印",
+              "at": "干净无水印",
+              "tone": "green"
+            }
+          ],
+          "pro": "界面清爽零弹窗，基础剪辑导出全免费",
+          "con": "花字与模板特效较少，适合口播和日常拼片",
+          "conAt": "花字特效",
+          "danmaku": {
+            "emoji": "💸",
+            "text": "剪完导出再也不怕弹窗要VIP！",
+            "at": "干净无水印"
+          }
+        },
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区打【开源】领4合1清单 👇",
+          "at": "真金白银",
+          "icon": "🎁",
+          "tone": "yellow"
+        },
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "真金白银",
+            "volume": 0.65,
+            "flash": true
+          }
+        ]
+      },
+      "audioFile": "episodes/v2-sample-5-oss-alts/scene-5-showcase-4.mp3",
+      "durationInSeconds": 12.172,
+      "durationInFrames": 366,
+      "startFrame": 1426,
+      "words": [
+        {
+          "text": "第四个",
+          "startMs": 90,
+          "endMs": 580
+        },
+        {
+          "text": "Concat",
+          "startMs": 720,
+          "endMs": 1290
+        },
+        {
+          "text": "专治",
+          "startMs": 1470,
+          "endMs": 1870
+        },
+        {
+          "text": "剪映",
+          "startMs": 1870,
+          "endMs": 2120
+        },
+        {
+          "text": "涨价",
+          "startMs": 2130,
+          "endMs": 2490
+        },
+        {
+          "text": "多",
+          "startMs": 2940,
+          "endMs": 3120
+        },
+        {
+          "text": "轨",
+          "startMs": 3120,
+          "endMs": 3240
+        },
+        {
+          "text": "时间",
+          "startMs": 3250,
+          "endMs": 3510
+        },
+        {
+          "text": "轴",
+          "startMs": 3510,
+          "endMs": 3770
+        },
+        {
+          "text": "清爽",
+          "startMs": 3850,
+          "endMs": 4230
+        },
+        {
+          "text": "无",
+          "startMs": 4250,
+          "endMs": 4340
+        },
+        {
+          "text": "广告",
+          "startMs": 4340,
+          "endMs": 4680
+        },
+        {
+          "text": "导出",
+          "startMs": 4960,
+          "endMs": 5250
+        },
+        {
+          "text": "干净",
+          "startMs": 5260,
+          "endMs": 5550
+        },
+        {
+          "text": "无",
+          "startMs": 5570,
+          "endMs": 5690
+        },
+        {
+          "text": "水印",
+          "startMs": 5690,
+          "endMs": 6000
+        },
+        {
+          "text": "边界",
+          "startMs": 6450,
+          "endMs": 6880
+        },
+        {
+          "text": "花字",
+          "startMs": 7210,
+          "endMs": 7530
+        },
+        {
+          "text": "特效",
+          "startMs": 7540,
+          "endMs": 7800
+        },
+        {
+          "text": "没剪映",
+          "startMs": 7820,
+          "endMs": 8180
+        },
+        {
+          "text": "多",
+          "startMs": 8180,
+          "endMs": 8370
+        },
+        {
+          "text": "但",
+          "startMs": 8610,
+          "endMs": 8740
+        },
+        {
+          "text": "剪口",
+          "startMs": 8750,
+          "endMs": 9040
+        },
+        {
+          "text": "播",
+          "startMs": 9040,
+          "endMs": 9240
+        },
+        {
+          "text": "和",
+          "startMs": 9260,
+          "endMs": 9390
+        },
+        {
+          "text": "日常",
+          "startMs": 9400,
+          "endMs": 9630
+        },
+        {
+          "text": "拼片",
+          "startMs": 9640,
+          "endMs": 9860
+        },
+        {
+          "text": "省",
+          "startMs": 9860,
+          "endMs": 10020
+        },
+        {
+          "text": "的",
+          "startMs": 10020,
+          "endMs": 10260
+        },
+        {
+          "text": "都",
+          "startMs": 10350,
+          "endMs": 10490
+        },
+        {
+          "text": "是",
+          "startMs": 10490,
+          "endMs": 10580
+        },
+        {
+          "text": "真",
+          "startMs": 10600,
+          "endMs": 10760
+        },
+        {
+          "text": "金",
+          "startMs": 10760,
+          "endMs": 10880
+        },
+        {
+          "text": "白银",
+          "startMs": 10890,
+          "endMs": 11240
+        }
+      ]
+    },
+    {
+      "id": "scene-6-outro",
+      "type": "outro",
+      "narration": "下期想拆哪款收费软件的开源平替？评论区留个名字，下期就测它！",
+      "visual": {
+        "kicker": "AI风向标 · 开源平替 EP.01",
+        "emphasis": [
+          "哪款收费软件",
+          "评论区留个名字",
+          "下期就测它"
+        ],
+        "engagePrompt": {
+          "text": "💬 留软件名点菜下期 · 领清单打【开源】👇",
+          "at": "评论区留个名字",
+          "icon": "📦",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "PhotoCraft (82k★) 替 PS · Filee (33k★) 270格式秒转",
+            "tone": "yellow"
+          },
+          {
+            "text": "PdfCraft (22k★) 替 PDF会员 · Concat (22k★) 替剪映VIP",
+            "tone": "cyan"
+          }
+        ],
+        "question": "下期想看我帮你拆哪款收费软件的开源平替？评论区留名字，下期就测它！要清单打【开源】！",
+        "cta": "关注 AI风向标 · 每天帮你避坑省钱"
+      },
+      "audioFile": "episodes/v2-sample-5-oss-alts/scene-6-outro.mp3",
+      "durationInSeconds": 5.832,
+      "durationInFrames": 175,
+      "startFrame": 1792,
+      "words": [
+        {
+          "text": "下期",
+          "startMs": 90,
+          "endMs": 590
+        },
+        {
+          "text": "想",
+          "startMs": 610,
+          "endMs": 800
+        },
+        {
+          "text": "拆",
+          "startMs": 800,
+          "endMs": 950
+        },
+        {
+          "text": "哪",
+          "startMs": 960,
+          "endMs": 1070
+        },
+        {
+          "text": "款",
+          "startMs": 1070,
+          "endMs": 1230
+        },
+        {
+          "text": "收费",
+          "startMs": 1250,
+          "endMs": 1500
+        },
+        {
+          "text": "软件",
+          "startMs": 1510,
+          "endMs": 1770
+        },
+        {
+          "text": "的",
+          "startMs": 1770,
+          "endMs": 1840
+        },
+        {
+          "text": "开源",
+          "startMs": 1860,
+          "endMs": 2110
+        },
+        {
+          "text": "平替",
+          "startMs": 2120,
+          "endMs": 2550
+        },
+        {
+          "text": "评论区",
+          "startMs": 3000,
+          "endMs": 3430
+        },
+        {
+          "text": "留",
+          "startMs": 3450,
+          "endMs": 3550
+        },
+        {
+          "text": "个",
+          "startMs": 3550,
+          "endMs": 3610
+        },
+        {
+          "text": "名字",
+          "startMs": 3620,
+          "endMs": 3980
+        },
+        {
+          "text": "下期",
+          "startMs": 4240,
+          "endMs": 4580
+        },
+        {
+          "text": "就",
+          "startMs": 4590,
+          "endMs": 4700
+        },
+        {
+          "text": "测",
+          "startMs": 4700,
+          "endMs": 4820
+        },
+        {
+          "text": "它",
+          "startMs": 4820,
+          "endMs": 5010
+        }
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": "sfx/whoosh.wav",
+    "hit": "sfx/hit.wav",
+    "pop": "sfx/pop.wav",
+    "ding": "sfx/ding.wav",
+    "cannon": "sfx/cannon.wav",
+    "explosion": "sfx/explosion.wav",
+    "drum": "sfx/drum.wav",
+    "sword": "sfx/sword.wav"
+  },
+  "bgmFile": "bgm/cyber_drive.mp3",
+  "totalDurationInFrames": 1967
+}

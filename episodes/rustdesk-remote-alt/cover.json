@@ -1,0 +1,16 @@
+{
+  "template": "auto",
+  "genre": "ai_tool",
+  "main": "远程控电脑",
+  "sub": "开源免费平替",
+  "star": "13.6万星",
+  "tag": "GitHub 开源神器",
+  "highlight": "不限速无广告 · 全平台直连",
+  "summary": "Win/Mac/手机互通 · 端到端加密 · 可自建私有中继",
+  "screenshot": "public/episodes/rustdesk-remote-alt/images/remote.jpg",
+  "checklist": [
+    "开源免费无广告，告别远程年费",
+    "电脑手机网页全互通，直连丝滑",
+    "支持一键自建私有中继，数据可控"
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "slug": "rustdesk-remote-alt",
+  "title": "别再买远程软件会员！开源免费平替不限速无广告",
+  "shortTitle": "免费开源平替向日葵不限速",
+  "coverTitle": [
+    "远程控电脑",
+    "开源免费平替"
+  ],
+  "coverImage": "episodes/rustdesk-remote-alt/images/remote.jpg",
+  "coverChips": [
+    {
+      "icon": "💸",
+      "label": "省年费会员",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "⚡",
+      "label": "直连不限速",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "📱",
+      "label": "手机电脑互通",
+      "color": "#34D399"
+    },
+    {
+      "icon": "🔒",
+      "label": "端到端加密",
+      "color": "#A855F7"
+    }
+  ],
+  "topic": "GitHub 飙破 13.6 万星的开源远程桌面神器 rustdesk/rustdesk！免费开源平替向日葵、ToDesk 和 TeamViewer，支持 Windows、macOS、Linux、安卓、iOS 和网页版，开箱即用无广告，还支持端到端加密与一键自建私有服务器。",
+  "tags": [
+    "GitHub",
+    "开源工具",
+    "效率神器",
+    "远程控制",
+    "电脑技巧"
+  ],
+  "pinQuestion": "开源项目官方下载页我整理好了，评论区回【远控】秒发你！顺便聊聊你之前用远程软件最受不了哪一点？",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "AI风向标",
+  "accountTag": "AI TRENDS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+20%",
+  "bgm": "auto",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "brollQueries": [
+    "laptop desk typing",
+    "computer monitor screen",
+    "modern workspace dark",
+    "dual monitor setup"
+  ],
+  "assetSource": {
+    "github": "rustdesk/rustdesk"
+  },
+  "sources": [
+    "https://github.com/rustdesk/rustdesk",
+    "https://rustdesk.com/"
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "别再给远程软件交会员费了！这个全免费开源平替，手机电脑秒连还不限速无广告！",
+      "visual": {
+        "kicker": "免费开源平替 · 告别远程软件年费",
+        "emphasis": [
+          "交会员费",
+          "全免费开源平替",
+          "不限速无广告"
+        ],
+        "redWords": [
+          "交会员费",
+          "不限速无广告"
+        ],
+        "video": {
+          "src": "episodes/rustdesk-remote-alt/videos/broll-01.mp4",
+          "fallbackImages": [
+            "episodes/rustdesk-remote-alt/images/remote.jpg",
+            "episodes/rustdesk-remote-alt/images/main.png"
+          ],
+          "fallbackImage": "episodes/rustdesk-remote-alt/images/remote.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "⚡ GitHub 136K Stars",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "远程控电脑又限速催会员？",
+            "tone": "white",
+            "at": "交会员费"
+          },
+          {
+            "text": "13.6万星开源平替零广告！",
+            "tone": "yellow",
+            "at": "全免费开源平替"
+          },
+          {
+            "text": "手机电脑秒连 · 不限速！",
+            "tone": "red",
+            "at": "不限速无广告"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "交会员费",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "不限速无广告",
+            "volume": 0.7,
+            "shake": true,
+            "flash": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-versus-cost",
+      "type": "versus",
+      "narration": "传统远程软件免费版动不动就糊画质、弹广告，不充一年几百块会员根本用不爽。而这个在开源社区拿下十三点六万星的神器 RustDesk，用 Rust 语言打造，完全免费无广告。",
+      "visual": {
+        "kicker": "核心对比 · 付费远控 vs 开源平替",
+        "title": "告别限速与弹窗广告",
+        "titleAt": "十三点六万星",
+        "bgImage": "episodes/rustdesk-remote-alt/images/remote.jpg",
+        "emphasis": [
+          "糊画质",
+          "一年几百块",
+          "十三点六万星",
+          "完全免费无广告"
+        ],
+        "redWords": [
+          "一年几百块",
+          "完全免费无广告"
+        ],
+        "left": {
+          "title": "传统商业远控",
+          "value": "年费数百元",
+          "at": "糊画质",
+          "points": [
+            {
+              "text": "免费版限速降画质，频繁弹广告",
+              "at": "糊画质"
+            },
+            {
+              "text": "高清通道与文件传输锁进高价会员",
+              "at": "一年几百块"
+            }
+          ]
+        },
+        "right": {
+          "title": "RustDesk 开源平替",
+          "value": "0元开源",
+          "at": "十三点六万星",
+          "points": [
+            {
+              "text": "GitHub 13.6 万星，Rust 原生轻量",
+              "at": "十三点六万星"
+            },
+            {
+              "text": "免费无广告，端到端加密直连",
+              "at": "完全免费无广告"
+            }
+          ]
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "十三点六万星",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "完全免费无广告",
+            "volume": 0.65
+          }
+        ]
+      },
+      "prePauseFrames": 5
+    },
+    {
+      "id": "scene-3-media-ui",
+      "type": "media",
+      "narration": "看官方实机界面：Windows、Mac、Linux、安卓和苹果全平台通吃，最新 1.5 版连浏览器网页都能直连。支持硬件编解码和文件秒传，远程办公或者帮父母修电脑都丝滑不卡顿。",
+      "visual": {
+        "kicker": "官方界面实拍 · 全平台通吃",
+        "title": "电脑手机网页全互通 · 丝滑直连",
+        "titleAt": "官方实机界面",
+        "bgImage": "episodes/rustdesk-remote-alt/images/main.png",
+        "emphasis": [
+          "官方实机界面",
+          "全平台通吃",
+          "浏览器网页",
+          "丝滑不卡顿"
+        ],
+        "redWords": [
+          "全平台通吃",
+          "丝滑不卡顿"
+        ],
+        "media": {
+          "src": "episodes/rustdesk-remote-alt/images/remote.jpg",
+          "aspect": "16:9",
+          "badge": "🖥️ RustDesk 官方实机画面",
+          "caption": "支持 Win/Mac/Linux/iOS/Android/Web，内置 H.265/AV1 编解码与文件互传",
+          "pan": "zoom-in",
+          "at": "官方实机界面"
+        },
+        "explain": {
+          "text": "输入设备码和密码即连，无需复杂配置，支持剪贴板同步与多屏切换",
+          "at": "丝滑不卡顿"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "官方实机界面",
+            "volume": 0.55
+          }
+        ]
+      },
+      "prePauseFrames": 5
+    },
+    {
+      "id": "scene-4-media-selfhost",
+      "type": "media",
+      "narration": "客观说下边界：免费公共中继高峰期偶尔会慢，但如果你家里有软路由或云服务器，一行命令就能自建私有中继，带宽完全自己做主，数据也不经过第三方！怕刷走先收藏。",
+      "visual": {
+        "kicker": "客观边界 · 可开箱用也可自建私有服务器",
+        "title": "数据握在自己手里 · 带宽零限制",
+        "titleAt": "自建私有中继",
+        "bgImage": "episodes/rustdesk-remote-alt/images/console.png",
+        "emphasis": [
+          "公共中继",
+          "自建私有中继",
+          "带宽完全自己做主",
+          "先收藏"
+        ],
+        "redWords": [
+          "自建私有中继",
+          "先收藏"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 先收藏防走丢 · 评论区回【远控】领开源地址 👇",
+          "at": "先收藏",
+          "icon": "⭐",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/rustdesk-remote-alt/images/main.png",
+          "aspect": "16:9",
+          "badge": "🔒 GitHub: rustdesk/rustdesk",
+          "caption": "开箱即用；进阶支持 Docker 一键自建中继，满速直连且隐私可控",
+          "pan": "zoom-in",
+          "at": "自建私有中继"
+        },
+        "explain": {
+          "text": "实话实说：免费公共节点跨网高峰可能偏慢，自建轻量服务器体验最佳",
+          "at": "公共中继"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "先收藏",
+            "volume": 0.55
+          }
+        ]
+      },
+      "prePauseFrames": 5
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "narration": "平时远程办公扣一，帮家人修电脑扣二，要下载地址评论区回远控！",
+      "visual": {
+        "kicker": "AI风向标 · 每日开源神器",
+        "bgImage": "episodes/rustdesk-remote-alt/images/remote.jpg",
+        "emphasis": [
+          "远程办公扣一",
+          "帮家人修电脑扣二",
+          "回远控"
+        ],
+        "engagePrompt": {
+          "text": "远程办公扣 1 / 帮家人修电脑扣 2 · 回【远控】领地址 👇",
+          "at": "远程办公扣一",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "GitHub 13.6 万星：rustdesk/rustdesk（免费开源）",
+            "tone": "yellow"
+          },
+          {
+            "text": "Win / Mac / Linux / 手机 / 网页全平台无广告直连",
+            "tone": "cyan"
+          },
+          {
+            "text": "支持端到端加密，进阶可一键自建私有中继满速跑",
+            "tone": "green"
+          }
+        ],
+        "question": "平时远程办公扣 1，帮家人修电脑扣 2，要官方开源地址评论区回【远控】！",
+        "cta": "关注 AI风向标 · 每天扒 1 个免费开源神器"
+      }
+    }
+  ]
+}

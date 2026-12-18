@@ -1,0 +1,52 @@
+{
+  "slug": "google-adobe-ai-off-switch",
+  "targetPlatform": "toutiao",
+  "topicId": "google-adobe-ai-off-switch",
+  "linkedEpisode": "",
+  "kind": "article",
+  "tier": "S",
+  "track": "bigtech_capital",
+  "title": "到处弹AI关不掉？巨头刚挨67亿重罚，连夜上线关闭开关",
+  "author": "Leohang",
+  "digest": "12月16日同一天，谷歌因默认给13岁以下学生开启Gemini被FTC重罚10亿美元（约67亿元）并被迫提供无AI版搜索，Adobe也宣布为PS和Lightroom上线一键关闭生成式AI开关。拆解这波“反强制塞AI”背后的争议、细节盲区与3条普通人红线。",
+  "commentHook": "你平时用手机、电脑或者办公软件时，最反感哪个软件到处弹AI按钮、却找不到关闭开关？如果给所有软件都加一个“一键关掉AI”的选项，你会第一个关掉谁？欢迎在评论区聊聊。",
+  "template": "modern_minimal",
+  "collectionTag": "#AI深度观察",
+  "ctaKeyword": "",
+  "sourceUrl": "https://www.ithome.com/1/043/192.htm",
+  "score": 95,
+  "scheduleDateBjt": "2026-12-18",
+  "scheduleSlotBjt": "12:30",
+  "hasRealPersonOrEvent": true,
+  "cover": {
+    "style": "toutiao_closeup",
+    "layout": "toutiao_closeup",
+    "bgImage": "assets/cover-ai-off-switch.jpg",
+    "focusX": 0.5,
+    "focusY": 0.5,
+    "fgImage": "",
+    "badge": "突发观察 · 24小时两大反转",
+    "h1": "到处弹AI关不掉？",
+    "h2": "巨头挨罚67亿低头",
+    "h2Color": "#FBBF24",
+    "sub": "从“强制塞给你”到“让你一键关掉”",
+    "brand": "AI DEPTH  ·  Leohang · AI 实战科普"
+  },
+  "photos": [
+    {
+      "localName": "google-campus.jpg",
+      "wikiFile": "Google_Campus,_Mountain_View,_CA.jpg",
+      "credit": "Wikimedia Commons (CC BY 3.0)"
+    },
+    {
+      "localName": "ftc-headquarters.jpg",
+      "wikiFile": "The_Apex_Building,_headquarters_of_the_Federal_Trade_Commission,_on_Constitution_Avenue_and_7th_Streets_in_Washington,_D.C.jpg",
+      "credit": "Wikimedia Commons (CC BY 4.0)"
+    },
+    {
+      "localName": "adobe-hq.jpg",
+      "wikiFile": "Adobe_HQ.jpg",
+      "credit": "Wikimedia Commons"
+    }
+  ]
+}

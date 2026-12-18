@@ -1502,7 +1502,8 @@
           "shares": null,
           "comments": null
         }
-      }
+      },
+      "archived": true
     },
     "headwind-takeoff-lift": {
       "platforms": {
@@ -1553,7 +1554,8 @@
         "timing": "今明两天必发（过周失效）",
         "reason": "2026 年底强日历节点 + 暗夜暖金 3D 视觉散文新样板，切中“总想等明年 1 月 1 日再开始”的全民拖延心理。",
         "benefit": "极易触发朋友圈/好友群转发（“发给也在倒计时的人”），拉高视频号推荐权重与年底情绪共鸣涨粉。"
-      }
+      },
+      "archived": true
     },
     "golden-angle-1375": {
       "recommendation": {
@@ -1609,6 +1611,13 @@
         "timing": "12:00–12:30 午间健康窗",
         "reason": "13 万人研究 + “长期吃褪黑素心衰风险高 90%”强健康预警，精准命中熬夜失眠人群与中老年家庭刚需。",
         "benefit": "视频号天然最强转发赛道（转发给家人群/朋友），同时带来高评论咨询与高关注转化。"
+      },
+      "platforms": {
+        "wechat": {
+          "published": true,
+          "publishedAt": "2026-12-16",
+          "url": ""
+        }
       }
     },
     "cancer-sugar-overdrive": {
@@ -1633,7 +1642,8 @@
         "timing": "19:00–21:00 抖音晚高峰（已排期）",
         "reason": "「4 个免费开源平替」直击 PS/剪映/PDF 等高价年费痛点，干货密度拉满，完全契合抖音工具号主线。",
         "benefit": "超高收藏率 + 评论区打【开源】互动暴涨，是抖音精准涨粉（效率/科技刚需粉）最强主力款。"
-      }
+      },
+      "archived": true
     },
     "still-taking-root": {
       "recommendation": {
@@ -1770,6 +1780,79 @@
         }
       },
       "legacyDetected": true
+    },
+    "why-humans-need-salt": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": true,
+          "publishedAt": "2026-12-16",
+          "url": ""
+        }
+      }
+    },
+    "pelican-evolution-gpt63": {
+      "platforms": {
+        "douyin": {
+          "published": true,
+          "publishedAt": "2026-12-16",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "archived": true
+    },
+    "rustdesk-remote-alt": {
+      "platforms": {
+        "douyin": {
+          "published": true,
+          "publishedAt": "2026-12-18 10:04",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": false,
+        "shortTitleChecked": false,
+        "tagsClean": false,
+        "aiDeclareChecked": false,
+        "pinCommentReady": false
+      },
+      "notes": "",
+      "recommendation": null,
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
     }
   },
   "customIdeas": [],
@@ -1850,7 +1933,7 @@
       "notes": ""
     },
     "claude-code-context-85": {
-      "status": "draft_pushed",
+      "status": "archived",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED12_B1QEB2Q3kBR2qUg5Z5OrHmQBgEsZVW52F6DANnqfjD",
       "pushedTitle": "Claude Code新版指南：省85%上下文的5招（附配置）",
       "pushedAtBjt": "2026-12-09 16:02 BJT",
@@ -1860,10 +1943,11 @@
         "timing": "工作日 20:00 BJT 技术档",
         "reason": "“省 85% 上下文 5 招（附配置）”直击开发者烧 Token 痛点，常青不过时，且已推草稿箱随时可发。",
         "benefit": "稳定吃搜一搜长尾流量，吸引高价值程序员/AI 工程师关注，提升账号专业口碑。"
-      }
+      },
+      "notes": "按2026-12-17新规归档：纯开发工具配置文（4503字），公众号停发，分流抖音"
     },
     "claude-code-3-hooks-safety": {
-      "status": "draft_pushed",
+      "status": "archived",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED121CZpDaTPj-7npF7Xi4T1BLjTTXIUqOfHbIrLpTrtdHI",
       "pushedTitle": "Claude Code乱删文件？3个Hook强制过安检（附配置）",
       "pushedAtBjt": "2026-12-09 16:02 BJT",
@@ -1873,10 +1957,11 @@
         "timing": "工作日 20:00 BJT 错峰发",
         "reason": "“防 Claude Code 乱删文件 3 个 Hook”实用安检配置，适合与上下文省钱篇组成系列连发。",
         "benefit": "强化「Claude Code 实战」合集黏性，拉高开发者收藏率与复访率。"
-      }
+      },
+      "notes": "按2026-12-17新规归档：纯开发Hook配置文（3537字），公众号停发，分流抖音"
     },
     "coding-agent-npm-worm-defense": {
-      "status": "draft_pushed",
+      "status": "archived",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED122edP1VGEZXJ4-5x2qLZOs_PN0abP44oRI0_GHKIKSzj",
       "pushedTitle": "别让Coding Agent自动装包！npm蠕虫爆发，3招锁死防火墙",
       "pushedAtBjt": "2026-12-09 16:03 BJT",
@@ -1886,7 +1971,8 @@
         "timing": "工作日 20:00 BJT 错峰发",
         "reason": "Coding Agent 自动装包安全防线教程，切中 AI 编程安全刚需，已推草稿箱零额外成本。",
         "benefit": "补齐安全防护拼图，吸引技术团队负责人转发到内部研发群。"
-      }
+      },
+      "notes": "按2026-12-17新规归档：纯开发安全配置文（3561字），公众号停发，分流抖音"
     },
     "mps-ai-api-key-theft": {
       "status": "published",
@@ -1905,7 +1991,7 @@
       "publishedAtBjt": "2026-12-10 07:56"
     },
     "google-antigravity-2-full-guide": {
-      "status": "draft_pushed",
+      "status": "archived",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED126bZ4RzxyZLnh-hZJz-_dg0W-2IMT2Xbm_79GeiAxyOw",
       "pushedTitle": "一人管十个AI？谷歌Antigravity教程（附配置）",
       "pushedAtBjt": "2026-12-11 11:15 BJT",
@@ -1915,7 +2001,8 @@
         "timing": "工作日 20:00 BJT 晚间技术档",
         "reason": "“一人管十个 AI”附完整配置实操教程，稀缺度高且受众精准，适合作为 30% 工具线王牌。",
         "benefit": "超高收藏/在看比 + 关键词回复引流 + 长期搜一搜被动长尾流量。"
-      }
+      },
+      "notes": "按2026-12-17新规归档：纯开发工具配置文（4123字），公众号停发，分流抖音"
     },
     "nscale-anthropic-45b-crash": {
       "status": "published",
@@ -1952,7 +2039,8 @@
         "timing": "周末单更或工作日 20:00 BJT",
         "reason": "你亲跑几十章的一手 AI 写小说流水线 + 附提示词，真实实战经验在全网极具差异化。",
         "benefit": "强个人 IP 信任感 + 极高收藏转发（AI 副业/写作人群刚需），评论区互动与私域转化率高。"
-      }
+      },
+      "notes": "暂清硬排期，待后续评估是否作为10%个人实操故事发"
     },
     "eight-giants-pqc-2027-deadline": {
       "status": "published",
@@ -2016,7 +2104,8 @@
         "timing": "本周早盘 08:30 BJT",
         "reason": "“5090 炒到 6499 美元、HBM 涨 121%”具象价格冲击力极强，从硬件玩家到投资人都能一眼看懂。",
         "benefit": "高点击率与评论区热议（硬件涨价吐槽），带动公众号推荐流量与算力赛道持续曝光。"
-      }
+      },
+      "notes": "待定：需改标题去HBM缩写并从3235字瘦身，或直接清理"
     },
     "big5-800b-20gw-power-crisis": {
       "status": "draft_pushed",
@@ -2029,10 +2118,11 @@
         "timing": "近 2 天早盘 08:30 BJT",
         "reason": "“8000 亿被 20GW 电荒卡死”抓大厂资本开支与能源瓶颈，数据扎实、观点硬核，完美契合 70% 深度主力赛道。",
         "benefit": "高分享率（投资/科技/能源圈层跨界转发）+ 高千次阅读收益，是稳冲 1W+ 的大题材。"
-      }
+      },
+      "notes": "避让12-16电荒/机房14天防疲劳红线，押后下周四早发"
     },
     "gpt-6-3-astra-release": {
-      "status": "draft_pushed",
+      "status": "archived",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED129m8lHXhfkV2u2V0HEXRfOaD42xFeVJgmNv0QdxaTxY2",
       "pushedAtBjt": "2026-12-13 23:07 BJT",
       "pushedAtPst": "2026-12-13 07:07 PST",
@@ -2054,7 +2144,7 @@
         "revenueYuan": null,
         "rpm": null
       },
-      "notes": "已定时2026-12-14 08:14群发，核对时(2026-12-13晚)尚未发表，原published状态为误标已纠正",
+      "notes": "按2026-12-17新规归档：12-14旧热点超长稿（5590字）",
       "pushedTitle": "冯骥直呼惨绝人寰！GPT-6.3能看视频，还连干24小时",
       "recommendation": {
         "priority": "S",
@@ -2084,7 +2174,9 @@
         "timing": "待构建推送 · 晚间技术储备",
         "reason": "开源压缩代理 Headroom 降 Token 消耗，和 Claude Code 省钱系列高度互补。",
         "benefit": "储备型搜一搜长尾干货，适合作为下周晚间技术档备选。"
-      }
+      },
+      "status": "archived",
+      "notes": "按2026-12-17新规归档：纯Coding Agent代理工具文，公众号停发"
     },
     "vercel-71-multi-agent": {
       "recommendation": {
@@ -2092,21 +2184,25 @@
         "timing": "待构建推送 · 晚间技术储备",
         "reason": "Vercel 7.1 多 Agent 统一调度选型拆解，偏工程架构视角，适合吸引前后端与 AI 应用开发者。",
         "benefit": "沉淀 AI 工程架构选型口碑，适合下周技术档错峰排期。"
-      }
+      },
+      "status": "archived",
+      "notes": "按2026-12-17新规归档：纯开发多Agent配置文，公众号停发"
     },
     "apple-2027-mega-launch-siri": {
       "status": "draft_pushed",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED12-wjLUM4-egZGSw8kGzu9T_INoO7fdIJ972ONpc0llVR",
       "pushedTitle": "彭博实锤！苹果狂发6款新机+AI眼镜，硬刚OpenAI",
       "pushedAtBjt": "2026-12-16 09:08 BJT",
-      "pushedAtPst": "2026-12-15 17:08 PST"
+      "pushedAtPst": "2026-12-15 17:08 PST",
+      "notes": "明早08:30主推；苹果大众主角+2498字达标"
     },
     "deepseek-8weeks-open-weights-tighten": {
       "status": "draft_pushed",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED128IrGCi9jLee1sSITmwvS-oK-saQrEcC5n1BU-RTDLPa",
       "pushedTitle": "突发！DeepSeek八连冠，多家国产旗舰却集体收紧开源",
       "pushedAtBjt": "2026-12-16 09:08 BJT",
-      "pushedAtPst": "2026-12-15 17:08 PST"
+      "pushedAtPst": "2026-12-15 17:08 PST",
+      "notes": "周日早08:30主推；30%国产大厂争议盘+2272字达标"
     },
     "ercot-67pct-phantom-datacenters": {
       "status": "published",
@@ -2156,10 +2252,60 @@
     },
     "ai-faceswap-film-rescue": {
       "status": "draft_pushed",
-      "draftMediaId": "CD3ccaet3Mhj8k3ACED121juGDLPCNubowH8O91qid_WErA38EkGzfSP0GPt88GP",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED120IKl1rpxJj7YyN58V9pmq0xuMhBfVTPHr-_8j0YbY4j",
       "pushedTitle": "600万换一张脸！影视AI换脸一分钟3.1万，凭什么？",
-      "pushedAtBjt": "2026-12-16 17:24 BJT",
-      "pushedAtPst": "2026-12-16 01:24 PST"
+      "pushedAtBjt": "2026-12-18 09:23 BJT",
+      "pushedAtPst": "2026-12-17 17:23 PST",
+      "notes": "发前需从3536字瘦身至2300字内以保RPM"
+    },
+    "powerbank-gb47372-400yuan": {
+      "status": "published",
+      "draftMediaId": "CD3ccaet3Mhj8k3ACED1202nea9Cb3NdPD8jAbIXl53lcoRMFHI6OewrNK_ukxMW",
+      "pushedAtBjt": "2026-12-17 19:46 BJT",
+      "pushedAtPst": "2026-12-17 03:46 PST",
+      "publishedAtBjt": "2026-12-17",
+      "checklist": {
+        "originalDeclared": false,
+        "inlineAdEnabled": false,
+        "collectionTagged": false,
+        "sourceUrlChecked": false,
+        "safeZoneChecked": false
+      },
+      "metrics": {
+        "views48h": null,
+        "recommend48h": null,
+        "shares48h": null,
+        "collects48h": null,
+        "search7d": null,
+        "views7d": null,
+        "revenueYuan": null,
+        "rpm": null
+      },
+      "toutiao": {
+        "enabled": false,
+        "status": "draft",
+        "contentType": "article",
+        "claimOriginal": true,
+        "claimExclusive": false,
+        "publishedAtBjt": "",
+        "exclusiveLockUntilBjt": "",
+        "activityName": "",
+        "seriesTag": "",
+        "aiDisclosed": true,
+        "boostPackUsed": 0,
+        "notes": ""
+      },
+      "toutiaoLock": {
+        "locked": false,
+        "unlockAtBjt": "",
+        "remainingHours": 0.0
+      },
+      "notes": "今晚20:00主推；新规4法+2336字零告警",
+      "recommendation": null
+    },
+    "copilot-fusion-cost-cut": {
+      "status": "archived",
+      "notes": "按2026-12-17新规归档：纯AI编程工具文（3292字），公众号停发"
     }
   },
   "dismissedRecommendations": [],

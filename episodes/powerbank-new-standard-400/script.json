@@ -1,0 +1,319 @@
+{
+  "slug": "powerbank-new-standard-400",
+  "title": "新国标充电宝涨到400块？手里旧款3C先别急着扔",
+  "shortTitle": "400元新国标充电宝旧款别扔",
+  "vibeMotion": true,
+  "minimalChannelsMode": true,
+  "hideBrandLogo": true,
+  "progressSteps": [
+    "400元反差",
+    "成本涨25%",
+    "年抛时间轴",
+    "旧款结论"
+  ],
+  "coverTitle": [
+    "400元充电宝",
+    "旧款3C别急扔"
+  ],
+  "coverImage": "episodes/powerbank-new-standard-400/images/hook-powerbank.jpg",
+  "topic": "为什么新国标一来充电宝价格冲上400元？拆解单台成本上涨10%–25%背后的电芯针刺、智能温控、高阻燃外壳与唯一溯源编码要求，厘清2025.06—2026.12—2027.04民航登机过渡期真相，给出家里旧款3C充电宝的实用处理结论。",
+  "tags": [
+    "充电宝新国标",
+    "3C认证",
+    "生活常识",
+    "日常科普",
+    "民航规定"
+  ],
+  "pinQuestion": "你包里现在用的充电宝是哪一年买的？有清晰3C标识吗？评论区对一下年份！",
+  "contentTrack": "extreme_science",
+  "contentFormat": "short",
+  "accountName": "leohang·现象背面",
+  "accountTag": "PHENOMENA",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "daily_hack",
+  "bgmVolume": 0.14,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "video",
+      "tensionLevel": "build",
+      "narration": "去年刚花一百多换的3C充电宝，今年新国标一来，怎么直接干到400块了？",
+      "visual": {
+        "kicker": "现象背面 · 日常消费真相",
+        "emphasis": [
+          "3C充电宝",
+          "新国标",
+          "400块"
+        ],
+        "redWords": [
+          "400块"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/powerbank-new-standard-400/images/hook-powerbank.jpg",
+            "episodes/powerbank-new-standard-400/images/powerbank-tech.jpg"
+          ],
+          "fallbackImage": "episodes/powerbank-new-standard-400/images/hook-powerbank.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "🔥 热搜：400元充电宝要来了？",
+          "muted": true
+        },
+        "lines": [
+          {
+            "text": "去年刚花 100 多换的 3C 充电宝",
+            "tone": "white",
+            "at": "3C充电宝"
+          },
+          {
+            "text": "新国标一来，怎么直接干到 400 块？",
+            "tone": "yellow",
+            "at": "400块"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "400块",
+            "volume": 0.58
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-cost",
+      "type": "flow",
+      "tensionLevel": "build",
+      "prePauseFrames": 5,
+      "narration": "行业测算新国标单台成本涨了10%到25%。不是商家瞎涨价，是标准变狠了：电芯得扛住针刺不起火，机身要加智能温控预警，外壳阻燃等级拉高，每个充电宝还要带唯一身份证溯源。",
+      "visual": {
+        "kicker": "拆解涨价真相 · 单台成本 +10% ~ 25%",
+        "title": "不是商家瞎涨价，是安全标准变狠了",
+        "titleAt": "10%到25%",
+        "bgImage": "episodes/powerbank-new-standard-400/images/powerbank-tech.jpg",
+        "emphasis": [
+          "10%到25%",
+          "针刺不起火",
+          "智能温控预警",
+          "外壳阻燃",
+          "唯一身份证溯源"
+        ],
+        "redWords": [
+          "10%到25%",
+          "标准变狠了"
+        ],
+        "nodes": [
+          {
+            "icon": "🛡️",
+            "title": "电芯针刺不炸",
+            "desc": "电芯必须扛住针刺测试不起火、不爆燃",
+            "at": "针刺不起火"
+          },
+          {
+            "icon": "🌡️",
+            "title": "智能温控监测",
+            "desc": "机身增加智能温控预警，防过充热失控",
+            "at": "智能温控预警"
+          },
+          {
+            "icon": "🔥",
+            "title": "外壳阻燃升级",
+            "desc": "拉高外壳阻燃等级，阻断异常起火蔓延",
+            "at": "外壳阻燃"
+          },
+          {
+            "icon": "🆔",
+            "title": "专属溯源编码",
+            "desc": "一机一码「唯一身份证」，全链路可查",
+            "at": "唯一身份证溯源"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "针刺",
+            "volume": 0.45
+          },
+          {
+            "kind": "ding",
+            "at": "溯源",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-timeline",
+      "type": "timeline",
+      "tensionLevel": "peak",
+      "prePauseFrames": 6,
+      "narration": "但大家真正烦的不是贵这几十块，是怕变成年抛。2025年6月刚规定没3C不让登机，现在民航局又发征求意见稿，未来可能要同时看3C和新国标。",
+      "visual": {
+        "kicker": "为什么大家炸锅 · 极简时间轴",
+        "title": "怕的不是贵几十块，是变成「年抛」",
+        "titleAt": "年抛",
+        "bgImage": "episodes/powerbank-new-standard-400/images/hook-powerbank.jpg",
+        "emphasis": [
+          "年抛",
+          "2025年6月",
+          "没3C不让登机",
+          "征求意见稿",
+          "同时看3C和新国标"
+        ],
+        "redWords": [
+          "年抛",
+          "不让登机"
+        ],
+        "engagePrompt": {
+          "text": "⭐ 收藏这条时间轴 · 转给常坐飞机的家人朋友 👇",
+          "at": "年抛",
+          "icon": "✈️",
+          "tone": "yellow"
+        },
+        "events": [
+          {
+            "year": "2025.06",
+            "title": "没 3C 不让登机",
+            "desc": "大批旧款充电宝被迫集中换新",
+            "at": "2025年6月"
+          },
+          {
+            "year": "2026.12",
+            "title": "民航局发征求意见稿",
+            "desc": "12 月 24 日截止反馈，正式落地时间未定",
+            "highlight": true,
+            "at": "征求意见稿"
+          },
+          {
+            "year": "2027.04+",
+            "title": "未来或同时看 3C + 新国标",
+            "desc": "高频换标让消费者担心充电宝变「年抛」",
+            "at": "同时看"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "hit",
+            "at": "年抛",
+            "volume": 0.55
+          },
+          {
+            "kind": "tick",
+            "at": "征求意见稿",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-verdict",
+      "type": "media",
+      "tensionLevel": "release",
+      "prePauseFrames": 7,
+      "narration": "先说结论：家里有合规3C标识的，暂时完全不用急着扔。意见反馈12月24号才截止，正式执行时间还没定，官方也说了会留合理过渡期。",
+      "visual": {
+        "kicker": "一锤定音 · 实用建议",
+        "title": "家里旧款别扔 · 刚需认准主流 3C",
+        "titleAt": "不用急着扔",
+        "bgImage": "episodes/powerbank-new-standard-400/images/verdict-keep.jpg",
+        "emphasis": [
+          "合规3C标识",
+          "不用急着扔",
+          "12月24号",
+          "合理过渡期"
+        ],
+        "redWords": [
+          "不用急着扔"
+        ],
+        "media": {
+          "src": "episodes/powerbank-new-standard-400/images/verdict-keep.jpg",
+          "aspect": "16:9",
+          "badge": "✅ 家里旧款别扔 · 刚需认准主流 3C",
+          "caption": "意见反馈 12 月 24 日截止 · 正式执行时间未定 · 官方明确留合理过渡期",
+          "pan": "zoom-in",
+          "at": "合规3C"
+        },
+        "explain": {
+          "text": "现有合规 3C 充电宝可安心继续用，不必被 400 元热搜制造焦虑",
+          "at": "合理过渡期"
+        },
+        "engagePrompt": {
+          "text": "👍 点个「推荐」提醒身边人 · 别急着把旧 3C 扔了 👇",
+          "at": "合理过渡期",
+          "icon": "🔋",
+          "tone": "yellow"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "不用急着扔",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "tensionLevel": "release",
+      "prePauseFrames": 6,
+      "narration": "你包里那个充电宝，是什么时候买的？评论区对一下年份，下期继续拆解日常现象！",
+      "visual": {
+        "kicker": "一图带走 · 避坑清单",
+        "bgImage": "episodes/powerbank-new-standard-400/images/hook-powerbank.jpg",
+        "emphasis": [
+          "什么时候买的",
+          "评论区对一下年份"
+        ],
+        "engagePrompt": {
+          "text": "💬 你包里的充电宝是哪年买的？评论区对一下年份 👇",
+          "at": "评论区",
+          "icon": "🔋",
+          "tone": "yellow"
+        },
+        "summaryCard": {
+          "title": "一图带走 · 充电宝新国标真相",
+          "subtitle": "日常现象背面 · 实用避坑",
+          "items": [
+            {
+              "label": "成本涨 10%–25%",
+              "desc": "电芯针刺 + 智能温控 + 高阻燃 + 唯一溯源码",
+              "tone": "yellow"
+            },
+            {
+              "label": "不是立刻作废",
+              "desc": "12月24日意见截止，正式执行时间未定且有过渡期",
+              "tone": "cyan"
+            },
+            {
+              "label": "家里旧款别扔",
+              "desc": "有合规 3C 标识继续安心用，刚需认准主流 3C",
+              "tone": "green"
+            }
+          ]
+        },
+        "checklist": [
+          {
+            "text": "涨价原因：新国标升级电芯针刺、温控、阻燃与溯源码",
+            "tone": "yellow"
+          },
+          {
+            "text": "执行节奏：12月24日意见反馈截止，官方留合理过渡期",
+            "tone": "cyan"
+          },
+          {
+            "text": "行动结论：家里合规 3C 别急扔，刚需认准主流 3C 品牌",
+            "tone": "green"
+          }
+        ],
+        "question": "你包里那个充电宝，是什么时候买的？评论区对一下年份！",
+        "cta": "关注我"
+      }
+    }
+  ]
+}

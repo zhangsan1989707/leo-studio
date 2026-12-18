@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Export a leo-studio WeChat MP article into a Toutiao (头条号) publish bundle.
+"""Export a leo-studio Toutiao (头条号) article into a high-quality publish bundle.
+
+Aligned with WeChat MP's cover_builder.py workflow:
+- Reuses scripts/mp/cover_builder.py (`download_wiki_photos`, `_download_cover_url`) for Wikimedia Commons & official hero visuals
+- Supports all 5 editorial 16:9 (1280x720) cover layouts + foreground portrait compositing (`cover.fgImage`)
+- Enforces multi-dimension article & visual quality gates (image density/resolution, anti-PR lead, pacing, structure, compliance)
 
 Usage:
     /opt/homebrew/bin/python3.13 scripts/toutiao/export.py <slug>
@@ -15,6 +20,10 @@ from pathlib import Path
 from typing import Any
 
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
+SCRIPTS_DIR = ROOT_DIR / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
 TOUTIAO_ARTICLES_DIR = ROOT_DIR / "toutiao_articles"
 ARTICLES_DIR = ROOT_DIR / "articles"
 OUT_TOUTIAO_DIR = ROOT_DIR / "out" / "toutiao"
@@ -36,6 +45,16 @@ MEDICAL_ADVICE_PATTERNS: list[tuple[str, str]] = [
 
 ABSOLUTE_WORD_PATTERNS: list[tuple[str, str]] = [
     (r"(全网最强|史上第一|绝对碾压|100%有效|稳赚|永久免费无限制)", "绝对化/夸大用词提醒"),
+]
+
+INTERNAL_LEAK_PATTERNS: list[tuple[str, str]] = [
+    (r"(?m)^(?:#+\s*)?资料来源[:：]?", "疑似残留内部「资料来源」段落"),
+    (r"(/Users/[a-zA-Z0-9_.-]+|toutiao_articles/|out/toutiao/)", "疑似残留本地文件路径"),
+    (r"\b(TODO|TBD|FIXME)\b", "疑似残留未完成占位符"),
+]
+
+PR_OPENING_PATTERNS: list[str] = [
+    r"^\s*(近日|日前|据悉|据了解|近年来|随着人工智能|随着AI|随着科技的发展)",
 ]
 
 GEEK_JARGON_WORDS = ["kubernetes", "k8s", "graphql", "orm", "微服务", "sdk"]
@@ -64,6 +83,52 @@ def _count_cn_words(md: str) -> int:
     return cn + en
 
 
+def _sync_real_photos(art_dir: Path, photos: list[dict[str, Any]]) -> list[str]:
+    """复用公众号 scripts/mp/cover_builder.py 下载 Wikimedia Commons / 官方高清图（离线时平滑降级）。"""
+    downloaded: list[str] = []
+    wiki_items = [p for p in photos if isinstance(p, dict) and str(p.get("wikiFile") or "").strip()]
+    url_items = [
+        p
+        for p in photos
+        if isinstance(p, dict) and not str(p.get("wikiFile") or "").strip() and str(p.get("url") or "").strip()
+    ]
+
+    try:
+        from mp.cover_builder import _download_cover_url, download_wiki_photos  # type: ignore
+    except Exception:
+        return downloaded
+
+    if wiki_items:
+        try:
+            downloaded.extend(download_wiki_photos(art_dir, wiki_items))
+        except Exception as exc:
+            print(f"  ⚠️ Wikimedia 实拍图下载部分失败（离线或网络受限，继续导出）: {exc}", flush=True)
+
+    for item in url_items:
+        local_name = str(item.get("localName") or "").strip()
+        url = str(item.get("url") or "").strip()
+        if not local_name or not url:
+            continue
+        dst = (art_dir / "assets" / local_name).resolve()
+        if dst.is_file() and dst.stat().st_size > 15_000:
+            continue
+        res = _download_cover_url(url, dst)
+        if res is not None:
+            downloaded.append(local_name)
+
+    return downloaded
+
+
+def _fetch_cover_url(url: str, dst: Path) -> Path | None:
+    """复用公众号 scripts/mp/cover_builder.py 拉取官方主视觉封面图。"""
+    try:
+        from mp.cover_builder import _download_cover_url  # type: ignore
+
+        return _download_cover_url(url, dst)
+    except Exception:
+        return None
+
+
 def _clean_markdown_for_toutiao(
     md: str, title: str, slug: str, custom_comment_hook: str = ""
 ) -> tuple[str, list[str], str]:
@@ -72,7 +137,6 @@ def _clean_markdown_for_toutiao(
     cleaned_lines: list[str] = []
     images: list[str] = []
 
-    # Remove leading H1 if it duplicates article title
     first_non_empty_seen = False
     for raw in lines:
         line = raw
@@ -81,17 +145,14 @@ def _clean_markdown_for_toutiao(
             if line.lstrip().startswith("# "):
                 continue
 
-        # Collect image references
         for m in re.finditer(r"!\[([^\]]*)\]\(([^)]+)\)", line):
             img_path = m.group(2).strip()
             if img_path not in images:
                 images.append(img_path)
 
-        # Drop lines that are purely WeChat CTA / diversion
         if WECHAT_LINE_STRIP_RE.search(line):
             continue
 
-        # Clean inline WeChat CTA fragments if any remain
         cleaned_lines.append(line)
 
     body_md = "\n".join(cleaned_lines).strip()
@@ -106,7 +167,6 @@ def _clean_markdown_for_toutiao(
     )
     final_md = body_md + footer_md
 
-    # Plain copy-friendly text with explicit image markers
     plain_lines: list[str] = []
     for line in final_md.splitlines():
         if line.strip() == "---":
@@ -116,7 +176,6 @@ def _clean_markdown_for_toutiao(
             alt = img_match.group(1).strip() or Path(img_match.group(2)).name
             plain_lines.append(f"【插入配图：{img_match.group(2).strip()}（{alt}）】")
             continue
-        # Remove heading hashes & bold markers for clean rich-text paste
         l = re.sub(r"^#{1,6}\s+", "", line)
         l = re.sub(r"\*\*([^*]+)\*\*", r"\1", l)
         l = re.sub(r"\*([^*]+)\*", r"\1", l)
@@ -146,7 +205,6 @@ def _generate_alt_titles(title: str, digest: str) -> list[str]:
     alts: list[str] = []
     if base:
         alts.append(base)
-    # Conflict / takeaway variant
     short_core = re.split(r"[！!？?：:，,]", base)[0].strip()
     if short_core and len(short_core) >= 6:
         v2 = f"{short_core}背后：普通人和开发者最该看清的3个变化"
@@ -163,7 +221,6 @@ def _generate_alt_titles(title: str, digest: str) -> list[str]:
 
 def _build_weitoutiao_note(title: str, digest: str, body_md: str, images: list[str], comment_hook: str) -> str:
     """Derive a 150-300 char micro-toutiao / 优质笔记观点 draft for daily tasks."""
-    # Extract up to 3 H2/H3 headings as bullet points
     headings = [
         re.sub(r"^[一二三四五六七八九十0-9]+[.、\s]*", "", m.group(1).strip())
         for m in re.finditer(r"^#{2,3}\s+(.+)$", body_md, flags=re.MULTILINE)
@@ -187,46 +244,205 @@ def _build_weitoutiao_note(title: str, digest: str, body_md: str, images: list[s
     return "\n".join(parts).strip()
 
 
-def _audit_compliance(title: str, body_md: str, word_count: int) -> dict[str, Any]:
+def _audit_images(art_dir: Path, images: list[str], cover_path: str | None) -> dict[str, Any]:
+    """Audit in-article images & cover for existence, resolution (>=800px), and mobile aspect ratio."""
+    from PIL import Image  # type: ignore
+
+    details: list[dict[str, Any]] = []
+    missing: list[str] = []
+    low_res: list[str] = []
+    extreme_vertical: list[str] = []
+
+    for rel in images:
+        p = (art_dir / rel).resolve()
+        if not p.is_file():
+            missing.append(rel)
+            details.append({"src": rel, "exists": False})
+            continue
+        try:
+            with Image.open(p) as im:
+                w, h = im.size
+            ratio = round(h / max(1, w), 2)
+            details.append({"src": rel, "exists": True, "width": w, "height": h, "hOverW": ratio})
+            if w < 800:
+                low_res.append(f"{rel} ({w}x{h})")
+            if ratio > 2.2:
+                extreme_vertical.append(f"{rel} ({w}x{h})")
+        except Exception:
+            missing.append(rel)
+            details.append({"src": rel, "exists": False})
+
+    cover_ok = False
+    cover_size = None
+    if cover_path and Path(cover_path).is_file():
+        try:
+            with Image.open(cover_path) as cim:
+                cover_size = f"{cim.width}x{cim.height}"
+                cover_ok = cim.width >= 1200 and cim.height >= 675
+        except Exception:
+            cover_ok = False
+
+    return {
+        "count": len(images),
+        "details": details,
+        "missing": missing,
+        "lowRes": low_res,
+        "extremeVertical": extreme_vertical,
+        "coverOk": cover_ok,
+        "coverSize": cover_size,
+    }
+
+
+def _audit_compliance(
+    title: str,
+    body_md: str,
+    word_count: int,
+    art_data: dict[str, Any],
+    image_audit: dict[str, Any],
+    cover_layout: str,
+) -> dict[str, Any]:
+    """Multi-dimension Toutiao compliance + editorial + visual quality gate (0-100 score)."""
     errors: list[str] = []
     warnings: list[str] = []
+    score = 100
     full_text = f"{title}\n{body_md}"
 
+    # 1. 合规红线（阻断级 Error）
     for pat, label in DIVERSION_PATTERNS:
         hits = re.findall(pat, full_text, flags=re.IGNORECASE)
         if hits:
             errors.append(f"{label}（命中：{', '.join(sorted(set(hits))[:3])}）")
+            score -= 25
 
     for pat, label in FINANCE_ADVICE_PATTERNS:
         hits = re.findall(pat, full_text, flags=re.IGNORECASE)
         if hits:
             errors.append(f"{label}（命中：{', '.join(sorted(set(hits))[:3])}）")
+            score -= 25
 
     for pat, label in MEDICAL_ADVICE_PATTERNS:
         hits = re.findall(pat, full_text, flags=re.IGNORECASE)
         if hits:
             errors.append(f"{label}（命中：{', '.join(sorted(set(hits))[:3])}）")
+            score -= 25
 
+    for pat, label in INTERNAL_LEAK_PATTERNS:
+        hits = re.findall(pat, body_md)
+        if hits:
+            errors.append(f"{label}")
+            score -= 15
+
+    if word_count < 100:
+        errors.append(f"正文字数仅 {word_count} 字，不满足头条首发最低 100 字要求")
+        score -= 30
+
+    if image_audit["missing"]:
+        errors.append(f"正文引用了不存在的配图文件：{', '.join(image_audit['missing'][:3])}")
+        score -= 20
+
+    # 2. 标题与 CTR 门禁
+    t_len = len(title.strip())
+    if t_len > 30:
+        warnings.append(f"标题 {t_len} 字，头条信息流建议 ≤30 字以免截断")
+        score -= 6
+    has_hook_signal = bool(re.search(r"[0-9！？!?：“”\"%万亿倍]", title))
+    if not has_hook_signal:
+        warnings.append("标题缺少数字反差或强冲突标点，头条信息流 CTR 偏弱，建议强化痛点/数字钩子")
+        score -= 6
+
+    # 3. 长度、首屏钩子与移动端节奏门禁
+    if 100 <= word_count < 1200:
+        warnings.append(f"正文字数 {word_count} 字，深度长文建议 1,500–2,400 字更容易拿到深度图文推荐")
+        score -= 8
+    elif word_count > 2800:
+        warnings.append(f"正文字数 {word_count} 字偏长，建议精简到 1,500–2,400 字以保移动端完读率")
+        score -= 5
+
+    body_paragraphs = [
+        p.strip()
+        for p in re.split(r"\n\s*\n", body_md)
+        if p.strip()
+        and not p.strip().startswith("#")
+        and not p.strip().startswith("!")
+        and not p.strip().startswith("|")
+        and not re.match(r"^([-*]|\d+[.、])\s+", p.strip())
+        and p.strip() != "---"
+    ]
+    if body_paragraphs:
+        first_para = _strip_markdown_syntax(body_paragraphs[0])
+        if any(re.search(pat, first_para) for pat in PR_OPENING_PATTERNS):
+            warnings.append("首段疑似「近日/日前/随着AI发展」式通稿开头，建议改为反常识结论或具体痛点场景（首屏三拍钩子）")
+            score -= 7
+
+    long_paras = [p for p in body_paragraphs if len(_strip_markdown_syntax(p)) > 230]
+    if long_paras:
+        warnings.append(f"有 {len(long_paras)} 个自然段超过 230 字，移动端易形成文字墙，建议每段控制在 3–4 句以内")
+        score -= 5
+
+    # 4. 信息密度与结构锚点门禁
+    has_table = bool(re.search(r"(?m)^\|[\s:\-|]+\|$", body_md))
+    has_list = bool(re.search(r"(?m)^(\d+[.、]|[-*])\s+", body_md))
+    if not has_table and not has_list:
+        warnings.append("正文缺少对比表格或结构化清单/时间线，建议中段补 1 张一屏速览表拉高收藏与完读")
+        score -= 6
+
+    if not str(art_data.get("sourceUrl") or "").strip():
+        warnings.append("article.json 未填写 sourceUrl 一手信源链接，建议补齐以便核验事实")
+        score -= 4
+
+    if not str(art_data.get("commentHook") or "").strip():
+        warnings.append("article.json 未手写专属 commentHook（将回退通用模板），建议写带立场的争议互动问句")
+        score -= 6
+
+    # 5. 图片质量与密度门禁（对齐公众号标准）
+    img_count = int(image_audit["count"])
+    if word_count >= 800 and img_count < 3:
+        warnings.append(
+            f"正文仅 {img_count} 张配图（长文标准 ≥3 张，每 350–500 字配 1 张实拍/官方截图/数据图，严禁单张 PIL 文字图撑全场）"
+        )
+        score -= (14 if img_count == 0 else 10)
+    if image_audit["lowRes"]:
+        warnings.append(f"存在低清配图（宽 <800px）：{', '.join(image_audit['lowRes'][:3])}")
+        score -= 8
+    if image_audit["extremeVertical"]:
+        warnings.append(f"存在超长竖图（高宽比 >2.2，头条信息流易裁残）：{', '.join(image_audit['extremeVertical'][:3])}")
+        score -= 6
+    if not image_audit["coverOk"]:
+        warnings.append("未生成达标 16:9 封面（cover_16x9.png），请配置 cover.bgImage 或 cover.bgUrl")
+        score -= 12
+    elif cover_layout == "raw_crop":
+        warnings.append("当前封面仅做了基础裁切（无主视觉排版），建议配置 cover.h1/h2 使用公众号同源 5 大高对比封面模板")
+        score -= 8
+
+    # 6. 语气与术语提醒
     for pat, label in ABSOLUTE_WORD_PATTERNS:
         hits = re.findall(pat, full_text, flags=re.IGNORECASE)
         if hits:
             warnings.append(f"{label}（命中：{', '.join(sorted(set(hits))[:3])}）")
+            score -= 4
 
     jargon_hits = [w for w in GEEK_JARGON_WORDS if re.search(rf"\b{re.escape(w)}\b", full_text, flags=re.IGNORECASE)]
     if jargon_hits:
         warnings.append(f"含偏极客术语（{', '.join(jargon_hits[:4])}），建议头条版补充大白话解释以保完读率")
+        score -= 3
 
-    if word_count < 100:
-        errors.append(f"正文字数仅 {word_count} 字，不满足头条首发最低 100 字要求")
-    elif word_count < 800:
-        warnings.append(f"正文字数 {word_count} 字，长文章建议 ≥1000 字更容易拿到深度图文推荐")
-
-    if len(title.strip()) > 30:
-        warnings.append(f"标题 {len(title.strip())} 字，头条信息流建议 ≤30 字以免截断")
+    score = max(0, min(100, score))
+    if errors:
+        grade = "C"
+    elif score >= 90:
+        grade = "S"
+    elif score >= 80:
+        grade = "A"
+    elif score >= 68:
+        grade = "B"
+    else:
+        grade = "C"
 
     status = "error" if errors else ("warn" if warnings else "ok")
     return {
         "status": status,
+        "qualityScore": score,
+        "qualityGrade": grade,
         "errors": errors,
         "warnings": warnings,
         "eligibleForExclusive": len(errors) == 0 and word_count >= 100,
@@ -274,40 +490,71 @@ def _load_cover_font(kind: str, size: int) -> Any:
     return ImageFont.load_default()
 
 
-def _fit_cover_font(draw: Any, text: str, kind: str, max_w: int, start_size: int, min_size: int = 32) -> Any:
+def _fit_cover_font(
+    draw: Any, text: str, kind: str, max_w: int, start_size: int, min_size: int = 32, stroke_width: int = 0
+) -> Any:
     size = start_size
     while size >= min_size:
         font = _load_cover_font(kind, size)
-        bbox = draw.textbbox((0, 0), text, font=font)
+        bbox = draw.textbbox((0, 0), text, font=font, stroke_width=stroke_width)
         if (bbox[2] - bbox[0]) <= max_w:
             return font
         size -= 4
     return _load_cover_font(kind, min_size)
 
 
+def _composite_fg_portrait(canvas: Any, fg_path: Path, right_x: int = 640) -> None:
+    """Composite a foreground portrait/subject onto the right half with soft horizontal feathering."""
+    from PIL import Image, ImageDraw  # type: ignore
+
+    W, H = canvas.size
+    with Image.open(fg_path) as raw_fg:
+        fg = raw_fg.convert("RGB")
+        fw, fh = fg.size
+        fg = fg.crop((0, 0, fw, int(fh * 0.90)))
+        tw = int(fg.width * (H / max(1, fg.height)))
+        fg = fg.resize((tw, H), Image.Resampling.LANCZOS)
+    mask = Image.new("L", (tw, H), 255)
+    md = ImageDraw.Draw(mask)
+    fl = max(1, int(tw * 0.36))
+    fr = max(1, int(tw * 0.18))
+    for x in range(fl):
+        md.line([(x, 0), (x, H)], fill=int(255 * (x / fl) ** 1.4))
+    for x in range(tw - fr, tw):
+        md.line([(x, 0), (x, H)], fill=int(255 * ((tw - x) / fr) ** 1.4))
+    paste_x = min(max(right_x, W - tw), W - int(tw * 0.55))
+    canvas.paste(fg.convert("RGBA"), (paste_x, 0), mask)
+
+
 def _render_reuters_editorial_16x9(
-    src_path: Path, cover_cfg: dict[str, Any], title: str, dest: Path
+    src_path: Path | None, fg_path: Path | None, cover_cfg: dict[str, Any], title: str, dest: Path
 ) -> str:
-    """Reuse WeChat MP's proven reuters_editorial style natively at 1280x720 (16:9)."""
+    """WeChat MP's proven reuters_editorial style natively at 1280x720 (16:9), with optional fgImage portrait."""
     from PIL import Image, ImageDraw, ImageEnhance, ImageOps  # type: ignore
 
     W, H = 1280, 720
     focus_x = float(cover_cfg.get("focusX", 0.72))
     focus_y = float(cover_cfg.get("focusY", 0.45))
 
-    with Image.open(src_path) as raw:
-        bg = ImageOps.fit(
-            raw.convert("RGB"),
-            (W, H),
-            method=Image.Resampling.LANCZOS,
-            centering=(focus_x, focus_y),
-        )
-    bg = ImageEnhance.Contrast(bg).enhance(1.10)
-    bg = ImageEnhance.Brightness(bg).enhance(0.90)
-    bg = ImageEnhance.Color(bg).enhance(1.06)
-    canvas = bg.convert("RGBA")
+    hero_bg = src_path or fg_path
+    if hero_bg and hero_bg.is_file():
+        with Image.open(hero_bg) as raw:
+            bg = ImageOps.fit(
+                raw.convert("RGB"),
+                (W, H),
+                method=Image.Resampling.LANCZOS,
+                centering=(focus_x, focus_y),
+            )
+        bg = ImageEnhance.Contrast(bg).enhance(1.10)
+        bg = ImageEnhance.Brightness(bg).enhance(0.88)
+        bg = ImageEnhance.Color(bg).enhance(1.06)
+    else:
+        bg = Image.new("RGB", (W, H), (14, 18, 28))
 
-    # Left dark-slate directional gradient for high-contrast editorial typography
+    canvas = bg.convert("RGBA")
+    if fg_path and fg_path.is_file() and src_path and fg_path.resolve() != src_path.resolve():
+        _composite_fg_portrait(canvas, fg_path, right_x=680)
+
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     odraw = ImageDraw.Draw(overlay)
     grad_w = int(W * 0.82)
@@ -317,7 +564,6 @@ def _render_reuters_editorial_16x9(
         odraw.line([(x, 0), (x, H)], fill=(11, 15, 25, alpha))
     canvas = Image.alpha_composite(canvas, overlay)
 
-    # Seamless bottom vignette on its own layer for footer legibility
     vig = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     vdraw = ImageDraw.Draw(vig)
     vig_top = int(H * 0.72)
@@ -325,7 +571,6 @@ def _render_reuters_editorial_16x9(
         t = (y - vig_top) / float(H - vig_top)
         alpha = int(145 * (t ** 1.4))
         vdraw.line([(0, y), (W, y)], fill=(8, 12, 22, alpha))
-    # Top-left editorial red bar
     vdraw.rectangle([0, 0, 480, 10], fill=(239, 68, 68, 255))
     canvas = Image.alpha_composite(canvas, vig)
     draw = ImageDraw.Draw(canvas)
@@ -333,26 +578,24 @@ def _render_reuters_editorial_16x9(
     px = 68
     badge = str(cover_cfg.get("badge") or "深度拆解 · AI 实战科普").strip()
     h1 = str(cover_cfg.get("h1") or title[:10]).strip()
-    h2 = str(cover_cfg.get("h2") or "").strip()
+    h2 = str(cover_cfg.get("h2") or title[10:20]).strip()
+    h1_color = str(cover_cfg.get("h1Color") or "#FFFFFF").strip()
     h2_color = str(cover_cfg.get("h2Color") or "#FBBF24").strip()
     sub = str(cover_cfg.get("sub") or "").strip()
     brand = str(cover_cfg.get("brand") or "Leohang · AI 实战科普").strip()
 
-    # Kicker row
     ky = 78
     draw.rectangle([px, ky, px + 8, ky + 36], fill=(239, 68, 68, 255))
     f_badge = _fit_cover_font(draw, badge, "news_heavy", 820, 28, 20)
     draw.text((px + 22, ky + 2), badge, font=f_badge, fill="#FCA5A5")
 
-    # H1 (white heavy headline with crisp shadow)
     y_cur = 150
     f_h1 = _fit_cover_font(draw, h1, "news_heavy", 900, 104, 58)
     draw.text((px + 4, y_cur + 5), h1, font=f_h1, fill=(0, 0, 0, 215))
-    draw.text((px, y_cur), h1, font=f_h1, fill="#FFFFFF")
+    draw.text((px, y_cur), h1, font=f_h1, fill=h1_color)
     b1 = draw.textbbox((px, y_cur), h1, font=f_h1)
     y_cur = b1[3] + 24
 
-    # H2 (gold heavy headline with crisp shadow)
     if h2:
         f_h2 = _fit_cover_font(draw, h2, "news_heavy", 920, 110, 62)
         draw.text((px + 4, y_cur + 5), h2, font=f_h2, fill=(0, 0, 0, 225))
@@ -362,17 +605,14 @@ def _render_reuters_editorial_16x9(
     else:
         y_cur += 20
 
-    # Short red divider
     draw.rectangle([px, y_cur, px + 100, y_cur + 6], fill=(239, 68, 68, 255))
     y_cur += 28
 
-    # Subtitle
     if sub:
         f_sub = _fit_cover_font(draw, sub, "sans_bold", 900, 34, 24)
         draw.text((px + 2, y_cur + 3), sub, font=f_sub, fill=(0, 0, 0, 185))
         draw.text((px, y_cur), sub, font=f_sub, fill="#E2E8F0")
 
-    # Brand footer (Toutiao isolated brand)
     f_brand = _load_cover_font("sans_reg", 24)
     draw.text((px, H - 58), brand, font=f_brand, fill="#94A3B8")
 
@@ -381,9 +621,9 @@ def _render_reuters_editorial_16x9(
 
 
 def _render_canva_blue_white_16x9(
-    src_path: Path, cover_cfg: dict[str, Any], title: str, dest: Path
+    src_path: Path | None, cover_cfg: dict[str, Any], title: str, dest: Path
 ) -> str:
-    """Reuse WeChat MP's canva_minimal_blue_white style natively at 1280x720 (16:9)."""
+    """WeChat MP's canva_minimal_blue_white style natively at 1280x720 (16:9)."""
     from PIL import Image, ImageDraw, ImageFilter, ImageOps  # type: ignore
 
     W, H = 1280, 720
@@ -396,14 +636,15 @@ def _render_canva_blue_white_16x9(
         b = 255
         draw.line([(x, 0), (x, H)], fill=(r, g, b, 255))
 
-    # Soft decorative translucent circles
     deco = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dd = ImageDraw.Draw(deco)
     dd.ellipse([W - 360, -140, W + 120, 340], fill=(59, 130, 246, 26))
     dd.ellipse([-120, H - 220, 240, H + 140], fill=(96, 165, 250, 24))
+    for gx in range(64, 210, 20):
+        for gy in range(38, 86, 20):
+            dd.ellipse([gx, gy, gx + 4, gy + 4], fill=(37, 99, 235, 45))
     canvas = Image.alpha_composite(canvas, deco)
 
-    # Right white-bordered rounded drop-shadow photo card
     card_x, card_y, card_w, card_h = 720, 92, 496, 536
     shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sd = ImageDraw.Draw(shadow)
@@ -421,19 +662,21 @@ def _render_canva_blue_white_16x9(
         radius=24,
         fill=(255, 255, 255, 255),
     )
-    pad = 12
-    inner_w, inner_h = card_w - pad * 2, card_h - pad * 2
-    with Image.open(src_path) as raw:
-        photo = ImageOps.fit(raw.convert("RGB"), (inner_w, inner_h), method=Image.Resampling.LANCZOS)
-    mask = Image.new("L", (inner_w, inner_h), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, inner_w, inner_h], radius=16, fill=255)
-    canvas.paste(photo, (card_x + pad, card_y + pad), mask)
+    if src_path and src_path.is_file():
+        pad = 12
+        inner_w, inner_h = card_w - pad * 2, card_h - pad * 2
+        with Image.open(src_path) as raw:
+            photo = ImageOps.fit(raw.convert("RGB"), (inner_w, inner_h), method=Image.Resampling.LANCZOS)
+        mask = Image.new("L", (inner_w, inner_h), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, inner_w, inner_h], radius=16, fill=255)
+        canvas.paste(photo, (card_x + pad, card_y + pad), mask)
 
     px = 64
     badge = str(cover_cfg.get("badge") or "AI 实战拆解").strip()
     h1 = str(cover_cfg.get("h1") or title[:10]).strip()
-    h2 = str(cover_cfg.get("h2") or "").strip()
+    h2 = str(cover_cfg.get("h2") or title[10:20]).strip()
     sub = str(cover_cfg.get("sub") or "").strip()
+    cta = str(cover_cfg.get("cta") or "").strip()
     brand = str(cover_cfg.get("brand") or "Leohang · AI 实战科普").strip()
 
     f_badge = _load_cover_font("sans_bold", 24)
@@ -442,75 +685,320 @@ def _render_canva_blue_white_16x9(
     draw.rounded_rectangle([px, 96, px + bw + 36, 144], radius=24, fill=(37, 99, 235, 255))
     draw.text((px + 18, 108), badge, font=f_badge, fill="#FFFFFF")
 
-    y_cur = 186
+    y_cur = 182
     f_h1 = _fit_cover_font(draw, h1, "display", 620, 88, 52)
     draw.text((px, y_cur), h1, font=f_h1, fill="#0F172A")
-    y_cur = draw.textbbox((px, y_cur), h1, font=f_h1)[3] + 22
+    y_cur = draw.textbbox((px, y_cur), h1, font=f_h1)[3] + 20
 
     if h2:
         f_h2 = _fit_cover_font(draw, h2, "display", 620, 92, 54)
         draw.text((px, y_cur), h2, font=f_h2, fill="#2563EB")
-        y_cur = draw.textbbox((px, y_cur), h2, font=f_h2)[3] + 34
+        y_cur = draw.textbbox((px, y_cur), h2, font=f_h2)[3] + 30
 
     if sub:
         f_sub = _fit_cover_font(draw, sub, "sans_bold", 620, 30, 22)
         draw.text((px, y_cur), sub, font=f_sub, fill="#475569")
+        y_cur += 54
+
+    if cta:
+        f_cta = _load_cover_font("sans_bold", 24)
+        cb = draw.textbbox((0, 0), cta[:20], font=f_cta)
+        cw = cb[2] - cb[0]
+        draw.rounded_rectangle(
+            [px, min(y_cur + 8, H - 134), px + cw + 44, min(y_cur + 56, H - 86)],
+            radius=24,
+            fill=(29, 78, 216, 255),
+        )
+        draw.text((px + 22, min(y_cur + 20, H - 122)), cta[:20], font=f_cta, fill="#FFFFFF")
 
     f_brand = _load_cover_font("sans_reg", 22)
-    draw.text((px, H - 62), brand, font=f_brand, fill="#64748B")
+    draw.text((px, H - 56), brand, font=f_brand, fill="#64748B")
 
     canvas.convert("RGB").save(dest, format="PNG", optimize=True)
     return str(dest)
 
 
-def _build_cover_16x9(slug: str, art_dir: Path, art_data: dict[str, Any], out_dir: Path) -> str | None:
-    """Create a 1280x720 (16:9) Toutiao cover reusing WeChat MP editorial cover styles."""
-    cover_cfg = art_data.get("cover") or {}
-    candidates: list[Path] = []
-    cover_bg = str(cover_cfg.get("bgImage") or "").strip()
-    if cover_bg:
-        candidates.append(art_dir / cover_bg)
-    assets_dir = art_dir / "assets"
-    if assets_dir.is_dir():
-        for ext in ("*.jpg", "*.jpeg", "*.png", "*.webp"):
-            for p in sorted(assets_dir.glob(ext)):
-                candidates.append(p)
+def _render_tech_blue_card_16x9(
+    src_path: Path | None, cover_cfg: dict[str, Any], title: str, dest: Path
+) -> str:
+    """WeChat MP's tech_blue_card style (deep tech-blue gradient + crisp screenshot card + cyan pills) at 1280x720."""
+    from PIL import Image, ImageDraw, ImageOps  # type: ignore
 
-    src_path = next((p for p in candidates if p.is_file()), None)
-    if not src_path:
-        return None
+    W, H = 1280, 720
+    canvas = Image.new("RGB", (W, H), (15, 23, 42))
+    draw = ImageDraw.Draw(canvas)
+    for y in range(H):
+        r = y / float(H)
+        col = (int(18 - 8 * r), int(52 - 34 * r), int(120 - 88 * r))
+        draw.line([(0, y), (W, y)], fill=col)
+
+    card_x, card_y, card_w, card_h = 668, 86, 554, 548
+    draw.rounded_rectangle(
+        [card_x - 4, card_y - 4, card_x + card_w + 4, card_y + card_h + 4],
+        radius=26,
+        fill="#FFFFFF",
+        outline="#60A5FA",
+        width=3,
+    )
+    if src_path and src_path.is_file():
+        with Image.open(src_path) as raw:
+            fit_img = ImageOps.fit(raw.convert("RGB"), (card_w, card_h), method=Image.Resampling.LANCZOS).convert("RGBA")
+        mask = Image.new("L", (card_w, card_h), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, card_w, card_h], radius=22, fill=255)
+        canvas.paste(fit_img, (card_x, card_y), mask)
+
+    px = 60
+    badge_l = str(cover_cfg.get("badge") or "像素级深度实测").strip()
+    badge_r = str(cover_cfg.get("badgeRight") or "真实跑分对比").strip()
+    h1 = str(cover_cfg.get("h1") or title[:10]).strip()
+    h2 = str(cover_cfg.get("h2") or title[10:20]).strip()
+    sub = str(cover_cfg.get("sub") or "").strip()
+    brand = str(cover_cfg.get("brand") or "Leohang · AI 实战科普").strip()
+
+    f_b1 = _load_cover_font("sans_bold", 23)
+    tb1 = draw.textbbox((0, 0), badge_l[:14], font=f_b1)
+    w1 = (tb1[2] - tb1[0]) + 36
+    draw.rounded_rectangle([px, 98, px + w1, 144], radius=23, fill="#22D3EE")
+    draw.text((px + 18, 108), badge_l[:14], font=f_b1, fill="#0F172A")
+
+    if badge_r:
+        x2 = px + w1 + 14
+        tb2 = draw.textbbox((0, 0), badge_r[:14], font=f_b1)
+        w2 = (tb2[2] - tb2[0]) + 34
+        if x2 + w2 <= 640:
+            draw.rounded_rectangle([x2, 98, x2 + w2, 144], radius=23, fill="#1E3A8A", outline="#60A5FA", width=2)
+            draw.text((x2 + 17, 108), badge_r[:14], font=f_b1, fill="#E0F2FE")
+
+    y_cur = 186
+    f_h1 = _fit_cover_font(draw, h1, "news_heavy", 580, 92, 52)
+    draw.text((px, y_cur), h1, font=f_h1, fill=str(cover_cfg.get("h1Color") or "#FFFFFF"))
+    y_cur = draw.textbbox((px, y_cur), h1, font=f_h1)[3] + 22
+
+    if h2:
+        f_h2 = _fit_cover_font(draw, h2, "news_heavy", 580, 92, 52)
+        draw.text((px, y_cur), h2, font=f_h2, fill=str(cover_cfg.get("h2Color") or "#38BDF8"))
+        y_cur = draw.textbbox((px, y_cur), h2, font=f_h2)[3] + 34
+
+    if sub:
+        f_sub = _fit_cover_font(draw, sub, "sans_bold", 580, 30, 22)
+        draw.text((px, y_cur), sub, font=f_sub, fill="#CBD5E1")
+
+    f_brand = _load_cover_font("sans_reg", 22)
+    draw.text((px, H - 56), brand, font=f_brand, fill="#94A3B8")
+
+    canvas.save(dest, format="PNG", optimize=True)
+    return str(dest)
+
+
+def _render_official_showcase_16x9(
+    src_path: Path | None, cover_cfg: dict[str, Any], title: str, dest: Path
+) -> str:
+    """Keep bright official press visual clear at top, overlay high-contrast dark card + neon-yellow accents below."""
+    from PIL import Image, ImageDraw, ImageOps  # type: ignore
+
+    W, H = 1280, 720
+    if src_path and src_path.is_file():
+        with Image.open(src_path) as raw:
+            bg = ImageOps.fit(raw.convert("RGB"), (W, H), method=Image.Resampling.LANCZOS, centering=(0.5, 0.25))
+    else:
+        bg = Image.new("RGB", (W, H), (241, 245, 249))
+
+    canvas = bg.convert("RGBA")
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    od = ImageDraw.Draw(ov)
+    for y in range(int(H * 0.52), H):
+        ratio = (y - int(H * 0.52)) / float(H - int(H * 0.52))
+        od.line([(0, y), (W, y)], fill=(10, 15, 28, int(145 * (ratio ** 1.25))))
+
+    card_box = [56, 368, 920, 682]
+    od.rounded_rectangle([card_box[0] + 6, card_box[1] + 8, card_box[2] + 6, card_box[3] + 8], radius=24, fill=(0, 0, 0, 115))
+    od.rounded_rectangle(card_box, radius=24, fill=(11, 18, 32, 242), outline=(255, 230, 0, 255), width=4)
+    canvas = Image.alpha_composite(canvas, ov).convert("RGB")
+    draw = ImageDraw.Draw(canvas)
+
+    badge = str(cover_cfg.get("badge") or "官方实测 · 核心亮点").strip()
+    h1 = str(cover_cfg.get("h1") or title[:10]).strip()
+    h2 = str(cover_cfg.get("h2") or title[10:20]).strip()
+    sub = str(cover_cfg.get("sub") or "").strip()
+
+    f_tag = _load_cover_font("sans_bold", 24)
+    tb = draw.textbbox((0, 0), badge[:22], font=f_tag)
+    tw_badge = (tb[2] - tb[0]) + 40
+    draw.rounded_rectangle([84, 342, min(880, 84 + tw_badge), 390], radius=24, fill="#FFE600", outline="#0B1220", width=3)
+    draw.text((104, 353), badge[:22], font=f_tag, fill="#111827")
+
+    draw.rounded_rectangle([84, 412, 96, 598], radius=6, fill="#FFE600")
+    f_h1 = _fit_cover_font(draw, h1, "news_heavy", 770, 78, 48)
+    draw.text((116, 408), h1, font=f_h1, fill=str(cover_cfg.get("h1Color") or "#FFFFFF"))
+    if h2:
+        f_h2 = _fit_cover_font(draw, h2, "news_heavy", 770, 78, 48)
+        draw.text((116, 502), h2, font=f_h2, fill=str(cover_cfg.get("h2Color") or "#FFE600"))
+    if sub:
+        f_sub = _fit_cover_font(draw, sub, "sans_bold", 780, 26, 20)
+        draw.text((88, 622), sub, font=f_sub, fill="#CBD5E1")
+
+    canvas.save(dest, format="PNG", optimize=True)
+    return str(dest)
+
+
+def _render_pitfall_guide_16x9(
+    src_path: Path | None, fg_path: Path | None, cover_cfg: dict[str, Any], title: str, dest: Path
+) -> str:
+    """WeChat MP's pitfall_guide style (dark backdrop + red alert badge + bold stroked white/yellow text) at 1280x720."""
+    from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps  # type: ignore
+
+    W, H = 1280, 720
+    if src_path and src_path.is_file():
+        with Image.open(src_path) as raw:
+            bg = ImageOps.fit(raw.convert("RGB"), (W, H), method=Image.Resampling.LANCZOS)
+        bg = ImageEnhance.Brightness(bg.filter(ImageFilter.GaussianBlur(radius=2))).enhance(0.45)
+    else:
+        bg = Image.new("RGB", (W, H), (22, 12, 16))
+
+    canvas = bg.convert("RGBA")
+    if fg_path and fg_path.is_file():
+        _composite_fg_portrait(canvas, fg_path, right_x=720)
+
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    od = ImageDraw.Draw(ov)
+    for x in range(int(W * 0.78)):
+        t = 1.0 - (x / float(W * 0.78))
+        od.line([(x, 0), (x, H)], fill=(18, 9, 12, int(215 * (t ** 1.15))))
+    canvas = Image.alpha_composite(canvas, ov).convert("RGB")
+    draw = ImageDraw.Draw(canvas)
+
+    px = 68
+    badge = str(cover_cfg.get("badge") or "硬核避坑 · 实测清单").strip()
+    h1 = str(cover_cfg.get("h1") or title[:10]).strip()
+    h2 = str(cover_cfg.get("h2") or title[10:20]).strip()
+    sub = str(cover_cfg.get("sub") or "").strip()
+    brand = str(cover_cfg.get("brand") or "Leohang · AI 实战科普").strip()
+
+    f_tag = _load_cover_font("sans_bold", 26)
+    tb = draw.textbbox((0, 0), badge[:20], font=f_tag)
+    tw_b = (tb[2] - tb[0]) + 44
+    draw.rounded_rectangle([px, 76, min(920, px + tw_b), 128], radius=26, fill="#EF4444", outline="#FCA5A5", width=3)
+    draw.text((px + 22, 88), badge[:20], font=f_tag, fill="#FFFFFF")
+
+    draw.rounded_rectangle([px, 180, px + 12, 434], radius=6, fill="#EF4444")
+
+    def _draw_stroked(xy: tuple[int, int], txt: str, fn: Any, col: str) -> None:
+        draw.text((xy[0] + 4, xy[1] + 5), txt, font=fn, fill="#000000", stroke_width=5, stroke_fill="#000000")
+        draw.text(xy, txt, font=fn, fill=col, stroke_width=5, stroke_fill="#000000")
+
+    f_h1 = _fit_cover_font(draw, h1, "news_heavy", 860, 96, 54, stroke_width=5)
+    _draw_stroked((px + 30, 178), h1, f_h1, str(cover_cfg.get("h1Color") or "#FFFFFF"))
+    if h2:
+        f_h2 = _fit_cover_font(draw, h2, "news_heavy", 860, 96, 54, stroke_width=5)
+        _draw_stroked((px + 30, 306), h2, f_h2, str(cover_cfg.get("h2Color") or "#FFE600"))
+
+    if sub:
+        draw.rounded_rectangle([px, 488, 960, 558], radius=16, fill="#18090B", outline="#F87171", width=3)
+        f_sub = _fit_cover_font(draw, sub, "sans_bold", 840, 30, 22)
+        draw.text((px + 24, 508), sub, font=f_sub, fill="#FFFFFF")
+
+    f_brand = _load_cover_font("sans_reg", 22)
+    draw.text((px, H - 56), brand, font=f_brand, fill="#CBD5E1")
+
+    canvas.save(dest, format="PNG", optimize=True)
+    return str(dest)
+
+
+def _render_toutiao_closeup_16x9(
+    src_path: Path, cover_cfg: dict[str, Any], dest: Path
+) -> str:
+    """Toutiao single-image right-thumbnail mode (1280x720): ultra-crisp close-up subject, zero cluttered text."""
+    from PIL import Image, ImageEnhance, ImageOps  # type: ignore
+
+    W, H = 1280, 720
+    focus_x = float(cover_cfg.get("focusX", 0.5))
+    focus_y = float(cover_cfg.get("focusY", 0.5))
+    with Image.open(src_path) as raw:
+        im = ImageOps.fit(
+            raw.convert("RGB"),
+            (W, H),
+            method=Image.Resampling.LANCZOS,
+            centering=(focus_x, focus_y),
+        )
+    im = ImageEnhance.Contrast(im).enhance(1.06)
+    im = ImageEnhance.Sharpness(im).enhance(1.12)
+    im.save(dest, format="PNG", optimize=True)
+    return str(dest)
+
+
+def _build_cover_16x9(slug: str, art_dir: Path, art_data: dict[str, Any], out_dir: Path) -> tuple[str | None, str]:
+    """Create a 1280x720 (16:9) Toutiao cover (supports toutiao_closeup + all 5 WeChat MP editorial layouts)."""
+    cover_cfg = art_data.get("cover") if isinstance(art_data.get("cover"), dict) else {}
+    track = str(art_data.get("track") or "bigtech_capital").strip()
+    style = str(cover_cfg.get("style") or ("model_review" if track == "ai_tools_config" else "bigtech_editorial")).strip()
+
+    bg_ref = str(cover_cfg.get("bgImage") or "").strip()
+    bg_url = str(cover_cfg.get("bgUrl") or "").strip()
+    src_path: Path | None = (art_dir / bg_ref) if bg_ref and (art_dir / bg_ref).is_file() else None
+    if src_path is None and bg_url:
+        target_rel = bg_ref if bg_ref else "assets/official-cover-bg.png"
+        src_path = _fetch_cover_url(bg_url, (art_dir / target_rel).resolve())
+
+    if src_path is None:
+        assets_dir = art_dir / "assets"
+        if assets_dir.is_dir():
+            for ext in ("*.jpg", "*.jpeg", "*.png", "*.webp"):
+                found = sorted(assets_dir.glob(ext))
+                if found:
+                    src_path = found[0]
+                    break
+
+    fg_ref = str(cover_cfg.get("fgImage") or "").strip()
+    fg_path: Path | None = (art_dir / fg_ref) if fg_ref and (art_dir / fg_ref).is_file() else None
+
+    if src_path is None and fg_path is None and not str(cover_cfg.get("h1") or "").strip():
+        return None, "none"
 
     dest = out_dir / "cover_16x9.png"
     layout = str(cover_cfg.get("layout") or "").strip().lower()
-    has_headline = bool(str(cover_cfg.get("h1") or "").strip())
     title = str(art_data.get("title") or slug).strip()
 
+    if not layout and style == "model_review" and src_path is not None:
+        try:
+            from PIL import Image  # type: ignore
+
+            with Image.open(src_path) as raw_check:
+                small = raw_check.convert("RGB").resize((64, 36)).convert("L")
+                pixels = list(small.get_flattened_data()) if hasattr(small, "get_flattened_data") else list(small.getdata())
+                if sum(pixels) / max(1, len(pixels)) > 165:
+                    layout = "official_showcase"
+        except Exception:
+            pass
+
+    if not layout:
+        if style == "toutiao_closeup" or (src_path is not None and not str(cover_cfg.get("h1") or "").strip()):
+            layout = "toutiao_closeup"
+        elif style == "pitfall_guide":
+            layout = "pitfall_guide"
+        elif style == "model_review":
+            layout = "canva_minimal_blue_white"
+        else:
+            layout = "reuters_editorial"
+
     try:
-        if has_headline and layout in ("reuters_editorial", "news_red_gold_headline", "bigtech_editorial"):
-            return _render_reuters_editorial_16x9(src_path, cover_cfg, title, dest)
-        if has_headline and layout in ("canva_minimal_blue_white", "canva_blue_white"):
-            return _render_canva_blue_white_16x9(src_path, cover_cfg, title, dest)
+        if layout == "toutiao_closeup" and src_path is not None:
+            return _render_toutiao_closeup_16x9(src_path, cover_cfg, dest), "toutiao_closeup"
+        if layout in ("reuters_editorial", "news_red_gold_headline", "bigtech_editorial"):
+            return _render_reuters_editorial_16x9(src_path, fg_path, cover_cfg, title, dest), "reuters_editorial"
+        if layout in ("canva_minimal_blue_white", "canva_blue_white"):
+            return _render_canva_blue_white_16x9(src_path, cover_cfg, title, dest), "canva_minimal_blue_white"
+        if layout == "tech_blue_card":
+            return _render_tech_blue_card_16x9(src_path, cover_cfg, title, dest), "tech_blue_card"
+        if layout == "official_showcase":
+            return _render_official_showcase_16x9(src_path, cover_cfg, title, dest), "official_showcase"
+        if layout == "pitfall_guide":
+            return _render_pitfall_guide_16x9(src_path, fg_path, cover_cfg, title, dest), "pitfall_guide"
 
-        from PIL import Image  # type: ignore
-
-        with Image.open(src_path) as im:
-            im = im.convert("RGB")
-            w, h = im.size
-            target_ratio = 16.0 / 9.0
-            cur_ratio = w / float(h)
-            if cur_ratio > target_ratio:
-                new_w = int(round(h * target_ratio))
-                left = max(0, (w - new_w) // 2)
-                im = im.crop((left, 0, left + new_w, h))
-            else:
-                new_h = int(round(w / target_ratio))
-                top = max(0, int((h - new_h) * 0.25))
-                im = im.crop((0, top, w, top + new_h))
-            im = im.resize((1280, 720), Image.Resampling.LANCZOS)
-            im.save(dest, format="PNG", optimize=True)
-        return str(dest)
+        if src_path is not None:
+            return _render_toutiao_closeup_16x9(src_path, cover_cfg, dest), "toutiao_closeup"
+        return None, "none"
     except Exception:
-        return None
+        return None, "error"
 
 
 def _inline_md_to_html(text: str) -> str:
@@ -535,19 +1023,16 @@ def _parse_md_blocks(md: str) -> list[dict[str, Any]]:
         if not stripped or stripped == "---":
             i += 1
             continue
-        # Image line
         img_m = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", stripped)
         if img_m:
             blocks.append({"type": "image", "alt": img_m.group(1).strip(), "src": img_m.group(2).strip()})
             i += 1
             continue
-        # Heading
         h_m = re.match(r"^(#{1,3})\s+(.+)$", stripped)
         if h_m:
             blocks.append({"type": "heading", "level": len(h_m.group(1)), "text": h_m.group(2).strip()})
             i += 1
             continue
-        # Markdown table
         if stripped.startswith("|") and i + 1 < n and re.match(r"^\|[\s:\-|]+\|$", lines[i + 1].strip()):
             headers = [c.strip() for c in stripped.strip("|").split("|")]
             i += 2
@@ -558,7 +1043,6 @@ def _parse_md_blocks(md: str) -> list[dict[str, Any]]:
                 i += 1
             blocks.append({"type": "table", "headers": headers, "rows": rows})
             continue
-        # Unordered list
         if re.match(r"^[-*]\s+", stripped):
             items: list[str] = []
             while i < n and re.match(r"^[-*]\s+", lines[i].strip()):
@@ -566,7 +1050,6 @@ def _parse_md_blocks(md: str) -> list[dict[str, Any]]:
                 i += 1
             blocks.append({"type": "ul", "items": items})
             continue
-        # Ordered list
         if re.match(r"^\d+[.、]\s*", stripped):
             items = []
             while i < n and re.match(r"^\d+[.、]\s*", lines[i].strip()):
@@ -574,7 +1057,6 @@ def _parse_md_blocks(md: str) -> list[dict[str, Any]]:
                 i += 1
             blocks.append({"type": "ol", "items": items})
             continue
-        # Paragraph
         para_lines = [stripped]
         i += 1
         while i < n:
@@ -705,6 +1187,12 @@ def export_toutiao_bundle(slug: str) -> dict[str, Any]:
     digest = str(art_data.get("digest") or "").strip()
     custom_comment_hook = str(art_data.get("commentHook") or "").strip()
 
+    # Reuse WeChat MP cover_builder photo sync for Wikimedia Commons & official hero visuals
+    photos_cfg = art_data.get("photos")
+    downloaded_photos: list[str] = []
+    if isinstance(photos_cfg, list) and photos_cfg:
+        downloaded_photos = _sync_real_photos(art_dir, photos_cfg)
+
     out_dir = OUT_TOUTIAO_DIR / slug
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -720,8 +1208,9 @@ def export_toutiao_bundle(slug: str) -> dict[str, Any]:
     comment_hook = custom_comment_hook or _build_comment_hook(title, raw_md)
     alt_titles = _generate_alt_titles(title, digest)
     weitoutiao_text = _build_weitoutiao_note(title, digest, final_md, images, comment_hook)
-    compliance = _audit_compliance(title, final_md, word_count)
-    cover_path = _build_cover_16x9(slug, art_dir, art_data, out_dir)
+    cover_path, cover_layout = _build_cover_16x9(slug, art_dir, art_data, out_dir)
+    image_audit = _audit_images(art_dir, images, cover_path)
+    compliance = _audit_compliance(title, final_md, word_count, art_data, image_audit, cover_layout)
 
     (out_dir / "article_toutiao.md").write_text(final_md, encoding="utf-8")
     (out_dir / "article_toutiao.txt").write_text(plain_text, encoding="utf-8")
@@ -738,6 +1227,9 @@ def export_toutiao_bundle(slug: str) -> dict[str, Any]:
         "wordCount": word_count,
         "imageCount": len(images),
         "images": images,
+        "downloadedPhotos": downloaded_photos,
+        "imageAudit": image_audit,
+        "coverLayout": cover_layout,
         "hasCover16x9": bool(cover_path),
         "cover16x9Path": cover_path or "",
         "cover16x9Url": f"/media/out-toutiao/{slug}/cover_16x9.png" if cover_path else None,
@@ -745,6 +1237,8 @@ def export_toutiao_bundle(slug: str) -> dict[str, Any]:
         "docxPath": docx_path or "",
         "docxUrl": f"/media/out-toutiao/{slug}/article_toutiao.docx" if docx_path else None,
         "commentHook": comment_hook,
+        "qualityScore": compliance["qualityScore"],
+        "qualityGrade": compliance["qualityGrade"],
         "compliance": compliance,
         "articleMarkdown": final_md,
         "articlePlain": plain_text,
@@ -768,8 +1262,14 @@ def main() -> int:
     print(f"✅ 头条发布包已导出：out/toutiao/{slug}/")
     print(f"   Word 导入文档：{'article_toutiao.docx (可直接点头条「文档导入」)' if bundle['hasDocx'] else '未生成'}")
     print(f"   标题：{bundle['title']}")
-    print(f"   字数：{bundle['wordCount']} 字 | 配图：{bundle['imageCount']} 张 | 16:9 封面：{'已生成' if bundle['hasCover16x9'] else '未找到底图'}")
-    print(f"   合规状态：{comp['status']}（{len(comp['errors'])} 阻断 / {len(comp['warnings'])} 提醒）")
+    print(
+        f"   字数：{bundle['wordCount']} 字 | 配图：{bundle['imageCount']} 张 | "
+        f"16:9 封面：{bundle['coverLayout'] if bundle['hasCover16x9'] else '未生成'}"
+    )
+    print(
+        f"   质量评分：{comp['qualityScore']}/100 ({comp['qualityGrade']}) | "
+        f"合规状态：{comp['status']}（{len(comp['errors'])} 阻断 / {len(comp['warnings'])} 提醒）"
+    )
     for e in comp["errors"]:
         print(f"   ❌ {e}")
     for w in comp["warnings"]:

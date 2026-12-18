@@ -1300,6 +1300,251 @@ class TestExperimentLifecycleS131(unittest.TestCase):
                     "UPDATE experiments SET status = 'completed' WHERE experiment_id = 'exp_atomic_rb_ops'"
                 )
 
+    # ------------------------------------------------------------------
+    # 19. Round-3 P1 Regressions: Cross-Platform Sample Guard, Cross-Experiment Conclusion Guard,
+    #     and complete_experiment / invalidate_experiment Atomic Audit Rollback
+    # ------------------------------------------------------------------
+    def test_10_cross_platform_sample_cross_exp_conclusion_and_complete_invalidate_rollback(self) -> None:
+        MigrationRunner(self.db).apply_all()
+        svc = ExperimentLifecycleService(self.db)
+        repo = ExperimentRepo(self.db)
+        batches = IngestionBatchRepo(self.db)
+        contents = ContentRepo(self.db)
+        batches.start_batch(batch_id="b_r3", source_name="test")
+
+        # Seed two experiments on different platforms (Douyin & WeChat MP)
+        svc.create_experiment(
+            experiment_id="exp_r3_dy",
+            name="Douyin Hook R3",
+            hypothesis="H",
+            platform="douyin",
+            variable_name="hook_r3",
+            control_desc="A",
+            treatment_desc="B",
+            primary_metric="views",
+            start_at="2026-12-01T00:00:00Z",
+            end_at="2026-12-10T00:00:00Z",
+            actor="creator",
+        )
+        svc.start_experiment(experiment_id="exp_r3_dy", actor="creator")
+
+        svc.create_experiment(
+            experiment_id="exp_r3_mp",
+            name="WeChat MP Title R3",
+            hypothesis="H",
+            platform="wechat_mp",
+            variable_name="title_r3",
+            control_desc="A",
+            treatment_desc="B",
+            primary_metric="reads",
+            start_at="2026-12-01T00:00:00Z",
+            end_at="2026-12-10T00:00:00Z",
+            actor="creator",
+        )
+        svc.start_experiment(experiment_id="exp_r3_mp", actor="creator")
+
+        # Seed a valid wechat_mp publication and a valid douyin publication
+        contents.upsert_publication(
+            pub_id="pub_r3_mp_1",
+            platform="wechat_mp",
+            platform_item_id="pub_r3_mp_1",
+            title="MP Article",
+            asset_type="article",
+            length_bucket="unknown",
+            published_at="2026-12-03 10:00",
+            ingestion_batch_id="b_r3",
+        )
+        contents.upsert_publication(
+            pub_id="pub_r3_dy_1",
+            platform="douyin",
+            platform_item_id="pub_r3_dy_1",
+            title="DY Video",
+            asset_type="short_video",
+            length_bucket="short",
+            published_at="2026-12-03 10:00",
+            ingestion_batch_id="b_r3",
+        )
+
+        # 1a) P1 Cross-platform sample via Repo.assign_sample() MUST be rejected with zero writes
+        with self.assertRaises(ValueError):
+            repo.assign_sample(
+                experiment_id="exp_r3_dy",
+                platform="wechat_mp",
+                arm="control",
+                pub_id="pub_r3_mp_1",
+                assignment_status="published",
+            )
+        with self.db.read_conn() as conn:
+            cnt = conn.execute(
+                "SELECT COUNT(*) FROM experiment_assignments WHERE experiment_id = 'exp_r3_dy'"
+            ).fetchone()[0]
+        self.assertEqual(cnt, 0)
+
+        # 1b) P1 Cross-platform sample via direct SQL INSERT MUST be blocked by DB trigger
+        with self.assertRaises(sqlite3.IntegrityError):
+            with self.db.write_tx() as conn:
+                conn.execute(
+                    """
+                    INSERT INTO experiment_assignments (
+                        experiment_id, platform, arm, pub_id, assignment_status, assigned_at
+                    ) VALUES (
+                        'exp_r3_dy', 'wechat_mp', 'control', 'pub_r3_mp_1', 'published', '2026-12-04T00:00:00Z'
+                    )
+                    """
+                )
+        # Also block direct SQL INSERT where assignment.platform matches experiment.platform
+        # but pub_id belongs to another platform
+        with self.assertRaises(sqlite3.IntegrityError):
+            with self.db.write_tx() as conn:
+                conn.execute(
+                    """
+                    INSERT INTO experiment_assignments (
+                        experiment_id, platform, arm, pub_id, assignment_status, assigned_at
+                    ) VALUES (
+                        'exp_r3_dy', 'douyin', 'control', 'pub_r3_mp_1', 'published', '2026-12-04T00:00:00Z'
+                    )
+                    """
+                )
+
+        # Valid same-platform sample succeeds, and direct SQL UPDATE to cross-platform MUST be blocked
+        good_asgn = repo.assign_sample(
+            experiment_id="exp_r3_dy",
+            platform="douyin",
+            arm="control",
+            pub_id="pub_r3_dy_1",
+            assignment_status="published",
+        )
+        with self.assertRaises(sqlite3.IntegrityError):
+            with self.db.write_tx() as conn:
+                conn.execute(
+                    """
+                    UPDATE experiment_assignments
+                    SET platform = 'wechat_mp', pub_id = 'pub_r3_mp_1'
+                    WHERE assignment_id = ?
+                    """,
+                    (good_asgn["assignment_id"],),
+                )
+
+        # 2) P1 Cross-experiment evaluation_id on create_conclusion() MUST be blocked at Service, Repo & DB
+        svc.record_evaluation(
+            evaluation_id="eval_r3_dy_final",
+            experiment_id="exp_r3_dy",
+            obs_window="t_72h",
+            control_valid_n=5,
+            treatment_valid_n=5,
+            primary_metric_name="views",
+            control_metric_value=500.0,
+            treatment_metric_value=800.0,
+            relative_lift=0.60,
+            statistical_summary={"p_value": 0.01},
+            actor="analyst",
+            is_interim=False,
+        )
+        svc.record_evaluation(
+            evaluation_id="eval_r3_mp_final",
+            experiment_id="exp_r3_mp",
+            obs_window="t_72h",
+            control_valid_n=5,
+            treatment_valid_n=5,
+            primary_metric_name="reads",
+            control_metric_value=300.0,
+            treatment_metric_value=450.0,
+            relative_lift=0.50,
+            statistical_summary={"p_value": 0.02},
+            actor="analyst",
+            is_interim=False,
+        )
+
+        # Service attempt: conclusion for exp_r3_dy referencing exp_r3_mp's evaluation
+        ev_count_before = len(svc.list_events("exp_r3_dy"))
+        with self.assertRaises(ValueError):
+            svc.create_conclusion(
+                conclusion_id="conc_cross_exp_svc",
+                experiment_id="exp_r3_dy",
+                evaluation_id="eval_r3_mp_final",
+                verdict="treatment_wins",
+                confidence_level="high",
+                summary="Wrong eval",
+                recommended_action="None",
+                actor="analyst",
+            )
+        self.assertIsNone(repo.get_conclusion("conc_cross_exp_svc"))
+        self.assertEqual(len(svc.list_events("exp_r3_dy")), ev_count_before)
+
+        # Direct Repo attempt
+        with self.assertRaises(ValueError):
+            repo.create_conclusion(
+                conclusion_id="conc_cross_exp_repo",
+                experiment_id="exp_r3_dy",
+                evaluation_id="eval_r3_mp_final",
+                verdict="treatment_wins",
+                confidence_level="high",
+                summary="Wrong eval",
+                recommended_action="None",
+            )
+        self.assertIsNone(repo.get_conclusion("conc_cross_exp_repo"))
+
+        # Direct SQL INSERT bypassing Repo/Service MUST be blocked by composite FK
+        with self.assertRaises(sqlite3.IntegrityError):
+            with self.db.write_tx() as conn:
+                conn.execute(
+                    """
+                    INSERT INTO experiment_conclusions (
+                        conclusion_id, experiment_id, evaluation_id,
+                        verdict, confidence_level, summary, recommended_action,
+                        adoption_status, created_at, updated_at
+                    ) VALUES (
+                        'conc_cross_exp_sql', 'exp_r3_dy', 'eval_r3_mp_final',
+                        'treatment_wins', 'high', 'S', 'A',
+                        'pending_review', '2026-12-10T00:00:00Z', '2026-12-10T00:00:00Z'
+                    )
+                    """
+                )
+
+        # Normal same-experiment conclusion creation + review + apply still works cleanly
+        good_conc = svc.create_conclusion(
+            conclusion_id="conc_r3_dy_ok",
+            experiment_id="exp_r3_dy",
+            evaluation_id="eval_r3_dy_final",
+            verdict="treatment_wins",
+            confidence_level="high",
+            summary="Matched eval",
+            recommended_action="Adopt",
+            actor="analyst",
+        )
+        self.assertEqual(good_conc["adoption_status"], "pending_review")
+        svc.review_conclusion(conclusion_id="conc_r3_dy_ok", decision="approved", reviewed_by="reviewer_a")
+        svc.apply_conclusion(conclusion_id="conc_r3_dy_ok", applied_by="applier_b")
+        self.assertEqual(repo.get_conclusion("conc_r3_dy_ok")["adoption_status"], "applied")  # type: ignore[index]
+
+        # 3) Atomic audit failure rollback for complete_experiment() and invalidate_experiment()
+        orig_append = svc.repo.append_event
+
+        def _boom(*args: Any, **kwargs: Any) -> Dict[str, Any]:
+            raise RuntimeError("Simulated audit write crash")
+
+        try:
+            svc.repo.append_event = _boom  # type: ignore[method-assign]
+            # complete_experiment rollback
+            with self.assertRaises(RuntimeError):
+                svc.complete_experiment(experiment_id="exp_r3_dy", actor="creator")
+            exp_after_comp = svc.get_experiment("exp_r3_dy")
+            self.assertEqual(exp_after_comp["status"], "running")  # type: ignore[index]
+            self.assertIsNone(exp_after_comp["actual_ended_at"])  # type: ignore[index]
+
+            # invalidate_experiment rollback
+            with self.assertRaises(RuntimeError):
+                svc.invalidate_experiment(
+                    experiment_id="exp_r3_mp",
+                    stop_reason="Data anomaly",
+                    actor="creator",
+                )
+            exp_after_inv = svc.get_experiment("exp_r3_mp")
+            self.assertEqual(exp_after_inv["status"], "running")  # type: ignore[index]
+            self.assertIsNone(exp_after_inv["stop_reason"])  # type: ignore[index]
+        finally:
+            svc.repo.append_event = orig_append  # type: ignore[method-assign]
+
 
 if __name__ == "__main__":
     unittest.main()

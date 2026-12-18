@@ -352,6 +352,17 @@ class ExperimentRepo(BaseRepository):
         require_valid_platform(platform)
         now = utc_now_iso()
         with self._write_scope(conn) as tx_conn:
+            exp = tx_conn.execute(
+                "SELECT platform FROM experiments WHERE experiment_id = ?",
+                (experiment_id,),
+            ).fetchone()
+            if exp is None:
+                raise KeyError(f"Experiment not found: {experiment_id}")
+            if exp["platform"] != platform:
+                raise ValueError(
+                    f"Assignment platform '{platform}' does not match experiment "
+                    f"'{experiment_id}' platform '{exp['platform']}'"
+                )
             if pub_id is not None:
                 pub = tx_conn.execute(
                     "SELECT platform FROM content_publications WHERE pub_id = ?",
@@ -595,6 +606,17 @@ class ExperimentRepo(BaseRepository):
     ) -> Dict[str, Any]:
         ts = created_at or utc_now_iso()
         with self._write_scope(conn) as tx_conn:
+            ev = tx_conn.execute(
+                "SELECT experiment_id FROM experiment_evaluations WHERE evaluation_id = ?",
+                (evaluation_id,),
+            ).fetchone()
+            if ev is None:
+                raise KeyError(f"Evaluation not found: {evaluation_id}")
+            if ev["experiment_id"] != experiment_id:
+                raise ValueError(
+                    f"Evaluation '{evaluation_id}' belongs to experiment '{ev['experiment_id']}', "
+                    f"not '{experiment_id}'"
+                )
             tx_conn.execute(
                 """
                 INSERT INTO experiment_conclusions (

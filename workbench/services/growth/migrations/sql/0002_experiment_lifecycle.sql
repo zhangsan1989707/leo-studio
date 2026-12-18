@@ -184,6 +184,33 @@ BEGIN
 END;
 
 -- ============================================================================
+-- 3c. DB-level cross-platform sample isolation triggers on experiment_assignments
+--     Guarantees assignment.platform == experiment.platform AND
+--     (when pub_id IS NOT NULL) assignment.platform == content_publications.platform.
+-- ============================================================================
+CREATE TRIGGER trg_experiment_assignments_platform_match_ins
+BEFORE INSERT ON experiment_assignments
+WHEN NEW.platform != (SELECT platform FROM experiments WHERE experiment_id = NEW.experiment_id)
+  OR (
+      NEW.pub_id IS NOT NULL
+      AND NEW.platform != (SELECT platform FROM content_publications WHERE pub_id = NEW.pub_id)
+  )
+BEGIN
+    SELECT RAISE(ABORT, 'Cross-platform experiment_assignments sample is forbidden');
+END;
+
+CREATE TRIGGER trg_experiment_assignments_platform_match_upd
+BEFORE UPDATE OF experiment_id, platform, pub_id ON experiment_assignments
+WHEN NEW.platform != (SELECT platform FROM experiments WHERE experiment_id = NEW.experiment_id)
+  OR (
+      NEW.pub_id IS NOT NULL
+      AND NEW.platform != (SELECT platform FROM content_publications WHERE pub_id = NEW.pub_id)
+  )
+BEGIN
+    SELECT RAISE(ABORT, 'Cross-platform experiment_assignments sample is forbidden');
+END;
+
+-- ============================================================================
 -- 4. experiment_evaluations (Interim & Single Final Evaluation per Experiment)
 -- ============================================================================
 CREATE TABLE experiment_evaluations (
@@ -199,7 +226,8 @@ CREATE TABLE experiment_evaluations (
     relative_lift REAL,
     statistical_summary_json TEXT NOT NULL,
     decision_snapshot_sha256 TEXT REFERENCES decision_input_snapshots(snapshot_sha256) ON DELETE RESTRICT,
-    evaluated_at TEXT NOT NULL
+    evaluated_at TEXT NOT NULL,
+    UNIQUE (evaluation_id, experiment_id)
 );
 
 CREATE UNIQUE INDEX uq_experiment_evaluations_single_final
@@ -242,7 +270,7 @@ END;
 CREATE TABLE experiment_conclusions (
     conclusion_id TEXT PRIMARY KEY,
     experiment_id TEXT NOT NULL UNIQUE REFERENCES experiments(experiment_id) ON DELETE RESTRICT,
-    evaluation_id TEXT NOT NULL REFERENCES experiment_evaluations(evaluation_id) ON DELETE RESTRICT,
+    evaluation_id TEXT NOT NULL,
     verdict TEXT NOT NULL CHECK(verdict IN ('treatment_wins', 'control_wins', 'inconclusive', 'invalid')),
     confidence_level TEXT NOT NULL CHECK(confidence_level IN ('low', 'medium', 'high')),
     summary TEXT NOT NULL,
@@ -257,6 +285,9 @@ CREATE TABLE experiment_conclusions (
     superseded_at TEXT,
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL,
+    FOREIGN KEY (evaluation_id, experiment_id)
+        REFERENCES experiment_evaluations(evaluation_id, experiment_id)
+        ON DELETE RESTRICT,
     CHECK(
         (adoption_status = 'pending_review'
             AND reviewed_by IS NULL AND reviewed_at IS NULL

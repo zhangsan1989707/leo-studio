@@ -15,11 +15,12 @@
 - 组件里一律用 `useTheme()` 取配色和字体（`const { COLORS, FONTS, glow } = useTheme()`），**不要直接 import `src/theme` 的 COLORS**，否则换风格时颜色不会跟着变。
 - 出图时，提示词后面接所选风格的 `imageSuffix`（见 `docs/styles.md`）。
 
-## 形式（已固化帧级音效 + 默认 BGM 标准）
+## 形式（已固化中文配音 + 帧级音效 + 默认 BGM 三轨标准）
 
-- **无配音**，由字幕 + 画面 + **帧级物理音效（Foley）+ 默认背景音乐《和乐府 - 千年之后》** 组成。
-- 默认 BGM 存放于 `public/bgm/和乐府 - 千年之后.mp3`（320kbps），由 `scripts/build_sfx.py` 自动以 `-21.0 dBFS` 铺底并配合重击微闪避混入成片；如需单期更换或关闭，可在 `script.json` 设置 `"bgm"` 或传 `--bgm <路径>` / `--no-bgm`。
-- **严禁交付静音成片**：必须通过 `npm run render -- <期>` 一键完成渲染 + 帧级音效与默认 BGM 混音封装（`scripts/build_sfx.py`）+ `ffprobe` 双流校验（`video` + `audio`）+ 双平台发布物料包生成（`scripts/build-publish-pack.ts`）。每个分集目录 `out/<期>/` 仅保留唯一一个最终成片 MP4（`<期>.mp4`）。
+- **必须含中文配音 + 帧级物理音效（Foley）+ 默认背景音乐《和乐府 - 千年之后》**，严禁交付无配音或无 BGM 的成片。
+- **默认中文配音**：由 `scripts/build_sfx.py` 自动调用 Edge-TTS（默认 `zh-CN-YunxiNeural`，语速 `+10%`，内置多音字纠偏与防截断智能语速对齐，本地缓存于 `public/voice/<期>/`），人声校准至 `-15.5 dBFS`；单期可在 `script.json` 设置 `"voice"` / `"rate"` 或传 `--voice` / `--rate` 覆写。
+- **默认背景音乐**：固定使用 `public/bgm/和乐府 - 千年之后.mp3`（320kbps），无缝 3s 等功率循环、片头 0.35s 淡入 + 片尾 2.8s 淡出，以 `-22.0 dBFS` 铺底并在人声发声时自动平滑侧链闪避约 `-6.5 dB`（同时 SFX 退让 `-4.5 dB`）；仅在显式指定 `--bgm <路径>` / `--no-bgm` 时覆写。
+- **严禁交付静音或少轨成片**：必须通过 `npm run render -- <期>` 一键完成渲染 + 中文配音/帧级音效/默认 BGM 三轨混音封装（`scripts/build_sfx.py`）+ `ffprobe` 双流校验（`video` + `audio`）+ 双平台发布物料包生成（`scripts/build-publish-pack.ts`）。每个分集目录 `out/<期>/` 仅保留唯一一个最终成片 MP4（`<期>.mp4`）。
 
 ## 画面规格
 
@@ -49,7 +50,7 @@
 
 ## 禁止事项
 
-- 不得交付无音轨或漏混默认 BGM（《和乐府 - 千年之后》）的成片（除非显式指定 `--no-bgm`）。
+- 不得交付无配音、无音轨或漏混默认 BGM（《和乐府 - 千年之后》）的成片（除非显式指定 `--no-voice` / `--no-bgm`）。
 - 不得在同一 `<Scene>` 内无条件叠放多个固定位组件（如 `<Stamp>`、`<Tag>`）：同一场景切换年份或标签时，必须先将旧组件淡出卸载（`opacity` 归零后卸载）再挂载新组件，或拆成两个不重叠的 `<Scene>`；由 `npm run check` 强制拦截。
 - 不得使用有版权的图片和字体。字体只用 npm 安装的 @fontsource（Noto Serif SC、Noto Sans SC、Cormorant Garamond、JetBrains Mono，均为 OFL）。
 - 不得让出图模型生成带文字、真人面孔、商标的图。

@@ -42,6 +42,10 @@ class LockOrderViolationError(GrowthDBError):
     """Raised when locks are acquired out of order (must be migration -> write -> BEGIN IMMEDIATE)."""
 
 
+class NestedTransactionError(GrowthDBError):
+    """Raised when the same thread attempts a nested write_tx() on the same database path."""
+
+
 class _ProcessAndThreadLock:
     """Re-entrant lock combining in-process threading.RLock and cross-process fcntl.flock."""
 
@@ -113,6 +117,10 @@ class GrowthDB:
     # same path in one process share the same RLock + flock coordinator.
     _registry_guard = threading.Lock()
     _lock_registry: dict[str, tuple[_ProcessAndThreadLock, _ProcessAndThreadLock]] = {}
+    # Thread-local set of canonical db_path strings currently inside write_tx().
+    # Prevents same-thread nested write transactions (both same-instance and
+    # different-instance on the same DB path) without cross-path false positives.
+    _active_write_tx_tls = threading.local()
 
     def __init__(
         self,
@@ -141,11 +149,11 @@ class GrowthDB:
     def _get_or_create_locks(
         cls, resolved_db_path: Path
     ) -> tuple[_ProcessAndThreadLock, _ProcessAndThreadLock]:
-        key = str(resolved_db_path)
+        lock_dir = resolved_db_path.parent
+        key = str(lock_dir)
         with cls._registry_guard:
             pair = cls._lock_registry.get(key)
             if pair is None:
-                lock_dir = resolved_db_path.parent
                 mig_lock = _ProcessAndThreadLock(lock_dir / MIGRATION_LOCK_FILENAME)
                 wrt_lock = _ProcessAndThreadLock(lock_dir / WRITE_LOCK_FILENAME)
                 pair = (mig_lock, wrt_lock)
@@ -157,6 +165,14 @@ class GrowthDB:
 
     def _inc_thread_depth(self, attr: str, delta: int) -> None:
         setattr(self._tls, attr, self._thread_depth(attr) + delta)
+
+    @classmethod
+    def _active_write_tx_paths(cls) -> set[str]:
+        paths = getattr(cls._active_write_tx_tls, "paths", None)
+        if paths is None:
+            paths = set()
+            cls._active_write_tx_tls.paths = paths
+        return paths
 
     @contextlib.contextmanager
     def migration_lock(self) -> Iterator[None]:
@@ -227,12 +243,24 @@ class GrowthDB:
         """Execute a serialized write transaction: write_lock -> BEGIN IMMEDIATE -> COMMIT/ROLLBACK.
 
         Guarantees:
+        - Rejects same-thread nested write_tx() on the same canonical DB path immediately
+          with NestedTransactionError (prevents self-deadlock / busy_timeout wait).
         - Acquires in-process RLock + cross-process fcntl.flock before opening transaction.
         - Uses BEGIN IMMEDIATE with bounded exponential-backoff retries on transient SQLite lock errors.
         - Rolls back on ANY BaseException (including KeyboardInterrupt / SystemExit).
-        - Reliably closes the SQLite connection and releases all locks before propagating exceptions.
+        - Reliably cleans up thread-local transaction state, closes the SQLite connection,
+          and releases all locks before propagating exceptions.
         """
+        canonical_path = str(self.db_path)
+        active_paths = self._active_write_tx_paths()
+        if canonical_path in active_paths:
+            raise NestedTransactionError(
+                f"Nested write_tx() detected on the same thread for database {canonical_path}. "
+                "Same-thread nested write transactions are not supported."
+            )
+
         with self.write_lock():
+            active_paths.add(canonical_path)
             conn: Optional[sqlite3.Connection] = None
             try:
                 # Acquire connection and BEGIN IMMEDIATE with bounded retries
@@ -263,6 +291,7 @@ class GrowthDB:
                     if conn.in_transaction:
                         conn.execute("COMMIT;")
             finally:
+                active_paths.discard(canonical_path)
                 if conn is not None:
                     if conn.in_transaction:
                         try:

@@ -1,7 +1,7 @@
 """Leo Studio 2.0 Growth Data Warehouse Infrastructure (S1.2)."""
 
 from .constants import ASSET_TYPES, LENGTH_BUCKETS, OBS_WINDOWS, PLATFORMS
-from .db import GrowthDB, GrowthDBError, LockOrderViolationError
+from .db import GrowthDB, GrowthDBError, LockOrderViolationError, NestedTransactionError
 from .migrations import (
     MigrationChecksumMismatchError,
     MigrationError,
@@ -57,6 +57,7 @@ __all__ = [
     "MigrationRecord",
     "MigrationRunner",
     "MigrationSpec",
+    "NestedTransactionError",
     "OBS_WINDOWS",
     "PLATFORMS",
     "RESOURCE_CONSTRAINTS_JSON_SCHEMA",

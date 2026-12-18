@@ -1,21 +1,34 @@
-"""SQLite Online Backup, SHA-256 Manifest, and Verified Restore Service (S1.2.3).
+"""SQLite Online Backup, SHA-256 Manifest, and Verified Restore Service (S1.2.3 / S1.2.4).
 
-Design guarantees:
+Design guarantees & operational constraints:
 - Uses SQLite Online Backup API (`sqlite3.Connection.backup`) so live WAL
   databases are copied consistently without WAL frame corruption.
 - Stages every backup in a temporary directory and runs SHA-256 + `PRAGMA integrity_check`
   before atomically publishing to the final backup directory.
 - Never overwrites an existing valid backup if a new backup fails or targets an existing ID.
-- Pre-restore verification validates `manifest.json`, file existence, size, and SHA-256.
-- Restores to a staging file first, verifies `PRAGMA integrity_check` + `PRAGMA foreign_key_check`,
-  atomically promotes to the target path (cleaning stale target `-wal`/`-shm` sidecars),
-  and runs a final post-restore `PRAGMA integrity_check` on the promoted target.
+- Pre-restore verification validates `manifest.json`, file existence, size, SHA-256,
+  `PRAGMA integrity_check`, and `PRAGMA foreign_key_check`.
+- Overwrite restore acquires `migration_lock -> write_lock` on the target DB's GrowthDB
+  coordinator, checks SQLite writer lock + `PRAGMA wal_checkpoint(TRUNCATE)` `(busy, log, checkpointed)`
+  results, creates and verifies an emergency backup of the original DB, stages & verifies
+  the replacement in the target directory, atomically replaces the DB, cleans stale sidecars
+  only AFTER replacement, and runs post-restore integrity + foreign-key verification.
+- On replace or post-restore failure, rollback copies the emergency backup into an independent
+  rollback staging file (never directly consuming the emergency backup), verifies it, and
+  atomically restores it. If rollback fails, ALL files (target, emergency backup, staging files,
+  sidecars) are preserved untouched for manual recovery.
+- IMPORTANT LIMITATION: `fcntl.flock` is an advisory lock for processes following the GrowthDB
+  protocol, and in SQLite WAL mode `BEGIN IMMEDIATE` / `BEGIN EXCLUSIVE` cannot prove that zero
+  external read connections exist. Therefore, this tool does NOT claim arbitrary live online
+  overwrite safety; production overwrite restores MUST still be performed offline with active
+  services stopped.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
 import sqlite3
 import tempfile
@@ -72,6 +85,95 @@ def _sha256_file(path: Path) -> str:
         for chunk in iter(lambda: f.read(1024 * 1024), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def _fsync_file(path: Path) -> None:
+    fd = os.open(str(path), os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def _atomic_replace(src: Path, dst: Path) -> None:
+    """Atomically replace dst with src (isolated helper for deterministic fault-injection testing)."""
+    src.replace(dst)
+
+
+def _cleanup_wal_sidecars(db_path: Path) -> None:
+    for suffix in ("-wal", "-shm"):
+        sidecar = Path(str(db_path) + suffix)
+        if sidecar.exists():
+            sidecar.unlink()
+
+
+def _prepare_target_for_overwrite(target_path: Path) -> None:
+    """Verify no external SQLite writer/WAL reader pins the target DB and checkpoint WAL cleanly.
+
+    Note on SQLite WAL locking semantics:
+    - GrowthDB's `migration_lock -> write_lock` coordinates processes using GrowthDB.
+    - For external connections that bypassed GrowthDB, `BEGIN IMMEDIATE` detects active
+      SQLite writers, and `PRAGMA wal_checkpoint(TRUNCATE)` inspects `(busy, log, checkpointed)`
+      to detect active readers/writers holding WAL frames. In WAL mode, neither `BEGIN IMMEDIATE`
+      nor `BEGIN EXCLUSIVE` can guarantee zero external readers exist after connection close;
+      production overwrite restores must therefore still be performed offline.
+    """
+    conn: Optional[sqlite3.Connection] = None
+    try:
+        conn = sqlite3.connect(str(target_path), timeout=0.1, isolation_level=None)
+        conn.execute("PRAGMA busy_timeout = 100;")
+        try:
+            conn.execute("BEGIN IMMEDIATE;")
+            conn.execute("ROLLBACK;")
+        except sqlite3.OperationalError as exc:
+            raise RestoreError(
+                f"Cannot safely overwrite target database {target_path}: active SQLite writer "
+                f"detected outside GrowthDB lock protocol ({exc}). Stop all processes accessing "
+                "the database and retry offline."
+            ) from exc
+
+        ckpt = conn.execute("PRAGMA wal_checkpoint(TRUNCATE);").fetchone()
+        if ckpt is None or len(ckpt) < 3:
+            raise RestoreError(
+                f"Cannot safely overwrite target database {target_path}: unexpected "
+                f"PRAGMA wal_checkpoint(TRUNCATE) result: {ckpt!r}"
+            )
+        busy, log_frames, checkpointed_frames = int(ckpt[0]), int(ckpt[1]), int(ckpt[2])
+        if busy != 0:
+            raise RestoreError(
+                f"Cannot safely overwrite target database {target_path}: WAL checkpoint blocked "
+                f"by active connection (busy={busy}, log={log_frames}, "
+                f"checkpointed={checkpointed_frames}). Stop all processes accessing the database "
+                "and retry offline."
+            )
+        if log_frames > 0 and checkpointed_frames < log_frames:
+            raise RestoreError(
+                f"Cannot safely overwrite target database {target_path}: incomplete WAL checkpoint "
+                f"(busy={busy}, log={log_frames}, checkpointed={checkpointed_frames}). "
+                "Refusing to overwrite."
+            )
+    except RestoreError:
+        raise
+    except sqlite3.Error as exc:
+        raise RestoreError(
+            f"Cannot safely prepare target database {target_path} for overwrite: {exc}"
+        ) from exc
+    finally:
+        if conn is not None:
+            if conn.in_transaction:
+                try:
+                    conn.execute("ROLLBACK;")
+                except sqlite3.Error:
+                    pass
+            conn.close()
+
+    wal_sidecar = Path(str(target_path) + "-wal")
+    if wal_sidecar.exists() and wal_sidecar.stat().st_size > 0:
+        raise RestoreError(
+            f"Cannot safely overwrite target database {target_path}: WAL sidecar {wal_sidecar} "
+            f"still has {wal_sidecar.stat().st_size} bytes after TRUNCATE checkpoint, indicating "
+            "an active connection. Refusing to overwrite."
+        )
 
 
 def _collect_db_metadata(db_path: Path) -> tuple[Optional[str], str, Dict[str, int], int]:
@@ -236,49 +338,154 @@ class GrowthBackupManager:
         *,
         overwrite: bool = False,
     ) -> BackupManifest:
-        """Verify a backup and restore it cleanly to target_db_path with post-restore integrity_check."""
+        """Verify a backup and restore it cleanly under GrowthDB locks with rollback protection.
+
+        Operational constraint: production overwrite restores must still be performed offline
+        with active services stopped; advisory flock + WAL checkpoint checks cannot prevent
+        arbitrary external processes from opening the file during the replace window.
+        """
+        # 1. Pre-restore verification of backup manifest, size, SHA-256, integrity & foreign keys
         manifest = self.verify_backup(backup_dir)
         source_file = Path(backup_dir).resolve() / manifest.backup_filename
         target_path = Path(target_db_path).resolve()
 
+        # 2. Enforce default overwrite=False gate before creating directories or locks
         if target_path.exists() and not overwrite:
             raise RestoreError(
                 f"Target database already exists and overwrite=False: {target_path}"
             )
 
         target_path.parent.mkdir(parents=True, exist_ok=True)
-        staged_target = target_path.parent / f".restore_tmp_{uuid.uuid4().hex[:8]}_{target_path.name}"
+        target_db = GrowthDB(target_path)
 
-        try:
-            shutil.copy2(source_file, staged_target)
+        # 3. Acquire target DB locks in strict order: migration_lock -> write_lock
+        with target_db.migration_lock():
+            with target_db.write_lock():
+                target_existed = target_path.exists()
+                if target_existed and not overwrite:
+                    raise RestoreError(
+                        f"Target database already exists and overwrite=False: {target_path}"
+                    )
 
-            # Verify staged copy before touching target_path
-            _, staged_integrity, _, staged_fk_errors = _collect_db_metadata(staged_target)
-            if staged_integrity != "ok":
-                raise RestoreError(f"Staged restore failed PRAGMA integrity_check: {staged_integrity}")
-            if staged_fk_errors > 0:
-                raise RestoreError(f"Staged restore failed PRAGMA foreign_key_check: {staged_fk_errors}")
+                emergency_backup: Optional[Path] = None
+                staged_target = (
+                    target_path.parent / f".restore_tmp_{uuid.uuid4().hex[:8]}_{target_path.name}"
+                )
+                replace_attempted = False
+                preserve_scene_on_rollback_failure = False
 
-            # Clean stale WAL/SHM sidecars if replacing an existing target
-            for suffix in ("-wal", "-shm"):
-                sidecar = Path(str(target_path) + suffix)
-                if sidecar.exists():
-                    sidecar.unlink()
+                try:
+                    # 4. If overwriting an existing DB, check external locks & checkpoint WAL
+                    if target_existed:
+                        _prepare_target_for_overwrite(target_path)
 
-            staged_target.replace(target_path)
+                        # 5. Create and verify emergency backup of original DB before touching target
+                        emergency_backup = (
+                            target_path.parent
+                            / f".pre_restore_{uuid.uuid4().hex[:8]}_{target_path.name}"
+                        )
+                        shutil.copy2(target_path, emergency_backup)
+                        _fsync_file(emergency_backup)
+                        _, em_integrity, _, em_fk_errors = _collect_db_metadata(emergency_backup)
+                        if em_integrity != "ok":
+                            raise RestoreError(
+                                f"Emergency backup of original DB failed PRAGMA integrity_check: "
+                                f"{em_integrity}"
+                            )
+                        if em_fk_errors > 0:
+                            raise RestoreError(
+                                f"Emergency backup of original DB failed PRAGMA foreign_key_check: "
+                                f"{em_fk_errors} errors"
+                            )
 
-            # Post-restore verification on the final target path
-            _, final_integrity, _, final_fk_errors = _collect_db_metadata(target_path)
-            if final_integrity != "ok":
-                raise RestoreError(f"Post-restore PRAGMA integrity_check failed: {final_integrity}")
-            if final_fk_errors > 0:
-                raise RestoreError(f"Post-restore PRAGMA foreign_key_check failed: {final_fk_errors}")
+                    # 6. Stage backup in target directory, fsync, and verify before replacing
+                    shutil.copy2(source_file, staged_target)
+                    _fsync_file(staged_target)
+                    _, staged_integrity, _, staged_fk_errors = _collect_db_metadata(staged_target)
+                    if staged_integrity != "ok":
+                        raise RestoreError(
+                            f"Staged restore failed PRAGMA integrity_check: {staged_integrity}"
+                        )
+                    if staged_fk_errors > 0:
+                        raise RestoreError(
+                            f"Staged restore failed PRAGMA foreign_key_check: {staged_fk_errors}"
+                        )
 
-            return manifest
-        except BaseException:
-            if staged_target.exists():
-                staged_target.unlink()
-            raise
+                    # 7. Atomically replace target DB; clean stale WAL/SHM only AFTER replacement
+                    replace_attempted = True
+                    _atomic_replace(staged_target, target_path)
+                    _cleanup_wal_sidecars(target_path)
+
+                    # 8. Post-restore verification on the final target path
+                    _, final_integrity, _, final_fk_errors = _collect_db_metadata(target_path)
+                    if final_integrity != "ok":
+                        raise RestoreError(
+                            f"Post-restore PRAGMA integrity_check failed: {final_integrity}"
+                        )
+                    if final_fk_errors > 0:
+                        raise RestoreError(
+                            f"Post-restore PRAGMA foreign_key_check failed: {final_fk_errors}"
+                        )
+
+                    # 10. Clean up emergency backup ONLY after final verification succeeds
+                    if emergency_backup is not None and emergency_backup.exists():
+                        emergency_backup.unlink()
+                    return manifest
+
+                except BaseException as restore_exc:
+                    # 9. Rollback using an independent staging copy (never consume emergency_backup)
+                    if replace_attempted and emergency_backup is not None and emergency_backup.exists():
+                        rollback_staged = (
+                            target_path.parent
+                            / f".rollback_tmp_{uuid.uuid4().hex[:8]}_{target_path.name}"
+                        )
+                        try:
+                            shutil.copy2(emergency_backup, rollback_staged)
+                            _fsync_file(rollback_staged)
+                            _, rb_stg_int, _, rb_stg_fk = _collect_db_metadata(rollback_staged)
+                            if rb_stg_int != "ok" or rb_stg_fk > 0:
+                                raise RestoreError(
+                                    f"Rollback staging verification failed: "
+                                    f"integrity={rb_stg_int}, fk_errors={rb_stg_fk}"
+                                )
+                            _atomic_replace(rollback_staged, target_path)
+                            _cleanup_wal_sidecars(target_path)
+                            _, rb_fin_int, _, rb_fin_fk = _collect_db_metadata(target_path)
+                            if rb_fin_int != "ok" or rb_fin_fk > 0:
+                                raise RestoreError(
+                                    f"Post-rollback verification failed: "
+                                    f"integrity={rb_fin_int}, fk_errors={rb_fin_fk}"
+                                )
+                        except BaseException as rb_exc:
+                            preserve_scene_on_rollback_failure = True
+                            preserved = [
+                                f"target={target_path}",
+                                f"emergency_backup={emergency_backup}",
+                                f"staged_restore={staged_target} (exists={staged_target.exists()})",
+                                f"rollback_staged={rollback_staged} (exists={rollback_staged.exists()})",
+                            ]
+                            raise RestoreError(
+                                f"Restore failed ({restore_exc}) AND rollback failed ({rb_exc}). "
+                                "All recovery artifacts have been preserved untouched for manual "
+                                f"intervention: {', '.join(preserved)}"
+                            ) from restore_exc
+                        else:
+                            # Rollback verified clean: remove temp & emergency files, report error
+                            if staged_target.exists():
+                                staged_target.unlink()
+                            if emergency_backup.exists():
+                                emergency_backup.unlink()
+                            raise RestoreError(
+                                f"Restore failed ({restore_exc}); original database was safely "
+                                f"rolled back and verified at {target_path}."
+                            ) from restore_exc
+
+                    if not preserve_scene_on_rollback_failure:
+                        if staged_target.exists():
+                            staged_target.unlink()
+                        if not replace_attempted and emergency_backup is not None and emergency_backup.exists():
+                            emergency_backup.unlink()
+                    raise
 
     def list_backups(self) -> List[BackupManifest]:
         if not self.backup_root.exists():

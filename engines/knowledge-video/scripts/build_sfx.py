@@ -1,33 +1,32 @@
 #!/opt/homebrew/bin/python3.13
 """
-知识短视频引擎 · 通用帧级音效（Foley）+ 默认 BGM 混音与无损封装脚本
-====================================================================
+知识短视频引擎 · 全自动中文配音 + 帧级物理音效（Foley）+ 默认 BGM 混音与无损封装脚本
+==================================================================================
 核心规范（已固化进 engines/knowledge-video 生产流）：
-1. 无配音 + 帧级物理拟音 + 默认背景音乐《和乐府 - 千年之后》：
+1. 默认三轨齐全：中文配音（Edge-TTS zh-CN-YunxiNeural）+ 帧级物理拟音 + 默认背景音乐《和乐府 - 千年之后》：
+   - 默认自动逐 beat 合成中文旁白配音（带本地缓存、多音字纠偏、防截断智能语速对齐）；
+     支持通过 --voice <音色> / --rate <语速> 或 script.json 的 "voice" / "rate" 覆写，或 --no-voice 关闭。
    - 默认自动混入引擎内置 BGM（public/bgm/和乐府 - 千年之后.mp3），支持通过
-     --bgm <路径> 或 script.json 的 "bgm" 字段覆写，或 --no-bgm 输出纯音效版。
-2. 四层自动混音架构：
+     --bgm <路径> 或 script.json 的 "bgm" 字段覆写，或 --no-bgm 关闭。
+2. 五层专业混音架构：
+   - Layer V（中文配音层）：逐 beat 精确对齐 timing.json 时间窗，80Hz 高通去闷 + 3.2kHz 清晰度提亮
+     + 温和动态压缩，RMS 校准至 -15.5 dBFS，确保字字清晰不截断。
    - Layer A（通用节拍层）：读取 episodes/<id>/script.json + timing.json，自动为每个
-     beat 切换、数字/统计读数、emphasis 金句冲击生成清晰触感音效（任何新期零配置即可生效）。
-   - Layer B（分集物理碰撞层）：支持读取 episodes/<id>/sfx.json 自定义事件，并内置
-     各期专属的画面物体碰撞/打击/流动/锁死声效编排（200–280+ 个声音事件）。
-   - Layer C（音效母带动态控制）：总线轻度软限幅 + RMS 响度校准（目标 RMS -16.5 dBFS，
-     Peak -1.0 dBFS），确保每个碰撞与打击都清晰有质感。
-   - Layer D（默认 BGM 混音与微闪避）：将《和乐府 - 千年之后》校准至 -21.0 dBFS（无缝循环
-     / 片头 0.35s 淡入 + 片尾 2.8s 淡出），在大重击时自动轻度闪避约 2.5 dB，总总线限幅
-     在 -1.0 dBFS 以内，兼顾音乐氛围与碰撞穿透力。
+     beat 切换、数字/统计读数、emphasis 金句冲击生成清晰触感音效。
+   - Layer B（分集物理碰撞层）：支持 episodes/<id>/sfx.json 及内置 001–015 全系列画面专属拟音。
+   - Layer C（音效母带与人声退让）：有配音时 SFX 校准至 -20.5 dBFS，且人声发声时轻度退让 -4.5 dB。
+   - Layer D（默认 BGM 混音与双源侧链闪避）：《和乐府 - 千年之后》无缝 3s 等功率循环、片头 0.35s 淡入
+     与片尾 2.8s 淡出，有配音时基准 -22.0 dBFS，人声发声时平滑闪避约 -6.5 dB（句间自然回弹）、
+     大重击时轻度微闪避 -2.0 dB，总总线砖墙限幅在 -1.0 dBFS 以内。
 3. 交付唯一成片：支持从 <id>_raw.mp4 封装或直接原地升级 <id>.mp4 音轨，封装完毕自动
    清理 _raw.mp4 与 _sfx_tmp.wav，并通过 ffprobe 校验双流完整。
-
-用法：
-  /opt/homebrew/bin/python3.13 scripts/build_sfx.py 006-berkson-paradox
-  /opt/homebrew/bin/python3.13 scripts/build_sfx.py --no-bgm 006
-  /opt/homebrew/bin/python3.13 scripts/build_sfx.py --bgm /path/to/track.mp3 006
 """
 
 from __future__ import annotations
 
 import argparse
+import asyncio
+import hashlib
 import json
 import math
 import re
@@ -36,24 +35,54 @@ import subprocess
 import sys
 from pathlib import Path
 
+import edge_tts
 import numpy as np
 import soundfile as sf
 from scipy import signal
 
 SR = 44100
-REPO_ROOT = Path("/Users/USER/project/leo-studio")
+ENG_DIR = Path(__file__).resolve().parent.parent
+REPO_ROOT = ENG_DIR.parent.parent
 SFX_DIR = REPO_ROOT / "public" / "sfx"
-ENG_DIR = REPO_ROOT / "engines" / "knowledge-video"
 EPISODES_DIR = ENG_DIR / "episodes"
 OUT_DIR = ENG_DIR / "out"
 
 DEFAULT_BGM_NAME = "和乐府 - 千年之后"
 DEFAULT_BGM_PATH = ENG_DIR / "public" / "bgm" / "和乐府 - 千年之后.mp3"
-FALLBACK_BGM_PATH = Path("/Users/USER/Music/MusicLibrary/bgm/和乐府 - 千年之后.mp3")
+FALLBACK_BGM_PATH = Path.home() / "Music" / "MusicLibrary" / "bgm" / "和乐府 - 千年之后.mp3"
 
-TARGET_RMS_DB = -16.5
-BGM_TARGET_RMS_DB = -21.0
+VOICE_CACHE_DIR = ENG_DIR / "public" / "voice"
+DEFAULT_VOICE = "zh-CN-YunxiNeural"
+DEFAULT_VOICE_RATE = "+10%"
+
+VOICE_TARGET_RMS_DB = -15.5
+SFX_SILENT_RMS_DB = -16.5
+SFX_WITH_VOICE_RMS_DB = -20.5
+BGM_SILENT_RMS_DB = -21.0
+BGM_WITH_VOICE_RMS_DB = -22.0
 TARGET_PEAK_DB = -1.0
+
+POLYPHONE_TTS_MAP: dict[str, str] = {
+    "一行人": "一行人",
+    "重装步兵": "重装步兵",
+    "一行": "一航",
+    "两行": "两航",
+    "三行": "三航",
+    "每行": "每航",
+    "换行": "换航",
+    "命令行": "命令航",
+    "重跑": "崇跑",
+    "重来": "崇来",
+    "重试": "崇试",
+    "重写": "崇写",
+    "重做": "崇做",
+    "重连": "崇连",
+    "重排": "崇排",
+    "调参": "条参",
+    "调优": "条优",
+    "调教": "条教",
+    "调好": "条好",
+}
 
 
 def _find_bin(name: str) -> str:
@@ -250,20 +279,215 @@ def synth_morph_sweep(dur: float = 1.5, seed: int = 11) -> np.ndarray:
     return st / (np.max(np.abs(st)) + 1e-9) * 0.82
 
 
-def master_level(buf: np.ndarray) -> np.ndarray:
-    """
-    面向手机外放与平台 BGM 叠加的纯音效母带处理：
-    1. 温和总线动态压缩（软限幅），把小音量碰撞/点击抬到清晰可听区间，防止单个大鼓压死全场。
-    2. 按 RMS 校准到 TARGET_RMS_DB，再安全限幅在 TARGET_PEAK_DB 以内。
-    """
+def synth_curve_glide(dur: float = 2.8, seed: int = 19) -> np.ndarray:
+    """双 S 曲线绘制声：双声部平滑上扬轨迹 + 轻微纸笔沙沙质感。"""
+    rng = np.random.default_rng(seed)
+    n = int(SR * dur)
+    t = np.linspace(0, dur, n, endpoint=False)
+    u = t / dur
+    s1 = 1.0 / (1.0 + np.exp(-(u - 0.42) * 8.5))
+    s2 = 1.0 / (1.0 + np.exp(-(u - 0.58) * 8.5))
+    f_gold = 330.0 + 330.0 * s1
+    f_blue = 246.94 + 246.94 * s2
+    env = np.sin(np.pi * u) ** 0.65
+    g_wave = np.sin(2 * np.pi * np.cumsum(f_gold) / SR) * env * 0.45
+    b_wave = np.sin(2 * np.pi * np.cumsum(f_blue) / SR) * env * 0.35
+    chalk = signal.sosfilt(signal.butter(3, [2200, 5800], "bandpass", fs=SR, output="sos"), rng.standard_normal(n)) * env * 0.16
+    st = np.column_stack([g_wave * 0.75 + b_wave * 0.35 + chalk, g_wave * 0.35 + b_wave * 0.75 + chalk])
+    return st / (np.max(np.abs(st)) + 1e-9) * 0.65
+
+
+def synth_sonar_pulse(freq: float = 523.25, dur: float = 0.36) -> np.ndarray:
+    """中心枢纽重复计数雷达脉冲声。"""
+    n = int(SR * dur)
+    t = np.linspace(0, dur, n, endpoint=False)
+    env = (1.0 - np.exp(-t * 180.0)) * np.exp(-t * 9.5)
+    ping = (np.sin(2 * np.pi * freq * t) * 0.7 + np.sin(2 * np.pi * freq * 2.0 * t) * 0.25) * env
+    sub = np.sin(2 * np.pi * 110.0 * t) * np.exp(-t * 28.0) * 0.45
+    sig = ping + sub
+    return sig / (np.max(np.abs(sig)) + 1e-9) * 0.85
+
+
+def clean_beat_speech_text(lines: list[str], overrides: dict[str, str] | None = None) -> str:
+    """将字幕文本清理为自然口语朗读文本（处理序号、括号、多音字），不改动字幕原文。"""
+    text = "".join(str(x).strip() for x in lines if str(x).strip())
+    for sym, spoken in (("①", "第一，"), ("②", "第二，"), ("③", "第三，"), ("④", "第四，"), ("⑤", "第五，")):
+        text = text.replace(sym, spoken)
+    text = text.replace("「", "").replace("」", "").replace("《", "").replace("》", "")
+    text = re.sub(r"\s+", " ", text).strip()
+    merged = dict(POLYPHONE_TTS_MAP)
+    if isinstance(overrides, dict):
+        for k, v in overrides.items():
+            if str(k).strip() and str(v).strip():
+                merged[str(k).strip()] = str(v).strip()
+    if merged and text:
+        keys = sorted(merged.keys(), key=len, reverse=True)
+        pat = re.compile("|".join(re.escape(k) for k in keys))
+        text = pat.sub(lambda m: merged[m.group(0)], text)
+    return text
+
+
+def _decode_audio_mono(path: Path, tempo: float = 1.0) -> np.ndarray:
+    """用 ffmpeg 将任意音频解码为 44.1kHz float64 单声道，支持无变调 atempo 变速。"""
+    ffmpeg = _find_bin("ffmpeg")
+    cmd = [ffmpeg, "-v", "error", "-i", str(path)]
+    if abs(tempo - 1.0) >= 0.015:
+        filters: list[str] = []
+        rem = max(0.5, tempo)
+        while rem > 2.0:
+            filters.append("atempo=2.0")
+            rem /= 2.0
+        while rem < 0.5:
+            filters.append("atempo=0.5")
+            rem /= 0.5
+        filters.append(f"atempo={rem:.4f}")
+        cmd.extend(["-af", ",".join(filters)])
+    cmd.extend(["-f", "f32le", "-acodec", "pcm_f32le", "-ar", str(SR), "-ac", "1", "pipe:1"])
+    raw = subprocess.check_output(cmd)
+    return np.frombuffer(raw, dtype=np.float32).astype(np.float64)
+
+
+def _trim_silence(mono: np.ndarray, thresh: float = 0.006, pad_ms: float = 18.0) -> np.ndarray:
+    """裁掉 TTS 首尾数字静音，保留极短自然起止气口。"""
+    if len(mono) == 0:
+        return mono
+    nz = np.where(np.abs(mono) > thresh)[0]
+    if len(nz) == 0:
+        return mono
+    pad = int(SR * pad_ms / 1000.0)
+    s = max(0, int(nz[0]) - pad)
+    e = min(len(mono), int(nz[-1]) + pad)
+    return mono[s:e]
+
+
+async def _synth_edge_tts_batch(jobs: list[tuple[str, Path, str, str]]) -> None:
+    """并发 4 路调用 Edge-TTS 合成缺失或变更的 beat 配音。"""
+    sem = asyncio.Semaphore(4)
+
+    async def _one(text: str, out_mp3: Path, voice: str, rate: str) -> None:
+        async with sem:
+            last_err: Exception | None = None
+            for attempt in range(1, 4):
+                try:
+                    comm = edge_tts.Communicate(text, voice=voice, rate=rate)
+                    await comm.save(str(out_mp3))
+                    if out_mp3.exists() and out_mp3.stat().st_size > 200:
+                        return
+                except Exception as exc:
+                    last_err = exc
+                    await asyncio.sleep(0.8 * attempt)
+            raise RuntimeError(f"Edge-TTS 合成失败 ({out_mp3.name}): {last_err}")
+
+    await asyncio.gather(*(_one(t, p, v, r) for t, p, v, r in jobs))
+
+
+def build_voice_track(
+    ep_id: str,
+    script: dict,
+    beats_list: list[dict],
+    n_samples: int,
+    voice: str,
+    rate: str,
+) -> tuple[np.ndarray, int, int]:
+    """生成逐 beat 精确对齐的中文人声旁白轨（立体声居中的清晰纪录片人声）。"""
+    cache_dir = VOICE_CACHE_DIR / ep_id
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    meta_path = cache_dir / "cache.json"
+    cache_meta: dict[str, str] = {}
+    if meta_path.exists():
+        try:
+            cache_meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        except Exception:
+            cache_meta = {}
+
+    script_by_id = {b["id"]: b for b in script.get("beats", [])}
+    ep_overrides = script.get("ttsOverrides") if isinstance(script.get("ttsOverrides"), dict) else {}
+
+    beat_specs: list[tuple[dict, str, Path, str]] = []
+    to_synth: list[tuple[str, Path, str, str]] = []
+
+    for b in beats_list:
+        bid = b["id"]
+        sb = script_by_id.get(bid, {})
+        overrides = dict(ep_overrides)
+        if isinstance(sb.get("ttsOverrides"), dict):
+            overrides.update(sb["ttsOverrides"])
+        spoken = clean_beat_speech_text(sb.get("lines", []), overrides)
+        if not spoken:
+            continue
+        sig = hashlib.sha1(f"{voice}|{rate}|{spoken}".encode("utf-8")).hexdigest()[:16]
+        mp3_path = cache_dir / f"{bid}.mp3"
+        beat_specs.append((b, spoken, mp3_path, sig))
+        if cache_meta.get(bid) != sig or not mp3_path.exists() or mp3_path.stat().st_size < 200:
+            to_synth.append((spoken, mp3_path, voice, rate))
+
+    if to_synth:
+        print(f"[{ep_id}] 🎙️ 正在合成 {len(to_synth)}/{len(beat_specs)} 句中文配音（{voice} / {rate}）...")
+        asyncio.run(_synth_edge_tts_batch(to_synth))
+        for b, _, _, sig in beat_specs:
+            cache_meta[b["id"]] = sig
+        meta_path.write_text(json.dumps(cache_meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    else:
+        print(f"[{ep_id}] ⚡ 复用已缓存的 {len(beat_specs)} 句中文配音（{voice} / {rate}）")
+
+    voice_mono = np.zeros(n_samples, dtype=np.float64)
+    tempo_adjusted = 0
+
+    for b, _, mp3_path, _ in beat_specs:
+        t0 = float(b["startSec"])
+        dur = float(b["durationSec"])
+        avail = max(0.35, dur - 0.14)
+
+        raw_clip = _trim_silence(_decode_audio_mono(mp3_path, tempo=1.0))
+        clip_dur = len(raw_clip) / SR
+
+        if clip_dur > avail:
+            ratio = min(1.45, (clip_dur / avail) * 1.02)
+            raw_clip = _trim_silence(_decode_audio_mono(mp3_path, tempo=ratio))
+            tempo_adjusted += 1
+
+        max_len = int(round((dur - 0.08) * SR))
+        if len(raw_clip) > max_len:
+            raw_clip = raw_clip[:max_len].copy()
+        if len(raw_clip) > int(0.02 * SR):
+            fi = int(0.008 * SR)
+            fo = int(0.015 * SR)
+            raw_clip[:fi] *= np.linspace(0.0, 1.0, fi)
+            raw_clip[-fo:] *= np.linspace(1.0, 0.0, fo)
+
+        start = int(round((t0 + 0.05) * SR))
+        if start < n_samples:
+            end = min(n_samples, start + len(raw_clip))
+            voice_mono[start:end] += raw_clip[: end - start]
+
+    if float(np.max(np.abs(voice_mono))) > 1e-6:
+        hp = signal.butter(2, 80.0, "highpass", fs=SR, output="sos")
+        voice_mono = signal.sosfilt(hp, voice_mono)
+        pres = signal.sosfilt(signal.butter(2, [2400.0, 4800.0], "bandpass", fs=SR, output="sos"), voice_mono)
+        voice_mono = voice_mono + pres * 0.18
+        pk = float(np.max(np.abs(voice_mono))) + 1e-12
+        voice_mono = np.tanh((voice_mono / pk) * 1.45) / np.tanh(1.45)
+        active = np.abs(voice_mono) > 0.015
+        active_rms = float(np.sqrt(np.mean(voice_mono[active] ** 2))) if np.any(active) else float(np.sqrt(np.mean(voice_mono ** 2)))
+        target_rms = 10.0 ** (VOICE_TARGET_RMS_DB / 20.0)
+        voice_mono = voice_mono * min(target_rms / (active_rms + 1e-12), 4.0)
+        v_lim = 10.0 ** (-2.0 / 20.0)
+        v_pk = float(np.max(np.abs(voice_mono)))
+        if v_pk > v_lim:
+            voice_mono = v_lim * np.tanh(voice_mono / v_lim * 1.1) / np.tanh(1.1)
+
+    voice_stereo = np.column_stack([voice_mono, voice_mono])
+    return voice_stereo, len(beat_specs), tempo_adjusted
+
+
+def master_level(buf: np.ndarray, target_rms_db: float = SFX_SILENT_RMS_DB) -> np.ndarray:
+    """帧级音效总线母带处理：温和软压缩 + RMS 校准 + 防削波限幅。"""
     if float(np.max(np.abs(buf))) < 1e-9:
         return buf
 
-    # 先归一化峰值到 1.0，再做温和软压缩抬升细节动态
     x = buf / (float(np.max(np.abs(buf))) + 1e-12)
     x = np.tanh(x * 2.4) / np.tanh(2.4)
 
-    # 按有效发声段（>-45 dBFS）计算感知响度，避免静音段拉偏增益
     energy = np.mean(x ** 2, axis=1)
     active = energy > (10.0 ** (-45.0 / 10.0))
     if np.any(active):
@@ -271,18 +495,16 @@ def master_level(buf: np.ndarray) -> np.ndarray:
     else:
         active_rms = float(np.sqrt(np.mean(energy)))
 
-    target_rms = 10.0 ** (TARGET_RMS_DB / 20.0)
+    target_rms = 10.0 ** (target_rms_db / 20.0)
     gain = min(target_rms / (active_rms + 1e-12), 2.8)
     x = x * gain
 
-    # 最终防削波砖墙软限幅（-1.0 dBFS）
     peak_lim = 10.0 ** (TARGET_PEAK_DB / 20.0)
     pk = float(np.max(np.abs(x)))
     if pk > peak_lim:
         x = peak_lim * np.tanh(x / peak_lim * 1.15) / np.tanh(1.15)
         x = np.clip(x, -peak_lim, peak_lim)
 
-    # 极短头尾防爆音淡入淡出
     fi, fo = int(0.025 * SR), int(0.22 * SR)
     x[:fi] *= np.linspace(0, 1, fi)[:, None]
     x[-fo:] *= np.linspace(1, 0, fo)[:, None]
@@ -312,7 +534,7 @@ def resolve_bgm_path(script: dict, bgm_override: str | None = None, disable_bgm:
     raise FileNotFoundError(f"找不到默认背景音乐《{DEFAULT_BGM_NAME}》: {DEFAULT_BGM_PATH}")
 
 
-def load_bgm(path: Path, n_samples: int) -> np.ndarray:
+def load_bgm(path: Path, n_samples: int, target_rms_db: float = BGM_WITH_VOICE_RMS_DB) -> np.ndarray:
     """通过 ffmpeg 解码任意格式 BGM 到 44.1kHz 立体声，必要时等功率无缝循环并校准响度。"""
     ffmpeg = _find_bin("ffmpeg")
     raw = subprocess.check_output(
@@ -328,7 +550,6 @@ def load_bgm(path: Path, n_samples: int) -> np.ndarray:
     if len(bgm) == 0:
         raise RuntimeError(f"BGM 解码结果为空: {path}")
 
-    # 若视频长于 BGM，使用 3 秒等功率交叉淡化无缝拼接
     if len(bgm) < n_samples:
         xfade = min(int(3.0 * SR), len(bgm) // 4)
         out = bgm.copy()
@@ -345,12 +566,10 @@ def load_bgm(path: Path, n_samples: int) -> np.ndarray:
     else:
         bgm = bgm[:n_samples].copy()
 
-    # RMS 响度校准到 BGM_TARGET_RMS_DB（-21.0 dBFS），既饱含氛围又不压过碰撞音效
     rms = float(np.sqrt(np.mean(bgm ** 2))) + 1e-12
-    target_rms = 10.0 ** (BGM_TARGET_RMS_DB / 20.0)
+    target_rms = 10.0 ** (target_rms_db / 20.0)
     bgm = bgm * (target_rms / rms)
 
-    # 平滑片头淡入（0.35s）与片尾自然淡出（2.8s）
     fi = min(int(0.35 * SR), n_samples // 4)
     fo = min(int(2.80 * SR), n_samples // 3)
     if fi > 0:
@@ -360,20 +579,37 @@ def load_bgm(path: Path, n_samples: int) -> np.ndarray:
     return bgm
 
 
-def mix_sfx_and_bgm(sfx_buf: np.ndarray, bgm_buf: np.ndarray) -> np.ndarray:
-    """合并帧级音效与 BGM：重击瞬间轻微闪避 BGM（最大约 2.5 dB）并做防削波母带限幅。"""
-    # 用 120ms 移动平均提取音效能量包络，实现自然无抽吸感的微闪避
-    win = int(0.12 * SR)
-    sfx_mono = np.mean(np.abs(sfx_buf), axis=1)
-    kernel = np.ones(win, dtype=np.float64) / win
-    env = np.convolve(sfx_mono, kernel, mode="same")
-    # 仅在明显碰撞/重击（env > 0.08）时轻度下压 BGM，最多压低 25%（约 -2.5 dB）
-    duck_amount = np.clip((env - 0.08) / 0.25, 0.0, 1.0)
-    duck_gain = 1.0 - 0.25 * duck_amount
+def mix_all_tracks(
+    voice_buf: np.ndarray | None,
+    sfx_buf: np.ndarray,
+    bgm_buf: np.ndarray | None,
+) -> np.ndarray:
+    """专业三轨混音（人声 + 帧级物理拟音 + 默认 BGM《和乐府 - 千年之后》）。"""
+    sfx_out = sfx_buf.copy()
+    bgm_out = bgm_buf.copy() if bgm_buf is not None else None
 
-    mix = sfx_buf + bgm_buf * duck_gain[:, None]
+    if voice_buf is not None:
+        v_win = int(0.26 * SR)
+        v_mono = np.mean(np.abs(voice_buf), axis=1)
+        v_env = np.convolve(v_mono, np.ones(v_win, dtype=np.float64) / v_win, mode="same")
+        v_active = np.clip((v_env - 0.012) / 0.055, 0.0, 1.0)
+        sfx_out *= (1.0 - 0.40 * v_active)[:, None]
+        if bgm_out is not None:
+            bgm_out *= (1.0 - 0.54 * v_active)[:, None]
 
-    # 最终防削波砖墙软限幅（-1.0 dBFS）
+    if bgm_out is not None:
+        s_win = int(0.12 * SR)
+        s_mono = np.mean(np.abs(sfx_out), axis=1)
+        s_env = np.convolve(s_mono, np.ones(s_win, dtype=np.float64) / s_win, mode="same")
+        s_duck = np.clip((s_env - 0.07) / 0.25, 0.0, 1.0)
+        bgm_out *= (1.0 - 0.22 * s_duck)[:, None]
+
+    mix = sfx_out
+    if voice_buf is not None:
+        mix = mix + voice_buf
+    if bgm_out is not None:
+        mix = mix + bgm_out
+
     peak_lim = 10.0 ** (TARGET_PEAK_DB / 20.0)
     pk = float(np.max(np.abs(mix)))
     if pk > peak_lim:
@@ -382,7 +618,15 @@ def mix_sfx_and_bgm(sfx_buf: np.ndarray, bgm_buf: np.ndarray) -> np.ndarray:
     return mix
 
 
-def build_episode_sfx(ep_arg: str, bgm_override: str | None = None, disable_bgm: bool = False, dry_run: bool = False) -> None:
+def build_episode_sfx(
+    ep_arg: str,
+    bgm_override: str | None = None,
+    disable_bgm: bool = False,
+    voice_override: str | None = None,
+    rate_override: str | None = None,
+    disable_voice: bool = False,
+    dry_run: bool = False,
+) -> None:
     ep_id = resolve_ep_id(ep_arg)
     ep_dir = EPISODES_DIR / ep_id
     out_dir = OUT_DIR / ep_id
@@ -483,7 +727,48 @@ def build_episode_sfx(ep_arg: str, bgm_override: str | None = None, disable_bgm:
     # =========================================================================
     # LAYER B2：各期画面物理碰撞 / 打击 / 运动专属拟音编排
     # =========================================================================
-    if ep_id == "002-braess-paradox":
+    if ep_id == "001-friendship-paradox":
+        for i, freq in enumerate([659.25, 783.99, 880.0, 987.77, 1174.66]):
+            add(synth_glass_pluck(freq, 0.22), at("b01", 0.24) + i * 0.085, 0.34, pan=0.25 + i * 0.1)
+        add(sfx["whoosh"], at("b05", 0.0), 0.56)
+        add(synth_paper_flip(5), at("b05", 0.08), 0.78, pan=-0.1)
+        add(synth_stamp_thud(6), at("b05", 0.12), 0.88, pan=-0.35)
+        add(synth_bar_sweep(dur_of("b09") * 0.60, 175.0, 440.0, 9), at("b09", 0.05), 0.64)
+        add(sfx["hit"], at("b09", 0.65), 0.62)
+        add(synth_bar_sweep(dur_of("b10") * 0.58, 210.0, 390.0, 10), at("b10", 0.05), 0.54)
+        add(synth_line_snap(320.0, 740.0, 0.22), at("b11", 0.40), 0.62)
+        for idx_p, (frac_p, pan_p, semi_p) in enumerate([(0.06, 0.0, 0.0), (0.15, -0.45, 3.0), (0.22, 0.45, 5.0), (0.29, -0.45, 7.0), (0.36, 0.45, 9.0)]):
+            add(pitch_shift(sfx["pop"], semi_p), at("b13", frac_p), 0.58, pan=pan_p)
+        for i, pan_l in enumerate([-0.42, 0.42, -0.42, 0.42]):
+            add(synth_line_snap(300.0 + i * 45, 780.0 + i * 60, 0.18), at("b14", 0.04 + i * 0.095), 0.58, pan=pan_l)
+        for i, freq_s in enumerate([440.0, 493.88, 554.37, 659.25]):
+            add(synth_sonar_pulse(freq_s, 0.36), at("b19", 0.12 + i * 0.18), 0.66)
+        rng1 = np.random.default_rng(21)
+        penta = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5]
+        for i in range(18):
+            add(synth_glass_pluck(penta[i % len(penta)], 0.15), at("b21", 0.04) + i * 0.065, 0.36, pan=float(rng1.uniform(-0.75, 0.75)))
+        for i in range(22):
+            u = i / 21.0
+            add(pitch_shift(sfx["tick"], -2.0 + u * 8.0), at("b22", 0.05) + u * dur_of("b22") * 0.84, 0.34, pan=math.sin(u * math.pi * 3.0) * 0.65)
+        for i, freq_h in enumerate([587.33, 659.25, 783.99, 880.0, 1046.5]):
+            add(synth_sonar_pulse(freq_h, 0.32), at("b26", 0.08 + i * 0.12), 0.52, pan=-0.5 + i * 0.25)
+        add(synth_morph_sweep(dur_of("b27") * 0.75, 27), at("b27", 0.20), 0.76)
+        add(synth_stamp_thud(28), at("b27", 0.94), 0.64)
+        add(synth_paper_flip(30), at("b30", 0.08), 0.76, pan=0.1)
+        add(synth_stamp_thud(31), at("b30", 0.12), 0.86, pan=-0.35)
+        add(synth_bar_sweep(dur_of("b32") * 0.65, 165.0, 560.0, 32), at("b32", 0.10), 0.68)
+        add(sfx["hit"], at("b32", 0.75), 0.80)
+        add(synth_bar_sweep(dur_of("b33") * 0.64, 190.0, 470.0, 33), at("b33", 0.10), 0.58)
+        add(synth_paper_flip(34), at("b34", 0.08), 0.76, pan=-0.1)
+        add(synth_stamp_thud(35), at("b34", 0.12), 0.86, pan=-0.35)
+        add(synth_curve_glide(dur_of("b36") * 0.80, 36), at("b36", 0.05), 0.72)
+        for idx_s, (bid_s, semi_s, freq_e) in enumerate([("b41", 0.0, 587.33), ("b42", 2.0, 659.25), ("b43", 4.0, 783.99)]):
+            add(pitch_shift(sfx["pop"], semi_s), at(bid_s, 0.08), 0.62)
+            add(synth_glass_pluck(freq_e, 0.24), at(bid_s, 0.10), 0.48)
+        for i, (freq_f, pan_f) in enumerate(zip([523.25, 659.25, 783.99, 987.77, 1046.5], [-0.45, 0.45, -0.35, 0.35, 0.0])):
+            add(synth_glass_pluck(freq_f, 0.34), at("b44", 0.12 + i * 0.14), 0.48, pan=pan_f)
+
+    elif ep_id == "002-braess-paradox":
         # 1968 文献翻页盖章 + 1990 纽约 42 街落闸封路
         add(sfx["whoosh"], at("b05", 0.0), 0.62)
         add(synth_paper_flip(5), at("b05", 0.07), 0.78, pan=-0.15)
@@ -846,23 +1131,40 @@ def build_episode_sfx(ep_arg: str, bgm_override: str | None = None, disable_bgm:
                 add(pitch_shift(sfx["pop"], semi), at(bid, 0.08), 0.66)
                 add(synth_glass_pluck(freq, 0.24), at(bid, 0.10), 0.56)
 
-    # Layer C：音效总线动态与响度校准
-    master = master_level(master)
+    # Layer V：默认中文配音层（支持 --no-voice / --voice / --rate 或 script.json 覆盖）
+    voice_cfg = script.get("voice")
+    voice_off = disable_voice or (voice_cfg is False) or (isinstance(voice_cfg, str) and voice_cfg.strip().lower() in ("none", "off", "false"))
+    if voice_off:
+        voice_buf = None
+        voice_label = "OFF"
+    else:
+        chosen_voice = str(voice_override or (voice_cfg if isinstance(voice_cfg, str) and voice_cfg.strip() else DEFAULT_VOICE)).strip()
+        chosen_rate = str(rate_override or script.get("rate") or DEFAULT_VOICE_RATE).strip()
+        voice_buf, voiced_cnt, tempo_cnt = build_voice_track(ep_id, script, beats_list, len(master), chosen_voice, chosen_rate)
+        voice_label = f"{chosen_voice}({chosen_rate}, {voiced_cnt}句, 调速{tempo_cnt}句)"
 
-    # Layer D：默认混入背景音乐《和乐府 - 千年之后》（支持 --no-bgm / --bgm 覆盖）
+    # Layer C：音效总线动态与响度校准（有配音时自动给足人声空间）
+    sfx_target_db = SFX_WITH_VOICE_RMS_DB if voice_buf is not None else SFX_SILENT_RMS_DB
+    sfx_master = master_level(master, target_rms_db=sfx_target_db)
+
+    # Layer D：默认强制混入背景音乐《和乐府 - 千年之后》（支持 --no-bgm / --bgm 覆盖）
     bgm_path = resolve_bgm_path(script, bgm_override=bgm_override, disable_bgm=disable_bgm)
     if bgm_path is not None:
-        bgm_buf = load_bgm(bgm_path, len(master))
-        master = mix_sfx_and_bgm(master, bgm_buf)
+        bgm_target_db = BGM_WITH_VOICE_RMS_DB if voice_buf is not None else BGM_SILENT_RMS_DB
+        bgm_buf = load_bgm(bgm_path, len(sfx_master), target_rms_db=bgm_target_db)
         bgm_label = bgm_path.name
     else:
+        bgm_buf = None
         bgm_label = "OFF"
 
-    rms_db = 20.0 * math.log10(float(np.sqrt(np.mean(master ** 2))) + 1e-12)
-    peak_db = 20.0 * math.log10(float(np.max(np.abs(master))) + 1e-12)
+    # Layer E：三轨母带混音（人声 + 帧级物理拟音 + 默认 BGM 双源侧链闪避）
+    final_mix = mix_all_tracks(voice_buf, sfx_master, bgm_buf)
+
+    rms_db = 20.0 * math.log10(float(np.sqrt(np.mean(final_mix ** 2))) + 1e-12)
+    peak_db = 20.0 * math.log10(float(np.max(np.abs(final_mix))) + 1e-12)
 
     if dry_run:
-        print(f"[{ep_id}] DRY-RUN OK | BGM={bgm_label} | Cues={cues} | Dur={total_sec:.2f}s | Peak={peak_db:.2f}dB | RMS={rms_db:.2f}dB")
+        print(f"[{ep_id}] DRY-RUN OK | VOICE={voice_label} | BGM={bgm_label} | Cues={cues} | Dur={total_sec:.2f}s | Peak={peak_db:.2f}dB | RMS={rms_db:.2f}dB")
         return
 
     raw_video = out_dir / f"{ep_id}_raw.mp4"
@@ -880,7 +1182,7 @@ def build_episode_sfx(ep_arg: str, bgm_override: str | None = None, disable_bgm:
     ffmpeg = _find_bin("ffmpeg")
     ffprobe = _find_bin("ffprobe")
 
-    sf.write(tmp_wav, master, SR, subtype="PCM_16")
+    sf.write(tmp_wav, final_mix, SR, subtype="PCM_16")
     subprocess.run(
         [
             ffmpeg, "-y",
@@ -912,18 +1214,29 @@ def build_episode_sfx(ep_arg: str, bgm_override: str | None = None, disable_bgm:
     if "codec_type=audio" not in probe or "codec_type=video" not in probe:
         raise RuntimeError(f"成片双流校验失败 ({final_mp4}):\n{probe}")
 
-    print(f"[{ep_id}] AUDIO OK | BGM={bgm_label} | Cues={cues} | Peak={peak_db:.2f}dB | RMS={rms_db:.2f}dB | Size={final_mp4.stat().st_size/1e6:.2f}MB")
+    print(f"[{ep_id}] AUDIO OK | VOICE={voice_label} | BGM={bgm_label} | Cues={cues} | Peak={peak_db:.2f}dB | RMS={rms_db:.2f}dB | Size={final_mp4.stat().st_size/1e6:.2f}MB")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="合成帧级物理音效 + 默认 BGM（和乐府 - 千年之后）并无损封装至 MP4")
-    parser.add_argument("episodes", nargs="+", help="分集编号或目录名，例如 006 007 或 006-berkson-paradox")
+    parser = argparse.ArgumentParser(description="合成中文配音 + 帧级物理音效 + 默认 BGM（和乐府 - 千年之后）并无损封装至 MP4")
+    parser.add_argument("episodes", nargs="+", help="分集编号或目录名，例如 001 006 或 001-friendship-paradox")
+    parser.add_argument("--voice", default=None, help="自定义 Edge-TTS 音色（默认 zh-CN-YunxiNeural）")
+    parser.add_argument("--rate", default=None, help="自定义配音语速（默认 +10%%）")
+    parser.add_argument("--no-voice", action="store_true", help="关闭中文配音，仅输出音效+BGM 版")
     parser.add_argument("--bgm", default=None, help="自定义 BGM 音频路径（覆盖默认《和乐府 - 千年之后》）")
-    parser.add_argument("--no-bgm", action="store_true", help="关闭默认 BGM，仅输出纯音效版")
+    parser.add_argument("--no-bgm", action="store_true", help="关闭默认 BGM")
     parser.add_argument("--dry-run", action="store_true", help="仅合成并校验音频响度，不写入或封装 MP4")
     args = parser.parse_args()
     for ep in args.episodes:
-        build_episode_sfx(ep, bgm_override=args.bgm, disable_bgm=args.no_bgm, dry_run=args.dry_run)
+        build_episode_sfx(
+            ep,
+            bgm_override=args.bgm,
+            disable_bgm=args.no_bgm,
+            voice_override=args.voice,
+            rate_override=args.rate,
+            disable_voice=args.no_voice,
+            dry_run=args.dry_run,
+        )
 
 
 if __name__ == "__main__":

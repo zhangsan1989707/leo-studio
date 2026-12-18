@@ -707,43 +707,67 @@ class TestGrowthClosedLoopIntegration(unittest.TestCase):
             {"name": "开源工具", "count": 20, "followersPer1kViews": 2.8, "avgWeightedScore": 65.0},
             {"name": "工具实测", "count": 10, "followersPer1kViews": None, "avgWeightedScore": 12.0},
         ]
-        gi = _build_growth_intelligence(
-            mock_items,
-            "2026-12-18",
-            categories=mock_cats,
-            growth_stats={"douyin": {"medianBounce": 42.5}},
-        )
+        from unittest import mock
+        import services.dashboard as dash_mod
 
-        # Layer 1: businessMetrics + platform trends
-        self.assertEqual(gi["businessMetrics"]["totalFollowers14d"], 22)
-        self.assertEqual(gi["businessMetrics"]["totalInteractions14d"], 90)
-        plat_map = {r["platform"]: r for r in gi["platforms"]}
-        self.assertEqual(plat_map["douyin"]["trendTone"], "danger")
-        self.assertIn("下滑", plat_map["douyin"]["trendLabel"])
-        self.assertEqual(plat_map["wechat_mp"]["trendTone"], "done")
-        self.assertIn("上升", plat_map["wechat_mp"]["trendLabel"])
+        isolated_root = self.db_path.parent / "isolated_p1_root"
+        isolated_root.mkdir(parents=True, exist_ok=True)
+        with mock.patch.object(dash_mod, "ROOT_DIR", isolated_root):
+            gi = _build_growth_intelligence(
+                mock_items,
+                "2026-12-18",
+                categories=mock_cats,
+                growth_stats={"douyin": {"medianBounce": 42.5}},
+                growth_db_path=self.db_path,
+                diag_override={
+                    "snapshotDate": "2026-12-18",
+                    "scorerCalibration": {
+                        "douyin": {"spearmanRho": 0.4711, "sampleSize": 18, "minSampleSize": 5},
+                    },
+                    "experiments": [],
+                },
+            )
 
-        # Layer 2: growthDiagnosis
-        gd = gi["growthDiagnosis"]
-        self.assertTrue(any(m["platform"] == "wechat_mp" and m["tone"] == "done" for m in gd["platformMomentum"]))
-        self.assertTrue(any(m["platform"] == "douyin" and m["tone"] == "danger" for m in gd["platformMomentum"]))
-        self.assertTrue(any(t["track"] == "开源工具" and t["label"] == "优势赛道" for t in gd["trackPerformance"]))
-        self.assertTrue(any(t["track"] == "工具实测" and t["label"] == "偏弱赛道" for t in gd["trackPerformance"]))
-        self.assertTrue(len(gd["calibrationInsights"]) >= 1)
+            # Layer 1: businessMetrics + platform trends
+            self.assertEqual(gi["businessMetrics"]["totalFollowers14d"], 22)
+            self.assertEqual(gi["businessMetrics"]["totalInteractions14d"], 90)
+            plat_map = {r["platform"]: r for r in gi["platforms"]}
+            self.assertEqual(plat_map["douyin"]["trendTone"], "danger")
+            self.assertIn("下滑", plat_map["douyin"]["trendLabel"])
+            self.assertEqual(plat_map["wechat_mp"]["trendTone"], "done")
+            self.assertIn("上升", plat_map["wechat_mp"]["trendLabel"])
 
-        # Layer 3: strategyActions
-        sa = gi["strategyActions"]
-        self.assertTrue(any("开源工具" in s for s in sa["increase"]))
-        self.assertTrue(any("2 秒跳出率" in s for s in sa["reduce"]))
-        self.assertTrue(len(sa["test"]) >= 1)
+            # Layer 2: growthDiagnosis
+            gd = gi["growthDiagnosis"]
+            self.assertTrue(any(m["platform"] == "wechat_mp" and m["tone"] == "done" for m in gd["platformMomentum"]))
+            self.assertTrue(any(m["platform"] == "douyin" and m["tone"] == "danger" for m in gd["platformMomentum"]))
+            self.assertTrue(any(t["track"] == "开源工具" and t["label"] == "优势赛道" for t in gd["trackPerformance"]))
+            self.assertTrue(any(t["track"] == "工具实测" and t["label"] == "偏弱赛道" for t in gd["trackPerformance"]))
+            self.assertTrue(len(gd["calibrationInsights"]) >= 1)
 
-        # System diagnostics (folded drawer metadata)
-        self.assertIn("summaryBadge", gi["systemDiagnostics"])
+            # Layer 3: strategyActions
+            sa = gi["strategyActions"]
+            self.assertTrue(any("开源工具" in s for s in sa["increase"]))
+            self.assertTrue(any("2 秒跳出率" in s for s in sa["reduce"]))
+            self.assertTrue(len(sa["test"]) >= 1)
 
-        # Empty input safety
-        gi_empty = _build_growth_intelligence([], "2026-12-18", categories=[], growth_stats={})
-        self.assertEqual(gi_empty["businessMetrics"]["totalViews"], 0)
-        self.assertIsNone(gi_empty["businessMetrics"]["totalFollowers14d"])
+            # System diagnostics (folded drawer metadata)
+            self.assertIn("summaryBadge", gi["systemDiagnostics"])
+
+            # Empty input safety (同时验证无正式数据库、无分析快照环境下正常运行且不创建正式库)
+            missing_db_path = isolated_root / "data" / "growth.sqlite3"
+            gi_empty = _build_growth_intelligence(
+                [],
+                "2026-12-18",
+                categories=[],
+                growth_stats={},
+                growth_db_path=missing_db_path,
+                diag_override={},
+            )
+            self.assertEqual(gi_empty["businessMetrics"]["totalViews"], 0)
+            self.assertIsNone(gi_empty["businessMetrics"]["totalFollowers14d"])
+            self.assertFalse(missing_db_path.exists())
+            self.assertFalse((isolated_root / "out" / "analytics" / "daily_diagnosis.json").exists())
 
     def test_growth_intelligence_p1_2_strategy_cards_fisher_ci_and_dual_source_experiments(self) -> None:
         """Growth Intelligence P1.2: 验证 Fisher-z 95% CI 边界、时间窗口数据字段、五段式策略卡实体绑定与实验双源去重。"""

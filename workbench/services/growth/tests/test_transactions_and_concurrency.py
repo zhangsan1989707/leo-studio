@@ -12,7 +12,7 @@ import time
 import unittest
 from pathlib import Path
 
-from workbench.services.growth.db import GrowthDB, LockOrderViolationError
+from workbench.services.growth.db import GrowthDB, LockOrderViolationError, NestedTransactionError
 from workbench.services.growth.migrations import MigrationRunner
 from workbench.services.growth.repo import MarketRepo
 
@@ -225,6 +225,82 @@ class TestTransactionsAndConcurrency(unittest.TestCase):
         with self.db.read_conn() as conn:
             self.assertIsNotNone(
                 conn.execute("SELECT 1 FROM tracks WHERE track_id = 'busy_ok'").fetchone()
+            )
+
+    def test_10_nested_write_tx_protection_and_path_isolation(self) -> None:
+        """S1.2.4 P1: 同线程同路径嵌套 write_tx 立即抛 NestedTransactionError，不同路径互不影响，外层与后续事务正常。"""
+        # 1. 同实例同线程嵌套：立即拒绝（不等待 busy_timeout），且捕获后外层事务可正常提交
+        t0 = time.monotonic()
+        with self.db.write_tx() as outer_conn:
+            outer_conn.execute(
+                "INSERT INTO tracks (track_id, name, created_at, updated_at) "
+                "VALUES ('trk_outer_ok', 'Outer Commit', '2026-12-17T00:00:00Z', '2026-12-17T00:00:00Z')"
+            )
+            with self.assertRaises(NestedTransactionError):
+                with self.db.write_tx():
+                    pass
+        elapsed_ms = (time.monotonic() - t0) * 1000.0
+        self.assertLess(elapsed_ms, 1000.0)
+        with self.db.read_conn() as conn:
+            self.assertIsNotNone(
+                conn.execute("SELECT 1 FROM tracks WHERE track_id = 'trk_outer_ok'").fetchone()
+            )
+
+        # 2. 同数据库路径的不同 GrowthDB 实例同线程嵌套：立即拒绝，不等待 SQLite 锁超时
+        same_path_other_instance = GrowthDB(self.db_path, busy_timeout_ms=5000, max_retries=5)
+        t1 = time.monotonic()
+        with self.db.write_tx() as outer_conn:
+            outer_conn.execute(
+                "INSERT INTO tracks (track_id, name, created_at, updated_at) "
+                "VALUES ('trk_outer_samepath', 'Outer SamePath', '2026-12-17T00:00:00Z', '2026-12-17T00:00:00Z')"
+            )
+            with self.assertRaises(NestedTransactionError):
+                with same_path_other_instance.write_tx():
+                    pass
+        self.assertLess((time.monotonic() - t1) * 1000.0, 1000.0)
+        with self.db.read_conn() as conn:
+            self.assertIsNotNone(
+                conn.execute("SELECT 1 FROM tracks WHERE track_id = 'trk_outer_samepath'").fetchone()
+            )
+
+        # 3. 不同数据库路径同线程嵌套：互不误判，双库均正常提交
+        other_db_path = Path(self._tmpdir.name) / "other_growth.sqlite3"
+        other_db = GrowthDB(other_db_path, busy_timeout_ms=5000)
+        MigrationRunner(other_db).apply_all()
+        with self.db.write_tx() as conn_a:
+            conn_a.execute(
+                "INSERT INTO tracks (track_id, name, created_at, updated_at) "
+                "VALUES ('trk_db_a', 'DB A', '2026-12-17T00:00:00Z', '2026-12-17T00:00:00Z')"
+            )
+            with other_db.write_tx() as conn_b:
+                conn_b.execute(
+                    "INSERT INTO tracks (track_id, name, created_at, updated_at) "
+                    "VALUES ('trk_db_b', 'DB B', '2026-12-17T00:00:00Z', '2026-12-17T00:00:00Z')"
+                )
+        with self.db.read_conn() as conn:
+            self.assertIsNotNone(conn.execute("SELECT 1 FROM tracks WHERE track_id = 'trk_db_a'").fetchone())
+        with other_db.read_conn() as conn:
+            self.assertIsNotNone(conn.execute("SELECT 1 FROM tracks WHERE track_id = 'trk_db_b'").fetchone())
+
+        # 4. 外层事务因未捕获的 NestedTransactionError 异常退出后，外层回滚且线程状态/锁/连接被完整清理
+        with self.assertRaises(NestedTransactionError):
+            with self.db.write_tx() as outer_conn:
+                outer_conn.execute(
+                    "INSERT INTO tracks (track_id, name, created_at, updated_at) "
+                    "VALUES ('trk_should_rb', 'Should Rollback', '2026-12-17T00:00:00Z', '2026-12-17T00:00:00Z')"
+                )
+                with self.db.write_tx():
+                    pass
+
+        with self.db.read_conn() as conn:
+            self.assertIsNone(
+                conn.execute("SELECT 1 FROM tracks WHERE track_id = 'trk_should_rb'").fetchone()
+            )
+        # 5. 异常退出后后续新事务仍可正常执行
+        MarketRepo(self.db).upsert_track(track_id="trk_after_nested", name="After Nested Error")
+        with self.db.read_conn() as conn:
+            self.assertIsNotNone(
+                conn.execute("SELECT 1 FROM tracks WHERE track_id = 'trk_after_nested'").fetchone()
             )
 
 

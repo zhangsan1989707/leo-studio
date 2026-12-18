@@ -163,6 +163,27 @@ BEGIN
 END;
 
 -- ============================================================================
+-- 3b. DB-level experiments.status state machine guard (blocks direct-SQL bypass)
+--     Valid transitions:
+--       draft     -> running | stopped | invalidated
+--       running   -> completed | stopped | invalidated
+--       completed -> invalidated
+--       stopped   -> invalidated
+--       invalidated -> (terminal, no transitions)
+-- ============================================================================
+CREATE TRIGGER trg_experiments_valid_status_transition
+BEFORE UPDATE OF status ON experiments
+WHEN NOT (
+    OLD.status = NEW.status
+    OR (OLD.status = 'draft' AND NEW.status IN ('running', 'stopped', 'invalidated'))
+    OR (OLD.status = 'running' AND NEW.status IN ('completed', 'stopped', 'invalidated'))
+    OR (OLD.status IN ('completed', 'stopped') AND NEW.status = 'invalidated')
+)
+BEGIN
+    SELECT RAISE(ABORT, 'Invalid experiments.status transition');
+END;
+
+-- ============================================================================
 -- 4. experiment_evaluations (Interim & Single Final Evaluation per Experiment)
 -- ============================================================================
 CREATE TABLE experiment_evaluations (

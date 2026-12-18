@@ -44,8 +44,8 @@ _FORMAL_METRIC_SQL: Dict[str, tuple[str, str]] = {
         "s.views IS NOT NULL AND s.views > 0 AND s.likes IS NOT NULL AND s.comments IS NOT NULL AND s.shares IS NOT NULL AND s.favorites IS NOT NULL",
     ),
     "article_engagement_rate": (
-        "(s.likes + s.shares + COALESCE(s.comments, 0)) * 1.0 / s.reads",
-        "s.reads IS NOT NULL AND s.reads > 0 AND s.likes IS NOT NULL AND s.shares IS NOT NULL",
+        "(s.likes + s.comments + s.shares) * 1.0 / s.reads",
+        "s.reads IS NOT NULL AND s.reads > 0 AND s.likes IS NOT NULL AND s.comments IS NOT NULL AND s.shares IS NOT NULL",
     ),
 }
 
@@ -73,7 +73,9 @@ def evaluate_experiment(
 ) -> ExperimentEvaluationResult:
     """Evaluate an experiment strictly on distinct pub_id rows with assignment_status='observed_valid'.
 
-    Enforces the unified S1.3.1 platform primary metric whitelist. Historical `0001` experiments
+    Enforces the unified S1.3.1 platform primary metric whitelist and gates minimum sample size
+    strictly on `metric_valid_count` (observed_valid samples with non-NULL primary metric values),
+    never on raw `observed_valid` count alone. Historical `0001` experiments
     (`migrated_from_version = '0001'`) with metrics no longer in the formal whitelist are rejected
     by default, and may only be evaluated for read-only diagnostics when `allow_legacy_non_whitelisted=True`.
     """
@@ -126,22 +128,29 @@ def evaluate_experiment(
     for r in rows:
         arm_vals[r["arm"]].append(float(r["metric_val"]))
 
+    counts["control"]["metric_valid_count"] = len(arm_vals["control"])
+    counts["treatment"]["metric_valid_count"] = len(arm_vals["treatment"])
+
     ctrl_med = round(statistics.median(arm_vals["control"]), 4) if arm_vals["control"] else None
     treat_med = round(statistics.median(arm_vals["treatment"]), 4) if arm_vals["treatment"] else None
     min_n = int(exp["min_sample_per_arm"])
 
-    ctrl_valid = counts["control"]["valid_observed_count"]
-    treat_valid = counts["treatment"]["valid_observed_count"]
+    ctrl_obs_valid = counts["control"]["valid_observed_count"]
+    treat_obs_valid = counts["treatment"]["valid_observed_count"]
+    ctrl_metric_valid = counts["control"]["metric_valid_count"]
+    treat_metric_valid = counts["treatment"]["metric_valid_count"]
 
     lift_ratio: Optional[float] = None
     if ctrl_med is not None and treat_med is not None and ctrl_med > 0:
         lift_ratio = round(treat_med / ctrl_med, 4)
 
-    if ctrl_valid < min_n or treat_valid < min_n or ctrl_med is None or treat_med is None:
+    if ctrl_metric_valid < min_n or treat_metric_valid < min_n or ctrl_med is None or treat_med is None:
         verdict = "insufficient_sample"
         note = (
-            f"Valid observed samples insufficient: control={ctrl_valid}, "
-            f"treatment={treat_valid} (required >= {min_n} per arm)"
+            f"Valid metric samples insufficient for '{metric_col}': "
+            f"control metric_valid={ctrl_metric_valid} (observed_valid={ctrl_obs_valid}), "
+            f"treatment metric_valid={treat_metric_valid} (observed_valid={treat_obs_valid}, "
+            f"required >= {min_n} per arm)"
         )
     elif lift_ratio is not None and lift_ratio >= win_ratio:
         verdict = "win"

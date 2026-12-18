@@ -2,13 +2,17 @@
 
 Key guarantees:
 - Platform-specific primary_metric whitelist strictly aligned with verified snapshot
-  coverage audit:
+  and pub_id-deduplicated coverage audit:
   * douyin: views, completion_rate, video_engagement_rate, new_followers
   * wechat_channels: views, video_engagement_rate (no confirmed per-item completion_rate/new_followers)
-  * wechat_mp: reads, article_engagement_rate (no confirmed per-item new_followers)
+  * wechat_mp: reads, article_engagement_rate (no confirmed per-item new_followers;
+    comments=NULL means uncollected/unavailable while real zero comments are stored as 0,
+    so article_engagement_rate strictly excludes NULL likes/comments/shares and never zero-fills)
   * toutiao: restricted from formal primary-metric experiments (insufficient snapshot coverage)
 - Never conflates traffic metrics (views/reads) with follower or revenue metrics.
 - Never zero-fills missing (NULL) metric values.
+- Single-transaction atomicity: every lifecycle business write and its corresponding
+  `experiment_events` audit record execute inside the SAME `GrowthDB.write_tx()`.
 - Enforces whitelist on BOTH `create_experiment()` and `record_evaluation()`, while
   keeping historical experiments fully readable via `get_experiment()` / `list_evaluations()`.
 - Conclusion adoption transitions (review / apply / supersede) update `experiment_conclusions`
@@ -60,7 +64,7 @@ PLATFORM_PRIMARY_METRIC_WHITELIST: Dict[str, Dict[str, MetricSpec]] = {
         "video_engagement_rate": MetricSpec(
             name="video_engagement_rate",
             category="engagement",
-            formula="(likes + comments + shares + favorites) / views WHERE views > 0",
+            formula="(likes + comments + shares + favorites) / views WHERE views > 0 AND likes/comments/shares/favorites IS NOT NULL",
             min_coverage_threshold=0.80,
             applicable_scope="formal_primary_video_engagement",
         ),
@@ -83,7 +87,7 @@ PLATFORM_PRIMARY_METRIC_WHITELIST: Dict[str, Dict[str, MetricSpec]] = {
         "video_engagement_rate": MetricSpec(
             name="video_engagement_rate",
             category="engagement",
-            formula="(likes + comments + shares + favorites) / views WHERE views > 0",
+            formula="(likes + comments + shares + favorites) / views WHERE views > 0 AND likes/comments/shares/favorites IS NOT NULL",
             min_coverage_threshold=0.80,
             applicable_scope="formal_primary_video_engagement",
         ),
@@ -99,7 +103,7 @@ PLATFORM_PRIMARY_METRIC_WHITELIST: Dict[str, Dict[str, MetricSpec]] = {
         "article_engagement_rate": MetricSpec(
             name="article_engagement_rate",
             category="engagement",
-            formula="(likes + shares + COALESCE(comments, 0)) / reads WHERE reads > 0 AND likes IS NOT NULL AND shares IS NOT NULL",
+            formula="(likes + comments + shares) / reads WHERE reads > 0 AND likes IS NOT NULL AND comments IS NOT NULL AND shares IS NOT NULL",
             min_coverage_threshold=0.80,
             applicable_scope="formal_primary_article_engagement",
         ),
@@ -129,7 +133,7 @@ def validate_platform_primary_metric(platform: str, primary_metric: str) -> Metr
 
 
 class ExperimentLifecycleService:
-    """Service layer orchestrating S1.3.1 formal experiment lifecycle operations."""
+    """Service layer orchestrating S1.3.1 formal experiment lifecycle operations atomically."""
 
     def __init__(self, db: GrowthDB) -> None:
         self.db = db
@@ -162,34 +166,37 @@ class ExperimentLifecycleService:
         guardrail_metrics: Optional[Sequence[str]] = None,
     ) -> Dict[str, Any]:
         spec = validate_platform_primary_metric(platform, primary_metric)
-        exp = self.repo.create_experiment(
-            experiment_id=experiment_id,
-            name=name,
-            hypothesis=hypothesis,
-            platform=platform,
-            variable_name=variable_name,
-            control_desc=control_desc,
-            treatment_desc=treatment_desc,
-            primary_metric=primary_metric,
-            start_at=start_at,
-            end_at=end_at,
-            status="draft",
-            min_sample_per_arm=min_sample_per_arm,
-            secondary_metrics=secondary_metrics,
-            guardrail_metrics=guardrail_metrics,
-        )
-        self.repo.append_event(
-            experiment_id=experiment_id,
-            event_type="experiment_created",
-            actor=actor,
-            payload={
-                "platform": platform,
-                "primary_metric": primary_metric,
-                "metric_category": spec.category,
-                "metric_formula": spec.formula,
-            },
-        )
-        return exp
+        with self.db.write_tx() as conn:
+            exp = self.repo.create_experiment(
+                experiment_id=experiment_id,
+                name=name,
+                hypothesis=hypothesis,
+                platform=platform,
+                variable_name=variable_name,
+                control_desc=control_desc,
+                treatment_desc=treatment_desc,
+                primary_metric=primary_metric,
+                start_at=start_at,
+                end_at=end_at,
+                status="draft",
+                min_sample_per_arm=min_sample_per_arm,
+                secondary_metrics=secondary_metrics,
+                guardrail_metrics=guardrail_metrics,
+                conn=conn,
+            )
+            self.repo.append_event(
+                experiment_id=experiment_id,
+                event_type="experiment_created",
+                actor=actor,
+                payload={
+                    "platform": platform,
+                    "primary_metric": primary_metric,
+                    "metric_category": spec.category,
+                    "metric_formula": spec.formula,
+                },
+                conn=conn,
+            )
+            return exp
 
     def start_experiment(
         self,
@@ -198,15 +205,21 @@ class ExperimentLifecycleService:
         actor: str,
         actual_started_at: Optional[str] = None,
     ) -> Dict[str, Any]:
-        exp = self.repo.start_experiment(experiment_id, actual_started_at=actual_started_at)
-        self.repo.append_event(
-            experiment_id=experiment_id,
-            event_type="experiment_started",
-            actor=actor,
-            payload={"actual_started_at": exp["actual_started_at"]},
-            created_at=exp["actual_started_at"],
-        )
-        return exp
+        with self.db.write_tx() as conn:
+            exp = self.repo.start_experiment(
+                experiment_id,
+                actual_started_at=actual_started_at,
+                conn=conn,
+            )
+            self.repo.append_event(
+                experiment_id=experiment_id,
+                event_type="experiment_started",
+                actor=actor,
+                payload={"actual_started_at": exp["actual_started_at"]},
+                created_at=exp["actual_started_at"],
+                conn=conn,
+            )
+            return exp
 
     def complete_experiment(
         self,
@@ -215,15 +228,21 @@ class ExperimentLifecycleService:
         actor: str,
         actual_ended_at: Optional[str] = None,
     ) -> Dict[str, Any]:
-        exp = self.repo.complete_experiment(experiment_id, actual_ended_at=actual_ended_at)
-        self.repo.append_event(
-            experiment_id=experiment_id,
-            event_type="experiment_completed",
-            actor=actor,
-            payload={"actual_ended_at": exp["actual_ended_at"]},
-            created_at=exp["actual_ended_at"],
-        )
-        return exp
+        with self.db.write_tx() as conn:
+            exp = self.repo.complete_experiment(
+                experiment_id,
+                actual_ended_at=actual_ended_at,
+                conn=conn,
+            )
+            self.repo.append_event(
+                experiment_id=experiment_id,
+                event_type="experiment_completed",
+                actor=actor,
+                payload={"actual_ended_at": exp["actual_ended_at"]},
+                created_at=exp["actual_ended_at"],
+                conn=conn,
+            )
+            return exp
 
     def stop_experiment(
         self,
@@ -233,19 +252,22 @@ class ExperimentLifecycleService:
         actor: str,
         actual_ended_at: Optional[str] = None,
     ) -> Dict[str, Any]:
-        exp = self.repo.stop_experiment(
-            experiment_id,
-            stop_reason=stop_reason,
-            actual_ended_at=actual_ended_at,
-        )
-        self.repo.append_event(
-            experiment_id=experiment_id,
-            event_type="experiment_stopped",
-            actor=actor,
-            payload={"actual_ended_at": exp["actual_ended_at"], "stop_reason": exp["stop_reason"]},
-            created_at=exp["actual_ended_at"],
-        )
-        return exp
+        with self.db.write_tx() as conn:
+            exp = self.repo.stop_experiment(
+                experiment_id,
+                stop_reason=stop_reason,
+                actual_ended_at=actual_ended_at,
+                conn=conn,
+            )
+            self.repo.append_event(
+                experiment_id=experiment_id,
+                event_type="experiment_stopped",
+                actor=actor,
+                payload={"actual_ended_at": exp["actual_ended_at"], "stop_reason": exp["stop_reason"]},
+                created_at=exp["actual_ended_at"],
+                conn=conn,
+            )
+            return exp
 
     def invalidate_experiment(
         self,
@@ -255,19 +277,22 @@ class ExperimentLifecycleService:
         actor: str,
         actual_ended_at: Optional[str] = None,
     ) -> Dict[str, Any]:
-        exp = self.repo.invalidate_experiment(
-            experiment_id,
-            stop_reason=stop_reason,
-            actual_ended_at=actual_ended_at,
-        )
-        self.repo.append_event(
-            experiment_id=experiment_id,
-            event_type="experiment_invalidated",
-            actor=actor,
-            payload={"actual_ended_at": exp["actual_ended_at"], "stop_reason": exp["stop_reason"]},
-            created_at=exp["actual_ended_at"],
-        )
-        return exp
+        with self.db.write_tx() as conn:
+            exp = self.repo.invalidate_experiment(
+                experiment_id,
+                stop_reason=stop_reason,
+                actual_ended_at=actual_ended_at,
+                conn=conn,
+            )
+            self.repo.append_event(
+                experiment_id=experiment_id,
+                event_type="experiment_invalidated",
+                actor=actor,
+                payload={"actual_ended_at": exp["actual_ended_at"], "stop_reason": exp["stop_reason"]},
+                created_at=exp["actual_ended_at"],
+                conn=conn,
+            )
+            return exp
 
     def exclude_sample(
         self,
@@ -277,22 +302,25 @@ class ExperimentLifecycleService:
         actor: str,
         excluded_at: Optional[str] = None,
     ) -> Dict[str, Any]:
-        asgn = self.repo.exclude_sample(
-            assignment_id=assignment_id,
-            exclusion_reason=exclusion_reason,
-            excluded_at=excluded_at,
-        )
-        self.repo.append_event(
-            experiment_id=asgn["experiment_id"],
-            event_type="sample_excluded",
-            actor=actor,
-            payload={
-                "assignment_id": assignment_id,
-                "exclusion_reason": asgn["exclusion_reason"],
-            },
-            created_at=asgn["excluded_at"],
-        )
-        return asgn
+        with self.db.write_tx() as conn:
+            asgn = self.repo.exclude_sample(
+                assignment_id=assignment_id,
+                exclusion_reason=exclusion_reason,
+                excluded_at=excluded_at,
+                conn=conn,
+            )
+            self.repo.append_event(
+                experiment_id=asgn["experiment_id"],
+                event_type="sample_excluded",
+                actor=actor,
+                payload={
+                    "assignment_id": assignment_id,
+                    "exclusion_reason": asgn["exclusion_reason"],
+                },
+                created_at=asgn["excluded_at"],
+                conn=conn,
+            )
+            return asgn
 
     def record_evaluation(
         self,
@@ -312,45 +340,48 @@ class ExperimentLifecycleService:
         decision_snapshot_sha256: Optional[str] = None,
         evaluated_at: Optional[str] = None,
     ) -> Dict[str, Any]:
-        exp = self.repo.get_experiment(experiment_id)
-        if exp is None:
-            raise KeyError(f"Experiment not found: {experiment_id}")
-        # Enforce platform metric whitelist and primary_metric consistency on evaluation writes
-        spec = validate_platform_primary_metric(str(exp["platform"]), primary_metric_name)
-        if primary_metric_name != exp["primary_metric"]:
-            raise PlatformMetricPolicyError(
-                f"Evaluation primary_metric_name '{primary_metric_name}' does not match "
-                f"experiment '{experiment_id}' primary_metric '{exp['primary_metric']}'"
+        with self.db.write_tx() as conn:
+            exp = self.repo.get_experiment(experiment_id, conn=conn)
+            if exp is None:
+                raise KeyError(f"Experiment not found: {experiment_id}")
+            # Enforce platform metric whitelist and primary_metric consistency on evaluation writes
+            spec = validate_platform_primary_metric(str(exp["platform"]), primary_metric_name)
+            if primary_metric_name != exp["primary_metric"]:
+                raise PlatformMetricPolicyError(
+                    f"Evaluation primary_metric_name '{primary_metric_name}' does not match "
+                    f"experiment '{experiment_id}' primary_metric '{exp['primary_metric']}'"
+                )
+            ev = self.repo.record_evaluation(
+                evaluation_id=evaluation_id,
+                experiment_id=experiment_id,
+                obs_window=obs_window,
+                control_valid_n=control_valid_n,
+                treatment_valid_n=treatment_valid_n,
+                primary_metric_name=primary_metric_name,
+                control_metric_value=control_metric_value,
+                treatment_metric_value=treatment_metric_value,
+                relative_lift=relative_lift,
+                statistical_summary=statistical_summary,
+                is_interim=is_interim,
+                decision_snapshot_sha256=decision_snapshot_sha256,
+                evaluated_at=evaluated_at,
+                conn=conn,
             )
-        ev = self.repo.record_evaluation(
-            evaluation_id=evaluation_id,
-            experiment_id=experiment_id,
-            obs_window=obs_window,
-            control_valid_n=control_valid_n,
-            treatment_valid_n=treatment_valid_n,
-            primary_metric_name=primary_metric_name,
-            control_metric_value=control_metric_value,
-            treatment_metric_value=treatment_metric_value,
-            relative_lift=relative_lift,
-            statistical_summary=statistical_summary,
-            is_interim=is_interim,
-            decision_snapshot_sha256=decision_snapshot_sha256,
-            evaluated_at=evaluated_at,
-        )
-        self.repo.append_event(
-            experiment_id=experiment_id,
-            event_type="evaluation_recorded",
-            actor=actor,
-            payload={
-                "evaluation_id": evaluation_id,
-                "is_interim": bool(ev["is_interim"]),
-                "obs_window": obs_window,
-                "primary_metric_name": primary_metric_name,
-                "metric_category": spec.category,
-            },
-            created_at=ev["evaluated_at"],
-        )
-        return ev
+            self.repo.append_event(
+                experiment_id=experiment_id,
+                event_type="evaluation_recorded",
+                actor=actor,
+                payload={
+                    "evaluation_id": evaluation_id,
+                    "is_interim": bool(ev["is_interim"]),
+                    "obs_window": obs_window,
+                    "primary_metric_name": primary_metric_name,
+                    "metric_category": spec.category,
+                },
+                created_at=ev["evaluated_at"],
+                conn=conn,
+            )
+            return ev
 
     def create_conclusion(
         self,
@@ -365,28 +396,31 @@ class ExperimentLifecycleService:
         actor: str,
         created_at: Optional[str] = None,
     ) -> Dict[str, Any]:
-        conc = self.repo.create_conclusion(
-            conclusion_id=conclusion_id,
-            experiment_id=experiment_id,
-            evaluation_id=evaluation_id,
-            verdict=verdict,
-            confidence_level=confidence_level,
-            summary=summary,
-            recommended_action=recommended_action,
-            created_at=created_at,
-        )
-        self.repo.append_event(
-            experiment_id=experiment_id,
-            event_type="conclusion_created",
-            actor=actor,
-            payload={
-                "conclusion_id": conclusion_id,
-                "evaluation_id": evaluation_id,
-                "verdict": verdict,
-            },
-            created_at=conc["created_at"],
-        )
-        return conc
+        with self.db.write_tx() as conn:
+            conc = self.repo.create_conclusion(
+                conclusion_id=conclusion_id,
+                experiment_id=experiment_id,
+                evaluation_id=evaluation_id,
+                verdict=verdict,
+                confidence_level=confidence_level,
+                summary=summary,
+                recommended_action=recommended_action,
+                created_at=created_at,
+                conn=conn,
+            )
+            self.repo.append_event(
+                experiment_id=experiment_id,
+                event_type="conclusion_created",
+                actor=actor,
+                payload={
+                    "conclusion_id": conclusion_id,
+                    "evaluation_id": evaluation_id,
+                    "verdict": verdict,
+                },
+                created_at=conc["created_at"],
+                conn=conn,
+            )
+            return conc
 
     # Adoption state transitions: delegate event emission strictly to DB triggers (zero duplicates)
     def review_conclusion(

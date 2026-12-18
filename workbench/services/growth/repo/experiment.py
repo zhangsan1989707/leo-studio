@@ -8,7 +8,9 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
+import sqlite3
 from typing import Any, Dict, List, Optional, Sequence
 
 from .base import BaseRepository, require_valid_platform, utc_now_iso
@@ -30,6 +32,12 @@ def _require_non_empty(value: str, field_name: str) -> str:
 
 class ExperimentRepo(BaseRepository):
     """Manages controlled content experiments, samples, evaluations, conclusions, and audit events."""
+
+    def _write_scope(self, conn: Optional[sqlite3.Connection]):
+        return contextlib.nullcontext(conn) if conn is not None else self.db.write_tx()
+
+    def _read_scope(self, conn: Optional[sqlite3.Connection]):
+        return contextlib.nullcontext(conn) if conn is not None else self.db.read_conn()
 
     # ------------------------------------------------------------------
     # Experiments
@@ -54,6 +62,7 @@ class ExperimentRepo(BaseRepository):
         actual_started_at: Optional[str] = None,
         actual_ended_at: Optional[str] = None,
         stop_reason: Optional[str] = None,
+        conn: Optional[sqlite3.Connection] = None,
     ) -> Dict[str, Any]:
         require_valid_platform(platform)
         if end_at <= start_at:
@@ -72,17 +81,17 @@ class ExperimentRepo(BaseRepository):
             if guardrail_metrics is not None
             else None
         )
-        with self.db.write_tx() as conn:
+        with self._write_scope(conn) as tx_conn:
             if status == "running":
                 self._check_running_overlap(
-                    conn,
+                    tx_conn,
                     platform=platform,
                     variable_name=variable_name,
                     start_at=start_at,
                     end_at=end_at,
                     exclude_experiment_id=experiment_id,
                 )
-            conn.execute(
+            tx_conn.execute(
                 """
                 INSERT INTO experiments (
                     experiment_id, name, hypothesis, platform, variable_name,
@@ -115,15 +124,20 @@ class ExperimentRepo(BaseRepository):
                     now,
                 ),
             )
-            row = conn.execute(
+            row = tx_conn.execute(
                 "SELECT * FROM experiments WHERE experiment_id = ?",
                 (experiment_id,),
             ).fetchone()
             return dict(row)
 
-    def get_experiment(self, experiment_id: str) -> Optional[Dict[str, Any]]:
-        with self.db.read_conn() as conn:
-            row = conn.execute(
+    def get_experiment(
+        self,
+        experiment_id: str,
+        *,
+        conn: Optional[sqlite3.Connection] = None,
+    ) -> Optional[Dict[str, Any]]:
+        with self._read_scope(conn) as rd_conn:
+            row = rd_conn.execute(
                 "SELECT * FROM experiments WHERE experiment_id = ?",
                 (experiment_id,),
             ).fetchone()
@@ -134,11 +148,12 @@ class ExperimentRepo(BaseRepository):
         experiment_id: str,
         *,
         actual_started_at: Optional[str] = None,
+        conn: Optional[sqlite3.Connection] = None,
     ) -> Dict[str, Any]:
         """Transition a draft experiment to 'running', checking overlap against running experiments."""
         now = actual_started_at or utc_now_iso()
-        with self.db.write_tx() as conn:
-            exp = conn.execute(
+        with self._write_scope(conn) as tx_conn:
+            exp = tx_conn.execute(
                 "SELECT * FROM experiments WHERE experiment_id = ?",
                 (experiment_id,),
             ).fetchone()
@@ -149,14 +164,14 @@ class ExperimentRepo(BaseRepository):
                     f"Cannot start experiment '{experiment_id}' from status '{exp['status']}' (expected 'draft')"
                 )
             self._check_running_overlap(
-                conn,
+                tx_conn,
                 platform=exp["platform"],
                 variable_name=exp["variable_name"],
                 start_at=exp["start_at"],
                 end_at=exp["end_at"],
                 exclude_experiment_id=experiment_id,
             )
-            conn.execute(
+            tx_conn.execute(
                 """
                 UPDATE experiments
                 SET status = 'running',
@@ -166,7 +181,7 @@ class ExperimentRepo(BaseRepository):
                 """,
                 (now, now, experiment_id),
             )
-            row = conn.execute(
+            row = tx_conn.execute(
                 "SELECT * FROM experiments WHERE experiment_id = ?",
                 (experiment_id,),
             ).fetchone()
@@ -177,11 +192,12 @@ class ExperimentRepo(BaseRepository):
         experiment_id: str,
         *,
         actual_ended_at: Optional[str] = None,
+        conn: Optional[sqlite3.Connection] = None,
     ) -> Dict[str, Any]:
         """Transition a running experiment to 'completed'."""
         now = actual_ended_at or utc_now_iso()
-        with self.db.write_tx() as conn:
-            exp = conn.execute(
+        with self._write_scope(conn) as tx_conn:
+            exp = tx_conn.execute(
                 "SELECT * FROM experiments WHERE experiment_id = ?",
                 (experiment_id,),
             ).fetchone()
@@ -191,7 +207,7 @@ class ExperimentRepo(BaseRepository):
                 raise ExperimentStateError(
                     f"Cannot complete experiment '{experiment_id}' from status '{exp['status']}'"
                 )
-            conn.execute(
+            tx_conn.execute(
                 """
                 UPDATE experiments
                 SET status = 'completed',
@@ -201,7 +217,7 @@ class ExperimentRepo(BaseRepository):
                 """,
                 (now, now, experiment_id),
             )
-            row = conn.execute(
+            row = tx_conn.execute(
                 "SELECT * FROM experiments WHERE experiment_id = ?",
                 (experiment_id,),
             ).fetchone()
@@ -213,12 +229,13 @@ class ExperimentRepo(BaseRepository):
         *,
         stop_reason: str,
         actual_ended_at: Optional[str] = None,
+        conn: Optional[sqlite3.Connection] = None,
     ) -> Dict[str, Any]:
         """Stop a draft/running experiment early with a required non-empty stop_reason."""
         reason = _require_non_empty(stop_reason, "stop_reason")
         now = actual_ended_at or utc_now_iso()
-        with self.db.write_tx() as conn:
-            exp = conn.execute(
+        with self._write_scope(conn) as tx_conn:
+            exp = tx_conn.execute(
                 "SELECT * FROM experiments WHERE experiment_id = ?",
                 (experiment_id,),
             ).fetchone()
@@ -228,7 +245,7 @@ class ExperimentRepo(BaseRepository):
                 raise ExperimentStateError(
                     f"Cannot stop experiment '{experiment_id}' from status '{exp['status']}'"
                 )
-            conn.execute(
+            tx_conn.execute(
                 """
                 UPDATE experiments
                 SET status = 'stopped',
@@ -239,7 +256,7 @@ class ExperimentRepo(BaseRepository):
                 """,
                 (now, reason, now, experiment_id),
             )
-            row = conn.execute(
+            row = tx_conn.execute(
                 "SELECT * FROM experiments WHERE experiment_id = ?",
                 (experiment_id,),
             ).fetchone()
@@ -251,12 +268,13 @@ class ExperimentRepo(BaseRepository):
         *,
         stop_reason: str,
         actual_ended_at: Optional[str] = None,
+        conn: Optional[sqlite3.Connection] = None,
     ) -> Dict[str, Any]:
-        """Invalidate a running/completed/stopped experiment with a required stop_reason."""
+        """Invalidate a draft/running/completed/stopped experiment with a required stop_reason."""
         reason = _require_non_empty(stop_reason, "stop_reason")
         now = actual_ended_at or utc_now_iso()
-        with self.db.write_tx() as conn:
-            exp = conn.execute(
+        with self._write_scope(conn) as tx_conn:
+            exp = tx_conn.execute(
                 "SELECT * FROM experiments WHERE experiment_id = ?",
                 (experiment_id,),
             ).fetchone()
@@ -264,7 +282,7 @@ class ExperimentRepo(BaseRepository):
                 raise KeyError(f"Experiment not found: {experiment_id}")
             if exp["status"] == "invalidated":
                 raise ExperimentStateError(f"Experiment '{experiment_id}' is already invalidated")
-            conn.execute(
+            tx_conn.execute(
                 """
                 UPDATE experiments
                 SET status = 'invalidated',
@@ -275,7 +293,7 @@ class ExperimentRepo(BaseRepository):
                 """,
                 (now, reason, now, experiment_id),
             )
-            row = conn.execute(
+            row = tx_conn.execute(
                 "SELECT * FROM experiments WHERE experiment_id = ?",
                 (experiment_id,),
             ).fetchone()
@@ -328,13 +346,14 @@ class ExperimentRepo(BaseRepository):
         published_at: Optional[str] = None,
         observed_at: Optional[str] = None,
         notes: Optional[str] = None,
+        conn: Optional[sqlite3.Connection] = None,
     ) -> Dict[str, Any]:
         """Enroll or record a publication sample in an experiment."""
         require_valid_platform(platform)
         now = utc_now_iso()
-        with self.db.write_tx() as conn:
+        with self._write_scope(conn) as tx_conn:
             if pub_id is not None:
-                pub = conn.execute(
+                pub = tx_conn.execute(
                     "SELECT platform FROM content_publications WHERE pub_id = ?",
                     (pub_id,),
                 ).fetchone()
@@ -345,7 +364,7 @@ class ExperimentRepo(BaseRepository):
                         f"Publication '{pub_id}' platform '{pub['platform']}' != assignment platform '{platform}'"
                     )
             if obs_snapshot_id is not None and pub_id is not None:
-                snap = conn.execute(
+                snap = tx_conn.execute(
                     "SELECT pub_id FROM publication_metrics_snapshots WHERE snapshot_id = ?",
                     (obs_snapshot_id,),
                 ).fetchone()
@@ -355,7 +374,7 @@ class ExperimentRepo(BaseRepository):
                     raise ValueError(
                         f"Snapshot {obs_snapshot_id} belongs to pub_id '{snap['pub_id']}', not '{pub_id}'"
                     )
-            cur = conn.execute(
+            cur = tx_conn.execute(
                 """
                 INSERT INTO experiment_assignments (
                     experiment_id, platform, arm, content_id, pub_id,
@@ -377,7 +396,7 @@ class ExperimentRepo(BaseRepository):
                     notes,
                 ),
             )
-            row = conn.execute(
+            row = tx_conn.execute(
                 "SELECT * FROM experiment_assignments WHERE assignment_id = ?",
                 (cur.lastrowid,),
             ).fetchone()
@@ -389,11 +408,12 @@ class ExperimentRepo(BaseRepository):
         assignment_id: int,
         obs_snapshot_id: int,
         observed_at: Optional[str] = None,
+        conn: Optional[sqlite3.Connection] = None,
     ) -> Dict[str, Any]:
         """Bind or update the evaluation observation snapshot for an existing publication assignment."""
         ts = observed_at or utc_now_iso()
-        with self.db.write_tx() as conn:
-            asgn = conn.execute(
+        with self._write_scope(conn) as tx_conn:
+            asgn = tx_conn.execute(
                 "SELECT pub_id, assignment_status FROM experiment_assignments WHERE assignment_id = ?",
                 (assignment_id,),
             ).fetchone()
@@ -403,7 +423,7 @@ class ExperimentRepo(BaseRepository):
                 raise ExperimentStateError(f"Assignment {assignment_id} is excluded and cannot be observed")
             if asgn["pub_id"] is None:
                 raise ValueError("Cannot mark assignment observed_valid without a bound pub_id")
-            snap = conn.execute(
+            snap = tx_conn.execute(
                 "SELECT pub_id FROM publication_metrics_snapshots WHERE snapshot_id = ?",
                 (obs_snapshot_id,),
             ).fetchone()
@@ -411,7 +431,7 @@ class ExperimentRepo(BaseRepository):
                 raise ValueError(
                     f"Snapshot {obs_snapshot_id} does not belong to pub_id '{asgn['pub_id']}'"
                 )
-            conn.execute(
+            tx_conn.execute(
                 """
                 UPDATE experiment_assignments
                 SET obs_snapshot_id = ?,
@@ -421,7 +441,7 @@ class ExperimentRepo(BaseRepository):
                 """,
                 (obs_snapshot_id, ts, assignment_id),
             )
-            row = conn.execute(
+            row = tx_conn.execute(
                 "SELECT * FROM experiment_assignments WHERE assignment_id = ?",
                 (assignment_id,),
             ).fetchone()
@@ -433,12 +453,13 @@ class ExperimentRepo(BaseRepository):
         assignment_id: int,
         exclusion_reason: str,
         excluded_at: Optional[str] = None,
+        conn: Optional[sqlite3.Connection] = None,
     ) -> Dict[str, Any]:
         """Exclude a sample assignment with required timestamp and reason (prevents content re-enrollment)."""
         reason = _require_non_empty(exclusion_reason, "exclusion_reason")
         ts = excluded_at or utc_now_iso()
-        with self.db.write_tx() as conn:
-            asgn = conn.execute(
+        with self._write_scope(conn) as tx_conn:
+            asgn = tx_conn.execute(
                 "SELECT assignment_status FROM experiment_assignments WHERE assignment_id = ?",
                 (assignment_id,),
             ).fetchone()
@@ -446,7 +467,7 @@ class ExperimentRepo(BaseRepository):
                 raise KeyError(f"Assignment not found: {assignment_id}")
             if asgn["assignment_status"] == "excluded":
                 raise ExperimentStateError(f"Assignment {assignment_id} is already excluded")
-            conn.execute(
+            tx_conn.execute(
                 """
                 UPDATE experiment_assignments
                 SET assignment_status = 'excluded',
@@ -456,7 +477,7 @@ class ExperimentRepo(BaseRepository):
                 """,
                 (ts, reason, assignment_id),
             )
-            row = conn.execute(
+            row = tx_conn.execute(
                 "SELECT * FROM experiment_assignments WHERE assignment_id = ?",
                 (assignment_id,),
             ).fetchone()
@@ -509,11 +530,12 @@ class ExperimentRepo(BaseRepository):
         is_interim: bool = False,
         decision_snapshot_sha256: Optional[str] = None,
         evaluated_at: Optional[str] = None,
+        conn: Optional[sqlite3.Connection] = None,
     ) -> Dict[str, Any]:
         ts = evaluated_at or utc_now_iso()
         summary_json = json.dumps(statistical_summary, sort_keys=True, ensure_ascii=False)
-        with self.db.write_tx() as conn:
-            conn.execute(
+        with self._write_scope(conn) as tx_conn:
+            tx_conn.execute(
                 """
                 INSERT INTO experiment_evaluations (
                     evaluation_id, experiment_id, is_interim, obs_window,
@@ -538,7 +560,7 @@ class ExperimentRepo(BaseRepository):
                     ts,
                 ),
             )
-            row = conn.execute(
+            row = tx_conn.execute(
                 "SELECT * FROM experiment_evaluations WHERE evaluation_id = ?",
                 (evaluation_id,),
             ).fetchone()
@@ -569,10 +591,11 @@ class ExperimentRepo(BaseRepository):
         summary: str,
         recommended_action: str,
         created_at: Optional[str] = None,
+        conn: Optional[sqlite3.Connection] = None,
     ) -> Dict[str, Any]:
         ts = created_at or utc_now_iso()
-        with self.db.write_tx() as conn:
-            conn.execute(
+        with self._write_scope(conn) as tx_conn:
+            tx_conn.execute(
                 """
                 INSERT INTO experiment_conclusions (
                     conclusion_id, experiment_id, evaluation_id,
@@ -592,7 +615,7 @@ class ExperimentRepo(BaseRepository):
                     ts,
                 ),
             )
-            row = conn.execute(
+            row = tx_conn.execute(
                 "SELECT * FROM experiment_conclusions WHERE conclusion_id = ?",
                 (conclusion_id,),
             ).fetchone()
@@ -613,14 +636,15 @@ class ExperimentRepo(BaseRepository):
         decision: str,
         reviewed_by: str,
         reviewed_at: Optional[str] = None,
+        conn: Optional[sqlite3.Connection] = None,
     ) -> Dict[str, Any]:
         """Approve or reject a pending_review conclusion. DB trigger emits adoption_reviewed atomically."""
         if decision not in ("approved", "rejected"):
             raise ValueError(f"decision must be 'approved' or 'rejected', got {decision!r}")
         actor = _require_non_empty(reviewed_by, "reviewed_by")
         ts = reviewed_at or utc_now_iso()
-        with self.db.write_tx() as conn:
-            cur = conn.execute(
+        with self._write_scope(conn) as tx_conn:
+            cur = tx_conn.execute(
                 """
                 UPDATE experiment_conclusions
                 SET adoption_status = ?,
@@ -633,7 +657,7 @@ class ExperimentRepo(BaseRepository):
             )
             if cur.rowcount == 0:
                 raise KeyError(f"Conclusion not found: {conclusion_id}")
-            row = conn.execute(
+            row = tx_conn.execute(
                 "SELECT * FROM experiment_conclusions WHERE conclusion_id = ?",
                 (conclusion_id,),
             ).fetchone()
@@ -645,12 +669,13 @@ class ExperimentRepo(BaseRepository):
         conclusion_id: str,
         applied_by: str,
         applied_at: Optional[str] = None,
+        conn: Optional[sqlite3.Connection] = None,
     ) -> Dict[str, Any]:
         """Mark an approved conclusion as applied with independent applied_by. DB trigger emits adoption_applied."""
         actor = _require_non_empty(applied_by, "applied_by")
         ts = applied_at or utc_now_iso()
-        with self.db.write_tx() as conn:
-            cur = conn.execute(
+        with self._write_scope(conn) as tx_conn:
+            cur = tx_conn.execute(
                 """
                 UPDATE experiment_conclusions
                 SET adoption_status = 'applied',
@@ -663,7 +688,7 @@ class ExperimentRepo(BaseRepository):
             )
             if cur.rowcount == 0:
                 raise KeyError(f"Conclusion not found: {conclusion_id}")
-            row = conn.execute(
+            row = tx_conn.execute(
                 "SELECT * FROM experiment_conclusions WHERE conclusion_id = ?",
                 (conclusion_id,),
             ).fetchone()
@@ -675,12 +700,13 @@ class ExperimentRepo(BaseRepository):
         conclusion_id: str,
         superseded_by: str,
         superseded_at: Optional[str] = None,
+        conn: Optional[sqlite3.Connection] = None,
     ) -> Dict[str, Any]:
         """Supersede a conclusion with independent superseded_by. DB trigger emits adoption_superseded."""
         actor = _require_non_empty(superseded_by, "superseded_by")
         ts = superseded_at or utc_now_iso()
-        with self.db.write_tx() as conn:
-            cur = conn.execute(
+        with self._write_scope(conn) as tx_conn:
+            cur = tx_conn.execute(
                 """
                 UPDATE experiment_conclusions
                 SET adoption_status = 'superseded',
@@ -693,7 +719,7 @@ class ExperimentRepo(BaseRepository):
             )
             if cur.rowcount == 0:
                 raise KeyError(f"Conclusion not found: {conclusion_id}")
-            row = conn.execute(
+            row = tx_conn.execute(
                 "SELECT * FROM experiment_conclusions WHERE conclusion_id = ?",
                 (conclusion_id,),
             ).fetchone()
@@ -710,6 +736,7 @@ class ExperimentRepo(BaseRepository):
         actor: str,
         payload: Dict[str, Any],
         created_at: Optional[str] = None,
+        conn: Optional[sqlite3.Connection] = None,
     ) -> Dict[str, Any]:
         """Append a non-adoption lifecycle audit event (adoption_* events are reserved for DB triggers)."""
         if event_type in ("adoption_reviewed", "adoption_applied", "adoption_superseded"):
@@ -723,8 +750,8 @@ class ExperimentRepo(BaseRepository):
         enriched.setdefault("declared_actor", clean_actor)
         enriched.setdefault("actor_identity_type", "declared_unauthenticated")
         enriched.setdefault("source", "service_layer")
-        with self.db.write_tx() as conn:
-            cur = conn.execute(
+        with self._write_scope(conn) as tx_conn:
+            cur = tx_conn.execute(
                 """
                 INSERT INTO experiment_events (
                     experiment_id, event_type, actor, payload_json, created_at
@@ -738,7 +765,7 @@ class ExperimentRepo(BaseRepository):
                     ts,
                 ),
             )
-            row = conn.execute(
+            row = tx_conn.execute(
                 "SELECT * FROM experiment_events WHERE event_id = ?",
                 (cur.lastrowid,),
             ).fetchone()

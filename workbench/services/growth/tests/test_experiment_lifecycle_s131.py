@@ -876,7 +876,8 @@ class TestExperimentLifecycleS131(unittest.TestCase):
                     published_at="2026-12-15 10:00",
                     ingestion_batch_id="b_mp_eng",
                 )
-                # favorites is intentionally None (real wechat_mp coverage is 0/477)
+                # favorites is intentionally None (real wechat_mp coverage is 0/477);
+                # comments=0 represents real zero comments (distinct from comments=None missing)
                 snap = metrics.insert_publication_snapshot(
                     pub_id=pid,
                     obs_window="t_72h",
@@ -884,7 +885,7 @@ class TestExperimentLifecycleS131(unittest.TestCase):
                     ingestion_batch_id="b_mp_eng",
                     reads=100,
                     likes=lk,
-                    comments=None if i == 1 else 2,
+                    comments=0 if i == 1 else 2,
                     shares=4,
                     favorites=None,
                 )
@@ -981,6 +982,323 @@ class TestExperimentLifecycleS131(unittest.TestCase):
             self.assertEqual([e["event_type"] for e in events], ["experiment_created", "experiment_started"])
 
         asyncio.run(_check_api())
+
+    # ------------------------------------------------------------------
+    # 18. P1/P2 Regressions: metric_valid_count Gate, Atomic Audit TX, Strict NULL & DB Status Trigger
+    # ------------------------------------------------------------------
+    def test_09_p1_metric_valid_count_atomic_audit_strict_null_and_status_trigger(self) -> None:
+        from workbench.services.growth.repo import MetricsRepo
+        from workbench.services.growth.services import evaluate_experiment
+
+        MigrationRunner(self.db).apply_all()
+        svc = ExperimentLifecycleService(self.db)
+        repo = ExperimentRepo(self.db)
+        batches = IngestionBatchRepo(self.db)
+        contents = ContentRepo(self.db)
+        metrics = MetricsRepo(self.db)
+        batches.start_batch(batch_id="b_p1_reg", source_name="test")
+
+        # 1) P1: observed_valid_count >= min_sample_per_arm, but metric_valid_count < min_sample_per_arm
+        #    -> MUST return verdict='insufficient_sample' (NULL samples never count toward metric_valid_count)
+        svc.create_experiment(
+            experiment_id="exp_p1_null_gate",
+            name="Douyin Completion NULL Gate",
+            hypothesis="H",
+            platform="douyin",
+            variable_name="hook_null_gate",
+            control_desc="A",
+            treatment_desc="B",
+            primary_metric="completion_rate",
+            start_at="2026-12-01T00:00:00Z",
+            end_at="2026-12-10T00:00:00Z",
+            actor="tester",
+            min_sample_per_arm=4,
+        )
+        svc.start_experiment(experiment_id="exp_p1_null_gate", actor="tester")
+
+        # 5 observed_valid per arm, but 2 per arm have completion_rate=None -> metric_valid_count=3 < 4
+        for arm, comp_vals in (
+            ("control", [0.20, 0.22, 0.24, None, None]),
+            ("treatment", [0.50, 0.52, 0.54, None, None]),
+        ):
+            for idx, cv in enumerate(comp_vals, start=1):
+                pid = f"pub_nullgate_{arm}_{idx}"
+                contents.upsert_publication(
+                    pub_id=pid,
+                    platform="douyin",
+                    platform_item_id=pid,
+                    title=pid,
+                    asset_type="short_video",
+                    length_bucket="short",
+                    published_at="2026-12-03 10:00",
+                    ingestion_batch_id="b_p1_reg",
+                )
+                snap = metrics.insert_publication_snapshot(
+                    pub_id=pid,
+                    obs_window="t_72h",
+                    source_record_key=f"k_{pid}",
+                    ingestion_batch_id="b_p1_reg",
+                    views=1000,
+                    completion_rate=cv,
+                )
+                asgn = repo.assign_sample(
+                    experiment_id="exp_p1_null_gate",
+                    platform="douyin",
+                    arm=arm,
+                    pub_id=pid,
+                    assignment_status="published",
+                )
+                repo.bind_observation_snapshot(
+                    assignment_id=asgn["assignment_id"],
+                    obs_snapshot_id=snap["snapshot_id"],
+                )
+
+        res_null_gate = evaluate_experiment(self.db, experiment_id="exp_p1_null_gate")
+        self.assertEqual(res_null_gate.verdict, "insufficient_sample")
+        self.assertEqual(res_null_gate.sample_counts["control"]["valid_observed_count"], 5)
+        self.assertEqual(res_null_gate.sample_counts["treatment"]["valid_observed_count"], 5)
+        self.assertEqual(res_null_gate.sample_counts["control"]["metric_valid_count"], 3)
+        self.assertEqual(res_null_gate.sample_counts["treatment"]["metric_valid_count"], 3)
+
+        # 2) P1: wechat_mp article_engagement_rate strict NULL policy (comments=None EXCLUDED, never zero-filled)
+        svc.create_experiment(
+            experiment_id="exp_p1_mp_strict",
+            name="MP Strict NULL",
+            hypothesis="H",
+            platform="wechat_mp",
+            variable_name="title_strict",
+            control_desc="A",
+            treatment_desc="B",
+            primary_metric="article_engagement_rate",
+            start_at="2026-12-01T00:00:00Z",
+            end_at="2026-12-10T00:00:00Z",
+            actor="tester",
+            min_sample_per_arm=3,
+        )
+        svc.start_experiment(experiment_id="exp_p1_mp_strict", actor="tester")
+        # 3 observed_valid per arm, but 1 control has comments=None -> control metric_valid_count=2 < 3
+        for arm, rows_spec in (
+            ("control", [(10, 0, 2), (12, 0, 2), (14, None, 2)]),
+            ("treatment", [(30, 0, 4), (32, 1, 4), (34, 2, 4)]),
+        ):
+            for idx, (lk, cm, sh) in enumerate(rows_spec, start=1):
+                pid = f"pub_mpstrict_{arm}_{idx}"
+                contents.upsert_publication(
+                    pub_id=pid,
+                    platform="wechat_mp",
+                    platform_item_id=pid,
+                    title=pid,
+                    asset_type="article",
+                    length_bucket="unknown",
+                    published_at="2026-12-03 10:00",
+                    ingestion_batch_id="b_p1_reg",
+                )
+                snap = metrics.insert_publication_snapshot(
+                    pub_id=pid,
+                    obs_window="t_72h",
+                    source_record_key=f"k_{pid}",
+                    ingestion_batch_id="b_p1_reg",
+                    reads=100,
+                    likes=lk,
+                    comments=cm,
+                    shares=sh,
+                    favorites=None,
+                )
+                asgn = repo.assign_sample(
+                    experiment_id="exp_p1_mp_strict",
+                    platform="wechat_mp",
+                    arm=arm,
+                    pub_id=pid,
+                    assignment_status="published",
+                )
+                repo.bind_observation_snapshot(
+                    assignment_id=asgn["assignment_id"],
+                    obs_snapshot_id=snap["snapshot_id"],
+                )
+        res_mp_strict = evaluate_experiment(self.db, experiment_id="exp_p1_mp_strict")
+        self.assertEqual(res_mp_strict.verdict, "insufficient_sample")
+        self.assertEqual(res_mp_strict.sample_counts["control"]["valid_observed_count"], 3)
+        self.assertEqual(res_mp_strict.sample_counts["control"]["metric_valid_count"], 2)
+        self.assertEqual(res_mp_strict.sample_counts["treatment"]["metric_valid_count"], 3)
+
+        # 3) P1: Single-transaction atomicity — business write MUST roll back if audit event fails
+        # 3a. create_experiment rollback when actor is invalid (append_event raises ValueError)
+        with self.assertRaises(ValueError):
+            svc.create_experiment(
+                experiment_id="exp_atomic_rb_create",
+                name="Should Rollback",
+                hypothesis="H",
+                platform="douyin",
+                variable_name="rb_var",
+                control_desc="A",
+                treatment_desc="B",
+                primary_metric="views",
+                start_at="2026-12-01T00:00:00Z",
+                end_at="2026-12-10T00:00:00Z",
+                actor="   ",
+            )
+        self.assertIsNone(svc.get_experiment("exp_atomic_rb_create"))
+
+        # 3b. start / stop / exclude / record_evaluation / create_conclusion rollback on simulated audit failure
+        svc.create_experiment(
+            experiment_id="exp_atomic_rb_ops",
+            name="Atomic Ops",
+            hypothesis="H",
+            platform="douyin",
+            variable_name="rb_ops",
+            control_desc="A",
+            treatment_desc="B",
+            primary_metric="views",
+            start_at="2026-12-01T00:00:00Z",
+            end_at="2026-12-10T00:00:00Z",
+            actor="creator",
+        )
+        orig_append = svc.repo.append_event
+
+        def _boom(*args: Any, **kwargs: Any) -> Dict[str, Any]:
+            raise RuntimeError("Simulated audit write crash")
+
+        try:
+            svc.repo.append_event = _boom  # type: ignore[method-assign]
+            with self.assertRaises(RuntimeError):
+                svc.start_experiment(experiment_id="exp_atomic_rb_ops", actor="creator")
+            self.assertEqual(svc.get_experiment("exp_atomic_rb_ops")["status"], "draft")  # type: ignore[index]
+
+            with self.assertRaises(RuntimeError):
+                svc.stop_experiment(experiment_id="exp_atomic_rb_ops", stop_reason="test", actor="creator")
+            self.assertEqual(svc.get_experiment("exp_atomic_rb_ops")["status"], "draft")  # type: ignore[index]
+        finally:
+            svc.repo.append_event = orig_append  # type: ignore[method-assign]
+
+        # Advance cleanly, then test exclude_sample, record_evaluation, create_conclusion atomic rollback
+        svc.start_experiment(experiment_id="exp_atomic_rb_ops", actor="creator")
+        contents.upsert_content(
+            content_id="cnt_rb_1",
+            title="RB Content",
+            asset_type="short_video",
+            length_bucket="short",
+        )
+        asgn_rb = repo.assign_sample(
+            experiment_id="exp_atomic_rb_ops",
+            platform="douyin",
+            arm="control",
+            content_id="cnt_rb_1",
+            assignment_status="enrolled",
+        )
+        try:
+            svc.repo.append_event = _boom  # type: ignore[method-assign]
+            with self.assertRaises(RuntimeError):
+                svc.exclude_sample(
+                    assignment_id=asgn_rb["assignment_id"],
+                    exclusion_reason="bad",
+                    actor="creator",
+                )
+            with self.db.read_conn() as conn:
+                st = conn.execute(
+                    "SELECT assignment_status FROM experiment_assignments WHERE assignment_id = ?",
+                    (asgn_rb["assignment_id"],),
+                ).fetchone()[0]
+            self.assertEqual(st, "enrolled")
+
+            with self.assertRaises(RuntimeError):
+                svc.record_evaluation(
+                    evaluation_id="eval_rb_1",
+                    experiment_id="exp_atomic_rb_ops",
+                    obs_window="t_72h",
+                    control_valid_n=5,
+                    treatment_valid_n=5,
+                    primary_metric_name="views",
+                    control_metric_value=100.0,
+                    treatment_metric_value=200.0,
+                    relative_lift=1.0,
+                    statistical_summary={},
+                    actor="creator",
+                )
+            self.assertEqual(svc.list_evaluations("exp_atomic_rb_ops"), [])
+        finally:
+            svc.repo.append_event = orig_append  # type: ignore[method-assign]
+
+        svc.complete_experiment(experiment_id="exp_atomic_rb_ops", actor="creator")
+        svc.record_evaluation(
+            evaluation_id="eval_rb_ok",
+            experiment_id="exp_atomic_rb_ops",
+            obs_window="t_72h",
+            control_valid_n=5,
+            treatment_valid_n=5,
+            primary_metric_name="views",
+            control_metric_value=100.0,
+            treatment_metric_value=200.0,
+            relative_lift=1.0,
+            statistical_summary={},
+            actor="creator",
+        )
+        try:
+            svc.repo.append_event = _boom  # type: ignore[method-assign]
+            with self.assertRaises(RuntimeError):
+                svc.create_conclusion(
+                    conclusion_id="conc_rb_1",
+                    experiment_id="exp_atomic_rb_ops",
+                    evaluation_id="eval_rb_ok",
+                    verdict="treatment_wins",
+                    confidence_level="high",
+                    summary="S",
+                    recommended_action="A",
+                    actor="creator",
+                )
+            self.assertIsNone(repo.get_conclusion("conc_rb_1"))
+        finally:
+            svc.repo.append_event = orig_append  # type: ignore[method-assign]
+
+        # 4) P2: DB-level experiments.status state machine trigger blocks illegal direct-SQL transitions
+        svc.create_experiment(
+            experiment_id="exp_db_sm_draft",
+            name="DB State Machine Draft",
+            hypothesis="H",
+            platform="douyin",
+            variable_name="sm_var",
+            control_desc="A",
+            treatment_desc="B",
+            primary_metric="views",
+            start_at="2026-12-01T00:00:00Z",
+            end_at="2026-12-10T00:00:00Z",
+            actor="creator",
+        )
+        # draft -> completed is forbidden even via direct SQL
+        with self.assertRaises(sqlite3.IntegrityError):
+            with self.db.write_tx() as conn:
+                conn.execute(
+                    """
+                    UPDATE experiments
+                    SET status = 'completed', actual_ended_at = '2026-12-10T00:00:00Z'
+                    WHERE experiment_id = 'exp_db_sm_draft'
+                    """
+                )
+        # completed -> running / draft / stopped are forbidden via direct SQL
+        for bad_target in ("running", "draft", "stopped"):
+            with self.assertRaises(sqlite3.IntegrityError):
+                with self.db.write_tx() as conn:
+                    conn.execute(
+                        """
+                        UPDATE experiments
+                        SET status = ?, stop_reason = 'illegal'
+                        WHERE experiment_id = 'exp_atomic_rb_ops'
+                        """,
+                        (bad_target,),
+                    )
+        # completed -> invalidated (with stop_reason) IS allowed, then invalidated -> anything is forbidden
+        with self.db.write_tx() as conn:
+            conn.execute(
+                """
+                UPDATE experiments
+                SET status = 'invalidated', stop_reason = 'post-hoc data issue'
+                WHERE experiment_id = 'exp_atomic_rb_ops'
+                """
+            )
+        with self.assertRaises(sqlite3.IntegrityError):
+            with self.db.write_tx() as conn:
+                conn.execute(
+                    "UPDATE experiments SET status = 'completed' WHERE experiment_id = 'exp_atomic_rb_ops'"
+                )
 
 
 if __name__ == "__main__":

@@ -121,6 +121,9 @@ public/episodes/**/*.m4a
 # ---------- 知识纪录片引擎：Edge-TTS 配音本地缓存（可再生成，严禁入库） ----------
 engines/knowledge-video/public/voice/
 
+# ---------- 收件箱：个人采集草稿，不入库 ----------
+inbox/
+
 # ---------- Leo Studio 2.0 增长数仓运行时与备份产物 ----------
 data/growth.sqlite3
 data/growth.sqlite3-wal

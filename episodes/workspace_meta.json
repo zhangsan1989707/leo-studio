@@ -1853,6 +1853,421 @@
         }
       },
       "legacyDetected": true
+    },
+    "001-friendship-paradox": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": true,
+          "publishedAt": "2026-12-17 12:00",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": true,
+        "shortTitleChecked": true,
+        "tagsClean": true,
+        "aiDeclareChecked": false,
+        "pinCommentReady": true
+      },
+      "notes": "2026-12-17 12:00 已发视频号（旧无配音版）；本地已完成中文配音+《和乐府 - 千年之后》重制，按防重风控暂不立即重发，留作3-4周后听劝返场备选。",
+      "recommendation": null
+    },
+    "004-waiting-paradox": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": true,
+        "shortTitleChecked": true,
+        "tagsClean": true,
+        "aiDeclareChecked": false,
+        "pinCommentReady": true
+      },
+      "notes": "已排期视频号 2026-12-19 10:30 BJT（周六·上午黄金档，单日单发，间隔≥14.5h）；已通过check+71单测+中文配音与《和乐府 - 千年之后》混音。",
+      "recommendation": {
+        "priority": "S",
+        "timing": "2026-12-19 10:30 BJT（视频号独家·周六·上午黄金档）",
+        "reason": "周末上午单发吃满全天长尾（对标灯塔3,624播）；日常通勤强共鸣 + 调速仅8句，新版配音首秀最稳",
+        "benefit": "高完播与评论区共鸣（等公交总刚走一辆），迅速拉起新版知识纪录片口碑"
+      }
+    },
+    "002-braess-paradox": {
+      "platforms": {
+        "douyin": {
+          "published": true,
+          "publishedAt": "2026-12-17 17:00",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": true,
+        "shortTitleChecked": true,
+        "tagsClean": true,
+        "aiDeclareChecked": false,
+        "pinCommentReady": true
+      },
+      "notes": "已排期视频号 2026-12-20 10:30 BJT（周日·上午黄金档，单日单发，间隔≥14.5h）；已通过check+71单测+中文配音与《和乐府 - 千年之后》混音。",
+      "recommendation": {
+        "priority": "S",
+        "timing": "2026-12-20 10:30 BJT（视频号独家·周日·上午黄金档）",
+        "reason": "周日上午单发吃满全天长尾；周末出行堵车痛点 + 调速仅8句（抖音已发，视频号未发）",
+        "benefit": "强生活反常识（多修路反而更堵），高转发至家庭/车主群"
+      }
+    },
+    "006-berkson-paradox": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": true,
+        "shortTitleChecked": true,
+        "tagsClean": true,
+        "aiDeclareChecked": false,
+        "pinCommentReady": true
+      },
+      "notes": "已排期视频号 2026-12-21 20:00 BJT（周一·晚间档，单日单发，间隔≥14.5h）；已通过check+71单测+中文配音与《和乐府 - 千年之后》混音。",
+      "recommendation": {
+        "priority": "S",
+        "timing": "2026-12-21 20:00 BJT（视频号独家·周一·晚间档）",
+        "reason": "婚恋「越优秀越单身」高转发钩子，周一晚间讨论度极高",
+        "benefit": "强社交转发与评论区讨论，拉动视频号推荐流破圈"
+      }
+    },
+    "008-regression-mean": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": true,
+        "shortTitleChecked": true,
+        "tagsClean": true,
+        "aiDeclareChecked": false,
+        "pinCommentReady": true
+      },
+      "notes": "已排期视频号 2026-12-22 20:00 BJT（周二·晚间档，单日单发，间隔≥14.5h）；已通过check+71单测+中文配音与《和乐府 - 千年之后》混音。",
+      "recommendation": {
+        "priority": "S",
+        "timing": "2026-12-22 20:00 BJT（视频号独家·周二·晚间档）",
+        "reason": "亲子与职场管理强共鸣（夸了考砸、骂了进步的统计学真相）",
+        "benefit": "精准命中 30-50 岁家长与管理者群体，高收藏高转发"
+      }
+    },
+    "003-survivorship-bias": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": true,
+        "shortTitleChecked": true,
+        "tagsClean": true,
+        "aiDeclareChecked": false,
+        "pinCommentReady": true
+      },
+      "notes": "已排期视频号 2026-12-23 20:00 BJT（周三·晚间档，单日单发，间隔≥14.5h）；已通过check+71单测+中文配音与《和乐府 - 千年之后》混音。",
+      "recommendation": {
+        "priority": "A",
+        "timing": "2026-12-23 20:00 BJT（视频号独家·周三·晚间档）",
+        "reason": "二战战机弹孔经典神钩子 + 调速仅6句，视听节奏极佳",
+        "benefit": "高权威感与完整知识闭环，稳固「现象背面」硬核人设"
+      }
+    },
+    "005-birthday-paradox": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": true,
+        "shortTitleChecked": true,
+        "tagsClean": true,
+        "aiDeclareChecked": false,
+        "pinCommentReady": true
+      },
+      "notes": "已排期视频号 2026-12-24 20:00 BJT（周四·平安夜晚档，单日单发，间隔≥14.5h）；已通过check+71单测+中文配音与《和乐府 - 千年之后》混音。",
+      "recommendation": {
+        "priority": "A",
+        "timing": "2026-12-24 20:00 BJT（视频号独家·周四·平安夜晚档）",
+        "reason": "23人一半概率同生日，平安夜聚会/饭桌社交破冰神题",
+        "benefit": "高互动反问与转发测试欲，提升完播率"
+      }
+    },
+    "013-secretary-problem": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": true,
+        "shortTitleChecked": true,
+        "tagsClean": true,
+        "aiDeclareChecked": false,
+        "pinCommentReady": true
+      },
+      "notes": "已排期视频号 2026-12-25 20:00 BJT（周五·晚间档，单日单发，间隔≥14.5h）；已通过check+71单测+中文配音与《和乐府 - 千年之后》混音。",
+      "recommendation": {
+        "priority": "S",
+        "timing": "2026-12-25 20:00 BJT（视频号独家·周五·晚间档）",
+        "reason": "年底跳槽与择偶 37% 最优停止法则，强实用决策工具（发前抽听语速）",
+        "benefit": "高收藏率与实用价值感，年末节点天然高搜索"
+      }
+    },
+    "007-100-prisoners": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": true,
+        "shortTitleChecked": true,
+        "tagsClean": true,
+        "aiDeclareChecked": false,
+        "pinCommentReady": true
+      },
+      "notes": "已排期视频号 2026-12-26 10:30 BJT（周六·上午黄金档，单日单发，间隔≥14.5h）；已通过check+71单测+中文配音与《和乐府 - 千年之后》混音。",
+      "recommendation": {
+        "priority": "A",
+        "timing": "2026-12-26 10:30 BJT（视频号独家·周六·上午黄金档）",
+        "reason": "周六上午单发烧脑神题（100囚徒密室 31% 生还率），吃满周末全天停留与复看",
+        "benefit": "高停留时长与复看率，吸引高净值理工/极客粉丝"
+      }
+    },
+    "010-kelly-criterion": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": true,
+        "shortTitleChecked": true,
+        "tagsClean": true,
+        "aiDeclareChecked": false,
+        "pinCommentReady": true
+      },
+      "notes": "已排期视频号 2026-12-27 10:30 BJT（周日·上午黄金档，单日单发，间隔≥14.5h）；已通过check+71单测+中文配音与《和乐府 - 千年之后》混音。",
+      "recommendation": {
+        "priority": "A",
+        "timing": "2026-12-27 10:30 BJT（视频号独家·周日·上午黄金档）",
+        "reason": "周日上午单发财商硬核拆解（必赢赌局梭哈必破产——凯利公式）",
+        "benefit": "极高收藏转发比，精准吸引理财/投资高价值人群"
+      }
+    },
+    "015-benford-law": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": true,
+        "shortTitleChecked": true,
+        "tagsClean": true,
+        "aiDeclareChecked": false,
+        "pinCommentReady": true
+      },
+      "notes": "已排期视频号 2026-12-28 20:00 BJT（周一·晚间档，单日单发，间隔≥14.5h）；已通过check+71单测+中文配音与《和乐府 - 千年之后》混音。",
+      "recommendation": {
+        "priority": "A",
+        "timing": "2026-12-28 20:00 BJT（视频号独家·周一·晚间档）",
+        "reason": "年底财报审计热点，本福德定律抓财务造假（发前抽听语速）",
+        "benefit": "强商业/审计猎奇钩子，评论区讨论度高"
+      }
+    },
+    "011-parrondo-paradox": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": true,
+        "shortTitleChecked": true,
+        "tagsClean": true,
+        "aiDeclareChecked": false,
+        "pinCommentReady": true
+      },
+      "notes": "已排期视频号 2026-12-29 20:00 BJT（周二·晚间档，单日单发，间隔≥14.5h）；已通过check+71单测+中文配音与《和乐府 - 千年之后》混音。",
+      "recommendation": {
+        "priority": "A",
+        "timing": "2026-12-29 20:00 BJT（视频号独家·周二·晚间档）",
+        "reason": "两个必输游戏交替玩反而稳赢，极致反常识反转",
+        "benefit": "强化硬核思维模型系列心智，高完播"
+      }
+    },
+    "014-six-degrees": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": true,
+        "shortTitleChecked": true,
+        "tagsClean": true,
+        "aiDeclareChecked": false,
+        "pinCommentReady": true
+      },
+      "notes": "已排期视频号 2026-12-30 20:00 BJT（周三·晚间档，单日单发，间隔≥14.5h）；已通过check+71单测+中文配音与《和乐府 - 千年之后》混音。",
+      "recommendation": {
+        "priority": "A",
+        "timing": "2026-12-30 20:00 BJT（视频号独家·周三·晚间档）",
+        "reason": "六度分隔理论，年末社交与人脉网络共鸣（发前抽听语速）",
+        "benefit": "高普适度与温和收尾，适合年末稳定日更"
+      }
+    },
+    "009-simpson-paradox": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": true,
+        "shortTitleChecked": true,
+        "tagsClean": true,
+        "aiDeclareChecked": false,
+        "pinCommentReady": true
+      },
+      "notes": "已排期视频号 2026-12-31 20:00 BJT（周四·跨年夜档，单日单发，间隔≥14.5h）；已通过check+71单测+中文配音与《和乐府 - 千年之后》混音。",
+      "recommendation": {
+        "priority": "A",
+        "timing": "2026-12-31 20:00 BJT（视频号独家·周四·跨年夜档）",
+        "reason": "两项都输合并却赢——年终复盘必防的辛普森数据陷阱（发前抽听语速）",
+        "benefit": "精准切中年底汇报/数据分析场景，高职场收藏"
+      }
+    },
+    "012-schelling-model": {
+      "platforms": {
+        "douyin": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        },
+        "wechat": {
+          "published": false,
+          "publishedAt": "",
+          "url": ""
+        }
+      },
+      "checklist": {
+        "titleChecked": true,
+        "shortTitleChecked": true,
+        "tagsClean": true,
+        "aiDeclareChecked": false,
+        "pinCommentReady": true
+      },
+      "notes": "已排期视频号 2027-01-01 10:30 BJT（元旦·上午黄金档，单日单发，间隔≥14.5h）；已通过check+71单测+中文配音与《和乐府 - 千年之后》混音。",
+      "recommendation": {
+        "priority": "A",
+        "timing": "2027-01-01 10:30 BJT（视频号独家·元旦·上午黄金档）",
+        "reason": "元旦假期上午单发深度社会学收官（谢林隔离模型），吃满假期全天长尾",
+        "benefit": "高格局与长尾回看价值，完美收官 14 天连更"
+      }
     }
   },
   "customIdeas": [],

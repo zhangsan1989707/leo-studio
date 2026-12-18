@@ -297,7 +297,7 @@ def _build_structured_publish_copy(
         wechat_desc = str(pm.get("wechatDesc") or f"《{raw_title}》\n\n{tags_line}").strip()
         return {
             "primaryPlatform": "wechat",
-            "targetPlatforms": ["wechat", "douyin"],
+            "targetPlatforms": ["wechat"],
             "douyinTitle": douyin_title,
             "douyinDesc": douyin_desc,
             "wechatShortTitle": raw_short,
@@ -826,7 +826,7 @@ def _summarize_episode(script_path: Path, ws_meta: dict[str, Any]) -> dict[str, 
             est_sec = float(render_info["actualDurationSec"])
         out_dir_docu, _, _, _ = _resolve_out_dir(slug)
         pm = _load_docu_publish_meta(out_dir_docu)
-        target_platforms = ["wechat", "douyin"]
+        target_platforms = ["wechat"]
         meta = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), is_legacy_pub, target_platforms, fallback_rec=ep.get("recommendation"))
         docu_title = str(ep.get("title") or slug).strip()
         docu_short = str(pm.get("wechatShortTitle") or re.sub(r"[，,！!？?：:]", "", docu_title)[:15]).strip()
@@ -841,9 +841,9 @@ def _summarize_episode(script_path: Path, ws_meta: dict[str, Any]) -> dict[str, 
             "shortTitle": docu_short,
             "topic": f"16:9 横屏知识纪录片 · 风格 {style_id} · {len(beats)} beats",
             "theme": style_id,
-            "bgm": "docu_foley_bgm",
+            "bgm": "和乐府 - 千年之后",
             "bgmVolume": 0.25,
-            "voice": "无配音（纯字幕 + 帧级物理音效）",
+            "voice": str(ep.get("voice") or "zh-CN-YunxiNeural") + "（中文配音 + 帧级拟音）",
             "rate": f"{((ep.get('pace') or {}).get('charsPerSec') or 6.5)} 字/秒",
             "contentTrack": "knowledge_docu",
             "contentFormat": "deep",

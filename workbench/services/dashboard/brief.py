@@ -1325,6 +1325,35 @@ def _build_daily_publishing_brief(
         wx_hot_tip = "紧扣实时热点/大人物冲突（对标巴菲特 7,001 / 黄仁勋 3,806 播），前 3 秒直接抛核心数字与反差，短标题 6–16 字纯中文"
         wx_distill_tip = "复用昨天《灯塔》(3,505播/22转/104赞) 蒸馏视觉散文节奏：暗夜暖金 + 具象隐喻，目标完播 ≥15%、转发 ≥1.5%"
 
+        # 读取 Growth OS content_platform_targets 中已排期到目标日期的视频号内容
+        wx_planned_by_slug: dict[str, dict[str, Any]] = {}
+        try:
+            import sqlite3 as _sqlite3
+            _tdb = growth_db_path or (ROOT_DIR / "data" / "growth.sqlite3")
+            if _tdb.is_file():
+                _c = _sqlite3.connect(f"file:{_tdb}?mode=ro", uri=True)
+                _c.row_factory = _sqlite3.Row
+                for _r in _c.execute(
+                    """
+                    SELECT c.local_slug, c.metadata_json, t.planned_publish_date, t.priority_score, t.target_status
+                    FROM content_platform_targets t
+                    JOIN contents c ON c.content_id = t.content_id
+                    WHERE t.platform = 'wechat_channels'
+                      AND t.planned_publish_date = ?
+                      AND t.target_status IN ('planned', 'queued')
+                    ORDER BY COALESCE(t.priority_score, 0) DESC
+                    """,
+                    (wx_target_date,),
+                ).fetchall():
+                    _ls = str(_r["local_slug"] or "").strip()
+                    if _ls:
+                        _slug_key = _ls.rstrip("/").split("/")[-1]
+                        wx_planned_by_slug[_slug_key] = dict(_r)
+                _c.close()
+        except Exception:
+            wx_planned_by_slug = {}
+
+        wx_scheduled_cands: list[dict[str, Any]] = []
         wx_hot_cands: list[dict[str, Any]] = []
         wx_distill_cands: list[dict[str, Any]] = []
         ready_wx_count = 0
@@ -1377,6 +1406,43 @@ def _build_daily_publishing_brief(
                 sc += 20.0
             if (ep.get("validation") or {}).get("status") == "ok":
                 sc += 8.0
+
+            if slug in wx_planned_by_slug:
+                _pl = wx_planned_by_slug[slug]
+                _pl_meta = {}
+                try:
+                    _pl_meta = json.loads(_pl.get("metadata_json") or "{}")
+                except Exception:
+                    _pl_meta = {}
+                _slot_bjt = str(_pl_meta.get("planned_slot_bjt") or ("10:30" if wx_is_wknd else "20:00"))
+                _slot_lbl = str(_pl_meta.get("planned_slot_label") or ("周末上午黄金档" if wx_is_wknd else "晚间黄金档"))
+                _rec_meta = (meta.get("recommendation") or {})
+                _plan_reasons = [
+                    f"已排期 {wx_target_date} {_slot_bjt} BJT（{_slot_lbl} · 单日单发）",
+                    "成片已渲染就绪" + (f"（{round(float(render.get('actualDurationSec')))}s）" if render.get("actualDurationSec") else "") + (" + 封面齐全" if has_cover else ""),
+                ]
+                if _rec_meta.get("reason"):
+                    _plan_reasons.append(str(_rec_meta["reason"])[:48])
+                wx_scheduled_cands.append({
+                    "kind": "episode",
+                    "slug": slug,
+                    "title": title,
+                    "category": cat,
+                    "categoryColor": CATEGORY_COLORS.get(cat, "#94a3b8"),
+                    "coverUrl": render.get("coverUrl"),
+                    "readiness": "scheduled" if has_final else "needs_render",
+                    "readinessLabel": "已排期·成片就绪" if has_final else "已排期·待渲染",
+                    "score": 1000.0 + float(_pl.get("priority_score") or 0.0),
+                    "reasons": _plan_reasons[:3],
+                    "tip": "成片已内置中文配音 + 帧级拟音 + 《和乐府 - 千年之后》，视频号后台直接上传并复制发布文案，切勿叠加第二层 BGM",
+                    "actionType": "open_episode_publish" if has_final else "open_episode_script",
+                    "actionLabel": "去发布" if has_final else "去渲染",
+                    "scheduledAt": f"{wx_target_date} {_slot_bjt} BJT",
+                    "_slotTime": f"{_slot_bjt} BJT",
+                    "_slotLabel": f"已排期 · {_slot_lbl}",
+                    "_mtime": float(render.get("finalMtime") or 0),
+                })
+                continue
 
             if is_distill_style:
                 if theme == "cinematic_essay" or track == "cinematic_essay":
@@ -1482,7 +1548,25 @@ def _build_daily_publishing_brief(
         slot1_done = (wx_target_day == "today" and wx_today_cnt >= 1)
         wx_dec = _decision_for("wechat_channels")
         wx_is_hold = (wx_target_day == "hold_zero")
-        all_wx_slots: list[dict[str, Any]] = [
+        wx_scheduled_cands.sort(key=lambda x: x["score"], reverse=True)
+        for item in wx_scheduled_cands:
+            item.pop("_mtime", None)
+        scheduled_wx_pick = wx_scheduled_cands[0] if wx_scheduled_cands else None
+
+        all_wx_slots: list[dict[str, Any]] = []
+        if scheduled_wx_pick is not None:
+            _tw = str(scheduled_wx_pick.pop("_slotTime", "10:30 BJT" if wx_is_wknd else "20:00 BJT"))
+            _sl = str(scheduled_wx_pick.pop("_slotLabel", "已排期 · 视频号黄金档"))
+            all_wx_slots.append({
+                "slotId": "wx_scheduled",
+                "slotLabel": _sl,
+                "timeWindow": _tw,
+                "done": False,
+                "doneLabel": "今日排期已发",
+                "candidate": scheduled_wx_pick,
+                "emptyHint": "",
+            })
+        all_wx_slots.extend([
             {
                 "slotId": "wx_realtime_hot",
                 "slotLabel": "主推 · 实时热点 / 突发冲量",
@@ -1500,7 +1584,7 @@ def _build_daily_publishing_brief(
                 "candidate": distill_pick,
                 "emptyHint": "暂无蒸馏视觉散文待发成片，建议复刻《灯塔》同款暗夜暖金风格",
             },
-        ]
+        ])
         if wx_is_hold:
             wx_slots = []
             wx_primary = None

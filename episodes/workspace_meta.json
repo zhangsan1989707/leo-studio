@@ -1885,8 +1885,8 @@
           "url": ""
         },
         "wechat": {
-          "published": false,
-          "publishedAt": "",
+          "published": true,
+          "publishedAt": "2026-12-19 00:11",
           "url": ""
         }
       },
@@ -1900,10 +1900,31 @@
       "notes": "已排期视频号 2026-12-19 10:30 BJT（周六·上午黄金档，单日单发，间隔≥14.5h）；已通过check+71单测+中文配音与《和乐府 - 千年之后》混音。",
       "recommendation": {
         "priority": "S",
-        "timing": "2026-12-19 10:30 BJT（视频号独家·周六·上午黄金档）",
         "reason": "周末上午单发吃满全天长尾（对标灯塔3,624播）；日常通勤强共鸣 + 调速仅8句，新版配音首秀最稳",
-        "benefit": "高完播与评论区共鸣（等公交总刚走一辆），迅速拉起新版知识纪录片口碑"
-      }
+        "benefit": "高完播与评论区共鸣（等公交总刚走一辆），迅速拉起新版知识纪录片口碑",
+        "timing": "2026-12-19 10:30 BJT（视频号独家·周六·上午黄金档）"
+      },
+      "metrics": {
+        "douyin": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        },
+        "wechat": {
+          "views": null,
+          "completionRate": null,
+          "fiveSecRate": null,
+          "twoSecBounce": null,
+          "likes": null,
+          "shares": null,
+          "comments": null
+        }
+      },
+      "legacyDetected": true
     },
     "002-braess-paradox": {
       "platforms": {
@@ -2604,12 +2625,49 @@
       "notes": "按2026-12-17新规归档：纯开发多Agent配置文，公众号停发"
     },
     "apple-2027-mega-launch-siri": {
-      "status": "draft_pushed",
+      "status": "published",
       "draftMediaId": "CD3ccaet3Mhj8k3ACED12-wjLUM4-egZGSw8kGzu9T_INoO7fdIJ972ONpc0llVR",
-      "pushedTitle": "彭博实锤！苹果狂发6款新机+AI眼镜，硬刚OpenAI",
       "pushedAtBjt": "2026-12-16 09:08 BJT",
       "pushedAtPst": "2026-12-15 17:08 PST",
-      "notes": "明早08:30主推；苹果大众主角+2498字达标"
+      "publishedAtBjt": "2026-12-18",
+      "checklist": {
+        "originalDeclared": false,
+        "inlineAdEnabled": false,
+        "collectionTagged": false,
+        "sourceUrlChecked": false,
+        "safeZoneChecked": false
+      },
+      "metrics": {
+        "views48h": null,
+        "recommend48h": null,
+        "shares48h": null,
+        "collects48h": null,
+        "search7d": null,
+        "views7d": null,
+        "revenueYuan": null,
+        "rpm": null
+      },
+      "toutiao": {
+        "enabled": false,
+        "status": "draft",
+        "contentType": "article",
+        "claimOriginal": true,
+        "claimExclusive": false,
+        "publishedAtBjt": "",
+        "exclusiveLockUntilBjt": "",
+        "activityName": "",
+        "seriesTag": "",
+        "aiDisclosed": true,
+        "boostPackUsed": 0,
+        "notes": ""
+      },
+      "toutiaoLock": {
+        "locked": false,
+        "unlockAtBjt": "",
+        "remainingHours": 0.0
+      },
+      "notes": "明早08:30主推；苹果大众主角+2498字达标",
+      "recommendation": null
     },
     "deepseek-8weeks-open-weights-tighten": {
       "status": "draft_pushed",

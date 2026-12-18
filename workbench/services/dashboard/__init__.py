@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import math
+import sqlite3
+
 from .store import *  # noqa: F401,F403
 from .store import (
     _DASH_LOCK,
@@ -35,8 +38,35 @@ from .brief import (
 
 
 # ---------------------------------------------------------------------------
-# Growth Intelligence Aggregator (Leo Studio 2.0 Phase 4)
+# Growth Intelligence Aggregator (Leo Studio 2.0 Phase 4 · P1 / P1.2)
 # ---------------------------------------------------------------------------
+
+_Z_CRIT_95 = 1.959963984540054
+
+_CATEGORY_TO_TRACK_NAME: dict[str, str] = {
+    "开源工具": "开源工具",
+    "深度热点": "AI 热点",
+    "AI 热点": "AI 热点",
+    "科普百科": "知识纪录片",
+    "知识纪录片": "知识纪录片",
+    "情感视觉散文": "情感视觉散文",
+}
+
+
+def _compute_fisher_z_ci95(rho: float | None, n: int) -> tuple[float | None, float | None, bool | None]:
+    """计算 Spearman ρ 的 Fisher-z 95% 置信区间。n < 4 时不计算并返回 None。"""
+    if rho is None or n < 4:
+        return None, None, None
+    if abs(rho) >= 0.999999:
+        bound = round(1.0 if rho > 0 else -1.0, 3)
+        return bound, bound, False
+    z = math.atanh(rho)
+    se = 1.0 / math.sqrt(n - 3)
+    lo = round(math.tanh(z - _Z_CRIT_95 * se), 3)
+    hi = round(math.tanh(z + _Z_CRIT_95 * se), 3)
+    crosses_zero = lo <= 0.0 <= hi
+    return lo, hi, crosses_zero
+
 
 def _interpret_spearman_calibration(
     platform: str,
@@ -44,11 +74,12 @@ def _interpret_spearman_calibration(
     cal: dict[str, Any],
     default_min_n: int = 5,
 ) -> dict[str, Any]:
-    """将 Spearman ρ 相关性与样本量转译为可执行的中文语义诊断，避免只展示裸数字。"""
+    """将 Spearman ρ、样本量与 Fisher-z 95% 置信区间转译为严谨的中文语义诊断。"""
     rho_raw = cal.get("spearmanRho")
     rho = round(float(rho_raw), 4) if isinstance(rho_raw, (int, float)) else None
     n = int(cal.get("sampleSize") or 0)
     min_n = int(cal.get("minSampleSize") or default_min_n)
+    causality_notice = "相关性不代表因果关系，不单独作为自动调权依据。"
 
     if rho is None or n == 0:
         return {
@@ -57,6 +88,11 @@ def _interpret_spearman_calibration(
             "spearmanRho": None,
             "sampleSize": n,
             "minSampleSize": min_n,
+            "ci95Low": None,
+            "ci95High": None,
+            "ciCrossesZero": None,
+            "ciLabel": "未计算（暂无样本）",
+            "causalityNotice": causality_notice,
             "strengthLabel": "待标定",
             "confidenceLabel": f"暂无有效样本（需 n≥{min_n}）",
             "tone": "hold",
@@ -79,31 +115,52 @@ def _interpret_spearman_calibration(
         strength = "负相关 / 排序偏弱"
         tone = "danger"
 
-    if n < min_n:
+    ci_low, ci_high, crosses_zero = _compute_fisher_z_ci95(rho, n)
+    if ci_low is None or ci_high is None:
+        ci_label = f"样本不足（n={n} < 4，不计算 95% CI）"
+    else:
+        ci_label = f"95% CI [{ci_low:+.3f}, {ci_high:+.3f}]"
+
+    if n < 4 or n < min_n:
         conf = f"样本不足（n={n}，需 n≥{min_n}）"
         tone = "hold"
+        ci_note = f"95% 置信区间 [{ci_low:+.3f}, {ci_high:+.3f}]" if ci_low is not None else "n < 4 无法计算 95% 置信区间"
         interp = (
-            f"{name}当前 ρ={rho:.4f}（{strength}），但有效样本仅 {n} 条（低于门槛 {min_n} 条），"
-            "统计置信度不足，暂不据此判定预测模型有效或无效。"
+            f"{name}当前 ρ={rho:.4f}（{strength}，{ci_note}），但有效样本仅 {n} 条（低于门槛 {min_n} 条），"
+            "不能判定为可靠预测能力，暂不据此判定模型有效或无效；相关性不代表因果关系。"
+        )
+    elif crosses_zero:
+        conf = f"相关性不确定（n={n}，95% CI 跨越 0）"
+        if tone == "done":
+            tone = "warn"
+        interp = (
+            f"{name} ρ={rho:.4f}（{strength}，n={n}），95% 置信区间 [{ci_low:+.3f}, {ci_high:+.3f}] 跨越 0，"
+            "相关性方向不确定且关联较弱，不能判定具备稳定预测能力，请勿仅凭评分做发布取舍；相关性不代表因果关系。"
         )
     elif n < 20:
-        conf = f"小样本参考（n={n}，需结合置信区间）"
+        conf = f"小样本参考（n={n}，95% CI 未跨 0）"
         if rho >= 0.30:
             interp = (
-                f"{name} ρ={rho:.4f}（{strength}，n={n}），发前排序与实际表现呈正向一致，"
-                "但仍属小样本区间，建议继续积累样本并结合置信区间观察。"
+                f"{name} ρ={rho:.4f}（{strength}，n={n}），95% 置信区间 [{ci_low:+.3f}, {ci_high:+.3f}] 未跨 0，"
+                "发前排序与实际表现呈正向一致，但仍属小样本区间，不能判定已具备稳定预测能力，且相关性不代表因果关系。"
             )
         else:
             interp = (
-                f"{name} ρ={rho:.4f}（{strength}，n={n}），当前发前评分排序与实际表现关联较弱，"
-                "请勿仅凭评分做发布取舍，待样本扩大后再复核权重。"
+                f"{name} ρ={rho:.4f}（{strength}，n={n}），95% 置信区间 [{ci_low:+.3f}, {ci_high:+.3f}]，"
+                "当前发前评分与实际表现关联较弱或偏离，请勿单独依赖评分决策；相关性不代表因果关系。"
             )
     else:
-        conf = f"样本较充分（n={n}）"
+        conf = f"样本较充分（n={n}，95% CI 未跨 0）"
         if rho >= 0.30:
-            interp = f"{name} ρ={rho:.4f}（{strength}，n={n}），预测排序与真实结果具备较稳健的正向参考价值。"
+            interp = (
+                f"{name} ρ={rho:.4f}（{strength}，n={n}），95% 置信区间 [{ci_low:+.3f}, {ci_high:+.3f}] 未跨 0，"
+                "发前排序与真实表现具备正向统计参考价值，但相关性不代表因果关系，仍需结合对照实验验证。"
+            )
         else:
-            interp = f"{name} ρ={rho:.4f}（{strength}，n={n}），预测排序与真实表现关联偏弱，需排查特征权重或平台分发变化。"
+            interp = (
+                f"{name} ρ={rho:.4f}（{strength}，n={n}），95% 置信区间 [{ci_low:+.3f}, {ci_high:+.3f}]，"
+                "预测排序与真实表现关联偏弱，需排查特征权重或平台分发变化；相关性不代表因果关系。"
+            )
 
     return {
         "platform": platform,
@@ -111,10 +168,199 @@ def _interpret_spearman_calibration(
         "spearmanRho": rho,
         "sampleSize": n,
         "minSampleSize": min_n,
+        "ci95Low": ci_low,
+        "ci95High": ci_high,
+        "ciCrossesZero": crosses_zero,
+        "ciLabel": ci_label,
+        "causalityNotice": causality_notice,
         "strengthLabel": strength,
         "confidenceLabel": conf,
         "tone": tone,
         "interpretation": interp,
+    }
+
+
+def _load_growth_entities_for_strategy(
+    ref_date_str: str,
+    diag_experiments: list[dict[str, Any]] | None = None,
+    growth_db_path: Path | None = None,
+    default_min_n: int = 5,
+) -> dict[str, Any]:
+    """只读加载 SQLite 赛道/有效机会/正式实验，并与 daily_diagnosis.json 实验做无重复合并。
+
+    严禁向 SQLite 写入或迁移任何诊断快照实验。
+    """
+    db_path = growth_db_path or (ROOT_DIR / "data" / "growth.sqlite3")
+    tracks_by_name: dict[str, dict[str, Any]] = {}
+    tracks_by_id: dict[str, dict[str, Any]] = {}
+    opps_by_track_id: dict[str, list[dict[str, Any]]] = {}
+    opps_by_platform: dict[str, list[dict[str, Any]]] = {}
+    sqlite_experiments: list[dict[str, Any]] = []
+
+    if db_path.is_file():
+        conn: sqlite3.Connection | None = None
+        try:
+            conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+            conn.row_factory = sqlite3.Row
+
+            # 1. tracks
+            try:
+                for row in conn.execute("SELECT track_id, name, lifecycle_stage FROM tracks").fetchall():
+                    t_obj = {
+                        "trackId": str(row["track_id"]),
+                        "name": str(row["name"]),
+                        "lifecycleStage": str(row["lifecycle_stage"] or "discovery"),
+                    }
+                    tracks_by_id[t_obj["trackId"]] = t_obj
+                    tracks_by_name[t_obj["name"]] = t_obj
+            except sqlite3.OperationalError:
+                pass
+
+            # 2. track_opportunities mapping (if present)
+            opp_to_track_ids: dict[str, list[str]] = {}
+            try:
+                for row in conn.execute("SELECT track_id, opportunity_id FROM track_opportunities").fetchall():
+                    opp_to_track_ids.setdefault(str(row["opportunity_id"]), []).append(str(row["track_id"]))
+            except sqlite3.OperationalError:
+                pass
+
+            # 3. valid non-expired content_opportunities (candidate/approved, score >= 60)
+            try:
+                rows = conn.execute(
+                    """
+                    SELECT opportunity_id, title, target_platform, angle_summary, overall_score, status, expires_at
+                    FROM content_opportunities
+                    WHERE status IN ('candidate', 'approved')
+                      AND COALESCE(overall_score, 0) >= 60.0
+                    """
+                ).fetchall()
+                for row in rows:
+                    exp_at = str(row["expires_at"] or "").strip()
+                    if exp_at and ref_date_str and exp_at[:10] < ref_date_str[:10]:
+                        continue
+                    oid = str(row["opportunity_id"])
+                    plat = str(row["target_platform"] or "").strip()
+                    opp_obj = {
+                        "opportunityId": oid,
+                        "title": str(row["title"] or ""),
+                        "targetPlatform": plat,
+                        "overallScore": float(row["overall_score"] or 0),
+                    }
+                    if plat:
+                        opps_by_platform.setdefault(plat, []).append(opp_obj)
+
+                    matched_tids = list(opp_to_track_ids.get(oid) or [])
+                    if not matched_tids:
+                        angle = str(row["angle_summary"] or "")
+                        if angle.startswith("[") and "]" in angle:
+                            tag = angle[1 : angle.index("]")].strip()
+                            if tag in tracks_by_name:
+                                matched_tids.append(tracks_by_name[tag]["trackId"])
+                    for tid in matched_tids:
+                        opps_by_track_id.setdefault(tid, []).append(opp_obj)
+            except sqlite3.OperationalError:
+                pass
+
+            # 4. SQLite formal experiments (priority source)
+            arm_counts: dict[str, dict[str, int]] = {}
+            try:
+                for row in conn.execute(
+                    "SELECT experiment_id, arm, COUNT(*) AS cnt FROM experiment_samples GROUP BY experiment_id, arm"
+                ).fetchall():
+                    arm_counts.setdefault(str(row["experiment_id"]), {})[str(row["arm"])] = int(row["cnt"] or 0)
+            except sqlite3.OperationalError:
+                pass
+
+            try:
+                exp_rows = conn.execute(
+                    """
+                    SELECT experiment_id, name, hypothesis, platform, variable_name, primary_metric,
+                           status, start_at, end_at, min_sample_per_arm
+                    FROM experiments
+                    ORDER BY created_at DESC
+                    """
+                ).fetchall()
+                for row in exp_rows:
+                    eid = str(row["experiment_id"])
+                    arms = arm_counts.get(eid) or {}
+                    treat_cnt = int(arms.get("treatment", 0))
+                    ctrl_cnt = int(arms.get("control", 0))
+                    min_arm = int(row["min_sample_per_arm"] or default_min_n)
+                    st = str(row["status"] or "running")
+                    if st in ("completed", "concluded"):
+                        stage_lbl = "已结项"
+                    elif treat_cnt < min_arm or ctrl_cnt < min_arm:
+                        stage_lbl = f"样本积累中（实验组 {treat_cnt} / 对照组 {ctrl_cnt}，每组需 ≥{min_arm}）"
+                    else:
+                        stage_lbl = f"样本达标待结项（实验组 {treat_cnt} / 对照组 {ctrl_cnt}）"
+                    sqlite_experiments.append({
+                        "experimentId": eid,
+                        "name": str(row["name"] or eid),
+                        "platform": str(row["platform"] or ""),
+                        "status": st,
+                        "stageLabel": stage_lbl,
+                        "treatmentCount": treat_cnt,
+                        "controlCount": ctrl_cnt,
+                        "minSamplePerArm": min_arm,
+                        "experimentSource": "sqlite",
+                        "sourceLabel": "正式实验记录 (SQLite)",
+                    })
+            except sqlite3.OperationalError:
+                pass
+        except Exception:
+            pass
+        finally:
+            if conn is not None:
+                try:
+                    conn.close()
+                except Exception:
+                    pass
+
+    # Merge SQLite (priority) + diagnosis_snapshot (read-only fallback, dedup by ID)
+    merged_experiments: list[dict[str, Any]] = list(sqlite_experiments)
+    seen_exp_ids = {e["experimentId"] for e in merged_experiments}
+
+    for raw_exp in diag_experiments or []:
+        if not isinstance(raw_exp, dict):
+            continue
+        eid = str(raw_exp.get("id") or raw_exp.get("experiment_id") or "").strip()
+        if eid and eid in seen_exp_ids:
+            continue
+        if eid:
+            seen_exp_ids.add(eid)
+        treat_cnt = int(raw_exp.get("treatmentCount") or 0)
+        ctrl_cnt = int(raw_exp.get("controlCount") or 0)
+        min_arm = int(raw_exp.get("minSamplePerArm") or default_min_n)
+        st = str(raw_exp.get("status") or "active")
+        verdict = str(raw_exp.get("verdict") or "")
+        verdict_lbl = str(raw_exp.get("verdictLabel") or "")
+        if verdict == "insufficient_sample" or treat_cnt < min_arm or ctrl_cnt < min_arm:
+            stage_lbl = f"样本积累中（实验组 {treat_cnt} / 对照组 {ctrl_cnt}，每组需 ≥{min_arm}）"
+        elif verdict_lbl:
+            stage_lbl = verdict_lbl
+        else:
+            stage_lbl = f"进行中（实验组 {treat_cnt} / 对照组 {ctrl_cnt}）"
+        merged_experiments.append({
+            "experimentId": eid or str(raw_exp.get("name") or "diag-exp"),
+            "name": str(raw_exp.get("name") or eid or "未命名实验"),
+            "platform": str(raw_exp.get("platform") or ""),
+            "status": st,
+            "stageLabel": stage_lbl,
+            "treatmentCount": treat_cnt,
+            "controlCount": ctrl_cnt,
+            "minSamplePerArm": min_arm,
+            "experimentSource": "diagnosis_snapshot",
+            "sourceLabel": "诊断快照实验 (只读兼容)",
+        })
+
+    return {
+        "tracksByName": tracks_by_name,
+        "tracksById": tracks_by_id,
+        "oppsByTrackId": opps_by_track_id,
+        "oppsByPlatform": opps_by_platform,
+        "experiments": merged_experiments,
+        "sqliteExperimentCount": len(sqlite_experiments),
+        "snapshotExperimentCount": sum(1 for e in merged_experiments if e["experimentSource"] == "diagnosis_snapshot"),
     }
 
 
@@ -123,14 +369,17 @@ def _build_growth_intelligence(
     latest_snap_date: str,
     categories: list[dict[str, Any]] | None = None,
     growth_stats: dict[str, Any] | None = None,
+    growth_db_path: Path | None = None,
+    diag_override: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """汇总 Growth Intelligence 三层结构：经营指标 / 增长诊断 / 策略调整 + 折叠系统诊断。"""
+    """汇总 Growth Intelligence 三层结构：经营指标 / 增长诊断 / 五段式策略卡 + 折叠系统诊断。"""
     baseline_14d = 33136
     target_12w = 331360
     try:
         ref_dt = datetime.strptime(latest_snap_date[:10], "%Y-%m-%d") if latest_snap_date else datetime.now()
     except ValueError:
         ref_dt = datetime.now()
+    ref_date_str = ref_dt.strftime("%Y-%m-%d")
 
     def _win(items: list[dict[str, Any]], days: int) -> dict[str, Any]:
         cutoff = ref_dt - timedelta(days=days)
@@ -260,19 +509,54 @@ def _build_growth_intelligence(
             pass
 
     latest_audit: dict[str, Any] = {}
-    diag_path = ROOT_DIR / "out" / "analytics" / "daily_diagnosis.json"
-    if diag_path.is_file():
-        try:
-            dj = json.loads(diag_path.read_text(encoding="utf-8"))
-            latest_audit = {
-                "snapshotDate": dj.get("snapshotDate") or "",
-                "scorerCalibration": dj.get("scorerCalibration") or {},
-                "experiments": dj.get("experiments") or [],
-            }
-        except Exception:
-            pass
+    if diag_override is not None:
+        latest_audit = {
+            "snapshotDate": diag_override.get("snapshotDate") or "",
+            "scorerCalibration": diag_override.get("scorerCalibration") or {},
+            "experiments": diag_override.get("experiments") or [],
+        }
+    else:
+        diag_path = ROOT_DIR / "out" / "analytics" / "daily_diagnosis.json"
+        if diag_path.is_file():
+            try:
+                dj = json.loads(diag_path.read_text(encoding="utf-8"))
+                latest_audit = {
+                    "snapshotDate": dj.get("snapshotDate") or "",
+                    "scorerCalibration": dj.get("scorerCalibration") or {},
+                    "experiments": dj.get("experiments") or [],
+                }
+            except Exception:
+                pass
 
-    # Layer 2: 增长诊断（平台走势 + 赛道强弱 + Spearman 语义解读）
+    default_min_n = int(cal_gate.get("minSampleSize") or 5)
+    entities = _load_growth_entities_for_strategy(
+        ref_date_str=ref_date_str,
+        diag_experiments=latest_audit.get("experiments") or [],
+        growth_db_path=growth_db_path,
+        default_min_n=default_min_n,
+    )
+    merged_experiments: list[dict[str, Any]] = entities["experiments"]
+    tracks_by_name: dict[str, dict[str, Any]] = entities["tracksByName"]
+    opps_by_track_id: dict[str, list[dict[str, Any]]] = entities["oppsByTrackId"]
+    opps_by_platform: dict[str, list[dict[str, Any]]] = entities["oppsByPlatform"]
+
+    def _resolve_track_for_category(cat_name: str) -> dict[str, Any] | None:
+        if cat_name in tracks_by_name:
+            return tracks_by_name[cat_name]
+        mapped = _CATEGORY_TO_TRACK_NAME.get(cat_name)
+        if mapped and mapped in tracks_by_name:
+            return tracks_by_name[mapped]
+        return None
+
+    def _find_experiment_for_platform(pid: str | None) -> dict[str, Any] | None:
+        if not pid:
+            return None
+        for e in merged_experiments:
+            if e.get("platform") == pid:
+                return e
+        return None
+
+    # Layer 2: 增长诊断（带显式时间窗口字段、样本量、来源与触发规则）
     growing_plats = [r for r in plat_rows if r["medianTrendPct"] is not None and r["medianTrendPct"] >= 8.0]
     declining_plats = [r for r in plat_rows if r["medianTrendPct"] is not None and r["medianTrendPct"] <= -8.0]
     missing_data_plats = [r for r in plat_rows if r["trendLabel"] == "待补数据"]
@@ -283,27 +567,47 @@ def _build_growth_intelligence(
             "platform": r["platform"],
             "name": r["name"],
             "tone": "done",
-            "summary": f"{r['name']} 14 天中位播/读 {int(r['medianViews14d'] or 0):,}，较 28 天中位（{int(r['medianViews28d'] or 0):,}）上升 +{r['medianTrendPct']}%。",
+            "windowType": "rolling_14d",
+            "windowLabel": "近14天",
+            "sampleSize": r["count14d"],
+            "metricSource": "dashboard_items (14d vs 28d 中位)",
+            "triggerRule": "14 天中位播/读较 28 天中位上升 ≥ +8% 且 14 天样本 ≥ 3",
+            "summary": f"{r['name']}近 14 天中位播/读 {int(r['medianViews14d'] or 0):,}，较 28 天中位（{int(r['medianViews28d'] or 0):,}）上升 +{r['medianTrendPct']}%。",
         })
     for r in declining_plats:
         platform_momentum.append({
             "platform": r["platform"],
             "name": r["name"],
             "tone": "danger",
-            "summary": f"{r['name']} 14 天中位播/读 {int(r['medianViews14d'] or 0):,}，较 28 天中位（{int(r['medianViews28d'] or 0):,}）回落 {r['medianTrendPct']}%，需检查近期选题与前 2 秒留存。",
+            "windowType": "rolling_14d",
+            "windowLabel": "近14天",
+            "sampleSize": r["count14d"],
+            "metricSource": "dashboard_items (14d vs 28d 中位)",
+            "triggerRule": "14 天中位播/读较 28 天中位下滑 ≤ -8% 且 14 天样本 ≥ 3",
+            "summary": f"{r['name']}近 14 天中位播/读 {int(r['medianViews14d'] or 0):,}，较 28 天中位（{int(r['medianViews28d'] or 0):,}）回落 {r['medianTrendPct']}%，需检查近期选题与前 2 秒留存。",
         })
     for r in missing_data_plats:
         platform_momentum.append({
             "platform": r["platform"],
             "name": r["name"],
             "tone": "warn",
-            "summary": f"{r['name']} 近 14 天已记录 {r['count14d']} 篇但播放/阅读均为 0，需先补录或同步创作者后台数据后再做增长归因。",
+            "windowType": "rolling_14d",
+            "windowLabel": "近14天",
+            "sampleSize": r["count14d"],
+            "metricSource": "dashboard_items (14d)",
+            "triggerRule": "近 14 天已发布但播放/阅读量为 0",
+            "summary": f"{r['name']}近 14 天已记录 {r['count14d']} 篇但播放/阅读均为 0，需先补录或同步创作者后台数据后再做增长归因。",
         })
     if not platform_momentum:
         platform_momentum.append({
             "platform": "all",
             "name": "全平台",
             "tone": "hold",
+            "windowType": "rolling_14d",
+            "windowLabel": "近14天",
+            "sampleSize": ns_posts,
+            "metricSource": "dashboard_items (14d vs 28d 中位)",
+            "triggerRule": "无平台触发 ±8% 显著涨跌阈值",
             "summary": "各平台 14 天与 28 天中位播/读整体平稳，暂无显著单边拉升或断崖回落。",
         })
 
@@ -320,6 +624,11 @@ def _build_growth_intelligence(
             "track": best_cat["name"],
             "tone": "done",
             "label": "优势赛道",
+            "windowType": "all_time",
+            "windowLabel": "全量历史",
+            "sampleSize": int(best_cat.get("count") or 0),
+            "metricSource": "dashboard_categories (全量历史)",
+            "triggerRule": "全量历史分类效率排名第 1（优先按每千播涨粉，其次综合互动分）",
             "summary": f"「{best_cat['name']}」效率领先：{best_metric}，是当前最稳的涨粉/互动来源。",
         })
         weak_cats = [
@@ -337,11 +646,15 @@ def _build_growth_intelligence(
                 "track": wc["name"],
                 "tone": "warn",
                 "label": "偏弱赛道",
+                "windowType": "all_time",
+                "windowLabel": "全量历史",
+                "sampleSize": int(wc.get("count") or 0),
+                "metricSource": "dashboard_categories (全量历史)",
+                "triggerRule": "每千播涨粉 ≤ 0.1 或平均综合互动分 < 25",
                 "summary": f"「{wc['name']}」（{wc['count']} 条）{w_metric}，投入产出比偏低。",
             })
 
     sc_raw = latest_audit.get("scorerCalibration") or {}
-    default_min_n = int(cal_gate.get("minSampleSize") or 5)
     calibration_insights: list[dict[str, Any]] = []
     for pid in ("douyin", "wechat_channels", "wechat_mp", "toutiao"):
         if pid in sc_raw and isinstance(sc_raw[pid], dict):
@@ -353,46 +666,328 @@ def _build_growth_intelligence(
             _interpret_spearman_calibration("all", "全平台", {}, default_min_n)
         )
 
-    # Layer 3: 策略调整（增加什么 / 减少什么 / 测试什么）
+    # Layer 3: 策略调整（兼容旧 strategyActions + 新增五段式可追溯 strategyCards）
     gs = growth_stats or {}
     increase_actions: list[str] = []
     reduce_actions: list[str] = []
     test_actions: list[str] = []
+    strategy_cards: list[dict[str, Any]] = []
 
+    # Card A (Increase): 优势赛道倾斜
     if cats:
         top_c = cats[0]
-        if top_c.get("followersPer1kViews") is not None:
-            increase_actions.append(f"继续倾斜「{top_c['name']}」产能（实测每千播涨粉 {top_c['followersPer1kViews']}，{top_c['count']} 条样本）。")
-        else:
-            increase_actions.append(f"继续倾斜「{top_c['name']}」产能（平均互动分 {top_c.get('avgWeightedScore', 0)}）。")
-    for r in growing_plats[:2]:
+        top_cnt = int(top_c.get("count") or 0)
+        linked_t = _resolve_track_for_category(top_c["name"])
+        opp_cnt = len(opps_by_track_id.get(linked_t["trackId"], [])) if linked_t else 0
+        track_plat_hint = {
+            "开源工具": "douyin",
+            "深度热点": "wechat_mp",
+            "AI 热点": "wechat_mp",
+            "科普百科": "wechat_channels",
+            "知识纪录片": "wechat_channels",
+        }.get(top_c["name"])
+        linked_exp = _find_experiment_for_platform(track_plat_hint)
+        exp_src = linked_exp["experimentSource"] if linked_exp else "none"
+        metric_desc = (
+            f"每千播涨粉 {top_c['followersPer1kViews']}"
+            if top_c.get("followersPer1kViews") is not None
+            else f"平均互动分 {top_c.get('avgWeightedScore', 0)}"
+        )
+        increase_actions.append(f"继续倾斜「{top_c['name']}」产能（实测{metric_desc}，{top_cnt} 条样本）。")
+        strategy_cards.append({
+            "id": f"strat-inc-track-{top_c['name']}",
+            "actionType": "increase",
+            "actionTypeLabel": "▲ 增加产能",
+            "title": f"增加「{top_c['name']}」赛道产能",
+            "status": "active" if opp_cnt > 0 else "pending_action",
+            "statusLabel": "可执行（有达标机会）" if opp_cnt > 0 else "待储备机会",
+            "tone": "done",
+            "finding": f"「{top_c['name']}」在全量历史表现中转化效率排名第 1（{metric_desc}）。",
+            "evidence": {
+                "summary": f"全量历史样本 {top_cnt} 条，{metric_desc}"
+                + (f"，当前有效机会 {opp_cnt} 条" if linked_t else "，暂未绑定 Growth OS 赛道"),
+                "windowType": "all_time",
+                "windowLabel": "全量历史",
+                "sampleSize": top_cnt,
+                "metricSource": "dashboard_categories (全量历史)" + (" + growth.sqlite3" if linked_t else ""),
+                "triggerRule": "分类转化效率排名第 1（优先每千播涨粉，其次综合互动分）",
+            },
+            "recommendation": (
+                f"优先消化该赛道 {opp_cnt} 条有效机会，在对应平台日上限内保持稳定高质供给。"
+                if opp_cnt > 0
+                else f"在「热点与观点」优先筛选「{top_c['name']}」高分机会，控制每日生产投入不超上限。"
+            ),
+            "expectation": "提升单位内容产能带来的有效涨粉与高互动占比。",
+            "verification": {
+                "windowLabel": "未来 14 天观察期",
+                "statusLabel": linked_exp["stageLabel"] if linked_exp else "待绑定对照实验",
+                "criteria": f"追踪未来 14 天「{top_c['name']}」中位播/读与千播涨粉是否维持在平台均值之上。",
+            },
+            "linkedTrack": linked_t,
+            "linkedOpportunityCount": opp_cnt,
+            "linkedExperiment": linked_exp,
+            "experimentSource": exp_src,
+            "platform": track_plat_hint,
+            "platformName": plat_name_map.get(track_plat_hint, "") if track_plat_hint else None,
+            "categoryName": top_c["name"],
+            "ctaActions": [
+                {"kind": "filter_works", "label": f"查看「{top_c['name']}」作品", "category": top_c["name"]},
+                {"kind": "open_categories", "label": "查看分类效率"},
+            ],
+        })
+
+    # Card B (Increase): 14天上升平台保持供给
+    for r in growing_plats[:1]:
+        pid = r["platform"]
+        opp_cnt = len(opps_by_platform.get(pid, []))
+        linked_exp = _find_experiment_for_platform(pid)
+        exp_src = linked_exp["experimentSource"] if linked_exp else "none"
         increase_actions.append(f"{r['name']}近 14 天中位上升 +{r['medianTrendPct']}%，在日上限内保持稳定高质供给。")
+        strategy_cards.append({
+            "id": f"strat-inc-plat-{pid}",
+            "actionType": "increase",
+            "actionTypeLabel": "▲ 增加产能",
+            "title": f"保持{r['name']}高质稳定供给",
+            "status": "active",
+            "statusLabel": "顺势放量",
+            "tone": "done",
+            "finding": f"{r['name']}近 14 天中位播/读较 28 天中位上升 +{r['medianTrendPct']}%，近期分发势能向好。",
+            "evidence": {
+                "summary": f"近 14 天 {r['count14d']} 条中位 {int(r['medianViews14d'] or 0):,}，高于 28 天中位 {int(r['medianViews28d'] or 0):,}；有效机会 {opp_cnt} 条。",
+                "windowType": "rolling_14d",
+                "windowLabel": "近14天",
+                "sampleSize": r["count14d"],
+                "metricSource": "dashboard_items (14d vs 28d 中位)",
+                "triggerRule": "14 天中位播/读较 28 天中位上升 ≥ +8% 且样本 ≥ 3",
+            },
+            "recommendation": f"在{r['name']}每日硬上限内优先发布高评分机会，不盲目突破上限。",
+            "expectation": f"延续{r['name']}近 14 天中位播/读上行趋势，争取提升 ≥5× 爆款命中率。",
+            "verification": {
+                "windowLabel": "连续 14 天滚动对比",
+                "statusLabel": linked_exp["stageLabel"] if linked_exp else "观察中",
+                "criteria": f"下周复核{r['name']} 14 天中位播/读是否保持正向增幅。",
+            },
+            "linkedTrack": None,
+            "linkedOpportunityCount": opp_cnt,
+            "linkedExperiment": linked_exp,
+            "experimentSource": exp_src,
+            "platform": pid,
+            "platformName": r["name"],
+            "categoryName": None,
+            "ctaActions": [
+                {"kind": "filter_works", "label": f"查看{r['name']}作品", "platform": pid},
+                {"kind": "open_today_control", "label": "查看今日决策", "platform": pid},
+            ],
+        })
+
     if not increase_actions:
         increase_actions.append("优先复用近 14 天达到 5× 平台中位线的爆款结构，避免分散试错。")
 
+    # Card C (Reduce): 抖音 2 秒跳出率红线
     dy_gs = gs.get("douyin") or {}
     if dy_gs.get("medianBounce") is not None and float(dy_gs["medianBounce"]) > 30.0:
-        reduce_actions.append(f"压降抖音前 2 秒铺垫镜头（当前中位 2 秒跳出率 {dy_gs['medianBounce']}% > 30% 红线），首帧直接出结果。")
-    for wc in [c for c in cats[1:] if float(c.get("avgWeightedScore") or 0) < 25.0][:1]:
-        reduce_actions.append(f"减少「{wc['name']}」低效供给（{wc['count']} 条均互动分仅 {wc.get('avgWeightedScore', 0)}），避免稀释账号权重。")
+        dy_items_with_bounce = sum(
+            1 for x in all_items if x.get("platform") == "douyin" and x.get("twoSecBounce") is not None
+        )
+        dy_opp_cnt = len(opps_by_platform.get("douyin", []))
+        dy_exp = _find_experiment_for_platform("douyin")
+        reduce_actions.append(
+            f"压降抖音前 2 秒铺垫镜头（当前中位 2 秒跳出率 {dy_gs['medianBounce']}% > 30% 红线），首帧直接出结果。"
+        )
+        strategy_cards.append({
+            "id": "strat-red-douyin-bounce",
+            "actionType": "reduce",
+            "actionTypeLabel": "▼ 减少止损",
+            "title": "压降抖音前 2 秒铺垫与跳出率",
+            "status": "pending_action",
+            "statusLabel": "待优化首帧",
+            "tone": "danger",
+            "finding": f"抖音历史作品中位 2 秒跳出率达 {dy_gs['medianBounce']}%，高于 30% 留存红线。",
+            "evidence": {
+                "summary": f"全量历史带跳出率样本 {dy_items_with_bounce} 条，中位 2 秒跳出率 {dy_gs['medianBounce']}%（红线 30%）。",
+                "windowType": "all_time",
+                "windowLabel": "全量历史",
+                "sampleSize": dy_items_with_bounce,
+                "metricSource": "dashboard_items (抖音全量留存字段)",
+                "triggerRule": "抖音中位 2 秒跳出率 > 30.0% 红线",
+            },
+            "recommendation": "删除前 2 秒自我介绍与背景铺垫，首帧直接展示工具对比结果或核心结论。",
+            "expectation": "将新发抖音作品 2 秒跳出率压回 30% 以下，改善 5 秒完播与二次推流。",
+            "verification": {
+                "windowLabel": "新发 5 条抖音作品",
+                "statusLabel": dy_exp["stageLabel"] if dy_exp else "待跟踪新发样本",
+                "criteria": "连续 5 条新发抖音作品 2 秒跳出率中位数降至 ≤30%。",
+            },
+            "linkedTrack": tracks_by_name.get("开源工具"),
+            "linkedOpportunityCount": dy_opp_cnt,
+            "linkedExperiment": dy_exp,
+            "experimentSource": dy_exp["experimentSource"] if dy_exp else "none",
+            "platform": "douyin",
+            "platformName": "抖音",
+            "categoryName": None,
+            "ctaActions": [
+                {"kind": "filter_works", "label": "查看抖音作品", "platform": "douyin"},
+            ],
+        })
+
+    # Card D (Reduce): 14天回落平台止损
     for r in declining_plats[:1]:
+        pid = r["platform"]
+        opp_cnt = len(opps_by_platform.get(pid, []))
+        linked_exp = _find_experiment_for_platform(pid)
         reduce_actions.append(f"{r['name']}近 14 天中位回落 {r['medianTrendPct']}%，不盲目加量，先复盘低播作品共性。")
+        strategy_cards.append({
+            "id": f"strat-red-plat-{pid}",
+            "actionType": "reduce",
+            "actionTypeLabel": "▼ 减少止损",
+            "title": f"控制{r['name']}低把握发布并复盘回落",
+            "status": "observing",
+            "statusLabel": "回落止损中",
+            "tone": "danger",
+            "finding": f"{r['name']}近 14 天中位播/读较 28 天中位回落 {r['medianTrendPct']}%。",
+            "evidence": {
+                "summary": f"近 14 天 {r['count14d']} 条中位 {int(r['medianViews14d'] or 0):,}，低于 28 天中位 {int(r['medianViews28d'] or 0):,}。",
+                "windowType": "rolling_14d",
+                "windowLabel": "近14天",
+                "sampleSize": r["count14d"],
+                "metricSource": "dashboard_items (14d vs 28d 中位)",
+                "triggerRule": "14 天中位播/读较 28 天中位下滑 ≤ -8% 且样本 ≥ 3",
+            },
+            "recommendation": f"暂停{r['name']}低把握凑更，仅保留达标高分机会，并复盘近 14 天低播作品的开头与封面。",
+            "expectation": f"止住{r['name']}中位播/读继续下滑，避免低质量供给消耗账号权重。",
+            "verification": {
+                "windowLabel": "未来 14 天观察期",
+                "statusLabel": linked_exp["stageLabel"] if linked_exp else "观察中",
+                "criteria": f"下个 14 天窗口中位播/读企稳或回升至 28 天中位线以上。",
+            },
+            "linkedTrack": None,
+            "linkedOpportunityCount": opp_cnt,
+            "linkedExperiment": linked_exp,
+            "experimentSource": linked_exp["experimentSource"] if linked_exp else "none",
+            "platform": pid,
+            "platformName": r["name"],
+            "categoryName": None,
+            "ctaActions": [
+                {"kind": "filter_works", "label": f"复盘{r['name']}作品", "platform": pid},
+                {"kind": "open_today_control", "label": "查看今日决策", "platform": pid},
+            ],
+        })
+
+    # Card E (Reduce): 低效分类止损
+    for wc in [c for c in cats[1:] if float(c.get("avgWeightedScore") or 0) < 25.0][:1]:
+        wc_cnt = int(wc.get("count") or 0)
+        linked_t = _resolve_track_for_category(wc["name"])
+        opp_cnt = len(opps_by_track_id.get(linked_t["trackId"], [])) if linked_t else 0
+        reduce_actions.append(
+            f"减少「{wc['name']}」低效供给（{wc_cnt} 条均互动分仅 {wc.get('avgWeightedScore', 0)}），避免稀释账号权重。"
+        )
+        strategy_cards.append({
+            "id": f"strat-red-track-{wc['name']}",
+            "actionType": "reduce",
+            "actionTypeLabel": "▼ 减少止损",
+            "title": f"减少「{wc['name']}」低效供给",
+            "status": "observing",
+            "statusLabel": "降频观察",
+            "tone": "warn",
+            "finding": f"「{wc['name']}」全量历史平均综合互动分仅 {wc.get('avgWeightedScore', 0)}，投入产出比偏低。",
+            "evidence": {
+                "summary": f"全量历史样本 {wc_cnt} 条，平均综合互动分 {wc.get('avgWeightedScore', 0)}（低于 25 分门槛）。",
+                "windowType": "all_time",
+                "windowLabel": "全量历史",
+                "sampleSize": wc_cnt,
+                "metricSource": "dashboard_categories (全量历史)",
+                "triggerRule": "分类平均综合互动分 < 25.0",
+            },
+            "recommendation": f"下调「{wc['name']}」选题优先级，仅保留强痛点或强反差切口，把产能转向高转化赛道。",
+            "expectation": "降低低互动作品占比，集中资源到高涨粉赛道。",
+            "verification": {
+                "windowLabel": "未来 14 天观察期",
+                "statusLabel": "降频执行中",
+                "criteria": f"「{wc['name']}」新发条数占比下降，全账号平均互动分回升。",
+            },
+            "linkedTrack": linked_t,
+            "linkedOpportunityCount": opp_cnt,
+            "linkedExperiment": None,
+            "experimentSource": "none",
+            "platform": None,
+            "platformName": None,
+            "categoryName": wc["name"],
+            "ctaActions": [
+                {"kind": "filter_works", "label": f"查看「{wc['name']}」作品", "category": wc["name"]},
+                {"kind": "open_categories", "label": "查看分类对比"},
+            ],
+        })
+
     if not reduce_actions:
         reduce_actions.append("停止无明确机会信号的凑更发布，低把握时保持零发观望。")
 
-    for exp in (latest_audit.get("experiments") or [])[:3]:
-        if not isinstance(exp, dict):
-            continue
-        ename = str(exp.get("name") or exp.get("id") or "未命名实验")
-        ep_name = plat_name_map.get(str(exp.get("platform") or ""), str(exp.get("platform") or ""))
-        verdict_lbl = str(exp.get("verdictLabel") or exp.get("verdict") or "进行中")
-        ctrl_cnt = int(exp.get("controlCount") or 0)
-        treat_cnt = int(exp.get("treatmentCount") or 0)
-        if exp.get("verdict") == "insufficient_sample" and ctrl_cnt < default_min_n:
-            hint = f"当前实验组 {treat_cnt} / 对照组 {ctrl_cnt}，需补齐对照组至 ≥{default_min_n} 条后再下结论"
+    # Card F (Test): 双源合并后的周批次实验卡（SQLite 优先，diagnosis_snapshot 只读兼容）
+    for exp in merged_experiments[:3]:
+        ep_pid = exp["platform"]
+        ep_name = plat_name_map.get(ep_pid, ep_pid or "全平台")
+        treat_cnt = exp["treatmentCount"]
+        ctrl_cnt = exp["controlCount"]
+        min_arm = exp["minSamplePerArm"]
+        need_more = treat_cnt < min_arm or ctrl_cnt < min_arm
+        if need_more:
+            hint = f"当前实验组 {treat_cnt} / 对照组 {ctrl_cnt}，需补齐每组至 ≥{min_arm} 条后再下结论"
         else:
-            hint = verdict_lbl
-        test_actions.append(f"[{ep_name}] {ename}：{hint}。")
+            hint = exp["stageLabel"]
+        test_actions.append(f"[{ep_name}] {exp['name']}：{hint}。")
+
+        opp_cnt = len(opps_by_platform.get(ep_pid, [])) if ep_pid else 0
+        plat_track_hint = {
+            "douyin": "开源工具",
+            "wechat_channels": "知识纪录片",
+            "wechat_mp": "AI 热点",
+        }.get(ep_pid)
+        linked_t = tracks_by_name.get(plat_track_hint) if plat_track_hint else None
+        strategy_cards.append({
+            "id": f"strat-test-{exp['experimentId']}",
+            "actionType": "test",
+            "actionTypeLabel": "◎ 实验验证",
+            "title": f"[{ep_name}] {exp['name']}",
+            "status": "needs_sample" if need_more else "observing",
+            "statusLabel": "样本待补齐" if need_more else "待结项验证",
+            "tone": "warn" if need_more else "done",
+            "finding": f"单变量实验「{exp['name']}」正在{ep_name}运行，目前实验组 {treat_cnt} 条、对照组 {ctrl_cnt} 条。",
+            "evidence": {
+                "summary": f"来源：{exp['sourceLabel']}；累计样本 {treat_cnt + ctrl_cnt} 条（门槛：每组 ≥{min_arm} 条）。",
+                "windowType": "rolling_14d",
+                "windowLabel": "近14天",
+                "sampleSize": treat_cnt + ctrl_cnt,
+                "metricSource": (
+                    "growth.sqlite3 (experiments)"
+                    if exp["experimentSource"] == "sqlite"
+                    else "daily_diagnosis.json (diagnosis_snapshot)"
+                ),
+                "triggerRule": f"进行中实验且双臂样本门槛 n ≥ {min_arm}（胜出需 ≥{cal_gate.get('winRatioVsControl', 1.3)}×）",
+            },
+            "recommendation": (
+                f"优先补齐对照组（当前 {ctrl_cnt}/{min_arm}）与实验组（当前 {treat_cnt}/{min_arm}）样本，期间不提前下结论或改权重。"
+                if need_more
+                else "双臂样本已达门槛，可复核核心指标比值是否达到 1.3× 并决定是否固化为常规策略。"
+            ),
+            "expectation": "用真实对照数据验证单一内容变量是否带来可复用的增长收益。",
+            "verification": {
+                "windowLabel": f"每组满 {min_arm} 条后结项",
+                "statusLabel": exp["stageLabel"],
+                "criteria": f"实验组核心指标 ≥ 对照组 {cal_gate.get('winRatioVsControl', 1.3)}× 且双臂各 ≥{min_arm} 条。",
+            },
+            "linkedTrack": linked_t,
+            "linkedOpportunityCount": opp_cnt,
+            "linkedExperiment": exp,
+            "experimentSource": exp["experimentSource"],
+            "platform": ep_pid or None,
+            "platformName": ep_name,
+            "categoryName": None,
+            "ctaActions": (
+                [{"kind": "filter_works", "label": f"查看{ep_name}作品", "platform": ep_pid}]
+                if ep_pid
+                else [{"kind": "open_today_control", "label": "回到今日决策"}]
+            ),
+        })
+
     if not test_actions:
         test_actions.append("当前无进行中周批次实验，可在 Growth OS 发起单变量对照实验（每组 ≥5 条）。")
 
@@ -427,7 +1022,9 @@ def _build_growth_intelligence(
             **north_star,
             "totalFollowers14d": ns_followers_sum if ns_has_followers else None,
             "totalInteractions14d": ns_interactions,
-            "activeExperimentCount": len(latest_audit.get("experiments") or []),
+            "activeExperimentCount": len(merged_experiments),
+            "sqliteExperimentCount": entities["sqliteExperimentCount"],
+            "snapshotExperimentCount": entities["snapshotExperimentCount"],
         },
         "growthDiagnosis": {
             "platformMomentum": platform_momentum,
@@ -439,6 +1036,7 @@ def _build_growth_intelligence(
             "reduce": reduce_actions[:3],
             "test": test_actions[:3],
         },
+        "strategyCards": strategy_cards,
         "systemDiagnostics": {
             "summaryBadge": " · ".join(diag_badges) if diag_badges else "模型与系统参数正常",
             "formatLock": format_lock,

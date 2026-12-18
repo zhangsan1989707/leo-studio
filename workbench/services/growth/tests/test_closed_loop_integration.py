@@ -745,6 +745,240 @@ class TestGrowthClosedLoopIntegration(unittest.TestCase):
         self.assertEqual(gi_empty["businessMetrics"]["totalViews"], 0)
         self.assertIsNone(gi_empty["businessMetrics"]["totalFollowers14d"])
 
+    def test_growth_intelligence_p1_2_strategy_cards_fisher_ci_and_dual_source_experiments(self) -> None:
+        """Growth Intelligence P1.2: 验证 Fisher-z 95% CI 边界、时间窗口数据字段、五段式策略卡实体绑定与实验双源去重。"""
+        import sys
+        wb_dir = str(Path(__file__).resolve().parents[3])
+        if wb_dir not in sys.path:
+            sys.path.insert(0, wb_dir)
+        from services.dashboard import _build_growth_intelligence, _interpret_spearman_calibration
+
+        # 1. Fisher-z 95% CI 边界覆盖
+        # 1a) n < 4：不计算 CI，提示样本不足，高 |ρ| 也不能判定可靠预测能力
+        c_n3 = _interpret_spearman_calibration(
+            "toutiao", "今日头条", {"spearmanRho": 0.92, "sampleSize": 3, "minSampleSize": 5}
+        )
+        self.assertIsNone(c_n3["ci95Low"])
+        self.assertIsNone(c_n3["ci95High"])
+        self.assertIsNone(c_n3["ciCrossesZero"])
+        self.assertEqual(c_n3["tone"], "hold")
+        self.assertIn("不能判定为可靠预测能力", c_n3["interpretation"])
+        self.assertIn("相关性不代表因果关系", c_n3["interpretation"])
+
+        # 1b) 实盘抖音 n=18, ρ=0.4711：CI [+0.005, +0.769]，不跨越 0，但小样本不得宣传为稳定预测能力，且非因果
+        c_dy = _interpret_spearman_calibration(
+            "douyin", "抖音", {"spearmanRho": 0.4711, "sampleSize": 18, "minSampleSize": 5}
+        )
+        self.assertEqual(c_dy["ci95Low"], 0.005)
+        self.assertEqual(c_dy["ci95High"], 0.769)
+        self.assertFalse(c_dy["ciCrossesZero"])
+        self.assertIn("不能判定已具备稳定预测能力", c_dy["interpretation"])
+        self.assertIn("相关性不代表因果关系", c_dy["interpretation"])
+
+        # 1c) 实盘视频号 n=15, ρ=-0.1129：CI [-0.591, +0.424]，跨越 0，提示相关性方向不确定
+        c_wx = _interpret_spearman_calibration(
+            "wechat_channels", "微信视频号", {"spearmanRho": -0.1129, "sampleSize": 15, "minSampleSize": 5}
+        )
+        self.assertEqual(c_wx["ci95Low"], -0.591)
+        self.assertEqual(c_wx["ci95High"], 0.424)
+        self.assertTrue(c_wx["ciCrossesZero"])
+        self.assertIn("跨越 0", c_wx["interpretation"])
+        self.assertIn("相关性不代表因果关系", c_wx["interpretation"])
+
+        # 1d) |ρ| 较高但小样本导致 CI 跨越 0（n=6, ρ=0.65）：不能判定为可靠/稳定预测能力
+        c_hi_small = _interpret_spearman_calibration(
+            "wechat_mp", "微信公众号", {"spearmanRho": 0.65, "sampleSize": 6, "minSampleSize": 5}
+        )
+        self.assertTrue(c_hi_small["ciCrossesZero"])
+        self.assertNotEqual(c_hi_small["tone"], "done")
+        self.assertIn("不能判定具备稳定预测能力", c_hi_small["interpretation"])
+
+        # 1e) 大样本 CI 不跨 0（n=30, ρ=0.55）：仍不得表述为因果关系
+        c_large = _interpret_spearman_calibration(
+            "douyin", "抖音", {"spearmanRho": 0.55, "sampleSize": 30, "minSampleSize": 5}
+        )
+        self.assertFalse(c_large["ciCrossesZero"])
+        self.assertIn("相关性不代表因果关系", c_large["interpretation"])
+
+        # 1f) |ρ|=1.0 极端边界不抛 math.atanh 异常
+        c_one = _interpret_spearman_calibration(
+            "douyin", "抖音", {"spearmanRho": 1.0, "sampleSize": 10, "minSampleSize": 5}
+        )
+        self.assertEqual(c_one["ci95Low"], 1.0)
+        self.assertEqual(c_one["ci95High"], 1.0)
+
+        # 2. 准备真实 SQLite tracks + 有效/过期/低分 opportunities + SQLite 正式实验
+        bootstrap_foundational_tracks(self.db, as_of_date="2026-12-18")
+        market_repo = MarketRepo(self.db)
+        market_repo.upsert_user_need(need_id="need_p12", title="开源工具替代", intent_type="solve_problem")
+        # 有效机会 1（开源工具，抖音，未过期，高分）
+        market_repo.upsert_opportunity(
+            opportunity_id="opp_valid_1",
+            title="免费开源录屏平替",
+            need_id="need_p12",
+            target_platform="douyin",
+            angle_summary="[开源工具] 直接展示 0 元替代方案",
+            demand_score=82.0,
+            competition_score=25.0,
+            overall_score=78.0,
+            status="candidate",
+            expires_at="2026-12-25T00:00:00Z",
+        )
+        # 无效机会 2（已过期，应被过滤）
+        market_repo.upsert_opportunity(
+            opportunity_id="opp_expired_2",
+            title="已过期机会",
+            need_id="need_p12",
+            target_platform="douyin",
+            angle_summary="[开源工具] 已过期",
+            demand_score=80.0,
+            competition_score=20.0,
+            overall_score=80.0,
+            status="candidate",
+            expires_at="2026-12-01T00:00:00Z",
+        )
+        # 无效机会 3（低分 < 60，应被过滤）
+        market_repo.upsert_opportunity(
+            opportunity_id="opp_low_3",
+            title="低分机会",
+            need_id="need_p12",
+            target_platform="douyin",
+            angle_summary="[开源工具] 低分",
+            demand_score=40.0,
+            competition_score=50.0,
+            overall_score=45.0,
+            status="candidate",
+            expires_at="2026-12-25T00:00:00Z",
+        )
+
+        # 写入 1 条 SQLite 正式实验（与 diagnosis_snapshot 中的 EXP-W1-DY-ALT 同 ID，验证 SQLite 优先且不重复计数）
+        with self.db.write_tx() as conn:
+            conn.execute(
+                """
+                INSERT INTO experiments
+                    (experiment_id, name, hypothesis, platform, variable_name, control_desc, treatment_desc,
+                     primary_metric, status, start_at, end_at, min_sample_per_arm, created_at, updated_at)
+                VALUES
+                    ('EXP-W1-DY-ALT', 'SQLite 正式版：抖音开源平替实验', '平替词提升千播涨粉',
+                     'douyin', 'hook_type', '常规极客工具讲解', '付费软件开源平替对比',
+                     'followers_per_1k', 'running',
+                     '2026-12-10T00:00:00Z', '2026-12-24T00:00:00Z', 5,
+                     '2026-12-10T00:00:00Z', '2026-12-18T00:00:00Z')
+                """
+            )
+
+        diag_override = {
+            "snapshotDate": "2026-12-18",
+            "scorerCalibration": {
+                "douyin": {"spearmanRho": 0.4711, "sampleSize": 18, "minSampleSize": 5},
+                "wechat_channels": {"spearmanRho": -0.1129, "sampleSize": 15, "minSampleSize": 5},
+            },
+            "experiments": [
+                # 同 ID：必须被 SQLite 覆盖，不得重复计数
+                {
+                    "id": "EXP-W1-DY-ALT",
+                    "name": "快照旧版：抖音开源平替实验",
+                    "platform": "douyin",
+                    "status": "active",
+                    "treatmentCount": 9,
+                    "controlCount": 9,
+                },
+                # 仅存于快照：以只读兼容方式展示，绝不写入 SQLite
+                {
+                    "id": "EXP-W1-WX-WHY",
+                    "name": "视频号具象日常「为什么」",
+                    "platform": "wechat_channels",
+                    "status": "active",
+                    "verdict": "insufficient_sample",
+                    "treatmentCount": 3,
+                    "controlCount": 0,
+                },
+            ],
+        }
+        mock_cats = [
+            {"name": "开源工具", "count": 43, "followersPer1kViews": 2.53, "avgWeightedScore": 70.0},
+            {"name": "工具实测", "count": 12, "followersPer1kViews": None, "avgWeightedScore": 14.0},
+        ]
+        gi = _build_growth_intelligence(
+            all_items=[
+                {"platform": "douyin", "publishedDate": "2026-12-16", "views": 500, "twoSecBounce": 42.0, "interactions": 10},
+            ],
+            latest_snap_date="2026-12-18",
+            categories=mock_cats,
+            growth_stats={"douyin": {"medianBounce": 42.0}},
+            growth_db_path=self.db_path,
+            diag_override=diag_override,
+        )
+
+        # 验证双源实验去重：总计 2 组（SQLite 1 + 快照 1），不是 3 组
+        bm = gi["businessMetrics"]
+        self.assertEqual(bm["activeExperimentCount"], 2)
+        self.assertEqual(bm["sqliteExperimentCount"], 1)
+        self.assertEqual(bm["snapshotExperimentCount"], 1)
+
+        # 验证 SQLite experiments 表未被污染/自动写入快照实验
+        with self.db.read_conn() as conn:
+            exp_ids_in_db = [r["experiment_id"] for r in conn.execute("SELECT experiment_id FROM experiments").fetchall()]
+        self.assertEqual(exp_ids_in_db, ["EXP-W1-DY-ALT"])
+
+        # 验证时间窗口字段存在于 growthDiagnosis
+        for pm in gi["growthDiagnosis"]["platformMomentum"]:
+            self.assertEqual(pm["windowType"], "rolling_14d")
+            self.assertEqual(pm["windowLabel"], "近14天")
+            self.assertIn("sampleSize", pm)
+            self.assertTrue(pm["metricSource"])
+            self.assertTrue(pm["triggerRule"])
+        for tp in gi["growthDiagnosis"]["trackPerformance"]:
+            self.assertEqual(tp["windowType"], "all_time")
+            self.assertEqual(tp["windowLabel"], "全量历史")
+            self.assertGreater(tp["sampleSize"], 0)
+            self.assertTrue(tp["metricSource"])
+            self.assertTrue(tp["triggerRule"])
+
+        # 验证五段式策略卡完整性、真实实体绑定与无伪造
+        cards = gi["strategyCards"]
+        self.assertGreaterEqual(len(cards), 4)
+        by_id = {c["id"]: c for c in cards}
+
+        # 开源工具卡：命中真实赛道 + 有效机会 1 条（已过滤过期与低分） + SQLite 正式实验
+        inc_card = by_id["strat-inc-track-开源工具"]
+        self.assertEqual(inc_card["evidence"]["windowType"], "all_time")
+        self.assertEqual(inc_card["evidence"]["sampleSize"], 43)
+        self.assertEqual(inc_card["linkedTrack"]["name"], "开源工具")
+        self.assertEqual(inc_card["linkedOpportunityCount"], 1)
+        self.assertEqual(inc_card["experimentSource"], "sqlite")
+        self.assertEqual(inc_card["linkedExperiment"]["name"], "SQLite 正式版：抖音开源平替实验")
+        self.assertTrue(len(inc_card["ctaActions"]) >= 1)
+
+        # 工具实测卡：SQLite 中无「工具实测」赛道，必须为 None（不得伪造）且 experimentSource == 'none'
+        red_card = by_id["strat-red-track-工具实测"]
+        self.assertIsNone(red_card["linkedTrack"])
+        self.assertEqual(red_card["linkedOpportunityCount"], 0)
+        self.assertIsNone(red_card["linkedExperiment"])
+        self.assertEqual(red_card["experimentSource"], "none")
+
+        # 视频号快照实验卡：标记为 diagnosis_snapshot
+        wx_exp_card = by_id["strat-test-EXP-W1-WX-WHY"]
+        self.assertEqual(wx_exp_card["experimentSource"], "diagnosis_snapshot")
+        self.assertEqual(wx_exp_card["evidence"]["windowType"], "rolling_14d")
+
+        # 3. 空库无机会无实验优雅降级（不报错、不伪造）
+        empty_db = self.tmp_path / "empty_growth.sqlite3"
+        gi_clean = _build_growth_intelligence(
+            all_items=[],
+            latest_snap_date="2026-12-18",
+            categories=[{"name": "未建库赛道", "count": 5, "followersPer1kViews": 1.0, "avgWeightedScore": 30.0}],
+            growth_stats={},
+            growth_db_path=empty_db,
+            diag_override={"snapshotDate": "2026-12-18", "scorerCalibration": {}, "experiments": []},
+        )
+        self.assertEqual(gi_clean["businessMetrics"]["activeExperimentCount"], 0)
+        c0 = gi_clean["strategyCards"][0]
+        self.assertIsNone(c0["linkedTrack"])
+        self.assertEqual(c0["linkedOpportunityCount"], 0)
+        self.assertIsNone(c0["linkedExperiment"])
+        self.assertEqual(c0["experimentSource"], "none")
+
 
 if __name__ == "__main__":
     unittest.main()

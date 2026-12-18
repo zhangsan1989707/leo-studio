@@ -4033,10 +4033,139 @@ input[type='range'] {
   gap: 3px;
 }
 
+/* ---------- Growth Intelligence P1.2 (Traceable 5-Stage Strategy Cards) ---------- */
+.gi-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.gi-win-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 500;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.gi-win-pill.is-alltime {
+  background: var(--accent-dim);
+  color: var(--accent-text);
+  border-color: transparent;
+}
+
+.gi-strat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gi-strat-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-top-width: 2px;
+  border-radius: 8px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gi-strat-card.is-increase {
+  border-top-color: var(--green);
+}
+
+.gi-strat-card.is-reduce {
+  border-top-color: var(--red);
+}
+
+.gi-strat-card.is-test {
+  border-top-color: var(--accent);
+}
+
+.gi-strat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gi-strat-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.gi-strat-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gi-strat-step {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.gi-strat-step-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.gi-strat-step-text {
+  color: var(--text-soft);
+  min-width: 0;
+}
+
+.gi-strat-entities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.gi-entity-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.gi-strat-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
 @media (max-width: 1100px) {
   .gi-diag-grid,
   .gi-action-grid,
-  .gi-diag-details-body {
+  .gi-diag-details-body,
+  .gi-strat-grid {
     grid-template-columns: 1fr;
   }
 }

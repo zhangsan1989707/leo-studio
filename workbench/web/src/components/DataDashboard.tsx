@@ -1268,8 +1268,10 @@ export const DataDashboard: React.FC<Props> = ({
                     </div>
                     <div className="kpi-card cursor-default">
                       <div className="kpi-label">进行中周批次实验</div>
-                      <div className="kpi-value">{(gi.latestAudit?.experiments || []).length} 组</div>
-                      <div className="kpi-hint">单变量对照验证，达样本门槛后解锁权重</div>
+                      <div className="kpi-value">{bm?.activeExperimentCount ?? (gi.latestAudit?.experiments || []).length} 组</div>
+                      <div className="kpi-hint">
+                        SQLite 正式 {bm?.sqliteExperimentCount ?? 0} · 快照兼容 {bm?.snapshotExperimentCount ?? 0}
+                      </div>
                     </div>
                   </div>
 
@@ -1321,12 +1323,12 @@ export const DataDashboard: React.FC<Props> = ({
                   </div>
                 </div>
 
-                {/* 第二层：增长诊断（找问题） */}
+                {/* 第二层：增长诊断（找问题：带显式时间窗口与 Fisher-z 95% CI） */}
                 {gd && (
                   <div className="gi-layer">
                     <div className="gi-layer-head">
                       <span className="gi-layer-title">02 · 增长诊断</span>
-                      <span className="text-xs text-muted">找问题：平台涨跌、赛道强弱与评分相关性语义解读</span>
+                      <span className="text-xs text-muted">找问题：显式区分近14天 / 全量历史窗口与 Fisher-z 95% 置信区间</span>
                     </div>
                     <div className="gi-diag-grid">
                       <div className="gi-diag-box">
@@ -1335,20 +1337,38 @@ export const DataDashboard: React.FC<Props> = ({
                           {gd.platformMomentum.map((pm, idx) => (
                             <div key={`pm-${pm.platform}-${idx}`} className="gi-diag-row">
                               <span className={`dash-quota-pill ${statusToneClass(pm.tone)}`}>{pm.name}</span>
-                              <span className="text-sm text-soft lh-normal">{pm.summary}</span>
+                              <div className="flex-col gap-4 flex-1 min-w-0">
+                                <span className="text-sm text-soft lh-normal">{pm.summary}</span>
+                                {pm.windowLabel && (
+                                  <div className="gi-meta-line">
+                                    <span className="gi-win-pill">{pm.windowLabel}</span>
+                                    {pm.sampleSize != null && <span>n={pm.sampleSize}</span>}
+                                    {pm.triggerRule && <span className="truncate" title={pm.triggerRule}>规则：{pm.triggerRule}</span>}
+                                  </div>
+                                )}
+                              </div>
                             </div>
                           ))}
                           {gd.trackPerformance.map((tp, idx) => (
                             <div key={`tp-${tp.track}-${idx}`} className="gi-diag-row">
                               <span className={`dash-quota-pill ${statusToneClass(tp.tone)}`}>{tp.label}</span>
-                              <span className="text-sm text-soft lh-normal">{tp.summary}</span>
+                              <div className="flex-col gap-4 flex-1 min-w-0">
+                                <span className="text-sm text-soft lh-normal">{tp.summary}</span>
+                                {tp.windowLabel && (
+                                  <div className="gi-meta-line">
+                                    <span className="gi-win-pill is-alltime">{tp.windowLabel}</span>
+                                    {tp.sampleSize != null && <span>n={tp.sampleSize}</span>}
+                                    {tp.triggerRule && <span className="truncate" title={tp.triggerRule}>规则：{tp.triggerRule}</span>}
+                                  </div>
+                                )}
+                              </div>
                             </div>
                           ))}
                         </div>
                       </div>
 
                       <div className="gi-diag-box">
-                        <div className="gi-diag-subhead">发前评分相关性解读（Spearman ρ）</div>
+                        <div className="gi-diag-subhead">发前评分相关性解读（Spearman ρ · Fisher-z 95% CI）</div>
                         <div className="flex-col gap-8">
                           {gd.calibrationInsights.map((ci) => (
                             <div key={`cal-${ci.platform}`} className="gi-calib-item">
@@ -1357,6 +1377,9 @@ export const DataDashboard: React.FC<Props> = ({
                                 <span className="font-mono text-xs text-muted">
                                   ρ = {ci.spearmanRho != null ? ci.spearmanRho.toFixed(4) : '--'}
                                 </span>
+                                {ci.ciLabel && (
+                                  <span className="gi-win-pill font-mono">{ci.ciLabel}</span>
+                                )}
                                 <span className={`dash-quota-pill ${statusToneClass(ci.tone)}`}>
                                   {ci.strengthLabel}
                                 </span>
@@ -1371,8 +1394,109 @@ export const DataDashboard: React.FC<Props> = ({
                   </div>
                 )}
 
-                {/* 第三层：策略调整（指导行动） */}
-                {sa && (
+                {/* 第三层：策略调整（P1.2 五段式可追溯增长杠杆策略卡） */}
+                {(gi.strategyCards && gi.strategyCards.length > 0) ? (
+                  <div className="gi-layer">
+                    <div className="gi-layer-head">
+                      <span className="gi-layer-title">03 · 增长杠杆策略卡</span>
+                      <span className="text-xs text-muted">
+                        发现 → 证据（窗口/样本/规则） → 建议 → 预期 → 验证 · 关联真实赛道、有效机会与实验
+                      </span>
+                    </div>
+                    <div className="gi-strat-grid">
+                      {gi.strategyCards.map((sc) => (
+                        <div key={sc.id} className={`gi-strat-card is-${sc.actionType}`}>
+                          <div className="gi-strat-head">
+                            <div className="flex items-center gap-6 flex-wrap">
+                              <span className={`dash-quota-pill ${statusToneClass(sc.tone)}`}>
+                                {sc.actionTypeLabel}
+                              </span>
+                              <span className="gi-strat-title">{sc.title}</span>
+                            </div>
+                            <span className="badge badge-neutral">{sc.statusLabel}</span>
+                          </div>
+
+                          <div className="gi-strat-steps">
+                            <div className="gi-strat-step">
+                              <span className="gi-strat-step-tag">01 发现</span>
+                              <span className="gi-strat-step-text">{sc.finding}</span>
+                            </div>
+                            <div className="gi-strat-step">
+                              <span className="gi-strat-step-tag">02 证据</span>
+                              <div className="gi-strat-step-text flex-col gap-4">
+                                <span>{sc.evidence.summary}</span>
+                                <div className="gi-meta-line">
+                                  <span className={`gi-win-pill ${sc.evidence.windowType === 'all_time' ? 'is-alltime' : ''}`}>
+                                    {sc.evidence.windowLabel}
+                                  </span>
+                                  <span className="font-mono">n={sc.evidence.sampleSize}</span>
+                                  <span title={sc.evidence.metricSource}>来源：{sc.evidence.metricSource}</span>
+                                </div>
+                                <div className="text-xs text-muted">触发规则：{sc.evidence.triggerRule}</div>
+                              </div>
+                            </div>
+                            <div className="gi-strat-step">
+                              <span className="gi-strat-step-tag">03 建议</span>
+                              <span className="gi-strat-step-text">{sc.recommendation}</span>
+                            </div>
+                            <div className="gi-strat-step">
+                              <span className="gi-strat-step-tag">04 预期</span>
+                              <span className="gi-strat-step-text">{sc.expectation}</span>
+                            </div>
+                            <div className="gi-strat-step">
+                              <span className="gi-strat-step-tag">05 验证</span>
+                              <span className="gi-strat-step-text">
+                                {sc.verification.windowLabel} · {sc.verification.statusLabel}（{sc.verification.criteria}）
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="gi-strat-entities">
+                            <span className="gi-entity-chip">
+                              赛道：{sc.linkedTrack ? `${sc.linkedTrack.name} (${sc.linkedTrack.lifecycleStage})` : '暂无关联'}
+                            </span>
+                            <span className="gi-entity-chip font-mono">
+                              有效机会：{sc.linkedOpportunityCount} 条
+                            </span>
+                            <span className="gi-entity-chip">
+                              实验：{sc.linkedExperiment
+                                ? `${sc.linkedExperiment.name} [${sc.experimentSource === 'sqlite' ? 'SQLite' : '诊断快照'}]`
+                                : '暂无关联'}
+                            </span>
+                          </div>
+
+                          {sc.ctaActions && sc.ctaActions.length > 0 && (
+                            <div className="gi-strat-actions">
+                              {sc.ctaActions.map((act, idx) => (
+                                <button
+                                  key={`${sc.id}-cta-${idx}`}
+                                  type="button"
+                                  className="btn btn-sm btn-ghost"
+                                  onClick={() => {
+                                    if (act.kind === 'filter_works') {
+                                      if (act.platform) setPlatform(act.platform);
+                                      if (act.category) setCatFilter(act.category);
+                                      else setCatFilter('all');
+                                      setSubView('works');
+                                    } else if (act.kind === 'open_categories') {
+                                      setSubView('categories');
+                                    } else if (act.kind === 'open_today_control') {
+                                      if (act.platform) setPlatform(act.platform);
+                                      setControlMode('today');
+                                      setSubView('control');
+                                    }
+                                  }}
+                                >
+                                  {act.label} →
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : sa ? (
                   <div className="gi-layer">
                     <div className="gi-layer-head">
                       <span className="gi-layer-title">03 · 策略调整</span>
@@ -1405,7 +1529,7 @@ export const DataDashboard: React.FC<Props> = ({
                       </div>
                     </div>
                   </div>
-                )}
+                ) : null}
 
                 {/* 折叠区：模型与系统诊断详情（格式冻结 / 权重标定锁） */}
                 <details className="gi-diag-details">

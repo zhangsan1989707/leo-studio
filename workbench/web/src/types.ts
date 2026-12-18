@@ -1103,10 +1103,77 @@ export interface DashboardGrowthCalibrationInsight {
   spearmanRho: number | null;
   sampleSize: number;
   minSampleSize: number;
+  ci95Low?: number | null;
+  ci95High?: number | null;
+  ciCrossesZero?: boolean | null;
+  ciLabel?: string;
+  causalityNotice?: string;
   strengthLabel: string;
   confidenceLabel: string;
   tone: 'done' | 'warn' | 'danger' | 'hold' | string;
   interpretation: string;
+}
+
+export interface DashboardGrowthEvidence {
+  summary: string;
+  windowType: 'rolling_14d' | 'all_time' | string;
+  windowLabel: string;
+  sampleSize: number;
+  metricSource: string;
+  triggerRule: string;
+}
+
+export interface DashboardGrowthLinkedTrack {
+  trackId: string;
+  name: string;
+  lifecycleStage: string;
+}
+
+export interface DashboardGrowthLinkedExperiment {
+  experimentId: string;
+  name: string;
+  platform: string;
+  status: string;
+  stageLabel: string;
+  treatmentCount: number;
+  controlCount: number;
+  minSamplePerArm: number;
+  experimentSource: 'sqlite' | 'diagnosis_snapshot' | string;
+  sourceLabel: string;
+}
+
+export interface DashboardGrowthStrategyCta {
+  kind: 'filter_works' | 'open_categories' | 'open_today_control' | string;
+  label: string;
+  platform?: string;
+  category?: string;
+}
+
+export interface DashboardGrowthStrategyCard {
+  id: string;
+  actionType: 'increase' | 'reduce' | 'test' | string;
+  actionTypeLabel: string;
+  title: string;
+  status: string;
+  statusLabel: string;
+  tone: 'done' | 'danger' | 'warn' | 'hold' | string;
+  finding: string;
+  evidence: DashboardGrowthEvidence;
+  recommendation: string;
+  expectation: string;
+  verification: {
+    windowLabel: string;
+    statusLabel: string;
+    criteria: string;
+  };
+  linkedTrack: DashboardGrowthLinkedTrack | null;
+  linkedOpportunityCount: number;
+  linkedExperiment: DashboardGrowthLinkedExperiment | null;
+  experimentSource: 'sqlite' | 'diagnosis_snapshot' | 'none' | string;
+  platform: string | null;
+  platformName: string | null;
+  categoryName: string | null;
+  ctaActions: DashboardGrowthStrategyCta[];
 }
 
 export interface DashboardGrowthIntelligence {
@@ -1154,10 +1221,32 @@ export interface DashboardGrowthIntelligence {
     totalFollowers14d: number | null;
     totalInteractions14d: number;
     activeExperimentCount: number;
+    sqliteExperimentCount?: number;
+    snapshotExperimentCount?: number;
   };
   growthDiagnosis?: {
-    platformMomentum: Array<{ platform: string; name: string; tone: string; summary: string }>;
-    trackPerformance: Array<{ track: string; tone: string; label: string; summary: string }>;
+    platformMomentum: Array<{
+      platform: string;
+      name: string;
+      tone: string;
+      summary: string;
+      windowType?: 'rolling_14d' | 'all_time' | string;
+      windowLabel?: string;
+      sampleSize?: number;
+      metricSource?: string;
+      triggerRule?: string;
+    }>;
+    trackPerformance: Array<{
+      track: string;
+      tone: string;
+      label: string;
+      summary: string;
+      windowType?: 'rolling_14d' | 'all_time' | string;
+      windowLabel?: string;
+      sampleSize?: number;
+      metricSource?: string;
+      triggerRule?: string;
+    }>;
     calibrationInsights: DashboardGrowthCalibrationInsight[];
   };
   strategyActions?: {
@@ -1165,6 +1254,7 @@ export interface DashboardGrowthIntelligence {
     reduce: string[];
     test: string[];
   };
+  strategyCards?: DashboardGrowthStrategyCard[];
   systemDiagnostics?: {
     summaryBadge: string;
     formatLock?: {

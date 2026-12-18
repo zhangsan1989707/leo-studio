@@ -370,6 +370,38 @@ export const api = {
     get<GrowthExperimentPlaybookResponse>(
       `/api/growth/experiments/playbook?platform=${enc(platform)}${adoptionStatus ? `&adoption_status=${enc(adoptionStatus)}` : ''}`
     ),
+  autoBindGrowthExperimentSnapshots: (payload?: {
+    obs_window?: 't_24h' | 't_72h' | 't_7d';
+    platform?: string;
+    actor?: string;
+  }) =>
+    post<{
+      ok: boolean;
+      lifecycle_ready: boolean;
+      obs_window: string;
+      bound_count: number;
+      skipped_count: number;
+      bound_items: Array<{
+        experiment_id: string;
+        platform: string;
+        assignment_id: number;
+        pub_id: string;
+        arm: string;
+        obs_snapshot_id: number;
+        obs_window: string;
+      }>;
+      ready_to_evaluate: Array<{
+        experiment_id: string;
+        name: string;
+        platform: string;
+        variable_name: string;
+        primary_metric: string;
+        obs_window: string;
+        control_valid_n: number;
+        treatment_valid_n: number;
+        min_sample_per_arm: number;
+      }>;
+    }>('/api/growth/experiments/auto-bind', payload || {}),
   getGrowthExperimentDetail: (experimentId: string) =>
     get<GrowthExperimentDetailResponse>(`/api/growth/experiments/${enc(experimentId)}`),
   transitionGrowthExperiment: (

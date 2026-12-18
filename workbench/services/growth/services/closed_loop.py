@@ -48,12 +48,21 @@ def sync_and_refresh_growth_state(
     event_hub_cache_dir: Optional[Union[str, Path]] = None,
     bootstrap_tracks: bool = True,
     synthesize_opportunities: bool = True,
+    auto_bind_experiments: bool = True,
     backup_root: Optional[Union[str, Path]] = None,
     create_backup_id: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """Idempotently sync snapshots, baselines, foundational tracks, EventHub signals, and opportunities."""
+    """Idempotently sync snapshots, baselines, foundational tracks, EventHub signals, opportunities, and experiment bindings."""
     root = Path(repo_root).resolve()
     sync_res = sync_snapshots_and_refresh_baselines(db, root, as_of_date=as_of_date)
+
+    experiments_sync_report: Optional[Dict[str, Any]] = None
+    if auto_bind_experiments:
+        experiments_sync_report = auto_bind_experiment_snapshots(
+            db,
+            obs_window="t_72h",
+            actor="system_sync",
+        )
 
     scan_dir = Path(x_scan_dir).resolve() if x_scan_dir is not None else (root / "public" / "x-scan")
     x_scan_reports: List[Dict[str, Any]] = []
@@ -138,7 +147,210 @@ def sync_and_refresh_growth_state(
         "x_scan": x_scan_reports,
         "event_hub": event_hub_report,
         "opportunities": opportunities_report,
+        "experiments_sync": experiments_sync_report,
         "backup": backup_info,
+    }
+
+
+_VALID_AUTO_BIND_WINDOWS = frozenset({"t_24h", "t_72h", "t_7d"})
+
+
+def auto_bind_experiment_snapshots(
+    db: GrowthDB,
+    *,
+    obs_window: str = "t_72h",
+    platform: Optional[str] = None,
+    actor: str = "system_sync",
+) -> Dict[str, Any]:
+    """Auto-bind eligible observation snapshots to active running experiment assignments.
+
+    - Safe on 0001 legacy databases (returns lifecycle_ready=False without writes).
+    - Enforces platform-isolated primary_metric non-NULL check before binding.
+    - Appends immutable `snapshot_auto_bound` audit events and reports experiments
+      that now satisfy `min_sample_per_arm` for formal evaluation.
+    """
+    from .experiment_lifecycle_service import validate_platform_primary_metric
+
+    win = str(obs_window or "t_72h").strip()
+    if win not in _VALID_AUTO_BIND_WINDOWS:
+        raise ValueError(f"Invalid obs_window '{obs_window}'. Allowed: {sorted(_VALID_AUTO_BIND_WINDOWS)}")
+    plat_filter = str(platform).strip() if platform and str(platform).strip() not in ("", "all") else None
+    if plat_filter is not None and plat_filter not in PLATFORM_SET:
+        raise ValueError(f"Unsupported platform '{platform}'. Allowed: {sorted(PLATFORM_SET)}")
+    clean_actor = str(actor or "system_sync").strip() or "system_sync"
+
+    with db.read_conn() as conn:
+        tbl_cnt = conn.execute(
+            """
+            SELECT COUNT(*) FROM sqlite_master
+            WHERE type = 'table'
+              AND name IN ('experiment_evaluations', 'experiment_conclusions', 'experiment_events')
+            """
+        ).fetchone()[0]
+        if tbl_cnt < 3:
+            return {
+                "lifecycle_ready": False,
+                "obs_window": win,
+                "bound_count": 0,
+                "skipped_count": 0,
+                "bound_items": [],
+                "ready_to_evaluate": [],
+            }
+        if plat_filter:
+            running_exps = [
+                dict(r)
+                for r in conn.execute(
+                    """
+                    SELECT experiment_id, name, platform, variable_name, primary_metric, min_sample_per_arm
+                    FROM experiments
+                    WHERE status = 'running' AND platform = ?
+                    ORDER BY experiment_id ASC
+                    """,
+                    (plat_filter,),
+                ).fetchall()
+            ]
+        else:
+            running_exps = [
+                dict(r)
+                for r in conn.execute(
+                    """
+                    SELECT experiment_id, name, platform, variable_name, primary_metric, min_sample_per_arm
+                    FROM experiments
+                    WHERE status = 'running'
+                    ORDER BY experiment_id ASC
+                    """
+                ).fetchall()
+            ]
+
+    exp_repo = ExperimentRepo(db)
+    bound_items: List[Dict[str, Any]] = []
+    skipped_count = 0
+    ready_to_evaluate: List[Dict[str, Any]] = []
+
+    for exp in running_exps:
+        exp_id = str(exp["experiment_id"])
+        exp_plat = str(exp["platform"])
+        primary_metric = str(exp["primary_metric"])
+        min_n = int(exp["min_sample_per_arm"] or 1)
+        try:
+            metric_col = validate_platform_primary_metric(exp_plat, primary_metric).name
+        except Exception:
+            continue
+
+        with db.write_tx() as conn:
+            pending_rows = conn.execute(
+                """
+                SELECT assignment_id, pub_id, arm
+                FROM experiment_assignments
+                WHERE experiment_id = ?
+                  AND assignment_status = 'enrolled'
+                  AND obs_snapshot_id IS NULL
+                  AND pub_id IS NOT NULL
+                ORDER BY assignment_id ASC
+                """,
+                (exp_id,),
+            ).fetchall()
+
+            for ar in pending_rows:
+                assign_id = int(ar["assignment_id"])
+                pub_id = str(ar["pub_id"])
+                snap_row = conn.execute(
+                    f"""
+                    SELECT snapshot_id, captured_at, {metric_col} AS metric_val
+                    FROM publication_metrics_snapshots
+                    WHERE pub_id = ?
+                      AND obs_window = ?
+                      AND {metric_col} IS NOT NULL
+                    ORDER BY captured_at DESC, snapshot_id DESC
+                    LIMIT 1
+                    """,
+                    (pub_id, win),
+                ).fetchone()
+                if snap_row is None:
+                    skipped_count += 1
+                    continue
+                snap_id = int(snap_row["snapshot_id"])
+                exp_repo.bind_observation_snapshot(
+                    assignment_id=assign_id,
+                    obs_snapshot_id=snap_id,
+                    expected_obs_window=win,
+                    conn=conn,
+                )
+                exp_repo.append_event(
+                    experiment_id=exp_id,
+                    event_type="snapshot_auto_bound",
+                    actor=clean_actor,
+                    payload={
+                        "assignment_id": assign_id,
+                        "pub_id": pub_id,
+                        "arm": str(ar["arm"]),
+                        "obs_window": win,
+                        "obs_snapshot_id": snap_id,
+                        "primary_metric": primary_metric,
+                    },
+                    conn=conn,
+                )
+                bound_items.append(
+                    {
+                        "experiment_id": exp_id,
+                        "platform": exp_plat,
+                        "assignment_id": assign_id,
+                        "pub_id": pub_id,
+                        "arm": str(ar["arm"]),
+                        "obs_snapshot_id": snap_id,
+                        "obs_window": win,
+                    }
+                )
+
+            has_formal_eval = (
+                conn.execute(
+                    """
+                    SELECT COUNT(*) FROM experiment_evaluations
+                    WHERE experiment_id = ? AND obs_window = ? AND is_interim = 0
+                    """,
+                    (exp_id, win),
+                ).fetchone()[0]
+                > 0
+            )
+            if not has_formal_eval:
+                arm_rows = conn.execute(
+                    f"""
+                    SELECT a.arm, COUNT(*) AS valid_n
+                    FROM experiment_assignments a
+                    JOIN publication_metrics_snapshots s ON s.snapshot_id = a.obs_snapshot_id
+                    WHERE a.experiment_id = ?
+                      AND a.assignment_status = 'observed_valid'
+                      AND s.obs_window = ?
+                      AND s.{metric_col} IS NOT NULL
+                    GROUP BY a.arm
+                    """,
+                    (exp_id, win),
+                ).fetchall()
+                arm_counts = {str(r["arm"]): int(r["valid_n"] or 0) for r in arm_rows}
+                c_n = arm_counts.get("control", 0)
+                t_n = arm_counts.get("treatment", 0)
+                if c_n >= min_n and t_n >= min_n:
+                    ready_to_evaluate.append(
+                        {
+                            "experiment_id": exp_id,
+                            "name": str(exp["name"]),
+                            "platform": exp_plat,
+                            "variable_name": str(exp["variable_name"]),
+                            "primary_metric": primary_metric,
+                            "obs_window": win,
+                            "control_valid_n": c_n,
+                            "treatment_valid_n": t_n,
+                            "min_sample_per_arm": min_n,
+                        }
+                    )
+
+    return {
+        "lifecycle_ready": True,
+        "obs_window": win,
+        "bound_count": len(bound_items),
+        "skipped_count": skipped_count,
+        "bound_items": bound_items,
+        "ready_to_evaluate": ready_to_evaluate,
     }
 
 

@@ -591,13 +591,37 @@ export const GrowthOSView: React.FC = () => {
     setBusyAction('sync');
     setError(null);
     try {
-      const res = await api.syncGrowthState();
+      const res: any = await api.syncGrowthState();
+      const expSync = res.experiments_sync;
+      const expSuffix = expSync?.lifecycle_ready
+        ? `，自动回填实验快照 ${expSync.bound_count ?? 0} 条${(expSync.ready_to_evaluate?.length || 0) > 0 ? `（${expSync.ready_to_evaluate.length} 项实验已达标可评估）` : ''}`
+        : '';
       showToast(
-        `✅ 同步完成（${res.as_of_date}）：新增快照 ${res.migration.snapshots_inserted ?? 0} 条，刷新基线桶 ${res.baselines.buckets_computed ?? 0} 个`
+        `✅ 同步完成（${res.as_of_date}）：新增快照 ${res.migration.snapshots_inserted ?? 0} 条，刷新基线桶 ${res.baselines.buckets_computed ?? 0} 个${expSuffix}`
       );
       await loadAll(platform);
     } catch (err: any) {
       setError(err?.message || '同步失败');
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const handleAutoBindSnapshots = async () => {
+    setBusyAction('auto_bind');
+    setError(null);
+    try {
+      const res = await api.autoBindGrowthExperimentSnapshots({
+        obs_window: 't_72h',
+        platform: platform === 'all' ? undefined : platform,
+      });
+      const readyCnt = res.ready_to_evaluate?.length || 0;
+      showToast(
+        `🔄 已自动回填 ${res.bound_count} 条实验观测快照（${res.obs_window}）${readyCnt > 0 ? ` · ${readyCnt} 项实验已达标可正式评估` : ''}`
+      );
+      await loadAll(platform);
+    } catch (err: any) {
+      setError(err?.message || '自动回填观测快照失败');
     } finally {
       setBusyAction(null);
     }
@@ -1590,16 +1614,26 @@ export const GrowthOSView: React.FC = () => {
               )}
 
               <div className="card p-16">
-                <div className="flex justify-between items-center mb-8">
+                <div className="flex justify-between items-center flex-wrap gap-8 mb-8">
                   <div className="fw-strong">受控内容实验（{experiments.length}）</div>
-                  <button
-                    className={`btn btn-sm ${expFormOpen ? '' : 'btn-primary'}`}
-                    onClick={() => setExpFormOpen((v) => !v)}
-                    disabled={!lifecycleReady}
-                    title={!lifecycleReady ? '需先升级至 0002 数据库结构' : undefined}
-                  >
-                    {expFormOpen ? '收起表单' : '+ 新建受控实验'}
-                  </button>
+                  <div className="flex items-center gap-6">
+                    <button
+                      className="btn btn-sm"
+                      onClick={handleAutoBindSnapshots}
+                      disabled={!lifecycleReady || busyAction === 'auto_bind'}
+                      title={!lifecycleReady ? '需先升级至 0002 数据库结构' : '自动为运行中实验回填已采集的 t_72h 观测快照'}
+                    >
+                      {busyAction === 'auto_bind' ? '回填中...' : '🔄 自动回填观测快照'}
+                    </button>
+                    <button
+                      className={`btn btn-sm ${expFormOpen ? '' : 'btn-primary'}`}
+                      onClick={() => setExpFormOpen((v) => !v)}
+                      disabled={!lifecycleReady}
+                      title={!lifecycleReady ? '需先升级至 0002 数据库结构' : undefined}
+                    >
+                      {expFormOpen ? '收起表单' : '+ 新建受控实验'}
+                    </button>
+                  </div>
                 </div>
 
                 {expFormOpen && (

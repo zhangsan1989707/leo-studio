@@ -21,6 +21,7 @@ from services import events as ev
 from services.growth.db import GrowthDB
 from services.growth.repo.experiment import ExperimentRepo
 from services.growth.services.closed_loop import (
+    auto_bind_experiment_snapshots,
     create_controlled_experiment,
     promote_signal_action,
     run_daily_decisions_all_platforms,
@@ -502,6 +503,36 @@ async def get_api_growth_experiment_playbook(request: web.Request) -> web.Respon
         return json_err(str(exc), 400)
     except Exception as exc:
         return json_err(f"加载实验规则库失败: {exc}", 500)
+
+
+async def post_api_growth_experiments_auto_bind(request: web.Request) -> web.Response:
+    """S1.3.5: 自动回填运行中实验的观测快照并返回可立即评估的实验清单。"""
+    try:
+        body = await read_json_body(request)
+    except Exception:
+        body = {}
+    obs_window = str((body or {}).get("obs_window") or "t_72h").strip() or "t_72h"
+    platform = (body or {}).get("platform")
+    actor = str((body or {}).get("actor") or "workbench_user").strip() or "workbench_user"
+    try:
+        db = _resolve_db(request)
+        result = await asyncio.to_thread(
+            auto_bind_experiment_snapshots,
+            db,
+            obs_window=obs_window,
+            platform=platform,
+            actor=actor,
+        )
+        if not result.get("lifecycle_ready"):
+            return json_err(
+                "实验生命周期表（0002）尚未迁移，无法执行自动回填观测快照",
+                409,
+            )
+        return json_ok(result)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except Exception as exc:
+        return json_err(f"自动回填实验观测快照失败: {exc}", 500)
 
 
 async def get_api_growth_experiment_detail(request: web.Request) -> web.Response:
@@ -1044,9 +1075,10 @@ def setup_growth_routes(app: web.Application) -> None:
     app.router.add_put(r"/api/growth/opportunities/{opportunity_id:[a-zA-Z0-9_-]+}/status", put_api_growth_opportunity_status)
     app.router.add_post("/api/growth/experiments", post_api_growth_create_experiment)
 
-    # S1.3.2 / S1.3.3 Experiment Lifecycle & Playbook API (register static routes before /{experiment_id})
+    # S1.3.2 / S1.3.3 / S1.3.5 Experiment Lifecycle, Playbook & Auto-Bind API (register static routes before /{experiment_id})
     app.router.add_get("/api/growth/experiments/metric-policy", get_api_growth_experiment_metric_policy)
     app.router.add_get("/api/growth/experiments/playbook", get_api_growth_experiment_playbook)
+    app.router.add_post("/api/growth/experiments/auto-bind", post_api_growth_experiments_auto_bind)
     app.router.add_get(
         r"/api/growth/experiments/{experiment_id:[a-zA-Z0-9_-]+}",
         get_api_growth_experiment_detail,

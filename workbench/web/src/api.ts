@@ -20,6 +20,7 @@ import type {
   GrowthExperimentEvaluationItem,
   GrowthExperimentItem,
   GrowthExperimentMetricPolicy,
+  GrowthExperimentPlaybookResponse,
   GrowthOpportunityItem,
   GrowthOverviewResponse,
   GrowthSignalItem,
@@ -362,9 +363,13 @@ export const api = {
       payload
     ),
 
-  // S1.3.2 Experiment Lifecycle API
+  // S1.3.2 / S1.3.3 Experiment Lifecycle & Playbook API
   getGrowthExperimentMetricPolicy: () =>
     get<GrowthExperimentMetricPolicy>('/api/growth/experiments/metric-policy'),
+  getGrowthExperimentPlaybook: (platform = 'all', adoptionStatus?: string) =>
+    get<GrowthExperimentPlaybookResponse>(
+      `/api/growth/experiments/playbook?platform=${enc(platform)}${adoptionStatus ? `&adoption_status=${enc(adoptionStatus)}` : ''}`
+    ),
   getGrowthExperimentDetail: (experimentId: string) =>
     get<GrowthExperimentDetailResponse>(`/api/growth/experiments/${enc(experimentId)}`),
   transitionGrowthExperiment: (

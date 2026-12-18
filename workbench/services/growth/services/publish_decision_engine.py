@@ -129,6 +129,94 @@ def generate_daily_publish_decision(
                 (platform, decision_date, decision_date),
             ).fetchall()
         ]
+        # Attach per-arm valid sample progress for each running experiment
+        for exp in running_experiments:
+            arm_rows = conn.execute(
+                """
+                SELECT arm,
+                       COUNT(DISTINCT CASE WHEN pub_id IS NOT NULL AND assignment_status != 'excluded' THEN pub_id END) AS unique_pubs,
+                       COUNT(DISTINCT CASE WHEN pub_id IS NOT NULL AND assignment_status = 'observed_valid' THEN pub_id END) AS observed_valid_pubs
+                FROM experiment_assignments
+                WHERE experiment_id = ?
+                GROUP BY arm
+                """,
+                (exp["experiment_id"],),
+            ).fetchall()
+            arm_map = {
+                str(a["arm"]): {
+                    "unique_pubs": int(a["unique_pubs"] or 0),
+                    "observed_valid_pubs": int(a["observed_valid_pubs"] or 0),
+                }
+                for a in arm_rows
+            }
+            min_n = int(exp.get("min_sample_per_arm") or 0)
+            ctrl_n = arm_map.get("control", {}).get("observed_valid_pubs", 0)
+            treat_n = arm_map.get("treatment", {}).get("observed_valid_pubs", 0)
+            exp["arm_progress"] = {
+                "control": arm_map.get("control", {"unique_pubs": 0, "observed_valid_pubs": 0}),
+                "treatment": arm_map.get("treatment", {"unique_pubs": 0, "observed_valid_pubs": 0}),
+                "control_deficit": max(0, min_n - ctrl_n),
+                "treatment_deficit": max(0, min_n - treat_n),
+            }
+
+        # S1.3.3: Include proven applied experiment conclusions & pending-review queue if 0002 schema exists
+        has_lifecycle_tables = (
+            conn.execute(
+                """
+                SELECT COUNT(*) FROM sqlite_master
+                WHERE type = 'table'
+                  AND name IN ('experiment_conclusions', 'experiment_evaluations')
+                """
+            ).fetchone()[0]
+            == 2
+        )
+        applied_conclusions: List[Dict[str, Any]] = []
+        pending_review_conclusions: List[Dict[str, Any]] = []
+        if has_lifecycle_tables:
+            raw_applied = conn.execute(
+                """
+                SELECT c.conclusion_id, c.experiment_id, c.evaluation_id,
+                       c.verdict, c.confidence_level, c.summary, c.recommended_action,
+                       c.adoption_status, c.applied_at, c.applied_by,
+                       e.name AS experiment_name, e.variable_name, e.primary_metric,
+                       ev.obs_window, ev.relative_lift, ev.statistical_summary_json,
+                       ev.control_valid_n, ev.treatment_valid_n
+                FROM experiment_conclusions c
+                JOIN experiments e ON e.experiment_id = c.experiment_id
+                LEFT JOIN experiment_evaluations ev ON ev.evaluation_id = c.evaluation_id
+                WHERE e.platform = ?
+                  AND c.adoption_status = 'applied'
+                ORDER BY c.applied_at DESC, c.conclusion_id ASC
+                """,
+                (platform,),
+            ).fetchall()
+            for r in raw_applied:
+                item = dict(r)
+                raw_summary = item.pop("statistical_summary_json", None)
+                lift_ratio = None
+                if raw_summary:
+                    try:
+                        import json as _json
+                        lift_ratio = _json.loads(raw_summary).get("lift_ratio")
+                    except Exception:
+                        lift_ratio = None
+                item["lift_ratio"] = lift_ratio
+                applied_conclusions.append(item)
+            pending_review_conclusions = [
+                dict(r)
+                for r in conn.execute(
+                    """
+                    SELECT c.conclusion_id, c.experiment_id, c.verdict, c.confidence_level,
+                           c.summary, c.created_at, e.name AS experiment_name, e.variable_name
+                    FROM experiment_conclusions c
+                    JOIN experiments e ON e.experiment_id = c.experiment_id
+                    WHERE e.platform = ?
+                      AND c.adoption_status = 'pending_review'
+                    ORDER BY c.created_at DESC, c.conclusion_id ASC
+                    """,
+                    (platform,),
+                ).fetchall()
+            ]
 
     qualified_opps = [
         o for o in opportunities if o.get("overall_score") is not None and float(o["overall_score"]) >= min_opportunity_score
@@ -197,6 +285,11 @@ def generate_daily_publish_decision(
                 f"(available_capacity={cap}, hard_max={hard_max})."
             )
 
+    if applied_conclusions:
+        rationale = (
+            f"{rationale} Active applied experiment playbook rule(s): {len(applied_conclusions)}."
+        )
+
     # Persist decision + immutable content-addressed input snapshots
     decision_repo = DecisionRepo(db)
     decision_repo.create_daily_decision(
@@ -229,7 +322,10 @@ def generate_daily_publish_decision(
             "baselines": baselines,
         }),
         ("experiment_state", f"exps:{platform}:{decision_date}", {
+            "lifecycle_ready": has_lifecycle_tables,
             "running_experiments": running_experiments,
+            "applied_conclusions": applied_conclusions,
+            "pending_review_conclusions": pending_review_conclusions,
         }),
     ]
 

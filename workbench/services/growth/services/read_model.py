@@ -162,6 +162,39 @@ def get_growth_overview(
         for tbl in count_tables:
             counts[tbl] = int(conn.execute(f'SELECT COUNT(*) FROM "{tbl}"').fetchone()[0])
 
+        lifecycle_ready = _has_experiment_lifecycle_tables(conn)
+        playbook_summary = {
+            "applied_count": 0,
+            "pending_review_count": 0,
+            "approved_unapplied_count": 0,
+        }
+        if lifecycle_ready:
+            if plat_filter:
+                pb_rows = conn.execute(
+                    """
+                    SELECT c.adoption_status, COUNT(*) AS cnt
+                    FROM experiment_conclusions c
+                    JOIN experiments e ON e.experiment_id = c.experiment_id
+                    WHERE e.platform = ?
+                    GROUP BY c.adoption_status
+                    """,
+                    (plat_filter,),
+                ).fetchall()
+            else:
+                pb_rows = conn.execute(
+                    """
+                    SELECT adoption_status, COUNT(*) AS cnt
+                    FROM experiment_conclusions
+                    GROUP BY adoption_status
+                    """
+                ).fetchall()
+            pb_map = {str(r["adoption_status"]): int(r["cnt"] or 0) for r in pb_rows}
+            playbook_summary = {
+                "applied_count": pb_map.get("applied", 0),
+                "pending_review_count": pb_map.get("pending_review", 0),
+                "approved_unapplied_count": pb_map.get("approved", 0),
+            }
+
         target_platforms = (plat_filter,) if plat_filter else PLATFORMS_ORDER
         platform_cards: List[Dict[str, Any]] = []
         for p in target_platforms:
@@ -219,6 +252,23 @@ def get_growth_overview(
                     (p,),
                 ).fetchone()[0]
             )
+            applied_conc = 0
+            pending_conc = 0
+            if lifecycle_ready:
+                conc_rows = conn.execute(
+                    """
+                    SELECT c.adoption_status, COUNT(*) AS cnt
+                    FROM experiment_conclusions c
+                    JOIN experiments e ON e.experiment_id = c.experiment_id
+                    WHERE e.platform = ?
+                      AND c.adoption_status IN ('applied', 'pending_review')
+                    GROUP BY c.adoption_status
+                    """,
+                    (p,),
+                ).fetchall()
+                conc_map = {str(r["adoption_status"]): int(r["cnt"] or 0) for r in conc_rows}
+                applied_conc = conc_map.get("applied", 0)
+                pending_conc = conc_map.get("pending_review", 0)
 
             platform_cards.append(
                 {
@@ -233,6 +283,8 @@ def get_growth_overview(
                     "max_baseline_sample_size": int(bl_row["max_sample_size"] or 0),
                     "active_tracks": track_active,
                     "running_experiments": exp_running,
+                    "applied_conclusions": applied_conc,
+                    "pending_review_conclusions": pending_conc,
                     "latest_decision": dict(dec_row) if dec_row else None,
                 }
             )
@@ -242,6 +294,8 @@ def get_growth_overview(
         "db_path_name": db.db_path.name,
         "schema_version": schema_version,
         "schema_applied_at": schema_applied_at,
+        "lifecycle_ready": lifecycle_ready,
+        "playbook_summary": playbook_summary,
         "counts": counts,
         "latest_backup": _latest_backup_summary(backup_root),
         "platforms": platform_cards,
@@ -707,6 +761,128 @@ def get_growth_experiment_detail(
         "conclusions": conclusions,
         "events": events,
         "eligible_publications": eligible_publications,
+    }
+
+
+def get_growth_experiment_playbook(
+    db: GrowthDB,
+    *,
+    platform: Optional[str] = None,
+    adoption_status: Optional[str] = None,
+    limit: int = 100,
+) -> Dict[str, Any]:
+    """Return cross-experiment playbook of applied rules, pending reviews, and conclusion history."""
+    plat_filter = _normalize_platform_filter(platform)
+    safe_limit = max(1, min(int(limit), 200))
+    status_filter = (adoption_status or "").strip().lower() or None
+    valid_statuses = ("pending_review", "approved", "applied", "rejected", "superseded")
+    if status_filter and status_filter not in valid_statuses:
+        raise ValueError(f"Invalid adoption_status '{adoption_status}'; allowed: {list(valid_statuses)}")
+
+    empty_counts = {s: 0 for s in valid_statuses}
+    if not db.db_path.is_file():
+        return {
+            "lifecycle_ready": False,
+            "applied_rules": [],
+            "pending_review": [],
+            "approved_unapplied": [],
+            "items": [],
+            "status_counts": empty_counts,
+        }
+
+    with db.read_conn() as conn:
+        if not _has_experiment_lifecycle_tables(conn):
+            return {
+                "lifecycle_ready": False,
+                "applied_rules": [],
+                "pending_review": [],
+                "approved_unapplied": [],
+                "items": [],
+                "status_counts": empty_counts,
+            }
+
+        where_clauses: List[str] = []
+        params: List[Any] = []
+        if plat_filter:
+            where_clauses.append("e.platform = ?")
+            params.append(plat_filter)
+        if status_filter:
+            where_clauses.append("c.adoption_status = ?")
+            params.append(status_filter)
+
+        where_sql = f"WHERE {' AND '.join(where_clauses)}" if where_clauses else ""
+        rows = conn.execute(
+            f"""
+            SELECT c.*,
+                   e.name AS experiment_name,
+                   e.platform AS platform,
+                   e.variable_name AS variable_name,
+                   e.primary_metric AS primary_metric,
+                   e.control_desc AS control_desc,
+                   e.treatment_desc AS treatment_desc,
+                   e.status AS experiment_status,
+                   ev.obs_window AS obs_window,
+                   ev.control_valid_n AS control_valid_n,
+                   ev.treatment_valid_n AS treatment_valid_n,
+                   ev.control_metric_value AS control_metric_value,
+                   ev.treatment_metric_value AS treatment_metric_value,
+                   ev.relative_lift AS relative_lift,
+                   ev.statistical_summary_json AS statistical_summary_json,
+                   ev.evaluated_at AS evaluated_at
+            FROM experiment_conclusions c
+            JOIN experiments e ON e.experiment_id = c.experiment_id
+            LEFT JOIN experiment_evaluations ev ON ev.evaluation_id = c.evaluation_id
+            {where_sql}
+            ORDER BY
+                CASE c.adoption_status
+                    WHEN 'applied' THEN 1
+                    WHEN 'approved' THEN 2
+                    WHEN 'pending_review' THEN 3
+                    WHEN 'rejected' THEN 4
+                    ELSE 5
+                END,
+                COALESCE(c.applied_at, c.reviewed_at, c.created_at) DESC,
+                c.conclusion_id DESC
+            LIMIT ?
+            """,
+            (*params, safe_limit),
+        ).fetchall()
+
+        count_where = "WHERE e.platform = ?" if plat_filter else ""
+        count_params = (plat_filter,) if plat_filter else ()
+        count_rows = conn.execute(
+            f"""
+            SELECT c.adoption_status, COUNT(*) AS cnt
+            FROM experiment_conclusions c
+            JOIN experiments e ON e.experiment_id = c.experiment_id
+            {count_where}
+            GROUP BY c.adoption_status
+            """,
+            count_params,
+        ).fetchall()
+
+    status_counts = dict(empty_counts)
+    for cr in count_rows:
+        st = str(cr["adoption_status"])
+        if st in status_counts:
+            status_counts[st] = int(cr["cnt"] or 0)
+
+    items: List[Dict[str, Any]] = []
+    for r in rows:
+        item = dict(r)
+        raw_summary = item.pop("statistical_summary_json", None)
+        summary_obj = _safe_json_loads(raw_summary, {})
+        item["lift_ratio"] = summary_obj.get("lift_ratio") if isinstance(summary_obj, dict) else None
+        item["platform_label"] = PLATFORM_LABELS.get(item["platform"], item["platform"])
+        items.append(item)
+
+    return {
+        "lifecycle_ready": True,
+        "applied_rules": [i for i in items if i["adoption_status"] == "applied"],
+        "pending_review": [i for i in items if i["adoption_status"] == "pending_review"],
+        "approved_unapplied": [i for i in items if i["adoption_status"] == "approved"],
+        "items": items,
+        "status_counts": status_counts,
     }
 
 

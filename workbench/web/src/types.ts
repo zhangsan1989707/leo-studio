@@ -1366,6 +1366,8 @@ export interface GrowthPlatformOverviewCard {
   max_baseline_sample_size: number;
   active_tracks: number;
   running_experiments: number;
+  applied_conclusions?: number;
+  pending_review_conclusions?: number;
   latest_decision: GrowthDecisionSummary | null;
 }
 
@@ -1374,6 +1376,12 @@ export interface GrowthOverviewResponse {
   db_path_name: string;
   schema_version: string | null;
   schema_applied_at?: string | null;
+  lifecycle_ready?: boolean;
+  playbook_summary?: {
+    applied_count: number;
+    pending_review_count: number;
+    approved_unapplied_count: number;
+  };
   counts: Record<string, number>;
   latest_backup: GrowthBackupSummary | null;
   platforms: GrowthPlatformOverviewCard[];
@@ -1607,6 +1615,33 @@ export interface GrowthExperimentDetailResponse {
   conclusions: GrowthExperimentConclusionItem[];
   events: GrowthExperimentEventItem[];
   eligible_publications: GrowthEligiblePublicationItem[];
+}
+
+export interface GrowthExperimentPlaybookItem extends GrowthExperimentConclusionItem {
+  experiment_name: string;
+  platform: string;
+  platform_label: string;
+  variable_name: string;
+  primary_metric: string;
+  control_desc?: string | null;
+  treatment_desc?: string | null;
+  experiment_status: string;
+  obs_window?: string | null;
+  control_valid_n?: number | null;
+  treatment_valid_n?: number | null;
+  control_metric_value?: number | null;
+  treatment_metric_value?: number | null;
+  lift_ratio?: number | null;
+  evaluated_at?: string | null;
+}
+
+export interface GrowthExperimentPlaybookResponse {
+  lifecycle_ready: boolean;
+  applied_rules: GrowthExperimentPlaybookItem[];
+  pending_review: GrowthExperimentPlaybookItem[];
+  approved_unapplied: GrowthExperimentPlaybookItem[];
+  items: GrowthExperimentPlaybookItem[];
+  status_counts: Record<string, number>;
 }
 
 export interface GrowthCalibrationPlatformResult {

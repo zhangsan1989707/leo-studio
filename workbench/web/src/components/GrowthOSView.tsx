@@ -8,6 +8,7 @@ import type {
   GrowthExperimentDetailResponse,
   GrowthExperimentItem,
   GrowthExperimentMetricPolicy,
+  GrowthExperimentPlaybookResponse,
   GrowthOpportunityItem,
   GrowthOverviewResponse,
   GrowthSignalItem,
@@ -361,51 +362,61 @@ function formatArmSamples(armSamples?: Record<string, number>): string {
 
 function formatRationale(raw?: string | null): string {
   if (!raw) return '--';
+  let baseText = raw.trim();
+  let playbookSuffix = '';
+  const pbMatch = baseText.match(/\s*Active applied experiment playbook rule\(s\):\s*(\d+)\.$/);
+  if (pbMatch) {
+    playbookSuffix = `（已挂载 ${pbMatch[1]} 条生效实验规则）`;
+    baseText = baseText.slice(0, pbMatch.index).trim();
+  }
+
   let m: RegExpMatchArray | null;
 
-  m = raw.match(
+  m = baseText.match(
     /^No qualified opportunities \(>= ([\d.]+)\) or ready targets for '([^']+)'; dynamic cadence recommends 0 publishes instead of low-quality filler\.$/
   );
   if (m) {
-    return `「${platformLabel(m[2])}」暂无高分机会（≥${m[1]} 分）或就绪内容，动态节奏建议今日零发布，避免低质凑数。`;
+    return `「${platformLabel(m[2])}」暂无高分机会（≥${m[1]} 分）或就绪内容，动态节奏建议今日零发布，避免低质凑数。${playbookSuffix}`;
   }
 
-  m = raw.match(/^Platform '([^']+)' disabled or hard_max=0; holding at 0 publishes\.$/);
+  m = baseText.match(/^Platform '([^']+)' disabled or hard_max=0; holding at 0 publishes\.$/);
   if (m) {
-    return `「${platformLabel(m[1])}」当前已停用或日上限为 0，今日零发布观望。`;
+    return `「${platformLabel(m[1])}」当前已停用或日上限为 0，今日零发布观望。${playbookSuffix}`;
   }
 
-  m = raw.match(/^No qualified opportunities, constrained by allow_zero_publish=False; floored at (\d+)\.$/);
+  m = baseText.match(/^No qualified opportunities, constrained by allow_zero_publish=False; floored at (\d+)\.$/);
   if (m) {
-    return `暂无高分机会，因配置不允许零发布，按保底策略推荐发布 ${m[1]} 条。`;
+    return `暂无高分机会，因配置不允许零发布，按保底策略推荐发布 ${m[1]} 条。${playbookSuffix}`;
   }
 
-  m = raw.match(
+  m = baseText.match(
     /^(\d+) high-conviction opportunities \(>= ([\d.]+)\) available on '([^']+)'; scaling up to (\d+) \(hard_max=(\d+)\)\.$/
   );
   if (m) {
-    return `「${platformLabel(m[3])}」发现 ${m[1]} 个高置信度机会（≥${m[2]} 分），建议放量加更至 ${m[4]} 条（上限 ${m[5]} 条）。`;
+    return `「${platformLabel(m[3])}」发现 ${m[1]} 个高置信度机会（≥${m[2]} 分），建议放量加更至 ${m[4]} 条（上限 ${m[5]} 条）。${playbookSuffix}`;
   }
 
-  m = raw.match(
+  m = baseText.match(
     /^(\d+) running experiment\(s\) active on '([^']+)' with (\d+) ready target\(s\); scheduling (\d+) experiment publish\.$/
   );
   if (m) {
-    return `「${platformLabel(m[2])}」有 ${m[1]} 个进行中实验及 ${m[3]} 条就绪内容，安排 ${m[4]} 条实验样本发布。`;
+    return `「${platformLabel(m[2])}」有 ${m[1]} 个进行中实验及 ${m[3]} 条就绪内容，安排 ${m[4]} 条实验样本发布。${playbookSuffix}`;
   }
 
-  m = raw.match(
+  m = baseText.match(
     /^(\d+) qualified opportunities and (\d+) ready targets available on '([^']+)'; recommending (\d+) publish\(es\)\.$/
   );
   if (m) {
-    return `「${platformLabel(m[3])}」当前有 ${m[1]} 个合格机会与 ${m[2]} 条就绪内容，建议正常发布 ${m[4]} 条。`;
+    return `「${platformLabel(m[3])}」当前有 ${m[1]} 个合格机会与 ${m[2]} 条就绪内容，建议正常发布 ${m[4]} 条。${playbookSuffix}`;
   }
 
-  return raw
-    .replace(/'douyin'/g, '「抖音」')
-    .replace(/'wechat_channels'/g, '「视频号」')
-    .replace(/'wechat_mp'/g, '「公众号」')
-    .replace(/'toutiao'/g, '「头条号」');
+  return (
+    baseText
+      .replace(/'douyin'/g, '「抖音」')
+      .replace(/'wechat_channels'/g, '「视频号」')
+      .replace(/'wechat_mp'/g, '「公众号」')
+      .replace(/'toutiao'/g, '「头条号」') + playbookSuffix
+  );
 }
 
 function fmtNum(v: number | null | undefined, digits = 1): string {
@@ -435,6 +446,7 @@ export const GrowthOSView: React.FC = () => {
   const [experiments, setExperiments] = useState<GrowthExperimentItem[]>([]);
   const [lifecycleReady, setLifecycleReady] = useState<boolean>(true);
   const [metricPolicy, setMetricPolicy] = useState<GrowthExperimentMetricPolicy | null>(null);
+  const [playbook, setPlaybook] = useState<GrowthExperimentPlaybookResponse | null>(null);
   const [calibration, setCalibration] = useState<GrowthCalibrationResponse | null>(null);
 
   const [activeSnapshot, setActiveSnapshot] = useState<GrowthSnapshotDetailResponse | null>(null);
@@ -483,12 +495,13 @@ export const GrowthOSView: React.FC = () => {
     setLoading(true);
     setError(null);
     try {
-      const [ov, dec, bl, sig, te] = await Promise.all([
+      const [ov, dec, bl, sig, te, pb] = await Promise.all([
         api.getGrowthOverview(plat),
         api.getGrowthDecisions(plat, 20, true),
         api.getGrowthBaselines(plat, 100),
         api.getGrowthSignals(plat, 50),
         api.getGrowthTracksExperiments(plat),
+        api.getGrowthExperimentPlaybook(plat),
       ]);
       setOverview(ov);
       setDecisions(dec.decisions || []);
@@ -497,6 +510,7 @@ export const GrowthOSView: React.FC = () => {
       setOpportunities(sig.opportunities || []);
       setTracks(te.tracks || []);
       setExperiments(te.experiments || []);
+      setPlaybook(pb);
       if (typeof te.lifecycle_ready === 'boolean') {
         setLifecycleReady(te.lifecycle_ready);
       }
@@ -969,6 +983,11 @@ export const GrowthOSView: React.FC = () => {
                   <div className="text-xs text-muted">
                     基线桶 {p.baseline_buckets}（最大样本 {p.max_baseline_sample_size} 条） · 活跃赛道 {p.active_tracks} · 实验 {p.running_experiments}
                   </div>
+                  {overview.lifecycle_ready && (
+                    <div className="text-xs text-muted mt-4">
+                      生效规则 {p.applied_conclusions ?? 0} 条 · 待复核结论 {p.pending_review_conclusions ?? 0} 条
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -1011,6 +1030,46 @@ export const GrowthOSView: React.FC = () => {
           {/* Tab 1: 动态决策与快照审计 */}
           {tab === 'decisions' && (
             <div className="flex-col gap-12">
+              {playbook && playbook.applied_rules.length > 0 && (
+                <div className="card p-12">
+                  <div className="flex justify-between items-center mb-8">
+                    <div className="fw-strong text-sm">
+                      📚 当前生效实验规则（Playbook · {playbook.applied_rules.length} 条，已自动写入决策输入快照）
+                    </div>
+                    <button className="btn btn-sm" onClick={() => setTab('tracks')}>
+                      查看完整规则库
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap gap-8">
+                    {playbook.applied_rules.slice(0, 6).map((rule) => (
+                      <div
+                        key={rule.conclusion_id}
+                        className="card p-8"
+                        style={{ flex: '1 1 280px', background: 'rgba(255,255,255,0.03)' }}
+                      >
+                        <div className="flex justify-between items-center gap-6 mb-4">
+                          <span className="text-xs fw-medium">
+                            [{rule.platform_label || platformLabel(rule.platform)}] {rule.variable_name}
+                          </span>
+                          <span className="badge badge-ok">
+                            {rule.lift_ratio != null ? `${rule.lift_ratio.toFixed(2)}x` : verdictLabel(rule.verdict)}
+                          </span>
+                        </div>
+                        <div className="text-xs text-muted mb-6">{rule.recommended_action}</div>
+                        <button
+                          className="btn btn-sm btn-ghost"
+                          onClick={() => {
+                            setTab('tracks');
+                            openExperimentDetail(rule.experiment_id);
+                          }}
+                        >
+                          查看来源实验 →
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="card p-0 overflow-x-auto">
                 <table className="data-table">
                   <thead>
@@ -1451,6 +1510,82 @@ export const GrowthOSView: React.FC = () => {
                     当前数据库仍为 <code>v0001</code>，尚未迁移实验生命周期表（<code>0002</code>）。
                     现有实验与样本可正常查看；创建实验、评估记录、结论审批与审计写入将在完成迁移后自动启用。
                   </div>
+                </div>
+              )}
+
+              {lifecycleReady && playbook && (
+                <div className="card p-16">
+                  <div className="flex justify-between items-center flex-wrap gap-8 mb-8">
+                    <div className="fw-strong">
+                      📚 已沉淀实验规则库（Playbook）& 待审核结论
+                    </div>
+                    <div className="flex gap-6 text-xs">
+                      <span className="badge badge-ok">已采纳生效 {playbook.applied_rules.length}</span>
+                      <span className="badge badge-neutral">已批准待执行 {playbook.approved_unapplied.length}</span>
+                      <span className="badge badge-warn">待复核 {playbook.pending_review.length}</span>
+                    </div>
+                  </div>
+                  {playbook.items.length === 0 ? (
+                    <div className="text-xs text-muted">
+                      尚无实验结论沉淀。完成实验正式评估并生成结论后，审批通过并采纳的规则将自动沉淀至此并接入每日发布决策快照。
+                    </div>
+                  ) : (
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th>平台 / 实验</th>
+                          <th>变量 / 主指标</th>
+                          <th>判定 / 提升</th>
+                          <th>采纳状态</th>
+                          <th>建议动作</th>
+                          <th>操作</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {playbook.items.slice(0, 15).map((item) => (
+                          <tr key={item.conclusion_id}>
+                            <td>
+                              <div className="fw-medium text-xs">{item.experiment_name}</div>
+                              <div className="ep-slug">
+                                {item.platform_label || platformLabel(item.platform)}
+                                {item.obs_window ? ` · ${obsWindowLabel(item.obs_window)}` : ''}
+                              </div>
+                            </td>
+                            <td className="text-xs">
+                              {item.variable_name} / {metricLabel(item.primary_metric)}
+                            </td>
+                            <td className="text-xs">
+                              <div>{verdictLabel(item.verdict)}</div>
+                              <div className="text-muted">
+                                {item.lift_ratio != null ? `${item.lift_ratio.toFixed(2)}x` : '--'}
+                                {item.control_valid_n != null && item.treatment_valid_n != null
+                                  ? ` (${item.control_valid_n}/${item.treatment_valid_n})`
+                                  : ''}
+                              </div>
+                            </td>
+                            <td>
+                              <span className={`badge ${statusBadgeClass(item.adoption_status)}`}>
+                                {statusLabel(item.adoption_status)}
+                              </span>
+                            </td>
+                            <td className="text-xs" style={{ maxWidth: 280 }}>
+                              {item.recommended_action}
+                            </td>
+                            <td>
+                              <button
+                                className="btn btn-sm"
+                                onClick={() => openExperimentDetail(item.experiment_id)}
+                              >
+                                {item.adoption_status === 'pending_review' || item.adoption_status === 'approved'
+                                  ? '审批 / 采纳'
+                                  : '查看详情'}
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
                 </div>
               )}
 

@@ -41,6 +41,7 @@ from services.growth.services.read_model import (
     get_growth_decisions,
     get_growth_experiment_detail,
     get_growth_experiment_metric_policy,
+    get_growth_experiment_playbook,
     get_growth_overview,
     get_growth_signals_and_opportunities,
     get_growth_tracks_and_experiments,
@@ -481,6 +482,26 @@ async def get_api_growth_experiment_metric_policy(request: web.Request) -> web.R
         return json_ok(get_growth_experiment_metric_policy())
     except Exception as exc:
         return json_err(f"加载实验指标白名单失败: {exc}", 500)
+
+
+async def get_api_growth_experiment_playbook(request: web.Request) -> web.Response:
+    platform: Optional[str] = request.rel_url.query.get("platform", "all").strip() or "all"
+    adoption_status: Optional[str] = request.rel_url.query.get("adoption_status", "").strip() or None
+    try:
+        limit = _parse_int_query(request, "limit", 100, 1, 200)
+        db = _resolve_db(request)
+        payload = await asyncio.to_thread(
+            get_growth_experiment_playbook,
+            db,
+            platform=platform,
+            adoption_status=adoption_status,
+            limit=limit,
+        )
+        return json_ok(payload)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except Exception as exc:
+        return json_err(f"加载实验规则库失败: {exc}", 500)
 
 
 async def get_api_growth_experiment_detail(request: web.Request) -> web.Response:
@@ -1023,8 +1044,9 @@ def setup_growth_routes(app: web.Application) -> None:
     app.router.add_put(r"/api/growth/opportunities/{opportunity_id:[a-zA-Z0-9_-]+}/status", put_api_growth_opportunity_status)
     app.router.add_post("/api/growth/experiments", post_api_growth_create_experiment)
 
-    # S1.3.2 Experiment Lifecycle API (register static /metric-policy before /{experiment_id})
+    # S1.3.2 / S1.3.3 Experiment Lifecycle & Playbook API (register static routes before /{experiment_id})
     app.router.add_get("/api/growth/experiments/metric-policy", get_api_growth_experiment_metric_policy)
+    app.router.add_get("/api/growth/experiments/playbook", get_api_growth_experiment_playbook)
     app.router.add_get(
         r"/api/growth/experiments/{experiment_id:[a-zA-Z0-9_-]+}",
         get_api_growth_experiment_detail,

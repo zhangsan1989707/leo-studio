@@ -30,6 +30,13 @@ from .experiment_engine import (
     ExperimentEvaluationResult,
     evaluate_experiment,
 )
+from .experiment_lifecycle_service import (
+    PLATFORM_PRIMARY_METRIC_WHITELIST,
+    ExperimentLifecycleService,
+    MetricSpec,
+    PlatformMetricPolicyError,
+    validate_platform_primary_metric,
+)
 from .historical_migration import (
     HistoricalMigrationReport,
     LocalAsset,
@@ -75,11 +82,15 @@ __all__ = [
     "CalibrationAuditReport",
     "DailyDecisionOutcome",
     "ExperimentEvaluationResult",
+    "ExperimentLifecycleService",
     "GrowthBackupManager",
     "HistoricalMigrationReport",
     "IncrementalSyncResult",
     "LocalAsset",
+    "MetricSpec",
+    "PLATFORM_PRIMARY_METRIC_WHITELIST",
     "PlatformCalibrationResult",
+    "PlatformMetricPolicyError",
     "RecoveryDrillReport",
     "RestoreError",
     "SignalIngestionReport",
@@ -112,4 +123,5 @@ __all__ = [
     "sync_snapshots_and_refresh_baselines",
     "update_decision_status",
     "update_opportunity_status",
+    "validate_platform_primary_metric",
 ]

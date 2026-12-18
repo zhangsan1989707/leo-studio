@@ -1,0 +1,987 @@
+"""S1.3.1 Formal Experiment Lifecycle & Pre-Migration Environment Gate Test Suite.
+
+All tests run strictly against temporary databases or isolated `/tmp` copies of
+`data/growth.sqlite3`. Never modifies the production database or config files.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+from typing import Any, Callable, Optional
+
+from workbench.services.growth.db import GrowthDB, PreflightRejectedError
+from workbench.services.growth.migrations import (
+    MigrationRunner,
+    MigrationSpec,
+    preflight_check_migration_env,
+)
+from workbench.services.growth.repo import ContentRepo, ExperimentRepo, IngestionBatchRepo
+from workbench.services.growth.services import (
+    ExperimentLifecycleService,
+    GrowthBackupManager,
+    PlatformMetricPolicyError,
+    validate_platform_primary_metric,
+)
+
+REPO_ROOT = Path(__file__).resolve().parents[4]
+REAL_DB_PATH = REPO_ROOT / "data" / "growth.sqlite3"
+SQL_DIR = REPO_ROOT / "workbench" / "services" / "growth" / "migrations" / "sql"
+SQL_0001_PATH = SQL_DIR / "0001_initial_growth_schema.sql"
+SQL_0002_PATH = SQL_DIR / "0002_experiment_lifecycle.sql"
+
+
+class _MutatingConnGrowthDB(GrowthDB):
+    """Test subclass that mutates the connection opened for migration execution."""
+
+    def __init__(
+        self,
+        db_path: Path,
+        *,
+        on_open: Optional[Callable[[sqlite3.Connection, int], None]] = None,
+    ) -> None:
+        super().__init__(db_path)
+        self._on_open = on_open
+        self.open_count = 0
+
+    def _open_connection(self, *, enable_wal: bool = True) -> sqlite3.Connection:
+        self.open_count += 1
+        conn = super()._open_connection(enable_wal=enable_wal)
+        if self._on_open is not None:
+            self._on_open(conn, self.open_count)
+        return conn
+
+
+class TestExperimentLifecycleS131(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmpdir = tempfile.TemporaryDirectory(prefix="s131_test_")
+        self.tmp = Path(self._tmpdir.name)
+        self.db_path = self.tmp / "growth_test.sqlite3"
+        self.db = GrowthDB(self.db_path)
+
+    def tearDown(self) -> None:
+        self._tmpdir.cleanup()
+
+    # ------------------------------------------------------------------
+    # 1-3. Migration Normal, Idempotency & Atomic Rollback
+    # ------------------------------------------------------------------
+    def test_01_migration_normal_idempotent_and_atomic_rollback(self) -> None:
+        runner = MigrationRunner(self.db)
+        self.assertEqual(runner.apply_all(), ["0001", "0002"])
+        self.assertEqual(runner.apply_all(), [])
+
+        with self.db.read_conn() as conn:
+            ic = [r[0] for r in conn.execute("PRAGMA integrity_check;").fetchall()]
+            fkc = conn.execute("PRAGMA foreign_key_check;").fetchall()
+        self.assertEqual(ic, ["ok"])
+        self.assertEqual(fkc, [])
+
+        # Atomic rollback on faulty 0002 (start from 0001-only DB)
+        rb_path = self.tmp / "rb_test.sqlite3"
+        rb_db = GrowthDB(rb_path)
+        sql_0001_dir = self.tmp / "sql_0001_only"
+        sql_0001_dir.mkdir()
+        shutil.copy2(SQL_0001_PATH, sql_0001_dir / "0001_initial_growth_schema.sql")
+        self.assertEqual(MigrationRunner(rb_db, sql_dir=sql_0001_dir).apply_all(), ["0001"])
+
+        faulty_0002 = MigrationSpec(
+            version="0002",
+            name="faulty_experiment_lifecycle",
+            sql=SQL_0002_PATH.read_text(encoding="utf-8") + "\nSELECT * FROM __nonexistent_rollback_tbl__;\n",
+            execution_mode="atomic",
+        )
+        with self.assertRaises(sqlite3.OperationalError):
+            MigrationRunner(rb_db, sql_dir=sql_0001_dir).apply_all(extra_migrations=[faulty_0002])
+
+        with rb_db.read_conn() as conn:
+            migs = [r["version"] for r in conn.execute("SELECT version FROM schema_migrations;").fetchall()]
+            has_conc = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='experiment_conclusions';"
+            ).fetchone()
+            ic_rb = [r[0] for r in conn.execute("PRAGMA integrity_check;").fetchall()]
+        self.assertEqual(migs, ["0001"])
+        self.assertIsNone(has_conc)
+        self.assertEqual(ic_rb, ["ok"])
+
+    # ------------------------------------------------------------------
+    # 4-7. Preflight Gates: JSON, SQLite Version, foreign_keys, legacy_alter_table
+    # ------------------------------------------------------------------
+    def test_02_preflight_gates_and_zero_pragma_mutation(self) -> None:
+        with self.db.read_conn() as conn:
+            res = preflight_check_migration_env(conn)
+            self.assertEqual(res["foreign_keys"], 1)
+            self.assertEqual(res["legacy_alter_table"], 0)
+            self.assertEqual(res["json_probe"], '{"probe":1}')
+            self.assertFalse(res["in_transaction_during_check"])
+
+            # JSON unavailable even when SQLite version is modern (never infer from version alone)
+            with self.assertRaises(PreflightRejectedError) as ctx_json:
+                preflight_check_migration_env(
+                    conn,
+                    sqlite_version_info=(3, 54, 1),
+                    json_probe_sql="SELECT __no_such_json_fn__('probe', 1);",
+                )
+            self.assertEqual(ctx_json.exception.reason, "JSON_FUNCTION_UNAVAILABLE")
+
+            # SQLite version < 3.26.0
+            with self.assertRaises(PreflightRejectedError) as ctx_ver:
+                preflight_check_migration_env(conn, sqlite_version_info=(3, 25, 3))
+            self.assertEqual(ctx_ver.exception.reason, "SQLITE_VERSION_TOO_OLD")
+
+        # foreign_keys=0 rejected without mutating PRAGMA
+        raw_fk = sqlite3.connect(str(self.db_path))
+        try:
+            raw_fk.execute("PRAGMA foreign_keys = OFF;")
+            with self.assertRaises(PreflightRejectedError) as ctx_fk:
+                preflight_check_migration_env(raw_fk)
+            self.assertEqual(ctx_fk.exception.reason, "FOREIGN_KEYS_DISABLED")
+            self.assertEqual(raw_fk.execute("PRAGMA foreign_keys;").fetchone()[0], 0)
+        finally:
+            raw_fk.close()
+
+        # legacy_alter_table=1 rejected without mutating PRAGMA
+        raw_lat = sqlite3.connect(str(self.db_path))
+        try:
+            raw_lat.execute("PRAGMA foreign_keys = ON;")
+            raw_lat.execute("PRAGMA legacy_alter_table = ON;")
+            with self.assertRaises(PreflightRejectedError) as ctx_lat:
+                preflight_check_migration_env(raw_lat)
+            self.assertEqual(ctx_lat.exception.reason, "LEGACY_ALTER_TABLE_ENABLED")
+            self.assertEqual(raw_lat.execute("PRAGMA legacy_alter_table;").fetchone()[0], 1)
+        finally:
+            raw_lat.close()
+
+    # ------------------------------------------------------------------
+    # 8-9. Connection Consistency, Mismatch Rejection & Retry Re-check
+    # ------------------------------------------------------------------
+    def test_03_preflight_same_connection_mismatch_and_retry_recheck(self) -> None:
+        # 8a. Same connection verified & preflight runs before BEGIN IMMEDIATE
+        seen: list[tuple[int, bool]] = []
+
+        def tracing_gate(conn: sqlite3.Connection) -> dict:
+            res = preflight_check_migration_env(conn)
+            seen.append((id(conn), conn.in_transaction))
+            return res
+
+        with self.db.write_tx(pre_begin_check=tracing_gate) as tx_conn:
+            self.assertEqual(len(seen), 1)
+            self.assertEqual(seen[0][0], id(tx_conn))
+            self.assertFalse(seen[0][1])  # before BEGIN IMMEDIATE
+            self.assertTrue(tx_conn.in_transaction)  # inside tx
+
+        # 8b. External connection passes, but actual migration connection has foreign_keys=0 -> rejected
+        mismatch_path = self.tmp / "mismatch_fk.sqlite3"
+        # First apply 0001 cleanly
+        sql_0001_dir = self.tmp / "sql_0001_m"
+        sql_0001_dir.mkdir()
+        shutil.copy2(SQL_0001_PATH, sql_0001_dir / "0001_initial_growth_schema.sql")
+        MigrationRunner(GrowthDB(mismatch_path), sql_dir=sql_0001_dir).apply_all()
+
+        fk_after_reject: list[int] = []
+
+        def check_and_record(conn: sqlite3.Connection) -> dict:
+            try:
+                return preflight_check_migration_env(conn)
+            except PreflightRejectedError:
+                fk_after_reject.append(conn.execute("PRAGMA foreign_keys;").fetchone()[0])
+                raise
+
+        # open 1: external read_conn (OK); open 2: bootstrap write_tx; open 3: read 0001; open 4: read 0002; open 5: 0002 write_tx (FK=OFF)
+        bad_db = _MutatingConnGrowthDB(
+            mismatch_path,
+            on_open=lambda c, n: c.execute("PRAGMA foreign_keys = OFF;") if n == 5 else None,
+        )
+        with bad_db.read_conn() as ext_conn:
+            preflight_check_migration_env(ext_conn)  # external check passes
+
+        with self.assertRaises(PreflightRejectedError) as ctx_mm:
+            MigrationRunner(bad_db, preflight_check=check_and_record).apply_all()
+        self.assertEqual(ctx_mm.exception.reason, "FOREIGN_KEYS_DISABLED")
+        self.assertEqual(fk_after_reject, [0])
+
+        # 9. Lock retry re-runs preflight on the newly created retry connection
+        retry_path = self.tmp / "retry_gate.sqlite3"
+        retry_db = GrowthDB(retry_path, max_retries=2, retry_base_delay_sec=0.001, retry_max_delay_sec=0.002)
+        MigrationRunner(retry_db).apply_all()
+
+        # Simulate transient busy error on attempt 0, then attempt 1 fails preflight (foreign_keys=OFF)
+        call_count = 0
+
+        def gate_then_fail_on_retry(conn: sqlite3.Connection) -> dict:
+            nonlocal call_count
+            call_count += 1
+            if call_count == 1:
+                preflight_check_migration_env(conn)
+                raise sqlite3.OperationalError("database is locked")
+            conn.execute("PRAGMA foreign_keys = OFF;")
+            return preflight_check_migration_env(conn)
+
+        with self.assertRaises(PreflightRejectedError) as ctx_retry:
+            with retry_db.write_tx(pre_begin_check=gate_then_fail_on_retry):
+                pass
+        self.assertEqual(call_count, 2)
+        self.assertEqual(ctx_retry.exception.reason, "FOREIGN_KEYS_DISABLED")
+
+    # ------------------------------------------------------------------
+    # 10-14. Full Lifecycle, Actor Separation, Atomic Rollback, History & Tamper Guards
+    # ------------------------------------------------------------------
+    def test_04_service_and_sql_actor_separation_immutability_and_tx_rollback(self) -> None:
+        MigrationRunner(self.db).apply_all()
+        svc = ExperimentLifecycleService(self.db)
+        repo = ExperimentRepo(self.db)
+
+        # Platform metric whitelist & Toutiao restriction
+        spec_dy = validate_platform_primary_metric("douyin", "video_engagement_rate")
+        self.assertEqual(spec_dy.category, "engagement")
+        spec_mp = validate_platform_primary_metric("wechat_mp", "article_engagement_rate")
+        self.assertEqual(spec_mp.category, "engagement")
+        with self.assertRaises(PlatformMetricPolicyError):
+            validate_platform_primary_metric("wechat_mp", "views")
+        with self.assertRaises(PlatformMetricPolicyError):
+            validate_platform_primary_metric("toutiao", "views")
+
+        # Create -> Start -> Complete -> Evaluate -> Conclusion -> Review -> Apply -> Supersede
+        exp = svc.create_experiment(
+            experiment_id="exp_s131_1",
+            name="Douyin Hook Test",
+            hypothesis="Question hook improves completion",
+            platform="douyin",
+            variable_name="hook_style",
+            control_desc="Statement",
+            treatment_desc="Question",
+            primary_metric="completion_rate",
+            start_at="2026-12-01T00:00:00Z",
+            end_at="2026-12-10T00:00:00Z",
+            actor="creator_leo",
+        )
+        self.assertEqual(exp["status"], "draft")
+        self.assertIsNone(exp["migrated_from_version"])
+
+        svc.start_experiment(experiment_id="exp_s131_1", actor="creator_leo", actual_started_at="2026-12-01T01:00:00Z")
+        svc.complete_experiment(experiment_id="exp_s131_1", actor="creator_leo", actual_ended_at="2026-12-10T01:00:00Z")
+
+        # Interim evaluation allowed; only one final evaluation (is_interim=0) allowed
+        svc.record_evaluation(
+            evaluation_id="eval_interim_1",
+            experiment_id="exp_s131_1",
+            obs_window="t_24h",
+            control_valid_n=3,
+            treatment_valid_n=3,
+            primary_metric_name="completion_rate",
+            control_metric_value=0.28,
+            treatment_metric_value=0.35,
+            relative_lift=0.25,
+            statistical_summary={"interim": True},
+            actor="analyst_bot",
+            is_interim=True,
+        )
+        svc.record_evaluation(
+            evaluation_id="eval_final_1",
+            experiment_id="exp_s131_1",
+            obs_window="t_72h",
+            control_valid_n=6,
+            treatment_valid_n=6,
+            primary_metric_name="completion_rate",
+            control_metric_value=0.30,
+            treatment_metric_value=0.40,
+            relative_lift=0.3333,
+            statistical_summary={"p_value": 0.02},
+            actor="analyst_bot",
+            is_interim=False,
+        )
+        with self.assertRaises(sqlite3.IntegrityError):
+            svc.record_evaluation(
+                evaluation_id="eval_final_dup",
+                experiment_id="exp_s131_1",
+                obs_window="t_7d",
+                control_valid_n=6,
+                treatment_valid_n=6,
+                primary_metric_name="completion_rate",
+                control_metric_value=0.30,
+                treatment_metric_value=0.40,
+                relative_lift=0.3333,
+                statistical_summary={"p_value": 0.02},
+                actor="analyst_bot",
+                is_interim=False,
+            )
+
+        conc = svc.create_conclusion(
+            conclusion_id="conc_s131_1",
+            experiment_id="exp_s131_1",
+            evaluation_id="eval_final_1",
+            verdict="treatment_wins",
+            confidence_level="high",
+            summary="Completion +33.3%",
+            recommended_action="Adopt question hook",
+            actor="analyst_bot",
+        )
+        self.assertEqual(conc["adoption_status"], "pending_review")
+
+        # Mid-transaction rollback: adoption update + DB trigger event roll back together
+        with self.assertRaises(RuntimeError):
+            with self.db.write_tx() as conn:
+                conn.execute(
+                    """
+                    UPDATE experiment_conclusions
+                    SET adoption_status='approved', reviewed_by='rollback_actor',
+                        reviewed_at='2026-12-11T00:00:00Z', updated_at='2026-12-11T00:00:00Z'
+                    WHERE conclusion_id='conc_s131_1'
+                    """
+                )
+                raise RuntimeError("Simulated crash after adoption update")
+
+        self.assertEqual(repo.get_conclusion("conc_s131_1")["adoption_status"], "pending_review")  # type: ignore[index]
+        self.assertFalse(any(e["event_type"] == "adoption_reviewed" for e in svc.list_events("exp_s131_1")))
+
+        # Service layer normal calls: separated declared actors & ZERO duplicate adoption events
+        svc.review_conclusion(
+            conclusion_id="conc_s131_1",
+            decision="approved",
+            reviewed_by="alice_reviewer",
+            reviewed_at="2026-12-12T01:00:00Z",
+        )
+        svc.apply_conclusion(
+            conclusion_id="conc_s131_1",
+            applied_by="bob_applier",
+            applied_at="2026-12-12T02:00:00Z",
+        )
+        svc.supersede_conclusion(
+            conclusion_id="conc_s131_1",
+            superseded_by="carol_superseder",
+            superseded_at="2026-12-13T01:00:00Z",
+        )
+
+        adoption_events = [
+            e for e in svc.list_events("exp_s131_1") if e["event_type"].startswith("adoption_")
+        ]
+        self.assertEqual(len(adoption_events), 3)
+        self.assertEqual(
+            [(e["event_type"], e["actor"]) for e in adoption_events],
+            [
+                ("adoption_reviewed", "alice_reviewer"),
+                ("adoption_applied", "bob_applier"),
+                ("adoption_superseded", "carol_superseder"),
+            ],
+        )
+        for ev in adoption_events:
+            pl = json.loads(ev["payload_json"])
+            self.assertEqual(pl["source"], "db_trigger")
+            self.assertEqual(pl["actor_identity_type"], "declared_unauthenticated")
+
+        # Manual insertion of adoption_* events forbidden
+        with self.assertRaises(ValueError):
+            repo.append_event(
+                experiment_id="exp_s131_1",
+                event_type="adoption_applied",
+                actor="dup",
+                payload={},
+            )
+
+        # Approval / application / supersede fields immutable once set
+        for bad_sql in [
+            "UPDATE experiment_conclusions SET reviewed_by='evil' WHERE conclusion_id='conc_s131_1'",
+            "UPDATE experiment_conclusions SET applied_by='evil' WHERE conclusion_id='conc_s131_1'",
+            "UPDATE experiment_conclusions SET superseded_by='evil' WHERE conclusion_id='conc_s131_1'",
+            "UPDATE experiment_conclusions SET adoption_status='approved' WHERE conclusion_id='conc_s131_1'",
+        ]:
+            with self.assertRaises(sqlite3.IntegrityError):
+                with self.db.write_tx() as conn:
+                    conn.execute(bad_sql)
+
+        # experiment_events is append-only
+        with self.assertRaises(sqlite3.IntegrityError):
+            with self.db.write_tx() as conn:
+                conn.execute("DELETE FROM experiment_events WHERE experiment_id='exp_s131_1'")
+
+        # Excluded content_id cannot re-enroll in same experiment, and content deletion is RESTRICTed
+        batches = IngestionBatchRepo(self.db)
+        contents = ContentRepo(self.db)
+        batches.start_batch(batch_id="b_s131", source_name="test")
+        contents.upsert_content(
+            content_id="cnt_s131_1",
+            title="Test Video",
+            asset_type="short_video",
+            length_bucket="short",
+        )
+        asgn = repo.assign_sample(
+            experiment_id="exp_s131_1",
+            platform="douyin",
+            arm="control",
+            content_id="cnt_s131_1",
+            assignment_status="enrolled",
+        )
+        svc.exclude_sample(
+            assignment_id=asgn["assignment_id"],
+            exclusion_reason="Off-topic edit",
+            actor="creator_leo",
+        )
+        with self.assertRaises(sqlite3.IntegrityError):
+            repo.assign_sample(
+                experiment_id="exp_s131_1",
+                platform="douyin",
+                arm="treatment",
+                content_id="cnt_s131_1",
+                assignment_status="enrolled",
+            )
+        with self.assertRaises(sqlite3.IntegrityError):
+            with self.db.write_tx() as conn:
+                conn.execute("DELETE FROM contents WHERE content_id='cnt_s131_1'")
+
+    def test_05_historical_0001_semantics_and_migrated_flag_protection(self) -> None:
+        # Start from 0001-only DB with historical running/stopped experiments & excluded assignment
+        sql_0001_dir = self.tmp / "sql_hist_0001"
+        sql_0001_dir.mkdir()
+        shutil.copy2(SQL_0001_PATH, sql_0001_dir / "0001_initial_growth_schema.sql")
+        self.assertEqual(MigrationRunner(self.db, sql_dir=sql_0001_dir).apply_all(), ["0001"])
+
+        with self.db.write_tx() as conn:
+            conn.execute(
+                """
+                INSERT INTO experiments (
+                    experiment_id, name, hypothesis, platform, variable_name,
+                    control_desc, treatment_desc, primary_metric, status,
+                    start_at, end_at, min_sample_per_arm, created_at, updated_at
+                ) VALUES (
+                    'exp_hist_0001', 'Legacy Stopped', 'H', 'douyin', 'hook',
+                    'A', 'B', 'views', 'stopped',
+                    '2026-11-01T00:00:00Z', '2026-11-10T00:00:00Z',
+                    5, '2026-11-01T00:00:00Z', '2026-11-05T00:00:00Z'
+                )
+                """
+            )
+            conn.execute(
+                """
+                INSERT INTO experiment_assignments (
+                    experiment_id, platform, arm, assignment_status, assigned_at
+                ) VALUES ('exp_hist_0001', 'douyin', 'control', 'excluded', '2026-11-02T00:00:00Z')
+                """
+            )
+
+        # Apply 0002
+        self.assertEqual(MigrationRunner(self.db).apply_all(), ["0002"])
+
+        # Historical rows keep NULL timestamps/reasons (never fabricated) and migrated_from_version='0001'
+        with self.db.read_conn() as conn:
+            exp = dict(conn.execute("SELECT * FROM experiments WHERE experiment_id='exp_hist_0001'").fetchone())
+            asgn = dict(conn.execute("SELECT * FROM experiment_assignments WHERE experiment_id='exp_hist_0001'").fetchone())
+        self.assertEqual(exp["migrated_from_version"], "0001")
+        self.assertIsNone(exp["actual_started_at"])
+        self.assertIsNone(exp["actual_ended_at"])
+        self.assertIsNone(exp["stop_reason"])
+        self.assertEqual(asgn["migrated_from_version"], "0001")
+        self.assertIsNone(asgn["excluded_at"])
+        self.assertIsNone(asgn["exclusion_reason"])
+
+        # Bypass attempts on migrated_from_version must all be blocked
+        for bypass_sql in [
+            """
+            INSERT INTO experiments (
+                experiment_id, name, hypothesis, platform, variable_name,
+                control_desc, treatment_desc, primary_metric, status,
+                start_at, end_at, min_sample_per_arm, migrated_from_version, created_at, updated_at
+            ) VALUES (
+                'exp_bypass', 'Bypass', 'H', 'douyin', 'hook', 'A', 'B', 'views', 'stopped',
+                '2026-12-01T00:00:00Z', '2026-12-10T00:00:00Z', 5, '0001',
+                '2026-12-01T00:00:00Z', '2026-12-01T00:00:00Z'
+            )
+            """,
+            "UPDATE experiments SET migrated_from_version = NULL WHERE experiment_id = 'exp_hist_0001'",
+            "UPDATE experiment_assignments SET migrated_from_version = NULL WHERE experiment_id = 'exp_hist_0001'",
+        ]:
+            with self.assertRaises(sqlite3.IntegrityError):
+                with self.db.write_tx() as conn:
+                    conn.execute(bypass_sql)
+
+    # ------------------------------------------------------------------
+    # 15. Full-DB FK, Original Indexes/Triggers & S1.2.4 Backup/Restore on Isolated Copy of Real DB
+    # ------------------------------------------------------------------
+    def test_06_isolated_real_db_copy_migration_fk_indexes_triggers_and_backup_restore(self) -> None:
+        if not REAL_DB_PATH.exists():
+            self.skipTest("Production data/growth.sqlite3 not present in this checkout")
+
+        copy_db_path = self.tmp / "real_growth_copy.sqlite3"
+        shutil.copy2(REAL_DB_PATH, copy_db_path)
+        copy_db = GrowthDB(copy_db_path)
+
+        # Snapshot original indexes and triggers before 0002
+        with copy_db.read_conn() as conn:
+            orig_indexes = {
+                (r["name"], r["tbl_name"])
+                for r in conn.execute(
+                    "SELECT name, tbl_name FROM sqlite_master WHERE type='index' AND sql IS NOT NULL"
+                ).fetchall()
+            }
+            orig_triggers = {
+                (r["name"], r["tbl_name"], r["sql"])
+                for r in conn.execute(
+                    "SELECT name, tbl_name, sql FROM sqlite_master WHERE type='trigger'"
+                ).fetchall()
+            }
+
+        # S1.2.4 Backup & Restore drill before migration
+        backup_root = self.tmp / "backups"
+        mgr = GrowthBackupManager(backup_root)
+        manifest = mgr.create_backup(copy_db)
+        bdir = backup_root / manifest.backup_id
+        mgr.verify_backup(bdir)
+        restored_path = self.tmp / "restored_before_0002.sqlite3"
+        mgr.restore_backup(bdir, restored_path)
+        with GrowthDB(restored_path).read_conn() as rconn:
+            self.assertEqual([r[0] for r in rconn.execute("PRAGMA integrity_check;").fetchall()], ["ok"])
+            self.assertEqual(rconn.execute("PRAGMA foreign_key_check;").fetchall(), [])
+
+        # Run 0002 migration + idempotency
+        runner = MigrationRunner(copy_db)
+        self.assertEqual(runner.apply_all(), ["0002"])
+        self.assertEqual(runner.apply_all(), [])
+
+        with copy_db.read_conn() as conn:
+            self.assertEqual([r[0] for r in conn.execute("PRAGMA integrity_check;").fetchall()], ["ok"])
+            self.assertEqual(conn.execute("PRAGMA foreign_key_check;").fetchall(), [])
+
+            post_indexes = {
+                (r["name"], r["tbl_name"])
+                for r in conn.execute(
+                    "SELECT name, tbl_name FROM sqlite_master WHERE type='index' AND sql IS NOT NULL"
+                ).fetchall()
+            }
+            post_triggers = {
+                (r["name"], r["tbl_name"], r["sql"])
+                for r in conn.execute(
+                    "SELECT name, tbl_name, sql FROM sqlite_master WHERE type='trigger'"
+                ).fetchall()
+            }
+
+        # Every original 0001 index and trigger must remain intact
+        self.assertTrue(orig_indexes.issubset(post_indexes))
+        self.assertTrue(orig_triggers.issubset(post_triggers))
+        self.assertIn(("uq_experiment_assignments_exp_content", "experiment_assignments"), post_indexes)
+        self.assertIn(("uq_experiment_evaluations_single_final", "experiment_evaluations"), post_indexes)
+
+    # ------------------------------------------------------------------
+    # 16. Platform Metric Whitelist, Service Enforcement, NULL Preservation & Historical Compatibility
+    # ------------------------------------------------------------------
+    def test_07_platform_metric_whitelist_enforcement_null_and_historical_compat(self) -> None:
+        # Start from 0001-only DB to verify historical readability & soft-archived content visibility
+        sql_0001_dir = self.tmp / "sql_compat_0001"
+        sql_0001_dir.mkdir()
+        shutil.copy2(SQL_0001_PATH, sql_0001_dir / "0001_initial_growth_schema.sql")
+        self.assertEqual(MigrationRunner(self.db, sql_dir=sql_0001_dir).apply_all(), ["0001"])
+
+        with self.db.write_tx() as conn:
+            # Legacy 0001 experiments using metrics no longer in the formal whitelist
+            conn.execute(
+                """
+                INSERT INTO experiments (
+                    experiment_id, name, hypothesis, platform, variable_name,
+                    control_desc, treatment_desc, primary_metric, status,
+                    start_at, end_at, min_sample_per_arm, created_at, updated_at
+                ) VALUES (
+                    'exp_legacy_wc_comp', 'Legacy WC Completion', 'H', 'wechat_channels', 'hook',
+                    'A', 'B', 'completion_rate', 'completed',
+                    '2026-10-01T00:00:00Z', '2026-10-10T00:00:00Z',
+                    5, '2026-10-01T00:00:00Z', '2026-10-10T00:00:00Z'
+                )
+                """
+            )
+            conn.execute(
+                """
+                INSERT INTO experiments (
+                    experiment_id, name, hypothesis, platform, variable_name,
+                    control_desc, treatment_desc, primary_metric, status,
+                    start_at, end_at, min_sample_per_arm, created_at, updated_at
+                ) VALUES (
+                    'exp_legacy_mp_foll', 'Legacy MP Followers', 'H', 'wechat_mp', 'title',
+                    'A', 'B', 'new_followers', 'completed',
+                    '2026-10-01T00:00:00Z', '2026-10-10T00:00:00Z',
+                    5, '2026-10-01T00:00:00Z', '2026-10-10T00:00:00Z'
+                )
+                """
+            )
+            # Soft-archived content item must remain queryable after 0002
+            conn.execute(
+                """
+                INSERT INTO contents (
+                    content_id, title, asset_type, length_bucket, status, created_at, updated_at
+                ) VALUES (
+                    'cnt_archived_0001', 'Archived Legacy Video', 'short_video', 'short',
+                    'archived', '2026-10-01T00:00:00Z', '2026-10-05T00:00:00Z'
+                )
+                """
+            )
+
+        # Upgrade to 0002
+        self.assertEqual(MigrationRunner(self.db).apply_all(), ["0002"])
+        svc = ExperimentLifecycleService(self.db)
+        contents = ContentRepo(self.db)
+
+        # 1) Per-platform create_experiment() rejection matrix
+        rejected_cases = [
+            ("douyin", ["revenue", "rpm", "reads", "article_engagement_rate"]),
+            ("wechat_channels", ["completion_rate", "new_followers", "reads", "revenue"]),
+            ("wechat_mp", ["new_followers", "views", "completion_rate", "video_engagement_rate", "revenue"]),
+            ("toutiao", ["views", "reads", "new_followers", "video_engagement_rate", "article_engagement_rate"]),
+        ]
+        for platform, bad_metrics in rejected_cases:
+            for idx, metric in enumerate(bad_metrics):
+                with self.assertRaises(PlatformMetricPolicyError, msg=f"{platform}/{metric} must be rejected"):
+                    svc.create_experiment(
+                        experiment_id=f"exp_bad_{platform}_{idx}",
+                        name="Bad Metric",
+                        hypothesis="H",
+                        platform=platform,
+                        variable_name="v",
+                        control_desc="A",
+                        treatment_desc="B",
+                        primary_metric=metric,
+                        start_at="2026-12-01T00:00:00Z",
+                        end_at="2026-12-10T00:00:00Z",
+                        actor="tester",
+                    )
+
+        # 2) Allowed per-platform create_experiment() matrix
+        allowed_cases = [
+            ("douyin", ["views", "completion_rate", "video_engagement_rate", "new_followers"]),
+            ("wechat_channels", ["views", "video_engagement_rate"]),
+            ("wechat_mp", ["reads", "article_engagement_rate"]),
+        ]
+        for platform, ok_metrics in allowed_cases:
+            for idx, metric in enumerate(ok_metrics):
+                exp = svc.create_experiment(
+                    experiment_id=f"exp_ok_{platform}_{idx}",
+                    name=f"OK {platform} {metric}",
+                    hypothesis="H",
+                    platform=platform,
+                    variable_name="v",
+                    control_desc="A",
+                    treatment_desc="B",
+                    primary_metric=metric,
+                    start_at="2026-12-01T00:00:00Z",
+                    end_at="2026-12-10T00:00:00Z",
+                    actor="tester",
+                )
+                self.assertEqual(exp["primary_metric"], metric)
+
+        # 3) record_evaluation() enforces whitelist AND exact match with experiment.primary_metric
+        svc.start_experiment(experiment_id="exp_ok_douyin_0", actor="tester")
+        svc.complete_experiment(experiment_id="exp_ok_douyin_0", actor="tester")
+        # Mismatched metric (completion_rate != views) must fail
+        with self.assertRaises(PlatformMetricPolicyError):
+            svc.record_evaluation(
+                evaluation_id="eval_mismatch_1",
+                experiment_id="exp_ok_douyin_0",
+                obs_window="t_72h",
+                control_valid_n=5,
+                treatment_valid_n=5,
+                primary_metric_name="completion_rate",
+                control_metric_value=0.3,
+                treatment_metric_value=0.4,
+                relative_lift=0.33,
+                statistical_summary={},
+                actor="tester",
+                is_interim=False,
+            )
+
+        # 4) NULL metric values must remain None (never zero-filled)
+        ev_null = svc.record_evaluation(
+            evaluation_id="eval_null_preserve",
+            experiment_id="exp_ok_douyin_0",
+            obs_window="t_24h",
+            control_valid_n=0,
+            treatment_valid_n=0,
+            primary_metric_name="views",
+            control_metric_value=None,
+            treatment_metric_value=None,
+            relative_lift=None,
+            statistical_summary={"note": "insufficient_valid_samples"},
+            actor="tester",
+            is_interim=True,
+        )
+        self.assertIsNone(ev_null["control_metric_value"])
+        self.assertIsNone(ev_null["treatment_metric_value"])
+        self.assertIsNone(ev_null["relative_lift"])
+        evals = svc.list_evaluations("exp_ok_douyin_0")
+        self.assertEqual(len(evals), 1)
+        self.assertIsNone(evals[0]["control_metric_value"])
+        self.assertIsNone(evals[0]["treatment_metric_value"])
+        self.assertIsNone(evals[0]["relative_lift"])
+
+        # 5) Historical 0001 experiments remain readable, but cannot receive new evaluations for disallowed metrics
+        leg_wc = svc.get_experiment("exp_legacy_wc_comp")
+        leg_mp = svc.get_experiment("exp_legacy_mp_foll")
+        self.assertIsNotNone(leg_wc)
+        self.assertIsNotNone(leg_mp)
+        self.assertEqual(leg_wc["migrated_from_version"], "0001")  # type: ignore[index]
+        self.assertEqual(leg_wc["primary_metric"], "completion_rate")  # type: ignore[index]
+        self.assertEqual(leg_mp["primary_metric"], "new_followers")  # type: ignore[index]
+        with self.assertRaises(PlatformMetricPolicyError):
+            svc.record_evaluation(
+                evaluation_id="eval_legacy_wc_reject",
+                experiment_id="exp_legacy_wc_comp",
+                obs_window="t_72h",
+                control_valid_n=5,
+                treatment_valid_n=5,
+                primary_metric_name="completion_rate",
+                control_metric_value=0.2,
+                treatment_metric_value=0.3,
+                relative_lift=0.5,
+                statistical_summary={},
+                actor="tester",
+                is_interim=False,
+            )
+
+        # 6) Soft-archived content remains queryable after 0002
+        archived = contents.get_content("cnt_archived_0001")
+        self.assertIsNotNone(archived)
+        self.assertEqual(archived["status"], "archived")  # type: ignore[index]
+
+    # ------------------------------------------------------------------
+    # 17. Unified Whitelist Across Legacy Entrypoints (closed_loop, experiment_engine) & API Layer
+    # ------------------------------------------------------------------
+    def test_08_unified_policy_across_legacy_entrypoints_and_api(self) -> None:
+        import asyncio
+        import sys
+        from aiohttp import web
+        from aiohttp.test_utils import make_mocked_request
+
+        from workbench.services.growth.repo import MetricsRepo
+        from workbench.services.growth.services import (
+            create_controlled_experiment,
+            evaluate_experiment,
+        )
+
+        # Start from 0001-only DB with a legacy non-whitelisted experiment
+        sql_0001_dir = self.tmp / "sql_unified_0001"
+        sql_0001_dir.mkdir()
+        shutil.copy2(SQL_0001_PATH, sql_0001_dir / "0001_initial_growth_schema.sql")
+        self.assertEqual(MigrationRunner(self.db, sql_dir=sql_0001_dir).apply_all(), ["0001"])
+
+        with self.db.write_tx() as conn:
+            conn.execute(
+                """
+                INSERT INTO experiments (
+                    experiment_id, name, hypothesis, platform, variable_name,
+                    control_desc, treatment_desc, primary_metric, status,
+                    start_at, end_at, min_sample_per_arm, created_at, updated_at
+                ) VALUES (
+                    'exp_legacy_eval_wc', 'Legacy WC Completion', 'H', 'wechat_channels', 'hook',
+                    'A', 'B', 'completion_rate', 'running',
+                    '2026-10-01T00:00:00Z', '2026-10-10T00:00:00Z',
+                    2, '2026-10-01T00:00:00Z', '2026-10-10T00:00:00Z'
+                )
+                """
+            )
+        self.assertEqual(MigrationRunner(self.db).apply_all(), ["0002"])
+
+        # 1) Legacy create_controlled_experiment() enforces exact 4-metric Douyin whitelist
+        for ok_m in ("views", "completion_rate", "video_engagement_rate", "new_followers"):
+            created = create_controlled_experiment(
+                self.db,
+                name=f"Legacy Entry Douyin {ok_m}",
+                platform="douyin",
+                variable_name=f"hook_{ok_m}",
+                primary_metric=ok_m,
+                min_sample_per_arm=5,
+            )
+            self.assertEqual(created["primary_metric"], ok_m)
+            self.assertEqual(created["status"], "running")
+
+        for bad_m in ("revenue", "rpm", "reads", "article_engagement_rate"):
+            with self.assertRaises(PlatformMetricPolicyError):
+                create_controlled_experiment(
+                    self.db,
+                    name=f"Legacy Entry Bad Douyin {bad_m}",
+                    platform="douyin",
+                    variable_name="hook",
+                    primary_metric=bad_m,
+                    min_sample_per_arm=5,
+                )
+
+        # 2) Legacy create_controlled_experiment() rejects ALL Toutiao formal experiments
+        for tt_m in ("views", "reads", "new_followers", "article_engagement_rate"):
+            with self.assertRaises(PlatformMetricPolicyError):
+                create_controlled_experiment(
+                    self.db,
+                    name=f"Legacy Entry Toutiao {tt_m}",
+                    platform="toutiao",
+                    variable_name="title",
+                    primary_metric=tt_m,
+                    min_sample_per_arm=5,
+                )
+
+        # 3) Legacy evaluate_experiment() on historical 0001 non-whitelisted experiment:
+        #    rejected by default, allowed ONLY with explicit allow_legacy_non_whitelisted=True
+        with self.assertRaises(PlatformMetricPolicyError):
+            evaluate_experiment(self.db, experiment_id="exp_legacy_eval_wc")
+
+        diag = evaluate_experiment(
+            self.db,
+            experiment_id="exp_legacy_eval_wc",
+            allow_legacy_non_whitelisted=True,
+        )
+        self.assertTrue(diag.note.startswith("[legacy_0001_diagnostic_only]"))
+        self.assertEqual(diag.verdict, "insufficient_sample")
+
+        # Non-legacy experiment bypassing Service via direct Repo insert must STILL be rejected
+        # by evaluate_experiment() even if allow_legacy_non_whitelisted=True
+        repo = ExperimentRepo(self.db)
+        repo.create_experiment(
+            experiment_id="exp_bypass_new_wc",
+            name="Bypassed WC",
+            hypothesis="H",
+            platform="wechat_channels",
+            variable_name="hook",
+            control_desc="A",
+            treatment_desc="B",
+            primary_metric="completion_rate",
+            start_at="2026-12-01T00:00:00Z",
+            end_at="2026-12-10T00:00:00Z",
+            status="running",
+            min_sample_per_arm=2,
+        )
+        with self.assertRaises(PlatformMetricPolicyError):
+            evaluate_experiment(
+                self.db,
+                experiment_id="exp_bypass_new_wc",
+                allow_legacy_non_whitelisted=True,
+            )
+
+        # 4) Formal derived metric evaluation (wechat_mp article_engagement_rate with favorites=NULL)
+        mp_exp = create_controlled_experiment(
+            self.db,
+            name="MP Article Engagement",
+            platform="wechat_mp",
+            variable_name="cover",
+            primary_metric="article_engagement_rate",
+            min_sample_per_arm=3,
+        )
+        batches = IngestionBatchRepo(self.db)
+        contents = ContentRepo(self.db)
+        metrics = MetricsRepo(self.db)
+        batches.start_batch(batch_id="b_mp_eng", source_name="test")
+        for arm, likes_list in (("control", [10, 12, 14]), ("treatment", [30, 32, 34])):
+            for i, lk in enumerate(likes_list, start=1):
+                pid = f"pub_mp_{arm}_{i}"
+                contents.upsert_publication(
+                    pub_id=pid,
+                    platform="wechat_mp",
+                    platform_item_id=pid,
+                    title=pid,
+                    asset_type="article",
+                    length_bucket="unknown",
+                    published_at="2026-12-15 10:00",
+                    ingestion_batch_id="b_mp_eng",
+                )
+                # favorites is intentionally None (real wechat_mp coverage is 0/477)
+                snap = metrics.insert_publication_snapshot(
+                    pub_id=pid,
+                    obs_window="t_72h",
+                    source_record_key=f"k_{pid}",
+                    ingestion_batch_id="b_mp_eng",
+                    reads=100,
+                    likes=lk,
+                    comments=None if i == 1 else 2,
+                    shares=4,
+                    favorites=None,
+                )
+                asgn = repo.assign_sample(
+                    experiment_id=mp_exp["experiment_id"],
+                    platform="wechat_mp",
+                    arm=arm,
+                    pub_id=pid,
+                    assignment_status="published",
+                )
+                repo.bind_observation_snapshot(
+                    assignment_id=asgn["assignment_id"],
+                    obs_snapshot_id=snap["snapshot_id"],
+                )
+        mp_res = evaluate_experiment(self.db, experiment_id=mp_exp["experiment_id"])
+        self.assertEqual(mp_res.verdict, "win")
+        self.assertIsNotNone(mp_res.control_median)
+        self.assertIsNotNone(mp_res.treatment_median)
+
+        # 5) API layer POST /api/growth/experiments enforces unified whitelist (400 on violation, 201 on valid)
+        wb_dir = str(REPO_ROOT / "workbench")
+        if wb_dir not in sys.path:
+            sys.path.insert(0, wb_dir)
+        from routes import growth as growth_routes  # noqa: E402
+
+        def _json_req(payload: dict, app: web.Application):
+            raw = json.dumps(payload).encode("utf-8")
+
+            class _Reader:
+                def __init__(self) -> None:
+                    self._done = False
+
+                def at_eof(self) -> bool:
+                    return self._done
+
+                async def readany(self) -> bytes:
+                    if self._done:
+                        return b""
+                    self._done = True
+                    return raw
+
+                async def read(self) -> bytes:
+                    return await self.readany()
+
+            return make_mocked_request(
+                "POST",
+                "/api/growth/experiments",
+                headers={"Content-Type": "application/json"},
+                payload=_Reader(),
+                app=app,
+            )
+
+        async def _check_api() -> None:
+            app = web.Application()
+            app[growth_routes.GROWTH_DB_KEY] = self.db
+            growth_routes.setup_growth_routes(app)
+
+            for plat, bad_m in [
+                ("douyin", "revenue"),
+                ("wechat_channels", "completion_rate"),
+                ("wechat_mp", "new_followers"),
+                ("toutiao", "views"),
+            ]:
+                resp = await growth_routes.post_api_growth_create_experiment(
+                    _json_req(
+                        {
+                            "name": f"API Reject {plat} {bad_m}",
+                            "platform": plat,
+                            "variable_name": "hook",
+                            "primary_metric": bad_m,
+                            "min_sample_per_arm": 5,
+                        },
+                        app,
+                    )
+                )
+                self.assertEqual(resp.status, 400, msg=f"API must reject {plat}/{bad_m}")
+
+            resp_ok = await growth_routes.post_api_growth_create_experiment(
+                _json_req(
+                    {
+                        "name": "API Accept Douyin Completion",
+                        "platform": "douyin",
+                        "variable_name": "api_hook_style",
+                        "primary_metric": "completion_rate",
+                        "min_sample_per_arm": 5,
+                    },
+                    app,
+                )
+            )
+            self.assertEqual(resp_ok.status, 201)
+            body = json.loads(resp_ok.body)
+            self.assertEqual(body["experiment"]["primary_metric"], "completion_rate")
+            events = ExperimentLifecycleService(self.db).list_events(body["experiment"]["experiment_id"])
+            self.assertEqual([e["event_type"] for e in events], ["experiment_created", "experiment_started"])
+
+        asyncio.run(_check_api())
+
+
+if __name__ == "__main__":
+    unittest.main()

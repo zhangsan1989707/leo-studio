@@ -21,9 +21,9 @@ import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Callable, List, Optional, Sequence
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
-from ..db import GrowthDB
+from ..db import GrowthDB, PreflightRejectedError
 
 
 class MigrationError(RuntimeError):
@@ -78,6 +78,69 @@ CREATE TABLE IF NOT EXISTS schema_migrations (
 
 def _utc_now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+_MIN_SQLITE_VERSION: Tuple[int, int, int] = (3, 26, 0)
+_JSON_PROBE_SQL = "SELECT json_object('probe', 1);"
+_JSON_PROBE_EXPECTED = '{"probe":1}'
+
+
+def preflight_check_migration_env(
+    conn: sqlite3.Connection,
+    *,
+    sqlite_version_info: Tuple[int, ...] = sqlite3.sqlite_version_info,
+    json_probe_sql: str = _JSON_PROBE_SQL,
+) -> Dict[str, Any]:
+    """Read-only pre-migration environment gate executed on the actual migration connection.
+
+    Must run AFTER `_open_connection()` and BEFORE `BEGIN IMMEDIATE` (while
+    `conn.in_transaction` is False). Never mutates any PRAGMA on the connection.
+    """
+    if conn.in_transaction:
+        raise PreflightRejectedError(
+            "CHECK_INSIDE_TRANSACTION",
+            "Preflight gate must run BEFORE BEGIN IMMEDIATE (conn.in_transaction is already True)",
+        )
+    if tuple(sqlite_version_info) < _MIN_SQLITE_VERSION:
+        raise PreflightRejectedError(
+            "SQLITE_VERSION_TOO_OLD",
+            f"sqlite_version {sqlite_version_info} < required {_MIN_SQLITE_VERSION} "
+            "for ALTER TABLE RENAME foreign-key rewrite semantics",
+        )
+    fk = conn.execute("PRAGMA foreign_keys;").fetchone()[0]
+    if fk != 1:
+        raise PreflightRejectedError(
+            "FOREIGN_KEYS_DISABLED",
+            f"PRAGMA foreign_keys={fk} (required 1; auto-mutation forbidden)",
+        )
+    lat = conn.execute("PRAGMA legacy_alter_table;").fetchone()[0]
+    if lat != 0:
+        raise PreflightRejectedError(
+            "LEGACY_ALTER_TABLE_ENABLED",
+            f"PRAGMA legacy_alter_table={lat} (required 0; auto-mutation forbidden)",
+        )
+    # Actual capability probe for SQLite JSON functions (never infer from version number alone)
+    try:
+        row = conn.execute(json_probe_sql).fetchone()
+    except sqlite3.OperationalError as exc:
+        raise PreflightRejectedError(
+            "JSON_FUNCTION_UNAVAILABLE",
+            f"JSON capability probe failed: {exc}",
+        ) from exc
+    if row is None or row[0] != _JSON_PROBE_EXPECTED:
+        val = tuple(row) if row is not None else None
+        raise PreflightRejectedError(
+            "JSON_FUNCTION_UNAVAILABLE",
+            f"Unexpected json_object probe output: {val!r} (expected {_JSON_PROBE_EXPECTED!r})",
+        )
+    return {
+        "conn_id": id(conn),
+        "in_transaction_during_check": conn.in_transaction,
+        "sqlite_version": ".".join(str(x) for x in sqlite_version_info),
+        "foreign_keys": fk,
+        "legacy_alter_table": lat,
+        "json_probe": row[0],
+    }
 
 
 def split_sql_statements(sql: str) -> List[str]:
@@ -201,9 +264,12 @@ class MigrationRunner:
         self,
         db: GrowthDB,
         sql_dir: Optional[Path] = None,
+        *,
+        preflight_check: Optional[Callable[[sqlite3.Connection], Any]] = preflight_check_migration_env,
     ) -> None:
         self.db = db
         self.sql_dir = Path(sql_dir) if sql_dir is not None else _DEFAULT_SQL_DIR
+        self.preflight_check = preflight_check
 
     def discover_sql_migrations(self) -> List[MigrationSpec]:
         if not self.sql_dir.exists():
@@ -292,7 +358,7 @@ class MigrationRunner:
     def _apply_atomic(self, spec: MigrationSpec) -> bool:
         start_ns = time.perf_counter_ns()
         statements = split_sql_statements(spec.sql)
-        with self.db.write_tx() as conn:
+        with self.db.write_tx(pre_begin_check=self.preflight_check) as conn:
             for stmt in statements:
                 conn.execute(stmt)
             duration_ms = max(0, (time.perf_counter_ns() - start_ns) // 1_000_000)

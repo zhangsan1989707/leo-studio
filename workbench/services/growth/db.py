@@ -22,7 +22,7 @@ import sqlite3
 import threading
 import time
 from pathlib import Path
-from typing import Iterator, Optional, Union
+from typing import Any, Callable, Iterator, Optional, Union
 
 from .constants import (
     DEFAULT_BUSY_TIMEOUT_MS,
@@ -44,6 +44,15 @@ class LockOrderViolationError(GrowthDBError):
 
 class NestedTransactionError(GrowthDBError):
     """Raised when the same thread attempts a nested write_tx() on the same database path."""
+
+
+class PreflightRejectedError(GrowthDBError):
+    """Raised when a pre-BEGIN environment gate check fails on the target connection."""
+
+    def __init__(self, reason: str, detail: str) -> None:
+        self.reason = reason
+        self.detail = detail
+        super().__init__(f"PREFLIGHT_REJECTED reason={reason}: {detail}")
 
 
 class _ProcessAndThreadLock:
@@ -239,13 +248,21 @@ class GrowthDB:
             conn.close()
 
     @contextlib.contextmanager
-    def write_tx(self) -> Iterator[sqlite3.Connection]:
-        """Execute a serialized write transaction: write_lock -> BEGIN IMMEDIATE -> COMMIT/ROLLBACK.
+    def write_tx(
+        self,
+        *,
+        pre_begin_check: Optional[Callable[[sqlite3.Connection], Any]] = None,
+    ) -> Iterator[sqlite3.Connection]:
+        """Execute a serialized write transaction: write_lock -> [pre_begin_check] -> BEGIN IMMEDIATE -> COMMIT/ROLLBACK.
 
         Guarantees:
         - Rejects same-thread nested write_tx() on the same canonical DB path immediately
           with NestedTransactionError (prevents self-deadlock / busy_timeout wait).
         - Acquires in-process RLock + cross-process fcntl.flock before opening transaction.
+        - If `pre_begin_check` is provided, runs it on the exact transaction connection
+          AFTER `_open_connection()` and BEFORE `BEGIN IMMEDIATE` inside the retry loop,
+          re-running on every newly created retry connection. `PreflightRejectedError` is
+          never retried and closes the connection immediately without mutating PRAGMAs.
         - Uses BEGIN IMMEDIATE with bounded exponential-backoff retries on transient SQLite lock errors.
         - Rolls back on ANY BaseException (including KeyboardInterrupt / SystemExit).
         - Reliably cleans up thread-local transaction state, closes the SQLite connection,
@@ -263,12 +280,18 @@ class GrowthDB:
             active_paths.add(canonical_path)
             conn: Optional[sqlite3.Connection] = None
             try:
-                # Acquire connection and BEGIN IMMEDIATE with bounded retries
+                # Acquire connection, run optional pre_begin_check, and BEGIN IMMEDIATE with bounded retries
                 for attempt in range(self.max_retries + 1):
                     conn = self._open_connection(enable_wal=True)
                     try:
+                        if pre_begin_check is not None:
+                            pre_begin_check(conn)
                         conn.execute("BEGIN IMMEDIATE;")
                         break
+                    except PreflightRejectedError:
+                        conn.close()
+                        conn = None
+                        raise
                     except sqlite3.OperationalError as exc:
                         conn.close()
                         conn = None

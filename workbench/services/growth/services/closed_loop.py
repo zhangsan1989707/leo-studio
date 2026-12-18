@@ -394,8 +394,11 @@ def create_controlled_experiment(
     end_at: Optional[str] = None,
     min_sample_per_arm: int = 5,
     status: str = "running",
+    actor: str = "closed_loop_api",
 ) -> Dict[str, Any]:
-    """Create a strictly platform-isolated controlled content experiment."""
+    """Create a strictly platform-isolated controlled content experiment via ExperimentLifecycleService."""
+    from .experiment_lifecycle_service import ExperimentLifecycleService
+
     clean_name = name.strip()
     clean_var = variable_name.strip()
     plat = platform.strip().lower()
@@ -410,6 +413,10 @@ def create_controlled_experiment(
     if min_n < 3:
         raise ValueError("min_sample_per_arm must be >= 3 to prevent underpowered conclusions")
 
+    st = (status or "running").strip().lower()
+    if st not in ("draft", "running"):
+        raise ValueError(f"Invalid initial experiment status '{status}'; allowed: ['draft', 'running']")
+
     now_dt = datetime.now(timezone.utc)
     s_at = (start_at or "").strip() or now_dt.strftime("%Y-%m-%dT00:00:00Z")
     if (end_at or "").strip():
@@ -421,9 +428,9 @@ def create_controlled_experiment(
         raise ValueError("end_at must be >= start_at")
 
     exp_id = f"exp_{plat}_{now_dt.strftime('%Y%m%d')}_{uuid.uuid4().hex[:6]}"
-    exp_repo = ExperimentRepo(db)
     p_metric = (primary_metric or "views").strip()
-    return exp_repo.create_experiment(
+    svc = ExperimentLifecycleService(db)
+    exp = svc.create_experiment(
         experiment_id=exp_id,
         name=clean_name,
         hypothesis=(hypothesis or "").strip() or f"Test {clean_var} impact on {p_metric}",
@@ -432,8 +439,11 @@ def create_controlled_experiment(
         control_desc=(control_desc or "").strip() or "Baseline (Control)",
         treatment_desc=(treatment_desc or "").strip() or "Variant (Treatment)",
         primary_metric=p_metric,
-        status=status,
         start_at=s_at,
         end_at=e_at,
+        actor=actor,
         min_sample_per_arm=min_n,
     )
+    if st == "running":
+        exp = svc.start_experiment(experiment_id=exp_id, actor=actor)
+    return exp

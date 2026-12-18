@@ -8,7 +8,7 @@ from .decision import (
     SnapshotVerificationResult,
     canonicalize_json_payload,
 )
-from .experiment import ExperimentConflictError, ExperimentRepo
+from .experiment import ExperimentConflictError, ExperimentRepo, ExperimentStateError
 from .ingestion import IngestionBatchRepo
 from .market import MarketRepo
 from .metrics import MetricsRepo
@@ -19,6 +19,7 @@ __all__ = [
     "DecisionRepo",
     "ExperimentConflictError",
     "ExperimentRepo",
+    "ExperimentStateError",
     "IngestionBatchRepo",
     "MarketRepo",
     "MetricsRepo",

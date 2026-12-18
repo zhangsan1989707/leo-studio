@@ -41,6 +41,12 @@ EXPECTED_V21_SUPPLEMENTAL_TABLES = {
     "content_platform_targets",
 }
 
+EXPECTED_S131_EXPERIMENT_LIFECYCLE_TABLES = {
+    "experiment_evaluations",
+    "experiment_conclusions",
+    "experiment_events",
+}
+
 
 class TestSchemaAndMigrations(unittest.TestCase):
     def setUp(self) -> None:
@@ -52,9 +58,9 @@ class TestSchemaAndMigrations(unittest.TestCase):
     def tearDown(self) -> None:
         self._tmpdir.cleanup()
 
-    def test_01_schema_initialization_creates_all_21_tables(self) -> None:
+    def test_01_schema_initialization_creates_all_24_tables(self) -> None:
         applied = self.runner.apply_all()
-        self.assertEqual(applied, ["0001"])
+        self.assertEqual(applied, ["0001", "0002"])
 
         with self.db.read_conn() as conn:
             tables = {
@@ -72,46 +78,52 @@ class TestSchemaAndMigrations(unittest.TestCase):
             journal_mode = conn.execute("PRAGMA journal_mode;").fetchone()[0]
             fk_enabled = conn.execute("PRAGMA foreign_keys;").fetchone()[0]
 
-        expected_all = EXPECTED_CORE_19_TABLES | EXPECTED_V21_SUPPLEMENTAL_TABLES
+        expected_all = (
+            EXPECTED_CORE_19_TABLES
+            | EXPECTED_V21_SUPPLEMENTAL_TABLES
+            | EXPECTED_S131_EXPERIMENT_LIFECYCLE_TABLES
+        )
         self.assertEqual(tables, expected_all)
         self.assertIn("trg_decision_input_snapshots_no_update", triggers)
         self.assertIn("trg_decision_input_snapshots_no_delete", triggers)
+        self.assertIn("trg_experiment_conclusions_audit_reviewed", triggers)
+        self.assertIn("trg_experiment_conclusions_audit_applied", triggers)
+        self.assertIn("trg_experiment_conclusions_audit_superseded", triggers)
         self.assertEqual(journal_mode.lower(), "wal")
         self.assertEqual(fk_enabled, 1)
 
     def test_02_schema_version_migration_upgrade(self) -> None:
-        self.assertEqual(self.runner.apply_all(), ["0001"])
+        self.assertEqual(self.runner.apply_all(), ["0001", "0002"])
 
-        extra_v2 = MigrationSpec(
-            version="0002",
+        extra_v3 = MigrationSpec(
+            version="0003",
             name="add_test_audit_note_table",
             sql="""
             CREATE TABLE test_audit_notes (
                 note_id INTEGER PRIMARY KEY AUTOINCREMENT,
                 note_text TEXT NOT NULL
             );
-            INSERT INTO test_audit_notes (note_text) VALUES ('upgraded_to_0002');
+            INSERT INTO test_audit_notes (note_text) VALUES ('upgraded_to_0003');
             """,
             execution_mode="atomic",
         )
-        applied_v2 = self.runner.apply_all(extra_migrations=[extra_v2])
-        self.assertEqual(applied_v2, ["0002"])
+        applied_v3 = self.runner.apply_all(extra_migrations=[extra_v3])
+        self.assertEqual(applied_v3, ["0003"])
 
         records = self.runner.get_applied_migrations()
-        self.assertEqual([r.version for r in records], ["0001", "0002"])
+        self.assertEqual([r.version for r in records], ["0001", "0002", "0003"])
         self.assertTrue(all(r.status == "applied" for r in records))
 
         with self.db.read_conn() as conn:
             val = conn.execute("SELECT note_text FROM test_audit_notes").fetchone()[0]
-            self.assertEqual(val, "upgraded_to_0002")
+            self.assertEqual(val, "upgraded_to_0003")
 
     def test_03_repeated_migration_idempotency_and_checksum_guard(self) -> None:
-        self.assertEqual(self.runner.apply_all(), ["0001"])
+        self.assertEqual(self.runner.apply_all(), ["0001", "0002"])
         # Re-running apply_all must be a clean no-op
         self.assertEqual(self.runner.apply_all(), [])
         records = self.runner.get_applied_migrations()
-        self.assertEqual(len(records), 1)
-        self.assertEqual(records[0].version, "0001")
+        self.assertEqual([r.version for r in records], ["0001", "0002"])
 
         # Tampering with an already-applied migration checksum must fail loudly
         tampered = MigrationSpec(
@@ -125,10 +137,10 @@ class TestSchemaAndMigrations(unittest.TestCase):
                 self.runner._apply_single_under_migration_lock(tampered)
 
     def test_18_failed_migration_atomic_rollback(self) -> None:
-        self.assertEqual(self.runner.apply_all(), ["0001"])
+        self.assertEqual(self.runner.apply_all(), ["0001", "0002"])
 
-        broken_v2 = MigrationSpec(
-            version="0002",
+        broken_v3 = MigrationSpec(
+            version="0003",
             name="broken_atomic_migration",
             sql="""
             CREATE TABLE should_be_rolled_back (
@@ -142,9 +154,9 @@ class TestSchemaAndMigrations(unittest.TestCase):
         )
 
         with self.assertRaises(sqlite3.OperationalError):
-            self.runner.apply_all(extra_migrations=[broken_v2])
+            self.runner.apply_all(extra_migrations=[broken_v3])
 
-        # Verify complete transactional DDL rollback: table must NOT exist and 0002 must NOT be applied
+        # Verify complete transactional DDL rollback: table must NOT exist and 0003 must NOT be applied
         with self.db.read_conn() as conn:
             exists = conn.execute(
                 "SELECT 1 FROM sqlite_master WHERE type='table' AND name='should_be_rolled_back'"
@@ -152,7 +164,7 @@ class TestSchemaAndMigrations(unittest.TestCase):
             self.assertIsNone(exists)
 
         records = self.runner.get_applied_migrations()
-        self.assertEqual([r.version for r in records], ["0001"])
+        self.assertEqual([r.version for r in records], ["0001", "0002"])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,18 @@
+{
+  "slug": "meta-muse-video-2",
+  "genre": "ai_tools",
+  "template": "auto",
+  "bg_image": "episodes/meta-muse-video-2/images/hero-muse-lens.jpg",
+  "focus_x": 0.5,
+  "focus_y": 0.5,
+  "top_bar": "AI 视频价格战 · 权威榜单五项第一",
+  "main": "30秒带声大片",
+  "highlight": "只要17块钱",
+  "sub": "Meta Muse Video 2 实测与 3 个避坑边界",
+  "chips": [
+    "30秒同步原声",
+    "比同行省一半",
+    "720p/双倍计费"
+  ],
+  "account": "leohang"
+}

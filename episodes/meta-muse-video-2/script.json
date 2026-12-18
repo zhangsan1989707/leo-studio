@@ -1,0 +1,263 @@
+{
+  "slug": "meta-muse-video-2",
+  "title": "做条30秒带声大片只要17块？全球五项第一，普通人能免费试",
+  "shortTitle": "30秒带声大片只要17块",
+  "coverTitle": [
+    "30秒带声大片",
+    "只要17块钱"
+  ],
+  "coverImage": "episodes/meta-muse-video-2/images/hero-muse-lens.jpg",
+  "coverChips": [
+    {
+      "icon": "🎬",
+      "label": "30秒同步原声",
+      "color": "#FBBF24"
+    },
+    {
+      "icon": "💸",
+      "label": "比同行省一半",
+      "color": "#38BDF8"
+    },
+    {
+      "icon": "🏆",
+      "label": "榜单五项第一",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⚠️",
+      "label": "实测3个边界",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "Meta 12月16日发布 Muse Video 2 与 Muse Image 2，拿下 Artificial Analysis 六项视频榜单五项第一，30 秒带同步原声仅 2.4 美元（约 17 元），比同类便宜一半以上，且支持 20 张参考图控角色和原片改光改运镜，同时客观拆解 720p 与改片双倍计费边界。",
+  "tags": [
+    "AI视频",
+    "AI工具",
+    "效率神器",
+    "科技前沿",
+    "影视后期"
+  ],
+  "pinQuestion": "你会选17块一条的720p效率派，还是多花一倍钱等1080p高清版？评论区回【1】或【2】聊聊",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "leohang",
+  "accountTag": "AI TOOLS",
+  "theme": "dark_yellow",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "auto",
+  "bgmVolume": 0.22,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "brollQueries": [
+    "cinema camera lens",
+    "film editing timeline",
+    "video production studio",
+    "movie color grading"
+  ],
+  "sources": [
+    "https://research.meta.ai/blog/muse-video2-and-image2",
+    "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+    "https://www.datacamp.com/blog/muse-video-2-muse-image-2"
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-video-hook",
+      "type": "video",
+      "narration": "别再花几百块做视频了！30秒带声大片现在只要17块，扎克伯格刚放出的新视频模型，直接拿下权威榜单五项第一。",
+      "visual": {
+        "kicker": "视觉实测 · 30秒带同步原声",
+        "emphasis": [
+          "只要17块",
+          "新视频模型",
+          "五项第一"
+        ],
+        "redWords": [
+          "只要17块",
+          "五项第一"
+        ],
+        "video": {
+          "fallbackImages": [
+            "episodes/meta-muse-video-2/images/hero-muse-lens.jpg",
+            "episodes/meta-muse-video-2/images/muse-elo-price-compare.png"
+          ],
+          "fallbackImage": "episodes/meta-muse-video-2/images/hero-muse-lens.jpg",
+          "motion": "cinematic",
+          "layout": "fullscreen",
+          "badge": "Meta Muse Video 2 · 2026.12.16",
+          "muted": true,
+          "src": "episodes/meta-muse-video-2/videos/broll-01.mp4"
+        },
+        "lines": [
+          {
+            "text": "30秒带声大片仅17块",
+            "tone": "yellow",
+            "at": "只要17块"
+          },
+          {
+            "text": "盲测直冲全球五项第一",
+            "tone": "white",
+            "at": "五项第一"
+          }
+        ],
+        "sfxCues": [
+          {
+            "kind": "whoosh",
+            "at": "只要17块",
+            "volume": 0.55
+          },
+          {
+            "kind": "hit",
+            "at": "五项第一",
+            "volume": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-collage-core",
+      "type": "collage",
+      "narration": "先看两项最狠的：第一，每分钟算下来只要四块八美元，自带配音和环境音，比同行便宜一半还多；第二，一次能塞二十张参考图锁死主角长相，还能直接给原片改灯光换运镜。",
+      "visual": {
+        "kicker": "核心亮点 · 价格腰斩与精准控镜",
+        "bgImage": "episodes/meta-muse-video-2/images/hero-muse-lens.jpg",
+        "emphasis": [
+          "四块八美元",
+          "便宜一半还多",
+          "二十张参考图",
+          "改灯光换运镜"
+        ],
+        "redWords": [
+          "便宜一半还多",
+          "改灯光换运镜"
+        ],
+        "collage": {
+          "masthead": "AI 视频实测 · 核心亮点",
+          "issue": "MUSE VIDEO 2",
+          "headline": "便宜一半，还能直接改原片",
+          "palette": "dark",
+          "stamp": {
+            "text": "价格腰斩",
+            "at": "便宜一半还多"
+          },
+          "items": [
+            {
+              "tag": "NO.01 · 价格腰斩",
+              "title": "30秒带声仅$2.4，比同行省一半以上",
+              "stat": "$4.80/分",
+              "src": "episodes/meta-muse-video-2/images/muse-elo-price-compare.png",
+              "at": "四块八美元"
+            },
+            {
+              "tag": "NO.02 · 精准控镜",
+              "title": "20张参考图锁主角，支持原片改光换运镜",
+              "stat": "4–30秒",
+              "src": "episodes/meta-muse-video-2/images/hero-muse-lens.jpg",
+              "at": "二十张参考图"
+            }
+          ],
+          "summary": {
+            "text": "配套 Muse Image 2 每张只要 1 美分，先定首帧再拍片最稳",
+            "at": "改灯光换运镜"
+          }
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "四块八美元",
+            "volume": 0.5
+          },
+          {
+            "kind": "ding",
+            "at": "二十张参考图",
+            "volume": 0.55
+          }
+        ]
+      },
+      "prePauseFrames": 5
+    },
+    {
+      "id": "scene-3-media-bounds",
+      "type": "media",
+      "narration": "客观说三个真实边界：目前最高只出七二零画质，上大屏还得放大；拿原片去改会按输入加输出双倍计费；好在官方应用每周给免费额度，普通人可以先零成本试水。",
+      "visual": {
+        "kicker": "客观避坑 · 发前必看3个边界",
+        "title": "720p封顶 · 改片双倍计费",
+        "titleAt": "七二零画质",
+        "bgImage": "episodes/meta-muse-video-2/images/muse-billing-trap.png",
+        "emphasis": [
+          "七二零画质",
+          "双倍计费",
+          "免费额度"
+        ],
+        "redWords": [
+          "七二零画质",
+          "双倍计费"
+        ],
+        "engagePrompt": {
+          "text": "👍 先赞后藏防走丢 · 评论区领实测对比清单 👇",
+          "at": "免费额度",
+          "icon": "⚡",
+          "tone": "yellow"
+        },
+        "media": {
+          "src": "episodes/meta-muse-video-2/images/muse-billing-trap.png",
+          "aspect": "16:9",
+          "badge": "⚠️ 计费与画质边界实测",
+          "caption": "新生成30秒 $2.4；改30秒原片按输入+输出收 $4.8；Muse应用有每周免费额度",
+          "pan": "zoom-in",
+          "at": "七二零画质"
+        },
+        "explain": {
+          "text": "手机竖屏够用，大屏需超分；先用1美分首帧定型再生成最省钱",
+          "at": "双倍计费"
+        },
+        "sfxCues": [
+          {
+            "kind": "pop",
+            "at": "双倍计费",
+            "volume": 0.55
+          }
+        ]
+      },
+      "prePauseFrames": 5
+    },
+    {
+      "id": "scene-4-outro",
+      "type": "outro",
+      "narration": "你会为十七块的带声成片买单，还是等高清版再冲？评论区聊聊。",
+      "visual": {
+        "kicker": "leohang · AI工具实测",
+        "bgImage": "episodes/meta-muse-video-2/images/hero-muse-lens.jpg",
+        "emphasis": [
+          "十七块",
+          "高清版",
+          "评论区聊聊"
+        ],
+        "engagePrompt": {
+          "text": "效率派扣1 · 画质派扣2 · 关注 leohang 看每天硬核实测 👇",
+          "at": "评论区聊聊",
+          "icon": "💬",
+          "tone": "yellow"
+        },
+        "checklist": [
+          {
+            "text": "Meta Muse Video 2：30秒带同步原声 API 仅 $2.4（约17元）",
+            "tone": "yellow"
+          },
+          {
+            "text": "支持20张参考图控角色 + 1美分 Muse Image 2 配套首帧",
+            "tone": "cyan"
+          },
+          {
+            "text": "注意720p上限与改片双倍计费，先用 Muse 应用每周免费额度试水",
+            "tone": "green"
+          }
+        ],
+        "question": "17元720p冲效率（扣1）还是多花一倍等1080p（扣2）？",
+        "cta": "关注 leohang · 每天扒真能用的AI神器"
+      }
+    }
+  ]
+}

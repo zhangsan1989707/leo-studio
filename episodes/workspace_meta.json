@@ -2760,6 +2760,18 @@
       "publishedAtBjt": "2026-12-17 13:52 BJT",
       "boostPackUsed": 0,
       "notes": ""
+    },
+    "google-adobe-ai-off-switch": {
+      "status": "published",
+      "contentType": "article",
+      "claimOriginal": true,
+      "claimExclusive": true,
+      "aiDisclosed": true,
+      "activityName": "",
+      "seriesTag": "",
+      "publishedAtBjt": "2026-12-18 09:37 BJT",
+      "boostPackUsed": 0,
+      "notes": "已于 2026-12-18 09:37 实发（由排期核验自动同步）"
     }
   }
 }

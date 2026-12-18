@@ -339,7 +339,13 @@ class ExperimentLifecycleService:
         is_interim: bool = False,
         decision_snapshot_sha256: Optional[str] = None,
         evaluated_at: Optional[str] = None,
+        verify_snapshot_window: bool = False,
     ) -> Dict[str, Any]:
+        from .experiment_engine import VALID_OBS_WINDOWS, _FORMAL_METRIC_SQL
+
+        if obs_window not in VALID_OBS_WINDOWS:
+            raise ValueError(f"Invalid obs_window '{obs_window}'; allowed: {sorted(VALID_OBS_WINDOWS)}")
+
         with self.db.write_tx() as conn:
             exp = self.repo.get_experiment(experiment_id, conn=conn)
             if exp is None:
@@ -351,6 +357,49 @@ class ExperimentLifecycleService:
                     f"Evaluation primary_metric_name '{primary_metric_name}' does not match "
                     f"experiment '{experiment_id}' primary_metric '{exp['primary_metric']}'"
                 )
+
+            # Enforce obs_window consistency whenever the experiment has publication assignments
+            # with snapshots (or when verify_snapshot_window=True), preventing t_6h snapshots
+            # or mixed-window samples from being recorded under t_72h / t_7d.
+            snap_count_for_exp = conn.execute(
+                """
+                SELECT COUNT(*)
+                FROM experiment_assignments ea
+                JOIN publication_metrics_snapshots s ON ea.pub_id = s.pub_id
+                WHERE ea.experiment_id = ?
+                  AND ea.assignment_status IN ('published', 'observed_valid')
+                  AND ea.pub_id IS NOT NULL
+                """,
+                (experiment_id,),
+            ).fetchone()[0]
+
+            if verify_snapshot_window or snap_count_for_exp > 0:
+                _, non_null_pred = _FORMAL_METRIC_SQL[primary_metric_name]
+                win_rows = conn.execute(
+                    f"""
+                    SELECT ea.arm, COUNT(DISTINCT ea.pub_id) AS cnt
+                    FROM experiment_assignments ea
+                    JOIN publication_metrics_snapshots s ON ea.pub_id = s.pub_id
+                    WHERE ea.experiment_id = ?
+                      AND ea.assignment_status IN ('published', 'observed_valid')
+                      AND ea.pub_id IS NOT NULL
+                      AND s.obs_window = ?
+                      AND ({non_null_pred})
+                    GROUP BY ea.arm
+                    """,
+                    (experiment_id, obs_window),
+                ).fetchall()
+                win_counts = {"control": 0, "treatment": 0}
+                for r in win_rows:
+                    win_counts[str(r["arm"])] = int(r["cnt"] or 0)
+                if control_valid_n > win_counts["control"] or treatment_valid_n > win_counts["treatment"]:
+                    raise ValueError(
+                        f"Observation window mismatch for experiment '{experiment_id}' (obs_window='{obs_window}'): "
+                        f"claimed valid_n=(control={control_valid_n}, treatment={treatment_valid_n}) exceeds "
+                        f"actual non-NULL '{primary_metric_name}' snapshots in '{obs_window}' "
+                        f"(control={win_counts['control']}, treatment={win_counts['treatment']})."
+                    )
+
             ev = self.repo.record_evaluation(
                 evaluation_id=evaluation_id,
                 experiment_id=experiment_id,
@@ -382,6 +431,59 @@ class ExperimentLifecycleService:
                 conn=conn,
             )
             return ev
+
+    def evaluate_and_record(
+        self,
+        *,
+        evaluation_id: str,
+        experiment_id: str,
+        obs_window: str,
+        actor: str,
+        is_interim: bool = False,
+        win_ratio: float = 1.3,
+        decision_snapshot_sha256: Optional[str] = None,
+        evaluated_at: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Compute experiment metrics strictly within `obs_window` and persist evaluation + audit atomically."""
+        from .experiment_engine import evaluate_experiment
+
+        res = evaluate_experiment(
+            self.db,
+            experiment_id=experiment_id,
+            obs_window=obs_window,
+            win_ratio=win_ratio,
+        )
+        ctrl_n = res.sample_counts["control"]["metric_valid_count"]
+        treat_n = res.sample_counts["treatment"]["metric_valid_count"]
+        if not is_interim and res.verdict == "insufficient_sample":
+            raise ValueError(
+                f"Cannot record formal final evaluation for '{experiment_id}' in obs_window='{obs_window}': "
+                f"{res.note}"
+            )
+        rel_lift = round(res.lift_ratio - 1.0, 4) if res.lift_ratio is not None else None
+        return self.record_evaluation(
+            evaluation_id=evaluation_id,
+            experiment_id=experiment_id,
+            obs_window=obs_window,
+            control_valid_n=ctrl_n,
+            treatment_valid_n=treat_n,
+            primary_metric_name=res.primary_metric,
+            control_metric_value=res.control_median,
+            treatment_metric_value=res.treatment_median,
+            relative_lift=rel_lift,
+            statistical_summary={
+                "verdict": res.verdict,
+                "lift_ratio": res.lift_ratio,
+                "obs_window": obs_window,
+                "sample_counts": res.sample_counts,
+                "note": res.note,
+            },
+            actor=actor,
+            is_interim=is_interim,
+            decision_snapshot_sha256=decision_snapshot_sha256,
+            evaluated_at=evaluated_at,
+            verify_snapshot_window=True,
+        )
 
     def create_conclusion(
         self,

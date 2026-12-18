@@ -419,6 +419,7 @@ class ExperimentRepo(BaseRepository):
         assignment_id: int,
         obs_snapshot_id: int,
         observed_at: Optional[str] = None,
+        expected_obs_window: Optional[str] = None,
         conn: Optional[sqlite3.Connection] = None,
     ) -> Dict[str, Any]:
         """Bind or update the evaluation observation snapshot for an existing publication assignment."""
@@ -435,12 +436,17 @@ class ExperimentRepo(BaseRepository):
             if asgn["pub_id"] is None:
                 raise ValueError("Cannot mark assignment observed_valid without a bound pub_id")
             snap = tx_conn.execute(
-                "SELECT pub_id FROM publication_metrics_snapshots WHERE snapshot_id = ?",
+                "SELECT pub_id, obs_window FROM publication_metrics_snapshots WHERE snapshot_id = ?",
                 (obs_snapshot_id,),
             ).fetchone()
             if snap is None or snap["pub_id"] != asgn["pub_id"]:
                 raise ValueError(
                     f"Snapshot {obs_snapshot_id} does not belong to pub_id '{asgn['pub_id']}'"
+                )
+            if expected_obs_window is not None and snap["obs_window"] != expected_obs_window:
+                raise ValueError(
+                    f"Snapshot {obs_snapshot_id} obs_window '{snap['obs_window']}' "
+                    f"does not match expected_obs_window '{expected_obs_window}'"
                 )
             tx_conn.execute(
                 """

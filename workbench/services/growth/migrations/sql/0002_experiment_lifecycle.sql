@@ -210,6 +210,25 @@ BEGIN
     SELECT RAISE(ABORT, 'Cross-platform experiment_assignments sample is forbidden');
 END;
 
+-- Prevent parent-table platform mutation from creating cross-platform assignments
+CREATE TRIGGER trg_experiments_immutable_platform
+BEFORE UPDATE OF platform ON experiments
+WHEN NEW.platform IS NOT OLD.platform
+BEGIN
+    SELECT RAISE(ABORT, 'experiments.platform is immutable after creation');
+END;
+
+CREATE TRIGGER trg_content_publications_protect_assigned_platform
+BEFORE UPDATE OF platform ON content_publications
+WHEN NEW.platform IS NOT OLD.platform
+ AND EXISTS (
+     SELECT 1 FROM experiment_assignments
+     WHERE pub_id = OLD.pub_id
+ )
+BEGIN
+    SELECT RAISE(ABORT, 'Cannot modify content_publications.platform while referenced by experiment_assignments');
+END;
+
 -- ============================================================================
 -- 4. experiment_evaluations (Interim & Single Final Evaluation per Experiment)
 -- ============================================================================

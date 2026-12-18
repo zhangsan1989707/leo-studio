@@ -1532,7 +1532,8 @@ class TestExperimentLifecycleS131(unittest.TestCase):
             self.assertEqual(exp_after_comp["status"], "running")  # type: ignore[index]
             self.assertIsNone(exp_after_comp["actual_ended_at"])  # type: ignore[index]
 
-            # invalidate_experiment rollback
+            # invalidate_experiment rollback (verify status, stop_reason, actual_ended_at, and zero partial events)
+            inv_ev_before = len(svc.list_events("exp_r3_mp"))
             with self.assertRaises(RuntimeError):
                 svc.invalidate_experiment(
                     experiment_id="exp_r3_mp",
@@ -1542,8 +1543,248 @@ class TestExperimentLifecycleS131(unittest.TestCase):
             exp_after_inv = svc.get_experiment("exp_r3_mp")
             self.assertEqual(exp_after_inv["status"], "running")  # type: ignore[index]
             self.assertIsNone(exp_after_inv["stop_reason"])  # type: ignore[index]
+            self.assertIsNone(exp_after_inv["actual_ended_at"])  # type: ignore[index]
+            self.assertEqual(len(svc.list_events("exp_r3_mp")), inv_ev_before)
         finally:
             svc.repo.append_event = orig_append  # type: ignore[method-assign]
+
+    # ------------------------------------------------------------------
+    # 20. Round-4 P1 Regressions: obs_window Consistency, Multi-Window Support,
+    #     Mixed-Window Rejection & Immutable experiments.platform / content_publications.platform
+    # ------------------------------------------------------------------
+    def test_11_obs_window_enforcement_multi_window_and_immutable_platform(self) -> None:
+        from workbench.services.growth.repo import MetricsRepo
+        from workbench.services.growth.services import evaluate_experiment
+
+        MigrationRunner(self.db).apply_all()
+        svc = ExperimentLifecycleService(self.db)
+        repo = ExperimentRepo(self.db)
+        batches = IngestionBatchRepo(self.db)
+        contents = ContentRepo(self.db)
+        metrics = MetricsRepo(self.db)
+        batches.start_batch(batch_id="b_r4", source_name="test")
+
+        # Create & start Douyin experiment (min_sample_per_arm=3)
+        svc.create_experiment(
+            experiment_id="exp_r4_win",
+            name="Douyin Window Integrity",
+            hypothesis="H",
+            platform="douyin",
+            variable_name="hook_r4",
+            control_desc="A",
+            treatment_desc="B",
+            primary_metric="views",
+            start_at="2026-12-01T00:00:00Z",
+            end_at="2026-12-10T00:00:00Z",
+            actor="creator",
+            min_sample_per_arm=3,
+        )
+        svc.start_experiment(experiment_id="exp_r4_win", actor="creator")
+
+        # Seed 3 publications per arm with ONLY t_6h snapshots initially
+        asgn_ids: dict[str, int] = {}
+        snap_6h_ids: dict[str, int] = {}
+        for arm, vals_6h in (("control", [100, 110, 120]), ("treatment", [250, 260, 270])):
+            for i, v in enumerate(vals_6h, start=1):
+                pid = f"pub_r4_{arm}_{i}"
+                contents.upsert_publication(
+                    pub_id=pid,
+                    platform="douyin",
+                    platform_item_id=pid,
+                    title=pid,
+                    asset_type="short_video",
+                    length_bucket="short",
+                    published_at="2026-12-03 10:00",
+                    ingestion_batch_id="b_r4",
+                )
+                s6 = metrics.insert_publication_snapshot(
+                    pub_id=pid,
+                    obs_window="t_6h",
+                    source_record_key=f"k6_{pid}",
+                    ingestion_batch_id="b_r4",
+                    views=v,
+                )
+                asgn = repo.assign_sample(
+                    experiment_id="exp_r4_win",
+                    platform="douyin",
+                    arm=arm,
+                    pub_id=pid,
+                    assignment_status="published",
+                )
+                asgn_ids[pid] = asgn["assignment_id"]
+                snap_6h_ids[pid] = s6["snapshot_id"]
+
+                # bind_observation_snapshot with expected_obs_window='t_72h' MUST reject t_6h snapshot
+                with self.assertRaises(ValueError):
+                    repo.bind_observation_snapshot(
+                        assignment_id=asgn["assignment_id"],
+                        obs_snapshot_id=s6["snapshot_id"],
+                        expected_obs_window="t_72h",
+                    )
+                # Binding as t_6h succeeds
+                repo.bind_observation_snapshot(
+                    assignment_id=asgn["assignment_id"],
+                    obs_snapshot_id=s6["snapshot_id"],
+                    expected_obs_window="t_6h",
+                )
+
+        # 1) t_6h snapshots CANNOT be used for t_72h evaluation or recorded as t_72h evaluation
+        res_72_empty = evaluate_experiment(self.db, experiment_id="exp_r4_win", obs_window="t_72h")
+        self.assertEqual(res_72_empty.verdict, "insufficient_sample")
+        self.assertEqual(res_72_empty.obs_window, "t_72h")
+        self.assertEqual(res_72_empty.sample_counts["control"]["metric_valid_count"], 0)
+        self.assertEqual(res_72_empty.sample_counts["treatment"]["metric_valid_count"], 0)
+
+        ev_before_bad = len(svc.list_events("exp_r4_win"))
+        with self.assertRaises(ValueError):
+            svc.record_evaluation(
+                evaluation_id="eval_r4_fake_72h",
+                experiment_id="exp_r4_win",
+                obs_window="t_72h",
+                control_valid_n=3,
+                treatment_valid_n=3,
+                primary_metric_name="views",
+                control_metric_value=110.0,
+                treatment_metric_value=260.0,
+                relative_lift=1.36,
+                statistical_summary={},
+                actor="analyst",
+                is_interim=False,
+            )
+        with self.assertRaises(ValueError):
+            svc.evaluate_and_record(
+                evaluation_id="eval_r4_fake_72h_auto",
+                experiment_id="exp_r4_win",
+                obs_window="t_72h",
+                actor="analyst",
+                is_interim=False,
+            )
+        # Zero evaluation rows & zero audit events created on mismatch
+        self.assertEqual(svc.list_evaluations("exp_r4_win"), [])
+        self.assertEqual(len(svc.list_events("exp_r4_win")), ev_before_bad)
+
+        # 2) Mixed-window check: add t_72h snapshots to ONLY 2 of 3 per arm, bind them ->
+        #    a) obs_window=None rejects mixed bound windows (t_6h + t_72h)
+        #    b) obs_window='t_72h' counts only 2 per arm (< 3) -> insufficient_sample
+        #    c) record_evaluation claiming 3 per arm for t_72h is rejected with zero writes
+        for arm, vals_72 in (("control", [500, 520]), ("treatment", [900, 920])):
+            for i, v in enumerate(vals_72, start=1):
+                pid = f"pub_r4_{arm}_{i}"
+                s72 = metrics.insert_publication_snapshot(
+                    pub_id=pid,
+                    obs_window="t_72h",
+                    source_record_key=f"k72_{pid}",
+                    ingestion_batch_id="b_r4",
+                    views=v,
+                )
+                repo.bind_observation_snapshot(
+                    assignment_id=asgn_ids[pid],
+                    obs_snapshot_id=s72["snapshot_id"],
+                    expected_obs_window="t_72h",
+                )
+
+        with self.assertRaises(ValueError):
+            evaluate_experiment(self.db, experiment_id="exp_r4_win")  # mixed t_6h & t_72h bound
+
+        res_72_partial = evaluate_experiment(self.db, experiment_id="exp_r4_win", obs_window="t_72h")
+        self.assertEqual(res_72_partial.verdict, "insufficient_sample")
+        self.assertEqual(res_72_partial.sample_counts["control"]["metric_valid_count"], 2)
+        self.assertEqual(res_72_partial.sample_counts["treatment"]["metric_valid_count"], 2)
+
+        with self.assertRaises(ValueError):
+            svc.record_evaluation(
+                evaluation_id="eval_r4_mixed_72h",
+                experiment_id="exp_r4_win",
+                obs_window="t_72h",
+                control_valid_n=3,
+                treatment_valid_n=3,
+                primary_metric_name="views",
+                control_metric_value=510.0,
+                treatment_metric_value=910.0,
+                relative_lift=0.78,
+                statistical_summary={},
+                actor="analyst",
+                is_interim=False,
+            )
+        self.assertEqual(svc.list_evaluations("exp_r4_win"), [])
+        self.assertEqual(len(svc.list_events("exp_r4_win")), ev_before_bad)
+
+        # 3) Multi-window support: complete 3rd t_72h snapshot AND add t_7d snapshots for all 3 per arm
+        #    without overwriting historical t_6h or t_72h snapshots!
+        for arm, v72_3 in (("control", 540), ("treatment", 940)):
+            pid = f"pub_r4_{arm}_3"
+            s72_3 = metrics.insert_publication_snapshot(
+                pub_id=pid,
+                obs_window="t_72h",
+                source_record_key=f"k72_{pid}",
+                ingestion_batch_id="b_r4",
+                views=v72_3,
+            )
+            repo.bind_observation_snapshot(
+                assignment_id=asgn_ids[pid],
+                obs_snapshot_id=s72_3["snapshot_id"],
+                expected_obs_window="t_72h",
+            )
+
+        for arm, vals_7d in (("control", [1000, 1100, 1200]), ("treatment", [2000, 2200, 2400])):
+            for i, v in enumerate(vals_7d, start=1):
+                pid = f"pub_r4_{arm}_{i}"
+                metrics.insert_publication_snapshot(
+                    pub_id=pid,
+                    obs_window="t_7d",
+                    source_record_key=f"k7d_{pid}",
+                    ingestion_batch_id="b_r4",
+                    views=v,
+                )
+
+        # t_72h evaluation uses ONLY t_72h snapshots (medians 520 vs 920)
+        ev_72 = svc.evaluate_and_record(
+            evaluation_id="eval_r4_72h_interim",
+            experiment_id="exp_r4_win",
+            obs_window="t_72h",
+            actor="analyst",
+            is_interim=True,
+        )
+        self.assertEqual(ev_72["obs_window"], "t_72h")
+        self.assertEqual(ev_72["control_metric_value"], 520.0)
+        self.assertEqual(ev_72["treatment_metric_value"], 920.0)
+
+        # t_7d evaluation uses ONLY t_7d snapshots (medians 1100 vs 2200) without touching t_72h!
+        ev_7d = svc.evaluate_and_record(
+            evaluation_id="eval_r4_7d_final",
+            experiment_id="exp_r4_win",
+            obs_window="t_7d",
+            actor="analyst",
+            is_interim=False,
+        )
+        self.assertEqual(ev_7d["obs_window"], "t_7d")
+        self.assertEqual(ev_7d["control_metric_value"], 1100.0)
+        self.assertEqual(ev_7d["treatment_metric_value"], 2200.0)
+
+        # 4) P1: Direct SQL UPDATE experiments.platform & content_publications.platform MUST be blocked
+        with self.assertRaises(sqlite3.IntegrityError):
+            with self.db.write_tx() as conn:
+                conn.execute(
+                    "UPDATE experiments SET platform = 'wechat_channels' WHERE experiment_id = 'exp_r4_win'"
+                )
+        with self.assertRaises(sqlite3.IntegrityError):
+            with self.db.write_tx() as conn:
+                conn.execute(
+                    "UPDATE content_publications SET platform = 'wechat_channels' WHERE pub_id = 'pub_r4_control_1'"
+                )
+        # Verify zero cross-platform drift after rejected attempts
+        with self.db.read_conn() as conn:
+            mismatches = conn.execute(
+                """
+                SELECT COUNT(*)
+                FROM experiment_assignments ea
+                JOIN experiments e ON ea.experiment_id = e.experiment_id
+                JOIN content_publications p ON ea.pub_id = p.pub_id
+                WHERE ea.experiment_id = 'exp_r4_win'
+                  AND (ea.platform != e.platform OR ea.platform != p.platform)
+                """
+            ).fetchone()[0]
+        self.assertEqual(mismatches, 0)
 
 
 if __name__ == "__main__":

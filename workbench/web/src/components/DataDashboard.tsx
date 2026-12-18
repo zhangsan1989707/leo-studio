@@ -39,21 +39,12 @@ function extractTimeHHMM(raw?: string): string {
   return raw.slice(11, 16) || raw;
 }
 
-function quotaToneClass(status?: string): string {
-  if (status === 'done') return 'tone-done';
-  if (status === 'scheduled') return 'tone-scheduled';
-  if (status === 'partial') return 'tone-partial';
-  if (status === 'hold_zero') return 'tone-hold';
+function statusToneClass(tone?: string): string {
+  if (tone === 'danger') return 'tone-danger';
+  if (tone === 'done') return 'tone-done';
+  if (tone === 'warn') return 'tone-warn';
+  if (tone === 'hold') return 'tone-hold';
   return 'tone-todo';
-}
-
-function estimateQuotaPct(count: number, quota?: number, status?: string): number {
-  if (status === 'hold_zero' || quota === 0) return count > 0 ? 100 : 0;
-  if (status === 'done') return 100;
-  if (quota && quota > 0) return Math.min(100, Math.round((count / quota) * 100));
-  if (status === 'scheduled') return 85;
-  if (count > 0) return 50;
-  return 0;
 }
 
 interface ActionTaskItem {
@@ -273,45 +264,24 @@ export const DataDashboard: React.FC<Props> = ({
   const platformQuotaCards = useMemo(() => {
     const plats = dash?.platforms || [];
     const summaryMap = new Map((dash?.todayPublished?.platformSummary || []).map((s) => [s.platform, s]));
-    const planMap = new Map((dash?.tomorrowPlan?.platforms || []).map((tp) => [tp.platform, tp]));
     return plats.map((p) => {
       const sum = summaryMap.get(p.id);
-      const plan = planMap.get(p.id);
-      const todayCount = sum?.count ?? 0;
-      const recCount = sum?.recommendedCount ?? plan?.recommendedCount ?? plan?.dailyQuota ?? 0;
-      const hardMax = sum?.hardMax ?? plan?.hardMax;
-      const readyCount = plan?.pendingReadyCount;
-      const status = sum?.status || (recCount === 0 ? 'hold_zero' : 'empty');
-      const statusLabel = sum?.statusLabel || (recCount === 0 ? '建议 0 条（零发观望）' : `今日建议 ${recCount}`);
-      const rationale = sum?.rationaleSummary || plan?.rationaleSummary || '';
-      const pct = estimateQuotaPct(todayCount, recCount, status);
-      const footParts: string[] = [];
-      footParts.push(`建议 ${recCount}`);
-      if (readyCount != null) footParts.push(`可发 ${readyCount}`);
-      if (hardMax != null) footParts.push(`上限 ${hardMax}`);
-      if (status === 'hold_zero' && rationale) {
-        footParts.push(rationale);
-      } else if (plan?.recommendedWindow) {
-        footParts.push(plan.recommendedWindow);
-      }
       return {
         id: p.id,
         shortName: p.shortName || p.name,
         name: p.name,
         color: p.color,
         totalWorks: p.stats.count,
-        todayCount,
-        recCount,
-        hardMax,
-        readyCount,
-        status,
-        statusLabel,
-        rationale,
-        pct,
-        footText: footParts.join(' · ') || p.description || p.sync.message,
+        status: sum?.status || 'hold_zero',
+        statusTone: sum?.statusTone || 'hold',
+        statusLabel: sum?.statusLabel || '暂缓发布 · 建议 0',
+        statusExplanation: sum?.statusExplanation || sum?.rationaleSummary || '',
+        pct: sum?.progressPct ?? 0,
+        barColor: sum?.statusTone === 'danger' ? 'var(--red)' : p.color,
+        footText: sum?.quotaFootText || p.description || p.sync.message,
       };
     });
-  }, [dash?.platforms, dash?.todayPublished?.platformSummary, dash?.tomorrowPlan?.platforms]);
+  }, [dash?.platforms, dash?.todayPublished?.platformSummary]);
 
   const actionQueues = useMemo(() => {
     const todayTasks: ActionTaskItem[] = [];
@@ -323,6 +293,7 @@ export const DataDashboard: React.FC<Props> = ({
       recommendedCount: number;
       pendingReadyCount: number;
       hardMax: number;
+      decisionAction: string;
       decisionStatus: string;
       rationaleSummary: string;
     }> = [];
@@ -356,13 +327,17 @@ export const DataDashboard: React.FC<Props> = ({
       }
     }
 
-    // 2. Partition tomorrowPlan platforms into 今日待办发布 vs 零发观望(hold_zero) vs 明日预排
+    // 2. Partition tomorrowPlan platforms into 今日待办发布 vs 零发观望(hold_zero/global_capped) vs 明日预排
     const plans = (dash?.tomorrowPlan?.platforms || []).filter(
       (tp) => platform === 'all' || tp.platform === platform
     );
     for (const tp of plans) {
       const recCnt = tp.recommendedCount ?? tp.dailyQuota ?? 0;
-      const isHoldZero = tp.targetDay === 'hold_zero' || tp.decisionAction === 'hold_zero' || recCnt === 0;
+      const isHoldZero =
+        tp.targetDay === 'hold_zero' ||
+        tp.decisionAction === 'hold_zero' ||
+        tp.decisionAction === 'global_capped' ||
+        recCnt === 0;
       if (isHoldZero) {
         holdZeroPlatforms.push({
           platformId: tp.platform,
@@ -371,6 +346,7 @@ export const DataDashboard: React.FC<Props> = ({
           recommendedCount: 0,
           pendingReadyCount: tp.pendingReadyCount ?? 0,
           hardMax: tp.hardMax ?? 1,
+          decisionAction: tp.decisionAction || 'hold_zero',
           decisionStatus: tp.decisionStatus || 'proposed',
           rationaleSummary: tp.rationaleSummary || tp.strategyHint || '当前无达标内容机会，保持零发观望（hold_zero）。',
         });
@@ -704,7 +680,114 @@ export const DataDashboard: React.FC<Props> = ({
         </div>
       </div>
 
-      {/* 4-Platform Compact Quota Cards (clickable filter + daily quota bar) */}
+      {/* Homepage 2.1 P0: Today Growth Hero Cockpit (single visual center) */}
+      {subView === 'control' && controlMode === 'today' && dash.todayPublished?.decisionHero && (() => {
+        const hero = dash.todayPublished.decisionHero!;
+        return (
+          <section className="dash-hero-card" aria-label="今日增长行动">
+            <div className="dash-hero-head">
+              <div className="dash-hero-title">
+                <span>今日增长行动</span>
+                <span className="badge badge-accent">Growth OS 决策</span>
+              </div>
+              <div className="dash-hero-badges">
+                <span className="dash-quota-pill tone-todo">
+                  {hero.recommendPlatformCount} 平台建议发布
+                </span>
+                <span className="dash-quota-pill tone-hold">
+                  {hero.holdPlatformCount} 平台暂缓
+                </span>
+                {hero.globalCappedCount > 0 && (
+                  <span className="dash-quota-pill tone-warn">
+                    全局上限缩减 {hero.globalCappedCount} 条
+                  </span>
+                )}
+                {hero.overCapPlatformCount > 0 && (
+                  <span className="dash-quota-pill tone-danger">
+                    ⚠️ {hero.overCapPlatformCount} 平台超日上限
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="dash-hero-grid">
+              <div className="dash-hero-metric">
+                <span className="dash-hero-metric-label">今日可执行建议</span>
+                <span className="dash-hero-metric-val font-mono">
+                  {hero.totalRecommendedCount} 条
+                </span>
+                <span
+                  className="dash-hero-metric-sub"
+                  title={
+                    hero.globalCappedCount > 0
+                      ? `平台原始建议 ${hero.rawRecommendedCount} 条，受全局日上限 ${hero.globalDailyMax} 条约束`
+                      : `全平台日上限 ${hero.globalDailyMax} 条`
+                  }
+                >
+                  {hero.globalCappedCount > 0
+                    ? `全局上限 ${hero.globalDailyMax} 条（原建议 ${hero.rawRecommendedCount}）`
+                    : `全局上限 ${hero.globalDailyMax} 条`}
+                </span>
+              </div>
+
+              <div className="dash-hero-metric">
+                <span className="dash-hero-metric-label">发布完成进度（仅实发）</span>
+                <span className="dash-hero-metric-val font-mono">
+                  {hero.publishProgress.published} / {hero.publishProgress.recommended}
+                </span>
+                <div className="dash-quota-bar">
+                  <div
+                    className="dash-quota-bar-fill"
+                    style={{ width: `${hero.publishProgress.pct}%`, background: 'var(--green)' }}
+                  />
+                </div>
+                <span className="dash-hero-metric-sub" title={hero.publishProgress.label}>
+                  {hero.publishProgress.draftScheduled > 0
+                    ? `草稿/定时待发 ${hero.publishProgress.draftScheduled}（不计入实发）`
+                    : `剩余待实发 ${hero.publishProgress.remaining} 条`}
+                </span>
+              </div>
+
+              <div className="dash-hero-metric">
+                <span className="dash-hero-metric-label">生产任务进度（槽位就绪）</span>
+                <span className="dash-hero-metric-val font-mono">
+                  {hero.productionProgress.completed} / {hero.productionProgress.total}
+                </span>
+                <div className="dash-quota-bar">
+                  <div
+                    className="dash-quota-bar-fill"
+                    style={{ width: `${hero.productionProgress.pct}%`, background: 'var(--accent)' }}
+                  />
+                </div>
+                <span className="dash-hero-metric-sub" title={hero.productionProgress.label}>
+                  {hero.productionProgress.total === 0
+                    ? '今日无生产任务'
+                    : hero.productionProgress.pending > 0
+                    ? `待渲染/待排版 ${hero.productionProgress.pending} 条`
+                    : '今日槽位内容已全部就绪'}
+                </span>
+              </div>
+
+              <div className="dash-hero-metric">
+                <span className="dash-hero-metric-label">达标增长机会</span>
+                <span className="dash-hero-metric-val font-mono">
+                  {hero.qualifiedOpportunitiesCount} 个
+                </span>
+                <span
+                  className="dash-hero-metric-sub"
+                  title={hero.topOpportunityTitles[0] || '当前暂无达标机会'}
+                >
+                  {hero.topOpportunityTitles[0] || '暂无达标机会（0 条）'}
+                </span>
+              </div>
+            </div>
+
+            <div className="dash-hero-rationale">{hero.systemSummary}</div>
+          </section>
+        );
+      })()}
+
+      {/* 4-Platform Compact Quota Cards (clickable filter + backend-computed status) */}
       {subView !== 'detail' && platformQuotaCards.length > 0 && (
         <div className="dash-quota-grid">
           {platformQuotaCards.map((pq) => {
@@ -718,7 +801,13 @@ export const DataDashboard: React.FC<Props> = ({
                   setPlatform(isActive ? 'all' : pq.id);
                   setCatFilter('all');
                 }}
-                title={isActive ? '点击取消筛选，查看全部平台' : `仅查看 ${pq.name}`}
+                title={
+                  pq.statusExplanation
+                    ? `${pq.statusExplanation}（点击${isActive ? '取消筛选' : `仅查看 ${pq.name}`}）`
+                    : isActive
+                    ? '点击取消筛选，查看全部平台'
+                    : `仅查看 ${pq.name}`
+                }
               >
                 <div className="dash-quota-head">
                   <span className="dash-quota-name">
@@ -726,14 +815,14 @@ export const DataDashboard: React.FC<Props> = ({
                     <span>{pq.shortName}</span>
                     <span className="dash-quota-count">{pq.totalWorks}</span>
                   </span>
-                  <span className={`dash-quota-pill ${quotaToneClass(pq.status)}`}>
+                  <span className={`dash-quota-pill ${statusToneClass(pq.statusTone)}`}>
                     {pq.statusLabel}
                   </span>
                 </div>
                 <div className="dash-quota-bar">
                   <div
                     className="dash-quota-bar-fill"
-                    style={{ width: `${pq.pct}%`, background: pq.color }}
+                    style={{ width: `${pq.pct}%`, background: pq.barColor }}
                   />
                 </div>
                 <div className="dash-quota-foot" title={pq.footText}>
@@ -761,9 +850,21 @@ export const DataDashboard: React.FC<Props> = ({
                       <span className="dash-count-pill">
                         {actionQueues.todayTasks.length} 条待执行
                       </span>
+                      {dash.todayPublished?.decisionHero && (
+                        <span className="dash-progress-mini">
+                          <span className="dash-count-pill dash-count-pill-muted">
+                            实发 {dash.todayPublished.decisionHero.publishProgress.published}/
+                            {dash.todayPublished.decisionHero.publishProgress.recommended}
+                          </span>
+                          <span className="dash-count-pill dash-count-pill-muted">
+                            生产就绪 {dash.todayPublished.decisionHero.productionProgress.completed}/
+                            {dash.todayPublished.decisionHero.productionProgress.total}
+                          </span>
+                        </span>
+                      )}
                     </div>
                     <span className="text-xs text-muted">
-                      决策来源：Growth OS · 仅显示今日建议发布与草稿箱待群发
+                      决策来源：Growth OS · 仅显示今日可执行发布与草稿箱待群发
                     </span>
                   </div>
 
@@ -974,9 +1075,11 @@ export const DataDashboard: React.FC<Props> = ({
                                 />
                                 {hz.platformName}
                               </span>
-                              <span className="dash-quota-pill tone-hold">建议 0 条（hold_zero）</span>
+                              <span className="dash-quota-pill tone-hold">
+                                {hz.decisionAction === 'global_capped' ? '全局受限 · 暂缓' : '暂缓发布 · 建议 0'}
+                              </span>
                               <span className="text-xs text-muted ml-auto">
-                                可发 {hz.pendingReadyCount} · 上限 {hz.hardMax}
+                                可发库存 {hz.pendingReadyCount} · 日上限 {hz.hardMax}
                               </span>
                             </div>
                             <div className="text-xs text-muted lh-normal" title={hz.rationaleSummary}>

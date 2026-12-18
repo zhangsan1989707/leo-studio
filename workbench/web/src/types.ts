@@ -926,10 +926,24 @@ export interface DashboardTodayPlatformSummary {
   platform: string;
   name: string;
   color: string;
+  unit?: string;
   count: number;
-  status: 'done' | 'scheduled' | 'partial' | 'hold_zero' | 'empty' | string;
+  publishedTodayCount?: number;
+  draftTodayCount?: number;
+  scheduledTodayCount?: number;
+  remainingCount?: number;
+  overCapCount?: number;
+  readyInventoryCount?: number;
+  status: 'over_cap' | 'done' | 'draft_pending' | 'partial' | 'pending' | 'hold_zero' | 'global_capped' | string;
+  statusTone?: 'danger' | 'done' | 'warn' | 'todo' | 'hold' | string;
   statusLabel: string;
+  statusExplanation?: string;
+  progressPct?: number;
+  quotaFootText?: string;
   recommendedCount?: number;
+  rawRecommendedCount?: number;
+  globalCapped?: boolean;
+  globalCappedDelta?: number;
   hardMax?: number;
   globalDailyMax?: number;
   decisionAction?: string;
@@ -937,6 +951,39 @@ export interface DashboardTodayPlatformSummary {
   decisionDate?: string;
   rationaleSummary?: string;
   decisionSource?: string;
+}
+
+export interface DashboardDecisionPublishProgress {
+  published: number;
+  recommended: number;
+  draftScheduled: number;
+  remaining: number;
+  pct: number;
+  label: string;
+}
+
+export interface DashboardDecisionProductionProgress {
+  completed: number;
+  pending: number;
+  total: number;
+  pct: number;
+  label: string;
+}
+
+export interface DashboardDecisionHero {
+  totalRecommendedCount: number;
+  rawRecommendedCount: number;
+  globalDailyMax: number;
+  globalCappedCount: number;
+  pendingActionCount: number;
+  qualifiedOpportunitiesCount: number;
+  topOpportunityTitles: string[];
+  publishProgress: DashboardDecisionPublishProgress;
+  productionProgress: DashboardDecisionProductionProgress;
+  recommendPlatformCount: number;
+  holdPlatformCount: number;
+  overCapPlatformCount: number;
+  systemSummary: string;
 }
 
 export interface DashboardTodayItem {
@@ -964,6 +1011,7 @@ export interface DashboardTodayPublished {
   totalCount: number;
   platformSummary: DashboardTodayPlatformSummary[];
   items: DashboardTodayItem[];
+  decisionHero?: DashboardDecisionHero;
 }
 
 export interface DashboardTomorrowCandidate {

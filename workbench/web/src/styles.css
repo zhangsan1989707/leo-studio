@@ -3163,6 +3163,13 @@ input[type='range'] {
   color: var(--green);
 }
 
+.dash-quota-pill.tone-danger {
+  background: rgba(239, 90, 111, 0.14);
+  color: var(--red);
+  font-weight: 600;
+}
+
+.dash-quota-pill.tone-warn,
 .dash-quota-pill.tone-partial,
 .dash-quota-pill.tone-scheduled {
   background: rgba(245, 158, 11, 0.14);
@@ -3177,6 +3184,97 @@ input[type='range'] {
 .dash-quota-pill.tone-hold {
   background: var(--surface-2);
   color: var(--muted);
+}
+
+/* Homepage 2.1 P0: Today Growth Hero Cockpit */
+.dash-hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: 10px;
+  padding: 15px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dash-hero-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dash-hero-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dash-hero-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dash-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dash-hero-metric {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dash-hero-metric-label {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.dash-hero-metric-val {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.dash-hero-metric-sub {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dash-hero-rationale {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-soft);
+  padding: 8px 11px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.dash-progress-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .dash-quota-bar {
@@ -3501,6 +3599,7 @@ input[type='range'] {
 }
 
 @media (max-width: 1280px) {
+  .dash-hero-grid,
   .dash-quota-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3513,6 +3612,7 @@ input[type='range'] {
 }
 
 @media (max-width: 768px) {
+  .dash-hero-grid,
   .dash-quota-grid,
   .dash-tomorrow-compact-grid {
     grid-template-columns: 1fr;

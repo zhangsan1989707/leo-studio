@@ -464,5 +464,192 @@ class TestGrowthClosedLoopIntegration(unittest.TestCase):
         self.assertEqual(b.p50_primary_metric, 500.0)
 
 
+    def test_homepage_p0_seven_business_semantics_scenarios(self) -> None:
+        """Homepage 2.1 P0: 覆盖 7 项核心业务口径与异常场景（后端统一计算 + 全局配额优先 + 发布与生产分离）。"""
+        from datetime import datetime, timezone, timedelta
+
+        from workbench.services.dashboard.brief import (
+            _apply_global_quota_cap,
+            _compute_platform_publish_status,
+        )
+
+        bjt_today = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+        platforms = [
+            {"id": "douyin", "shortName": "抖音", "color": "#5ac8fa"},
+            {"id": "wechat_channels", "shortName": "视频号", "color": "#34c78a"},
+            {"id": "wechat_mp", "shortName": "公众号", "color": "#f5c518"},
+            {"id": "toutiao", "shortName": "头条", "color": "#ef4444"},
+        ]
+
+        # 场景 1: 实发 2，上限 1 -> 超上限警告（禁止显示“达标”）
+        s_over = _compute_platform_publish_status(
+            pid="wechat_channels",
+            name="视频号",
+            color="#34c78a",
+            dec={"recommendedCount": 1, "rawRecommendedCount": 1, "hardMax": 1, "globalDailyMax": 4, "decisionAction": "publish"},
+            pub_cnt=2,
+            draft_cnt=0,
+            sched_cnt=0,
+            ready_cnt=5,
+        )
+        self.assertEqual(s_over["status"], "over_cap")
+        self.assertEqual(s_over["statusTone"], "danger")
+        self.assertIn("超上限", s_over["statusLabel"])
+        self.assertNotIn("达标", s_over["statusLabel"])
+        self.assertEqual(s_over["overCapCount"], 1)
+
+        # 场景 2: 实发 1，建议 1 -> 今日已完成
+        s_done = _compute_platform_publish_status(
+            pid="douyin",
+            name="抖音",
+            color="#5ac8fa",
+            dec={"recommendedCount": 1, "rawRecommendedCount": 1, "hardMax": 1, "globalDailyMax": 4, "decisionAction": "publish"},
+            pub_cnt=1,
+            draft_cnt=0,
+            sched_cnt=0,
+            ready_cnt=3,
+        )
+        self.assertEqual(s_done["status"], "done")
+        self.assertEqual(s_done["statusTone"], "done")
+        self.assertEqual(s_done["publishedTodayCount"], 1)
+        self.assertEqual(s_done["remainingCount"], 0)
+        self.assertEqual(s_done["progressPct"], 100)
+
+        # 场景 3: 草稿 1，实发 0 -> 草稿待发布（不计入实发完成量）
+        s_draft = _compute_platform_publish_status(
+            pid="wechat_mp",
+            name="公众号",
+            color="#f5c518",
+            dec={"recommendedCount": 1, "rawRecommendedCount": 1, "hardMax": 1, "globalDailyMax": 4, "decisionAction": "publish"},
+            pub_cnt=0,
+            draft_cnt=1,
+            sched_cnt=0,
+            ready_cnt=4,
+        )
+        self.assertEqual(s_draft["status"], "draft_pending")
+        self.assertEqual(s_draft["statusTone"], "warn")
+        self.assertIn("草稿待发布", s_draft["statusLabel"])
+        self.assertEqual(s_draft["publishedTodayCount"], 0)
+        self.assertEqual(s_draft["draftTodayCount"], 1)
+        self.assertEqual(s_draft["progressPct"], 0)
+
+        # 场景 4: 建议 0 -> 暂缓发布
+        s_hold = _compute_platform_publish_status(
+            pid="toutiao",
+            name="头条",
+            color="#ef4444",
+            dec={"recommendedCount": 0, "rawRecommendedCount": 0, "hardMax": 1, "globalDailyMax": 4, "decisionAction": "hold_zero"},
+            pub_cnt=0,
+            draft_cnt=0,
+            sched_cnt=0,
+            ready_cnt=0,
+        )
+        self.assertEqual(s_hold["status"], "hold_zero")
+        self.assertEqual(s_hold["statusTone"], "hold")
+        self.assertIn("暂缓发布", s_hold["statusLabel"])
+        self.assertEqual(s_hold["progressPct"], 0)
+
+        # 场景 5: 库存 17，上限 1 -> 明确区分可发库存 17 与日上限 1
+        s_inv = _compute_platform_publish_status(
+            pid="douyin",
+            name="抖音",
+            color="#5ac8fa",
+            dec={"recommendedCount": 1, "rawRecommendedCount": 1, "hardMax": 1, "globalDailyMax": 4, "decisionAction": "publish"},
+            pub_cnt=0,
+            draft_cnt=0,
+            sched_cnt=0,
+            ready_cnt=17,
+        )
+        self.assertEqual(s_inv["readyInventoryCount"], 17)
+        self.assertEqual(s_inv["hardMax"], 1)
+        self.assertIn("可发库存 17", s_inv["quotaFootText"])
+        self.assertIn("日上限 1", s_inv["quotaFootText"])
+
+        # 场景 6: 平台建议 4，全局上限 3 -> 全局只允许执行 3，剩余 1 标为全局受限暂缓
+        raw_decs = {
+            pid: {"recommendedCount": 1, "hardMax": 1, "globalDailyMax": 3, "decisionAction": "publish", "rationaleSummary": "达标机会"}
+            for pid in ("douyin", "wechat_channels", "wechat_mp", "toutiao")
+        }
+        capped, raw_tot, eff_tot, capped_delta = _apply_global_quota_cap(
+            raw_decs,
+            ["douyin", "wechat_channels", "wechat_mp", "toutiao"],
+            global_daily_max=3,
+        )
+        self.assertEqual(raw_tot, 4)
+        self.assertEqual(eff_tot, 3)
+        self.assertEqual(capped_delta, 1)
+        self.assertEqual(capped["toutiao"]["recommendedCount"], 0)
+        self.assertTrue(capped["toutiao"]["globalCapped"])
+        self.assertEqual(capped["toutiao"]["decisionAction"], "global_capped")
+        self.assertIn("全局日上限（3 条）", capped["toutiao"]["rationaleSummary"])
+
+        # 端到端验证场景 6 + 场景 3 + 场景 7（无有效机会正常显示 0，不报错）
+        # 写入 4 条平台建议各 1 条、但 global_daily_max=3 的决策记录，且 content_opportunities 表为空（0 个有效机会）
+        rc_global3 = json.dumps({
+            "schema_version": "1.0",
+            "global_daily_max": 3,
+            "allow_zero_publish": True,
+            "platforms": {
+                pid: {"soft_target_min": 0, "hard_max": 1, "min_interval_hours": 12.0, "enabled": True}
+                for pid in ("douyin", "wechat_channels", "wechat_mp", "toutiao")
+            },
+        })
+        with self.db.write_tx() as conn:
+            for pid in ("douyin", "wechat_channels", "wechat_mp", "toutiao"):
+                conn.execute(
+                    """
+                    INSERT INTO daily_publish_decisions
+                        (decision_id, decision_date, platform, recommended_count, decision_action,
+                         rationale_summary, resource_constraints_json, status, created_at, updated_at)
+                    VALUES (?, ?, ?, 1, 'publish', '平台推荐1条', ?, 'proposed', ?, ?)
+                    """,
+                    (f"dec_p0_{pid}", bjt_today, pid, rc_global3, f"{bjt_today}T00:00:00Z", f"{bjt_today}T00:00:00Z"),
+                )
+
+        # 模拟公众号 1 篇今日草稿（未实发），验证发布进度=0/3 与生产进度分离
+        fake_articles = [
+            {
+                "slug": "draft-today-1",
+                "title": "今日草稿测试文章",
+                "track": "bigtech_capital",
+                "scheduleDateBjt": bjt_today,
+                "scheduleSlotBjt": "08:30",
+                "build": {"hasHtml": True, "hasCover": True},
+                "meta": {"status": "draft_pushed", "pushedAtBjt": f"{bjt_today} 08:10"},
+            }
+        ]
+        today_pub, plan = _build_daily_publishing_brief(
+            platforms=platforms,
+            all_items=[],
+            episodes=[],
+            articles=fake_articles,
+            ideas=[],
+            categories=[],
+            active_filter="all",
+            growth_db_path=self.db_path,
+        )
+        hero = today_pub["decisionHero"]
+        self.assertEqual(hero["rawRecommendedCount"], 4)
+        self.assertEqual(hero["globalDailyMax"], 3)
+        self.assertEqual(hero["totalRecommendedCount"], 3)
+        self.assertEqual(hero["globalCappedCount"], 1)
+        # 场景 7: 无有效机会 -> 正常返回 0，不报错
+        self.assertEqual(hero["qualifiedOpportunitiesCount"], 0)
+        self.assertEqual(hero["topOpportunityTitles"], [])
+        # 场景 3 端到端: 草稿不计入实发进度，但计入生产就绪
+        self.assertEqual(hero["publishProgress"]["published"], 0)
+        self.assertEqual(hero["publishProgress"]["draftScheduled"], 1)
+        self.assertEqual(hero["publishProgress"]["recommended"], 3)
+        self.assertGreaterEqual(hero["productionProgress"]["completed"], 1)
+
+        plan_by_p = {p["platform"]: p for p in plan["platforms"]}
+        sum_by_p = {s["platform"]: s for s in today_pub["platformSummary"]}
+        self.assertEqual(sum_by_p["toutiao"]["status"], "global_capped")
+        self.assertEqual(plan_by_p["toutiao"]["targetDay"], "hold_zero")
+        self.assertIsNone(plan_by_p["toutiao"]["primary"])
+        self.assertEqual(sum_by_p["wechat_mp"]["status"], "draft_pending")
+        self.assertEqual(sum_by_p["wechat_mp"]["publishedTodayCount"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

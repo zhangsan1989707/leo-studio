@@ -497,6 +497,208 @@ def _load_growth_daily_decisions(
     return out
 
 
+def _load_growth_opportunities_summary(
+    db_path: Path | None = None,
+    min_score: float = 60.0,
+    limit: int = 3,
+) -> dict[str, Any]:
+    """只读查询 Growth OS 达标增长机会数量与头部标题（无有效机会时安全返回 0）。"""
+    import sqlite3
+
+    target_db = db_path or (ROOT_DIR / "data" / "growth.sqlite3")
+    if not target_db.is_file():
+        return {"qualifiedCount": 0, "topTitles": []}
+    conn: sqlite3.Connection | None = None
+    try:
+        conn = sqlite3.connect(f"file:{target_db}?mode=ro", uri=True)
+        conn.row_factory = sqlite3.Row
+        cnt_row = conn.execute(
+            """
+            SELECT COUNT(*) AS cnt
+            FROM content_opportunities
+            WHERE status IN ('candidate', 'approved')
+              AND COALESCE(overall_score, 0) >= ?
+            """,
+            (float(min_score),),
+        ).fetchone()
+        qualified_cnt = int(cnt_row["cnt"]) if cnt_row else 0
+        rows = conn.execute(
+            """
+            SELECT title
+            FROM content_opportunities
+            WHERE status IN ('candidate', 'approved')
+              AND COALESCE(overall_score, 0) >= ?
+            ORDER BY overall_score DESC, created_at DESC
+            LIMIT ?
+            """,
+            (float(min_score), int(limit)),
+        ).fetchall()
+        top_titles = [str(r["title"]).strip() for r in rows if r["title"]]
+        return {"qualifiedCount": qualified_cnt, "topTitles": top_titles}
+    except Exception:
+        return {"qualifiedCount": 0, "topTitles": []}
+    finally:
+        if conn is not None:
+            try:
+                conn.close()
+            except Exception:
+                pass
+
+
+def _apply_global_quota_cap(
+    decisions_by_plat: dict[str, dict[str, Any]],
+    platform_order: list[str],
+    global_daily_max: int,
+) -> tuple[dict[str, dict[str, Any]], int, int, int]:
+    """强制执行全局配额优先于平台配额：平台建议总和超过全局上限时按序截断并注明原因。"""
+    budget = max(0, int(global_daily_max))
+    capped: dict[str, dict[str, Any]] = {}
+    raw_total = 0
+    effective_total = 0
+    for pid in platform_order:
+        src = dict(decisions_by_plat.get(pid) or {})
+        raw_rec = max(0, int(src.get("recommendedCount") or 0))
+        if str(src.get("decisionAction") or "") == "hold_zero":
+            raw_rec = 0
+        raw_total += raw_rec
+        eff_rec = min(raw_rec, budget)
+        budget -= eff_rec
+        effective_total += eff_rec
+        delta = raw_rec - eff_rec
+        src["rawRecommendedCount"] = raw_rec
+        src["recommendedCount"] = eff_rec
+        src["globalDailyMax"] = max(0, int(global_daily_max))
+        src["globalCapped"] = delta > 0
+        src["globalCappedDelta"] = delta
+        if delta > 0:
+            cap_note = f"受全局日上限（{max(0, int(global_daily_max))} 条）约束，原建议 {raw_rec} 条已缩减为 {eff_rec} 条"
+            old_rationale = str(src.get("rationaleSummary") or "").strip()
+            src["rationaleSummary"] = f"{cap_note}；{old_rationale}" if old_rationale else cap_note
+            if eff_rec == 0:
+                src["decisionAction"] = "global_capped"
+        capped[pid] = src
+    return capped, raw_total, effective_total, max(0, raw_total - effective_total)
+
+
+def _compute_platform_publish_status(
+    *,
+    pid: str,
+    name: str,
+    color: str,
+    dec: dict[str, Any],
+    pub_cnt: int,
+    draft_cnt: int,
+    sched_cnt: int,
+    ready_cnt: int,
+    window_text: str = "",
+) -> dict[str, Any]:
+    """统一后端状态计算器：输出完整状态码、视觉色阶、文案与脚注，前端只渲染不再二次判断。"""
+    unit = "篇" if pid in ("wechat_mp", "toutiao") else "条"
+    rec_cnt = max(0, int(dec.get("recommendedCount") or 0))
+    raw_rec_cnt = max(0, int(dec.get("rawRecommendedCount", rec_cnt) or 0))
+    hard_max = max(0, int(dec.get("hardMax", 1) or 0))
+    global_max = max(0, int(dec.get("globalDailyMax", 4) or 0))
+    dec_action = str(dec.get("decisionAction") or ("hold_zero" if rec_cnt == 0 else "publish"))
+    global_capped = bool(dec.get("globalCapped", False))
+    global_capped_delta = max(0, int(dec.get("globalCappedDelta", 0) or 0))
+    rationale = str(dec.get("rationaleSummary") or "").strip()
+
+    sched_total = draft_cnt + sched_cnt
+    total_today = pub_cnt + sched_total
+    remaining = max(0, rec_cnt - pub_cnt)
+    over_cap = max(0, pub_cnt - hard_max) if hard_max > 0 else 0
+
+    if hard_max > 0 and pub_cnt > hard_max:
+        st_code = "over_cap"
+        st_tone = "danger"
+        st_label = f"超上限（已发 {pub_cnt} / 上限 {hard_max}{unit}）"
+        st_expl = f"今日实际已发布 {pub_cnt}{unit}，超过平台日上限 {hard_max}{unit}（超出 {over_cap}{unit}），请勿继续补发。"
+        pct = 100
+    elif global_capped and rec_cnt == 0 and pub_cnt == 0:
+        st_code = "global_capped"
+        st_tone = "hold"
+        st_label = "全局受限 · 暂缓"
+        st_expl = rationale or f"受全局日上限（{global_max} 条）约束，今日暂缓发布。"
+        pct = 0
+    elif rec_cnt == 0 or dec_action == "hold_zero":
+        st_code = "hold_zero"
+        st_tone = "hold"
+        if pub_cnt > 0:
+            st_label = f"已实发 {pub_cnt}{unit} · 建议 0{unit}"
+            st_expl = f"今日策略为暂缓发布（建议 0{unit}），但检测到已实发 {pub_cnt}{unit}。"
+            pct = 100
+        else:
+            st_label = f"暂缓发布 · 建议 0{unit}"
+            st_expl = rationale or "当前无达标内容机会或受产能约束，今日暂缓发布。"
+            pct = 0
+    elif pub_cnt >= rec_cnt:
+        st_code = "done"
+        st_tone = "done"
+        st_label = f"今日已实发 {pub_cnt}/{rec_cnt}{unit}"
+        st_expl = f"今日建议发布 {rec_cnt}{unit}，已实际发布 {pub_cnt}{unit}，今日发布目标已完成。"
+        pct = 100
+    elif pub_cnt == 0 and sched_total > 0:
+        st_code = "draft_pending"
+        st_tone = "warn"
+        if draft_cnt > 0 and sched_cnt == 0:
+            st_label = f"草稿待发布 {draft_cnt} · 实发 0"
+            st_expl = f"已有 {draft_cnt}{unit}推入草稿箱，尚未实际群发（不计入今日实发完成量）。"
+        else:
+            st_label = f"已排/定时 {sched_total} · 实发 0"
+            st_expl = f"已有 {sched_total}{unit}处于定时/草稿待发布状态，尚未实际发布（不计入今日实发完成量）。"
+        pct = 0
+    elif 0 < pub_cnt < rec_cnt:
+        st_code = "partial"
+        st_tone = "warn"
+        st_label = f"已实发 {pub_cnt}/{rec_cnt}{unit} · 待发 {remaining}{unit}"
+        st_expl = f"今日已实发 {pub_cnt}{unit}，距离建议量 {rec_cnt}{unit} 还差 {remaining}{unit}。"
+        pct = min(99, max(1, round((pub_cnt / rec_cnt) * 100))) if rec_cnt > 0 else 0
+    else:
+        st_code = "pending"
+        st_tone = "todo"
+        st_label = f"待发 {rec_cnt}{unit} · 上限 {hard_max}{unit}"
+        st_expl = f"今日建议发布 {rec_cnt}{unit}（平台日上限 {hard_max}{unit}），当前可发库存 {ready_cnt}{unit}。"
+        pct = 0
+
+    foot_parts = [f"建议 {rec_cnt}", f"可发库存 {ready_cnt}", f"日上限 {hard_max}"]
+    if st_code in ("hold_zero", "global_capped") and rationale:
+        foot_parts.append(rationale)
+    elif window_text:
+        foot_parts.append(window_text)
+    foot_text = " · ".join(foot_parts)
+
+    return {
+        "platform": pid,
+        "name": name,
+        "color": color,
+        "unit": unit,
+        "count": total_today,
+        "publishedTodayCount": pub_cnt,
+        "draftTodayCount": draft_cnt,
+        "scheduledTodayCount": sched_total,
+        "remainingCount": remaining,
+        "overCapCount": over_cap,
+        "readyInventoryCount": ready_cnt,
+        "status": st_code,
+        "statusTone": st_tone,
+        "statusLabel": st_label,
+        "statusExplanation": st_expl,
+        "progressPct": pct,
+        "quotaFootText": foot_text,
+        "recommendedCount": rec_cnt,
+        "rawRecommendedCount": raw_rec_cnt,
+        "globalCapped": global_capped,
+        "globalCappedDelta": global_capped_delta,
+        "hardMax": hard_max,
+        "globalDailyMax": global_max,
+        "decisionAction": dec_action,
+        "decisionStatus": str(dec.get("decisionStatus") or "proposed"),
+        "decisionDate": str(dec.get("decisionDate") or ""),
+        "rationaleSummary": rationale,
+        "decisionSource": str(dec.get("decisionSource") or "growth_os"),
+    }
+
+
 def _build_daily_publishing_brief(
     *,
     platforms: list[dict[str, Any]],
@@ -687,100 +889,54 @@ def _build_daily_publishing_brief(
     scoped_today_items = today_items if active_filter == "all" else [x for x in today_items if x["platform"] == active_filter]
 
     # 统一决策数据源：严格从 Growth OS daily_publish_decisions + resource_constraints 读取
+    # 并强制执行「全局配额优先于平台配额」
     today_is_weekend = now_bjt.weekday() >= 5
     tomorrow_is_weekend = tomorrow_bjt_dt.weekday() >= 5
-    growth_decisions = _load_growth_daily_decisions(today_bjt, db_path=growth_db_path)
+    raw_growth_decisions = _load_growth_daily_decisions(today_bjt, db_path=growth_db_path)
+    all_plat_order = [p["id"] for p in platforms] or ["douyin", "wechat_channels", "wechat_mp", "toutiao"]
+    explicit_gmax = [
+        int(d["globalDailyMax"])
+        for d in raw_growth_decisions.values()
+        if d.get("decisionSource") != "growth_os_missing" and d.get("globalDailyMax") is not None
+    ]
+    global_daily_max = min(explicit_gmax) if explicit_gmax else int(
+        next(iter(raw_growth_decisions.values()), {}).get("globalDailyMax", 4)
+    )
+    growth_decisions, raw_rec_all, eff_rec_all, global_capped_all = _apply_global_quota_cap(
+        raw_growth_decisions,
+        all_plat_order,
+        global_daily_max,
+    )
 
     def _decision_for(pid: str) -> dict[str, Any]:
         return growth_decisions.get(pid) or {
             "decisionId": "",
             "decisionDate": today_bjt,
             "recommendedCount": 0,
+            "rawRecommendedCount": 0,
+            "globalCapped": False,
+            "globalCappedDelta": 0,
             "decisionAction": "hold_zero",
             "decisionStatus": "uninitialized",
             "rationaleSummary": "尚未生成 Growth OS 发布决策，默认零发观望。",
             "hardMax": 1,
             "softTargetMin": 0,
-            "globalDailyMax": 4,
+            "globalDailyMax": global_daily_max,
             "allowZeroPublish": True,
             "enabled": True,
             "decisionSource": "growth_os_missing",
         }
 
-    platform_summary: list[dict[str, Any]] = []
     today_done_by_plat: dict[str, int] = {}
-    total_rec_today = 0
-    global_daily_max = 4
+    today_counts_by_plat: dict[str, tuple[int, int, int]] = {}
     for p in platforms:
         pid = p["id"]
-        if active_filter != "all" and pid != active_filter:
-            continue
-        dec = _decision_for(pid)
-        rec_cnt = int(dec["recommendedCount"])
-        hard_max = int(dec["hardMax"])
-        global_daily_max = int(dec["globalDailyMax"])
-        dec_action = str(dec["decisionAction"])
-        total_rec_today += rec_cnt
-
         p_items = [x for x in today_items if x["platform"] == pid]
         pub_cnt = sum(1 for x in p_items if x["status"] == "published")
         draft_cnt = sum(1 for x in p_items if x["status"] == "draft_pushed")
         sched_cnt = sum(1 for x in p_items if x["status"] == "scheduled")
-        unit = "篇" if pid in ("wechat_mp", "toutiao") else "条"
-        done_cnt = pub_cnt + draft_cnt + sched_cnt
-        today_done_by_plat[pid] = done_cnt
-
-        if rec_cnt == 0 or dec_action == "hold_zero":
-            if done_cnt > 0:
-                st_code = "done"
-                st_label = f"已发 {done_cnt}{unit} · 建议 0{unit}（零发观望）"
-            else:
-                st_code = "hold_zero"
-                st_label = f"建议 0{unit}（零发观望）"
-        elif done_cnt >= rec_cnt:
-            st_code = "done" if pub_cnt >= rec_cnt else "scheduled"
-            if pub_cnt >= rec_cnt:
-                st_label = f"已发 {pub_cnt}/{rec_cnt}{unit}（达标）"
-            elif pub_cnt > 0:
-                st_label = f"已发 {pub_cnt} · 待发 {done_cnt - pub_cnt}（{done_cnt}/{rec_cnt}{unit}）"
-            else:
-                st_label = f"今日已排 {done_cnt}/{rec_cnt}{unit}"
-        elif done_cnt > 0:
-            st_code = "partial"
-            st_label = f"已进 {done_cnt}/{rec_cnt}{unit} · 还差 {rec_cnt - done_cnt}{unit}"
-        else:
-            st_code = "empty"
-            st_label = f"今日建议 {rec_cnt}{unit}（上限 {hard_max}{unit}）"
-
-        platform_summary.append({
-            "platform": pid,
-            "name": p["shortName"],
-            "color": p["color"],
-            "count": len(p_items),
-            "status": st_code,
-            "statusLabel": st_label,
-            "recommendedCount": rec_cnt,
-            "hardMax": hard_max,
-            "globalDailyMax": global_daily_max,
-            "decisionAction": dec_action,
-            "decisionStatus": dec["decisionStatus"],
-            "decisionDate": dec["decisionDate"],
-            "rationaleSummary": dec["rationaleSummary"],
-            "decisionSource": dec["decisionSource"],
-        })
-
-    if total_rec_today == 0:
-        cadence_tag = f"Growth OS 动态决策 · 今日零发观望（0/{global_daily_max}）"
-    else:
-        cadence_tag = f"Growth OS 动态决策 · 今日建议 {total_rec_today} 条（全局上限 {global_daily_max}）"
-
-    today_published = {
-        "dateBjt": today_bjt,
-        "dateLabel": f"{today_bjt}（北京时间 · 周{_WEEKDAYS_CN[now_bjt.weekday()]} · {cadence_tag}）",
-        "totalCount": len(scoped_today_items),
-        "platformSummary": platform_summary,
-        "items": scoped_today_items,
-    }
+        today_counts_by_plat[pid] = (pub_cnt, draft_cnt, sched_cnt)
+        today_done_by_plat[pid] = pub_cnt + draft_cnt + sched_cnt
 
     # ---------------- 2. 今日待办 / 零发观望 / 明日预排 (tomorrowPlan) ----------------
     dismissed_recs = ws_meta_dismiss.get("dismissedRecommendations") or []
@@ -816,9 +972,10 @@ def _build_daily_publishing_brief(
         rec_cnt = int(dec["recommendedCount"])
         hard_max = int(dec["hardMax"])
         unit = "篇" if pid in ("wechat_mp", "toutiao") else "条"
-        if rec_cnt == 0 or dec["decisionAction"] == "hold_zero":
-            lbl = f"今日 {today_bjt}（周{_WEEKDAYS_CN[now_bjt.weekday()]} · 零发观望 0/{hard_max}{unit}）"
-            return ("hold_zero", today_bjt, lbl, "零发观望", 0, 0, today_is_weekend)
+        if rec_cnt == 0 or dec["decisionAction"] in ("hold_zero", "global_capped"):
+            tag = "全局受限暂缓" if dec["decisionAction"] == "global_capped" else "零发观望"
+            lbl = f"今日 {today_bjt}（周{_WEEKDAYS_CN[now_bjt.weekday()]} · {tag} 0/{hard_max}{unit}）"
+            return ("hold_zero", today_bjt, lbl, tag, 0, 0, today_is_weekend)
         if done_cnt < rec_cnt:
             rem = rec_cnt - done_cnt
             lbl = f"今日 {today_bjt}（周{_WEEKDAYS_CN[now_bjt.weekday()]} · 建议发 {rec_cnt}{unit} / 上限 {hard_max}{unit}）"
@@ -1591,6 +1748,172 @@ def _build_daily_publishing_brief(
             "dismissedCount": _dismissed_count("toutiao"),
             "warning": "" if (tt_is_hold or tt_cands) else "当前 toutiao_articles/ 无待发独立文章，可前往「🗞️ 头条号」新建 1 篇",
         })
+
+    # 3. 统一后端计算各平台发布状态 + 首页增长驾驶舱 Hero（严格区分发布完成 vs 生产任务）
+    plan_by_plat = {tp["platform"]: tp for tp in tomorrow_platforms}
+    platform_summary: list[dict[str, Any]] = []
+    total_rec_scoped = 0
+    raw_rec_scoped = 0
+    global_capped_scoped = 0
+    total_pub_scoped = 0
+    total_draft_sched_scoped = 0
+    total_remaining_scoped = 0
+    pub_within_target_scoped = 0
+    prod_completed_scoped = 0
+    prod_pending_scoped = 0
+    recommend_plat_cnt = 0
+    hold_plat_cnt = 0
+    over_cap_plat_cnt = 0
+
+    for p in platforms:
+        pid = p["id"]
+        if active_filter != "all" and pid != active_filter:
+            continue
+        dec = _decision_for(pid)
+        pub_cnt, draft_cnt, sched_cnt = today_counts_by_plat.get(pid, (0, 0, 0))
+        tp = plan_by_plat.get(pid) or {}
+        ready_cnt = int(tp.get("pendingReadyCount") or 0)
+        window_text = str(tp.get("recommendedWindow") or "")
+        ps = _compute_platform_publish_status(
+            pid=pid,
+            name=p["shortName"],
+            color=p["color"],
+            dec=dec,
+            pub_cnt=pub_cnt,
+            draft_cnt=draft_cnt,
+            sched_cnt=sched_cnt,
+            ready_cnt=ready_cnt,
+            window_text=window_text,
+        )
+        platform_summary.append(ps)
+
+        rec_cnt = ps["recommendedCount"]
+        total_rec_scoped += rec_cnt
+        raw_rec_scoped += ps["rawRecommendedCount"]
+        global_capped_scoped += ps["globalCappedDelta"]
+        total_pub_scoped += pub_cnt
+        total_draft_sched_scoped += (draft_cnt + sched_cnt)
+        total_remaining_scoped += ps["remainingCount"]
+        pub_within_target_scoped += min(pub_cnt, rec_cnt)
+
+        if ps["status"] == "over_cap":
+            over_cap_plat_cnt += 1
+        if rec_cnt > 0:
+            recommend_plat_cnt += 1
+        else:
+            hold_plat_cnt += 1
+
+        # 生产任务进度：仅基于今日可执行槽位真实就绪态统计（已发/草稿/定时/成片就绪 vs 待渲染/待排版/选题）
+        if rec_cnt > 0:
+            already_produced = min(rec_cnt, pub_cnt + draft_cnt + sched_cnt)
+            need_more = max(0, rec_cnt - already_produced)
+            ready_from_plan = 0
+            if need_more > 0:
+                tp_slots = tp.get("slots") or []
+                if tp_slots:
+                    pending_cands = [s.get("candidate") for s in tp_slots if not s.get("done") and s.get("candidate")][:need_more]
+                elif tp.get("primary"):
+                    pending_cands = [tp.get("primary")][:need_more]
+                else:
+                    pending_cands = []
+                for cand in pending_cands:
+                    if str((cand or {}).get("readiness") or "") in ("ready", "scheduled"):
+                        ready_from_plan += 1
+            prod_completed_scoped += already_produced + ready_from_plan
+            prod_pending_scoped += max(0, need_more - ready_from_plan)
+
+    opp_summary = _load_growth_opportunities_summary(db_path=growth_db_path)
+    pub_pct = (
+        100
+        if (total_rec_scoped > 0 and total_remaining_scoped == 0)
+        else (round((pub_within_target_scoped / total_rec_scoped) * 100) if total_rec_scoped > 0 else (100 if total_pub_scoped > 0 else 0))
+    )
+    pub_label = f"已实发 {total_pub_scoped}/{total_rec_scoped}"
+    if total_draft_sched_scoped > 0:
+        pub_label += f" · 草稿/定时待发 {total_draft_sched_scoped}"
+
+    prod_total_scoped = prod_completed_scoped + prod_pending_scoped
+    prod_pct = round((prod_completed_scoped / prod_total_scoped) * 100) if prod_total_scoped > 0 else 0
+    prod_label = f"已就绪 {prod_completed_scoped}/{prod_total_scoped}" if prod_total_scoped > 0 else "今日无生产任务"
+
+    # 待办发布计数 = 今日草稿/定时待确认 + 今日待发布槽位
+    pending_action_cnt = total_draft_sched_scoped
+    for tp in tomorrow_platforms:
+        if tp.get("targetDay") != "today":
+            continue
+        tp_slots = tp.get("slots") or []
+        if tp_slots:
+            pending_action_cnt += sum(1 for s in tp_slots if not s.get("done") and s.get("candidate"))
+        elif tp.get("primary"):
+            pending_action_cnt += 1
+
+    summary_parts: list[str] = []
+    if over_cap_plat_cnt > 0:
+        over_names = "、".join(ps["name"] for ps in platform_summary if ps["status"] == "over_cap")
+        summary_parts.append(f"⚠️ {over_names}已超平台日上限，请停止继续补发")
+    if total_rec_scoped == 0:
+        summary_parts.append("今日 Growth OS 综合评估建议零发观望，无达标机会或受配额约束，不强行凑更")
+    else:
+        rec_names = "、".join(f"{ps['name']} {ps['recommendedCount']}{ps['unit']}" for ps in platform_summary if ps["recommendedCount"] > 0)
+        summary_parts.append(f"今日建议发布 {total_rec_scoped} 条（{rec_names}）")
+    if global_capped_scoped > 0:
+        capped_names = "、".join(ps["name"] for ps in platform_summary if ps["globalCapped"])
+        summary_parts.append(f"受全局上限 {global_daily_max} 条约束，已自动缩减 {global_capped_scoped} 条（{capped_names}）")
+    if hold_plat_cnt > 0 and total_rec_scoped > 0:
+        hold_names = "、".join(ps["name"] for ps in platform_summary if ps["recommendedCount"] == 0 and not ps["globalCapped"])
+        if hold_names:
+            summary_parts.append(f"{hold_names}今日暂缓发布")
+    if total_draft_sched_scoped > 0:
+        summary_parts.append(f"另有 {total_draft_sched_scoped} 条草稿/定时内容待人工确认发布（不计入实发进度）")
+    if opp_summary["qualifiedCount"] > 0 and opp_summary["topTitles"]:
+        summary_parts.append(f"当前储备 {opp_summary['qualifiedCount']} 个达标机会，优先关注「{opp_summary['topTitles'][0][:30]}」")
+    elif opp_summary["qualifiedCount"] == 0:
+        summary_parts.append("当前暂无达标新增机会（0 条），可按存量队列稳步执行")
+
+    decision_hero = {
+        "totalRecommendedCount": total_rec_scoped,
+        "rawRecommendedCount": raw_rec_scoped,
+        "globalDailyMax": global_daily_max,
+        "globalCappedCount": global_capped_scoped,
+        "pendingActionCount": pending_action_cnt,
+        "qualifiedOpportunitiesCount": opp_summary["qualifiedCount"],
+        "topOpportunityTitles": opp_summary["topTitles"],
+        "publishProgress": {
+            "published": total_pub_scoped,
+            "recommended": total_rec_scoped,
+            "draftScheduled": total_draft_sched_scoped,
+            "remaining": total_remaining_scoped,
+            "pct": pub_pct,
+            "label": pub_label,
+        },
+        "productionProgress": {
+            "completed": prod_completed_scoped,
+            "pending": prod_pending_scoped,
+            "total": prod_total_scoped,
+            "pct": prod_pct,
+            "label": prod_label,
+        },
+        "recommendPlatformCount": recommend_plat_cnt,
+        "holdPlatformCount": hold_plat_cnt,
+        "overCapPlatformCount": over_cap_plat_cnt,
+        "systemSummary": "；".join(summary_parts) + "。",
+    }
+
+    if total_rec_scoped == 0:
+        cadence_tag = f"Growth OS 动态决策 · 今日零发观望（0/{global_daily_max}）"
+    elif global_capped_scoped > 0:
+        cadence_tag = f"Growth OS 动态决策 · 今日可执行 {total_rec_scoped} 条（受全局上限 {global_daily_max} 约束，原建议 {raw_rec_scoped} 条）"
+    else:
+        cadence_tag = f"Growth OS 动态决策 · 今日建议 {total_rec_scoped} 条（全局上限 {global_daily_max}）"
+
+    today_published = {
+        "dateBjt": today_bjt,
+        "dateLabel": f"{today_bjt}（北京时间 · 周{_WEEKDAYS_CN[now_bjt.weekday()]} · {cadence_tag}）",
+        "totalCount": len(scoped_today_items),
+        "platformSummary": platform_summary,
+        "items": scoped_today_items,
+        "decisionHero": decision_hero,
+    }
 
     has_today_rec = any(p.get("targetDay") == "today" for p in tomorrow_platforms)
     has_tomorrow_rec = any(p.get("targetDay") == "tomorrow" for p in tomorrow_platforms)

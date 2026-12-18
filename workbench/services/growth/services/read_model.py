@@ -16,9 +16,11 @@ from typing import Any, Dict, List, Optional, Union
 
 from ..constants import PLATFORM_SET
 from ..db import GrowthDB
-from ..repo import DecisionRepo
+from ..repo import DecisionRepo, ExperimentRepo
 from .backup_restore import GrowthBackupManager
 from .calibration_audit import run_clean_calibration_audit
+from .experiment_engine import FORMAL_WIN_RATIO, VALID_OBS_WINDOWS
+from .experiment_lifecycle_service import PLATFORM_PRIMARY_METRIC_WHITELIST
 
 PLATFORMS_ORDER = ("douyin", "wechat_channels", "wechat_mp", "toutiao")
 
@@ -28,6 +30,61 @@ PLATFORM_LABELS = {
     "wechat_mp": "公众号",
     "toutiao": "头条号",
 }
+
+_LIFECYCLE_REQUIRED_TABLES = (
+    "experiment_evaluations",
+    "experiment_conclusions",
+    "experiment_events",
+)
+
+
+def _has_experiment_lifecycle_tables(conn: Any) -> bool:
+    """Return True iff S1.3.1 (0002) experiment lifecycle tables exist in the DB."""
+    rows = conn.execute(
+        """
+        SELECT name FROM sqlite_master
+        WHERE type = 'table'
+          AND name IN ('experiment_evaluations', 'experiment_conclusions', 'experiment_events')
+        """
+    ).fetchall()
+    found = {str(r["name"]) for r in rows}
+    return all(tbl in found for tbl in _LIFECYCLE_REQUIRED_TABLES)
+
+
+def _safe_json_loads(raw: Optional[str], default: Any = None) -> Any:
+    if not raw:
+        return default
+    try:
+        return json.loads(raw)
+    except Exception:
+        return default
+
+
+def get_growth_experiment_metric_policy() -> Dict[str, Any]:
+    """Return S1.3.1 platform primary-metric whitelist and formal evaluation parameters."""
+    platforms_payload: Dict[str, Any] = {}
+    for plat in PLATFORMS_ORDER:
+        specs = PLATFORM_PRIMARY_METRIC_WHITELIST.get(plat, {})
+        platforms_payload[plat] = {
+            "label": PLATFORM_LABELS.get(plat, plat),
+            "restricted": len(specs) == 0,
+            "metrics": [
+                {
+                    "name": spec.name,
+                    "category": spec.category,
+                    "formula": spec.formula,
+                    "min_coverage_threshold": spec.min_coverage_threshold,
+                    "applicable_scope": spec.applicable_scope,
+                    "null_handling": spec.null_handling,
+                }
+                for spec in specs.values()
+            ],
+        }
+    return {
+        "formal_win_ratio": FORMAL_WIN_RATIO,
+        "valid_obs_windows": sorted(VALID_OBS_WINDOWS),
+        "platforms": platforms_payload,
+    }
 
 
 def _normalize_platform_filter(platform: Optional[str]) -> Optional[str]:
@@ -436,10 +493,17 @@ def get_growth_tracks_and_experiments(
 ) -> Dict[str, Any]:
     """Return per-platform track lifecycle states and controlled experiments."""
     plat_filter = _normalize_platform_filter(platform)
+    policy = get_growth_experiment_metric_policy()
     if not db.db_path.is_file():
-        return {"tracks": [], "experiments": []}
+        return {
+            "tracks": [],
+            "experiments": [],
+            "lifecycle_ready": False,
+            "metric_policy": policy,
+        }
 
     with db.read_conn() as conn:
+        lifecycle_ready = _has_experiment_lifecycle_tables(conn)
         if plat_filter:
             track_rows = conn.execute(
                 """
@@ -455,9 +519,7 @@ def get_growth_tracks_and_experiments(
             ).fetchall()
             exp_rows = conn.execute(
                 """
-                SELECT experiment_id, name, hypothesis, platform, variable_name,
-                       control_desc, treatment_desc, primary_metric, status,
-                       start_at, end_at, min_sample_per_arm, created_at
+                SELECT *
                 FROM experiments
                 WHERE platform = ?
                 ORDER BY created_at DESC
@@ -477,9 +539,7 @@ def get_growth_tracks_and_experiments(
             ).fetchall()
             exp_rows = conn.execute(
                 """
-                SELECT experiment_id, name, hypothesis, platform, variable_name,
-                       control_desc, treatment_desc, primary_metric, status,
-                       start_at, end_at, min_sample_per_arm, created_at
+                SELECT *
                 FROM experiments
                 ORDER BY created_at DESC
                 """
@@ -499,7 +559,7 @@ def get_growth_tracks_and_experiments(
                 """
                 SELECT arm, COUNT(DISTINCT pub_id) AS unique_pubs
                 FROM experiment_assignments
-                WHERE experiment_id = ? AND pub_id IS NOT NULL
+                WHERE experiment_id = ? AND pub_id IS NOT NULL AND assignment_status != 'excluded'
                 GROUP BY arm
                 """,
                 (item["experiment_id"],),
@@ -507,7 +567,147 @@ def get_growth_tracks_and_experiments(
             item["arm_samples"] = {str(a["arm"]): int(a["unique_pubs"]) for a in arm_counts}
             experiments.append(item)
 
-    return {"tracks": tracks, "experiments": experiments}
+    return {
+        "tracks": tracks,
+        "experiments": experiments,
+        "lifecycle_ready": lifecycle_ready,
+        "metric_policy": policy,
+    }
+
+
+def get_growth_experiment_detail(
+    db: GrowthDB,
+    *,
+    experiment_id: str,
+) -> Optional[Dict[str, Any]]:
+    """Return full S1.3.2 experiment lifecycle detail (gracefully supports 0001 and 0002 schemas)."""
+    if not db.db_path.is_file():
+        return None
+
+    exp_repo = ExperimentRepo(db)
+    with db.read_conn() as conn:
+        row = conn.execute(
+            "SELECT * FROM experiments WHERE experiment_id = ?",
+            (experiment_id,),
+        ).fetchone()
+        if row is None:
+            return None
+
+        lifecycle_ready = _has_experiment_lifecycle_tables(conn)
+        exp = dict(row)
+        exp["platform_label"] = PLATFORM_LABELS.get(exp["platform"], exp["platform"])
+        exp["secondary_metrics"] = _safe_json_loads(exp.get("secondary_metrics_json"), [])
+        exp["guardrail_metrics"] = _safe_json_loads(exp.get("guardrail_metrics_json"), [])
+
+        asgn_rows = conn.execute(
+            """
+            SELECT ea.*,
+                   cp.title AS publication_title,
+                   cp.published_at AS publication_published_at,
+                   cp.platform_item_id AS platform_item_id,
+                   s.obs_window AS bound_obs_window,
+                   s.captured_at AS bound_snapshot_captured_at,
+                   s.views AS snap_views,
+                   s.reads AS snap_reads,
+                   s.completion_rate AS snap_completion_rate,
+                   s.new_followers AS snap_new_followers
+            FROM experiment_assignments ea
+            LEFT JOIN content_publications cp ON cp.pub_id = ea.pub_id
+            LEFT JOIN publication_metrics_snapshots s ON s.snapshot_id = ea.obs_snapshot_id
+            WHERE ea.experiment_id = ?
+            ORDER BY ea.assignment_id DESC
+            """,
+            (experiment_id,),
+        ).fetchall()
+        assignments = [dict(r) for r in asgn_rows]
+
+        sample_counts = exp_repo.get_sample_counts(experiment_id, conn=conn)
+
+        evaluations: List[Dict[str, Any]] = []
+        conclusions: List[Dict[str, Any]] = []
+        events: List[Dict[str, Any]] = []
+        if lifecycle_ready:
+            eval_rows = conn.execute(
+                """
+                SELECT * FROM experiment_evaluations
+                WHERE experiment_id = ?
+                ORDER BY evaluated_at DESC, evaluation_id DESC
+                """,
+                (experiment_id,),
+            ).fetchall()
+            for er in eval_rows:
+                item = dict(er)
+                item["is_interim"] = bool(item.get("is_interim"))
+                item["statistical_summary"] = _safe_json_loads(item.get("statistical_summary_json"), {})
+                evaluations.append(item)
+
+            conc_rows = conn.execute(
+                """
+                SELECT * FROM experiment_conclusions
+                WHERE experiment_id = ?
+                ORDER BY created_at DESC, conclusion_id DESC
+                """,
+                (experiment_id,),
+            ).fetchall()
+            conclusions = [dict(cr) for cr in conc_rows]
+
+            event_rows = conn.execute(
+                """
+                SELECT * FROM experiment_events
+                WHERE experiment_id = ?
+                ORDER BY event_id DESC
+                """,
+                (experiment_id,),
+            ).fetchall()
+            for evr in event_rows:
+                item = dict(evr)
+                item["payload"] = _safe_json_loads(item.get("payload_json"), {})
+                events.append(item)
+
+        elig_rows = conn.execute(
+            """
+            SELECT cp.pub_id,
+                   cp.content_id,
+                   cp.platform,
+                   cp.title,
+                   cp.published_at,
+                   (SELECT COUNT(*)
+                    FROM publication_metrics_snapshots s
+                    WHERE s.pub_id = cp.pub_id) AS snapshot_count,
+                   (SELECT s.snapshot_id
+                    FROM publication_metrics_snapshots s
+                    WHERE s.pub_id = cp.pub_id
+                    ORDER BY s.captured_at DESC, s.snapshot_id DESC
+                    LIMIT 1) AS latest_snapshot_id,
+                   (SELECT s.obs_window
+                    FROM publication_metrics_snapshots s
+                    WHERE s.pub_id = cp.pub_id
+                    ORDER BY s.captured_at DESC, s.snapshot_id DESC
+                    LIMIT 1) AS latest_obs_window
+            FROM content_publications cp
+            WHERE cp.platform = ?
+              AND NOT EXISTS (
+                  SELECT 1 FROM experiment_assignments ea
+                  WHERE ea.experiment_id = ? AND ea.pub_id = cp.pub_id
+              )
+            ORDER BY cp.published_at DESC, cp.pub_id DESC
+            LIMIT 40
+            """,
+            (exp["platform"], experiment_id),
+        ).fetchall()
+        eligible_publications = [dict(r) for r in elig_rows]
+
+    return {
+        "experiment": exp,
+        "lifecycle_ready": lifecycle_ready,
+        "metric_policy": get_growth_experiment_metric_policy(),
+        "sample_counts": sample_counts,
+        "assignments": assignments,
+        "evaluations": evaluations,
+        "conclusions": conclusions,
+        "events": events,
+        "eligible_publications": eligible_publications,
+    }
 
 
 def get_growth_calibration_summary(

@@ -5,7 +5,9 @@ import type {
   GrowthBaselineRow,
   GrowthCalibrationResponse,
   GrowthDecisionSummary,
+  GrowthExperimentDetailResponse,
   GrowthExperimentItem,
+  GrowthExperimentMetricPolicy,
   GrowthOpportunityItem,
   GrowthOverviewResponse,
   GrowthSignalItem,
@@ -60,11 +62,30 @@ function actionLabel(action?: string): string {
 }
 
 function statusBadgeClass(status?: string): string {
-  if (status === 'approved' || status === 'executed' || status === 'running' || status === 'validated') {
+  if (
+    status === 'approved' ||
+    status === 'executed' ||
+    status === 'running' ||
+    status === 'validated' ||
+    status === 'completed' ||
+    status === 'applied' ||
+    status === 'observed_valid'
+  ) {
     return 'badge-ok';
   }
-  if (status === 'rejected' || status === 'expired' || status === 'aborted' || status === 'abandoned') {
+  if (
+    status === 'rejected' ||
+    status === 'expired' ||
+    status === 'aborted' ||
+    status === 'abandoned' ||
+    status === 'stopped' ||
+    status === 'invalidated' ||
+    status === 'excluded'
+  ) {
     return 'badge-err';
+  }
+  if (status === 'pending_review' || status === 'superseded') {
+    return 'badge-warn';
   }
   return 'badge-neutral';
 }
@@ -83,6 +104,12 @@ function statusLabel(status?: string): string {
       return '已过期';
     case 'pending':
       return '待处理';
+    case 'pending_review':
+      return '待复核';
+    case 'applied':
+      return '已采纳执行';
+    case 'superseded':
+      return '已被替代';
     case 'candidate':
       return '候选';
     case 'testing':
@@ -99,8 +126,20 @@ function statusLabel(status?: string): string {
       return '进行中';
     case 'completed':
       return '已完成';
+    case 'stopped':
+      return '已提前停止';
+    case 'invalidated':
+      return '已作废';
     case 'aborted':
       return '已中止';
+    case 'enrolled':
+      return '已入组';
+    case 'published':
+      return '已发布';
+    case 'observed_valid':
+      return '有效观测';
+    case 'excluded':
+      return '已剔除';
     case 'promising':
       return '潜力观察';
     case 'validated':
@@ -181,14 +220,22 @@ function lengthBucketLabel(bucket?: string): string {
   }
 }
 
-function obsWindowLabel(win?: string): string {
+function obsWindowLabel(win?: string | null): string {
   switch (win) {
+    case 't_6h':
+      return '6小时 (t_6h)';
+    case 't_24h':
     case '24h':
       return '24小时';
+    case 't_72h':
     case '72h':
       return '72小时';
+    case 't_7d':
     case '7d':
       return '7天';
+    case 't_14d':
+      return '14天';
+    case 't_30d':
     case '30d':
       return '30天';
     case 'latest':
@@ -227,8 +274,62 @@ function metricLabel(metric?: string): string {
       return '净涨粉';
     case 'completion_rate':
       return '完播率';
+    case 'video_engagement_rate':
+      return '视频互动率';
+    case 'article_engagement_rate':
+      return '图文互动率';
     default:
       return metric || '--';
+  }
+}
+
+function verdictLabel(verdict?: string | null): string {
+  switch (verdict) {
+    case 'win':
+    case 'treatment_wins':
+      return '实验组胜出';
+    case 'loss':
+    case 'control_wins':
+      return '对照组胜出';
+    case 'inconclusive':
+      return '无显著差异';
+    case 'insufficient_sample':
+      return '样本不足';
+    case 'invalid':
+      return '实验无效';
+    default:
+      return verdict || '--';
+  }
+}
+
+function eventTypeLabel(eventType?: string): string {
+  switch (eventType) {
+    case 'experiment_created':
+      return '创建实验';
+    case 'experiment_started':
+      return '启动实验';
+    case 'experiment_completed':
+      return '完成实验';
+    case 'experiment_stopped':
+      return '提前停止';
+    case 'experiment_invalidated':
+      return '作废实验';
+    case 'sample_assigned':
+      return '分配样本';
+    case 'sample_excluded':
+      return '剔除样本';
+    case 'evaluation_recorded':
+      return '记录评估';
+    case 'conclusion_created':
+      return '生成结论';
+    case 'adoption_reviewed':
+      return '结论复核 (DB触发)';
+    case 'adoption_applied':
+      return '采纳执行 (DB触发)';
+    case 'adoption_superseded':
+      return '结论替代 (DB触发)';
+    default:
+      return eventType || '--';
   }
 }
 
@@ -332,6 +433,8 @@ export const GrowthOSView: React.FC = () => {
   const [opportunities, setOpportunities] = useState<GrowthOpportunityItem[]>([]);
   const [tracks, setTracks] = useState<GrowthTrackStateItem[]>([]);
   const [experiments, setExperiments] = useState<GrowthExperimentItem[]>([]);
+  const [lifecycleReady, setLifecycleReady] = useState<boolean>(true);
+  const [metricPolicy, setMetricPolicy] = useState<GrowthExperimentMetricPolicy | null>(null);
   const [calibration, setCalibration] = useState<GrowthCalibrationResponse | null>(null);
 
   const [activeSnapshot, setActiveSnapshot] = useState<GrowthSnapshotDetailResponse | null>(null);
@@ -345,15 +448,36 @@ export const GrowthOSView: React.FC = () => {
   const [promoCompetition, setPromoCompetition] = useState<number>(35);
   const [promoAngle, setPromoAngle] = useState<string>('');
 
-  // Stage 4: Create Controlled Experiment inline form
+  // Stage 4 + S1.3.2: Create Controlled Experiment inline form
   const [expFormOpen, setExpFormOpen] = useState<boolean>(false);
   const [expName, setExpName] = useState<string>('');
   const [expPlatform, setExpPlatform] = useState<string>('douyin');
   const [expVariable, setExpVariable] = useState<string>('前3秒开场钩子');
   const [expMetric, setExpMetric] = useState<string>('views');
+  const [expHypothesis, setExpHypothesis] = useState<string>('');
   const [expControl, setExpControl] = useState<string>('');
   const [expTreatment, setExpTreatment] = useState<string>('');
   const [expMinSample, setExpMinSample] = useState<number>(5);
+  const [expInitStatus, setExpInitStatus] = useState<'draft' | 'running'>('running');
+
+  // S1.3.2: Experiment Lifecycle Workbench Panel state
+  const [activeExpDetail, setActiveExpDetail] = useState<GrowthExperimentDetailResponse | null>(null);
+  const [expDetailLoading, setExpDetailLoading] = useState<boolean>(false);
+  const [lifecycleActor, setLifecycleActor] = useState<string>('leo');
+  const [stopReasonInput, setStopReasonInput] = useState<string>('');
+  const [assignArm, setAssignArm] = useState<'control' | 'treatment'>('treatment');
+  const [assignPubId, setAssignPubId] = useState<string>('');
+  const [assignBindLatestSnap, setAssignBindLatestSnap] = useState<boolean>(true);
+  const [excludeTargetId, setExcludeTargetId] = useState<number | null>(null);
+  const [excludeReason, setExcludeReason] = useState<string>('');
+  const [evalWindow, setEvalWindow] = useState<string>('t_72h');
+  const [evalInterim, setEvalInterim] = useState<boolean>(true);
+  const [evalWinRatio, setEvalWinRatio] = useState<number>(1.3);
+  const [concEvalId, setConcEvalId] = useState<string>('');
+  const [concVerdict, setConcVerdict] = useState<'treatment_wins' | 'control_wins' | 'inconclusive' | 'invalid'>('treatment_wins');
+  const [concConfidence, setConcConfidence] = useState<'low' | 'medium' | 'high'>('medium');
+  const [concSummary, setConcSummary] = useState<string>('');
+  const [concAction, setConcAction] = useState<string>('');
 
   const loadAll = useCallback(async (plat: string) => {
     setLoading(true);
@@ -373,6 +497,12 @@ export const GrowthOSView: React.FC = () => {
       setOpportunities(sig.opportunities || []);
       setTracks(te.tracks || []);
       setExperiments(te.experiments || []);
+      if (typeof te.lifecycle_ready === 'boolean') {
+        setLifecycleReady(te.lifecycle_ready);
+      }
+      if (te.metric_policy) {
+        setMetricPolicy(te.metric_policy);
+      }
     } catch (err: any) {
       setError(err?.message || '加载增长决策系统数据失败');
     } finally {
@@ -383,6 +513,19 @@ export const GrowthOSView: React.FC = () => {
   useEffect(() => {
     loadAll(platform);
   }, [platform, loadAll]);
+
+  useEffect(() => {
+    if (!metricPolicy) return;
+    const platPolicy = metricPolicy.platforms[expPlatform];
+    if (!platPolicy || platPolicy.metrics.length === 0) {
+      setExpMetric('');
+      return;
+    }
+    const allowedNames = platPolicy.metrics.map((m) => m.name);
+    if (!allowedNames.includes(expMetric)) {
+      setExpMetric(allowedNames[0]);
+    }
+  }, [expPlatform, metricPolicy, expMetric]);
 
   useEffect(() => {
     if (tab === 'calibration' && !calibration) {
@@ -402,6 +545,32 @@ export const GrowthOSView: React.FC = () => {
     } finally {
       setSnapshotLoading(false);
     }
+  };
+
+  const openExperimentDetail = async (experimentId: string) => {
+    setExpDetailLoading(true);
+    setError(null);
+    try {
+      const detail = await api.getGrowthExperimentDetail(experimentId);
+      setActiveExpDetail(detail);
+      setExcludeTargetId(null);
+      setExcludeReason('');
+      setStopReasonInput('');
+      setAssignPubId(detail.eligible_publications[0]?.pub_id || '');
+      if (detail.evaluations.length > 0) {
+        setConcEvalId(detail.evaluations[0].evaluation_id);
+      } else {
+        setConcEvalId('');
+      }
+    } catch (err: any) {
+      setError(err?.message || '加载实验生命周期详情失败');
+    } finally {
+      setExpDetailLoading(false);
+    }
+  };
+
+  const refreshActiveExperiment = async (experimentId: string) => {
+    await Promise.all([loadAll(platform), openExperimentDetail(experimentId)]);
   };
 
   const handleSync = async () => {
@@ -499,26 +668,179 @@ export const GrowthOSView: React.FC = () => {
   };
 
   const submitCreateExperiment = async () => {
-    if (!expName.trim() || !expVariable.trim()) return;
+    if (!expName.trim() || !expVariable.trim() || !expMetric) return;
     setBusyAction('experiment');
+    setError(null);
     try {
       const res = await api.createGrowthExperiment({
         name: expName.trim(),
         platform: expPlatform,
         variable_name: expVariable.trim(),
         primary_metric: expMetric,
+        hypothesis: expHypothesis.trim() || undefined,
         control_desc: expControl.trim() || undefined,
         treatment_desc: expTreatment.trim() || undefined,
         min_sample_per_arm: expMinSample,
+        status: expInitStatus,
+        actor: lifecycleActor.trim() || 'workbench_ui',
       });
       showToast(`🧪 已创建受控实验：${res.experiment.name}`);
       setExpFormOpen(false);
       setExpName('');
+      setExpHypothesis('');
       setExpControl('');
       setExpTreatment('');
-      await loadAll(platform);
+      await refreshActiveExperiment(res.experiment.experiment_id);
     } catch (err: any) {
       setError(err?.message || '创建受控实验失败');
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const handleExperimentTransition = async (
+    experimentId: string,
+    action: 'start' | 'complete' | 'stop' | 'invalidate'
+  ) => {
+    if ((action === 'stop' || action === 'invalidate') && !stopReasonInput.trim()) {
+      setError('提前停止或作废实验必须填写原因（stop_reason）');
+      return;
+    }
+    setBusyAction(`exp-trans:${action}`);
+    setError(null);
+    try {
+      const res = await api.transitionGrowthExperiment(experimentId, {
+        action,
+        actor: lifecycleActor.trim() || 'workbench_ui',
+        stop_reason: stopReasonInput.trim() || undefined,
+      });
+      showToast(`✅ 实验状态已更新为「${statusLabel(res.experiment.status)}」`);
+      await refreshActiveExperiment(experimentId);
+    } catch (err: any) {
+      setError(err?.message || '更新实验状态失败');
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const handleAssignSample = async () => {
+    if (!activeExpDetail || !assignPubId) return;
+    const pub = activeExpDetail.eligible_publications.find((p) => p.pub_id === assignPubId);
+    setBusyAction('exp-assign');
+    setError(null);
+    try {
+      await api.assignGrowthExperimentSample(activeExpDetail.experiment.experiment_id, {
+        arm: assignArm,
+        pub_id: assignPubId,
+        content_id: pub?.content_id || undefined,
+        obs_snapshot_id: assignBindLatestSnap && pub?.latest_snapshot_id ? pub.latest_snapshot_id : undefined,
+        actor: lifecycleActor.trim() || 'workbench_ui',
+      });
+      showToast(`✅ 样本已分配至${assignArm === 'treatment' ? '实验组' : '对照组'}`);
+      await refreshActiveExperiment(activeExpDetail.experiment.experiment_id);
+    } catch (err: any) {
+      setError(err?.message || '分配实验样本失败');
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const handleExcludeSample = async (assignmentId: number) => {
+    if (!activeExpDetail || !excludeReason.trim()) {
+      setError('剔除样本必须填写原因');
+      return;
+    }
+    setBusyAction(`exp-excl:${assignmentId}`);
+    setError(null);
+    try {
+      await api.excludeGrowthExperimentSample(activeExpDetail.experiment.experiment_id, assignmentId, {
+        exclusion_reason: excludeReason.trim(),
+        actor: lifecycleActor.trim() || 'workbench_ui',
+      });
+      showToast(`✅ 样本 #${assignmentId} 已剔除并写入审计事件`);
+      setExcludeTargetId(null);
+      setExcludeReason('');
+      await refreshActiveExperiment(activeExpDetail.experiment.experiment_id);
+    } catch (err: any) {
+      setError(err?.message || '剔除样本失败');
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const handleEvaluateExperiment = async () => {
+    if (!activeExpDetail) return;
+    setBusyAction('exp-eval');
+    setError(null);
+    try {
+      const formalRatio = activeExpDetail.metric_policy.formal_win_ratio || 1.3;
+      const res = await api.evaluateGrowthExperiment(activeExpDetail.experiment.experiment_id, {
+        obs_window: evalWindow,
+        is_interim: evalInterim,
+        win_ratio: evalInterim ? evalWinRatio : formalRatio,
+        actor: lifecycleActor.trim() || 'workbench_ui',
+      });
+      showToast(
+        `📊 已记录${evalInterim ? '中期' : '正式'}评估（${obsWindowLabel(res.evaluation.obs_window)}）`
+      );
+      await refreshActiveExperiment(activeExpDetail.experiment.experiment_id);
+    } catch (err: any) {
+      setError(err?.message || '执行实验评估失败');
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const handleCreateConclusion = async () => {
+    if (!activeExpDetail || !concEvalId || !concSummary.trim() || !concAction.trim()) {
+      setError('创建结论需选择关联评估并填写摘要与建议动作');
+      return;
+    }
+    setBusyAction('exp-conc');
+    setError(null);
+    try {
+      await api.createGrowthExperimentConclusion(activeExpDetail.experiment.experiment_id, {
+        evaluation_id: concEvalId,
+        verdict: concVerdict,
+        confidence_level: concConfidence,
+        summary: concSummary.trim(),
+        recommended_action: concAction.trim(),
+        actor: lifecycleActor.trim() || 'workbench_ui',
+      });
+      showToast('✅ 已生成实验结论（待复核）');
+      setConcSummary('');
+      setConcAction('');
+      await refreshActiveExperiment(activeExpDetail.experiment.experiment_id);
+    } catch (err: any) {
+      setError(err?.message || '创建实验结论失败');
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const handleConclusionAdoption = async (
+    conclusionId: string,
+    action: 'review' | 'apply' | 'supersede',
+    decision?: 'approved' | 'rejected'
+  ) => {
+    if (!activeExpDetail) return;
+    const actor = lifecycleActor.trim();
+    if (!actor) {
+      setError('请先填写操作责任人（actor）');
+      return;
+    }
+    setBusyAction(`conc-adopt:${conclusionId}:${action}`);
+    setError(null);
+    try {
+      const res = await api.updateGrowthConclusionAdoption(conclusionId, {
+        action,
+        decision,
+        actor,
+      });
+      showToast(`✅ 结论状态已流转为「${statusLabel(res.conclusion.adoption_status)}」`);
+      await refreshActiveExperiment(activeExpDetail.experiment.experiment_id);
+    } catch (err: any) {
+      setError(err?.message || '更新结论采纳状态失败');
     } finally {
       setBusyAction(null);
     }
@@ -1122,12 +1444,24 @@ export const GrowthOSView: React.FC = () => {
                 )}
               </div>
 
+              {!lifecycleReady && (
+                <div className="card p-12" style={{ borderColor: 'rgba(245,158,11,0.45)' }}>
+                  <div className="text-xs">
+                    <span className="badge badge-warn">仅只读兼容模式</span>{' '}
+                    当前数据库仍为 <code>v0001</code>，尚未迁移实验生命周期表（<code>0002</code>）。
+                    现有实验与样本可正常查看；创建实验、评估记录、结论审批与审计写入将在完成迁移后自动启用。
+                  </div>
+                </div>
+              )}
+
               <div className="card p-16">
                 <div className="flex justify-between items-center mb-8">
                   <div className="fw-strong">受控内容实验（{experiments.length}）</div>
                   <button
                     className={`btn btn-sm ${expFormOpen ? '' : 'btn-primary'}`}
                     onClick={() => setExpFormOpen((v) => !v)}
+                    disabled={!lifecycleReady}
+                    title={!lifecycleReady ? '需先升级至 0002 数据库结构' : undefined}
                   >
                     {expFormOpen ? '收起表单' : '+ 新建受控实验'}
                   </button>
@@ -1135,86 +1469,132 @@ export const GrowthOSView: React.FC = () => {
 
                 {expFormOpen && (
                   <div className="card p-12 mb-12" style={{ background: 'rgba(255,255,255,0.03)' }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
-                      <div>
-                        <div className="text-xs text-muted mb-4">实验名称</div>
-                        <input
-                          className="input w-full"
-                          placeholder="如：抖音前3秒数据反差钩子测试"
-                          value={expName}
-                          onChange={(e) => setExpName(e.target.value)}
-                        />
-                      </div>
-                      <div>
-                        <div className="text-xs text-muted mb-4">隔离平台</div>
-                        <select
-                          className="input w-full"
-                          value={expPlatform}
-                          onChange={(e) => setExpPlatform(e.target.value)}
-                        >
-                          {PLATFORM_OPTIONS.filter((o) => o.id !== 'all').map((o) => (
-                            <option key={o.id} value={o.id}>
-                              {o.label}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                      <div>
-                        <div className="text-xs text-muted mb-4">测试变量</div>
-                        <input
-                          className="input w-full"
-                          placeholder="如：前3秒开场钩子"
-                          value={expVariable}
-                          onChange={(e) => setExpVariable(e.target.value)}
-                        />
-                      </div>
-                      <div>
-                        <div className="text-xs text-muted mb-4">主指标</div>
-                        <select
-                          className="input w-full"
-                          value={expMetric}
-                          onChange={(e) => setExpMetric(e.target.value)}
-                        >
-                          <option value="views">播放量</option>
-                          <option value="reads">阅读量</option>
-                          <option value="new_followers">净涨粉</option>
-                          <option value="completion_rate">完播率</option>
-                        </select>
-                      </div>
-                      <div>
-                        <div className="text-xs text-muted mb-4">每组最小样本 (≥3)</div>
-                        <input
-                          type="number"
-                          className="input w-full"
-                          min={3}
-                          value={expMinSample}
-                          onChange={(e) => setExpMinSample(Number(e.target.value))}
-                        />
-                      </div>
-                    </div>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 8 }}>
-                      <input
-                        className="input w-full"
-                        placeholder="对照组说明（原有做法）"
-                        value={expControl}
-                        onChange={(e) => setExpControl(e.target.value)}
-                      />
-                      <input
-                        className="input w-full"
-                        placeholder="实验组说明（新方案）"
-                        value={expTreatment}
-                        onChange={(e) => setExpTreatment(e.target.value)}
-                      />
-                    </div>
-                    <div className="flex justify-end mt-12">
-                      <button
-                        className="btn btn-primary btn-sm"
-                        disabled={busyAction === 'experiment' || !expName.trim() || !expVariable.trim()}
-                        onClick={submitCreateExperiment}
-                      >
-                        {busyAction === 'experiment' ? '创建中...' : '确认创建实验'}
-                      </button>
-                    </div>
+                    {(() => {
+                      const platPol = metricPolicy?.platforms?.[expPlatform];
+                      const allowedMetrics = platPol?.metrics || [];
+                      const isRestricted = Boolean(platPol?.restricted);
+                      return (
+                        <>
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 10 }}>
+                            <div>
+                              <div className="text-xs text-muted mb-4">实验名称</div>
+                              <input
+                                className="input w-full"
+                                placeholder="如：抖音前3秒数据反差钩子测试"
+                                value={expName}
+                                onChange={(e) => setExpName(e.target.value)}
+                              />
+                            </div>
+                            <div>
+                              <div className="text-xs text-muted mb-4">隔离平台</div>
+                              <select
+                                className="input w-full"
+                                value={expPlatform}
+                                onChange={(e) => setExpPlatform(e.target.value)}
+                              >
+                                {PLATFORM_OPTIONS.filter((o) => o.id !== 'all').map((o) => (
+                                  <option key={o.id} value={o.id}>
+                                    {o.label}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+                            <div>
+                              <div className="text-xs text-muted mb-4">测试变量</div>
+                              <input
+                                className="input w-full"
+                                placeholder="如：前3秒开场钩子"
+                                value={expVariable}
+                                onChange={(e) => setExpVariable(e.target.value)}
+                              />
+                            </div>
+                            <div>
+                              <div className="text-xs text-muted mb-4">主指标（按平台白名单受控）</div>
+                              <select
+                                className="input w-full"
+                                value={expMetric}
+                                disabled={isRestricted || allowedMetrics.length === 0}
+                                onChange={(e) => setExpMetric(e.target.value)}
+                              >
+                                {allowedMetrics.length === 0 ? (
+                                  <option value="">当前平台暂不支持正式主指标实验</option>
+                                ) : (
+                                  allowedMetrics.map((m) => (
+                                    <option key={m.name} value={m.name}>
+                                      {metricLabel(m.name)} ({m.name})
+                                    </option>
+                                  ))
+                                )}
+                              </select>
+                            </div>
+                            <div>
+                              <div className="text-xs text-muted mb-4">每组最小样本 (≥3)</div>
+                              <input
+                                type="number"
+                                className="input w-full"
+                                min={3}
+                                value={expMinSample}
+                                onChange={(e) => setExpMinSample(Number(e.target.value))}
+                              />
+                            </div>
+                            <div>
+                              <div className="text-xs text-muted mb-4">初始状态</div>
+                              <select
+                                className="input w-full"
+                                value={expInitStatus}
+                                onChange={(e) => setExpInitStatus(e.target.value as 'draft' | 'running')}
+                              >
+                                <option value="running">立即启动 (running)</option>
+                                <option value="draft">保存草稿 (draft)</option>
+                              </select>
+                            </div>
+                          </div>
+                          {isRestricted && (
+                            <div className="text-xs text-red mt-8">
+                              ⚠️ 「{platformLabel(expPlatform)}」当前因快照覆盖率不足，已受 S1.3.1 策略限制，暂不允许创建正式主指标实验。
+                            </div>
+                          )}
+                          <div className="mt-8">
+                            <input
+                              className="input w-full"
+                              placeholder="实验假设（可选，如：前3秒抛反常识数据可提升播放量 ≥30%）"
+                              value={expHypothesis}
+                              onChange={(e) => setExpHypothesis(e.target.value)}
+                            />
+                          </div>
+                          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 8 }}>
+                            <input
+                              className="input w-full"
+                              placeholder="对照组说明（原有做法）"
+                              value={expControl}
+                              onChange={(e) => setExpControl(e.target.value)}
+                            />
+                            <input
+                              className="input w-full"
+                              placeholder="实验组说明（新方案）"
+                              value={expTreatment}
+                              onChange={(e) => setExpTreatment(e.target.value)}
+                            />
+                          </div>
+                          <div className="flex justify-end mt-12">
+                            <button
+                              className="btn btn-primary btn-sm"
+                              disabled={
+                                !lifecycleReady ||
+                                isRestricted ||
+                                !expMetric ||
+                                busyAction === 'experiment' ||
+                                !expName.trim() ||
+                                !expVariable.trim()
+                              }
+                              onClick={submitCreateExperiment}
+                            >
+                              {busyAction === 'experiment' ? '创建中...' : '确认创建实验'}
+                            </button>
+                          </div>
+                        </>
+                      );
+                    })()}
                   </div>
                 )}
 
@@ -1232,27 +1612,580 @@ export const GrowthOSView: React.FC = () => {
                         <th>状态</th>
                         <th>独立样本（组别）</th>
                         <th>最小样本门控</th>
+                        <th>操作</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {experiments.map((e) => (
-                        <tr key={e.experiment_id}>
-                          <td className="fw-medium">{e.name}</td>
-                          <td>{e.platform_label || platformLabel(e.platform)}</td>
-                          <td>{e.variable_name} / {metricLabel(e.primary_metric)}</td>
-                          <td>
-                            <span className={`badge ${statusBadgeClass(e.status)}`}>
-                              {statusLabel(e.status)}
-                            </span>
-                          </td>
-                          <td>{formatArmSamples(e.arm_samples)}</td>
-                          <td>每组 ≥ {e.min_sample_per_arm} 条</td>
-                        </tr>
-                      ))}
+                      {experiments.map((e) => {
+                        const isSelected = activeExpDetail?.experiment.experiment_id === e.experiment_id;
+                        return (
+                          <tr key={e.experiment_id}>
+                            <td className="fw-medium">{e.name}</td>
+                            <td>{e.platform_label || platformLabel(e.platform)}</td>
+                            <td>
+                              {e.variable_name} / {metricLabel(e.primary_metric)}
+                            </td>
+                            <td>
+                              <span className={`badge ${statusBadgeClass(e.status)}`}>
+                                {statusLabel(e.status)}
+                              </span>
+                            </td>
+                            <td>{formatArmSamples(e.arm_samples)}</td>
+                            <td>每组 ≥ {e.min_sample_per_arm} 条</td>
+                            <td>
+                              <button
+                                className={`btn btn-sm ${isSelected ? 'btn-primary' : ''}`}
+                                onClick={() =>
+                                  isSelected
+                                    ? setActiveExpDetail(null)
+                                    : openExperimentDetail(e.experiment_id)
+                                }
+                              >
+                                {isSelected ? '收起面板' : '管理生命周期'}
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 )}
               </div>
+
+              {expDetailLoading && (
+                <div className="card p-16 text-sm text-muted">正在加载实验生命周期详情...</div>
+              )}
+
+              {activeExpDetail && !expDetailLoading && (
+                <div className="card p-16 flex-col gap-12">
+                  {/* 实验详情头部与状态流转 */}
+                  <div className="flex justify-between items-center flex-wrap gap-8">
+                    <div>
+                      <div className="fw-strong">
+                        实验生命周期工作台 · {activeExpDetail.experiment.name}{' '}
+                        <span className={`badge ${statusBadgeClass(activeExpDetail.experiment.status)}`}>
+                          {statusLabel(activeExpDetail.experiment.status)}
+                        </span>
+                      </div>
+                      <div className="text-xs text-muted mt-4">
+                        {activeExpDetail.experiment.platform_label || platformLabel(activeExpDetail.experiment.platform)} ·
+                        变量「{activeExpDetail.experiment.variable_name}」· 主指标「{metricLabel(activeExpDetail.experiment.primary_metric)}」·
+                        每组最小有效样本 ≥ {activeExpDetail.experiment.min_sample_per_arm} 条
+                        {activeExpDetail.experiment.actual_started_at
+                          ? ` · 启动于 ${activeExpDetail.experiment.actual_started_at}`
+                          : ''}
+                        {activeExpDetail.experiment.actual_ended_at
+                          ? ` · 结束于 ${activeExpDetail.experiment.actual_ended_at}`
+                          : ''}
+                      </div>
+                      {activeExpDetail.experiment.hypothesis && (
+                        <div className="text-xs mt-4">假设：{activeExpDetail.experiment.hypothesis}</div>
+                      )}
+                      {activeExpDetail.experiment.stop_reason && (
+                        <div className="text-xs text-red mt-4">
+                          停止/作废原因：{activeExpDetail.experiment.stop_reason}
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-6">
+                      <span className="text-xs text-muted">操作责任人</span>
+                      <input
+                        className="input"
+                        style={{ width: 110 }}
+                        value={lifecycleActor}
+                        onChange={(e) => setLifecycleActor(e.target.value)}
+                        placeholder="actor"
+                      />
+                      <button className="btn btn-sm" onClick={() => setActiveExpDetail(null)}>
+                        关闭
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* 状态流转控制条 */}
+                  {activeExpDetail.lifecycle_ready && activeExpDetail.experiment.status !== 'invalidated' && (
+                    <div className="flex flex-wrap items-center gap-8" style={{ paddingTop: 4 }}>
+                      {activeExpDetail.experiment.status === 'draft' && (
+                        <button
+                          className="btn btn-sm btn-primary"
+                          disabled={busyAction !== null}
+                          onClick={() =>
+                            handleExperimentTransition(activeExpDetail.experiment.experiment_id, 'start')
+                          }
+                        >
+                          ▶ 启动实验
+                        </button>
+                      )}
+                      {activeExpDetail.experiment.status === 'running' && (
+                        <button
+                          className="btn btn-sm btn-primary"
+                          disabled={busyAction !== null}
+                          onClick={() =>
+                            handleExperimentTransition(activeExpDetail.experiment.experiment_id, 'complete')
+                          }
+                        >
+                          ✅ 标记完成
+                        </button>
+                      )}
+                      <input
+                        className="input"
+                        style={{ minWidth: 220, flex: '1 1 220px' }}
+                        placeholder="提前停止或作废原因（执行停止/作废前必填）"
+                        value={stopReasonInput}
+                        onChange={(e) => setStopReasonInput(e.target.value)}
+                      />
+                      {(activeExpDetail.experiment.status === 'draft' ||
+                        activeExpDetail.experiment.status === 'running') && (
+                        <button
+                          className="btn btn-sm"
+                          disabled={busyAction !== null}
+                          onClick={() =>
+                            handleExperimentTransition(activeExpDetail.experiment.experiment_id, 'stop')
+                          }
+                        >
+                          提前停止
+                        </button>
+                      )}
+                      <button
+                        className="btn btn-sm btn-ghost"
+                        disabled={busyAction !== null}
+                        onClick={() =>
+                          handleExperimentTransition(activeExpDetail.experiment.experiment_id, 'invalidate')
+                        }
+                      >
+                        作废实验
+                      </button>
+                    </div>
+                  )}
+
+                  {/* 样本分配与剔除 */}
+                  <div className="card p-12" style={{ background: 'rgba(255,255,255,0.02)' }}>
+                    <div className="flex justify-between items-center flex-wrap gap-8 mb-8">
+                      <div className="fw-strong text-sm">
+                        1. 实验样本管理（对照组：入组 {activeExpDetail.sample_counts.control?.enrolled_count ?? 0} / 发布{' '}
+                        {activeExpDetail.sample_counts.control?.published_count ?? 0} / 有效观测{' '}
+                        {activeExpDetail.sample_counts.control?.valid_observed_count ?? 0}；实验组：入组{' '}
+                        {activeExpDetail.sample_counts.treatment?.enrolled_count ?? 0} / 发布{' '}
+                        {activeExpDetail.sample_counts.treatment?.published_count ?? 0} / 有效观测{' '}
+                        {activeExpDetail.sample_counts.treatment?.valid_observed_count ?? 0}）
+                      </div>
+                    </div>
+
+                    {activeExpDetail.lifecycle_ready && (
+                      <div className="flex flex-wrap items-center gap-8 mb-12">
+                        <select
+                          className="input"
+                          style={{ width: 120 }}
+                          value={assignArm}
+                          onChange={(e) => setAssignArm(e.target.value as 'control' | 'treatment')}
+                        >
+                          <option value="control">对照组 (control)</option>
+                          <option value="treatment">实验组 (treatment)</option>
+                        </select>
+                        <select
+                          className="input"
+                          style={{ minWidth: 260, flex: '1 1 260px' }}
+                          value={assignPubId}
+                          onChange={(e) => setAssignPubId(e.target.value)}
+                        >
+                          {activeExpDetail.eligible_publications.length === 0 ? (
+                            <option value="">暂无同平台未入组作品</option>
+                          ) : (
+                            activeExpDetail.eligible_publications.map((p) => (
+                              <option key={p.pub_id} value={p.pub_id}>
+                                {p.title || p.pub_id}（快照 {p.snapshot_count} 条
+                                {p.latest_obs_window ? ` · 最新 ${obsWindowLabel(p.latest_obs_window)}` : ''}）
+                              </option>
+                            ))
+                          )}
+                        </select>
+                        <label className="text-xs flex items-center gap-4">
+                          <input
+                            type="checkbox"
+                            checked={assignBindLatestSnap}
+                            onChange={(e) => setAssignBindLatestSnap(e.target.checked)}
+                          />
+                          自动绑定最新快照
+                        </label>
+                        <button
+                          className="btn btn-sm btn-primary"
+                          disabled={busyAction !== null || !assignPubId}
+                          onClick={handleAssignSample}
+                        >
+                          {busyAction === 'exp-assign' ? '分配中...' : '+ 分配样本'}
+                        </button>
+                      </div>
+                    )}
+
+                    {activeExpDetail.assignments.length === 0 ? (
+                      <div className="text-xs text-muted">尚未分配样本。</div>
+                    ) : (
+                      <table className="data-table">
+                        <thead>
+                          <tr>
+                            <th>组别</th>
+                            <th>作品标题</th>
+                            <th>样本状态</th>
+                            <th>绑定快照窗口</th>
+                            <th>剔除原因 / 备注</th>
+                            <th>操作</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {activeExpDetail.assignments.map((a) => (
+                            <tr key={a.assignment_id}>
+                              <td>{a.arm === 'treatment' ? '实验组' : '对照组'}</td>
+                              <td className="text-xs">
+                                {a.publication_title || a.pub_id || a.content_id || `#${a.assignment_id}`}
+                              </td>
+                              <td>
+                                <span className={`badge ${statusBadgeClass(a.assignment_status)}`}>
+                                  {statusLabel(a.assignment_status)}
+                                </span>
+                              </td>
+                              <td className="text-xs text-muted">
+                                {a.bound_obs_window ? obsWindowLabel(a.bound_obs_window) : '--'}
+                              </td>
+                              <td className="text-xs text-muted">
+                                {a.exclusion_reason || a.notes || '--'}
+                              </td>
+                              <td>
+                                {activeExpDetail.lifecycle_ready && a.assignment_status !== 'excluded' && (
+                                  excludeTargetId === a.assignment_id ? (
+                                    <div className="flex gap-4">
+                                      <input
+                                        className="input"
+                                        style={{ width: 150 }}
+                                        placeholder="填写剔除原因"
+                                        value={excludeReason}
+                                        onChange={(e) => setExcludeReason(e.target.value)}
+                                      />
+                                      <button
+                                        className="btn btn-sm"
+                                        disabled={busyAction !== null || !excludeReason.trim()}
+                                        onClick={() => handleExcludeSample(a.assignment_id)}
+                                      >
+                                        确认
+                                      </button>
+                                      <button
+                                        className="btn btn-sm btn-ghost"
+                                        onClick={() => {
+                                          setExcludeTargetId(null);
+                                          setExcludeReason('');
+                                        }}
+                                      >
+                                        取消
+                                      </button>
+                                    </div>
+                                  ) : (
+                                    <button
+                                      className="btn btn-sm btn-ghost"
+                                      onClick={() => {
+                                        setExcludeTargetId(a.assignment_id);
+                                        setExcludeReason('');
+                                      }}
+                                    >
+                                      剔除样本
+                                    </button>
+                                  )
+                                )}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    )}
+                  </div>
+
+                  {/* 评估记录 */}
+                  <div className="card p-12" style={{ background: 'rgba(255,255,255,0.02)' }}>
+                    <div className="fw-strong text-sm mb-8">
+                      2. 实验评估与统计核验（共 {activeExpDetail.evaluations.length} 条）
+                    </div>
+
+                    {activeExpDetail.lifecycle_ready && (
+                      <div className="flex flex-wrap items-center gap-8 mb-12">
+                        <select
+                          className="input"
+                          style={{ width: 150 }}
+                          value={evalWindow}
+                          onChange={(e) => setEvalWindow(e.target.value)}
+                        >
+                          {(activeExpDetail.metric_policy.valid_obs_windows || ['t_72h', 't_7d', 'latest']).map(
+                            (w) => (
+                              <option key={w} value={w}>
+                                {obsWindowLabel(w)}
+                              </option>
+                            )
+                          )}
+                        </select>
+                        <label className="text-xs flex items-center gap-4">
+                          <input
+                            type="checkbox"
+                            checked={evalInterim}
+                            onChange={(e) => {
+                              const next = e.target.checked;
+                              setEvalInterim(next);
+                              if (!next) {
+                                setEvalWinRatio(activeExpDetail.metric_policy.formal_win_ratio || 1.3);
+                              }
+                            }}
+                          />
+                          中期探索评估 (is_interim)
+                        </label>
+                        <span className="text-xs text-muted">胜出倍率阈值</span>
+                        <input
+                          type="number"
+                          step="0.05"
+                          min={1.05}
+                          className="input"
+                          style={{ width: 84 }}
+                          disabled={!evalInterim}
+                          value={evalInterim ? evalWinRatio : activeExpDetail.metric_policy.formal_win_ratio}
+                          onChange={(e) => setEvalWinRatio(Number(e.target.value))}
+                          title="正式评估强制锁定权威阈值 1.3x"
+                        />
+                        <button
+                          className="btn btn-sm btn-primary"
+                          disabled={busyAction !== null}
+                          onClick={handleEvaluateExperiment}
+                        >
+                          {busyAction === 'exp-eval' ? '计算中...' : '📊 计算并记录评估'}
+                        </button>
+                      </div>
+                    )}
+
+                    {activeExpDetail.evaluations.length === 0 ? (
+                      <div className="text-xs text-muted">
+                        暂无评估记录。系统在单一写事务内按所选观察窗实时重算中位数与有效样本数，绝不补零。
+                      </div>
+                    ) : (
+                      <table className="data-table">
+                        <thead>
+                          <tr>
+                            <th>类型 / 观察窗</th>
+                            <th>有效样本 (对照/实验)</th>
+                            <th>中位数 (对照 / 实验)</th>
+                            <th>相对提升</th>
+                            <th>引擎判定</th>
+                            <th>评估时间</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {activeExpDetail.evaluations.map((evItem) => (
+                            <tr key={evItem.evaluation_id}>
+                              <td>
+                                <span className={`badge ${evItem.is_interim ? 'badge-neutral' : 'badge-ok'}`}>
+                                  {evItem.is_interim ? '中期' : '正式最终'}
+                                </span>{' '}
+                                <span className="text-xs">{obsWindowLabel(evItem.obs_window)}</span>
+                              </td>
+                              <td className="text-xs">
+                                {evItem.control_valid_n} / {evItem.treatment_valid_n}
+                              </td>
+                              <td className="text-xs">
+                                {fmtNum(evItem.control_metric_value, 4)} / {fmtNum(evItem.treatment_metric_value, 4)}
+                              </td>
+                              <td className="fw-medium">
+                                {evItem.relative_lift != null ? fmtPct(evItem.relative_lift) : '--'}
+                              </td>
+                              <td>
+                                <span className="badge badge-neutral">
+                                  {verdictLabel(evItem.statistical_summary?.verdict)}
+                                </span>
+                              </td>
+                              <td className="text-xs text-muted">{evItem.evaluated_at}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    )}
+                  </div>
+
+                  {/* 结论与采纳审批 */}
+                  <div className="card p-12" style={{ background: 'rgba(255,255,255,0.02)' }}>
+                    <div className="fw-strong text-sm mb-8">
+                      3. 实验结论与采纳审批（{activeExpDetail.conclusions.length}）
+                    </div>
+
+                    {activeExpDetail.lifecycle_ready &&
+                      activeExpDetail.conclusions.length === 0 &&
+                      activeExpDetail.evaluations.length > 0 && (
+                        <div className="flex-col gap-8 mb-12">
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 8 }}>
+                            <select
+                              className="input w-full"
+                              value={concEvalId}
+                              onChange={(e) => setConcEvalId(e.target.value)}
+                            >
+                              {activeExpDetail.evaluations.map((evItem) => (
+                                <option key={evItem.evaluation_id} value={evItem.evaluation_id}>
+                                  {evItem.is_interim ? '[中期]' : '[正式]'} {obsWindowLabel(evItem.obs_window)} ·{' '}
+                                  {verdictLabel(evItem.statistical_summary?.verdict)}
+                                </option>
+                              ))}
+                            </select>
+                            <select
+                              className="input w-full"
+                              value={concVerdict}
+                              onChange={(e) =>
+                                setConcVerdict(
+                                  e.target.value as 'treatment_wins' | 'control_wins' | 'inconclusive' | 'invalid'
+                                )
+                              }
+                            >
+                              <option value="treatment_wins">实验组胜出 (treatment_wins)</option>
+                              <option value="control_wins">对照组胜出 (control_wins)</option>
+                              <option value="inconclusive">无显著差异 (inconclusive)</option>
+                              <option value="invalid">实验无效 (invalid)</option>
+                            </select>
+                            <select
+                              className="input w-full"
+                              value={concConfidence}
+                              onChange={(e) =>
+                                setConcConfidence(e.target.value as 'low' | 'medium' | 'high')
+                              }
+                            >
+                              <option value="high">高置信度 (high)</option>
+                              <option value="medium">中置信度 (medium)</option>
+                              <option value="low">低置信度 (low)</option>
+                            </select>
+                          </div>
+                          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                            <input
+                              className="input w-full"
+                              placeholder="结论摘要（必填）"
+                              value={concSummary}
+                              onChange={(e) => setConcSummary(e.target.value)}
+                            />
+                            <input
+                              className="input w-full"
+                              placeholder="建议落盘动作（必填，如：全量切换新开场模板）"
+                              value={concAction}
+                              onChange={(e) => setConcAction(e.target.value)}
+                            />
+                          </div>
+                          <div className="flex justify-end">
+                            <button
+                              className="btn btn-sm btn-primary"
+                              disabled={busyAction !== null || !concEvalId || !concSummary.trim() || !concAction.trim()}
+                              onClick={handleCreateConclusion}
+                            >
+                              {busyAction === 'exp-conc' ? '提交中...' : '生成结论（待复核）'}
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                    {activeExpDetail.conclusions.length === 0 ? (
+                      <div className="text-xs text-muted">
+                        尚未生成结论（需先记录至少一条评估记录后方可关联生成结论）。
+                      </div>
+                    ) : (
+                      activeExpDetail.conclusions.map((c) => (
+                        <div key={c.conclusion_id} className="card p-12 mb-8">
+                          <div className="flex justify-between items-center flex-wrap gap-8">
+                            <div>
+                              <span className="fw-medium">{verdictLabel(c.verdict)}</span> · 置信度 {c.confidence_level}{' '}
+                              <span className={`badge ${statusBadgeClass(c.adoption_status)}`}>
+                                {statusLabel(c.adoption_status)}
+                              </span>
+                            </div>
+                            {activeExpDetail.lifecycle_ready && (
+                              <div className="flex gap-4">
+                                {c.adoption_status === 'pending_review' && (
+                                  <>
+                                    <button
+                                      className="btn btn-sm btn-primary"
+                                      disabled={busyAction !== null}
+                                      onClick={() =>
+                                        handleConclusionAdoption(c.conclusion_id, 'review', 'approved')
+                                      }
+                                    >
+                                      批准
+                                    </button>
+                                    <button
+                                      className="btn btn-sm btn-ghost"
+                                      disabled={busyAction !== null}
+                                      onClick={() =>
+                                        handleConclusionAdoption(c.conclusion_id, 'review', 'rejected')
+                                      }
+                                    >
+                                      驳回
+                                    </button>
+                                  </>
+                                )}
+                                {c.adoption_status === 'approved' && (
+                                  <button
+                                    className="btn btn-sm btn-primary"
+                                    disabled={busyAction !== null}
+                                    onClick={() => handleConclusionAdoption(c.conclusion_id, 'apply')}
+                                  >
+                                    标记已采纳执行
+                                  </button>
+                                )}
+                                {c.adoption_status !== 'superseded' && (
+                                  <button
+                                    className="btn btn-sm btn-ghost"
+                                    disabled={busyAction !== null}
+                                    onClick={() => handleConclusionAdoption(c.conclusion_id, 'supersede')}
+                                  >
+                                    标记已替代
+                                  </button>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                          <div className="text-xs mt-8">摘要：{c.summary}</div>
+                          <div className="text-xs mt-4">建议动作：{c.recommended_action}</div>
+                          <div className="text-xs text-muted mt-4">
+                            复核：{c.reviewed_by ? `${c.reviewed_by} (${c.reviewed_at})` : '--'} · 执行：
+                            {c.applied_by ? `${c.applied_by} (${c.applied_at})` : '--'} · 替代：
+                            {c.superseded_by ? `${c.superseded_by} (${c.superseded_at})` : '--'}
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+
+                  {/* 不可变审计时间线 */}
+                  <div className="card p-12" style={{ background: 'rgba(255,255,255,0.02)' }}>
+                    <div className="fw-strong text-sm mb-8">
+                      4. 不可变审计事件时间线（共 {activeExpDetail.events.length} 条）
+                    </div>
+                    {activeExpDetail.events.length === 0 ? (
+                      <div className="text-xs text-muted">暂无审计事件。</div>
+                    ) : (
+                      <table className="data-table">
+                        <thead>
+                          <tr>
+                            <th>事件</th>
+                            <th>责任人</th>
+                            <th>来源</th>
+                            <th>时间</th>
+                            <th>关键载荷</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {activeExpDetail.events.slice(0, 20).map((evRow) => (
+                            <tr key={evRow.event_id}>
+                              <td className="fw-medium text-xs">{eventTypeLabel(evRow.event_type)}</td>
+                              <td className="text-xs">{evRow.actor}</td>
+                              <td className="text-xs text-muted">
+                                {String(evRow.payload?.source || 'service_layer')}
+                              </td>
+                              <td className="text-xs text-muted">{evRow.created_at}</td>
+                              <td className="text-xs text-muted" style={{ maxWidth: 320, wordBreak: 'break-all' }}>
+                                {JSON.stringify(evRow.payload)}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 

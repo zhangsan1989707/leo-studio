@@ -14,7 +14,12 @@ import type {
   GrowthBaselineRow,
   GrowthCalibrationResponse,
   GrowthDecisionSummary,
+  GrowthExperimentAssignmentItem,
+  GrowthExperimentConclusionItem,
+  GrowthExperimentDetailResponse,
+  GrowthExperimentEvaluationItem,
   GrowthExperimentItem,
+  GrowthExperimentMetricPolicy,
   GrowthOpportunityItem,
   GrowthOverviewResponse,
   GrowthSignalItem,
@@ -298,9 +303,12 @@ export const api = {
       `/api/growth/signals?platform=${enc(platform)}&limit=${limit}`
     ),
   getGrowthTracksExperiments: (platform = 'all') =>
-    get<{ tracks: GrowthTrackStateItem[]; experiments: GrowthExperimentItem[] }>(
-      `/api/growth/tracks-experiments?platform=${enc(platform)}`
-    ),
+    get<{
+      tracks: GrowthTrackStateItem[];
+      experiments: GrowthExperimentItem[];
+      lifecycle_ready?: boolean;
+      metric_policy?: GrowthExperimentMetricPolicy;
+    }>(`/api/growth/tracks-experiments?platform=${enc(platform)}`),
   getGrowthCalibration: () =>
     get<GrowthCalibrationResponse>('/api/growth/calibration'),
 
@@ -346,9 +354,97 @@ export const api = {
     control_desc?: string;
     treatment_desc?: string;
     min_sample_per_arm?: number;
+    status?: 'draft' | 'running';
+    actor?: string;
   }) =>
     post<{ ok: boolean; experiment: GrowthExperimentItem }>(
       '/api/growth/experiments',
+      payload
+    ),
+
+  // S1.3.2 Experiment Lifecycle API
+  getGrowthExperimentMetricPolicy: () =>
+    get<GrowthExperimentMetricPolicy>('/api/growth/experiments/metric-policy'),
+  getGrowthExperimentDetail: (experimentId: string) =>
+    get<GrowthExperimentDetailResponse>(`/api/growth/experiments/${enc(experimentId)}`),
+  transitionGrowthExperiment: (
+    experimentId: string,
+    payload: {
+      action: 'start' | 'complete' | 'stop' | 'invalidate';
+      actor?: string;
+      stop_reason?: string;
+    }
+  ) =>
+    post<{ ok: boolean; experiment: GrowthExperimentItem }>(
+      `/api/growth/experiments/${enc(experimentId)}/transition`,
+      payload
+    ),
+  assignGrowthExperimentSample: (
+    experimentId: string,
+    payload: {
+      arm: 'control' | 'treatment';
+      pub_id?: string;
+      content_id?: string;
+      platform?: string;
+      obs_snapshot_id?: number | null;
+      expected_obs_window?: string;
+      assignment_status?: string;
+      notes?: string;
+      actor?: string;
+    }
+  ) =>
+    post<{ ok: boolean; assignment: GrowthExperimentAssignmentItem }>(
+      `/api/growth/experiments/${enc(experimentId)}/samples`,
+      payload
+    ),
+  excludeGrowthExperimentSample: (
+    experimentId: string,
+    assignmentId: number,
+    payload: { exclusion_reason: string; actor?: string }
+  ) =>
+    post<{ ok: boolean; assignment: GrowthExperimentAssignmentItem }>(
+      `/api/growth/experiments/${enc(experimentId)}/samples/${assignmentId}/exclude`,
+      payload
+    ),
+  evaluateGrowthExperiment: (
+    experimentId: string,
+    payload: {
+      obs_window: string;
+      is_interim?: boolean;
+      win_ratio?: number;
+      actor?: string;
+      caller_metadata?: Record<string, unknown>;
+    }
+  ) =>
+    post<{ ok: boolean; evaluation: GrowthExperimentEvaluationItem }>(
+      `/api/growth/experiments/${enc(experimentId)}/evaluate`,
+      payload
+    ),
+  createGrowthExperimentConclusion: (
+    experimentId: string,
+    payload: {
+      evaluation_id: string;
+      verdict: 'treatment_wins' | 'control_wins' | 'inconclusive' | 'invalid';
+      confidence_level: 'low' | 'medium' | 'high';
+      summary: string;
+      recommended_action: string;
+      actor?: string;
+    }
+  ) =>
+    post<{ ok: boolean; conclusion: GrowthExperimentConclusionItem }>(
+      `/api/growth/experiments/${enc(experimentId)}/conclusions`,
+      payload
+    ),
+  updateGrowthConclusionAdoption: (
+    conclusionId: string,
+    payload: {
+      action: 'review' | 'apply' | 'supersede';
+      decision?: 'approved' | 'rejected';
+      actor: string;
+    }
+  ) =>
+    post<{ ok: boolean; conclusion: GrowthExperimentConclusionItem }>(
+      `/api/growth/conclusions/${enc(conclusionId)}/adoption`,
       payload
     ),
 };

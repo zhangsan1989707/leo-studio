@@ -1468,8 +1468,145 @@ export interface GrowthExperimentItem {
   status: string;
   start_at: string;
   end_at: string;
+  actual_started_at?: string | null;
+  actual_ended_at?: string | null;
+  stop_reason?: string | null;
+  secondary_metrics?: string[];
+  guardrail_metrics?: string[];
   min_sample_per_arm: number;
   arm_samples: Record<string, number>;
+  created_at?: string;
+}
+
+export interface GrowthMetricSpec {
+  name: string;
+  category: string;
+  formula: string;
+  min_coverage_threshold: number;
+  applicable_scope: string;
+  null_handling: string;
+}
+
+export interface GrowthExperimentMetricPolicy {
+  formal_win_ratio: number;
+  valid_obs_windows: string[];
+  platforms: Record<
+    string,
+    {
+      label: string;
+      restricted: boolean;
+      metrics: GrowthMetricSpec[];
+    }
+  >;
+}
+
+export interface GrowthExperimentArmCount {
+  enrolled_count: number;
+  published_count: number;
+  valid_observed_count: number;
+  metric_valid_count?: number;
+}
+
+export interface GrowthExperimentAssignmentItem {
+  assignment_id: number;
+  experiment_id: string;
+  platform: string;
+  arm: 'control' | 'treatment' | string;
+  content_id: string | null;
+  pub_id: string | null;
+  assignment_status: 'enrolled' | 'published' | 'observed_valid' | 'excluded' | string;
+  obs_snapshot_id: number | null;
+  assigned_at: string;
+  published_at: string | null;
+  observed_at: string | null;
+  excluded_at?: string | null;
+  exclusion_reason?: string | null;
+  notes?: string | null;
+  publication_title?: string | null;
+  publication_published_at?: string | null;
+  platform_item_id?: string | null;
+  bound_obs_window?: string | null;
+  bound_snapshot_captured_at?: string | null;
+  snap_views?: number | null;
+  snap_reads?: number | null;
+  snap_completion_rate?: number | null;
+  snap_new_followers?: number | null;
+}
+
+export interface GrowthExperimentEvaluationItem {
+  evaluation_id: string;
+  experiment_id: string;
+  is_interim: boolean;
+  obs_window: string;
+  control_valid_n: number;
+  treatment_valid_n: number;
+  primary_metric_name: string;
+  control_metric_value: number | null;
+  treatment_metric_value: number | null;
+  relative_lift: number | null;
+  statistical_summary: {
+    verdict?: string;
+    lift_ratio?: number | null;
+    relative_lift?: number | null;
+    obs_window?: string;
+    win_ratio?: number;
+    note?: string;
+    sample_counts?: Record<string, GrowthExperimentArmCount>;
+    caller_metadata?: Record<string, unknown>;
+  };
+  decision_snapshot_sha256: string | null;
+  evaluated_at: string;
+}
+
+export interface GrowthExperimentConclusionItem {
+  conclusion_id: string;
+  experiment_id: string;
+  evaluation_id: string;
+  verdict: 'treatment_wins' | 'control_wins' | 'inconclusive' | 'invalid' | string;
+  confidence_level: 'low' | 'medium' | 'high' | string;
+  summary: string;
+  recommended_action: string;
+  adoption_status: 'pending_review' | 'approved' | 'rejected' | 'applied' | 'superseded' | string;
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+  applied_by: string | null;
+  applied_at: string | null;
+  superseded_by: string | null;
+  superseded_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface GrowthExperimentEventItem {
+  event_id: number;
+  experiment_id: string;
+  event_type: string;
+  actor: string;
+  payload: Record<string, unknown>;
+  created_at: string;
+}
+
+export interface GrowthEligiblePublicationItem {
+  pub_id: string;
+  content_id: string | null;
+  platform: string;
+  title: string | null;
+  published_at: string | null;
+  snapshot_count: number;
+  latest_snapshot_id: number | null;
+  latest_obs_window: string | null;
+}
+
+export interface GrowthExperimentDetailResponse {
+  experiment: GrowthExperimentItem;
+  lifecycle_ready: boolean;
+  metric_policy: GrowthExperimentMetricPolicy;
+  sample_counts: Record<string, GrowthExperimentArmCount>;
+  assignments: GrowthExperimentAssignmentItem[];
+  evaluations: GrowthExperimentEvaluationItem[];
+  conclusions: GrowthExperimentConclusionItem[];
+  events: GrowthExperimentEventItem[];
+  eligible_publications: GrowthEligiblePublicationItem[];
 }
 
 export interface GrowthCalibrationPlatformResult {

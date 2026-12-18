@@ -8,16 +8,18 @@
 from __future__ import annotations
 
 import asyncio
+import sqlite3
+import uuid
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Optional
-
-from datetime import datetime, timedelta, timezone
 
 from aiohttp import web
 
 from routes.common import ROOT_DIR, json_err, json_ok, read_json_body
 from services import events as ev
 from services.growth.db import GrowthDB
+from services.growth.repo.experiment import ExperimentRepo
 from services.growth.services.closed_loop import (
     create_controlled_experiment,
     promote_signal_action,
@@ -26,11 +28,19 @@ from services.growth.services.closed_loop import (
     update_decision_status,
     update_opportunity_status,
 )
+from services.growth.services.experiment_engine import FORMAL_WIN_RATIO
+from services.growth.services.experiment_lifecycle_service import (
+    ExperimentLifecycleService,
+    PlatformMetricPolicyError,
+)
 from services.growth.services.read_model import (
+    _has_experiment_lifecycle_tables,
     get_decision_snapshot_detail,
     get_growth_baselines,
     get_growth_calibration_summary,
     get_growth_decisions,
+    get_growth_experiment_detail,
+    get_growth_experiment_metric_policy,
     get_growth_overview,
     get_growth_signals_and_opportunities,
     get_growth_tracks_and_experiments,
@@ -412,10 +422,30 @@ async def put_api_growth_opportunity_status(request: web.Request) -> web.Respons
         return json_err(f"更新机会状态失败: {exc}", 500)
 
 
+class _LifecycleSchemaNotReadyError(RuntimeError):
+    """Raised when S1.3.1 (0002) lifecycle tables are not yet migrated in the target DB."""
+
+
+def _ensure_lifecycle_ready(db: GrowthDB) -> None:
+    if not db.db_path.is_file():
+        raise _LifecycleSchemaNotReadyError("增长数据库尚未初始化，无法执行实验生命周期操作")
+    with db.read_conn() as conn:
+        if not _has_experiment_lifecycle_tables(conn):
+            raise _LifecycleSchemaNotReadyError(
+                "当前数据库尚未升级至实验生命周期表结构（0002），请先在隔离或迁移完成后再执行实验写入操作"
+            )
+
+
+def _normalize_actor(raw: Any, default: str = "workbench_ui") -> str:
+    val = str(raw or "").strip()
+    return val or default
+
+
 async def post_api_growth_create_experiment(request: web.Request) -> web.Response:
     try:
         body = await read_json_body(request)
         db = _resolve_db(request)
+        await asyncio.to_thread(_ensure_lifecycle_ready, db)
         exp = await asyncio.to_thread(
             create_controlled_experiment,
             db,
@@ -429,13 +459,547 @@ async def post_api_growth_create_experiment(request: web.Request) -> web.Respons
             start_at=body.get("start_at"),
             end_at=body.get("end_at"),
             min_sample_per_arm=int(body.get("min_sample_per_arm", 5)),
+            status=str(body.get("status") or "running"),
+            actor=_normalize_actor(body.get("actor"), "closed_loop_api"),
         )
         ev.emit("growth.updated", {"action": "create_experiment", "experiment_id": exp.get("experiment_id")})
         return json_ok({"ok": True, "experiment": exp}, status=201)
+    except _LifecycleSchemaNotReadyError as exc:
+        return json_err(str(exc), 409)
+    except (ValueError, PlatformMetricPolicyError) as exc:
+        return json_err(str(exc), 400)
+    except sqlite3.IntegrityError as exc:
+        return json_err(f"实验数据约束冲突: {exc}", 409)
+    except Exception as exc:
+        return json_err(f"创建受控实验失败: {exc}", 500)
+
+
+# ── S1.3.2 Experiment Lifecycle API ─────────────────────────────────────────
+
+async def get_api_growth_experiment_metric_policy(request: web.Request) -> web.Response:
+    try:
+        return json_ok(get_growth_experiment_metric_policy())
+    except Exception as exc:
+        return json_err(f"加载实验指标白名单失败: {exc}", 500)
+
+
+async def get_api_growth_experiment_detail(request: web.Request) -> web.Response:
+    experiment_id = request.match_info["experiment_id"]
+    try:
+        db = _resolve_db(request)
+        detail = await asyncio.to_thread(
+            get_growth_experiment_detail, db, experiment_id=experiment_id
+        )
+        if detail is None:
+            return json_err(f"未找到实验: {experiment_id}", 404)
+        return json_ok(detail)
     except ValueError as exc:
         return json_err(str(exc), 400)
     except Exception as exc:
-        return json_err(f"创建受控实验失败: {exc}", 500)
+        return json_err(f"加载实验详情失败: {exc}", 500)
+
+
+def _run_experiment_transition(
+    db: GrowthDB,
+    *,
+    experiment_id: str,
+    action: str,
+    actor: str,
+    stop_reason: Optional[str] = None,
+    actual_started_at: Optional[str] = None,
+    actual_ended_at: Optional[str] = None,
+) -> dict[str, Any]:
+    _ensure_lifecycle_ready(db)
+    svc = ExperimentLifecycleService(db)
+    act = action.strip().lower()
+    if act == "start":
+        return svc.start_experiment(
+            experiment_id=experiment_id,
+            actor=actor,
+            actual_started_at=actual_started_at,
+        )
+    if act == "complete":
+        return svc.complete_experiment(
+            experiment_id=experiment_id,
+            actor=actor,
+            actual_ended_at=actual_ended_at,
+        )
+    if act == "stop":
+        return svc.stop_experiment(
+            experiment_id=experiment_id,
+            stop_reason=str(stop_reason or ""),
+            actor=actor,
+            actual_ended_at=actual_ended_at,
+        )
+    if act == "invalidate":
+        return svc.invalidate_experiment(
+            experiment_id=experiment_id,
+            stop_reason=str(stop_reason or ""),
+            actor=actor,
+            actual_ended_at=actual_ended_at,
+        )
+    raise ValueError(f"不支持的实验状态流转动作 '{action}'，允许: ['start', 'complete', 'stop', 'invalidate']")
+
+
+async def post_api_growth_experiment_transition(request: web.Request) -> web.Response:
+    experiment_id = request.match_info["experiment_id"]
+    try:
+        body = await read_json_body(request)
+        action = str(body.get("action") or "").strip()
+        if not action:
+            return json_err("缺少 action 参数", 400)
+        actor = _normalize_actor(body.get("actor"))
+        db = _resolve_db(request)
+        exp = await asyncio.to_thread(
+            _run_experiment_transition,
+            db,
+            experiment_id=experiment_id,
+            action=action,
+            actor=actor,
+            stop_reason=body.get("stop_reason"),
+            actual_started_at=body.get("actual_started_at"),
+            actual_ended_at=body.get("actual_ended_at"),
+        )
+        ev.emit(
+            "growth.updated",
+            {"action": "experiment_transition", "experiment_id": experiment_id, "status": exp.get("status")},
+        )
+        return json_ok({"ok": True, "experiment": exp})
+    except _LifecycleSchemaNotReadyError as exc:
+        return json_err(str(exc), 409)
+    except KeyError as exc:
+        return json_err(str(exc), 404)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except sqlite3.IntegrityError as exc:
+        return json_err(f"实验状态流转受数据库约束拒绝: {exc}", 409)
+    except Exception as exc:
+        return json_err(f"更新实验生命周期状态失败: {exc}", 500)
+
+
+def _assign_experiment_sample(
+    db: GrowthDB,
+    *,
+    experiment_id: str,
+    arm: str,
+    actor: str,
+    platform: Optional[str] = None,
+    pub_id: Optional[str] = None,
+    content_id: Optional[str] = None,
+    obs_snapshot_id: Optional[int] = None,
+    expected_obs_window: Optional[str] = None,
+    assignment_status: Optional[str] = None,
+    published_at: Optional[str] = None,
+    observed_at: Optional[str] = None,
+    notes: Optional[str] = None,
+) -> dict[str, Any]:
+    _ensure_lifecycle_ready(db)
+    clean_arm = arm.strip().lower()
+    if clean_arm not in ("control", "treatment"):
+        raise ValueError(f"arm 必须为 'control' 或 'treatment'，收到: {arm!r}")
+
+    repo = ExperimentRepo(db)
+    with db.write_tx() as conn:
+        exp = repo.get_experiment(experiment_id, conn=conn)
+        if exp is None:
+            raise KeyError(f"Experiment not found: {experiment_id}")
+        resolved_platform = (platform or "").strip().lower() or str(exp["platform"])
+
+        clean_pub = (pub_id or "").strip() or None
+        clean_content = (content_id or "").strip() or None
+        if clean_pub and clean_content is None:
+            pub_row = conn.execute(
+                "SELECT content_id, published_at FROM content_publications WHERE pub_id = ?",
+                (clean_pub,),
+            ).fetchone()
+            if pub_row is not None:
+                clean_content = pub_row["content_id"]
+                if published_at is None:
+                    published_at = pub_row["published_at"]
+
+        if obs_snapshot_id is not None:
+            if isinstance(obs_snapshot_id, bool) or not isinstance(obs_snapshot_id, int):
+                raise ValueError("obs_snapshot_id 必须为整数")
+            asgn = repo.assign_sample(
+                experiment_id=experiment_id,
+                platform=resolved_platform,
+                arm=clean_arm,
+                content_id=clean_content,
+                pub_id=clean_pub,
+                assignment_status="published" if clean_pub else "enrolled",
+                published_at=published_at,
+                notes=notes,
+                conn=conn,
+            )
+            asgn = repo.bind_observation_snapshot(
+                assignment_id=int(asgn["assignment_id"]),
+                obs_snapshot_id=obs_snapshot_id,
+                observed_at=observed_at,
+                expected_obs_window=(expected_obs_window or "").strip() or None,
+                conn=conn,
+            )
+        else:
+            status = (assignment_status or "").strip().lower() or ("published" if clean_pub else "enrolled")
+            asgn = repo.assign_sample(
+                experiment_id=experiment_id,
+                platform=resolved_platform,
+                arm=clean_arm,
+                content_id=clean_content,
+                pub_id=clean_pub,
+                assignment_status=status,
+                published_at=published_at,
+                observed_at=observed_at,
+                notes=notes,
+                conn=conn,
+            )
+
+        repo.append_event(
+            experiment_id=experiment_id,
+            event_type="sample_assigned",
+            actor=actor,
+            payload={
+                "assignment_id": asgn["assignment_id"],
+                "arm": asgn["arm"],
+                "pub_id": asgn.get("pub_id"),
+                "obs_snapshot_id": asgn.get("obs_snapshot_id"),
+                "assignment_status": asgn.get("assignment_status"),
+            },
+            conn=conn,
+        )
+        return asgn
+
+
+async def post_api_growth_experiment_assign_sample(request: web.Request) -> web.Response:
+    experiment_id = request.match_info["experiment_id"]
+    try:
+        body = await read_json_body(request)
+        arm = str(body.get("arm") or "").strip()
+        if not arm:
+            return json_err("缺少 arm 参数（control / treatment）", 400)
+        raw_snap = body.get("obs_snapshot_id")
+        snap_id: Optional[int] = None
+        if raw_snap is not None and raw_snap != "":
+            if isinstance(raw_snap, bool):
+                return json_err("obs_snapshot_id 必须为整数", 400)
+            try:
+                snap_id = int(raw_snap)
+            except (TypeError, ValueError):
+                return json_err("obs_snapshot_id 必须为整数", 400)
+
+        db = _resolve_db(request)
+        asgn = await asyncio.to_thread(
+            _assign_experiment_sample,
+            db,
+            experiment_id=experiment_id,
+            arm=arm,
+            actor=_normalize_actor(body.get("actor")),
+            platform=body.get("platform"),
+            pub_id=body.get("pub_id"),
+            content_id=body.get("content_id"),
+            obs_snapshot_id=snap_id,
+            expected_obs_window=body.get("expected_obs_window"),
+            assignment_status=body.get("assignment_status"),
+            published_at=body.get("published_at"),
+            observed_at=body.get("observed_at"),
+            notes=body.get("notes"),
+        )
+        ev.emit(
+            "growth.updated",
+            {"action": "sample_assigned", "experiment_id": experiment_id, "assignment_id": asgn["assignment_id"]},
+        )
+        return json_ok({"ok": True, "assignment": asgn}, status=201)
+    except _LifecycleSchemaNotReadyError as exc:
+        return json_err(str(exc), 409)
+    except KeyError as exc:
+        return json_err(str(exc), 404)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except sqlite3.IntegrityError as exc:
+        return json_err(f"样本分配冲突（可能重复入组或跨平台受限）: {exc}", 409)
+    except Exception as exc:
+        return json_err(f"分配实验样本失败: {exc}", 500)
+
+
+def _exclude_experiment_sample(
+    db: GrowthDB,
+    *,
+    experiment_id: str,
+    assignment_id: int,
+    exclusion_reason: str,
+    actor: str,
+) -> dict[str, Any]:
+    _ensure_lifecycle_ready(db)
+    with db.read_conn() as conn:
+        row = conn.execute(
+            "SELECT experiment_id FROM experiment_assignments WHERE assignment_id = ?",
+            (assignment_id,),
+        ).fetchone()
+    if row is None:
+        raise KeyError(f"Assignment not found: {assignment_id}")
+    if str(row["experiment_id"]) != experiment_id:
+        raise ValueError(
+            f"Assignment {assignment_id} belongs to experiment '{row['experiment_id']}', not '{experiment_id}'"
+        )
+    svc = ExperimentLifecycleService(db)
+    return svc.exclude_sample(
+        assignment_id=assignment_id,
+        exclusion_reason=exclusion_reason,
+        actor=actor,
+    )
+
+
+async def post_api_growth_experiment_exclude_sample(request: web.Request) -> web.Response:
+    experiment_id = request.match_info["experiment_id"]
+    try:
+        assignment_id = int(request.match_info["assignment_id"])
+    except ValueError:
+        return json_err("assignment_id 必须为整数", 400)
+
+    try:
+        body = await read_json_body(request)
+        reason = str(body.get("exclusion_reason") or "").strip()
+        if not reason:
+            return json_err("缺少 exclusion_reason（剔除原因必填）", 400)
+        db = _resolve_db(request)
+        asgn = await asyncio.to_thread(
+            _exclude_experiment_sample,
+            db,
+            experiment_id=experiment_id,
+            assignment_id=assignment_id,
+            exclusion_reason=reason,
+            actor=_normalize_actor(body.get("actor")),
+        )
+        ev.emit(
+            "growth.updated",
+            {"action": "sample_excluded", "experiment_id": experiment_id, "assignment_id": assignment_id},
+        )
+        return json_ok({"ok": True, "assignment": asgn})
+    except _LifecycleSchemaNotReadyError as exc:
+        return json_err(str(exc), 409)
+    except KeyError as exc:
+        return json_err(str(exc), 404)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except sqlite3.IntegrityError as exc:
+        return json_err(f"剔除样本受数据库约束拒绝: {exc}", 409)
+    except Exception as exc:
+        return json_err(f"剔除实验样本失败: {exc}", 500)
+
+
+def _evaluate_and_record_experiment(
+    db: GrowthDB,
+    *,
+    experiment_id: str,
+    obs_window: str,
+    is_interim: bool,
+    win_ratio: Any,
+    actor: str,
+    evaluation_id: Optional[str] = None,
+    caller_metadata: Optional[dict[str, Any]] = None,
+) -> dict[str, Any]:
+    _ensure_lifecycle_ready(db)
+    eval_id = (evaluation_id or "").strip() or f"eval_{uuid.uuid4().hex[:12]}"
+    svc = ExperimentLifecycleService(db)
+    return svc.evaluate_and_record(
+        evaluation_id=eval_id,
+        experiment_id=experiment_id,
+        obs_window=obs_window,
+        actor=actor,
+        is_interim=is_interim,
+        win_ratio=win_ratio,
+        caller_metadata=caller_metadata,
+    )
+
+
+async def post_api_growth_experiment_evaluate(request: web.Request) -> web.Response:
+    experiment_id = request.match_info["experiment_id"]
+    try:
+        body = await read_json_body(request)
+        obs_window = str(body.get("obs_window") or "").strip()
+        if not obs_window:
+            return json_err("缺少 obs_window 参数（如 t_72h / t_7d / latest）", 400)
+        is_interim = bool(body.get("is_interim", True))
+        raw_wr = body.get("win_ratio", FORMAL_WIN_RATIO)
+        if raw_wr is None or raw_wr == "":
+            raw_wr = FORMAL_WIN_RATIO
+        db = _resolve_db(request)
+        evaluation = await asyncio.to_thread(
+            _evaluate_and_record_experiment,
+            db,
+            experiment_id=experiment_id,
+            obs_window=obs_window,
+            is_interim=is_interim,
+            win_ratio=raw_wr,
+            actor=_normalize_actor(body.get("actor")),
+            evaluation_id=body.get("evaluation_id"),
+            caller_metadata=body.get("caller_metadata"),
+        )
+        ev.emit(
+            "growth.updated",
+            {"action": "evaluation_recorded", "experiment_id": experiment_id, "evaluation_id": evaluation["evaluation_id"]},
+        )
+        return json_ok({"ok": True, "evaluation": evaluation}, status=201)
+    except _LifecycleSchemaNotReadyError as exc:
+        return json_err(str(exc), 409)
+    except KeyError as exc:
+        return json_err(str(exc), 404)
+    except (ValueError, PlatformMetricPolicyError) as exc:
+        return json_err(str(exc), 400)
+    except sqlite3.IntegrityError as exc:
+        return json_err(f"评估记录冲突（正式最终评估每个实验仅允许一条）: {exc}", 409)
+    except Exception as exc:
+        return json_err(f"执行实验评估失败: {exc}", 500)
+
+
+def _create_experiment_conclusion(
+    db: GrowthDB,
+    *,
+    experiment_id: str,
+    evaluation_id: str,
+    verdict: str,
+    confidence_level: str,
+    summary: str,
+    recommended_action: str,
+    actor: str,
+    conclusion_id: Optional[str] = None,
+) -> dict[str, Any]:
+    _ensure_lifecycle_ready(db)
+    conc_id = (conclusion_id or "").strip() or f"conc_{uuid.uuid4().hex[:12]}"
+    clean_verdict = verdict.strip().lower()
+    if clean_verdict not in ("treatment_wins", "control_wins", "inconclusive", "invalid"):
+        raise ValueError(
+            f"Invalid verdict '{verdict}'; allowed: ['treatment_wins', 'control_wins', 'inconclusive', 'invalid']"
+        )
+    clean_conf = confidence_level.strip().lower()
+    if clean_conf not in ("low", "medium", "high"):
+        raise ValueError(f"Invalid confidence_level '{confidence_level}'; allowed: ['low', 'medium', 'high']")
+    if not summary.strip():
+        raise ValueError("summary 不能为空")
+    if not recommended_action.strip():
+        raise ValueError("recommended_action 不能为空")
+
+    svc = ExperimentLifecycleService(db)
+    return svc.create_conclusion(
+        conclusion_id=conc_id,
+        experiment_id=experiment_id,
+        evaluation_id=evaluation_id.strip(),
+        verdict=clean_verdict,
+        confidence_level=clean_conf,
+        summary=summary.strip(),
+        recommended_action=recommended_action.strip(),
+        actor=actor,
+    )
+
+
+async def post_api_growth_experiment_create_conclusion(request: web.Request) -> web.Response:
+    experiment_id = request.match_info["experiment_id"]
+    try:
+        body = await read_json_body(request)
+        evaluation_id = str(body.get("evaluation_id") or "").strip()
+        if not evaluation_id:
+            return json_err("缺少 evaluation_id 参数", 400)
+        db = _resolve_db(request)
+        conc = await asyncio.to_thread(
+            _create_experiment_conclusion,
+            db,
+            experiment_id=experiment_id,
+            evaluation_id=evaluation_id,
+            verdict=str(body.get("verdict") or ""),
+            confidence_level=str(body.get("confidence_level") or "medium"),
+            summary=str(body.get("summary") or ""),
+            recommended_action=str(body.get("recommended_action") or ""),
+            actor=_normalize_actor(body.get("actor")),
+            conclusion_id=body.get("conclusion_id"),
+        )
+        ev.emit(
+            "growth.updated",
+            {"action": "conclusion_created", "experiment_id": experiment_id, "conclusion_id": conc["conclusion_id"]},
+        )
+        return json_ok({"ok": True, "conclusion": conc}, status=201)
+    except _LifecycleSchemaNotReadyError as exc:
+        return json_err(str(exc), 409)
+    except KeyError as exc:
+        return json_err(str(exc), 404)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except sqlite3.IntegrityError as exc:
+        return json_err(f"创建实验结论受约束拒绝（可能已存在结论或跨实验引用）: {exc}", 409)
+    except Exception as exc:
+        return json_err(f"创建实验结论失败: {exc}", 500)
+
+
+def _transition_conclusion_adoption(
+    db: GrowthDB,
+    *,
+    conclusion_id: str,
+    action: str,
+    actor: str,
+    decision: Optional[str] = None,
+) -> dict[str, Any]:
+    _ensure_lifecycle_ready(db)
+    svc = ExperimentLifecycleService(db)
+    act = action.strip().lower()
+    if act == "review":
+        dec = str(decision or "").strip().lower()
+        if dec not in ("approved", "rejected"):
+            raise ValueError("review 动作必须提供 decision='approved' 或 'rejected'")
+        return svc.review_conclusion(
+            conclusion_id=conclusion_id,
+            decision=dec,
+            reviewed_by=actor,
+        )
+    if act == "apply":
+        return svc.apply_conclusion(
+            conclusion_id=conclusion_id,
+            applied_by=actor,
+        )
+    if act == "supersede":
+        return svc.supersede_conclusion(
+            conclusion_id=conclusion_id,
+            superseded_by=actor,
+        )
+    raise ValueError(f"不支持的采纳动作 '{action}'，允许: ['review', 'apply', 'supersede']")
+
+
+async def post_api_growth_conclusion_adoption(request: web.Request) -> web.Response:
+    conclusion_id = request.match_info["conclusion_id"]
+    try:
+        body = await read_json_body(request)
+        action = str(body.get("action") or "").strip()
+        if not action:
+            return json_err("缺少 action 参数（review / apply / supersede）", 400)
+        actor = str(body.get("actor") or "").strip()
+        if not actor:
+            return json_err("缺少 actor 参数（审批/执行/替代责任人必填）", 400)
+        db = _resolve_db(request)
+        conc = await asyncio.to_thread(
+            _transition_conclusion_adoption,
+            db,
+            conclusion_id=conclusion_id,
+            action=action,
+            actor=actor,
+            decision=body.get("decision"),
+        )
+        ev.emit(
+            "growth.updated",
+            {
+                "action": f"conclusion_{action.lower()}",
+                "conclusion_id": conclusion_id,
+                "experiment_id": conc.get("experiment_id"),
+                "adoption_status": conc.get("adoption_status"),
+            },
+        )
+        return json_ok({"ok": True, "conclusion": conc})
+    except _LifecycleSchemaNotReadyError as exc:
+        return json_err(str(exc), 409)
+    except KeyError as exc:
+        return json_err(str(exc), 404)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except sqlite3.IntegrityError as exc:
+        return json_err(f"结论采纳状态流转受数据库约束拒绝: {exc}", 409)
+    except Exception as exc:
+        return json_err(f"更新结论采纳状态失败: {exc}", 500)
 
 
 def setup_growth_routes(app: web.Application) -> None:
@@ -458,3 +1022,34 @@ def setup_growth_routes(app: web.Application) -> None:
     app.router.add_post("/api/growth/opportunities/promote", post_api_growth_promote_opportunity)
     app.router.add_put(r"/api/growth/opportunities/{opportunity_id:[a-zA-Z0-9_-]+}/status", put_api_growth_opportunity_status)
     app.router.add_post("/api/growth/experiments", post_api_growth_create_experiment)
+
+    # S1.3.2 Experiment Lifecycle API (register static /metric-policy before /{experiment_id})
+    app.router.add_get("/api/growth/experiments/metric-policy", get_api_growth_experiment_metric_policy)
+    app.router.add_get(
+        r"/api/growth/experiments/{experiment_id:[a-zA-Z0-9_-]+}",
+        get_api_growth_experiment_detail,
+    )
+    app.router.add_post(
+        r"/api/growth/experiments/{experiment_id:[a-zA-Z0-9_-]+}/transition",
+        post_api_growth_experiment_transition,
+    )
+    app.router.add_post(
+        r"/api/growth/experiments/{experiment_id:[a-zA-Z0-9_-]+}/samples",
+        post_api_growth_experiment_assign_sample,
+    )
+    app.router.add_post(
+        r"/api/growth/experiments/{experiment_id:[a-zA-Z0-9_-]+}/samples/{assignment_id:[0-9]+}/exclude",
+        post_api_growth_experiment_exclude_sample,
+    )
+    app.router.add_post(
+        r"/api/growth/experiments/{experiment_id:[a-zA-Z0-9_-]+}/evaluate",
+        post_api_growth_experiment_evaluate,
+    )
+    app.router.add_post(
+        r"/api/growth/experiments/{experiment_id:[a-zA-Z0-9_-]+}/conclusions",
+        post_api_growth_experiment_create_conclusion,
+    )
+    app.router.add_post(
+        r"/api/growth/conclusions/{conclusion_id:[a-zA-Z0-9_-]+}/adoption",
+        post_api_growth_conclusion_adoption,
+    )

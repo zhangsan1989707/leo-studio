@@ -470,12 +470,12 @@ function buildForEpisode(ep: string): void {
   const coverPortrait = `engines/knowledge-video/out/${ep}/cover.png`;
   const coverLandscape = `engines/knowledge-video/out/${ep}/cover-landscape.png`;
 
-  const defaultBgmNote = "已内置默认 BGM《和乐府 - 千年之后》+ 帧级碰撞音效（上传时保持原声 100%，切勿重复叠加平台配乐；若改用 --no-bgm 纯音效版再自行配乐）";
+  const defaultBgmNote = "已内置中文配音 + 帧级碰撞音效 + 默认 BGM《和乐府 - 千年之后》（人声侧链闪避，上传时保持原声 100%，切勿重复叠加平台配乐）";
 
   const douyinTxt = `============================================================
-零、发布前 5 秒防呆自检（默认内置 BGM + 帧级音效 · 抖音上传规范）
+零、发布前 5 秒防呆自检（中文配音 + 默认 BGM + 帧级音效 · 抖音上传规范）
 ============================================================
-[ ] 成片核验：${videoFile}（1920×1080 横屏 · ${durStr} · 帧级碰撞/打击音效 + 默认 BGM《和乐府 - 千年之后》，无配音）
+[ ] 成片核验：${videoFile}（1920×1080 横屏 · ${durStr} · 中文配音 + 帧级碰撞/打击音效 + 默认 BGM《和乐府 - 千年之后》）
 [ ] 音频核验：发布页保持「原声」100%，不要再额外叠加平台 BGM（避免双轨打架）
 [ ] 封面上传：手动上传 3:4 竖版封面 ${coverPortrait}（绝不用系统自动截帧）
 [ ] 唯一标题：直接复制下方主标题，不加营销后缀
@@ -539,10 +539,10 @@ ${chapterLines}
 ${tagLine}
 
 【4. 封面与音频配置】
-• 成片路径：${videoFile}（${durStr} · 帧级音效 + 默认 BGM《和乐府 - 千年之后》）
+• 成片路径：${videoFile}（${durStr} · 中文配音 + 帧级音效 + 默认 BGM《和乐府 - 千年之后》）
 • 首选封面（横屏信息流 4:3）：${coverLandscape}
 • 备用封面（主页列表 3:4）：${coverPortrait}
-• 内置背景音乐：${defaultBgmNote}
+• 内置音轨配置：${defaultBgmNote}
 • 备选纯音效配乐参考：${meta.bgmSuggestion}
 
 【5. T+1 分钟置顶首评】

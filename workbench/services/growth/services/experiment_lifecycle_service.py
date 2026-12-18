@@ -322,13 +322,139 @@ class ExperimentLifecycleService:
             )
             return asgn
 
+    _SYSTEM_SUMMARY_KEYS = frozenset({
+        "verdict",
+        "lift_ratio",
+        "relative_lift",
+        "obs_window",
+        "sample_counts",
+        "note",
+        "win_ratio",
+    })
+
     @staticmethod
     def _values_match(claimed: Optional[float], actual: Optional[float], *, tol: float = 1e-4) -> bool:
         if claimed is None and actual is None:
             return True
         if claimed is None or actual is None:
             return False
+        if isinstance(claimed, bool) or not isinstance(claimed, (int, float)):
+            return False
         return abs(float(claimed) - float(actual)) <= tol
+
+    @classmethod
+    def _build_canonical_statistical_summary(
+        cls,
+        actual: Any,
+        *,
+        obs_window: str,
+        win_ratio: float,
+        caller_metadata: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """Construct the authoritative statistical_summary strictly from engine outputs.
+
+        Any optional non-system metadata supplied by the caller is isolated under
+        `caller_metadata` and can never override engine-computed fields.
+        """
+        summary: Dict[str, Any] = {
+            "verdict": actual.verdict,
+            "lift_ratio": actual.lift_ratio,
+            "relative_lift": actual.relative_lift,
+            "obs_window": obs_window,
+            "sample_counts": actual.sample_counts,
+            "note": actual.note,
+            "win_ratio": win_ratio,
+        }
+        if caller_metadata:
+            summary["caller_metadata"] = dict(caller_metadata)
+        return summary
+
+    @classmethod
+    def _validate_and_canonicalize_summary(
+        cls,
+        claimed_summary: Any,
+        actual: Any,
+        *,
+        experiment_id: str,
+        obs_window: str,
+        win_ratio: float,
+    ) -> Dict[str, Any]:
+        """Validate caller statistical_summary against engine outputs and return canonical summary.
+
+        - `claimed_summary` must be a dict containing a non-None `verdict` matching `actual.verdict`.
+        - Every protected system field present in `claimed_summary` (`lift_ratio`, `relative_lift`,
+          `obs_window`, `sample_counts`, `note`, `win_ratio`) must match the engine output exactly.
+        - Returns a freshly constructed canonical summary with all system fields sourced strictly
+          from `actual`; non-system keys are isolated under `caller_metadata`.
+        """
+        if not isinstance(claimed_summary, dict):
+            raise ValueError(
+                f"Evaluation statistical_summary for '{experiment_id}' must be a dict, got {type(claimed_summary).__name__}."
+            )
+        if "verdict" not in claimed_summary or claimed_summary["verdict"] is None:
+            raise ValueError(
+                f"Evaluation statistical_summary for '{experiment_id}' (obs_window='{obs_window}') "
+                f"must explicitly include non-None 'verdict' matching engine verdict {actual.verdict!r}."
+            )
+        if claimed_summary["verdict"] != actual.verdict:
+            raise ValueError(
+                f"Evaluation verdict mismatch for '{experiment_id}' (obs_window='{obs_window}'): "
+                f"claimed={claimed_summary['verdict']!r} != actual={actual.verdict!r}."
+            )
+        if "lift_ratio" in claimed_summary and not cls._values_match(
+            claimed_summary["lift_ratio"], actual.lift_ratio
+        ):
+            raise ValueError(
+                f"Evaluation statistical_summary.lift_ratio mismatch for '{experiment_id}': "
+                f"claimed={claimed_summary['lift_ratio']!r} != actual={actual.lift_ratio!r}."
+            )
+        if "relative_lift" in claimed_summary and not cls._values_match(
+            claimed_summary["relative_lift"], actual.relative_lift
+        ):
+            raise ValueError(
+                f"Evaluation statistical_summary.relative_lift mismatch for '{experiment_id}': "
+                f"claimed={claimed_summary['relative_lift']!r} != actual={actual.relative_lift!r}."
+            )
+        if "obs_window" in claimed_summary and claimed_summary["obs_window"] != obs_window:
+            raise ValueError(
+                f"Evaluation statistical_summary.obs_window mismatch for '{experiment_id}': "
+                f"claimed={claimed_summary['obs_window']!r} != actual={obs_window!r}."
+            )
+        if "sample_counts" in claimed_summary and claimed_summary["sample_counts"] != actual.sample_counts:
+            raise ValueError(
+                f"Evaluation statistical_summary.sample_counts mismatch for '{experiment_id}': "
+                f"claimed={claimed_summary['sample_counts']!r} != actual={actual.sample_counts!r}."
+            )
+        if "note" in claimed_summary and claimed_summary["note"] != actual.note:
+            raise ValueError(
+                f"Evaluation statistical_summary.note mismatch for '{experiment_id}': "
+                f"claimed={claimed_summary['note']!r} != actual={actual.note!r}."
+            )
+        if "win_ratio" in claimed_summary and not cls._values_match(
+            claimed_summary["win_ratio"], win_ratio, tol=1e-9
+        ):
+            raise ValueError(
+                f"Evaluation statistical_summary.win_ratio mismatch for '{experiment_id}': "
+                f"claimed={claimed_summary['win_ratio']!r} != actual={win_ratio!r}."
+            )
+
+        extra_meta = {
+            k: v
+            for k, v in claimed_summary.items()
+            if k not in cls._SYSTEM_SUMMARY_KEYS and k != "caller_metadata"
+        }
+        if "caller_metadata" in claimed_summary:
+            if not isinstance(claimed_summary["caller_metadata"], dict):
+                raise ValueError("statistical_summary.caller_metadata must be a dict if provided.")
+            for mk, mv in claimed_summary["caller_metadata"].items():
+                extra_meta.setdefault(mk, mv)
+
+        return cls._build_canonical_statistical_summary(
+            actual,
+            obs_window=obs_window,
+            win_ratio=win_ratio,
+            caller_metadata=extra_meta or None,
+        )
 
     def record_evaluation(
         self,
@@ -351,14 +477,26 @@ class ExperimentLifecycleService:
     ) -> Dict[str, Any]:
         """Persist an evaluation strictly verified against live DB snapshots inside ONE write_tx().
 
-        Caller-supplied counts, medians, relative_lift, and verdict are NEVER trusted blindly:
-        inside the same `BEGIN IMMEDIATE` transaction, `evaluate_experiment(..., conn=conn)` is
-        recomputed for `(experiment_id, obs_window)` and every statistical field must match the
-        actual window snapshot calculation exactly. Any discrepancy raises ValueError with zero
-        evaluation rows and zero audit events written.
+        Caller-supplied counts, medians, relative_lift, and statistical_summary are NEVER trusted
+        blindly: inside the same `BEGIN IMMEDIATE` transaction, `evaluate_experiment(..., conn=conn)`
+        is recomputed for `(experiment_id, obs_window)`, every statistical column and summary system
+        field is verified against engine output, and the persisted `statistical_summary_json` is
+        constructed canonically by the Service from engine outputs (never raw caller JSON).
+        Formal (`is_interim=False`) evaluations must use the authoritative `FORMAL_WIN_RATIO` rule.
         """
-        from .experiment_engine import VALID_OBS_WINDOWS, evaluate_experiment
+        from .experiment_engine import (
+            FORMAL_WIN_RATIO,
+            VALID_OBS_WINDOWS,
+            evaluate_experiment,
+            validate_win_ratio,
+        )
 
+        validated_win_ratio = validate_win_ratio(win_ratio)
+        if not is_interim and abs(validated_win_ratio - FORMAL_WIN_RATIO) > 1e-9:
+            raise ValueError(
+                f"Formal (non-interim) evaluation must use authoritative FORMAL_WIN_RATIO={FORMAL_WIN_RATIO}, "
+                f"got win_ratio={validated_win_ratio}."
+            )
         if obs_window not in VALID_OBS_WINDOWS:
             raise ValueError(f"Invalid obs_window '{obs_window}'; allowed: {sorted(VALID_OBS_WINDOWS)}")
 
@@ -378,7 +516,7 @@ class ExperimentLifecycleService:
                 self.db,
                 experiment_id=experiment_id,
                 obs_window=obs_window,
-                win_ratio=win_ratio,
+                win_ratio=validated_win_ratio,
                 conn=conn,
             )
             actual_ctrl_n = actual.sample_counts["control"]["metric_valid_count"]
@@ -406,12 +544,15 @@ class ExperimentLifecycleService:
                     f"Evaluation relative_lift mismatch for '{experiment_id}' "
                     f"(obs_window='{obs_window}'): claimed={relative_lift} != actual={actual.relative_lift}."
                 )
-            claimed_verdict = statistical_summary.get("verdict") if isinstance(statistical_summary, dict) else None
-            if claimed_verdict is not None and claimed_verdict != actual.verdict:
-                raise ValueError(
-                    f"Evaluation verdict mismatch for '{experiment_id}' "
-                    f"(obs_window='{obs_window}'): claimed={claimed_verdict!r} != actual={actual.verdict!r}."
-                )
+
+            canonical_summary = self._validate_and_canonicalize_summary(
+                statistical_summary,
+                actual,
+                experiment_id=experiment_id,
+                obs_window=obs_window,
+                win_ratio=validated_win_ratio,
+            )
+
             if not is_interim and actual.verdict == "insufficient_sample":
                 raise ValueError(
                     f"Cannot record formal final evaluation for '{experiment_id}' in obs_window='{obs_window}': "
@@ -428,7 +569,7 @@ class ExperimentLifecycleService:
                 control_metric_value=actual.control_median,
                 treatment_metric_value=actual.treatment_median,
                 relative_lift=actual.relative_lift,
-                statistical_summary=statistical_summary,
+                statistical_summary=canonical_summary,
                 is_interim=is_interim,
                 decision_snapshot_sha256=decision_snapshot_sha256,
                 evaluated_at=evaluated_at,
@@ -445,6 +586,7 @@ class ExperimentLifecycleService:
                     "primary_metric_name": actual.primary_metric,
                     "metric_category": spec.category,
                     "verdict": actual.verdict,
+                    "win_ratio": validated_win_ratio,
                 },
                 created_at=ev["evaluated_at"],
                 conn=conn,
@@ -460,15 +602,29 @@ class ExperimentLifecycleService:
         actor: str,
         is_interim: bool = False,
         win_ratio: float = 1.3,
+        caller_metadata: Optional[Dict[str, Any]] = None,
         decision_snapshot_sha256: Optional[str] = None,
         evaluated_at: Optional[str] = None,
     ) -> Dict[str, Any]:
         """Compute experiment metrics strictly within `obs_window` and persist evaluation + audit
         atomically inside ONE `BEGIN IMMEDIATE` SQLite transaction snapshot."""
-        from .experiment_engine import VALID_OBS_WINDOWS, evaluate_experiment
+        from .experiment_engine import (
+            FORMAL_WIN_RATIO,
+            VALID_OBS_WINDOWS,
+            evaluate_experiment,
+            validate_win_ratio,
+        )
 
+        validated_win_ratio = validate_win_ratio(win_ratio)
+        if not is_interim and abs(validated_win_ratio - FORMAL_WIN_RATIO) > 1e-9:
+            raise ValueError(
+                f"Formal (non-interim) evaluation must use authoritative FORMAL_WIN_RATIO={FORMAL_WIN_RATIO}, "
+                f"got win_ratio={validated_win_ratio}."
+            )
         if obs_window not in VALID_OBS_WINDOWS:
             raise ValueError(f"Invalid obs_window '{obs_window}'; allowed: {sorted(VALID_OBS_WINDOWS)}")
+        if caller_metadata is not None and not isinstance(caller_metadata, dict):
+            raise ValueError("caller_metadata must be a dict if provided.")
 
         with self.db.write_tx() as conn:
             exp = self.repo.get_experiment(experiment_id, conn=conn)
@@ -480,7 +636,7 @@ class ExperimentLifecycleService:
                 self.db,
                 experiment_id=experiment_id,
                 obs_window=obs_window,
-                win_ratio=win_ratio,
+                win_ratio=validated_win_ratio,
                 conn=conn,
             )
             ctrl_n = res.sample_counts["control"]["metric_valid_count"]
@@ -491,6 +647,12 @@ class ExperimentLifecycleService:
                     f"{res.note}"
                 )
 
+            canonical_summary = self._build_canonical_statistical_summary(
+                res,
+                obs_window=obs_window,
+                win_ratio=validated_win_ratio,
+                caller_metadata=caller_metadata,
+            )
             ev = self.repo.record_evaluation(
                 evaluation_id=evaluation_id,
                 experiment_id=experiment_id,
@@ -501,14 +663,7 @@ class ExperimentLifecycleService:
                 control_metric_value=res.control_median,
                 treatment_metric_value=res.treatment_median,
                 relative_lift=res.relative_lift,
-                statistical_summary={
-                    "verdict": res.verdict,
-                    "lift_ratio": res.lift_ratio,
-                    "relative_lift": res.relative_lift,
-                    "obs_window": obs_window,
-                    "sample_counts": res.sample_counts,
-                    "note": res.note,
-                },
+                statistical_summary=canonical_summary,
                 is_interim=is_interim,
                 decision_snapshot_sha256=decision_snapshot_sha256,
                 evaluated_at=evaluated_at,
@@ -525,6 +680,7 @@ class ExperimentLifecycleService:
                     "primary_metric_name": res.primary_metric,
                     "metric_category": spec.category,
                     "verdict": res.verdict,
+                    "win_ratio": validated_win_ratio,
                 },
                 created_at=ev["evaluated_at"],
                 conn=conn,

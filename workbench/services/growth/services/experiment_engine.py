@@ -7,10 +7,11 @@ independent sample unit, distinguishing enrolled / published / valid_observed co
 from __future__ import annotations
 
 import contextlib
+import math
 import sqlite3
 import statistics
 from dataclasses import dataclass
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 from ..db import GrowthDB
 from ..repo import ExperimentRepo
@@ -18,6 +19,21 @@ from .experiment_lifecycle_service import (
     PlatformMetricPolicyError,
     validate_platform_primary_metric,
 )
+
+# Authoritative formal decision threshold for S1.3.1 experiment verdicts.
+# Formal (non-interim) evaluations must use this threshold rather than arbitrary caller overrides.
+FORMAL_WIN_RATIO: float = 1.3
+
+
+def validate_win_ratio(win_ratio: Any) -> float:
+    """Validate that win_ratio is a finite number strictly greater than 1.0."""
+    if isinstance(win_ratio, bool) or not isinstance(win_ratio, (int, float)):
+        raise ValueError(f"Invalid win_ratio {win_ratio!r}: must be a finite number > 1.0")
+    val = float(win_ratio)
+    if not math.isfinite(val) or val <= 1.0:
+        raise ValueError(f"Invalid win_ratio {win_ratio!r}: must be a finite number > 1.0")
+    return val
+
 
 # Read-only legacy diagnostic raw columns (ONLY usable when migrated_from_version='0001'
 # AND caller explicitly sets allow_legacy_non_whitelisted=True).
@@ -76,7 +92,7 @@ def evaluate_experiment(
     *,
     experiment_id: str,
     obs_window: Optional[str] = None,
-    win_ratio: float = 1.3,
+    win_ratio: float = FORMAL_WIN_RATIO,
     allow_legacy_non_whitelisted: bool = False,
     conn: Optional[sqlite3.Connection] = None,
 ) -> ExperimentEvaluationResult:
@@ -93,6 +109,7 @@ def evaluate_experiment(
       SQLite connection/transaction snapshot so evaluation and persistence see the same sample set.
     - Gates minimum sample size strictly on `metric_valid_count` (non-NULL primary metric values).
     """
+    win_ratio = validate_win_ratio(win_ratio)
     if obs_window is not None and obs_window not in VALID_OBS_WINDOWS:
         raise ValueError(f"Invalid obs_window '{obs_window}'; allowed: {sorted(VALID_OBS_WINDOWS)}")
 

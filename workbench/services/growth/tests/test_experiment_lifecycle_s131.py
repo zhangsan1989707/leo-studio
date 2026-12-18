@@ -368,7 +368,7 @@ class TestExperimentLifecycleS131(unittest.TestCase):
             control_metric_value=0.28,
             treatment_metric_value=0.35,
             relative_lift=0.25,
-            statistical_summary={"interim": True},
+            statistical_summary={"verdict": "insufficient_sample", "interim": True},
             actor="analyst_bot",
             is_interim=True,
         )
@@ -382,7 +382,7 @@ class TestExperimentLifecycleS131(unittest.TestCase):
             control_metric_value=0.30,
             treatment_metric_value=0.40,
             relative_lift=0.3333,
-            statistical_summary={"p_value": 0.02},
+            statistical_summary={"verdict": "win", "p_value": 0.02},
             actor="analyst_bot",
             is_interim=False,
         )
@@ -397,7 +397,7 @@ class TestExperimentLifecycleS131(unittest.TestCase):
                 control_metric_value=0.30,
                 treatment_metric_value=0.40,
                 relative_lift=0.3333,
-                statistical_summary={"p_value": 0.02},
+                statistical_summary={"verdict": "win", "p_value": 0.02},
                 actor="analyst_bot",
                 is_interim=False,
             )
@@ -790,7 +790,7 @@ class TestExperimentLifecycleS131(unittest.TestCase):
             control_metric_value=None,
             treatment_metric_value=None,
             relative_lift=None,
-            statistical_summary={"note": "insufficient_valid_samples"},
+            statistical_summary={"verdict": "insufficient_sample"},
             actor="tester",
             is_interim=True,
         )
@@ -1315,7 +1315,7 @@ class TestExperimentLifecycleS131(unittest.TestCase):
                     control_metric_value=100.0,
                     treatment_metric_value=200.0,
                     relative_lift=1.0,
-                    statistical_summary={},
+                    statistical_summary={"verdict": "win"},
                     actor="creator",
                 )
             self.assertEqual(svc.list_evaluations("exp_atomic_rb_ops"), [])
@@ -1333,7 +1333,7 @@ class TestExperimentLifecycleS131(unittest.TestCase):
             control_metric_value=100.0,
             treatment_metric_value=200.0,
             relative_lift=1.0,
-            statistical_summary={},
+            statistical_summary={"verdict": "win"},
             actor="creator",
         )
         try:
@@ -1571,7 +1571,7 @@ class TestExperimentLifecycleS131(unittest.TestCase):
             control_metric_value=500.0,
             treatment_metric_value=800.0,
             relative_lift=0.60,
-            statistical_summary={"p_value": 0.01},
+            statistical_summary={"verdict": "win", "p_value": 0.01},
             actor="analyst",
             is_interim=False,
         )
@@ -1585,7 +1585,7 @@ class TestExperimentLifecycleS131(unittest.TestCase):
             control_metric_value=300.0,
             treatment_metric_value=450.0,
             relative_lift=0.50,
-            statistical_summary={"p_value": 0.02},
+            statistical_summary={"verdict": "win", "p_value": 0.02},
             actor="analyst",
             is_interim=False,
         )
@@ -2181,6 +2181,238 @@ class TestExperimentLifecycleS131(unittest.TestCase):
             self.assertEqual(len(svc.list_evaluations("exp_r5_latest_null")), ev_cnt_before_rb)
         finally:
             svc.repo.append_event = orig_append  # type: ignore[method-assign]
+
+    # ------------------------------------------------------------------
+    # 22. Round-6 P1/P2 Regressions: statistical_summary Trust Closure &
+    #     win_ratio Boundary Validation / Formal Decision Threshold Policy
+    # ------------------------------------------------------------------
+    def test_13_round6_statistical_summary_trust_and_win_ratio_bounds(self) -> None:
+        from workbench.services.growth.services.experiment_engine import (  # noqa: PLC0415
+            FORMAL_WIN_RATIO,
+            evaluate_experiment,
+        )
+
+        MigrationRunner(self.db).apply_all()
+        svc = ExperimentLifecycleService(self.db)
+
+        svc.create_experiment(
+            experiment_id="exp_r6_trust",
+            name="Douyin Summary Trust & Win Ratio",
+            hypothesis="H",
+            platform="douyin",
+            variable_name="hook_r6",
+            control_desc="A",
+            treatment_desc="B",
+            primary_metric="views",
+            start_at="2026-12-01T00:00:00Z",
+            end_at="2026-12-10T00:00:00Z",
+            actor="creator",
+            min_sample_per_arm=3,
+        )
+        svc.start_experiment(experiment_id="exp_r6_trust", actor="creator")
+        # Actual t_72h: control=[500, 520, 540] (med=520.0), treatment=[900, 920, 940] (med=920.0)
+        # lift_ratio = round(920/520, 4) = 1.7692, relative_lift = 0.7692, verdict = 'win'
+        self._seed_window_samples(
+            experiment_id="exp_r6_trust",
+            platform="douyin",
+            obs_window="t_72h",
+            metric_col="views",
+            control_vals=[500, 520, 540],
+            treatment_vals=[900, 920, 940],
+            batch_id="b_r6",
+            pub_prefix="pub_r6",
+            assign_samples=True,
+        )
+        actual = evaluate_experiment(self.db, experiment_id="exp_r6_trust", obs_window="t_72h")
+        self.assertEqual(actual.verdict, "win")
+        self.assertEqual(actual.lift_ratio, 1.7692)
+        self.assertEqual(actual.relative_lift, 0.7692)
+
+        ev_before = len(svc.list_events("exp_r6_trust"))
+
+        # 1-9) Forged/incomplete statistical_summary payloads MUST ALL be rejected with ZERO writes/events
+        forged_summaries: list[tuple[str, Any]] = [
+            # 1. Forged lift_ratio
+            ("forged_lift_ratio", {"verdict": "win", "lift_ratio": 9.99}),
+            # 2. Forged relative_lift
+            ("forged_relative_lift", {"verdict": "win", "relative_lift": 5.0}),
+            # 3. Forged sample_counts
+            (
+                "forged_sample_counts",
+                {
+                    "verdict": "win",
+                    "sample_counts": {
+                        "control": {"metric_valid_count": 99},
+                        "treatment": {"metric_valid_count": 99},
+                    },
+                },
+            ),
+            # 4. Forged obs_window
+            ("forged_obs_window", {"verdict": "win", "obs_window": "t_7d"}),
+            # 5. Forged note
+            ("forged_note", {"verdict": "win", "note": "manually forged note"}),
+            # 6. Missing verdict
+            ("missing_verdict", {"p_value": 0.01}),
+            # 7. verdict=None
+            ("none_verdict", {"verdict": None}),
+            # 8. Forged verdict
+            ("forged_verdict", {"verdict": "loss"}),
+            # 9. Correct verdict paired with forged system fields (lift_ratio + obs_window + win_ratio)
+            (
+                "correct_verdict_forged_fields",
+                {
+                    "verdict": "win",
+                    "lift_ratio": 2.5,
+                    "obs_window": "t_24h",
+                    "win_ratio": 1.05,
+                },
+            ),
+        ]
+        for eval_id, bad_summary in forged_summaries:
+            with self.assertRaises(ValueError, msg=f"{eval_id} must be rejected"):
+                svc.record_evaluation(
+                    evaluation_id=eval_id,
+                    experiment_id="exp_r6_trust",
+                    obs_window="t_72h",
+                    control_valid_n=3,
+                    treatment_valid_n=3,
+                    primary_metric_name="views",
+                    control_metric_value=520.0,
+                    treatment_metric_value=920.0,
+                    relative_lift=0.7692,
+                    statistical_summary=bad_summary,
+                    actor="analyst",
+                    is_interim=False,
+                )
+        self.assertEqual(svc.list_evaluations("exp_r6_trust"), [])
+        self.assertEqual(len(svc.list_events("exp_r6_trust")), ev_before)
+
+        # 10a) Invalid win_ratio values rejected across evaluate_experiment / record_evaluation / evaluate_and_record
+        invalid_win_ratios: list[Any] = [
+            0,
+            0.0,
+            -1.3,
+            0.5,
+            1,
+            1.0,
+            float("nan"),
+            float("inf"),
+            float("-inf"),
+            True,
+            False,
+        ]
+        for idx, bad_wr in enumerate(invalid_win_ratios):
+            with self.assertRaises(ValueError, msg=f"evaluate_experiment must reject win_ratio={bad_wr!r}"):
+                evaluate_experiment(
+                    self.db,
+                    experiment_id="exp_r6_trust",
+                    obs_window="t_72h",
+                    win_ratio=bad_wr,
+                )
+            with self.assertRaises(ValueError, msg=f"record_evaluation must reject win_ratio={bad_wr!r}"):
+                svc.record_evaluation(
+                    evaluation_id=f"eval_bad_wr_{idx}",
+                    experiment_id="exp_r6_trust",
+                    obs_window="t_72h",
+                    control_valid_n=3,
+                    treatment_valid_n=3,
+                    primary_metric_name="views",
+                    control_metric_value=520.0,
+                    treatment_metric_value=920.0,
+                    relative_lift=0.7692,
+                    statistical_summary={"verdict": "win"},
+                    actor="analyst",
+                    is_interim=True,
+                    win_ratio=bad_wr,
+                )
+            with self.assertRaises(ValueError, msg=f"evaluate_and_record must reject win_ratio={bad_wr!r}"):
+                svc.evaluate_and_record(
+                    evaluation_id=f"eval_auto_bad_wr_{idx}",
+                    experiment_id="exp_r6_trust",
+                    obs_window="t_72h",
+                    actor="analyst",
+                    is_interim=True,
+                    win_ratio=bad_wr,
+                )
+
+        # 10b) Formal (is_interim=False) evaluation rejects arbitrary caller win_ratio overrides (!= FORMAL_WIN_RATIO)
+        for override_wr in (1.01, 1.5, 2.0):
+            with self.assertRaises(ValueError, msg=f"formal record_evaluation must reject win_ratio={override_wr}"):
+                svc.record_evaluation(
+                    evaluation_id=f"eval_formal_override_{override_wr}",
+                    experiment_id="exp_r6_trust",
+                    obs_window="t_72h",
+                    control_valid_n=3,
+                    treatment_valid_n=3,
+                    primary_metric_name="views",
+                    control_metric_value=520.0,
+                    treatment_metric_value=920.0,
+                    relative_lift=0.7692,
+                    statistical_summary={"verdict": "win"},
+                    actor="analyst",
+                    is_interim=False,
+                    win_ratio=override_wr,
+                )
+            with self.assertRaises(ValueError, msg=f"formal evaluate_and_record must reject win_ratio={override_wr}"):
+                svc.evaluate_and_record(
+                    evaluation_id=f"eval_auto_formal_override_{override_wr}",
+                    experiment_id="exp_r6_trust",
+                    obs_window="t_72h",
+                    actor="analyst",
+                    is_interim=False,
+                    win_ratio=override_wr,
+                )
+
+        # Still ZERO evaluation rows and ZERO audit events after all invalid attempts
+        self.assertEqual(svc.list_evaluations("exp_r6_trust"), [])
+        self.assertEqual(len(svc.list_events("exp_r6_trust")), ev_before)
+
+        # Valid interim evaluation with custom valid win_ratio > 1.0 succeeds and persists canonical summary
+        ev_interim = svc.evaluate_and_record(
+            evaluation_id="eval_r6_interim_custom_wr",
+            experiment_id="exp_r6_trust",
+            obs_window="t_72h",
+            actor="analyst",
+            is_interim=True,
+            win_ratio=2.0,  # 1.7692 < 2.0 -> inconclusive under stricter interim threshold
+            caller_metadata={"sensitivity_check": "strict_2x"},
+        )
+        interim_summary = json.loads(ev_interim["statistical_summary_json"])
+        self.assertEqual(interim_summary["verdict"], "inconclusive")
+        self.assertEqual(interim_summary["win_ratio"], 2.0)
+        self.assertEqual(interim_summary["lift_ratio"], 1.7692)
+        self.assertEqual(interim_summary["relative_lift"], 0.7692)
+        self.assertEqual(interim_summary["obs_window"], "t_72h")
+        self.assertEqual(interim_summary["sample_counts"], actual.sample_counts)
+        self.assertEqual(interim_summary["caller_metadata"], {"sensitivity_check": "strict_2x"})
+
+        # Valid formal record_evaluation persists canonical engine-built summary & isolates extra caller keys
+        ev_final = svc.record_evaluation(
+            evaluation_id="eval_r6_final_canonical",
+            experiment_id="exp_r6_trust",
+            obs_window="t_72h",
+            control_valid_n=3,
+            treatment_valid_n=3,
+            primary_metric_name="views",
+            control_metric_value=520.0,
+            treatment_metric_value=920.0,
+            relative_lift=0.7692,
+            statistical_summary={"verdict": "win", "reviewer_tag": "round6_ok"},
+            actor="analyst",
+            is_interim=False,
+        )
+        persisted_summary = json.loads(ev_final["statistical_summary_json"])
+        self.assertEqual(persisted_summary["verdict"], actual.verdict)
+        self.assertEqual(persisted_summary["lift_ratio"], actual.lift_ratio)
+        self.assertEqual(persisted_summary["relative_lift"], actual.relative_lift)
+        self.assertEqual(persisted_summary["obs_window"], "t_72h")
+        self.assertEqual(persisted_summary["sample_counts"], actual.sample_counts)
+        self.assertEqual(persisted_summary["note"], actual.note)
+        self.assertEqual(persisted_summary["win_ratio"], FORMAL_WIN_RATIO)
+        # Non-system caller metadata is isolated under caller_metadata, never at top level
+        self.assertNotIn("reviewer_tag", persisted_summary)
+        self.assertEqual(persisted_summary["caller_metadata"], {"reviewer_tag": "round6_ok"})
+        self.assertEqual(len(svc.list_events("exp_r6_trust")), ev_before + 2)
 
 
 if __name__ == "__main__":

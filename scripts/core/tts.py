@@ -85,59 +85,153 @@ def probe_duration(audio_path: Path) -> float:
     return float(out)
 
 
+_BGM_TRACK_POOLS: dict[str, list[str]] = {
+    "ai_tools": [
+        "cyber_drive",
+        "daily_hack",
+        "tech_pulse",
+        "agent_swarm",
+        "hot_tool_lobby_chill",
+        "silicon_storm",
+    ],
+    "ai_frontier": [
+        "silicon_storm",
+        "cyber_drive",
+        "tech_pulse",
+        "epic_breakthrough",
+        "hyper_growth",
+        "neural_flow",
+    ],
+    "extreme_science": [
+        "hot_sci_investigations",
+        "suspense_reveal",
+        "future_minimal",
+        "neural_flow",
+        "cosmic_voyage",
+        "hot_sci_sneaky_snitch",
+    ],
+    "history_deep": [
+        "epic_breakthrough",
+        "capital_game",
+        "victory_march",
+        "suspense_reveal",
+        "hot_news_impact_moderato",
+    ],
+}
+
+_BGM_THEME_POOLS: dict[str, list[str]] = {
+    "dark_psych": [
+        "hot_psych_touching_piano",
+        "obsidian_ambient_30yo",
+        "healing_piano_4000w",
+        "lighthouse_piano",
+        "dark_choir_808",
+    ],
+    "financial": [
+        "capital_game",
+        "hot_news_volatile_tension",
+        "hot_news_impact_moderato",
+        "red_alert",
+        "epic_breakthrough",
+    ],
+    "terminal": ["cyber_drive", "tech_pulse", "daily_hack", "silicon_storm"],
+    "apple": ["future_minimal", "hot_tool_lobby_chill", "neural_flow", "daily_hack"],
+    "claude": ["hot_tool_lobby_chill", "future_minimal", "math_beauty", "neural_flow"],
+    "dark_yellow": ["cyber_drive", "daily_hack", "tech_pulse", "agent_swarm", "silicon_storm"],
+}
+
+
+def _pick_clean_instrumental_bgm(
+    *,
+    content_track: str | None = None,
+    theme: str | None = None,
+) -> Path:
+    """Pick a clean instrumental track from public/bgm/ (never public/douyin_bgm/, never vocal_*)."""
+    track_key = str(content_track or "").strip().lower()
+    theme_key = str(theme or "").strip().lower()
+
+    # 优先按赛道选纯音乐池，其次按视觉主题（dark_psych / financial 等特殊氛围优先匹配主题池）
+    preferred_stems: list[str] = []
+    if theme_key in ("dark_psych", "financial"):
+        preferred_stems.extend(_BGM_THEME_POOLS.get(theme_key, []))
+    if track_key in _BGM_TRACK_POOLS:
+        preferred_stems.extend(_BGM_TRACK_POOLS[track_key])
+    if theme_key in _BGM_THEME_POOLS:
+        preferred_stems.extend(_BGM_THEME_POOLS[theme_key])
+
+    # 去重并解析本地已有文件
+    candidates: list[Path] = []
+    seen: set[str] = set()
+    for stem in preferred_stems:
+        if stem in seen:
+            continue
+        seen.add(stem)
+        for ext in (".mp3", ".wav", ".m4a"):
+            p = BGM_DIR / f"{stem}{ext}"
+            if p.exists() and p.stat().st_size > 0:
+                candidates.append(p)
+                break
+
+    if not candidates and preferred_stems:
+        built = bgm_library.ensure_track(preferred_stems[0])
+        if built is not None:
+            candidates.append(built)
+
+    if candidates:
+        return random.choice(candidates)
+
+    # 兜底：从 public/bgm/ 全部纯音乐中选取（排除 vocal_* 人声演唱曲，避免与口播冲突）
+    all_tracks = sorted(
+        p
+        for p in (list(BGM_DIR.glob("*.mp3")) + list(BGM_DIR.glob("*.wav")))
+        if not p.name.lower().startswith("vocal_")
+    )
+    if not all_tracks:
+        bgm_library.build_library()
+        all_tracks = sorted(
+            p
+            for p in (list(BGM_DIR.glob("*.mp3")) + list(BGM_DIR.glob("*.wav")))
+            if not p.name.lower().startswith("vocal_")
+        )
+    return random.choice(all_tracks)
+
+
 def resolve_bgm_file(
     bgm_name: str | None,
     *,
     content_track: str | None = None,
     theme: str | None = None,
 ) -> str:
-    """Resolve BGM: explicit specs first, then default/auto prioritizes public/douyin_bgm/ smart pool."""
+    """Resolve BGM strictly from clean instrumental library public/bgm/ (public/douyin_bgm/ is disabled)."""
     BGM_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 1. 指定具体曲目：优先支持 douyin: / douyin_bgm/ 抖音曲库，其次 public/bgm/ 或按需懒生成
+    # 1. 指定具体曲目：停用 douyin: / douyin_bgm/，统一走 public/bgm/ 或按需懒生成
     if bgm_name is not None and bgm_name.strip().lower() not in ("", "random", "auto"):
         name = bgm_name.strip()
         if is_douyin_bgm_spec(name):
-            dy_rel, dy_meta = resolve_douyin_bgm(name, content_track=content_track, theme=theme)
-            if dy_rel is not None:
-                bpm_info = f" ({dy_meta['bpm']} BPM, {dy_meta.get('duration', '?')}s)" if dy_meta and dy_meta.get("bpm") else ""
-                print(f"  🎵 已选用抖音曲库 BGM: {Path(dy_rel).name}{bpm_info}")
-                return dy_rel
+            chosen = _pick_clean_instrumental_bgm(content_track=content_track, theme=theme)
+            print(
+                f"  ⚠️ 已停用抖音 BGM 文件夹 (public/douyin_bgm/)，已忽略「{name}」并改用本地纯音乐曲库: {chosen.name}"
+            )
+            return f"bgm/{chosen.name}"
         if name.startswith("bgm/"):
             name = name[4:]
         for cand in (BGM_DIR / name, BGM_DIR / f"{name}.mp3", BGM_DIR / f"{name}.m4a", BGM_DIR / f"{name}.wav"):
             if cand.exists() and cand.stat().st_size > 0:
+                print(f"  🎵 已选用本地纯音乐 BGM: {cand.name}")
                 return f"bgm/{cand.name}"
         stem = Path(name).stem
         built = bgm_library.ensure_track(stem)
         if built is not None:
+            print(f"  🎵 已按需生成本地纯音乐 BGM: {built.name}")
             return f"bgm/{built.name}"
 
-    # 2. 默认/自动/随机模式（或指定曲目未命中时）：优先从最新抖音曲库 public/douyin_bgm/ 智能挑曲
-    dy_rel, dy_meta = pick_douyin_bgm_for_episode(content_track=content_track, theme=theme)
-    if dy_rel is not None:
-        bpm_info = (
-            f" ({dy_meta['bpm']} BPM, {dy_meta.get('tempo_tier', 'medium')}, {dy_meta.get('duration', '?')}s)"
-            if dy_meta and dy_meta.get("bpm")
-            else ""
-        )
-        if bgm_name is None or bgm_name.strip().lower() in ("", "random", "auto"):
-            print(f"  🎵 已从最新抖音曲库智能匹配 BGM: {Path(dy_rel).name}{bpm_info}")
-        else:
-            print(f"  ⚠️ 未找到指定 BGM「{bgm_name}」，已自动回退至抖音曲库: {Path(dy_rel).name}{bpm_info}")
-        return dy_rel
-
-    # 3. 兜底回退至本地合成曲库 public/bgm/
-    all_tracks = sorted(list(BGM_DIR.glob("*.mp3")) + list(BGM_DIR.glob("*.wav")))
-    if not all_tracks:
-        bgm_library.build_library()
-        all_tracks = sorted(list(BGM_DIR.glob("*.mp3")) + list(BGM_DIR.glob("*.wav")))
-
-    chosen = random.choice(all_tracks)
+    # 2. 默认/自动/随机模式（或指定曲目未命中时）：从 public/bgm/ 纯音乐曲库按赛道/主题智能匹配
+    chosen = _pick_clean_instrumental_bgm(content_track=content_track, theme=theme)
     if bgm_name is None or bgm_name.strip().lower() in ("", "random", "auto"):
-        print(f"  🎲 已随机抽取背景音乐: {chosen.name}")
+        print(f"  🎵 已从本地纯音乐曲库智能匹配 BGM: {chosen.name}")
     else:
-        print(f"  ⚠️ 未找到指定 BGM「{bgm_name}」，自动随机回退至 {chosen.name}")
+        print(f"  ⚠️ 未找到指定 BGM「{bgm_name}」，已自动回退至本地纯音乐曲库: {chosen.name}")
     return f"bgm/{chosen.name}"
 
 

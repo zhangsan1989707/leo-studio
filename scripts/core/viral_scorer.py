@@ -48,10 +48,10 @@ _PLACEHOLDER_RE = re.compile(r"(TODO|TBD|请替换|待补充|待填写|XX%|\[(?:
 _CLAUSE_SPLIT_RE = re.compile(r"[，。！？、；：,.!?;:\n]+")
 
 _TRACK_BEST_BGM: dict[str, list[str]] = {
-    "ai_tools": ["douyin:high", "douyin:medium", "tech_pulse", "daily_hack", "cyber_drive"],
-    "ai_frontier": ["douyin:high", "douyin:medium", "quantum_leap", "silicon_storm", "epic_breakthrough"],
-    "extreme_science": ["douyin:medium", "douyin:high", "suspense_reveal", "mystery_code", "cosmic_voyage"],
-    "history_deep": ["douyin:calm", "douyin:medium", "epic_breakthrough", "victory_march", "suspense_reveal"],
+    "ai_tools": ["cyber_drive", "daily_hack", "tech_pulse", "agent_swarm", "hot_tool_lobby_chill"],
+    "ai_frontier": ["silicon_storm", "cyber_drive", "tech_pulse", "epic_breakthrough", "neural_flow"],
+    "extreme_science": ["suspense_reveal", "hot_sci_investigations", "future_minimal", "cosmic_voyage"],
+    "history_deep": ["epic_breakthrough", "capital_game", "victory_march", "suspense_reveal"],
 }
 
 
@@ -401,20 +401,21 @@ def score_episode_script(ep: dict[str, Any]) -> dict[str, Any]:
     is_douyin_bgm = raw_bgm_orig.lower().startswith(("douyin:", "douyin_bgm/"))
 
     if raw_bgm and raw_bgm not in ("random", "auto"):
-        beat_score += 14
         if is_douyin_bgm:
+            beat_issues.append(f"BGM「{raw_bgm_orig}」指向已停用的抖音 BGM 文件夹，请改用 public/bgm/ 纯音乐（推荐 {preferred_bgms[0]}）")
+            suggestions.append({"priority": "medium", "dimension": "beatSync", "text": f"已停用 public/douyin_bgm/，请将 bgm 改为 {preferred_bgms[0]} 或 auto"})
+        else:
             beat_score += 14
-            beat_hl.append(f"已选用抖音最新曲库 BGM：{raw_bgm_orig}")
-        elif raw_bgm in preferred_bgms:
-            beat_score += 12
-            beat_hl.append(f"BGM「{raw_bgm}」与赛道 {track} 情绪契合（也可切换 {preferred_bgms[0]} 使用抖音新曲库）")
-        elif track_spec:
-            beat_score += 8
-            beat_hl.append(f"已指定曲库 BGM：{track_spec.get('label', raw_bgm)}")
+            if raw_bgm in preferred_bgms:
+                beat_score += 14
+                beat_hl.append(f"BGM「{raw_bgm}」与赛道 {track} 节奏/情绪高度契合（public/bgm/ 纯音乐曲库）")
+            elif track_spec:
+                beat_score += 10
+                beat_hl.append(f"已指定纯音乐曲库 BGM：{track_spec.get('label', raw_bgm)}")
     else:
-        beat_score += 8
-        beat_hl.append("自动模式将优先从最新抖音曲库智能匹配 35s+ 伴奏并自动对齐真实节拍")
-        suggestions.append({"priority": "low", "dimension": "beatSync", "text": f"如需锁定情绪档位，可为 {track} 赛道指定 {preferred_bgms[0]}"})
+        beat_score += 10
+        beat_hl.append("自动模式将从 public/bgm/ 纯音乐曲库按赛道智能匹配伴奏并自动对齐真实节拍")
+        suggestions.append({"priority": "low", "dimension": "beatSync", "text": f"如需锁定固定纯音乐，可为 {track} 赛道指定 {preferred_bgms[0]}"})
 
     beat_sync_enabled = ep.get("beatSync", True) is not False
     if beat_sync_enabled:

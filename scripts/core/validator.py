@@ -445,9 +445,9 @@ def validate_script(script_path: Path) -> tuple[list[str], list[str]]:
     if bgm and str(bgm).strip().lower() not in ("random", "auto"):
         bgm_str = str(bgm).strip()
         if is_douyin_bgm_spec(bgm_str):
-            ok_dy, dy_warn = validate_douyin_bgm_spec(bgm_str)
-            if not ok_dy and dy_warn:
-                warnings.append(dy_warn)
+            warnings.append(
+                f"bgm={bgm!r} 使用了已停用的抖音 BGM 文件夹 (public/douyin_bgm/)，渲染时将自动切换至 public/bgm/ 纯音乐曲库"
+            )
         else:
             stem = Path(bgm_str.removeprefix("bgm/")).stem
             if stem not in bgm_library.TRACK_MAP and not (BGM_DIR / f"{stem}.mp3").exists():

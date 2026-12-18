@@ -56,9 +56,9 @@
   - B-roll 拉取：`npm run pipeline -- broll <slug> --queries "1~2词英文高频词" --count 4`；突发新闻/人物事件**严禁盲用 Wikimedia 泛搜**，优先用真实新闻现场图经 FFmpeg `zoompan` 制作 4 段差异化运镜，且渲染前必须抽检每段 `broll-*.mp4` 前/中/后 3 帧。
   - 全片非 `video`/`media`/`diagram`/`stickman` 分镜优先配 `visual.bgImage`，保证 ≥75% 视觉覆盖率。
   - 禁用 Three.js（`@remotion/three`）程序化 3D 场景做主视觉；科技/AI 赛道优先用 `diagram` 替代 `stickman`；所有分镜首屏主体必须第 0 帧可见。
-- **双平台 BGM 分轨**：
-  - 支持 `douyin:<编号|safe|high|medium|calm|fav|vocal|关键词>`（自动读取实测 BPM，抖音口播优先 `safe`/`high`/`medium`，`bgmVolume: 0.16–0.22`）。
-  - 视频号为规避流行曲版权风险，渲染时加 `--keep-dry` 保留干声母版，再用 `swap-bgm` 2 秒切回 `public/bgm/` 无版权曲库出视频号版。
+- **统一纯音乐 BGM 规范（停用 `public/douyin_bgm/`）**：
+  - 抖音与视频号**统一停用 `public/douyin_bgm/` 文件夹**（避免杂乱/听感违和及版权风险）。`bgm: "auto"` 默认从 `public/bgm/` 纯音乐曲库按赛道与主题智能匹配干净无版权伴奏（自动排除 `vocal_*` 人声曲）。
+  - `ai_tools` / 科技新品优先 `cyber_drive`（124 BPM）/ `daily_hack`（122 BPM）/ `tech_pulse`（116 BPM）/ `hot_tool_lobby_chill`（104 BPM），`bgmVolume: 0.18–0.22`；如需 2 秒无损换曲，可先 `--keep-dry` 保留干声母版，再用 `swap-bgm` 切换 `public/bgm/` 内曲目。
 
 ## 6. 双平台封面统一路由表（防口径冲突）
 

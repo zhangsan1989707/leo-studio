@@ -62,7 +62,7 @@ npm run pipeline -- broll episodes/<slug>/script.json --count 4               # 
 npm run pipeline -- render episodes/<slug>/script.json --commercial           # 商业级动态 B-roll 渲染（仅限 4 类分镜）
 npm run pipeline -- render episodes/<slug>/script.json                        # 标准 Remotion 渲染（全 22 类分镜）
 npm run pipeline -- batch-render                                              # 批量增量渲染（加 --force 全量重渲）
-npm run pipeline -- swap-bgm out/<slug>/<slug>_final.mp4 douyin:safe --volume 0.20  # 2 秒无损换 BGM
+npm run pipeline -- swap-bgm out/<slug>/<slug>_final.mp4 cyber_drive --volume 0.20  # 2 秒无损换纯音乐 BGM
 npm run pipeline -- publish-info episodes/<slug>/script.json                  # 重建双平台发布文案
 npm run qc -- out/<slug>/<slug>_final.mp4                                     # 视觉质检（盲审用 npm run qc:blind）
 npm run hook3d -- ...                                                         # 3D 开场钩子渲染

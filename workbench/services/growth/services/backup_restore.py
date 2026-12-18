@@ -530,6 +530,32 @@ class GrowthBackupManager:
                                 f"Restore failed at phase={restore_phase} ({restore_exc}); "
                                 f"original database was safely rolled back and verified at {target_path}."
                             ) from restore_exc
+                    elif replace_attempted and not target_existed:
+                        # Fresh restore (no prior DB to roll back): cleanly remove the unverified
+                        # newly created target DB and sidecars; if cleanup fails, preserve scene
+                        # and report all artifact paths explicitly.
+                        try:
+                            if target_path.exists():
+                                target_path.unlink()
+                            _cleanup_wal_sidecars(target_path)
+                            if staged_target.exists():
+                                staged_target.unlink()
+                        except BaseException as cleanup_exc:
+                            preserve_scene_on_rollback_failure = True
+                            preserved = _format_preserved_artifacts(
+                                target_path, None, staged_target, None
+                            )
+                            raise RestoreError(
+                                f"Fresh restore failed at phase={restore_phase} ({restore_exc}) "
+                                f"AND cleanup of newly created unverified target failed "
+                                f"({cleanup_exc}); no prior database existed to roll back. "
+                                f"Remaining artifacts were preserved for manual inspection: {preserved}"
+                            ) from restore_exc
+                        raise RestoreError(
+                            f"Fresh restore failed at phase={restore_phase} ({restore_exc}); "
+                            "no prior database existed to roll back, so the newly created "
+                            f"unverified target database and sidecars at {target_path} were removed."
+                        ) from restore_exc
 
                     if not preserve_scene_on_rollback_failure:
                         if staged_target.exists():

@@ -520,8 +520,11 @@ class TestBackupAndRestore(unittest.TestCase):
         self.assertTrue((not final_wal.exists()) or final_wal.stat().st_size == 0)
 
     def test_23_restore_concurrent_write_lock_mutual_exclusion(self) -> None:
-        """S1.2.4: 使用显式线程同步事件验证 write_tx() 持锁期间 restore_backup() 真实阻塞，释放后才安全覆盖。"""
+        """S1.2.4: 包装 write_lock 验证恢复线程真正进入锁竞争后被 write_tx() 阻塞，释放后才拿到锁并完成覆盖。"""
+        import contextlib
         import threading
+
+        from workbench.services.growth.services import backup_restore as br_mod
 
         self.manager.create_backup(self.db, backup_id="safe_v1")
         backup_dir = self.backup_root / "safe_v1"
@@ -532,7 +535,8 @@ class TestBackupAndRestore(unittest.TestCase):
 
         tx_entered = threading.Event()
         release_tx = threading.Event()
-        restore_started = threading.Event()
+        restore_waiting_write_lock = threading.Event()
+        restore_acquired_write_lock = threading.Event()
         restore_finished = threading.Event()
         events: list[str] = []
         errors: list[BaseException] = []
@@ -552,9 +556,19 @@ class TestBackupAndRestore(unittest.TestCase):
                 errors.append(exc)
                 tx_entered.set()
 
+        orig_write_lock = br_mod.GrowthDB.write_lock
+
+        @contextlib.contextmanager
+        def _instrumented_write_lock(db_self):
+            events.append("restore_waiting_write_lock")
+            restore_waiting_write_lock.set()
+            with orig_write_lock(db_self):
+                events.append("restore_acquired_write_lock")
+                restore_acquired_write_lock.set()
+                yield
+
         def _run_restore() -> None:
             try:
-                restore_started.set()
                 self.manager.restore_backup(backup_dir, target_path, overwrite=True)
                 events.append("restore_done")
             except BaseException as exc:
@@ -567,12 +581,16 @@ class TestBackupAndRestore(unittest.TestCase):
         writer_thread.start()
         try:
             self.assertTrue(tx_entered.wait(timeout=5.0))
-            restore_thread.start()
-            self.assertTrue(restore_started.wait(timeout=5.0))
-            # 在 write_tx 未释放锁前，restore_backup 必须保持阻塞，不可提前完成
-            self.assertFalse(restore_finished.wait(timeout=0.15))
-            release_tx.set()
-            self.assertTrue(restore_finished.wait(timeout=5.0))
+            with mock.patch.object(br_mod.GrowthDB, "write_lock", new=_instrumented_write_lock):
+                restore_thread.start()
+                # 严格等待恢复线程真正进入 write_lock() 获取路径，而非仅启动线程
+                self.assertTrue(restore_waiting_write_lock.wait(timeout=5.0))
+                # 在 write_tx 未释放锁前，恢复线程既不能拿到 write_lock，也不能完成恢复
+                self.assertFalse(restore_acquired_write_lock.wait(timeout=0.15))
+                self.assertFalse(restore_finished.wait(timeout=0.05))
+                release_tx.set()
+                self.assertTrue(restore_acquired_write_lock.wait(timeout=5.0))
+                self.assertTrue(restore_finished.wait(timeout=5.0))
         finally:
             release_tx.set()
             writer_thread.join(timeout=5.0)
@@ -580,7 +598,16 @@ class TestBackupAndRestore(unittest.TestCase):
                 restore_thread.join(timeout=5.0)
 
         self.assertEqual(errors, [])
-        self.assertEqual(events, ["write_start", "write_commit", "restore_done"])
+        self.assertEqual(
+            events,
+            [
+                "write_start",
+                "restore_waiting_write_lock",
+                "write_commit",
+                "restore_acquired_write_lock",
+                "restore_done",
+            ],
+        )
         with target_db.read_conn() as conn:
             self.assertIsNone(
                 conn.execute("SELECT 1 FROM tracks WHERE track_id = 'trk_during_lock'").fetchone()
@@ -590,6 +617,78 @@ class TestBackupAndRestore(unittest.TestCase):
             )
         self.assertEqual([p for p in self.tmp_root.iterdir() if p.name.startswith(".pre_restore_")], [])
         self.assertEqual([p for p in self.tmp_root.iterdir() if p.name.startswith(".restore_tmp_")], [])
+
+    def test_24_fresh_restore_post_verify_failure_cleanup_and_preserve(self) -> None:
+        """S1.2.4: 新路径首次恢复终验失败时移除未通过终验的目标库与 sidecar；清理失败时保现场并明确报错。"""
+        from workbench.services.growth.services import backup_restore as br_mod
+
+        self.manager.create_backup(self.db, backup_id="safe_v1")
+        backup_dir = self.backup_root / "safe_v1"
+        orig_collect = br_mod._collect_db_metadata
+
+        # A. 新路径首次恢复终验失败 -> 移除新建目标库与 sidecar，明确告知无原库可回滚
+        fresh_target_a = (self.tmp_root / "fresh_fail_clean.sqlite3").resolve()
+        self.assertFalse(fresh_target_a.exists())
+
+        def _fail_fresh_post_verify_a(path: Path):
+            if path == fresh_target_a:
+                Path(str(fresh_target_a) + "-wal").write_bytes(b"fresh-unverified-wal")
+                return ("0001", "fresh_post_corrupt", {}, 0)
+            return orig_collect(path)
+
+        with mock.patch.object(br_mod, "_collect_db_metadata", side_effect=_fail_fresh_post_verify_a):
+            with self.assertRaises(RestoreError) as ctx:
+                self.manager.restore_backup(backup_dir, fresh_target_a, overwrite=False)
+            msg = str(ctx.exception)
+            self.assertIn("Fresh restore failed", msg)
+            self.assertIn("phase=post_restore_verify", msg)
+            self.assertIn("no prior database existed to roll back", msg)
+            self.assertIn("were removed", msg)
+
+        self.assertFalse(fresh_target_a.exists())
+        self.assertFalse(Path(str(fresh_target_a) + "-wal").exists())
+        self.assertFalse(Path(str(fresh_target_a) + "-shm").exists())
+        self.assertEqual([p for p in self.tmp_root.iterdir() if p.name.startswith(".restore_tmp_")], [])
+
+        # B. 新路径首次恢复终验失败且清理 sidecar 再次异常 -> 保留现场并明确报告路径
+        scene_b = (self.tmp_root / "fresh_fail_preserve").resolve()
+        scene_b.mkdir()
+        fresh_target_b = scene_b / "fresh_target_b.sqlite3"
+        self.assertFalse(fresh_target_b.exists())
+
+        def _fail_fresh_post_verify_b(path: Path):
+            if path == fresh_target_b:
+                return ("0001", "fresh_post_corrupt_b", {}, 0)
+            return orig_collect(path)
+
+        real_cleanup = br_mod._cleanup_wal_sidecars
+        cleanup_calls = {"n": 0}
+
+        def _fail_second_cleanup(db_path: Path) -> None:
+            cleanup_calls["n"] += 1
+            if cleanup_calls["n"] == 1:
+                real_cleanup(db_path)
+                return
+            Path(str(db_path) + "-wal").write_bytes(b"stuck-fresh-wal")
+            Path(str(db_path) + "-shm").write_bytes(b"stuck-fresh-shm")
+            raise OSError("Simulated fresh target sidecar cleanup failure")
+
+        with (
+            mock.patch.object(br_mod, "_collect_db_metadata", side_effect=_fail_fresh_post_verify_b),
+            mock.patch.object(br_mod, "_cleanup_wal_sidecars", side_effect=_fail_second_cleanup),
+        ):
+            with self.assertRaises(RestoreError) as ctx:
+                self.manager.restore_backup(backup_dir, fresh_target_b, overwrite=False)
+            msg = str(ctx.exception)
+            self.assertIn("Fresh restore failed", msg)
+            self.assertIn("phase=post_restore_verify", msg)
+            self.assertIn("cleanup of newly created unverified target failed", msg)
+            self.assertIn("no prior database existed to roll back", msg)
+            self.assertIn("target_wal=", msg)
+            self.assertIn("target_shm=", msg)
+
+        self.assertTrue(Path(str(fresh_target_b) + "-wal").exists())
+        self.assertTrue(Path(str(fresh_target_b) + "-shm").exists())
 
 
 if __name__ == "__main__":

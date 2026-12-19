@@ -20,7 +20,7 @@ const buildOnly = process.argv.includes('--build-only');
 const watchMode = process.argv.includes('--watch');
 
 function resolveBuildMeta() {
-  let version = '2.0.0';
+  let version = '2.5.0';
   try {
     const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
     if (pkg?.version) version = String(pkg.version);

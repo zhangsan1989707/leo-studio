@@ -29,6 +29,7 @@ from services.episodes import (
     _parse_ideas,
     _resolve_final_mp4,
     _summarize_episode,
+    delete_bgm_track,
     get_available_voices,
     list_all_episodes,
     slim_episode_summary,
@@ -67,11 +68,11 @@ def _read_workbench_version() -> str:
             return str(data["version"])
     except Exception:
         pass
-    return "2.0.0"
+    return "2.5.0"
 
 
 async def get_bootstrap(request: web.Request) -> web.Response:
-    """静态字典配置（强缓存），不再随 overview 重复下发。"""
+    """静态字典配置（ETag 协商缓存），不再随 overview 重复下发。"""
     payload = {
         "version": _read_workbench_version(),
         "bgmCatalog": _load_bgm_catalog(),
@@ -80,7 +81,27 @@ async def get_bootstrap(request: web.Request) -> web.Response:
         "sceneTypes": SCENE_TYPES,
         "workspaceRoot": str(ROOT_DIR),
     }
-    return json_with_etag(request, payload, cache_control="public, max-age=300")
+    return json_with_etag(request, payload, cache_control="no-cache")
+
+
+async def delete_bgm(request: web.Request) -> web.Response:
+    """删除内置或抖音曲库中的指定音频文件并更新 catalog.json。"""
+    try:
+        body = await read_json_body(request)
+        track_id = str(body.get("id") or "").strip()
+        if not track_id:
+            return json_err("缺少曲目 id 参数", 400)
+        res = await asyncio.to_thread(delete_bgm_track, track_id)
+        catalog = await asyncio.to_thread(_load_bgm_catalog)
+        ev.next_rev()
+        ev.emit("bgm.updated", {"deletedId": res["deletedId"]})
+        return json_ok({**res, "bgmCatalog": catalog})
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except FileNotFoundError as exc:
+        return json_err(str(exc), 404)
+    except Exception as exc:
+        return json_err(f"删除音频失败: {exc}", 500)
 
 
 async def get_overview(request: web.Request) -> web.Response:
@@ -431,6 +452,7 @@ def setup_task_and_event_routes(app: web.Application) -> None:
     app.router.add_get("/api/bootstrap", get_bootstrap)
     app.router.add_get("/api/overview", get_overview)
     app.router.add_get("/api/stream", stream_events)
+    app.router.add_post("/api/bgm/delete", delete_bgm)
     app.router.add_get("/api/tasks", list_tasks)
     app.router.add_get(r"/api/tasks/{tid:[a-zA-Z0-9_-]+}", get_task)
     app.router.add_post(r"/api/tasks/{tid:[a-zA-Z0-9_-]+}/cancel", cancel_task_route)

@@ -93,6 +93,8 @@ export interface BootstrapResponse {
 export const api = {
   getBootstrap: () => get<BootstrapResponse>('/api/bootstrap'),
   getOverview: (lite = false) => get<OverviewResponse>(lite ? '/api/overview?lite=1' : '/api/overview'),
+  deleteBgm: (id: string) =>
+    post<{ ok: boolean; deletedId: string; deletedFile: string; bgmCatalog: OverviewResponse['bgmCatalog'] }>('/api/bgm/delete', { id }),
 
   // Episodes & Templates
   getTemplates: () => get<{ templates: TemplateInfo[] }>('/api/templates'),

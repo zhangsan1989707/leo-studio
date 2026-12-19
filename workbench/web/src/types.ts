@@ -171,6 +171,14 @@ export interface BgmTrack {
   best_for: string;
   exists: boolean;
   url: string;
+  source?: 'bgm' | 'douyin_bgm';
+  author?: string;
+  duration?: number;
+  sizeBytes?: number;
+  tempoTier?: string;
+  vocalType?: string;
+  narrationSafe?: boolean;
+  index?: number;
 }
 
 export interface ThemeInfo {
@@ -2112,6 +2120,7 @@ export interface InspirationImportResult {
     created: number;
     skipped_existing: number;
     total_eligible: number;
+    needs_migration?: boolean;
   };
 }
 
@@ -2165,6 +2174,7 @@ export interface InspirationTopic {
 
 export interface InspirationTopicsResponse {
   initialized: boolean;
+  needs_migration?: boolean;
   total: number;
   limit: number;
   offset: number;
@@ -2193,6 +2203,7 @@ export interface InspirationTopicDetail {
 
 export interface InspirationTopicGenerateResult {
   ok: boolean;
+  needs_migration?: boolean;
   created: number;
   skipped_existing: number;
   total_eligible: number;

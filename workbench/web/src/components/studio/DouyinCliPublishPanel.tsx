@@ -461,9 +461,16 @@ export const DouyinCliPublishPanel: React.FC<Props> = ({
               className="btn btn-sm btn-ghost"
               disabled={loginBusy}
               onClick={async () => {
-                await api.logoutDouyin();
-                await refreshAuth();
-                onToast('已退出抖音 CLI 登录');
+                setLoginBusy(true);
+                try {
+                  await api.logoutDouyin();
+                  await refreshAuth();
+                  onToast('已退出抖音 CLI 登录');
+                } catch (err: any) {
+                  onToast(`❌ 退出登录失败：${err?.message || '未知错误'}`);
+                } finally {
+                  setLoginBusy(false);
+                }
               }}
             >
               退出登录

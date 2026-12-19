@@ -417,12 +417,16 @@ export const ToutiaoStudio: React.FC<Props> = ({ initialSlug, onToast }) => {
                               ]);
                               onToast('📋 已复制干净富文本（直接 Cmd+V 粘贴进头条，保留标题/加粗/列表/表格且无底色）');
                               return;
-                            } catch {
-                              // fallback below
+                            } catch (richErr) {
+                              console.warn('[ToutiaoStudio] Rich clipboard copy failed, falling back to plain text:', richErr);
                             }
                           }
-                          await navigator.clipboard.writeText(bundle.articlePlain);
-                          onToast('📋 已复制纯文本长文');
+                          try {
+                            await navigator.clipboard.writeText(bundle.articlePlain);
+                            onToast('📋 已复制纯文本长文');
+                          } catch (plainErr: any) {
+                            onToast(`❌ 复制失败，请检查浏览器剪贴板权限：${plainErr?.message || ''}`);
+                          }
                         }}
                       >
                         📋 一键复制富文本（直接粘贴进头条）
@@ -438,13 +442,27 @@ export const ToutiaoStudio: React.FC<Props> = ({ initialSlug, onToast }) => {
                       )}
                       <button
                         className="btn btn-sm"
-                        onClick={() => { navigator.clipboard.writeText(bundle.articlePlain); onToast('📋 已复制纯文本长文'); }}
+                        onClick={async () => {
+                          try {
+                            await navigator.clipboard.writeText(bundle.articlePlain);
+                            onToast('📋 已复制纯文本长文');
+                          } catch (err: any) {
+                            onToast(`❌ 复制失败：${err?.message || '请检查剪贴板权限'}`);
+                          }
+                        }}
                       >
                         📋 复制纯文本
                       </button>
                       <button
                         className="btn btn-sm"
-                        onClick={() => { navigator.clipboard.writeText(bundle.weitoutiaoText); onToast('📋 已复制微头条 / 笔记观点草稿'); }}
+                        onClick={async () => {
+                          try {
+                            await navigator.clipboard.writeText(bundle.weitoutiaoText);
+                            onToast('📋 已复制微头条 / 笔记观点草稿');
+                          } catch (err: any) {
+                            onToast(`❌ 复制失败：${err?.message || '请检查剪贴板权限'}`);
+                          }
+                        }}
                       >
                         📋 复制微头条草稿
                       </button>

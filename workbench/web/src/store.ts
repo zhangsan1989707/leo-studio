@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { api, type BootstrapResponse } from './api';
-import type { ArticleSummary, EpisodeSummary, OverviewResponse, TaskRecord } from './types';
+import type { ArticleSummary, BgmTrack, EpisodeSummary, OverviewResponse, TaskRecord } from './types';
 
 export interface WorkbenchState {
   data: OverviewResponse | null;
@@ -93,6 +93,24 @@ export function patchArticle(summary: ArticleSummary) {
       episodeRefreshSignal: prev.episodeRefreshSignal + 1,
     };
   });
+}
+
+export function setBgmCatalog(bgmCatalog: BgmTrack[]) {
+  if (bootstrapCache) {
+    bootstrapCache = { ...bootstrapCache, bgmCatalog };
+  }
+  setState((prev) => {
+    if (!prev.data) return prev;
+    return {
+      ...prev,
+      data: { ...prev.data, bgmCatalog },
+    };
+  });
+}
+
+export async function refreshBgmCatalog() {
+  bootstrapCache = null;
+  await loadOverview();
 }
 
 export async function loadOverview() {
@@ -198,6 +216,7 @@ export function connectEventStream() {
     setState((prev) => ({ ...prev, episodeRefreshSignal: prev.episodeRefreshSignal + 1 }));
   });
 
+  es.addEventListener('bgm.updated', () => { refreshBgmCatalog(); });
   es.addEventListener('ideas.updated', () => { loadOverview(); });
   es.addEventListener('workspace.refresh', () => { loadOverview(); });
 }

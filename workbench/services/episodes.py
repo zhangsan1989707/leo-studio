@@ -19,6 +19,8 @@ EPISODES_DIR = ROOT_DIR / "episodes"
 OUT_DIR = ROOT_DIR / "out"
 PUBLIC_DIR = ROOT_DIR / "public"
 BGM_DIR = PUBLIC_DIR / "bgm"
+DOUYIN_BGM_DIR = PUBLIC_DIR / "douyin_bgm"
+BGM_AUDIO_EXTS = {".mp3", ".m4a", ".wav", ".ogg", ".flac"}
 IDEAS_FILE = EPISODES_DIR / "IDEAS.md"
 
 if str(WORKBENCH_DIR) not in sys.path:
@@ -1049,19 +1051,261 @@ def _parse_ideas(existing_slugs: set[str], ws_meta: dict[str, Any]) -> list[dict
     return ideas
 
 
+def _format_duration_label(sec: int | float | None) -> str:
+    if not sec or sec <= 0:
+        return ""
+    total = int(round(float(sec)))
+    m, s = divmod(total, 60)
+    return f"{m}:{s:02d}"
+
+
 def _load_bgm_catalog() -> list[dict[str, Any]]:
+    result: list[dict[str, Any]] = []
+
+    # 1. 内置 BGM 曲库 (public/bgm/)
+    seen_builtin_files: set[str] = set()
     cat_file = BGM_DIR / "catalog.json"
     if cat_file.is_file():
         try:
             items = json.loads(cat_file.read_text(encoding="utf-8"))
-            for it in items:
-                fname = Path(it.get("file", f"{it['id']}.mp3")).name
-                it["exists"] = (BGM_DIR / fname).is_file()
-                it["url"] = f"/media/bgm/{urllib.parse.quote(fname)}"
-            return items
+            if isinstance(items, list):
+                for it in items:
+                    if not isinstance(it, dict) or not it.get("id"):
+                        continue
+                    fname = Path(it.get("file", f"{it['id']}.mp3")).name
+                    fpath = BGM_DIR / fname
+                    exists = fpath.is_file()
+                    seen_builtin_files.add(fname)
+                    entry = dict(it)
+                    entry["source"] = "bgm"
+                    entry["exists"] = exists
+                    entry["url"] = f"/media/bgm/{urllib.parse.quote(fname)}"
+                    if exists:
+                        try:
+                            entry["sizeBytes"] = fpath.stat().st_size
+                        except OSError:
+                            pass
+                    result.append(entry)
         except Exception:
             pass
-    return []
+
+    if BGM_DIR.is_dir():
+        for p in sorted(BGM_DIR.iterdir(), key=lambda x: x.name):
+            if not p.is_file() or p.name.startswith(".") or p.suffix.lower() not in BGM_AUDIO_EXTS:
+                continue
+            if p.name in seen_builtin_files:
+                continue
+            try:
+                sz = p.stat().st_size
+            except OSError:
+                sz = 0
+            result.append({
+                "id": p.stem,
+                "file": f"bgm/{p.name}",
+                "label": p.stem,
+                "bpm": 0,
+                "best_for": "本地内置音频",
+                "source": "bgm",
+                "exists": True,
+                "sizeBytes": sz,
+                "url": f"/media/bgm/{urllib.parse.quote(p.name)}",
+            })
+
+    # 2. 抖音曲库 (public/douyin_bgm/)
+    if DOUYIN_BGM_DIR.is_dir():
+        disk_files: dict[str, Path] = {}
+        for p in DOUYIN_BGM_DIR.iterdir():
+            if p.is_file() and not p.name.startswith(".") and p.suffix.lower() in BGM_AUDIO_EXTS:
+                disk_files[p.name] = p
+
+        catalog_tracks: list[dict[str, Any]] = []
+        dy_cat_file = DOUYIN_BGM_DIR / "catalog.json"
+        if dy_cat_file.is_file():
+            try:
+                raw = json.loads(dy_cat_file.read_text(encoding="utf-8"))
+                if isinstance(raw, dict) and isinstance(raw.get("tracks"), list):
+                    catalog_tracks = raw["tracks"]
+            except Exception:
+                pass
+
+        catalog_fnames = {str(t.get("filename") or "") for t in catalog_tracks if isinstance(t, dict)}
+
+        # 先列出用户手动放入 public/douyin_bgm/ 但不在 catalog.json 中的音频文件（置顶便于查找）
+        for fname in sorted(f for f in disk_files if f not in catalog_fnames):
+            fpath = disk_files[fname]
+            try:
+                sz = fpath.stat().st_size
+            except OSError:
+                sz = 0
+            result.append({
+                "id": f"douyin_bgm/{fname}",
+                "file": f"douyin_bgm/{fname}",
+                "label": fpath.stem,
+                "bpm": 0,
+                "best_for": "抖音曲库 · 自定义背景音乐",
+                "source": "douyin_bgm",
+                "exists": True,
+                "sizeBytes": sz,
+                "url": f"/media/public/douyin_bgm/{urllib.parse.quote(fname)}",
+            })
+
+        tempo_map = {"high": "快节奏", "medium": "中速", "calm": "舒缓"}
+        seen_dy: set[str] = set()
+        for t in catalog_tracks:
+            if not isinstance(t, dict):
+                continue
+            fname = str(t.get("filename") or "").strip()
+            if not fname or fname in seen_dy or fname not in disk_files:
+                continue
+            seen_dy.add(fname)
+            fpath = disk_files[fname]
+            title = str(t.get("title") or fpath.stem).strip()
+            author = str(t.get("author") or "").strip()
+            bpm_val = t.get("bpm")
+            bpm = int(round(float(bpm_val))) if isinstance(bpm_val, (int, float)) and bpm_val > 0 else 0
+            duration = int(t.get("duration") or 0)
+            narration_safe = bool(t.get("narration_safe", False))
+            vocal_type = str(t.get("vocal_type") or "")
+            tempo_tier = str(t.get("tempo_tier") or "")
+            parts: list[str] = []
+            parts.append("纯音乐·可配解说" if narration_safe else ("含人声" if vocal_type == "vocal_likely" else "抖音热门配乐"))
+            if tempo_tier in tempo_map:
+                parts.append(tempo_map[tempo_tier])
+            dur_lbl = _format_duration_label(duration)
+            if dur_lbl:
+                parts.append(dur_lbl)
+            if author:
+                parts.append(author)
+            try:
+                sz = int(t.get("size_bytes") or fpath.stat().st_size)
+            except OSError:
+                sz = 0
+            result.append({
+                "id": f"douyin_bgm/{fname}",
+                "file": f"douyin_bgm/{fname}",
+                "label": title,
+                "author": author,
+                "bpm": bpm,
+                "duration": duration,
+                "tempoTier": tempo_tier,
+                "vocalType": vocal_type,
+                "narrationSafe": narration_safe,
+                "index": t.get("index"),
+                "best_for": " · ".join(parts),
+                "source": "douyin_bgm",
+                "exists": True,
+                "sizeBytes": sz,
+                "url": f"/media/public/douyin_bgm/{urllib.parse.quote(fname)}",
+            })
+
+    return result
+
+
+def delete_bgm_track(track_id: str) -> dict[str, Any]:
+    """安全删除 public/bgm/ 或 public/douyin_bgm/ 下的音频文件，并同步更新对应 catalog.json。"""
+    from services.storage import atomic_write_json
+
+    tid = str(track_id or "").strip()
+    if not tid:
+        raise ValueError("缺少曲目 ID")
+
+    # 1. 抖音曲库 (douyin_bgm/<filename>)
+    if tid.startswith("douyin_bgm/"):
+        rel_name = tid[len("douyin_bgm/"):]
+        if not rel_name or "/" in rel_name or "\\" in rel_name or rel_name in (".", ".."):
+            raise ValueError("非法的抖音曲库文件路径")
+        base_dir = DOUYIN_BGM_DIR.resolve()
+        target = (DOUYIN_BGM_DIR / rel_name).resolve()
+        if not target.is_relative_to(base_dir) or target.suffix.lower() not in BGM_AUDIO_EXTS:
+            raise ValueError("仅允许删除 public/douyin_bgm/ 下的音频文件")
+        if not target.is_file():
+            raise FileNotFoundError(f"音频文件不存在: {rel_name}")
+
+        target.unlink()
+
+        dy_cat_file = DOUYIN_BGM_DIR / "catalog.json"
+        if dy_cat_file.is_file():
+            try:
+                raw = json.loads(dy_cat_file.read_text(encoding="utf-8"))
+                if isinstance(raw, dict) and isinstance(raw.get("tracks"), list):
+                    before = len(raw["tracks"])
+                    kept = [t for t in raw["tracks"] if not (isinstance(t, dict) and t.get("filename") == target.name)]
+                    if len(kept) != before:
+                        raw["tracks"] = kept
+                        raw["total"] = len(kept)
+                        if "succeeded" in raw:
+                            raw["succeeded"] = sum(1 for t in kept if isinstance(t, dict) and t.get("status") == "ok")
+                        atomic_write_json(dy_cat_file, raw)
+            except Exception:
+                pass
+
+        # 清理 core.douyin_bgm 内存缓存
+        dy_mod = sys.modules.get("core.douyin_bgm") or sys.modules.get("scripts.core.douyin_bgm")
+        if dy_mod is not None and hasattr(dy_mod, "_CATALOG_CACHE"):
+            setattr(dy_mod, "_CATALOG_CACHE", None)
+
+        return {"ok": True, "deletedId": tid, "deletedFile": f"douyin_bgm/{target.name}"}
+
+    # 2. 内置 BGM 曲库 (public/bgm/)
+    clean_id = tid[4:] if tid.startswith("bgm/") else tid
+    if not clean_id or "/" in clean_id or "\\" in clean_id or clean_id in (".", ".."):
+        raise ValueError("非法的内置曲目 ID")
+
+    base_dir = BGM_DIR.resolve()
+    cat_file = BGM_DIR / "catalog.json"
+    cat_items: list[dict[str, Any]] = []
+    matched_fname: str | None = None
+    if cat_file.is_file():
+        try:
+            loaded = json.loads(cat_file.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                cat_items = loaded
+                for it in cat_items:
+                    if not isinstance(it, dict):
+                        continue
+                    fname = Path(it.get("file", f"{it.get('id', '')}.mp3")).name
+                    if it.get("id") == clean_id or fname == clean_id:
+                        matched_fname = fname
+                        break
+        except Exception:
+            pass
+
+    candidate_names = []
+    if matched_fname:
+        candidate_names.append(matched_fname)
+    candidate_names.append(clean_id)
+    for ext in (".mp3", ".m4a", ".wav", ".ogg", ".flac"):
+        candidate_names.append(f"{clean_id}{ext}")
+
+    target_file: Path | None = None
+    for nm in candidate_names:
+        cand = (BGM_DIR / nm).resolve()
+        if cand.is_relative_to(base_dir) and cand.suffix.lower() in BGM_AUDIO_EXTS and cand.is_file():
+            target_file = cand
+            break
+
+    if target_file is None and matched_fname is None:
+        raise FileNotFoundError(f"未找到内置音频: {clean_id}")
+
+    deleted_rel = f"bgm/{target_file.name}" if target_file else f"bgm/{matched_fname}"
+    if target_file is not None:
+        target_file.unlink()
+
+    if cat_items:
+        kept = [
+            it for it in cat_items
+            if not (
+                isinstance(it, dict)
+                and (
+                    it.get("id") == clean_id
+                    or Path(it.get("file", f"{it.get('id', '')}.mp3")).name in ({target_file.name} if target_file else {matched_fname})
+                )
+            )
+        ]
+        if len(kept) != len(cat_items):
+            atomic_write_json(cat_file, kept)
+
+    return {"ok": True, "deletedId": tid, "deletedFile": deleted_rel}
 
 
 # ============================================================

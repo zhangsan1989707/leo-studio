@@ -37,7 +37,7 @@ SOURCE_TYPES = frozenset({"inspiration_asset", "article", "episode", "manual"})
 CONTENT_QUALITY_STATUSES = frozenset({"unreviewed", "needs_optimization", "acceptable", "flagship"})
 PUBLISHING_STATUSES = frozenset({"unpublished", "scheduled", "published", "archived"})
 
-_SLUG_RE = re.compile(r"^[a-zA-Z0-9_-]{2,80}$")
+_SLUG_RE = re.compile(r"^[a-zA-Z0-9](?:[a-zA-Z0-9_-]{0,78}[a-zA-Z0-9])?$")
 _ACTIVE_TASK_LOCK = threading.Lock()
 _ACTIVE_TASK_IDS: set[str] = set()
 

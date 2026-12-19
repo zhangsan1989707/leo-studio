@@ -326,6 +326,41 @@ class TestS145TopicWorkflow(AioHTTPTestCase):
         )
         self.assertEqual(r.status, 400)
 
+    async def test_missing_0004_migration_signals_needs_migration(self) -> None:
+        """若灵感库仅执行到 0003（缺少 inspiration_topics 表），必须显式返回 needs_migration=True 且 generate 返回 409。"""
+        apply_inspiration_migrations(self.db)
+        with self.db.write_tx() as conn:
+            conn.execute("DROP TABLE inspiration_topics")
+
+        r_list = await self.client.get("/api/inspiration/topics")
+        self.assertEqual(r_list.status, 200)
+        listing = await r_list.json()
+        self.assertTrue(listing["initialized"])
+        self.assertTrue(listing["needs_migration"])
+        self.assertEqual(listing["items"], [])
+
+        r_gen = await self.client.post("/api/inspiration/topics/generate", json={})
+        self.assertEqual(r_gen.status, 409)
+        gen = await r_gen.json()
+        self.assertFalse(gen["ok"])
+        self.assertTrue(gen["needs_migration"])
+
+    async def test_video_task_slug_rejects_leading_or_trailing_hyphens(self) -> None:
+        """收紧 slug 校验：禁止以连字符/下划线开头或结尾（防止中文文件名洗出 ---AI-10-------- 脏 slug）。"""
+        apply_inspiration_migrations(self.db)
+        for bad_slug in ("---AI-10--------", "-leading", "trailing-", "_bad_"):
+            r = await self.client.post(
+                "/api/video-tasks",
+                json={"slug": bad_slug, "title": "测试标题"},
+            )
+            self.assertEqual(r.status, 400, f"Expected 400 for bad slug {bad_slug!r}")
+
+        r_ok = await self.client.post(
+            "/api/video-tasks",
+            json={"slug": "ai-10-55a6fe", "title": "如何用 AI 10 倍速学会任何技能"},
+        )
+        self.assertEqual(r_ok.status, 201, f"Valid slug failed: {await r_ok.text()}")
+
 
 if __name__ == "__main__":
     import unittest

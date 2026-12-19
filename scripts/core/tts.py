@@ -205,13 +205,17 @@ def resolve_bgm_file(
     """Resolve BGM strictly from clean instrumental library public/bgm/ (public/douyin_bgm/ is disabled)."""
     BGM_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 1. 指定具体曲目：停用 douyin: / douyin_bgm/，统一走 public/bgm/ 或按需懒生成
+    # 1. 指定具体曲目：支持显式指定的 douyin_bgm/ 或 douyin:<编号> 曲目，以及 public/bgm/ 内置曲库
     if bgm_name is not None and bgm_name.strip().lower() not in ("", "random", "auto"):
         name = bgm_name.strip()
         if is_douyin_bgm_spec(name):
+            rel, _meta = resolve_douyin_bgm(name)
+            if rel and (PUBLIC_DIR / rel).is_file():
+                print(f"  🎵 已选用显式指定的抖音曲库 BGM: {Path(rel).name}")
+                return rel
             chosen = _pick_clean_instrumental_bgm(content_track=content_track, theme=theme)
             print(
-                f"  ⚠️ 已停用抖音 BGM 文件夹 (public/douyin_bgm/)，已忽略「{name}」并改用本地纯音乐曲库: {chosen.name}"
+                f"  ⚠️ 未找到指定抖音曲库 BGM「{name}」，已自动回退至本地纯音乐曲库: {chosen.name}"
             )
             return f"bgm/{chosen.name}"
         if name.startswith("bgm/"):

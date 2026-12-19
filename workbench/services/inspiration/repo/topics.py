@@ -119,15 +119,20 @@ class TopicRepo:
             ).fetchone()
             return dict(row)
 
-    def auto_generate_topics(self) -> Dict[str, int]:
+    def auto_generate_topics(self) -> Dict[str, Any]:
         """Scan active growth_opportunity insights and create missing topics.
 
-        Returns `{created, skipped_existing, total_eligible}`. Idempotent.
+        Returns `{created, skipped_existing, total_eligible, needs_migration}`. Idempotent.
         """
         with self.db.read_conn() as conn:
             if not self._topics_table_exists(conn):
-                # Migration 0004 not yet applied — nothing to generate.
-                return {"created": 0, "skipped_existing": 0, "total_eligible": 0}
+                # Migration 0004 not yet applied — explicitly signal needs_migration.
+                return {
+                    "created": 0,
+                    "skipped_existing": 0,
+                    "total_eligible": 0,
+                    "needs_migration": True,
+                }
             eligible = [
                 str(r["insight_id"])
                 for r in conn.execute(
@@ -156,6 +161,7 @@ class TopicRepo:
             "created": created,
             "skipped_existing": skipped_existing,
             "total_eligible": len(eligible),
+            "needs_migration": False,
         }
 
     # ── Reads ─────────────────────────────────────────────────────────────
@@ -177,8 +183,8 @@ class TopicRepo:
         off = max(0, int(offset))
         with self.db.read_conn() as conn:
             if not self._topics_table_exists(conn):
-                # Migration 0004 not yet applied — graceful empty result, no 500.
-                return {"total": 0, "limit": lim, "offset": off, "items": []}
+                # Migration 0004 not yet applied — explicitly signal needs_migration.
+                return {"total": 0, "limit": lim, "offset": off, "items": [], "needs_migration": True}
             total = int(
                 conn.execute(f"SELECT COUNT(*) FROM inspiration_topics t {where}", params).fetchone()[0]
             )
@@ -194,7 +200,7 @@ class TopicRepo:
                 """,
                 [*params, lim, off],
             ).fetchall()
-            return {"total": total, "limit": lim, "offset": off, "items": [dict(r) for r in rows]}
+            return {"total": total, "limit": lim, "offset": off, "items": [dict(r) for r in rows], "needs_migration": False}
 
     def get_topic(self, topic_id: str) -> Optional[Dict[str, Any]]:
         with self.db.read_conn() as conn:

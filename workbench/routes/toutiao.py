@@ -34,7 +34,7 @@ def _default_tt_meta() -> dict[str, Any]:
         "contentType": "article",  # article | weitoutiao
         "claimOriginal": True,
         "claimExclusive": True,  # 独立平台不与公众号重复，默认可勾首发
-        "aiDisclosed": True,
+        "aiDisclosed": False,  # 2026-12-19 升级：全网搜索实图+去AI味原创，默认不勾选 AI 辅助标识
         "activityName": "",
         "seriesTag": "",
         "publishedAtBjt": "",
@@ -169,14 +169,16 @@ async def create_toutiao_article(request: web.Request) -> web.Response:
             "track": str(body.get("track") or "bigtech_capital"),
             "tier": str(body.get("tier") or "A"),
             "scheduleDateBjt": str(body.get("scheduleDateBjt") or now_date),
-            "cover": {"bgImage": ""},
+            "sourceUrl": "",
+            "commentHook": "",
+            "cover": {"layout": "toutiao_closeup", "bgImage": ""},
+            "photos": [],
         }
         md_text = (
             f"# {title}\n\n"
-            f"{digest or '这里写开篇场景与核心观点（确保与公众号文章不重复）。'}\n\n"
-            f"## 一、核心事实与变化\n\n待补充一手信息与实测数据。\n\n"
-            f"## 二、工程师视角的真实判断\n\n待补充独立分析与使用边界。\n\n"
-            f"## 三、普通人/职场人怎么应对\n\n待补充直接可落地的建议。\n"
+            f"{digest or '直接说人话：把最核心的事和价格/变化摆出来，控制在 900–1,400 字，配 ≥4 张全网搜索实图。'}\n\n"
+            f"## 发生了什么\n\n待补充一手事实与真实图片（严禁 AI 绘图）。\n\n"
+            f"## 实际用起来怎么样\n\n用第一人称大白话讲真体验和注意点，少用加粗和八股过渡词。\n"
         )
         atomic_write_json(art_dir / "article.json", art_data)
         (art_dir / "article.md").write_text(md_text, encoding="utf-8")

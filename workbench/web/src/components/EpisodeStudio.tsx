@@ -128,9 +128,10 @@ export const EpisodeStudio: React.FC<Props> = ({
         setLiveViral(res.viralScore ?? null);
         setLiveChars(res.summary.totalChars);
         setLiveEstSec(res.summary.estDurationSec);
-        const bgmStem = String(res.script.bgm || 'tech_pulse')
-          .replace(/^bgm\//, '')
-          .replace(/\.mp3$/, '');
+        const rawBgm = String(res.script.bgm || 'tech_pulse');
+        const bgmStem = rawBgm.startsWith('douyin_bgm/')
+          ? rawBgm
+          : rawBgm.replace(/^bgm\//, '').replace(/\.mp3$/, '');
         setSwapBgmId(bgmStem || 'tech_pulse');
         setSwapBgmVol(typeof res.script.bgmVolume === 'number' ? res.script.bgmVolume : 0.24);
       }
@@ -726,21 +727,36 @@ export const EpisodeStudio: React.FC<Props> = ({
                       <span className="field-label">
                         <span>背景音乐 (bgm)</span>
                         {(() => {
-                          const curId = String(draft.bgm || 'tech_pulse').replace(/^bgm\//, '').replace(/\.mp3$/, '');
+                          const raw = String(draft.bgm || 'tech_pulse');
+                          const curId = raw.startsWith('douyin_bgm/') ? raw : raw.replace(/^bgm\//, '').replace(/\.mp3$/, '');
                           const hit = bgmCatalog.find((b) => b.id === curId);
                           return hit?.bpm ? <span className="text-xs text-muted">{hit.bpm} BPM</span> : null;
                         })()}
                       </span>
                       <select
                         className="select"
-                        value={String(draft.bgm || 'tech_pulse').replace(/^bgm\//, '').replace(/\.mp3$/, '')}
+                        value={(() => {
+                          const raw = String(draft.bgm || 'tech_pulse');
+                          return raw.startsWith('douyin_bgm/') ? raw : raw.replace(/^bgm\//, '').replace(/\.mp3$/, '');
+                        })()}
                         onChange={(e) => updateDraft((p) => ({ ...p, bgm: e.target.value }))}
                       >
-                        {bgmCatalog.map((b) => (
-                          <option key={b.id} value={b.id}>
-                            {b.label}{b.bpm ? ` (${b.bpm} BPM)` : ''}
-                          </option>
-                        ))}
+                        <optgroup label={`内置 BGM (${bgmCatalog.filter((b) => b.source !== 'douyin_bgm').length})`}>
+                          {bgmCatalog.filter((b) => b.source !== 'douyin_bgm').map((b) => (
+                            <option key={b.id} value={b.id}>
+                              {b.label}{b.bpm ? ` (${b.bpm} BPM)` : ''}
+                            </option>
+                          ))}
+                        </optgroup>
+                        {bgmCatalog.some((b) => b.source === 'douyin_bgm') && (
+                          <optgroup label={`抖音曲库 (${bgmCatalog.filter((b) => b.source === 'douyin_bgm').length})`}>
+                            {bgmCatalog.filter((b) => b.source === 'douyin_bgm').map((b) => (
+                              <option key={b.id} value={b.id}>
+                                {b.label}{b.bpm ? ` (${b.bpm} BPM)` : ''}
+                              </option>
+                            ))}
+                          </optgroup>
+                        )}
                       </select>
                     </label>
                     <div className="field">

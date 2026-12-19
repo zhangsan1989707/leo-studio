@@ -206,9 +206,18 @@ export const MediaTab: React.FC<Props> = ({
             <label className="field">
               <span className="field-label">选择曲目（{bgmCatalog.length} 首）</span>
               <select className="select" value={swapBgmId} onChange={(e) => setSwapBgmId(e.target.value)}>
-                {bgmCatalog.map((b) => (
-                  <option key={b.id} value={b.id}>{b.label}</option>
-                ))}
+                <optgroup label={`内置 BGM (${bgmCatalog.filter((b) => b.source !== 'douyin_bgm').length})`}>
+                  {bgmCatalog.filter((b) => b.source !== 'douyin_bgm').map((b) => (
+                    <option key={b.id} value={b.id}>{b.label}</option>
+                  ))}
+                </optgroup>
+                {bgmCatalog.some((b) => b.source === 'douyin_bgm') && (
+                  <optgroup label={`抖音曲库 (${bgmCatalog.filter((b) => b.source === 'douyin_bgm').length})`}>
+                    {bgmCatalog.filter((b) => b.source === 'douyin_bgm').map((b) => (
+                      <option key={b.id} value={b.id}>{b.label}</option>
+                    ))}
+                  </optgroup>
+                )}
               </select>
             </label>
             <label className="field">

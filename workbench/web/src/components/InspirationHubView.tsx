@@ -140,6 +140,31 @@ function downloadText(content: string, filename: string) {
   URL.revokeObjectURL(url);
 }
 
+/**
+ * 为灵感素材生成安全、唯一且不以连字符开头/结尾的 ASCII slug。
+ * - 优先提取规范化后的英文/数字片段并折叠连续连字符；
+ * - 纯中文或英文片段过短时，附加稳定的资产短 ID 后缀，确保唯一且合法。
+ */
+function buildSafeVideoTaskSlug(asset: InspirationAsset): string {
+  const idSuffix = (asset.asset_id || '')
+    .replace(/^ins_/, '')
+    .replace(/[^a-zA-Z0-9]/g, '')
+    .toLowerCase()
+    .slice(0, 8) || 'asset';
+  const asciiStem = (asset.file_name || '')
+    .replace(/\.[^.]+$/, '')
+    .replace(/[^a-zA-Z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .toLowerCase()
+    .slice(0, 44)
+    .replace(/-+$/g, '');
+  const alnumCount = asciiStem.replace(/[^a-z0-9]/g, '').length;
+  if (alnumCount < 3) {
+    return `insp-${idSuffix}`;
+  }
+  return `${asciiStem}-${idSuffix.slice(0, 6)}`;
+}
+
 type HubTab = 'inbox' | 'assets' | 'analysis' | 'topics';
 
 export const InspirationHubView: React.FC = () => {
@@ -382,7 +407,7 @@ export const InspirationHubView: React.FC = () => {
   const handleCreateVideoTask = async (asset: InspirationAsset) => {
     try {
       const res = await api.createVideoTask({
-        slug: asset.file_name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 60) || 'inspiration',
+        slug: buildSafeVideoTaskSlug(asset),
         title: asset.title || asset.file_name,
         engine_type: 'cinematic_v3',
         target_platform: 'wechat_channels',
@@ -437,7 +462,11 @@ export const InspirationHubView: React.FC = () => {
     setGenerating(true);
     try {
       const res = await api.generateInspirationTopics();
-      showToast(`✅ 已扫描洞察：新增 ${res.created} · 跳过已存在 ${res.skipped_existing} · 待处理 ${res.total_eligible}`);
+      if (res.needs_migration) {
+        showToast('⚠️ 灵感库缺少 0004 候选选题表迁移，请先执行数据库迁移后重试');
+      } else {
+        showToast(`✅ 已扫描洞察：新增 ${res.created} · 跳过已存在 ${res.skipped_existing} · 待处理 ${res.total_eligible}`);
+      }
       await loadTopics();
     } catch (err: any) {
       showToast(`❌ ${err.message || '生成候选选题失败'}`);
@@ -827,8 +856,10 @@ export const InspirationHubView: React.FC = () => {
                     ) : (
                       <div>
                         <div className="flex gap-6 mb-8" style={{ flexWrap: 'wrap' }}>
-                          <span className={badgeClass(String(analysis.latest_run.value_verdict))}>
-                            {VERDICT_LABEL[analysis.latest_run.value_verdict] || analysis.latest_run.value_verdict}
+                          <span className={badgeClass(String(analysis.latest_run.value_verdict || ''))}>
+                            {analysis.latest_run.value_verdict
+                              ? (VERDICT_LABEL[analysis.latest_run.value_verdict] || analysis.latest_run.value_verdict)
+                              : '--'}
                           </span>
                           {analysis.latest_run.value_score != null && <span className="badge badge-neutral">评分 {Number(analysis.latest_run.value_score).toFixed(2)}</span>}
                           {analysis.latest_run.action_recommendation && (
@@ -924,11 +955,13 @@ export const InspirationHubView: React.FC = () => {
                 const newTopicsCount = importResult.topics?.created ?? 0;
                 const skippedTopicsCount = importResult.topics?.skipped_existing ?? 0;
                 const noTopicReason =
-                  importResult.import.imported_count === 0
+                  importResult.topics?.needs_migration
+                    ? '⚠️ 当前灵感库尚未执行 0004_topics.sql 迁移（缺少 inspiration_topics 表），无法自动沉淀候选选题，请先升级数据库。'
+                    : importResult.import.imported_count === 0
                     ? '本次导入未新增分析记录（均为重复或校验失败），因此未生成新的候选选题。'
                     : skippedTopicsCount > 0
                     ? `本次导入的「增长选题」洞察均已存在对应候选选题（跳过已存在 ${skippedTopicsCount} 条），未重复生成。`
-                    : '本次导入的分析结果中未包含新的「增长选题（growth_opportunity）」洞察，或当前数据库尚未启用候选选题表，因此新增候选选题为 0。';
+                    : '本次导入的分析结果中未包含新的「增长选题（growth_opportunity）」洞察，因此新增候选选题为 0。';
                 return (
                   <div className="mt-12">
                     <div className="flex gap-6 mb-8" style={{ flexWrap: 'wrap' }}>
@@ -1003,6 +1036,11 @@ export const InspirationHubView: React.FC = () => {
       {/* ── Tab 4: 候选选题（灵感 → 选题 → 视频生产闭环）────────────────────── */}
       {tab === 'topics' && (
         <div>
+          {topicsResp?.needs_migration && (
+            <div className="card border-red p-16 mb-16 text-sm text-red">
+              ⚠️ 灵感库尚未执行 <code>0004_topics.sql</code> 数据库迁移（缺少 <code>inspiration_topics</code> 表），候选选题功能暂不可用，请先升级灵感库。
+            </div>
+          )}
           <div className="card p-16 mb-16">
             <div className="flex items-center justify-between">
               <div>
@@ -1102,7 +1140,7 @@ export const InspirationHubView: React.FC = () => {
                       <br />💡 洞察 <code>{topicDetail.topic.insight_id}</code>
                       {topicDetail.insight ? `（${topicDetail.insight.insight_kind}）` : ''}
                       <br />🎯 选题 <code>{topicDetail.topic.topic_id}</code>
-                      {topicDetail.agent_model ? ` · ${topicDetail.agent_provider}/${topicDetail.agent_model}` : ''}
+                      {topicDetail.topic.agent_model ? ` · ${topicDetail.topic.agent_provider || 'agent'}/${topicDetail.topic.agent_model}` : ''}
                     </div>
                   </div>
 

@@ -1,6 +1,6 @@
 {
   "name": "leo-studio",
-  "version": "2.0.0",
+  "version": "2.5.0",
   "description": "AI 科技科普短视频自动化流水线 (Gemini/AI + Edge-TTS + Remotion + FFmpeg)",
   "private": true,
   "scripts": {
@@ -11,7 +11,7 @@
     "mp": "/opt/homebrew/bin/python3.13 scripts/mp/pipeline.py",
     "toutiao:export": "/opt/homebrew/bin/python3.13 scripts/toutiao/export.py",
     "toutiao:fill": "/opt/homebrew/bin/python3.13 scripts/toutiao/fill_draft.py",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p workbench/web/tsconfig.json --noEmit",
     "validate": "/opt/homebrew/bin/python3.13 scripts/pipeline.py validate",
     "douyin:analyze": "/opt/homebrew/bin/python3.13 scripts/douyin_analytics.py analyze",
     "douyin:favorites": "/opt/homebrew/bin/python3.13 scripts/douyin_analytics.py favorites",

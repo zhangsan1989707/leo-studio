@@ -9,6 +9,7 @@ import {
   loadOverview,
   patchEpisode,
   runAction,
+  setBgmCatalog,
   setDrawerExpanded,
   showToast,
   trackTask,
@@ -202,11 +203,12 @@ export const App: React.FC = () => {
           </button>
         </div>
 
-        <div className="nav-group">
-          <button className={`nav-item ${page === 'dashboard' ? 'active' : ''}`} onClick={() => setPage('dashboard')}>
-            <span>🏠 今日总控台</span>
-          </button>
-        </div>
+        <nav className="sidebar-nav">
+          <div className="nav-group">
+            <button className={`nav-item ${page === 'dashboard' ? 'active' : ''}`} onClick={() => setPage('dashboard')}>
+              <span>🏠 今日总控台</span>
+            </button>
+          </div>
 
         <div className="nav-group">
           <div className="nav-label sidebar-step-label">选题与灵感</div>
@@ -312,6 +314,7 @@ export const App: React.FC = () => {
             </div>
           );
         })()}
+        </nav>
 
         <div className="sidebar-footer">
           <button
@@ -449,6 +452,14 @@ export const App: React.FC = () => {
                   catalog={bgmCatalog}
                   episodes={episodes}
                   onSwapBgm={(slug, bgm, volume) => runTask(() => api.startSwapBgm({ slug, bgm, volume, syncScript: true }))}
+                  onDeleteBgm={async (track) => {
+                    const res = await runAction(() => api.deleteBgm(track.id), `🗑️ 已删除音频：${track.label}`);
+                    if (res?.bgmCatalog) {
+                      setBgmCatalog(res.bgmCatalog);
+                      return true;
+                    }
+                    return false;
+                  }}
                 />
               )}
 
@@ -458,7 +469,7 @@ export const App: React.FC = () => {
                   articles={articles}
                   onOpenEpisode={(s, t) => openEpisode(s, t)}
                   onOpenArticle={(s, t) => openArticle(s, t || 'publish')}
-                  onBatchImported={() => {}}
+                  onBatchImported={loadOverview}
                   onToast={showToast}
                 />
               )}

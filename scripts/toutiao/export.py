@@ -57,6 +57,17 @@ PR_OPENING_PATTERNS: list[str] = [
     r"^\s*(近日|日前|据悉|据了解|近年来|随着人工智能|随着AI|随着科技的发展)",
 ]
 
+# 去 AI 味硬检词表（命中多条会拉低可读性并触发平台 AI 低质识别）
+AI_FLAVOR_PATTERNS: list[tuple[str, str]] = [
+    (r"(消息一出|圈子直接炸了|吵成了两派|引发了广泛关注|掀起了轩然大波)", "AI 热点通稿套话"),
+    (r"(藏着.{0,8}个.{0,6}(硬伤|坑|真相|秘密))", "AI 悬念模板句"),
+    (r"(不可否认的是|值得注意的是|总而言之|综上所述|换句话说|显而易见|毋庸置疑)", "AI 书面过渡腔"),
+    (r"(说到底[，,].{0,8}就像|是一把双刃剑|彻底改写了|重新定义了|风向变了|时代变了)", "AI 升华/比喻套话"),
+    (r"(不仅.{1,14}[，,]更.{1,14}|不是.{1,10}[，,]?而是)", "AI 对仗/转折八股"),
+]
+
+AI_IMAGE_NAME_RE = re.compile(r"(^|[-_/])(ai|gen|midjourney|dalle|flux|nanobanana|sdxl|generated)([-_.]|$)", re.IGNORECASE)
+
 GEEK_JARGON_WORDS = ["kubernetes", "k8s", "graphql", "orm", "微服务", "sdk"]
 
 WECHAT_LINE_STRIP_RE = re.compile(
@@ -350,13 +361,13 @@ def _audit_compliance(
         warnings.append("标题缺少数字反差或强冲突标点，头条信息流 CTR 偏弱，建议强化痛点/数字钩子")
         score -= 6
 
-    # 3. 长度、首屏钩子与移动端节奏门禁
-    if 100 <= word_count < 1200:
-        warnings.append(f"正文字数 {word_count} 字，深度长文建议 1,500–2,400 字更容易拿到深度图文推荐")
-        score -= 8
-    elif word_count > 2800:
-        warnings.append(f"正文字数 {word_count} 字偏长，建议精简到 1,500–2,400 字以保移动端完读率")
-        score -= 5
+    # 3. 精炼字数、首屏钩子与移动端短段节奏门禁（2026-12-19 精炼去AI味标准）
+    if 100 <= word_count < 700:
+        warnings.append(f"正文字数 {word_count} 字偏短，头条图文建议控制在 900–1,400 字（上限 ≤1,500 字）")
+        score -= 6
+    elif word_count > 1500:
+        warnings.append(f"正文字数 {word_count} 字偏多，头条建议精简到 900–1,400 字以拉高移动端完读率")
+        score -= (10 if word_count > 1900 else 6)
 
     body_paragraphs = [
         p.strip()
@@ -371,36 +382,74 @@ def _audit_compliance(
     if body_paragraphs:
         first_para = _strip_markdown_syntax(body_paragraphs[0])
         if any(re.search(pat, first_para) for pat in PR_OPENING_PATTERNS):
-            warnings.append("首段疑似「近日/日前/随着AI发展」式通稿开头，建议改为反常识结论或具体痛点场景（首屏三拍钩子）")
+            warnings.append("首段疑似「近日/日前/随着AI发展」式通稿开头，建议改为直给事实或真人聊天口吻")
             score -= 7
 
-    long_paras = [p for p in body_paragraphs if len(_strip_markdown_syntax(p)) > 230]
+    long_paras = [p for p in body_paragraphs if len(_strip_markdown_syntax(p)) > 160]
     if long_paras:
-        warnings.append(f"有 {len(long_paras)} 个自然段超过 230 字，移动端易形成文字墙，建议每段控制在 3–4 句以内")
+        warnings.append(f"有 {len(long_paras)} 个自然段超过 160 字，建议拆成 2–3 句短段，手机刷起来更轻松")
         score -= 5
 
-    # 4. 信息密度与结构锚点门禁
-    has_table = bool(re.search(r"(?m)^\|[\s:\-|]+\|$", body_md))
-    has_list = bool(re.search(r"(?m)^(\d+[.、]|[-*])\s+", body_md))
-    if not has_table and not has_list:
-        warnings.append("正文缺少对比表格或结构化清单/时间线，建议中段补 1 张一屏速览表拉高收藏与完读")
+    # 4. 去 AI 味硬门禁（八股套话 / 机械排比 / 过度加粗）
+    ai_hits: list[str] = []
+    for pat, label in AI_FLAVOR_PATTERNS:
+        found = re.findall(pat, body_md)
+        if found:
+            sample = found[0] if isinstance(found[0], str) else found[0][0]
+            ai_hits.append(f"{label}「{sample[:14]}」")
+    if "首先" in body_md and "其次" in body_md and "最后" in body_md:
+        ai_hits.append("机械排比「首先/其次/最后」")
+    if "一方面" in body_md and "另一方面" in body_md:
+        ai_hits.append("机械对称「一方面/另一方面」")
+    if ai_hits:
+        warnings.append(f"去AI味提醒：命中 {len(ai_hits)} 处典型AI腔（{'、'.join(ai_hits[:4])}），建议改成口语大白话")
+        score -= min(18, 5 * len(ai_hits))
+
+    bold_spans = re.findall(r"\*\*[^*\n]+\*\*", body_md)
+    if len(bold_spans) > 8:
+        warnings.append(f"正文加粗达 {len(bold_spans)} 处（AI 排版味偏重），建议精简到 ≤8 处，只加粗最关键数字或结论")
         score -= 6
 
+    # 5. 信息密度与信源门禁
     if not str(art_data.get("sourceUrl") or "").strip():
         warnings.append("article.json 未填写 sourceUrl 一手信源链接，建议补齐以便核验事实")
         score -= 4
 
     if not str(art_data.get("commentHook") or "").strip():
-        warnings.append("article.json 未手写专属 commentHook（将回退通用模板），建议写带立场的争议互动问句")
+        warnings.append("article.json 未手写专属 commentHook（将回退通用模板），建议写带立场的口语化互动问句")
         score -= 6
 
-    # 5. 图片质量与密度门禁（对齐公众号标准）
+    # 6. 全网搜索实图与数量门禁（强制 ≥4 张互联网实图，禁用 AI 绘图）
     img_count = int(image_audit["count"])
-    if word_count >= 800 and img_count < 3:
+    if img_count < 4:
         warnings.append(
-            f"正文仅 {img_count} 张配图（长文标准 ≥3 张，每 350–500 字配 1 张实拍/官方截图/数据图，严禁单张 PIL 文字图撑全场）"
+            f"正文仅 {img_count} 张配图（硬标准 ≥4 张，需使用互联网搜索的真实官网图/新闻实拍/界面截图，禁用 AI 绘图）"
         )
-        score -= (14 if img_count == 0 else 10)
+        score -= (18 if img_count < 2 else 12)
+
+    photos_cfg = art_data.get("photos") if isinstance(art_data.get("photos"), list) else []
+    web_photo_names = {
+        str(p.get("localName") or "").strip()
+        for p in photos_cfg
+        if isinstance(p, dict) and (str(p.get("url") or "").strip() or str(p.get("wikiFile") or "").strip())
+    }
+    if len(web_photo_names) < 4:
+        warnings.append(
+            f"article.json 的 photos[] 仅登记了 {len(web_photo_names)} 张联网来源实图（建议 ≥4 张写明 url/wikiFile 以便核验无 AI 绘图）"
+        )
+        score -= 6
+
+    suspected_ai_imgs = [
+        d["src"]
+        for d in image_audit["details"]
+        if d.get("exists")
+        and Path(d["src"]).name not in web_photo_names
+        and AI_IMAGE_NAME_RE.search(Path(d["src"]).name)
+    ]
+    if suspected_ai_imgs:
+        warnings.append(f"疑似含 AI 生成配图（{', '.join(suspected_ai_imgs[:3])}），头条流程已切换为全网搜索真实图片")
+        score -= 10
+
     if image_audit["lowRes"]:
         warnings.append(f"存在低清配图（宽 <800px）：{', '.join(image_audit['lowRes'][:3])}")
         score -= 8
@@ -411,10 +460,10 @@ def _audit_compliance(
         warnings.append("未生成达标 16:9 封面（cover_16x9.png），请配置 cover.bgImage 或 cover.bgUrl")
         score -= 12
     elif cover_layout == "raw_crop":
-        warnings.append("当前封面仅做了基础裁切（无主视觉排版），建议配置 cover.h1/h2 使用公众号同源 5 大高对比封面模板")
+        warnings.append("当前封面仅做了基础裁切（无主视觉排版），建议配置 cover.h1/h2 或 toutiao_closeup 特写实图")
         score -= 8
 
-    # 6. 语气与术语提醒
+    # 7. 语气与术语提醒
     for pat, label in ABSOLUTE_WORD_PATTERNS:
         hits = re.findall(pat, full_text, flags=re.IGNORECASE)
         if hits:

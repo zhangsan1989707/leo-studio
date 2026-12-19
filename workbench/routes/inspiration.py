@@ -534,6 +534,15 @@ async def post_inspiration_topics_generate(request: web.Request) -> web.Response
         return json_err("灵感库尚未初始化，请先通过 CLI --init 显式初始化", 409)
     try:
         result = await asyncio.to_thread(lambda: TopicRepo(db).auto_generate_topics())
+        if result.get("needs_migration"):
+            return json_ok(
+                {
+                    "ok": False,
+                    "error": "灵感库缺少 0004 候选选题表迁移（inspiration_topics 不存在），请先执行数据库迁移",
+                    **result,
+                },
+                status=409,
+            )
         if result.get("created"):
             ev.emit("inspiration.updated", {"topics_generated": result["created"]})
         return json_ok({"ok": True, **result})

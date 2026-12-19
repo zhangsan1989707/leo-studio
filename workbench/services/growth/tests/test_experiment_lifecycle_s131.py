@@ -135,7 +135,7 @@ class TestExperimentLifecycleS131(unittest.TestCase):
     # ------------------------------------------------------------------
     def test_01_migration_normal_idempotent_and_atomic_rollback(self) -> None:
         runner = MigrationRunner(self.db)
-        self.assertEqual(runner.apply_all(), ["0001", "0002"])
+        self.assertEqual(runner.apply_all(), ["0001", "0002", "0003"])
         self.assertEqual(runner.apply_all(), [])
 
         with self.db.read_conn() as conn:
@@ -582,7 +582,7 @@ class TestExperimentLifecycleS131(unittest.TestCase):
             )
 
         # Apply 0002
-        self.assertEqual(MigrationRunner(self.db).apply_all(), ["0002"])
+        self.assertEqual(MigrationRunner(self.db).apply_all(), ["0002", "0003"])
 
         # Historical rows keep NULL timestamps/reasons (never fabricated) and migrated_from_version='0001'
         with self.db.read_conn() as conn:
@@ -781,7 +781,7 @@ class TestExperimentLifecycleS131(unittest.TestCase):
 
         # Run real 0002 migration + idempotency on the seeded 0001 fixture
         runner = MigrationRunner(fixture_db)
-        self.assertEqual(runner.apply_all(), ["0002"])
+        self.assertEqual(runner.apply_all(), ["0002", "0003"])
         self.assertEqual(runner.apply_all(), [])
 
         with fixture_db.read_conn() as conn:
@@ -872,7 +872,7 @@ class TestExperimentLifecycleS131(unittest.TestCase):
             )
 
         # Upgrade to 0002
-        self.assertEqual(MigrationRunner(self.db).apply_all(), ["0002"])
+        self.assertEqual(MigrationRunner(self.db).apply_all(), ["0002", "0003"])
         svc = ExperimentLifecycleService(self.db)
         contents = ContentRepo(self.db)
 
@@ -1032,7 +1032,7 @@ class TestExperimentLifecycleS131(unittest.TestCase):
                 )
                 """
             )
-        self.assertEqual(MigrationRunner(self.db).apply_all(), ["0002"])
+        self.assertEqual(MigrationRunner(self.db).apply_all(), ["0002", "0003"])
 
         # 1) Legacy create_controlled_experiment() enforces exact 4-metric Douyin whitelist
         for ok_m in ("views", "completion_rate", "video_engagement_rate", "new_followers"):

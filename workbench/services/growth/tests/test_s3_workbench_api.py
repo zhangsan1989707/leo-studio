@@ -70,7 +70,7 @@ class TestStage3WorkbenchAPI(unittest.TestCase):
     def test_read_model_projections_and_snapshot_verification(self) -> None:
         ov = get_growth_overview(self.db, platform="all")
         self.assertTrue(ov["db_ready"])
-        self.assertEqual(ov["schema_version"], "0002")
+        self.assertEqual(ov["schema_version"], "0003")
         self.assertEqual(ov["counts"]["market_signals"], 1)
         self.assertEqual(ov["counts"]["daily_publish_decisions"], 1)
         self.assertEqual(len(ov["platforms"]), 4)

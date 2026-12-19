@@ -129,6 +129,58 @@ async def post_dashboard_rec_restore(request: web.Request) -> web.Response:
         return json_err(f"恢复跳过推荐失败: {exc}", 500)
 
 
+async def post_dashboard_tomorrow_plan_action(request: web.Request) -> web.Response:
+    """S1.5.4: 人工确认/延后/插队/替换/取消确认明日预排条目（写入 content_platform_targets，绝不自动发布）。"""
+    try:
+        from routes.growth import DEFAULT_GROWTH_DB_PATH, GROWTH_DB_KEY
+        from services.growth.db import GrowthDB
+        from services.growth.repo.content import ContentRepo
+
+        body = await read_json_body(request)
+        content_id = str(body.get("contentId") or body.get("content_id") or "").strip()
+        platform = str(body.get("platform") or "").strip()
+        action = str(body.get("action") or "").strip().lower()
+        planned_date = str(body.get("plannedDate") or body.get("planned_date") or "").strip() or None
+        reason = str(body.get("reason") or "").strip() or None
+        title = str(body.get("title") or "").strip() or None
+        slug = str(body.get("slug") or "").strip() or None
+        asset_type = str(body.get("assetType") or body.get("asset_type") or "").strip() or None
+        confirmed_by = str(body.get("confirmedBy") or "workbench_user").strip() or "workbench_user"
+
+        if not content_id or not platform or not action:
+            return json_err("缺少必要参数 contentId / platform / action", 400)
+
+        custom_db = request.app.get(GROWTH_DB_KEY)
+        db = custom_db if (custom_db is not None and hasattr(custom_db, "write_tx")) else GrowthDB(DEFAULT_GROWTH_DB_PATH)
+        repo = ContentRepo(db)
+
+        def _exec() -> dict:
+            from datetime import datetime, timedelta, timezone
+
+            eff_date = planned_date or (
+                datetime.now(timezone(timedelta(hours=8))) + timedelta(days=1)
+            ).strftime("%Y-%m-%d")
+            return repo.record_manual_plan_action(
+                content_id=content_id,
+                platform=platform,
+                title=title or content_id,
+                action=action,
+                target_date=eff_date,
+                reason=reason,
+                local_slug=slug,
+                asset_type=asset_type or ("article" if platform in ("wechat_mp", "toutiao") else "short_video"),
+                actor=confirmed_by,
+            )
+
+        target = await asyncio.to_thread(_exec)
+        ev.emit("dashboard.updated", {"platform": platform, "action": action, "contentId": content_id})
+        return json_ok({"ok": True, "target": target})
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except Exception as exc:
+        return json_err(f"更新明日预排人工操作失败: {exc}", 500)
+
+
 def setup_dashboard_routes(app: web.Application) -> None:
     app.router.add_get("/api/dashboard", get_dashboard)
     app.router.add_post("/api/dashboard/sync", post_dashboard_sync)
@@ -140,3 +192,4 @@ def setup_dashboard_routes(app: web.Application) -> None:
     app.router.add_put(r"/api/dashboard/items/{platform_id:[a-z0-9_-]+}/{item_id:.+}", put_dashboard_item)
     app.router.add_post("/api/dashboard/recommendations/dismiss", post_dashboard_rec_dismiss)
     app.router.add_post("/api/dashboard/recommendations/restore", post_dashboard_rec_restore)
+    app.router.add_post("/api/dashboard/tomorrow-plan/action", post_dashboard_tomorrow_plan_action)

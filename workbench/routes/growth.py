@@ -114,30 +114,37 @@ def _compute_ready_capacity_by_platform(repo_root: Path) -> Optional[dict[str, i
                 return True
         return False
 
+    from services.dashboard.tomorrow_planner import (
+        classify_episode_for_platform,
+        load_video_production_candidates,
+    )
+
     episodes = list_all_episodes(ws_meta, slim=True)
     articles = list_all_articles(ws_meta)
     tt_articles = list_toutiao_articles_for_dashboard(ws_meta)
 
     ready_dy = 0
     ready_wx = 0
+    ep_slugs: set[str] = set()
     for ep in episodes:
         slug = str(ep.get("dirSlug") or "")
+        ep_slugs.add(slug)
         title = str(ep.get("title") or "")
-        render = ep.get("render") or {}
-        if not bool(render.get("hasFinal")):
-            continue
-        if render.get("outBucket") in ("published", "archived"):
-            continue
-        meta = ep.get("meta") or {}
-        plats_meta = meta.get("platforms") or {}
-        targets = ep.get("targetPlatforms") or []
-        primary = ep.get("primaryPlatform")
-
-        if (primary == "douyin" or "douyin" in targets) and not (plats_meta.get("douyin") or {}).get("published"):
+        if classify_episode_for_platform(ep, "douyin")["candidateState"] == "ready":
             if not _is_dismissed("douyin", slug, title):
                 ready_dy += 1
-        if (primary == "wechat" or "wechat" in targets) and not (plats_meta.get("wechat") or {}).get("published"):
+        if classify_episode_for_platform(ep, "wechat_channels")["candidateState"] == "ready":
             if not _is_dismissed("wechat_channels", slug, title):
+                ready_wx += 1
+
+    # S1.5.2: include completed + technical QC passed + unpublished video_production_tasks
+    for vt in load_video_production_candidates(root_dir=repo_root, existing_episode_slugs=ep_slugs):
+        if vt.get("candidateState") != "ready":
+            continue
+        for plat in vt.get("targetPlatforms") or []:
+            if plat == "douyin" and not _is_dismissed("douyin", vt.get("slug") or "", vt.get("title") or ""):
+                ready_dy += 1
+            elif plat == "wechat_channels" and not _is_dismissed("wechat_channels", vt.get("slug") or "", vt.get("title") or ""):
                 ready_wx += 1
 
     ready_mp = 0

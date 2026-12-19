@@ -1110,11 +1110,134 @@ export interface DashboardTomorrowPlatform {
   appliedPlaybookRules?: DashboardAppliedPlaybookRule[];
 }
 
+export interface S15DateDecision {
+  platform: string;
+  decisionExists: boolean;
+  decisionDate: string | null;
+  requestedDate: string;
+  decisionId: string | null;
+  recommendedCount: number | null;
+  decisionAction: string;
+  decisionStatus: string;
+  rationaleSummary: string;
+  hardMax: number;
+  globalDailyMax: number;
+  decisionSource: string;
+}
+
+export interface S15LayerPublishItem {
+  contentId: string;
+  slug: string;
+  title: string;
+  platform: string;
+  platformName: string;
+  platformColor: string;
+  kind: string;
+  source: string;
+  coverUrl?: string | null;
+  videoPath?: string;
+  engineType?: string;
+  technicalQcStatus?: string;
+  candidateState: 'ready' | 'needs_asset' | 'needs_production' | 'needs_review' | 'stale' | 'unavailable' | string;
+  candidateStateLabel: string;
+  planSource: 'manual' | 'system' | string;
+  overrideAction?: string | null;
+  overrideReason?: string;
+  confirmedAt?: string | null;
+  confirmedBy?: string | null;
+  priorityScore?: number;
+  decisionDate?: string | null;
+  decisionExists?: boolean;
+  reason: string;
+  actionType: string;
+  actionLabel: string;
+}
+
+export interface S15HotOpportunityItem {
+  id: string;
+  title: string;
+  summary: string;
+  sourceTag: string;
+  sourceName: string;
+  sourceNames: string[];
+  sourceCount: number;
+  signalCount: number;
+  originalUrl: string;
+  publishedAt: string;
+  latestAt: string;
+  cacheFetchedAt?: string;
+  cacheAgeHours?: number | null;
+  mergedCount?: number;
+  freshnessState: 'fresh' | 'fermenting' | 'fading' | 'expired' | 'unverified' | string;
+  freshnessLabel: string;
+  highConfidenceBreaking: boolean;
+  targetPlatforms: string[];
+  matchType: 'expedite_existing' | 'produce_new' | string;
+  matchLabel: string;
+  candidateState: string;
+  candidateStateLabel: string;
+  actionHint: string;
+  matchedAsset?: {
+    contentId?: string;
+    slug?: string;
+    title?: string;
+    platform?: string;
+    source?: string;
+  } | null;
+}
+
+export interface S15ReserveItem {
+  contentId: string;
+  slug: string;
+  title: string;
+  platform: string;
+  platformName: string;
+  platformColor: string;
+  kind: string;
+  source: string;
+  coverUrl?: string | null;
+  candidateState: string;
+  candidateStateLabel: string;
+  reason: string;
+  actionType: string;
+  actionLabel: string;
+}
+
+export interface S15InventoryAuditSummary {
+  readyTotal: number;
+  readyByPlatform: Record<string, number>;
+  videoProductionTasksTotal: number;
+  videoProductionTasksReady: number;
+  orphanOutTotal: number;
+  orphanOutExperimentExcluded: number;
+  adoptedTopicsReserve: number;
+  staleVideosFlagged: number;
+  crossPlatformUnlocked: number;
+}
+
 export interface DashboardTomorrowPlan {
   sectionTitle?: string;
   dateBjt: string;
   dateLabel: string;
   platforms: DashboardTomorrowPlatform[];
+  todayDateBjt?: string;
+  tomorrowDateBjt?: string;
+  todayDecisions?: Record<string, S15DateDecision>;
+  tomorrowDecisions?: Record<string, S15DateDecision>;
+  todayDecisionMissingCount?: number;
+  tomorrowDecisionMissingCount?: number;
+  tomorrowDecisionStatusLabel?: string;
+  layers?: {
+    recommendedPublish: S15LayerPublishItem[];
+    hotOpportunities: S15HotOpportunityItem[];
+    contentReserve: S15ReserveItem[];
+  };
+  hotCacheHealth?: {
+    filesChecked: number;
+    staleFiles: Array<{ file: string; ageHours: number }>;
+    latestCacheAgeHours: number | null;
+  };
+  inventoryAuditSummary?: S15InventoryAuditSummary;
 }
 
 export interface DashboardGrowthPlatformRow {

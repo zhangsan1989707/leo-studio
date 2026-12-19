@@ -7,6 +7,9 @@ import type {
   DashboardResponse,
   DashboardTodayItem,
   DashboardTomorrowCandidate,
+  S15HotOpportunityItem,
+  S15LayerPublishItem,
+  S15ReserveItem,
 } from '../types';
 import { CategoryBarChart, DailyTrendChart, PerformanceScatterChart, formatCompact } from './DashboardCharts';
 import { DashboardIngestModal } from './DashboardIngestModal';
@@ -155,6 +158,8 @@ export const DataDashboard: React.FC<Props> = ({
   const [heroExpanded, setHeroExpanded] = useState(false);
   const [reviewDiagExpanded, setReviewDiagExpanded] = useState(false);
   const [latestByPlatform, setLatestByPlatform] = useState<Record<string, DashboardItem>>({});
+  const [generatingTomorrow, setGeneratingTomorrow] = useState(false);
+  const [planActionBusy, setPlanActionBusy] = useState<string | null>(null);
 
   const episodeRefreshSignal = useStore((s) => s.episodeRefreshSignal);
 
@@ -618,6 +623,85 @@ export const DataDashboard: React.FC<Props> = ({
     } finally {
       setRecBusyKey(null);
     }
+  };
+
+  const handleGenerateTomorrowDecisions = async () => {
+    const targetDate = dash.tomorrowPlan?.tomorrowDateBjt || dash.tomorrowPlan?.dateBjt;
+    if (!targetDate) return;
+    setGeneratingTomorrow(true);
+    try {
+      const res = await api.generateGrowthDecisions({ decision_date: targetDate });
+      onToast(`✅ 已为 ${res.decision_date} 生成 ${res.generated_count} 个平台的明日决策`);
+      await loadDashboard(platform);
+    } catch (e: any) {
+      onToast(`❌ 生成明日决策失败：${e?.message || '未知错误'}`);
+    } finally {
+      setGeneratingTomorrow(false);
+    }
+  };
+
+  const handleTomorrowPlanAction = async (
+    item: { platform: string; contentId: string; title: string; slug?: string; kind?: string },
+    action: 'adopt' | 'defer' | 'expedite' | 'replace' | 'unconfirm',
+    reason?: string
+  ) => {
+    const plannedDate = dash.tomorrowPlan?.tomorrowDateBjt || dash.tomorrowPlan?.dateBjt;
+    const key = `${item.platform}:${item.contentId}:${action}`;
+    setPlanActionBusy(key);
+    try {
+      const assetType = item.kind === 'article' || item.kind === 'toutiao' ? 'article' : 'video';
+      await api.postTomorrowPlanAction({
+        platform: item.platform,
+        contentId: item.contentId,
+        action,
+        plannedDate,
+        title: item.title,
+        slug: item.slug || '',
+        assetType,
+        reason,
+        actor: 'user',
+      });
+      const labelMap: Record<string, string> = {
+        adopt: '已人工确认明日发布',
+        expedite: '已插队至明日发布计划',
+        defer: '已暂缓明日发布',
+        replace: '已替换为明日发布',
+        unconfirm: '已取消人工确认',
+      };
+      onToast(`✅ ${labelMap[action] || '操作成功'}：${item.title.slice(0, 18)}`);
+      await loadDashboard(platform);
+    } catch (e: any) {
+      onToast(`❌ 明日计划操作失败：${e?.message || '未知错误'}`);
+    } finally {
+      setPlanActionBusy(null);
+    }
+  };
+
+  const handleOpenS15Item = (item: S15LayerPublishItem | S15ReserveItem) => {
+    if (item.actionType === 'open_episode_publish' && item.slug) onOpenEpisode(item.slug, 'publish');
+    else if (item.actionType === 'open_episode_script' && item.slug) onOpenEpisode(item.slug, 'script');
+    else if (item.actionType === 'open_article_publish' && item.slug) onOpenArticle(item.slug, 'publish');
+    else if (item.actionType === 'open_article_edit' && item.slug) onOpenArticle(item.slug, 'edit');
+    else if (item.actionType === 'open_toutiao') onOpenToutiao?.(item.slug || undefined);
+    else if (item.actionType === 'create_episode') {
+      onCreateEpisodeFromTopic({ slug: item.slug || undefined, title: item.title, topic: item.reason });
+    } else if (item.slug) {
+      onToast(`📁 本地交付路径：${(item as S15LayerPublishItem).videoPath || `out/${item.slug}`}`);
+    }
+  };
+
+  const s15StateBadgeClass = (st: string) => {
+    if (st === 'ready') return 'badge-ok';
+    if (st === 'needs_production') return 'badge-accent';
+    if (st === 'stale' || st === 'needs_asset' || st === 'needs_review') return 'badge-warn';
+    return 'badge-neutral';
+  };
+
+  const s15FreshnessBadgeClass = (st: string) => {
+    if (st === 'fresh') return 'badge-ok';
+    if (st === 'fermenting') return 'badge-accent';
+    if (st === 'fading') return 'badge-warn';
+    return 'badge-neutral';
   };
 
   const renderCandidateControls = (c: DashboardTomorrowCandidate, platformId: string, compact = false) => {
@@ -1318,80 +1402,307 @@ export const DataDashboard: React.FC<Props> = ({
                   </div>
                 )}
 
-                {/* 2. 明日预排（2列紧凑卡，与今日待办明确分区） */}
-                {actionQueues.tomorrowTasks.length > 0 && (
-                  <div>
-                    <div className="dash-section-head">
-                      <div className="dash-section-title-row">
-                        <h2 className="dash-section-title">明日预排</h2>
-                        <span className="dash-count-pill dash-count-pill-muted">
-                          {actionQueues.tomorrowTasks.length} 条预备
-                        </span>
-                      </div>
-                      <span className="text-xs text-muted">{dash.tomorrowPlan?.dateLabel}</span>
-                    </div>
+                {/* 2. S1.5 明日预排（三层结构：明天建议发布 / 热点机会 / 内容储备） */}
+                {dash.tomorrowPlan && (() => {
+                  const tp = dash.tomorrowPlan!;
+                  const layers = tp.layers;
+                  const audit = tp.inventoryAuditSummary;
+                  const recList = (layers?.recommendedPublish || []).filter(
+                    (x) => platform === 'all' || x.platform === platform
+                  );
+                  const hotList = (layers?.hotOpportunities || []).filter(
+                    (x) => platform === 'all' || (x.targetPlatforms || []).includes(platform)
+                  );
+                  const reserveList = (layers?.contentReserve || []).filter(
+                    (x) => platform === 'all' || x.platform === platform
+                  );
+                  const missingCount = tp.tomorrowDecisionMissingCount ?? 0;
 
-                    <div className="dash-tomorrow-compact-grid">
-                      {actionQueues.tomorrowTasks.map((item) => {
-                        const cand = item.candidate;
-                        return (
-                          <div key={item.key} className="dash-tomorrow-compact-card">
-                            <div className="flex-col gap-8">
-                              <div className="dash-task-meta">
-                                <span className="dash-task-plat">
-                                  <span
-                                    className="dash-color-dot"
-                                    style={{ background: item.platformColor }}
-                                  />
-                                  {item.platformName}
-                                </span>
-                                <span className="dash-task-window">{item.timeWindow}</span>
-                                {cand?.scoreCard && <GradeBadge scoreCard={cand.scoreCard} compact />}
-                                {(item.dismissedCount || 0) > 0 && (
+                  return (
+                    <div className="flex-col gap-16">
+                      <div className="dash-section-head">
+                        <div className="dash-section-title-row flex-wrap">
+                          <h2 className="dash-section-title">明日预排</h2>
+                          <span className="dash-count-pill dash-count-pill-muted">
+                            {tp.tomorrowDateBjt || tp.dateBjt}
+                          </span>
+                          <span
+                            className={`badge ${missingCount > 0 ? 'badge-warn' : 'badge-ok'}`}
+                            title="明日与今日决策严格按日期隔离，绝不静默沿用昨日决策"
+                          >
+                            {tp.tomorrowDecisionStatusLabel || (missingCount > 0 ? '尚未生成明日决策' : '已生成明日决策')}
+                          </span>
+                          {audit && (
+                            <span className="text-xs text-muted">
+                              可发库存 {audit.readyTotal} · 生产成片 {audit.videoProductionTasksReady}
+                              {audit.crossPlatformUnlocked > 0 ? ` · 跨平台可复用 ${audit.crossPlatformUnlocked}` : ''}
+                              {audit.orphanOutExperimentExcluded > 0 ? ` · 已屏蔽实验产物 ${audit.orphanOutExperimentExcluded}` : ''}
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-8">
+                          {missingCount > 0 && (
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-primary"
+                              disabled={generatingTomorrow}
+                              onClick={handleGenerateTomorrowDecisions}
+                            >
+                              {generatingTomorrow ? '生成中...' : '✨ 生成明日决策'}
+                            </button>
+                          )}
+                          <span className="text-xs text-muted">{tp.dateLabel}</span>
+                        </div>
+                      </div>
+
+                      {/* 第一层：明天建议发布 */}
+                      <div className="flex-col gap-8">
+                        <div className="flex items-center justify-between gap-8">
+                          <span className="text-sm fw-strong">01 · 明天建议发布（可直接执行）</span>
+                          <span className="text-xs text-muted">
+                            共 {recList.length} 条 · 人工确认项不受自动推荐覆盖
+                          </span>
+                        </div>
+                        {recList.length === 0 ? (
+                          <div className="card text-sm text-muted">
+                            当前筛选下暂无可直接发布的明日建议内容，可查看下方「热点机会」或「内容储备」。
+                          </div>
+                        ) : (
+                          <div className="dash-tomorrow-compact-grid">
+                            {recList.map((item) => {
+                              const isManual = item.planSource === 'manual';
+                              const busyPrefix = `${item.platform}:${item.contentId}:`;
+                              const isBusy = Boolean(planActionBusy && planActionBusy.startsWith(busyPrefix));
+                              return (
+                                <div key={`s15-pub-${item.platform}-${item.contentId}`} className="dash-tomorrow-compact-card">
+                                  <div className="flex-col gap-6">
+                                    <div className="dash-task-meta">
+                                      <span className="dash-task-plat">
+                                        <span className="dash-color-dot" style={{ background: item.platformColor }} />
+                                        {item.platformName}
+                                      </span>
+                                      <span className={`badge ${isManual ? 'badge-ok' : 'badge-accent'}`}>
+                                        {isManual ? '人工确认' : '系统建议'}
+                                      </span>
+                                      <span className={`badge ${s15StateBadgeClass(item.candidateState)}`}>
+                                        {item.candidateStateLabel}
+                                      </span>
+                                      {item.source === 'video_production_task' && (
+                                        <span className="badge badge-neutral">生产成片</span>
+                                      )}
+                                    </div>
+                                    <div className="dash-task-title" title={item.title}>
+                                      {item.title}
+                                    </div>
+                                    <div className="text-xs text-muted truncate" title={item.reason}>
+                                      {item.reason}
+                                    </div>
+                                  </div>
+                                  <div className="dash-tomorrow-compact-foot">
+                                    <button
+                                      type="button"
+                                      className="btn btn-sm btn-primary"
+                                      onClick={() => handleOpenS15Item(item)}
+                                    >
+                                      {item.actionLabel}
+                                    </button>
+                                    <div className="flex items-center gap-4 nowrap">
+                                      {isManual ? (
+                                        <button
+                                          type="button"
+                                          className="btn btn-sm btn-ghost"
+                                          disabled={isBusy}
+                                          onClick={() => handleTomorrowPlanAction(item, 'unconfirm')}
+                                        >
+                                          取消确认
+                                        </button>
+                                      ) : (
+                                        <>
+                                          <button
+                                            type="button"
+                                            className="btn btn-sm btn-ghost"
+                                            disabled={isBusy}
+                                            onClick={() => handleTomorrowPlanAction(item, 'adopt')}
+                                            title="人工确认纳入明日发布计划"
+                                          >
+                                            采纳
+                                          </button>
+                                          <button
+                                            type="button"
+                                            className="btn btn-sm btn-ghost"
+                                            disabled={isBusy}
+                                            onClick={() => handleTomorrowPlanAction(item, 'expedite')}
+                                            title="高优插队到明日计划首位"
+                                          >
+                                            插队
+                                          </button>
+                                          <button
+                                            type="button"
+                                            className="btn btn-sm btn-ghost"
+                                            disabled={isBusy}
+                                            onClick={() => handleTomorrowPlanAction(item, 'defer')}
+                                            title="明日暂缓发布此条"
+                                          >
+                                            延后
+                                          </button>
+                                        </>
+                                      )}
+                                    </div>
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* 第二层：热点机会 */}
+                      {hotList.length > 0 && (
+                        <div className="flex-col gap-8">
+                          <div className="flex items-center justify-between gap-8 flex-wrap">
+                            <span className="text-sm fw-strong">02 · 热点机会（来源 · 时效 · 本地匹配）</span>
+                            <span className="text-xs text-muted">
+                              共 {hotList.length} 条
+                              {tp.hotCacheHealth?.latestCacheAgeHours != null
+                                ? ` · 缓存距今 ${tp.hotCacheHealth.latestCacheAgeHours}h`
+                                : ''}
+                            </span>
+                          </div>
+                          <div className="dash-tomorrow-compact-grid">
+                            {hotList.slice(0, 6).map((h: S15HotOpportunityItem) => {
+                              const matched = h.matchedAsset;
+                              const canExpedite = Boolean(matched?.contentId && matched?.platform);
+                              return (
+                                <div key={`s15-hot-${h.id}`} className="dash-tomorrow-compact-card">
+                                  <div className="flex-col gap-6">
+                                    <div className="dash-task-meta flex-wrap">
+                                      <span className={`badge ${s15FreshnessBadgeClass(h.freshnessState)}`}>
+                                        {h.freshnessLabel}
+                                      </span>
+                                      <span className={`badge ${h.matchType === 'expedite_existing' ? 'badge-ok' : 'badge-neutral'}`}>
+                                        {h.matchLabel}
+                                      </span>
+                                      {h.sourceName && (
+                                        <span className="text-xs text-muted">
+                                          {h.sourceName}{h.sourceCount > 1 ? ` 等${h.sourceCount}源` : ''}
+                                        </span>
+                                      )}
+                                    </div>
+                                    <div className="dash-task-title" title={h.title}>
+                                      {h.originalUrl ? (
+                                        <a
+                                          href={h.originalUrl}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          style={{ color: 'inherit', textDecoration: 'none' }}
+                                        >
+                                          {h.title} ↗
+                                        </a>
+                                      ) : (
+                                        h.title
+                                      )}
+                                    </div>
+                                    <div className="text-xs text-muted truncate" title={h.actionHint}>
+                                      {h.actionHint}
+                                    </div>
+                                    {(h.publishedAt || h.latestAt) && (
+                                      <div className="text-xs text-faint font-mono">
+                                        首发 {(h.publishedAt || '--').slice(0, 16).replace('T', ' ')} · 最新 {(h.latestAt || '--').slice(0, 16).replace('T', ' ')}
+                                      </div>
+                                    )}
+                                  </div>
+                                  <div className="dash-tomorrow-compact-foot">
+                                    <span className="text-xs text-muted">
+                                      适配：{(h.targetPlatforms || []).map((p) => platformMap[p]?.shortName || p).join(' / ')}
+                                    </span>
+                                    {canExpedite ? (
+                                      <button
+                                        type="button"
+                                        className="btn btn-sm btn-primary"
+                                        onClick={() =>
+                                          handleTomorrowPlanAction(
+                                            {
+                                              platform: matched!.platform!,
+                                              contentId: matched!.contentId!,
+                                              title: matched!.title || h.title,
+                                              slug: matched!.slug,
+                                            },
+                                            'expedite',
+                                            `热点插队：${h.title.slice(0, 32)}`
+                                          )
+                                        }
+                                      >
+                                        插队到明日
+                                      </button>
+                                    ) : (
+                                      <button
+                                        type="button"
+                                        className="btn btn-sm btn-ghost"
+                                        onClick={() =>
+                                          onCreateEpisodeFromTopic({
+                                            title: h.title,
+                                            topic: h.summary || h.actionHint,
+                                          })
+                                        }
+                                      >
+                                        去制作 →
+                                      </button>
+                                    )}
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* 第三层：内容储备（默认折叠，严禁伪装为可直接发布） */}
+                      {reserveList.length > 0 && (
+                        <details className="dash-collapse-section">
+                          <summary className="dash-collapse-summary">
+                            <span>
+                              03 · 内容储备与待检查（{reserveList.length} 条 · 含待制作 / 待更新 / 待审核）
+                            </span>
+                            <span className="text-xs text-muted">展开查看（非直接可发池）</span>
+                          </summary>
+                          <div className="dash-tomorrow-compact-grid mt-10">
+                            {reserveList.slice(0, 12).map((rv) => (
+                              <div key={`s15-res-${rv.platform}-${rv.contentId}`} className="dash-tomorrow-compact-card">
+                                <div className="flex-col gap-6">
+                                  <div className="dash-task-meta">
+                                    <span className="dash-task-plat">
+                                      <span className="dash-color-dot" style={{ background: rv.platformColor }} />
+                                      {rv.platformName}
+                                    </span>
+                                    <span className={`badge ${s15StateBadgeClass(rv.candidateState)}`}>
+                                      {rv.candidateStateLabel}
+                                    </span>
+                                  </div>
+                                  <div className="dash-task-title" title={rv.title}>
+                                    {rv.title}
+                                  </div>
+                                  <div className="text-xs text-muted truncate" title={rv.reason}>
+                                    {rv.reason}
+                                  </div>
+                                </div>
+                                <div className="dash-tomorrow-compact-foot">
+                                  <span className="text-xs text-faint">{rv.source}</span>
                                   <button
                                     type="button"
-                                    className="dash-link-act ml-auto"
-                                    disabled={recBusyKey === `restore:${item.platformId}`}
-                                    onClick={() => handleRestoreDismissed(item.platformId)}
+                                    className="btn btn-sm btn-ghost"
+                                    onClick={() => handleOpenS15Item(rv)}
                                   >
-                                    恢复跳过 ({item.dismissedCount})
+                                    {rv.actionLabel} →
                                   </button>
-                                )}
+                                </div>
                               </div>
-                              <div className="dash-task-title" title={item.title}>
-                                {item.title}
-                              </div>
-                              <div className="text-xs text-muted truncate" title={item.summaryText}>
-                                {item.summaryText}
-                              </div>
-                            </div>
-
-                            {item.appliedRules && item.appliedRules.length > 0 && (
-                              <div
-                                className="card-subtle px-8 py-4 text-xs truncate"
-                                title={`${item.appliedRules[0].experimentName}：${item.appliedRules[0].recommendedAction || item.appliedRules[0].summary}`}
-                              >
-                                <span className="badge badge-ok">📚</span>{' '}
-                                <strong>{item.appliedRules[0].variableName}</strong>
-                                {item.appliedRules[0].recommendedAction ? ` · ${item.appliedRules[0].recommendedAction}` : ''}
-                                {typeof item.appliedRules[0].liftRatio === 'number' && (
-                                  <span className="font-mono text-muted"> ({item.appliedRules[0].liftRatio.toFixed(2)}×)</span>
-                                )}
-                              </div>
-                            )}
-
-                            <div className="dash-tomorrow-compact-foot">
-                              <span className={`dash-task-ready ${readinessToneClass(item.readiness)}`}>
-                                ● {item.readinessLabel}
-                              </span>
-                              {cand && renderCandidateControls(cand, item.platformId, true)}
-                            </div>
+                            ))}
                           </div>
-                        );
-                      })}
+                        </details>
+                      )}
                     </div>
-                  </div>
-                )}
+                  );
+                })()}
               </div>
 
               {/* Right Secondary Column: Descending Chronological Today Timeline */}

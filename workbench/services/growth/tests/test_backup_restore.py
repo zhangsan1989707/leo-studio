@@ -88,7 +88,7 @@ class TestBackupAndRestore(unittest.TestCase):
         backup_dir = self.backup_root / "good_backup_v1"
 
         self.assertEqual(manifest.integrity_check, "ok")
-        self.assertEqual(manifest.schema_version, "0002")
+        self.assertEqual(manifest.schema_version, "0003")
         self.assertEqual(len(manifest.sha256), 64)
         self.assertEqual(manifest.table_counts["tracks"], 1)
         self.assertEqual(manifest.table_counts["decision_input_snapshots"], 1)

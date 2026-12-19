@@ -13,6 +13,11 @@ from .store import (
     _safe_int,
     _safe_num,
 )
+from .tomorrow_planner import (
+    build_s15_tomorrow_intelligence,
+    classify_episode_for_platform,
+    load_exact_date_decisions,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -1438,34 +1443,39 @@ def _build_daily_publishing_brief(
                 continue
             if _is_dismissed("douyin", slug, ep.get("title") or ""):
                 continue
+            cls = classify_episode_for_platform(ep, "douyin")
+            c_state = cls["candidateState"]
+            if c_state in ("unavailable", "needs_review"):
+                continue
             render = ep.get("render") or {}
-            meta = ep.get("meta") or {}
-            dp = (meta.get("platforms") or {}).get("douyin") or {}
-            if dp.get("published") or render.get("outBucket") in ("published", "archived"):
-                continue
-            is_dy = ep.get("primaryPlatform") == "douyin" or "douyin" in (ep.get("targetPlatforms") or [])
-            if not is_dy:
-                continue
             has_final = bool(render.get("hasFinal"))
             has_cover = bool(render.get("hasCover"))
-            if has_final:
+            is_ready = (c_state == "ready")
+            is_stale = (c_state == "stale")
+            if is_ready:
                 ready_dy_count += 1
             title = ep.get("title") or slug
             track = str(ep.get("contentTrack") or "")
             cat = _normalize_category(track, title, ep.get("pipeline", ""))
             full_text = f"{title} {ep.get('topic') or ''} {' '.join(ep.get('tags') or [])}".lower()
-            sc = 120.0 if has_final else 40.0
+            sc = 120.0 if is_ready else (65.0 if c_state == "needs_asset" else (30.0 if is_stale else 40.0))
             reasons: list[str] = []
-            if has_final:
+            if is_ready:
                 dur = render.get("actualDurationSec")
                 dur_sec = float(dur) if dur else None
-                reasons.append("成片已渲染就绪" + (f"（{round(dur_sec)}s）" if dur_sec else "") + (" + 封面齐全" if has_cover else "，缺封面"))
+                reasons.append("成片已渲染就绪" + (f"（{round(dur_sec)}s）" if dur_sec else "") + " + 封面齐全")
+                if cls.get("crossPlatformEligible"):
+                    reasons.append("跨平台未发：另一平台已发，抖音尚未发布")
                 if dur_sec and 45.0 <= dur_sec <= 65.0:
                     sc += 10.0
                 f_sc, f_reason = _freshness_bonus(render.get("finalMtime"))
                 sc += f_sc
                 if f_reason:
                     reasons.append(f_reason)
+            elif is_stale:
+                reasons.append("成片待更新（脚本已改但未重渲，不计入直接可发）")
+            elif c_state == "needs_asset":
+                reasons.append("成片已就绪但缺少封面，补齐封面后可发")
             else:
                 reasons.append("脚本已建档，尚未渲染成片")
             if has_cover:
@@ -1499,13 +1509,14 @@ def _build_daily_publishing_brief(
                 "category": cat,
                 "categoryColor": CATEGORY_COLORS.get(cat, "#94a3b8"),
                 "coverUrl": render.get("coverUrl"),
-                "readiness": "ready" if has_final else "needs_render",
-                "readinessLabel": "成片就绪·可直接发" if has_final else "脚本待渲染",
+                "readiness": "ready" if is_ready else ("stale" if is_stale else ("needs_asset" if c_state == "needs_asset" else "needs_render")),
+                "readinessLabel": "成片就绪·可直接发" if is_ready else ("成片待更新" if is_stale else ("待补齐封面" if c_state == "needs_asset" else "脚本待渲染")),
+                "candidateState": c_state,
                 "score": round(sc, 1),
                 "reasons": reasons[:3],
                 "tip": dy_bounce_tip,
-                "actionType": "open_episode_publish" if has_final else "open_episode_script",
-                "actionLabel": "去发布" if has_final else "去渲染",
+                "actionType": "open_episode_publish" if is_ready else "open_episode_script",
+                "actionLabel": "去发布" if is_ready else ("重新渲染" if is_stale else "去渲染"),
                 "scheduledAt": "",
                 "_mtime": float(render.get("finalMtime") or 0),
             })
@@ -1639,17 +1650,17 @@ def _build_daily_publishing_brief(
             slug = ep["dirSlug"]
             if _is_dismissed("wechat_channels", slug, ep.get("title") or ""):
                 continue
+            cls = classify_episode_for_platform(ep, "wechat_channels")
+            c_state = cls["candidateState"]
+            if c_state in ("unavailable", "needs_review"):
+                continue
             render = ep.get("render") or {}
             meta = ep.get("meta") or {}
-            wp = (meta.get("platforms") or {}).get("wechat") or {}
-            if wp.get("published") or render.get("outBucket") in ("published", "archived"):
-                continue
-            is_wx = ep.get("primaryPlatform") == "wechat" or "wechat" in (ep.get("targetPlatforms") or [])
-            if not is_wx:
-                continue
             has_final = bool(render.get("hasFinal"))
             has_cover = bool(render.get("hasCover"))
-            if has_final:
+            is_ready = (c_state == "ready")
+            is_stale = (c_state == "stale")
+            if is_ready:
                 ready_wx_count += 1
             title = ep.get("title") or slug
             track = str(ep.get("contentTrack") or "")
@@ -1666,15 +1677,21 @@ def _build_daily_publishing_brief(
             break_hits = [k for k in _WX_BREAK_KEYWORDS if k in full_text]
             scene_hits = [k for k in _WX_SCENE_KEYWORDS if k in full_text]
 
-            sc = 115.0 if has_final else 35.0
+            sc = 115.0 if is_ready else (60.0 if c_state == "needs_asset" else (25.0 if is_stale else 35.0))
             reasons: list[str] = []
-            if has_final:
+            if is_ready:
                 dur = render.get("actualDurationSec")
-                reasons.append("成片已渲染就绪" + (f"（{round(float(dur))}s）" if dur else "") + (" + 封面齐全" if has_cover else "，缺封面"))
+                reasons.append("成片已渲染就绪" + (f"（{round(float(dur))}s）" if dur else "") + " + 封面齐全")
+                if cls.get("crossPlatformEligible"):
+                    reasons.append("跨平台未发：抖音已发，视频号尚未发布")
                 f_sc, f_reason = _freshness_bonus(render.get("finalMtime"))
                 sc += f_sc
                 if f_reason:
                     reasons.append(f_reason)
+            elif is_stale:
+                reasons.append("成片待更新（脚本已改但未重渲，不计入直接可发）")
+            elif c_state == "needs_asset":
+                reasons.append("成片已就绪但缺少封面，补齐封面后可发")
             else:
                 reasons.append("脚本已建档，尚未渲染成片")
             if has_cover:
@@ -1740,13 +1757,14 @@ def _build_daily_publishing_brief(
                     "category": "情感视觉" if theme in ("cinematic_essay", "geo_poetry") else cat,
                     "categoryColor": CATEGORY_COLORS.get("情感视觉" if theme in ("cinematic_essay", "geo_poetry") else cat, "#94a3b8"),
                     "coverUrl": render.get("coverUrl"),
-                    "readiness": "ready" if has_final else "needs_render",
-                    "readinessLabel": "成片就绪·可直接发" if has_final else "脚本待渲染",
+                    "readiness": "ready" if is_ready else ("stale" if is_stale else ("needs_asset" if c_state == "needs_asset" else "needs_render")),
+                    "readinessLabel": "成片就绪·可直接发" if is_ready else ("成片待更新" if is_stale else ("待补齐封面" if c_state == "needs_asset" else "脚本待渲染")),
+                    "candidateState": c_state,
                     "score": round(sc, 1),
                     "reasons": reasons[:3],
                     "tip": wx_distill_tip,
-                    "actionType": "open_episode_publish" if has_final else "open_episode_script",
-                    "actionLabel": "去发布" if has_final else "去渲染",
+                    "actionType": "open_episode_publish" if is_ready else "open_episode_script",
+                    "actionLabel": "去发布" if is_ready else ("重新渲染" if is_stale else "去渲染"),
                     "scheduledAt": "",
                     "_mtime": float(render.get("finalMtime") or 0),
                 })
@@ -1769,13 +1787,14 @@ def _build_daily_publishing_brief(
                     "category": cat,
                     "categoryColor": CATEGORY_COLORS.get(cat, "#94a3b8"),
                     "coverUrl": render.get("coverUrl"),
-                    "readiness": "ready" if has_final else "needs_render",
-                    "readinessLabel": "成片就绪·可直接发" if has_final else "脚本待渲染",
+                    "readiness": "ready" if is_ready else ("stale" if is_stale else ("needs_asset" if c_state == "needs_asset" else "needs_render")),
+                    "readinessLabel": "成片就绪·可直接发" if is_ready else ("成片待更新" if is_stale else ("待补齐封面" if c_state == "needs_asset" else "脚本待渲染")),
+                    "candidateState": c_state,
                     "score": round(sc, 1),
                     "reasons": reasons[:3],
                     "tip": wx_hot_tip,
-                    "actionType": "open_episode_publish" if has_final else "open_episode_script",
-                    "actionLabel": "去发布" if has_final else "去渲染",
+                    "actionType": "open_episode_publish" if is_ready else "open_episode_script",
+                    "actionLabel": "去发布" if is_ready else ("重新渲染" if is_stale else "去渲染"),
                     "scheduledAt": "",
                     "_mtime": float(render.get("finalMtime") or 0),
                 })
@@ -2412,11 +2431,36 @@ def _build_daily_publishing_brief(
         plan_title = "🚀 明日预排候选（Growth OS 动态决策）"
         plan_date_label = f"{tomorrow_bjt}（北京时间 · 周{_WEEKDAYS_CN[tomorrow_bjt_dt.weekday()]}）"
 
+    s15 = build_s15_tomorrow_intelligence(
+        today_bjt=today_bjt,
+        tomorrow_bjt=tomorrow_bjt,
+        episodes=episodes,
+        articles=articles,
+        toutiao_articles=tt_articles,
+        existing_platform_plans=tomorrow_platforms,
+        growth_db_path=growth_db_path,
+    )
+    ready_by_plat = (s15.get("inventoryAuditSummary") or {}).get("readyByPlatform") or {}
+    for tp in tomorrow_platforms:
+        pid = tp.get("platform")
+        if pid in ready_by_plat:
+            tp["pendingReadyCount"] = max(int(tp.get("pendingReadyCount") or 0), int(ready_by_plat[pid] or 0))
+
     tomorrow_plan = {
         "sectionTitle": plan_title,
         "dateBjt": today_bjt if has_today_rec and not has_tomorrow_rec else tomorrow_bjt,
         "dateLabel": plan_date_label,
         "platforms": tomorrow_platforms,
+        "todayDateBjt": s15["todayDateBjt"],
+        "tomorrowDateBjt": s15["tomorrowDateBjt"],
+        "todayDecisions": s15["todayDecisions"],
+        "tomorrowDecisions": s15["tomorrowDecisions"],
+        "todayDecisionMissingCount": s15["todayDecisionMissingCount"],
+        "tomorrowDecisionMissingCount": s15["tomorrowDecisionMissingCount"],
+        "tomorrowDecisionStatusLabel": s15["tomorrowDecisionStatusLabel"],
+        "layers": s15["layers"],
+        "hotCacheHealth": s15["hotCacheHealth"],
+        "inventoryAuditSummary": s15["inventoryAuditSummary"],
     }
     return today_published, tomorrow_plan
 

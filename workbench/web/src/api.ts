@@ -303,6 +303,18 @@ export const api = {
     post<{ ok: boolean; dismissedTotal: number }>('/api/dashboard/recommendations/dismiss', payload),
   restoreDashboardRecommendations: (platform?: string) =>
     post<{ ok: boolean; restoredCount: number }>('/api/dashboard/recommendations/restore', platform ? { platform } : {}),
+  postTomorrowPlanAction: (payload: {
+    platform: string;
+    contentId: string;
+    action: 'adopt' | 'defer' | 'expedite' | 'replace' | 'unconfirm';
+    plannedDate?: string;
+    title?: string;
+    slug?: string;
+    assetType?: string;
+    reason?: string;
+    actor?: string;
+  }) =>
+    post<{ ok: boolean; result: Record<string, unknown> }>('/api/dashboard/tomorrow-plan/action', payload),
 
   // Growth OS 2.0 (Stage 3 Read-Only API)
   getGrowthOverview: (platform = 'all') =>

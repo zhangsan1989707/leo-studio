@@ -77,6 +77,8 @@ export interface RenderInfo {
 export interface PlatformPublish {
   published: boolean;
   publishedAt: string;
+  scheduled?: boolean;
+  scheduledAt?: string;
   url: string;
 }
 
@@ -333,10 +335,11 @@ export interface ToutiaoPublishBundle {
 }
 
 export interface ArticleMeta {
-  status: 'draft' | 'draft_pushed' | 'published' | 'archived' | string;
+  status: 'draft' | 'draft_pushed' | 'scheduled' | 'published' | 'archived' | string;
   draftMediaId: string;
   pushedAtBjt: string;
   pushedAtPst: string;
+  scheduledAtBjt?: string;
   publishedAtBjt: string;
   checklist: {
     originalDeclared: boolean;
@@ -2222,4 +2225,163 @@ export interface InspirationTopicUpdateResult {
 export interface InspirationTopicPromoteResult {
   ok: boolean;
   task: VideoProductionTaskItem;
+}
+
+// ── EventHub Topic Evaluations (V2 六维选题评估) ───────────────────────────
+
+export type EvaluationDimKey =
+  | 'heat'
+  | 'follower_growth'
+  | 'monetization'
+  | 'differentiation'
+  | 'timeliness'
+  | 'feasibility';
+
+export type EvaluationDimStatus = 'known' | 'unknown';
+export type EvaluationConfidence = 'high' | 'medium' | 'low';
+export type EvaluationStatus =
+  | 'pending'
+  | 'pending_review'
+  | 'approved'
+  | 'promoted'
+  | 'discarded'
+  | 'archived';
+
+export interface TopicEvaluationDimension {
+  key: EvaluationDimKey;
+  label: string;
+  max_weight: number;
+  status: EvaluationDimStatus;
+  score: number | null;
+  evidence: string;
+  source: string;
+  origin: 'rule' | 'ai' | 'human' | string;
+  pending_label: string | null;
+}
+
+export interface EvaluationOption {
+  value: string;
+  label: string;
+}
+
+export interface EvaluationWeightsConfig {
+  version: string;
+  total_max_score: number;
+  dimensions: Record<EvaluationDimKey, { label: string; weight: number; description: string }>;
+  thresholds: {
+    high_potential_score: number;
+    min_coverage_for_high_confidence: number;
+    min_coverage_for_medium_confidence: number;
+  };
+  account_defaults: {
+    account_positioning: string;
+    content_track: string;
+    target_platform: string;
+  };
+  account_options?: {
+    account_positioning: EvaluationOption[];
+    content_track: EvaluationOption[];
+    target_platform: EvaluationOption[];
+  };
+}
+
+export interface TopicEvaluationItem {
+  evaluation_id: string;
+  source_type: 'event_hub' | 'manual' | 'legacy_ideas_md' | 'inspiration_topic';
+  source_id: string;
+  topic_id: string | null;
+  title: string;
+  summary: string | null;
+  source_platform: string | null;
+  source_url: string | null;
+  heat_text: string | null;
+  account_positioning: string;
+  content_track: string;
+  target_platform: string;
+  ai_score: number | null;
+  final_score: number | null;
+  score_breakdown: Partial<Record<EvaluationDimKey, TopicEvaluationDimension>>;
+  ai_breakdown: Partial<Record<EvaluationDimKey, TopicEvaluationDimension>>;
+  score_evidence: Record<string, string>;
+  coverage_ratio: number;
+  known_dim_count: number;
+  confidence_level: EvaluationConfidence;
+  score_version: string;
+  evaluation_status: EvaluationStatus;
+  recommended_angles: string[];
+  reviewer_adjustments: Record<string, unknown>;
+  reviewer_note: string | null;
+  agent_provider: string | null;
+  agent_model: string | null;
+  legacy_score_card: TopicScoreCard | null;
+  linked_topic_status?: string | null;
+  linked_topic_title?: string | null;
+  linked_video_task_count?: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface TopicEvaluationRevision {
+  revision_id: string;
+  evaluation_id: string;
+  revision_type: string;
+  actor: string;
+  provider: string | null;
+  model_name: string | null;
+  score_version: string;
+  score_value: number | null;
+  coverage_ratio: number | null;
+  confidence_level: string | null;
+  breakdown?: Record<string, unknown> | null;
+  note: string | null;
+  created_at: string;
+}
+
+export interface TopicEvaluationsSummary {
+  pending: number;
+  pending_review: number;
+  high_potential: number;
+  approved: number;
+  promoted: number;
+  discarded: number;
+  archived: number;
+  this_week: number;
+}
+
+export interface TopicEvaluationsResponse {
+  initialized: boolean;
+  needs_migration?: boolean;
+  items: TopicEvaluationItem[];
+  total: number;
+  limit: number;
+  offset: number;
+  summary: TopicEvaluationsSummary;
+  weights_config?: EvaluationWeightsConfig;
+}
+
+export interface TopicEvaluationDetailResponse {
+  evaluation: TopicEvaluationItem;
+  revisions: TopicEvaluationRevision[];
+  linked_topic: InspirationTopic | null;
+  weights_config?: EvaluationWeightsConfig;
+}
+
+export interface TopicEvaluationPromptPack {
+  ok: boolean;
+  prompt_version: string;
+  schema_version: string;
+  count: number;
+  items: Array<Record<string, unknown>>;
+  prompt_markdown: string;
+}
+
+export interface TopicEvaluationImportResult {
+  ok: boolean;
+  imported_count: number;
+  imported_ids: string[];
+  skipped_count: number;
+  skipped: Array<Record<string, string>>;
+  provider: string;
+  model_name: string;
+  schema_version: string;
 }

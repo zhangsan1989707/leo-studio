@@ -12,6 +12,7 @@ export interface WorkbenchState {
   episodeRefreshSignal: number;
   scheduleVersion: number;
   referenceVersion: number;
+  evaluationsVersion: number;
 }
 
 const listeners = new Set<() => void>();
@@ -29,6 +30,7 @@ let state: WorkbenchState = {
   episodeRefreshSignal: 0,
   scheduleVersion: 0,
   referenceVersion: 0,
+  evaluationsVersion: 0,
 };
 
 function setState(patch: Partial<WorkbenchState> | ((prev: WorkbenchState) => WorkbenchState)) {
@@ -218,6 +220,9 @@ export function connectEventStream() {
 
   es.addEventListener('bgm.updated', () => { refreshBgmCatalog(); });
   es.addEventListener('ideas.updated', () => { loadOverview(); });
+  es.addEventListener('evaluations.updated', () => {
+    setState((prev) => ({ ...prev, evaluationsVersion: prev.evaluationsVersion + 1 }));
+  });
   es.addEventListener('workspace.refresh', () => { loadOverview(); });
 }
 

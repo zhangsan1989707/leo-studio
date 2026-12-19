@@ -13,8 +13,9 @@ import type {
 } from '../types';
 import { GradeBadge } from './GradeBadge';
 import { IconArrowUpRight, IconPlus, IconRefresh, IconZap } from './Icons';
+import { TopicEvaluationTab } from './TopicEvaluationTab';
 
-type FeedTab = 'hotTopics' | 'daily' | 'selectedItems' | 'douyinHot' | 'weiboHot' | 'wechatChannelsHot';
+type FeedTab = 'hotTopics' | 'daily' | 'selectedItems' | 'douyinHot' | 'weiboHot' | 'wechatChannelsHot' | 'evaluations';
 
 interface SelectedEventMeta {
   key: string;
@@ -43,7 +44,7 @@ interface Props {
     digest: string;
     track: string;
   }) => void;
-  onAddIdea: (payload: {
+  onAddIdea?: (payload: {
     slug: string;
     title: string;
     priority: string;
@@ -52,6 +53,7 @@ interface Props {
     numbers: string;
     logic: string;
   }) => Promise<void>;
+  onOpenInspirationHub?: () => void;
   onToast: (msg: string) => void;
 }
 
@@ -74,7 +76,7 @@ const formatTime = (iso?: string): string => {
 export const EventHub: React.FC<Props> = ({
   onCreateFromAngle,
   onCreateArticleFromAngle,
-  onAddIdea,
+  onOpenInspirationHub,
   onToast,
 }) => {
   const [hub, setHub] = useState<EventHubResponse | null>(null);
@@ -91,6 +93,8 @@ export const EventHub: React.FC<Props> = ({
   const [storyWarning, setStoryWarning] = useState('');
   const [savingAngleId, setSavingAngleId] = useState<string | null>(null);
   const [savedAngles, setSavedAngles] = useState<Record<string, boolean>>({});
+  const [sendingEventEval, setSendingEventEval] = useState(false);
+  const [lastEvalId, setLastEvalId] = useState<string | null>(null);
 
   const requestSeqRef = useRef(0);
 
@@ -358,29 +362,60 @@ export const EventHub: React.FC<Props> = ({
     );
   }, [hub?.wechatChannelsHot, q]);
 
-  const handleSaveAngleToIdeas = async (angle: ViewpointAngle) => {
+  const handleSendEventToEvaluation = async () => {
+    if (!selectedMeta) return;
+    setSendingEventEval(true);
+    try {
+      const refUrl = storyDetail?.links?.aihot || selectedMeta.originalUrl || selectedMeta.aihotUrl || '';
+      const angles = (analysis?.angles || []).map((a) => `${a.angleName}：${a.hookTitle}`);
+      const res = await api.createEvaluation({
+        title: storyDetail?.title || selectedMeta.title,
+        source_type: 'event_hub',
+        source_id: selectedMeta.key,
+        summary: displaySummary,
+        source_platform: selectedMeta.sourceName,
+        source_url: refUrl,
+        heat_text: selectedMeta.heat || '',
+        recommended_angles: angles,
+      });
+      setLastEvalId(res.evaluation.evaluation_id);
+      onToast(res.created ? '📊 已加入选题评估并完成六维初评' : 'ℹ️ 该热点已在选题评估池中');
+      setActiveTab('evaluations');
+    } catch (err: any) {
+      onToast(`❌ 加入选题评估失败：${err?.message || '未知错误'}`);
+    } finally {
+      setSendingEventEval(false);
+    }
+  };
+
+  const handleSendAngleToEvaluation = async (angle: ViewpointAngle) => {
     const angleKey = `${selectedMeta?.key || 'evt'}-${angle.id}`;
     setSavingAngleId(angle.id);
     try {
       const refUrl = storyDetail?.links?.aihot || selectedMeta?.originalUrl || selectedMeta?.aihotUrl || '';
-      await onAddIdea({
-        slug: angle.suggestedSlug,
+      const targetPlatform =
+        angle.platform === 'douyin'
+          ? 'douyin'
+          : angle.platform === 'wechat'
+            ? 'wechat_channels'
+            : 'multi_platform';
+      const res = await api.createEvaluation({
         title: angle.hookTitle,
-        priority: 'S',
-        mainType: 'video',
-        topic: `${angle.angleName}｜${angle.coreViewpoint}`,
-        numbers: (analysis?.keyFacts || []).slice(0, 4).join(' · ') || selectedMeta?.heat || '',
-        logic: [
-          `3秒开场：${angle.openingHook}`,
-          `置顶互动：${angle.pinQuestion}`,
-          refUrl ? `参考信源：${refUrl}` : '',
-        ]
-          .filter(Boolean)
-          .join('\n'),
+        source_type: 'event_hub',
+        source_id: angleKey,
+        summary: `${angle.angleName}｜${angle.coreViewpoint}（开场：${angle.openingHook}）`,
+        source_platform: selectedMeta?.sourceName || '热点与观点',
+        source_url: refUrl,
+        heat_text: selectedMeta?.heat || '',
+        target_platform: targetPlatform,
+        content_track: angle.track === 'ai_tools' ? 'ai_tools_practice' : 'ai_news_decode',
+        recommended_angles: [angle.coreViewpoint, `3秒开场：${angle.openingHook}`],
       });
+      setLastEvalId(res.evaluation.evaluation_id);
       setSavedAngles((prev) => ({ ...prev, [angleKey]: true }));
+      onToast(res.created ? `📊 已加入选题评估：${angle.hookTitle}` : 'ℹ️ 该切角已在选题评估池中');
     } catch (err: any) {
-      onToast(`❌ 存入选题库失败：${err?.message || '未知错误'}`);
+      onToast(`❌ 加入选题评估失败：${err?.message || '未知错误'}`);
     } finally {
       setSavingAngleId(null);
     }
@@ -454,6 +489,13 @@ export const EventHub: React.FC<Props> = ({
             >
               视频号热点 ({hub?.wechatChannelsHot?.length || 0})
             </button>
+            <button
+              type="button"
+              className={`dash-seg-btn ${activeTab === 'evaluations' ? 'active' : ''}`}
+              onClick={() => setActiveTab('evaluations')}
+            >
+              📊 选题评估
+            </button>
           </div>
         </div>
         <div className="header-actions">
@@ -485,7 +527,13 @@ export const EventHub: React.FC<Props> = ({
         </div>
       )}
 
-      {loading && !hub ? (
+      {activeTab === 'evaluations' ? (
+        <TopicEvaluationTab
+          onToast={onToast}
+          onOpenInspirationHub={onOpenInspirationHub}
+          initialSelectId={lastEvalId}
+        />
+      ) : loading && !hub ? (
         <div className="card text-center p-48 text-muted">
           正在并发拉取 AIHOT 热点聚合、抖音热榜、微博热搜与视频号生态实时热点...
         </div>
@@ -839,6 +887,14 @@ export const EventHub: React.FC<Props> = ({
                   <div className="flex items-center justify-between gap-8 flex-wrap">
                     <span className="text-xs fw-medium text-accent">观点提炼台</span>
                     <div className="flex items-center gap-6 flex-wrap">
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-primary"
+                        disabled={sendingEventEval}
+                        onClick={handleSendEventToEvaluation}
+                      >
+                        {sendingEventEval ? '评估中...' : '📊 加入选题评估'}
+                      </button>
                       {displayAihotUrl && (
                         <a
                           href={displayAihotUrl}
@@ -966,14 +1022,14 @@ export const EventHub: React.FC<Props> = ({
                                   type="button"
                                   className="btn btn-sm"
                                   disabled={savingAngleId === angle.id || isSaved}
-                                  onClick={() => handleSaveAngleToIdeas(angle)}
+                                  onClick={() => handleSendAngleToEvaluation(angle)}
                                 >
                                   <IconPlus size={13} />
                                   {isSaved
-                                    ? '已存选题库'
+                                    ? '已入选题评估'
                                     : savingAngleId === angle.id
-                                      ? '存入中...'
-                                      : '存入选题库'}
+                                      ? '评估中...'
+                                      : '加入选题评估'}
                                 </button>
                                 {onCreateArticleFromAngle && (
                                   <button

@@ -47,6 +47,11 @@ import type {
   TaskRecord,
   ArticleToutiaoMeta,
   TemplateInfo,
+  TopicEvaluationDetailResponse,
+  TopicEvaluationImportResult,
+  TopicEvaluationItem,
+  TopicEvaluationPromptPack,
+  TopicEvaluationsResponse,
   ToutiaoLockInfo,
   ToutiaoPublishBundle,
   TrendsResponse,
@@ -602,4 +607,71 @@ export const api = {
     post<InspirationTopicReviewResult>(`/api/inspiration/topics/${enc(topicId)}/review`, { status, reviewer }),
   promoteTopicToVideoTask: (topicId: string, engineType = 'cinematic_v3') =>
     post<InspirationTopicPromoteResult>(`/api/inspiration/topics/${enc(topicId)}/create-video-task`, { engine_type: engineType }),
+
+  // EventHub Topic Evaluations (V2 六维选题评估)
+  getEvaluations: (params?: {
+    status?: string;
+    source_type?: string;
+    target_platform?: string;
+    account_positioning?: string;
+    q?: string;
+    sort_by?: string;
+    limit?: number;
+    offset?: number;
+  }) => {
+    const qs = new URLSearchParams();
+    if (params?.status) qs.set('status', params.status);
+    if (params?.source_type) qs.set('source_type', params.source_type);
+    if (params?.target_platform) qs.set('target_platform', params.target_platform);
+    if (params?.account_positioning) qs.set('account_positioning', params.account_positioning);
+    if (params?.q) qs.set('q', params.q);
+    if (params?.sort_by) qs.set('sort_by', params.sort_by);
+    if (params?.limit !== undefined) qs.set('limit', String(params.limit));
+    if (params?.offset !== undefined) qs.set('offset', String(params.offset));
+    const q = qs.toString();
+    return get<TopicEvaluationsResponse>(`/api/evaluations${q ? `?${q}` : ''}`);
+  },
+  createEvaluation: (payload: {
+    title: string;
+    source_type?: 'event_hub' | 'manual' | 'legacy_ideas_md' | 'inspiration_topic';
+    source_id?: string;
+    summary?: string;
+    source_platform?: string;
+    source_url?: string;
+    heat_text?: string;
+    account_positioning?: string;
+    content_track?: string;
+    target_platform?: string;
+    recommended_angles?: string[];
+  }) => post<{ ok: boolean; created: boolean; evaluation: TopicEvaluationItem }>('/api/evaluations', payload),
+  getEvaluationDetail: (evaluationId: string) =>
+    get<TopicEvaluationDetailResponse>(`/api/evaluations/${enc(evaluationId)}`),
+  reevaluateTopic: (evaluationId: string, payload?: {
+    account_positioning?: string;
+    content_track?: string;
+    target_platform?: string;
+    reset_human?: boolean;
+  }) => post<{ ok: boolean; evaluation: TopicEvaluationItem }>(`/api/evaluations/${enc(evaluationId)}/reevaluate`, payload || {}),
+  adjustEvaluation: (evaluationId: string, payload: {
+    dimensions?: Record<string, { status: 'known' | 'unknown'; score: number | null; evidence?: string }>;
+    reviewer_note?: string;
+    account_positioning?: string;
+    content_track?: string;
+    target_platform?: string;
+    recommended_angles?: string[];
+  }) => post<{ ok: boolean; evaluation: TopicEvaluationItem }>(`/api/evaluations/${enc(evaluationId)}/adjust`, payload),
+  updateEvaluationStatus: (evaluationId: string, status: string, note?: string) =>
+    post<{ ok: boolean; evaluation: TopicEvaluationItem }>(`/api/evaluations/${enc(evaluationId)}/status`, { status, note }),
+  promoteEvaluationToTopic: (evaluationId: string) =>
+    post<{ ok: boolean; created: boolean; evaluation: TopicEvaluationItem; topic: Record<string, unknown> }>(`/api/evaluations/${enc(evaluationId)}/promote`, {}),
+  getEvaluationPromptPack: (params?: { ids?: string[]; status?: string; limit?: number }) => {
+    const qs = new URLSearchParams();
+    if (params?.ids?.length) qs.set('ids', params.ids.join(','));
+    if (params?.status) qs.set('status', params.status);
+    if (params?.limit !== undefined) qs.set('limit', String(params.limit));
+    const q = qs.toString();
+    return get<TopicEvaluationPromptPack>(`/api/evaluations/prompt-pack${q ? `?${q}` : ''}`);
+  },
+  importEvaluationAnalyses: (payload: unknown) =>
+    post<TopicEvaluationImportResult>('/api/evaluations/import', payload),
 };

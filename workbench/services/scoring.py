@@ -390,3 +390,401 @@ def enrich_event_hub_payload(hub: dict[str, Any]) -> dict[str, Any]:
                 weights=weights,
             )
     return hub
+
+
+# ============================================================================
+# V2 六维选题评估模型（支持 known / unknown、覆盖率、置信度、账号维度）
+# ============================================================================
+
+EVALUATION_WEIGHTS_FILE = ROOT_DIR / "config" / "evaluation_weights.json"
+SIX_DIM_KEYS: tuple[str, ...] = (
+    "heat",
+    "follower_growth",
+    "monetization",
+    "differentiation",
+    "timeliness",
+    "feasibility",
+)
+
+_DEFAULT_EVAL_WEIGHTS: dict[str, Any] = {
+    "version": "v2_6dim_known_unknown",
+    "total_max_score": 100,
+    "dimensions": {
+        "heat": {"label": "热度潜力", "weight": 20, "description": "事件关注度、跨平台讨论量与传播趋势"},
+        "follower_growth": {"label": "涨粉潜力", "weight": 25, "description": "是否契合目标账号受众痛点，易于引发关注与收藏"},
+        "monetization": {"label": "变现潜力", "weight": 20, "description": "是否具备商业转化、工具/服务承接或高客单受众价值"},
+        "differentiation": {"label": "内容差异化", "weight": 15, "description": "是否能给出独特观点、反共识视角或实操切入角度"},
+        "timeliness": {"label": "时效性", "weight": 10, "description": "是否处于讨论窗口期、值得立即跟进发布"},
+        "feasibility": {"label": "制作可行性", "weight": 10, "description": "是否具备可靠事实来源、实测条件或可视化素材"},
+    },
+    "thresholds": {
+        "high_potential_score": 78,
+        "min_coverage_for_high_confidence": 0.85,
+        "min_coverage_for_medium_confidence": 0.55,
+    },
+    "account_defaults": {
+        "account_positioning": "route_a_personal_geek",
+        "content_track": "ai_tools_practice",
+        "target_platform": "wechat_channels",
+    },
+}
+
+_MONETIZATION_STRONG_WORDS = (
+    "变现", "赚钱", "商业", "副业", "客单", "接单", "外包", "付费", "订阅",
+    "工作流", "自动化", "提效", "降本", "教程", "模板", "工具", "插件",
+    "agent", "mcp", "claude", "cursor", "openclaw", "codex", "api", "saas", "出海",
+)
+_FEASIBILITY_STRONG_WORDS = (
+    "开源", "github", "实测", "对比", "教程", "步骤", "报告", "数据",
+    "论文", "发布", "更新", "演示", "demo", "代码", "文档", "案例",
+)
+_DIFF_STRONG_WORDS = (
+    "真相", "反转", "误区", "底层", "拆解", "实测", "坑", "为什么",
+    "对比", "复盘", "被低估", "别再", "其实", "本质", "第一性",
+)
+
+
+def load_evaluation_weights() -> dict[str, Any]:
+    """读取六维评估权重配置（config/evaluation_weights.json），缺失时回退内置默认值。"""
+    if EVALUATION_WEIGHTS_FILE.is_file():
+        try:
+            data = json.loads(EVALUATION_WEIGHTS_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and isinstance(data.get("dimensions"), dict):
+                return data
+        except Exception:
+            pass
+    return json.loads(json.dumps(_DEFAULT_EVAL_WEIGHTS))
+
+
+def recalculate_6dim_from_breakdown(
+    breakdown: dict[str, dict[str, Any]],
+    weights_cfg: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """根据六维 breakdown 重新计算有效总分、覆盖率与置信度。
+
+    规则：
+    - 仅 status == 'known' 且 score 非空的维度参与有效权重分母。
+    - 未知维度不计入分母，不伪造 0 分或占位分，统一标记 pending_label='待补充'。
+    - total_score = round((known_score_sum / effective_weight) * 100, 1)，若全部未知则为 None。
+    """
+    cfg = weights_cfg if isinstance(weights_cfg, dict) else load_evaluation_weights()
+    dims_cfg = cfg.get("dimensions") or _DEFAULT_EVAL_WEIGHTS["dimensions"]
+    thresholds = cfg.get("thresholds") or _DEFAULT_EVAL_WEIGHTS["thresholds"]
+
+    normalized: dict[str, dict[str, Any]] = {}
+    total_max_weight = 0.0
+    effective_weight = 0.0
+    known_score_sum = 0.0
+    known_dim_count = 0
+    missing_dims: list[str] = []
+
+    for key in SIX_DIM_KEYS:
+        meta = dims_cfg.get(key) or _DEFAULT_EVAL_WEIGHTS["dimensions"][key]
+        max_w = float(meta.get("weight", 10))
+        label = str(meta.get("label") or key)
+        total_max_weight += max_w
+
+        raw = breakdown.get(key) if isinstance(breakdown, dict) else None
+        raw = raw if isinstance(raw, dict) else {}
+        raw_status = str(raw.get("status") or "unknown").strip().lower()
+        raw_score = raw.get("score")
+
+        if raw_status == "known" and isinstance(raw_score, (int, float)) and not isinstance(raw_score, bool):
+            clamped = round(max(0.0, min(max_w, float(raw_score))), 1)
+            effective_weight += max_w
+            known_score_sum += clamped
+            known_dim_count += 1
+            normalized[key] = {
+                "key": key,
+                "label": label,
+                "max_weight": max_w,
+                "status": "known",
+                "score": clamped,
+                "evidence": str(raw.get("evidence") or "").strip() or "已评估",
+                "source": str(raw.get("source") or "local_rule").strip(),
+                "origin": str(raw.get("origin") or "rule").strip(),
+                "pending_label": None,
+            }
+        else:
+            missing_dims.append(label)
+            normalized[key] = {
+                "key": key,
+                "label": label,
+                "max_weight": max_w,
+                "status": "unknown",
+                "score": None,
+                "evidence": str(raw.get("evidence") or "").strip() or "证据不足，待补充",
+                "source": str(raw.get("source") or "local_rule").strip(),
+                "origin": str(raw.get("origin") or "rule").strip(),
+                "pending_label": "待补充",
+            }
+
+    coverage_ratio = round(effective_weight / total_max_weight, 4) if total_max_weight > 0 else 0.0
+    if effective_weight > 0:
+        final_score: float | None = round(max(0.0, min(100.0, (known_score_sum / effective_weight) * 100.0)), 1)
+    else:
+        final_score = None
+
+    hi_cov = float(thresholds.get("min_coverage_for_high_confidence", 0.85))
+    mid_cov = float(thresholds.get("min_coverage_for_medium_confidence", 0.55))
+    if coverage_ratio >= hi_cov and known_dim_count >= 5:
+        confidence_level = "high"
+    elif coverage_ratio >= mid_cov and known_dim_count >= 3:
+        confidence_level = "medium"
+    else:
+        confidence_level = "low"
+
+    return {
+        "score": final_score,
+        "raw_known_score": round(known_score_sum, 1),
+        "effective_weight": round(effective_weight, 1),
+        "total_max_weight": round(total_max_weight, 1),
+        "coverage_ratio": coverage_ratio,
+        "known_dim_count": known_dim_count,
+        "confidence_level": confidence_level,
+        "missing_dimensions": missing_dims,
+        "breakdown": normalized,
+        "score_version": str(cfg.get("version") or "v2_6dim_known_unknown"),
+    }
+
+
+def evaluate_topic_6dim(
+    *,
+    title: str,
+    summary: str = "",
+    source_platform: str = "",
+    source_url: str = "",
+    heat_text: str = "",
+    source_type: str = "event_hub",
+    account_positioning: str = "",
+    content_track: str = "",
+    target_platform: str = "",
+    recommended_angles: list[str] | None = None,
+    weights_cfg: dict[str, Any] | None = None,
+    winning_weights: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """零付费 API 本地规则六维初评引擎。
+
+    核心原则：
+    - 账号定位/赛道/目标平台参与涨粉与变现判断，而非只看热点本身热度。
+    - 缺少可靠信号或证据的维度诚实标记为 status='unknown'（待补充），绝不伪造分数。
+    """
+    cfg = weights_cfg if isinstance(weights_cfg, dict) else load_evaluation_weights()
+    dims_cfg = cfg.get("dimensions") or _DEFAULT_EVAL_WEIGHTS["dimensions"]
+    defaults = cfg.get("account_defaults") or _DEFAULT_EVAL_WEIGHTS["account_defaults"]
+    ww = winning_weights if isinstance(winning_weights, dict) else _load_weights()
+
+    acc_pos = (account_positioning or defaults.get("account_positioning") or "route_a_personal_geek").strip()
+    track = (content_track or defaults.get("content_track") or "ai_tools_practice").strip()
+    platform = (target_platform or defaults.get("target_platform") or "wechat_channels").strip()
+
+    full_text = f"{title} {summary} {heat_text}".lower()
+    angles = [str(a).strip() for a in (recommended_angles or []) if str(a).strip()]
+    breakdown: dict[str, dict[str, Any]] = {}
+
+    # 1. heat (20): 需要有热榜/平台/热度文本/大厂关键词信号，否则标 unknown
+    heat_max = float(dims_cfg["heat"]["weight"])
+    has_heat_signal = bool(
+        heat_text.strip()
+        or source_platform.strip()
+        or source_type == "event_hub"
+        or any(k in full_text for k in _BIGTECH_WORDS)
+    )
+    if has_heat_signal:
+        h_val = heat_max * 0.52
+        ev_parts: list[str] = []
+        if heat_text.strip():
+            h_val += heat_max * 0.22
+            ev_parts.append(f"平台热度信号：{heat_text.strip()[:24]}")
+        elif source_platform.strip():
+            h_val += heat_max * 0.14
+            ev_parts.append(f"来源平台：{source_platform.strip()}")
+        if any(k in full_text for k in _BIGTECH_WORDS):
+            h_val += heat_max * 0.15
+            ev_parts.append("涉及头部科技/AI主体")
+        if any(k in full_text for k in _CRISIS_WORDS):
+            h_val += heat_max * 0.10
+            ev_parts.append("含强情绪/突发传播词")
+        breakdown["heat"] = {
+            "status": "known",
+            "score": round(min(heat_max, h_val), 1),
+            "evidence": "；".join(ev_parts) or "来自热点信号池",
+            "source": "local_rule",
+            "origin": "rule",
+        }
+    else:
+        breakdown["heat"] = {
+            "status": "unknown",
+            "score": None,
+            "evidence": "无热榜或外部传播数据，待补充",
+            "source": "local_rule",
+            "origin": "rule",
+        }
+
+    # 2. follower_growth (25): 结合账号定位、目标平台与 winning_weights 历史词
+    fg_max = float(dims_cfg["follower_growth"]["weight"])
+    boost_hits = [
+        kw for kw in (ww.get("boost_keywords") or {}).keys()
+        if kw and kw.lower() in full_text
+    ]
+    pen_hits = [
+        kw for kw in (ww.get("penalty_keywords") or {}).keys()
+        if kw and kw.lower() in full_text
+    ]
+    tool_hit = any(k in full_text for k in _TOOL_HOOK_WORDS)
+    sci_hit = any(k in full_text for k in _SCIENCE_HOOK_WORDS)
+    crisis_hit = any(k in full_text for k in _CRISIS_WORDS)
+
+    if len(title.strip()) >= 4:
+        fg_val = fg_max * 0.50
+        ev_parts = [f"按账号({acc_pos})/平台({platform})估算"]
+        if boost_hits:
+            fg_val += min(fg_max * 0.28, len(boost_hits) * fg_max * 0.14)
+            ev_parts.append(f"命中历史高涨粉词「{'/'.join(boost_hits[:2])}」")
+        if tool_hit and (track in ("ai_tools_practice", "coding_agent") or acc_pos == "route_a_personal_geek"):
+            fg_val += fg_max * 0.16
+            ev_parts.append("契合个人极客/AI工具实操受众")
+        if platform == "wechat_mp" and crisis_hit:
+            fg_val += fg_max * 0.12
+            ev_parts.append("契合公众号深度冲突/危机视角")
+        elif platform in ("wechat_channels", "douyin") and (tool_hit or sci_hit):
+            fg_val += fg_max * 0.10
+            ev_parts.append("具备短视频前3秒痛点/反差钩子")
+        if pen_hits:
+            fg_val -= fg_max * 0.18
+            ev_parts.append(f"命中降权词「{pen_hits[0]}」")
+        breakdown["follower_growth"] = {
+            "status": "known",
+            "score": round(max(0.0, min(fg_max, fg_val)), 1),
+            "evidence": "；".join(ev_parts),
+            "source": "local_rule:winning_weights",
+            "origin": "rule",
+        }
+    else:
+        breakdown["follower_growth"] = {
+            "status": "unknown",
+            "score": None,
+            "evidence": "标题信息不足，无法估算目标账号涨粉潜力，待补充",
+            "source": "local_rule",
+            "origin": "rule",
+        }
+
+    # 3. monetization (20): 严格要求存在商业/工具/服务/变现证据，否则标 unknown（绝不硬猜）
+    mon_max = float(dims_cfg["monetization"]["weight"])
+    mon_hits = [w for w in _MONETIZATION_STRONG_WORDS if w in full_text]
+    if mon_hits or track == "monetization_case":
+        m_val = mon_max * 0.48 + min(mon_max * 0.36, len(mon_hits) * mon_max * 0.12)
+        if track == "monetization_case":
+            m_val += mon_max * 0.12
+        ev_text = (
+            f"命中商业/工具转化信号「{'/'.join(mon_hits[:3])}」，适配{acc_pos}"
+            if mon_hits
+            else f"归属变现拆解赛道({track})"
+        )
+        breakdown["monetization"] = {
+            "status": "known",
+            "score": round(min(mon_max, m_val), 1),
+            "evidence": ev_text,
+            "source": "local_rule",
+            "origin": "rule",
+        }
+    else:
+        breakdown["monetization"] = {
+            "status": "unknown",
+            "score": None,
+            "evidence": "缺少商业转化或产品承接依据，待人工/外部 Agent 补充",
+            "source": "local_rule",
+            "origin": "rule",
+        }
+
+    # 4. differentiation (15): 有明确观点/切入角度/摘要对比信号才判 known，否则 unknown
+    diff_max = float(dims_cfg["differentiation"]["weight"])
+    diff_hits = [w for w in _DIFF_STRONG_WORDS if w in full_text]
+    if angles or diff_hits or len(summary.strip()) >= 30:
+        d_val = diff_max * 0.48
+        ev_parts = []
+        if angles:
+            d_val += diff_max * 0.24
+            ev_parts.append(f"已有 {len(angles)} 条切入角度")
+        if diff_hits:
+            d_val += diff_max * 0.18
+            ev_parts.append(f"含差异化表达锚点「{diff_hits[0]}」")
+        if len(summary.strip()) >= 30:
+            d_val += diff_max * 0.08
+            ev_parts.append("背景信息较完整，可提炼独立观点")
+        breakdown["differentiation"] = {
+            "status": "known",
+            "score": round(min(diff_max, d_val), 1),
+            "evidence": "；".join(ev_parts),
+            "source": "local_rule",
+            "origin": "rule",
+        }
+    else:
+        breakdown["differentiation"] = {
+            "status": "unknown",
+            "score": None,
+            "evidence": "尚未形成明确切入角度或反共识观点，待补充",
+            "source": "local_rule",
+            "origin": "rule",
+        }
+
+    # 5. timeliness (10): 事件中心来源或含时效关键词时判 known
+    tl_max = float(dims_cfg["timeliness"]["weight"])
+    if source_type == "event_hub" or heat_text.strip() or any(k in full_text for k in _CRISIS_WORDS):
+        t_val = tl_max * 0.65
+        ev = "热点池实时信号，处于短期传播窗口"
+        if any(k in full_text for k in _CRISIS_WORDS):
+            t_val = min(tl_max, t_val + tl_max * 0.25)
+            ev = "突发/强时效事件，建议 24-48h 内跟进"
+        breakdown["timeliness"] = {
+            "status": "known",
+            "score": round(t_val, 1),
+            "evidence": ev,
+            "source": "local_rule",
+            "origin": "rule",
+        }
+    else:
+        breakdown["timeliness"] = {
+            "status": "unknown",
+            "score": None,
+            "evidence": "未提供明确发布窗口或时效信号，待补充",
+            "source": "local_rule",
+            "origin": "rule",
+        }
+
+    # 6. feasibility (10): 有来源链接、摘要或实测素材线索时判 known
+    fe_max = float(dims_cfg["feasibility"]["weight"])
+    fe_hits = [w for w in _FEASIBILITY_STRONG_WORDS if w in full_text]
+    if source_url.strip() or fe_hits or len(summary.strip()) >= 20:
+        f_val = fe_max * 0.55
+        ev_parts = []
+        if source_url.strip():
+            f_val += fe_max * 0.20
+            ev_parts.append("有原始信源链接可核验")
+        if fe_hits:
+            f_val += fe_max * 0.20
+            ev_parts.append(f"具备实测/事实锚点「{fe_hits[0]}」")
+        if len(summary.strip()) >= 20 and not ev_parts:
+            f_val += fe_max * 0.15
+            ev_parts.append("已有背景摘要支持快速成稿")
+        breakdown["feasibility"] = {
+            "status": "known",
+            "score": round(min(fe_max, f_val), 1),
+            "evidence": "；".join(ev_parts),
+            "source": "local_rule",
+            "origin": "rule",
+        }
+    else:
+        breakdown["feasibility"] = {
+            "status": "unknown",
+            "score": None,
+            "evidence": "缺少事实信源链接与素材依据，制作可行性待补充",
+            "source": "local_rule",
+            "origin": "rule",
+        }
+
+    result = recalculate_6dim_from_breakdown(breakdown, weights_cfg=cfg)
+    result["account_positioning"] = acc_pos
+    result["content_track"] = track
+    result["target_platform"] = platform
+    return result

@@ -15,12 +15,11 @@ import {
   trackTask,
   useStore,
 } from './store';
-import type { IdeaItem } from './types';
 import type { BoardView } from './components/OverviewBoard';
 import type { StudioTab } from './components/EpisodeStudio';
 import type { ArticleStudioTab } from './components/ArticleStudio';
 
-type NavPage = 'dashboard' | 'events' | 'overview' | 'episode' | 'video_tasks' | 'articles' | 'article' | 'toutiao' | 'ideas' | 'bgm' | 'analytics' | 'growth' | 'references' | 'inspiration';
+type NavPage = 'dashboard' | 'events' | 'overview' | 'episode' | 'video_tasks' | 'articles' | 'article' | 'toutiao' | 'bgm' | 'analytics' | 'growth' | 'references' | 'inspiration';
 
 // 路由级按需懒加载（配合 esbuild splitting，大幅缩减首屏 JS 体积）
 const DataDashboard = lazy(() => import('./components/DataDashboard').then((m) => ({ default: m.DataDashboard })));
@@ -29,7 +28,6 @@ const EpisodeStudio = lazy(() => import('./components/EpisodeStudio').then((m) =
 const ArticlesBoard = lazy(() => import('./components/ArticlesBoard').then((m) => ({ default: m.ArticlesBoard })));
 const ArticleStudio = lazy(() => import('./components/ArticleStudio').then((m) => ({ default: m.ArticleStudio })));
 const ToutiaoStudio = lazy(() => import('./components/ToutiaoStudio').then((m) => ({ default: m.ToutiaoStudio })));
-const IdeasPool = lazy(() => import('./components/IdeasPool').then((m) => ({ default: m.IdeasPool })));
 const EventHub = lazy(() => import('./components/EventHub').then((m) => ({ default: m.EventHub })));
 const BgmLibrary = lazy(() => import('./components/BgmLibrary').then((m) => ({ default: m.BgmLibrary })));
 const AnalyticsView = lazy(() => import('./components/AnalyticsView').then((m) => ({ default: m.AnalyticsView })));
@@ -157,7 +155,6 @@ export const App: React.FC = () => {
 
   const episodes = data?.episodes || [];
   const articles = data?.articles || [];
-  const ideas = data?.ideas || [];
   const bgmCatalog = data?.bgmCatalog || [];
 
   const navCounts = useMemo(() => {
@@ -259,7 +256,7 @@ export const App: React.FC = () => {
         <div className="nav-group">
           <button
             type="button"
-            className={`nav-more-toggle ${['video_tasks', 'references', 'bgm', 'ideas'].includes(page) || (page === 'growth' && growthInitialTab === 'calibration') ? 'has-active' : ''}`}
+            className={`nav-more-toggle ${['video_tasks', 'references', 'bgm'].includes(page) || (page === 'growth' && growthInitialTab === 'calibration') ? 'has-active' : ''}`}
             onClick={() => setMoreToolsOpen((v) => !v)}
             aria-expanded={moreToolsOpen}
           >
@@ -277,10 +274,6 @@ export const App: React.FC = () => {
               <button className={`nav-item ${page === 'bgm' ? 'active' : ''}`} onClick={() => setPage('bgm')}>
                 <span>🎵 音频素材库</span>
                 <span className="nav-badge">{bgmCatalog.length}</span>
-              </button>
-              <button className={`nav-item ${page === 'ideas' ? 'active' : ''}`} onClick={() => setPage('ideas')}>
-                <span>📋 旧版灵感评分库</span>
-                <span className="nav-badge">{ideas.filter((i) => !i.hasEpisode).length}</span>
               </button>
               <button
                 className={`nav-item ${page === 'growth' && growthInitialTab === 'calibration' ? 'active' : ''}`}
@@ -367,7 +360,7 @@ export const App: React.FC = () => {
                 <EventHub
                   onCreateFromAngle={(p) => { setEpPrefill({ pipeline: 'remotion', ...p }); setModalMode('episode'); }}
                   onCreateArticleFromAngle={(p) => { setArtPrefill({ slug: p.slug, title: p.title, digest: p.digest, track: p.track }); setModalMode('article'); }}
-                  onAddIdea={async (p) => { await runAction(() => api.createIdea(p), `💡 已加入选题库：${p.title}`); }}
+                  onOpenInspirationHub={() => setPage('inspiration')}
                   onToast={showToast}
                 />
               )}
@@ -428,24 +421,7 @@ export const App: React.FC = () => {
                 />
               )}
 
-              {page === 'ideas' && (
-                <IdeasPool
-                  ideas={ideas}
-                  onCreateFromIdea={(idea: IdeaItem) => {
-                    setEpPrefill({
-                      pipeline: 'remotion',
-                      slug: idea.slug,
-                      title: idea.title,
-                      shortTitle: idea.title.slice(0, 14),
-                      topic: idea.topic || idea.logic || '',
-                      contentTrack: idea.mainType === 'ai_tools' ? 'ai_tools' : 'extreme_science',
-                    });
-                    setModalMode('episode');
-                  }}
-                  onOpenEpisode={(s) => openEpisode(s, 'script')}
-                  onAddIdea={async (p) => { await runAction(() => api.createIdea(p), `💡 已加入选题库：${p.title}`); }}
-                />
-              )}
+
 
               {page === 'bgm' && (
                 <BgmLibrary

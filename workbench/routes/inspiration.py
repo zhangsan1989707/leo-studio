@@ -35,7 +35,15 @@ try:
         REVIEW_STATUS_SET,
     )
     from workbench.services.inspiration.db import InspirationDB
+    from workbench.services.inspiration.repo.analysis import InspirationAnalysisRepo
     from workbench.services.inspiration.repo.assets import InspirationAssetRepo
+    from workbench.services.inspiration.services.intelligence import (
+        GeminiAnalyzer,
+        MockRuleAnalyzer,
+        analyze_asset,
+        export_prompt_pack,
+        import_external_analyses,
+    )
     from workbench.services.inspiration.services.scanner import ScanInProgressError, scan_inbox
 except ModuleNotFoundError:
     from services.inspiration.constants import (
@@ -49,7 +57,15 @@ except ModuleNotFoundError:
         REVIEW_STATUS_SET,
     )
     from services.inspiration.db import InspirationDB
+    from services.inspiration.repo.analysis import InspirationAnalysisRepo
     from services.inspiration.repo.assets import InspirationAssetRepo
+    from services.inspiration.services.intelligence import (
+        GeminiAnalyzer,
+        MockRuleAnalyzer,
+        analyze_asset,
+        export_prompt_pack,
+        import_external_analyses,
+    )
     from services.inspiration.services.scanner import ScanInProgressError, scan_inbox
 
 logger = logging.getLogger(__name__)
@@ -363,9 +379,115 @@ async def post_inspiration_scan(request: web.Request) -> web.Response:
         return json_err("扫描 inbox 失败", 500)
 
 
+async def get_inspiration_asset_analysis(request: web.Request) -> web.Response:
+    asset_id = request.match_info["asset_id"]
+    db = _resolve_db(request)
+    if not _is_db_initialized(db):
+        return json_err("灵感库尚未初始化", 404)
+    try:
+        data = await asyncio.to_thread(lambda: InspirationAnalysisRepo(db).get_asset_analysis(asset_id))
+        if data is None:
+            return json_err(f"未找到灵感资产: {asset_id}", 404)
+        return json_ok(data)
+    except Exception:
+        logger.exception("Failed to load inspiration analysis: %s", asset_id)
+        return json_err("加载灵感分析结果失败", 500)
+
+
+async def post_inspiration_asset_analyze(request: web.Request) -> web.Response:
+    asset_id = request.match_info["asset_id"]
+    db = _resolve_db(request)
+    if not _is_db_initialized(db):
+        return json_err("灵感库尚未初始化，请先通过 CLI --init 显式初始化", 409)
+    try:
+        body = await read_json_body(request)
+    except Exception:
+        body = {}
+
+    provider_name = str(body.get("provider") or "gemini").strip().lower()
+    tier = str(body.get("tier") or "flash").strip().lower()
+    model_override = str(body.get("model") or "").strip() or None
+    force_rerun = bool(body.get("force_rerun", False))
+
+    if provider_name == "mock":
+        provider = MockRuleAnalyzer()
+    elif provider_name == "gemini":
+        provider = GeminiAnalyzer(tier=tier, model_name=model_override)
+    else:
+        return json_err(f"不支持的分析 provider: {provider_name}", 400)
+
+    try:
+        result = await asyncio.to_thread(
+            lambda: analyze_asset(db, asset_id, provider=provider, force_rerun=force_rerun)
+        )
+        ev.emit("inspiration.updated", {"asset_id": asset_id, "analyzed": not result.get("skipped")})
+        return json_ok({"ok": True, "result": result})
+    except KeyError:
+        return json_err(f"未找到灵感资产: {asset_id}", 404)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except Exception:
+        logger.exception("Failed to analyze inspiration asset: %s", asset_id)
+        return json_err("执行灵感分析失败", 500)
+
+
+async def get_inspiration_prompt_pack(request: web.Request) -> web.Response:
+    db = _resolve_db(request)
+    if not _is_db_initialized(db):
+        return json_err("灵感库尚未初始化，请先通过 CLI --init 显式初始化", 409)
+    try:
+        limit = _parse_int(request.rel_url.query.get("limit"), 20, min_v=1, max_v=100)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    include_analyzed = (request.rel_url.query.get("include_analyzed") or "").strip().lower() in ("1", "true", "yes")
+    try:
+        pack = await asyncio.to_thread(
+            lambda: export_prompt_pack(db, limit=limit, include_analyzed=include_analyzed)
+        )
+        return json_ok({"ok": True, **pack})
+    except Exception:
+        logger.exception("Failed to export inspiration prompt pack")
+        return json_err("导出分析任务包失败", 500)
+
+
+async def post_inspiration_analysis_import(request: web.Request) -> web.Response:
+    db = _resolve_db(request)
+    if not _is_db_initialized(db):
+        return json_err("灵感库尚未初始化，请先通过 CLI --init 显式初始化", 409)
+    try:
+        body = await read_json_body(request)
+    except Exception:
+        return json_err("请求体必须是合法 JSON", 400)
+
+    force_rerun = bool(body.get("force_rerun", False)) if isinstance(body, dict) else False
+    batch_id = str(body.get("batch_id") or "").strip() or None if isinstance(body, dict) else None
+    model_name = str(body.get("model_name") or "external-agent").strip() if isinstance(body, dict) else "external-agent"
+
+    try:
+        res = await asyncio.to_thread(
+            lambda: import_external_analyses(
+                db,
+                body,
+                batch_id=batch_id,
+                default_model_name=model_name or "external-agent",
+                force_rerun=force_rerun,
+            )
+        )
+        ev.emit("inspiration.updated", {"batch_id": res["batch_id"], "imported_count": res["imported_count"]})
+        status_code = 200 if res["status"] != "failed" else 400
+        return json_ok({"ok": res["status"] != "failed", "import": res}, status=status_code)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except Exception:
+        logger.exception("Failed to import external inspiration analyses")
+        return json_err("导入外部分析结果失败", 500)
+
+
 def setup_inspiration_routes(app: web.Application) -> None:
     app.router.add_get("/api/inspiration/overview", get_inspiration_overview)
     app.router.add_get("/api/inspiration/assets", get_inspiration_assets)
+    app.router.add_get("/api/inspiration/prompt-pack", get_inspiration_prompt_pack)
+    app.router.add_post("/api/inspiration/analysis/import", post_inspiration_analysis_import)
     app.router.add_get(
         r"/api/inspiration/assets/{asset_id:[a-zA-Z0-9_-]+}",
         get_inspiration_asset_detail,
@@ -373,6 +495,14 @@ def setup_inspiration_routes(app: web.Application) -> None:
     app.router.add_get(
         r"/api/inspiration/assets/{asset_id:[a-zA-Z0-9_-]+}/raw",
         get_inspiration_asset_raw,
+    )
+    app.router.add_get(
+        r"/api/inspiration/assets/{asset_id:[a-zA-Z0-9_-]+}/analysis",
+        get_inspiration_asset_analysis,
+    )
+    app.router.add_post(
+        r"/api/inspiration/assets/{asset_id:[a-zA-Z0-9_-]+}/analyze",
+        post_inspiration_asset_analyze,
     )
     app.router.add_get("/api/inspiration/scan-runs", get_inspiration_scan_runs)
     app.router.add_post("/api/inspiration/scan", post_inspiration_scan)

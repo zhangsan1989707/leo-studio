@@ -80,10 +80,16 @@ class TestInspirationHubI1Core(unittest.TestCase):
 
     def test_01_migration_0001_only_idempotency_checksum_and_rollback(self) -> None:
         sql_files = sorted(p.name for p in INSPIRATION_SQL_DIR.glob("*.sql"))
-        self.assertEqual(sql_files, ["0001_initial_inspiration_schema.sql"])
+        self.assertEqual(
+            sql_files,
+            [
+                "0001_initial_inspiration_schema.sql",
+                "0002_intelligence_runs_and_insights.sql",
+            ],
+        )
 
         applied = apply_inspiration_migrations(self.db)
-        self.assertEqual(applied, ["0001"])
+        self.assertEqual(applied, ["0001", "0002"])
         # Re-running is idempotent
         self.assertEqual(apply_inspiration_migrations(self.db), [])
 
@@ -103,6 +109,8 @@ class TestInspirationHubI1Core(unittest.TestCase):
                     "inspiration_asset_aliases",
                     "inspiration_asset_contents",
                     "inspiration_conversion_events",
+                    "inspiration_analysis_runs",
+                    "inspiration_insights",
                 },
             )
 

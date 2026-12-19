@@ -1,7 +1,8 @@
 """S1.3.1 Formal Experiment Lifecycle & Pre-Migration Environment Gate Test Suite.
 
-All tests run strictly against temporary databases or isolated `/tmp` copies of
-`data/growth.sqlite3`. Never modifies the production database or config files.
+All tests run strictly against independent temporary databases (including a
+self-contained `0001` migration fixture). Never touches or modifies the
+production database or config files.
 """
 
 from __future__ import annotations
@@ -29,7 +30,6 @@ from workbench.services.growth.services import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
-REAL_DB_PATH = REPO_ROOT / "data" / "growth.sqlite3"
 SQL_DIR = REPO_ROOT / "workbench" / "services" / "growth" / "migrations" / "sql"
 SQL_0001_PATH = SQL_DIR / "0001_initial_growth_schema.sql"
 SQL_0002_PATH = SQL_DIR / "0002_experiment_lifecycle.sql"
@@ -617,18 +617,101 @@ class TestExperimentLifecycleS131(unittest.TestCase):
                     conn.execute(bypass_sql)
 
     # ------------------------------------------------------------------
-    # 15. Full-DB FK, Original Indexes/Triggers & S1.2.4 Backup/Restore on Isolated Copy of Real DB
+    # 15. Independent 0001 Fixture: Backup/Restore, 0002 Migration, Rollback, Integrity, Indexes & Triggers
     # ------------------------------------------------------------------
-    def test_06_isolated_real_db_copy_migration_fk_indexes_triggers_and_backup_restore(self) -> None:
-        if not REAL_DB_PATH.exists():
-            self.skipTest("Production data/growth.sqlite3 not present in this checkout")
+    def test_06_isolated_0001_fixture_migration_rollback_fk_indexes_triggers_and_backup_restore(self) -> None:
+        from workbench.services.growth.repo import MetricsRepo
 
-        copy_db_path = self.tmp / "real_growth_copy.sqlite3"
-        shutil.copy2(REAL_DB_PATH, copy_db_path)
-        copy_db = GrowthDB(copy_db_path)
+        # Build an independent 0001-only temporary database fixture (never depends on production DB)
+        sql_0001_dir = self.tmp / "sql_0001_fixture"
+        sql_0001_dir.mkdir()
+        shutil.copy2(SQL_0001_PATH, sql_0001_dir / "0001_initial_growth_schema.sql")
 
-        # Snapshot original indexes and triggers before 0002
-        with copy_db.read_conn() as conn:
+        fixture_db_path = self.tmp / "fixture_0001_growth.sqlite3"
+        fixture_db = GrowthDB(fixture_db_path)
+        self.assertEqual(MigrationRunner(fixture_db, sql_dir=sql_0001_dir).apply_all(), ["0001"])
+
+        # Seed representative 0001 rows across core tables with valid FK relationships
+        batches = IngestionBatchRepo(fixture_db)
+        contents = ContentRepo(fixture_db)
+        metrics = MetricsRepo(fixture_db)
+        batches.start_batch(batch_id="b_fix_0001", source_name="fixture_seed")
+        contents.upsert_content(
+            content_id="cnt_fix_1",
+            title="Fixture Video 1",
+            asset_type="short_video",
+            length_bucket="short",
+        )
+        contents.upsert_publication(
+            pub_id="pub_fix_1",
+            content_id="cnt_fix_1",
+            platform="douyin",
+            platform_item_id="dy_fix_1",
+            title="Fixture Video 1",
+            asset_type="short_video",
+            length_bucket="short",
+            published_at="2026-11-20 10:00",
+            ingestion_batch_id="b_fix_0001",
+        )
+        snap = metrics.insert_publication_snapshot(
+            pub_id="pub_fix_1",
+            obs_window="t_72h",
+            source_record_key="k_fix_pub_1_t72h",
+            ingestion_batch_id="b_fix_0001",
+            views=1250,
+            completion_rate=0.31,
+            captured_at="2026-11-23T10:00:00Z",
+        )
+        with fixture_db.write_tx() as conn:
+            conn.execute(
+                """
+                INSERT INTO experiments (
+                    experiment_id, name, hypothesis, platform, variable_name,
+                    control_desc, treatment_desc, primary_metric, status,
+                    start_at, end_at, min_sample_per_arm, created_at, updated_at
+                ) VALUES (
+                    'exp_fix_0001', 'Fixture 0001 Exp', 'Hook improves views', 'douyin', 'hook_style',
+                    'Old hook', 'Result-first hook', 'views', 'running',
+                    '2026-11-18T00:00:00Z', '2026-11-30T00:00:00Z',
+                    5, '2026-11-18T00:00:00Z', '2026-11-20T00:00:00Z'
+                )
+                """
+            )
+            conn.execute(
+                """
+                INSERT INTO experiment_assignments (
+                    experiment_id, platform, arm, content_id, pub_id,
+                    obs_snapshot_id, assignment_status, assigned_at
+                ) VALUES (
+                    'exp_fix_0001', 'douyin', 'control', 'cnt_fix_1', 'pub_fix_1',
+                    ?, 'observed_valid', '2026-11-20T10:00:00Z'
+                )
+                """,
+                (snap["snapshot_id"],),
+            )
+
+        tracked_tables = (
+            "ingestion_batches",
+            "contents",
+            "content_publications",
+            "publication_metrics_snapshots",
+            "experiments",
+            "experiment_assignments",
+        )
+
+        def _row_counts(db_obj: GrowthDB) -> dict[str, int]:
+            with db_obj.read_conn() as c:
+                return {t: int(c.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]) for t in tracked_tables}
+
+        orig_counts = _row_counts(fixture_db)
+        self.assertEqual(orig_counts["contents"], 1)
+        self.assertEqual(orig_counts["content_publications"], 1)
+        self.assertEqual(orig_counts["publication_metrics_snapshots"], 1)
+        self.assertEqual(orig_counts["experiments"], 1)
+        self.assertEqual(orig_counts["experiment_assignments"], 1)
+
+        # Snapshot original 0001 indexes and triggers before 0002
+        with fixture_db.read_conn() as conn:
             orig_indexes = {
                 (r["name"], r["tbl_name"])
                 for r in conn.execute(
@@ -645,23 +728,75 @@ class TestExperimentLifecycleS131(unittest.TestCase):
         # S1.2.4 Backup & Restore drill before migration
         backup_root = self.tmp / "backups"
         mgr = GrowthBackupManager(backup_root)
-        manifest = mgr.create_backup(copy_db)
+        manifest = mgr.create_backup(fixture_db)
         bdir = backup_root / manifest.backup_id
         mgr.verify_backup(bdir)
         restored_path = self.tmp / "restored_before_0002.sqlite3"
         mgr.restore_backup(bdir, restored_path)
-        with GrowthDB(restored_path).read_conn() as rconn:
+        restored_db = GrowthDB(restored_path)
+        with restored_db.read_conn() as rconn:
             self.assertEqual([r[0] for r in rconn.execute("PRAGMA integrity_check;").fetchall()], ["ok"])
             self.assertEqual(rconn.execute("PRAGMA foreign_key_check;").fetchall(), [])
+        self.assertEqual(_row_counts(restored_db), orig_counts)
 
-        # Run 0002 migration + idempotency
-        runner = MigrationRunner(copy_db)
+        # Atomic failure rollback check on an isolated copy of the seeded 0001 fixture
+        rb_copy_path = self.tmp / "fixture_0001_rollback.sqlite3"
+        shutil.copy2(fixture_db_path, rb_copy_path)
+        rb_db = GrowthDB(rb_copy_path)
+        with rb_db.read_conn() as rb_conn:
+            rb_schema_before = {
+                (r["type"], r["name"], r["tbl_name"], r["sql"])
+                for r in rb_conn.execute(
+                    "SELECT type, name, tbl_name, sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'"
+                ).fetchall()
+            }
+        faulty_0002 = MigrationSpec(
+            version="0002",
+            name="faulty_0002_rollback_check",
+            sql=SQL_0002_PATH.read_text(encoding="utf-8") + "\nSELECT * FROM __nonexistent_s137_rollback_tbl__;\n",
+            execution_mode="atomic",
+        )
+        with self.assertRaises(sqlite3.OperationalError):
+            MigrationRunner(rb_db, sql_dir=sql_0001_dir).apply_all(extra_migrations=[faulty_0002])
+        with rb_db.read_conn() as rb_conn:
+            rb_schema_after = {
+                (r["type"], r["name"], r["tbl_name"], r["sql"])
+                for r in rb_conn.execute(
+                    "SELECT type, name, tbl_name, sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'"
+                ).fetchall()
+            }
+            self.assertEqual(rb_schema_after, rb_schema_before)
+            self.assertEqual(
+                [r["version"] for r in rb_conn.execute("SELECT version FROM schema_migrations;").fetchall()],
+                ["0001"],
+            )
+            self.assertIsNone(
+                rb_conn.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='experiment_conclusions';"
+                ).fetchone()
+            )
+            self.assertEqual([r[0] for r in rb_conn.execute("PRAGMA integrity_check;").fetchall()], ["ok"])
+            self.assertEqual(rb_conn.execute("PRAGMA foreign_key_check;").fetchall(), [])
+        self.assertEqual(_row_counts(rb_db), orig_counts)
+
+        # Run real 0002 migration + idempotency on the seeded 0001 fixture
+        runner = MigrationRunner(fixture_db)
         self.assertEqual(runner.apply_all(), ["0002"])
         self.assertEqual(runner.apply_all(), [])
 
-        with copy_db.read_conn() as conn:
+        with fixture_db.read_conn() as conn:
             self.assertEqual([r[0] for r in conn.execute("PRAGMA integrity_check;").fetchall()], ["ok"])
             self.assertEqual(conn.execute("PRAGMA foreign_key_check;").fetchall(), [])
+
+            exp_row = conn.execute(
+                "SELECT migrated_from_version FROM experiments WHERE experiment_id = 'exp_fix_0001'"
+            ).fetchone()
+            asgn_row = conn.execute(
+                "SELECT migrated_from_version, obs_snapshot_id FROM experiment_assignments WHERE experiment_id = 'exp_fix_0001'"
+            ).fetchone()
+            self.assertEqual(exp_row["migrated_from_version"], "0001")
+            self.assertEqual(asgn_row["migrated_from_version"], "0001")
+            self.assertEqual(asgn_row["obs_snapshot_id"], snap["snapshot_id"])
 
             post_indexes = {
                 (r["name"], r["tbl_name"])
@@ -676,11 +811,13 @@ class TestExperimentLifecycleS131(unittest.TestCase):
                 ).fetchall()
             }
 
-        # Every original 0001 index and trigger must remain intact
+        # Data counts, all original 0001 indexes/triggers, and new 0002 indexes/triggers must all hold
+        self.assertEqual(_row_counts(fixture_db), orig_counts)
         self.assertTrue(orig_indexes.issubset(post_indexes))
         self.assertTrue(orig_triggers.issubset(post_triggers))
         self.assertIn(("uq_experiment_assignments_exp_content", "experiment_assignments"), post_indexes)
         self.assertIn(("uq_experiment_evaluations_single_final", "experiment_evaluations"), post_indexes)
+        self.assertGreater(len(post_triggers), len(orig_triggers))
 
     # ------------------------------------------------------------------
     # 16. Platform Metric Whitelist, Service Enforcement, NULL Preservation & Historical Compatibility

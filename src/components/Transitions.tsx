@@ -85,7 +85,7 @@ const ShutterSliceComp: React.FC<TransitionPresentationComponentProps<P>> = ({ c
 };
 export const shutterSlice = (): TransitionPresentation<P> => ({ component: ShutterSliceComp, props: {} });
 
-/** Vibe Motion 物理阻尼平滑转场：临界阻尼缓动 + 180° 快门速度耦合微动态模糊，严禁闪白/故障/抖动 */
+/** Vibe Motion 物理阻尼平滑转场：临界阻尼缓动 + 边界零模糊保护（raw=0/1 时严格无滤镜无偏移） */
 const VibeSmoothComp: React.FC<TransitionPresentationComponentProps<{ direction?: 'up' | 'left' }>> = ({
   children,
   presentationDirection,
@@ -93,11 +93,17 @@ const VibeSmoothComp: React.FC<TransitionPresentationComponentProps<{ direction?
   passedProps,
 }) => {
   const raw = Math.max(0, Math.min(1, presentationProgress));
-  const eased = 1 - Math.pow(1 - raw, 3);
-  const velocity = 3 * Math.pow(1 - raw, 2);
   const entering = presentationDirection === 'entering';
+
+  // 非转场静息态（entering 完成态 raw>=0.999，或 exiting 未开始态 raw<=0.001）必须严格零滤镜、零缩放，防止整段画面发糊
+  if ((entering && raw >= 0.999) || (!entering && raw <= 0.001)) {
+    return <AbsoluteFill>{children}</AbsoluteFill>;
+  }
+
+  const eased = 1 - Math.pow(1 - raw, 3);
   const dir = passedProps?.direction ?? 'left';
-  const blur = Math.min(6, velocity * 2.2);
+  // 仅在转场中段施加极轻微动态模糊，首尾严格归零
+  const blur = Math.sin(raw * Math.PI) * 1.4;
 
   if (entering) {
     const offset = interpolate(eased, [0, 1], [dir === 'up' ? 42 : 56, 0]);

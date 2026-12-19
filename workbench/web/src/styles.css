@@ -4170,6 +4170,222 @@ input[type='range'] {
   }
 }
 
+/* ── Batch 1 UI 整改增量样式：折叠导航 / 首屏减负 / 溢出操作 / 灵感导入直达 ── */
+.nav-more-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-more-toggle:hover,
+.nav-more-toggle.has-active {
+  background: var(--surface-2, rgba(255, 255, 255, 0.04));
+  color: var(--text);
+}
+
+.nav-more-chevron {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.nav-more-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+}
+
+.dash-quota-latest {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin-top: 2px;
+}
+
+.dash-quota-date-tag {
+  flex-shrink: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--text-soft);
+}
+
+.dash-quota-latest-title {
+  font-size: 12px;
+  color: var(--text-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.dash-quota-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.dash-quota-metrics strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.dash-hero-compact {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.dash-hero-compact-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dash-hero-expanded {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dash-more-menu {
+  position: relative;
+}
+
+.dash-more-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  background: transparent;
+  user-select: none;
+}
+
+.dash-more-summary::-webkit-details-marker {
+  display: none;
+}
+
+.dash-more-summary:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.dash-more-popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 30;
+  min-width: 128px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dash-more-item {
+  width: 100%;
+  text-align: left;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dash-more-item:hover {
+  background: var(--surface-2, rgba(255, 255, 255, 0.06));
+}
+
+.dash-more-item.danger {
+  color: var(--red);
+}
+
+.dash-collapse-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.dash-collapse-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  list-style: none;
+}
+
+.dash-collapse-summary::-webkit-details-marker {
+  display: none;
+}
+
+.insp-import-jump-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--accent, #3b82f6);
+  background: rgba(59, 130, 246, 0.08);
+  margin-top: 8px;
+}
+
+.insp-new-topics-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--green, #16a34a);
+  background: rgba(22, 163, 74, 0.08);
+}
+
+.insp-topic-new {
+  box-shadow: inset 3px 0 0 var(--green, #16a34a);
+  background: rgba(22, 163, 74, 0.04);
+}
+
+
 
 
 

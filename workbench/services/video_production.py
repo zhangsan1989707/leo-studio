@@ -349,6 +349,7 @@ def create_video_task(
     source_type: str = "manual",
     source_ref_id: Optional[str] = None,
     source_article_slug: Optional[str] = None,
+    topic_id: Optional[str] = None,
     script_rel_path: Optional[str] = None,
     config: Optional[Dict[str, Any]] = None,
     repo_root: Optional[Path] = None,
@@ -371,31 +372,65 @@ def create_video_task(
         existing = conn.execute("SELECT * FROM video_production_tasks WHERE slug = ?", (clean_slug,)).fetchone()
         if existing is not None:
             return dict(existing)
-        conn.execute(
-            """
-            INSERT INTO video_production_tasks (
-                task_id, slug, title, engine_type, target_platform,
-                source_type, source_ref_id, source_article_slug, script_rel_path,
-                config_json, production_status, technical_qc_status,
-                content_quality_status, publishing_status,
-                created_at, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'queued', 'pending', 'unreviewed', 'unpublished', ?, ?)
-            """,
-            (
-                task_id,
-                clean_slug,
-                clean_title[:200],
-                engine_type,
-                target_platform,
-                source_type,
-                (source_ref_id or "").strip() or None,
-                (source_article_slug or "").strip() or None,
-                resolved_script,
-                json.dumps(config or {}, ensure_ascii=False, sort_keys=True),
-                now_iso,
-                now_iso,
-            ),
-        )
+
+        # Backward-compatible INSERT: the `topic_id` column only exists after
+        # migration 0004 (S1.4.5). A 0003-only DB (existing S1.4.1 create path)
+        # must keep working without the migration applied.
+        cols = [r[1] for r in conn.execute("PRAGMA table_info(video_production_tasks)").fetchall()]
+        has_topic_id = "topic_id" in cols
+        if has_topic_id:
+            conn.execute(
+                """
+                INSERT INTO video_production_tasks (
+                    task_id, slug, title, engine_type, target_platform,
+                    source_type, source_ref_id, source_article_slug, topic_id, script_rel_path,
+                    config_json, production_status, technical_qc_status,
+                    content_quality_status, publishing_status,
+                    created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'queued', 'pending', 'unreviewed', 'unpublished', ?, ?)
+                """,
+                (
+                    task_id,
+                    clean_slug,
+                    clean_title[:200],
+                    engine_type,
+                    target_platform,
+                    source_type,
+                    (source_ref_id or "").strip() or None,
+                    (source_article_slug or "").strip() or None,
+                    (topic_id or "").strip() or None,
+                    resolved_script,
+                    json.dumps(config or {}, ensure_ascii=False, sort_keys=True),
+                    now_iso,
+                    now_iso,
+                ),
+            )
+        else:
+            conn.execute(
+                """
+                INSERT INTO video_production_tasks (
+                    task_id, slug, title, engine_type, target_platform,
+                    source_type, source_ref_id, source_article_slug, script_rel_path,
+                    config_json, production_status, technical_qc_status,
+                    content_quality_status, publishing_status,
+                    created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'queued', 'pending', 'unreviewed', 'unpublished', ?, ?)
+                """,
+                (
+                    task_id,
+                    clean_slug,
+                    clean_title[:200],
+                    engine_type,
+                    target_platform,
+                    source_type,
+                    (source_ref_id or "").strip() or None,
+                    (source_article_slug or "").strip() or None,
+                    resolved_script,
+                    json.dumps(config or {}, ensure_ascii=False, sort_keys=True),
+                    now_iso,
+                    now_iso,
+                ),
+            )
         row = conn.execute("SELECT * FROM video_production_tasks WHERE task_id = ?", (task_id,)).fetchone()
         return dict(row)
 

@@ -46,6 +46,20 @@ function extractTimeHHMM(raw?: string): string {
   return raw.slice(11, 16) || raw;
 }
 
+function formatRelativeDateLabel(itemDateRaw?: string, todayBjt?: string): string {
+  const d = (itemDateRaw || '').trim().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return '最新一条';
+  if (todayBjt && /^\d{4}-\d{2}-\d{2}$/.test(todayBjt)) {
+    const [ty, tm, td] = todayBjt.split('-').map(Number);
+    const [iy, im, id] = d.split('-').map(Number);
+    const diffDays = Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(iy, im - 1, id)) / 86400000);
+    if (diffDays === 0) return '今天';
+    if (diffDays === 1) return '昨天';
+    if (diffDays === 2) return '前天';
+  }
+  return d.slice(5);
+}
+
 function statusToneClass(tone?: string): string {
   if (tone === 'danger') return 'tone-danger';
   if (tone === 'done') return 'tone-done';
@@ -138,6 +152,9 @@ export const DataDashboard: React.FC<Props> = ({
   const [recBusyKey, setRecBusyKey] = useState<string | null>(null);
   const [confirmArchiveKey, setConfirmArchiveKey] = useState<string | null>(null);
   const [expandedBackups, setExpandedBackups] = useState<Record<string, boolean>>({});
+  const [heroExpanded, setHeroExpanded] = useState(false);
+  const [reviewDiagExpanded, setReviewDiagExpanded] = useState(false);
+  const [latestByPlatform, setLatestByPlatform] = useState<Record<string, DashboardItem>>({});
 
   const episodeRefreshSignal = useStore((s) => s.episodeRefreshSignal);
 
@@ -145,6 +162,20 @@ export const DataDashboard: React.FC<Props> = ({
     try {
       const res = await api.getDashboard(targetPlatform);
       setDash(res);
+      if (res.items && res.items.length > 0) {
+        setLatestByPlatform((prev) => {
+          const next: Record<string, DashboardItem> = targetPlatform === 'all' ? {} : { ...prev };
+          for (const it of res.items) {
+            const cur = next[it.platform];
+            const itKey = it.publishedAt || it.publishedDate || '';
+            const curKey = cur ? (cur.publishedAt || cur.publishedDate || '') : '';
+            if (!cur || itKey.localeCompare(curKey) > 0) {
+              next[it.platform] = it;
+            }
+          }
+          return next;
+        });
+      }
       setErr(null);
     } catch (e: any) {
       setErr(e?.message || '加载数据看板失败');
@@ -294,14 +325,48 @@ export const DataDashboard: React.FC<Props> = ({
   const platformQuotaCards = useMemo(() => {
     const plats = dash?.platforms || [];
     const summaryMap = new Map((dash?.todayPublished?.platformSummary || []).map((s) => [s.platform, s]));
+    const todayBjt = dash?.todayPublished?.dateBjt;
+    const todayPubByPlat = new Map<string, DashboardTodayItem>();
+    for (const ti of dash?.todayPublished?.items || []) {
+      if (ti.status !== 'published') continue;
+      const prev = todayPubByPlat.get(ti.platform);
+      if (!prev || String(ti.publishedAt || '').localeCompare(String(prev.publishedAt || '')) > 0) {
+        todayPubByPlat.set(ti.platform, ti);
+      }
+    }
     return plats.map((p) => {
       const sum = summaryMap.get(p.id);
+      const cachedItem = latestByPlatform[p.id];
+      const todayItem = todayPubByPlat.get(p.id);
+      const useToday =
+        Boolean(todayItem) &&
+        (!cachedItem ||
+          String(todayItem!.publishedAt || '').localeCompare(String(cachedItem.publishedAt || cachedItem.publishedDate || '')) >= 0);
+      const latestTitle = useToday ? todayItem!.title : cachedItem?.title || '';
+      const latestDateRaw = useToday
+        ? todayItem!.publishedAt || todayBjt || ''
+        : cachedItem?.publishedDate || cachedItem?.publishedAt || '';
+      const latestViews = useToday ? todayItem!.views : cachedItem?.views ?? null;
+      const latestLikes = useToday ? todayItem!.likes : cachedItem?.likes ?? null;
+      const latestInteractions = useToday ? todayItem!.interactions : cachedItem?.interactions ?? null;
+      const hasLatest = Boolean(latestTitle);
+      const latestDateLabel = hasLatest ? formatRelativeDateLabel(latestDateRaw, todayBjt) : '';
+      const viewsLabel = p.kind === 'article' ? '阅读' : '播放';
+      const viewsText = latestViews != null ? formatCompact(latestViews) : '暂无数据';
+      const likesText = latestLikes != null ? formatCompact(latestLikes) : '暂无数据';
+      const interactionsText = latestInteractions != null ? formatCompact(latestInteractions) : '暂无数据';
       return {
         id: p.id,
         shortName: p.shortName || p.name,
         name: p.name,
         color: p.color,
-        totalWorks: p.stats.count,
+        hasLatest,
+        latestDateLabel,
+        latestTitle,
+        viewsLabel,
+        viewsText,
+        likesText,
+        interactionsText,
         status: sum?.status || 'hold_zero',
         statusTone: sum?.statusTone || 'hold',
         statusLabel: sum?.statusLabel || '暂缓发布 · 建议 0',
@@ -311,7 +376,7 @@ export const DataDashboard: React.FC<Props> = ({
         footText: sum?.quotaFootText || p.description || p.sync.message,
       };
     });
-  }, [dash?.platforms, dash?.todayPublished?.platformSummary]);
+  }, [dash?.platforms, dash?.todayPublished?.platformSummary, dash?.todayPublished?.items, dash?.todayPublished?.dateBjt, latestByPlatform]);
 
   const actionQueues = useMemo(() => {
     const todayTasks: ActionTaskItem[] = [];
@@ -597,14 +662,19 @@ export const DataDashboard: React.FC<Props> = ({
           {busy ? '...' : '换一条'}
         </button>
         {canArchive && (
-          <button
-            className="btn btn-sm btn-ghost-danger"
-            disabled={busy}
-            onClick={() => setConfirmArchiveKey(key)}
-            title="彻底不发了，直接归档"
-          >
-            归档
-          </button>
+          <details className="dash-more-menu">
+            <summary className="dash-more-summary">更多</summary>
+            <div className="dash-more-popover">
+              <button
+                type="button"
+                className="dash-more-item danger"
+                disabled={busy}
+                onClick={() => setConfirmArchiveKey(key)}
+              >
+                归档此条
+              </button>
+            </div>
+          </details>
         )}
       </div>
     );
@@ -719,200 +789,7 @@ export const DataDashboard: React.FC<Props> = ({
         </div>
       </div>
 
-      {/* Homepage 2.1 P0: Today Growth Hero Cockpit (single visual center) */}
-      {subView === 'control' && controlMode === 'today' && dash.todayPublished?.decisionHero && (() => {
-        const hero = dash.todayPublished.decisionHero!;
-        return (
-          <section className="dash-hero-card" aria-label="今日增长行动">
-            <div className="dash-hero-head">
-              <div className="dash-hero-title">
-                <span>今日增长行动</span>
-                <span className="badge badge-accent">Growth OS 决策</span>
-              </div>
-              <div className="dash-hero-badges">
-                <span className="dash-quota-pill tone-todo">
-                  {hero.recommendPlatformCount} 平台建议发布
-                </span>
-                <span className="dash-quota-pill tone-hold">
-                  {hero.holdPlatformCount} 平台暂缓
-                </span>
-                {hero.globalCappedCount > 0 && (
-                  <span className="dash-quota-pill tone-warn">
-                    全局上限缩减 {hero.globalCappedCount} 条
-                  </span>
-                )}
-                {hero.overCapPlatformCount > 0 && (
-                  <span className="dash-quota-pill tone-danger">
-                    ⚠️ {hero.overCapPlatformCount} 平台超日上限
-                  </span>
-                )}
-                {(hero.appliedPlaybookCount || 0) > 0 && (
-                  <span className="dash-quota-pill tone-done" title="已采纳并生效的实验 Playbook 规则数">
-                    📚 生效实验规则 {hero.appliedPlaybookCount} 条
-                  </span>
-                )}
-                {(hero.readyToEvaluateCount || 0) > 0 && (
-                  <span className="dash-quota-pill tone-warn" title="样本已达标、待正式评估的受控实验数">
-                    🧪 待评估实验 {hero.readyToEvaluateCount} 项
-                  </span>
-                )}
-                <button
-                  type="button"
-                  className="btn btn-sm btn-ghost"
-                  disabled={autoBinding}
-                  onClick={handleAutoBindSnapshots}
-                  title="自动为运行中受控实验回填 t_72h 观测快照"
-                >
-                  {autoBinding ? '回填中...' : '🔄 一键回填快照'}
-                </button>
-              </div>
-            </div>
-
-            <div className="dash-hero-grid">
-              <div className="dash-hero-metric">
-                <span className="dash-hero-metric-label">今日可执行建议</span>
-                <span className="dash-hero-metric-val font-mono">
-                  {hero.totalRecommendedCount} 条
-                </span>
-                <span
-                  className="dash-hero-metric-sub"
-                  title={
-                    hero.globalCappedCount > 0
-                      ? `平台原始建议 ${hero.rawRecommendedCount} 条，受全局日上限 ${hero.globalDailyMax} 条约束`
-                      : `全平台日上限 ${hero.globalDailyMax} 条`
-                  }
-                >
-                  {hero.globalCappedCount > 0
-                    ? `全局上限 ${hero.globalDailyMax} 条（原建议 ${hero.rawRecommendedCount}）`
-                    : `全局上限 ${hero.globalDailyMax} 条`}
-                </span>
-              </div>
-
-              {(() => {
-                const pp = hero.publishProgress;
-                const plannedSlots = pp.plannedSlots ?? pp.recommended;
-                const achievedSlots = pp.achievedSlots ?? Math.min(pp.published, plannedSlots);
-                const totalPublished = pp.totalPublished ?? pp.published;
-                const overPublished = pp.overPublished ?? Math.max(0, totalPublished - achievedSlots);
-                const draftNote = pp.draftScheduled > 0 ? ` · 草稿/定时待发 ${pp.draftScheduled}（不计入实发）` : '';
-                let subText: string;
-                if (overPublished > 0) {
-                  subText = `今日总实发 ${totalPublished} 条，其中超额发布 ${overPublished} 条${draftNote}`;
-                } else if (plannedSlots === 0) {
-                  subText = pp.draftScheduled > 0
-                    ? `今日无计划槽位 · 草稿/定时待发 ${pp.draftScheduled}（不计入实发）`
-                    : `今日无计划槽位 · 总实发 ${totalPublished} 条`;
-                } else if (pp.remaining > 0) {
-                  subText = `今日总实发 ${totalPublished} 条 · 剩余待实发 ${pp.remaining} 条${draftNote}`;
-                } else {
-                  subText = `今日总实发 ${totalPublished} 条 · 计划槽位已达标${draftNote}`;
-                }
-                return (
-                  <div className="dash-hero-metric">
-                    <span className="dash-hero-metric-label">发布完成进度（达标槽位）</span>
-                    <span className="dash-hero-metric-val font-mono">
-                      达标槽位 {achievedSlots} / {plannedSlots}
-                    </span>
-                    <div className="dash-quota-bar">
-                      <div
-                        className="dash-quota-bar-fill"
-                        style={{ width: `${pp.pct}%`, background: 'var(--green)' }}
-                      />
-                    </div>
-                    <span className="dash-hero-metric-sub" title={pp.label}>
-                      {subText}
-                    </span>
-                  </div>
-                );
-              })()}
-
-              <div className="dash-hero-metric">
-                <span className="dash-hero-metric-label">生产任务进度（槽位就绪）</span>
-                <span className="dash-hero-metric-val font-mono">
-                  {hero.productionProgress.completed} / {hero.productionProgress.total}
-                </span>
-                <div className="dash-quota-bar">
-                  <div
-                    className="dash-quota-bar-fill"
-                    style={{ width: `${hero.productionProgress.pct}%`, background: 'var(--accent)' }}
-                  />
-                </div>
-                <span className="dash-hero-metric-sub" title={hero.productionProgress.label}>
-                  {hero.productionProgress.total === 0
-                    ? '今日无生产任务'
-                    : hero.productionProgress.pending > 0
-                    ? `待渲染/待排版 ${hero.productionProgress.pending} 条`
-                    : '今日槽位内容已全部就绪'}
-                </span>
-              </div>
-
-              <div className="dash-hero-metric">
-                <span className="dash-hero-metric-label">达标增长机会</span>
-                {hero.opportunitiesDataStatus && hero.opportunitiesDataStatus !== 'ok' ? (
-                  <>
-                    <span className="dash-hero-metric-val font-mono text-red">
-                      数据源异常
-                    </span>
-                    <span
-                      className="dash-hero-metric-sub text-red"
-                      title={hero.opportunitiesDataError || '增长机会数据库读取异常'}
-                    >
-                      ⚠️ {hero.opportunitiesDataError || '无法读取增长机会表'}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <span className="dash-hero-metric-val font-mono">
-                      {hero.qualifiedOpportunitiesCount} 个
-                    </span>
-                    <span
-                      className="dash-hero-metric-sub"
-                      title={hero.topOpportunityTitles[0] || '当前暂无达标机会'}
-                    >
-                      {hero.topOpportunityTitles[0] || '暂无达标机会（0 条）'}
-                    </span>
-                  </>
-                )}
-              </div>
-            </div>
-
-            <div className="dash-hero-rationale">{hero.systemSummary}</div>
-
-            {(hero.readyToEvaluateExperiments?.length || 0) > 0 && (
-              <div className="flex-col gap-6 mt-10">
-                {hero.readyToEvaluateExperiments!.map((exp) => (
-                  <div
-                    key={exp.experimentId}
-                    className="card-subtle px-10 py-8 flex items-center justify-between gap-8 flex-wrap"
-                  >
-                    <div className="flex items-center gap-8 flex-wrap min-w-0">
-                      <span className="dash-quota-pill tone-warn">🧪 待评估实验</span>
-                      <span className="dash-task-plat">
-                        <span className="dash-color-dot" style={{ background: exp.platformColor }} />
-                        {exp.platformName}
-                      </span>
-                      <span className="fw-medium text-sm">{exp.name}</span>
-                      <span className="text-xs text-muted">{exp.variableName}</span>
-                      <span className="text-xs font-mono text-soft">
-                        对照 {exp.controlValidN} / 实验 {exp.treatmentValidN}（达标 ≥{exp.minSamplePerArm}）
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-primary"
-                      onClick={() => onOpenGrowthExperiments?.(exp.experimentId)}
-                    >
-                      去评估 →
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </section>
-        );
-      })()}
-
-      {/* 4-Platform Compact Quota Cards (clickable filter + backend-computed status) */}
+      {/* 4-Platform Core Data + Quota Cards (first-screen overview, zero fabricated metrics) */}
       {subView !== 'detail' && platformQuotaCards.length > 0 && (
         <div className="dash-quota-grid">
           {platformQuotaCards.map((pq) => {
@@ -938,11 +815,25 @@ export const DataDashboard: React.FC<Props> = ({
                   <span className="dash-quota-name">
                     <span className="dash-color-dot" style={{ background: pq.color }} />
                     <span>{pq.shortName}</span>
-                    <span className="dash-quota-count">{pq.totalWorks}</span>
                   </span>
                   <span className={`dash-quota-pill ${statusToneClass(pq.statusTone)}`}>
                     {pq.statusLabel}
                   </span>
+                </div>
+                <div className="dash-quota-latest" title={pq.latestTitle || '暂无已发布作品'}>
+                  {pq.hasLatest ? (
+                    <>
+                      <span className="dash-quota-date-tag">{pq.latestDateLabel}</span>
+                      <span className="dash-quota-latest-title">{pq.latestTitle}</span>
+                    </>
+                  ) : (
+                    <span className="dash-quota-latest-title">暂无已发布作品</span>
+                  )}
+                </div>
+                <div className="dash-quota-metrics">
+                  <span>单条{pq.viewsLabel} <strong className="font-mono">{pq.viewsText}</strong></span>
+                  <span>赞 <strong className="font-mono">{pq.likesText}</strong></span>
+                  <span>互动 <strong className="font-mono">{pq.interactionsText}</strong></span>
                 </div>
                 <div className="dash-quota-bar">
                   <div
@@ -950,14 +841,194 @@ export const DataDashboard: React.FC<Props> = ({
                     style={{ width: `${pq.pct}%`, background: pq.barColor }}
                   />
                 </div>
-                <div className="dash-quota-foot" title={pq.footText}>
-                  {pq.footText}
-                </div>
               </button>
             );
           })}
         </div>
       )}
+
+      {/* Compact Today Growth Bar (default collapsed to keep first screen focused on today/tomorrow publish) */}
+      {subView === 'control' && controlMode === 'today' && dash.todayPublished?.decisionHero && (() => {
+        const hero = dash.todayPublished.decisionHero!;
+        const pp = hero.publishProgress;
+        const plannedSlots = pp.plannedSlots ?? pp.recommended;
+        const achievedSlots = pp.achievedSlots ?? Math.min(pp.published, plannedSlots);
+        const totalPublished = pp.totalPublished ?? pp.published;
+        const overPublished = pp.overPublished ?? Math.max(0, totalPublished - achievedSlots);
+        const draftNote = pp.draftScheduled > 0 ? ` · 草稿/定时待发 ${pp.draftScheduled}（不计入实发）` : '';
+        let subText: string;
+        if (overPublished > 0) {
+          subText = `今日总实发 ${totalPublished} 条，其中超额发布 ${overPublished} 条${draftNote}`;
+        } else if (plannedSlots === 0) {
+          subText = pp.draftScheduled > 0
+            ? `今日无计划槽位 · 草稿/定时待发 ${pp.draftScheduled}（不计入实发）`
+            : `今日无计划槽位 · 总实发 ${totalPublished} 条`;
+        } else if (pp.remaining > 0) {
+          subText = `今日总实发 ${totalPublished} 条 · 剩余待实发 ${pp.remaining} 条${draftNote}`;
+        } else {
+          subText = `今日总实发 ${totalPublished} 条 · 计划槽位已达标${draftNote}`;
+        }
+
+        return (
+          <section className="dash-hero-compact" aria-label="今日增长行动">
+            <div className="dash-hero-compact-bar">
+              <div className="flex items-center gap-8 flex-wrap min-w-0">
+                <span className="badge badge-accent">Growth OS</span>
+                <span className="text-sm fw-medium">
+                  今日建议 <span className="font-mono">{hero.totalRecommendedCount}</span> 条
+                </span>
+                <span className="text-xs text-muted font-mono">
+                  达标槽位 {achievedSlots}/{plannedSlots} · 生产就绪 {hero.productionProgress.completed}/{hero.productionProgress.total}
+                </span>
+                {(hero.readyToEvaluateCount || 0) > 0 && (
+                  <span className="dash-quota-pill tone-warn">
+                    🧪 待评估实验 {hero.readyToEvaluateCount} 项
+                  </span>
+                )}
+                {(hero.appliedPlaybookCount || 0) > 0 && (
+                  <span className="dash-quota-pill tone-done">
+                    📚 生效规则 {hero.appliedPlaybookCount}
+                  </span>
+                )}
+              </div>
+              <div className="flex items-center gap-6 nowrap">
+                {(hero.readyToEvaluateExperiments?.length || 0) > 0 && (
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-primary"
+                    onClick={() => onOpenGrowthExperiments?.(hero.readyToEvaluateExperiments![0].experimentId)}
+                  >
+                    去评估实验 →
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="btn btn-sm btn-ghost"
+                  onClick={() => setHeroExpanded((v) => !v)}
+                >
+                  {heroExpanded ? '收起决策详情 ▴' : '展开决策详情 ▾'}
+                </button>
+              </div>
+            </div>
+
+            {heroExpanded && (
+              <div className="dash-hero-expanded">
+                <div className="dash-hero-head">
+                  <div className="dash-hero-badges">
+                    <span className="dash-quota-pill tone-todo">{hero.recommendPlatformCount} 平台建议发布</span>
+                    <span className="dash-quota-pill tone-hold">{hero.holdPlatformCount} 平台暂缓</span>
+                    {hero.globalCappedCount > 0 && (
+                      <span className="dash-quota-pill tone-warn">全局上限缩减 {hero.globalCappedCount} 条</span>
+                    )}
+                    {hero.overCapPlatformCount > 0 && (
+                      <span className="dash-quota-pill tone-danger">⚠️ {hero.overCapPlatformCount} 平台超日上限</span>
+                    )}
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-ghost"
+                      disabled={autoBinding}
+                      onClick={handleAutoBindSnapshots}
+                      title="自动为运行中受控实验回填 t_72h 观测快照"
+                    >
+                      {autoBinding ? '回填中...' : '🔄 一键回填快照'}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="dash-hero-grid">
+                  <div className="dash-hero-metric">
+                    <span className="dash-hero-metric-label">今日可执行建议</span>
+                    <span className="dash-hero-metric-val font-mono">{hero.totalRecommendedCount} 条</span>
+                    <span className="dash-hero-metric-sub">
+                      {hero.globalCappedCount > 0
+                        ? `全局上限 ${hero.globalDailyMax} 条（原建议 ${hero.rawRecommendedCount}）`
+                        : `全局上限 ${hero.globalDailyMax} 条`}
+                    </span>
+                  </div>
+
+                  <div className="dash-hero-metric">
+                    <span className="dash-hero-metric-label">发布完成进度（达标槽位）</span>
+                    <span className="dash-hero-metric-val font-mono">达标槽位 {achievedSlots} / {plannedSlots}</span>
+                    <div className="dash-quota-bar">
+                      <div className="dash-quota-bar-fill" style={{ width: `${pp.pct}%`, background: 'var(--green)' }} />
+                    </div>
+                    <span className="dash-hero-metric-sub" title={pp.label}>{subText}</span>
+                  </div>
+
+                  <div className="dash-hero-metric">
+                    <span className="dash-hero-metric-label">生产任务进度（槽位就绪）</span>
+                    <span className="dash-hero-metric-val font-mono">
+                      {hero.productionProgress.completed} / {hero.productionProgress.total}
+                    </span>
+                    <div className="dash-quota-bar">
+                      <div className="dash-quota-bar-fill" style={{ width: `${hero.productionProgress.pct}%`, background: 'var(--accent)' }} />
+                    </div>
+                    <span className="dash-hero-metric-sub" title={hero.productionProgress.label}>
+                      {hero.productionProgress.total === 0
+                        ? '今日无生产任务'
+                        : hero.productionProgress.pending > 0
+                        ? `待渲染/待排版 ${hero.productionProgress.pending} 条`
+                        : '今日槽位内容已全部就绪'}
+                    </span>
+                  </div>
+
+                  <div className="dash-hero-metric">
+                    <span className="dash-hero-metric-label">达标增长机会</span>
+                    {hero.opportunitiesDataStatus && hero.opportunitiesDataStatus !== 'ok' ? (
+                      <>
+                        <span className="dash-hero-metric-val font-mono text-red">数据源异常</span>
+                        <span className="dash-hero-metric-sub text-red">
+                          ⚠️ {hero.opportunitiesDataError || '无法读取增长机会表'}
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="dash-hero-metric-val font-mono">{hero.qualifiedOpportunitiesCount} 个</span>
+                        <span className="dash-hero-metric-sub" title={hero.topOpportunityTitles[0] || '当前暂无达标机会'}>
+                          {hero.topOpportunityTitles[0] || '暂无达标机会（0 条）'}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                </div>
+
+                <div className="dash-hero-rationale">{hero.systemSummary}</div>
+
+                {(hero.readyToEvaluateExperiments?.length || 0) > 0 && (
+                  <div className="flex-col gap-6 mt-10">
+                    {hero.readyToEvaluateExperiments!.map((exp) => (
+                      <div
+                        key={exp.experimentId}
+                        className="card-subtle px-10 py-8 flex items-center justify-between gap-8 flex-wrap"
+                      >
+                        <div className="flex items-center gap-8 flex-wrap min-w-0">
+                          <span className="dash-quota-pill tone-warn">🧪 待评估实验</span>
+                          <span className="dash-task-plat">
+                            <span className="dash-color-dot" style={{ background: exp.platformColor }} />
+                            {exp.platformName}
+                          </span>
+                          <span className="fw-medium text-sm">{exp.name}</span>
+                          <span className="text-xs text-muted">{exp.variableName}</span>
+                          <span className="text-xs font-mono text-soft">
+                            对照 {exp.controlValidN} / 实验 {exp.treatmentValidN}（达标 ≥{exp.minSamplePerArm}）
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-primary"
+                          onClick={() => onOpenGrowthExperiments?.(exp.experimentId)}
+                        >
+                          去评估 →
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
+        );
+      })()}
 
       {/* ==================== 1. 总控首页 ==================== */}
       {subView === 'control' && (
@@ -1071,84 +1142,87 @@ export const DataDashboard: React.FC<Props> = ({
                                     去推送/群发
                                   </button>
                                 ) : cand ? (
-                                  <>
-                                    <button
-                                      type="button"
-                                      className="btn btn-sm btn-primary"
-                                      disabled={busy}
-                                      onClick={() => handleCandidateAction(cand, item.platformId)}
-                                    >
-                                      {cand.actionLabel}
-                                    </button>
-                                    {confirmArchiveKey === cKey ? (
-                                      <div className="confirm-inline">
-                                        <button
-                                          type="button"
-                                          className="btn btn-sm btn-danger-solid"
-                                          disabled={busy}
-                                          onClick={() => handleArchiveCandidate(cand, item.platformId)}
-                                        >
-                                          确认归档
-                                        </button>
-                                        <button
-                                          type="button"
-                                          className="btn btn-sm btn-ghost"
-                                          disabled={busy}
-                                          onClick={() => setConfirmArchiveKey(null)}
-                                        >
-                                          取消
-                                        </button>
-                                      </div>
-                                    ) : (
-                                      <div className="dash-task-subactions">
-                                        <button
-                                          type="button"
-                                          className="dash-link-act"
-                                          disabled={busy}
-                                          onClick={() => handleDismissCandidate(cand, item.platformId)}
-                                          title="不想发这条？跳过并自动换下一条推荐"
-                                        >
-                                          {busy ? '...' : '换一条'}
-                                        </button>
-                                        {canArchive && (
-                                          <button
-                                            type="button"
-                                            className="dash-link-act danger"
-                                            disabled={busy}
-                                            onClick={() => setConfirmArchiveKey(cKey)}
-                                            title="彻底不发了，直接归档"
-                                          >
-                                            归档
-                                          </button>
-                                        )}
-                                        {item.backups && item.backups.length > 0 && (
-                                          <button
-                                            type="button"
-                                            className="dash-link-act"
-                                            onClick={() =>
-                                              setExpandedBackups((prev) => ({
-                                                ...prev,
-                                                [item.key]: !prev[item.key],
-                                              }))
-                                            }
-                                          >
-                                            {backupsOpen ? '收起备选' : `备选 (${item.backups.length})`}
-                                          </button>
-                                        )}
-                                        {(item.dismissedCount || 0) > 0 && (
-                                          <button
-                                            type="button"
-                                            className="dash-link-act"
-                                            disabled={recBusyKey === `restore:${item.platformId}`}
-                                            onClick={() => handleRestoreDismissed(item.platformId)}
-                                            title="恢复该平台被跳过的推荐"
-                                          >
-                                            恢复跳过 ({item.dismissedCount})
-                                          </button>
-                                        )}
-                                      </div>
-                                    )}
-                                  </>
+                                  confirmArchiveKey === cKey ? (
+                                    <div className="confirm-inline">
+                                      <button
+                                        type="button"
+                                        className="btn btn-sm btn-danger-solid"
+                                        disabled={busy}
+                                        onClick={() => handleArchiveCandidate(cand, item.platformId)}
+                                      >
+                                        确认归档
+                                      </button>
+                                      <button
+                                        type="button"
+                                        className="btn btn-sm btn-ghost"
+                                        disabled={busy}
+                                        onClick={() => setConfirmArchiveKey(null)}
+                                      >
+                                        取消
+                                      </button>
+                                    </div>
+                                  ) : (
+                                    <div className="flex items-center gap-6 nowrap">
+                                      <button
+                                        type="button"
+                                        className="btn btn-sm btn-primary"
+                                        disabled={busy}
+                                        onClick={() => handleCandidateAction(cand, item.platformId)}
+                                      >
+                                        {cand.actionLabel}
+                                      </button>
+                                      <button
+                                        type="button"
+                                        className="btn btn-sm btn-ghost"
+                                        disabled={busy}
+                                        onClick={() => handleDismissCandidate(cand, item.platformId)}
+                                        title="不想发这条？跳过并自动换下一条推荐"
+                                      >
+                                        {busy ? '...' : '换一条'}
+                                      </button>
+                                      {(canArchive || (item.backups && item.backups.length > 0) || (item.dismissedCount || 0) > 0) && (
+                                        <details className="dash-more-menu">
+                                          <summary className="dash-more-summary">更多</summary>
+                                          <div className="dash-more-popover">
+                                            {item.backups && item.backups.length > 0 && (
+                                              <button
+                                                type="button"
+                                                className="dash-more-item"
+                                                onClick={() =>
+                                                  setExpandedBackups((prev) => ({
+                                                    ...prev,
+                                                    [item.key]: !prev[item.key],
+                                                  }))
+                                                }
+                                              >
+                                                {backupsOpen ? '收起备选' : `查看备选 (${item.backups.length})`}
+                                              </button>
+                                            )}
+                                            {(item.dismissedCount || 0) > 0 && (
+                                              <button
+                                                type="button"
+                                                className="dash-more-item"
+                                                disabled={recBusyKey === `restore:${item.platformId}`}
+                                                onClick={() => handleRestoreDismissed(item.platformId)}
+                                              >
+                                                恢复跳过 ({item.dismissedCount})
+                                              </button>
+                                            )}
+                                            {canArchive && (
+                                              <button
+                                                type="button"
+                                                className="dash-more-item danger"
+                                                disabled={busy}
+                                                onClick={() => setConfirmArchiveKey(cKey)}
+                                              >
+                                                归档此条
+                                              </button>
+                                            )}
+                                          </div>
+                                        </details>
+                                      )}
+                                    </div>
+                                  )
                                 ) : null}
                               </div>
                             </div>
@@ -1496,8 +1570,21 @@ export const DataDashboard: React.FC<Props> = ({
                   </div>
                 </div>
 
+                <div className="flex items-center justify-between pt-4">
+                  <span className="text-xs text-muted">
+                    深度诊断（Spearman 相关性、增长杠杆策略卡、系统门控）默认收起以减少信息干扰
+                  </span>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-ghost"
+                    onClick={() => setReviewDiagExpanded((v) => !v)}
+                  >
+                    {reviewDiagExpanded ? '收起增长诊断与策略卡 ▴' : '展开增长诊断与策略卡 ▾'}
+                  </button>
+                </div>
+
                 {/* 第二层：增长诊断（找问题：带显式时间窗口与 Fisher-z 95% CI） */}
-                {gd && (
+                {reviewDiagExpanded && gd && (
                   <div className="gi-layer">
                     <div className="gi-layer-head">
                       <span className="gi-layer-title">02 · 增长诊断</span>
@@ -1568,7 +1655,7 @@ export const DataDashboard: React.FC<Props> = ({
                 )}
 
                 {/* 第三层：策略调整（P1.2 五段式可追溯增长杠杆策略卡） */}
-                {(gi.strategyCards && gi.strategyCards.length > 0) ? (
+                {reviewDiagExpanded && ((gi.strategyCards && gi.strategyCards.length > 0) ? (
                   <div className="gi-layer">
                     <div className="gi-layer-head">
                       <span className="gi-layer-title">03 · 增长杠杆策略卡</span>
@@ -1702,7 +1789,7 @@ export const DataDashboard: React.FC<Props> = ({
                       </div>
                     </div>
                   </div>
-                ) : null}
+                ) : null)}
 
                 {/* 折叠区：模型与系统诊断详情（格式冻结 / 权重标定锁） */}
                 <details className="gi-diag-details">
@@ -1741,7 +1828,7 @@ export const DataDashboard: React.FC<Props> = ({
             );
           })()}
 
-          {dash.platformInsights && dash.platformInsights.length > 0 && (
+          {reviewDiagExpanded && dash.platformInsights && dash.platformInsights.length > 0 && (
             <div className="flex-col gap-10">
               <div className="flex justify-between items-center flex-wrap gap-8">
                 <span className="fw-strong text-md">📊 各平台实测增长杠杆（动态计算）</span>
@@ -1960,9 +2047,14 @@ export const DataDashboard: React.FC<Props> = ({
 
           </>)}
 
-          {/* 今日选题 + 值得留意的提醒 */}
+          {/* 今日选题 + 值得留意的提醒（默认折叠，首屏聚焦今明发布） */}
           {controlMode === 'today' && (
-          <div className="split-2">
+          <details className="dash-collapse-section">
+            <summary className="dash-collapse-summary">
+              <span>🎯 今日选题建议（{dash.topicSuggestions.length}）与 🔔 系统提醒（{dash.alerts.length}）</span>
+              <span className="text-xs text-muted">点击展开查看</span>
+            </summary>
+          <div className="split-2 mt-12">
             <div className="card">
               <div className="card-title">
                 <span>🎯 今日选题建议（3–4 条）</span>
@@ -2044,6 +2136,7 @@ export const DataDashboard: React.FC<Props> = ({
               </div>
             </div>
           </div>
+          </details>
           )}
 
           {/* 最近发布的 4 条作品 */}

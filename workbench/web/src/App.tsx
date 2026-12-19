@@ -19,7 +19,7 @@ import type { BoardView } from './components/OverviewBoard';
 import type { StudioTab } from './components/EpisodeStudio';
 import type { ArticleStudioTab } from './components/ArticleStudio';
 
-type NavPage = 'dashboard' | 'events' | 'overview' | 'episode' | 'video_tasks' | 'articles' | 'article' | 'toutiao' | 'ideas' | 'bgm' | 'analytics' | 'growth' | 'references';
+type NavPage = 'dashboard' | 'events' | 'overview' | 'episode' | 'video_tasks' | 'articles' | 'article' | 'toutiao' | 'ideas' | 'bgm' | 'analytics' | 'growth' | 'references' | 'inspiration';
 
 // 路由级按需懒加载（配合 esbuild splitting，大幅缩减首屏 JS 体积）
 const DataDashboard = lazy(() => import('./components/DataDashboard').then((m) => ({ default: m.DataDashboard })));
@@ -35,6 +35,7 @@ const AnalyticsView = lazy(() => import('./components/AnalyticsView').then((m) =
 const GrowthOSView = lazy(() => import('./components/GrowthOSView').then((m) => ({ default: m.GrowthOSView })));
 const ReferenceStudio = lazy(() => import('./components/ReferenceStudio').then((m) => ({ default: m.ReferenceStudio })));
 const VideoTasksView = lazy(() => import('./components/VideoTasksView').then((m) => ({ default: m.VideoTasksView })));
+const InspirationHubView = lazy(() => import('./components/InspirationHubView').then((m) => ({ default: m.InspirationHubView })));
 
 type UiTheme = 'dark' | 'light';
 
@@ -51,8 +52,9 @@ export const App: React.FC = () => {
   const [activeArticleSlug, setActiveArticleSlug] = useState<string | null>(null);
   const [activeArticleTab, setActiveArticleTab] = useState<ArticleStudioTab>('edit');
   const [activeToutiaoSlug, setActiveToutiaoSlug] = useState<string | null>(null);
-  const [growthInitialTab, setGrowthInitialTab] = useState<'decisions' | 'tracks'>('decisions');
+  const [growthInitialTab, setGrowthInitialTab] = useState<'decisions' | 'baselines' | 'signals' | 'tracks' | 'calibration'>('decisions');
   const [growthInitialExpId, setGrowthInitialExpId] = useState<string | null>(null);
+  const [moreToolsOpen, setMoreToolsOpen] = useState(false);
   const [organizing, setOrganizing] = useState(false);
 
   const [modalMode, setModalMode] = useState<'episode' | 'article' | null>(null);
@@ -207,28 +209,24 @@ export const App: React.FC = () => {
         </div>
 
         <div className="nav-group">
-          <div className="nav-label sidebar-step-label">01 · 选题发现</div>
+          <div className="nav-label sidebar-step-label">选题与灵感</div>
+          <button className={`nav-item ${page === 'inspiration' ? 'active' : ''}`} onClick={() => setPage('inspiration')}>
+            <span>💡 灵感中心</span>
+          </button>
           <button className={`nav-item ${page === 'events' ? 'active' : ''}`} onClick={() => setPage('events')}>
             <span>🔥 热点与观点</span>
-          </button>
-          <button className={`nav-item ${page === 'ideas' ? 'active' : ''}`} onClick={() => setPage('ideas')}>
-            <span>💡 灵感评分库</span>
-            <span className="nav-badge">{ideas.filter((i) => !i.hasEpisode).length}</span>
-          </button>
-          <button className={`nav-item ${page === 'references' ? 'active' : ''}`} onClick={() => setPage('references')}>
-            <span>🎞️ 爆款拆解</span>
           </button>
         </div>
 
         <div className="nav-group">
-          <div className="nav-label sidebar-step-label">02 · 制作与分发</div>
-          <button className={`nav-item ${page === 'overview' && boardView === 'douyin_pending' ? 'active-douyin' : ''}`} onClick={() => openBoard('douyin_pending')}>
-            <span>📡 抖音队列</span>
-            <span className="nav-badge">{navCounts.douyinPending}</span>
-          </button>
-          <button className={`nav-item ${page === 'overview' && boardView === 'wechat_pending' ? 'active-wechat' : ''}`} onClick={() => openBoard('wechat_pending')}>
-            <span>💬 视频号队列</span>
-            <span className="nav-badge">{navCounts.wechatPending}</span>
+          <div className="nav-label sidebar-step-label">成果与发布</div>
+          <button
+            className={`nav-item ${page === 'overview' ? 'active' : ''}`}
+            onClick={() => openBoard(boardView === 'published' ? 'douyin_pending' : boardView)}
+            title={`抖音待发 ${navCounts.douyinPending} · 视频号待发 ${navCounts.wechatPending} · 已发布 ${navCounts.published}`}
+          >
+            <span>🎬 视频队列</span>
+            <span className="nav-badge">{navCounts.douyinPending + navCounts.wechatPending}</span>
           </button>
           <button className={`nav-item ${page === 'articles' || page === 'article' ? 'active' : ''}`} onClick={() => setPage('articles')}>
             <span>📝 公众号图文</span>
@@ -237,26 +235,15 @@ export const App: React.FC = () => {
           <button className={`nav-item ${page === 'toutiao' ? 'active' : ''}`} onClick={() => setPage('toutiao')}>
             <span>🗞️ 头条号</span>
           </button>
-          <button className={`nav-item ${page === 'video_tasks' ? 'active' : ''}`} onClick={() => setPage('video_tasks')}>
-            <span>🎞️ 视频生产任务</span>
-          </button>
-          <button className={`nav-item ${page === 'overview' && boardView === 'published' ? 'active' : ''}`} onClick={() => openBoard('published')}>
-            <span>📦 已发布归档</span>
-            <span className="nav-badge">{navCounts.published}</span>
-          </button>
         </div>
 
         <div className="nav-group">
-          <div className="nav-label sidebar-step-label">03 · 资产与复盘</div>
-          <button className={`nav-item ${page === 'bgm' ? 'active' : ''}`} onClick={() => setPage('bgm')}>
-            <span>🎵 音频素材库</span>
-            <span className="nav-badge">{bgmCatalog.length}</span>
-          </button>
+          <div className="nav-label sidebar-step-label">经营复盘</div>
           <button className={`nav-item ${page === 'analytics' ? 'active' : ''}`} onClick={() => setPage('analytics')}>
             <span>📊 三平台复盘</span>
           </button>
           <button
-            className={`nav-item ${page === 'growth' ? 'active' : ''}`}
+            className={`nav-item ${page === 'growth' && growthInitialTab !== 'calibration' ? 'active' : ''}`}
             onClick={() => {
               setGrowthInitialTab('decisions');
               setGrowthInitialExpId(null);
@@ -265,6 +252,46 @@ export const App: React.FC = () => {
           >
             <span>🌱 增长决策 OS</span>
           </button>
+        </div>
+
+        <div className="nav-group">
+          <button
+            type="button"
+            className={`nav-more-toggle ${['video_tasks', 'references', 'bgm', 'ideas'].includes(page) || (page === 'growth' && growthInitialTab === 'calibration') ? 'has-active' : ''}`}
+            onClick={() => setMoreToolsOpen((v) => !v)}
+            aria-expanded={moreToolsOpen}
+          >
+            <span>更多工具</span>
+            <span className="nav-more-chevron">{moreToolsOpen ? '▾' : '▸'}</span>
+          </button>
+          {moreToolsOpen && (
+            <div className="nav-more-list">
+              <button className={`nav-item ${page === 'video_tasks' ? 'active' : ''}`} onClick={() => setPage('video_tasks')}>
+                <span>🎞️ 视频生产任务</span>
+              </button>
+              <button className={`nav-item ${page === 'references' ? 'active' : ''}`} onClick={() => setPage('references')}>
+                <span>🔍 爆款拆解</span>
+              </button>
+              <button className={`nav-item ${page === 'bgm' ? 'active' : ''}`} onClick={() => setPage('bgm')}>
+                <span>🎵 音频素材库</span>
+                <span className="nav-badge">{bgmCatalog.length}</span>
+              </button>
+              <button className={`nav-item ${page === 'ideas' ? 'active' : ''}`} onClick={() => setPage('ideas')}>
+                <span>📋 旧版灵感评分库</span>
+                <span className="nav-badge">{ideas.filter((i) => !i.hasEpisode).length}</span>
+              </button>
+              <button
+                className={`nav-item ${page === 'growth' && growthInitialTab === 'calibration' ? 'active' : ''}`}
+                onClick={() => {
+                  setGrowthInitialTab('calibration');
+                  setGrowthInitialExpId(null);
+                  setPage('growth');
+                }}
+              >
+                <span>🛡️ 高级审计入口</span>
+              </button>
+            </div>
+          )}
         </div>
 
         {activeSlug && (() => {
@@ -382,6 +409,8 @@ export const App: React.FC = () => {
               )}
 
               {page === 'video_tasks' && <VideoTasksView />}
+
+              {page === 'inspiration' && <InspirationHubView />}
 
               {page === 'article' && activeArticleSlug && (
                 <ArticleStudio

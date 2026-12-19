@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { api } from '../api';
 import { showToast } from '../store';
 import type {
+  InspirationTopicDetail,
   VideoContentQualityStatus,
   VideoProductionTaskItem,
   VideoPublishingStatus,
@@ -56,6 +57,9 @@ export const VideoTasksView: React.FC = () => {
   const [pubStatus, setPubStatus] = useState<VideoPublishingStatus>('unpublished');
   const [busy, setBusy] = useState(false);
 
+  // 反向追溯：选题 + 原始灵感（S1.4.5）
+  const [topicDetail, setTopicDetail] = useState<InspirationTopicDetail | null>(null);
+
   const [showCreate, setShowCreate] = useState(false);
   const [newSlug, setNewSlug] = useState('');
   const [newTitle, setNewTitle] = useState('');
@@ -87,6 +91,14 @@ export const VideoTasksView: React.FC = () => {
       setQualityNotes(res.task.content_quality_notes || '');
       setPubStatus(res.task.publishing_status);
       setSelectedRunId(res.runs[0]?.run_id || null);
+      // 反向追溯选题与原始灵感
+      if (res.task.topic_id) {
+        api.getInspirationTopic(res.task.topic_id)
+          .then(setTopicDetail)
+          .catch(() => setTopicDetail(null));
+      } else {
+        setTopicDetail(null);
+      }
     } catch (e: any) {
       showToast(`❌ ${e.message || '加载任务详情失败'}`);
     }
@@ -287,6 +299,21 @@ export const VideoTasksView: React.FC = () => {
                 任务 ID: {detail.task.task_id} · 脚本: {detail.task.script_rel_path || '--'}
                 {detail.task.source_article_slug ? ` · 源文章: ${detail.task.source_article_slug}` : ''}
               </div>
+              {detail.task.topic_id && (
+                <div className="card p-12 mt-8 text-xs" style={{ background: 'var(--bg-2, #111)', lineHeight: 1.8 }}>
+                  <div className="font-bold mb-4">🔗 来源选题与原始灵感</div>
+                  {topicDetail ? (
+                    <>
+                      <div>🎯 选题 <strong>{topicDetail.topic.title}</strong>（{topicDetail.topic.review_status}）</div>
+                      <div>🗂️ 原始灵感：{topicDetail.asset?.file_name || topicDetail.topic.asset_id}</div>
+                      {topicDetail.topic.angle && <div>💡 传播角度：{topicDetail.topic.angle}</div>}
+                      {topicDetail.topic.expected_value && <div>📈 预期价值：{topicDetail.topic.expected_value}</div>}
+                    </>
+                  ) : (
+                    <div className="text-muted">选题 ID：{detail.task.topic_id}（详情加载中或不可用）</div>
+                  )}
+                </div>
+              )}
               {detail.task.last_error && (
                 <div className="card p-12 mt-8 border-red text-xs text-red">最近错误：{detail.task.last_error}</div>
               )}

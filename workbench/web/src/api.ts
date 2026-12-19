@@ -26,6 +26,19 @@ import type {
   GrowthSignalItem,
   GrowthSnapshotDetailResponse,
   GrowthTrackStateItem,
+  InspirationAnalysis,
+  InspirationAssetDetail,
+  InspirationAssetsResponse,
+  InspirationImportResult,
+  InspirationOverview,
+  InspirationPromptPack,
+  InspirationScanResult,
+  InspirationTopicDetail,
+  InspirationTopicGenerateResult,
+  InspirationTopicPromoteResult,
+  InspirationTopicReviewResult,
+  InspirationTopicsResponse,
+  InspirationTopicUpdateResult,
   OverviewResponse,
   PublishCopy,
   ReferenceBreakdown,
@@ -509,4 +522,70 @@ export const api = {
     put<{ ok: boolean; task: VideoProductionTaskItem }>(`/api/video-tasks/${enc(taskId)}/quality`, payload),
   updateVideoTaskPublishing: (taskId: string, payload: { status: VideoPublishingStatus }) =>
     put<{ ok: boolean; task: VideoProductionTaskItem }>(`/api/video-tasks/${enc(taskId)}/publishing`, payload),
+
+  // Inspiration Hub (S1.4.4 前端接入)
+  getInspirationOverview: () => get<InspirationOverview>('/api/inspiration/overview'),
+  getInspirationAssets: (params?: {
+    ingest_status?: string;
+    review_status?: string;
+    file_type?: string;
+    primary_category?: string;
+    present?: boolean;
+    q?: string;
+    limit?: number;
+    offset?: number;
+  }) => {
+    const qs = new URLSearchParams();
+    if (params?.ingest_status) qs.set('ingest_status', params.ingest_status);
+    if (params?.review_status) qs.set('review_status', params.review_status);
+    if (params?.file_type) qs.set('file_type', params.file_type);
+    if (params?.primary_category) qs.set('primary_category', params.primary_category);
+    if (params?.present !== undefined) qs.set('present', params.present ? '1' : '0');
+    if (params?.q) qs.set('q', params.q);
+    if (params?.limit !== undefined) qs.set('limit', String(params.limit));
+    if (params?.offset !== undefined) qs.set('offset', String(params.offset));
+    const q = qs.toString();
+    return get<InspirationAssetsResponse>(`/api/inspiration/assets${q ? `?${q}` : ''}`);
+  },
+  getInspirationAssetDetail: (assetId: string) =>
+    get<InspirationAssetDetail>(`/api/inspiration/assets/${enc(assetId)}`),
+  getInspirationAssetAnalysis: (assetId: string) =>
+    get<InspirationAnalysis>(`/api/inspiration/assets/${enc(assetId)}/analysis`),
+  getInspirationPromptPack: (params?: { limit?: number; includeAnalyzed?: boolean }) => {
+    const qs = new URLSearchParams();
+    if (params?.limit !== undefined) qs.set('limit', String(params.limit));
+    if (params?.includeAnalyzed) qs.set('include_analyzed', '1');
+    const q = qs.toString();
+    return get<InspirationPromptPack>(`/api/inspiration/prompt-pack${q ? `?${q}` : ''}`);
+  },
+  importInspirationAnalyses: (payload: unknown) =>
+    post<InspirationImportResult>('/api/inspiration/analysis/import', payload),
+  getInspirationScanRuns: (limit = 20) =>
+    get<{ initialized: boolean; items: Array<Record<string, unknown>> }>(`/api/inspiration/scan-runs?limit=${limit}`),
+  scanInspirationInbox: (opts?: { dryRun?: boolean; debounceSec?: number }) =>
+    post<InspirationScanResult>('/api/inspiration/scan', opts || {}),
+  analyzeInspirationAsset: (assetId: string, opts?: { provider?: string; forceRerun?: boolean }) =>
+    post<{ ok: boolean; result: Record<string, unknown> }>(
+      `/api/inspiration/assets/${enc(assetId)}/analyze`,
+      opts || {}
+    ),
+  inspirationAssetRawUrl: (assetId: string) => `/api/inspiration/assets/${enc(assetId)}/raw`,
+
+  // Inspiration Hub (S1.4.5 候选选题管理)
+  getInspirationTopics: (params?: { review_status?: string; limit?: number; offset?: number }) => {
+    const qs = new URLSearchParams();
+    if (params?.review_status) qs.set('review_status', params.review_status);
+    if (params?.limit !== undefined) qs.set('limit', String(params.limit));
+    if (params?.offset !== undefined) qs.set('offset', String(params.offset));
+    const q = qs.toString();
+    return get<InspirationTopicsResponse>(`/api/inspiration/topics${q ? `?${q}` : ''}`);
+  },
+  generateInspirationTopics: () => post<InspirationTopicGenerateResult>('/api/inspiration/topics/generate'),
+  getInspirationTopic: (topicId: string) => get<InspirationTopicDetail>(`/api/inspiration/topics/${enc(topicId)}`),
+  updateInspirationTopic: (topicId: string, patch: Record<string, unknown>) =>
+    put<InspirationTopicUpdateResult>(`/api/inspiration/topics/${enc(topicId)}`, patch),
+  reviewInspirationTopic: (topicId: string, status: 'pending_review' | 'adopted' | 'rejected', reviewer?: string) =>
+    post<InspirationTopicReviewResult>(`/api/inspiration/topics/${enc(topicId)}/review`, { status, reviewer }),
+  promoteTopicToVideoTask: (topicId: string, engineType = 'cinematic_v3') =>
+    post<InspirationTopicPromoteResult>(`/api/inspiration/topics/${enc(topicId)}/create-video-task`, { engine_type: engineType }),
 };

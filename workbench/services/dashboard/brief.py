@@ -392,14 +392,21 @@ def _load_growth_daily_decisions(
     default_plat_hard_max = 1
     default_global_max = 4
     try:
-        from workbench.services.growth.schemas.resource_constraints import (
-            DEFAULT_PLATFORM_CONSTRAINT,
-            DEFAULT_RESOURCE_CONSTRAINTS,
-        )
+        try:
+            from workbench.services.growth.schemas.resource_constraints import (
+                DEFAULT_PLATFORM_CONSTRAINT,
+                DEFAULT_RESOURCE_CONSTRAINTS,
+            )
+        except ModuleNotFoundError:
+            # 工作台运行时 sys.path 不含仓库根目录，回退到 services.*（与 routes/inspiration.py 一致）
+            from services.growth.schemas.resource_constraints import (
+                DEFAULT_PLATFORM_CONSTRAINT,
+                DEFAULT_RESOURCE_CONSTRAINTS,
+            )
         default_plat_hard_max = int(DEFAULT_PLATFORM_CONSTRAINT.get("hard_max", 1))
         default_global_max = int(DEFAULT_RESOURCE_CONSTRAINTS.get("global_daily_max", 4))
-    except Exception:
-        pass
+    except Exception as exc:
+        _logger.warning("Growth resource_constraints 加载失败，降级为硬编码默认值: %s", exc)
 
     target_db = db_path or (ROOT_DIR / "data" / "growth.sqlite3")
     rows_by_plat: dict[str, dict[str, Any]] = {}
@@ -700,11 +707,19 @@ def _load_growth_ready_to_evaluate_experiments(
         return []
 
     try:
-        from workbench.services.growth.services.snapshot_eligibility import (
-            PlatformMetricPolicyError,
-            validate_experiment_snapshot_for_binding,
-            validate_platform_primary_metric,
-        )
+        try:
+            from workbench.services.growth.services.snapshot_eligibility import (
+                PlatformMetricPolicyError,
+                validate_experiment_snapshot_for_binding,
+                validate_platform_primary_metric,
+            )
+        except ModuleNotFoundError:
+            # 工作台运行时 sys.path 不含仓库根目录，回退到 services.*（与 routes/inspiration.py 一致）
+            from services.growth.services.snapshot_eligibility import (
+                PlatformMetricPolicyError,
+                validate_experiment_snapshot_for_binding,
+                validate_platform_primary_metric,
+            )
     except Exception as exc:
         _logger.warning("Growth ready-to-evaluate import failed: %s", exc)
         return []

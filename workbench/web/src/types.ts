@@ -1712,6 +1712,7 @@ export interface VideoProductionTaskItem {
   source_type: 'inspiration_asset' | 'article' | 'episode' | 'manual';
   source_ref_id: string | null;
   source_article_slug: string | null;
+  topic_id: string | null;
   script_rel_path: string | null;
   config_json: string;
   production_status: VideoProductionStatus;
@@ -1800,4 +1801,291 @@ export interface VideoTasksListResponse {
 export interface VideoTaskDetailResponse {
   task: VideoProductionTaskItem;
   runs: VideoProductionRunItem[];
+}
+
+// ── Inspiration Hub (S1.4.4 前端接入) ───────────────────────────────────────
+
+export interface InspirationScanRun {
+  scan_run_id: string;
+  trigger_source: string;
+  status: string;
+  started_at: string;
+  finished_at: string | null;
+  scanned_files: number;
+  new_assets: number;
+  new_versions: number;
+  duplicate_files: number;
+  skipped_empty: number;
+  skipped_files: number;
+  missing_marked: number;
+  restored_count: number;
+  error_count: number;
+  error_summary: string | null;
+}
+
+export interface InspirationOverview {
+  initialized: boolean;
+  total_assets: number;
+  present_assets: number;
+  missing_assets: number;
+  total_aliases: number;
+  by_ingest_status: Record<string, number>;
+  by_review_status: Record<string, number>;
+  by_file_type: Record<string, number>;
+  by_category: Record<string, number>;
+  latest_scan: InspirationScanRun | null;
+}
+
+export interface InspirationAsset {
+  asset_id: string;
+  rel_path: string;
+  file_name: string;
+  file_ext: string;
+  file_type: string;
+  detected_mime: string | null;
+  mime_verified: number | null;
+  source_type: string;
+  file_sha256: string;
+  file_size_bytes: number;
+  file_mtime_ns: number | null;
+  is_empty_content: number;
+  empty_reason: string | null;
+  is_file_present: number;
+  source_alias_rel_path: string | null;
+  supersedes_asset_id: string | null;
+  version_num: number;
+  primary_category: string;
+  title: string;
+  summary: string | null;
+  quality_score: number | null;
+  ingest_status: string;
+  review_status: string;
+  retry_count: number;
+  last_error: string | null;
+  first_seen_scan_id: string | null;
+  last_seen_scan_id: string | null;
+  latest_run_id: string | null;
+  collected_at: string;
+  analyzed_at: string | null;
+  reviewed_at: string | null;
+  reviewed_by: string | null;
+  created_at: string;
+  updated_at: string;
+  alias_count?: number;
+  present_alias_count?: number;
+}
+
+export interface InspirationAssetsResponse {
+  initialized: boolean;
+  total: number;
+  limit: number;
+  offset: number;
+  items: InspirationAsset[];
+}
+
+export interface InspirationAssetAlias {
+  alias_id: number;
+  asset_id: string;
+  rel_path: string;
+  is_primary: number;
+  is_present: number;
+  first_seen_at: string;
+}
+
+export interface InspirationAssetContent {
+  content_id: number;
+  asset_id: string;
+  extracted_text: string;
+  extracted_at: string;
+}
+
+export interface InspirationAssetEvent {
+  event_id: number;
+  asset_id: string;
+  event_type: string;
+  actor: string;
+  payload_json: string;
+  created_at: string;
+}
+
+export interface InspirationAssetDetail {
+  asset: InspirationAsset;
+  aliases: InspirationAssetAlias[];
+  contents: InspirationAssetContent[];
+  events: InspirationAssetEvent[];
+  superseded_by: Array<Record<string, unknown>>;
+}
+
+export interface InspirationAnalysisRun {
+  run_id: string;
+  asset_id: string;
+  file_sha256: string;
+  provider: string;
+  model_name: string;
+  model_tier: string | null;
+  is_mock: number;
+  prompt_version: string;
+  schema_version: string;
+  status: string;
+  value_verdict: string | null;
+  value_score: number | null;
+  action_recommendation: string | null;
+  raw_output_json: string | null;
+  parsed_json: string | null;
+  latency_ms: number | null;
+  error_code: string | null;
+  error_message: string | null;
+  created_at: string;
+  finished_at: string | null;
+}
+
+export interface InspirationInsight {
+  insight_id: string;
+  asset_id: string;
+  run_id: string | null;
+  origin_type: string;
+  insight_kind: string;
+  target_platform: string | null;
+  title: string;
+  body: string;
+  payload_json: string | null;
+  action_priority: string;
+  status: string;
+  created_at: string;
+}
+
+export interface InspirationAnalysis {
+  asset: InspirationAsset;
+  latest_run: InspirationAnalysisRun | null;
+  runs: InspirationAnalysisRun[];
+  insights: InspirationInsight[];
+}
+
+export interface InspirationPromptPack {
+  ok: boolean;
+  batch_id: string;
+  count: number;
+  asset_ids: string[];
+  rel_paths: string[];
+  markdown: string;
+}
+
+export interface InspirationImportReport {
+  batch_id: string;
+  status: string;
+  total_items: number;
+  imported_count: number;
+  skipped_duplicate_count: number;
+  failed_count: number;
+  imported: Array<Record<string, unknown>>;
+  skipped_duplicates: Array<Record<string, unknown>>;
+  failed: Array<Record<string, unknown>>;
+}
+
+export interface InspirationImportResult {
+  ok: boolean;
+  import: InspirationImportReport;
+  topics?: {
+    created: number;
+    skipped_existing: number;
+    total_eligible: number;
+  };
+}
+
+export interface InspirationScanResult {
+  ok: boolean;
+  dry_run: boolean;
+  scan: {
+    scan_run_id: string;
+    trigger_source: string;
+    status: string;
+    scanned_files: number;
+    new_assets: number;
+    new_versions: number;
+    duplicate_files: number;
+    skipped_empty: number;
+    skipped_files: number;
+    missing_marked: number;
+    restored_count: number;
+    error_count: number;
+    skipped_reasons: Array<Record<string, unknown>>;
+    errors: string[];
+  };
+}
+
+// ── S1.4.5 候选选题（灵感 → 选题 → 视频生产闭环）──────────────────────────
+
+export type TopicReviewStatus = 'pending_review' | 'adopted' | 'rejected';
+
+export interface InspirationTopic {
+  topic_id: string;
+  insight_id: string;
+  asset_id: string;
+  title: string;
+  summary: string | null;
+  target_platform: string | null;
+  target_audience: string | null;
+  angle: string | null;
+  expected_value: string | null;
+  rationale: string | null;
+  evidence: string | null;
+  agent_provider: string | null;
+  agent_model: string | null;
+  review_status: TopicReviewStatus;
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+  created_at: string;
+  updated_at: string;
+  asset_file_name?: string | null;
+  asset_category?: string | null;
+}
+
+export interface InspirationTopicsResponse {
+  initialized: boolean;
+  total: number;
+  limit: number;
+  offset: number;
+  items: InspirationTopic[];
+}
+
+export interface InspirationTopicVideoTask {
+  task_id: string;
+  slug: string;
+  title: string;
+  engine_type: string;
+  target_platform: string;
+  production_status: string;
+  technical_qc_status: string;
+  content_quality_status: string;
+  publishing_status: string;
+  created_at: string;
+}
+
+export interface InspirationTopicDetail {
+  topic: InspirationTopic;
+  asset: InspirationAsset | null;
+  insight: InspirationInsight | null;
+  video_tasks: InspirationTopicVideoTask[];
+}
+
+export interface InspirationTopicGenerateResult {
+  ok: boolean;
+  created: number;
+  skipped_existing: number;
+  total_eligible: number;
+}
+
+export interface InspirationTopicReviewResult {
+  ok: boolean;
+  topic: InspirationTopic;
+}
+
+export interface InspirationTopicUpdateResult {
+  ok: boolean;
+  topic: InspirationTopic;
+}
+
+export interface InspirationTopicPromoteResult {
+  ok: boolean;
+  task: VideoProductionTaskItem;
 }

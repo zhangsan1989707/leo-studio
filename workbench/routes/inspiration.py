@@ -21,7 +21,7 @@ from typing import Optional
 
 from aiohttp import web
 
-from routes.common import json_err, json_ok, read_json_body, safe_under
+from routes.common import ROOT_DIR, json_err, json_ok, read_json_body, safe_under
 from services import events as ev
 try:
     from workbench.services.inspiration.constants import (
@@ -37,6 +37,7 @@ try:
     from workbench.services.inspiration.db import InspirationDB
     from workbench.services.inspiration.repo.analysis import InspirationAnalysisRepo
     from workbench.services.inspiration.repo.assets import InspirationAssetRepo
+    from workbench.services.inspiration.repo.topics import TopicRepo, VALID_REVIEW_STATUSES
     from workbench.services.inspiration.services.intelligence import (
         GeminiAnalyzer,
         MockRuleAnalyzer,
@@ -45,6 +46,7 @@ try:
         import_external_analyses,
     )
     from workbench.services.inspiration.services.scanner import ScanInProgressError, scan_inbox
+    from workbench.services.inspiration.services.topics import promote_topic_to_video_task
 except ModuleNotFoundError:
     from services.inspiration.constants import (
         DEFAULT_DEBOUNCE_SEC,
@@ -59,6 +61,7 @@ except ModuleNotFoundError:
     from services.inspiration.db import InspirationDB
     from services.inspiration.repo.analysis import InspirationAnalysisRepo
     from services.inspiration.repo.assets import InspirationAssetRepo
+    from services.inspiration.repo.topics import TopicRepo, VALID_REVIEW_STATUSES
     from services.inspiration.services.intelligence import (
         GeminiAnalyzer,
         MockRuleAnalyzer,
@@ -67,11 +70,13 @@ except ModuleNotFoundError:
         import_external_analyses,
     )
     from services.inspiration.services.scanner import ScanInProgressError, scan_inbox
+    from services.inspiration.services.topics import promote_topic_to_video_task
 
 logger = logging.getLogger(__name__)
 
 INSPIRATION_DB_KEY: web.AppKey[InspirationDB] = web.AppKey("inspiration_db", InspirationDB)
 INSPIRATION_INBOX_DIR_KEY: web.AppKey[Path] = web.AppKey("inspiration_inbox_dir", Path)
+INSPIRATION_ROOT_KEY: web.AppKey[Path] = web.AppKey("inspiration_root", Path)
 
 
 def _resolve_db(request: web.Request) -> InspirationDB:
@@ -86,6 +91,13 @@ def _resolve_inbox_dir(request: web.Request) -> Path:
     if custom is not None:
         return Path(custom)
     return DEFAULT_INBOX_DIR
+
+
+def _resolve_root(request: web.Request) -> Path:
+    custom = request.app.get(INSPIRATION_ROOT_KEY)
+    if custom is not None:
+        return Path(custom)
+    return ROOT_DIR
 
 
 def _is_db_initialized(db: InspirationDB) -> bool:
@@ -473,14 +485,163 @@ async def post_inspiration_analysis_import(request: web.Request) -> web.Response
                 force_rerun=force_rerun,
             )
         )
+        # 导入成功后自动沉淀候选选题（幂等，不影响已有人工修改）
+        topics_gen: dict = {}
+        if res["imported_count"] > 0:
+            topics_gen = await asyncio.to_thread(lambda: TopicRepo(db).auto_generate_topics())
         ev.emit("inspiration.updated", {"batch_id": res["batch_id"], "imported_count": res["imported_count"]})
         status_code = 200 if res["status"] != "failed" else 400
-        return json_ok({"ok": res["status"] != "failed", "import": res}, status=status_code)
+        return json_ok(
+            {"ok": res["status"] != "failed", "import": res, "topics": topics_gen},
+            status=status_code,
+        )
     except ValueError as exc:
         return json_err(str(exc), 400)
     except Exception:
         logger.exception("Failed to import external inspiration analyses")
         return json_err("导入外部分析结果失败", 500)
+
+
+async def get_inspiration_topics(request: web.Request) -> web.Response:
+    db = _resolve_db(request)
+    q = request.rel_url.query
+    review_status = (q.get("review_status") or "").strip() or None
+    if review_status and review_status not in VALID_REVIEW_STATUSES:
+        return json_err(f"非法 review_status: {review_status}", 400)
+    try:
+        limit = _parse_int(q.get("limit"), 50, min_v=1, max_v=200)
+        offset = _parse_int(q.get("offset"), 0, min_v=0, max_v=100000)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+
+    if not _is_db_initialized(db):
+        return json_ok({"initialized": False, "total": 0, "limit": limit, "offset": offset, "items": []})
+
+    try:
+        data = await asyncio.to_thread(
+            lambda: TopicRepo(db).list_topics(review_status=review_status, limit=limit, offset=offset)
+        )
+        data["initialized"] = True
+        return json_ok(data)
+    except Exception:
+        logger.exception("Failed to list inspiration topics")
+        return json_err("查询候选选题列表失败", 500)
+
+
+async def post_inspiration_topics_generate(request: web.Request) -> web.Response:
+    db = _resolve_db(request)
+    if not _is_db_initialized(db):
+        return json_err("灵感库尚未初始化，请先通过 CLI --init 显式初始化", 409)
+    try:
+        result = await asyncio.to_thread(lambda: TopicRepo(db).auto_generate_topics())
+        if result.get("created"):
+            ev.emit("inspiration.updated", {"topics_generated": result["created"]})
+        return json_ok({"ok": True, **result})
+    except Exception:
+        logger.exception("Failed to auto-generate inspiration topics")
+        return json_err("生成候选选题失败", 500)
+
+
+async def get_inspiration_topic(request: web.Request) -> web.Response:
+    topic_id = request.match_info["topic_id"]
+    db = _resolve_db(request)
+    if not _is_db_initialized(db):
+        return json_err("灵感库尚未初始化", 404)
+    try:
+        detail = await asyncio.to_thread(lambda: TopicRepo(db).get_topic(topic_id))
+        if detail is None:
+            return json_err(f"未找到候选选题: {topic_id}", 404)
+        return json_ok(detail)
+    except Exception:
+        logger.exception("Failed to load inspiration topic: %s", topic_id)
+        return json_err("加载候选选题详情失败", 500)
+
+
+async def put_inspiration_topic(request: web.Request) -> web.Response:
+    topic_id = request.match_info["topic_id"]
+    db = _resolve_db(request)
+    if not _is_db_initialized(db):
+        return json_err("灵感库尚未初始化", 404)
+    try:
+        body = await read_json_body(request)
+    except Exception:
+        return json_err("请求体必须是合法 JSON", 400)
+    if not isinstance(body, dict):
+        return json_err("请求体必须是 JSON 对象", 400)
+    try:
+        topic = await asyncio.to_thread(lambda: TopicRepo(db).update_topic(topic_id, body))
+        ev.emit("inspiration.updated", {"topic_id": topic_id, "edited": True})
+        return json_ok({"ok": True, "topic": topic})
+    except KeyError:
+        return json_err(f"未找到候选选题: {topic_id}", 404)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except Exception:
+        logger.exception("Failed to update inspiration topic: %s", topic_id)
+        return json_err("更新候选选题失败", 500)
+
+
+async def post_inspiration_topic_review(request: web.Request) -> web.Response:
+    topic_id = request.match_info["topic_id"]
+    db = _resolve_db(request)
+    if not _is_db_initialized(db):
+        return json_err("灵感库尚未初始化", 404)
+    try:
+        body = await read_json_body(request)
+    except Exception:
+        return json_err("请求体必须是合法 JSON", 400)
+    if not isinstance(body, dict):
+        return json_err("请求体必须是 JSON 对象", 400)
+    status = str(body.get("status") or "").strip()
+    reviewer = body.get("reviewer")
+    if not status:
+        return json_err("status 不能为空（pending_review / adopted / rejected）", 400)
+    try:
+        topic = await asyncio.to_thread(
+            lambda: TopicRepo(db).review_topic(topic_id, status, reviewer)
+        )
+        ev.emit("inspiration.updated", {"topic_id": topic_id, "review_status": status})
+        return json_ok({"ok": True, "topic": topic})
+    except KeyError:
+        return json_err(f"未找到候选选题: {topic_id}", 404)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except Exception:
+        logger.exception("Failed to review inspiration topic: %s", topic_id)
+        return json_err("审核候选选题失败", 500)
+
+
+async def post_inspiration_topic_create_video_task(request: web.Request) -> web.Response:
+    topic_id = request.match_info["topic_id"]
+    db = _resolve_db(request)
+    root = _resolve_root(request)
+    if not _is_db_initialized(db):
+        return json_err("灵感库尚未初始化", 404)
+    try:
+        body = await read_json_body(request)
+    except Exception:
+        body = {}
+    if not isinstance(body, dict):
+        body = {}
+    engine_type = str(body.get("engine_type") or "cinematic_v3").strip()
+    try:
+        task = await asyncio.to_thread(
+            lambda: promote_topic_to_video_task(
+                db,
+                topic_id,
+                engine_type=engine_type,
+                repo_root=root,
+            )
+        )
+        ev.emit("video_tasks.updated", {"task_id": task["task_id"], "topic_id": topic_id})
+        return json_ok({"ok": True, "task": task}, status=201)
+    except KeyError:
+        return json_err(f"未找到候选选题: {topic_id}", 404)
+    except ValueError as exc:
+        return json_err(str(exc), 400)
+    except Exception:
+        logger.exception("Failed to promote topic to video task: %s", topic_id)
+        return json_err("选题转视频生产任务失败", 500)
 
 
 def setup_inspiration_routes(app: web.Application) -> None:
@@ -506,3 +667,23 @@ def setup_inspiration_routes(app: web.Application) -> None:
     )
     app.router.add_get("/api/inspiration/scan-runs", get_inspiration_scan_runs)
     app.router.add_post("/api/inspiration/scan", post_inspiration_scan)
+
+    # ── S1.4.5 候选选题管理（人工审核 + 选题转视频生产）──
+    app.router.add_get("/api/inspiration/topics", get_inspiration_topics)
+    app.router.add_post("/api/inspiration/topics/generate", post_inspiration_topics_generate)
+    app.router.add_get(
+        r"/api/inspiration/topics/{topic_id:[a-zA-Z0-9_-]+}",
+        get_inspiration_topic,
+    )
+    app.router.add_put(
+        r"/api/inspiration/topics/{topic_id:[a-zA-Z0-9_-]+}",
+        put_inspiration_topic,
+    )
+    app.router.add_post(
+        r"/api/inspiration/topics/{topic_id:[a-zA-Z0-9_-]+}/review",
+        post_inspiration_topic_review,
+    )
+    app.router.add_post(
+        r"/api/inspiration/topics/{topic_id:[a-zA-Z0-9_-]+}/create-video-task",
+        post_inspiration_topic_create_video_task,
+    )

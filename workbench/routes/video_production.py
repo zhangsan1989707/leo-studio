@@ -70,6 +70,7 @@ async def post_video_task(request: web.Request) -> web.Response:
                 source_type=str(body.get("source_type") or "manual"),
                 source_ref_id=body.get("source_ref_id"),
                 source_article_slug=body.get("source_article_slug"),
+                topic_id=body.get("topic_id"),
                 script_rel_path=body.get("script_rel_path"),
                 config=body.get("config") if isinstance(body.get("config"), dict) else {},
                 repo_root=root,

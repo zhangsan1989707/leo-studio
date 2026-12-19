@@ -109,8 +109,8 @@ const SmartSlideImage: React.FC<{
     />
   );
 };
-import { FONT, MONO, SERIF_FONT, STROKE, toneColor, useTheme } from './Theme';
-import { CountUp, Kicker, LightSweep, Pop, SceneCtx, Slam, TitleReveal, resolveCue, useCue } from './fx';
+import { FONT, MONO, SERIF_FONT, STROKE, toneColor, useCinematicPreset, useTheme } from './Theme';
+import { CountUp, Kicker, LightSweep, MaskReveal, Pop, SceneCtx, Slam, TitleReveal, resolveCue, useCue } from './fx';
 import { Sfx } from './Sfx';
 
 const resolveMediaSrc = (src: string) => (/^https?:\/\//.test(src) ? src : staticFile(src));
@@ -134,10 +134,35 @@ const overlayTextColor = (tone: CueText['tone']): string => {
 
 const OverlayLine: React.FC<{ line: CueText; start: number; idx: number }> = ({ line, start, idx }) => {
   const th = useTheme();
+  const cinematicPreset = useCinematicPreset();
   const isRed = line.tone === 'red';
   const isYellow = line.tone === 'yellow';
   const isPrimaryHook = isYellow || isRed || idx === 0;
   const charLen = line.text.length;
+
+  if (cinematicPreset === 'tech_docu') {
+    const docuColor = isRed ? '#F87171' : isYellow ? '#E8C96D' : '#F8FAFC';
+    const docuSize = isYellow
+      ? charLen >= 11 ? 64 : charLen >= 9 ? 72 : 82
+      : charLen >= 12 ? 56 : 64;
+    return (
+      <MaskReveal start={start} durationFrames={15} direction="up" style={{ textAlign: 'center' }}>
+        <div
+          style={{
+            fontFamily: FONT,
+            fontSize: docuSize,
+            fontWeight: isYellow || idx === 0 ? 900 : 700,
+            lineHeight: 1.22,
+            letterSpacing: isYellow ? 1.5 : 0.8,
+            color: docuColor,
+            textShadow: '0 8px 28px rgba(0, 0, 0, 0.85)',
+          }}
+        >
+          {line.text}
+        </div>
+      </MaskReveal>
+    );
+  }
 
   if (isRed) {
     const redSize = charLen >= 11 ? 68 : charLen >= 9 ? 78 : 86;
@@ -235,6 +260,7 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
   const { fps, width, height } = useVideoConfig();
   const { words } = useContext(SceneCtx);
   const th = useTheme();
+  const isTechDocu = useCinematicPreset() === 'tech_docu';
   const eStart = useCue(v.explain?.at, 18);
   const titleStart = useCue(v.titleAt, 2);
   const newsStart = useCue(v.newsCard?.at, 6);
@@ -285,7 +311,7 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
     return `scale(${s.toFixed(4)}) translate(${(driftX + swayX * 0.5).toFixed(1)}px, ${(driftY + swayY * 0.5).toFixed(1)}px) rotate(${microRot.toFixed(2)}deg)`;
   };
 
-  const renderMediaLayer = () => {
+  const renderMediaLayer = (fitMode: 'cover' | 'contain' = 'cover') => {
     if (hasVideo && cfg.src) {
       const rate = cfg.playbackRate ?? 1;
       const vid = (
@@ -294,7 +320,7 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
           muted={cfg.muted ?? true}
           playbackRate={rate}
           startFrom={Math.round((cfg.startFromSec ?? 0) * fps)}
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          style={{ width: '100%', height: '100%', objectFit: fitMode }}
         />
       );
       if (cfg.loop) {
@@ -411,6 +437,146 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
   };
 
   if (layout === 'framed') {
+    if (isTechDocu) {
+      const ruleW = interpolate(frame, [0, 14], [0, 100], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+      const stageScale = interpolate(frame, [0, 16], [0.975, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+      const stageHeight = lines.length > 1 ? 860 : 910;
+      return (
+        <div
+          style={{
+            position: 'absolute',
+            top: 152,
+            left: 44,
+            right: 44,
+            bottom: 500,
+            fontFamily: FONT,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'flex-start',
+            gap: 18,
+          }}
+        >
+          <div>
+            {v.kicker && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
+                <div style={{ width: 22, height: 2, background: th.accent, flexShrink: 0 }} />
+                <span style={{ color: '#E8C96D', fontSize: 23, fontWeight: 700, letterSpacing: 2.5, whiteSpace: 'nowrap' }}>
+                  {v.kicker}
+                </span>
+                <div style={{ flex: 1, height: 1, background: 'rgba(212, 175, 55, 0.22)', overflow: 'hidden' }}>
+                  <div style={{ width: `${ruleW}%`, height: '100%', background: 'linear-gradient(90deg, #D4AF37, transparent)' }} />
+                </div>
+              </div>
+            )}
+            {v.title ? (
+              <MaskReveal start={titleStart} durationFrames={14} direction="up">
+                <div style={{ color: '#F8FAFC', fontSize: 52, fontWeight: 900, lineHeight: 1.18, letterSpacing: 0.5 }}>
+                  {v.title}
+                </div>
+              </MaskReveal>
+            ) : lines.length > 0 ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                {lines.map((l, i) => (
+                  <MaskReveal key={i} start={lineStarts[i]} durationFrames={13} direction="up">
+                    <div
+                      style={{
+                        color: l.tone === 'yellow' ? '#E8C96D' : l.tone === 'red' ? '#F87171' : '#F8FAFC',
+                        fontSize: l.tone === 'yellow' ? 60 : 48,
+                        fontWeight: 900,
+                        lineHeight: 1.15,
+                        letterSpacing: 0.8,
+                      }}
+                    >
+                      {l.text}
+                    </div>
+                  </MaskReveal>
+                ))}
+              </div>
+            ) : null}
+          </div>
+
+          <div
+            style={{
+              position: 'relative',
+              width: '100%',
+              height: stageHeight,
+              flexShrink: 0,
+              borderRadius: 20,
+              overflow: 'hidden',
+              background: '#050810',
+              border: '1px solid rgba(212, 175, 55, 0.28)',
+              boxShadow: '0 28px 72px rgba(0, 0, 0, 0.78), 0 0 40px rgba(212, 175, 55, 0.08)',
+              transform: `scale(${stageScale.toFixed(4)})`,
+            }}
+          >
+            {renderMediaLayer('cover')}
+            {cfg.badge && (
+              <div
+                style={{
+                  position: 'absolute',
+                  top: 18,
+                  left: 18,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 10,
+                  background: 'rgba(7, 11, 20, 0.82)',
+                  border: '1px solid rgba(212, 175, 55, 0.42)',
+                  color: '#F8FAFC',
+                  padding: '8px 18px',
+                  borderRadius: 999,
+                  fontSize: 22,
+                  fontWeight: 700,
+                  letterSpacing: 0.8,
+                }}
+              >
+                <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#D4AF37' }} />
+                {cfg.badge}
+              </div>
+            )}
+            {cfg.caption && (
+              <div
+                style={{
+                  position: 'absolute',
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  padding: '28px 22px 16px',
+                  background: 'linear-gradient(180deg, rgba(5,8,16,0) 0%, rgba(5,8,16,0.88) 100%)',
+                  color: '#CBD5E1',
+                  fontSize: 24,
+                  fontWeight: 700,
+                }}
+              >
+                {cfg.caption}
+              </div>
+            )}
+          </div>
+
+          {v.explain && frame >= eStart ? (
+            <MaskReveal start={eStart} durationFrames={14} direction="up">
+              <div
+                style={{
+                  background: 'rgba(13, 20, 36, 0.84)',
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  borderLeft: `4px solid ${th.accent}`,
+                  borderRadius: 14,
+                  padding: '16px 24px',
+                  color: '#E2E8F0',
+                  fontSize: 30,
+                  fontWeight: 700,
+                  lineHeight: 1.42,
+                }}
+              >
+                {v.explain.text}
+              </div>
+            </MaskReveal>
+          ) : (
+            <div style={{ height: 12 }} />
+          )}
+        </div>
+      );
+    }
+
     return (
       <div
         style={{
@@ -443,7 +609,7 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
             boxShadow: th.cardShadow,
           }}
         >
-          {renderMediaLayer()}
+          {renderMediaLayer('cover')}
           {cfg.badge && (
             <div
               style={{
@@ -510,18 +676,19 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
       {/* 上下电影感压暗遮罩，确保顶部 HUD、大字标题和底部字幕高对比清晰 */}
       <AbsoluteFill
         style={{
-          background:
-            'linear-gradient(180deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.12) 32%, rgba(0,0,0,0.18) 62%, rgba(0,0,0,0.78) 100%)',
+          background: isTechDocu
+            ? 'linear-gradient(180deg, rgba(7,11,20,0.78) 0%, rgba(7,11,20,0.22) 34%, rgba(7,11,20,0.32) 64%, rgba(7,11,20,0.90) 100%)'
+            : 'linear-gradient(180deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.12) 32%, rgba(0,0,0,0.18) 62%, rgba(0,0,0,0.78) 100%)',
         }}
       />
 
       <div
         style={{
           position: 'absolute',
-          top: isVerticalCanvas ? 240 : 108,
-          left: isVerticalCanvas ? 52 : 120,
-          right: isVerticalCanvas ? 52 : 120,
-          bottom: isVerticalCanvas ? 700 : 190,
+          top: isVerticalCanvas ? (isTechDocu ? 210 : 240) : 108,
+          left: isVerticalCanvas ? 56 : 120,
+          right: isVerticalCanvas ? 56 : 120,
+          bottom: isVerticalCanvas ? (isTechDocu ? 560 : 700) : 190,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -531,7 +698,14 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
         {/* 顶部角标：精简去噪，有 kicker 时不再并排塞重复 badge 避免折行拥挤 */}
         <div style={{ display: 'flex', gap: 12, alignItems: 'center', justifyContent: 'center', maxWidth: '100%' }}>
           {v.kicker ? (
-            <Kicker text={v.kicker} start={0} />
+            isTechDocu ? (
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12, padding: '8px 22px', borderRadius: 999, background: 'rgba(7, 11, 20, 0.72)', border: '1px solid rgba(212, 175, 55, 0.35)', backdropFilter: 'blur(8px)' }}>
+                <div style={{ width: 20, height: 2, background: th.accent }} />
+                <span style={{ color: '#E8C96D', fontSize: 24, fontWeight: 700, letterSpacing: 3, whiteSpace: 'nowrap' }}>{v.kicker}</span>
+              </div>
+            ) : (
+              <Kicker text={v.kicker} start={0} />
+            )
           ) : cfg.badge ? (
             <div
               style={{
@@ -646,22 +820,44 @@ export const VideoScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, 
 
         {/* 底部补充说明条 */}
         {v.explain && frame >= eStart ? (
-          <Pop start={eStart} from="up" style={{ width: '100%' }}>
-            <div
-              style={{
-                background: 'rgba(10,10,12,0.82)',
-                borderLeft: `12px solid ${th.accent}`,
-                borderRadius: 22,
-                padding: '20px 26px',
-                color: '#FFFFFF',
-                fontSize: 36,
-                fontWeight: 900,
-                textAlign: 'center',
-              }}
-            >
-              {v.explain.text}
-            </div>
-          </Pop>
+          isTechDocu ? (
+            <MaskReveal start={eStart} durationFrames={14} direction="up" style={{ width: '100%' }}>
+              <div
+                style={{
+                  background: 'rgba(13, 20, 36, 0.84)',
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  borderLeft: `4px solid ${th.accent}`,
+                  borderRadius: 14,
+                  padding: '18px 26px',
+                  color: '#E2E8F0',
+                  fontSize: 32,
+                  fontWeight: 700,
+                  lineHeight: 1.45,
+                  textAlign: 'left',
+                  backdropFilter: 'blur(10px)',
+                }}
+              >
+                {v.explain.text}
+              </div>
+            </MaskReveal>
+          ) : (
+            <Pop start={eStart} from="up" style={{ width: '100%' }}>
+              <div
+                style={{
+                  background: 'rgba(10,10,12,0.82)',
+                  borderLeft: `12px solid ${th.accent}`,
+                  borderRadius: 22,
+                  padding: '20px 26px',
+                  color: '#FFFFFF',
+                  fontSize: 36,
+                  fontWeight: 900,
+                  textAlign: 'center',
+                }}
+              >
+                {v.explain.text}
+              </div>
+            </Pop>
+          )
         ) : (
           <div />
         )}

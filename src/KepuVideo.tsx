@@ -11,7 +11,7 @@ import { KaraokeCaptions } from './components/Captions';
 import { BeatCtx, LottieBadge, SceneCtx, VibeMotionCtx, gsapEase, resolveCue, resolveVibeMotionConfig, snapFrameToBeat, useBeatPulse, useVibeMotion } from './components/fx';
 import { SfxCtx, Sfx } from './components/Sfx';
 import { glitch, impactFlash, shutterSlice, vibeSmooth, whip, zoomPunch } from './components/Transitions';
-import { FONT, STROKE, ThemeCtx, getTheme, useTheme } from './components/Theme';
+import { CINEMATIC_TECH_DOCU_THEME, CinematicCtx, FONT, STROKE, ThemeCtx, getTheme, useCinematicPreset, useTheme } from './components/Theme';
 import { ACCENT_ORDER, COVER_PRESETS, PresetVariant } from './theme/presets';
 
 export const TRANSITION_FRAMES = 12;
@@ -70,13 +70,21 @@ const SceneView: React.FC<{
   const isLandscape = width > height;
   const th = useTheme();
   const vm = useVibeMotion();
+  const isTechDocu = useCinematicPreset() === 'tech_docu';
   const isPeak = scene.tensionLevel === 'peak';
   const beatPulse = useBeatPulse({ downbeatOnly: !isPeak, decayFrames: isPeak ? 10 : 8 });
-  const pulseScale = beatPulse * (isPeak ? 0.014 : 0.008);
-  const zoom = 1 + 0.045 * Math.min(1, frame / Math.max(1, duration)) + pulseScale;
+  const pulseScale = isTechDocu ? 0 : beatPulse * (isPeak ? 0.014 : 0.008);
+  const zoom = isTechDocu
+    ? 1 + 0.012 * Math.min(1, frame / Math.max(1, duration))
+    : 1 + 0.045 * Math.min(1, frame / Math.max(1, duration)) + pulseScale;
   const bgZoom = 1.04 + 0.08 * Math.min(1, frame / Math.max(1, duration)) + pulseScale * 1.4;
+  const bgMode = scene.visual.bgMode ?? 'default';
   const showGlobalBg = Boolean(
-    scene.visual.bgImage && scene.type !== 'hook' && scene.type !== 'video' && scene.type !== 'psych'
+    bgMode !== 'matte' &&
+      scene.visual.bgImage &&
+      scene.type !== 'hook' &&
+      scene.type !== 'video' &&
+      scene.type !== 'psych'
   );
 
   const { beatGrid, sceneStartFrame } = React.useContext(BeatCtx);
@@ -132,14 +140,14 @@ const SceneView: React.FC<{
         <Backdrop seed={`s${idx}`} />
         {showGlobalBg && scene.visual.bgImage && (
           <AbsoluteFill style={{ overflow: 'hidden', pointerEvents: 'none' }}>
-            <Img src={resolveAsset(scene.visual.bgImage)} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${bgZoom})`, opacity: th.isLight ? 0.3 : 0.34, filter: 'saturate(1.08) contrast(1.04)' }} />
-            <AbsoluteFill style={{ background: th.isLight ? `linear-gradient(180deg, ${th.bg}CC 0%, ${th.bg}88 38%, ${th.bg}AA 76%, ${th.bg}EE 100%)` : 'linear-gradient(180deg, rgba(8,10,16,0.72) 0%, rgba(8,10,16,0.46) 44%, rgba(8,10,16,0.82) 100%)' }} />
+            <Img src={resolveAsset(scene.visual.bgImage)} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${bgZoom})`, opacity: bgMode === 'ambient' ? 0.22 : th.isLight ? 0.3 : 0.34, filter: isTechDocu ? 'saturate(0.92) contrast(1.05)' : 'saturate(1.08) contrast(1.04)' }} />
+            <AbsoluteFill style={{ background: th.isLight ? `linear-gradient(180deg, ${th.bg}CC 0%, ${th.bg}88 38%, ${th.bg}AA 76%, ${th.bg}EE 100%)` : isTechDocu ? 'linear-gradient(180deg, rgba(7,11,20,0.82) 0%, rgba(7,11,20,0.62) 48%, rgba(7,11,20,0.92) 100%)' : 'linear-gradient(180deg, rgba(8,10,16,0.72) 0%, rgba(8,10,16,0.46) 44%, rgba(8,10,16,0.82) 100%)' }} />
           </AbsoluteFill>
         )}
         <AbsoluteFill style={{ transform: `translate(${shakeX}px, ${shakeY}px) scale(${zoom})` }}>
           <SceneRenderer scene={scene} accountName={accountName} duration={duration} minimalChannelsMode={minimalChannelsMode} />
         </AbsoluteFill>
-        {isPeak && (
+        {isPeak && !isTechDocu && (
           <AbsoluteFill
             style={{
               pointerEvents: 'none',
@@ -175,7 +183,8 @@ export const KepuVideo: React.FC<{ episode: EpisodeScript }> = ({ episode }) => 
   const scenes = episode.scenes ?? [];
   const accountName = episode.accountName ?? 'AI风向标';
   const accountTag = episode.accountTag ?? 'AI TRENDS';
-  const theme = getTheme(episode.theme);
+  const cinematicPreset = episode.cinematicPreset;
+  const theme = cinematicPreset === 'tech_docu' ? CINEMATIC_TECH_DOCU_THEME : getTheme(episode.theme);
   const vibeMotion = resolveVibeMotionConfig(episode.vibeMotion);
 
   let acc = 0;
@@ -224,9 +233,10 @@ export const KepuVideo: React.FC<{ episode: EpisodeScript }> = ({ episode }) => 
     : baseBgmVol;
 
   return (
-    <ThemeCtx.Provider value={theme}>
-      <VibeMotionCtx.Provider value={vibeMotion}>
-        <SfxCtx.Provider value={episode.sfx ?? {}}>
+    <CinematicCtx.Provider value={cinematicPreset}>
+      <ThemeCtx.Provider value={theme}>
+        <VibeMotionCtx.Provider value={vibeMotion}>
+          <SfxCtx.Provider value={episode.sfx ?? {}}>
           <AbsoluteFill style={{ backgroundColor: theme.bg }}>
             <TransitionSeries>
               {scenes.map((scene, i) => {
@@ -280,7 +290,7 @@ export const KepuVideo: React.FC<{ episode: EpisodeScript }> = ({ episode }) => 
                     words={scene.words ?? []}
                     emphasis={scene.visual.emphasis}
                     redWords={scene.visual.redWords}
-                    styleVariant={episode.captionStyle ?? episode.styleC?.captionStyle}
+                    styleVariant={episode.captionStyle ?? (cinematicPreset === 'tech_docu' ? 'cinematic' : episode.styleC?.captionStyle)}
                     avatar={episode.styleC?.captionAvatar ?? episode.styleC?.avatar}
                     maxChars={episode.styleC?.maxCaptionChars}
                   />
@@ -333,6 +343,7 @@ export const KepuVideo: React.FC<{ episode: EpisodeScript }> = ({ episode }) => 
         </SfxCtx.Provider>
       </VibeMotionCtx.Provider>
     </ThemeCtx.Provider>
+    </CinematicCtx.Provider>
   );
 };
 

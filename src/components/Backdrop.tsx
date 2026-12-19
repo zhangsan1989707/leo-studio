@@ -2,7 +2,7 @@ import React from 'react';
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { noise2D } from '@remotion/noise';
 import { EpisodeScript } from '../types';
-import { FONT, useTheme } from './Theme';
+import { FONT, MONO, useCinematicPreset, useTheme } from './Theme';
 import { useVibeMotion, vibeDriftOffset } from './vibeMotion';
 
 const microDrift = (frame: number) => {
@@ -16,8 +16,68 @@ export const Backdrop: React.FC<{ seed?: string }> = ({ seed = 'kepu' }) => {
   const { width, height, fps } = useVideoConfig();
   const th = useTheme();
   const vm = useVibeMotion();
+  const cinematicPreset = useCinematicPreset();
   const drift = vm.enabled ? vibeDriftOffset(frame, fps, vm.bgDriftPxPerSec) : microDrift(frame);
   const gridShift = vm.enabled ? (drift * 1.0) % 90 : (frame * 1.2 + drift * 0.6) % 90;
+
+  // -1. 科技纪录片预设 (tech_docu)：深邃曜石影调 + 顶置柔光 + 极微建筑网格 + 电影暗角（无霓虹3D地面）
+  if (cinematicPreset === 'tech_docu') {
+    const keyX = 50 + Math.sin(frame / 85) * 6;
+    const keyY = 18 + Math.cos(frame / 95) * 4;
+    const motes = new Array(14).fill(0).map((_, i) => {
+      const bx = noise2D(seed + 'tdx', i * 0.47, 0) * 0.5 + 0.5;
+      const by = noise2D(seed + 'tdy', 0, i * 0.59) * 0.5 + 0.5;
+      const left = ((bx * width + drift * (0.22 + (i % 3) * 0.08) + width) % width);
+      const top = ((by * height - drift * (0.35 + (i % 3) * 0.1) + height) % height);
+      const size = 1.5 + (i % 3) * 0.7;
+      const isGold = i % 5 === 0;
+      return {
+        left,
+        top,
+        size,
+        color: isGold ? 'rgba(212, 175, 55, 0.55)' : 'rgba(226, 232, 240, 0.35)',
+        opacity: isGold ? 0.24 : 0.1,
+      };
+    });
+    return (
+      <AbsoluteFill style={{ backgroundColor: '#070B14', overflow: 'hidden' }}>
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: `radial-gradient(ellipse 68% 46% at ${keyX}% ${keyY}%, rgba(212, 175, 55, 0.075) 0%, rgba(30, 41, 59, 0.18) 46%, rgba(7, 11, 20, 0) 78%)`,
+            pointerEvents: 'none',
+          }}
+        />
+        <AbsoluteFill
+          style={{
+            backgroundImage:
+              'linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px)',
+            backgroundSize: '96px 96px',
+            backgroundPosition: `${(drift * 0.28) % 96}px ${(drift * 0.28) % 96}px`,
+            pointerEvents: 'none',
+          }}
+        />
+        {motes.map((m, i) => (
+          <div
+            key={i}
+            style={{
+              position: 'absolute',
+              left: m.left,
+              top: m.top,
+              width: m.size,
+              height: m.size,
+              borderRadius: '50%',
+              background: m.color,
+              opacity: m.opacity,
+              pointerEvents: 'none',
+            }}
+          />
+        ))}
+        <AbsoluteFill style={{ background: th.vignette, pointerEvents: 'none' }} />
+      </AbsoluteFill>
+    );
+  }
 
   // 0. 极简暗黑心理风 (dark_psych)：纯黑剧场暗房 + 顶部聚光锥 + 深红呼吸微光 + 22 颗极微漂浮尘埃
   if (th.id === 'dark_psych') {
@@ -298,11 +358,52 @@ export const BrandHud: React.FC<{
   minimalChannelsMode = false,
 }) => {
   const th = useTheme();
+  const cinematicPreset = useCinematicPreset();
   const { width, height } = useVideoConfig();
   const isLandscape = width > height;
   const nameColor = onDarkBg ? '#FFFFFF' : th.text;
   const tagColor = onDarkBg ? th.accent : th.isLight ? th.accent : th.cyan;
   const hidePersonalBadge = minimalChannelsMode || hideBrandLogo;
+
+  if (cinematicPreset === 'tech_docu') {
+    return (
+      <div style={{ position: 'absolute', top: isLandscape ? 20 : 88, left: 52, right: 52, zIndex: 50, fontFamily: FONT, pointerEvents: 'none' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div style={{ width: 7, height: 7, borderRadius: '50%', background: th.accent, boxShadow: `0 0 10px ${th.accent}` }} />
+            <span style={{ color: '#CBD5E1', fontSize: isLandscape ? 16 : 20, fontWeight: 700, letterSpacing: 2.5 }}>
+              {hidePersonalBadge ? accountTag : `${accountName} · ${accountTag}`}
+            </span>
+          </div>
+          <div style={{ color: '#94A3B8', fontFamily: MONO, fontSize: isLandscape ? 16 : 20, fontWeight: 700, letterSpacing: 1.5 }}>
+            {String(activeIndex + 1).padStart(2, '0')} / {String(chapters.length).padStart(2, '0')}
+          </div>
+        </div>
+        <div style={{ display: 'flex', gap: 6 }}>
+          {chapters.map((_, i) => {
+            const count = Math.max(1, chapters.length);
+            const segStart = i / count;
+            const segEnd = (i + 1) / count;
+            const fill = Math.max(0, Math.min(1, (progress - segStart) / (segEnd - segStart)));
+            return (
+              <div
+                key={i}
+                style={{
+                  flex: 1,
+                  height: 2.5,
+                  borderRadius: 2,
+                  background: 'rgba(255,255,255,0.14)',
+                  overflow: 'hidden',
+                }}
+              >
+                <div style={{ width: `${fill * 100}%`, height: '100%', background: th.accent }} />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
 
   const renderProgressSegments = (heightPx = 7, marginTop = isLandscape ? 10 : 18) => (
     <div style={{ display: 'flex', gap: 8, marginTop }}>

@@ -1,7 +1,7 @@
 import React, { useContext } from 'react';
 import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { SceneItem, SceneVisual, CueText } from '../types';
-import { FONT, MONO, SERIF_FONT, STROKE, toneColor, useTheme } from './Theme';
+import { FONT, MONO, SERIF_FONT, STROKE, toneColor, useCinematicPreset, useTheme } from './Theme';
 import {
   BorderBeam,
   CountUp,
@@ -11,6 +11,7 @@ import {
   LightSweep,
   LottieBadge,
   Marker,
+  MaskReveal,
   Pop,
   SceneCtx,
   Slam,
@@ -107,18 +108,67 @@ const HookScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, duration
   const { fps } = useVideoConfig();
   const { words } = useContext(SceneCtx);
   const th = useTheme();
+  const isTechDocu = useCinematicPreset() === 'tech_docu';
   const lines = v.lines ?? [];
   const starts = lines.map((l, i) => (i === 0 ? 0 : resolveCue(words, fps, l.at, 2 + i * 16)));
   const statStart = resolveCue(words, fps, v.stat?.at, 2 + lines.length * 16);
+  const eStart = resolveCue(words, fps, v.explain?.at, Math.max(24, Math.round(duration * 0.45)));
   let sx = 0;
   let sy = 0;
-  [...starts, statStart].forEach((s) => {
-    const k = shakeOf(frame, s);
-    sx += k.x;
-    sy += k.y;
-  });
-  const bgScale = interpolate(frame, [0, Math.max(30, duration)], [1.04, 1.14], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  if (!isTechDocu) {
+    [...starts, statStart].forEach((s) => {
+      const k = shakeOf(frame, s);
+      sx += k.x;
+      sy += k.y;
+    });
+  }
+  const bgScale = interpolate(frame, [0, Math.max(30, duration)], [1.03, 1.11], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const bgSrc = v.bgImage ? resolveAsset(v.bgImage) : null;
+
+  if (isTechDocu) {
+    return (
+      <>
+        {bgSrc && (
+          <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
+            <Img src={bgSrc} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${bgScale})`, opacity: 0.24, filter: 'saturate(0.9) contrast(1.06)' }} />
+            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,11,20,0.82) 0%, rgba(7,11,20,0.58) 48%, rgba(7,11,20,0.94) 100%)' }} />
+          </div>
+        )}
+        <Box style={{ top: 205, height: 1120, justifyContent: 'center', alignItems: 'flex-start', gap: 28 }}>
+          {v.kicker && (
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
+              <div style={{ width: 24, height: 2, background: th.accent }} />
+              <span style={{ color: '#E8C96D', fontSize: 24, fontWeight: 700, letterSpacing: 3 }}>{v.kicker}</span>
+            </div>
+          )}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14, width: '100%' }}>
+            {lines.map((l, i) => (
+              <MaskReveal key={i} start={starts[i]} durationFrames={15} direction="up">
+                <div style={{ fontFamily: FONT, fontSize: l.tone === 'yellow' ? 76 : 64, fontWeight: l.tone === 'yellow' || i === 0 ? 900 : 700, lineHeight: 1.22, color: l.tone === 'yellow' ? '#E8C96D' : l.tone === 'red' ? '#F87171' : '#F8FAFC' }}>
+                  {l.text}
+                </div>
+              </MaskReveal>
+            ))}
+          </div>
+          {v.stat && frame >= statStart && (
+            <MaskReveal start={statStart} durationFrames={16} direction="up" style={{ width: '100%', marginTop: 12 }}>
+              <div style={{ background: 'rgba(13, 20, 36, 0.88)', border: '1px solid rgba(212, 175, 55, 0.28)', borderLeft: `4px solid ${th.accent}`, borderRadius: 18, padding: '32px 38px', boxShadow: th.cardShadow }}>
+                <CountUp start={statStart} value={v.stat.value} decimals={v.stat.decimals} prefix={v.stat.prefix} suffix={v.stat.suffix} style={{ fontSize: 126, fontWeight: 900, lineHeight: 1.05, color: '#E8C96D' }} />
+                <div style={{ fontSize: 32, fontWeight: 700, color: '#CBD5E1', marginTop: 12, letterSpacing: 0.8 }}>{v.stat.label}</div>
+              </div>
+            </MaskReveal>
+          )}
+          {v.explain && frame >= eStart && (
+            <MaskReveal start={eStart} durationFrames={14} direction="up" style={{ width: '100%', marginTop: 6 }}>
+              <div style={{ background: 'rgba(13, 20, 36, 0.84)', border: '1px solid rgba(255, 255, 255, 0.08)', borderLeft: `3px solid ${th.accent}`, borderRadius: 14, padding: '18px 24px', color: '#E2E8F0', fontSize: 32, fontWeight: 700, lineHeight: 1.45 }}>
+                {v.explain.text}
+              </div>
+            </MaskReveal>
+          )}
+        </Box>
+      </>
+    );
+  }
 
   return (
     <>
@@ -220,20 +270,187 @@ const CodeScene: React.FC<{ v: SceneVisual }> = ({ v }) => {
 };
 
 /* ============ 3. MEDIA ============ */
+const sampleCameraKeyframes = (
+  keyframes: Array<{ t: number; scale: number; focusX: number; focusY: number }>,
+  prog: number
+) => {
+  const sorted = [...keyframes].sort((a, b) => a.t - b.t);
+  if (sorted.length === 1) return sorted[0];
+  if (prog <= sorted[0].t) return sorted[0];
+  const last = sorted[sorted.length - 1];
+  if (prog >= last.t) return last;
+  for (let i = 0; i < sorted.length - 1; i++) {
+    const a = sorted[i];
+    const b = sorted[i + 1];
+    if (prog >= a.t && prog <= b.t) {
+      const span = Math.max(0.0001, b.t - a.t);
+      const local = gsapEase('power2.inOut', (prog - a.t) / span);
+      return {
+        t: prog,
+        scale: a.scale + (b.scale - a.scale) * local,
+        focusX: a.focusX + (b.focusX - a.focusX) * local,
+        focusY: a.focusY + (b.focusY - a.focusY) * local,
+      };
+    }
+  }
+  return last;
+};
+
 const MediaScene: React.FC<{ v: SceneVisual; duration: number }> = ({ v, duration }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width: vw, height: vh } = useVideoConfig();
+  const { words } = useContext(SceneCtx);
   const th = useTheme();
+  const isTechDocu = useCinematicPreset() === 'tech_docu';
   const m = v.media;
-  const focusStart = useCue(m?.spotlight?.at, Math.max(24, Math.round(duration * 0.34)));
-  const eStart = useCue(v.explain?.at, Math.max(36, Math.round(duration * 0.48)));
+  const focusStart = useCue(m?.spotlight?.at, Math.max(14, Math.round(duration * 0.25)));
+  const eStart = useCue(v.explain?.at, Math.max(22, Math.round(duration * 0.38)));
+  const titleStart = useCue(v.titleAt, 2);
   if (!m) return null;
 
-  const { width: vw, height: vh } = useVideoConfig();
   const isLandscape = vw > vh;
   const imgSrc = resolveAsset(m.src);
+  const prog = interpolate(frame, [0, Math.max(30, duration)], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+  if (isTechDocu) {
+    const hasStatBar = Boolean(v.stat);
+    const statStart = resolveCue(words, fps, v.stat?.at, 8);
+    const ruleW = interpolate(frame, [0, 14], [0, 100], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    const docuBoxHeight = isLandscape ? 490 : hasStatBar ? 700 : ({ '16:9': 830, '4:3': 860, '1:1': 900 } as const)[m.aspect ?? '16:9'];
+    let docuTransform = `scale(${1 + prog * 0.04})`;
+    if (m.cameraKeyframes && m.cameraKeyframes.length > 0) {
+      const kf = sampleCameraKeyframes(m.cameraKeyframes, prog);
+      const safeScale = Math.max(1, kf.scale);
+      const maxTx = Math.max(0, 50 - 50 / safeScale);
+      const maxTy = Math.max(0, 50 - 50 / safeScale);
+      const tx = Math.max(-maxTx, Math.min(maxTx, 50 - kf.focusX));
+      const ty = Math.max(-maxTy, Math.min(maxTy, 50 - kf.focusY));
+      docuTransform = `scale(${safeScale.toFixed(4)}) translate(${tx.toFixed(2)}%, ${ty.toFixed(2)}%)`;
+    } else if (m.zoom === false) {
+      docuTransform = 'scale(1)';
+    } else if (m.pan === 'zoom-out') {
+      docuTransform = `scale(${(1.10 - prog * 0.08).toFixed(4)})`;
+    }
+    const spotColor = m.spotlight?.tone ? toneColor(m.spotlight.tone, th) : th.accent;
+    const callouts = m.callouts ?? [];
+
+    return (
+      <Box style={{ top: isLandscape ? 92 : 156, left: isLandscape ? 110 : 44, right: isLandscape ? 110 : 44, height: isLandscape ? 820 : 1230 }}>
+        {(v.kicker || v.title) && (
+          <div style={{ marginBottom: 18 }}>
+            {v.kicker && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
+                <div style={{ width: 22, height: 2, background: th.accent, flexShrink: 0 }} />
+                <span style={{ color: '#E8C96D', fontSize: 23, fontWeight: 700, letterSpacing: 2.5, whiteSpace: 'nowrap' }}>{v.kicker}</span>
+                <div style={{ flex: 1, height: 1, background: 'rgba(212, 175, 55, 0.22)', overflow: 'hidden' }}>
+                  <div style={{ width: `${ruleW}%`, height: '100%', background: 'linear-gradient(90deg, #D4AF37, transparent)' }} />
+                </div>
+              </div>
+            )}
+            {v.title && (
+              <MaskReveal start={titleStart} durationFrames={14} direction="up">
+                <div style={{ fontFamily: FONT, fontSize: isLandscape ? 46 : 52, fontWeight: 900, lineHeight: 1.2, color: '#F8FAFC', letterSpacing: 0.5 }}>
+                  {v.title}
+                </div>
+              </MaskReveal>
+            )}
+          </div>
+        )}
+
+        <MaskReveal start={0} durationFrames={m.maskReveal === false ? 1 : 14} direction="up">
+          <div style={{ position: 'relative', height: docuBoxHeight, borderRadius: 20, border: '1px solid rgba(212, 175, 55, 0.28)', background: 'linear-gradient(180deg, #0C1324 0%, #070C18 100%)', overflow: 'hidden', boxShadow: '0 28px 72px rgba(0, 0, 0, 0.72), 0 0 36px rgba(212, 175, 55, 0.06)' }}>
+            <Img
+              src={imgSrc}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: m.fit ?? 'contain',
+                transformOrigin: 'center center',
+                transform: docuTransform,
+              }}
+            />
+            {m.spotlight && (
+              <FocusSpotlight
+                x={m.spotlight.x}
+                y={m.spotlight.y}
+                size={m.spotlight.size}
+                width={m.spotlight.width}
+                height={m.spotlight.height}
+                shape={m.spotlight.shape ?? 'rect'}
+                label={m.spotlight.label}
+                start={focusStart}
+                color={spotColor}
+                cinematic
+              />
+            )}
+            {callouts.map((c, idx) => {
+              const cStart = resolveCue(words, fps, c.at, 14 + idx * 14);
+              if (frame < cStart) return null;
+              const cFade = interpolate(frame - cStart, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+              const cColor = c.tone === 'red' ? '#F87171' : c.tone === 'white' ? '#F8FAFC' : '#E8C96D';
+              return (
+                <div
+                  key={idx}
+                  style={{
+                    position: 'absolute',
+                    left: `${c.x}%`,
+                    top: `${c.y}%`,
+                    transform: `translate(-50%, calc(-50% + ${(1 - cFade) * 10}px))`,
+                    opacity: cFade,
+                    background: 'rgba(7, 11, 20, 0.90)',
+                    border: `1.5px solid ${cColor}`,
+                    borderRadius: 10,
+                    padding: '8px 18px',
+                    color: cColor,
+                    fontSize: 24,
+                    fontWeight: 800,
+                    whiteSpace: 'nowrap',
+                    boxShadow: '0 10px 26px rgba(0,0,0,0.6)',
+                    backdropFilter: 'blur(8px)',
+                  }}
+                >
+                  {c.text}
+                </div>
+              );
+            })}
+            {m.badge && (
+              <div style={{ position: 'absolute', top: 16, right: 16, background: 'rgba(7, 11, 20, 0.84)', border: '1px solid rgba(212, 175, 55, 0.42)', color: '#E8C96D', fontSize: 21, fontWeight: 700, letterSpacing: 1.2, padding: '6px 15px', borderRadius: 999, backdropFilter: 'blur(8px)' }}>
+                {m.badge}
+              </div>
+            )}
+            {m.caption && (
+              <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: '26px 24px 16px', background: 'linear-gradient(to top, rgba(7,11,20,0.92), rgba(7,11,20,0))', color: '#CBD5E1', fontSize: 26, fontWeight: 700, lineHeight: 1.35 }}>
+                {m.caption}
+              </div>
+            )}
+          </div>
+        </MaskReveal>
+
+        {v.stat && frame >= statStart && (
+          <MaskReveal start={statStart} durationFrames={14} direction="up" style={{ marginTop: 18 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'linear-gradient(135deg, rgba(16, 24, 44, 0.94) 0%, rgba(10, 15, 28, 0.96) 100%)', border: '1px solid rgba(212, 175, 55, 0.34)', borderLeft: `5px solid ${th.accent}`, borderRadius: 16, padding: '18px 28px', boxShadow: '0 16px 40px rgba(0,0,0,0.52)' }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
+                <CountUp start={statStart} value={v.stat.value} decimals={v.stat.decimals} prefix={v.stat.prefix} suffix={v.stat.suffix} style={{ fontFamily: MONO, fontSize: 64, fontWeight: 900, lineHeight: 1, color: '#E8C96D' }} />
+              </div>
+              <div style={{ color: '#E2E8F0', fontSize: 30, fontWeight: 800, lineHeight: 1.3, textAlign: 'right', maxWidth: '58%' }}>
+                {v.stat.label}
+              </div>
+            </div>
+          </MaskReveal>
+        )}
+
+        {v.explain && frame >= eStart && (
+          <MaskReveal start={eStart} durationFrames={14} direction="up" style={{ marginTop: 16 }}>
+            <div style={{ background: 'rgba(13, 20, 36, 0.88)', border: '1px solid rgba(255, 255, 255, 0.08)', borderLeft: `4px solid ${th.accent}`, borderRadius: 14, padding: '16px 24px', color: '#E2E8F0', fontSize: isLandscape ? 28 : 31, fontWeight: 700, lineHeight: 1.42, boxShadow: th.cardShadow }}>
+              {v.explain.text}
+            </div>
+          </MaskReveal>
+        )}
+      </Box>
+    );
+  }
+
   const boxHeight = isLandscape ? 465 : ({ '16:9': 560, '4:3': 660, '1:1': 740 } as const)[m.aspect ?? '16:9'];
-  const prog = interpolate(frame, [0, Math.max(45, duration)], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const focusSpring = spring({ frame: Math.max(0, frame - focusStart), fps, config: { damping: 18, stiffness: 90 } });
   const focusX = m.spotlight?.x ?? 52;
   const focusY = m.spotlight?.y ?? 44;
@@ -330,6 +547,7 @@ const OutroScene: React.FC<{ v: SceneVisual; accountName: string; duration: numb
   const { fps, width, height } = useVideoConfig();
   const isLandscape = width > height;
   const th = useTheme();
+  const isTechDocu = useCinematicPreset() === 'tech_docu';
   const items = (v.checklist ?? []).slice(0, 3);
   const summary = v.summaryCard;
   const qStart = summary ? 6 : 2;
@@ -338,6 +556,58 @@ const OutroScene: React.FC<{ v: SceneVisual; accountName: string; duration: numb
   const tap = spring({ frame: Math.max(0, (frame - ctaStart) % 24), fps, config: { damping: 10 } });
   const remainRatio = interpolate(frame, [0, Math.max(15, duration)], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const cardEnter = spring({ frame, fps, config: { damping: 16, stiffness: 120, mass: 0.9 } });
+
+  if (isTechDocu) {
+    return (
+      <Box style={{ top: isLandscape ? 92 : 200, left: isLandscape ? 110 : 56, right: isLandscape ? 110 : 56, height: isLandscape ? 790 : 1140, justifyContent: 'center', gap: 26 }}>
+        {(v.kicker || v.title) && (
+          <div>
+            {v.kicker && (
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
+                <div style={{ width: 24, height: 2, background: th.accent }} />
+                <span style={{ color: '#E8C96D', fontSize: 22, fontWeight: 700, letterSpacing: 3 }}>{v.kicker}</span>
+              </div>
+            )}
+            {v.title && (
+              <MaskReveal start={0} durationFrames={15} direction="up">
+                <div style={{ fontFamily: FONT, fontSize: isLandscape ? 46 : 56, fontWeight: 900, color: '#F8FAFC', lineHeight: 1.24 }}>{v.title}</div>
+              </MaskReveal>
+            )}
+          </div>
+        )}
+        {items.length > 0 && (
+          <div style={{ background: 'rgba(13, 20, 36, 0.86)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: 18, padding: '12px 28px', boxShadow: th.cardShadow }}>
+            {items.map((it, i) => (
+              <MaskReveal key={i} start={6 + i * 8} durationFrames={14} direction="up">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 20, padding: '22px 0', borderBottom: i < items.length - 1 ? '1px solid rgba(255, 255, 255, 0.08)' : 'none' }}>
+                  <span style={{ fontFamily: MONO, color: '#E8C96D', fontSize: 28, fontWeight: 700, flexShrink: 0 }}>0{i + 1}</span>
+                  <span style={{ color: '#F8FAFC', fontSize: 34, fontWeight: 700, lineHeight: 1.38 }}>{it.text}</span>
+                </div>
+              </MaskReveal>
+            ))}
+          </div>
+        )}
+        {v.question && (
+          <MaskReveal start={20} durationFrames={14} direction="up">
+            <div style={{ background: 'rgba(13, 20, 36, 0.90)', border: '1px solid rgba(212, 175, 55, 0.28)', borderLeft: `4px solid ${th.accent}`, borderRadius: 16, padding: '22px 28px', color: '#F8FAFC', fontSize: 34, fontWeight: 800, lineHeight: 1.42 }}>
+              {v.question}
+            </div>
+          </MaskReveal>
+        )}
+        <MaskReveal start={26} durationFrames={14} direction="up">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(212, 175, 55, 0.12)', border: '1px solid rgba(212, 175, 55, 0.36)', borderRadius: 14, padding: '18px 26px' }}>
+              <span style={{ color: '#E8C96D', fontSize: 30, fontWeight: 800, letterSpacing: 1 }}>{v.cta ?? `关注 ${accountName} · 深度拆解前沿 AI`}</span>
+              <span style={{ fontFamily: MONO, color: '#94A3B8', fontSize: 22, fontWeight: 700 }}>END</span>
+            </div>
+            <div style={{ height: 3, borderRadius: 999, background: 'rgba(255,255,255,0.12)', overflow: 'hidden' }}>
+              <div style={{ width: `${remainRatio * 100}%`, height: '100%', background: th.accent }} />
+            </div>
+          </div>
+        </MaskReveal>
+      </Box>
+    );
+  }
 
   return (
     <Box style={{ right: isLandscape ? 120 : 86, justifyContent: 'flex-start' }}>

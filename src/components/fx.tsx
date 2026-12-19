@@ -473,22 +473,58 @@ export const SpotlightOverlay: React.FC<{
   );
 };
 
-/** Vibe Motion 风格：截图/画面局部聚光灯聚焦框（放大镜式视线牵引） */
+/** 电影级遮罩揭示（clip-path 平滑扫出，适合科技纪录片标题/卡片/图表） */
+export const MaskReveal: React.FC<{
+  start?: number;
+  durationFrames?: number;
+  direction?: 'up' | 'left' | 'right';
+  children: React.ReactNode;
+  style?: React.CSSProperties;
+}> = ({ start = 0, durationFrames = 16, direction = 'up', children, style }) => {
+  const frame = useCurrentFrame();
+  const raw = interpolate(frame - start, [0, durationFrames], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const p = gsapEase('power3.out', raw);
+  const clipPath =
+    direction === 'left'
+      ? `inset(0 ${(1 - p) * 100}% 0 0)`
+      : direction === 'right'
+        ? `inset(0 0 0 ${(1 - p) * 100}%)`
+        : `inset(0 0 ${(1 - p) * 100}% 0)`;
+  const shift = direction === 'up' ? `translateY(${(1 - p) * 22}px)` : 'none';
+  return (
+    <div style={{ clipPath, WebkitClipPath: clipPath, transform: shift, opacity: Math.min(1, raw * 1.8), ...style }}>
+      {children}
+    </div>
+  );
+};
+
+/** Vibe Motion 风格：截图/画面局部聚光灯聚焦框（支持圆形与电影级矩形聚焦） */
 export const FocusSpotlight: React.FC<{
   x: number; // 百分比 0-100
   y: number; // 百分比 0-100
-  size?: number; // 直径 px
+  size?: number; // 圆形直径 px
+  width?: number; // 矩形宽度 px
+  height?: number; // 矩形高度 px
+  shape?: 'circle' | 'rect';
   label?: string;
   start?: number;
   color?: string;
-}> = ({ x, y, size = 210, label, start = 14, color }) => {
+  cinematic?: boolean;
+}> = ({ x, y, size = 210, width, height, shape = 'circle', label, start = 14, color, cinematic = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const th = useTheme();
   const c = color ?? th.accent;
   if (frame < start) return null;
-  const p = spring({ frame: frame - start, fps, config: { damping: 12, stiffness: 200 } });
-  const pulse = 1 + Math.sin((frame - start) * 0.16) * 0.04;
+  const p = spring({ frame: frame - start, fps, config: cinematic ? { damping: 20, stiffness: 120, mass: 0.9 } : { damping: 12, stiffness: 200 } });
+  const pulse = cinematic ? 1 + Math.sin((frame - start) * 0.08) * 0.012 : 1 + Math.sin((frame - start) * 0.16) * 0.04;
+  const boxW = width ?? size;
+  const boxH = height ?? (shape === 'rect' ? Math.round(boxW * 0.42) : size);
+  const isRect = shape === 'rect';
+
   return (
     <div
       style={{
@@ -502,22 +538,26 @@ export const FocusSpotlight: React.FC<{
         style={{
           position: 'absolute',
           inset: 0,
-          background: `radial-gradient(circle ${size * 0.62}px at ${x}% ${y}%, transparent 55%, rgba(0,0,0,0.58) 100%)`,
+          background: isRect
+            ? `radial-gradient(ellipse ${Math.round(boxW * 0.72)}px ${Math.round(boxH * 0.85)}px at ${x}% ${y}%, transparent 52%, rgba(4, 7, 14, ${cinematic ? 0.68 : 0.58}) 100%)`
+            : `radial-gradient(circle ${size * 0.62}px at ${x}% ${y}%, transparent 55%, rgba(0,0,0,${cinematic ? 0.65 : 0.58}) 100%)`,
           opacity: p,
         }}
       />
-      {/* 发光定位环 */}
+      {/* 定位框 */}
       <div
         style={{
           position: 'absolute',
           left: `${x}%`,
           top: `${y}%`,
-          width: size,
-          height: size,
-          transform: `translate(-50%, -50%) scale(${interpolate(p, [0, 1], [1.6, 1]) * pulse})`,
-          borderRadius: '50%',
-          border: `4px solid ${c}`,
-          boxShadow: `0 0 28px ${c}, inset 0 0 20px rgba(255,255,255,0.22)`,
+          width: boxW,
+          height: boxH,
+          transform: `translate(-50%, -50%) scale(${interpolate(p, [0, 1], [cinematic ? 1.12 : 1.6, 1]) * pulse})`,
+          borderRadius: isRect ? 14 : '50%',
+          border: cinematic ? `2px solid ${c}` : `4px solid ${c}`,
+          boxShadow: cinematic
+            ? `0 0 24px ${c}44, inset 0 0 18px ${c}18`
+            : `0 0 28px ${c}, inset 0 0 20px rgba(255,255,255,0.22)`,
           opacity: p,
         }}
       />
@@ -526,17 +566,19 @@ export const FocusSpotlight: React.FC<{
           style={{
             position: 'absolute',
             left: `${x}%`,
-            top: `calc(${y}% + ${size / 2 + 14}px)`,
-            transform: `translateX(-50%) scale(${p})`,
-            background: c,
-            color: th.accentText,
+            top: `calc(${y}% + ${boxH / 2 + 16}px)`,
+            transform: `translateX(-50%) scale(${interpolate(p, [0, 1], [0.92, 1])})`,
+            background: cinematic ? 'rgba(7, 11, 20, 0.90)' : c,
+            color: cinematic ? '#F8FAFC' : th.accentText,
+            border: cinematic ? `1.5px solid ${c}` : 'none',
             fontFamily: FONT,
-            fontWeight: 900,
-            fontSize: 26,
-            padding: '5px 16px',
-            borderRadius: 999,
+            fontWeight: cinematic ? 700 : 900,
+            fontSize: cinematic ? 24 : 26,
+            padding: cinematic ? '6px 18px' : '5px 16px',
+            borderRadius: cinematic ? 10 : 999,
             whiteSpace: 'nowrap',
-            boxShadow: '0 8px 22px rgba(0,0,0,0.5)',
+            boxShadow: '0 10px 26px rgba(0,0,0,0.55)',
+            opacity: p,
           }}
         >
           {label}

@@ -1,0 +1,537 @@
+{
+  "slug": "meta-muse-video-2-cinematic",
+  "title": "做条30秒带声大片只要17块？全球五项第一，普通人能免费试",
+  "shortTitle": "30秒带声大片只要17块",
+  "vibeMotion": true,
+  "cinematicPreset": "tech_docu",
+  "captionStyle": "cinematic",
+  "coverTitle": [
+    "30秒带声大片",
+    "只要17块钱"
+  ],
+  "coverImage": "episodes/meta-muse-video-2-cinematic/images/hero-muse-lens.jpg",
+  "coverChips": [
+    {
+      "icon": "🎬",
+      "label": "30秒同步原声",
+      "color": "#D4AF37"
+    },
+    {
+      "icon": "💸",
+      "label": "比同行省一半",
+      "color": "#94A3B8"
+    },
+    {
+      "icon": "🏆",
+      "label": "榜单五项第一",
+      "color": "#34D399"
+    },
+    {
+      "icon": "⚠️",
+      "label": "实测3个边界",
+      "color": "#F87171"
+    }
+  ],
+  "topic": "Meta 12月16日发布 Muse Video 2 与 Muse Image 2，拿下 Artificial Analysis 六项视频榜单五项第一，30 秒带同步原声仅 2.4 美元（约 17 元），比同类便宜一半以上，且支持 20 张参考图控角色和原片改光改运镜，同时客观拆解 720p 与改片双倍计费边界。",
+  "tags": [
+    "AI视频",
+    "AI工具",
+    "效率神器",
+    "科技前沿",
+    "影视后期"
+  ],
+  "pinQuestion": "你会选17块一条的720p效率派，还是多花一倍钱等1080p高清版？评论区回【1】或【2】聊聊",
+  "contentTrack": "ai_tools",
+  "contentFormat": "short",
+  "accountName": "leohang",
+  "accountTag": "AI TOOLS · TECH DOCU",
+  "theme": "financial",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "bgm": "cyber_drive",
+  "bgmVolume": 0.16,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "brollQueries": [
+    "cinema camera lens",
+    "film editing timeline",
+    "video production studio",
+    "movie color grading"
+  ],
+  "sources": [
+    {
+      "title": "Meta Research: Muse Video 2 and Image 2",
+      "url": "https://research.meta.ai/blog/muse-video2-and-image2"
+    },
+    {
+      "title": "Meta Newsroom: Introducing Muse Image 2 & Muse Video 2",
+      "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+    },
+    {
+      "title": "DataCamp: Muse Video 2 & Muse Image 2 Overview",
+      "url": "https://www.datacamp.com/blog/muse-video-2-muse-image-2"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "shot-01-hook-lens",
+      "type": "video",
+      "narration": "别再花几百块做视频了！30秒带声大片现在只要17块。",
+      "visual": {
+        "kicker": "META MUSE VIDEO 2 · 官方实拍样片",
+        "bgMode": "matte",
+        "emphasis": [
+          "30秒",
+          "大片",
+          "17块"
+        ],
+        "video": {
+          "src": "episodes/meta-muse-video-2-cinematic/web_media/muse_header.mp4",
+          "fallbackImage": "episodes/meta-muse-video-2-cinematic/images/hero-muse-lens.jpg",
+          "layout": "framed",
+          "badge": "OFFICIAL DEMO · META MUSE VIDEO 2",
+          "caption": "来源：Meta Newsroom 官方发布样片（Muse Video 2 & Image 2）",
+          "muted": true,
+          "loop": true
+        },
+        "lines": [
+          {
+            "text": "30秒带声大片",
+            "tone": "white"
+          },
+          {
+            "text": "现在只要 17 块",
+            "tone": "yellow",
+            "at": "17块"
+          }
+        ],
+        "explain": {
+          "text": "原生同步配音与环境音，单次最高直出 30 秒",
+          "at": "30秒"
+        },
+        "sfxCues": [
+          {
+            "kind": "chime",
+            "at": "17块",
+            "volume": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "shot-02-benchmark-wide",
+      "type": "media",
+      "narration": "扎克伯格刚放出的新视频模型，直接拿下权威榜单五项第一。",
+      "visual": {
+        "kicker": "01 · 权威盲测全景",
+        "title": "Artificial Analysis 五项第一",
+        "bgMode": "matte",
+        "emphasis": [
+          "视频模型",
+          "五项第一"
+        ],
+        "media": {
+          "src": "episodes/meta-muse-video-2-cinematic/images/muse-elo-price-compare.png",
+          "aspect": "16:9",
+          "fit": "contain",
+          "badge": "全景建立 · 能力与成本双维度",
+          "cameraKeyframes": [
+            {
+              "t": 0,
+              "scale": 1.0,
+              "focusX": 50,
+              "focusY": 50
+            },
+            {
+              "t": 1,
+              "scale": 1.05,
+              "focusX": 50,
+              "focusY": 50
+            }
+          ]
+        },
+        "explain": {
+          "text": "左栏带声文生视频 Elo 盲测排名，右栏每分钟 API 成本",
+          "at": "权威"
+        },
+        "stat": {
+          "value": 5,
+          "suffix": " 项第一",
+          "label": "Artificial Analysis 权威视频榜单",
+          "at": "五项"
+        }
+      }
+    },
+    {
+      "id": "shot-03-elo-price-left",
+      "type": "media",
+      "narration": "先看两项最狠的：第一，每分钟算下来只要四块八美元。",
+      "visual": {
+        "kicker": "02 · 榜单局部特写",
+        "title": "Elo 1260 分断层领先",
+        "bgMode": "matte",
+        "emphasis": [
+          "第一",
+          "四块八美元"
+        ],
+        "media": {
+          "src": "episodes/meta-muse-video-2-cinematic/images/muse-elo-price-compare.png",
+          "aspect": "16:9",
+          "fit": "contain",
+          "badge": "一图多镜 · 左侧榜单推近",
+          "cameraKeyframes": [
+            {
+              "t": 0,
+              "scale": 1.12,
+              "focusX": 34,
+              "focusY": 52
+            },
+            {
+              "t": 0.45,
+              "scale": 1.48,
+              "focusX": 28,
+              "focusY": 52
+            },
+            {
+              "t": 1,
+              "scale": 1.52,
+              "focusX": 28,
+              "focusY": 52
+            }
+          ],
+          "spotlight": {
+            "x": 48,
+            "y": 52,
+            "width": 720,
+            "height": 280,
+            "shape": "rect",
+            "label": "Meta Muse Video 2 · 1260 分（+51分）",
+            "tone": "yellow",
+            "at": "第一"
+          }
+        },
+        "explain": {
+          "text": "甩开 PixVerse V7（1209）与 HappyWan（1197）",
+          "at": "四块八美元"
+        },
+        "sfxCues": [
+          {
+            "kind": "tick",
+            "at": "四块八美元",
+            "volume": 0.26
+          }
+        ],
+        "stat": {
+          "value": 1260,
+          "suffix": " 分",
+          "label": "Elo 盲测第 1 名 · 领先第 2 名 +51 分",
+          "at": "第一"
+        }
+      }
+    },
+    {
+      "id": "shot-04-price-halved",
+      "type": "media",
+      "narration": "自带配音和环境音，比同行便宜一半还多。",
+      "visual": {
+        "kicker": "03 · 成本结构特写",
+        "title": "每分钟 $4.80 · 价格腰斩",
+        "bgMode": "matte",
+        "emphasis": [
+          "配音",
+          "便宜一半还多"
+        ],
+        "media": {
+          "src": "episodes/meta-muse-video-2-cinematic/images/muse-elo-price-compare.png",
+          "aspect": "16:9",
+          "fit": "contain",
+          "badge": "一图多镜 · 右侧成本横移",
+          "cameraKeyframes": [
+            {
+              "t": 0,
+              "scale": 1.15,
+              "focusX": 66,
+              "focusY": 52
+            },
+            {
+              "t": 0.45,
+              "scale": 1.48,
+              "focusX": 72,
+              "focusY": 52
+            },
+            {
+              "t": 1,
+              "scale": 1.52,
+              "focusX": 72,
+              "focusY": 52
+            }
+          ],
+          "spotlight": {
+            "x": 52,
+            "y": 52,
+            "width": 720,
+            "height": 280,
+            "shape": "rect",
+            "label": "$4.80 / 分（约34元）· 30秒仅约17元",
+            "tone": "yellow",
+            "at": "便宜"
+          }
+        },
+        "explain": {
+          "text": "对比 PixVerse V7（$8.45/分）与 HappyWan（$12.00/分）",
+          "at": "一半"
+        },
+        "sfxCues": [
+          {
+            "kind": "ding",
+            "at": "便宜",
+            "volume": 0.28
+          }
+        ],
+        "stat": {
+          "value": 4.8,
+          "decimals": 2,
+          "prefix": "$",
+          "suffix": "/分",
+          "label": "自带原声 · 比同行便宜一半以上",
+          "at": "便宜"
+        }
+      }
+    },
+    {
+      "id": "shot-05-ref-control",
+      "type": "video",
+      "narration": "第二，一次能塞二十张参考图锁死主角长相。",
+      "visual": {
+        "kicker": "04 · 官方实测 · 参考图锁主角",
+        "title": "20 张参考图 · 跨镜角色一致",
+        "bgMode": "matte",
+        "emphasis": [
+          "二十张参考图",
+          "锁死主角"
+        ],
+        "video": {
+          "src": "episodes/meta-muse-video-2-cinematic/web_media/carousel_03_app.mp4",
+          "fallbackImage": "episodes/meta-muse-video-2-cinematic/images/hero-muse-lens.jpg",
+          "layout": "framed",
+          "badge": "OFFICIAL DEMO · 上传参考图锁定主体",
+          "caption": "Meta 官方演示：上传照片作为参考图，跨镜头锁定主体形象",
+          "muted": true,
+          "loop": true,
+          "startFromSec": 10
+        },
+        "explain": {
+          "text": "人物、服装与场景跨镜头稳定，不再盲盒抽卡",
+          "at": "参考"
+        }
+      },
+      "prePauseFrames": 4
+    },
+    {
+      "id": "shot-06-relight-camera",
+      "type": "video",
+      "narration": "还能直接给原片改灯光换运镜。",
+      "visual": {
+        "kicker": "05 · 官方实测 · 原片关键帧编辑",
+        "title": "原片改灯光换运镜 · 配 $0.01 图模型",
+        "bgMode": "matte",
+        "emphasis": [
+          "原片",
+          "改灯光",
+          "换运镜"
+        ],
+        "video": {
+          "src": "episodes/meta-muse-video-2-cinematic/web_media/carousel_02_refs.mp4",
+          "fallbackImage": "episodes/meta-muse-video-2-cinematic/images/hero-muse-lens.jpg",
+          "layout": "framed",
+          "badge": "OFFICIAL DEMO · 原片关键帧精修",
+          "caption": "Meta 官方演示：选中时间轴关键帧，直接用文字改画面元素与光影",
+          "muted": true,
+          "loop": true,
+          "startFromSec": 0
+        },
+        "explain": {
+          "text": "配套 Muse Image 2 仅 $0.01/张，先定首帧再出片最省钱"
+        },
+        "sfxCues": [
+          {
+            "kind": "chime",
+            "at": "灯光",
+            "volume": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "shot-07-bounds-wide",
+      "type": "media",
+      "narration": "客观说三个真实边界：目前最高只出七二零画质，上大屏还得放大。",
+      "visual": {
+        "kicker": "06 · 客观边界全景",
+        "title": "画质上限 720p · 计费全览",
+        "bgMode": "matte",
+        "emphasis": [
+          "七二零画质"
+        ],
+        "redWords": [
+          "七二零"
+        ],
+        "media": {
+          "src": "episodes/meta-muse-video-2-cinematic/images/muse-billing-trap.png",
+          "aspect": "16:9",
+          "fit": "contain",
+          "badge": "全景建立 · 计费账单结构",
+          "cameraKeyframes": [
+            {
+              "t": 0,
+              "scale": 1.0,
+              "focusX": 50,
+              "focusY": 48
+            },
+            {
+              "t": 1,
+              "scale": 1.06,
+              "focusX": 50,
+              "focusY": 46
+            }
+          ]
+        },
+        "explain": {
+          "text": "手机竖屏直接够用；投放大屏或商业成片需后期超分",
+          "at": "大屏"
+        }
+      },
+      "prePauseFrames": 4
+    },
+    {
+      "id": "shot-08-billing-closeup",
+      "type": "media",
+      "narration": "拿原片去改会按输入加输出双倍计费。",
+      "visual": {
+        "kicker": "07 · 计费陷阱特写",
+        "title": "改原片按输入+输出双倍计费",
+        "bgMode": "matte",
+        "redWords": [
+          "双倍计费"
+        ],
+        "media": {
+          "src": "episodes/meta-muse-video-2-cinematic/images/muse-billing-trap.png",
+          "aspect": "16:9",
+          "fit": "contain",
+          "badge": "一图多镜 · 底部红区聚焦",
+          "cameraKeyframes": [
+            {
+              "t": 0,
+              "scale": 1.0,
+              "focusX": 50,
+              "focusY": 50
+            },
+            {
+              "t": 0.5,
+              "scale": 1.08,
+              "focusX": 50,
+              "focusY": 60
+            },
+            {
+              "t": 1,
+              "scale": 1.1,
+              "focusX": 50,
+              "focusY": 60
+            }
+          ],
+          "spotlight": {
+            "x": 50,
+            "y": 72,
+            "width": 860,
+            "height": 185,
+            "shape": "rect",
+            "label": "修改 30 秒原片 = $4.80（双倍计费）",
+            "tone": "red",
+            "at": "双倍"
+          }
+        },
+        "explain": {
+          "text": "省钱策略：先用 $0.01 首帧定型，避免反复传原片精修",
+          "at": "输入"
+        },
+        "sfxCues": [
+          {
+            "kind": "tick",
+            "at": "双倍",
+            "volume": 0.3
+          }
+        ],
+        "stat": {
+          "value": 4.8,
+          "decimals": 2,
+          "prefix": "$",
+          "suffix": " 双倍",
+          "label": "改 30 秒原片按输入+输出计费（约 34 元）",
+          "at": "双倍"
+        }
+      }
+    },
+    {
+      "id": "shot-09-free-quota",
+      "type": "video",
+      "narration": "好在官方应用每周给免费额度，普通人可以先零成本试水。",
+      "visual": {
+        "kicker": "08 · 官方 Muse App 实拍界面",
+        "title": "官方应用每周免费试水",
+        "bgMode": "matte",
+        "emphasis": [
+          "免费额度",
+          "零成本试水"
+        ],
+        "video": {
+          "src": "episodes/meta-muse-video-2-cinematic/web_media/carousel_01_story.mp4",
+          "fallbackImage": "episodes/meta-muse-video-2-cinematic/images/hero-muse-lens.jpg",
+          "layout": "framed",
+          "badge": "OFFICIAL UI · MAKE VIDEOS WITH MUSE",
+          "caption": "¥0 试水：打开官方 Muse 应用点击 Try it 即可免费体验",
+          "muted": true,
+          "loop": true,
+          "startFromSec": 0
+        },
+        "explain": {
+          "text": "先用官方免费额度实测成片效果，满意再接低价 API"
+        }
+      }
+    },
+    {
+      "id": "shot-10-outro",
+      "type": "outro",
+      "narration": "你会为十七块的带声成片买单，还是等高清版再冲？评论区聊聊。",
+      "visual": {
+        "kicker": "09 · 总结与选择",
+        "title": "效率派，还是画质派？",
+        "bgMode": "matte",
+        "emphasis": [
+          "十七块",
+          "高清版",
+          "评论区"
+        ],
+        "checklist": [
+          {
+            "text": "30 秒带同步原声仅 $2.4（约 17 元），Elo 盲测五项第一",
+            "tone": "yellow",
+            "at": "十七"
+          },
+          {
+            "text": "20 张参考图控角色 + 1 美分 Muse Image 2 定首帧最省钱",
+            "tone": "white",
+            "at": "高清"
+          },
+          {
+            "text": "720p 上限 + 改片双倍计费，官方应用每周可免费试水",
+            "tone": "white",
+            "at": "评论区"
+          }
+        ],
+        "question": "你会选 17 块一条的 720p 效率派（扣1），还是多花一倍等 1080p（扣2）？",
+        "cta": "关注 leohang · 科技纪录片式拆解真能用的 AI"
+      }
+    }
+  ]
+}

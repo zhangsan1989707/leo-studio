@@ -68,7 +68,7 @@ export const KaraokeCaptions: React.FC<{
   words: WordTiming[];
   emphasis?: string[];
   redWords?: string[];
-  styleVariant?: 'default' | 'capsule';
+  styleVariant?: 'default' | 'capsule' | 'cinematic';
   avatar?: string;
   maxChars?: number;
 }> = ({ words, emphasis = [], redWords = [], styleVariant = 'default', avatar = 'brand/logo.jpg', maxChars }) => {
@@ -79,7 +79,8 @@ export const KaraokeCaptions: React.FC<{
   const ms = (frame / fps) * 1000;
 
   const isCapsule = styleVariant === 'capsule';
-  const effectiveMaxChars = maxChars ?? (isCapsule ? 10 : 12);
+  const isCinematic = styleVariant === 'cinematic';
+  const effectiveMaxChars = maxChars ?? (isCapsule ? 10 : isCinematic ? 13 : 12);
   const pauseGapMs = isCapsule ? 115 : 140;
 
   const phrases = useMemo(
@@ -98,6 +99,79 @@ export const KaraokeCaptions: React.FC<{
 
   const visibleWords = phrase.words.filter((w) => frame >= (w.startMs / 1000) * fps - 2);
   if (visibleWords.length === 0) return null;
+
+  if (isCinematic) {
+    const phraseStartF = (phrase.startMs / 1000) * fps - 2;
+    const fadeIn = interpolate(frame - phraseStartF, [0, 7], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    const slideY = interpolate(fadeIn, [0, 1], [8, 0]);
+    const phraseLen = phrase.words.reduce((sum, w) => sum + strip(w.text).length, 0);
+    const fontSize = isLandscape ? 36 : phraseLen >= 13 ? 42 : 46;
+
+    return (
+      <div
+        style={{
+          position: 'absolute',
+          left: isLandscape ? 120 : 56,
+          right: isLandscape ? 120 : 56,
+          top: isLandscape ? 920 : 1420,
+          height: isLandscape ? 105 : 126,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 62,
+          fontFamily: FONT,
+          pointerEvents: 'none',
+        }}
+      >
+        <div
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexWrap: 'wrap',
+            maxWidth: '100%',
+            background: 'rgba(7, 11, 20, 0.78)',
+            border: '1px solid rgba(255, 255, 255, 0.09)',
+            borderRadius: 14,
+            padding: isLandscape ? '10px 24px' : '12px 28px',
+            boxShadow: '0 14px 36px rgba(0, 0, 0, 0.52)',
+            backdropFilter: 'blur(12px)',
+            opacity: fadeIn,
+            transform: `translateY(${slideY}px)`,
+          }}
+        >
+          {phrase.words.map((w, i) => {
+            const startF = (w.startMs / 1000) * fps - 2;
+            const isSpoken = frame >= startF;
+            const wordFade = interpolate(frame - startF, [0, 4], [0.45, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+            const color =
+              w.tone === 'y'
+                ? '#E8C96D'
+                : w.tone === 'r'
+                  ? '#F87171'
+                  : '#F8FAFC';
+            return (
+              <span
+                key={i}
+                style={{
+                  display: 'inline-block',
+                  color,
+                  fontSize,
+                  fontWeight: w.tone === 'w' ? 700 : 900,
+                  lineHeight: 1.28,
+                  letterSpacing: 0.6,
+                  margin: '0 1px',
+                  opacity: isSpoken ? wordFade : 0.28,
+                }}
+              >
+                {w.text}
+              </span>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
 
   if (isCapsule) {
     const phraseVisualLen = phrase.words.reduce((sum, w) => sum + strip(w.text).length, 0);

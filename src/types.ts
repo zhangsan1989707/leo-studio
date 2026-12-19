@@ -272,7 +272,8 @@ export interface SceneVisual {
   redWords?: string[]; // 字幕中需要红色警示的关键词
   sticker?: { emoji: string; at?: string; text?: string };
 
-  // hook
+  // hook / 背景路由模式（tech_docu 科技纪录片预设支持按镜切换）
+  bgMode?: 'default' | 'matte' | 'image' | 'ambient';
   bgImage?: string; // 开场背景氛围实拍图（public/ 相对路径或外链）
   lines?: CueText[];
   stat?: { value: number; decimals?: number; prefix?: string; suffix?: string; label: string; at?: string };
@@ -312,11 +313,25 @@ export interface SceneVisual {
     src: string;
     caption?: string;
     aspect?: '16:9' | '4:3' | '1:1';
+    fit?: 'cover' | 'contain';
     badge?: string;
     zoom?: boolean;
     pan?: 'zoom-in' | 'zoom-out' | 'pan-left' | 'pan-right';
+    maskReveal?: boolean;
+    cameraKeyframes?: Array<{ t: number; scale: number; focusX: number; focusY: number }>;
+    callouts?: Array<{ x: number; y: number; text: string; tone?: Tone; at?: string }>;
     at?: string;
-    spotlight?: { x: number; y: number; size?: number; label?: string; at?: string };
+    spotlight?: {
+      x: number;
+      y: number;
+      size?: number;
+      width?: number;
+      height?: number;
+      shape?: 'circle' | 'rect';
+      label?: string;
+      tone?: Tone;
+      at?: string;
+    };
   };
 
   // video (Google Flow / Veo / 抖音随变 动态镜头)
@@ -495,6 +510,7 @@ export interface EpisodeScript {
   title: string;
   shortTitle?: string; // 微信视频号短标题（严格 6~16 字）
   vibeMotion?: boolean | VibeMotionConfig; // 开启 Vibe Motion 视觉物理与克制美学规范（完全向后兼容，默认关闭）
+  cinematicPreset?: 'tech_docu'; // 可选：电影级科技纪录片视觉预设（默认关闭，完全兼容历史剧集）
   coverTitle?: string[]; // 封面大字（2~3 行）
   coverImage?: string; // 封面专属主视觉图（public/ 相对路径，展示在 3D 发光展示框内，避免直接裁切 16:9 录屏）
   coverChips?: { icon: string; label: string; color?: string }[]; // 封面底部 4~5 个霓虹玻璃能力徽章
@@ -523,7 +539,7 @@ export interface EpisodeScript {
   hideBrandLogo?: boolean; // 隐藏成片左上角与封面顶部的个人头像/品牌徽章（避免跨平台串台）
   progressSteps?: string[]; // 可选：顶部全局步骤胶囊条
   minimalChannelsMode?: boolean; // 极简视频号模式：严格隐藏个人头像/账号水印，仅保留干净“关注我”引导
-  captionStyle?: 'default' | 'capsule';
+  captionStyle?: 'default' | 'capsule' | 'cinematic';
   styleC?: {
     seriesName: string;       // 栏目名，如 "开源3分钟"
     tagline: string;          // 定位语，如 "每天拆一个开源工具"

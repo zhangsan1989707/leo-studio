@@ -229,6 +229,39 @@ export const THEMES: Record<ThemeId, ThemeTokens> = {
   },
 };
 
+export const CINEMATIC_TECH_DOCU_THEME: ThemeTokens = {
+  id: 'financial',
+  name: '科技纪录片（暗调克制金）',
+  isLight: false,
+  bg: '#070B14',
+  bg2: '#0D1424',
+  card: 'rgba(13, 20, 36, 0.88)',
+  cardActive: 'rgba(18, 27, 48, 0.94)',
+  cardBorder: 'rgba(212, 175, 55, 0.24)',
+  line: 'rgba(255, 255, 255, 0.08)',
+  accent: '#D4AF37',
+  accentText: '#070B14',
+  accentGlow: 'rgba(212, 175, 55, 0.20)',
+  red: '#E5484D',
+  green: '#34D399',
+  cyan: '#94A3B8',
+  text: '#F8FAFC',
+  muted: '#94A3B8',
+  captionBg: 'rgba(7, 11, 20, 0.74)',
+  captionText: '#F8FAFC',
+  captionEmphasis: '#E8C96D',
+  captionRed: '#F87171',
+  captionStroke: 'transparent',
+  pointText: '#E2E8F0',
+  stampBg: 'rgba(7, 11, 20, 0.84)',
+  gridColor: 'rgba(212, 175, 55, 0.05)',
+  vignette: 'radial-gradient(ellipse 84% 76% at 50% 48%, rgba(7,11,20,0) 42%, rgba(3,5,10,0.86) 100%)',
+  cardShadow: '0 24px 64px rgba(0,0,0,0.68)',
+  radius: 18,
+  skewKicker: false,
+  serifTitle: false,
+};
+
 export const getTheme = (id?: string): ThemeTokens => {
   if (id && id in THEMES) return THEMES[id as ThemeId];
   return THEMES.dark_yellow;
@@ -236,6 +269,9 @@ export const getTheme = (id?: string): ThemeTokens => {
 
 export const ThemeCtx = createContext<ThemeTokens>(THEMES.dark_yellow);
 export const useTheme = () => useContext(ThemeCtx);
+
+export const CinematicCtx = createContext<'tech_docu' | undefined>(undefined);
+export const useCinematicPreset = () => useContext(CinematicCtx);
 
 export const toneColor = (t?: Tone, theme: ThemeTokens = THEMES.dark_yellow): string => {
   switch (t) {

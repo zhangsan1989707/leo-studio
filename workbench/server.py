@@ -36,6 +36,7 @@ from routes.inspiration import setup_inspiration_routes  # noqa: E402
 from routes.references import setup_reference_routes  # noqa: E402
 from routes.tasks_events import setup_task_and_event_routes  # noqa: E402
 from routes.toutiao import setup_toutiao_routes  # noqa: E402
+from routes.video_production import setup_video_production_routes  # noqa: E402
 from services import events as ev  # noqa: E402
 from services.articles import ARTICLES_DIR, OUT_ARTICLES_DIR  # noqa: E402
 from toutiao.export import OUT_TOUTIAO_DIR, TOUTIAO_ARTICLES_DIR  # noqa: E402
@@ -124,6 +125,7 @@ def create_app() -> web.Application:
     setup_dashboard_routes(app)
     setup_growth_routes(app)
     setup_inspiration_routes(app)
+    setup_video_production_routes(app)
     setup_episode_routes(app)
     setup_article_routes(app)
     setup_toutiao_routes(app)

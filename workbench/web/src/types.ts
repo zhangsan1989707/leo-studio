@@ -1696,4 +1696,108 @@ export interface GrowthCalibrationResponse {
   };
 }
 
+// ── S1.4.1 Video Production MVP ──────────────────────────────────────────────
 
+export type VideoProductionStatus = 'queued' | 'running' | 'completed' | 'failed' | 'cancelled';
+export type VideoTechQcStatus = 'pending' | 'passed' | 'warning' | 'failed';
+export type VideoContentQualityStatus = 'unreviewed' | 'needs_optimization' | 'acceptable' | 'flagship';
+export type VideoPublishingStatus = 'unpublished' | 'scheduled' | 'published' | 'archived';
+
+export interface VideoProductionTaskItem {
+  task_id: string;
+  slug: string;
+  title: string;
+  engine_type: 'cinematic_v3' | 'remotion' | 'docu' | 'custom_script';
+  target_platform: 'wechat_channels' | 'douyin' | 'wechat_mp' | 'all';
+  source_type: 'inspiration_asset' | 'article' | 'episode' | 'manual';
+  source_ref_id: string | null;
+  source_article_slug: string | null;
+  script_rel_path: string | null;
+  config_json: string;
+  production_status: VideoProductionStatus;
+  technical_qc_status: VideoTechQcStatus;
+  content_quality_status: VideoContentQualityStatus;
+  publishing_status: VideoPublishingStatus;
+  content_quality_notes: string | null;
+  latest_run_id: string | null;
+  latest_delivery_dir: string | null;
+  run_count: number;
+  last_error: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface VideoQcCheckItem {
+  name: string;
+  status: 'passed' | 'warning' | 'failed';
+  detail: string;
+}
+
+export interface VideoQcReport {
+  schema_version: string;
+  slug: string;
+  checked_at: string;
+  status: VideoTechQcStatus;
+  video_probe: {
+    ok?: boolean;
+    file_name?: string;
+    size_mb?: number;
+    duration_sec?: number;
+    video_codec?: string;
+    width?: number;
+    height?: number;
+    fps?: number;
+    has_audio?: boolean;
+    audio_codec?: string | null;
+    audio_sample_rate?: string | null;
+    audio_channels?: number | null;
+    error?: string;
+  };
+  checks: VideoQcCheckItem[];
+  errors: string[];
+  warnings: string[];
+}
+
+export interface VideoDeliveryManifest {
+  task_id: string;
+  run_id: string;
+  attempt_num: number;
+  slug: string;
+  title: string;
+  technical_qc_status: VideoTechQcStatus;
+  created_at: string;
+  files: Array<{ name: string; size_bytes: number; kind: string }>;
+}
+
+export interface VideoProductionRunItem {
+  run_id: string;
+  task_id: string;
+  attempt_num: number;
+  trigger_mode: 'render' | 'archive_existing' | 'qc_only';
+  production_status: VideoProductionStatus;
+  technical_qc_status: VideoTechQcStatus;
+  delivery_dir: string;
+  exit_code: number | null;
+  error_summary: string | null;
+  log_tail: string | null;
+  started_at: string;
+  finished_at: string | null;
+  qc_report: VideoQcReport | null;
+  manifest: VideoDeliveryManifest | null;
+}
+
+export interface VideoTasksListResponse {
+  initialized: boolean;
+  summary: {
+    total: number;
+    completed: number;
+    qc_passed: number;
+    needs_optimization: number;
+  };
+  items: VideoProductionTaskItem[];
+}
+
+export interface VideoTaskDetailResponse {
+  task: VideoProductionTaskItem;
+  runs: VideoProductionRunItem[];
+}

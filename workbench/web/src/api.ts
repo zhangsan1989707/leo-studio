@@ -38,6 +38,11 @@ import type {
   ToutiaoPublishBundle,
   TrendsResponse,
   ValidationResult,
+  VideoContentQualityStatus,
+  VideoProductionTaskItem,
+  VideoPublishingStatus,
+  VideoTaskDetailResponse,
+  VideoTasksListResponse,
   ViralScoreReport,
   WxDownloaderStatus,
 } from './types';
@@ -484,4 +489,24 @@ export const api = {
       `/api/growth/conclusions/${enc(conclusionId)}/adoption`,
       payload
     ),
+
+  // S1.4.1 Video Production MVP
+  getVideoTasks: () => get<VideoTasksListResponse>('/api/video-tasks'),
+  createVideoTask: (payload: {
+    slug: string;
+    title: string;
+    engine_type?: string;
+    target_platform?: string;
+    source_type?: string;
+    source_ref_id?: string;
+    source_article_slug?: string;
+  }) => post<{ ok: boolean; task: VideoProductionTaskItem }>('/api/video-tasks', payload),
+  getVideoTaskDetail: (taskId: string) => get<VideoTaskDetailResponse>(`/api/video-tasks/${enc(taskId)}`),
+  runVideoTask: (taskId: string, sync = false) =>
+    post<{ ok: boolean; accepted?: boolean; task_id: string }>(`/api/video-tasks/${enc(taskId)}/run`, { sync }),
+  qcVideoTask: (taskId: string) => post<{ ok: boolean; run_id: string; delivery_dir: string }>(`/api/video-tasks/${enc(taskId)}/qc`),
+  updateVideoTaskQuality: (taskId: string, payload: { status: VideoContentQualityStatus; notes?: string }) =>
+    put<{ ok: boolean; task: VideoProductionTaskItem }>(`/api/video-tasks/${enc(taskId)}/quality`, payload),
+  updateVideoTaskPublishing: (taskId: string, payload: { status: VideoPublishingStatus }) =>
+    put<{ ok: boolean; task: VideoProductionTaskItem }>(`/api/video-tasks/${enc(taskId)}/publishing`, payload),
 };

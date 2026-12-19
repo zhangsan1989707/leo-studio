@@ -19,7 +19,7 @@ import type { BoardView } from './components/OverviewBoard';
 import type { StudioTab } from './components/EpisodeStudio';
 import type { ArticleStudioTab } from './components/ArticleStudio';
 
-type NavPage = 'dashboard' | 'events' | 'overview' | 'episode' | 'articles' | 'article' | 'toutiao' | 'ideas' | 'bgm' | 'analytics' | 'growth' | 'references';
+type NavPage = 'dashboard' | 'events' | 'overview' | 'episode' | 'video_tasks' | 'articles' | 'article' | 'toutiao' | 'ideas' | 'bgm' | 'analytics' | 'growth' | 'references';
 
 // 路由级按需懒加载（配合 esbuild splitting，大幅缩减首屏 JS 体积）
 const DataDashboard = lazy(() => import('./components/DataDashboard').then((m) => ({ default: m.DataDashboard })));
@@ -34,6 +34,7 @@ const BgmLibrary = lazy(() => import('./components/BgmLibrary').then((m) => ({ d
 const AnalyticsView = lazy(() => import('./components/AnalyticsView').then((m) => ({ default: m.AnalyticsView })));
 const GrowthOSView = lazy(() => import('./components/GrowthOSView').then((m) => ({ default: m.GrowthOSView })));
 const ReferenceStudio = lazy(() => import('./components/ReferenceStudio').then((m) => ({ default: m.ReferenceStudio })));
+const VideoTasksView = lazy(() => import('./components/VideoTasksView').then((m) => ({ default: m.VideoTasksView })));
 
 type UiTheme = 'dark' | 'light';
 
@@ -236,6 +237,9 @@ export const App: React.FC = () => {
           <button className={`nav-item ${page === 'toutiao' ? 'active' : ''}`} onClick={() => setPage('toutiao')}>
             <span>🗞️ 头条号</span>
           </button>
+          <button className={`nav-item ${page === 'video_tasks' ? 'active' : ''}`} onClick={() => setPage('video_tasks')}>
+            <span>🎞️ 视频生产任务</span>
+          </button>
           <button className={`nav-item ${page === 'overview' && boardView === 'published' ? 'active' : ''}`} onClick={() => openBoard('published')}>
             <span>📦 已发布归档</span>
             <span className="nav-badge">{navCounts.published}</span>
@@ -376,6 +380,8 @@ export const App: React.FC = () => {
               {page === 'toutiao' && (
                 <ToutiaoStudio initialSlug={activeToutiaoSlug} onToast={showToast} />
               )}
+
+              {page === 'video_tasks' && <VideoTasksView />}
 
               {page === 'article' && activeArticleSlug && (
                 <ArticleStudio

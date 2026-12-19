@@ -85,11 +85,12 @@ class TestInspirationHubI1Core(unittest.TestCase):
             [
                 "0001_initial_inspiration_schema.sql",
                 "0002_intelligence_runs_and_insights.sql",
+                "0003_video_production_tasks.sql",
             ],
         )
 
         applied = apply_inspiration_migrations(self.db)
-        self.assertEqual(applied, ["0001", "0002"])
+        self.assertEqual(applied, ["0001", "0002", "0003"])
         # Re-running is idempotent
         self.assertEqual(apply_inspiration_migrations(self.db), [])
 
@@ -111,6 +112,8 @@ class TestInspirationHubI1Core(unittest.TestCase):
                     "inspiration_conversion_events",
                     "inspiration_analysis_runs",
                     "inspiration_insights",
+                    "video_production_tasks",
+                    "video_production_runs",
                 },
             )
 

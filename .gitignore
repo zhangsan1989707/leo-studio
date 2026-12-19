@@ -130,3 +130,6 @@ data/growth.sqlite3-wal
 data/growth.sqlite3-shm
 data/.growth.*.lock
 data/backups/
+
+# ---------- Inspiration Hub 灵感中心独立数据库与锁文件 ----------
+data/inspiration/

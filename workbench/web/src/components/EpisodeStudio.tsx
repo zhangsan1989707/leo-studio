@@ -289,11 +289,9 @@ export const EpisodeStudio: React.FC<Props> = ({
   };
 
   const handleRebuildPublishInfo = async () => {
+    const ok = await saveAllRef.current();
+    if (!ok) return;
     try {
-      if (dirty && draft) {
-        await api.saveScript(slug, draft);
-        setDirty(false);
-      }
       const res = await api.rebuildPublishInfo(slug);
       setDetail((prev) =>
         prev
@@ -538,10 +536,8 @@ export const EpisodeStudio: React.FC<Props> = ({
           <button
             className="btn btn-sm btn-green"
             onClick={async () => {
-              if (dirty) {
-                const ok = await handleSaveScript();
-                if (!ok) return;
-              }
+              const ok = await saveAllRef.current();
+              if (!ok) return;
               onStartRender(slug, { forceTts: false });
             }}
           >
@@ -1228,7 +1224,7 @@ export const EpisodeStudio: React.FC<Props> = ({
             shortTitleLen={shortTitleLen}
             shortTitleOk={shortTitleOk}
             onVideoAspectChange={setVideoAspect}
-            onSaveScript={handleSaveScript}
+            onSaveScript={() => saveAllRef.current()}
             onSaveMeta={async (next, silent) => {
               await handleSaveMeta(next, silent);
             }}

@@ -20,6 +20,7 @@ interface Props {
 const STATUS_LABEL: Record<string, { text: string; cls: string }> = {
   draft: { text: '草稿中', cls: 'badge-neutral' },
   draft_pushed: { text: '已推草稿箱', cls: 'badge-accent' },
+  scheduled: { text: '已定时', cls: 'badge-warn' },
   published: { text: '已发布', cls: 'badge-ok' },
   archived: { text: '已归档', cls: 'badge-neutral' },
 };
@@ -74,7 +75,7 @@ export const ArticlesBoard: React.FC<Props> = ({
     const total = articles.length;
     const bigtech = articles.filter((a) => a.track === 'bigtech_capital').length;
     const tools = articles.filter((a) => a.track === 'ai_tools_config').length;
-    const pending = articles.filter((a) => a.meta.status === 'draft' || a.meta.status === 'draft_pushed').length;
+    const pending = articles.filter((a) => a.meta.status === 'draft' || a.meta.status === 'draft_pushed' || a.meta.status === 'scheduled').length;
     const pushed = articles.filter((a) => a.meta.status === 'draft_pushed').length;
     const published = articles.filter((a) => a.meta.status === 'published').length;
     const archived = articles.filter((a) => a.meta.status === 'archived').length;
@@ -357,7 +358,10 @@ export const ArticlesBoard: React.FC<Props> = ({
                         />
                         {isBigtech ? '深度热点' : '工具实测'} · {art.tier}级
                       </span>
-                      <span className={`badge ${st.cls}`}>{st.text}</span>
+                      <span className={`badge ${st.cls}`}>
+                        {st.text}
+                        {art.meta.status === 'scheduled' && art.meta.scheduledAtBjt ? ` · ${art.meta.scheduledAtBjt}` : ''}
+                      </span>
                       <span className={`badge ${valCls}`}>{valText}</span>
                       {art.scheduleDateBjt && (
                         <span className="dash-task-window">

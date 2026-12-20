@@ -10,6 +10,7 @@ export interface StandaloneToutiaoItem {
   tier: string;
   author: string;
   scheduleDateBjt: string;
+  scheduleSlotBjt?: string;
   wordCount: number;
   hasBundle: boolean;
   complianceStatus: 'ok' | 'warn' | 'error' | null;
@@ -23,7 +24,9 @@ export interface StandaloneToutiaoItem {
     aiDisclosed: boolean;
     activityName: string;
     seriesTag: string;
+    scheduledAtBjt: string;
     publishedAtBjt: string;
+    platformItemId?: string;
     boostPackUsed: number;
     notes: string;
   };
@@ -274,9 +277,28 @@ export const ToutiaoStudio: React.FC<Props> = ({ initialSlug, onToast }) => {
                 >
                   <div className="text-sm fw-strong" style={{ lineHeight: 1.4 }}>{it.title}</div>
                   <div className="flex items-center justify-between gap-6 mt-6">
-                    <span className="text-xs text-muted">{it.wordCount} 字</span>
-                    <span className={`badge ${it.meta.status === 'published' ? 'badge-ok' : it.hasBundle ? 'badge-accent' : ''}`}>
-                      {it.meta.status === 'published' ? '已发布' : it.hasBundle ? '已导出' : '草稿'}
+                    <span className="text-xs text-muted">
+                      {it.wordCount} 字
+                      {it.meta.status === 'scheduled' ? ` · ${it.meta.scheduledAtBjt || '时间待核实'}` : ''}
+                    </span>
+                    <span
+                      className={`badge ${
+                        it.meta.status === 'published'
+                          ? 'badge-ok'
+                          : it.meta.status === 'scheduled'
+                          ? 'badge-warn'
+                          : it.hasBundle
+                          ? 'badge-accent'
+                          : ''
+                      }`}
+                    >
+                      {it.meta.status === 'published'
+                        ? '已发布'
+                        : it.meta.status === 'scheduled'
+                        ? '已定时'
+                        : it.hasBundle
+                        ? '已导出'
+                        : '草稿'}
                     </span>
                   </div>
                 </button>
@@ -383,8 +405,70 @@ export const ToutiaoStudio: React.FC<Props> = ({ initialSlug, onToast }) => {
                   </label>
                 </div>
 
+                <label className="field">
+                  <span className="field-label">
+                    定时发布时间（北京时间，选填；不计入今日实发，以线上同步为准）
+                  </span>
+                  <input
+                    className="input font-mono"
+                    placeholder="如 2026-12-20 08:30（留空则记为时间待核实）"
+                    value={meta.scheduledAtBjt || ''}
+                    onChange={(e) => setMeta({ ...meta, scheduledAtBjt: e.target.value })}
+                  />
+                </label>
+
+                {meta.status === 'scheduled' && (
+                  <div className="alert-item alert-warn">
+                    ⏰ 当前为「已定时」状态（{meta.scheduledAtBjt || '原定时时间待核实'}），不计入今日实发；头条线上真正发布并同步后将自动转为已发布。
+                  </div>
+                )}
+
                 <div className="flex gap-8 flex-wrap">
                   <button className="btn btn-sm" onClick={() => handleUpdateMeta(meta)}>💾 保存配置</button>
+                  {meta.status === 'scheduled' ? (
+                    <>
+                      <button
+                        className="btn btn-sm"
+                        onClick={() =>
+                          handleUpdateMeta({
+                            ...meta,
+                            status: 'scheduled',
+                            scheduledAtBjt: (meta.scheduledAtBjt || '').trim(),
+                            publishedAtBjt: '',
+                          })
+                        }
+                      >
+                        ⏰ 更新定时时间
+                      </button>
+                      <button
+                        className="btn btn-sm btn-ghost"
+                        onClick={() =>
+                          handleUpdateMeta({
+                            ...meta,
+                            status: activeItem.hasBundle ? 'exported' : 'draft',
+                            scheduledAtBjt: '',
+                            publishedAtBjt: '',
+                          })
+                        }
+                      >
+                        ❌ 取消定时
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      className="btn btn-sm"
+                      onClick={() =>
+                        handleUpdateMeta({
+                          ...meta,
+                          status: 'scheduled',
+                          scheduledAtBjt: (meta.scheduledAtBjt || '').trim(),
+                          publishedAtBjt: '',
+                        })
+                      }
+                    >
+                      ⏰ 标记已定时
+                    </button>
+                  )}
                   <button className="btn btn-primary btn-sm" onClick={() => handleUpdateMeta({ ...meta, status: 'published' })}>
                     ✅ 标记已在头条发布
                   </button>

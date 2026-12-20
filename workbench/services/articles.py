@@ -86,10 +86,11 @@ def get_toutiao_exclusive_lock_info(meta: dict[str, Any] | None) -> dict[str, An
 
 def default_article_meta() -> dict[str, Any]:
     return {
-        "status": "draft",  # draft | draft_pushed | published | archived
+        "status": "draft",  # draft | draft_pushed | scheduled | published | archived
         "draftMediaId": "",
         "pushedAtBjt": "",
         "pushedAtPst": "",
+        "scheduledAtBjt": "",
         "publishedAtBjt": "",
         "checklist": {
             "originalDeclared": False,
@@ -136,7 +137,7 @@ def _normalize_article_recommendation(raw: Any) -> dict[str, str] | None:
 def merge_article_meta(stored: dict[str, Any] | None, fallback_rec: Any = None) -> dict[str, Any]:
     base = default_article_meta()
     if isinstance(stored, dict):
-        for k in ("status", "draftMediaId", "pushedAtBjt", "pushedAtPst", "publishedAtBjt", "notes"):
+        for k in ("status", "draftMediaId", "pushedAtBjt", "pushedAtPst", "scheduledAtBjt", "publishedAtBjt", "notes"):
             if isinstance(stored.get(k), str):
                 base[k] = stored[k]
         if isinstance(stored.get("checklist"), dict):

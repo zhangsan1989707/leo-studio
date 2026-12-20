@@ -28,16 +28,21 @@ from toutiao.export import OUT_TOUTIAO_DIR, TOUTIAO_ARTICLES_DIR, export_toutiao
 BJT_TZ = timezone(timedelta(hours=8))
 
 
+VALID_TOUTIAO_STATUSES = ("draft", "exported", "scheduled", "published", "archived")
+
+
 def _default_tt_meta() -> dict[str, Any]:
     return {
-        "status": "draft",  # draft | exported | published
+        "status": "draft",  # draft | exported | scheduled | published | archived
         "contentType": "article",  # article | weitoutiao
         "claimOriginal": True,
         "claimExclusive": True,  # 独立平台不与公众号重复，默认可勾首发
         "aiDisclosed": False,  # 2026-12-19 升级：全网搜索实图+去AI味原创，默认不勾选 AI 辅助标识
         "activityName": "",
         "seriesTag": "",
+        "scheduledAtBjt": "",
         "publishedAtBjt": "",
+        "platformItemId": "",
         "boostPackUsed": 0,
         "notes": "",
     }
@@ -96,6 +101,7 @@ def _summarize_toutiao(art_json: Path, ws_meta: dict[str, Any]) -> dict[str, Any
         "tier": str(data.get("tier") or "A"),
         "author": str(data.get("author") or "Leohang"),
         "scheduleDateBjt": str(data.get("scheduleDateBjt") or ""),
+        "scheduleSlotBjt": str(data.get("scheduleSlotBjt") or ""),
         "wordCount": cn_words,
         "hasBundle": bundle_meta is not None,
         "complianceStatus": (bundle_meta.get("compliance") or {}).get("status") if bundle_meta else None,
@@ -209,16 +215,46 @@ async def save_toutiao_article(request: web.Request) -> web.Response:
         return json_err(f"保存头条文章失败: {exc}", 400)
 
 
+def apply_toutiao_meta_patch(existing: dict[str, Any] | None, patch: dict[str, Any]) -> dict[str, Any]:
+    """应用头条文章元数据补丁，严格维护 draft/exported/scheduled/published 生命周期。"""
+    cur = _merge_tt_meta(existing)
+    prev_status = str(cur.get("status") or "draft")
+    clean_patch = dict(patch or {})
+    if "status" in clean_patch:
+        new_status = str(clean_patch.get("status") or "").strip().lower()
+        if new_status not in VALID_TOUTIAO_STATUSES:
+            raise ValueError(f"不支持的头条状态: {new_status}（仅允许 {', '.join(VALID_TOUTIAO_STATUSES)}）")
+        clean_patch["status"] = new_status
+    if "scheduledAtBjt" in clean_patch:
+        clean_patch["scheduledAtBjt"] = str(clean_patch.get("scheduledAtBjt") or "").strip()
+    if "publishedAtBjt" in clean_patch:
+        clean_patch["publishedAtBjt"] = str(clean_patch.get("publishedAtBjt") or "").strip()
+
+    cur.update(clean_patch)
+    final_status = str(cur.get("status") or "draft")
+
+    if final_status == "scheduled":
+        # 定时状态绝不保留实发时间，避免把定时操作时间冒充为已发布时间
+        cur["publishedAtBjt"] = ""
+    elif final_status in ("draft", "exported"):
+        # 取消定时/退回草稿或已导出时，清除有效定时与实发时间
+        if prev_status == "scheduled" or "scheduledAtBjt" not in clean_patch:
+            cur["scheduledAtBjt"] = ""
+        if prev_status in ("scheduled", "published") and "publishedAtBjt" not in clean_patch:
+            cur["publishedAtBjt"] = ""
+    elif final_status == "published":
+        if not cur.get("publishedAtBjt"):
+            cur["publishedAtBjt"] = datetime.now(BJT_TZ).strftime("%Y-%m-%d %H:%M BJT")
+    return cur
+
+
 async def save_toutiao_meta(request: web.Request) -> web.Response:
     slug = request.match_info["slug"]
     try:
         patch = await read_json_body(request)
 
         def _mutate(ws_meta: dict[str, Any]) -> dict[str, Any]:
-            cur = _merge_tt_meta((ws_meta.get("toutiao") or {}).get(slug))
-            cur.update(patch)
-            if cur.get("status") == "published" and not cur.get("publishedAtBjt"):
-                cur["publishedAtBjt"] = datetime.now(BJT_TZ).strftime("%Y-%m-%d %H:%M BJT")
+            cur = apply_toutiao_meta_patch((ws_meta.get("toutiao") or {}).get(slug), patch)
             ws_meta.setdefault("toutiao", {})[slug] = cur
             return cur
 

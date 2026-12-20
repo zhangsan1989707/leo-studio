@@ -229,7 +229,10 @@ def classify_episode_for_platform(ep: Dict[str, Any], platform: str) -> Dict[str
     ep_key = "douyin" if platform == "douyin" else "wechat"
     meta = ep.get("meta") or {}
     plats_meta = meta.get("platforms") or {}
-    plat_pub = bool((plats_meta.get(ep_key) or {}).get("published"))
+    plat_obj = plats_meta.get(ep_key) or {}
+    plat_pub = bool(plat_obj.get("published"))
+    plat_sched = bool(plat_obj.get("scheduled"))
+    plat_sched_at = str(plat_obj.get("scheduledAt") or "").strip()
     other_key = "wechat" if ep_key == "douyin" else "douyin"
     other_pub = bool((plats_meta.get(other_key) or {}).get("published"))
 
@@ -306,6 +309,15 @@ def classify_episode_for_platform(ep: Dict[str, Any], platform: str) -> Dict[str
             "eligibleForReady": False,
             "reason": "成片已就绪但缺少封面图",
             "crossPlatformEligible": False,
+        }
+
+    if plat_sched:
+        return {
+            "candidateState": "ready",
+            "candidateStateLabel": "已定时",
+            "eligibleForReady": True,
+            "reason": f"已在{PLATFORM_META[platform]['name']}定时（{plat_sched_at or '定时时间待核实'}）",
+            "crossPlatformEligible": other_pub,
         }
 
     cross_note = f"（另一平台已发，本平台未发，可跨平台发布）" if other_pub else ""
@@ -1182,7 +1194,11 @@ def build_s15_tomorrow_intelligence(
         title = str(art.get("title") or slug)
         has_html = bool(build.get("hasHtml"))
         has_cover = bool(build.get("hasCover") or build.get("coverUrl"))
-        if st == "draft_pushed" or (has_html and has_cover):
+        scheduled_at = str(am.get("scheduledAtBjt") or "").strip()
+        if st == "scheduled":
+            c_state = "ready"
+            reason = f"已在公众号定时（{scheduled_at or '定时时间待核实'}）"
+        elif st == "draft_pushed" or (has_html and has_cover):
             c_state = "ready"
             reason = "已推草稿箱/排版与封面就绪，可直接群发"
         elif has_html and not has_cover:
@@ -1202,7 +1218,7 @@ def build_s15_tomorrow_intelligence(
             "source": "articles",
             "coverUrl": build.get("coverUrl"),
             "candidateState": c_state,
-            "candidateStateLabel": CANDIDATE_STATE_LABELS[c_state],
+            "candidateStateLabel": "已定时" if st == "scheduled" else CANDIDATE_STATE_LABELS[c_state],
             "reason": reason,
             "actionType": "open_article_publish" if c_state == "ready" else "open_article_edit",
             "actionLabel": "去群发" if c_state == "ready" else "去编辑",
@@ -1220,7 +1236,12 @@ def build_s15_tomorrow_intelligence(
         slug = str(tt.get("slug") or "")
         title = str(tt.get("title") or slug)
         has_bundle = bool(tt.get("hasBundle"))
-        c_state = "ready" if has_bundle else "needs_asset"
+        scheduled_at = str(tm.get("scheduledAtBjt") or "").strip()
+        c_state = "ready" if (has_bundle or st == "scheduled") else "needs_asset"
+        if st == "scheduled":
+            tt_reason = f"已在头条定时（{scheduled_at or '定时时间待核实'}）"
+        else:
+            tt_reason = "头条发布包已就绪" if has_bundle else "缺少头条发布包或封面"
         entry = {
             "contentId": f"tt_{slug}",
             "slug": slug,
@@ -1232,8 +1253,8 @@ def build_s15_tomorrow_intelligence(
             "source": "toutiao_articles",
             "coverUrl": tt.get("coverUrl"),
             "candidateState": c_state,
-            "candidateStateLabel": CANDIDATE_STATE_LABELS[c_state],
-            "reason": "头条发布包已就绪" if has_bundle else "缺少头条发布包或封面",
+            "candidateStateLabel": "已定时" if st == "scheduled" else CANDIDATE_STATE_LABELS[c_state],
+            "reason": tt_reason,
             "actionType": "open_toutiao",
             "actionLabel": "去头条工作台",
         }

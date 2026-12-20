@@ -175,8 +175,20 @@ def _default_episode_meta(legacy_published: bool = False, target_platforms: list
     targets = target_platforms or ["douyin", "wechat"]
     return {
         "platforms": {
-            "douyin": {"published": bool(legacy_published and "douyin" in targets), "publishedAt": "", "url": ""},
-            "wechat": {"published": bool(legacy_published and "wechat" in targets), "publishedAt": "", "url": ""},
+            "douyin": {
+                "published": bool(legacy_published and "douyin" in targets),
+                "publishedAt": "",
+                "scheduled": False,
+                "scheduledAt": "",
+                "url": "",
+            },
+            "wechat": {
+                "published": bool(legacy_published and "wechat" in targets),
+                "publishedAt": "",
+                "scheduled": False,
+                "scheduledAt": "",
+                "url": "",
+            },
         },
         "checklist": {
             "titleChecked": False,

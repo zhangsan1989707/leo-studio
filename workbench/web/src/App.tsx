@@ -1,7 +1,30 @@
 import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { api } from './api';
 import { CreateContentModal, type ArticlePrefill, type EpisodePrefill } from './components/CreateContentModal';
-import { IconFolderSync, IconPlus, IconRefresh } from './components/Icons';
+import {
+  IconArchive,
+  IconBarChart,
+  IconCheckCircle,
+  IconChevronDown,
+  IconChevronRight,
+  IconClapperboard,
+  IconFileText,
+  IconFilm,
+  IconFlame,
+  IconLayoutDashboard,
+  IconLightbulb,
+  IconMoon,
+  IconMusic,
+  IconNewspaper,
+  IconPlus,
+  IconRefresh,
+  IconScanSearch,
+  IconScatterChart,
+  IconSend,
+  IconShieldCheck,
+  IconSun,
+  IconTrendingUp,
+} from './components/Icons';
 import { TaskDrawer } from './components/TaskDrawer';
 import {
   clearActiveTask,
@@ -15,11 +38,43 @@ import {
   trackTask,
   useStore,
 } from './store';
+import type { DashboardSubView } from './components/DataDashboard';
 import type { BoardView } from './components/OverviewBoard';
 import type { StudioTab } from './components/EpisodeStudio';
 import type { ArticleStudioTab } from './components/ArticleStudio';
 
 type NavPage = 'dashboard' | 'events' | 'overview' | 'episode' | 'video_tasks' | 'articles' | 'article' | 'toutiao' | 'bgm' | 'analytics' | 'growth' | 'references' | 'inspiration';
+type NavGroupKey = 'plan' | 'produce' | 'publish' | 'growth' | 'tools';
+
+const NAV_GROUPS_STORAGE_KEY = 'wb.nav.groups';
+const DEFAULT_OPEN_GROUPS: Record<NavGroupKey, boolean> = {
+  plan: true,
+  produce: true,
+  publish: true,
+  growth: true,
+  tools: false,
+};
+
+function readInitialOpenGroups(): Record<NavGroupKey, boolean> {
+  if (typeof window === 'undefined') return DEFAULT_OPEN_GROUPS;
+  try {
+    const raw = window.localStorage.getItem(NAV_GROUPS_STORAGE_KEY);
+    if (!raw) return DEFAULT_OPEN_GROUPS;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object') {
+      return {
+        plan: typeof parsed.plan === 'boolean' ? parsed.plan : DEFAULT_OPEN_GROUPS.plan,
+        produce: typeof parsed.produce === 'boolean' ? parsed.produce : DEFAULT_OPEN_GROUPS.produce,
+        publish: typeof parsed.publish === 'boolean' ? parsed.publish : DEFAULT_OPEN_GROUPS.publish,
+        growth: typeof parsed.growth === 'boolean' ? parsed.growth : DEFAULT_OPEN_GROUPS.growth,
+        tools: typeof parsed.tools === 'boolean' ? parsed.tools : DEFAULT_OPEN_GROUPS.tools,
+      };
+    }
+  } catch {
+    /* ignore */
+  }
+  return DEFAULT_OPEN_GROUPS;
+}
 
 // 路由级按需懒加载（配合 esbuild splitting，大幅缩减首屏 JS 体积）
 const DataDashboard = lazy(() => import('./components/DataDashboard').then((m) => ({ default: m.DataDashboard })));
@@ -45,6 +100,7 @@ export const App: React.FC = () => {
     typeof window !== 'undefined' && window.localStorage.getItem('wb-theme') === 'light' ? 'light' : 'dark'
   );
   const [page, setPage] = useState<NavPage>('dashboard');
+  const [dashboardSubView, setDashboardSubView] = useState<DashboardSubView>('control');
   const [boardView, setBoardView] = useState<BoardView>('douyin_pending');
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
   const [activeStudioTab, setActiveStudioTab] = useState<StudioTab>('script');
@@ -53,8 +109,7 @@ export const App: React.FC = () => {
   const [activeToutiaoSlug, setActiveToutiaoSlug] = useState<string | null>(null);
   const [growthInitialTab, setGrowthInitialTab] = useState<'decisions' | 'baselines' | 'signals' | 'tracks' | 'calibration'>('decisions');
   const [growthInitialExpId, setGrowthInitialExpId] = useState<string | null>(null);
-  const [moreToolsOpen, setMoreToolsOpen] = useState(false);
-  const [organizing, setOrganizing] = useState(false);
+  const [openGroups, setOpenGroups] = useState<Record<NavGroupKey, boolean>>(readInitialOpenGroups);
 
   const [modalMode, setModalMode] = useState<'episode' | 'article' | null>(null);
   const [epPrefill, setEpPrefill] = useState<EpisodePrefill | null>(null);
@@ -72,6 +127,44 @@ export const App: React.FC = () => {
     document.documentElement.dataset.theme = uiTheme;
     try { window.localStorage.setItem('wb-theme', uiTheme); } catch { /* ignore */ }
   }, [uiTheme]);
+
+  useEffect(() => {
+    try { window.localStorage.setItem(NAV_GROUPS_STORAGE_KEY, JSON.stringify(openGroups)); } catch { /* ignore */ }
+  }, [openGroups]);
+
+  // 自动展开当前激活路由所属分组，避免激活项被隐藏在折叠分组中
+  const activeGroupKey: NavGroupKey | null = useMemo(() => {
+    if (page === 'inspiration' || page === 'events') return 'plan';
+    if (
+      page === 'video_tasks'
+      || (page === 'overview' && boardView !== 'published' && boardView !== 'archived')
+      || page === 'articles'
+      || page === 'article'
+      || page === 'toutiao'
+      || page === 'bgm'
+    ) return 'produce';
+    if (
+      (page === 'dashboard' && dashboardSubView === 'works')
+      || (page === 'overview' && (boardView === 'published' || boardView === 'archived'))
+    ) return 'publish';
+    if (
+      page === 'analytics'
+      || (page === 'growth' && growthInitialTab !== 'calibration')
+      || (page === 'dashboard' && dashboardSubView === 'data')
+    ) return 'growth';
+    if (page === 'references' || (page === 'growth' && growthInitialTab === 'calibration')) return 'tools';
+    return null;
+  }, [page, dashboardSubView, boardView, growthInitialTab]);
+
+  useEffect(() => {
+    if (activeGroupKey && !openGroups[activeGroupKey]) {
+      setOpenGroups((prev) => (prev[activeGroupKey] ? prev : { ...prev, [activeGroupKey]: true }));
+    }
+  }, [activeGroupKey]);
+
+  const toggleGroup = (key: NavGroupKey) => {
+    setOpenGroups((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   useEffect(() => {
     loadOverview();
@@ -95,6 +188,11 @@ export const App: React.FC = () => {
     setPage('overview');
   };
 
+  const openDashboardView = (subView: DashboardSubView) => {
+    setDashboardSubView(subView);
+    setPage('dashboard');
+  };
+
   const openGrowthExperiments = (experimentId?: string) => {
     setGrowthInitialTab('tracks');
     setGrowthInitialExpId(experimentId || null);
@@ -108,14 +206,9 @@ export const App: React.FC = () => {
   };
 
   const handleOrganizeOut = async () => {
-    setOrganizing(true);
-    try {
-      const res = await runAction(() => api.organizeOut());
-      if (res) {
-        showToast(res.movedCount > 0 ? `📦 已整理 ${res.movedCount} 个目录` : '✅ out/ 目录已经很整洁');
-      }
-    } finally {
-      setOrganizing(false);
+    const res = await runAction(() => api.organizeOut());
+    if (res) {
+      showToast(res.movedCount > 0 ? `📦 已整理 ${res.movedCount} 个目录` : '✅ out/ 目录已经很整洁');
     }
   };
 
@@ -174,156 +267,338 @@ export const App: React.FC = () => {
     [articles]
   );
 
+  const isVideoQueueActive = page === 'overview' && boardView !== 'published' && boardView !== 'archived';
+  const isArchiveActive = page === 'overview' && (boardView === 'published' || boardView === 'archived');
+  const isControlActive = page === 'dashboard' && dashboardSubView !== 'works' && dashboardSubView !== 'data';
+  const isPublishManageActive = page === 'dashboard' && dashboardSubView === 'works';
+  const isScatterTrendActive = page === 'dashboard' && dashboardSubView === 'data';
+
   return (
     <div className="app-shell">
       <aside className="sidebar">
         <div className="brand">
           <div className="brand-mark">LEO</div>
           <div className="flex-1">
-            <div className="brand-title">Leo自媒体工作台</div>
+            <div className="brand-title">Leo Studio</div>
             <div
               className="brand-sub"
               title={`Leo Studio v${__WORKBENCH_VERSION__} · commit ${__WORKBENCH_COMMIT__} · 构建于 ${__WORKBENCH_BUILT_AT__}`}
             >
-              <span>CONTENT SOP</span>
+              <span>CONTENT OS</span>
               <span className="brand-version">v{__WORKBENCH_VERSION__}</span>
             </div>
           </div>
           <button
             type="button"
-            className="btn btn-sm theme-toggle"
+            className="btn btn-sm btn-ghost theme-toggle"
             onClick={() => setUiTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
             title={uiTheme === 'dark' ? '切换到日间模式' : '切换到夜间模式'}
             aria-label={uiTheme === 'dark' ? '切换到日间模式' : '切换到夜间模式'}
           >
-            {uiTheme === 'dark' ? '☀' : '☾'}
+            {uiTheme === 'dark' ? <IconSun size={15} /> : <IconMoon size={15} />}
           </button>
         </div>
 
-        <nav className="sidebar-nav">
+        <nav className="sidebar-nav" aria-label="主导航">
+          {/* 工作台 */}
           <div className="nav-group">
-            <button className={`nav-item ${page === 'dashboard' ? 'active' : ''}`} onClick={() => setPage('dashboard')}>
-              <span>🏠 今日总控台</span>
+            <div className="nav-label">工作台</div>
+            <button
+              type="button"
+              className={`nav-item ${isControlActive ? 'active' : ''}`}
+              onClick={() => openDashboardView('control')}
+            >
+              <span className="nav-item-main">
+                <IconLayoutDashboard size={17} className="nav-icon" />
+                <span className="nav-item-text">今日总控台</span>
+              </span>
             </button>
           </div>
 
-        <div className="nav-group">
-          <div className="nav-label sidebar-step-label">选题与灵感</div>
-          <button className={`nav-item ${page === 'inspiration' ? 'active' : ''}`} onClick={() => setPage('inspiration')}>
-            <span>💡 灵感中心</span>
-          </button>
-          <button className={`nav-item ${page === 'events' ? 'active' : ''}`} onClick={() => setPage('events')}>
-            <span>🔥 热点与观点</span>
-          </button>
-        </div>
+          {/* 01 · 内容策划 */}
+          <div className="nav-group">
+            <button
+              type="button"
+              className={`nav-group-toggle ${activeGroupKey === 'plan' ? 'has-active' : ''}`}
+              onClick={() => toggleGroup('plan')}
+              aria-expanded={openGroups.plan}
+            >
+              <span className="nav-group-title">01 · 内容策划</span>
+              {openGroups.plan ? <IconChevronDown size={13} className="nav-chevron" /> : <IconChevronRight size={13} className="nav-chevron" />}
+            </button>
+            {openGroups.plan && (
+              <div className="nav-group-items">
+                <button
+                  type="button"
+                  className={`nav-item ${page === 'inspiration' ? 'active' : ''}`}
+                  onClick={() => setPage('inspiration')}
+                >
+                  <span className="nav-item-main">
+                    <IconLightbulb size={17} className="nav-icon" />
+                    <span className="nav-item-text">灵感中心</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={`nav-item ${page === 'events' ? 'active' : ''}`}
+                  onClick={() => setPage('events')}
+                >
+                  <span className="nav-item-main">
+                    <IconFlame size={17} className="nav-icon" />
+                    <span className="nav-item-text">热点与观点</span>
+                  </span>
+                </button>
+              </div>
+            )}
+          </div>
 
-        <div className="nav-group">
-          <div className="nav-label sidebar-step-label">成果与发布</div>
-          <button
-            className={`nav-item ${page === 'overview' ? 'active' : ''}`}
-            onClick={() => openBoard(boardView === 'published' ? 'douyin_pending' : boardView)}
-            title={`抖音待发 ${navCounts.douyinPending} · 视频号待发 ${navCounts.wechatPending} · 已发布 ${navCounts.published}`}
-          >
-            <span>🎬 视频队列</span>
-            <span className="nav-badge">{navCounts.douyinPending + navCounts.wechatPending}</span>
-          </button>
-          <button className={`nav-item ${page === 'articles' || page === 'article' ? 'active' : ''}`} onClick={() => setPage('articles')}>
-            <span>📝 公众号图文</span>
-            <span className="nav-badge">{mpPendingCount}</span>
-          </button>
-          <button className={`nav-item ${page === 'toutiao' ? 'active' : ''}`} onClick={() => setPage('toutiao')}>
-            <span>🗞️ 头条号</span>
-          </button>
-        </div>
+          {/* 02 · 内容生产 */}
+          <div className="nav-group">
+            <button
+              type="button"
+              className={`nav-group-toggle ${activeGroupKey === 'produce' ? 'has-active' : ''}`}
+              onClick={() => toggleGroup('produce')}
+              aria-expanded={openGroups.produce}
+            >
+              <span className="nav-group-title">02 · 内容生产</span>
+              {openGroups.produce ? <IconChevronDown size={13} className="nav-chevron" /> : <IconChevronRight size={13} className="nav-chevron" />}
+            </button>
+            {openGroups.produce && (
+              <div className="nav-group-items">
+                <button
+                  type="button"
+                  className={`nav-item ${page === 'video_tasks' ? 'active' : ''}`}
+                  onClick={() => setPage('video_tasks')}
+                >
+                  <span className="nav-item-main">
+                    <IconClapperboard size={17} className="nav-icon" />
+                    <span className="nav-item-text">视频生产任务</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={`nav-item ${isVideoQueueActive ? 'active' : ''}`}
+                  onClick={() => openBoard(boardView === 'published' || boardView === 'archived' ? 'douyin_pending' : boardView)}
+                  title={`抖音待发 ${navCounts.douyinPending} · 视频号待发 ${navCounts.wechatPending}`}
+                >
+                  <span className="nav-item-main">
+                    <IconFilm size={17} className="nav-icon" />
+                    <span className="nav-item-text">视频队列</span>
+                  </span>
+                  <span className="nav-badge">{navCounts.douyinPending + navCounts.wechatPending}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`nav-item ${page === 'articles' || page === 'article' ? 'active' : ''}`}
+                  onClick={() => setPage('articles')}
+                >
+                  <span className="nav-item-main">
+                    <IconFileText size={17} className="nav-icon" />
+                    <span className="nav-item-text">公众号图文</span>
+                  </span>
+                  <span className="nav-badge">{mpPendingCount}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`nav-item ${page === 'toutiao' ? 'active' : ''}`}
+                  onClick={() => setPage('toutiao')}
+                >
+                  <span className="nav-item-main">
+                    <IconNewspaper size={17} className="nav-icon" />
+                    <span className="nav-item-text">头条号</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={`nav-item ${page === 'bgm' ? 'active' : ''}`}
+                  onClick={() => setPage('bgm')}
+                >
+                  <span className="nav-item-main">
+                    <IconMusic size={17} className="nav-icon" />
+                    <span className="nav-item-text">音频素材库</span>
+                  </span>
+                  <span className="nav-badge">{bgmCatalog.length}</span>
+                </button>
+              </div>
+            )}
+          </div>
 
-        <div className="nav-group">
-          <div className="nav-label sidebar-step-label">经营复盘</div>
-          <button className={`nav-item ${page === 'analytics' ? 'active' : ''}`} onClick={() => setPage('analytics')}>
-            <span>📊 三平台复盘</span>
-          </button>
-          <button
-            className={`nav-item ${page === 'growth' && growthInitialTab !== 'calibration' ? 'active' : ''}`}
-            onClick={() => {
-              setGrowthInitialTab('decisions');
-              setGrowthInitialExpId(null);
-              setPage('growth');
-            }}
-          >
-            <span>🌱 增长决策 OS</span>
-          </button>
-        </div>
+          {/* 03 · 发布运营 */}
+          <div className="nav-group">
+            <button
+              type="button"
+              className={`nav-group-toggle ${activeGroupKey === 'publish' ? 'has-active' : ''}`}
+              onClick={() => toggleGroup('publish')}
+              aria-expanded={openGroups.publish}
+            >
+              <span className="nav-group-title">03 · 发布运营</span>
+              {openGroups.publish ? <IconChevronDown size={13} className="nav-chevron" /> : <IconChevronRight size={13} className="nav-chevron" />}
+            </button>
+            {openGroups.publish && (
+              <div className="nav-group-items">
+                <button
+                  type="button"
+                  className={`nav-item ${isPublishManageActive ? 'active' : ''}`}
+                  onClick={() => openDashboardView('works')}
+                >
+                  <span className="nav-item-main">
+                    <IconSend size={17} className="nav-icon" />
+                    <span className="nav-item-text">多平台发布管理</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={`nav-item ${isArchiveActive ? 'active' : ''}`}
+                  onClick={() => openBoard('published')}
+                  title={`已发布 ${navCounts.published} · 已归档 ${navCounts.archived}（含整理目录）`}
+                >
+                  <span className="nav-item-main">
+                    <IconArchive size={17} className="nav-icon" />
+                    <span className="nav-item-text">内容归档</span>
+                  </span>
+                  <span className="nav-badge">{navCounts.published + navCounts.archived}</span>
+                </button>
+              </div>
+            )}
+          </div>
 
-        <div className="nav-group">
-          <button
-            type="button"
-            className={`nav-more-toggle ${['video_tasks', 'references', 'bgm'].includes(page) || (page === 'growth' && growthInitialTab === 'calibration') ? 'has-active' : ''}`}
-            onClick={() => setMoreToolsOpen((v) => !v)}
-            aria-expanded={moreToolsOpen}
-          >
-            <span>更多工具</span>
-            <span className="nav-more-chevron">{moreToolsOpen ? '▾' : '▸'}</span>
-          </button>
-          {moreToolsOpen && (
-            <div className="nav-more-list">
-              <button className={`nav-item ${page === 'video_tasks' ? 'active' : ''}`} onClick={() => setPage('video_tasks')}>
-                <span>🎞️ 视频生产任务</span>
-              </button>
-              <button className={`nav-item ${page === 'references' ? 'active' : ''}`} onClick={() => setPage('references')}>
-                <span>🔍 爆款拆解</span>
-              </button>
-              <button className={`nav-item ${page === 'bgm' ? 'active' : ''}`} onClick={() => setPage('bgm')}>
-                <span>🎵 音频素材库</span>
-                <span className="nav-badge">{bgmCatalog.length}</span>
-              </button>
-              <button
-                className={`nav-item ${page === 'growth' && growthInitialTab === 'calibration' ? 'active' : ''}`}
-                onClick={() => {
-                  setGrowthInitialTab('calibration');
-                  setGrowthInitialExpId(null);
-                  setPage('growth');
-                }}
-              >
-                <span>🛡️ 高级审计入口</span>
-              </button>
-            </div>
-          )}
-        </div>
+          {/* 04 · 数据与增长 */}
+          <div className="nav-group">
+            <button
+              type="button"
+              className={`nav-group-toggle ${activeGroupKey === 'growth' ? 'has-active' : ''}`}
+              onClick={() => toggleGroup('growth')}
+              aria-expanded={openGroups.growth}
+            >
+              <span className="nav-group-title">04 · 数据与增长</span>
+              {openGroups.growth ? <IconChevronDown size={13} className="nav-chevron" /> : <IconChevronRight size={13} className="nav-chevron" />}
+            </button>
+            {openGroups.growth && (
+              <div className="nav-group-items">
+                <button
+                  type="button"
+                  className={`nav-item ${page === 'analytics' ? 'active' : ''}`}
+                  onClick={() => setPage('analytics')}
+                >
+                  <span className="nav-item-main">
+                    <IconBarChart size={17} className="nav-icon" />
+                    <span className="nav-item-text">三平台数据复盘</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={`nav-item ${page === 'growth' && growthInitialTab !== 'calibration' ? 'active' : ''}`}
+                  onClick={() => {
+                    setGrowthInitialTab('decisions');
+                    setGrowthInitialExpId(null);
+                    setPage('growth');
+                  }}
+                >
+                  <span className="nav-item-main">
+                    <IconTrendingUp size={17} className="nav-icon" />
+                    <span className="nav-item-text">增长决策 OS</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={`nav-item ${isScatterTrendActive ? 'active' : ''}`}
+                  onClick={() => openDashboardView('data')}
+                >
+                  <span className="nav-item-main">
+                    <IconScatterChart size={17} className="nav-icon" />
+                    <span className="nav-item-text">散点趋势</span>
+                  </span>
+                </button>
+              </div>
+            )}
+          </div>
 
-        {activeSlug && (() => {
-          const activeEp = episodes.find((e) => e.slug === activeSlug);
-          const isActivePublished = Boolean(
-            activeEp && (
-              activeEp.render.outBucket === 'published'
-              || activeEp.meta.platforms.douyin.published
-              || activeEp.meta.platforms.wechat.published
-            )
-          );
-          return (
-            <div className="nav-group">
-              <div className="nav-label">{isActivePublished ? '当前查看（已发布）' : '当前编辑'}</div>
-              <button className={`nav-item ${page === 'episode' ? 'active' : ''}`} onClick={() => setPage('episode')}>
-                <span className="truncate">{isActivePublished ? '✅' : '🎬'} {activeSlug}</span>
-              </button>
-            </div>
-          );
-        })()}
+          {/* 05 · 工具与管理 */}
+          <div className="nav-group">
+            <button
+              type="button"
+              className={`nav-group-toggle ${activeGroupKey === 'tools' ? 'has-active' : ''}`}
+              onClick={() => toggleGroup('tools')}
+              aria-expanded={openGroups.tools}
+            >
+              <span className="nav-group-title">05 · 工具与管理</span>
+              {openGroups.tools ? <IconChevronDown size={13} className="nav-chevron" /> : <IconChevronRight size={13} className="nav-chevron" />}
+            </button>
+            {openGroups.tools && (
+              <div className="nav-group-items">
+                <button
+                  type="button"
+                  className={`nav-item ${page === 'references' ? 'active' : ''}`}
+                  onClick={() => setPage('references')}
+                >
+                  <span className="nav-item-main">
+                    <IconScanSearch size={17} className="nav-icon" />
+                    <span className="nav-item-text">爆款拆解</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={`nav-item ${page === 'growth' && growthInitialTab === 'calibration' ? 'active' : ''}`}
+                  onClick={() => {
+                    setGrowthInitialTab('calibration');
+                    setGrowthInitialExpId(null);
+                    setPage('growth');
+                  }}
+                >
+                  <span className="nav-item-main">
+                    <IconShieldCheck size={17} className="nav-icon" />
+                    <span className="nav-item-text">高级审计入口</span>
+                  </span>
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* 当前编辑/查看上下文入口 */}
+          {activeSlug && (() => {
+            const activeEp = episodes.find((e) => e.slug === activeSlug);
+            const isActivePublished = Boolean(
+              activeEp && (
+                activeEp.render.outBucket === 'published'
+                || activeEp.meta.platforms.douyin.published
+                || activeEp.meta.platforms.wechat.published
+              )
+            );
+            return (
+              <div className="nav-group nav-group-context">
+                <div className="nav-label">{isActivePublished ? '当前查看（已发布）' : '当前编辑'}</div>
+                <button
+                  type="button"
+                  className={`nav-item ${page === 'episode' ? 'active' : ''}`}
+                  onClick={() => setPage('episode')}
+                  title={activeSlug}
+                >
+                  <span className="nav-item-main">
+                    {isActivePublished ? <IconCheckCircle size={17} className="nav-icon" /> : <IconFilm size={17} className="nav-icon" />}
+                    <span className="nav-item-text truncate">{activeSlug}</span>
+                  </span>
+                </button>
+              </div>
+            );
+          })()}
         </nav>
 
         <div className="sidebar-footer">
           <button
-            className="btn btn-primary btn-sm w-full"
+            type="button"
+            className="btn btn-primary w-full sidebar-cta"
             onClick={() => { setEpPrefill(null); setArtPrefill(null); setModalMode('episode'); }}
           >
-            <IconPlus size={13} /> 新建内容
+            <IconPlus size={15} /> 新建内容
           </button>
-          <div className="flex gap-6">
-            <button className="btn btn-sm btn-ghost flex-1" onClick={handleOrganizeOut} disabled={organizing} title="整理 out/ 目录">
-              <IconFolderSync size={13} /> {organizing ? '整理中' : '整理目录'}
-            </button>
-            <button className="btn btn-sm btn-ghost flex-1" onClick={loadOverview} title="刷新工作区">
-              <IconRefresh size={13} /> 刷新
-            </button>
-          </div>
+          <button
+            type="button"
+            className="sidebar-util-btn"
+            onClick={loadOverview}
+            title="刷新工作区数据"
+          >
+            <IconRefresh size={13} /> 刷新工作区
+          </button>
         </div>
       </aside>
 
@@ -341,6 +616,8 @@ export const App: React.FC = () => {
             <Suspense fallback={PageFallback}>
               {page === 'dashboard' && (
                 <DataDashboard
+                  subView={dashboardSubView}
+                  onSubViewChange={setDashboardSubView}
                   onOpenEpisode={(slug, tab) => openEpisode(slug, tab || 'metrics')}
                   onOpenArticle={(slug, tab) => openArticle(slug, tab || 'publish')}
                   onOpenToutiao={(slug) => {

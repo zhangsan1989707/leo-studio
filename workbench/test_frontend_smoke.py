@@ -83,7 +83,7 @@ def main() -> int:
         # 1. 侧边栏
         def f_sidebar() -> str:
             txt = pg.locator(".sidebar-nav").inner_text()
-            need("💡 灵感中心" in txt and "🔥 热点与观点" in txt, "导航缺少灵感中心/热点与观点")
+            need("灵感中心" in txt and "热点与观点" in txt, "导航缺少灵感中心/热点与观点")
             need("IdeasPool" not in txt and "想法池" not in txt, "残留旧 IdeasPool 独立入口")
             return "侧边栏仅保留灵感中心 + 热点与观点，无旧 IdeasPool 入口"
 
@@ -91,7 +91,7 @@ def main() -> int:
         snap("01-dashboard")
 
         # 打开 EventHub
-        pg.get_by_role("button", name="🔥 热点与观点").click()
+        pg.get_by_role("button", name="热点与观点").click()
         pg.wait_for_timeout(3200)
 
         # 2. 六个热点 Tab 逐个真实点击
@@ -221,7 +221,7 @@ def main() -> int:
 
         # 9. 灵感中心候选选题（只读浏览）
         def f_inspiration() -> str:
-            pg.get_by_role("button", name="💡 灵感中心").click()
+            pg.get_by_role("button", name="灵感中心").click()
             pg.wait_for_timeout(2200)
             body = main_text()
             need("灵感" in body or "候选选题" in body, "灵感中心页面异常")

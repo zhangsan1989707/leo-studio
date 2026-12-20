@@ -15,11 +15,14 @@ import { CategoryBarChart, DailyTrendChart, PerformanceScatterChart, formatCompa
 import { DashboardIngestModal } from './DashboardIngestModal';
 import { GradeBadge } from './GradeBadge';
 
-type SubView = 'control' | 'works' | 'categories' | 'data' | 'detail';
+export type DashboardSubView = 'control' | 'works' | 'categories' | 'data' | 'detail';
+type SubView = DashboardSubView;
 type DetailTab = 'overview' | 'traffic' | 'content' | 'audience';
 type SortKey = 'followersPer1kViews' | 'views' | 'followersGain' | 'weightedScore' | 'likes' | 'collects' | 'comments' | 'shares' | 'completionRate' | 'publishedAt';
 
 interface Props {
+  subView?: DashboardSubView;
+  onSubViewChange?: (view: DashboardSubView) => void;
   onOpenEpisode: (slug: string, tab?: 'script' | 'publish' | 'metrics') => void;
   onOpenArticle: (slug: string, tab?: 'edit' | 'publish') => void;
   onOpenToutiao?: (slug?: string) => void;
@@ -123,6 +126,8 @@ function syncStatusBadge(status: string): { text: string; cls: string } {
 }
 
 export const DataDashboard: React.FC<Props> = ({
+  subView: controlledSubView,
+  onSubViewChange,
   onOpenEpisode,
   onOpenArticle,
   onOpenToutiao,
@@ -131,7 +136,15 @@ export const DataDashboard: React.FC<Props> = ({
   onToast,
 }) => {
   const [platform, setPlatform] = useState<string>('all');
-  const [subView, setSubView] = useState<SubView>('control');
+  const [internalSubView, setInternalSubView] = useState<SubView>(controlledSubView || 'control');
+  const subView = controlledSubView ?? internalSubView;
+  const setSubView = useCallback(
+    (next: SubView) => {
+      setInternalSubView(next);
+      onSubViewChange?.(next);
+    },
+    [onSubViewChange]
+  );
   const [controlMode, setControlMode] = useState<'today' | 'review'>('today');
   const [worksMode, setWorksMode] = useState<'grid' | 'table'>('grid');
   const [catFilter, setCatFilter] = useState<string>('all');

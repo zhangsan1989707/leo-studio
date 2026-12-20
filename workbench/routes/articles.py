@@ -133,6 +133,51 @@ async def save_article(request: web.Request) -> web.Response:
         return json_err(f"保存文章失败: {exc}", 400)
 
 
+ARTICLE_VALID_STATUSES = ("draft", "draft_pushed", "scheduled", "published", "archived")
+
+
+def apply_article_meta_patch(cur: dict[str, Any], patch: dict[str, Any]) -> dict[str, Any]:
+    """统一处理公众号文章状态与定时时间迁移，避免定时操作时间冒充实发时间。"""
+    if "status" in patch:
+        st = str(patch.get("status") or "").strip()
+        if st not in ARTICLE_VALID_STATUSES:
+            raise ValueError(f"非法文章状态: {st}")
+        cur["status"] = st
+
+    for k in ("scheduledDateBjt", "scheduledAtBjt", "publishedAt", "publishedAtBjt", "draftMediaId", "notes", "derivedEpisodeSlug"):
+        if k in patch:
+            cur[k] = patch[k].strip() if isinstance(patch[k], str) else patch[k]
+
+    status = cur.get("status")
+    if status == "scheduled":
+        cur["publishedAtBjt"] = ""
+        if "publishedAt" in cur:
+            cur["publishedAt"] = ""
+        cur["scheduledAtBjt"] = str(cur.get("scheduledAtBjt") or "").strip()
+    elif status in ("draft", "draft_pushed", "archived"):
+        cur["scheduledAtBjt"] = ""
+    elif status == "published":
+        cur["scheduledAtBjt"] = ""
+
+    if isinstance(patch.get("checklist"), dict):
+        cur["checklist"].update(patch["checklist"])
+    if isinstance(patch.get("metrics"), dict):
+        cur["metrics"].update(patch["metrics"])
+    if isinstance(patch.get("toutiao"), dict):
+        cur["toutiao"].update(patch["toutiao"])
+        tt = cur["toutiao"]
+        if tt.get("status") == "published" and tt.get("claimExclusive"):
+            now_bjt = datetime.now(BJT_TZ)
+            if not tt.get("publishedAtBjt"):
+                tt["publishedAtBjt"] = now_bjt.strftime("%Y-%m-%d %H:%M BJT")
+            if not tt.get("exclusiveLockUntilBjt"):
+                tt["exclusiveLockUntilBjt"] = (now_bjt + timedelta(hours=72)).isoformat()
+        elif not tt.get("claimExclusive"):
+            tt["exclusiveLockUntilBjt"] = ""
+    cur["toutiaoLock"] = get_toutiao_exclusive_lock_info(cur)
+    return cur
+
+
 async def save_article_meta(request: web.Request) -> web.Response:
     slug = request.match_info["slug"]
     try:
@@ -140,37 +185,19 @@ async def save_article_meta(request: web.Request) -> web.Response:
 
         def _mutate(ws_meta: dict[str, Any]) -> dict[str, Any]:
             cur = merge_article_meta(ws_meta.get("articles", {}).get(slug))
-            for k in ("status", "scheduledDateBjt", "publishedAt", "publishedAtBjt", "draftMediaId", "notes", "derivedEpisodeSlug"):
-                if k in patch:
-                    cur[k] = patch[k]
-            if isinstance(patch.get("checklist"), dict):
-                cur["checklist"].update(patch["checklist"])
-            if isinstance(patch.get("metrics"), dict):
-                cur["metrics"].update(patch["metrics"])
-            if isinstance(patch.get("toutiao"), dict):
-                cur["toutiao"].update(patch["toutiao"])
-                tt = cur["toutiao"]
-                if tt.get("status") == "published" and tt.get("claimExclusive"):
-                    now_bjt = datetime.now(BJT_TZ)
-                    if not tt.get("publishedAtBjt"):
-                        tt["publishedAtBjt"] = now_bjt.strftime("%Y-%m-%d %H:%M BJT")
-                    if not tt.get("exclusiveLockUntilBjt"):
-                        tt["exclusiveLockUntilBjt"] = (now_bjt + timedelta(hours=72)).isoformat()
-                elif not tt.get("claimExclusive"):
-                    tt["exclusiveLockUntilBjt"] = ""
-            cur["toutiaoLock"] = get_toutiao_exclusive_lock_info(cur)
+            apply_article_meta_patch(cur, patch)
             ws_meta.setdefault("articles", {})[slug] = cur
             return cur
 
         ws_meta, current = update_workspace_meta(_mutate)
-        if "status" in patch:
+        if "status" in patch or "scheduledAtBjt" in patch:
             invalidate_article_cache(None)
         else:
             invalidate_article_cache(slug)
         art_json = ARTICLES_DIR / slug / "article.json"
         if art_json.is_file():
             _emit_article_patch(slug, summarize_article(art_json, ws_meta))
-        if "status" in patch:
+        if "status" in patch or "scheduledAtBjt" in patch:
             ev.emit("workspace.refresh", {})
         return json_ok({"ok": True, "meta": current})
     except Exception as exc:

@@ -172,6 +172,35 @@ async def save_episode_script(request: web.Request) -> web.Response:
         return json_err(f"保存失败: {exc}", 400)
 
 
+def apply_episode_platform_patch(cur_plat: dict[str, Any], plat_patch: dict[str, Any]) -> dict[str, Any]:
+    """统一处理剧集单平台(抖音/视频号)的发布与定时状态迁移，防止定时被误记为已发布。"""
+    cur_plat.setdefault("published", False)
+    cur_plat.setdefault("publishedAt", "")
+    cur_plat.setdefault("scheduled", False)
+    cur_plat.setdefault("scheduledAt", "")
+    cur_plat.setdefault("url", "")
+
+    for k, v in plat_patch.items():
+        if k in ("scheduledAt", "publishedAt", "url") and isinstance(v, str):
+            cur_plat[k] = v.strip()
+        else:
+            cur_plat[k] = v
+
+    if plat_patch.get("published") is True:
+        cur_plat["published"] = True
+        cur_plat["scheduled"] = False
+        cur_plat["scheduledAt"] = ""
+    elif plat_patch.get("scheduled") is True:
+        cur_plat["scheduled"] = True
+        cur_plat["published"] = False
+        cur_plat["publishedAt"] = ""
+    elif plat_patch.get("scheduled") is False:
+        cur_plat["scheduled"] = False
+        cur_plat["scheduledAt"] = ""
+
+    return cur_plat
+
+
 async def save_episode_meta(request: web.Request) -> web.Response:
     slug = request.match_info["slug"]
     try:
@@ -192,11 +221,14 @@ async def save_episode_meta(request: web.Request) -> web.Response:
 
         def _mutate(ws_meta: dict[str, Any]) -> dict[str, Any]:
             cur = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), is_legacy_pub, target_platforms)
-            for key in ("platforms", "metrics"):
-                if isinstance(patch.get(key), dict):
-                    for plat in ("douyin", "wechat"):
-                        if isinstance(patch[key].get(plat), dict):
-                            cur[key][plat].update(patch[key][plat])
+            if isinstance(patch.get("platforms"), dict):
+                for plat in ("douyin", "wechat"):
+                    if isinstance(patch["platforms"].get(plat), dict):
+                        apply_episode_platform_patch(cur["platforms"][plat], patch["platforms"][plat])
+            if isinstance(patch.get("metrics"), dict):
+                for plat in ("douyin", "wechat"):
+                    if isinstance(patch["metrics"].get(plat), dict):
+                        cur["metrics"][plat].update(patch["metrics"][plat])
             if isinstance(patch.get("checklist"), dict):
                 cur["checklist"].update(patch["checklist"])
             if isinstance(patch.get("notes"), str):
@@ -390,6 +422,8 @@ async def publish_episode(request: web.Request) -> web.Response:
             cur = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), True, target_platforms)
             for p in plats:
                 cur["platforms"][p]["published"] = True
+                cur["platforms"][p]["scheduled"] = False
+                cur["platforms"][p]["scheduledAt"] = ""
                 cur["platforms"][p].setdefault("publishedAt", now_str)
                 if not cur["platforms"][p]["publishedAt"]:
                     cur["platforms"][p]["publishedAt"] = now_str
@@ -412,11 +446,11 @@ async def unpublish_episode(request: web.Request) -> web.Response:
     try:
         out_dir, _, _, _ = resolve_out_dir(slug)
         moved_to: str | None = None
-        dest = (DOCU_OUT_DIR / slug) if pipeline == "docu" else (OUT_DIR / slug)
+        dest = OUT_DIR / slug
         if out_dir.is_dir() and out_dir.resolve() != dest.resolve() and not dest.exists():
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(out_dir), str(dest))
-            moved_to = f"engines/knowledge-video/out/{slug}" if pipeline == "docu" else f"out/{slug}"
+            moved_to = f"out/{slug}"
 
         def _mutate(ws_meta: dict[str, Any]) -> None:
             cur = _merge_episode_meta(ws_meta.get("episodes", {}).get(slug), False)

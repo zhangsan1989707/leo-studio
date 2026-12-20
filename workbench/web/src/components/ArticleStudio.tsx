@@ -37,6 +37,7 @@ export const ArticleStudio: React.FC<Props> = ({
   const [uploading, setUploading] = useState(false);
   const [confirmArchive, setConfirmArchive] = useState(false);
   const [archiving, setArchiving] = useState(false);
+  const [schedInput, setSchedInput] = useState('');
   const [ttBundle, setTtBundle] = useState<ToutiaoPublishBundle | null>(null);
   const [ttExporting, setTtExporting] = useState(false);
   const [ttForm, setTtForm] = useState<ArticleToutiaoMeta>({
@@ -64,6 +65,7 @@ export const ArticleStudio: React.FC<Props> = ({
       setSources(res.sources || '');
       setFormattedHtml(res.formattedHtml || '');
       setLiveValidation(res.summary.validation);
+      setSchedInput(res.summary.meta.scheduledAtBjt || '');
       if (res.summary.meta.toutiao) {
         setTtForm(res.summary.meta.toutiao);
       }
@@ -819,12 +821,64 @@ export const ArticleStudio: React.FC<Props> = ({
                   updateMetaPatch({
                     status: 'published',
                     publishedAtBjt: new Date().toISOString().slice(0, 10),
+                    scheduledAtBjt: '',
                   })
                 }
               >
                 ✅ 标记已在微信后台发布
               </button>
             </div>
+
+            {summary.meta.status !== 'published' && (
+              <div className="card-subtle flex-col gap-6">
+                <div className="flex items-center justify-between gap-8">
+                  <span className="text-xs fw-strong">⏰ 公众号定时发布记录</span>
+                  <span className={`badge ${summary.meta.status === 'scheduled' ? 'badge-warn' : 'badge-neutral'}`}>
+                    {summary.meta.status === 'scheduled' ? '已定时' : '未定时'}
+                  </span>
+                </div>
+                <div className="flex gap-6 items-center flex-wrap">
+                  <input
+                    className="input input-compact"
+                    style={{ flex: 1, minWidth: 180 }}
+                    placeholder="定时时间（BJT），如 2026-12-20 08:30（留空则待核实）"
+                    value={schedInput}
+                    onChange={(e) => setSchedInput(e.target.value)}
+                  />
+                  <button
+                    className={`btn btn-sm ${summary.meta.status === 'scheduled' ? 'btn-primary' : ''}`}
+                    onClick={() =>
+                      updateMetaPatch({
+                        status: 'scheduled',
+                        scheduledAtBjt: schedInput.trim(),
+                      })
+                    }
+                  >
+                    {summary.meta.status === 'scheduled' ? '⏰ 更新定时' : '⏰ 标记已定时'}
+                  </button>
+                  {summary.meta.status === 'scheduled' && (
+                    <button
+                      className="btn btn-sm"
+                      onClick={() => {
+                        setSchedInput('');
+                        updateMetaPatch({
+                          status: summary.meta.draftMediaId ? 'draft_pushed' : 'draft',
+                          scheduledAtBjt: '',
+                        });
+                      }}
+                    >
+                      取消定时
+                    </button>
+                  )}
+                </div>
+                {summary.meta.status === 'scheduled' && (
+                  <div className="text-xs text-muted">
+                    定时状态不计入今日实发，待线上同步确认真实发布后自动转正
+                    {summary.meta.scheduledAtBjt ? `（预定：${summary.meta.scheduledAtBjt}）` : '（原定时时间待核实）'}。
+                  </div>
+                )}
+              </div>
+            )}
 
             {summary.meta.pushedAtBjt && (
               <div className="alert-item alert-ok">

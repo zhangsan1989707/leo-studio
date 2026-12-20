@@ -26,6 +26,11 @@ if _SCRIPTS_DIR not in sys.path:
 
 from mp.common import *  # noqa: F401,F403,E402
 from mp.common import _bjt_weekday_cn  # noqa: E402
+from core.writing_audit import (  # noqa: E402
+    audit_writing,
+    load_writing_strategy,
+    resolve_writing_profile,
+)
 from mp.cover_builder import (  # noqa: F401,E402
     _download_cover_url,
     _fit_bold_font,
@@ -53,6 +58,7 @@ def validate_article(
     meta: dict[str, Any] | None = None,
     md: str | None = None,
     art_dir: Path | None = None,
+    writing_strategy: dict[str, Any] | None = None,
 ) -> tuple[list[str], list[str], dict[str, Any]]:
     """
     静态红线质检，返回 (errors, warnings, stats)。
@@ -114,19 +120,36 @@ def validate_article(
         if re.search(pat, md):
             errors.append(msg)
 
-    # 5. 去 AI 味扫描
-    ai_hits: dict[str, int] = {}
-    for w in AI_FLAVOR_WORDS:
-        c = md.count(w)
-        if c > 0:
-            ai_hits[w] = c
-    total_ai_hits = sum(ai_hits.values())
-    if total_ai_hits >= 5:
-        hit_desc = "、".join(f"{k}×{v}" for k, v in ai_hits.items())
-        warnings.append(f"AI 味高频词偏多（共 {total_ai_hits} 次：{hit_desc}），建议去 AI 味润色")
-    elif total_ai_hits > 0:
-        hit_desc = "、".join(f"{k}×{v}" for k, v in ai_hits.items())
-        warnings.append(f"检测到少量 AI 味表达（{hit_desc}），可酌情口语化")
+    # 5. 共享人性化写作审查（开启时走 scripts/core/writing_audit.py；关闭总开关时无缝回退原有 9 词检查）
+    strategy_cfg = writing_strategy if writing_strategy is not None else load_writing_strategy()
+    sources_md_path = art_dir / "sources.md"
+    has_sources_file = sources_md_path.is_file() and bool(sources_md_path.read_text(encoding="utf-8").strip())
+    writing_audit = audit_writing(
+        "wechat",
+        title=title,
+        body_md=md,
+        meta=meta,
+        strategy=strategy_cfg,
+        has_sources_file=has_sources_file,
+    )
+    writing_profile = writing_audit.get("profile") or resolve_writing_profile("wechat", meta, strategy_cfg)
+    if writing_audit.get("enabled"):
+        errors.extend(writing_audit.get("errors") or [])
+        warnings.extend(writing_audit.get("warnings") or [])
+        total_ai_hits = int((writing_audit.get("metrics") or {}).get("aiFlavorHits", 0))
+    else:
+        ai_hits: dict[str, int] = {}
+        for w in AI_FLAVOR_WORDS:
+            c = md.count(w)
+            if c > 0:
+                ai_hits[w] = c
+        total_ai_hits = sum(ai_hits.values())
+        if total_ai_hits >= 5:
+            hit_desc = "、".join(f"{k}×{v}" for k, v in ai_hits.items())
+            warnings.append(f"AI 味高频词偏多（共 {total_ai_hits} 次：{hit_desc}），建议去 AI 味润色")
+        elif total_ai_hits > 0:
+            hit_desc = "、".join(f"{k}×{v}" for k, v in ai_hits.items())
+            warnings.append(f"检测到少量 AI 味表达（{hit_desc}），可酌情口语化")
 
     # 6. 配图密度与文件存在性校验
     md_imgs = extract_md_images(md)
@@ -248,6 +271,11 @@ def validate_article(
         "missingImages": missing_imgs,
         "aiFlavorHits": total_ai_hits,
         "dateCollisions": date_collisions,
+        "writingProfile": writing_profile,
+        "writingAuditEnabled": bool(writing_audit.get("enabled")),
+        "writingScore": writing_audit.get("score"),
+        "writingGrade": writing_audit.get("grade"),
+        "writingAudit": writing_audit,
     }
     return errors, warnings, stats
 
@@ -293,6 +321,7 @@ def derive_article_from_episode(ep_slug: str, target_slug: str | None = None) ->
         "author": "Leohang",
         "digest": str(ep.get("topic") or title)[:90],
         "template": "modern_minimal",
+        "writingProfile": resolve_writing_profile("wechat"),
         "collectionTag": DEFAULT_COLLECTION_BY_TRACK[mp_track],
         "ctaKeyword": art_slug.split("-")[0],
         "sourceUrl": "",
@@ -528,6 +557,7 @@ def migrate_legacy_dir(source_dir: Path, slug: str, track: str = "bigtech_capita
         "author": "Leohang",
         "digest": plain[:90],
         "template": "modern_minimal",
+        "writingProfile": resolve_writing_profile("wechat"),
         "collectionTag": DEFAULT_COLLECTION_BY_TRACK.get(track, "#AI与硅谷算力深度"),
         "ctaKeyword": "",
         "sourceUrl": "",
@@ -613,7 +643,12 @@ def main() -> int:
         for s in slugs:
             errs, warns, stats = validate_article(s)
             icon = "❌" if errs else ("⚠️" if warns else "✅")
-            print(f"{icon} [{s}] {stats['wordCount']} 字 · {stats['imageCount']} 图")
+            w_tag = (
+                f" · 写作 {stats['writingScore']}/{stats['writingGrade']} ({stats['writingProfile']})"
+                if stats.get("writingAuditEnabled") and stats.get("writingScore") is not None
+                else ""
+            )
+            print(f"{icon} [{s}] {stats['wordCount']} 字 · {stats['imageCount']} 图{w_tag}")
             for e in errs:
                 has_err = True
                 print(f"   ERROR: {e}")

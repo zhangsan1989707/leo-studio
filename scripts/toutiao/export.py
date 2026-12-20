@@ -311,6 +311,8 @@ def _audit_compliance(
     art_data: dict[str, Any],
     image_audit: dict[str, Any],
     cover_layout: str,
+    writing_strategy: dict[str, Any] | None = None,
+    has_sources_file: bool = False,
 ) -> dict[str, Any]:
     """Multi-dimension Toutiao compliance + editorial + visual quality gate (0-100 score)."""
     errors: list[str] = []
@@ -369,51 +371,69 @@ def _audit_compliance(
         warnings.append(f"正文字数 {word_count} 字偏多，头条建议精简到 900–1,400 字以拉高移动端完读率")
         score -= (10 if word_count > 1900 else 6)
 
-    body_paragraphs = [
-        p.strip()
-        for p in re.split(r"\n\s*\n", body_md)
-        if p.strip()
-        and not p.strip().startswith("#")
-        and not p.strip().startswith("!")
-        and not p.strip().startswith("|")
-        and not re.match(r"^([-*]|\d+[.、])\s+", p.strip())
-        and p.strip() != "---"
-    ]
-    if body_paragraphs:
-        first_para = _strip_markdown_syntax(body_paragraphs[0])
-        if any(re.search(pat, first_para) for pat in PR_OPENING_PATTERNS):
-            warnings.append("首段疑似「近日/日前/随着AI发展」式通稿开头，建议改为直给事实或真人聊天口吻")
-            score -= 7
+    # 3.5 & 4 & 5. 共享人性化写作审查（开启时走 scripts/core/writing_audit.py；关闭总开关时无缝回退原有内联逻辑）
+    from core.writing_audit import audit_writing, load_writing_strategy, resolve_writing_profile  # type: ignore
 
-    long_paras = [p for p in body_paragraphs if len(_strip_markdown_syntax(p)) > 160]
-    if long_paras:
-        warnings.append(f"有 {len(long_paras)} 个自然段超过 160 字，建议拆成 2–3 句短段，手机刷起来更轻松")
-        score -= 5
+    strategy_cfg = writing_strategy if writing_strategy is not None else load_writing_strategy()
+    writing_audit = audit_writing(
+        "toutiao",
+        title=title,
+        body_md=body_md,
+        meta=art_data,
+        strategy=strategy_cfg,
+        has_sources_file=has_sources_file,
+    )
+    writing_profile = writing_audit.get("profile") or resolve_writing_profile("toutiao", art_data, strategy_cfg)
+    if writing_audit.get("enabled"):
+        errors.extend(writing_audit.get("errors") or [])
+        warnings.extend(writing_audit.get("warnings") or [])
+        score -= int(writing_audit.get("deductions") or 0)
+    else:
+        body_paragraphs = [
+            p.strip()
+            for p in re.split(r"\n\s*\n", body_md)
+            if p.strip()
+            and not p.strip().startswith("#")
+            and not p.strip().startswith("!")
+            and not p.strip().startswith("|")
+            and not re.match(r"^([-*]|\d+[.、])\s+", p.strip())
+            and p.strip() != "---"
+        ]
+        if body_paragraphs:
+            first_para = _strip_markdown_syntax(body_paragraphs[0])
+            if any(re.search(pat, first_para) for pat in PR_OPENING_PATTERNS):
+                warnings.append("首段疑似「近日/日前/随着AI发展」式通稿开头，建议改为直给事实或真人聊天口吻")
+                score -= 7
 
-    # 4. 去 AI 味硬门禁（八股套话 / 机械排比 / 过度加粗）
-    ai_hits: list[str] = []
-    for pat, label in AI_FLAVOR_PATTERNS:
-        found = re.findall(pat, body_md)
-        if found:
-            sample = found[0] if isinstance(found[0], str) else found[0][0]
-            ai_hits.append(f"{label}「{sample[:14]}」")
-    if "首先" in body_md and "其次" in body_md and "最后" in body_md:
-        ai_hits.append("机械排比「首先/其次/最后」")
-    if "一方面" in body_md and "另一方面" in body_md:
-        ai_hits.append("机械对称「一方面/另一方面」")
-    if ai_hits:
-        warnings.append(f"去AI味提醒：命中 {len(ai_hits)} 处典型AI腔（{'、'.join(ai_hits[:4])}），建议改成口语大白话")
-        score -= min(18, 5 * len(ai_hits))
+        long_paras = [p for p in body_paragraphs if len(_strip_markdown_syntax(p)) > 160]
+        if long_paras:
+            warnings.append(f"有 {len(long_paras)} 个自然段超过 160 字，建议拆成 2–3 句短段，手机刷起来更轻松")
+            score -= 5
 
-    bold_spans = re.findall(r"\*\*[^*\n]+\*\*", body_md)
-    if len(bold_spans) > 8:
-        warnings.append(f"正文加粗达 {len(bold_spans)} 处（AI 排版味偏重），建议精简到 ≤8 处，只加粗最关键数字或结论")
-        score -= 6
+        # 4. 去 AI 味硬门禁（八股套话 / 机械排比 / 过度加粗）
+        ai_hits: list[str] = []
+        for pat, label in AI_FLAVOR_PATTERNS:
+            found = re.findall(pat, body_md)
+            if found:
+                sample = found[0] if isinstance(found[0], str) else found[0][0]
+                ai_hits.append(f"{label}「{sample[:14]}」")
+        if "首先" in body_md and "其次" in body_md and "最后" in body_md:
+            ai_hits.append("机械排比「首先/其次/最后」")
+        if "一方面" in body_md and "另一方面" in body_md:
+            ai_hits.append("机械对称「一方面/另一方面」")
+        if ai_hits:
+            warnings.append(f"去AI味提醒：命中 {len(ai_hits)} 处典型AI腔（{'、'.join(ai_hits[:4])}），建议改成口语大白话")
+            score -= min(18, 5 * len(ai_hits))
 
-    # 5. 信息密度与信源门禁
-    if not str(art_data.get("sourceUrl") or "").strip():
-        warnings.append("article.json 未填写 sourceUrl 一手信源链接，建议补齐以便核验事实")
-        score -= 4
+        bold_spans = re.findall(r"\*\*[^*\n]+\*\*", body_md)
+        if len(bold_spans) > 8:
+            warnings.append(f"正文加粗达 {len(bold_spans)} 处（AI 排版味偏重），建议精简到 ≤8 处，只加粗最关键数字或结论")
+            score -= 6
+
+        # 5. 信息密度与信源门禁
+        if not str(art_data.get("sourceUrl") or "").strip():
+            warnings.append("article.json 未填写 sourceUrl 一手信源链接，建议补齐以便核验事实")
+            score -= 4
 
     if not str(art_data.get("commentHook") or "").strip():
         warnings.append("article.json 未手写专属 commentHook（将回退通用模板），建议写带立场的口语化互动问句")
@@ -495,6 +515,9 @@ def _audit_compliance(
         "errors": errors,
         "warnings": warnings,
         "eligibleForExclusive": len(errors) == 0 and word_count >= 100,
+        "writingProfile": writing_profile,
+        "writingAuditEnabled": bool(writing_audit.get("enabled")),
+        "writingAudit": writing_audit,
     }
 
 
@@ -1259,7 +1282,17 @@ def export_toutiao_bundle(slug: str) -> dict[str, Any]:
     weitoutiao_text = _build_weitoutiao_note(title, digest, final_md, images, comment_hook)
     cover_path, cover_layout = _build_cover_16x9(slug, art_dir, art_data, out_dir)
     image_audit = _audit_images(art_dir, images, cover_path)
-    compliance = _audit_compliance(title, final_md, word_count, art_data, image_audit, cover_layout)
+    src_file = art_dir / "sources.md"
+    has_sources_file = src_file.is_file() and bool(src_file.read_text(encoding="utf-8").strip())
+    compliance = _audit_compliance(
+        title,
+        final_md,
+        word_count,
+        art_data,
+        image_audit,
+        cover_layout,
+        has_sources_file=has_sources_file,
+    )
 
     (out_dir / "article_toutiao.md").write_text(final_md, encoding="utf-8")
     (out_dir / "article_toutiao.txt").write_text(plain_text, encoding="utf-8")
@@ -1286,6 +1319,7 @@ def export_toutiao_bundle(slug: str) -> dict[str, Any]:
         "docxPath": docx_path or "",
         "docxUrl": f"/media/out-toutiao/{slug}/article_toutiao.docx" if docx_path else None,
         "commentHook": comment_hook,
+        "writingProfile": compliance.get("writingProfile", "toutiao_news_v1"),
         "qualityScore": compliance["qualityScore"],
         "qualityGrade": compliance["qualityGrade"],
         "compliance": compliance,

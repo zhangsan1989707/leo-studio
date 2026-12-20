@@ -55,7 +55,7 @@ FORBIDDEN_LEAK_PATTERNS = [
     (r"\bTODO\b", "正文中残留 TODO 占位符"),
 ]
 
-AI_FLAVOR_WORDS = [
+_DEFAULT_AI_FLAVOR_WORDS = [
     "综上所述",
     "值得注意的是",
     "本质上",
@@ -66,6 +66,21 @@ AI_FLAVOR_WORDS = [
     "显而易见",
     "归根结底",
 ]
+
+
+def _load_shared_ai_flavor_words() -> list[str]:
+    scripts_dir = str(ROOT_DIR / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    try:
+        from core.writing_audit import get_ai_cliche_words  # type: ignore
+
+        return get_ai_cliche_words()
+    except Exception:
+        return list(_DEFAULT_AI_FLAVOR_WORDS)
+
+
+AI_FLAVOR_WORDS = _load_shared_ai_flavor_words()
 
 DEFAULT_COLLECTION_BY_TRACK = {
     "bigtech_capital": "#AI与硅谷算力深度",

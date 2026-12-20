@@ -1104,7 +1104,8 @@ def _build_daily_publishing_brief(
         seen_today.add(key)
         today_items.append(rec)
 
-    # 1a. 公众号：今日已发布或已推草稿箱（严格按北京时间，优先融合实时同步指标）
+    # 1a. 公众号：今日已发布 / 今日定时待发 / 已推草稿箱（严格按北京时间，线上真实记录为最高权威）
+    future_cutoff_bjt = (now_bjt + timedelta(minutes=15)).strftime("%Y-%m-%d %H:%M")
     mp_meta = plat_lookup.get("wechat_mp", {"shortName": "公众号", "color": "#f5c518"})
     mp_live_by_slug = {
         str(it.get("slug")): it
@@ -1116,21 +1117,54 @@ def _build_daily_publishing_brief(
         status = str(am.get("status") or "draft")
         live_it = mp_live_by_slug.get(art["slug"])
         live_pub_bjt = _bjt_date_from_str(str((live_it or {}).get("publishedAt") or ""), assume_bjt=True)
-        pub_bjt = _bjt_date_from_str(str(am.get("publishedAtBjt") or ""), assume_bjt=True)
+        pub_raw = str(am.get("publishedAtBjt") or "").strip()
+        pub_bjt = _bjt_date_from_str(pub_raw, assume_bjt=True)
         push_bjt = _bjt_date_from_str(str(am.get("pushedAtBjt") or ""), assume_bjt=True)
+        sched_at_raw = str(am.get("scheduledAtBjt") or "").strip()
+        sched_at_bjt = _bjt_date_from_str(sched_at_raw, assume_bjt=True)
         sched_bjt = str(art.get("scheduleDateBjt") or "").strip()
-        # 线上真实发布时间（live_pub_bjt）为最高权威，避免本地误标日期覆盖昨日已发文章
+        # 线上真实发布时间（live_pub_bjt）为最高权威；绝不凭定时到点自动转正
+        is_pub_today = False
+        is_sched_today = False
         if live_pub_bjt:
             is_pub_today = (live_pub_bjt == today_bjt)
-        else:
-            is_pub_today = (status == "published" and (pub_bjt == today_bjt or sched_bjt == today_bjt))
-        is_push_today = (not is_pub_today) and (not live_pub_bjt) and (status == "draft_pushed" and (sched_bjt == today_bjt or (not sched_bjt and push_bjt == today_bjt)))
-        if is_pub_today or is_push_today:
+        elif status == "scheduled":
+            is_sched_today = bool(sched_at_bjt and sched_at_bjt == today_bjt)
+        elif status == "published":
+            is_future_local = (
+                len(pub_raw) >= 16
+                and pub_raw[4] == "-"
+                and pub_raw[10] == " "
+                and pub_raw[:16] > future_cutoff_bjt
+            )
+            if is_future_local:
+                is_sched_today = (pub_bjt == today_bjt)
+            else:
+                is_pub_today = (pub_bjt == today_bjt or sched_bjt == today_bjt)
+        is_push_today = (
+            (not is_pub_today)
+            and (not is_sched_today)
+            and (not live_pub_bjt)
+            and (status == "draft_pushed" and (sched_bjt == today_bjt or (not sched_bjt and push_bjt == today_bjt)))
+        )
+        if is_pub_today or is_sched_today or is_push_today:
             cat = _normalize_category(art.get("track"), art.get("title", ""))
             m = am.get("metrics") or {}
             views = (live_it or {}).get("views")
             if views is None:
                 views = _safe_int(m.get("views7d") if m.get("views7d") is not None else m.get("views48h"))
+            if is_pub_today:
+                rec_st = "published"
+                rec_lbl = "已发布"
+                rec_time = str((live_it or {}).get("publishedAt") or pub_raw or f"{today_bjt} {art.get('scheduleSlotBjt') or ''}").strip()
+            elif is_sched_today:
+                rec_st = "scheduled"
+                rec_lbl = "今日定时待发"
+                rec_time = str(sched_at_raw or pub_raw or today_bjt).strip()
+            else:
+                rec_st = "draft_pushed"
+                rec_lbl = "已推草稿箱"
+                rec_time = str(am.get("pushedAtBjt") or f"{today_bjt} {art.get('scheduleSlotBjt') or ''}").strip()
             _add_today({
                 "platform": "wechat_mp",
                 "platformName": mp_meta["shortName"],
@@ -1141,17 +1175,29 @@ def _build_daily_publishing_brief(
                 "title": (live_it or {}).get("title") or art.get("title") or art["slug"],
                 "category": cat,
                 "categoryColor": CATEGORY_COLORS.get(cat, "#94a3b8"),
-                "publishedAt": str((live_it or {}).get("publishedAt") or am.get("publishedAtBjt") or am.get("pushedAtBjt") or f"{today_bjt} {art.get('scheduleSlotBjt') or ''}").strip(),
-                "status": "published" if is_pub_today else "draft_pushed",
-                "statusLabel": "已发布" if is_pub_today else "已推草稿箱",
+                "publishedAt": rec_time,
+                "status": rec_st,
+                "statusLabel": rec_lbl,
                 "coverUrl": (art.get("build") or {}).get("coverUrl") or (live_it or {}).get("coverUrl"),
-                "views": views,
-                "likes": (live_it or {}).get("likes"),
-                "interactions": (live_it or {}).get("interactions"),
+                "views": views if is_pub_today else None,
+                "likes": (live_it or {}).get("likes") if is_pub_today else None,
+                "interactions": (live_it or {}).get("interactions") if is_pub_today else None,
             })
 
+    def _is_toutiao_weitoutiao(rec: dict[str, Any]) -> bool:
+        if rec.get("platform") != "toutiao":
+            return False
+        ctype = str(rec.get("contentType") or "").strip().lower()
+        tdesc = str(rec.get("typeDesc") or "").strip()
+        title = str(rec.get("title") or "").strip()
+        return (
+            ctype == "weitoutiao"
+            or tdesc == "微头条"
+            or bool(rec.get("isGeneratedFromArticle"))
+            or title.startswith("[微头条]")
+        )
+
     # 1b. 统一作品列表中今日发布的条目（全平台，含公众号未关联本地草稿的今日线上文章）
-    future_cutoff_bjt = (now_bjt + timedelta(minutes=15)).strftime("%Y-%m-%d %H:%M")
     for it in all_items:
         pid = it["platform"]
         pub_at = str(it.get("publishedAt") or it.get("publishedDate") or "").strip()
@@ -1165,6 +1211,7 @@ def _build_daily_publishing_brief(
         if len(pub_at) >= 16 and pub_at[4] == "-" and pub_at[10] == " " and pub_at[:16] > future_cutoff_bjt:
             continue
         pm = plat_lookup.get(pid, {"shortName": pid, "color": "#94a3b8"})
+        is_wtt = _is_toutiao_weitoutiao(it)
         _add_today({
             "platform": pid,
             "platformName": pm["shortName"],
@@ -1172,12 +1219,14 @@ def _build_daily_publishing_brief(
             "id": it["id"],
             "slug": it.get("slug") or "",
             "linkType": it.get("linkType") or "",
+            "contentType": "weitoutiao" if is_wtt else (str(it.get("contentType") or "article") if pid == "toutiao" else ""),
+            "countsTowardQuota": (not is_wtt),
             "title": it.get("title") or it["id"],
             "category": it.get("category") or "其他",
             "categoryColor": it.get("categoryColor") or "#94a3b8",
             "publishedAt": pub_at,
             "status": "published",
-            "statusLabel": "已发布",
+            "statusLabel": "微头条 · 已发布" if is_wtt else "已发布",
             "coverUrl": it.get("coverUrl"),
             "views": it.get("views"),
             "likes": it.get("likes"),
@@ -1216,26 +1265,97 @@ def _build_daily_publishing_brief(
             "interactions": None,
         })
 
-    # 1d. 头条号：今日已发布文章（独立目录 toutiao_articles/）
+    # 1c2. 抖音 & 微信视频号：本地手动标记为「已定时」且预定在今天的剧集（绝不计入今日实发）
+    wx_meta_plat = plat_lookup.get("wechat_channels", {"shortName": "视频号", "color": "#34c78a"})
+    for ep in episodes:
+        ep_slug = ep["dirSlug"]
+        ep_plats = ((ep.get("meta") or {}).get("platforms") or {})
+        for ep_key, dash_pid, p_meta in (
+            ("douyin", "douyin", dy_meta),
+            ("wechat", "wechat_channels", wx_meta_plat),
+        ):
+            pm_ep = ep_plats.get(ep_key) or {}
+            if not bool(pm_ep.get("scheduled")) or bool(pm_ep.get("published")):
+                continue
+            sched_raw = str(pm_ep.get("scheduledAt") or "").strip()
+            sched_bjt = _bjt_date_from_str(sched_raw, assume_bjt=True)
+            if not (sched_bjt and sched_bjt == today_bjt):
+                continue
+            title = ep.get("title") or ep_slug
+            cat = _normalize_category(ep.get("contentTrack"), title, ep.get("pipeline", ""))
+            _add_today({
+                "platform": dash_pid,
+                "platformName": p_meta["shortName"],
+                "platformColor": p_meta["color"],
+                "id": f"{'dy' if dash_pid == 'douyin' else 'wx'}_sched_{ep_slug}",
+                "slug": ep_slug,
+                "linkType": "episode",
+                "title": title,
+                "category": cat,
+                "categoryColor": CATEGORY_COLORS.get(cat, "#94a3b8"),
+                "publishedAt": sched_raw,
+                "status": "scheduled",
+                "statusLabel": "今日定时待发",
+                "coverUrl": (ep.get("render") or {}).get("coverUrl"),
+                "views": None,
+                "likes": None,
+                "interactions": None,
+            })
+
+    # 1d. 头条号：今日已发布 / 今日定时待发文章（独立目录 toutiao_articles/）
+    # 铁律：绝不因定时时间已到就自动算作已发布，必须以头条线上真实发布记录为准
     tt_meta_plat = plat_lookup.get("toutiao", {"shortName": "头条", "color": "#ef4444"})
     tt_live_by_slug = {
         str(it.get("slug")): it
         for it in all_items
-        if it.get("platform") == "toutiao" and it.get("slug")
+        if it.get("platform") == "toutiao" and it.get("slug") and not _is_toutiao_weitoutiao(it)
     }
     for art in tt_articles:
         tm = art.get("meta") or {}
         status = str(tm.get("status") or "draft")
         live_it = tt_live_by_slug.get(art["slug"])
-        pub_bjt = _bjt_date_from_str(str(tm.get("publishedAtBjt") or ""), assume_bjt=True)
         live_pub_bjt = _bjt_date_from_str(str((live_it or {}).get("publishedAt") or ""), assume_bjt=True)
-        is_tt_pub_today = (live_pub_bjt == today_bjt) if live_pub_bjt else (status == "published" and pub_bjt == today_bjt)
-        if is_tt_pub_today:
+        pub_raw = str(tm.get("publishedAtBjt") or "").strip()
+        pub_bjt = _bjt_date_from_str(pub_raw, assume_bjt=True)
+        sched_raw = str(tm.get("scheduledAtBjt") or "").strip()
+        sched_bjt = _bjt_date_from_str(sched_raw, assume_bjt=True)
+        tt_ctype = str(tm.get("contentType") or "article").strip().lower()
+        is_local_wtt = (tt_ctype == "weitoutiao")
+
+        is_tt_pub_today = False
+        is_tt_sched_today = False
+        if live_pub_bjt:
+            is_tt_pub_today = (live_pub_bjt == today_bjt)
+        elif status == "scheduled":
+            # 仅当定时在今天时以 scheduled 展示（不计入今日实发）；定时在明天/未来或时间待核实时不计入今天
+            is_tt_sched_today = bool(sched_bjt and sched_bjt == today_bjt)
+        elif status == "published":
+            # 兜底：若本地手动填了未来时间戳，降级按定时处理，绝不提前计入实发
+            is_future_local = (
+                len(pub_raw) >= 16
+                and pub_raw[4] == "-"
+                and pub_raw[10] == " "
+                and pub_raw[:16] > future_cutoff_bjt
+            )
+            if is_future_local:
+                is_tt_sched_today = (pub_bjt == today_bjt)
+            else:
+                is_tt_pub_today = (pub_bjt == today_bjt)
+
+        if is_tt_pub_today or is_tt_sched_today:
             cat = _normalize_category(art.get("track"), art.get("title", ""))
             m = tm.get("metrics") or {}
             views = (live_it or {}).get("views")
             if views is None:
                 views = _safe_int(m.get("views"))
+            if is_tt_pub_today:
+                rec_status = "published"
+                rec_label = "微头条 · 已发布" if is_local_wtt else "已发布"
+                rec_time = str((live_it or {}).get("publishedAt") or pub_raw or today_bjt).strip()
+            else:
+                rec_status = "scheduled"
+                rec_label = "今日定时待发"
+                rec_time = str(sched_raw or pub_raw or today_bjt).strip()
             _add_today({
                 "platform": "toutiao",
                 "platformName": tt_meta_plat["shortName"],
@@ -1243,16 +1363,18 @@ def _build_daily_publishing_brief(
                 "id": f"tt_{art['slug']}",
                 "slug": art["slug"],
                 "linkType": "toutiao",
+                "contentType": "weitoutiao" if is_local_wtt else "article",
+                "countsTowardQuota": (not is_local_wtt),
                 "title": (live_it or {}).get("title") or art.get("title") or art["slug"],
                 "category": cat,
                 "categoryColor": CATEGORY_COLORS.get(cat, "#94a3b8"),
-                "publishedAt": str((live_it or {}).get("publishedAt") or tm.get("publishedAtBjt") or today_bjt).strip(),
-                "status": "published",
-                "statusLabel": "已发布",
+                "publishedAt": rec_time,
+                "status": rec_status,
+                "statusLabel": rec_label,
                 "coverUrl": art.get("coverUrl") or (live_it or {}).get("coverUrl"),
-                "views": views,
-                "likes": (live_it or {}).get("likes"),
-                "interactions": (live_it or {}).get("interactions"),
+                "views": views if is_tt_pub_today else None,
+                "likes": (live_it or {}).get("likes") if is_tt_pub_today else None,
+                "interactions": (live_it or {}).get("interactions") if is_tt_pub_today else None,
             })
 
     scoped_today_items = today_items if active_filter == "all" else [x for x in today_items if x["platform"] == active_filter]
@@ -1310,7 +1432,7 @@ def _build_daily_publishing_brief(
     for p in platforms:
         pid = p["id"]
         p_items = [x for x in today_items if x["platform"] == pid]
-        pub_cnt = sum(1 for x in p_items if x["status"] == "published")
+        pub_cnt = sum(1 for x in p_items if x["status"] == "published" and x.get("countsTowardQuota", True))
         draft_cnt = sum(1 for x in p_items if x["status"] == "draft_pushed")
         sched_cnt = sum(1 for x in p_items if x["status"] == "scheduled")
         today_counts_by_plat[pid] = (pub_cnt, draft_cnt, sched_cnt)
@@ -1502,6 +1624,11 @@ def _build_daily_publishing_brief(
                 reasons.append("；".join(w_hits[:2]))
             if (ep.get("validation") or {}).get("status") == "ok":
                 sc += 8.0
+            dy_plat_meta = (((ep.get("meta") or {}).get("platforms") or {}).get("douyin") or {})
+            is_dy_sched = bool(dy_plat_meta.get("scheduled")) and not bool(dy_plat_meta.get("published"))
+            dy_sched_at = str(dy_plat_meta.get("scheduledAt") or "").strip()
+            if is_dy_sched:
+                reasons.insert(0, f"已在抖音标记定时（{dy_sched_at or '原定时时间待核实'}，待线上同步确认实发）")
             dy_cands.append({
                 "kind": "episode",
                 "slug": slug,
@@ -1509,15 +1636,15 @@ def _build_daily_publishing_brief(
                 "category": cat,
                 "categoryColor": CATEGORY_COLORS.get(cat, "#94a3b8"),
                 "coverUrl": render.get("coverUrl"),
-                "readiness": "ready" if is_ready else ("stale" if is_stale else ("needs_asset" if c_state == "needs_asset" else "needs_render")),
-                "readinessLabel": "成片就绪·可直接发" if is_ready else ("成片待更新" if is_stale else ("待补齐封面" if c_state == "needs_asset" else "脚本待渲染")),
+                "readiness": "scheduled" if is_dy_sched else ("ready" if is_ready else ("stale" if is_stale else ("needs_asset" if c_state == "needs_asset" else "needs_render"))),
+                "readinessLabel": "已定时·待线上确认" if is_dy_sched else ("成片就绪·可直接发" if is_ready else ("成片待更新" if is_stale else ("待补齐封面" if c_state == "needs_asset" else "脚本待渲染"))),
                 "candidateState": c_state,
                 "score": round(sc, 1),
                 "reasons": reasons[:3],
                 "tip": dy_bounce_tip,
-                "actionType": "open_episode_publish" if is_ready else "open_episode_script",
-                "actionLabel": "去发布" if is_ready else ("重新渲染" if is_stale else "去渲染"),
-                "scheduledAt": "",
+                "actionType": "open_episode_publish" if (is_ready or is_dy_sched) else "open_episode_script",
+                "actionLabel": "查看定时" if is_dy_sched else ("去发布" if is_ready else ("重新渲染" if is_stale else "去渲染")),
+                "scheduledAt": dy_sched_at,
                 "_mtime": float(render.get("finalMtime") or 0),
             })
 
@@ -1738,6 +1865,12 @@ def _build_daily_publishing_brief(
                 })
                 continue
 
+            wx_plat_meta = ((meta.get("platforms") or {}).get("wechat") or {})
+            is_wx_sched = bool(wx_plat_meta.get("scheduled")) and not bool(wx_plat_meta.get("published"))
+            wx_sched_at = str(wx_plat_meta.get("scheduledAt") or "").strip()
+            if is_wx_sched:
+                reasons.insert(0, f"已在视频号标记定时（{wx_sched_at or '原定时时间待核实'}，待线上同步确认实发）")
+
             if is_distill_style:
                 if theme == "cinematic_essay" or track == "cinematic_essay":
                     sc += 42.0
@@ -1757,15 +1890,15 @@ def _build_daily_publishing_brief(
                     "category": "情感视觉" if theme in ("cinematic_essay", "geo_poetry") else cat,
                     "categoryColor": CATEGORY_COLORS.get("情感视觉" if theme in ("cinematic_essay", "geo_poetry") else cat, "#94a3b8"),
                     "coverUrl": render.get("coverUrl"),
-                    "readiness": "ready" if is_ready else ("stale" if is_stale else ("needs_asset" if c_state == "needs_asset" else "needs_render")),
-                    "readinessLabel": "成片就绪·可直接发" if is_ready else ("成片待更新" if is_stale else ("待补齐封面" if c_state == "needs_asset" else "脚本待渲染")),
+                    "readiness": "scheduled" if is_wx_sched else ("ready" if is_ready else ("stale" if is_stale else ("needs_asset" if c_state == "needs_asset" else "needs_render"))),
+                    "readinessLabel": "已定时·待线上确认" if is_wx_sched else ("成片就绪·可直接发" if is_ready else ("成片待更新" if is_stale else ("待补齐封面" if c_state == "needs_asset" else "脚本待渲染"))),
                     "candidateState": c_state,
                     "score": round(sc, 1),
                     "reasons": reasons[:3],
                     "tip": wx_distill_tip,
-                    "actionType": "open_episode_publish" if is_ready else "open_episode_script",
-                    "actionLabel": "去发布" if is_ready else ("重新渲染" if is_stale else "去渲染"),
-                    "scheduledAt": "",
+                    "actionType": "open_episode_publish" if (is_ready or is_wx_sched) else "open_episode_script",
+                    "actionLabel": "查看定时" if is_wx_sched else ("去发布" if is_ready else ("重新渲染" if is_stale else "去渲染")),
+                    "scheduledAt": wx_sched_at,
                     "_mtime": float(render.get("finalMtime") or 0),
                 })
             else:
@@ -1787,15 +1920,15 @@ def _build_daily_publishing_brief(
                     "category": cat,
                     "categoryColor": CATEGORY_COLORS.get(cat, "#94a3b8"),
                     "coverUrl": render.get("coverUrl"),
-                    "readiness": "ready" if is_ready else ("stale" if is_stale else ("needs_asset" if c_state == "needs_asset" else "needs_render")),
-                    "readinessLabel": "成片就绪·可直接发" if is_ready else ("成片待更新" if is_stale else ("待补齐封面" if c_state == "needs_asset" else "脚本待渲染")),
+                    "readiness": "scheduled" if is_wx_sched else ("ready" if is_ready else ("stale" if is_stale else ("needs_asset" if c_state == "needs_asset" else "needs_render"))),
+                    "readinessLabel": "已定时·待线上确认" if is_wx_sched else ("成片就绪·可直接发" if is_ready else ("成片待更新" if is_stale else ("待补齐封面" if c_state == "needs_asset" else "脚本待渲染"))),
                     "candidateState": c_state,
                     "score": round(sc, 1),
                     "reasons": reasons[:3],
                     "tip": wx_hot_tip,
-                    "actionType": "open_episode_publish" if is_ready else "open_episode_script",
-                    "actionLabel": "去发布" if is_ready else ("重新渲染" if is_stale else "去渲染"),
-                    "scheduledAt": "",
+                    "actionType": "open_episode_publish" if (is_ready or is_wx_sched) else "open_episode_script",
+                    "actionLabel": "查看定时" if is_wx_sched else ("去发布" if is_ready else ("重新渲染" if is_stale else "去渲染")),
+                    "scheduledAt": wx_sched_at,
                     "_mtime": float(render.get("finalMtime") or 0),
                 })
 
@@ -1961,12 +2094,15 @@ def _build_daily_publishing_brief(
                 continue
             if _is_dismissed("wechat_mp", art.get("slug") or "", art.get("title") or ""):
                 continue
-            sched_bjt = str(art.get("scheduleDateBjt") or "").strip()
+            sched_at_meta = str(am.get("scheduledAtBjt") or "").strip()
+            sched_date_meta = _bjt_date_from_str(sched_at_meta, assume_bjt=True)
+            sched_bjt = sched_date_meta or str(art.get("scheduleDateBjt") or "").strip()
             build = art.get("build") or {}
             has_html = bool(build.get("hasHtml"))
             has_cover = bool(build.get("hasCover"))
             is_pushed = (st == "draft_pushed")
-            if is_pushed or has_html:
+            is_mp_scheduled = (st == "scheduled")
+            if is_pushed or has_html or is_mp_scheduled:
                 ready_mp_count += 1
 
             is_sched_target = (sched_bjt == mp_target_date)
@@ -1992,7 +2128,12 @@ def _build_daily_publishing_brief(
 
             sc = 0.0
             reasons: list[str] = []
-            if is_sched_target:
+            if is_mp_scheduled:
+                sc += 140.0
+                readiness = "scheduled"
+                readiness_label = "已定时·待线上确认"
+                reasons.append(f"已在公众号标记定时（{sched_at_meta or '原定时时间待核实'}，待线上同步确认实发）")
+            elif is_sched_target:
                 sc += 180.0
                 slot = art.get("scheduleSlotBjt") or "08:30"
                 day_word = "今日" if mp_target_day == "today" else "明日"
@@ -2001,21 +2142,22 @@ def _build_daily_publishing_brief(
                 sc -= 60.0
                 reasons.append(f"排期为今日（{today_bjt}），请勿跨日重复推送")
 
-            if is_pushed:
-                sc += 130.0
-                readiness = "scheduled" if is_sched_target else "ready"
-                readiness_label = "已推草稿箱·待群发"
-                reasons.append("已推送到微信草稿箱，后台可直接定时/群发")
-            elif has_html:
-                sc += 100.0
-                readiness = "scheduled" if is_sched_target else "ready"
-                readiness_label = "HTML就绪·待推草稿"
-                reasons.append("排版 HTML 已生成" + (" + 封面齐全" if has_cover else "，缺封面"))
-            else:
-                sc += 40.0
-                readiness = "needs_build"
-                readiness_label = "草稿待排版"
-                reasons.append("正文草稿待编译排版（build_html）")
+            if not is_mp_scheduled:
+                if is_pushed:
+                    sc += 130.0
+                    readiness = "scheduled" if is_sched_target else "ready"
+                    readiness_label = "已推草稿箱·待群发"
+                    reasons.append("已推送到微信草稿箱，后台可直接定时/群发")
+                elif has_html:
+                    sc += 100.0
+                    readiness = "scheduled" if is_sched_target else "ready"
+                    readiness_label = "HTML就绪·待推草稿"
+                    reasons.append("排版 HTML 已生成" + (" + 封面齐全" if has_cover else "，缺封面"))
+                else:
+                    sc += 40.0
+                    readiness = "needs_build"
+                    readiness_label = "草稿待排版"
+                    reasons.append("正文草稿待编译排版（build_html）")
 
             has_crisis = bool(_MP_VIRAL_CRISIS_RE.search(title)) or any(k in title_low for k in _MP_CRISIS_KEYWORDS)
             has_bigtech = any(k in title_low for k in _MP_BIGTECH_ENTITIES)
@@ -2074,9 +2216,9 @@ def _build_daily_publishing_brief(
                 "score": round(sc, 1),
                 "reasons": reasons[:3],
                 "tip": mp_tip,
-                "actionType": "open_article_publish" if (is_pushed or has_html) else "open_article_edit",
-                "actionLabel": "去推送/群发" if (is_pushed or has_html) else "去编辑排版",
-                "scheduledAt": f"{sched_bjt} {art.get('scheduleSlotBjt') or ''}".strip() if sched_bjt else "",
+                "actionType": "open_article_publish" if (is_pushed or has_html or is_mp_scheduled) else "open_article_edit",
+                "actionLabel": "查看定时" if is_mp_scheduled else ("去推送/群发" if (is_pushed or has_html) else "去编辑排版"),
+                "scheduledAt": sched_at_meta or (f"{sched_bjt} {art.get('scheduleSlotBjt') or ''}".strip() if sched_bjt else ""),
             }
             if is_tech:
                 tech_cands.append(cand)
@@ -2160,21 +2302,32 @@ def _build_daily_publishing_brief(
                 continue
             if _is_dismissed("toutiao", art.get("slug") or "", art.get("title") or ""):
                 continue
+            is_scheduled = (st == "scheduled")
             has_bundle = bool(art.get("hasBundle"))
-            if has_bundle:
+            if has_bundle or is_scheduled:
                 ready_tt_count += 1
             title = art.get("title") or art["slug"]
             track = str(art.get("track") or "bigtech_capital")
             cat = _normalize_category(track, title)
-            sched_bjt = str(art.get("scheduleDateBjt") or "").strip()
-            sc = 110.0 if has_bundle else 65.0
+            sched_at_meta = str(tm.get("scheduledAtBjt") or "").strip()
+            sched_date_meta = _bjt_date_from_str(sched_at_meta, assume_bjt=True)
+            sched_bjt = sched_date_meta or str(art.get("scheduleDateBjt") or "").strip()
+            sc = 110.0 if (has_bundle or is_scheduled) else 65.0
             reasons: list[str] = []
-            if sched_bjt == tt_target_date:
+            if is_scheduled:
+                if sched_date_meta == tt_target_date:
+                    sc += 120.0
+                    reasons.append(f"已在头条定时发布（{sched_at_meta}）")
+                elif sched_at_meta:
+                    reasons.append(f"已在头条定时（{sched_at_meta}，待线上同步确认实发）")
+                else:
+                    reasons.append("已标记头条定时（原定时时间待核实，待线上同步确认实发）")
+            elif sched_bjt == tt_target_date:
                 sc += 60.0
                 reasons.append(f"已排期北京时间 {tt_target_date}")
             if has_bundle:
                 reasons.append("独立头条发布包已导出（含 16:9 封面与 .docx）")
-            else:
+            elif not is_scheduled:
                 reasons.append("独立草稿已建档，去头条工作台一键质检导出即可发")
             if tm.get("claimExclusive"):
                 sc += 12.0
@@ -2188,14 +2341,14 @@ def _build_daily_publishing_brief(
                 "category": cat,
                 "categoryColor": CATEGORY_COLORS.get(cat, "#94a3b8"),
                 "coverUrl": art.get("coverUrl"),
-                "readiness": "ready" if has_bundle else "needs_build",
-                "readinessLabel": "发布包就绪·可直接发" if has_bundle else "草稿待导出",
+                "readiness": "scheduled" if is_scheduled else ("ready" if has_bundle else "needs_build"),
+                "readinessLabel": ("已定时·待线上确认" if is_scheduled else ("发布包就绪·可直接发" if has_bundle else "草稿待导出")),
                 "score": round(sc, 1),
                 "reasons": reasons[:3],
                 "tip": "勾选原创 + 头条首发 + AI辅助创作；发布后顺手发 1 条微头条导流，零标题党零外链",
                 "actionType": "open_toutiao",
                 "actionLabel": "去头条工作台",
-                "scheduledAt": sched_bjt,
+                "scheduledAt": sched_at_meta or sched_bjt,
             })
         tt_cands.sort(key=lambda x: x["score"], reverse=True)
         tt_dec = _decision_for("toutiao")

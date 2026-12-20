@@ -79,6 +79,16 @@ export const PublishTab: React.FC<Props> = ({
   const [forceTts, setForceTts] = useState(false);
   const [confirmPublish, setConfirmPublish] = useState(false);
   const [rebuildingPub, setRebuildingPub] = useState(false);
+  const [schedInputs, setSchedInputs] = useState<Record<'douyin' | 'wechat', string>>({
+    douyin: metaDraft.platforms.douyin.scheduledAt || '',
+    wechat: metaDraft.platforms.wechat.scheduledAt || '',
+  });
+  React.useEffect(() => {
+    setSchedInputs({
+      douyin: metaDraft.platforms.douyin.scheduledAt || '',
+      wechat: metaDraft.platforms.wechat.scheduledAt || '',
+    });
+  }, [slug, metaDraft.platforms.douyin.scheduledAt, metaDraft.platforms.wechat.scheduledAt]);
 
   const summary = detail.summary;
   const isDocu = summary.pipeline === 'docu';
@@ -267,10 +277,20 @@ export const PublishTab: React.FC<Props> = ({
           <div className="form-grid-2">
             {([['douyin', '抖音 (Douyin)'], ['wechat', '微信视频号 (WeChat Channels)']] as const).map(([plat, label]) => {
               const p = metaDraft.platforms[plat];
+              const isSched = Boolean(p.scheduled) && !p.published;
               return (
                 <div className="card-subtle flex-col gap-8" key={plat}>
-                  <div className="flex justify-between items-center">
-                    <strong>{label}</strong>
+                  <div className="flex justify-between items-center gap-8 flex-wrap">
+                    <div className="flex items-center gap-6">
+                      <strong>{label}</strong>
+                      {p.published ? (
+                        <span className="badge badge-ok">已发布</span>
+                      ) : isSched ? (
+                        <span className="badge badge-warn">已定时</span>
+                      ) : (
+                        <span className="badge badge-neutral">未发布</span>
+                      )}
+                    </div>
                     <button
                       className={`btn btn-sm ${p.published ? 'btn-green' : ''}`}
                       onClick={() => {
@@ -278,13 +298,83 @@ export const PublishTab: React.FC<Props> = ({
                         const today = new Date().toISOString().slice(0, 10);
                         onSaveMeta({
                           ...metaDraft,
-                          platforms: { ...metaDraft.platforms, [plat]: { ...p, published: nextPub, publishedAt: nextPub ? p.publishedAt || today : '' } },
+                          platforms: {
+                            ...metaDraft.platforms,
+                            [plat]: {
+                              ...p,
+                              published: nextPub,
+                              publishedAt: nextPub ? p.publishedAt || today : '',
+                              scheduled: nextPub ? false : p.scheduled,
+                              scheduledAt: nextPub ? '' : p.scheduledAt,
+                            },
+                          },
                         });
                       }}
                     >
                       {p.published ? '✅ 已发布' : '标记为已发布'}
                     </button>
                   </div>
+
+                  {!p.published && (
+                    <div className="flex-col gap-6">
+                      <div className="flex gap-6 items-center flex-wrap">
+                        <input
+                          className="input input-compact"
+                          style={{ flex: 1, minWidth: 160 }}
+                          placeholder="定时时间，如 2026-12-20 10:30（留空则待核实）"
+                          value={schedInputs[plat] || ''}
+                          onChange={(e) => setSchedInputs((prev) => ({ ...prev, [plat]: e.target.value }))}
+                        />
+                        <button
+                          className={`btn btn-sm ${isSched ? 'btn-primary' : ''}`}
+                          onClick={() =>
+                            onSaveMeta({
+                              ...metaDraft,
+                              platforms: {
+                                ...metaDraft.platforms,
+                                [plat]: {
+                                  ...p,
+                                  published: false,
+                                  publishedAt: '',
+                                  scheduled: true,
+                                  scheduledAt: (schedInputs[plat] || '').trim(),
+                                },
+                              },
+                            })
+                          }
+                        >
+                          {isSched ? '⏰ 更新定时' : '⏰ 标记已定时'}
+                        </button>
+                        {isSched && (
+                          <button
+                            className="btn btn-sm"
+                            onClick={() => {
+                              setSchedInputs((prev) => ({ ...prev, [plat]: '' }));
+                              onSaveMeta({
+                                ...metaDraft,
+                                platforms: {
+                                  ...metaDraft.platforms,
+                                  [plat]: {
+                                    ...p,
+                                    scheduled: false,
+                                    scheduledAt: '',
+                                  },
+                                },
+                              });
+                            }}
+                          >
+                            取消定时
+                          </button>
+                        )}
+                      </div>
+                      {isSched && (
+                        <div className="text-xs text-muted">
+                          定时状态不计入今日实发，待线上同步确认真实发布后自动转正{p.scheduledAt ? `（预定：${p.scheduledAt}）` : '（原定时时间待核实）'}。
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   <div className="form-grid-2">
                     <input
                       type="date"

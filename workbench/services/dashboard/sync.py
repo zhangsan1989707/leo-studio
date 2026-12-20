@@ -475,7 +475,7 @@ def _collect_unified_items(
         dm = metrics.get("douyin") or {}
         dp = plats.get("douyin") or {}
         has_dy_data = any(dm.get(k) is not None for k in ("views", "likes", "comments", "shares", "completionRate"))
-        allow_dy_fallback = has_dy_data if dy_is_full_browser else (bool(dp.get("published")) or has_dy_data)
+        allow_dy_fallback = has_dy_data if dy_is_full_browser else ((bool(dp.get("published")) and not bool(dp.get("scheduled"))) or has_dy_data)
         if slug not in matched_ep_slugs_for_dy and allow_dy_fallback:
             pub_at = str(dp.get("publishedAt") or "")
             if not pub_at and (ep.get("render") or {}).get("finalMtime"):
@@ -504,7 +504,7 @@ def _collect_unified_items(
         wp = plats.get("wechat") or {}
         has_wx_data = any(wm.get(k) is not None for k in ("views", "likes", "comments", "shares", "completionRate"))
         is_wx_primary = ep.get("primaryPlatform") == "wechat" or "wechat" in (ep.get("targetPlatforms") or [])
-        allow_wx_fallback = has_wx_data if wx_is_full_browser else (bool(wp.get("published")) or has_wx_data or (is_wx_primary and (ep.get("render") or {}).get("outBucket") == "published"))
+        allow_wx_fallback = has_wx_data if wx_is_full_browser else ((bool(wp.get("published")) and not bool(wp.get("scheduled"))) or has_wx_data or (is_wx_primary and (ep.get("render") or {}).get("outBucket") == "published" and not bool(wp.get("scheduled"))))
         if slug not in matched_ep_slugs_for_wx and allow_wx_fallback:
             pub_at = str(wp.get("publishedAt") or "")
             if not pub_at and (ep.get("render") or {}).get("finalMtime"):
@@ -595,15 +595,26 @@ def _collect_unified_items(
 
     # 2b. Toutiao (头条号独立目录 toutiao_articles/，与公众号 articles/ 物理隔离)
     tt_articles = list_toutiao_articles_for_dashboard(ws_meta)
+    tt_by_platform_id = {
+        str((a.get("meta") or {}).get("platformItemId") or "").strip(): a
+        for a in tt_articles
+        if str((a.get("meta") or {}).get("platformItemId") or "").strip()
+    }
     tt_cache = live_cache.get("toutiao") or {}
     tt_live_items = tt_cache.get("items") or []
     matched_tt_slugs: set[str] = set()
     for raw in tt_live_items:
         if _is_unpublished_live_item(raw, now_bjt_cutoff):
             continue
-        is_wtt = bool(raw.get("isGeneratedFromArticle")) or str(raw.get("contentType") or "") == "weitoutiao"
-        art = None if is_wtt else _match_article_for_mp(str(raw.get("title") or ""), tt_articles)
+        is_wtt = (
+            bool(raw.get("isGeneratedFromArticle"))
+            or str(raw.get("contentType") or "").lower() == "weitoutiao"
+            or str(raw.get("typeDesc") or "") == "微头条"
+        )
+        ext_id = str(raw.get("externalId") or "").strip()
+        art = None if is_wtt else (tt_by_platform_id.get(ext_id) or _match_article_for_mp(str(raw.get("title") or ""), tt_articles))
         patch = dict(raw)
+        patch["contentType"] = "weitoutiao" if is_wtt else (str(raw.get("contentType") or "article").strip() or "article")
         if not patch.get("updatedAt") and tt_cache.get("syncedAt"):
             patch["updatedAt"] = tt_cache["syncedAt"]
         if art and art["slug"] not in matched_tt_slugs:
@@ -638,6 +649,7 @@ def _collect_unified_items(
             v is not None
             for v in (views, tm.get("likes"), tm.get("comments"), tm.get("shares"), tm.get("collects"), tm.get("coverCtr"), tm.get("revenueYuan"), tm.get("rpm"))
         )
+        # scheduled / draft / exported 未在线上确认发布前绝不进入已发布数据大盘
         if tt_status != "published" and not has_tt_metrics:
             continue
         pub_at = str(meta.get("publishedAtBjt") or art.get("scheduleDateBjt") or "")
@@ -645,6 +657,7 @@ def _collect_unified_items(
             "title": art.get("title") or slug,
             "slug": slug,
             "linkType": "toutiao",
+            "contentType": str(meta.get("contentType") or "article"),
             "category": _normalize_category(art.get("track"), art.get("title", "")),
             "publishedAt": pub_at,
             "publishedDate": pub_at[:10] if len(pub_at) >= 10 else "",
@@ -1040,6 +1053,178 @@ def _summarize_platform_totals(items: list[dict[str, Any]], platform_id: str, ex
     }
 
 
+def reconcile_toutiao_scheduled_from_live(
+    ws_meta: dict[str, Any],
+    tt_articles: list[dict[str, Any]],
+    tt_live_items: list[dict[str, Any]],
+    *,
+    now_bjt_cutoff: str | None = None,
+) -> list[dict[str, Any]]:
+    """根据头条线上真实已发布记录，幂等地将本地 scheduled/exported/draft 长文自动转正为 published。
+
+    铁律：
+    - 绝不凭定时时间已过自动转正，必须匹配到头条线上非定时/非草稿/非未来时间的真实已发布长文；
+    - 微头条（weitoutiao / isGeneratedFromArticle）绝不误匹配并转正长文；
+    - 重复同步幂等，不覆盖已有笔记、排期及其他统计字段。
+    """
+    cutoff = now_bjt_cutoff or (datetime.now(BJT_TZ) + timedelta(minutes=15)).strftime("%Y-%m-%d %H:%M")
+    tt_map = ws_meta.setdefault("toutiao", {})
+    if not isinstance(tt_map, dict):
+        tt_map = {}
+        ws_meta["toutiao"] = tt_map
+
+    by_platform_id = {
+        str((a.get("meta") or {}).get("platformItemId") or "").strip(): a
+        for a in tt_articles
+        if str((a.get("meta") or {}).get("platformItemId") or "").strip()
+    }
+    promoted: list[dict[str, Any]] = []
+
+    for raw in tt_live_items or []:
+        if not isinstance(raw, dict):
+            continue
+        if _is_unpublished_live_item(raw, cutoff):
+            continue
+        is_wtt = (
+            bool(raw.get("isGeneratedFromArticle"))
+            or str(raw.get("contentType") or "").lower() == "weitoutiao"
+            or str(raw.get("typeDesc") or "") == "微头条"
+        )
+        if is_wtt:
+            continue
+        pub_at = str(raw.get("publishedAt") or raw.get("publishedDate") or "").strip()
+        if not pub_at:
+            continue
+        ext_id = str(raw.get("externalId") or "").strip()
+        art = by_platform_id.get(ext_id) or _match_article_for_mp(str(raw.get("title") or ""), tt_articles)
+        if not art:
+            continue
+        slug = art["slug"]
+        cur = dict(tt_map.get(slug) or {})
+        cur_status = str(cur.get("status") or "draft")
+        pub_at_bjt = pub_at if pub_at.endswith("BJT") else f"{pub_at} BJT"
+
+        changed = False
+        if cur_status in ("scheduled", "exported", "draft"):
+            cur["status"] = "published"
+            cur["publishedAtBjt"] = pub_at_bjt
+            changed = True
+        elif cur_status == "published" and not str(cur.get("publishedAtBjt") or "").strip():
+            cur["publishedAtBjt"] = pub_at_bjt
+            changed = True
+        if ext_id and str(cur.get("platformItemId") or "").strip() != ext_id:
+            cur["platformItemId"] = ext_id
+            changed = True
+
+        if changed:
+            tt_map[slug] = cur
+            promoted.append({
+                "slug": slug,
+                "fromStatus": cur_status,
+                "toStatus": cur.get("status"),
+                "publishedAtBjt": cur.get("publishedAtBjt"),
+                "platformItemId": cur.get("platformItemId"),
+            })
+    return promoted
+
+
+def reconcile_episodes_scheduled_from_live(
+    ws_meta: dict[str, Any],
+    episodes: list[dict[str, Any]],
+    platform_id: str,
+    live_items: list[dict[str, Any]],
+    *,
+    now_bjt_cutoff: str | None = None,
+) -> list[dict[str, Any]]:
+    """根据抖音/视频号线上真实已发布记录，幂等地将本地 scheduled 剧集转正为 published。"""
+    ep_key = "douyin" if platform_id == "douyin" else ("wechat" if platform_id == "wechat_channels" else "")
+    if not ep_key:
+        return []
+    cutoff = now_bjt_cutoff or (datetime.now(BJT_TZ) + timedelta(minutes=15)).strftime("%Y-%m-%d %H:%M")
+    ep_map = ws_meta.setdefault("episodes", {})
+    if not isinstance(ep_map, dict):
+        ep_map = {}
+        ws_meta["episodes"] = ep_map
+
+    promoted: list[dict[str, Any]] = []
+    for raw in live_items or []:
+        if not isinstance(raw, dict):
+            continue
+        if _is_unpublished_live_item(raw, cutoff):
+            continue
+        pub_at = str(raw.get("publishedAt") or raw.get("publishedDate") or "").strip()
+        if not pub_at:
+            continue
+        ep = _match_episode_for_douyin(str(raw.get("title") or ""), episodes)
+        if not ep:
+            continue
+        slug = ep["dirSlug"]
+        cur_ep = dict(ep_map.get(slug) or {})
+        plats = dict(cur_ep.get("platforms") or {})
+        p_rec = dict(plats.get(ep_key) or {})
+        if not bool(p_rec.get("scheduled")) or bool(p_rec.get("published")):
+            continue
+        p_rec["published"] = True
+        p_rec["publishedAt"] = pub_at
+        p_rec["scheduled"] = False
+        p_rec["scheduledAt"] = ""
+        if raw.get("url") and not p_rec.get("url"):
+            p_rec["url"] = str(raw.get("url"))
+        plats[ep_key] = p_rec
+        cur_ep["platforms"] = plats
+        ep_map[slug] = cur_ep
+        promoted.append({
+            "platform": platform_id,
+            "slug": slug,
+            "publishedAt": pub_at,
+        })
+    return promoted
+
+
+def reconcile_articles_scheduled_from_live(
+    ws_meta: dict[str, Any],
+    articles: list[dict[str, Any]],
+    mp_live_items: list[dict[str, Any]],
+    *,
+    now_bjt_cutoff: str | None = None,
+) -> list[dict[str, Any]]:
+    """根据公众号线上真实已发布记录，幂等地将本地 scheduled/draft_pushed 文章转正为 published。"""
+    cutoff = now_bjt_cutoff or (datetime.now(BJT_TZ) + timedelta(minutes=15)).strftime("%Y-%m-%d %H:%M")
+    art_map = ws_meta.setdefault("articles", {})
+    if not isinstance(art_map, dict):
+        art_map = {}
+        ws_meta["articles"] = art_map
+
+    promoted: list[dict[str, Any]] = []
+    for raw in mp_live_items or []:
+        if not isinstance(raw, dict):
+            continue
+        if _is_unpublished_live_item(raw, cutoff):
+            continue
+        pub_at = str(raw.get("publishedAt") or raw.get("publishedDate") or "").strip()
+        if not pub_at:
+            continue
+        art = _match_article_for_mp(str(raw.get("title") or ""), articles)
+        if not art:
+            continue
+        slug = art["slug"]
+        cur = dict(art_map.get(slug) or {})
+        cur_status = str(cur.get("status") or "draft")
+        pub_at_bjt = pub_at if pub_at.endswith("BJT") else f"{pub_at} BJT"
+        if cur_status in ("scheduled", "draft_pushed", "draft"):
+            cur["status"] = "published"
+            cur["publishedAtBjt"] = pub_at_bjt
+            cur["scheduledAtBjt"] = ""
+            art_map[slug] = cur
+            promoted.append({
+                "slug": slug,
+                "fromStatus": cur_status,
+                "toStatus": "published",
+                "publishedAtBjt": pub_at_bjt,
+            })
+    return promoted
+
+
 def _seed_live_cache(date_str: str) -> dict[str, Any]:
     """Load liveCache for date_str, carrying forward missing platform caches from the latest prior snapshot."""
     cur_snap = load_snapshot(date_str) or {}
@@ -1249,6 +1434,27 @@ def sync_platforms(target_platforms: list[str] | None = None) -> dict[str, Any]:
     ws_meta = load_workspace_meta()
     episodes = list_all_episodes(ws_meta, slim=True)
     articles = list_all_articles(ws_meta)
+    promoted_toutiao: list[dict[str, Any]] = []
+    promoted_episodes: list[dict[str, Any]] = []
+    promoted_articles: list[dict[str, Any]] = []
+    if "toutiao" in targets and (sync_results.get("toutiao") or {}).get("status") == "ok":
+        tt_articles = list_toutiao_articles_for_dashboard(ws_meta)
+        tt_live_items = (live_cache.get("toutiao") or {}).get("items") or []
+        promoted_toutiao = reconcile_toutiao_scheduled_from_live(ws_meta, tt_articles, tt_live_items)
+    for ep_pid in ("douyin", "wechat_channels"):
+        if ep_pid in targets and (sync_results.get(ep_pid) or {}).get("status") == "ok":
+            ep_live_items = (live_cache.get(ep_pid) or {}).get("items") or []
+            promoted_episodes.extend(reconcile_episodes_scheduled_from_live(ws_meta, episodes, ep_pid, ep_live_items))
+    if "wechat_mp" in targets and (sync_results.get("wechat_mp") or {}).get("status") == "ok":
+        mp_live_items = (live_cache.get("wechat_mp") or {}).get("items") or []
+        promoted_articles = reconcile_articles_scheduled_from_live(ws_meta, articles, mp_live_items)
+    if promoted_toutiao or promoted_episodes or promoted_articles:
+        from ..storage import save_workspace_meta
+        save_workspace_meta(ws_meta)
+        if promoted_episodes:
+            episodes = list_all_episodes(ws_meta, slim=True)
+        if promoted_articles:
+            articles = list_all_articles(ws_meta)
 
     with _DASH_LOCK:
         reg = _load_registry_unlocked()
@@ -1280,6 +1486,9 @@ def sync_platforms(target_platforms: list[str] | None = None) -> dict[str, Any]:
         "updatedAt": now,
         "syncResults": sync_results,
         "itemCount": len(items),
+        "promotedToutiao": promoted_toutiao,
+        "promotedEpisodes": promoted_episodes,
+        "promotedArticles": promoted_articles,
     }
 
 

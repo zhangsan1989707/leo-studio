@@ -313,7 +313,7 @@ async def start_docu_sfx(request: web.Request) -> web.Response:
             return json_err(f"剧集 {slug} 不是横屏纪录片(docu)产线", 400)
         docu_out = DOCU_OUT_DIR / slug
         if not (docu_out / f"{slug}.mp4").is_file() and not (docu_out / f"{slug}_raw.mp4").is_file():
-            return json_err(f"未在 engines/knowledge-video/out/{slug}/ 找到原片（如已发布归档请先撤销发布或重新全流程渲染）", 400)
+            return json_err(f"未在 out/{slug}/ 找到原片（如已发布归档请先撤销发布或重新全流程渲染）", 400)
         cmd = ["/opt/homebrew/bin/npm", "--prefix", str(DOCU_ENGINE_DIR), "run", "sfx", "--", slug]
         rec = start_task("docu-sfx", slug, f"重合成帧级音效+BGM(docu) · {slug}", cmd, on_complete=_on_episode_task_done(slug))
         return json_ok({"ok": True, "task": rec.to_dict()})

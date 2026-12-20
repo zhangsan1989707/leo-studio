@@ -1169,29 +1169,20 @@ class TestExperimentLifecycleS131(unittest.TestCase):
         from routes import growth as growth_routes  # noqa: E402
 
         def _json_req(payload: dict, app: web.Application):
+            from unittest import mock
+            from aiohttp.streams import StreamReader
+
             raw = json.dumps(payload).encode("utf-8")
-
-            class _Reader:
-                def __init__(self) -> None:
-                    self._done = False
-
-                def at_eof(self) -> bool:
-                    return self._done
-
-                async def readany(self) -> bytes:
-                    if self._done:
-                        return b""
-                    self._done = True
-                    return raw
-
-                async def read(self) -> bytes:
-                    return await self.readany()
+            reader = StreamReader(mock.Mock(_reading_paused=False), 2**16, loop=asyncio.get_running_loop())
+            if raw:
+                reader.feed_data(raw)
+            reader.feed_eof()
 
             return make_mocked_request(
                 "POST",
                 "/api/growth/experiments",
                 headers={"Content-Type": "application/json"},
-                payload=_Reader(),
+                payload=reader,
                 app=app,
             )
 

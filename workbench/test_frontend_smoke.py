@@ -230,12 +230,174 @@ def main() -> int:
 
         case("9. 灵感中心页面", f_inspiration)
 
-        # 10. 控制台错误
+        # 10. 左侧导航默认展开策略与五大业务分组逐一折叠/展开
+        def f_nav_groups() -> str:
+            pg.evaluate("window.localStorage.removeItem('wb.nav.groups')")
+            pg.reload(wait_until="domcontentloaded", timeout=30000)
+            pg.wait_for_timeout(2000)
+            need(pg.get_by_role("button", name="今日总控台").is_visible(), "今日总控台未默认展示")
+            expected_default = {
+                "plan": "true",
+                "produce": "false",
+                "publish": "false",
+                "growth": "false",
+                "tools": "false",
+            }
+            for gk, exp in expected_default.items():
+                btn = pg.locator(f'button[data-nav-group="{gk}"]')
+                need(btn.count() == 1, f"缺少导航分组按钮 {gk}")
+                actual = btn.get_attribute("aria-expanded")
+                need(actual == exp, f"默认分组 {gk} aria-expanded={actual}，预期 {exp}")
+
+            # 逐一测试 5 个分组展开与折叠
+            for gk in ("plan", "produce", "publish", "growth", "tools"):
+                btn = pg.locator(f'button[data-nav-group="{gk}"]')
+                before = btn.get_attribute("aria-expanded")
+                btn.click()
+                pg.wait_for_timeout(150)
+                after = btn.get_attribute("aria-expanded")
+                need(after != before, f"分组 {gk} 点击未切换折叠状态")
+                btn.click()
+                pg.wait_for_timeout(150)
+                restored = btn.get_attribute("aria-expanded")
+                need(restored == before, f"分组 {gk} 二次点击未恢复原状态")
+            snap("08-nav-default")
+            return "默认仅展开 01·内容策划，其余 4 组默认折叠；5 组逐一展开/折叠均正常"
+
+        case("10. 默认展开策略与五组折叠交互", f_nav_groups)
+
+        # 11. 页面切换自动展开所属分组 + 主动折叠当前分组保留激活态 + 菜单/页面一致性
+        def f_nav_route_and_active() -> str:
+            growth_btn = pg.locator('button[data-nav-group="growth"]')
+            if growth_btn.get_attribute("aria-expanded") != "true":
+                growth_btn.click()
+                pg.wait_for_timeout(200)
+            pg.get_by_role("button", name="增长决策 OS").click()
+            pg.wait_for_timeout(1200)
+            active_items = pg.locator(".sidebar-nav .nav-item.active")
+            need(active_items.count() == 1, f"激活菜单项数量异常：{active_items.count()}")
+            need("增长决策 OS" in active_items.first.inner_text(), "激活菜单与当前页面不一致")
+            need(growth_btn.get_attribute("aria-expanded") == "true", "进入增长决策 OS 后分组未展开")
+
+            # 主动折叠当前所在分组：应允许折叠，并显示 is-collapsed-active 与激活状态圆点
+            growth_btn.click()
+            pg.wait_for_timeout(200)
+            need(growth_btn.get_attribute("aria-expanded") == "false", "当前所在分组无法主动折叠")
+            cls = growth_btn.get_attribute("class") or ""
+            need("has-active" in cls and "is-collapsed-active" in cls, f"折叠激活分组缺少高亮样式：{cls}")
+            need(growth_btn.locator(".nav-group-active-dot").count() == 1, "折叠激活分组缺少状态提示圆点")
+
+            # 切至 02·内容生产 下的音频素材库，验证分组展开与激活项唯一
+            produce_btn = pg.locator('button[data-nav-group="produce"]')
+            if produce_btn.get_attribute("aria-expanded") != "true":
+                produce_btn.click()
+                pg.wait_for_timeout(200)
+            pg.get_by_role("button", name="音频素材库").click()
+            pg.wait_for_timeout(1000)
+            need(produce_btn.get_attribute("aria-expanded") == "true", "进入音频素材库后 02 分组未保持展开")
+            active_now = pg.locator(".sidebar-nav .nav-item.active")
+            need(active_now.count() == 1 and "音频素材库" in active_now.first.inner_text(), "音频素材库激活项不匹配")
+            snap("09-nav-active")
+            return "页面切换自动展开所属分组；主动折叠当前分组保留激活态与提示圆点；激活菜单唯一且与页面一致"
+
+        case("11. 页面切换自动展开与折叠激活提示", f_nav_route_and_active)
+
+        # 12. 刷新页面后分组折叠状态持久化
+        def f_nav_persistence() -> str:
+            pg.get_by_role("button", name="今日总控台").click()
+            pg.wait_for_timeout(400)
+            desired = {"plan": "false", "produce": "true", "publish": "false", "growth": "false", "tools": "true"}
+            for gk, target in desired.items():
+                btn = pg.locator(f'button[data-nav-group="{gk}"]')
+                if btn.get_attribute("aria-expanded") != target:
+                    btn.click()
+                    pg.wait_for_timeout(150)
+
+            saved_raw = pg.evaluate("window.localStorage.getItem('wb.nav.groups')")
+            need(bool(saved_raw), "localStorage 未写入 wb.nav.groups")
+            pg.reload(wait_until="domcontentloaded", timeout=30000)
+            pg.wait_for_timeout(2000)
+
+            for gk, target in desired.items():
+                actual = pg.locator(f'button[data-nav-group="{gk}"]').get_attribute("aria-expanded")
+                need(actual == target, f"刷新后分组 {gk} 状态丢失：实际 {actual}，预期 {target}")
+            return "刷新页面后 5 个业务分组的展开/折叠状态与 localStorage 持久化完全一致"
+
+        case("12. 刷新后分组折叠状态持久化", f_nav_persistence)
+
+        # 13. 视频编辑与文章编辑动态上下文导航
+        def f_nav_context() -> str:
+            need(pg.locator('[data-nav-context="active"]').count() == 0, "未打开编辑页时不应固定显示上下文入口")
+
+            produce_btn = pg.locator('button[data-nav-group="produce"]')
+            if produce_btn.get_attribute("aria-expanded") != "true":
+                produce_btn.click()
+                pg.wait_for_timeout(200)
+
+            # 13a. 视频编辑上下文入口
+            pg.get_by_role("button", name="视频队列").click()
+            pg.wait_for_timeout(1200)
+            if pg.locator(".dash-task-card .dash-task-title").count() == 0:
+                all_btn = pg.locator("button.dash-seg-btn", has_text="全部")
+                if all_btn.count() > 0:
+                    all_btn.first.click()
+                    pg.wait_for_timeout(600)
+            ep_checked = False
+            if pg.locator(".dash-task-card .dash-task-title").count() > 0:
+                pg.locator(".dash-task-card .dash-task-title").first.click()
+                pg.wait_for_timeout(1400)
+                ep_ctx = pg.locator('[data-nav-context-item="episode"]')
+                need(ep_ctx.count() == 1 and ep_ctx.is_visible(), "进入视频编辑后未出现视频上下文入口")
+                need("active" in (ep_ctx.get_attribute("class") or ""), "视频上下文入口未激活")
+                pg.get_by_role("button", name="今日总控台").click()
+                pg.wait_for_timeout(500)
+                ep_ctx.click()
+                pg.wait_for_timeout(900)
+                need("active" in (ep_ctx.get_attribute("class") or ""), "点击视频上下文入口未能返回视频编辑页")
+                ep_checked = True
+
+            # 13b. 公众号文章编辑上下文入口
+            if produce_btn.get_attribute("aria-expanded") != "true":
+                produce_btn.click()
+                pg.wait_for_timeout(200)
+            pg.get_by_role("button", name="公众号图文").click()
+            pg.wait_for_timeout(1200)
+            if pg.locator(".dash-task-card .dash-task-title").count() == 0:
+                all_btn = pg.locator("button.dash-seg-btn", has_text="全部")
+                if all_btn.count() > 0:
+                    all_btn.first.click()
+                    pg.wait_for_timeout(600)
+            art_checked = False
+            if pg.locator(".dash-task-card .dash-task-title").count() > 0:
+                pg.locator(".dash-task-card .dash-task-title").first.click()
+                pg.wait_for_timeout(1400)
+                art_ctx = pg.locator('[data-nav-context-item="article"]')
+                need(art_ctx.count() == 1 and art_ctx.is_visible(), "进入文章编辑后未出现当前编辑文章上下文入口")
+                need("active" in (art_ctx.get_attribute("class") or ""), "文章上下文入口未激活")
+                need(pg.locator(".sidebar-nav .nav-item.active").count() == 1, "文章编辑态出现重复高亮菜单项")
+                pg.get_by_role("button", name="今日总控台").click()
+                pg.wait_for_timeout(500)
+                art_ctx.click()
+                pg.wait_for_timeout(900)
+                need("active" in (art_ctx.get_attribute("class") or ""), "点击当前编辑文章入口未能返回文章编辑页")
+                art_checked = True
+            snap("10-nav-context")
+            need(ep_checked or art_checked, "工作区无任何视频或文章样本可供上下文导航验证")
+            parts = []
+            if ep_checked:
+                parts.append("视频编辑上下文")
+            if art_checked:
+                parts.append("文章编辑上下文（且无重复高亮）")
+            return "动态上下文入口验证通过：" + " + ".join(parts)
+
+        case("13. 视频与文章编辑动态上下文导航", f_nav_context)
+
+        # 14. 控制台错误
         def f_console() -> str:
             need(not errors, f"页面 JS 报错：{errors[:3]}")
             return "无 JS 运行时错误"
 
-        case("10. 前端控制台", f_console)
+        case("14. 前端控制台", f_console)
 
         browser.close()
 

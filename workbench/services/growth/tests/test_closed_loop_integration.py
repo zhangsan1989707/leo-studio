@@ -19,8 +19,10 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from aiohttp import web
+from aiohttp.streams import StreamReader
 from aiohttp.test_utils import make_mocked_request
 
 _REPO_ROOT = Path(__file__).resolve().parents[4]
@@ -29,6 +31,7 @@ if str(_WORKBENCH_DIR) not in sys.path:
     sys.path.insert(0, str(_WORKBENCH_DIR))
 
 from routes import growth as growth_routes  # noqa: E402
+from workbench.services.dashboard import brief as dashboard_brief
 from workbench.services.dashboard.brief import _build_daily_publishing_brief, _load_growth_daily_decisions
 from workbench.services.growth.db import GrowthDB
 from workbench.services.growth.migrations import MigrationRunner
@@ -162,6 +165,14 @@ class TestGrowthClosedLoopIntegration(unittest.TestCase):
         self.db = GrowthDB(self.db_path)
         MigrationRunner(self.db).apply_all()
         self.today = "2026-12-17"
+        # 隔离本地磁盘数据，避免真实 toutiao_articles / schedules / workspace_meta 影响单测口径
+        for patcher in (
+            mock.patch.object(dashboard_brief, "list_toutiao_articles_for_dashboard", return_value=[]),
+            mock.patch.object(dashboard_brief, "list_schedules", return_value=[]),
+            mock.patch.object(dashboard_brief, "load_workspace_meta", return_value={}),
+        ):
+            patcher.start()
+            self.addCleanup(patcher.stop)
 
     def tearDown(self) -> None:
         self._tmp.cleanup()
@@ -350,28 +361,17 @@ class TestGrowthClosedLoopIntegration(unittest.TestCase):
 
         def _mock_post(app: web.Application, payload: dict):
             raw = json.dumps(payload).encode("utf-8")
-
-            class _Reader:
-                def __init__(self) -> None:
-                    self._done = False
-
-                def at_eof(self) -> bool:
-                    return self._done
-
-                async def readany(self) -> bytes:
-                    if self._done:
-                        return b""
-                    self._done = True
-                    return raw
-
-                async def read(self) -> bytes:
-                    return await self.readany()
-
+            reader = StreamReader(
+                mock.Mock(_reading_paused=False), 2**16, loop=asyncio.get_running_loop()
+            )
+            if raw:
+                reader.feed_data(raw)
+            reader.feed_eof()
             return make_mocked_request(
                 "POST",
                 "/api/growth/actions/generate-decisions",
                 headers={"Content-Type": "application/json"},
-                payload=_Reader(),
+                payload=reader,
                 app=app,
             )
 

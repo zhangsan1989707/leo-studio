@@ -287,6 +287,13 @@ a {
 .nav-group-context {
   padding-top: 10px;
   border-top: 1px solid var(--border);
+  gap: 8px;
+}
+
+.nav-context-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .nav-label {
@@ -303,7 +310,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 4px 10px;
+  padding: 5px 10px;
   border: none;
   border-radius: var(--radius-sm);
   background: transparent;
@@ -326,8 +333,35 @@ a {
   color: var(--text-soft);
 }
 
+.nav-group-toggle.is-collapsed-active {
+  background: rgba(245, 197, 24, 0.13);
+  color: var(--text);
+  font-weight: 600;
+}
+
+[data-theme='light'] .nav-group-toggle.is-collapsed-active {
+  background: rgba(245, 197, 24, 0.18);
+  color: #18181b;
+}
+
 .nav-group-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-variant-numeric: tabular-nums;
+}
+
+.nav-group-active-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+[data-theme='light'] .nav-group-active-dot {
+  background: #a16207;
 }
 
 .nav-chevron {
@@ -336,7 +370,8 @@ a {
   transition: color 0.14s var(--ease);
 }
 
-.nav-group-toggle:hover .nav-chevron {
+.nav-group-toggle:hover .nav-chevron,
+.nav-group-toggle.is-collapsed-active .nav-chevron {
   color: var(--text-soft);
 }
 

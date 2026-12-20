@@ -49,9 +49,9 @@ type NavGroupKey = 'plan' | 'produce' | 'publish' | 'growth' | 'tools';
 const NAV_GROUPS_STORAGE_KEY = 'wb.nav.groups';
 const DEFAULT_OPEN_GROUPS: Record<NavGroupKey, boolean> = {
   plan: true,
-  produce: true,
-  publish: true,
-  growth: true,
+  produce: false,
+  publish: false,
+  growth: false,
   tools: false,
 };
 
@@ -319,11 +319,17 @@ export const App: React.FC = () => {
           <div className="nav-group">
             <button
               type="button"
-              className={`nav-group-toggle ${activeGroupKey === 'plan' ? 'has-active' : ''}`}
+              data-nav-group="plan"
+              className={`nav-group-toggle ${activeGroupKey === 'plan' ? 'has-active' : ''} ${activeGroupKey === 'plan' && !openGroups.plan ? 'is-collapsed-active' : ''}`}
               onClick={() => toggleGroup('plan')}
               aria-expanded={openGroups.plan}
             >
-              <span className="nav-group-title">01 · 内容策划</span>
+              <span className="nav-group-title">
+                01 · 内容策划
+                {activeGroupKey === 'plan' && !openGroups.plan && (
+                  <span className="nav-group-active-dot" aria-label="当前所在模块" />
+                )}
+              </span>
               {openGroups.plan ? <IconChevronDown size={13} className="nav-chevron" /> : <IconChevronRight size={13} className="nav-chevron" />}
             </button>
             {openGroups.plan && (
@@ -356,11 +362,17 @@ export const App: React.FC = () => {
           <div className="nav-group">
             <button
               type="button"
-              className={`nav-group-toggle ${activeGroupKey === 'produce' ? 'has-active' : ''}`}
+              data-nav-group="produce"
+              className={`nav-group-toggle ${activeGroupKey === 'produce' ? 'has-active' : ''} ${activeGroupKey === 'produce' && !openGroups.produce ? 'is-collapsed-active' : ''}`}
               onClick={() => toggleGroup('produce')}
               aria-expanded={openGroups.produce}
             >
-              <span className="nav-group-title">02 · 内容生产</span>
+              <span className="nav-group-title">
+                02 · 内容生产
+                {activeGroupKey === 'produce' && !openGroups.produce && (
+                  <span className="nav-group-active-dot" aria-label="当前所在模块" />
+                )}
+              </span>
               {openGroups.produce ? <IconChevronDown size={13} className="nav-chevron" /> : <IconChevronRight size={13} className="nav-chevron" />}
             </button>
             {openGroups.produce && (
@@ -389,7 +401,7 @@ export const App: React.FC = () => {
                 </button>
                 <button
                   type="button"
-                  className={`nav-item ${page === 'articles' || page === 'article' ? 'active' : ''}`}
+                  className={`nav-item ${page === 'articles' ? 'active' : ''}`}
                   onClick={() => setPage('articles')}
                 >
                   <span className="nav-item-main">
@@ -427,11 +439,17 @@ export const App: React.FC = () => {
           <div className="nav-group">
             <button
               type="button"
-              className={`nav-group-toggle ${activeGroupKey === 'publish' ? 'has-active' : ''}`}
+              data-nav-group="publish"
+              className={`nav-group-toggle ${activeGroupKey === 'publish' ? 'has-active' : ''} ${activeGroupKey === 'publish' && !openGroups.publish ? 'is-collapsed-active' : ''}`}
               onClick={() => toggleGroup('publish')}
               aria-expanded={openGroups.publish}
             >
-              <span className="nav-group-title">03 · 发布运营</span>
+              <span className="nav-group-title">
+                03 · 发布运营
+                {activeGroupKey === 'publish' && !openGroups.publish && (
+                  <span className="nav-group-active-dot" aria-label="当前所在模块" />
+                )}
+              </span>
               {openGroups.publish ? <IconChevronDown size={13} className="nav-chevron" /> : <IconChevronRight size={13} className="nav-chevron" />}
             </button>
             {openGroups.publish && (
@@ -466,11 +484,17 @@ export const App: React.FC = () => {
           <div className="nav-group">
             <button
               type="button"
-              className={`nav-group-toggle ${activeGroupKey === 'growth' ? 'has-active' : ''}`}
+              data-nav-group="growth"
+              className={`nav-group-toggle ${activeGroupKey === 'growth' ? 'has-active' : ''} ${activeGroupKey === 'growth' && !openGroups.growth ? 'is-collapsed-active' : ''}`}
               onClick={() => toggleGroup('growth')}
               aria-expanded={openGroups.growth}
             >
-              <span className="nav-group-title">04 · 数据与增长</span>
+              <span className="nav-group-title">
+                04 · 数据与增长
+                {activeGroupKey === 'growth' && !openGroups.growth && (
+                  <span className="nav-group-active-dot" aria-label="当前所在模块" />
+                )}
+              </span>
               {openGroups.growth ? <IconChevronDown size={13} className="nav-chevron" /> : <IconChevronRight size={13} className="nav-chevron" />}
             </button>
             {openGroups.growth && (
@@ -517,11 +541,17 @@ export const App: React.FC = () => {
           <div className="nav-group">
             <button
               type="button"
-              className={`nav-group-toggle ${activeGroupKey === 'tools' ? 'has-active' : ''}`}
+              data-nav-group="tools"
+              className={`nav-group-toggle ${activeGroupKey === 'tools' ? 'has-active' : ''} ${activeGroupKey === 'tools' && !openGroups.tools ? 'is-collapsed-active' : ''}`}
               onClick={() => toggleGroup('tools')}
               aria-expanded={openGroups.tools}
             >
-              <span className="nav-group-title">05 · 工具与管理</span>
+              <span className="nav-group-title">
+                05 · 工具与管理
+                {activeGroupKey === 'tools' && !openGroups.tools && (
+                  <span className="nav-group-active-dot" aria-label="当前所在模块" />
+                )}
+              </span>
               {openGroups.tools ? <IconChevronDown size={13} className="nav-chevron" /> : <IconChevronRight size={13} className="nav-chevron" />}
             </button>
             {openGroups.tools && (
@@ -554,33 +584,60 @@ export const App: React.FC = () => {
             )}
           </div>
 
-          {/* 当前编辑/查看上下文入口 */}
-          {activeSlug && (() => {
-            const activeEp = episodes.find((e) => e.slug === activeSlug);
-            const isActivePublished = Boolean(
-              activeEp && (
-                activeEp.render.outBucket === 'published'
-                || activeEp.meta.platforms.douyin.published
-                || activeEp.meta.platforms.wechat.published
-              )
-            );
-            return (
-              <div className="nav-group nav-group-context">
-                <div className="nav-label">{isActivePublished ? '当前查看（已发布）' : '当前编辑'}</div>
-                <button
-                  type="button"
-                  className={`nav-item ${page === 'episode' ? 'active' : ''}`}
-                  onClick={() => setPage('episode')}
-                  title={activeSlug}
-                >
-                  <span className="nav-item-main">
-                    {isActivePublished ? <IconCheckCircle size={17} className="nav-icon" /> : <IconFilm size={17} className="nav-icon" />}
-                    <span className="nav-item-text truncate">{activeSlug}</span>
-                  </span>
-                </button>
-              </div>
-            );
-          })()}
+          {/* 动态上下文区域：当前编辑/查看的视频或文章 */}
+          {(activeSlug || activeArticleSlug) && (
+            <div className="nav-group nav-group-context" data-nav-context="active">
+              {activeSlug && (() => {
+                const activeEp = episodes.find((e) => e.slug === activeSlug);
+                const isActivePublished = Boolean(
+                  activeEp && (
+                    activeEp.render.outBucket === 'published'
+                    || activeEp.meta.platforms.douyin.published
+                    || activeEp.meta.platforms.wechat.published
+                  )
+                );
+                return (
+                  <div className="nav-context-item">
+                    <div className="nav-label">{isActivePublished ? '当前查看（已发布）' : '当前编辑'}</div>
+                    <button
+                      type="button"
+                      data-nav-context-item="episode"
+                      className={`nav-item ${page === 'episode' ? 'active' : ''}`}
+                      onClick={() => setPage('episode')}
+                      title={activeSlug}
+                    >
+                      <span className="nav-item-main">
+                        {isActivePublished ? <IconCheckCircle size={17} className="nav-icon" /> : <IconFilm size={17} className="nav-icon" />}
+                        <span className="nav-item-text truncate">{activeSlug}</span>
+                      </span>
+                    </button>
+                  </div>
+                );
+              })()}
+              {activeArticleSlug && (() => {
+                const activeArt = articles.find((a) => a.slug === activeArticleSlug);
+                const isArtPublished = Boolean(activeArt && activeArt.meta.status === 'published');
+                const artLabel = activeArt?.title?.trim() || activeArticleSlug;
+                return (
+                  <div className="nav-context-item">
+                    <div className="nav-label">{isArtPublished ? '当前查看文章（已发布）' : '当前编辑文章'}</div>
+                    <button
+                      type="button"
+                      data-nav-context-item="article"
+                      className={`nav-item ${page === 'article' ? 'active' : ''}`}
+                      onClick={() => setPage('article')}
+                      title={artLabel}
+                    >
+                      <span className="nav-item-main">
+                        {isArtPublished ? <IconCheckCircle size={17} className="nav-icon" /> : <IconFileText size={17} className="nav-icon" />}
+                        <span className="nav-item-text truncate">{artLabel}</span>
+                      </span>
+                    </button>
+                  </div>
+                );
+              })()}
+            </div>
+          )}
         </nav>
 
         <div className="sidebar-footer">

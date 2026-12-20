@@ -41,22 +41,15 @@ def _make_app(db: GrowthDB, repo_root: Path) -> web.Application:
     return app
 
 
-class _BytesPayload:
-    def __init__(self, raw: bytes) -> None:
-        self._raw = raw
-        self._done = False
+def _make_payload(raw: bytes):
+    from unittest import mock
+    from aiohttp.streams import StreamReader
 
-    def at_eof(self) -> bool:
-        return self._done
-
-    async def readany(self) -> bytes:
-        if self._done:
-            return b""
-        self._done = True
-        return self._raw
-
-    async def read(self) -> bytes:
-        return await self.readany()
+    reader = StreamReader(mock.Mock(_reading_paused=False), 2**16, loop=asyncio.get_running_loop())
+    if raw:
+        reader.feed_data(raw)
+    reader.feed_eof()
+    return reader
 
 
 async def _dispatch(
@@ -67,7 +60,7 @@ async def _dispatch(
 ) -> tuple[int, dict[str, Any]]:
     raw = json.dumps(payload).encode("utf-8") if payload is not None else b""
     headers = {"Content-Type": "application/json"} if payload is not None else {}
-    probe_req = make_mocked_request(method, path, headers=headers, payload=_BytesPayload(raw), app=app)
+    probe_req = make_mocked_request(method, path, headers=headers, payload=_make_payload(raw), app=app)
     match_info = await app.router.resolve(probe_req)
     if match_info.http_exception is not None:
         raise match_info.http_exception
@@ -75,7 +68,7 @@ async def _dispatch(
         method,
         path,
         headers=headers,
-        payload=_BytesPayload(raw),
+        payload=_make_payload(raw),
         match_info=dict(match_info),
         app=app,
     )

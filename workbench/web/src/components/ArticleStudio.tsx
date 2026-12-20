@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../api';
 import type { ArticleDetailResponse, ArticleToutiaoMeta, TaskRecord, ToutiaoPublishBundle, ValidationResult } from '../types';
-import { CLEAN_UNSAVED_GUARD, type UnsavedGuardState } from './UnsavedChangesModal';
+import { CLEAN_UNSAVED_GUARD, UnsavedChangesModal, type UnsavedGuardState } from './UnsavedChangesModal';
 
 export type ArticleStudioTab = 'edit' | 'assets' | 'preview' | 'publish' | 'toutiao';
 
@@ -54,6 +54,7 @@ export const ArticleStudio: React.FC<Props> = ({
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [confirmArchive, setConfirmArchive] = useState(false);
+  const [archiveGuardOpen, setArchiveGuardOpen] = useState(false);
   const [archiving, setArchiving] = useState(false);
   const [schedInput, setSchedInput] = useState('');
   const [ttBundle, setTtBundle] = useState<ToutiaoPublishBundle | null>(null);
@@ -145,7 +146,6 @@ export const ArticleStudio: React.FC<Props> = ({
   hasUnsavedRef.current = hasUnsaved;
 
   const handleSave = async (): Promise<boolean> => {
-    setSaving(true);
     try {
       const res = await api.saveArticle(slug, {
         article: articleJson,
@@ -154,7 +154,13 @@ export const ArticleStudio: React.FC<Props> = ({
       });
       setFormattedHtml(res.formattedHtml);
       setLiveValidation(res.summary.validation);
-      setDetail((prev) => (prev ? { ...prev, summary: res.summary, article: res.article } : prev));
+      setDetail((prev) => {
+        if (!prev) return prev;
+        const nextSummary = metricsDirty
+          ? { ...res.summary, meta: { ...res.summary.meta, metrics: prev.summary.meta.metrics } }
+          : res.summary;
+        return { ...prev, summary: nextSummary, article: res.article };
+      });
       setSavedSnap((prev) => ({
         ...prev,
         articleJsonStr: JSON.stringify(articleJson),
@@ -167,18 +173,70 @@ export const ArticleStudio: React.FC<Props> = ({
     } catch (err: any) {
       onToast(`❌ 保存失败：${err.message}`);
       return false;
+    }
+  };
+
+  const updateMetaPatch = async (patch: Record<string, any>): Promise<boolean> => {
+    try {
+      const res = await api.saveArticleMeta(slug, patch);
+      const savedMetrics = 'metrics' in patch;
+      const savedToutiao = 'toutiao' in patch;
+      setDetail((prev) => {
+        if (!prev) return prev;
+        const mergedMeta = !savedMetrics && metricsDirty
+          ? { ...res.meta, metrics: prev.summary.meta.metrics }
+          : res.meta;
+        return { ...prev, summary: { ...prev.summary, meta: mergedMeta } };
+      });
+      if ((savedToutiao || !ttDirty) && res.meta.toutiao) {
+        setTtForm(res.meta.toutiao);
+      }
+      setSavedSnap((prev) => ({
+        ...prev,
+        metricsStr: savedMetrics || !metricsDirty ? JSON.stringify(res.meta.metrics || {}) : prev.metricsStr,
+        ttFormStr: savedToutiao || !ttDirty ? JSON.stringify(res.meta.toutiao || ttForm) : prev.ttFormStr,
+      }));
+      onOverviewDirty();
+      onToast('✅ 已保存发布状态与复盘指标');
+      return true;
+    } catch (err: any) {
+      onToast(`❌ ${err.message}`);
+      return false;
+    }
+  };
+
+  const handleSaveAll = async (opts?: { forceContent?: boolean }): Promise<boolean> => {
+    setSaving(true);
+    try {
+      if (contentDirty || opts?.forceContent) {
+        const ok = await handleSave();
+        if (!ok) return false;
+      }
+      if ((metricsDirty || ttDirty) && detail) {
+        const patch: Record<string, any> = {};
+        if (metricsDirty) patch.metrics = detail.summary.meta.metrics;
+        if (ttDirty) patch.toutiao = { ...ttForm, enabled: true };
+        const ok = await updateMetaPatch(patch);
+        if (!ok) return false;
+      }
+      return true;
     } finally {
       setSaving(false);
     }
   };
 
-  const saveRef = useRef<() => void>(() => {});
-  saveRef.current = () => { if (!saving) handleSave(); };
+  const saveAllRef = useRef<() => Promise<boolean>>(async () => true);
+  saveAllRef.current = () => handleSaveAll();
+
+  const saveShortcutRef = useRef<() => void>(() => {});
+  saveShortcutRef.current = () => {
+    if (!saving) handleSaveAll({ forceContent: !hasUnsaved });
+  };
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
         e.preventDefault();
-        saveRef.current();
+        saveShortcutRef.current();
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -217,6 +275,8 @@ export const ArticleStudio: React.FC<Props> = ({
   };
 
   const handleBuild = async (alsoCover = false) => {
+    const ok = await saveAllRef.current();
+    if (!ok) return;
     try {
       const res = await api.buildArticle(slug, alsoCover);
       onTaskStarted(res.task);
@@ -227,8 +287,9 @@ export const ArticleStudio: React.FC<Props> = ({
   };
 
   const handleRenderCover = async () => {
+    const ok = await saveAllRef.current();
+    if (!ok) return;
     try {
-      await api.saveArticle(slug, { article: articleJson });
       const res = await api.renderArticleCover(slug);
       onTaskStarted(res.task);
       onToast('🖼️ 正在合成 2.35:1 + 1:1 安全区双封面');
@@ -238,7 +299,15 @@ export const ArticleStudio: React.FC<Props> = ({
   };
 
   const handlePush = async (dryRun = false) => {
+    const ok = await saveAllRef.current();
+    if (!ok) return;
     try {
+      const valRes = await api.validateArticleDraft(slug, { article: articleJson, markdown });
+      setLiveValidation(valRes.validation);
+      if (!dryRun && valRes.validation.status === 'error') {
+        onToast(`❌ 发布前质检未通过（${valRes.validation.errors.length} 项阻断错误），请先修复后再推送`);
+        return;
+      }
       const res = await api.pushArticleDraft(slug, { dryRun });
       onTaskStarted(res.task);
       onToast(dryRun ? '🧪 正在预演推送检查' : '🚀 正在推送至微信公众号草稿箱');
@@ -248,6 +317,8 @@ export const ArticleStudio: React.FC<Props> = ({
   };
 
   const handleDeriveEpisode = async () => {
+    const ok = await saveAllRef.current();
+    if (!ok) return;
     try {
       const res = await api.deriveEpisodeFromArticle(slug);
       onTaskStarted(res.task);
@@ -255,43 +326,6 @@ export const ArticleStudio: React.FC<Props> = ({
     } catch (err: any) {
       onToast(`❌ ${err.message}`);
     }
-  };
-
-  const updateMetaPatch = async (patch: Record<string, any>): Promise<boolean> => {
-    try {
-      const res = await api.saveArticleMeta(slug, patch);
-      setDetail((prev) =>
-        prev ? { ...prev, summary: { ...prev.summary, meta: res.meta } } : prev
-      );
-      if (res.meta.toutiao) setTtForm(res.meta.toutiao);
-      setSavedSnap((prev) => ({
-        ...prev,
-        metricsStr: JSON.stringify(res.meta.metrics || {}),
-        ttFormStr: JSON.stringify(res.meta.toutiao || ttForm),
-      }));
-      onOverviewDirty();
-      onToast('✅ 已保存发布状态与复盘指标');
-      return true;
-    } catch (err: any) {
-      onToast(`❌ ${err.message}`);
-      return false;
-    }
-  };
-
-  const saveAllRef = useRef<() => Promise<boolean>>(async () => true);
-  saveAllRef.current = async (): Promise<boolean> => {
-    if (contentDirty) {
-      const ok = await handleSave();
-      if (!ok) return false;
-    }
-    if ((metricsDirty || ttDirty) && detail) {
-      const patch: Record<string, any> = {};
-      if (metricsDirty) patch.metrics = detail.summary.meta.metrics;
-      if (ttDirty) patch.toutiao = { ...ttForm, enabled: true };
-      const ok = await updateMetaPatch(patch);
-      if (!ok) return false;
-    }
-    return true;
   };
 
   useEffect(() => {
@@ -308,7 +342,12 @@ export const ArticleStudio: React.FC<Props> = ({
     };
   }, [onUnsavedChange]);
 
-  const handleArchive = async () => {
+  const executeArchive = async (allowDiscard = false) => {
+    if (!allowDiscard && hasUnsavedRef.current) {
+      setConfirmArchive(false);
+      setArchiveGuardOpen(true);
+      return;
+    }
     setArchiving(true);
     try {
       const res = await api.saveArticleMeta(slug, { status: 'archived' });
@@ -316,6 +355,7 @@ export const ArticleStudio: React.FC<Props> = ({
         prev ? { ...prev, summary: { ...prev.summary, meta: res.meta } } : prev
       );
       setConfirmArchive(false);
+      setArchiveGuardOpen(false);
       onUnsavedChange?.(CLEAN_UNSAVED_GUARD);
       onOverviewDirty();
       onToast('📦 已归档文章，已从待发队列和排期中移出');
@@ -325,6 +365,21 @@ export const ArticleStudio: React.FC<Props> = ({
     } finally {
       setArchiving(false);
     }
+  };
+
+  const handleRequestArchive = () => {
+    if (hasUnsaved) {
+      setConfirmArchive(false);
+      setArchiveGuardOpen(true);
+      return;
+    }
+    setConfirmArchive(true);
+  };
+
+  const handleSaveAndArchive = async () => {
+    const ok = await saveAllRef.current();
+    if (!ok) return;
+    await executeArchive(true);
   };
 
   const handleRestore = async () => {
@@ -344,6 +399,8 @@ export const ArticleStudio: React.FC<Props> = ({
   };
 
   const handleExportToutiao = async () => {
+    const ok = await saveAllRef.current();
+    if (!ok) return;
     setTtExporting(true);
     try {
       const res = await api.exportToutiaoBundle(slug);
@@ -410,7 +467,7 @@ export const ArticleStudio: React.FC<Props> = ({
             </button>
           ) : confirmArchive ? (
             <div className="confirm-inline">
-              <button className="btn btn-sm btn-danger-solid" onClick={handleArchive} disabled={archiving}>
+              <button className="btn btn-sm btn-danger-solid" onClick={() => executeArchive(false)} disabled={archiving}>
                 {archiving ? '归档中...' : '确认归档'}
               </button>
               <button className="btn btn-sm btn-ghost" onClick={() => setConfirmArchive(false)} disabled={archiving}>
@@ -420,13 +477,13 @@ export const ArticleStudio: React.FC<Props> = ({
           ) : (
             <button
               className="btn btn-sm btn-ghost-danger"
-              onClick={() => setConfirmArchive(true)}
+              onClick={handleRequestArchive}
               title="不发布了，归档移出待发队列并释放排期"
             >
               📦 归档
             </button>
           )}
-          <button className="btn btn-primary" onClick={handleSave} disabled={saving}>
+          <button className="btn btn-primary" onClick={() => handleSaveAll({ forceContent: !hasUnsaved })} disabled={saving}>
             {saving ? '保存中...' : '💾 保存修改'}
           </button>
         </div>
@@ -1310,6 +1367,22 @@ export const ArticleStudio: React.FC<Props> = ({
           </div>
         </div>
       )}
+      <UnsavedChangesModal
+        open={archiveGuardOpen}
+        mode="archive"
+        label={articleJson.title ? `公众号文章《${articleJson.title}》` : `公众号文章 ${slug}`}
+        saving={saving || archiving}
+        title="归档当前文章？"
+        description="当前文章存在尚未保存的修改。归档前请先保存全部修改，或明确放弃修改后再归档。"
+        saveLabel="保存并归档"
+        savingLabel="正在保存并归档..."
+        saveHint="推荐 · 保存成功后再归档"
+        discardLabel="放弃修改并归档"
+        cancelLabel="继续编辑"
+        onSaveAndLeave={handleSaveAndArchive}
+        onDiscardAndLeave={() => executeArchive(true)}
+        onCancel={() => setArchiveGuardOpen(false)}
+      />
     </div>
   );
 };

@@ -16,6 +16,14 @@ interface Props {
   open: boolean;
   label: string;
   saving: boolean;
+  mode?: 'leave' | 'archive';
+  title?: string;
+  description?: string;
+  saveLabel?: string;
+  savingLabel?: string;
+  saveHint?: string;
+  discardLabel?: string;
+  cancelLabel?: string;
   onSaveAndLeave: () => void;
   onDiscardAndLeave: () => void;
   onCancel: () => void;
@@ -25,6 +33,14 @@ export const UnsavedChangesModal: React.FC<Props> = ({
   open,
   label,
   saving,
+  mode = 'leave',
+  title = '离开当前编辑页面？',
+  description,
+  saveLabel = '保存并离开',
+  savingLabel = '正在保存并离开...',
+  saveHint = '推荐 · 保存成功后切换',
+  discardLabel = '放弃修改并离开',
+  cancelLabel = '继续编辑',
   onSaveAndLeave,
   onDiscardAndLeave,
   onCancel,
@@ -50,6 +66,7 @@ export const UnsavedChangesModal: React.FC<Props> = ({
       aria-modal="true"
       aria-labelledby="unsaved-modal-title"
       data-unsaved-modal="true"
+      data-unsaved-mode={mode}
       onClick={() => {
         if (!saving) onCancel();
       }}
@@ -62,11 +79,11 @@ export const UnsavedChangesModal: React.FC<Props> = ({
         <div className="flex items-center gap-8 mb-8">
           <span className="badge badge-warn">未保存修改</span>
           <h3 id="unsaved-modal-title" className="m-0">
-            离开当前编辑页面？
+            {title}
           </h3>
         </div>
         <p className="text-sm text-muted mb-16 lh-normal">
-          当前内容{label ? `（${label}）` : ''}存在尚未保存的修改，请选择如何处理。
+          {description ?? `当前内容${label ? `（${label}）` : ''}存在尚未保存的修改，请选择如何处理。`}
         </p>
         <div className="flex-col gap-8">
           <button
@@ -76,9 +93,9 @@ export const UnsavedChangesModal: React.FC<Props> = ({
             disabled={saving}
             onClick={onSaveAndLeave}
           >
-            <span>{saving ? '正在保存并离开...' : '保存并离开'}</span>
+            <span>{saving ? savingLabel : saveLabel}</span>
             <span className="text-xs" style={{ opacity: 0.85 }}>
-              推荐 · 保存成功后切换
+              {saveHint}
             </span>
           </button>
           <div className="flex gap-8">
@@ -89,7 +106,7 @@ export const UnsavedChangesModal: React.FC<Props> = ({
               disabled={saving}
               onClick={onDiscardAndLeave}
             >
-              放弃修改并离开
+              {discardLabel}
             </button>
             <button
               type="button"
@@ -98,7 +115,7 @@ export const UnsavedChangesModal: React.FC<Props> = ({
               disabled={saving}
               onClick={onCancel}
             >
-              继续编辑
+              {cancelLabel}
             </button>
           </div>
         </div>

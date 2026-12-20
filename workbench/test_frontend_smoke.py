@@ -398,11 +398,24 @@ def main() -> int:
 
         case("13. 视频与文章编辑动态上下文导航", f_nav_context)
 
-        # 14. 编辑内容防丢失离开保护（纯内存态触发，点击「继续编辑 / 放弃修改并离开」，零磁盘写入）
-        def f_unsaved_guard() -> str:
+        def check_beforeunload_blocked() -> bool:
+            return bool(
+                pg.evaluate(
+                    """() => {
+                        const ev = new Event('beforeunload', { cancelable: true });
+                        window.dispatchEvent(ev);
+                        return ev.defaultPrevented;
+                    }"""
+                )
+            )
+
+        # 14. 公众号文章编辑防丢失（正文、复盘指标、头条表单、归档拦截与刷新保护，零磁盘写入）
+        def f_unsaved_article_guard() -> str:
             art_ctx = pg.locator('[data-nav-context-item="article"]')
             if art_ctx.count() == 0:
-                return "当前无文章编辑上下文，跳过离开保护验证"
+                return "当前无文章编辑上下文，跳过文章离开保护验证"
+
+            # 14a. 正文标题未保存：刷新保护 + 归档保护 + 导航离开保护
             art_ctx.click()
             pg.wait_for_timeout(1000)
             title_input = pg.locator(".main-area input.input").first
@@ -410,41 +423,216 @@ def main() -> int:
             orig_val = title_input.input_value()
             title_input.fill(orig_val + " ")
             pg.wait_for_timeout(200)
-            need("有未保存修改" in main_text(), "修改文章后未展示未保存修改标记")
+            need("有未保存修改" in main_text(), "修改文章标题后未展示未保存修改标记")
+            need(check_beforeunload_blocked(), "文章存在未保存修改时未触发 beforeunload 刷新保护")
 
-            # 点击左侧导航触发离开保护弹窗
+            # 归档按钮必须被未保存保护拦截，不能绕过直接丢弃草稿
+            archive_btn = pg.get_by_role("button", name="📦 归档")
+            if archive_btn.count() > 0:
+                archive_btn.first.click()
+                pg.wait_for_timeout(300)
+                arch_modal = pg.locator('[data-unsaved-modal="true"][data-unsaved-mode="archive"]')
+                need(arch_modal.count() == 1 and arch_modal.is_visible(), "未保存文章点击归档未弹出归档保护弹窗")
+                arch_modal.locator('[data-unsaved-action="cancel"]').click()
+                pg.wait_for_timeout(200)
+                need(arch_modal.count() == 0, "归档保护弹窗取消后未关闭")
+                need("active" in (art_ctx.get_attribute("class") or ""), "取消归档保护后意外离开文章编辑页")
+
+            # 点击左侧导航触发离开保护弹窗 -> 继续编辑留页 -> 放弃修改离开
             pg.get_by_role("button", name="今日总控台").click()
             pg.wait_for_timeout(300)
             modal = pg.locator('[data-unsaved-modal="true"]')
-            need(modal.count() == 1 and modal.is_visible(), "存在未保存修改时切换导航未弹出离开保护弹窗")
+            need(modal.count() == 1 and modal.is_visible(), "文章存在未保存修改时切换导航未弹出离开保护弹窗")
             for action in ("save", "discard", "cancel"):
                 need(modal.locator(f'[data-unsaved-action="{action}"]').count() == 1, f"弹窗缺少 {action} 按钮")
-
-            # 点击「继续编辑」留在当前编辑页
             modal.locator('[data-unsaved-action="cancel"]').click()
             pg.wait_for_timeout(200)
             need(modal.count() == 0, "点击继续编辑后弹窗未关闭")
             need("active" in (art_ctx.get_attribute("class") or ""), "点击继续编辑后意外离开编辑页")
 
-            # 再次触发离开并选择「放弃修改并离开」（不执行保存，零写入）
             pg.get_by_role("button", name="今日总控台").click()
             pg.wait_for_timeout(300)
-            need(pg.locator('[data-unsaved-modal="true"]').is_visible(), "二次切换导航未弹出离开保护弹窗")
             pg.locator('[data-unsaved-action="discard"]').click()
             pg.wait_for_timeout(500)
-            need(pg.locator('[data-unsaved-modal="true"]').count() == 0, "放弃离开后弹窗未关闭")
             need("今日总控台" in pg.locator(".sidebar-nav .nav-item.active").first.inner_text(), "放弃离开后未跳转至今日总控台")
-            snap("11-unsaved-guard")
-            return "编辑防丢失保护正常：未保存拦截弹窗、继续编辑留页、放弃修改并离开均通过（零磁盘写入）"
+            need(not check_beforeunload_blocked(), "离开编辑页后 beforeunload 保护未解除")
 
-        case("14. 编辑内容防丢失离开保护", f_unsaved_guard)
+            # 14b. 文章复盘指标未保存时离开
+            art_ctx.click()
+            pg.wait_for_timeout(1000)
+            pg.locator(".main-area .filter-pill", has_text="公众号推送").first.click()
+            pg.wait_for_timeout(400)
+            metric_input = pg.locator('.main-area input[type="number"]').first
+            need(metric_input.count() == 1, "公众号推送页未找到复盘指标输入框")
+            orig_metric = metric_input.input_value()
+            metric_input.fill("999" if orig_metric != "999" else "888")
+            pg.wait_for_timeout(200)
+            need("有未保存修改" in main_text(), "修改文章复盘指标后未触发未保存标记")
+            pg.get_by_role("button", name="今日总控台").click()
+            pg.wait_for_timeout(300)
+            need(pg.locator('[data-unsaved-modal="true"]').is_visible(), "文章复盘指标未保存时切换导航未拦截")
+            pg.locator('[data-unsaved-action="discard"]').click()
+            pg.wait_for_timeout(400)
 
-        # 15. 控制台错误
+            # 14c. 头条发布表单未保存时离开
+            art_ctx.click()
+            pg.wait_for_timeout(1000)
+            pg.locator(".main-area .filter-pill", has_text="头条发布包").first.click()
+            pg.wait_for_timeout(400)
+            tt_input = pg.locator('.main-area input[placeholder*="ai-tools"]').first
+            need(tt_input.count() == 1, "头条发布包页未找到表单输入框")
+            orig_tt = tt_input.input_value()
+            tt_input.fill((orig_tt or "smoke") + "-tmp")
+            pg.wait_for_timeout(200)
+            need("有未保存修改" in main_text(), "修改头条发布表单后未触发未保存标记")
+            pg.get_by_role("button", name="今日总控台").click()
+            pg.wait_for_timeout(300)
+            need(pg.locator('[data-unsaved-modal="true"]').is_visible(), "头条发布表单未保存时切换导航未拦截")
+            pg.locator('[data-unsaved-action="discard"]').click()
+            pg.wait_for_timeout(400)
+            snap("11-unsaved-guard-article")
+            return "文章正文/复盘指标/头条表单离开保护、归档未保存拦截与 beforeunload 刷新保护全部通过（零磁盘写入）"
+
+        case("14. 文章编辑防丢失与归档/刷新保护", f_unsaved_article_guard)
+
+        # 15. 视频编辑器防丢失（分镜脚本 + 发布复盘元数据，零磁盘写入）
+        def f_unsaved_episode_guard() -> str:
+            ep_ctx = pg.locator('[data-nav-context-item="episode"]')
+            if ep_ctx.count() == 0:
+                return "当前无视频编辑上下文，跳过视频离开保护验证"
+
+            # 15a. 视频脚本未保存时离开 + 刷新保护
+            ep_ctx.click()
+            pg.wait_for_timeout(1200)
+            script_input = pg.locator(".main-area input.input").first
+            if script_input.count() == 1 and script_input.is_visible():
+                orig_val = script_input.input_value()
+                script_input.fill(orig_val + " ")
+            else:
+                raw_area = pg.locator(".main-area textarea.textarea-mono").first
+                need(raw_area.count() == 1, "未找到视频脚本可编辑输入框")
+                orig_raw = raw_area.input_value()
+                raw_area.fill(orig_raw + "\n")
+            pg.wait_for_timeout(250)
+            need("有未保存修改" in main_text(), "修改视频脚本后未展示未保存修改标记")
+            need(check_beforeunload_blocked(), "视频脚本未保存时未触发 beforeunload 刷新保护")
+            pg.get_by_role("button", name="今日总控台").click()
+            pg.wait_for_timeout(300)
+            need(pg.locator('[data-unsaved-modal="true"]').is_visible(), "视频脚本未保存时切换导航未弹出离开保护弹窗")
+            pg.locator('[data-unsaved-action="cancel"]').click()
+            pg.wait_for_timeout(200)
+            need("active" in (ep_ctx.get_attribute("class") or ""), "视频离开弹窗取消后意外离开编辑页")
+            pg.get_by_role("button", name="今日总控台").click()
+            pg.wait_for_timeout(300)
+            pg.locator('[data-unsaved-action="discard"]').click()
+            pg.wait_for_timeout(500)
+
+            # 15b. 视频发布/复盘元数据未保存时离开
+            ep_ctx.click()
+            pg.wait_for_timeout(1200)
+            pg.locator(".main-area .tab-btn", has_text="数据复盘").first.click()
+            pg.wait_for_timeout(500)
+            ep_metric_input = pg.locator('.main-area input[type="number"]').first
+            need(ep_metric_input.count() == 1, "视频数据复盘页未找到数字输入框")
+            orig_num = ep_metric_input.input_value()
+            ep_metric_input.fill("777" if orig_num != "777" else "666")
+            pg.wait_for_timeout(200)
+            need("有未保存修改" in main_text(), "修改视频复盘元数据后未触发未保存标记")
+            pg.get_by_role("button", name="今日总控台").click()
+            pg.wait_for_timeout(300)
+            need(pg.locator('[data-unsaved-modal="true"]').is_visible(), "视频元数据未保存时切换导航未弹出离开保护弹窗")
+            pg.locator('[data-unsaved-action="discard"]').click()
+            pg.wait_for_timeout(400)
+            return "视频脚本与发布复盘元数据未保存离开保护、beforeunload 刷新保护全部通过（零磁盘写入）"
+
+        case("15. 视频编辑防丢失保护", f_unsaved_episode_guard)
+
+        # 16. 保存失败禁离与保存成功正常离开（Playwright 路由 Mock，零磁盘写入）
+        def f_unsaved_save_outcomes() -> str:
+            art_ctx = pg.locator('[data-nav-context-item="article"]')
+            if art_ctx.count() == 0:
+                return "当前无文章编辑上下文，跳过保存结果分支验证"
+            art_ctx.click()
+            pg.wait_for_timeout(1000)
+
+            slug_text = pg.locator(".main-area .font-mono", has_text="articles/").first.inner_text().strip()
+            slug = slug_text.replace("articles/", "").strip("/")
+            need(bool(slug), f"无法解析当前文章 slug：{slug_text}")
+
+            import urllib.request
+            with urllib.request.urlopen(f"{args.base_url}/api/articles/{slug}", timeout=20) as resp:
+                snap_detail = json.load(resp)
+
+            title_input = pg.locator(".main-area input.input").first
+            orig_val = title_input.input_value()
+            title_input.fill(orig_val + " ")
+            pg.wait_for_timeout(200)
+            need("有未保存修改" in main_text(), "未进入未保存修改状态")
+
+            route_pattern = f"**/api/articles/{slug}"
+
+            # 16a. 模拟保存失败 (HTTP 500) -> 必须禁止离开并保留当前编辑页
+            def fail_put(route):
+                if route.request.method == "PUT":
+                    route.fulfill(
+                        status=500,
+                        content_type="application/json",
+                        body=json.dumps({"error": "simulated save failure"}),
+                    )
+                else:
+                    route.continue_()
+
+            pg.route(route_pattern, fail_put)
+            try:
+                pg.get_by_role("button", name="今日总控台").click()
+                pg.wait_for_timeout(300)
+                modal = pg.locator('[data-unsaved-modal="true"]')
+                need(modal.is_visible(), "离开弹窗未打开")
+                modal.locator('[data-unsaved-action="save"]').click()
+                pg.wait_for_timeout(600)
+                need("active" in (art_ctx.get_attribute("class") or ""), "保存失败后仍意外离开了文章编辑页")
+                need("有未保存修改" in main_text(), "保存失败后未保存修改标记意外消失")
+            finally:
+                pg.unroute(route_pattern, fail_put)
+
+            # 16b. 模拟保存成功 (HTTP 200，不写盘) -> 应正常关闭弹窗并完成页面跳转
+            def ok_put(route):
+                if route.request.method == "PUT":
+                    route.fulfill(
+                        status=200,
+                        content_type="application/json",
+                        body=json.dumps({
+                            "ok": True,
+                            "summary": snap_detail["summary"],
+                            "article": snap_detail["article"],
+                            "formattedHtml": snap_detail.get("formattedHtml", ""),
+                        }),
+                    )
+                else:
+                    route.continue_()
+
+            pg.route(route_pattern, ok_put)
+            try:
+                if pg.locator('[data-unsaved-modal="true"]').count() == 0:
+                    pg.get_by_role("button", name="今日总控台").click()
+                    pg.wait_for_timeout(300)
+                pg.locator('[data-unsaved-action="save"]').click()
+                pg.wait_for_timeout(700)
+                need(pg.locator('[data-unsaved-modal="true"]').count() == 0, "保存成功后离开弹窗未关闭")
+                need("今日总控台" in pg.locator(".sidebar-nav .nav-item.active").first.inner_text(), "保存成功后未能跳转到目标页面")
+            finally:
+                pg.unroute(route_pattern, ok_put)
+
+            return "Mock 验证通过：保存失败禁止离开且保留草稿，保存成功后正常离开（零磁盘写入）"
+
+        case("16. 保存失败禁离与保存成功离开", f_unsaved_save_outcomes)
+
+        # 17. 控制台错误
         def f_console() -> str:
             need(not errors, f"页面 JS 报错：{errors[:3]}")
             return "无 JS 运行时错误"
 
-        case("15. 前端控制台", f_console)
+        case("17. 前端控制台", f_console)
 
         browser.close()
 

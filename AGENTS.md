@@ -25,6 +25,7 @@
 - **热点雷达选题技能**：读 `.agents/skills/topic-scout/SKILL.md`
 - **视频号原创视觉散文 / 星轨几何诗 / 科学图谱等专项 SOP**：按需查 `docs/wechat-cinematic-essay-style-sop.md`、`docs/geo-poetry-style-sop.md`、`docs/wechat-original-science-atlas-sop.md`、`docs/suoul-visual-essay-sop.md`
 - **y2d / mp / toutiao 产线规则**：分别读 `config/y2d/PROJECT_RULES.md`、`config/mp/PROJECT_RULES.md`、`config/toutiao/PROJECT_RULES.md`
+- **公众号 / 头条默认人性化写作策略与质检**：写稿前默认读取 `config/writing_strategy.json`，写完自动经 `scripts/core/writing_audit.py`（已接入 `mp check` 与 `toutiao/export.py`）校验，无需每次手动提醒「去 AI 味」
 
 ## 3. 技术栈与运行环境
 
@@ -115,6 +116,10 @@ npm run clean:artifacts                                                       # 
    - 所有 `#标签`（含最后一个）末尾**必须保留一个半角空格**（`"".join(f"#{t} " for t in tags)`，严禁 `.strip()`），否则抖音发布页/CLI 无法触发末位话题。
    - `douyin-open-cli`（`~/.local/bin/douyin-open-cli`）仅支持个人号且授权 24h 过期；自定义封面须先 `video upload-image --file <path> --yes` 拿 `image_id` 再传 `custom_cover_image_url`；写操作须确认后再 `--yes`，遇超时或 `WRITE_OUTCOME_UNKNOWN` 严禁自动重试。
    - 重制已归档至 `out/已发布/<slug>-已发布/` 的剧集时，必须同步覆盖 `out/<slug>/` 与归档目录两处的 `*_final.mp4`、`cover.png`、同名兼容版 `*_cover.jpeg`、`qc_contact_sheet.jpg` 及 `douyin_publish_info.txt`。
+6. **图文默认写作策略（Human Writing 轻量策略层）**：
+   - 凡撰写微信公众号（`articles/`，默认 `writingProfile: "wechat_deep_v1"`）或今日头条（`toutiao_articles/`，默认 `writingProfile: "toutiao_news_v1"`）文章，默认按 `config/writing_strategy.json` 对应平台人格成稿，并在 `article.json` 中记录 `writingProfile`。
+   - **以真实阅读质量为核心**：严禁为了迎合不可靠的 AI 检测率而刻意制造语病或牺牲事实准确性；严禁为了增加真人感编造个人经历、采访或内部人士对话（确为一手实测/采访须在 `article.json` 标记 `"firstHandVerified": true`）。
+   - 关闭 `config/writing_strategy.json` 的 `enabled` 总开关可一键回退原有质检逻辑；单篇跨平台审查命令：`/opt/homebrew/bin/python3.13 scripts/core/writing_audit.py <article_dir> --platform both`。
 
 ## 8. 扩展指南与新增剧集速览
 

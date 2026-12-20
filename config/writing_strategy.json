@@ -1,0 +1,201 @@
+{
+  "enabled": true,
+  "version": "1.0.0",
+  "principles": [
+    "以真实读者阅读体验、原创判断、信息增量与传播结果为唯一标准",
+    "不为了压低不可靠的 AI 检测率而牺牲事实准确性、专业度或刻意制造语病",
+    "公共去 AI 味与真实性底线共享，公众号与头条号平台写作人格严格独立",
+    "严禁为了追求真人感而编造个人亲身经历、采访对话或虚构爆料",
+    "事实核验优先：涉及新闻/数据/大厂动态时需有信源锚点，但不对纯观点文机械要求每句出处"
+  ],
+  "common": {
+    "ai_cliche_words": [
+      "综上所述",
+      "值得注意的是",
+      "本质上",
+      "这意味着",
+      "总而言之",
+      "不言而喻",
+      "不可否认",
+      "显而易见",
+      "归根结底"
+    ],
+    "ai_flavor_patterns": [
+      {
+        "id": "hotspot_pr_cliche",
+        "pattern": "(消息一出|圈子直接炸了|吵成了两派|引发了广泛关注|掀起了轩然大波)",
+        "label": "AI 热点通稿套话",
+        "min_hits": 1
+      },
+      {
+        "id": "suspense_template",
+        "pattern": "(藏着.{0,12}个.{0,6}(硬伤|坑|真相|秘密))",
+        "label": "AI 悬念模板句",
+        "min_hits": 1
+      },
+      {
+        "id": "formal_transition",
+        "pattern": "(不可否认的是|值得注意的是|总而言之|综上所述|换句话说|显而易见|毋庸置疑)",
+        "label": "AI 书面过渡腔",
+        "min_hits": 1
+      },
+      {
+        "id": "grand_metaphor",
+        "pattern": "(说到底[，,].{0,8}就像|是一把双刃剑|彻底改写了|重新定义了|风向变了|时代变了)",
+        "label": "AI 升华/比喻套话",
+        "min_hits": 1
+      },
+      {
+        "id": "parallel_contrast",
+        "pattern": "(不仅.{1,14}[，,]更.{1,14}|不是.{1,10}[，,]?而是)",
+        "label": "AI 对仗/转折八股",
+        "min_hits": 2
+      }
+    ],
+    "pr_opening_patterns": [
+      "^\\s*(近日|日前|据悉|据了解|近年来|随着人工智能|随着AI|随着科技的发展|在当今.{0,8}时代)"
+    ],
+    "mechanical_transition_sets": [
+      {
+        "id": "first_second_last",
+        "tokens": [
+          "首先",
+          "其次",
+          "最后"
+        ],
+        "label": "机械排比「首先/其次/最后」"
+      },
+      {
+        "id": "on_one_hand",
+        "tokens": [
+          "一方面",
+          "另一方面"
+        ],
+        "label": "机械对称「一方面/另一方面」"
+      }
+    ],
+    "closing_cliche_patterns": [
+      "(总而言之|综上所述|总的来说|归根结底|让我们拭目以待|未来已来|欢迎点赞[、,，]?在看[、,，]?转发|别忘了点个关注)"
+    ],
+    "fabricated_experience_patterns": [
+      {
+        "id": "fake_visit_or_interview",
+        "pattern": "(昨天|前几天|上周|昨晚|前天)(我|笔者)?(去了一趟|专程去了|走访了|暗访了|采访了)",
+        "label": "疑似虚构实地走访/采访经历"
+      },
+      {
+        "id": "fake_friend_anecdote",
+        "pattern": "(我|笔者)?(有个|一位|一个)(朋友|同学|同事|邻居|粉丝|前同事)(刚好|正好|昨天|前几天|偷偷|私下)?(告诉我|跟我说|遇到|发来|爆料)",
+        "label": "疑似虚构「我朋友/前同事」经历"
+      },
+      {
+        "id": "fake_insider_source",
+        "pattern": "(一位|某位)(不愿具名|匿名|内部)(的)?(员工|工程师|高管|知情人士)(向我|跟我|对笔者)(透露|坦言|直言)",
+        "label": "疑似虚构匿名内部人士采访"
+      },
+      {
+        "id": "fake_personal_trip",
+        "pattern": "(我|笔者)亲自(飞往|探访了|暗访了|对话了)",
+        "label": "疑似虚构亲身探访/对话"
+      }
+    ],
+    "factual_claim_signals": {
+      "factual_tracks": [
+        "bigtech_capital",
+        "bigtech_editorial",
+        "ai_bigtech",
+        "model_review",
+        "news",
+        "industry_analysis"
+      ],
+      "body_patterns": [
+        "\\d+(?:\\.\\d+)?\\s*(%|亿|万|美元|亿元|万元|GW|MW|TB|GB|ms|秒|倍)",
+        "(官方公告|财报|通报|发布会|论文|基准测试|白皮书|召回|监管|工信部|公安部|SEC)"
+      ],
+      "min_body_hits": 3
+    }
+  },
+  "platforms": {
+    "wechat": {
+      "profile_id": "wechat_deep_v1",
+      "display_name": "公众号深度表达策略（我用AI做事）",
+      "persona": "有深度、有个人判断、重真实细节与逻辑递进，不写八股通稿",
+      "word_count": {
+        "min_hard": 600,
+        "sweet_min": 1800,
+        "sweet_max": 2600,
+        "warn_max": 2800
+      },
+      "paragraph_pacing": {
+        "max_chars": 260,
+        "warn_min_long_paragraphs": 3,
+        "deduction": 5
+      },
+      "bold_density": {
+        "max_spans": 18,
+        "deduction": 4
+      },
+      "ai_flavor": {
+        "warn_min_hits": 2,
+        "heavy_hits": 5,
+        "per_hit_deduction": 4,
+        "max_deduction": 16
+      },
+      "checks": {
+        "pr_opening": true,
+        "mechanical_transitions": true,
+        "closing_cliche": true,
+        "fabricated_experience": true,
+        "factual_source_anchor": true
+      },
+      "deductions": {
+        "pr_opening": 6,
+        "mechanical_transitions": 4,
+        "closing_cliche": 4,
+        "fabricated_experience": 15,
+        "missing_source_when_factual": 5
+      }
+    },
+    "toutiao": {
+      "profile_id": "toutiao_news_v1",
+      "display_name": "今日头条资讯传播策略（Leohang）",
+      "persona": "直接、高信息密度、移动端短段易读、观点鲜明且带真实讨论度",
+      "word_count": {
+        "min_hard": 100,
+        "sweet_min": 900,
+        "sweet_max": 1400,
+        "warn_max": 1500,
+        "heavy_max": 1900
+      },
+      "paragraph_pacing": {
+        "max_chars": 160,
+        "warn_min_long_paragraphs": 1,
+        "deduction": 5
+      },
+      "bold_density": {
+        "max_spans": 8,
+        "deduction": 6
+      },
+      "ai_flavor": {
+        "warn_min_hits": 1,
+        "heavy_hits": 4,
+        "per_hit_deduction": 5,
+        "max_deduction": 18
+      },
+      "checks": {
+        "pr_opening": true,
+        "mechanical_transitions": true,
+        "closing_cliche": true,
+        "fabricated_experience": true,
+        "factual_source_anchor": true
+      },
+      "deductions": {
+        "pr_opening": 7,
+        "mechanical_transitions": 5,
+        "closing_cliche": 4,
+        "fabricated_experience": 15,
+        "missing_source_when_factual": 4
+      }
+    }
+  }
+}

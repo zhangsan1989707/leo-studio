@@ -149,4 +149,7 @@
    - 标题 **18–26 字**（上限 ≤30 字，占满头条信息流 2 行），痛点/数字反差直给；文末 `commentHook` 用大白话抛一个具体问题引发评论。
    - `article.json` 必须填写一手信源 `sourceUrl`，严禁残留「资料来源」段落、本地路径、微信导流或无资质财经/医疗建议。
 
-
+### 3. 共享写作策略层接入（`toutiao_news_v1`）
+- 头条去 AI 味、首段通稿、短段节奏（`>160` 字）、加粗密度（`≤8` 处）、防编造个人经历与事实导向的 `sourceUrl` 校验已统一收口至 `config/writing_strategy.json`（`platforms.toutiao`）与 `scripts/core/writing_audit.py`，并默认接入 `scripts/toutiao/export.py`。
+- 原有头条 `qualityScore`（0–100）、`qualityGrade`（S/A/B/C）与导出包字段完全兼容，同时在 `publish_bundle.json` 记录 `writingProfile`（默认 `toutiao_news_v1`）；将 `config/writing_strategy.json` 的 `enabled` 设为 `false` 可一键回退旧版内联质检。
+- **核心原则**：不为了降低不可靠的 AI 检测率牺牲可读性与事实准确性；严禁虚构个人经历或对话（真实一手经历在 `article.json` 标记 `"firstHandVerified": true`）。

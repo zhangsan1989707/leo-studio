@@ -115,3 +115,12 @@ npm run mp -- migrate --source "/path/to/old-dir" --slug <new_slug>
 
 - **48–72 小时破一级池线**：推荐阅读 `≥300`、收藏率 `≥2.0%`、聊天转发 `≥5`；推荐 `≥500` 或分享 `≥10` 立即立项续篇吃透算法标签。
 - **7 天长尾与变现**：记录 7 天搜一搜阅读、单篇流量主收入（元）与 **RPM（元/千读）**，持续校准 75/25 内容配比。
+
+## 7. 共享人性化写作策略接入（`wechat_deep_v1`）
+
+- **唯一配置源**：`config/writing_strategy.json`（总开关 `enabled`，平台段 `platforms.wechat`），由 `scripts/core/writing_audit.py` 执行并已默认接入 `scripts/mp/pipeline.py` 的 `validate_article`。
+- **公众号独立人格（与头条严格区分）**：强调深度判断、真实细节、逻辑递进与呼吸感；单段警戒阈值 `>260` 字（≥3 段才提醒，避免误伤深度分析段落）、加粗上限 `≤18` 处、AI 套话与机械排比带阈值拦截。
+- **事实与真实性底线**：
+  - 严禁为追求“真人感”编造亲身走访、朋友爆料或匿名内部采访（若确为作者真实一手经历，在 `article.json` 显式声明 `"firstHandVerified": true`）。
+  - `sourceUrl` / `sources.md` 按文章类型与事实声明密度触发核验，不对纯观点文机械报错。
+- **版本追踪**：在 `article.json` 记录 `"writingProfile": "wechat_deep_v1"`，便于后续按策略版本复盘阅读与完读数据；不以 AI 检测率作为文章质量目标。

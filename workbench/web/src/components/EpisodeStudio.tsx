@@ -27,6 +27,7 @@ import type {
   ViralScoreReport,
   VoiceInfo,
 } from '../types';
+import { CLEAN_UNSAVED_GUARD, type UnsavedGuardState } from './UnsavedChangesModal';
 
 export type StudioTab = 'script' | 'media' | 'publish' | 'metrics';
 
@@ -49,6 +50,7 @@ interface Props {
   onOpenStudio: (pipeline?: 'remotion' | 'docu') => void;
   onOverviewDirty: () => void;
   onTaskStarted?: (task: TaskRecord) => void;
+  onUnsavedChange?: (state: UnsavedGuardState) => void;
 }
 
 export const EpisodeStudio: React.FC<Props> = ({
@@ -70,6 +72,7 @@ export const EpisodeStudio: React.FC<Props> = ({
   onOpenStudio,
   onOverviewDirty,
   onTaskStarted,
+  onUnsavedChange,
 }) => {
   const [tab, setTab] = useState<StudioTab>(initialTab);
   const [detail, setDetail] = useState<EpisodeDetailResponse | null>(null);
@@ -230,7 +233,7 @@ export const EpisodeStudio: React.FC<Props> = ({
     }
   };
 
-  const handleSaveMeta = async (nextMeta: EpisodeMeta, silent = false) => {
+  const handleSaveMeta = async (nextMeta: EpisodeMeta, silent = false): Promise<boolean> => {
     setMetaDraft(nextMeta);
     try {
       const res = await api.saveMeta(slug, nextMeta);
@@ -242,10 +245,39 @@ export const EpisodeStudio: React.FC<Props> = ({
       );
       onOverviewDirty();
       if (!silent) onToast('✅ 状态与复盘数据已保存');
+      return true;
     } catch (err: any) {
       onToast(`❌ 保存状态失败：${err.message}`);
+      return false;
     }
   };
+
+  const saveAllRef = useRef<() => Promise<boolean>>(async () => true);
+  saveAllRef.current = async (): Promise<boolean> => {
+    if (dirtyRef.current) {
+      const ok = await handleSaveScript();
+      if (!ok) return false;
+    }
+    if (metaDirtyRef.current && metaDraft) {
+      const ok = await handleSaveMeta(metaDraft);
+      if (!ok) return false;
+    }
+    return true;
+  };
+
+  useEffect(() => {
+    onUnsavedChange?.({
+      dirty: dirty || metaDirty,
+      label: draft?.title ? `视频《${draft.title}》` : `视频 ${slug}`,
+      save: () => saveAllRef.current(),
+    });
+  }, [dirty, metaDirty, draft?.title, slug, onUnsavedChange]);
+
+  useEffect(() => {
+    return () => {
+      onUnsavedChange?.(CLEAN_UNSAVED_GUARD);
+    };
+  }, [onUnsavedChange]);
 
   const copyText = async (text: string, label: string) => {
     try {
@@ -462,7 +494,7 @@ export const EpisodeStudio: React.FC<Props> = ({
                 {draft.title || slug}
               </h1>
               <span className="ep-slug">{slug}</span>
-              {dirty && <span className="badge badge-warn">● 有未保存修改</span>}
+              {(dirty || metaDirty) && <span className="badge badge-warn">● 有未保存修改</span>}
               {summary.render.isLegacyPublishedDir && (
                 <span className="badge badge-info" title="兼容读取 out/<slug>-已发布 目录">
                   📂 {summary.render.outDirName}
@@ -1197,7 +1229,9 @@ export const EpisodeStudio: React.FC<Props> = ({
             shortTitleOk={shortTitleOk}
             onVideoAspectChange={setVideoAspect}
             onSaveScript={handleSaveScript}
-            onSaveMeta={handleSaveMeta}
+            onSaveMeta={async (next, silent) => {
+              await handleSaveMeta(next, silent);
+            }}
             onMetaDraftChange={(next) => {
               setMetaDraft(next);
               setMetaDirty(true);
@@ -1226,7 +1260,9 @@ export const EpisodeStudio: React.FC<Props> = ({
             setMetaDirty(true);
             metaDirtyRef.current = true;
           }}
-          onSave={(next) => handleSaveMeta(next)}
+          onSave={async (next) => {
+            await handleSaveMeta(next);
+          }}
         />
         </Suspense>
       )}

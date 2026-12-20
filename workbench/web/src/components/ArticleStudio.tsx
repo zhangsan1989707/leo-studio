@@ -1,6 +1,7 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../api';
 import type { ArticleDetailResponse, ArticleToutiaoMeta, TaskRecord, ToutiaoPublishBundle, ValidationResult } from '../types';
+import { CLEAN_UNSAVED_GUARD, type UnsavedGuardState } from './UnsavedChangesModal';
 
 export type ArticleStudioTab = 'edit' | 'assets' | 'preview' | 'publish' | 'toutiao';
 
@@ -13,7 +14,23 @@ interface Props {
   onOverviewDirty: () => void;
   onTaskStarted: (task: TaskRecord) => void;
   onOpenEpisode: (slug: string) => void;
+  onUnsavedChange?: (state: UnsavedGuardState) => void;
 }
+
+const DEFAULT_TT_FORM: ArticleToutiaoMeta = {
+  enabled: false,
+  status: 'draft',
+  contentType: 'article',
+  claimOriginal: true,
+  claimExclusive: false,
+  publishedAtBjt: '',
+  exclusiveLockUntilBjt: '',
+  activityName: '',
+  seriesTag: '',
+  aiDisclosed: true,
+  boostPackUsed: 0,
+  notes: '',
+};
 
 export const ArticleStudio: React.FC<Props> = ({
   slug,
@@ -24,6 +41,7 @@ export const ArticleStudio: React.FC<Props> = ({
   onOverviewDirty,
   onTaskStarted,
   onOpenEpisode,
+  onUnsavedChange,
 }) => {
   const [tab, setTab] = useState<ArticleStudioTab>(initialTab);
   const [detail, setDetail] = useState<ArticleDetailResponse | null>(null);
@@ -40,38 +58,52 @@ export const ArticleStudio: React.FC<Props> = ({
   const [schedInput, setSchedInput] = useState('');
   const [ttBundle, setTtBundle] = useState<ToutiaoPublishBundle | null>(null);
   const [ttExporting, setTtExporting] = useState(false);
-  const [ttForm, setTtForm] = useState<ArticleToutiaoMeta>({
-    enabled: false,
-    status: 'draft',
-    contentType: 'article',
-    claimOriginal: true,
-    claimExclusive: false,
-    publishedAtBjt: '',
-    exclusiveLockUntilBjt: '',
-    activityName: '',
-    seriesTag: '',
-    aiDisclosed: true,
-    boostPackUsed: 0,
-    notes: '',
+  const [ttForm, setTtForm] = useState<ArticleToutiaoMeta>(DEFAULT_TT_FORM);
+  const [savedSnap, setSavedSnap] = useState({
+    articleJsonStr: '{}',
+    markdown: '',
+    sources: '',
+    metricsStr: '{}',
+    ttFormStr: JSON.stringify(DEFAULT_TT_FORM),
   });
+  const hasUnsavedRef = useRef(false);
 
-  const loadDetail = useCallback(async () => {
-    setLoading(true);
+  const loadDetail = useCallback(async (preserveDraft = false) => {
+    if (!preserveDraft) setLoading(true);
     try {
       const res = await api.getArticle(slug);
-      setDetail(res);
-      setArticleJson(res.article || {});
-      setMarkdown(res.markdown || '');
-      setSources(res.sources || '');
+      const nextArticle = res.article || {};
+      const nextMarkdown = res.markdown || '';
+      const nextSources = res.sources || '';
+      const nextTt = res.summary.meta.toutiao || DEFAULT_TT_FORM;
+      setDetail((prev) => {
+        if (preserveDraft && hasUnsavedRef.current && prev) {
+          return { ...res, summary: { ...res.summary, meta: prev.summary.meta } };
+        }
+        return res;
+      });
       setFormattedHtml(res.formattedHtml || '');
       setLiveValidation(res.summary.validation);
-      setSchedInput(res.summary.meta.scheduledAtBjt || '');
-      if (res.summary.meta.toutiao) {
-        setTtForm(res.summary.meta.toutiao);
+      if (!preserveDraft || !hasUnsavedRef.current) {
+        setArticleJson(nextArticle);
+        setMarkdown(nextMarkdown);
+        setSources(nextSources);
+        setSchedInput(res.summary.meta.scheduledAtBjt || '');
+        setTtForm(nextTt);
+        setSavedSnap({
+          articleJsonStr: JSON.stringify(nextArticle),
+          markdown: nextMarkdown,
+          sources: nextSources,
+          metricsStr: JSON.stringify(res.summary.meta.metrics || {}),
+          ttFormStr: JSON.stringify(nextTt),
+        });
       }
       api.getToutiaoBundle(slug).then((ttRes) => {
         if (ttRes.bundle) setTtBundle(ttRes.bundle);
-        if (ttRes.toutiao) setTtForm(ttRes.toutiao);
+        if (ttRes.toutiao && (!preserveDraft || !hasUnsavedRef.current)) {
+          setTtForm(ttRes.toutiao);
+          setSavedSnap((prev) => ({ ...prev, ttFormStr: JSON.stringify(ttRes.toutiao) }));
+        }
       }).catch(() => {});
     } catch (err: any) {
       onToast(`❌ 加载文章失败：${err.message}`);
@@ -85,10 +117,34 @@ export const ArticleStudio: React.FC<Props> = ({
   }, [initialTab, slug]);
 
   useEffect(() => {
-    loadDetail();
-  }, [loadDetail, refreshSignal]);
+    loadDetail(false);
+  }, [loadDetail]);
 
-  const handleSave = async () => {
+  useEffect(() => {
+    if (refreshSignal > 0) {
+      loadDetail(true);
+    }
+  }, [refreshSignal, loadDetail]);
+
+  const contentDirty = useMemo(
+    () =>
+      JSON.stringify(articleJson) !== savedSnap.articleJsonStr
+      || markdown !== savedSnap.markdown
+      || sources !== savedSnap.sources,
+    [articleJson, markdown, sources, savedSnap]
+  );
+  const metricsDirty = useMemo(
+    () => Boolean(detail && JSON.stringify(detail.summary.meta.metrics || {}) !== savedSnap.metricsStr),
+    [detail, savedSnap.metricsStr]
+  );
+  const ttDirty = useMemo(
+    () => JSON.stringify(ttForm) !== savedSnap.ttFormStr,
+    [ttForm, savedSnap.ttFormStr]
+  );
+  const hasUnsaved = !loading && Boolean(detail) && (contentDirty || metricsDirty || ttDirty);
+  hasUnsavedRef.current = hasUnsaved;
+
+  const handleSave = async (): Promise<boolean> => {
     setSaving(true);
     try {
       const res = await api.saveArticle(slug, {
@@ -99,10 +155,18 @@ export const ArticleStudio: React.FC<Props> = ({
       setFormattedHtml(res.formattedHtml);
       setLiveValidation(res.summary.validation);
       setDetail((prev) => (prev ? { ...prev, summary: res.summary, article: res.article } : prev));
+      setSavedSnap((prev) => ({
+        ...prev,
+        articleJsonStr: JSON.stringify(articleJson),
+        markdown,
+        sources,
+      }));
       onOverviewDirty();
       onToast('✅ 已保存 article.json 与正文 Markdown');
+      return true;
     } catch (err: any) {
       onToast(`❌ 保存失败：${err.message}`);
+      return false;
     } finally {
       setSaving(false);
     }
@@ -193,19 +257,56 @@ export const ArticleStudio: React.FC<Props> = ({
     }
   };
 
-  const updateMetaPatch = async (patch: Record<string, any>) => {
+  const updateMetaPatch = async (patch: Record<string, any>): Promise<boolean> => {
     try {
       const res = await api.saveArticleMeta(slug, patch);
       setDetail((prev) =>
         prev ? { ...prev, summary: { ...prev.summary, meta: res.meta } } : prev
       );
       if (res.meta.toutiao) setTtForm(res.meta.toutiao);
+      setSavedSnap((prev) => ({
+        ...prev,
+        metricsStr: JSON.stringify(res.meta.metrics || {}),
+        ttFormStr: JSON.stringify(res.meta.toutiao || ttForm),
+      }));
       onOverviewDirty();
       onToast('✅ 已保存发布状态与复盘指标');
+      return true;
     } catch (err: any) {
       onToast(`❌ ${err.message}`);
+      return false;
     }
   };
+
+  const saveAllRef = useRef<() => Promise<boolean>>(async () => true);
+  saveAllRef.current = async (): Promise<boolean> => {
+    if (contentDirty) {
+      const ok = await handleSave();
+      if (!ok) return false;
+    }
+    if ((metricsDirty || ttDirty) && detail) {
+      const patch: Record<string, any> = {};
+      if (metricsDirty) patch.metrics = detail.summary.meta.metrics;
+      if (ttDirty) patch.toutiao = { ...ttForm, enabled: true };
+      const ok = await updateMetaPatch(patch);
+      if (!ok) return false;
+    }
+    return true;
+  };
+
+  useEffect(() => {
+    onUnsavedChange?.({
+      dirty: hasUnsaved,
+      label: articleJson.title ? `公众号文章《${articleJson.title}》` : `公众号文章 ${slug}`,
+      save: () => saveAllRef.current(),
+    });
+  }, [hasUnsaved, articleJson.title, slug, onUnsavedChange]);
+
+  useEffect(() => {
+    return () => {
+      onUnsavedChange?.(CLEAN_UNSAVED_GUARD);
+    };
+  }, [onUnsavedChange]);
 
   const handleArchive = async () => {
     setArchiving(true);
@@ -215,6 +316,7 @@ export const ArticleStudio: React.FC<Props> = ({
         prev ? { ...prev, summary: { ...prev.summary, meta: res.meta } } : prev
       );
       setConfirmArchive(false);
+      onUnsavedChange?.(CLEAN_UNSAVED_GUARD);
       onOverviewDirty();
       onToast('📦 已归档文章，已从待发队列和排期中移出');
       onBack();
@@ -277,6 +379,7 @@ export const ArticleStudio: React.FC<Props> = ({
               ← 返回公众号队列
             </button>
             <span className="font-mono text-xs text-muted">articles/{slug}/</span>
+            {hasUnsaved && <span className="badge badge-warn">● 有未保存修改</span>}
             {summary.meta.status === 'archived' && (
               <span className="badge badge-neutral">已归档</span>
             )}

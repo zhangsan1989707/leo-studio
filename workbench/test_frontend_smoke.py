@@ -398,12 +398,53 @@ def main() -> int:
 
         case("13. 视频与文章编辑动态上下文导航", f_nav_context)
 
-        # 14. 控制台错误
+        # 14. 编辑内容防丢失离开保护（纯内存态触发，点击「继续编辑 / 放弃修改并离开」，零磁盘写入）
+        def f_unsaved_guard() -> str:
+            art_ctx = pg.locator('[data-nav-context-item="article"]')
+            if art_ctx.count() == 0:
+                return "当前无文章编辑上下文，跳过离开保护验证"
+            art_ctx.click()
+            pg.wait_for_timeout(1000)
+            title_input = pg.locator(".main-area input.input").first
+            need(title_input.count() == 1, "未找到文章标题输入框")
+            orig_val = title_input.input_value()
+            title_input.fill(orig_val + " ")
+            pg.wait_for_timeout(200)
+            need("有未保存修改" in main_text(), "修改文章后未展示未保存修改标记")
+
+            # 点击左侧导航触发离开保护弹窗
+            pg.get_by_role("button", name="今日总控台").click()
+            pg.wait_for_timeout(300)
+            modal = pg.locator('[data-unsaved-modal="true"]')
+            need(modal.count() == 1 and modal.is_visible(), "存在未保存修改时切换导航未弹出离开保护弹窗")
+            for action in ("save", "discard", "cancel"):
+                need(modal.locator(f'[data-unsaved-action="{action}"]').count() == 1, f"弹窗缺少 {action} 按钮")
+
+            # 点击「继续编辑」留在当前编辑页
+            modal.locator('[data-unsaved-action="cancel"]').click()
+            pg.wait_for_timeout(200)
+            need(modal.count() == 0, "点击继续编辑后弹窗未关闭")
+            need("active" in (art_ctx.get_attribute("class") or ""), "点击继续编辑后意外离开编辑页")
+
+            # 再次触发离开并选择「放弃修改并离开」（不执行保存，零写入）
+            pg.get_by_role("button", name="今日总控台").click()
+            pg.wait_for_timeout(300)
+            need(pg.locator('[data-unsaved-modal="true"]').is_visible(), "二次切换导航未弹出离开保护弹窗")
+            pg.locator('[data-unsaved-action="discard"]').click()
+            pg.wait_for_timeout(500)
+            need(pg.locator('[data-unsaved-modal="true"]').count() == 0, "放弃离开后弹窗未关闭")
+            need("今日总控台" in pg.locator(".sidebar-nav .nav-item.active").first.inner_text(), "放弃离开后未跳转至今日总控台")
+            snap("11-unsaved-guard")
+            return "编辑防丢失保护正常：未保存拦截弹窗、继续编辑留页、放弃修改并离开均通过（零磁盘写入）"
+
+        case("14. 编辑内容防丢失离开保护", f_unsaved_guard)
+
+        # 15. 控制台错误
         def f_console() -> str:
             need(not errors, f"页面 JS 报错：{errors[:3]}")
             return "无 JS 运行时错误"
 
-        case("14. 前端控制台", f_console)
+        case("15. 前端控制台", f_console)
 
         browser.close()
 

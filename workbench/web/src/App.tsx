@@ -1,6 +1,7 @@
-import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from './api';
 import { CreateContentModal, type ArticlePrefill, type EpisodePrefill } from './components/CreateContentModal';
+import { CLEAN_UNSAVED_GUARD, UnsavedChangesModal, type UnsavedGuardState } from './components/UnsavedChangesModal';
 import {
   IconArchive,
   IconBarChart,
@@ -115,6 +116,61 @@ export const App: React.FC = () => {
   const [epPrefill, setEpPrefill] = useState<EpisodePrefill | null>(null);
   const [artPrefill, setArtPrefill] = useState<ArticlePrefill | null>(null);
 
+  // 统一编辑离开保护：覆盖视频编辑器与公众号文章编辑器
+  const unsavedGuardRef = useRef<UnsavedGuardState>(CLEAN_UNSAVED_GUARD);
+  const [pendingNav, setPendingNav] = useState<{ label: string; run: () => void } | null>(null);
+  const [guardSaving, setGuardSaving] = useState(false);
+
+  const handleUnsavedChange = useCallback((state: UnsavedGuardState) => {
+    unsavedGuardRef.current = state;
+  }, []);
+
+  const guardNavigation = useCallback((action: () => void) => {
+    if (unsavedGuardRef.current.dirty) {
+      setPendingNav({ label: unsavedGuardRef.current.label, run: action });
+      return;
+    }
+    action();
+  }, []);
+
+  const handleGuardSaveAndLeave = useCallback(async () => {
+    if (!pendingNav) return;
+    setGuardSaving(true);
+    try {
+      const ok = await unsavedGuardRef.current.save();
+      if (ok) {
+        unsavedGuardRef.current = CLEAN_UNSAVED_GUARD;
+        const nextAction = pendingNav.run;
+        setPendingNav(null);
+        nextAction();
+      }
+    } finally {
+      setGuardSaving(false);
+    }
+  }, [pendingNav]);
+
+  const handleGuardDiscardAndLeave = useCallback(() => {
+    if (!pendingNav) return;
+    unsavedGuardRef.current = CLEAN_UNSAVED_GUARD;
+    const nextAction = pendingNav.run;
+    setPendingNav(null);
+    nextAction();
+  }, [pendingNav]);
+
+  const handleGuardCancel = useCallback(() => {
+    setPendingNav(null);
+  }, []);
+
+  useEffect(() => {
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (!unsavedGuardRef.current.dirty) return;
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => window.removeEventListener('beforeunload', onBeforeUnload);
+  }, []);
+
   const data = useStore((s) => s.data);
   const loading = useStore((s) => s.loading);
   const error = useStore((s) => s.error);
@@ -172,32 +228,66 @@ export const App: React.FC = () => {
     connectEventStream();
   }, []);
 
+  const navigatePage = (nextPage: NavPage) => {
+    if (page === nextPage) return;
+    guardNavigation(() => setPage(nextPage));
+  };
+
   const openEpisode = (slug: string, tab: StudioTab = 'script') => {
-    setActiveSlug(slug);
-    setActiveStudioTab(tab);
-    setPage('episode');
+    if (page === 'episode' && activeSlug === slug) {
+      setActiveStudioTab(tab);
+      return;
+    }
+    guardNavigation(() => {
+      setActiveSlug(slug);
+      setActiveStudioTab(tab);
+      setPage('episode');
+    });
   };
 
   const openArticle = (slug: string, tab: ArticleStudioTab = 'edit') => {
-    setActiveArticleSlug(slug);
-    setActiveArticleTab(tab);
-    setPage('article');
+    if (page === 'article' && activeArticleSlug === slug) {
+      setActiveArticleTab(tab);
+      return;
+    }
+    guardNavigation(() => {
+      setActiveArticleSlug(slug);
+      setActiveArticleTab(tab);
+      setPage('article');
+    });
   };
 
   const openBoard = (view: BoardView) => {
-    setBoardView(view);
-    setPage('overview');
+    if (page === 'overview' && boardView === view) return;
+    guardNavigation(() => {
+      setBoardView(view);
+      setPage('overview');
+    });
   };
 
   const openDashboardView = (subView: DashboardSubView) => {
-    setDashboardSubView(subView);
-    setPage('dashboard');
+    if (page === 'dashboard' && dashboardSubView === subView) return;
+    guardNavigation(() => {
+      setDashboardSubView(subView);
+      setPage('dashboard');
+    });
+  };
+
+  const openGrowthTab = (tab: 'decisions' | 'baselines' | 'signals' | 'tracks' | 'calibration') => {
+    if (page === 'growth' && growthInitialTab === tab && !growthInitialExpId) return;
+    guardNavigation(() => {
+      setGrowthInitialTab(tab);
+      setGrowthInitialExpId(null);
+      setPage('growth');
+    });
   };
 
   const openGrowthExperiments = (experimentId?: string) => {
-    setGrowthInitialTab('tracks');
-    setGrowthInitialExpId(experimentId || null);
-    setPage('growth');
+    guardNavigation(() => {
+      setGrowthInitialTab('tracks');
+      setGrowthInitialExpId(experimentId || null);
+      setPage('growth');
+    });
   };
 
   const runTask = async <T extends { task: any }>(fn: () => Promise<T>, msg?: string) => {
@@ -338,7 +428,7 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   className={`nav-item ${page === 'inspiration' ? 'active' : ''}`}
-                  onClick={() => setPage('inspiration')}
+                  onClick={() => navigatePage('inspiration')}
                 >
                   <span className="nav-item-main">
                     <IconLightbulb size={17} className="nav-icon" />
@@ -348,7 +438,7 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   className={`nav-item ${page === 'events' ? 'active' : ''}`}
-                  onClick={() => setPage('events')}
+                  onClick={() => navigatePage('events')}
                 >
                   <span className="nav-item-main">
                     <IconFlame size={17} className="nav-icon" />
@@ -381,7 +471,7 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   className={`nav-item ${page === 'video_tasks' ? 'active' : ''}`}
-                  onClick={() => setPage('video_tasks')}
+                  onClick={() => navigatePage('video_tasks')}
                 >
                   <span className="nav-item-main">
                     <IconClapperboard size={17} className="nav-icon" />
@@ -403,7 +493,7 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   className={`nav-item ${page === 'articles' ? 'active' : ''}`}
-                  onClick={() => setPage('articles')}
+                  onClick={() => navigatePage('articles')}
                 >
                   <span className="nav-item-main">
                     <IconFileText size={17} className="nav-icon" />
@@ -414,7 +504,7 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   className={`nav-item ${page === 'toutiao' ? 'active' : ''}`}
-                  onClick={() => setPage('toutiao')}
+                  onClick={() => navigatePage('toutiao')}
                 >
                   <span className="nav-item-main">
                     <IconNewspaper size={17} className="nav-icon" />
@@ -424,7 +514,7 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   className={`nav-item ${page === 'bgm' ? 'active' : ''}`}
-                  onClick={() => setPage('bgm')}
+                  onClick={() => navigatePage('bgm')}
                 >
                   <span className="nav-item-main">
                     <IconMusic size={17} className="nav-icon" />
@@ -503,7 +593,7 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   className={`nav-item ${page === 'analytics' ? 'active' : ''}`}
-                  onClick={() => setPage('analytics')}
+                  onClick={() => navigatePage('analytics')}
                 >
                   <span className="nav-item-main">
                     <IconBarChart size={17} className="nav-icon" />
@@ -513,11 +603,7 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   className={`nav-item ${page === 'growth' && growthInitialTab !== 'calibration' ? 'active' : ''}`}
-                  onClick={() => {
-                    setGrowthInitialTab('decisions');
-                    setGrowthInitialExpId(null);
-                    setPage('growth');
-                  }}
+                  onClick={() => openGrowthTab('decisions')}
                 >
                   <span className="nav-item-main">
                     <IconTrendingUp size={17} className="nav-icon" />
@@ -560,7 +646,7 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   className={`nav-item ${page === 'references' ? 'active' : ''}`}
-                  onClick={() => setPage('references')}
+                  onClick={() => navigatePage('references')}
                 >
                   <span className="nav-item-main">
                     <IconScanSearch size={17} className="nav-icon" />
@@ -570,11 +656,7 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   className={`nav-item ${page === 'growth' && growthInitialTab === 'calibration' ? 'active' : ''}`}
-                  onClick={() => {
-                    setGrowthInitialTab('calibration');
-                    setGrowthInitialExpId(null);
-                    setPage('growth');
-                  }}
+                  onClick={() => openGrowthTab('calibration')}
                 >
                   <span className="nav-item-main">
                     <IconShieldCheck size={17} className="nav-icon" />
@@ -604,7 +686,7 @@ export const App: React.FC = () => {
                       type="button"
                       data-nav-context-item="episode"
                       className={`nav-item ${page === 'episode' ? 'active' : ''}`}
-                      onClick={() => setPage('episode')}
+                      onClick={() => navigatePage('episode')}
                       title={activeSlug}
                     >
                       <span className="nav-item-main">
@@ -626,7 +708,7 @@ export const App: React.FC = () => {
                       type="button"
                       data-nav-context-item="article"
                       className={`nav-item ${page === 'article' ? 'active' : ''}`}
-                      onClick={() => setPage('article')}
+                      onClick={() => navigatePage('article')}
                       title={artLabel}
                     >
                       <span className="nav-item-main">
@@ -748,11 +830,12 @@ export const App: React.FC = () => {
                   slug={activeArticleSlug}
                   initialTab={activeArticleTab}
                   refreshSignal={refreshSignal}
-                  onBack={() => setPage('articles')}
+                  onBack={() => navigatePage('articles')}
                   onToast={showToast}
                   onOverviewDirty={loadOverview}
                   onTaskStarted={trackTask}
                   onOpenEpisode={(s) => openEpisode(s, 'script')}
+                  onUnsavedChange={handleUnsavedChange}
                 />
               )}
 
@@ -813,7 +896,7 @@ export const App: React.FC = () => {
                   voices={data?.voices || []}
                   sceneTypes={data?.sceneTypes || []}
                   refreshSignal={refreshSignal}
-                  onBack={() => setPage('overview')}
+                  onBack={() => navigatePage('overview')}
                   onToast={showToast}
                   onStartRender={(slug, opts) => runTask(() => api.startRender({ slug, forceTts: opts?.forceTts }))}
                   onStartCoverRender={(slug) => runTask(() => api.startCoverRender(slug))}
@@ -824,6 +907,7 @@ export const App: React.FC = () => {
                   onOpenStudio={handleOpenStudio}
                   onOverviewDirty={loadOverview}
                   onTaskStarted={trackTask}
+                  onUnsavedChange={handleUnsavedChange}
                 />
               )}
             </Suspense>
@@ -839,6 +923,15 @@ export const App: React.FC = () => {
         onClose={() => setModalMode(null)}
         onCreatedEpisode={(slug) => openEpisode(slug, 'script')}
         onCreatedArticle={(slug) => openArticle(slug, 'edit')}
+      />
+
+      <UnsavedChangesModal
+        open={Boolean(pendingNav)}
+        label={pendingNav?.label || ''}
+        saving={guardSaving}
+        onSaveAndLeave={handleGuardSaveAndLeave}
+        onDiscardAndLeave={handleGuardDiscardAndLeave}
+        onCancel={handleGuardCancel}
       />
 
       <TaskDrawer

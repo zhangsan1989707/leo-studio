@@ -351,9 +351,15 @@ def main() -> int:
                 need("active" in (ep_ctx.get_attribute("class") or ""), "视频上下文入口未激活")
                 pg.get_by_role("button", name="今日总控台").click()
                 pg.wait_for_timeout(500)
+                if produce_btn.get_attribute("aria-expanded") == "true":
+                    produce_btn.click()
+                    pg.wait_for_timeout(200)
+                need(produce_btn.get_attribute("aria-expanded") == "false", "折叠 02·内容生产 分组失败")
                 ep_ctx.click()
                 pg.wait_for_timeout(900)
                 need("active" in (ep_ctx.get_attribute("class") or ""), "点击视频上下文入口未能返回视频编辑页")
+                need(produce_btn.get_attribute("aria-expanded") == "true", "进入视频编辑页后 02·内容生产 分组未自动展开")
+                need("has-active" in (produce_btn.get_attribute("class") or ""), "进入视频编辑页后 02·内容生产 分组缺少激活态")
                 ep_checked = True
 
             # 13b. 公众号文章编辑上下文入口

@@ -138,6 +138,7 @@ export const App: React.FC = () => {
     if (
       page === 'video_tasks'
       || (page === 'overview' && boardView !== 'published' && boardView !== 'archived')
+      || page === 'episode'
       || page === 'articles'
       || page === 'article'
       || page === 'toutiao'

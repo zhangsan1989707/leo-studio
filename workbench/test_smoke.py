@@ -43,7 +43,10 @@ async def run_smoke() -> None:
     )
     assert r_boot.status == 200 and r_boot.headers.get("Content-Encoding") == "gzip"
     boot = json.loads(gzip.decompress(r_boot.body))
-    assert boot.get("bgmCatalog") and boot.get("themes") and boot.get("voices")
+    # BGM 是用户可选的本地媒体资产，干净 CI checkout 允许为空；静态主题与内置音色必须可用。
+    assert isinstance(boot.get("bgmCatalog"), list), "bootstrap.bgmCatalog must be a list"
+    assert isinstance(boot.get("themes"), list) and boot["themes"], "bootstrap.themes must be a non-empty list"
+    assert isinstance(boot.get("voices"), list) and boot["voices"], "bootstrap.voices must be a non-empty list"
     r_boot_304 = await common.gzip_middleware(
         make_mocked_request("GET", "/api/bootstrap", headers={"If-None-Match": r_boot.headers["ETag"]}),
         tasks_events.get_bootstrap,
